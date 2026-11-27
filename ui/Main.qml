@@ -550,17 +550,11 @@ Window {
     // Nova Shell
     // ============================================================
 
-    PanelTop {
+    // Le panneau du haut est une surface layer-shell séparée.
+    PanelWindow {
         id: topPanel
 
-        anchors.top: parent.top
-        anchors.topMargin: 10
-
-        anchors.left: parent.left
-        anchors.leftMargin: 12
-
-        anchors.right: parent.right
-        anchors.rightMargin: 12
+        shell: rootWindow
 
         onOpenQuickSettings: {
             notificationCenter.close()
@@ -573,56 +567,23 @@ Window {
         }
     }
 
-    DynamicIsland {
-        id: dynamicIsland
-
-        anchors {
-            top: parent.top
-            topMargin: rootWindow.desktopTopInset
-            horizontalCenter: parent.horizontalCenter
-        }
-
-        accentColor: rootWindow.accentColor
-        accentSecondaryColor: rootWindow.accentSecondaryColor
-        mutedColor: rootWindow.mutedTextColor
-
-        motionFast: rootWindow.motionFast
-        motionNormal: rootWindow.motionNormal
-        motionSlow: rootWindow.motionSlow
-
-        notificationCount:
-            NotificationManager
-                ? NotificationManager.count
-                : 0
-
-        unreadNotificationCount:
-            NotificationManager
-                ? NotificationManager.unreadCount
-                : 0
-
-        onNotificationsRequested: {
-            quickSettings.close()
-            notificationCenter.toggle()
-        }
-
-        z: 100
-    }
-
     QuickSettings {
         id: quickSettings
 
-        anchors.top: topPanel.bottom
-        anchors.topMargin: 12
-        anchors.right: topPanel.right
+        anchors.top: parent.top
+        anchors.topMargin: topPanel.reservedZone + 12
+        anchors.right: parent.right
+        anchors.rightMargin: topPanel.sideGap
     }
 
     NotificationCenter {
         id: notificationCenter
 
-        anchors.top: topPanel.bottom
-        anchors.topMargin: 12
+        anchors.top: parent.top
+        anchors.topMargin: topPanel.reservedZone + 12
 
-        anchors.right: topPanel.right
+        anchors.right: parent.right
+        anchors.rightMargin: topPanel.sideGap
 
         visible: false
 
@@ -639,10 +600,10 @@ Window {
         id: notificationPopup
 
         anchors {
-            top: topPanel.bottom
+            top: parent.top
             right: parent.right
 
-            topMargin: 12
+            topMargin: topPanel.reservedZone + 12
             rightMargin: 16
         }
 

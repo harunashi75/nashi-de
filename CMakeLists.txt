@@ -73,6 +73,7 @@ qt_add_qml_module(nova-desktop
         ui/DockItem.qml
         ui/Launcher.qml
         ui/PanelTop.qml
+        ui/PanelWindow.qml
         ui/QuickSettings.qml
         ui/WindowPicker.qml
         ui/island/DynamicIsland.qml

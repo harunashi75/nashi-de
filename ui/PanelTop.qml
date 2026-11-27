@@ -44,6 +44,8 @@ Rectangle {
             ? novaRoot.hairlineColor
             : Qt.rgba(1, 1, 1, 0.08)
 
+    readonly property bool launcherOpen: launcher.visible
+
     function triggerLauncher() {
         launcher.toggle()
     }

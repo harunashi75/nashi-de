@@ -1,0 +1,305 @@
+#include "notificationservice.h"
+
+#include "managers/notificationmanager.h"
+
+#include <QDBusConnection>
+#include <QDBusError>
+#include <QDebug>
+#include <QTimer>
+
+namespace
+{
+constexpr auto ServiceName =
+    "org.freedesktop.Notifications";
+
+constexpr auto ObjectPath =
+    "/org/freedesktop/Notifications";
+}
+
+NotificationService::NotificationService(
+    NotificationManager *manager,
+    QObject *parent
+)
+    : QObject(parent),
+      m_manager(manager)
+{
+    qDebug()
+        << "Nova NotificationService:"
+        << "prepared, D-Bus registration disabled";
+}
+
+bool NotificationService::isRegistered() const
+{
+    return m_registered;
+}
+
+bool NotificationService::registerService()
+{
+    if (m_registered)
+        return true;
+
+    QDBusConnection bus =
+        QDBusConnection::sessionBus();
+
+    if (!bus.isConnected()) {
+        qWarning()
+            << "Nova NotificationService:"
+            << "session D-Bus unavailable";
+
+        return false;
+    }
+
+    if (!bus.registerService(
+            QString::fromLatin1(ServiceName)
+        )) {
+
+        qWarning()
+            << "Nova NotificationService:"
+            << "cannot register"
+            << ServiceName
+            << "-"
+            << bus.lastError().message();
+
+        return false;
+    }
+
+    if (!bus.registerObject(
+            QString::fromLatin1(ObjectPath),
+            this,
+            QDBusConnection::ExportAllSlots
+                | QDBusConnection::ExportAllSignals
+        )) {
+
+        qWarning()
+            << "Nova NotificationService:"
+            << "cannot register object"
+            << ObjectPath
+            << "-"
+            << bus.lastError().message();
+
+        bus.unregisterService(
+            QString::fromLatin1(ServiceName)
+        );
+
+        return false;
+    }
+
+    m_registered = true;
+
+    qDebug()
+        << "Nova NotificationService:"
+        << "registered on D-Bus";
+
+    return true;
+}
+
+void NotificationService::unregisterService()
+{
+    if (!m_registered)
+        return;
+
+    QDBusConnection bus =
+        QDBusConnection::sessionBus();
+
+    bus.unregisterObject(
+        QString::fromLatin1(ObjectPath)
+    );
+
+    bus.unregisterService(
+        QString::fromLatin1(ServiceName)
+    );
+
+    m_registered = false;
+
+    qDebug()
+        << "Nova NotificationService:"
+        << "unregistered from D-Bus";
+}
+
+uint NotificationService::Notify(
+    const QString &appName,
+    uint replacesId,
+    const QString &appIcon,
+    const QString &summary,
+    const QString &body,
+    const QStringList &actions,
+    const QVariantMap &hints,
+    int expireTimeout
+)
+{
+    if (!m_manager)
+        return 0;
+
+    uint notificationId = 0;
+
+    if (replacesId != 0) {
+        const bool replaced =
+            m_manager->replaceNotification(
+                replacesId,
+                appName,
+                summary,
+                body,
+                appIcon,
+                actions,
+                hints
+            );
+
+        if (replaced) {
+            notificationId = replacesId;
+        }
+    }
+
+    if (notificationId == 0) {
+        notificationId =
+            m_manager->addNotification(
+                appName,
+                summary,
+                body,
+                appIcon,
+                actions,
+                hints
+            );
+    }
+
+    if (expireTimeout > 0) {
+        m_manager->scheduleExpiration(
+            notificationId,
+            expireTimeout
+        );
+    } else {
+        m_manager->cancelExpiration(
+            notificationId
+        );
+    }
+
+    return notificationId;
+}
+
+void NotificationService::runDevelopmentTest()
+{
+    if (!m_manager) {
+        qWarning()
+            << "Nova NotificationService test:"
+            << "NotificationManager unavailable";
+
+        return;
+    }
+
+    qDebug()
+        << "Nova NotificationService test:"
+        << "starting";
+
+    // ============================================================
+    // Étape 1 — création
+    // ============================================================
+
+    const uint notificationId =
+        Notify(
+            QStringLiteral("Nova Test"),
+            0,
+            QStringLiteral("dialog-information"),
+            QStringLiteral("Development test"),
+            QStringLiteral(
+                "Notification créée par NotificationService."
+            ),
+            {},
+            {},
+            0
+        );
+
+    qDebug()
+        << "Nova NotificationService test:"
+        << "created notification"
+        << notificationId;
+
+    if (notificationId == 0) {
+        qWarning()
+            << "Nova NotificationService test:"
+            << "creation failed";
+
+        return;
+    }
+
+    // ============================================================
+    // Étape 2 — remplacement après 2 secondes
+    // ============================================================
+
+    QTimer::singleShot(
+        2000,
+        this,
+        [this, notificationId]() {
+
+            const uint replacedId =
+                Notify(
+                    QStringLiteral("Nova Test"),
+                    notificationId,
+                    QStringLiteral("dialog-information"),
+                    QStringLiteral("Development test updated"),
+                    QStringLiteral(
+                        "La même notification vient d'être remplacée."
+                    ),
+                    {},
+                    {},
+                    3000
+                );
+
+            qDebug()
+                << "Nova NotificationService test:"
+                << "replaced notification"
+                << replacedId
+                << "- expiration scheduled in 3000 ms";
+        }
+    );
+}
+
+void NotificationService::CloseNotification(uint id)
+{
+    if (!m_manager)
+        return;
+
+    m_manager->removeNotification(id);
+
+    emit NotificationClosed(
+        id,
+        3
+    );
+}
+
+QStringList NotificationService::GetCapabilities()
+{
+    return {
+        QStringLiteral("body")
+    };
+}
+
+void NotificationService::GetServerInformation(
+    QString &name,
+    QString &vendor,
+    QString &version,
+    QString &specVersion
+)
+{
+    name = QStringLiteral("Nova Desktop");
+    vendor = QStringLiteral("Nova");
+    version = QStringLiteral("0.1.0");
+    specVersion = QStringLiteral("1.2");
+}
+
+void NotificationService::invokeAction(
+    uint id,
+    const QString &actionKey
+)
+{
+    if (id == 0 || actionKey.isEmpty())
+        return;
+
+    qDebug()
+        << "Nova Notification action:"
+        << id
+        << actionKey;
+
+    emit ActionInvoked(
+        id,
+        actionKey
+    );
+}

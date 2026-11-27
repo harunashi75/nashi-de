@@ -1,0 +1,55 @@
+#pragma once
+
+#include <QAbstractListModel>
+#include <QString>
+#include <QVector>
+#include <QDateTime>
+
+struct AppItem
+{
+    QString name;
+    QString exec;
+    QString icon;
+    QString desktopId;
+    int launchCount = 0;
+    QDateTime lastUsed;
+};
+
+class AppListModel : public QAbstractListModel
+{
+    Q_OBJECT
+
+public:
+    enum AppRoles
+    {
+        NameRole = Qt::UserRole + 1,
+        ExecRole,
+        IconRole,
+        DesktopIdRole,
+        LaunchCountRole,
+        LastUsedRole
+    };
+
+    explicit AppListModel(QObject *parent = nullptr);
+
+    int rowCount(
+        const QModelIndex &parent = QModelIndex()
+    ) const override;
+
+    QVariant data(
+        const QModelIndex &index,
+        int role = Qt::DisplayRole
+    ) const override;
+
+    QHash<int, QByteArray> roleNames() const override;
+
+    Q_INVOKABLE void loadApplications();
+    Q_INVOKABLE void refreshUsage();
+
+    Q_INVOKABLE QVariantMap appByDesktopId(
+        const QString &desktopId
+    ) const;
+
+private:
+    QVector<AppItem> m_apps;
+};

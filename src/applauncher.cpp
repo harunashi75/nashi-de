@@ -1,0 +1,115 @@
+#include "applauncher.h"
+
+#include <KIO/ApplicationLauncherJob>
+#include <KService>
+
+#include <QDebug>
+#include <QSettings>
+
+AppLauncher::AppLauncher(QObject *parent)
+    : QObject(parent)
+{
+}
+
+void AppLauncher::launch(const QString &desktopId)
+{
+    if (desktopId.isEmpty())
+        return;
+
+    const KService::Ptr service =
+        KService::serviceByDesktopName(desktopId);
+
+    if (!service)
+    {
+        qWarning()
+            << "Nova: impossible de trouver l'application :"
+            << desktopId;
+
+        return;
+    }
+
+    auto *job =
+        new KIO::ApplicationLauncherJob(service, this);
+
+    connect(
+        job,
+        &KJob::result,
+        this,
+        [this, job, desktopId]()
+        {
+            if (job->error())
+            {
+                qWarning()
+                    << "Nova: échec du lancement de"
+                    << desktopId
+                    << ":"
+                    << job->errorText();
+
+                return;
+            }
+
+            recordLaunch(desktopId);
+        }
+    );
+
+    job->start();
+}
+
+void AppLauncher::recordLaunch(const QString &desktopId)
+{
+    QSettings settings;
+
+    const QString baseKey =
+        QStringLiteral("launcher/usage/%1/")
+            .arg(desktopId);
+
+    const int count =
+        settings.value(
+            baseKey + "launchCount",
+            0
+        ).toInt();
+
+    settings.setValue(
+        baseKey + "launchCount",
+        count + 1
+    );
+
+    settings.setValue(
+        baseKey + "lastUsed",
+        QDateTime::currentDateTime()
+    );
+
+    emit applicationLaunched(desktopId);
+}
+
+int AppLauncher::launchCount(
+    const QString &desktopId
+) const
+{
+    if (desktopId.isEmpty())
+        return 0;
+
+    QSettings settings;
+
+    const QString key =
+        QStringLiteral("launcher/usage/%1/launchCount")
+            .arg(desktopId);
+
+    return settings.value(key, 0).toInt();
+}
+
+QDateTime AppLauncher::lastUsed(
+    const QString &desktopId
+) const
+{
+    if (desktopId.isEmpty())
+        return {};
+
+    QSettings settings;
+
+    const QString key =
+        QStringLiteral("launcher/usage/%1/lastUsed")
+            .arg(desktopId);
+
+    return settings.value(key).toDateTime();
+}

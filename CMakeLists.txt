@@ -15,6 +15,7 @@ find_package(Qt6 REQUIRED COMPONENTS
     Core
     Gui
     Quick
+    QuickControls2
     DBus
 )
 
@@ -62,6 +63,9 @@ qt_add_executable(nashi-desktop
 
     src/services/notificationservice.h
     src/services/notificationservice.cpp
+
+    src/services/kwinbridge.h
+    src/services/kwinbridge.cpp
 
     src/services/shortcutmanager.h
     src/services/shortcutmanager.cpp
@@ -117,6 +121,7 @@ target_link_libraries(nashi-desktop
         Qt6::Core
         Qt6::Gui
         Qt6::Quick
+        Qt6::QuickControls2
         Qt6::DBus
         KF6::Service
         KF6::KIOCore

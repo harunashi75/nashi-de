@@ -1,8 +1,13 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
+#include <QQuickStyle>
 #include <QQmlContext>
 #include <QIcon>
 #include <QDir>
+#include <QSocketNotifier>
+#include <csignal>
+#include <sys/socket.h>
+#include <unistd.h>
 #include <QFile>
 #include <QStandardPaths>
 
@@ -20,6 +25,45 @@
 #include "managers/notificationmanager.h"
 #include "services/notificationservice.h"
 #include "services/shortcutmanager.h"
+#include "services/kwinbridge.h"
+
+// Fermeture propre sur SIGTERM / SIGINT (ce que le système envoie à la
+// fin de la session) : le shell quitte via la boucle d'événements, ce
+// qui retire le script KWin et libère les noms D-Bus.
+static int g_signalFd[2] = { -1, -1 };
+
+static void onUnixSignal(int)
+{
+    const char byte = 1;
+    // write() est async-signal-safe ; le résultat est volontairement ignoré
+    [[maybe_unused]] const ssize_t n = ::write(g_signalFd[0], &byte, 1);
+}
+
+static void installSignalHandlers(QCoreApplication &app)
+{
+    if (::socketpair(AF_UNIX, SOCK_STREAM, 0, g_signalFd) != 0)
+        return;
+
+    auto *notifier = new QSocketNotifier(
+        g_signalFd[1],
+        QSocketNotifier::Read,
+        &app
+    );
+
+    QObject::connect(notifier, &QSocketNotifier::activated, &app, [&app]() {
+        char byte;
+        [[maybe_unused]] const ssize_t n = ::read(g_signalFd[1], &byte, 1);
+        app.quit();
+    });
+
+    struct sigaction action {};
+    action.sa_handler = onUnixSignal;
+    sigemptyset(&action.sa_mask);
+    action.sa_flags = SA_RESTART;
+
+    sigaction(SIGTERM, &action, nullptr);
+    sigaction(SIGINT, &action, nullptr);
+}
 
 // Le projet s'appelait Nova : reprend les réglages et les favoris
 // existants (~/.config/Nova -> ~/.config/Nashi) au premier lancement.
@@ -57,11 +101,17 @@ int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
 
+    // Toute l'interface est dessinée sur mesure : on part du style de
+    // base de Qt. Le style KDE (org.kde.desktop, imposé par la session
+    // pour les autres applications) ferait disparaître les icônes.
+    QQuickStyle::setStyle(QStringLiteral("Basic"));
+
     app.setApplicationName("Nashi");
     app.setApplicationDisplayName("Nashi Desktop");
     app.setOrganizationName("Nashi");
 
     migrateLegacyConfig();
+    installSignalHandlers(app);
 
     QIcon::setThemeName("breeze");
 
@@ -74,6 +124,9 @@ int main(int argc, char *argv[])
     DisplayControl displayControl(&app);
     PowerControl powerControl(&app);
     TaskManager taskManager;
+
+    // Doit venir après TaskManager : le script appelle org.nashi.Desktop.
+    KWinBridge kwinBridge;
     ThemeManager themeManager(&app);
     FavoritesManager favoritesManager;
     NotificationManager notificationManager;
@@ -81,6 +134,11 @@ int main(int argc, char *argv[])
         &notificationManager,
         &app
     );
+
+    // Serveur de notifications (org.freedesktop.Notifications). Si un
+    // autre (Plasma, dunst…) possède déjà le nom, l'enregistrement échoue
+    // avec un avertissement et Nashi continue sans.
+    notificationService.registerService();
 
     ShortcutManager shortcutManager;
 

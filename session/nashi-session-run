@@ -1,0 +1,41 @@
+#!/bin/sh
+# Lancé PAR KWin (comme application cliente) : à ce moment-là
+# WAYLAND_DISPLAY existe. Prépare l'environnement de la session, démarre
+# les services dont une session KDE a besoin, puis devient le shell.
+#
+# Variables d'échappement (utiles pour tester sans toucher à la vraie
+# session) : NASHI_SKIP_ENV_IMPORT=1, NASHI_SKIP_HELPERS=1.
+
+NASHI_DIR="${NASHI_DIR:-$HOME/Downloads/nashi_os}"
+NASHI_BIN="${NASHI_BIN:-$NASHI_DIR/build/nashi-desktop}"
+
+# 1. Rend l'environnement graphique visible des services lancés par
+#    D-Bus ou systemd --user (portails, kglobalacceld, applications...).
+if [ -z "$NASHI_SKIP_ENV_IMPORT" ]; then
+    VARS="WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE \
+XDG_SESSION_DESKTOP XDG_MENU_PREFIX QT_QPA_PLATFORMTHEME QT_STYLE_OVERRIDE \
+QT_QUICK_CONTROLS_STYLE"
+
+    if command -v dbus-update-activation-environment >/dev/null 2>&1; then
+        # shellcheck disable=SC2086
+        dbus-update-activation-environment --systemd $VARS
+    elif command -v systemctl >/dev/null 2>&1; then
+        # shellcheck disable=SC2086
+        systemctl --user import-environment $VARS
+    fi
+fi
+
+# 2. Services de session. NE PAS lancer l'autostart XDG complet : il
+#    démarrerait plasmashell par-dessus Nashi (XDG_CURRENT_DESKTOP
+#    contient KDE). La saisie (fcitx5) est déjà lancée par KWin
+#    (kwinrc, [Wayland] InputMethod).
+if [ -z "$NASHI_SKIP_HELPERS" ]; then
+    # Fenêtre d'authentification pour les actions privilégiées
+    POLKIT_AGENT=/usr/lib/polkit-kde-authentication-agent-1
+    if [ -x "$POLKIT_AGENT" ] && ! pgrep -f polkit-kde-authentication-agent-1 >/dev/null 2>&1; then
+        "$POLKIT_AGENT" >/dev/null 2>&1 &
+    fi
+fi
+
+# 3. Le shell. exec : sa fin termine la session (kwin --exit-with-session).
+exec "$NASHI_BIN"

@@ -25,7 +25,7 @@ NotificationService::NotificationService(
 {
     qDebug()
         << "Nashi NotificationService:"
-        << "prepared, D-Bus registration disabled";
+        << "prepared";
 }
 
 bool NotificationService::isRegistered() const

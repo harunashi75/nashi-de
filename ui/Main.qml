@@ -1,6 +1,8 @@
 import QtQuick
 import QtQuick.Window
 
+import org.kde.layershell 1.0 as LayerShell
+
 import "notifications"
 import "island"
 
@@ -12,7 +14,20 @@ Window {
     color: "transparent"
 
     flags: Qt.Window | Qt.FramelessWindowHint
-    visibility: Window.FullScreen
+
+    // Fond d'écran : surface layer-shell plein écran sur la couche
+    // "Background" (sous toutes les fenêtres). L'exclusion zone à -1
+    // lui fait ignorer les zones réservées par le panneau et le dock.
+    LayerShell.Window.scope: "nova-background"
+    LayerShell.Window.layer: LayerShell.Window.LayerBackground
+    LayerShell.Window.anchors:
+        LayerShell.Window.AnchorTop
+        | LayerShell.Window.AnchorBottom
+        | LayerShell.Window.AnchorLeft
+        | LayerShell.Window.AnchorRight
+    LayerShell.Window.exclusionZone: -1
+    LayerShell.Window.keyboardInteractivity:
+        LayerShell.Window.KeyboardInteractivityNone
 
     // ============================================================
     // Nova Appearance
@@ -556,72 +571,24 @@ Window {
 
         shell: rootWindow
 
-        onOpenQuickSettings: {
-            notificationCenter.close()
-            quickSettings.toggle()
-        }
-
-        onOpenNotifications: {
-            quickSettings.close()
-            notificationCenter.toggle()
-        }
+        onOpenQuickSettings: popups.toggleQuickSettings()
+        onOpenNotifications: popups.toggleNotifications()
     }
 
-    QuickSettings {
-        id: quickSettings
+    PopupsWindow {
+        id: popups
 
-        anchors.top: parent.top
-        anchors.topMargin: topPanel.reservedZone + 12
-        anchors.right: parent.right
-        anchors.rightMargin: topPanel.sideGap
-    }
+        shell: rootWindow
 
-    NotificationCenter {
-        id: notificationCenter
-
-        anchors.top: parent.top
-        anchors.topMargin: topPanel.reservedZone + 12
-
-        anchors.right: parent.right
-        anchors.rightMargin: topPanel.sideGap
-
-        visible: false
-
-        textColor: rootWindow.textColor
-        mutedColor: rootWindow.mutedTextColor
-        accentColor: rootWindow.accentColor
-
-        surfaceColor: rootWindow.strongGlassColor
-        cardColor: rootWindow.cardColor
-        hairlineColor: rootWindow.hairlineColor
-    }
-
-    NotificationPopup {
-        id: notificationPopup
-
-        anchors {
-            top: parent.top
-            right: parent.right
-
-            topMargin: topPanel.reservedZone + 12
-            rightMargin: 16
-        }
-
-        z: 100
-
-        popupColor: rootWindow.strongGlassColor
-        borderColor: rootWindow.hairlineColor
-        textColor: rootWindow.textColor
-        mutedColor: rootWindow.mutedTextColor
+        topOffset: topPanel.reservedZone + 12
+        rightOffset: topPanel.sideGap
     }
 
     Connections {
         target: NotificationManager
 
         function onNotificationAdded(notification) {
-            notificationPopup.showNotification(
-                notification
-            )
+            popups.showNotification(notification)
         }
     }
 

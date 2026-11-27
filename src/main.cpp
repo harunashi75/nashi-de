@@ -2,6 +2,9 @@
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QIcon>
+#include <QDir>
+#include <QFile>
+#include <QStandardPaths>
 
 #include "applauncher.h"
 #include "appscanner.h"
@@ -17,13 +20,47 @@
 #include "managers/notificationmanager.h"
 #include "services/notificationservice.h"
 
+// Le projet s'appelait Nova : reprend les réglages et les favoris
+// existants (~/.config/Nova -> ~/.config/Nashi) au premier lancement.
+// Ne fait rien si Nashi a déjà sa configuration.
+static void migrateLegacyConfig()
+{
+    const QString base = QStandardPaths::writableLocation(
+        QStandardPaths::GenericConfigLocation
+    );
+
+    const QDir oldDir(base + QStringLiteral("/Nova"));
+    const QDir newDir(base + QStringLiteral("/Nashi"));
+
+    if (!oldDir.exists() || newDir.exists())
+        return;
+
+    QDir().mkpath(newDir.absolutePath());
+
+    const QList<QPair<QString, QString>> files = {
+        { QStringLiteral("Nova.conf"), QStringLiteral("Nashi.conf") },
+        { QStringLiteral("NovaDesktop.conf"), QStringLiteral("NashiDesktop.conf") },
+    };
+
+    for (const auto &f : files) {
+        if (oldDir.exists(f.first)) {
+            QFile::copy(
+                oldDir.filePath(f.first),
+                newDir.filePath(f.second)
+            );
+        }
+    }
+}
+
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
 
-    app.setApplicationName("Nova");
-    app.setApplicationDisplayName("Nova Desktop");
-    app.setOrganizationName("Nova");
+    app.setApplicationName("Nashi");
+    app.setApplicationDisplayName("Nashi Desktop");
+    app.setOrganizationName("Nashi");
+
+    migrateLegacyConfig();
 
     QIcon::setThemeName("breeze");
 
@@ -120,7 +157,7 @@ int main(int argc, char *argv[])
         &notificationService
     );
 
-    engine.loadFromModule("NovaUI", "Main");
+    engine.loadFromModule("NashiUI", "Main");
 
     if (engine.rootObjects().isEmpty())
         return EXIT_FAILURE;

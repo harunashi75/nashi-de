@@ -13,53 +13,53 @@ Rectangle {
     visible: false
 
     // ============================================================
-    // Palette Nova
+    // Palette Nashi
     // ============================================================
 
-    readonly property var novaRoot:
+    readonly property var nashiRoot:
         Window.window
 
-    readonly property color novaText:
-        novaRoot && novaRoot.textColor !== undefined
-            ? novaRoot.textColor
+    readonly property color nashiText:
+        nashiRoot && nashiRoot.textColor !== undefined
+            ? nashiRoot.textColor
             : "#f5f7fa"
 
-    readonly property color novaMuted:
-        novaRoot && novaRoot.mutedTextColor !== undefined
-            ? novaRoot.mutedTextColor
+    readonly property color nashiMuted:
+        nashiRoot && nashiRoot.mutedTextColor !== undefined
+            ? nashiRoot.mutedTextColor
             : "#aab2bf"
 
-    readonly property color novaSubtle:
-        novaRoot && novaRoot.subtleTextColor !== undefined
-            ? novaRoot.subtleTextColor
+    readonly property color nashiSubtle:
+        nashiRoot && nashiRoot.subtleTextColor !== undefined
+            ? nashiRoot.subtleTextColor
             : "#858e9c"
 
-    readonly property color novaGlass:
-        novaRoot && novaRoot.strongGlassColor !== undefined
-            ? novaRoot.strongGlassColor
+    readonly property color nashiGlass:
+        nashiRoot && nashiRoot.strongGlassColor !== undefined
+            ? nashiRoot.strongGlassColor
             : Qt.rgba(0.12, 0.13, 0.15, 0.90)
 
-    readonly property color novaBorder:
-        novaRoot && novaRoot.borderColor !== undefined
-            ? novaRoot.borderColor
+    readonly property color nashiBorder:
+        nashiRoot && nashiRoot.borderColor !== undefined
+            ? nashiRoot.borderColor
             : Qt.rgba(1, 1, 1, 0.12)
 
-    readonly property color novaHairline:
-        novaRoot && novaRoot.hairlineColor !== undefined
-            ? novaRoot.hairlineColor
+    readonly property color nashiHairline:
+        nashiRoot && nashiRoot.hairlineColor !== undefined
+            ? nashiRoot.hairlineColor
             : Qt.rgba(1, 1, 1, 0.08)
 
-    readonly property color novaAccent:
-        novaRoot && novaRoot.accentColor !== undefined
-            ? novaRoot.accentColor
+    readonly property color nashiAccent:
+        nashiRoot && nashiRoot.accentColor !== undefined
+            ? nashiRoot.accentColor
             : "#007aff"
 
     readonly property bool dark:
-        novaRoot && novaRoot.darkMode === true
+        nashiRoot && nashiRoot.darkMode === true
 
-    color: novaGlass
+    color: nashiGlass
 
-    border.color: novaBorder
+    border.color: nashiBorder
     border.width: 1
 
     // ============================================================
@@ -185,12 +185,12 @@ Rectangle {
             border.color:
                 searchInput.activeFocus
                     ? Qt.rgba(
-                        novaAccent.r,
-                        novaAccent.g,
-                        novaAccent.b,
+                        nashiAccent.r,
+                        nashiAccent.g,
+                        nashiAccent.b,
                         0.55
                     )
-                    : novaHairline
+                    : nashiHairline
 
             border.width: 1
 
@@ -210,7 +210,7 @@ Rectangle {
 
                 NIcon {
                     name: "system-search-symbolic"
-                    tint: launcherRoot.novaMuted
+                    tint: launcherRoot.nashiMuted
                     size: 18
                 }
 
@@ -224,10 +224,10 @@ Rectangle {
                         "Rechercher une application…"
 
                     placeholderTextColor:
-                        launcherRoot.novaMuted
+                        launcherRoot.nashiMuted
 
                     color:
-                        launcherRoot.novaText
+                        launcherRoot.nashiText
 
                     font.pixelSize: 15
 
@@ -262,7 +262,7 @@ Rectangle {
                         )
 
                     border.color:
-                        launcherRoot.novaHairline
+                        launcherRoot.nashiHairline
 
                     border.width: 1
 
@@ -274,7 +274,7 @@ Rectangle {
                         text: "Esc"
 
                         color:
-                            launcherRoot.novaSubtle
+                            launcherRoot.nashiSubtle
 
                         font.pixelSize: 10
                     }
@@ -301,7 +301,7 @@ Rectangle {
                         : "Résultats"
 
                 color:
-                    launcherRoot.novaMuted
+                    launcherRoot.nashiMuted
 
                 font.pixelSize: 12
                 font.weight: Font.DemiBold
@@ -316,7 +316,7 @@ Rectangle {
                     )
 
                 color:
-                    launcherRoot.novaSubtle
+                    launcherRoot.nashiSubtle
 
                 font.pixelSize: 11
             }
@@ -375,9 +375,9 @@ Rectangle {
                     color:
                         gridMouse.containsMouse
                             ? Qt.rgba(
-                                novaAccent.r,
-                                novaAccent.g,
-                                novaAccent.b,
+                                nashiAccent.r,
+                                nashiAccent.g,
+                                nashiAccent.b,
                                 0.13
                             )
                             : "transparent"
@@ -413,7 +413,7 @@ Rectangle {
                                     gridMouse.containsMouse ? 0.95 : 0.70)
 
                             border.color:
-                                launcherRoot.novaHairline
+                                launcherRoot.nashiHairline
 
                             border.width: 1
 
@@ -478,10 +478,10 @@ Rectangle {
                                     delegateItem.favorite
 
                                 color:
-                                    launcherRoot.novaAccent
+                                    launcherRoot.nashiAccent
 
                                 border.color:
-                                    launcherRoot.novaGlass
+                                    launcherRoot.nashiGlass
 
                                 border.width: 2
 
@@ -510,7 +510,7 @@ Rectangle {
                             text: appName
 
                             color:
-                                launcherRoot.novaText
+                                launcherRoot.nashiText
 
                             font.pixelSize: 12
                             font.weight:
@@ -579,7 +579,7 @@ Rectangle {
                         : "Aucun résultat"
 
                 color:
-                    launcherRoot.novaMuted
+                    launcherRoot.nashiMuted
 
                 font.pixelSize: 13
             }
@@ -594,7 +594,7 @@ Rectangle {
             Layout.preferredHeight: 1
 
             color:
-                launcherRoot.novaHairline
+                launcherRoot.nashiHairline
         }
 
         RowLayout {
@@ -606,11 +606,11 @@ Rectangle {
 
                 text: "Nashi"
 
-                color: launcherRoot.novaMuted
+                color: launcherRoot.nashiMuted
 
-                font.family: launcherRoot.novaRoot
-                    && launcherRoot.novaRoot.serifFamily !== undefined
-                    ? launcherRoot.novaRoot.serifFamily
+                font.family: launcherRoot.nashiRoot
+                    && launcherRoot.nashiRoot.serifFamily !== undefined
+                    ? launcherRoot.nashiRoot.serifFamily
                     : "serif"
                 font.pixelSize: 13
             }
@@ -619,7 +619,7 @@ Rectangle {
                 text: "Clic droit pour épingler une application"
 
                 color:
-                    launcherRoot.novaSubtle
+                    launcherRoot.nashiSubtle
 
                 font.pixelSize: 11
             }

@@ -19,7 +19,7 @@ Rectangle {
     property color hairlineColor: Qt.rgba(1, 1, 1, 0.08)
 
     property string themeMode: "auto"
-    property string novaPalette: "bubblegum"
+    property string nashiPalette: "bubblegum"
 
     signal cycleThemeRequested()
     signal paletteRequested(string paletteName)
@@ -126,7 +126,7 @@ Rectangle {
                 secondColor: "#f6b9d1"
 
                 selected:
-                    root.novaPalette === "bubblegum"
+                    root.nashiPalette === "bubblegum"
 
                 onClicked:
                     root.paletteRequested("bubblegum")
@@ -142,7 +142,7 @@ Rectangle {
                 secondColor: "#bfe9dc"
 
                 selected:
-                    root.novaPalette === "mint"
+                    root.nashiPalette === "mint"
 
                 onClicked:
                     root.paletteRequested("mint")
@@ -158,7 +158,7 @@ Rectangle {
                 secondColor: "#bfd8f7"
 
                 selected:
-                    root.novaPalette === "sky"
+                    root.nashiPalette === "sky"
 
                 onClicked:
                     root.paletteRequested("sky")

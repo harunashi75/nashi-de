@@ -22,7 +22,7 @@ void AppLauncher::launch(const QString &desktopId)
     if (!service)
     {
         qWarning()
-            << "Nova: impossible de trouver l'application :"
+            << "Nashi: impossible de trouver l'application :"
             << desktopId;
 
         return;
@@ -40,7 +40,7 @@ void AppLauncher::launch(const QString &desktopId)
             if (job->error())
             {
                 qWarning()
-                    << "Nova: échec du lancement de"
+                    << "Nashi: échec du lancement de"
                     << desktopId
                     << ":"
                     << job->errorText();

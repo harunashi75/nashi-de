@@ -1,13 +1,13 @@
 {
     "KPlugin": {
-        "Id": "nova-bridge",
-        "Name": "Nova KWin Bridge",
-        "Description": "Connects KWin window information to Nova Desktop",
+        "Id": "nashi-bridge",
+        "Name": "Nashi KWin Bridge",
+        "Description": "Connects KWin window information to Nashi Desktop",
         "Version": "1.0",
         "License": "GPL-3.0-or-later",
         "Authors": [
             {
-                "Name": "Nova"
+                "Name": "Nashi"
             }
         ]
     },

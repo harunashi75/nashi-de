@@ -113,7 +113,7 @@ void NetworkControl::startNetworkMonitor()
             ->waitForStarted(2000))
     {
         qWarning()
-            << "Nova NetworkControl::"
+            << "Nashi NetworkControl::"
             << "impossible de démarrer"
             << "le moniteur réseau:"
             << m_networkMonitor
@@ -342,7 +342,7 @@ void NetworkControl::updateStatus()
 void NetworkControl::setWifiEnabled(bool enabled)
 {
     // Aucun adaptateur Wi-Fi :
-    // Nova ne tente aucune action.
+    // Nashi ne tente aucune action.
     if (!m_wifiAvailable)
         return;
 
@@ -370,7 +370,7 @@ void NetworkControl::setWifiEnabled(bool enabled)
 
     if (!proc.waitForFinished(3000)) {
         qWarning()
-            << "Nova NetworkControl:"
+            << "Nashi NetworkControl:"
             << "timeout lors du changement Wi-Fi";
         return;
     }
@@ -379,7 +379,7 @@ void NetworkControl::setWifiEnabled(bool enabled)
         || proc.exitCode() != 0)
     {
         qWarning()
-            << "Nova NetworkControl:"
+            << "Nashi NetworkControl:"
             << "impossible de modifier le Wi-Fi:"
             << proc.readAllStandardError();
 

@@ -4,7 +4,7 @@ import QtQuick.Layouts
 Rectangle {
     id: dockRoot
 
-    readonly property var novaRoot:
+    readonly property var nashiRoot:
         Window.window
 
     height: 72
@@ -12,24 +12,24 @@ Rectangle {
 
     width: dockLayout.implicitWidth + 28
 
-    color: novaRoot && novaRoot.dockColor !== undefined
-        ? novaRoot.dockColor
+    color: nashiRoot && nashiRoot.dockColor !== undefined
+        ? nashiRoot.dockColor
         : Qt.rgba(0.11, 0.12, 0.14, 0.72)
 
-    border.color: novaRoot && novaRoot.borderColor !== undefined
-        ? novaRoot.borderColor
+    border.color: nashiRoot && nashiRoot.borderColor !== undefined
+        ? nashiRoot.borderColor
         : Qt.rgba(1, 1, 1, 0.12)
 
     border.width: 1
 
-    readonly property color novaBorder:
-        novaRoot && novaRoot.borderColor !== undefined
-            ? novaRoot.borderColor
+    readonly property color nashiBorder:
+        nashiRoot && nashiRoot.borderColor !== undefined
+            ? nashiRoot.borderColor
             : Qt.rgba(1, 1, 1, 0.12)
 
-    readonly property color novaAccent:
-        novaRoot && novaRoot.accentColor !== undefined
-            ? novaRoot.accentColor
+    readonly property color nashiAccent:
+        nashiRoot && nashiRoot.accentColor !== undefined
+            ? nashiRoot.accentColor
             : "#007aff"
 
     signal toggleLauncher()
@@ -48,15 +48,15 @@ Rectangle {
         spacing: 10
 
         // ========================================================
-        // Nova Launcher
+        // Nashi Launcher
         // ========================================================
 
         DockItem {
             brand: true
             tooltipText: "Lanceur Nashi"
 
-            accentColor: dockRoot.novaAccent
-            borderColor: dockRoot.novaBorder
+            accentColor: dockRoot.nashiAccent
+            borderColor: dockRoot.nashiBorder
 
             onClicked: {
                 dockRoot.toggleLauncher()
@@ -109,8 +109,8 @@ Rectangle {
                 isActive: appActive
                 windowCount: appWindowCount
 
-                accentColor: dockRoot.novaAccent
-                borderColor: dockRoot.novaBorder
+                accentColor: dockRoot.nashiAccent
+                borderColor: dockRoot.nashiBorder
 
                 Component.onCompleted: {
                     refreshWindowState()
@@ -172,15 +172,15 @@ Rectangle {
         }
 
         // ========================================================
-        // Paramètres Nova
+        // Paramètres Nashi
         // ========================================================
 
         DockItem {
             symbolIcon: "preferences-system-symbolic"
             tooltipText: "Réglages"
 
-            accentColor: dockRoot.novaAccent
-            borderColor: dockRoot.novaBorder
+            accentColor: dockRoot.nashiAccent
+            borderColor: dockRoot.nashiBorder
 
             onClicked: {
                 AppLauncher.launch("systemsettings")
@@ -188,15 +188,15 @@ Rectangle {
         }
 
         // ========================================================
-        // Quitter Nova
+        // Quitter Nashi
         // ========================================================
 
         DockItem {
             symbolIcon: "system-shutdown-symbolic"
             tooltipText: "Quitter Nashi"
 
-            accentColor: dockRoot.novaAccent
-            borderColor: dockRoot.novaBorder
+            accentColor: dockRoot.nashiAccent
+            borderColor: dockRoot.nashiBorder
 
             onClicked: {
                 Qt.quit()

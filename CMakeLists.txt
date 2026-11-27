@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(nova-desktop
+project(nashi-desktop
     VERSION 0.1.0
     LANGUAGES CXX
 )
@@ -23,7 +23,7 @@ find_package(KF6KIO REQUIRED)
 
 qt_standard_project_setup()
 
-qt_add_executable(nova-desktop
+qt_add_executable(nashi-desktop
     src/main.cpp
 
     src/applauncher.h
@@ -63,8 +63,8 @@ qt_add_executable(nova-desktop
     src/services/notificationservice.cpp
 )
 
-qt_add_qml_module(nova-desktop
-    URI NovaUI
+qt_add_qml_module(nashi-desktop
+    URI NashiUI
     VERSION 1.0
 
     QML_FILES
@@ -94,12 +94,12 @@ qt_add_qml_module(nova-desktop
         ui/notifications/NotificationPopup.qml
 )
 
-target_include_directories(nova-desktop
+target_include_directories(nashi-desktop
     PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
-target_link_libraries(nova-desktop
+target_link_libraries(nashi-desktop
     PRIVATE
         Qt6::Core
         Qt6::Gui

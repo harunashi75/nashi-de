@@ -7,7 +7,7 @@ Rectangle {
     id: island
 
     // ========================================================
-    // Nova Design Language
+    // Nashi Design Language
     // ========================================================
 
     property color accentColor: "#ff85a1"
@@ -101,7 +101,7 @@ Rectangle {
         spacing: 10
 
         // ----------------------------------------------------
-        // Nova badge
+        // Nashi badge
         // ----------------------------------------------------
 
         Rectangle {
@@ -185,7 +185,7 @@ Rectangle {
             spacing: 7
 
             // Media placeholder from the official mockup.
-            // It stays disabled until Nova has a real media backend.
+            // It stays disabled until Nashi has a real media backend.
 
             Rectangle {
                 width: 28

@@ -10,7 +10,7 @@ class TaskManager : public QObject
 
     Q_CLASSINFO(
         "D-Bus Interface",
-        "org.nova.TaskManager"
+        "org.nashi.TaskManager"
     )
 
     Q_PROPERTY(

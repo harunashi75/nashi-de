@@ -14,50 +14,50 @@ Item {
     property string desktopId: ""
 
     // ============================================================
-    // Palette Nova
+    // Palette Nashi
     // ============================================================
 
-    readonly property var novaRoot:
+    readonly property var nashiRoot:
         Window.window
 
-    readonly property color novaText:
-        novaRoot && novaRoot.textColor !== undefined
-            ? novaRoot.textColor
+    readonly property color nashiText:
+        nashiRoot && nashiRoot.textColor !== undefined
+            ? nashiRoot.textColor
             : "#f5f7fa"
 
-    readonly property color novaMuted:
-        novaRoot && novaRoot.mutedTextColor !== undefined
-            ? novaRoot.mutedTextColor
+    readonly property color nashiMuted:
+        nashiRoot && nashiRoot.mutedTextColor !== undefined
+            ? nashiRoot.mutedTextColor
             : "#aab2bf"
 
-    readonly property color novaSubtle:
-        novaRoot && novaRoot.subtleTextColor !== undefined
-            ? novaRoot.subtleTextColor
+    readonly property color nashiSubtle:
+        nashiRoot && nashiRoot.subtleTextColor !== undefined
+            ? nashiRoot.subtleTextColor
             : "#858e9c"
 
-    readonly property color novaGlass:
-        novaRoot && novaRoot.strongGlassColor !== undefined
-            ? novaRoot.strongGlassColor
+    readonly property color nashiGlass:
+        nashiRoot && nashiRoot.strongGlassColor !== undefined
+            ? nashiRoot.strongGlassColor
             : Qt.rgba(0.12, 0.13, 0.15, 0.90)
 
-    readonly property color novaCard:
-        novaRoot && novaRoot.cardColor !== undefined
-            ? novaRoot.cardColor
+    readonly property color nashiCard:
+        nashiRoot && nashiRoot.cardColor !== undefined
+            ? nashiRoot.cardColor
             : Qt.rgba(1, 1, 1, 0.055)
 
-    readonly property color novaBorder:
-        novaRoot && novaRoot.borderColor !== undefined
-            ? novaRoot.borderColor
+    readonly property color nashiBorder:
+        nashiRoot && nashiRoot.borderColor !== undefined
+            ? nashiRoot.borderColor
             : Qt.rgba(1, 1, 1, 0.12)
 
-    readonly property color novaHairline:
-        novaRoot && novaRoot.hairlineColor !== undefined
-            ? novaRoot.hairlineColor
+    readonly property color nashiHairline:
+        nashiRoot && nashiRoot.hairlineColor !== undefined
+            ? nashiRoot.hairlineColor
             : Qt.rgba(1, 1, 1, 0.08)
 
-    readonly property color novaAccent:
-        novaRoot && novaRoot.accentColor !== undefined
-            ? novaRoot.accentColor
+    readonly property color nashiAccent:
+        nashiRoot && nashiRoot.accentColor !== undefined
+            ? nashiRoot.accentColor
             : "#007aff"
 
     // ============================================================
@@ -138,7 +138,7 @@ Item {
         anchors.fill: parent
 
         color:
-            novaRoot && novaRoot.darkMode
+            nashiRoot && nashiRoot.darkMode
                 ? Qt.rgba(0, 0, 0, 0.48)
                 : Qt.rgba(0.08, 0.10, 0.14, 0.25)
 
@@ -180,9 +180,9 @@ Item {
 
         radius: 20
 
-        color: root.novaGlass
+        color: root.nashiGlass
 
-        border.color: root.novaBorder
+        border.color: root.nashiBorder
         border.width: 1
 
         opacity: 1
@@ -265,7 +265,7 @@ Item {
                             )
 
                         border.color:
-                            root.novaHairline
+                            root.nashiHairline
 
                         border.width: 1
                     }
@@ -289,7 +289,7 @@ Item {
                                 : "Application"
 
                         color:
-                            root.novaText
+                            root.nashiText
 
                         font.pixelSize: 17
                         font.bold: true
@@ -305,7 +305,7 @@ Item {
                             )
 
                         color:
-                            root.novaMuted
+                            root.nashiMuted
 
                         font.pixelSize: 10
                     }
@@ -317,7 +317,7 @@ Item {
                 height: 1
 
                 color:
-                    root.novaHairline
+                    root.nashiHairline
             }
 
             // ====================================================
@@ -353,12 +353,12 @@ Item {
                         color:
                             cardMouse.containsMouse
                                 ? Qt.rgba(
-                                    root.novaAccent.r,
-                                    root.novaAccent.g,
-                                    root.novaAccent.b,
+                                    root.nashiAccent.r,
+                                    root.nashiAccent.g,
+                                    root.nashiAccent.b,
                                     0.12
                                 )
-                                : root.novaCard
+                                : root.nashiCard
 
                         border.width:
                             modelData.active
@@ -367,8 +367,8 @@ Item {
 
                         border.color:
                             modelData.active
-                                ? root.novaAccent
-                                : root.novaHairline
+                                ? root.nashiAccent
+                                : root.nashiHairline
 
                         scale:
                             cardMouse.containsMouse
@@ -415,7 +415,7 @@ Item {
                                     )
 
                                 border.color:
-                                    root.novaHairline
+                                    root.nashiHairline
 
                                 border.width: 1
 
@@ -449,7 +449,7 @@ Item {
                                     radius: 4
 
                                     color:
-                                        root.novaAccent
+                                        root.nashiAccent
                                 }
 
                                 MouseArea {
@@ -483,7 +483,7 @@ Item {
                                         : "Window"
 
                                 color:
-                                    root.novaText
+                                    root.nashiText
 
                                 font.pixelSize: 12
 
@@ -524,7 +524,7 @@ Item {
                                         text: "●"
 
                                         color:
-                                            root.novaAccent
+                                            root.nashiAccent
 
                                         font.pixelSize: 8
 
@@ -542,8 +542,8 @@ Item {
 
                                         color:
                                             modelData.active
-                                                ? root.novaAccent
-                                                : root.novaMuted
+                                                ? root.nashiAccent
+                                                : root.nashiMuted
 
                                         font.pixelSize: 9
 
@@ -571,9 +571,9 @@ Item {
                                         color:
                                             minimizeRestoreMouse.containsMouse
                                                 ? Qt.rgba(
-                                                    root.novaAccent.r,
-                                                    root.novaAccent.g,
-                                                    root.novaAccent.b,
+                                                    root.nashiAccent.r,
+                                                    root.nashiAccent.g,
+                                                    root.nashiAccent.b,
                                                     0.16
                                                 )
                                                 : Qt.rgba(
@@ -586,12 +586,12 @@ Item {
                                         border.color:
                                             minimizeRestoreMouse.containsMouse
                                                 ? Qt.rgba(
-                                                    root.novaAccent.r,
-                                                    root.novaAccent.g,
-                                                    root.novaAccent.b,
+                                                    root.nashiAccent.r,
+                                                    root.nashiAccent.g,
+                                                    root.nashiAccent.b,
                                                     0.45
                                                 )
-                                                : root.novaHairline
+                                                : root.nashiHairline
 
                                         border.width: 1
 
@@ -606,8 +606,8 @@ Item {
 
                                             color:
                                                 modelData.minimized
-                                                    ? root.novaAccent
-                                                    : root.novaMuted
+                                                    ? root.nashiAccent
+                                                    : root.nashiMuted
 
                                             font.pixelSize:
                                                 modelData.minimized
@@ -672,7 +672,7 @@ Item {
                                                     0.35,
                                                     0.55
                                                 )
-                                                : root.novaHairline
+                                                : root.nashiHairline
 
                                         border.width: 1
 
@@ -685,7 +685,7 @@ Item {
                                             color:
                                                 closeMouse.containsMouse
                                                     ? "#ff6666"
-                                                    : root.novaMuted
+                                                    : root.nashiMuted
 
                                             font.pixelSize: 13
                                             font.bold: true
@@ -735,7 +735,7 @@ Item {
                 height: 1
 
                 color:
-                    root.novaHairline
+                    root.nashiHairline
             }
 
             Row {
@@ -747,10 +747,10 @@ Item {
                         parent.width / 2
 
                     text:
-                        "✨ Nova Window Picker"
+                        "✨ Nashi Window Picker"
 
                     color:
-                        root.novaSubtle
+                        root.nashiSubtle
 
                     font.pixelSize: 9
                 }
@@ -766,7 +766,7 @@ Item {
                         "Esc  Close"
 
                     color:
-                        root.novaSubtle
+                        root.nashiSubtle
 
                     font.pixelSize: 9
                 }

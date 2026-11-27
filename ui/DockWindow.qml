@@ -53,7 +53,7 @@ Window {
     // ------------------------------------------------------------
 
     visible: true
-    title: "Nova Dock"
+    title: "Nashi Dock"
     color: "transparent"
     flags: Qt.Window | Qt.FramelessWindowHint
     transientParent: null
@@ -61,7 +61,7 @@ Window {
     width: dock.width
     height: reservedZone + tooltipHeadroom
 
-    LayerShell.Window.scope: "nova-dock"
+    LayerShell.Window.scope: "nashi-dock"
     LayerShell.Window.layer: LayerShell.Window.LayerTop
     LayerShell.Window.anchors: LayerShell.Window.AnchorBottom
     LayerShell.Window.exclusionZone: reservedZone

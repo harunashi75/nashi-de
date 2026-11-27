@@ -15,47 +15,47 @@ Rectangle {
 
     visible: false
 
-    readonly property var novaRoot:
+    readonly property var nashiRoot:
         Window.window
 
-    readonly property color novaText:
-        novaRoot && novaRoot.textColor !== undefined
-            ? novaRoot.textColor
+    readonly property color nashiText:
+        nashiRoot && nashiRoot.textColor !== undefined
+            ? nashiRoot.textColor
             : "#f5f7fa"
 
-    readonly property color novaMuted:
-        novaRoot && novaRoot.mutedTextColor !== undefined
-            ? novaRoot.mutedTextColor
+    readonly property color nashiMuted:
+        nashiRoot && nashiRoot.mutedTextColor !== undefined
+            ? nashiRoot.mutedTextColor
             : "#aab2bf"
 
-    readonly property color novaSubtle:
-        novaRoot && novaRoot.subtleTextColor !== undefined
-            ? novaRoot.subtleTextColor
+    readonly property color nashiSubtle:
+        nashiRoot && nashiRoot.subtleTextColor !== undefined
+            ? nashiRoot.subtleTextColor
             : "#858e9c"
 
-    readonly property color novaControl:
-        novaRoot && novaRoot.controlColor !== undefined
-            ? novaRoot.controlColor
+    readonly property color nashiControl:
+        nashiRoot && nashiRoot.controlColor !== undefined
+            ? nashiRoot.controlColor
             : Qt.rgba(0.11, 0.12, 0.14, 0.82)
 
-    readonly property color novaBorder:
-        novaRoot && novaRoot.borderColor !== undefined
-            ? novaRoot.borderColor
+    readonly property color nashiBorder:
+        nashiRoot && nashiRoot.borderColor !== undefined
+            ? nashiRoot.borderColor
             : Qt.rgba(1, 1, 1, 0.12)
 
-    readonly property color novaHairline:
-        novaRoot && novaRoot.hairlineColor !== undefined
-            ? novaRoot.hairlineColor
+    readonly property color nashiHairline:
+        nashiRoot && nashiRoot.hairlineColor !== undefined
+            ? nashiRoot.hairlineColor
             : Qt.rgba(1, 1, 1, 0.08)
 
-    readonly property color novaAccent:
-        novaRoot && novaRoot.accentColor !== undefined
-            ? novaRoot.accentColor
+    readonly property color nashiAccent:
+        nashiRoot && nashiRoot.accentColor !== undefined
+            ? nashiRoot.accentColor
             : "#007aff"
 
-    color: novaControl
+    color: nashiControl
 
-    border.color: novaBorder
+    border.color: nashiBorder
     border.width: 1
 
     opacity: visible ? 1 : 0
@@ -139,7 +139,7 @@ Rectangle {
 
                 text: "Centre de contrôle"
 
-                color: quickRoot.novaText
+                color: quickRoot.nashiText
 
                 font.pixelSize: 15
                 font.weight: Font.DemiBold
@@ -148,7 +148,7 @@ Rectangle {
             Text {
                 id: dateText
 
-                color: quickRoot.novaMuted
+                color: quickRoot.nashiMuted
                 font.pixelSize: 10
 
                 Timer {
@@ -187,10 +187,10 @@ Rectangle {
             // ====================================================
 
             NetworkCard {
-                textColor: quickRoot.novaText
-                mutedColor: quickRoot.novaMuted
-                accentColor: quickRoot.novaAccent
-                hairlineColor: quickRoot.novaHairline
+                textColor: quickRoot.nashiText
+                mutedColor: quickRoot.nashiMuted
+                accentColor: quickRoot.nashiAccent
+                hairlineColor: quickRoot.nashiHairline
             }
 
             // ====================================================
@@ -198,23 +198,23 @@ Rectangle {
             // ====================================================
 
             AppearanceCard {
-                textColor: quickRoot.novaText
-                mutedColor: quickRoot.novaMuted
-                hairlineColor: quickRoot.novaHairline
+                textColor: quickRoot.nashiText
+                mutedColor: quickRoot.nashiMuted
+                hairlineColor: quickRoot.nashiHairline
 
                 themeMode:
-                    quickRoot.novaRoot
-                        ? quickRoot.novaRoot.themeMode
+                    quickRoot.nashiRoot
+                        ? quickRoot.nashiRoot.themeMode
                         : "auto"
 
-                novaPalette:
-                    quickRoot.novaRoot
-                        ? quickRoot.novaRoot.novaPalette
+                nashiPalette:
+                    quickRoot.nashiRoot
+                        ? quickRoot.nashiRoot.nashiPalette
                         : "bubblegum"
 
                 onCycleThemeRequested: {
-                    if (quickRoot.novaRoot) {
-                        quickRoot.novaRoot.cycleTheme()
+                    if (quickRoot.nashiRoot) {
+                        quickRoot.nashiRoot.cycleTheme()
                     }
                 }
 
@@ -237,11 +237,11 @@ Rectangle {
             // ====================================================
 
             BluetoothCard {
-                textColor: quickRoot.novaText
-                mutedColor: quickRoot.novaMuted
-                controlColor: quickRoot.novaControl
-                accentColor: quickRoot.novaAccent
-                hairlineColor: quickRoot.novaHairline
+                textColor: quickRoot.nashiText
+                mutedColor: quickRoot.nashiMuted
+                controlColor: quickRoot.nashiControl
+                accentColor: quickRoot.nashiAccent
+                hairlineColor: quickRoot.nashiHairline
             }
 
             // ====================================================
@@ -249,10 +249,10 @@ Rectangle {
             // ====================================================
 
             FocusCard {
-                textColor: quickRoot.novaText
-                mutedColor: quickRoot.novaMuted
-                accentColor: quickRoot.novaAccent
-                hairlineColor: quickRoot.novaHairline
+                textColor: quickRoot.nashiText
+                mutedColor: quickRoot.nashiMuted
+                accentColor: quickRoot.nashiAccent
+                hairlineColor: quickRoot.nashiHairline
             }
         }
 
@@ -261,10 +261,10 @@ Rectangle {
         // ========================================================
 
         VolumeSlider {
-            textColor: quickRoot.novaText
-            mutedColor: quickRoot.novaMuted
-            accentColor: quickRoot.novaAccent
-            hairlineColor: quickRoot.novaHairline
+            textColor: quickRoot.nashiText
+            mutedColor: quickRoot.nashiMuted
+            accentColor: quickRoot.nashiAccent
+            hairlineColor: quickRoot.nashiHairline
         }
 
         // ========================================================
@@ -272,10 +272,10 @@ Rectangle {
         // ========================================================
 
         BrightnessSlider {
-            accentColor: quickRoot.novaAccent
-            textColor: quickRoot.novaText
-            mutedColor: quickRoot.novaMuted
-            hairlineColor: quickRoot.novaHairline
+            accentColor: quickRoot.nashiAccent
+            textColor: quickRoot.nashiText
+            mutedColor: quickRoot.nashiMuted
+            hairlineColor: quickRoot.nashiHairline
         }
 
         // ========================================================
@@ -291,29 +291,29 @@ Rectangle {
 
                 text: "Nashi"
 
-                color: quickRoot.novaMuted
-                font.family: quickRoot.novaRoot
-                    && quickRoot.novaRoot.serifFamily !== undefined
-                    ? quickRoot.novaRoot.serifFamily
+                color: quickRoot.nashiMuted
+                font.family: quickRoot.nashiRoot
+                    && quickRoot.nashiRoot.serifFamily !== undefined
+                    ? quickRoot.nashiRoot.serifFamily
                     : "serif"
                 font.pixelSize: 13
             }
 
             Text {
                 text: {
-                    if (!novaRoot)
+                    if (!nashiRoot)
                         return ""
 
-                    if (novaRoot.themeMode === "dark")
+                    if (nashiRoot.themeMode === "dark")
                         return "Sombre"
 
-                    if (novaRoot.themeMode === "light")
+                    if (nashiRoot.themeMode === "light")
                         return "Clair"
 
                     return "Auto"
                 }
 
-                color: quickRoot.novaSubtle
+                color: quickRoot.nashiSubtle
                 font.pixelSize: 9
             }
         }

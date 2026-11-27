@@ -138,8 +138,8 @@ void ThemeManager::cycleMode()
 void ThemeManager::loadSettings()
 {
     QSettings settings(
-        QStringLiteral("Nova"),
-        QStringLiteral("NovaDesktop")
+        QStringLiteral("Nashi"),
+        QStringLiteral("NashiDesktop")
     );
 
     const QString savedMode =
@@ -178,8 +178,8 @@ void ThemeManager::loadSettings()
 void ThemeManager::saveSettings()
 {
     QSettings settings(
-        QStringLiteral("Nova"),
-        QStringLiteral("NovaDesktop")
+        QStringLiteral("Nashi"),
+        QStringLiteral("NashiDesktop")
     );
 
     settings.setValue(
@@ -218,18 +218,18 @@ void ThemeManager::updateEffectiveTheme(bool applyToSystem)
     m_dark = shouldBeDark;
 
     if (applyToSystem)
-        applyNovaThemeToApps();
+        applyNashiThemeToApps();
 
     if (changed)
         emit darkChanged();
 }
 
-void ThemeManager::applyNovaThemeToApps()
+void ThemeManager::applyNashiThemeToApps()
 {
     const QString colorScheme =
         m_dark
-            ? QStringLiteral("NovaDark")
-            : QStringLiteral("NovaLight");
+            ? QStringLiteral("NashiDark")
+            : QStringLiteral("NashiLight");
 
     QProcess::startDetached(
         QStringLiteral("plasma-apply-colorscheme"),

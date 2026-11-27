@@ -31,12 +31,12 @@ Window {
     readonly property bool darkMode: shell.darkMode
 
     visible: picker.visible
-    title: "Nova Window Picker"
+    title: "Nashi Window Picker"
     color: "transparent"
     flags: Qt.Window | Qt.FramelessWindowHint
     transientParent: null
 
-    LayerShell.Window.scope: "nova-picker"
+    LayerShell.Window.scope: "nashi-picker"
     LayerShell.Window.layer: LayerShell.Window.LayerOverlay
     LayerShell.Window.anchors:
         LayerShell.Window.AnchorTop

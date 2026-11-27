@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Nashi DE
+Comment=Nashi Desktop Environment (KWin + QML Shell)
+Exec=/usr/local/bin/startnashi
+Type=Application
+DesktopNames=Nashi;KDE;

@@ -64,7 +64,7 @@ Window {
     // ------------------------------------------------------------
 
     visible: true
-    title: "Nova Panel"
+    title: "Nashi Panel"
     color: "transparent"
     flags: Qt.Window | Qt.FramelessWindowHint
 
@@ -83,7 +83,7 @@ Window {
         islandNeeded
     )
 
-    LayerShell.Window.scope: "nova-panel"
+    LayerShell.Window.scope: "nashi-panel"
     LayerShell.Window.layer: LayerShell.Window.LayerTop
     LayerShell.Window.anchors:
         LayerShell.Window.AnchorTop

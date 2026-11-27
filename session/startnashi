@@ -1,0 +1,18 @@
+#!/bin/sh
+# Lance Nashi DE : KWin (compositeur Wayland) + le shell Nashi.
+# Installation : voir session/README.md
+
+export XDG_SESSION_TYPE=wayland
+export XDG_CURRENT_DESKTOP=Nashi:KDE
+export XDG_SESSION_DESKTOP=Nashi
+export XDG_MENU_PREFIX=kded6-
+
+export QT_QPA_PLATFORM=wayland
+export QT_QPA_PLATFORMTHEME=kde
+export QT_STYLE_OVERRIDE=Breeze
+export QT_QUICK_CONTROLS_STYLE=org.kde.desktop
+
+# Chemin du binaire : à adapter si le projet est ailleurs.
+NASHI_BIN="${NASHI_BIN:-$HOME/Downloads/nashi_os/build/nashi-desktop}"
+
+exec kwin_wayland --no-lockscreen --exit-with-session "$NASHI_BIN"

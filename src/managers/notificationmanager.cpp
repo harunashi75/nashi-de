@@ -10,7 +10,7 @@ NotificationManager::NotificationManager(QObject *parent)
     : QObject(parent)
 {
     qDebug()
-        << "Nova NotificationManager:"
+        << "Nashi NotificationManager:"
         << "development mode";
 }
 
@@ -137,7 +137,7 @@ uint NotificationManager::addNotification(
     emit notificationAdded(notification);
 
     qDebug()
-        << "Nova Notification:"
+        << "Nashi Notification:"
         << id
         << appName
         << summary;
@@ -244,7 +244,7 @@ bool NotificationManager::replaceNotification(
         emit notificationsChanged();
 
         qDebug()
-            << "Nova Notification replaced:"
+            << "Nashi Notification replaced:"
             << id
             << appName
             << summary;
@@ -292,7 +292,7 @@ void NotificationManager::scheduleExpiration(
             removeNotification(id);
 
             qDebug()
-                << "Nova Notification expired:"
+                << "Nashi Notification expired:"
                 << id;
         }
     );
@@ -401,6 +401,6 @@ void NotificationManager::addTestNotification()
     addNotification(
         QStringLiteral("Firefox"),
         QStringLiteral("Téléchargement terminé"),
-        QStringLiteral("nova-desktop.zip")
+        QStringLiteral("nashi-desktop.zip")
     );
 }

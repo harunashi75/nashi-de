@@ -52,7 +52,7 @@ Window {
     readonly property color textColor: shell.textColor
     readonly property color mutedTextColor: shell.mutedTextColor
     readonly property color subtleTextColor: shell.subtleTextColor
-    readonly property string novaPalette: shell.novaPalette
+    readonly property string nashiPalette: shell.nashiPalette
     readonly property string themeMode: shell.themeMode
 
     function cycleTheme() {
@@ -69,7 +69,7 @@ Window {
              || notificationCenter.visible
              || notificationPopup.visible
 
-    title: "Nova Popups"
+    title: "Nashi Popups"
     color: "transparent"
     flags: Qt.Window | Qt.FramelessWindowHint
     transientParent: null
@@ -82,7 +82,7 @@ Window {
         1
     )
 
-    LayerShell.Window.scope: "nova-popups"
+    LayerShell.Window.scope: "nashi-popups"
     LayerShell.Window.layer: LayerShell.Window.LayerOverlay
     LayerShell.Window.anchors:
         LayerShell.Window.AnchorTop | LayerShell.Window.AnchorRight

@@ -18,11 +18,11 @@ TaskManager::TaskManager(QObject *parent)
         QDBusConnection::sessionBus();
 
     if (!bus.registerService(
-            QStringLiteral("org.nova.Desktop")))
+            QStringLiteral("org.nashi.Desktop")))
     {
         qWarning()
-            << "Nova TaskManager: impossible d'enregistrer"
-            << "le service D-Bus org.nova.Desktop:"
+            << "Nashi TaskManager: impossible d'enregistrer"
+            << "le service D-Bus org.nashi.Desktop:"
             << bus.lastError().message();
     }
 
@@ -32,7 +32,7 @@ TaskManager::TaskManager(QObject *parent)
             QDBusConnection::ExportAllSlots))
     {
         qWarning()
-            << "Nova TaskManager: impossible d'exporter"
+            << "Nashi TaskManager: impossible d'exporter"
             << "/TaskManager:"
             << bus.lastError().message();
     }
@@ -67,7 +67,7 @@ void TaskManager::sendWindowCommand(
         + internalId;
 
     qDebug()
-        << "Nova TaskManager:"
+        << "Nashi TaskManager:"
         << "commande fenêtre envoyée:"
         << m_pendingWindowCommand;
 
@@ -83,7 +83,7 @@ void TaskManager::sendWindowCommand(
     if (!globalAccel.isValid())
     {
         qWarning()
-            << "Nova TaskManager:"
+            << "Nashi TaskManager:"
             << "KGlobalAccel indisponible";
 
         return;
@@ -91,7 +91,7 @@ void TaskManager::sendWindowCommand(
 
     globalAccel.call(
         QStringLiteral("invokeShortcut"),
-        QStringLiteral("Nova Window Command")
+        QStringLiteral("Nashi Window Command")
     );
 }
 
@@ -123,7 +123,7 @@ void TaskManager::updateWindowsSnapshot(
         QJsonParseError::NoError
     ) {
         qWarning()
-            << "Nova TaskManager:"
+            << "Nashi TaskManager:"
             << "snapshot KWin JSON invalide:"
             << parseError.errorString();
 
@@ -133,7 +133,7 @@ void TaskManager::updateWindowsSnapshot(
     if (!document.isArray())
     {
         qWarning()
-            << "Nova TaskManager:"
+            << "Nashi TaskManager:"
             << "le snapshot KWin n'est pas un tableau";
 
         return;
@@ -229,7 +229,7 @@ void TaskManager::toggleWindow(
     if (!runner.isValid())
     {
         qWarning()
-            << "Nova TaskManager:"
+            << "Nashi TaskManager:"
             << "WindowsRunner KWin indisponible";
         return;
     }

@@ -16,13 +16,13 @@ Item {
 
     // Tuile de marque Nashi (dégradé + pastille), pour le lanceur.
     property bool brand: false
-    readonly property var novaRoot: Window.window
+    readonly property var nashiRoot: Window.window
     readonly property bool dark:
-        novaRoot && novaRoot.darkMode === true
+        nashiRoot && nashiRoot.darkMode === true
 
     property color symbolTint:
-        novaRoot && novaRoot.mutedTextColor !== undefined
-            ? novaRoot.mutedTextColor
+        nashiRoot && nashiRoot.mutedTextColor !== undefined
+            ? nashiRoot.mutedTextColor
             : "#705e76"
     property string tooltipText: ""
 
@@ -113,7 +113,7 @@ Item {
         }
 
         // ========================================================
-        // Emoji Nova
+        // Emoji Nashi
         // ========================================================
 
         Rectangle {
@@ -130,9 +130,9 @@ Item {
 
                 GradientStop {
                     position: 0
-                    color: itemRoot.novaRoot
-                           && itemRoot.novaRoot.accentSecondaryColor !== undefined
-                        ? itemRoot.novaRoot.accentSecondaryColor
+                    color: itemRoot.nashiRoot
+                           && itemRoot.nashiRoot.accentSecondaryColor !== undefined
+                        ? itemRoot.nashiRoot.accentSecondaryColor
                         : "#f6b9d1"
                 }
 
@@ -291,17 +291,17 @@ Item {
             text: tip.text
             font.pixelSize: 12
             font.weight: Font.Medium
-            color: itemRoot.novaRoot
-                   && itemRoot.novaRoot.textColor !== undefined
-                ? itemRoot.novaRoot.textColor
+            color: itemRoot.nashiRoot
+                   && itemRoot.nashiRoot.textColor !== undefined
+                ? itemRoot.nashiRoot.textColor
                 : "#33253c"
         }
 
         background: Rectangle {
             radius: height / 2
-            color: itemRoot.novaRoot
-                   && itemRoot.novaRoot.strongGlassColor !== undefined
-                ? itemRoot.novaRoot.strongGlassColor
+            color: itemRoot.nashiRoot
+                   && itemRoot.nashiRoot.strongGlassColor !== undefined
+                ? itemRoot.nashiRoot.strongGlassColor
                 : Qt.rgba(1, 1, 1, 0.95)
             border.width: 1
             border.color: itemRoot.borderColor

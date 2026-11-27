@@ -228,7 +228,7 @@ void AudioControl::startAudioMonitor()
 
     if (!m_audioMonitor->waitForStarted(2000)) {
         qWarning()
-            << "Nova AudioControl:"
+            << "Nashi AudioControl:"
             << "impossible de démarrer le moniteur audio:"
             << m_audioMonitor->errorString();
     }

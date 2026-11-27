@@ -11,7 +11,7 @@ Window {
     id: rootWindow
 
     visible: true
-    title: "Nova Desktop"
+    title: "Nashi Desktop"
     color: "transparent"
 
     flags: Qt.Window | Qt.FramelessWindowHint
@@ -19,7 +19,7 @@ Window {
     // Fond d'écran : surface layer-shell plein écran sur la couche
     // "Background" (sous toutes les fenêtres). L'exclusion zone à -1
     // lui fait ignorer les zones réservées par le panneau et le dock.
-    LayerShell.Window.scope: "nova-background"
+    LayerShell.Window.scope: "nashi-background"
     LayerShell.Window.layer: LayerShell.Window.LayerBackground
     LayerShell.Window.anchors:
         LayerShell.Window.AnchorTop
@@ -31,7 +31,7 @@ Window {
         LayerShell.Window.KeyboardInteractivityNone
 
     // ============================================================
-    // Nova Appearance
+    // Nashi Appearance
     // ============================================================
 
     readonly property string themeMode:
@@ -40,7 +40,7 @@ Window {
     readonly property bool darkMode:
         ThemeManager ? ThemeManager.dark : false
 
-    readonly property string novaPalette:
+    readonly property string nashiPalette:
         ThemeManager ? ThemeManager.palette : "bubblegum"
 
     function setTheme(mode) {
@@ -58,7 +58,7 @@ Window {
     }
 
     // ============================================================
-    // Nova Design Language 1.0
+    // Nashi Design Language 1.0
     // ============================================================
 
     // ------------------------------------------------------------
@@ -70,37 +70,37 @@ Window {
     // ------------------------------------------------------------
 
     readonly property color accentColor:
-        novaPalette === "mint"
+        nashiPalette === "mint"
             ? "#4fb99c"
-            : novaPalette === "sky"
+            : nashiPalette === "sky"
                 ? "#6a9fe8"
                 : "#d66fa2"
 
     readonly property color accentSecondaryColor:
-        novaPalette === "mint"
+        nashiPalette === "mint"
             ? "#bfe9dc"
-            : novaPalette === "sky"
+            : nashiPalette === "sky"
                 ? "#bfd8f7"
                 : "#f6b9d1"
 
     readonly property color accentSoftColor:
-        novaPalette === "mint"
+        nashiPalette === "mint"
             ? Qt.rgba(79 / 255, 185 / 255, 156 / 255, 0.18)
-            : novaPalette === "sky"
+            : nashiPalette === "sky"
                 ? Qt.rgba(106 / 255, 159 / 255, 232 / 255, 0.18)
                 : Qt.rgba(214 / 255, 111 / 255, 162 / 255, 0.16)
 
     readonly property color accentSofterColor:
-        novaPalette === "mint"
+        nashiPalette === "mint"
             ? Qt.rgba(79 / 255, 185 / 255, 156 / 255, 0.08)
-            : novaPalette === "sky"
+            : nashiPalette === "sky"
                 ? Qt.rgba(106 / 255, 159 / 255, 232 / 255, 0.08)
                 : Qt.rgba(214 / 255, 111 / 255, 162 / 255, 0.08)
 
     readonly property color glowColor:
-        novaPalette === "mint"
+        nashiPalette === "mint"
             ? Qt.rgba(79 / 255, 185 / 255, 156 / 255, 0.25)
-            : novaPalette === "sky"
+            : nashiPalette === "sky"
                 ? Qt.rgba(106 / 255, 159 / 255, 232 / 255, 0.25)
                 : Qt.rgba(214 / 255, 111 / 255, 162 / 255, 0.25)
 
@@ -159,21 +159,21 @@ Window {
     // ------------------------------------------------------------
 
     readonly property color surfaceTintColor:
-        novaPalette === "mint"
+        nashiPalette === "mint"
             ? Qt.rgba(215 / 255, 250 / 255, 238 / 255,
                     darkMode ? 0.08 : 0.30)
-            : novaPalette === "sky"
+            : nashiPalette === "sky"
                 ? Qt.rgba(215 / 255, 232 / 255, 255 / 255,
                         darkMode ? 0.08 : 0.30)
                 : Qt.rgba(255 / 255, 226 / 255, 238 / 255,
                         darkMode ? 0.08 : 0.32)
 
     readonly property color dockColor:
-        novaPalette === "mint"
+        nashiPalette === "mint"
             ? (darkMode
                 ? Qt.rgba(24 / 255, 44 / 255, 40 / 255, 0.78)
                 : Qt.rgba(240 / 255, 252 / 255, 247 / 255, 0.76))
-            : novaPalette === "sky"
+            : nashiPalette === "sky"
                 ? (darkMode
                     ? Qt.rgba(26 / 255, 36 / 255, 58 / 255, 0.78)
                     : Qt.rgba(241 / 255, 247 / 255, 255 / 255, 0.76))
@@ -358,7 +358,7 @@ Window {
         //
         // Future home of:
         // - free widgets
-        // - Nova windows
+        // - Nashi windows
         // - detached activities
         // - Flow content
         // --------------------------------------------------------
@@ -422,7 +422,7 @@ Window {
         }
 
         // --------------------------------------------------------
-        // Nova Flow Shelf zone
+        // Nashi Flow Shelf zone
         // --------------------------------------------------------
 
         Item {
@@ -463,7 +463,7 @@ Window {
     }
 
     // ============================================================
-    // Nova Shell
+    // Nashi Shell
     // ============================================================
 
     // Le panneau du haut est une surface layer-shell séparée.

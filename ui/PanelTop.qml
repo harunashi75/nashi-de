@@ -4,19 +4,19 @@ import QtQuick.Layouts
 Rectangle {
     id: panelRoot
 
-    readonly property var novaRoot:
+    readonly property var nashiRoot:
         Window.window
 
     height: 48
     radius: height / 2
 
     // Main.qml fournit ces couleurs via le parent.
-    color: novaRoot && novaRoot.glassColor !== undefined
-        ? novaRoot.glassColor
+    color: nashiRoot && nashiRoot.glassColor !== undefined
+        ? nashiRoot.glassColor
         : Qt.rgba(0.11, 0.12, 0.14, 0.72)
 
-    border.color: novaRoot && novaRoot.borderColor !== undefined
-        ? novaRoot.borderColor
+    border.color: nashiRoot && nashiRoot.borderColor !== undefined
+        ? nashiRoot.borderColor
         : Qt.rgba(1, 1, 1, 0.12)
 
     border.width: 1
@@ -24,24 +24,24 @@ Rectangle {
     signal openQuickSettings()
     signal openNotifications()
 
-    readonly property color novaText:
-        novaRoot && novaRoot.textColor !== undefined
-            ? novaRoot.textColor
+    readonly property color nashiText:
+        nashiRoot && nashiRoot.textColor !== undefined
+            ? nashiRoot.textColor
             : "#f5f7fa"
 
-    readonly property color novaMuted:
-        novaRoot && novaRoot.mutedTextColor !== undefined
-            ? novaRoot.mutedTextColor
+    readonly property color nashiMuted:
+        nashiRoot && nashiRoot.mutedTextColor !== undefined
+            ? nashiRoot.mutedTextColor
             : "#aab2bf"
 
-    readonly property color novaSubtle:
-        novaRoot && novaRoot.subtleTextColor !== undefined
-            ? novaRoot.subtleTextColor
+    readonly property color nashiSubtle:
+        nashiRoot && nashiRoot.subtleTextColor !== undefined
+            ? nashiRoot.subtleTextColor
             : "#858e9c"
 
-    readonly property color novaHairline:
-        novaRoot && novaRoot.hairlineColor !== undefined
-            ? novaRoot.hairlineColor
+    readonly property color nashiHairline:
+        nashiRoot && nashiRoot.hairlineColor !== undefined
+            ? nashiRoot.hairlineColor
             : Qt.rgba(1, 1, 1, 0.08)
 
     readonly property bool launcherOpen: launcher.visible
@@ -70,7 +70,7 @@ Rectangle {
         spacing: 10
 
         // ========================================================
-        // Gauche : Nova + recherche
+        // Gauche : Nashi + recherche
         // ========================================================
 
         RowLayout {
@@ -88,15 +88,15 @@ Rectangle {
 
                     GradientStop {
                         position: 0
-                        color: panelRoot.novaRoot
-                            ? panelRoot.novaRoot.accentSecondaryColor
+                        color: panelRoot.nashiRoot
+                            ? panelRoot.nashiRoot.accentSecondaryColor
                             : "#f6b9d1"
                     }
 
                     GradientStop {
                         position: 1
-                        color: panelRoot.novaRoot
-                            ? panelRoot.novaRoot.accentColor
+                        color: panelRoot.nashiRoot
+                            ? panelRoot.nashiRoot.accentColor
                             : "#d66fa2"
                     }
                 }
@@ -115,10 +115,10 @@ Rectangle {
 
                 Text {
                     text: "Nashi"
-                    color: panelRoot.novaText
+                    color: panelRoot.nashiText
 
-                    font.family: panelRoot.novaRoot
-                        ? panelRoot.novaRoot.serifFamily
+                    font.family: panelRoot.nashiRoot
+                        ? panelRoot.nashiRoot.serifFamily
                         : "serif"
                     font.pixelSize: 17
                     font.letterSpacing: -0.4
@@ -128,12 +128,12 @@ Rectangle {
 
                 Text {
                     text: "DE"
-                    color: panelRoot.novaRoot
-                        ? panelRoot.novaRoot.accentColor
+                    color: panelRoot.nashiRoot
+                        ? panelRoot.nashiRoot.accentColor
                         : "#d66fa2"
 
-                    font.family: panelRoot.novaRoot
-                        ? panelRoot.novaRoot.serifFamily
+                    font.family: panelRoot.nashiRoot
+                        ? panelRoot.nashiRoot.serifFamily
                         : "serif"
                     font.pixelSize: 10
                     font.italic: true
@@ -152,10 +152,10 @@ Rectangle {
                 radius: height / 2
 
                 color: searchMouseArea.containsMouse
-                    ? Qt.rgba(1, 1, 1, panelRoot.novaRoot && panelRoot.novaRoot.darkMode ? 0.12 : 0.85)
-                    : Qt.rgba(1, 1, 1, panelRoot.novaRoot && panelRoot.novaRoot.darkMode ? 0.07 : 0.55)
+                    ? Qt.rgba(1, 1, 1, panelRoot.nashiRoot && panelRoot.nashiRoot.darkMode ? 0.12 : 0.85)
+                    : Qt.rgba(1, 1, 1, panelRoot.nashiRoot && panelRoot.nashiRoot.darkMode ? 0.07 : 0.55)
 
-                border.color: panelRoot.novaHairline
+                border.color: panelRoot.nashiHairline
                 border.width: 1
 
                 Behavior on color {
@@ -173,7 +173,7 @@ Rectangle {
 
                     NIcon {
                         name: "system-search-symbolic"
-                        tint: panelRoot.novaMuted
+                        tint: panelRoot.nashiMuted
                         size: 15
                     }
 
@@ -181,7 +181,7 @@ Rectangle {
                         Layout.fillWidth: true
 
                         text: "Rechercher une application…"
-                        color: panelRoot.novaMuted
+                        color: panelRoot.nashiMuted
                         font.pixelSize: 12
 
                         elide: Text.ElideRight
@@ -201,7 +201,7 @@ Rectangle {
                         )
 
                         border.color:
-                            panelRoot.novaHairline
+                            panelRoot.nashiHairline
 
                         border.width: 1
 
@@ -211,7 +211,7 @@ Rectangle {
                             anchors.centerIn: parent
 
                             text: "Ctrl Space"
-                            color: panelRoot.novaSubtle
+                            color: panelRoot.nashiSubtle
 
                             font.pixelSize: 9
                         }
@@ -255,7 +255,7 @@ Rectangle {
                           && NetworkControl.networkType === "Wired"
                         ? "network-wired-symbolic"
                         : "network-wireless-symbolic"
-                    tint: panelRoot.novaMuted
+                    tint: panelRoot.nashiMuted
                     size: 16
                 }
 
@@ -265,7 +265,7 @@ Rectangle {
                         ? "Filaire"
                         : "Wi-Fi"
 
-                    color: panelRoot.novaMuted
+                    color: panelRoot.nashiMuted
                     font.pixelSize: 12
                 }
             }
@@ -283,7 +283,7 @@ Rectangle {
                             ? "audio-volume-medium-symbolic"
                             : "audio-volume-high-symbolic"
 
-                tint: panelRoot.novaMuted
+                tint: panelRoot.nashiMuted
                 size: 17
             }
 
@@ -314,7 +314,7 @@ Rectangle {
                     anchors.centerIn: parent
 
                     name: "notifications-symbolic"
-                    tint: panelRoot.novaMuted
+                    tint: panelRoot.nashiMuted
                     size: 17
                 }
 
@@ -345,9 +345,9 @@ Rectangle {
                     radius: height / 2
 
                     color:
-                        panelRoot.novaRoot
-                        && panelRoot.novaRoot.accentColor !== undefined
-                            ? panelRoot.novaRoot.accentColor
+                        panelRoot.nashiRoot
+                        && panelRoot.nashiRoot.accentColor !== undefined
+                            ? panelRoot.nashiRoot.accentColor
                             : "#4f8cff"
 
                     Text {
@@ -394,11 +394,11 @@ Rectangle {
                 radius: height / 2
 
                 color: clockMouseArea.containsMouse
-                    ? (panelRoot.novaRoot
-                        ? panelRoot.novaRoot.accentSoftColor
+                    ? (panelRoot.nashiRoot
+                        ? panelRoot.nashiRoot.accentSoftColor
                         : Qt.rgba(0.8, 0.4, 0.6, 0.16))
-                    : (panelRoot.novaRoot
-                        ? panelRoot.novaRoot.accentSofterColor
+                    : (panelRoot.nashiRoot
+                        ? panelRoot.nashiRoot.accentSofterColor
                         : Qt.rgba(0.8, 0.4, 0.6, 0.08))
 
                 Behavior on color {
@@ -416,7 +416,7 @@ Rectangle {
                     Text {
                         id: clockText
 
-                        color: panelRoot.novaText
+                        color: panelRoot.nashiText
                         font.pixelSize: 12
                         font.weight: Font.DemiBold
 
@@ -440,7 +440,7 @@ Rectangle {
 
                     Text {
                         text: "▾"
-                        color: panelRoot.novaMuted
+                        color: panelRoot.nashiMuted
                         font.pixelSize: 10
                     }
                 }

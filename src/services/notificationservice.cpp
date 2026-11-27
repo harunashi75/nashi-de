@@ -24,7 +24,7 @@ NotificationService::NotificationService(
       m_manager(manager)
 {
     qDebug()
-        << "Nova NotificationService:"
+        << "Nashi NotificationService:"
         << "prepared, D-Bus registration disabled";
 }
 
@@ -43,7 +43,7 @@ bool NotificationService::registerService()
 
     if (!bus.isConnected()) {
         qWarning()
-            << "Nova NotificationService:"
+            << "Nashi NotificationService:"
             << "session D-Bus unavailable";
 
         return false;
@@ -54,7 +54,7 @@ bool NotificationService::registerService()
         )) {
 
         qWarning()
-            << "Nova NotificationService:"
+            << "Nashi NotificationService:"
             << "cannot register"
             << ServiceName
             << "-"
@@ -71,7 +71,7 @@ bool NotificationService::registerService()
         )) {
 
         qWarning()
-            << "Nova NotificationService:"
+            << "Nashi NotificationService:"
             << "cannot register object"
             << ObjectPath
             << "-"
@@ -87,7 +87,7 @@ bool NotificationService::registerService()
     m_registered = true;
 
     qDebug()
-        << "Nova NotificationService:"
+        << "Nashi NotificationService:"
         << "registered on D-Bus";
 
     return true;
@@ -112,7 +112,7 @@ void NotificationService::unregisterService()
     m_registered = false;
 
     qDebug()
-        << "Nova NotificationService:"
+        << "Nashi NotificationService:"
         << "unregistered from D-Bus";
 }
 
@@ -179,14 +179,14 @@ void NotificationService::runDevelopmentTest()
 {
     if (!m_manager) {
         qWarning()
-            << "Nova NotificationService test:"
+            << "Nashi NotificationService test:"
             << "NotificationManager unavailable";
 
         return;
     }
 
     qDebug()
-        << "Nova NotificationService test:"
+        << "Nashi NotificationService test:"
         << "starting";
 
     // ============================================================
@@ -195,7 +195,7 @@ void NotificationService::runDevelopmentTest()
 
     const uint notificationId =
         Notify(
-            QStringLiteral("Nova Test"),
+            QStringLiteral("Nashi Test"),
             0,
             QStringLiteral("dialog-information"),
             QStringLiteral("Development test"),
@@ -208,13 +208,13 @@ void NotificationService::runDevelopmentTest()
         );
 
     qDebug()
-        << "Nova NotificationService test:"
+        << "Nashi NotificationService test:"
         << "created notification"
         << notificationId;
 
     if (notificationId == 0) {
         qWarning()
-            << "Nova NotificationService test:"
+            << "Nashi NotificationService test:"
             << "creation failed";
 
         return;
@@ -231,7 +231,7 @@ void NotificationService::runDevelopmentTest()
 
             const uint replacedId =
                 Notify(
-                    QStringLiteral("Nova Test"),
+                    QStringLiteral("Nashi Test"),
                     notificationId,
                     QStringLiteral("dialog-information"),
                     QStringLiteral("Development test updated"),
@@ -244,7 +244,7 @@ void NotificationService::runDevelopmentTest()
                 );
 
             qDebug()
-                << "Nova NotificationService test:"
+                << "Nashi NotificationService test:"
                 << "replaced notification"
                 << replacedId
                 << "- expiration scheduled in 3000 ms";
@@ -279,8 +279,8 @@ void NotificationService::GetServerInformation(
     QString &specVersion
 )
 {
-    name = QStringLiteral("Nova Desktop");
-    vendor = QStringLiteral("Nova");
+    name = QStringLiteral("Nashi Desktop");
+    vendor = QStringLiteral("Nashi");
     version = QStringLiteral("0.1.0");
     specVersion = QStringLiteral("1.2");
 }
@@ -294,7 +294,7 @@ void NotificationService::invokeAction(
         return;
 
     qDebug()
-        << "Nova Notification action:"
+        << "Nashi Notification action:"
         << id
         << actionKey;
 

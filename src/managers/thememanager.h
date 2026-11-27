@@ -48,7 +48,7 @@ public:
     Q_INVOKABLE void setMintPalette();
     Q_INVOKABLE void setSkyPalette();
 
-    Q_INVOKABLE void applyNovaThemeToApps();
+    Q_INVOKABLE void applyNashiThemeToApps();
 
 signals:
     void modeChanged();

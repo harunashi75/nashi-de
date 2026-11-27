@@ -188,7 +188,7 @@ void BluetoothControl::startBluetoothMonitor()
             ->waitForStarted(2000))
     {
         qWarning()
-            << "Nova BluetoothControl:"
+            << "Nashi BluetoothControl:"
             << "impossible de démarrer"
             << "le moniteur Bluetooth:"
             << m_bluetoothMonitor
@@ -228,7 +228,7 @@ void BluetoothControl::setBluetoothEnabled(bool enabled)
 
     if (!proc.waitForFinished(5000)) {
         qWarning()
-            << "Nova BluetoothControl:"
+            << "Nashi BluetoothControl:"
             << "timeout lors du changement Bluetooth";
         return;
     }
@@ -238,7 +238,7 @@ void BluetoothControl::setBluetoothEnabled(bool enabled)
         || proc.exitCode() != 0
     ) {
         qWarning()
-            << "Nova BluetoothControl:"
+            << "Nashi BluetoothControl:"
             << "impossible de modifier le Bluetooth:"
             << proc.readAllStandardError();
 
@@ -514,7 +514,7 @@ void BluetoothControl::connectBluetoothDevice(const QString &address)
         proc.waitForFinished();
 
         qWarning()
-            << "Nova Bluetooth:"
+            << "Nashi Bluetooth:"
             << "connection timeout:"
             << address;
 
@@ -526,7 +526,7 @@ void BluetoothControl::connectBluetoothDevice(const QString &address)
         || proc.exitCode() != 0
     ) {
         qWarning()
-            << "Nova Bluetooth:"
+            << "Nashi Bluetooth:"
             << "unable to connect:"
             << address
             << proc.readAllStandardError();
@@ -570,7 +570,7 @@ void BluetoothControl::disconnectBluetoothDevice(const QString &address)
         proc.waitForFinished();
 
         qWarning()
-            << "Nova Bluetooth:"
+            << "Nashi Bluetooth:"
             << "disconnection timeout:"
             << address;
 
@@ -582,7 +582,7 @@ void BluetoothControl::disconnectBluetoothDevice(const QString &address)
         || proc.exitCode() != 0
     ) {
         qWarning()
-            << "Nova Bluetooth:"
+            << "Nashi Bluetooth:"
             << "unable to disconnect:"
             << address
             << proc.readAllStandardError();

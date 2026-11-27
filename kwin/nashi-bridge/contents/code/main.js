@@ -1,6 +1,6 @@
-const service = "org.nova.Desktop"
+const service = "org.nashi.Desktop"
 const path = "/TaskManager"
-const iface = "org.nova.TaskManager"
+const iface = "org.nashi.TaskManager"
 
 function findWindow(internalId) {
     const windows = workspace.stackingOrder
@@ -49,7 +49,7 @@ function closeWindow(internalId) {
     window.closeWindow()
 }
 
-function processNovaWindowCommand() {
+function processNashiWindowCommand() {
     callDBus(
         service,
         path,
@@ -85,7 +85,7 @@ function processNovaWindowCommand() {
             }
 
             print(
-                "Nova Bridge: command =",
+                "Nashi Bridge: command =",
                 action,
                 "window =",
                 internalId
@@ -258,11 +258,11 @@ for (const window of existingWindows) {
 }
 
 registerShortcut(
-    "Nova Window Command",
-    "Nova Window Command",
+    "Nashi Window Command",
+    "Nashi Window Command",
     "",
     function() {
-        processNovaWindowCommand()
+        processNashiWindowCommand()
     }
 )
 

@@ -7,7 +7,7 @@ import "quicksettings"
 Rectangle {
     id: quickRoot
 
-    width: 340
+    width: 360
     height: contentColumn.implicitHeight + 36
 
     radius: 30
@@ -137,7 +137,7 @@ Rectangle {
             Text {
                 Layout.fillWidth: true
 
-                text: "Centre de contrôle"
+                text: "Contrôles"
 
                 color: quickRoot.nashiText
 
@@ -146,27 +146,10 @@ Rectangle {
             }
 
             Text {
-                id: dateText
+                text: "Nashi Center"
 
                 color: quickRoot.nashiMuted
-                font.pixelSize: 10
-
-                Timer {
-                    interval: 30000
-                    running: true
-                    repeat: true
-                    triggeredOnStart: true
-
-                    onTriggered: {
-                        const date = new Date()
-
-                        dateText.text =
-                            date.toLocaleDateString(
-                                Qt.locale(),
-                                "ddd d MMM"
-                            )
-                    }
-                }
+                font.pixelSize: 11
             }
         }
 

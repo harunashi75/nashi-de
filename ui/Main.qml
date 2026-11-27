@@ -482,14 +482,25 @@ Window {
     // Nashi Shell : surfaces layer-shell séparées
     // ============================================================
 
+    // Déclencheurs partagés (pastille d'état, étagère, île)
+    function openControlCenter() {
+        popups.closeAll()
+        dockPopup.openAt("control", mainDock.controlScreenX())
+    }
+
+    function openNotificationsPanel() {
+        dockPopup.close()
+        popups.toggleNotifications()
+    }
+
     // Haut : île dynamique au centre, pastille d'état à droite
     TopWindow {
         id: topBar
 
         shell: rootWindow
 
-        onOpenQuickSettings: popups.toggleQuickSettings()
-        onOpenNotifications: popups.toggleNotifications()
+        onOpenQuickSettings: openControlCenter()
+        onOpenNotifications: openNotificationsPanel()
     }
 
     // Droite : étagère (centre de contrôle, notifications, thème)
@@ -498,8 +509,8 @@ Window {
 
         shell: rootWindow
 
-        onControlCenterRequested: popups.toggleQuickSettings()
-        onNotificationsRequested: popups.toggleNotifications()
+        onControlCenterRequested: openControlCenter()
+        onNotificationsRequested: openNotificationsPanel()
     }
 
     // Popups : à gauche de l'étagère, sous la ligne de l'île
@@ -532,12 +543,26 @@ Window {
         shell: rootWindow
     }
 
+    // Bulles au-dessus du dock : Contrôles, Calculatrice
+    DockPopupWindow {
+        id: dockPopup
+
+        shell: rootWindow
+
+        bottomOffset: mainDock.reservedZone + 16
+    }
+
     DockWindow {
         id: mainDock
 
         shell: rootWindow
 
         onToggleLauncher: launcherWindow.toggle()
+
+        onPopupRequested: function(mode, screenX) {
+            popups.closeAll()
+            dockPopup.openAt(mode, screenX)
+        }
 
         onWindowPickerRequested:
             function(windows, appName, appIcon, desktopId) {

@@ -22,6 +22,7 @@ Window {
 
     // Thème relayé (Launcher lit Window.window)
     readonly property color accentColor: shell.accentColor
+    readonly property color accentSecondaryColor: shell.accentSecondaryColor
     readonly property color borderColor: shell.borderColor
     readonly property color hairlineColor: shell.hairlineColor
     readonly property color strongGlassColor: shell.strongGlassColor
@@ -52,7 +53,7 @@ Window {
     Rectangle {
         anchors.fill: parent
 
-        color: Qt.rgba(0.2, 0.1, 0.25, launcher.visible ? 0.18 : 0)
+        color: Qt.rgba(0.08, 0.08, 0.13, launcher.visible ? 0.28 : 0)
 
         Behavior on color {
             ColorAnimation {
@@ -67,13 +68,18 @@ Window {
         }
     }
 
+    // Même géométrie que la maquette : 90 px en haut, 125 px en bas
+    // (place du dock), 980 px de large au maximum.
     Launcher {
         id: launcher
 
-        anchors.horizontalCenter: parent.horizontalCenter
-        y: Math.max(
-            80,
-            (parent.height - height) / 2 - 40
+        width: Math.min(
+            980,
+            parent.width - 2 * Math.max(parent.width * 0.05, 35)
         )
+        height: Math.max(360, parent.height - 90 - 125)
+
+        anchors.horizontalCenter: parent.horizontalCenter
+        y: 90
     }
 }

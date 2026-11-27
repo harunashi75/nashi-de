@@ -11,6 +11,7 @@ struct AppItem
     QString exec;
     QString icon;
     QString desktopId;
+    QString category;
     int launchCount = 0;
     QDateTime lastUsed;
 };
@@ -26,6 +27,7 @@ public:
         ExecRole,
         IconRole,
         DesktopIdRole,
+        CategoryRole,
         LaunchCountRole,
         LastUsedRole
     };

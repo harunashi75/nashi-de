@@ -13,6 +13,9 @@ public:
 
     Q_INVOKABLE void launch(const QString &desktopId);
 
+    // Affiche / masque l'effet « Overview » de KWin (vue des espaces).
+    Q_INVOKABLE void toggleOverview();
+
     Q_INVOKABLE int launchCount(
         const QString &desktopId
     ) const;

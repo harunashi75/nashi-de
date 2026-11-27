@@ -53,7 +53,16 @@ bool AppFilterModel::filterAcceptsRow(
             ->data(index, AppListModel::DesktopIdRole)
             .toString();
 
+    const QString category =
+        sourceModel()
+            ->data(index, AppListModel::CategoryRole)
+            .toString();
+
     return name.contains(
+               m_searchText,
+               Qt::CaseInsensitive
+           )
+        || category.contains(
                m_searchText,
                Qt::CaseInsensitive
            )

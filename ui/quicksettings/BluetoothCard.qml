@@ -27,6 +27,9 @@ Rectangle {
             ? BluetoothControl.bluetoothAvailable
             : false
 
+    readonly property bool active:
+        BluetoothControl ? BluetoothControl.bluetoothEnabled : false
+
     radius: 22
 
     color:
@@ -34,8 +37,29 @@ Rectangle {
             ? root.cardHover
             : root.cardBase
 
-    border.color: root.hairlineColor
+    border.color: root.active
+        ? Qt.rgba(1, 1, 1, 0.35)
+        : root.hairlineColor
     border.width: 1
+
+    // État actif : tuile en dégradé d'accent, texte blanc (maquette).
+    Gradient {
+        id: activeGradient
+
+        orientation: Gradient.Horizontal
+
+        GradientStop {
+            position: 0
+            color: root.accentColor
+        }
+
+        GradientStop {
+            position: 1
+            color: Qt.lighter(root.accentColor, 1.3)
+        }
+    }
+
+    gradient: root.active ? activeGradient : null
 
     // ============================================================
     // En-tête Bluetooth
@@ -65,7 +89,7 @@ Rectangle {
             Text {
                 text: "Bluetooth"
 
-                color: root.textColor
+                color: root.active ? "white" : root.textColor
 
                 font.pixelSize: 14
                 font.weight: Font.DemiBold
@@ -105,12 +129,11 @@ Rectangle {
                 }
 
                 color:
-                    BluetoothControl
-                    && BluetoothControl.bluetoothEnabled
-                        ? root.accentColor
+                    root.active
+                        ? Qt.rgba(1, 1, 1, 0.88)
                         : root.mutedColor
 
-                font.pixelSize: 10
+                font.pixelSize: 11
             }
         }
 
@@ -133,9 +156,8 @@ Rectangle {
             radius: height / 2
 
             color:
-                BluetoothControl
-                && BluetoothControl.bluetoothEnabled
-                    ? root.accentColor
+                root.active
+                    ? Qt.rgba(1, 1, 1, 0.38)
                     : root.controlColor
 
             border.color: root.hairlineColor

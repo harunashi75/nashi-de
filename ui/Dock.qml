@@ -7,10 +7,10 @@ Rectangle {
     readonly property var nashiRoot:
         Window.window
 
-    height: 72
-    radius: 32
+    height: 74
+    radius: 27
 
-    width: dockLayout.implicitWidth + 28
+    width: dockLayout.implicitWidth + 24
 
     color: nashiRoot && nashiRoot.dockColor !== undefined
         ? nashiRoot.dockColor
@@ -34,6 +34,15 @@ Rectangle {
 
     signal toggleLauncher()
 
+    // Abscisse (dans le dock) du bouton Contrôles, pour ancrer la bulle
+    function controlCenterX() {
+        return controlItem.mapToItem(dockRoot, controlItem.width / 2, 0).x
+    }
+
+    // Ouvre une bulle au-dessus du dock ("control" | "calc"),
+    // centrée sur le bouton (abscisse dans le dock).
+    signal popupRequested(string mode, real centerX)
+
     signal windowPickerRequested(
         var windows,
         string appName,
@@ -45,7 +54,7 @@ Rectangle {
         id: dockLayout
 
         anchors.centerIn: parent
-        spacing: 10
+        spacing: 8
 
         // ========================================================
         // Nashi Launcher
@@ -249,7 +258,7 @@ Rectangle {
         // ========================================================
 
         DockItem {
-            symbolIcon: "preferences-system-symbolic"
+            iconName: "preferences-system"
             tooltipText: "Réglages"
 
             accentColor: dockRoot.nashiAccent
@@ -258,6 +267,58 @@ Rectangle {
             onClicked: {
                 AppLauncher.launch("systemsettings")
             }
+        }
+
+        // ========================================================
+        // Calculatrice
+        // ========================================================
+
+        DockItem {
+            id: calcItem
+
+            iconName: "accessories-calculator"
+            tooltipText: "Calculatrice"
+
+            accentColor: dockRoot.nashiAccent
+            borderColor: dockRoot.nashiBorder
+
+            onClicked: dockRoot.popupRequested(
+                "calc",
+                calcItem.mapToItem(dockRoot, calcItem.width / 2, 0).x
+            )
+        }
+
+        // ========================================================
+        // Espaces (vue d'ensemble KWin)
+        // ========================================================
+
+        DockItem {
+            symbolIcon: "virtual-desktops-symbolic"
+            tooltipText: "Espaces"
+
+            accentColor: dockRoot.nashiAccent
+            borderColor: dockRoot.nashiBorder
+
+            onClicked: AppLauncher.toggleOverview()
+        }
+
+        // ========================================================
+        // Contrôles
+        // ========================================================
+
+        DockItem {
+            id: controlItem
+
+            symbolIcon: "view-media-equalizer-symbolic"
+            tooltipText: "Contrôles"
+
+            accentColor: dockRoot.nashiAccent
+            borderColor: dockRoot.nashiBorder
+
+            onClicked: dockRoot.popupRequested(
+                "control",
+                controlItem.mapToItem(dockRoot, controlItem.width / 2, 0).x
+            )
         }
 
         // ========================================================

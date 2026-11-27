@@ -4,8 +4,8 @@ import QtQuick.Controls
 Item {
     id: itemRoot
 
-    width: 49
-    height: 49
+    width: 52
+    height: 52
 
     property string iconName: ""
     property string fallbackText: "❓"
@@ -46,7 +46,7 @@ Item {
 
         anchors.fill: parent
 
-        radius: 17
+        radius: 18
 
         // Pastille claire et douce (ni gris, ni sombre)
         color: mouseArea.containsMouse

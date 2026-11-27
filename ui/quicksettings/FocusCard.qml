@@ -19,32 +19,36 @@ Rectangle {
     property color hairlineColor: Qt.rgba(1, 1, 1, 0.08)
 
     property bool focusEnabled: false
+    readonly property bool active: focusEnabled
 
     radius: 22
 
-    color:
-        focusEnabled
-            ? Qt.rgba(
-                accentColor.r,
-                accentColor.g,
-                accentColor.b,
-                0.16
-            )
-            : focusMouse.containsMouse
-                ? root.cardHover
-                : root.cardBase
+    color: focusMouse.containsMouse ? root.cardHover : root.cardBase
 
-    border.color:
-        focusEnabled
-            ? Qt.rgba(
-                accentColor.r,
-                accentColor.g,
-                accentColor.b,
-                0.35
-            )
-            : hairlineColor
+    border.color: root.active
+        ? Qt.rgba(1, 1, 1, 0.35)
+        : hairlineColor
 
     border.width: 1
+
+    // État actif : tuile en dégradé d'accent, texte blanc (maquette).
+    Gradient {
+        id: activeGradient
+
+        orientation: Gradient.Horizontal
+
+        GradientStop {
+            position: 0
+            color: root.accentColor
+        }
+
+        GradientStop {
+            position: 1
+            color: Qt.lighter(root.accentColor, 1.3)
+        }
+    }
+
+    gradient: root.active ? activeGradient : null
 
     Column {
         anchors.left: parent.left
@@ -57,7 +61,7 @@ Rectangle {
         Text {
             text: "Focus"
 
-            color: root.textColor
+            color: root.active ? "white" : root.textColor
 
             font.pixelSize: 14
             font.bold: true
@@ -69,12 +73,11 @@ Rectangle {
                     ? "Activé"
                     : "Désactivé"
 
-            color:
-                root.focusEnabled
-                    ? root.accentColor
-                    : root.mutedColor
+            color: root.active
+                ? Qt.rgba(1, 1, 1, 0.88)
+                : root.mutedColor
 
-            font.pixelSize: 10
+            font.pixelSize: 11
         }
     }
 

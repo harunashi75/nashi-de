@@ -18,18 +18,11 @@ Window {
     property int topOffset: 68
     property int rightOffset: 12
 
-    function toggleQuickSettings() {
-        notificationCenter.close()
-        quickSettings.toggle()
-    }
-
     function toggleNotifications() {
-        quickSettings.close()
         notificationCenter.toggle()
     }
 
     function closeAll() {
-        quickSettings.close()
         notificationCenter.close()
     }
 
@@ -65,8 +58,7 @@ Window {
 
     readonly property int contentWidth: 360
 
-    visible: quickSettings.visible
-             || notificationCenter.visible
+    visible: notificationCenter.visible
              || notificationPopup.visible
 
     title: "Nashi Popups"
@@ -76,7 +68,6 @@ Window {
 
     width: contentWidth
     height: Math.max(
-        quickSettings.visible ? quickSettings.height : 0,
         notificationCenter.visible ? notificationCenter.height : 0,
         notificationPopup.visible ? notificationPopup.height : 0,
         1
@@ -91,13 +82,6 @@ Window {
     LayerShell.Window.exclusionZone: -1
     LayerShell.Window.keyboardInteractivity:
         LayerShell.Window.KeyboardInteractivityNone
-
-    QuickSettings {
-        id: quickSettings
-
-        anchors.top: parent.top
-        anchors.right: parent.right
-    }
 
     NotificationCenter {
         id: notificationCenter

@@ -15,12 +15,21 @@ Window {
     required property var shell
 
     signal toggleLauncher()
+
+    // Bulle au-dessus du dock : abscisse du bouton en coordonnées écran
+    signal popupRequested(string mode, real screenX)
     signal windowPickerRequested(
         var windows,
         string appName,
         string appIcon,
         string desktopId
     )
+
+    // Abscisse écran du bouton Contrôles (pour les déclencheurs qui
+    // ne viennent pas du dock : pastille d'état, étagère).
+    function controlScreenX() {
+        return (shell.width - dock.width) / 2 + dock.controlCenterX()
+    }
 
     // ------------------------------------------------------------
     // Géométrie
@@ -76,6 +85,15 @@ Window {
         anchors.horizontalCenter: parent.horizontalCenter
 
         onToggleLauncher: dockWindow.toggleLauncher()
+
+        onPopupRequested: function(mode, centerX) {
+            // Le dock est centré par le compositeur : son bord gauche
+            // est à (largeur écran - largeur dock) / 2.
+            dockWindow.popupRequested(
+                mode,
+                (shell.width - dock.width) / 2 + centerX
+            )
+        }
 
         onWindowPickerRequested:
             function(windows, appName, appIcon, desktopId) {

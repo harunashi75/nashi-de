@@ -79,6 +79,8 @@ qt_add_qml_module(nashi-desktop
         ui/ClockCard.qml
         ui/LauncherWindow.qml
         ui/ShelfWindow.qml
+        ui/CalculatorPopup.qml
+        ui/DockPopupWindow.qml
         ui/TopWindow.qml
         ui/NIcon.qml
         ui/NSlider.qml

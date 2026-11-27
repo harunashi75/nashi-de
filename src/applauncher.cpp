@@ -1,5 +1,9 @@
 #include "applauncher.h"
 
+#include <QDBusConnection>
+#include <QDBusMessage>
+#include <QDBusPendingCall>
+
 #include <KIO/ApplicationLauncherJob>
 #include <KService>
 
@@ -112,4 +116,18 @@ QDateTime AppLauncher::lastUsed(
             .arg(desktopId);
 
     return settings.value(key).toDateTime();
+}
+
+void AppLauncher::toggleOverview()
+{
+    QDBusMessage message = QDBusMessage::createMethodCall(
+        QStringLiteral("org.kde.kglobalaccel"),
+        QStringLiteral("/component/kwin"),
+        QStringLiteral("org.kde.kglobalaccel.Component"),
+        QStringLiteral("invokeShortcut")
+    );
+
+    message << QStringLiteral("Overview");
+
+    QDBusConnection::sessionBus().asyncCall(message);
 }

@@ -18,6 +18,9 @@ Rectangle {
     property color accentColor: "#007aff"
     property color hairlineColor: Qt.rgba(1, 1, 1, 0.08)
 
+    readonly property bool active:
+        NetworkControl ? NetworkControl.networkConnected : false
+
     radius: 22
 
     color:
@@ -25,8 +28,29 @@ Rectangle {
             ? root.cardHover
             : root.cardBase
 
-    border.color: hairlineColor
+    border.color: root.active
+        ? Qt.rgba(1, 1, 1, 0.35)
+        : hairlineColor
     border.width: 1
+
+    // État actif : tuile en dégradé d'accent, texte blanc (maquette).
+    Gradient {
+        id: activeGradient
+
+        orientation: Gradient.Horizontal
+
+        GradientStop {
+            position: 0
+            color: root.accentColor
+        }
+
+        GradientStop {
+            position: 1
+            color: Qt.lighter(root.accentColor, 1.3)
+        }
+    }
+
+    gradient: root.active ? activeGradient : null
 
     Column {
         anchors.left: parent.left
@@ -67,7 +91,7 @@ Rectangle {
                 return "Réseau"
             }
 
-            color: root.textColor
+            color: root.active ? "white" : root.textColor
 
             font.pixelSize: 14
             font.weight: Font.DemiBold
@@ -94,13 +118,11 @@ Rectangle {
                 return "Déconnecté"
             }
 
-            color:
-                NetworkControl
-                && NetworkControl.networkConnected
-                    ? root.accentColor
-                    : root.mutedColor
+            color: root.active
+                ? Qt.rgba(1, 1, 1, 0.88)
+                : root.mutedColor
 
-            font.pixelSize: 10
+            font.pixelSize: 11
         }
     }
 

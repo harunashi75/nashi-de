@@ -6,6 +6,39 @@
 
 #include <algorithm>
 
+namespace
+{
+// Catégorie principale affichée sous le nom dans la Library,
+// déduite des Categories= du fichier .desktop (ordre de priorité).
+QString displayCategory(const QStringList &categories)
+{
+    struct Rule { const char *key; const char *label; };
+
+    static const Rule rules[] = {
+        { "Game", "Jeux" },
+        { "Development", "Développement" },
+        { "Graphics", "Création" },
+        { "AudioVideo", "Multimédia" },
+        { "Audio", "Multimédia" },
+        { "Video", "Multimédia" },
+        { "Network", "Internet" },
+        { "Office", "Bureautique" },
+        { "Education", "Éducation" },
+        { "Science", "Science" },
+        { "Settings", "Système" },
+        { "System", "Système" },
+        { "Utility", "Utilitaires" },
+    };
+
+    for (const Rule &rule : rules) {
+        if (categories.contains(QLatin1String(rule.key)))
+            return QString::fromUtf8(rule.label);
+    }
+
+    return QStringLiteral("Application");
+}
+}
+
 AppListModel::AppListModel(QObject *parent)
     : QAbstractListModel(parent)
 {
@@ -43,7 +76,10 @@ QVariant AppListModel::data(
 
     case DesktopIdRole:
         return item.desktopId;
-    
+
+    case CategoryRole:
+        return item.category;
+
     case LaunchCountRole:
         return item.launchCount;
 
@@ -62,6 +98,7 @@ QHash<int, QByteArray> AppListModel::roleNames() const
         { ExecRole, "appExec" },
         { IconRole, "appIcon" },
         { DesktopIdRole, "desktopId" },
+        { CategoryRole, "appCategory" },
         { LaunchCountRole, "launchCount" },
         { LastUsedRole, "lastUsed" }
     };
@@ -109,6 +146,7 @@ void AppListModel::loadApplications()
         app.exec = service->exec();
         app.icon = service->icon();
         app.desktopId = service->desktopEntryName();
+        app.category = displayCategory(service->categories());
 
         const QString usageKey =
             QStringLiteral("launcher/usage/%1/")

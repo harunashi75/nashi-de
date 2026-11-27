@@ -545,6 +545,15 @@ Window {
         shell: rootWindow
     }
 
+    // Raccourci global (KWin) : ouvre / ferme la Library
+    Connections {
+        target: Shortcuts
+
+        function onLauncherRequested() {
+            launcherWindow.toggle()
+        }
+    }
+
     PickerWindow {
         id: windowPicker
 

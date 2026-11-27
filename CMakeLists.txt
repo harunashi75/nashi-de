@@ -20,6 +20,7 @@ find_package(Qt6 REQUIRED COMPONENTS
 
 find_package(KF6Service REQUIRED)
 find_package(KF6KIO REQUIRED)
+find_package(KF6GlobalAccel REQUIRED)
 
 qt_standard_project_setup()
 
@@ -61,6 +62,9 @@ qt_add_executable(nashi-desktop
 
     src/services/notificationservice.h
     src/services/notificationservice.cpp
+
+    src/services/shortcutmanager.h
+    src/services/shortcutmanager.cpp
 )
 
 qt_add_qml_module(nashi-desktop
@@ -117,4 +121,5 @@ target_link_libraries(nashi-desktop
         KF6::Service
         KF6::KIOCore
         KF6::KIOGui
+        KF6::GlobalAccel
 )

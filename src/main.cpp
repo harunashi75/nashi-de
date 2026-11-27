@@ -19,6 +19,7 @@
 #include "favoritesmanager.h"
 #include "managers/notificationmanager.h"
 #include "services/notificationservice.h"
+#include "services/shortcutmanager.h"
 
 // Le projet s'appelait Nova : reprend les réglages et les favoris
 // existants (~/.config/Nova -> ~/.config/Nashi) au premier lancement.
@@ -80,6 +81,8 @@ int main(int argc, char *argv[])
         &notificationManager,
         &app
     );
+
+    ShortcutManager shortcutManager;
 
     appFilterModel.setSourceModel(&appListModel);
 
@@ -155,6 +158,11 @@ int main(int argc, char *argv[])
     engine.rootContext()->setContextProperty(
         "NotificationService",
         &notificationService
+    );
+
+    engine.rootContext()->setContextProperty(
+        "Shortcuts",
+        &shortcutManager
     );
 
     engine.loadFromModule("NashiUI", "Main");

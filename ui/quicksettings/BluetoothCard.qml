@@ -13,7 +13,6 @@ Rectangle {
         dark ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(1, 1, 1, 0.96)
 
     Layout.fillWidth: true
-    Layout.columnSpan: 2
 
     property color textColor: "#f5f7fa"
     property color mutedColor: "#aab2bf"
@@ -21,17 +20,7 @@ Rectangle {
     property color accentColor: "#007aff"
     property color hairlineColor: Qt.rgba(1, 1, 1, 0.08)
 
-    Layout.preferredHeight: {
-        if (
-            !BluetoothControl
-            || !BluetoothControl.bluetoothEnabled
-            || BluetoothControl.bluetoothDevices.length === 0
-        ) {
-            return 76
-        }
-
-        return 76 + (BluetoothControl.bluetoothDevices.length * 58)
-    }
+    Layout.preferredHeight: 84
 
     visible:
         BluetoothControl
@@ -59,7 +48,7 @@ Rectangle {
         anchors.right: parent.right
         anchors.top: parent.top
 
-        height: 76
+        height: 84
 
         // ========================================================
         // Texte
@@ -67,7 +56,7 @@ Rectangle {
 
         Column {
             anchors.left: parent.left
-            anchors.leftMargin: 13
+            anchors.leftMargin: 16
 
             anchors.verticalCenter: parent.verticalCenter
 
@@ -91,7 +80,7 @@ Rectangle {
                         return "Désactivé"
 
                     if (BluetoothControl.bluetoothDevices.length === 0)
-                        return "Activé · Aucun appareil associé"
+                        return "Aucun appareil"
 
                     var connectedCount = 0
 
@@ -105,12 +94,12 @@ Rectangle {
                     }
 
                     if (connectedCount === 1)
-                        return "Activé · 1 connecté"
+                        return "1 connecté"
 
                     if (connectedCount > 1)
-                        return "Activé · " + connectedCount + (connectedCount > 1 ? " connectés" : " connecté")
+                        return connectedCount + " connectés"
 
-                    return "Activé · "
+                    return "Activé"
                         + BluetoothControl.bluetoothDevices.length
                         + " paired"
                 }
@@ -132,13 +121,14 @@ Rectangle {
         Rectangle {
             id: bluetoothSwitch
 
-            width: 42
-            height: 24
+            width: 38
+            height: 22
 
             anchors.right: parent.right
-            anchors.rightMargin: 13
+            anchors.rightMargin: 14
 
-            anchors.verticalCenter: parent.verticalCenter
+            anchors.top: parent.top
+            anchors.topMargin: 16
 
             radius: height / 2
 
@@ -152,10 +142,10 @@ Rectangle {
             border.width: 1
 
             Rectangle {
-                width: 18
-                height: 18
+                width: 16
+                height: 16
 
-                radius: 13
+                radius: 8
 
                 anchors.verticalCenter: parent.verticalCenter
 
@@ -193,223 +183,6 @@ Rectangle {
                     && BluetoothControl.bluetoothAvailable
                 ) {
                     BluetoothControl.toggleBluetooth()
-                }
-            }
-        }
-    }
-
-    // ============================================================
-    // Appareils Bluetooth connus
-    // ============================================================
-
-    Column {
-        id: bluetoothDeviceList
-
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.top: bluetoothHeader.bottom
-
-        visible:
-            BluetoothControl
-            && BluetoothControl.bluetoothEnabled
-            && BluetoothControl.bluetoothDevices.length > 0
-
-        Repeater {
-            model:
-                BluetoothControl
-                    ? BluetoothControl.bluetoothDevices
-                    : []
-
-            delegate: Item {
-                width: bluetoothDeviceList.width
-                height: 58
-
-                // ====================================================
-                // Séparateur
-                // ====================================================
-
-                Rectangle {
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.top: parent.top
-
-                    anchors.leftMargin: 13
-                    anchors.rightMargin: 13
-
-                    height: 1
-
-                    color: root.hairlineColor
-                }
-
-                // ====================================================
-                // Icône
-                // ====================================================
-
-                NIcon {
-                    id: deviceIcon
-
-                    anchors.left: parent.left
-                    anchors.leftMargin: 14
-
-                    anchors.verticalCenter: parent.verticalCenter
-
-                    name: {
-                        if (modelData.icon === "audio-headset"
-                            || modelData.icon === "audio-headphones")
-                            return "audio-headphones-symbolic"
-
-                        if (modelData.icon === "input-mouse"
-                            || modelData.icon === "mouse")
-                            return "input-mouse-symbolic"
-
-                        if (modelData.icon === "input-keyboard"
-                            || modelData.icon === "keyboard")
-                            return "input-keyboard-symbolic"
-
-                        return "bluetooth-symbolic"
-                    }
-
-                    tint: root.mutedColor
-                    size: 22
-                }
-
-                // ====================================================
-                // Informations appareil
-                // ====================================================
-
-                Column {
-                    anchors.left: deviceIcon.right
-                    anchors.leftMargin: 10
-
-                    anchors.right: deviceAction.left
-                    anchors.rightMargin: 10
-
-                    anchors.verticalCenter: parent.verticalCenter
-
-                    spacing: 4
-
-                    Text {
-                        width: parent.width
-
-                        text: modelData.name
-
-                        color: root.textColor
-
-                        font.pixelSize: 12
-                        font.bold: true
-
-                        elide: Text.ElideRight
-                    }
-
-                    Text {
-                        width: parent.width
-
-                        text: {
-                            var parts = []
-
-                            if (modelData.connected)
-                                parts.push("Connecté")
-                            else if (modelData.paired)
-                                parts.push("Associé")
-                            else
-                                parts.push("Disponible")
-
-                            if (modelData.battery >= 0) {
-                                parts.push(
-                                    modelData.battery + " %"
-                                )
-                            }
-
-                            return parts.join(" · ")
-                        }
-
-                        color:
-                            modelData.connected
-                                ? root.accentColor
-                                : root.mutedColor
-
-                        font.pixelSize: 9
-
-                        elide: Text.ElideRight
-                    }
-                }
-
-                // ====================================================
-                // Connect / Disconnect
-                // ====================================================
-
-                Rectangle {
-                    id: deviceAction
-
-                    width: 86
-                    height: 28
-
-                    anchors.right: parent.right
-                    anchors.rightMargin: 13
-
-                    anchors.verticalCenter: parent.verticalCenter
-
-                    radius: 12
-
-                    color:
-                        deviceMouse.containsMouse
-                            ? Qt.rgba(
-                                0.5,
-                                0.5,
-                                0.5,
-                                0.18
-                            )
-                            : root.controlColor
-
-                    border.color:
-                        modelData.connected
-                            ? root.accentColor
-                            : root.hairlineColor
-
-                    border.width: 1
-
-                    Text {
-                        anchors.centerIn: parent
-
-                        text:
-                            modelData.connected
-                                ? "Déconnecter"
-                                : "Connecter"
-
-                        color:
-                            modelData.connected
-                                ? root.accentColor
-                                : root.textColor
-
-                        font.pixelSize: 9
-                        font.bold: true
-                    }
-
-                    MouseArea {
-                        id: deviceMouse
-
-                        anchors.fill: parent
-
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-
-                        onClicked: {
-                            if (!BluetoothControl)
-                                return
-
-                            if (modelData.connected) {
-                                BluetoothControl
-                                    .disconnectBluetoothDevice(
-                                        modelData.address
-                                    )
-                            } else {
-                                BluetoothControl
-                                    .connectBluetoothDevice(
-                                        modelData.address
-                                    )
-                            }
-                        }
-                    }
                 }
             }
         }

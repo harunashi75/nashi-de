@@ -11,7 +11,7 @@ Rectangle {
         dark ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(1, 1, 1, 0.96)
 
     Layout.fillWidth: true
-    Layout.preferredHeight: 76
+    Layout.preferredHeight: 84
 
     property color textColor: "#f5f7fa"
     property color mutedColor: "#aab2bf"
@@ -48,7 +48,7 @@ Rectangle {
 
     Column {
         anchors.left: parent.left
-        anchors.leftMargin: 13
+        anchors.leftMargin: 16
 
         anchors.verticalCenter: parent.verticalCenter
 

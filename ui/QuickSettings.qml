@@ -171,20 +171,17 @@ Rectangle {
         }
 
         // ========================================================
-        // Première grille
+        // Grille de tuiles : toutes de la même taille
         // ========================================================
 
         GridLayout {
             Layout.fillWidth: true
 
             columns: 2
+            uniformCellWidths: true
 
-            columnSpacing: 8
-            rowSpacing: 8
-
-            // ====================================================
-            // Network
-            // ====================================================
+            columnSpacing: 10
+            rowSpacing: 10
 
             NetworkCard {
                 textColor: quickRoot.nashiText
@@ -193,9 +190,20 @@ Rectangle {
                 hairlineColor: quickRoot.nashiHairline
             }
 
-            // ====================================================
-            // Appearance
-            // ====================================================
+            BluetoothCard {
+                textColor: quickRoot.nashiText
+                mutedColor: quickRoot.nashiMuted
+                controlColor: quickRoot.nashiControl
+                accentColor: quickRoot.nashiAccent
+                hairlineColor: quickRoot.nashiHairline
+            }
+
+            FocusCard {
+                textColor: quickRoot.nashiText
+                mutedColor: quickRoot.nashiMuted
+                accentColor: quickRoot.nashiAccent
+                hairlineColor: quickRoot.nashiHairline
+            }
 
             AppearanceCard {
                 textColor: quickRoot.nashiText
@@ -207,52 +215,45 @@ Rectangle {
                         ? quickRoot.nashiRoot.themeMode
                         : "auto"
 
-                nashiPalette:
-                    quickRoot.nashiRoot
-                        ? quickRoot.nashiRoot.nashiPalette
-                        : "bubblegum"
-
                 onCycleThemeRequested: {
                     if (quickRoot.nashiRoot) {
                         quickRoot.nashiRoot.cycleTheme()
                     }
                 }
+            }
+        }
 
-                onPaletteRequested: function(paletteName) {
-                    if (!ThemeManager)
-                        return
+        // Appareils Bluetooth (seulement s'il y en a)
+        BluetoothDevices {
+            textColor: quickRoot.nashiText
+            mutedColor: quickRoot.nashiMuted
+            controlColor: quickRoot.nashiControl
+            accentColor: quickRoot.nashiAccent
+            hairlineColor: quickRoot.nashiHairline
+        }
 
-                    if (paletteName === "bubblegum") {
-                        ThemeManager.setBubblegumPalette()
-                    } else if (paletteName === "mint") {
-                        ThemeManager.setMintPalette()
-                    } else if (paletteName === "sky") {
-                        ThemeManager.setSkyPalette()
-                    }
+        // Couleur d'accent
+        PaletteRow {
+            textColor: quickRoot.nashiText
+            mutedColor: quickRoot.nashiMuted
+            hairlineColor: quickRoot.nashiHairline
+
+            nashiPalette:
+                quickRoot.nashiRoot
+                    ? quickRoot.nashiRoot.nashiPalette
+                    : "bubblegum"
+
+            onPaletteRequested: function(paletteName) {
+                if (!ThemeManager)
+                    return
+
+                if (paletteName === "bubblegum") {
+                    ThemeManager.setBubblegumPalette()
+                } else if (paletteName === "mint") {
+                    ThemeManager.setMintPalette()
+                } else if (paletteName === "sky") {
+                    ThemeManager.setSkyPalette()
                 }
-            }
-
-            // ====================================================
-            // Bluetooth
-            // ====================================================
-
-            BluetoothCard {
-                textColor: quickRoot.nashiText
-                mutedColor: quickRoot.nashiMuted
-                controlColor: quickRoot.nashiControl
-                accentColor: quickRoot.nashiAccent
-                hairlineColor: quickRoot.nashiHairline
-            }
-
-            // ====================================================
-            // Focus
-            // ====================================================
-
-            FocusCard {
-                textColor: quickRoot.nashiText
-                mutedColor: quickRoot.nashiMuted
-                accentColor: quickRoot.nashiAccent
-                hairlineColor: quickRoot.nashiHairline
             }
         }
 

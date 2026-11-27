@@ -14,7 +14,7 @@ Rectangle {
         dark ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(1, 1, 1, 0.96)
 
     Layout.fillWidth: true
-    Layout.preferredHeight: 70
+    Layout.preferredHeight: 76
 
     property color textColor: "#f5f7fa"
     property color accentColor: "#d66fa2"

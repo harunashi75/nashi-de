@@ -85,6 +85,8 @@ qt_add_qml_module(nashi-desktop
 
         ui/quicksettings/NetworkCard.qml
         ui/quicksettings/AppearanceCard.qml
+        ui/quicksettings/PaletteRow.qml
+        ui/quicksettings/BluetoothDevices.qml
         ui/quicksettings/FocusCard.qml
         ui/quicksettings/VolumeSlider.qml
         ui/quicksettings/BrightnessSlider.qml

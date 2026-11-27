@@ -2,29 +2,66 @@
 #define POWERCONTROL_H
 
 #include <QObject>
+#include <QTimer>
 
+// Alimentation et batterie.
+//
+// Les actions (verrouiller, veille, éteindre, redémarrer) passent par
+// D-Bus : logind pour l'alimentation, org.freedesktop.ScreenSaver pour
+// le verrouillage. Chaque action n'est proposée (can*) que si le
+// système l'autorise : sans service de verrouillage, canLock est faux.
 class PowerControl : public QObject
 {
     Q_OBJECT
 
-    Q_PROPERTY(
-        bool batteryAvailable
-        READ batteryAvailable
-        NOTIFY batteryAvailableChanged
-    )
+    Q_PROPERTY(bool batteryAvailable READ batteryAvailable NOTIFY batteryChanged)
+    Q_PROPERTY(int batteryPercent READ batteryPercent NOTIFY batteryChanged)
+    Q_PROPERTY(bool batteryCharging READ batteryCharging NOTIFY batteryChanged)
+
+    Q_PROPERTY(bool canLock READ canLock NOTIFY capabilitiesChanged)
+    Q_PROPERTY(bool canSuspend READ canSuspend NOTIFY capabilitiesChanged)
+    Q_PROPERTY(bool canPowerOff READ canPowerOff NOTIFY capabilitiesChanged)
+    Q_PROPERTY(bool canReboot READ canReboot NOTIFY capabilitiesChanged)
 
 public:
     explicit PowerControl(QObject *parent = nullptr);
 
     bool batteryAvailable() const;
+    int batteryPercent() const;
+    bool batteryCharging() const;
+
+    bool canLock() const;
+    bool canSuspend() const;
+    bool canPowerOff() const;
+    bool canReboot() const;
+
+    Q_INVOKABLE void lock();
+    Q_INVOKABLE void suspend();
+    Q_INVOKABLE void powerOff();
+    Q_INVOKABLE void reboot();
+
+    // Relit les capacités (service de verrouillage apparu, etc.)
+    Q_INVOKABLE void refreshCapabilities();
 
 signals:
-    void batteryAvailableChanged();
+    void batteryChanged();
+    void capabilitiesChanged();
 
 private:
-    bool m_batteryAvailable = false;
+    void updateBattery();
+    bool logindAllows(const QString &method) const;
+    void logindCall(const QString &method);
 
-    void updateBatteryAvailability();
+    bool m_batteryAvailable = false;
+    int m_batteryPercent = -1;
+    bool m_batteryCharging = false;
+
+    bool m_canLock = false;
+    bool m_canSuspend = false;
+    bool m_canPowerOff = false;
+    bool m_canReboot = false;
+
+    QTimer m_batteryTimer;
 };
 
 #endif // POWERCONTROL_H

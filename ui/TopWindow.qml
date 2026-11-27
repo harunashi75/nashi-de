@@ -14,7 +14,7 @@ Window {
 
     required property var shell
 
-    signal openQuickSettings()
+    signal openStatusPanel()
     signal openNotifications()
 
     // ------------------------------------------------------------
@@ -100,6 +100,6 @@ Window {
         borderColor: shell.borderColor
         accentSoftColor: shell.accentSoftColor
 
-        onClicked: topWindow.openQuickSettings()
+        onClicked: topWindow.openStatusPanel()
     }
 }

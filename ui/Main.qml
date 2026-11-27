@@ -484,11 +484,19 @@ Window {
 
     // Déclencheurs partagés (pastille d'état, étagère, île)
     function openControlCenter() {
+        statusPanel.close()
         popups.closeAll()
         dockPopup.openAt("control", mainDock.controlScreenX())
     }
 
+    function openStatusPanel() {
+        dockPopup.close()
+        popups.closeAll()
+        statusPanel.toggle()
+    }
+
     function openNotificationsPanel() {
+        statusPanel.close()
         dockPopup.close()
         popups.toggleNotifications()
     }
@@ -499,7 +507,7 @@ Window {
 
         shell: rootWindow
 
-        onOpenQuickSettings: openControlCenter()
+        onOpenStatusPanel: openStatusPanel()
         onOpenNotifications: openNotificationsPanel()
     }
 
@@ -543,6 +551,13 @@ Window {
         shell: rootWindow
     }
 
+    // Panneau d'état (pastille en haut à droite)
+    StatusPanelWindow {
+        id: statusPanel
+
+        shell: rootWindow
+    }
+
     // Bulles au-dessus du dock : Contrôles, Calculatrice
     DockPopupWindow {
         id: dockPopup
@@ -560,6 +575,7 @@ Window {
         onToggleLauncher: launcherWindow.toggle()
 
         onPopupRequested: function(mode, screenX) {
+            statusPanel.close()
             popups.closeAll()
             dockPopup.openAt(mode, screenX)
         }

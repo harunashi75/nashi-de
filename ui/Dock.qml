@@ -320,21 +320,5 @@ Rectangle {
                 controlItem.mapToItem(dockRoot, controlItem.width / 2, 0).x
             )
         }
-
-        // ========================================================
-        // Quitter Nashi
-        // ========================================================
-
-        DockItem {
-            symbolIcon: "system-shutdown-symbolic"
-            tooltipText: "Quitter Nashi"
-
-            accentColor: dockRoot.nashiAccent
-            borderColor: dockRoot.nashiBorder
-
-            onClicked: {
-                Qt.quit()
-            }
-        }
     }
 }

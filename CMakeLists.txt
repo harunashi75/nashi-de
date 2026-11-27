@@ -80,6 +80,8 @@ qt_add_qml_module(nashi-desktop
         ui/LauncherWindow.qml
         ui/ShelfWindow.qml
         ui/CalculatorPopup.qml
+        ui/StatusPanel.qml
+        ui/StatusPanelWindow.qml
         ui/DockPopupWindow.qml
         ui/TopWindow.qml
         ui/NIcon.qml

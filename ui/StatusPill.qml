@@ -69,6 +69,31 @@ Rectangle {
             }
         }
 
+        // Batterie (seulement s'il y en a une)
+        RowLayout {
+            visible: PowerControl && PowerControl.batteryAvailable
+            spacing: 7
+
+            NIcon {
+                name: PowerControl && PowerControl.batteryCharging
+                    ? "battery-full-charging-symbolic"
+                    : "battery-080-symbolic"
+
+                tint: root.mutedColor
+                size: 17
+            }
+
+            Text {
+                text: PowerControl && PowerControl.batteryPercent >= 0
+                    ? PowerControl.batteryPercent + " %"
+                    : ""
+
+                color: root.textColor
+                font.pixelSize: 12
+                font.weight: Font.Medium
+            }
+        }
+
         // Volume
         RowLayout {
             spacing: 7

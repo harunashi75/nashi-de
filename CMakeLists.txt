@@ -78,6 +78,7 @@ qt_add_qml_module(nova-desktop
         ui/PanelTop.qml
         ui/PanelWindow.qml
         ui/NIcon.qml
+        ui/NSlider.qml
         ui/QuickSettings.qml
         ui/WindowPicker.qml
         ui/island/DynamicIsland.qml

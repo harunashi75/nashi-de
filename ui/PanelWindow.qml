@@ -116,6 +116,7 @@ Window {
             horizontalCenter: parent.horizontalCenter
         }
 
+        dark: shell.darkMode
         accentColor: shell.accentColor
         accentSecondaryColor: shell.accentSecondaryColor
         mutedColor: shell.mutedTextColor

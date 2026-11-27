@@ -1,8 +1,16 @@
 import QtQuick
 import QtQuick.Layouts
 
+import ".."
+
 Rectangle {
     id: root
+
+    readonly property bool dark: textColor.hslLightness > 0.6
+    readonly property color cardBase:
+        dark ? Qt.rgba(1, 1, 1, 0.07) : Qt.rgba(1, 1, 1, 0.74)
+    readonly property color cardHover:
+        dark ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(1, 1, 1, 0.96)
 
     Layout.fillWidth: true
     Layout.columnSpan: 2
@@ -30,12 +38,12 @@ Rectangle {
             ? BluetoothControl.bluetoothAvailable
             : false
 
-    radius: 13
+    radius: 22
 
     color:
         bluetoothHeaderMouse.containsMouse
-            ? Qt.rgba(0.5, 0.5, 0.5, 0.13)
-            : Qt.rgba(0.5, 0.5, 0.5, 0.08)
+            ? root.cardHover
+            : root.cardBase
 
     border.color: root.hairlineColor
     border.width: 1
@@ -66,24 +74,24 @@ Rectangle {
             spacing: 5
 
             Text {
-                text: "🔵  Bluetooth"
+                text: "Bluetooth"
 
                 color: root.textColor
 
                 font.pixelSize: 14
-                font.bold: true
+                font.weight: Font.DemiBold
             }
 
             Text {
                 text: {
                     if (!BluetoothControl)
-                        return "Unavailable"
+                        return "Indisponible"
 
                     if (!BluetoothControl.bluetoothEnabled)
-                        return "Off"
+                        return "Désactivé"
 
                     if (BluetoothControl.bluetoothDevices.length === 0)
-                        return "On · No paired devices"
+                        return "Activé · Aucun appareil associé"
 
                     var connectedCount = 0
 
@@ -97,12 +105,12 @@ Rectangle {
                     }
 
                     if (connectedCount === 1)
-                        return "On · 1 connected"
+                        return "Activé · 1 connecté"
 
                     if (connectedCount > 1)
-                        return "On · " + connectedCount + " connected"
+                        return "Activé · " + connectedCount + (connectedCount > 1 ? " connectés" : " connecté")
 
-                    return "On · "
+                    return "Activé · "
                         + BluetoothControl.bluetoothDevices.length
                         + " paired"
                 }
@@ -147,7 +155,7 @@ Rectangle {
                 width: 18
                 height: 18
 
-                radius: 9
+                radius: 13
 
                 anchors.verticalCenter: parent.verticalCenter
 
@@ -157,7 +165,7 @@ Rectangle {
                         ? parent.width - width - 3
                         : 3
 
-                color: root.textColor
+                color: "white"
 
                 Behavior on x {
                     NumberAnimation {
@@ -237,34 +245,32 @@ Rectangle {
                 // Icône
                 // ====================================================
 
-                Text {
+                NIcon {
                     id: deviceIcon
 
                     anchors.left: parent.left
-                    anchors.leftMargin: 13
+                    anchors.leftMargin: 14
 
                     anchors.verticalCenter: parent.verticalCenter
 
-                    text: {
-                        if (modelData.icon === "audio-headset")
-                            return "🎧"
+                    name: {
+                        if (modelData.icon === "audio-headset"
+                            || modelData.icon === "audio-headphones")
+                            return "audio-headphones-symbolic"
 
-                        if (
-                            modelData.icon === "input-mouse"
-                            || modelData.icon === "mouse"
-                        )
-                            return "🖱️"
+                        if (modelData.icon === "input-mouse"
+                            || modelData.icon === "mouse")
+                            return "input-mouse-symbolic"
 
-                        if (
-                            modelData.icon === "input-keyboard"
-                            || modelData.icon === "keyboard"
-                        )
-                            return "⌨️"
+                        if (modelData.icon === "input-keyboard"
+                            || modelData.icon === "keyboard")
+                            return "input-keyboard-symbolic"
 
-                        return "🔵"
+                        return "bluetooth-symbolic"
                     }
 
-                    font.pixelSize: 18
+                    tint: root.mutedColor
+                    size: 22
                 }
 
                 // ====================================================
@@ -302,23 +308,15 @@ Rectangle {
                             var parts = []
 
                             if (modelData.connected)
-                                parts.push("Connected")
+                                parts.push("Connecté")
                             else if (modelData.paired)
-                                parts.push("Paired")
+                                parts.push("Associé")
                             else
-                                parts.push("Available")
+                                parts.push("Disponible")
 
                             if (modelData.battery >= 0) {
-                                var batteryIcon = "🔋"
-
-                                if (modelData.battery <= 20)
-                                    batteryIcon = "🪫"
-
                                 parts.push(
-                                    batteryIcon
-                                    + " "
-                                    + modelData.battery
-                                    + "%"
+                                    modelData.battery + " %"
                                 )
                             }
 
@@ -351,7 +349,7 @@ Rectangle {
 
                     anchors.verticalCenter: parent.verticalCenter
 
-                    radius: 8
+                    radius: 12
 
                     color:
                         deviceMouse.containsMouse
@@ -375,8 +373,8 @@ Rectangle {
 
                         text:
                             modelData.connected
-                                ? "Disconnect"
-                                : "Connect"
+                                ? "Déconnecter"
+                                : "Connecter"
 
                         color:
                             modelData.connected

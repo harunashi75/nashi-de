@@ -2,13 +2,22 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
+import ".."
+
 Rectangle {
     id: root
+
+    readonly property bool dark: textColor.hslLightness > 0.6
+    readonly property color cardBase:
+        dark ? Qt.rgba(1, 1, 1, 0.07) : Qt.rgba(1, 1, 1, 0.74)
+    readonly property color cardHover:
+        dark ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(1, 1, 1, 0.96)
 
     Layout.fillWidth: true
     Layout.preferredHeight: 70
 
     property color textColor: "#f5f7fa"
+    property color accentColor: "#d66fa2"
     property color mutedColor: "#aab2bf"
     property color hairlineColor: Qt.rgba(1, 1, 1, 0.08)
 
@@ -17,9 +26,9 @@ Rectangle {
             ? DisplayControl.brightnessAvailable
             : false
 
-    radius: 13
+    radius: 22
 
-    color: Qt.rgba(0.5, 0.5, 0.5, 0.08)
+    color: root.cardBase
 
     border.color: hairlineColor
     border.width: 1
@@ -36,7 +45,7 @@ Rectangle {
             Text {
                 Layout.fillWidth: true
 
-                text: "☀️  Brightness"
+                text: "Luminosité"
 
                 color: root.textColor
 
@@ -56,7 +65,8 @@ Rectangle {
             }
         }
 
-        Slider {
+        NSlider {
+            accent: root.accentColor
             id: brightnessSlider
 
             Layout.fillWidth: true

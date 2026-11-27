@@ -4,6 +4,12 @@ import QtQuick.Layouts
 Rectangle {
     id: root
 
+    readonly property bool dark: textColor.hslLightness > 0.6
+    readonly property color cardBase:
+        dark ? Qt.rgba(1, 1, 1, 0.07) : Qt.rgba(1, 1, 1, 0.74)
+    readonly property color cardHover:
+        dark ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(1, 1, 1, 0.96)
+
     Layout.fillWidth: true
     Layout.preferredHeight: 76
 
@@ -12,19 +18,19 @@ Rectangle {
     property color accentColor: "#007aff"
     property color hairlineColor: Qt.rgba(1, 1, 1, 0.08)
 
-    radius: 13
+    radius: 22
 
     color:
         networkMouse.containsMouse
-            ? Qt.rgba(0.5, 0.5, 0.5, 0.13)
-            : Qt.rgba(0.5, 0.5, 0.5, 0.08)
+            ? root.cardHover
+            : root.cardBase
 
     border.color: hairlineColor
     border.width: 1
 
     Column {
         anchors.left: parent.left
-        anchors.leftMargin: 13
+        anchors.leftMargin: 16
 
         anchors.verticalCenter: parent.verticalCenter
 
@@ -33,16 +39,16 @@ Rectangle {
         Text {
             text: {
                 if (!NetworkControl)
-                    return "🌐  Network"
+                    return "Réseau"
 
                 if (!NetworkControl.networkAvailable)
-                    return "🌐  Network"
+                    return "Réseau"
 
                 if (
                     NetworkControl.networkConnected
                     && NetworkControl.networkType === "Wired"
                 ) {
-                    return "🔌  Wired"
+                    return "Filaire"
                 }
 
                 if (
@@ -50,42 +56,42 @@ Rectangle {
                     && NetworkControl.networkType === "Wi-Fi"
                 ) {
                     if (NetworkControl.ssid !== "")
-                        return "🛜  " + NetworkControl.ssid
+                        return NetworkControl.ssid
 
-                    return "🛜  Wi-Fi"
+                    return "Wi-Fi"
                 }
 
                 if (NetworkControl.wifiAvailable)
-                    return "🛜  Wi-Fi"
+                    return "Wi-Fi"
 
-                return "🌐  Network"
+                return "Réseau"
             }
 
             color: root.textColor
 
             font.pixelSize: 14
-            font.bold: true
+            font.weight: Font.DemiBold
         }
 
         Text {
             text: {
                 if (!NetworkControl)
-                    return "Unavailable"
+                    return "Indisponible"
 
                 if (!NetworkControl.networkAvailable)
-                    return "NetworkManager unavailable"
+                    return "NetworkManager indisponible"
 
                 if (NetworkControl.networkConnected)
-                    return "Connected"
+                    return "Connecté"
 
                 if (
                     NetworkControl.wifiAvailable
                     && !NetworkControl.wifiEnabled
                 ) {
-                    return "Wi-Fi off"
+                    return "Wi-Fi désactivé"
                 }
 
-                return "Disconnected"
+                return "Déconnecté"
             }
 
             color:

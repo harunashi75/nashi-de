@@ -1,8 +1,15 @@
 import QtQuick
+import QtQuick.Controls
 import QtQuick.Layouts
 
 Rectangle {
     id: root
+
+    readonly property bool dark: textColor.hslLightness > 0.6
+    readonly property color cardBase:
+        dark ? Qt.rgba(1, 1, 1, 0.07) : Qt.rgba(1, 1, 1, 0.74)
+    readonly property color cardHover:
+        dark ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(1, 1, 1, 0.96)
 
     Layout.fillWidth: true
     Layout.preferredHeight: 142
@@ -17,9 +24,9 @@ Rectangle {
     signal cycleThemeRequested()
     signal paletteRequested(string paletteName)
 
-    radius: 18
+    radius: 24
 
-    color: Qt.rgba(0.5, 0.5, 0.5, 0.08)
+    color: root.cardBase
 
     border.color: hairlineColor
     border.width: 1
@@ -38,11 +45,11 @@ Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 48
 
-            radius: 12
+            radius: 18
 
             color:
                 themeMouse.containsMouse
-                    ? Qt.rgba(0.5, 0.5, 0.5, 0.13)
+                    ? root.cardHover
                     : "transparent"
 
             RowLayout {
@@ -57,22 +64,22 @@ Rectangle {
                     Text {
                         text: {
                             if (root.themeMode === "dark")
-                                return "🌙  Dark"
+                                return "Sombre"
 
                             if (root.themeMode === "light")
-                                return "☀️  Light"
+                                return "Clair"
 
-                            return "🌓  Auto"
+                            return "Auto"
                         }
 
                         color: root.textColor
 
                         font.pixelSize: 14
-                        font.bold: true
+                        font.weight: Font.DemiBold
                     }
 
                     Text {
-                        text: "Appearance"
+                        text: "Apparence"
 
                         color: root.mutedColor
                         font.pixelSize: 10
@@ -112,11 +119,11 @@ Rectangle {
             PaletteButton {
                 Layout.fillWidth: true
 
-                label: "🌸"
+                label: "Sakura"
                 paletteName: "bubblegum"
 
-                firstColor: "#ff85a1"
-                secondColor: "#ffd166"
+                firstColor: "#d66fa2"
+                secondColor: "#f6b9d1"
 
                 selected:
                     root.novaPalette === "bubblegum"
@@ -128,11 +135,11 @@ Rectangle {
             PaletteButton {
                 Layout.fillWidth: true
 
-                label: "🌿"
+                label: "Menthe"
                 paletteName: "mint"
 
-                firstColor: "#35c7a2"
-                secondColor: "#a8e6cf"
+                firstColor: "#4fb99c"
+                secondColor: "#bfe9dc"
 
                 selected:
                     root.novaPalette === "mint"
@@ -144,11 +151,11 @@ Rectangle {
             PaletteButton {
                 Layout.fillWidth: true
 
-                label: "🩵"
+                label: "Ciel"
                 paletteName: "sky"
 
-                firstColor: "#49bfe8"
-                secondColor: "#91ddff"
+                firstColor: "#6a9fe8"
+                secondColor: "#bfd8f7"
 
                 selected:
                     root.novaPalette === "sky"
@@ -177,7 +184,7 @@ Rectangle {
 
         Layout.preferredHeight: 46
 
-        radius: 12
+        radius: 18
 
         color:
             selected
@@ -188,8 +195,8 @@ Rectangle {
                     0.20
                 )
                 : paletteMouse.containsMouse
-                    ? Qt.rgba(0.5, 0.5, 0.5, 0.13)
-                    : Qt.rgba(0.5, 0.5, 0.5, 0.06)
+                    ? root.cardHover
+                    : root.cardBase
 
         border.width:
             selected ? 2 : 1
@@ -205,40 +212,32 @@ Rectangle {
             }
         }
 
-        Row {
+        // Pastille de couleur seule (le nom reste en info-bulle)
+        Rectangle {
             anchors.centerIn: parent
 
-            spacing: 6
+            width: 24
+            height: 24
+            radius: 12
 
-            Rectangle {
-                width: 18
-                height: 18
+            gradient: Gradient {
+                orientation: Gradient.Horizontal
 
-                radius: 9
+                GradientStop {
+                    position: 0.0
+                    color: paletteButton.secondColor
+                }
 
-                gradient: Gradient {
-                    orientation: Gradient.Horizontal
-
-                    GradientStop {
-                        position: 0.0
-                        color: paletteButton.firstColor
-                    }
-
-                    GradientStop {
-                        position: 1.0
-                        color: paletteButton.secondColor
-                    }
+                GradientStop {
+                    position: 1.0
+                    color: paletteButton.firstColor
                 }
             }
-
-            Text {
-                anchors.verticalCenter: parent.verticalCenter
-
-                text: paletteButton.label
-
-                font.pixelSize: 15
-            }
         }
+
+        ToolTip.visible: paletteMouse.containsMouse
+        ToolTip.delay: 400
+        ToolTip.text: paletteButton.label
 
         scale:
             paletteMouse.pressed

@@ -43,6 +43,9 @@ Window {
     // ------------------------------------------------------------
 
     readonly property color accentColor: shell.accentColor
+    readonly property color accentSecondaryColor: shell.accentSecondaryColor
+    readonly property string serifFamily: shell.serifFamily
+    readonly property bool darkMode: shell.darkMode
     readonly property color borderColor: shell.borderColor
     readonly property color controlColor: shell.controlColor
     readonly property color hairlineColor: shell.hairlineColor
@@ -60,7 +63,7 @@ Window {
     // Fenêtre
     // ------------------------------------------------------------
 
-    readonly property int contentWidth: 340
+    readonly property int contentWidth: 360
 
     visible: quickSettings.visible
              || notificationCenter.visible

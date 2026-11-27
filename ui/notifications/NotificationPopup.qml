@@ -5,10 +5,10 @@ import QtQuick.Layouts
 Rectangle {
     id: root
 
-    width: 320
+    width: 340
     height: contentLayout.implicitHeight + 28
 
-    radius: 14
+    radius: 24
 
     color: root.popupColor
 

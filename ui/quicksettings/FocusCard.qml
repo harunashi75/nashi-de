@@ -4,6 +4,12 @@ import QtQuick.Layouts
 Rectangle {
     id: root
 
+    readonly property bool dark: textColor.hslLightness > 0.6
+    readonly property color cardBase:
+        dark ? Qt.rgba(1, 1, 1, 0.07) : Qt.rgba(1, 1, 1, 0.74)
+    readonly property color cardHover:
+        dark ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(1, 1, 1, 0.96)
+
     Layout.fillWidth: true
     Layout.preferredHeight: 76
 
@@ -14,7 +20,7 @@ Rectangle {
 
     property bool focusEnabled: false
 
-    radius: 13
+    radius: 22
 
     color:
         focusEnabled
@@ -25,8 +31,8 @@ Rectangle {
                 0.16
             )
             : focusMouse.containsMouse
-                ? Qt.rgba(0.5, 0.5, 0.5, 0.13)
-                : Qt.rgba(0.5, 0.5, 0.5, 0.08)
+                ? root.cardHover
+                : root.cardBase
 
     border.color:
         focusEnabled
@@ -49,7 +55,7 @@ Rectangle {
         spacing: 5
 
         Text {
-            text: "◉  Focus"
+            text: "Focus"
 
             color: root.textColor
 
@@ -60,8 +66,8 @@ Rectangle {
         Text {
             text:
                 root.focusEnabled
-                    ? "On"
-                    : "Off"
+                    ? "Activé"
+                    : "Désactivé"
 
             color:
                 root.focusEnabled

@@ -23,6 +23,7 @@ Rectangle {
     // ========================================================
 
     property bool expanded: false
+    property bool dark: false
 
     property int notificationCount: 0
     property int unreadNotificationCount: 0
@@ -45,7 +46,9 @@ Rectangle {
     radius: expanded ? 32 : height / 2
 
     // Prune très sombre (pas de noir pur) + liseré de lumière
-    color: expanded ? "#241a2d" : "#2b2033"
+    color: dark
+        ? (expanded ? "#3a2a46" : "#42304f")
+        : (expanded ? "#241a2d" : "#2b2033")
 
     border.width: 1
     border.color: Qt.rgba(1, 1, 1, 0.08)

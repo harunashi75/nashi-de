@@ -7,10 +7,10 @@ import "quicksettings"
 Rectangle {
     id: quickRoot
 
-    width: 320
-    height: contentColumn.implicitHeight + 28
+    width: 340
+    height: contentColumn.implicitHeight + 36
 
-    radius: 18
+    radius: 30
     z: 200
 
     visible: false
@@ -123,9 +123,9 @@ Rectangle {
         anchors.right: parent.right
         anchors.top: parent.top
 
-        anchors.margins: 14
+        anchors.margins: 18
 
-        spacing: 10
+        spacing: 12
 
         // ========================================================
         // Header
@@ -137,12 +137,12 @@ Rectangle {
             Text {
                 Layout.fillWidth: true
 
-                text: "Control Center"
+                text: "Centre de contrôle"
 
                 color: quickRoot.novaText
 
-                font.pixelSize: 13
-                font.bold: true
+                font.pixelSize: 15
+                font.weight: Font.DemiBold
             }
 
             Text {
@@ -272,6 +272,7 @@ Rectangle {
         // ========================================================
 
         BrightnessSlider {
+            accentColor: quickRoot.novaAccent
             textColor: quickRoot.novaText
             mutedColor: quickRoot.novaMuted
             hairlineColor: quickRoot.novaHairline
@@ -288,10 +289,14 @@ Rectangle {
             Text {
                 Layout.fillWidth: true
 
-                text: "✨ Nova"
+                text: "Nashi"
 
-                color: quickRoot.novaSubtle
-                font.pixelSize: 9
+                color: quickRoot.novaMuted
+                font.family: quickRoot.novaRoot
+                    && quickRoot.novaRoot.serifFamily !== undefined
+                    ? quickRoot.novaRoot.serifFamily
+                    : "serif"
+                font.pixelSize: 13
             }
 
             Text {
@@ -300,12 +305,12 @@ Rectangle {
                         return ""
 
                     if (novaRoot.themeMode === "dark")
-                        return "🌙 Dark"
+                        return "Sombre"
 
                     if (novaRoot.themeMode === "light")
-                        return "☀️ Light"
+                        return "Clair"
 
-                    return "🌓 Auto"
+                    return "Auto"
                 }
 
                 color: quickRoot.novaSubtle

@@ -2,11 +2,13 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
+import ".."
+
 Rectangle {
     id: root
 
-    width: 340
-    height: Math.min(520, Math.max(180, contentColumn.implicitHeight + 28))
+    width: 360
+    height: Math.min(540, Math.max(200, contentColumn.implicitHeight + 36))
 
     property color textColor: "#f5f7fa"
     property color mutedColor: "#aab2bf"
@@ -15,7 +17,7 @@ Rectangle {
     property color cardColor: Qt.rgba(0.5, 0.5, 0.5, 0.08)
     property color hairlineColor: Qt.rgba(1, 1, 1, 0.08)
 
-    radius: 20
+    radius: 30
     color: surfaceColor
 
     border.color: hairlineColor
@@ -71,19 +73,19 @@ Rectangle {
 
                     color: root.textColor
 
-                    font.pixelSize: 17
-                    font.bold: true
+                    font.pixelSize: 18
+                    font.weight: Font.DemiBold
                 }
 
                 Text {
                     text: {
                         if (!NotificationManager)
-                            return "Unavailable"
+                            return "Indisponible"
 
                         const count = NotificationManager.count
 
                         if (count === 0)
-                            return "No notifications"
+                            return "Aucune notification"
 
                         if (count === 1)
                             return "1 notification"
@@ -101,14 +103,14 @@ Rectangle {
                     NotificationManager
                     && NotificationManager.count > 0
 
-                width: 70
-                height: 28
+                width: 92
+                height: 30
 
-                radius: 9
+                radius: height / 2
 
                 color:
                     clearMouse.containsMouse
-                        ? Qt.rgba(0.5, 0.5, 0.5, 0.16)
+                        ? Qt.rgba(1, 1, 1, 0.5)
                         : root.cardColor
 
                 border.color: root.hairlineColor
@@ -117,11 +119,11 @@ Rectangle {
                 Text {
                     anchors.centerIn: parent
 
-                    text: "Clear"
+                    text: "Tout effacer"
 
                     color: root.textColor
-                    font.pixelSize: 10
-                    font.bold: true
+                    font.pixelSize: 11
+                    font.weight: Font.Medium
                 }
 
                 MouseArea {
@@ -156,27 +158,28 @@ Rectangle {
                 anchors.centerIn: parent
                 spacing: 7
 
-                Text {
+                NIcon {
                     anchors.horizontalCenter: parent.horizontalCenter
 
-                    text: "🔔"
-                    font.pixelSize: 26
+                    name: "notifications-symbolic"
+                    tint: root.mutedColor
+                    size: 30
                 }
 
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
 
-                    text: "You're all caught up"
+                    text: "Tout est à jour"
 
                     color: root.textColor
-                    font.pixelSize: 12
-                    font.bold: true
+                    font.pixelSize: 13
+                    font.weight: Font.DemiBold
                 }
 
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
 
-                    text: "New notifications will appear here"
+                    text: "Les nouvelles notifications apparaîtront ici"
 
                     color: root.mutedColor
                     font.pixelSize: 9
@@ -231,7 +234,7 @@ Rectangle {
                         width: notificationList.width
                         height: notificationContent.implicitHeight + 22
 
-                        radius: 14
+                        radius: 22
 
                         color:
                             modelData.read
@@ -284,7 +287,7 @@ Rectangle {
 
                                 Layout.alignment: Qt.AlignTop
 
-                                radius: 10
+                                radius: 14
 
                                 color: Qt.rgba(
                                     root.accentColor.r,
@@ -293,11 +296,12 @@ Rectangle {
                                     0.15
                                 )
 
-                                Text {
+                                NIcon {
                                     anchors.centerIn: parent
 
-                                    text: "🔔"
-                                    font.pixelSize: 15
+                                    name: "notifications-symbolic"
+                                    tint: root.accentColor
+                                    size: 17
                                 }
                             }
 
@@ -418,13 +422,13 @@ Rectangle {
 
         Rectangle {
             Layout.fillWidth: true
-            Layout.preferredHeight: 34
+            Layout.preferredHeight: 38
 
-            radius: 10
+            radius: height / 2
 
             color:
                 testMouse.containsMouse
-                    ? Qt.rgba(0.5, 0.5, 0.5, 0.16)
+                    ? Qt.rgba(1, 1, 1, 0.5)
                     : root.cardColor
 
             border.color: root.hairlineColor
@@ -433,12 +437,12 @@ Rectangle {
             Text {
                 anchors.centerIn: parent
 
-                text: "+ Test notification"
+                text: "+ Notification de test"
 
                 color: root.textColor
 
-                font.pixelSize: 10
-                font.bold: true
+                font.pixelSize: 11
+                font.weight: Font.Medium
             }
 
             MouseArea {

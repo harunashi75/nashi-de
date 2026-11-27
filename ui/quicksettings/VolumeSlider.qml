@@ -2,8 +2,16 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
+import ".."
+
 Rectangle {
     id: root
+
+    readonly property bool dark: textColor.hslLightness > 0.6
+    readonly property color cardBase:
+        dark ? Qt.rgba(1, 1, 1, 0.07) : Qt.rgba(1, 1, 1, 0.74)
+    readonly property color cardHover:
+        dark ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(1, 1, 1, 0.96)
 
     Layout.fillWidth: true
     Layout.preferredHeight: 70
@@ -13,9 +21,9 @@ Rectangle {
     property color accentColor: "#007aff"
     property color hairlineColor: Qt.rgba(1, 1, 1, 0.08)
 
-    radius: 13
+    radius: 22
 
-    color: Qt.rgba(0.5, 0.5, 0.5, 0.08)
+    color: root.cardBase
 
     border.color: hairlineColor
     border.width: 1
@@ -36,23 +44,23 @@ Rectangle {
 
                 text: {
                     if (!AudioControl)
-                        return "🔇  Volume"
+                        return "Volume"
 
                     if (AudioControl.muted)
-                        return "🔇  Volume"
+                        return "Volume"
 
                     const volume = AudioControl.volume
 
                     if (volume === 0)
-                        return "🔇  Volume"
+                        return "Volume"
 
                     if (volume < 35)
-                        return "🔈  Volume"
+                        return "Volume"
 
                     if (volume < 70)
-                        return "🔉  Volume"
+                        return "Volume"
 
-                    return "🔊  Volume"
+                    return "Volume"
                 }
 
                 color:
@@ -91,8 +99,10 @@ Rectangle {
             }
         }
 
-        Slider {
+        NSlider {
             id: volumeSlider
+
+            accent: root.accentColor
 
             Layout.fillWidth: true
 

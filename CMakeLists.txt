@@ -70,6 +70,8 @@ qt_add_qml_module(nova-desktop
     QML_FILES
         ui/Main.qml
         ui/Dock.qml
+        ui/DockWindow.qml
+        ui/PickerWindow.qml
         ui/DockItem.qml
         ui/Launcher.qml
         ui/PanelTop.qml

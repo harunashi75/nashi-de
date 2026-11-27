@@ -625,33 +625,27 @@ Window {
         }
     }
 
-    Dock {
+    // Le dock et le sélecteur de fenêtres sont des surfaces
+    // layer-shell séparées.
+    PickerWindow {
+        id: windowPicker
+
+        shell: rootWindow
+    }
+
+    DockWindow {
         id: mainDock
 
-        anchors.bottom: parent.bottom
-        anchors.bottomMargin: rootWindow.desktopBottomInset
-        anchors.horizontalCenter: parent.horizontalCenter
+        shell: rootWindow
 
         onToggleLauncher:
             topPanel.triggerLauncher()
 
         onWindowPickerRequested:
-            function(
-                windows,
-                appName,
-                appIcon,
-                desktopId
-            ) {
+            function(windows, appName, appIcon, desktopId) {
                 windowPicker.open(
-                    windows,
-                    appName,
-                    appIcon,
-                    desktopId
+                    windows, appName, appIcon, desktopId
                 )
             }
-    }
-
-    WindowPicker {
-        id: windowPicker
     }
 }

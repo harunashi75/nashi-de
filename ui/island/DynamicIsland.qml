@@ -1,6 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 
+import ".."
+
 Rectangle {
     id: island
 
@@ -31,7 +33,7 @@ Rectangle {
     // Geometry — NDL 1.0
     // ========================================================
 
-    readonly property int collapsedWidth: 196
+    readonly property int collapsedWidth: 232
     readonly property int collapsedHeight: 44
 
     readonly property int expandedWidth: 365
@@ -40,11 +42,13 @@ Rectangle {
     width: expanded ? expandedWidth : collapsedWidth
     height: expanded ? expandedHeight : collapsedHeight
 
-    radius: expanded ? 29 : 23
+    radius: expanded ? 32 : height / 2
 
-    color: expanded ? "#0a0c10" : "#000000"
+    // Prune très sombre (pas de noir pur) + liseré de lumière
+    color: expanded ? "#241a2d" : "#2b2033"
 
-    border.width: 0
+    border.width: 1
+    border.color: Qt.rgba(1, 1, 1, 0.08)
 
     // ========================================================
     // Motion
@@ -98,10 +102,10 @@ Rectangle {
         // ----------------------------------------------------
 
         Rectangle {
-            Layout.preferredWidth: 27
-            Layout.preferredHeight: 27
+            Layout.preferredWidth: 26
+            Layout.preferredHeight: 26
 
-            radius: 13.5
+            radius: 13
 
             gradient: Gradient {
                 orientation: Gradient.Horizontal
@@ -117,14 +121,14 @@ Rectangle {
                 }
             }
 
-            Text {
+            Rectangle {
                 anchors.centerIn: parent
 
-                text: "✨"
+                width: 8
+                height: 8
+                radius: 4
 
-                color: "#ffffff"
-
-                font.pixelSize: 14
+                color: Qt.rgba(1, 1, 1, 0.92)
             }
         }
 
@@ -137,14 +141,13 @@ Rectangle {
 
             text:
                 island.unreadNotificationCount > 0
-                    ? "✨ Nova · "
-                        + island.unreadNotificationCount
+                    ? island.unreadNotificationCount
                         + (island.unreadNotificationCount === 1
                            ? " notification"
                            : " notifications")
-                    : "✨ Nova · Tout est calme"
+                    : "Tout est calme"
 
-            color: "#ffffff"
+            color: "#fbf3fd"
 
             font.pixelSize: 13
             font.weight: Font.DemiBold
@@ -163,9 +166,10 @@ Rectangle {
 
             text: Qt.formatTime(new Date(), "hh:mm")
 
-            color: Qt.rgba(1, 1, 1, 0.70)
+            color: Qt.rgba(1, 1, 1, 0.62)
 
             font.pixelSize: 12
+            font.weight: Font.Medium
         }
 
         // ----------------------------------------------------
@@ -190,14 +194,12 @@ Rectangle {
 
                 opacity: 0.45
 
-                Text {
+                NIcon {
                     anchors.centerIn: parent
 
-                    text: "▶"
-
-                    color: "#ffffff"
-
-                    font.pixelSize: 11
+                    name: "media-playback-start-symbolic"
+                    tint: "#ffffff"
+                    size: 14
                 }
             }
 
@@ -220,14 +222,12 @@ Rectangle {
                     }
                 }
 
-                Text {
+                NIcon {
                     anchors.centerIn: parent
 
-                    text: "🔔"
-
-                    color: "#ffffff"
-
-                    font.pixelSize: 12
+                    name: "notifications-symbolic"
+                    tint: "#ffffff"
+                    size: 15
                 }
 
                 MouseArea {

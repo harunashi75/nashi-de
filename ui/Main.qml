@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Window
+import QtQuick.Shapes
 
 import org.kde.layershell 1.0 as LayerShell
 
@@ -62,56 +63,65 @@ Window {
 
     // ------------------------------------------------------------
     // NDL Accent Palette
+    //
+    // Palette douce et chaleureuse (prune / lilas / sakura),
+    // dans l'esprit d'Airi Mini : jamais de couleur criarde,
+    // un accent lisible et un second ton pastel pour les dégradés.
     // ------------------------------------------------------------
 
     readonly property color accentColor:
         novaPalette === "mint"
-            ? "#35c7a2"
+            ? "#4fb99c"
             : novaPalette === "sky"
-                ? "#49bfe8"
-                : "#ff85a1"
+                ? "#6a9fe8"
+                : "#d66fa2"
 
     readonly property color accentSecondaryColor:
         novaPalette === "mint"
-            ? "#a8e6cf"
+            ? "#bfe9dc"
             : novaPalette === "sky"
-                ? "#91ddff"
-                : "#ffd166"
+                ? "#bfd8f7"
+                : "#f6b9d1"
 
     readonly property color accentSoftColor:
         novaPalette === "mint"
-            ? Qt.rgba(53 / 255, 199 / 255, 162 / 255, 0.18)
+            ? Qt.rgba(79 / 255, 185 / 255, 156 / 255, 0.18)
             : novaPalette === "sky"
-                ? Qt.rgba(73 / 255, 191 / 255, 232 / 255, 0.18)
-                : Qt.rgba(255 / 255, 133 / 255, 161 / 255, 0.18)
+                ? Qt.rgba(106 / 255, 159 / 255, 232 / 255, 0.18)
+                : Qt.rgba(214 / 255, 111 / 255, 162 / 255, 0.16)
 
     readonly property color accentSofterColor:
         novaPalette === "mint"
-            ? Qt.rgba(53 / 255, 199 / 255, 162 / 255, 0.08)
+            ? Qt.rgba(79 / 255, 185 / 255, 156 / 255, 0.08)
             : novaPalette === "sky"
-                ? Qt.rgba(73 / 255, 191 / 255, 232 / 255, 0.08)
-                : Qt.rgba(255 / 255, 133 / 255, 161 / 255, 0.08)
+                ? Qt.rgba(106 / 255, 159 / 255, 232 / 255, 0.08)
+                : Qt.rgba(214 / 255, 111 / 255, 162 / 255, 0.08)
 
     readonly property color glowColor:
         novaPalette === "mint"
-            ? Qt.rgba(53 / 255, 199 / 255, 162 / 255, 0.27)
+            ? Qt.rgba(79 / 255, 185 / 255, 156 / 255, 0.25)
             : novaPalette === "sky"
-                ? Qt.rgba(73 / 255, 191 / 255, 232 / 255, 0.28)
-                : Qt.rgba(255 / 255, 133 / 255, 161 / 255, 0.30)
+                ? Qt.rgba(106 / 255, 159 / 255, 232 / 255, 0.25)
+                : Qt.rgba(214 / 255, 111 / 255, 162 / 255, 0.25)
 
 
     // ------------------------------------------------------------
     // NDL Typography
+    //
+    // Encre prune plutôt que noir ou gris-bleu : plus doux à l'oeil.
     // ------------------------------------------------------------
 
     readonly property color textColor:
-        darkMode ? "#f8f9fa" : "#2b2d42"
+        darkMode ? "#f7eefa" : "#33253c"
 
     readonly property color mutedTextColor:
-        darkMode ? "#a0aab8" : "#7d8597"
+        darkMode ? "#bcaac6" : "#705e76"
 
     readonly property color subtleTextColor:
-        darkMode ? "#858e9c" : "#8b929d"
+        darkMode ? "#917f9c" : "#9a8aa3"
+
+    readonly property string serifFamily:
+        "Georgia, Noto Serif, Times New Roman, serif"
 
 
     // ------------------------------------------------------------
@@ -120,28 +130,28 @@ Window {
 
     readonly property color glassColor:
         darkMode
-            ? Qt.rgba(26 / 255, 29 / 255, 45 / 255, 0.65)
-            : Qt.rgba(255 / 255, 255 / 255, 255 / 255, 0.65)
+            ? Qt.rgba(38 / 255, 29 / 255, 48 / 255, 0.72)
+            : Qt.rgba(255 / 255, 250 / 255, 253 / 255, 0.74)
 
     readonly property color strongGlassColor:
         darkMode
-            ? Qt.rgba(26 / 255, 29 / 255, 45 / 255, 0.88)
-            : Qt.rgba(255 / 255, 255 / 255, 255 / 255, 0.85)
+            ? Qt.rgba(40 / 255, 31 / 255, 51 / 255, 0.93)
+            : Qt.rgba(255 / 255, 252 / 255, 254 / 255, 0.94)
 
     readonly property color cardColor:
         darkMode
             ? Qt.rgba(255 / 255, 255 / 255, 255 / 255, 0.06)
-            : Qt.rgba(255 / 255, 255 / 255, 255 / 255, 0.55)
+            : Qt.rgba(255 / 255, 255 / 255, 255 / 255, 0.64)
 
     readonly property color borderColor:
         darkMode
-            ? Qt.rgba(255 / 255, 255 / 255, 255 / 255, 0.12)
-            : Qt.rgba(255 / 255, 255 / 255, 255 / 255, 0.80)
+            ? Qt.rgba(255 / 255, 255 / 255, 255 / 255, 0.14)
+            : Qt.rgba(255 / 255, 255 / 255, 255 / 255, 0.90)
 
     readonly property color hairlineColor:
         darkMode
-            ? Qt.rgba(255 / 255, 255 / 255, 255 / 255, 0.08)
-            : Qt.rgba(43 / 255, 45 / 255, 66 / 255, 0.07)
+            ? Qt.rgba(255 / 255, 255 / 255, 255 / 255, 0.09)
+            : Qt.rgba(121 / 255, 85 / 255, 139 / 255, 0.14)
 
 
     // ------------------------------------------------------------
@@ -151,25 +161,25 @@ Window {
     readonly property color surfaceTintColor:
         novaPalette === "mint"
             ? Qt.rgba(215 / 255, 250 / 255, 238 / 255,
-                    darkMode ? 0.09 : 0.30)
+                    darkMode ? 0.08 : 0.30)
             : novaPalette === "sky"
-                ? Qt.rgba(215 / 255, 242 / 255, 255 / 255,
-                        darkMode ? 0.09 : 0.31)
-                : Qt.rgba(255 / 255, 221 / 255, 233 / 255,
-                        darkMode ? 0.09 : 0.30)
+                ? Qt.rgba(215 / 255, 232 / 255, 255 / 255,
+                        darkMode ? 0.08 : 0.30)
+                : Qt.rgba(255 / 255, 226 / 255, 238 / 255,
+                        darkMode ? 0.08 : 0.32)
 
     readonly property color dockColor:
         novaPalette === "mint"
             ? (darkMode
-                ? Qt.rgba(19 / 255, 42 / 255, 36 / 255, 0.76)
-                : Qt.rgba(232 / 255, 252 / 255, 245 / 255, 0.68))
+                ? Qt.rgba(24 / 255, 44 / 255, 40 / 255, 0.78)
+                : Qt.rgba(240 / 255, 252 / 255, 247 / 255, 0.76))
             : novaPalette === "sky"
                 ? (darkMode
-                    ? Qt.rgba(18 / 255, 35 / 255, 48 / 255, 0.76)
-                    : Qt.rgba(231 / 255, 247 / 255, 255 / 255, 0.69))
+                    ? Qt.rgba(26 / 255, 36 / 255, 58 / 255, 0.78)
+                    : Qt.rgba(241 / 255, 247 / 255, 255 / 255, 0.76))
                 : (darkMode
-                    ? Qt.rgba(39 / 255, 25 / 255, 36 / 255, 0.76)
-                    : Qt.rgba(255 / 255, 239 / 255, 245 / 255, 0.68))
+                    ? Qt.rgba(46 / 255, 31 / 255, 50 / 255, 0.78)
+                    : Qt.rgba(255 / 255, 245 / 255, 250 / 255, 0.76))
 
     readonly property color panelColor:
         surfaceTintColor
@@ -180,12 +190,14 @@ Window {
 
     // ------------------------------------------------------------
     // NDL Geometry
+    //
+    // Grands rayons : tout est arrondi, rien n'a d'angle vif.
     // ------------------------------------------------------------
 
-    readonly property int radiusSmall: 12
-    readonly property int radiusMedium: 18
-    readonly property int radiusLarge: 24
-    readonly property int radiusXLarge: 32
+    readonly property int radiusSmall: 14
+    readonly property int radiusMedium: 20
+    readonly property int radiusLarge: 28
+    readonly property int radiusXLarge: 36
 
 
     // ------------------------------------------------------------
@@ -233,103 +245,11 @@ Window {
 
         anchors.fill: parent
 
-        // --------------------------------------------------------
-        // Base wallpaper
-        // --------------------------------------------------------
-
+        // Base : un fond uni très doux, sur lequel on pose des lavis.
         Rectangle {
             anchors.fill: parent
 
-            gradient: Gradient {
-                orientation: Gradient.Horizontal
-
-                GradientStop {
-                    position: 0.0
-
-                    color:
-                        rootWindow.novaPalette === "mint"
-                            ? (rootWindow.darkMode ? "#102822" : "#dff9ef")
-                            : rootWindow.novaPalette === "sky"
-                                ? (rootWindow.darkMode ? "#102536" : "#def4ff")
-                                : (rootWindow.darkMode ? "#301d29" : "#ffe1eb")
-
-                    Behavior on color {
-                        ColorAnimation {
-                            duration: rootWindow.motionSlow
-                        }
-                    }
-                }
-
-                GradientStop {
-                    position: 0.48
-
-                    color:
-                        rootWindow.novaPalette === "mint"
-                            ? (rootWindow.darkMode ? "#151f23" : "#edf9f5")
-                            : rootWindow.novaPalette === "sky"
-                                ? (rootWindow.darkMode ? "#151d2b" : "#edf5ff")
-                                : (rootWindow.darkMode ? "#1d1828" : "#f5e8ff")
-
-                    Behavior on color {
-                        ColorAnimation {
-                            duration: rootWindow.motionSlow
-                        }
-                    }
-                }
-
-                GradientStop {
-                    position: 1.0
-
-                    color:
-                        rootWindow.novaPalette === "mint"
-                            ? (rootWindow.darkMode ? "#10151c" : "#e7f2ff")
-                            : rootWindow.novaPalette === "sky"
-                                ? (rootWindow.darkMode ? "#10141f" : "#eee9ff")
-                                : (rootWindow.darkMode ? "#111520" : "#e7f0ff")
-
-                    Behavior on color {
-                        ColorAnimation {
-                            duration: rootWindow.motionSlow
-                        }
-                    }
-                }
-            }
-        }
-
-        // --------------------------------------------------------
-        // Primary atmosphere
-        // --------------------------------------------------------
-
-        Rectangle {
-            width: parent.width * 0.72
-            height: width
-
-            x: -width * 0.30
-            y: -height * 0.42
-
-            radius: width / 2
-
-            color:
-                rootWindow.novaPalette === "mint"
-                    ? Qt.rgba(
-                        53 / 255,
-                        199 / 255,
-                        162 / 255,
-                        rootWindow.darkMode ? 0.16 : 0.24
-                    )
-                    : rootWindow.novaPalette === "sky"
-                        ? Qt.rgba(
-                            73 / 255,
-                            191 / 255,
-                            232 / 255,
-                            rootWindow.darkMode ? 0.17 : 0.25
-                        )
-                        : Qt.rgba(
-                            255 / 255,
-                            133 / 255,
-                            161 / 255,
-                            rootWindow.darkMode ? 0.18 : 0.28
-                        )
+            color: rootWindow.darkMode ? "#1a1421" : "#f6eaf3"
 
             Behavior on color {
                 ColorAnimation {
@@ -338,108 +258,89 @@ Window {
             }
         }
 
-        // --------------------------------------------------------
-        // Secondary atmosphere
-        // --------------------------------------------------------
+        // Lavis radiaux (même recette que le fond d'Airi Mini).
+        component Wash: Shape {
+            id: wash
 
-        Rectangle {
-            width: parent.width * 0.62
-            height: width
+            property real cx: 0.5
+            property real cy: 0.5
+            property real reach: 0.6
+            property color tint: "#ffffff"
 
-            x: parent.width * 0.58
-            y: -height * 0.24
-
-            radius: width / 2
-
-            color:
-                rootWindow.novaPalette === "mint"
-                    ? Qt.rgba(
-                        168 / 255,
-                        230 / 255,
-                        207 / 255,
-                        rootWindow.darkMode ? 0.10 : 0.34
-                    )
-                    : rootWindow.novaPalette === "sky"
-                        ? Qt.rgba(
-                            145 / 255,
-                            221 / 255,
-                            255 / 255,
-                            rootWindow.darkMode ? 0.11 : 0.36
-                        )
-                        : Qt.rgba(
-                            255 / 255,
-                            209 / 255,
-                            102 / 255,
-                            rootWindow.darkMode ? 0.10 : 0.30
-                        )
-
-            Behavior on color {
-                ColorAnimation {
-                    duration: rootWindow.motionSlow
-                }
-            }
-        }
-
-        // --------------------------------------------------------
-        // Lower ambient bloom
-        // --------------------------------------------------------
-
-        Rectangle {
-            width: parent.width * 0.70
-            height: width
-
-            x: parent.width * 0.43
-            y: parent.height * 0.55
-
-            radius: width / 2
-
-            color:
-                rootWindow.novaPalette === "mint"
-                    ? Qt.rgba(
-                        180 / 255,
-                        225 / 255,
-                        255 / 255,
-                        rootWindow.darkMode ? 0.08 : 0.25
-                    )
-                    : rootWindow.novaPalette === "sky"
-                        ? Qt.rgba(
-                            196 / 255,
-                            179 / 255,
-                            255 / 255,
-                            rootWindow.darkMode ? 0.09 : 0.27
-                        )
-                        : Qt.rgba(
-                            181 / 255,
-                            206 / 255,
-                            255 / 255,
-                            rootWindow.darkMode ? 0.09 : 0.27
-                        )
-
-            Behavior on color {
-                ColorAnimation {
-                    duration: rootWindow.motionSlow
-                }
-            }
-        }
-
-        // --------------------------------------------------------
-        // Soft center veil
-        // Gives Nova the milky / dreamy NDL atmosphere
-        // --------------------------------------------------------
-
-        Rectangle {
             anchors.fill: parent
 
-            color:
-                rootWindow.darkMode
-                    ? Qt.rgba(8 / 255, 10 / 255, 17 / 255, 0.08)
-                    : Qt.rgba(255 / 255, 255 / 255, 255 / 255, 0.10)
+            ShapePath {
+                strokeWidth: -1
+                strokeColor: "transparent"
 
-            Behavior on color {
-                ColorAnimation {
-                    duration: rootWindow.motionSlow
+                fillGradient: RadialGradient {
+                    centerX: wash.width * wash.cx
+                    centerY: wash.height * wash.cy
+                    focalX: centerX
+                    focalY: centerY
+                    centerRadius: wash.width * wash.reach
+
+                    GradientStop {
+                        position: 0
+                        color: wash.tint
+                    }
+
+                    GradientStop {
+                        position: 1
+                        color: Qt.rgba(
+                            wash.tint.r, wash.tint.g, wash.tint.b, 0
+                        )
+                    }
                 }
+
+                startX: 0
+                startY: 0
+
+                PathLine { x: wash.width; y: 0 }
+                PathLine { x: wash.width; y: wash.height }
+                PathLine { x: 0; y: wash.height }
+                PathLine { x: 0; y: 0 }
             }
+        }
+
+        // Rose sakura, en haut à gauche
+        Wash {
+            cx: 0.06
+            cy: 0.05
+            reach: 0.62
+            tint: rootWindow.darkMode
+                ? Qt.rgba(120 / 255, 52 / 255, 96 / 255, 0.55)
+                : Qt.rgba(247 / 255, 205 / 255, 226 / 255, 0.95)
+        }
+
+        // Lilas, en bas à droite
+        Wash {
+            cx: 0.95
+            cy: 0.95
+            reach: 0.58
+            tint: rootWindow.darkMode
+                ? Qt.rgba(70 / 255, 56 / 255, 130 / 255, 0.55)
+                : Qt.rgba(214 / 255, 204 / 255, 244 / 255, 0.95)
+        }
+
+        // Pêche, très léger, en haut à droite
+        Wash {
+            cx: 0.88
+            cy: 0.1
+            reach: 0.36
+            tint: rootWindow.darkMode
+                ? Qt.rgba(140 / 255, 70 / 255, 80 / 255, 0.22)
+                : Qt.rgba(253 / 255, 224 / 255, 214 / 255, 0.75)
+        }
+
+        // Halo central, pour que le milieu respire
+        Wash {
+            cx: 0.5
+            cy: 0.42
+            reach: 0.42
+            tint: rootWindow.darkMode
+                ? Qt.rgba(255 / 255, 255 / 255, 255 / 255, 0.03)
+                : Qt.rgba(255 / 255, 255 / 255, 255 / 255, 0.45)
         }
     }
 

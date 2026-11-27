@@ -7,10 +7,10 @@ Rectangle {
     readonly property var novaRoot:
         Window.window
 
-    height: 69
-    radius: 21
+    height: 72
+    radius: 32
 
-    width: dockLayout.implicitWidth + 22
+    width: dockLayout.implicitWidth + 28
 
     color: novaRoot && novaRoot.dockColor !== undefined
         ? novaRoot.dockColor
@@ -45,15 +45,15 @@ Rectangle {
         id: dockLayout
 
         anchors.centerIn: parent
-        spacing: 8
+        spacing: 10
 
         // ========================================================
         // Nova Launcher
         // ========================================================
 
         DockItem {
-            fallbackText: "✨"
-            tooltipText: "Nova Launcher"
+            brand: true
+            tooltipText: "Lanceur Nashi"
 
             accentColor: dockRoot.novaAccent
             borderColor: dockRoot.novaBorder
@@ -163,10 +163,12 @@ Rectangle {
         // ========================================================
 
         Rectangle {
-            Layout.preferredWidth: 1
-            Layout.preferredHeight: 36
+            Layout.preferredWidth: 2
+            Layout.preferredHeight: 30
 
-            color: dockRoot.novaBorder
+            radius: 1
+
+            color: Qt.rgba(0.47, 0.33, 0.55, 0.16)
         }
 
         // ========================================================
@@ -174,8 +176,8 @@ Rectangle {
         // ========================================================
 
         DockItem {
-            fallbackText: "⚙️"
-            tooltipText: "Settings"
+            symbolIcon: "preferences-system-symbolic"
+            tooltipText: "Réglages"
 
             accentColor: dockRoot.novaAccent
             borderColor: dockRoot.novaBorder
@@ -190,8 +192,8 @@ Rectangle {
         // ========================================================
 
         DockItem {
-            fallbackText: "⏻"
-            tooltipText: "Quitter Nova"
+            symbolIcon: "system-shutdown-symbolic"
+            tooltipText: "Quitter Nashi"
 
             accentColor: dockRoot.novaAccent
             borderColor: dockRoot.novaBorder

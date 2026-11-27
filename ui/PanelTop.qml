@@ -7,8 +7,8 @@ Rectangle {
     readonly property var novaRoot:
         Window.window
 
-    height: 46
-    radius: 15
+    height: 48
+    radius: height / 2
 
     // Main.qml fournit ces couleurs via le parent.
     color: novaRoot && novaRoot.glassColor !== undefined
@@ -76,33 +76,84 @@ Rectangle {
         RowLayout {
             spacing: 10
 
-            Text {
-                text: "✨"
-                color: panelRoot.novaText
-                font.pixelSize: 18
-                verticalAlignment: Text.AlignVCenter
+            // Marque : pastille dégradée + nom en serif
+            Rectangle {
+                Layout.preferredWidth: 26
+                Layout.preferredHeight: 26
+
+                radius: 9
+
+                gradient: Gradient {
+                    orientation: Gradient.Horizontal
+
+                    GradientStop {
+                        position: 0
+                        color: panelRoot.novaRoot
+                            ? panelRoot.novaRoot.accentSecondaryColor
+                            : "#f6b9d1"
+                    }
+
+                    GradientStop {
+                        position: 1
+                        color: panelRoot.novaRoot
+                            ? panelRoot.novaRoot.accentColor
+                            : "#d66fa2"
+                    }
+                }
+
+                Rectangle {
+                    anchors.centerIn: parent
+                    width: 8
+                    height: 8
+                    radius: 4
+                    color: Qt.rgba(1, 1, 1, 0.9)
+                }
             }
 
-            Text {
-                text: "Nova"
-                color: panelRoot.novaText
-                font.pixelSize: 14
-                font.bold: true
+            RowLayout {
+                spacing: 4
 
-                verticalAlignment: Text.AlignVCenter
+                Text {
+                    text: "Nashi"
+                    color: panelRoot.novaText
+
+                    font.family: panelRoot.novaRoot
+                        ? panelRoot.novaRoot.serifFamily
+                        : "serif"
+                    font.pixelSize: 17
+                    font.letterSpacing: -0.4
+
+                    verticalAlignment: Text.AlignVCenter
+                }
+
+                Text {
+                    text: "DE"
+                    color: panelRoot.novaRoot
+                        ? panelRoot.novaRoot.accentColor
+                        : "#d66fa2"
+
+                    font.family: panelRoot.novaRoot
+                        ? panelRoot.novaRoot.serifFamily
+                        : "serif"
+                    font.pixelSize: 10
+                    font.italic: true
+
+                    Layout.alignment: Qt.AlignBottom
+                    Layout.bottomMargin: 2
+                }
             }
 
             Rectangle {
                 id: searchButton
 
-                Layout.preferredWidth: 310
-                Layout.preferredHeight: 32
+                Layout.preferredWidth: 320
+                Layout.preferredHeight: 34
 
-                radius: 10
+                radius: height / 2
 
                 color: searchMouseArea.containsMouse
-                    ? Qt.rgba(0.5, 0.5, 0.5, 0.13)
-                    : Qt.rgba(0.5, 0.5, 0.5, 0.08)
+                    ? Qt.rgba(1, 1, 1, panelRoot.novaRoot && panelRoot.novaRoot.darkMode ? 0.12 : 0.85)
+                    : Qt.rgba(1, 1, 1, panelRoot.novaRoot && panelRoot.novaRoot.darkMode ? 0.07 : 0.55)
 
                 border.color: panelRoot.novaHairline
                 border.width: 1
@@ -115,31 +166,32 @@ Rectangle {
 
                 RowLayout {
                     anchors.fill: parent
-                    anchors.leftMargin: 10
+                    anchors.leftMargin: 14
                     anchors.rightMargin: 8
 
                     spacing: 8
 
-                    Text {
-                        text: "🔎"
-                        font.pixelSize: 15
+                    NIcon {
+                        name: "system-search-symbolic"
+                        tint: panelRoot.novaMuted
+                        size: 15
                     }
 
                     Text {
                         Layout.fillWidth: true
 
-                        text: "Search applications…"
+                        text: "Rechercher une application…"
                         color: panelRoot.novaMuted
-                        font.pixelSize: 11
+                        font.pixelSize: 12
 
                         elide: Text.ElideRight
                     }
 
                     Rectangle {
-                        implicitWidth: shortcutText.implicitWidth + 12
-                        implicitHeight: 21
+                        implicitWidth: shortcutText.implicitWidth + 14
+                        implicitHeight: 22
 
-                        radius: 6
+                        radius: height / 2
 
                         color: Qt.rgba(
                             0.5,
@@ -195,47 +247,44 @@ Rectangle {
             spacing: 10
 
             // Réseau
-            Text {
-                text: {
-                    if (
-                        NetworkControl
-                        && NetworkControl.networkType === "Wired"
-                    ) {
-                        return "📶 Wired"
-                    }
+            RowLayout {
+                spacing: 6
 
-                    return "🛜 Wi-Fi"
+                NIcon {
+                    name: NetworkControl
+                          && NetworkControl.networkType === "Wired"
+                        ? "network-wired-symbolic"
+                        : "network-wireless-symbolic"
+                    tint: panelRoot.novaMuted
+                    size: 16
                 }
 
-                color: panelRoot.novaMuted
-                font.pixelSize: 11
+                Text {
+                    text: NetworkControl
+                          && NetworkControl.networkType === "Wired"
+                        ? "Filaire"
+                        : "Wi-Fi"
+
+                    color: panelRoot.novaMuted
+                    font.pixelSize: 12
+                }
             }
 
             // Volume
-            Text {
-                text: {
-                    const volume =
-                        AudioControl
-                            ? AudioControl.volume
-                            : 70
+            NIcon {
+                readonly property int volume:
+                    AudioControl ? AudioControl.volume : 70
 
-                    if (volume === 0) {
-                        return "🔇"
-                    }
+                name: volume === 0
+                    ? "audio-volume-muted-symbolic"
+                    : volume < 35
+                        ? "audio-volume-low-symbolic"
+                        : volume < 70
+                            ? "audio-volume-medium-symbolic"
+                            : "audio-volume-high-symbolic"
 
-                    if (volume < 35) {
-                        return "🔈"
-                    }
-
-                    if (volume < 70) {
-                        return "🔉"
-                    }
-
-                    return "🔊"
-                }
-
-                color: panelRoot.novaMuted
-                font.pixelSize: 13
+                tint: panelRoot.novaMuted
+                size: 17
             }
 
             // ====================================================
@@ -245,14 +294,14 @@ Rectangle {
             Rectangle {
                 id: notificationButton
 
-                Layout.preferredWidth: 32
-                Layout.preferredHeight: 32
+                Layout.preferredWidth: 34
+                Layout.preferredHeight: 34
 
-                radius: 9
+                radius: width / 2
 
                 color:
                     notificationMouseArea.containsMouse
-                        ? Qt.rgba(0.5, 0.5, 0.5, 0.10)
+                        ? Qt.rgba(0.5, 0.35, 0.55, 0.12)
                         : "transparent"
 
                 Behavior on color {
@@ -261,13 +310,12 @@ Rectangle {
                     }
                 }
 
-                Text {
+                NIcon {
                     anchors.centerIn: parent
 
-                    text: "🔔"
-
-                    color: panelRoot.novaMuted
-                    font.pixelSize: 14
+                    name: "notifications-symbolic"
+                    tint: panelRoot.novaMuted
+                    size: 17
                 }
 
                 // ========================================================
@@ -340,14 +388,18 @@ Rectangle {
             Rectangle {
                 id: clockButton
 
-                implicitWidth: clockRow.implicitWidth + 18
-                implicitHeight: 32
+                implicitWidth: clockRow.implicitWidth + 24
+                implicitHeight: 34
 
-                radius: 9
+                radius: height / 2
 
                 color: clockMouseArea.containsMouse
-                    ? Qt.rgba(0.5, 0.5, 0.5, 0.10)
-                    : "transparent"
+                    ? (panelRoot.novaRoot
+                        ? panelRoot.novaRoot.accentSoftColor
+                        : Qt.rgba(0.8, 0.4, 0.6, 0.16))
+                    : (panelRoot.novaRoot
+                        ? panelRoot.novaRoot.accentSofterColor
+                        : Qt.rgba(0.8, 0.4, 0.6, 0.08))
 
                 Behavior on color {
                     ColorAnimation {
@@ -365,7 +417,8 @@ Rectangle {
                         id: clockText
 
                         color: panelRoot.novaText
-                        font.pixelSize: 11
+                        font.pixelSize: 12
+                        font.weight: Font.DemiBold
 
                         Timer {
                             interval: 1000

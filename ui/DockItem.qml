@@ -9,6 +9,21 @@ Item {
 
     property string iconName: ""
     property string fallbackText: "❓"
+
+    // Icône symbolique du thème (monochrome, teintée), pour les
+    // boutons propres à Nashi (lanceur, réglages, quitter).
+    property string symbolIcon: ""
+
+    // Tuile de marque Nashi (dégradé + pastille), pour le lanceur.
+    property bool brand: false
+    readonly property var novaRoot: Window.window
+    readonly property bool dark:
+        novaRoot && novaRoot.darkMode === true
+
+    property color symbolTint:
+        novaRoot && novaRoot.mutedTextColor !== undefined
+            ? novaRoot.mutedTextColor
+            : "#705e76"
     property string tooltipText: ""
 
     property bool isRunning: false
@@ -31,11 +46,12 @@ Item {
 
         anchors.fill: parent
 
-        radius: 15
+        radius: 17
 
+        // Pastille claire et douce (ni gris, ni sombre)
         color: mouseArea.containsMouse
-            ? Qt.rgba(0.5, 0.5, 0.5, 0.18)
-            : Qt.rgba(0.5, 0.5, 0.5, 0.12)
+            ? Qt.rgba(1, 1, 1, itemRoot.dark ? 0.16 : 0.78)
+            : Qt.rgba(1, 1, 1, itemRoot.dark ? 0.08 : 0.50)
 
         border.color: itemRoot.borderColor
         border.width: 1
@@ -100,6 +116,51 @@ Item {
         // Emoji Nova
         // ========================================================
 
+        Rectangle {
+            anchors.centerIn: parent
+
+            width: 33
+            height: 33
+            radius: 12
+
+            visible: itemRoot.brand
+
+            gradient: Gradient {
+                orientation: Gradient.Horizontal
+
+                GradientStop {
+                    position: 0
+                    color: itemRoot.novaRoot
+                           && itemRoot.novaRoot.accentSecondaryColor !== undefined
+                        ? itemRoot.novaRoot.accentSecondaryColor
+                        : "#f6b9d1"
+                }
+
+                GradientStop {
+                    position: 1
+                    color: itemRoot.accentColor
+                }
+            }
+
+            Rectangle {
+                anchors.centerIn: parent
+                width: 11
+                height: 11
+                radius: 5.5
+                color: Qt.rgba(1, 1, 1, 0.92)
+            }
+        }
+
+        NIcon {
+            anchors.centerIn: parent
+
+            name: itemRoot.symbolIcon
+            tint: itemRoot.symbolTint
+            size: 24
+
+            visible: itemRoot.symbolIcon !== ""
+        }
+
         Text {
             anchors.centerIn: parent
 
@@ -108,6 +169,8 @@ Item {
             font.pixelSize: 24
 
             visible: !iconBtn.visible
+                     && itemRoot.symbolIcon === ""
+                     && !itemRoot.brand
         }
 
         // ========================================================
@@ -208,12 +271,40 @@ Item {
         }
     }
 
-    ToolTip.visible:
-        mouseArea.containsMouse
-        && itemRoot.tooltipText !== ""
+    ToolTip {
+        id: tip
 
-    ToolTip.text:
-        itemRoot.tooltipText
+        visible: mouseArea.containsMouse
+                 && itemRoot.tooltipText !== ""
+        delay: 350
+        text: itemRoot.tooltipText
 
-    ToolTip.delay: 400
+        // Au-dessus de l'icône (qui monte au survol)
+        y: -height - 14
+        x: (itemRoot.width - width) / 2
+
+        padding: 9
+        leftPadding: 14
+        rightPadding: 14
+
+        contentItem: Text {
+            text: tip.text
+            font.pixelSize: 12
+            font.weight: Font.Medium
+            color: itemRoot.novaRoot
+                   && itemRoot.novaRoot.textColor !== undefined
+                ? itemRoot.novaRoot.textColor
+                : "#33253c"
+        }
+
+        background: Rectangle {
+            radius: height / 2
+            color: itemRoot.novaRoot
+                   && itemRoot.novaRoot.strongGlassColor !== undefined
+                ? itemRoot.novaRoot.strongGlassColor
+                : Qt.rgba(1, 1, 1, 0.95)
+            border.width: 1
+            border.color: itemRoot.borderColor
+        }
+    }
 }

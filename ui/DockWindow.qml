@@ -37,6 +37,7 @@ Window {
     // ------------------------------------------------------------
 
     readonly property color accentColor: shell.accentColor
+    readonly property color accentSecondaryColor: shell.accentSecondaryColor
     readonly property color borderColor: shell.borderColor
     readonly property color cardColor: shell.cardColor
     readonly property color dockColor: shell.dockColor

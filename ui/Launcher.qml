@@ -8,7 +8,7 @@ Rectangle {
     width: 620
     height: 440
 
-    radius: 19
+    radius: 32
     z: 99
     visible: false
 
@@ -53,6 +53,9 @@ Rectangle {
         novaRoot && novaRoot.accentColor !== undefined
             ? novaRoot.accentColor
             : "#007aff"
+
+    readonly property bool dark:
+        novaRoot && novaRoot.darkMode === true
 
     color: novaGlass
 
@@ -161,9 +164,9 @@ Rectangle {
         id: contentColumn
 
         anchors.fill: parent
-        anchors.margins: 12
+        anchors.margins: 16
 
-        spacing: 8
+        spacing: 10
 
         // ========================================================
         // Recherche
@@ -171,18 +174,13 @@ Rectangle {
 
         Rectangle {
             Layout.fillWidth: true
-            Layout.preferredHeight: 46
+            Layout.preferredHeight: 50
 
-            radius: 12
+            radius: height / 2
 
-            color: Qt.rgba(
-                0.5,
-                0.5,
-                0.5,
-                searchInput.activeFocus
-                    ? 0.13
-                    : 0.09
-            )
+            color: launcherRoot.dark
+                ? Qt.rgba(1, 1, 1, searchInput.activeFocus ? 0.11 : 0.07)
+                : Qt.rgba(1, 1, 1, searchInput.activeFocus ? 0.95 : 0.65)
 
             border.color:
                 searchInput.activeFocus
@@ -190,7 +188,7 @@ Rectangle {
                         novaAccent.r,
                         novaAccent.g,
                         novaAccent.b,
-                        0.40
+                        0.55
                     )
                     : novaHairline
 
@@ -205,14 +203,15 @@ Rectangle {
             RowLayout {
                 anchors.fill: parent
 
-                anchors.leftMargin: 14
-                anchors.rightMargin: 12
+                anchors.leftMargin: 18
+                anchors.rightMargin: 14
 
-                spacing: 9
+                spacing: 10
 
-                Text {
-                    text: "🔎"
-                    font.pixelSize: 17
+                NIcon {
+                    name: "system-search-symbolic"
+                    tint: launcherRoot.novaMuted
+                    size: 18
                 }
 
                 TextField {
@@ -222,7 +221,7 @@ Rectangle {
                     Layout.fillHeight: true
 
                     placeholderText:
-                        "Search applications…"
+                        "Rechercher une application…"
 
                     placeholderTextColor:
                         launcherRoot.novaMuted
@@ -230,7 +229,7 @@ Rectangle {
                     color:
                         launcherRoot.novaText
 
-                    font.pixelSize: 14
+                    font.pixelSize: 15
 
                     background: null
 
@@ -248,11 +247,11 @@ Rectangle {
 
                 Rectangle {
                     implicitWidth:
-                        escapeText.implicitWidth + 12
+                        escapeText.implicitWidth + 16
 
-                    implicitHeight: 22
+                    implicitHeight: 24
 
-                    radius: 6
+                    radius: height / 2
 
                     color:
                         Qt.rgba(
@@ -277,7 +276,7 @@ Rectangle {
                         color:
                             launcherRoot.novaSubtle
 
-                        font.pixelSize: 9
+                        font.pixelSize: 10
                     }
                 }
             }
@@ -299,27 +298,27 @@ Rectangle {
                 text:
                     searchInput.text === ""
                         ? "Applications"
-                        : "Search results"
+                        : "Résultats"
 
                 color:
                     launcherRoot.novaMuted
 
-                font.pixelSize: 11
-                font.bold: true
+                font.pixelSize: 12
+                font.weight: Font.DemiBold
             }
 
             Text {
                 text:
                     appGrid.count + (
                         appGrid.count === 1
-                            ? " app"
-                            : " apps"
+                            ? " application"
+                            : " applications"
                     )
 
                 color:
                     launcherRoot.novaSubtle
 
-                font.pixelSize: 9
+                font.pixelSize: 11
             }
         }
 
@@ -333,8 +332,8 @@ Rectangle {
             Layout.fillWidth: true
             Layout.fillHeight: true
 
-            cellWidth: 99
-            cellHeight: 94
+            cellWidth: 98
+            cellHeight: 100
 
             clip: true
 
@@ -371,7 +370,7 @@ Rectangle {
                     anchors.fill: parent
                     anchors.margins: 3
 
-                    radius: 11
+                    radius: 22
 
                     color:
                         gridMouse.containsMouse
@@ -402,25 +401,16 @@ Rectangle {
                             Layout.alignment:
                                 Qt.AlignHCenter
 
-                            width: 52
-                            height: 52
+                            width: 56
+                            height: 56
 
-                            radius: 14
+                            radius: 19
 
-                            color:
-                                gridMouse.containsMouse
-                                    ? Qt.rgba(
-                                        0.5,
-                                        0.5,
-                                        0.5,
-                                        0.13
-                                    )
-                                    : Qt.rgba(
-                                        0.5,
-                                        0.5,
-                                        0.5,
-                                        0.07
-                                    )
+                            color: launcherRoot.dark
+                                ? Qt.rgba(1, 1, 1,
+                                    gridMouse.containsMouse ? 0.14 : 0.08)
+                                : Qt.rgba(1, 1, 1,
+                                    gridMouse.containsMouse ? 0.95 : 0.70)
 
                             border.color:
                                 launcherRoot.novaHairline
@@ -470,10 +460,10 @@ Rectangle {
                             // ⭐ Favori :
                             // emoji volontairement conservé.
                             Rectangle {
-                                width: 19
-                                height: 19
+                                width: 18
+                                height: 18
 
-                                radius: 10
+                                radius: 9
 
                                 anchors.top:
                                     parent.top
@@ -488,20 +478,21 @@ Rectangle {
                                     delegateItem.favorite
 
                                 color:
-                                    launcherRoot.novaGlass
+                                    launcherRoot.novaAccent
 
                                 border.color:
-                                    launcherRoot.novaBorder
+                                    launcherRoot.novaGlass
 
-                                border.width: 1
+                                border.width: 2
 
                                 Text {
                                     anchors.centerIn:
                                         parent
 
-                                    text: "⭐"
+                                    text: "★"
+                                    color: "white"
 
-                                    font.pixelSize: 11
+                                    font.pixelSize: 10
                                 }
                             }
                         }
@@ -521,9 +512,11 @@ Rectangle {
                             color:
                                 launcherRoot.novaText
 
-                            font.pixelSize: 11
-                            font.bold:
+                            font.pixelSize: 12
+                            font.weight:
                                 gridMouse.containsMouse
+                                    ? Font.DemiBold
+                                    : Font.Normal
 
                             elide:
                                 Text.ElideRight
@@ -582,8 +575,8 @@ Rectangle {
 
                 text:
                     searchInput.text === ""
-                        ? "✨ No applications"
-                        : "🔎 No results"
+                        ? "Aucune application"
+                        : "Aucun résultat"
 
                 color:
                     launcherRoot.novaMuted
@@ -611,23 +604,24 @@ Rectangle {
             Text {
                 Layout.fillWidth: true
 
-                text:
-                    "✨ Nova"
+                text: "Nashi"
 
-                color:
-                    launcherRoot.novaSubtle
+                color: launcherRoot.novaMuted
 
-                font.pixelSize: 9
+                font.family: launcherRoot.novaRoot
+                    && launcherRoot.novaRoot.serifFamily !== undefined
+                    ? launcherRoot.novaRoot.serifFamily
+                    : "serif"
+                font.pixelSize: 13
             }
 
             Text {
-                text:
-                    "Right click ⭐ Favorite"
+                text: "Clic droit pour épingler une application"
 
                 color:
                     launcherRoot.novaSubtle
 
-                font.pixelSize: 9
+                font.pixelSize: 11
             }
         }
     }

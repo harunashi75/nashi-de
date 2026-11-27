@@ -25,7 +25,7 @@ Window {
     // Géométrie
     // ------------------------------------------------------------
 
-    readonly property int barHeight: 46
+    readonly property int barHeight: 48
     readonly property int topGap: 10
     readonly property int sideGap: 12
 
@@ -46,6 +46,11 @@ Window {
     // ------------------------------------------------------------
 
     readonly property color accentColor: shell.accentColor
+    readonly property color accentSecondaryColor: shell.accentSecondaryColor
+    readonly property color accentSoftColor: shell.accentSoftColor
+    readonly property color accentSofterColor: shell.accentSofterColor
+    readonly property string serifFamily: shell.serifFamily
+    readonly property bool darkMode: shell.darkMode
     readonly property color glassColor: shell.glassColor
     readonly property color strongGlassColor: shell.strongGlassColor
     readonly property color borderColor: shell.borderColor

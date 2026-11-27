@@ -463,12 +463,28 @@ Window {
     }
 
     // ============================================================
-    // Nashi Shell
+    // Widgets du bureau (couche Background, sous les fenêtres)
     // ============================================================
 
-    // Le panneau du haut est une surface layer-shell séparée.
-    PanelWindow {
-        id: topPanel
+    ClockCard {
+        anchors.left: parent.left
+        anchors.leftMargin: 24
+        anchors.top: parent.top
+        anchors.topMargin: 76
+
+        textColor: rootWindow.textColor
+        mutedColor: rootWindow.mutedTextColor
+        glassColor: rootWindow.glassColor
+        borderColor: rootWindow.borderColor
+    }
+
+    // ============================================================
+    // Nashi Shell : surfaces layer-shell séparées
+    // ============================================================
+
+    // Haut : île dynamique au centre, pastille d'état à droite
+    TopWindow {
+        id: topBar
 
         shell: rootWindow
 
@@ -476,13 +492,24 @@ Window {
         onOpenNotifications: popups.toggleNotifications()
     }
 
+    // Droite : étagère (centre de contrôle, notifications, thème)
+    ShelfWindow {
+        id: shelf
+
+        shell: rootWindow
+
+        onControlCenterRequested: popups.toggleQuickSettings()
+        onNotificationsRequested: popups.toggleNotifications()
+    }
+
+    // Popups : à gauche de l'étagère, sous la ligne de l'île
     PopupsWindow {
         id: popups
 
         shell: rootWindow
 
-        topOffset: topPanel.reservedZone + 12
-        rightOffset: topPanel.sideGap
+        topOffset: shelf.topOffset
+        rightOffset: shelf.sideOffset + shelf.width + 12
     }
 
     Connections {
@@ -493,8 +520,12 @@ Window {
         }
     }
 
-    // Le dock et le sélecteur de fenêtres sont des surfaces
-    // layer-shell séparées.
+    LauncherWindow {
+        id: launcherWindow
+
+        shell: rootWindow
+    }
+
     PickerWindow {
         id: windowPicker
 
@@ -506,8 +537,7 @@ Window {
 
         shell: rootWindow
 
-        onToggleLauncher:
-            topPanel.triggerLauncher()
+        onToggleLauncher: launcherWindow.toggle()
 
         onWindowPickerRequested:
             function(windows, appName, appIcon, desktopId) {

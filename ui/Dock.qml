@@ -159,6 +159,79 @@ Rectangle {
         }
 
         // ========================================================
+        // Recherche (la seule barre de recherche visible : comme la
+        // maquette, elle vit dans le dock et ouvre le lanceur)
+        // ========================================================
+
+        Rectangle {
+            id: searchPill
+
+            Layout.preferredWidth: 200
+            Layout.preferredHeight: 49
+
+            radius: 17
+
+            readonly property bool dark:
+                dockRoot.nashiRoot
+                && dockRoot.nashiRoot.darkMode === true
+
+            color: searchMouse.containsMouse
+                ? Qt.rgba(1, 1, 1, dark ? 0.16 : 0.85)
+                : Qt.rgba(1, 1, 1, dark ? 0.08 : 0.55)
+
+            border.color: dockRoot.nashiBorder
+            border.width: 1
+
+            Behavior on color {
+                ColorAnimation {
+                    duration: 140
+                }
+            }
+
+            Row {
+                anchors.left: parent.left
+                anchors.leftMargin: 16
+                anchors.verticalCenter: parent.verticalCenter
+
+                spacing: 10
+
+                NIcon {
+                    anchors.verticalCenter: parent.verticalCenter
+
+                    name: "system-search-symbolic"
+                    tint: dockRoot.nashiRoot
+                        && dockRoot.nashiRoot.mutedTextColor !== undefined
+                        ? dockRoot.nashiRoot.mutedTextColor
+                        : "#705e76"
+                    size: 16
+                }
+
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+
+                    text: "Rechercher dans Nashi"
+
+                    color: dockRoot.nashiRoot
+                        && dockRoot.nashiRoot.mutedTextColor !== undefined
+                        ? dockRoot.nashiRoot.mutedTextColor
+                        : "#705e76"
+                    font.pixelSize: 12
+                }
+            }
+
+            MouseArea {
+                id: searchMouse
+
+                anchors.fill: parent
+
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+
+                onClicked: dockRoot.toggleLauncher()
+            }
+        }
+
+        // ========================================================
         // Séparation
         // ========================================================
 

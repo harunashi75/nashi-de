@@ -75,8 +75,11 @@ qt_add_qml_module(nashi-desktop
         ui/PopupsWindow.qml
         ui/DockItem.qml
         ui/Launcher.qml
-        ui/PanelTop.qml
-        ui/PanelWindow.qml
+        ui/StatusPill.qml
+        ui/ClockCard.qml
+        ui/LauncherWindow.qml
+        ui/ShelfWindow.qml
+        ui/TopWindow.qml
         ui/NIcon.qml
         ui/NSlider.qml
         ui/QuickSettings.qml

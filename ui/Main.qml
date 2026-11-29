@@ -3,8 +3,6 @@ import QtQuick.Window
 
 import org.kde.layershell 1.0 as LayerShell
 
-import "notifications"
-import "island"
 import NashiUI
 
 Window {

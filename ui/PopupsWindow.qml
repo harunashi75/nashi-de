@@ -3,7 +3,6 @@ import QtQuick.Window
 
 import org.kde.layershell 1.0 as LayerShell
 
-import "notifications"
 import NashiUI
 
 // Réglages rapides, centre de notifications et popup de notification :
@@ -67,14 +66,6 @@ Window {
         anchors.right: parent.right
 
         visible: false
-
-        textColor: Theme.textColor
-        mutedColor: Theme.mutedTextColor
-        accentColor: Theme.accentColor
-
-        surfaceColor: Theme.strongGlassColor
-        cardColor: Theme.cardColor
-        hairlineColor: Theme.hairlineColor
     }
 
     NotificationPopup {

@@ -35,7 +35,6 @@ Window {
         mode = ""
     }
 
-
     visible: mode !== ""
     title: "Nashi Dock Popup"
     color: "transparent"

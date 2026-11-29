@@ -13,43 +13,9 @@ Rectangle {
     z: 99
     visible: false
 
-    // ============================================================
-    // Palette Nashi (voir Theme.qml)
-    // ============================================================
+    color: Theme.strongGlassColor
 
-    readonly property bool dark:
-        Theme.darkMode
-
-    readonly property color nashiText:
-        Theme.textColor
-
-    readonly property color nashiMuted:
-        Theme.mutedTextColor
-
-    readonly property color nashiSubtle:
-        Theme.subtleTextColor
-
-    readonly property color nashiGlass:
-        Theme.strongGlassColor
-
-    readonly property color nashiBorder:
-        Theme.borderColor
-
-    readonly property color nashiHairline:
-        Theme.hairlineColor
-
-    readonly property color nashiAccent:
-        Theme.accentColor
-
-    readonly property color nashiAccentSecondary:
-        Theme.accentSecondaryColor
-
-    readonly property string serifFamily:
-        Theme.serifFamily
-
-    color: nashiGlass
-
-    border.color: nashiBorder
+    border.color: Theme.borderColor
     border.width: 1
 
     // ============================================================
@@ -166,12 +132,12 @@ Rectangle {
 
                     GradientStop {
                         position: 0
-                        color: launcherRoot.nashiAccentSecondary
+                        color: Theme.accentSecondaryColor
                     }
 
                     GradientStop {
                         position: 1
-                        color: launcherRoot.nashiAccent
+                        color: Theme.accentColor
                     }
                 }
 
@@ -190,9 +156,9 @@ Rectangle {
                 Text {
                     text: "Nashi Library"
 
-                    color: launcherRoot.nashiText
+                    color: Theme.textColor
 
-                    font.family: launcherRoot.serifFamily
+                    font.family: Theme.serifFamily
                     font.pixelSize: 28
                     font.letterSpacing: -0.6
                 }
@@ -200,7 +166,7 @@ Rectangle {
                 Text {
                     text: "Toutes vos apps, un seul espace."
 
-                    color: launcherRoot.nashiMuted
+                    color: Theme.mutedTextColor
                     font.pixelSize: 13
                 }
             }
@@ -216,14 +182,14 @@ Rectangle {
 
                 radius: 16
 
-                color: launcherRoot.dark
+                color: Theme.darkMode
                     ? Qt.rgba(1, 1, 1, searchInput.activeFocus ? 0.12 : 0.07)
                     : Qt.rgba(1, 1, 1, searchInput.activeFocus ? 0.98 : 0.7)
 
                 border.width: searchInput.activeFocus ? 2 : 1
                 border.color: searchInput.activeFocus
-                    ? launcherRoot.nashiAccent
-                    : launcherRoot.nashiHairline
+                    ? Theme.accentColor
+                    : Theme.hairlineColor
 
                 Behavior on color {
                     ColorAnimation {
@@ -240,7 +206,7 @@ Rectangle {
 
                     NIcon {
                         name: "system-search-symbolic"
-                        tint: launcherRoot.nashiMuted
+                        tint: Theme.mutedTextColor
                         size: 17
                     }
 
@@ -251,9 +217,9 @@ Rectangle {
                         Layout.fillHeight: true
 
                         placeholderText: "Rechercher une app…"
-                        placeholderTextColor: launcherRoot.nashiMuted
+                        placeholderTextColor: Theme.mutedTextColor
 
-                        color: launcherRoot.nashiText
+                        color: Theme.textColor
                         font.pixelSize: 14
 
                         background: null
@@ -269,7 +235,7 @@ Rectangle {
                     Text {
                         text: "Échap"
 
-                        color: launcherRoot.nashiSubtle
+                        color: Theme.subtleTextColor
                         font.pixelSize: 10
                     }
                 }
@@ -303,175 +269,11 @@ Rectangle {
                 width: 6
             }
 
-            delegate: Item {
-                id: delegateItem
-
+            delegate: AppTile {
                 width: appGrid.cellWidth
                 height: appGrid.cellHeight
 
-                property bool favorite:
-                    FavoritesManager.isFavorite(desktopId)
-
-                Connections {
-                    target: FavoritesManager
-
-                    function onFavoritesChanged() {
-                        delegateItem.favorite =
-                            FavoritesManager.isFavorite(desktopId)
-                    }
-                }
-
-                Rectangle {
-                    id: tile
-
-                    anchors.fill: parent
-                    anchors.margins: 8
-
-                    radius: 24
-
-                    // Carte légèrement teintée d'accent (maquette :
-                    // gradient(accent-softer, card-bg)), plus claire
-                    // et soulevée au survol.
-                    color: launcherRoot.dark
-                        ? Qt.rgba(1, 1, 1, gridMouse.containsMouse ? 0.13 : 0.06)
-                        : Qt.rgba(1, 1, 1, gridMouse.containsMouse ? 0.98 : 0.62)
-
-                    border.width: 1
-                    border.color: gridMouse.containsMouse
-                        ? Qt.rgba(
-                            launcherRoot.nashiAccent.r,
-                            launcherRoot.nashiAccent.g,
-                            launcherRoot.nashiAccent.b,
-                            0.35)
-                        : launcherRoot.nashiHairline
-
-                    transform: Translate {
-                        y: gridMouse.containsMouse ? -5 : 0
-
-                        Behavior on y {
-                            NumberAnimation {
-                                duration: 180
-                                easing.type: Easing.OutCubic
-                            }
-                        }
-                    }
-
-                    Behavior on color {
-                        ColorAnimation {
-                            duration: 140
-                        }
-                    }
-
-                    ColumnLayout {
-                        anchors.centerIn: parent
-                        width: parent.width - 12
-
-                        spacing: 4
-
-                        Item {
-                            Layout.alignment: Qt.AlignHCenter
-                            Layout.preferredWidth: 56
-                            Layout.preferredHeight: 56
-
-                            Button {
-                                anchors.centerIn: parent
-
-                                width: 52
-                                height: 52
-
-                                icon.name:
-                                    appIcon.startsWith("/")
-                                        ? ""
-                                        : appIcon
-
-                                icon.source:
-                                    appIcon.startsWith("/")
-                                        ? "file://" + appIcon
-                                        : ""
-
-                                icon.width: 46
-                                icon.height: 46
-                                icon.color: "transparent"
-
-                                background: null
-                                enabled: false
-                            }
-
-                            // Favori
-                            Rectangle {
-                                visible: delegateItem.favorite
-
-                                anchors.top: parent.top
-                                anchors.right: parent.right
-                                anchors.topMargin: -2
-                                anchors.rightMargin: -6
-
-                                width: 18
-                                height: 18
-                                radius: 9
-
-                                color: launcherRoot.nashiAccent
-
-                                border.width: 2
-                                border.color: launcherRoot.nashiGlass
-
-                                Text {
-                                    anchors.centerIn: parent
-
-                                    text: "★"
-                                    color: "white"
-                                    font.pixelSize: 10
-                                }
-                            }
-                        }
-
-                        Text {
-                            Layout.fillWidth: true
-
-                            text: appName
-
-                            color: launcherRoot.nashiText
-                            font.pixelSize: 12
-                            font.weight: Font.DemiBold
-
-                            elide: Text.ElideRight
-                            horizontalAlignment: Text.AlignHCenter
-                        }
-
-                        Text {
-                            Layout.fillWidth: true
-
-                            text: appCategory
-
-                            color: launcherRoot.nashiMuted
-                            font.pixelSize: 10
-
-                            elide: Text.ElideRight
-                            horizontalAlignment: Text.AlignHCenter
-                        }
-                    }
-                }
-
-                MouseArea {
-                    id: gridMouse
-
-                    anchors.fill: parent
-
-                    hoverEnabled: true
-
-                    acceptedButtons: Qt.LeftButton | Qt.RightButton
-                    cursorShape: Qt.PointingHandCursor
-
-                    onClicked: function(mouse) {
-                        if (mouse.button === Qt.RightButton) {
-                            FavoritesManager.toggleFavorite(desktopId)
-                            return
-                        }
-
-                        AppLauncher.launch(desktopId)
-                        launcherRoot.close()
-                    }
-                }
+                onLaunched: launcherRoot.close()
             }
 
             Text {
@@ -483,7 +285,7 @@ Rectangle {
                     ? "Aucune application"
                     : "Aucun résultat"
 
-                color: launcherRoot.nashiMuted
+                color: Theme.mutedTextColor
                 font.pixelSize: 14
             }
         }
@@ -504,14 +306,14 @@ Rectangle {
                         : " applications"
                 )
 
-                color: launcherRoot.nashiSubtle
+                color: Theme.subtleTextColor
                 font.pixelSize: 11
             }
 
             Text {
                 text: "Clic droit pour épingler une application"
 
-                color: launcherRoot.nashiSubtle
+                color: Theme.subtleTextColor
                 font.pixelSize: 11
             }
         }

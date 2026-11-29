@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 
-import ".."
 import NashiUI
 
 // Tuile « Apparence » : affiche le mode (clair / sombre / auto)

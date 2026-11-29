@@ -58,18 +58,6 @@ Window {
         x: parent.width - width - 16
         y: 66
 
-        textColor: Theme.textColor
-        mutedColor: Theme.mutedTextColor
-        accentColor: Theme.accentColor
-        accentSecondaryColor: Theme.accentSecondaryColor
-        glassColor: Theme.strongGlassColor
-        borderColor: Theme.borderColor
-        hairlineColor: Theme.hairlineColor
-        dark: Theme.darkMode
-
-        themeMode: Theme.themeMode
-        paletteName: Theme.nashiPalette
-
         onCloseRequested: statusWindow.close()
     }
 }

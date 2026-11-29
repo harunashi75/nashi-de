@@ -3,7 +3,6 @@ import QtQuick.Window
 
 import org.kde.layershell 1.0 as LayerShell
 
-import "island"
 import NashiUI
 
 // Haut de l'écran, comme dans la maquette : il n'y a plus de barre.

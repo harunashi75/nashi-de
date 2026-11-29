@@ -78,7 +78,6 @@ QtObject {
                 ? Qt.rgba(106 / 255, 159 / 255, 232 / 255, 0.25)
                 : Qt.rgba(214 / 255, 111 / 255, 162 / 255, 0.25)
 
-
     // ------------------------------------------------------------
     // NDL Typography
     //
@@ -96,7 +95,6 @@ QtObject {
 
     readonly property string serifFamily:
         "Georgia, Noto Serif, Times New Roman, serif"
-
 
     // ------------------------------------------------------------
     // NDL Glass Surfaces
@@ -126,7 +124,6 @@ QtObject {
         darkMode
             ? Qt.rgba(255 / 255, 255 / 255, 255 / 255, 0.09)
             : Qt.rgba(121 / 255, 85 / 255, 139 / 255, 0.14)
-
 
     // ------------------------------------------------------------
     // NDL Tinted Surfaces
@@ -161,6 +158,12 @@ QtObject {
     readonly property color controlColor:
         strongGlassColor
 
+    // Cartes et boutons posés sur un panneau (panneau d'état…)
+    readonly property color panelCardColor:
+        darkMode ? Qt.rgba(1, 1, 1, 0.07) : Qt.rgba(1, 1, 1, 0.72)
+
+    readonly property color panelCardHoverColor:
+        darkMode ? Qt.rgba(1, 1, 1, 0.13) : Qt.rgba(1, 1, 1, 0.98)
 
     // ------------------------------------------------------------
     // NDL Geometry
@@ -172,7 +175,6 @@ QtObject {
     readonly property int radiusMedium: 20
     readonly property int radiusLarge: 28
     readonly property int radiusXLarge: 36
-
 
     // ------------------------------------------------------------
     // NDL Motion

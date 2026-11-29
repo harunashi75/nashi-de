@@ -29,7 +29,19 @@ target_link_libraries(tst_windowbridge
 
 add_test(NAME windowbridge COMMAND tst_windowbridge)
 
+add_executable(tst_taskmanager
+    tst_taskmanager.cpp
+)
+
+target_link_libraries(tst_taskmanager
+    PRIVATE
+        nashi-logic
+        Qt6::Test
+)
+
+add_test(NAME taskmanager COMMAND tst_taskmanager)
+
 # Messages en anglais et pas d'affichage nécessaire
-set_tests_properties(controllogic windowbridge PROPERTIES
+set_tests_properties(controllogic windowbridge taskmanager PROPERTIES
     ENVIRONMENT "LC_ALL=C;QT_QPA_PLATFORM=offscreen"
 )

@@ -57,146 +57,14 @@ void TaskManager::closeWindow(
         emit windowCommandRequested(QStringLiteral("close"), internalId);
 }
 
-bool TaskManager::isAppRunning(
-    const QString &desktopId
-) const
+// Une fenêtre appartient à l'application si son fichier .desktop ou
+// sa classe de ressource correspond à l'identifiant (sans casse).
+static bool belongsTo(const QVariantMap &window, const QString &desktopId)
 {
-    if (desktopId.isEmpty())
-        return false;
-
-    for (const QVariant &entry : m_windows)
-    {
-        const QVariantMap window =
-            entry.toMap();
-
-        const QString desktopFileName =
-            window.value(
-                QStringLiteral("desktopFileName")
-            ).toString();
-
-        const QString resourceClass =
-            window.value(
-                QStringLiteral("resourceClass")
-            ).toString();
-
-        if (desktopFileName.compare(
-                desktopId,
-                Qt::CaseInsensitive
-            ) == 0)
-        {
-            return true;
-        }
-
-        if (resourceClass.compare(
-                desktopId,
-                Qt::CaseInsensitive
-            ) == 0)
-        {
-            return true;
-        }
-    }
-
-    return false;
-}
-
-bool TaskManager::isAppActive(
-    const QString &desktopId
-) const
-{
-    if (desktopId.isEmpty())
-        return false;
-
-    for (const QVariant &entry : m_windows)
-    {
-        const QVariantMap window =
-            entry.toMap();
-
-        const QString desktopFileName =
-            window.value(
-                QStringLiteral("desktopFileName")
-            ).toString();
-
-        const QString resourceClass =
-            window.value(
-                QStringLiteral("resourceClass")
-            ).toString();
-
-        const bool matchesDesktopFile =
-            desktopFileName.compare(
-                desktopId,
-                Qt::CaseInsensitive
-            ) == 0;
-
-        const bool matchesResourceClass =
-            resourceClass.compare(
-                desktopId,
-                Qt::CaseInsensitive
-            ) == 0;
-
-        if (!matchesDesktopFile &&
-            !matchesResourceClass)
-        {
-            continue;
-        }
-
-        if (
-            window.value(
-                QStringLiteral("active")
-            ).toBool()
-        ) {
-            return true;
-        }
-    }
-
-    return false;
-}
-
-QString TaskManager::windowForApp(
-    const QString &desktopId
-) const
-{
-    if (desktopId.isEmpty())
-        return {};
-
-    for (const QVariant &entry : m_windows)
-    {
-        const QVariantMap window =
-            entry.toMap();
-
-        const QString desktopFileName =
-            window.value(
-                QStringLiteral("desktopFileName")
-            ).toString();
-
-        const QString resourceClass =
-            window.value(
-                QStringLiteral("resourceClass")
-            ).toString();
-
-        const bool matchesDesktopFile =
-            desktopFileName.compare(
-                desktopId,
-                Qt::CaseInsensitive
-            ) == 0;
-
-        const bool matchesResourceClass =
-            resourceClass.compare(
-                desktopId,
-                Qt::CaseInsensitive
-            ) == 0;
-
-        if (!matchesDesktopFile &&
-            !matchesResourceClass)
-        {
-            continue;
-        }
-
-        return window.value(
-            QStringLiteral("internalId")
-        ).toString();
-    }
-
-    return {};
+    return window.value(QStringLiteral("desktopFileName")).toString()
+               .compare(desktopId, Qt::CaseInsensitive) == 0
+        || window.value(QStringLiteral("resourceClass")).toString()
+               .compare(desktopId, Qt::CaseInsensitive) == 0;
 }
 
 QVariantList TaskManager::windowsForApp(
@@ -208,41 +76,44 @@ QVariantList TaskManager::windowsForApp(
     if (desktopId.isEmpty())
         return result;
 
-    for (const QVariant &entry : m_windows)
-    {
-        const QVariantMap window =
-            entry.toMap();
-
-        const QString desktopFileName =
-            window.value(
-                QStringLiteral("desktopFileName")
-            ).toString();
-
-        const QString resourceClass =
-            window.value(
-                QStringLiteral("resourceClass")
-            ).toString();
-
-        const bool matchesDesktopFile =
-            desktopFileName.compare(
-                desktopId,
-                Qt::CaseInsensitive
-            ) == 0;
-
-        const bool matchesResourceClass =
-            resourceClass.compare(
-                desktopId,
-                Qt::CaseInsensitive
-            ) == 0;
-
-        if (!matchesDesktopFile &&
-            !matchesResourceClass)
-        {
-            continue;
-        }
-
-        result.append(window);
+    for (const QVariant &entry : m_windows) {
+        if (belongsTo(entry.toMap(), desktopId))
+            result.append(entry);
     }
 
     return result;
+}
+
+bool TaskManager::isAppRunning(
+    const QString &desktopId
+) const
+{
+    return !windowsForApp(desktopId).isEmpty();
+}
+
+bool TaskManager::isAppActive(
+    const QString &desktopId
+) const
+{
+    const QVariantList windows = windowsForApp(desktopId);
+
+    for (const QVariant &entry : windows) {
+        if (entry.toMap().value(QStringLiteral("active")).toBool())
+            return true;
+    }
+
+    return false;
+}
+
+QString TaskManager::windowForApp(
+    const QString &desktopId
+) const
+{
+    const QVariantList windows = windowsForApp(desktopId);
+
+    if (windows.isEmpty())
+        return {};
+
+    return windows.first().toMap()
+        .value(QStringLiteral("internalId")).toString();
 }

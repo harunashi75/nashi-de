@@ -25,13 +25,17 @@ find_package(KF6GlobalAccel REQUIRED)
 
 qt_standard_project_setup()
 
-# Logique pure des contrôles système, partagée avec les tests
+# Logique sans interface (contrôles système, pont KWin, fenêtres),
+# partagée avec les tests
 add_library(nashi-logic STATIC
     src/controls/controllogic.h
     src/controls/controllogic.cpp
 
     src/services/windowbridgelogic.h
     src/services/windowbridgelogic.cpp
+
+    src/taskmanager.h
+    src/taskmanager.cpp
 )
 
 target_include_directories(nashi-logic
@@ -44,6 +48,10 @@ target_link_libraries(nashi-logic
         Qt6::Core
         Qt6::DBus
 )
+
+# TaskManager est exposé au QML (qmlsingletons.h) : ses métadonnées
+# doivent être visibles de l'enregistrement des types QML.
+qt_extract_metatypes(nashi-logic)
 
 qt_add_executable(nashi-desktop
     src/main.cpp
@@ -69,8 +77,6 @@ qt_add_executable(nashi-desktop
     src/controls/powercontrol.h
     src/controls/powercontrol.cpp
 
-    src/taskmanager.h
-    src/taskmanager.cpp
 
     src/managers/thememanager.h
     src/managers/thememanager.cpp
@@ -116,12 +122,16 @@ qt_add_qml_module(nashi-desktop
         ui/PopupsWindow.qml
         ui/DockItem.qml
         ui/Launcher.qml
+        ui/launcher/AppTile.qml
         ui/StatusPill.qml
         ui/ClockCard.qml
         ui/LauncherWindow.qml
         ui/ShelfWindow.qml
         ui/CalculatorPopup.qml
         ui/StatusPanel.qml
+        ui/statuspanel/StatusTile.qml
+        ui/statuspanel/StatusPowerButton.qml
+        ui/statuspanel/StatusMenuRow.qml
         ui/StatusPanelWindow.qml
         ui/DockPopupWindow.qml
         ui/TopWindow.qml
@@ -129,6 +139,8 @@ qt_add_qml_module(nashi-desktop
         ui/NSlider.qml
         ui/QuickSettings.qml
         ui/WindowPicker.qml
+        ui/picker/WindowCard.qml
+        ui/picker/WindowCardButton.qml
         ui/island/DynamicIsland.qml
 
         ui/quicksettings/NetworkCard.qml
@@ -141,6 +153,7 @@ qt_add_qml_module(nashi-desktop
         ui/quicksettings/BluetoothCard.qml
 
         ui/notifications/NotificationCenter.qml
+        ui/notifications/NotificationCard.qml
         ui/notifications/NotificationPopup.qml
 )
 

@@ -5,7 +5,6 @@ import NashiUI
 Rectangle {
     id: dockRoot
 
-
     height: 74
     radius: 27
 

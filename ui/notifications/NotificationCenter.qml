@@ -1,9 +1,10 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-
-import ".."
 import NashiUI
+
+// Centre de notifications (étagère de droite) : liste des
+// notifications reçues (NotificationCard), tout effacer.
 
 Rectangle {
     id: root
@@ -11,17 +12,10 @@ Rectangle {
     width: 360
     height: Math.min(540, Math.max(200, contentColumn.implicitHeight + 36))
 
-    property color textColor: "#f5f7fa"
-    property color mutedColor: "#aab2bf"
-    property color accentColor: "#4f8cff"
-    property color surfaceColor: Qt.rgba(0.09, 0.11, 0.16, 0.92)
-    property color cardColor: Qt.rgba(0.5, 0.5, 0.5, 0.08)
-    property color hairlineColor: Qt.rgba(1, 1, 1, 0.08)
-
     radius: 30
-    color: surfaceColor
+    color: Theme.strongGlassColor
 
-    border.color: hairlineColor
+    border.color: Theme.hairlineColor
     border.width: 1
 
     // ============================================================
@@ -72,7 +66,7 @@ Rectangle {
                 Text {
                     text: "Notifications"
 
-                    color: root.textColor
+                    color: Theme.textColor
 
                     font.pixelSize: 18
                     font.weight: Font.DemiBold
@@ -94,7 +88,7 @@ Rectangle {
                         return count + " notifications"
                     }
 
-                    color: root.mutedColor
+                    color: Theme.mutedTextColor
                     font.pixelSize: 10
                 }
             }
@@ -112,9 +106,9 @@ Rectangle {
                 color:
                     clearMouse.containsMouse
                         ? Qt.rgba(1, 1, 1, 0.5)
-                        : root.cardColor
+                        : Theme.cardColor
 
-                border.color: root.hairlineColor
+                border.color: Theme.hairlineColor
                 border.width: 1
 
                 Text {
@@ -122,7 +116,7 @@ Rectangle {
 
                     text: "Tout effacer"
 
-                    color: root.textColor
+                    color: Theme.textColor
                     font.pixelSize: 11
                     font.weight: Font.Medium
                 }
@@ -163,7 +157,7 @@ Rectangle {
                     anchors.horizontalCenter: parent.horizontalCenter
 
                     name: "notifications-symbolic"
-                    tint: root.mutedColor
+                    tint: Theme.mutedTextColor
                     size: 30
                 }
 
@@ -172,7 +166,7 @@ Rectangle {
 
                     text: "Tout est à jour"
 
-                    color: root.textColor
+                    color: Theme.textColor
                     font.pixelSize: 13
                     font.weight: Font.DemiBold
                 }
@@ -182,7 +176,7 @@ Rectangle {
 
                     text: "Les nouvelles notifications apparaîtront ici"
 
-                    color: root.mutedColor
+                    color: Theme.mutedTextColor
                     font.pixelSize: 9
                 }
             }
@@ -224,193 +218,11 @@ Rectangle {
                             ? NotificationManager.notifications
                             : []
 
-                    delegate: Rectangle {
+                    delegate: NotificationCard {
                         required property var modelData
 
-                        property int urgency:
-                            modelData.urgency !== undefined
-                                ? modelData.urgency
-                                : 1
-
+                        notification: modelData
                         width: notificationList.width
-                        height: notificationContent.implicitHeight + 22
-
-                        radius: 22
-
-                        color:
-                            modelData.read
-                                ? root.cardColor
-                                : Qt.rgba(
-                                    root.accentColor.r,
-                                    root.accentColor.g,
-                                    root.accentColor.b,
-                                    0.13
-                                )
-
-                        border.color:
-                            urgency === 2
-                                ? Qt.rgba(
-                                    1.0,
-                                    0.35,
-                                    0.35,
-                                    0.55
-                                )
-                                : modelData.read
-                                    ? root.hairlineColor
-                                    : Qt.rgba(
-                                        root.accentColor.r,
-                                        root.accentColor.g,
-                                        root.accentColor.b,
-                                        0.30
-                                    )
-
-                        border.width:
-                            urgency === 2 ? 1.5 : 1
-
-                        RowLayout {
-                            id: notificationContent
-
-                            anchors.left: parent.left
-                            anchors.right: parent.right
-                            anchors.top: parent.top
-
-                            anchors.margins: 11
-
-                            spacing: 10
-
-                            // ========================================
-                            // Icône
-                            // ========================================
-
-                            Rectangle {
-                                Layout.preferredWidth: 34
-                                Layout.preferredHeight: 34
-
-                                Layout.alignment: Qt.AlignTop
-
-                                radius: 14
-
-                                color: Qt.rgba(
-                                    root.accentColor.r,
-                                    root.accentColor.g,
-                                    root.accentColor.b,
-                                    0.15
-                                )
-
-                                NIcon {
-                                    anchors.centerIn: parent
-
-                                    name: "notifications-symbolic"
-                                    tint: root.accentColor
-                                    size: 17
-                                }
-                            }
-
-                            // ========================================
-                            // Texte
-                            // ========================================
-
-                            ColumnLayout {
-                                Layout.fillWidth: true
-                                spacing: 3
-
-                                RowLayout {
-                                    Layout.fillWidth: true
-
-                                    Text {
-                                        Layout.fillWidth: true
-
-                                        text: modelData.appName
-
-                                        color: root.mutedColor
-
-                                        font.pixelSize: 9
-                                        font.bold: true
-
-                                        elide: Text.ElideRight
-                                    }
-
-                                    Text {
-                                        text: {
-                                            const date =
-                                                new Date(
-                                                    modelData.timestamp
-                                                )
-
-                                            return Qt.formatTime(
-                                                date,
-                                                "HH:mm"
-                                            )
-                                        }
-
-                                        color: root.mutedColor
-                                        font.pixelSize: 8
-                                    }
-                                }
-
-                                Text {
-                                    Layout.fillWidth: true
-
-                                    text: modelData.summary
-
-                                    color: root.textColor
-
-                                    font.pixelSize: 12
-                                    font.bold: true
-
-                                    wrapMode: Text.Wrap
-                                }
-
-                                Text {
-                                    Layout.fillWidth: true
-
-                                    visible: modelData.body !== ""
-
-                                    text: modelData.body
-
-                                    color: root.mutedColor
-                                    font.pixelSize: 10
-
-                                    wrapMode: Text.Wrap
-                                }
-                            }
-
-                            // ========================================
-                            // Supprimer
-                            // ========================================
-
-                            Text {
-                                Layout.alignment: Qt.AlignTop
-
-                                text: "×"
-
-                                color:
-                                    removeMouse.containsMouse
-                                        ? root.accentColor
-                                        : root.mutedColor
-
-                                font.pixelSize: 18
-
-                                MouseArea {
-                                    id: removeMouse
-
-                                    anchors.fill: parent
-                                    anchors.margins: -6
-
-                                    hoverEnabled: true
-                                    cursorShape: Qt.PointingHandCursor
-
-                                    onClicked: {
-                                        if (NotificationManager) {
-                                            NotificationManager
-                                                .removeNotification(
-                                                    modelData.id
-                                                )
-                                        }
-                                    }
-                                }
-                            }
-                        }
                     }
                 }
             }
@@ -430,9 +242,9 @@ Rectangle {
             color:
                 testMouse.containsMouse
                     ? Qt.rgba(1, 1, 1, 0.5)
-                    : root.cardColor
+                    : Theme.cardColor
 
-            border.color: root.hairlineColor
+            border.color: Theme.hairlineColor
             border.width: 1
 
             Text {
@@ -440,7 +252,7 @@ Rectangle {
 
                 text: "+ Notification de test"
 
-                color: root.textColor
+                color: Theme.textColor
 
                 font.pixelSize: 11
                 font.weight: Font.Medium

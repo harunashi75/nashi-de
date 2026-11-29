@@ -2,6 +2,8 @@ import QtQuick
 import QtQuick.Controls
 import NashiUI
 
+// Sélecteur de fenêtres d'une application (plusieurs fenêtres ouvertes,
+// clic sur son icône du dock) : une carte par fenêtre (WindowCard).
 Item {
     id: root
 
@@ -15,36 +17,7 @@ Item {
     property string desktopId: ""
 
     // ============================================================
-    // Palette Nashi
-    // ============================================================
-
-
-    readonly property color nashiText:
-        Theme.textColor
-
-    readonly property color nashiMuted:
-        Theme.mutedTextColor
-
-    readonly property color nashiSubtle:
-        Theme.subtleTextColor
-
-    readonly property color nashiGlass:
-        Theme.strongGlassColor
-
-    readonly property color nashiCard:
-        Theme.cardColor
-
-    readonly property color nashiBorder:
-        Theme.borderColor
-
-    readonly property color nashiHairline:
-        Theme.hairlineColor
-
-    readonly property color nashiAccent:
-        Theme.accentColor
-
-    // ============================================================
-    // Logique existante
+    // Ouverture, fermeture, suivi des fenêtres
     // ============================================================
 
     function open(windows, name, icon, appDesktopId) {
@@ -163,9 +136,9 @@ Item {
 
         radius: 20
 
-        color: root.nashiGlass
+        color: Theme.strongGlassColor
 
-        border.color: root.nashiBorder
+        border.color: Theme.borderColor
         border.width: 1
 
         opacity: 1
@@ -248,7 +221,7 @@ Item {
                             )
 
                         border.color:
-                            root.nashiHairline
+                            Theme.hairlineColor
 
                         border.width: 1
                     }
@@ -272,7 +245,7 @@ Item {
                                 : "Application"
 
                         color:
-                            root.nashiText
+                            Theme.textColor
 
                         font.pixelSize: 17
                         font.bold: true
@@ -288,7 +261,7 @@ Item {
                             )
 
                         color:
-                            root.nashiMuted
+                            Theme.mutedTextColor
 
                         font.pixelSize: 10
                     }
@@ -300,7 +273,7 @@ Item {
                 height: 1
 
                 color:
-                    root.nashiHairline
+                    Theme.hairlineColor
             }
 
             // ====================================================
@@ -318,392 +291,15 @@ Item {
                     model:
                         root.windowModel
 
-                    delegate: Rectangle {
-                        id: windowCard
-
+                    delegate: WindowCard {
                         required property var modelData
 
-                        width:
-                            Math.min(
-                                292,
-                                (windowFlow.width - 24) / 3
-                            )
+                        window: modelData
 
-                        height: 202
+                        width: Math.min(292, (windowFlow.width - 24) / 3)
 
-                        radius: 15
-
-                        color:
-                            cardMouse.containsMouse
-                                ? Qt.rgba(
-                                    root.nashiAccent.r,
-                                    root.nashiAccent.g,
-                                    root.nashiAccent.b,
-                                    0.12
-                                )
-                                : root.nashiCard
-
-                        border.width:
-                            modelData.active
-                                ? 2
-                                : 1
-
-                        border.color:
-                            modelData.active
-                                ? root.nashiAccent
-                                : root.nashiHairline
-
-                        scale:
-                            cardMouse.containsMouse
-                                ? 1.025
-                                : 1.0
-
-                        Behavior on color {
-                            ColorAnimation {
-                                duration: 130
-                            }
-                        }
-
-                        Behavior on scale {
-                            NumberAnimation {
-                                duration: 140
-
-                                easing.type:
-                                    Easing.OutCubic
-                            }
-                        }
-
-                        Column {
-                            anchors.fill: parent
-                            anchors.margins: 11
-
-                            spacing: 8
-
-                            // ====================================
-                            // Aperçu symbolique
-                            // ====================================
-
-                            Rectangle {
-                                width: parent.width
-                                height: 96
-
-                                radius: 11
-
-                                color:
-                                    Qt.rgba(
-                                        0.5,
-                                        0.5,
-                                        0.5,
-                                        0.07
-                                    )
-
-                                border.color:
-                                    root.nashiHairline
-
-                                border.width: 1
-
-                                Text {
-                                    anchors.centerIn:
-                                        parent
-
-                                    text:
-                                        modelData.minimized
-                                            ? "➖"
-                                            : "🪟"
-
-                                    font.pixelSize: 31
-                                }
-
-                                Rectangle {
-                                    visible:
-                                        modelData.active
-
-                                    anchors.top:
-                                        parent.top
-
-                                    anchors.right:
-                                        parent.right
-
-                                    anchors.margins: 8
-
-                                    width: 8
-                                    height: 8
-
-                                    radius: 4
-
-                                    color:
-                                        root.nashiAccent
-                                }
-
-                                MouseArea {
-                                    id: previewMouse
-
-                                    anchors.fill: parent
-
-                                    hoverEnabled: true
-
-                                    cursorShape:
-                                        Qt.PointingHandCursor
-
-                                    onClicked: {
-                                        root.selectWindow(
-                                            modelData.internalId
-                                        )
-                                    }
-                                }
-                            }
-
-                            // ====================================
-                            // Nom
-                            // ====================================
-
-                            Text {
-                                width: parent.width
-
-                                text:
-                                    modelData.title !== ""
-                                        ? modelData.title
-                                        : "Window"
-
-                                color:
-                                    root.nashiText
-
-                                font.pixelSize: 12
-
-                                font.bold:
-                                    modelData.active
-
-                                elide:
-                                    Text.ElideRight
-
-                                maximumLineCount: 1
-                            }
-
-                            // ====================================
-                            // État + contrôles
-                            // ====================================
-
-                            Row {
-                                width: parent.width
-                                height: 30
-
-                                spacing: 6
-
-                                Row {
-                                    width:
-                                        parent.width
-                                        - controlsRow.width
-                                        - 6
-
-                                    anchors.verticalCenter:
-                                        parent.verticalCenter
-
-                                    spacing: 5
-
-                                    Text {
-                                        visible:
-                                            modelData.active
-
-                                        text: "●"
-
-                                        color:
-                                            root.nashiAccent
-
-                                        font.pixelSize: 8
-
-                                        anchors.verticalCenter:
-                                            parent.verticalCenter
-                                    }
-
-                                    Text {
-                                        text:
-                                            modelData.minimized
-                                                ? "Minimized"
-                                                : modelData.active
-                                                    ? "Active"
-                                                    : "Open"
-
-                                        color:
-                                            modelData.active
-                                                ? root.nashiAccent
-                                                : root.nashiMuted
-
-                                        font.pixelSize: 9
-
-                                        anchors.verticalCenter:
-                                            parent.verticalCenter
-                                    }
-                                }
-
-                                Row {
-                                    id: controlsRow
-
-                                    height: 28
-                                    spacing: 5
-
-                                    // ----------------------------
-                                    // Minimize
-                                    // ----------------------------
-
-                                    Rectangle {
-                                        width: 28
-                                        height: 28
-
-                                        radius: 8
-
-                                        color:
-                                            minimizeRestoreMouse.containsMouse
-                                                ? Qt.rgba(
-                                                    root.nashiAccent.r,
-                                                    root.nashiAccent.g,
-                                                    root.nashiAccent.b,
-                                                    0.16
-                                                )
-                                                : Qt.rgba(
-                                                    0.5,
-                                                    0.5,
-                                                    0.5,
-                                                    0.08
-                                                )
-
-                                        border.color:
-                                            minimizeRestoreMouse.containsMouse
-                                                ? Qt.rgba(
-                                                    root.nashiAccent.r,
-                                                    root.nashiAccent.g,
-                                                    root.nashiAccent.b,
-                                                    0.45
-                                                )
-                                                : root.nashiHairline
-
-                                        border.width: 1
-
-                                        Text {
-                                            anchors.centerIn:
-                                                parent
-
-                                            text:
-                                                modelData.minimized
-                                                    ? "➕"
-                                                    : "➖"
-
-                                            color:
-                                                modelData.minimized
-                                                    ? root.nashiAccent
-                                                    : root.nashiMuted
-
-                                            font.pixelSize:
-                                                modelData.minimized
-                                                    ? 15
-                                                    : 11
-                                        }
-
-                                        MouseArea {
-                                            id: minimizeRestoreMouse
-
-                                            anchors.fill: parent
-
-                                            hoverEnabled: true
-
-                                            cursorShape:
-                                                Qt.PointingHandCursor
-
-                                            onClicked: {
-                                                if (modelData.minimized) {
-                                                    TaskManager.restoreWindow(
-                                                        modelData.internalId
-                                                    )
-                                                } else {
-                                                    TaskManager.minimizeWindow(
-                                                        modelData.internalId
-                                                    )
-                                                }
-                                            }
-                                        }
-                                    }
-
-                                    // ----------------------------
-                                    // Close
-                                    // ----------------------------
-
-                                    Rectangle {
-                                        width: 28
-                                        height: 28
-
-                                        radius: 8
-
-                                        color:
-                                            closeMouse.containsMouse
-                                                ? Qt.rgba(
-                                                    1.0,
-                                                    0.25,
-                                                    0.25,
-                                                    0.18
-                                                )
-                                                : Qt.rgba(
-                                                    0.5,
-                                                    0.5,
-                                                    0.5,
-                                                    0.08
-                                                )
-
-                                        border.color:
-                                            closeMouse.containsMouse
-                                                ? Qt.rgba(
-                                                    1.0,
-                                                    0.35,
-                                                    0.35,
-                                                    0.55
-                                                )
-                                                : root.nashiHairline
-
-                                        border.width: 1
-
-                                        Text {
-                                            anchors.centerIn:
-                                                parent
-
-                                            text: "✖️"
-
-                                            color:
-                                                closeMouse.containsMouse
-                                                    ? "#ff6666"
-                                                    : root.nashiMuted
-
-                                            font.pixelSize: 13
-                                            font.bold: true
-                                        }
-
-                                        MouseArea {
-                                            id: closeMouse
-
-                                            anchors.fill: parent
-
-                                            hoverEnabled: true
-
-                                            cursorShape:
-                                                Qt.PointingHandCursor
-
-                                            onClicked: {
-                                                TaskManager.closeWindow(
-                                                    modelData.internalId
-                                                )
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-
-                        MouseArea {
-                            id: cardMouse
-
-                            anchors.fill: parent
-
-                            hoverEnabled: true
-
-                            acceptedButtons:
-                                Qt.NoButton
+                        onSelected: function(internalId) {
+                            root.selectWindow(internalId)
                         }
                     }
                 }
@@ -718,7 +314,7 @@ Item {
                 height: 1
 
                 color:
-                    root.nashiHairline
+                    Theme.hairlineColor
             }
 
             Row {
@@ -733,7 +329,7 @@ Item {
                         "✨ Nashi Window Picker"
 
                     color:
-                        root.nashiSubtle
+                        Theme.subtleTextColor
 
                     font.pixelSize: 9
                 }
@@ -749,7 +345,7 @@ Item {
                         "Esc  Close"
 
                     color:
-                        root.nashiSubtle
+                        Theme.subtleTextColor
 
                     font.pixelSize: 9
                 }

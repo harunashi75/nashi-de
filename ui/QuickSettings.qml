@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
-import "quicksettings"
 import NashiUI
 
 Rectangle {
@@ -15,7 +14,6 @@ Rectangle {
     z: 200
 
     visible: false
-
 
     readonly property color nashiText:
         Theme.textColor

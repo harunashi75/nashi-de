@@ -1,7 +1,6 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
-#include <QQmlContext>
 #include <QIcon>
 #include <QDir>
 #include <QSocketNotifier>
@@ -26,6 +25,7 @@
 #include "services/notificationservice.h"
 #include "services/shortcutmanager.h"
 #include "services/kwinbridge.h"
+#include "qmlsingletons.h"
 
 // Fermeture propre sur SIGTERM / SIGINT (ce que le système envoie à la
 // fin de la session) : le shell quitte via la boucle d'événements, ce
@@ -169,75 +169,21 @@ int main(int argc, char *argv[])
         &AppListModel::refreshUsage
     );
 
-    engine.rootContext()->setContextProperty(
-        "AppLauncher",
-        &appLauncher
-    );
-
-    engine.rootContext()->setContextProperty(
-        "AppListModel",
-        &appListModel
-    );
-
-    engine.rootContext()->setContextProperty(
-        "AppFilterModel",
-        &appFilterModel
-    );
-
-    engine.rootContext()->setContextProperty(
-        "AudioControl",
-        &audioControl
-    );
-
-    engine.rootContext()->setContextProperty(
-        "NetworkControl",
-        &networkControl
-    );
-
-    engine.rootContext()->setContextProperty(
-        "BluetoothControl",
-        &bluetoothControl
-    );
-
-    engine.rootContext()->setContextProperty(
-        "DisplayControl",
-        &displayControl
-    );
-
-    engine.rootContext()->setContextProperty(
-        "PowerControl",
-        &powerControl
-    );
-
-    engine.rootContext()->setContextProperty(
-        "TaskManager",
-        &taskManager
-    );
-
-    engine.rootContext()->setContextProperty(
-        "ThemeManager",
-        &themeManager
-    );
-
-    engine.rootContext()->setContextProperty(
-        "FavoritesManager",
-        &favoritesManager
-    );
-
-    engine.rootContext()->setContextProperty(
-        "NotificationManager",
-        &notificationManager
-    );
-
-    engine.rootContext()->setContextProperty(
-        "NotificationService",
-        &notificationService
-    );
-
-    engine.rootContext()->setContextProperty(
-        "Shortcuts",
-        &shortcutManager
-    );
+    // Objets confiés au QML (voir qmlsingletons.h). NotificationService
+    // n'est pas exposé : c'est un service D-Bus.
+    AppLauncherSingleton::setInstance(&appLauncher);
+    AppListModelSingleton::setInstance(&appListModel);
+    AppFilterModelSingleton::setInstance(&appFilterModel);
+    AudioControlSingleton::setInstance(&audioControl);
+    NetworkControlSingleton::setInstance(&networkControl);
+    BluetoothControlSingleton::setInstance(&bluetoothControl);
+    DisplayControlSingleton::setInstance(&displayControl);
+    PowerControlSingleton::setInstance(&powerControl);
+    TaskManagerSingleton::setInstance(&taskManager);
+    ThemeManagerSingleton::setInstance(&themeManager);
+    FavoritesManagerSingleton::setInstance(&favoritesManager);
+    NotificationManagerSingleton::setInstance(&notificationManager);
+    ShortcutsSingleton::setInstance(&shortcutManager);
 
     engine.loadFromModule("NashiUI", "Main");
 

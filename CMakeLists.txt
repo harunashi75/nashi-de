@@ -75,7 +75,13 @@ qt_add_executable(nashi-desktop
     src/managers/thememanager.h
     src/managers/thememanager.cpp
 
+    src/qmlsingleton.h
+    src/qmlsingletons.h
+
+    src/appfiltermodel.h
     src/appfiltermodel.cpp
+
+    src/favoritesmanager.h
     src/favoritesmanager.cpp
 
     src/managers/notificationmanager.h
@@ -91,12 +97,19 @@ qt_add_executable(nashi-desktop
     src/services/shortcutmanager.cpp
 )
 
+# Jetons de thème partagés (Theme.accentColor…)
+set_source_files_properties(ui/Theme.qml
+    PROPERTIES QT_QML_SINGLETON_TYPE TRUE
+)
+
 qt_add_qml_module(nashi-desktop
     URI NashiUI
     VERSION 1.0
 
     QML_FILES
         ui/Main.qml
+        ui/Theme.qml
+        ui/DesktopBackground.qml
         ui/Dock.qml
         ui/DockWindow.qml
         ui/PickerWindow.qml

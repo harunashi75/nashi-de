@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import NashiUI
 
 Item {
     id: root
@@ -17,48 +18,30 @@ Item {
     // Palette Nashi
     // ============================================================
 
-    readonly property var nashiRoot:
-        Window.window
 
     readonly property color nashiText:
-        nashiRoot && nashiRoot.textColor !== undefined
-            ? nashiRoot.textColor
-            : "#f5f7fa"
+        Theme.textColor
 
     readonly property color nashiMuted:
-        nashiRoot && nashiRoot.mutedTextColor !== undefined
-            ? nashiRoot.mutedTextColor
-            : "#aab2bf"
+        Theme.mutedTextColor
 
     readonly property color nashiSubtle:
-        nashiRoot && nashiRoot.subtleTextColor !== undefined
-            ? nashiRoot.subtleTextColor
-            : "#858e9c"
+        Theme.subtleTextColor
 
     readonly property color nashiGlass:
-        nashiRoot && nashiRoot.strongGlassColor !== undefined
-            ? nashiRoot.strongGlassColor
-            : Qt.rgba(0.12, 0.13, 0.15, 0.90)
+        Theme.strongGlassColor
 
     readonly property color nashiCard:
-        nashiRoot && nashiRoot.cardColor !== undefined
-            ? nashiRoot.cardColor
-            : Qt.rgba(1, 1, 1, 0.055)
+        Theme.cardColor
 
     readonly property color nashiBorder:
-        nashiRoot && nashiRoot.borderColor !== undefined
-            ? nashiRoot.borderColor
-            : Qt.rgba(1, 1, 1, 0.12)
+        Theme.borderColor
 
     readonly property color nashiHairline:
-        nashiRoot && nashiRoot.hairlineColor !== undefined
-            ? nashiRoot.hairlineColor
-            : Qt.rgba(1, 1, 1, 0.08)
+        Theme.hairlineColor
 
     readonly property color nashiAccent:
-        nashiRoot && nashiRoot.accentColor !== undefined
-            ? nashiRoot.accentColor
-            : "#007aff"
+        Theme.accentColor
 
     // ============================================================
     // Logique existante
@@ -138,7 +121,7 @@ Item {
         anchors.fill: parent
 
         color:
-            nashiRoot && nashiRoot.darkMode
+            Theme.darkMode
                 ? Qt.rgba(0, 0, 0, 0.48)
                 : Qt.rgba(0.08, 0.10, 0.14, 0.25)
 

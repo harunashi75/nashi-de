@@ -1,36 +1,27 @@
 import QtQuick
 import QtQuick.Layouts
+import NashiUI
 
 Rectangle {
     id: dockRoot
 
-    readonly property var nashiRoot:
-        Window.window
 
     height: 74
     radius: 27
 
     width: dockLayout.implicitWidth + 24
 
-    color: nashiRoot && nashiRoot.dockColor !== undefined
-        ? nashiRoot.dockColor
-        : Qt.rgba(0.11, 0.12, 0.14, 0.72)
+    color: Theme.dockColor
 
-    border.color: nashiRoot && nashiRoot.borderColor !== undefined
-        ? nashiRoot.borderColor
-        : Qt.rgba(1, 1, 1, 0.12)
+    border.color: Theme.borderColor
 
     border.width: 1
 
     readonly property color nashiBorder:
-        nashiRoot && nashiRoot.borderColor !== undefined
-            ? nashiRoot.borderColor
-            : Qt.rgba(1, 1, 1, 0.12)
+        Theme.borderColor
 
     readonly property color nashiAccent:
-        nashiRoot && nashiRoot.accentColor !== undefined
-            ? nashiRoot.accentColor
-            : "#007aff"
+        Theme.accentColor
 
     signal toggleLauncher()
 
@@ -181,8 +172,7 @@ Rectangle {
             radius: 17
 
             readonly property bool dark:
-                dockRoot.nashiRoot
-                && dockRoot.nashiRoot.darkMode === true
+                Theme.darkMode
 
             color: searchMouse.containsMouse
                 ? Qt.rgba(1, 1, 1, dark ? 0.16 : 0.85)
@@ -208,10 +198,7 @@ Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
 
                     name: "system-search-symbolic"
-                    tint: dockRoot.nashiRoot
-                        && dockRoot.nashiRoot.mutedTextColor !== undefined
-                        ? dockRoot.nashiRoot.mutedTextColor
-                        : "#705e76"
+                    tint: Theme.mutedTextColor
                     size: 16
                 }
 
@@ -220,10 +207,7 @@ Rectangle {
 
                     text: "Rechercher dans Nashi"
 
-                    color: dockRoot.nashiRoot
-                        && dockRoot.nashiRoot.mutedTextColor !== undefined
-                        ? dockRoot.nashiRoot.mutedTextColor
-                        : "#705e76"
+                    color: Theme.mutedTextColor
                     font.pixelSize: 12
                 }
             }

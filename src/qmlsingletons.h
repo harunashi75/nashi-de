@@ -1,0 +1,142 @@
+#pragma once
+
+// Objets C++ du shell exposés au QML, enregistrés à la compilation
+// dans le module NashiUI. Le QML les utilise sous leur nom
+// (AudioControl.volume) après « import NashiUI », et qmllint / le
+// compilateur QML connaissent leurs propriétés.
+//
+// Chaque instance est créée par main() puis confiée au QML avec
+// setInstance(), avant le chargement de l'interface. Les classes
+// elles-mêmes ne dépendent pas de QML.
+//
+// La déclaration passe par QML_FOREIGN : sans elle, Qt construirait
+// sa propre instance de toute classe constructible par défaut, au lieu
+// d'utiliser celle de main().
+
+#include "qmlsingleton.h"
+
+#include "appfiltermodel.h"
+#include "applauncher.h"
+#include "appscanner.h"
+#include "controls/audiocontrol.h"
+#include "controls/bluetoothcontrol.h"
+#include "controls/displaycontrol.h"
+#include "controls/networkcontrol.h"
+#include "controls/powercontrol.h"
+#include "favoritesmanager.h"
+#include "managers/notificationmanager.h"
+#include "managers/thememanager.h"
+#include "services/shortcutmanager.h"
+#include "taskmanager.h"
+
+#include <QtQml/qqmlregistration.h>
+
+// Applications
+
+struct AppLauncherSingleton : QmlSingleton<AppLauncher>
+{
+    Q_GADGET
+    QML_FOREIGN(AppLauncher)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(AppLauncher)
+};
+
+struct AppListModelSingleton : QmlSingleton<AppListModel>
+{
+    Q_GADGET
+    QML_FOREIGN(AppListModel)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(AppListModel)
+};
+
+struct AppFilterModelSingleton : QmlSingleton<AppFilterModel>
+{
+    Q_GADGET
+    QML_FOREIGN(AppFilterModel)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(AppFilterModel)
+};
+
+struct FavoritesManagerSingleton : QmlSingleton<FavoritesManager>
+{
+    Q_GADGET
+    QML_FOREIGN(FavoritesManager)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(FavoritesManager)
+};
+
+struct TaskManagerSingleton : QmlSingleton<TaskManager>
+{
+    Q_GADGET
+    QML_FOREIGN(TaskManager)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(TaskManager)
+};
+
+// Contrôles système
+
+struct AudioControlSingleton : QmlSingleton<AudioControl>
+{
+    Q_GADGET
+    QML_FOREIGN(AudioControl)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(AudioControl)
+};
+
+struct NetworkControlSingleton : QmlSingleton<NetworkControl>
+{
+    Q_GADGET
+    QML_FOREIGN(NetworkControl)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(NetworkControl)
+};
+
+struct BluetoothControlSingleton : QmlSingleton<BluetoothControl>
+{
+    Q_GADGET
+    QML_FOREIGN(BluetoothControl)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(BluetoothControl)
+};
+
+struct DisplayControlSingleton : QmlSingleton<DisplayControl>
+{
+    Q_GADGET
+    QML_FOREIGN(DisplayControl)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(DisplayControl)
+};
+
+struct PowerControlSingleton : QmlSingleton<PowerControl>
+{
+    Q_GADGET
+    QML_FOREIGN(PowerControl)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(PowerControl)
+};
+
+// Shell
+
+struct ThemeManagerSingleton : QmlSingleton<ThemeManager>
+{
+    Q_GADGET
+    QML_FOREIGN(ThemeManager)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(ThemeManager)
+};
+
+struct NotificationManagerSingleton : QmlSingleton<NotificationManager>
+{
+    Q_GADGET
+    QML_FOREIGN(NotificationManager)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(NotificationManager)
+};
+
+struct ShortcutsSingleton : QmlSingleton<ShortcutManager>
+{
+    Q_GADGET
+    QML_FOREIGN(ShortcutManager)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(Shortcuts)
+};

@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import NashiUI
 
 Item {
     id: itemRoot
@@ -16,14 +17,11 @@ Item {
 
     // Tuile de marque Nashi (dégradé + pastille), pour le lanceur.
     property bool brand: false
-    readonly property var nashiRoot: Window.window
     readonly property bool dark:
-        nashiRoot && nashiRoot.darkMode === true
+        Theme.darkMode
 
     property color symbolTint:
-        nashiRoot && nashiRoot.mutedTextColor !== undefined
-            ? nashiRoot.mutedTextColor
-            : "#705e76"
+        Theme.mutedTextColor
     property string tooltipText: ""
 
     property bool isRunning: false
@@ -130,10 +128,7 @@ Item {
 
                 GradientStop {
                     position: 0
-                    color: itemRoot.nashiRoot
-                           && itemRoot.nashiRoot.accentSecondaryColor !== undefined
-                        ? itemRoot.nashiRoot.accentSecondaryColor
-                        : "#f6b9d1"
+                    color: Theme.accentSecondaryColor
                 }
 
                 GradientStop {
@@ -291,18 +286,12 @@ Item {
             text: tip.text
             font.pixelSize: 12
             font.weight: Font.Medium
-            color: itemRoot.nashiRoot
-                   && itemRoot.nashiRoot.textColor !== undefined
-                ? itemRoot.nashiRoot.textColor
-                : "#33253c"
+            color: Theme.textColor
         }
 
         background: Rectangle {
             radius: height / 2
-            color: itemRoot.nashiRoot
-                   && itemRoot.nashiRoot.strongGlassColor !== undefined
-                ? itemRoot.nashiRoot.strongGlassColor
-                : Qt.rgba(1, 1, 1, 0.95)
+            color: Theme.strongGlassColor
             border.width: 1
             border.color: itemRoot.borderColor
         }

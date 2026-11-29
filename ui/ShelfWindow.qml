@@ -2,13 +2,12 @@ import QtQuick
 import QtQuick.Window
 
 import org.kde.layershell 1.0 as LayerShell
+import NashiUI
 
 // Étagère verticale à droite (la « Flow Shelf » de la maquette) :
 // centre de contrôle, notifications, thème.
 Window {
     id: shelfWindow
-
-    required property var shell
 
     signal controlCenterRequested()
     signal notificationsRequested()
@@ -41,8 +40,8 @@ Window {
 
         radius: width / 2
 
-        color: shell.glassColor
-        border.color: shell.borderColor
+        color: Theme.glassColor
+        border.color: Theme.borderColor
         border.width: 1
 
         Column {
@@ -70,19 +69,19 @@ Window {
             }
 
             ShelfButton {
-                icon: shell.themeMode === "dark"
+                icon: Theme.themeMode === "dark"
                     ? "weather-clear-night-symbolic"
-                    : shell.themeMode === "light"
+                    : Theme.themeMode === "light"
                         ? "weather-clear-symbolic"
                         : "contrast-symbolic"
 
-                tooltip: shell.themeMode === "dark"
+                tooltip: Theme.themeMode === "dark"
                     ? "Thème : sombre"
-                    : shell.themeMode === "light"
+                    : Theme.themeMode === "light"
                         ? "Thème : clair"
                         : "Thème : auto"
 
-                onClicked: shell.cycleTheme()
+                onClicked: Theme.cycleTheme()
             }
         }
     }
@@ -101,7 +100,7 @@ Window {
         radius: width / 2
 
         color: mouse.containsMouse
-            ? shell.accentSoftColor
+            ? Theme.accentSoftColor
             : "transparent"
 
         Behavior on color {
@@ -114,7 +113,7 @@ Window {
             anchors.centerIn: parent
 
             name: button.icon
-            tint: shell.mutedTextColor
+            tint: Theme.mutedTextColor
             size: 19
         }
 
@@ -130,7 +129,7 @@ Window {
             height: 16
             radius: 8
 
-            color: shell.accentColor
+            color: Theme.accentColor
 
             Text {
                 id: badgeText

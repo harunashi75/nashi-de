@@ -4,6 +4,7 @@ import QtQuick.Window
 import org.kde.layershell 1.0 as LayerShell
 
 import "notifications"
+import NashiUI
 
 // Réglages rapides, centre de notifications et popup de notification :
 // une seule surface sur la couche "Overlay", collée en haut à droite
@@ -11,8 +12,6 @@ import "notifications"
 // visible, sinon elle bloquerait les clics vers les applications.
 Window {
     id: popupsWindow
-
-    required property var shell
 
     // Position : sous la zone réservée du panneau.
     property int topOffset: 68
@@ -28,28 +27,6 @@ Window {
 
     function showNotification(notification) {
         notificationPopup.showNotification(notification)
-    }
-
-    // ------------------------------------------------------------
-    // Thème relayé depuis la fenêtre principale
-    // (QuickSettings et ses cartes lisent Window.window)
-    // ------------------------------------------------------------
-
-    readonly property color accentColor: shell.accentColor
-    readonly property color accentSecondaryColor: shell.accentSecondaryColor
-    readonly property string serifFamily: shell.serifFamily
-    readonly property bool darkMode: shell.darkMode
-    readonly property color borderColor: shell.borderColor
-    readonly property color controlColor: shell.controlColor
-    readonly property color hairlineColor: shell.hairlineColor
-    readonly property color textColor: shell.textColor
-    readonly property color mutedTextColor: shell.mutedTextColor
-    readonly property color subtleTextColor: shell.subtleTextColor
-    readonly property string nashiPalette: shell.nashiPalette
-    readonly property string themeMode: shell.themeMode
-
-    function cycleTheme() {
-        shell.cycleTheme()
     }
 
     // ------------------------------------------------------------
@@ -91,13 +68,13 @@ Window {
 
         visible: false
 
-        textColor: shell.textColor
-        mutedColor: shell.mutedTextColor
-        accentColor: shell.accentColor
+        textColor: Theme.textColor
+        mutedColor: Theme.mutedTextColor
+        accentColor: Theme.accentColor
 
-        surfaceColor: shell.strongGlassColor
-        cardColor: shell.cardColor
-        hairlineColor: shell.hairlineColor
+        surfaceColor: Theme.strongGlassColor
+        cardColor: Theme.cardColor
+        hairlineColor: Theme.hairlineColor
     }
 
     NotificationPopup {
@@ -106,9 +83,9 @@ Window {
         anchors.top: parent.top
         anchors.right: parent.right
 
-        popupColor: shell.strongGlassColor
-        borderColor: shell.hairlineColor
-        textColor: shell.textColor
-        mutedColor: shell.mutedTextColor
+        popupColor: Theme.strongGlassColor
+        borderColor: Theme.hairlineColor
+        textColor: Theme.textColor
+        mutedColor: Theme.mutedTextColor
     }
 }

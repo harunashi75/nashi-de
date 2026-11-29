@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Window
 
 import org.kde.layershell 1.0 as LayerShell
+import NashiUI
 
 // Bulles ancrées au-dessus du dock (Contrôles, Calculatrice), avec la
 // petite pointe vers le bouton, comme dans la maquette.
@@ -10,8 +11,6 @@ import org.kde.layershell 1.0 as LayerShell
 // une bulle est ouverte ; un clic en dehors la ferme.
 Window {
     id: popupWindow
-
-    required property var shell
 
     // "" (fermé) | "control" | "calc"
     property string mode: ""
@@ -36,24 +35,6 @@ Window {
         mode = ""
     }
 
-    // Thème relayé (QuickSettings et ses cartes lisent Window.window)
-    readonly property color accentColor: shell.accentColor
-    readonly property color accentSecondaryColor: shell.accentSecondaryColor
-    readonly property color borderColor: shell.borderColor
-    readonly property color controlColor: shell.controlColor
-    readonly property color hairlineColor: shell.hairlineColor
-    readonly property color textColor: shell.textColor
-    readonly property color mutedTextColor: shell.mutedTextColor
-    readonly property color subtleTextColor: shell.subtleTextColor
-    readonly property color strongGlassColor: shell.strongGlassColor
-    readonly property string nashiPalette: shell.nashiPalette
-    readonly property string themeMode: shell.themeMode
-    readonly property string serifFamily: shell.serifFamily
-    readonly property bool darkMode: shell.darkMode
-
-    function cycleTheme() {
-        shell.cycleTheme()
-    }
 
     visible: mode !== ""
     title: "Nashi Dock Popup"
@@ -105,9 +86,9 @@ Window {
         x: popupWindow.anchorX - width / 2
         y: popupWindow.height - popupWindow.bottomOffset - 9
 
-        color: shell.strongGlassColor
+        color: Theme.strongGlassColor
 
-        border.color: shell.borderColor
+        border.color: Theme.borderColor
         border.width: 1
     }
 
@@ -134,13 +115,13 @@ Window {
         x: popupWindow.bubbleX
         y: popupWindow.height - popupWindow.bottomOffset - height
 
-        textColor: shell.textColor
-        mutedColor: shell.mutedTextColor
-        accentColor: shell.accentColor
-        glassColor: shell.strongGlassColor
-        borderColor: shell.borderColor
-        hairlineColor: shell.hairlineColor
-        dark: shell.darkMode
+        textColor: Theme.textColor
+        mutedColor: Theme.mutedTextColor
+        accentColor: Theme.accentColor
+        glassColor: Theme.strongGlassColor
+        borderColor: Theme.borderColor
+        hairlineColor: Theme.hairlineColor
+        dark: Theme.darkMode
 
         MouseArea {
             anchors.fill: parent

@@ -2,13 +2,12 @@ import QtQuick
 import QtQuick.Window
 
 import org.kde.layershell 1.0 as LayerShell
+import NashiUI
 
 // Panneau d'état : calque plein écran sur la couche "Overlay", affiché
 // seulement quand il est ouvert ; un clic en dehors le ferme.
 Window {
     id: statusWindow
-
-    required property var shell
 
     property bool open: false
     property alias powerMenuOpen: panel.powerMenuOpen
@@ -59,17 +58,17 @@ Window {
         x: parent.width - width - 16
         y: 66
 
-        textColor: shell.textColor
-        mutedColor: shell.mutedTextColor
-        accentColor: shell.accentColor
-        accentSecondaryColor: shell.accentSecondaryColor
-        glassColor: shell.strongGlassColor
-        borderColor: shell.borderColor
-        hairlineColor: shell.hairlineColor
-        dark: shell.darkMode
+        textColor: Theme.textColor
+        mutedColor: Theme.mutedTextColor
+        accentColor: Theme.accentColor
+        accentSecondaryColor: Theme.accentSecondaryColor
+        glassColor: Theme.strongGlassColor
+        borderColor: Theme.borderColor
+        hairlineColor: Theme.hairlineColor
+        dark: Theme.darkMode
 
-        themeMode: shell.themeMode
-        paletteName: shell.nashiPalette
+        themeMode: Theme.themeMode
+        paletteName: Theme.nashiPalette
 
         onCloseRequested: statusWindow.close()
     }

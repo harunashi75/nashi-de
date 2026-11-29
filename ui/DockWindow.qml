@@ -2,17 +2,16 @@ import QtQuick
 import QtQuick.Window
 
 import org.kde.layershell 1.0 as LayerShell
+import NashiUI
 
 // Dock en vraie surface layer-shell :
 //  - couche "Top", ancré en bas (le compositeur le centre),
 //  - réserve sa place : les fenêtres maximisées s'arrêtent au-dessus.
-//
-// Dock et DockItem lisent leurs couleurs via Window.window : cette
-// fenêtre relaie donc le thème de la fenêtre principale.
 Window {
     id: dockWindow
 
-    required property var shell
+    // Fenêtre de fond du shell (plein écran) : sert pour la largeur
+    required property Window shell
 
     signal toggleLauncher()
 
@@ -42,20 +41,7 @@ Window {
     readonly property int tooltipHeadroom: 44
 
     // ------------------------------------------------------------
-    // Thème relayé depuis la fenêtre principale
     // ------------------------------------------------------------
-
-    readonly property color accentColor: shell.accentColor
-    readonly property color accentSecondaryColor: shell.accentSecondaryColor
-    readonly property color borderColor: shell.borderColor
-    readonly property color cardColor: shell.cardColor
-    readonly property color dockColor: shell.dockColor
-    readonly property color hairlineColor: shell.hairlineColor
-    readonly property color strongGlassColor: shell.strongGlassColor
-    readonly property color textColor: shell.textColor
-    readonly property color mutedTextColor: shell.mutedTextColor
-    readonly property color subtleTextColor: shell.subtleTextColor
-    readonly property bool darkMode: shell.darkMode
 
     // ------------------------------------------------------------
     // Fenêtre

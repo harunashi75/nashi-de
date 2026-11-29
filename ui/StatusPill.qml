@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import NashiUI
 
 // Pastille d'état système (haut à droite, comme la maquette) :
 // réseau, volume. Un clic ouvre le centre de contrôle.

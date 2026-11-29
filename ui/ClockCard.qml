@@ -1,4 +1,5 @@
 import QtQuick
+import NashiUI
 
 // Widget horloge du bureau (en haut à gauche, comme la maquette).
 Rectangle {

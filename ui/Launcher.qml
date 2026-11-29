@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import NashiUI
 
 // Nashi Library : la feuille d'applications de la maquette v10
 // (grand verre arrondi, titre à gauche, recherche à droite, tuiles
@@ -13,58 +14,38 @@ Rectangle {
     visible: false
 
     // ============================================================
-    // Palette Nashi (relayée par LauncherWindow)
+    // Palette Nashi (voir Theme.qml)
     // ============================================================
 
-    readonly property var nashiRoot: Window.window
-
     readonly property bool dark:
-        nashiRoot && nashiRoot.darkMode === true
+        Theme.darkMode
 
     readonly property color nashiText:
-        nashiRoot && nashiRoot.textColor !== undefined
-            ? nashiRoot.textColor
-            : "#33253c"
+        Theme.textColor
 
     readonly property color nashiMuted:
-        nashiRoot && nashiRoot.mutedTextColor !== undefined
-            ? nashiRoot.mutedTextColor
-            : "#705e76"
+        Theme.mutedTextColor
 
     readonly property color nashiSubtle:
-        nashiRoot && nashiRoot.subtleTextColor !== undefined
-            ? nashiRoot.subtleTextColor
-            : "#9a8aa3"
+        Theme.subtleTextColor
 
     readonly property color nashiGlass:
-        nashiRoot && nashiRoot.strongGlassColor !== undefined
-            ? nashiRoot.strongGlassColor
-            : Qt.rgba(1, 0.99, 1, 0.94)
+        Theme.strongGlassColor
 
     readonly property color nashiBorder:
-        nashiRoot && nashiRoot.borderColor !== undefined
-            ? nashiRoot.borderColor
-            : Qt.rgba(1, 1, 1, 0.9)
+        Theme.borderColor
 
     readonly property color nashiHairline:
-        nashiRoot && nashiRoot.hairlineColor !== undefined
-            ? nashiRoot.hairlineColor
-            : Qt.rgba(0.47, 0.33, 0.55, 0.14)
+        Theme.hairlineColor
 
     readonly property color nashiAccent:
-        nashiRoot && nashiRoot.accentColor !== undefined
-            ? nashiRoot.accentColor
-            : "#d66fa2"
+        Theme.accentColor
 
     readonly property color nashiAccentSecondary:
-        nashiRoot && nashiRoot.accentSecondaryColor !== undefined
-            ? nashiRoot.accentSecondaryColor
-            : "#f6b9d1"
+        Theme.accentSecondaryColor
 
     readonly property string serifFamily:
-        nashiRoot && nashiRoot.serifFamily !== undefined
-            ? nashiRoot.serifFamily
-            : "serif"
+        Theme.serifFamily
 
     color: nashiGlass
 

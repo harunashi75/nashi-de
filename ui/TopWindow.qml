@@ -4,6 +4,7 @@ import QtQuick.Window
 import org.kde.layershell 1.0 as LayerShell
 
 import "island"
+import NashiUI
 
 // Haut de l'écran, comme dans la maquette : il n'y a plus de barre.
 // L'île dynamique est au centre, la pastille d'état à droite.
@@ -12,7 +13,8 @@ import "island"
 Window {
     id: topWindow
 
-    required property var shell
+    // Fenêtre de fond du shell (plein écran) : sert pour la largeur
+    required property Window shell
 
     signal openStatusPanel()
     signal openNotifications()
@@ -21,7 +23,7 @@ Window {
     // Géométrie
     // ------------------------------------------------------------
 
-    readonly property int topGap: shell.desktopTopInset      // 14
+    readonly property int topGap: Theme.desktopTopInset      // 14
     readonly property int rowHeight: 44
     readonly property int sideGap: 16
 
@@ -66,14 +68,14 @@ Window {
             horizontalCenter: parent.horizontalCenter
         }
 
-        dark: shell.darkMode
-        accentColor: shell.accentColor
-        accentSecondaryColor: shell.accentSecondaryColor
-        mutedColor: shell.mutedTextColor
+        dark: Theme.darkMode
+        accentColor: Theme.accentColor
+        accentSecondaryColor: Theme.accentSecondaryColor
+        mutedColor: Theme.mutedTextColor
 
-        motionFast: shell.motionFast
-        motionNormal: shell.motionNormal
-        motionSlow: shell.motionSlow
+        motionFast: Theme.motionFast
+        motionNormal: Theme.motionNormal
+        motionSlow: Theme.motionSlow
 
         notificationCount:
             NotificationManager ? NotificationManager.count : 0
@@ -94,11 +96,11 @@ Window {
             rightMargin: topWindow.sideGap
         }
 
-        textColor: shell.textColor
-        mutedColor: shell.mutedTextColor
-        glassColor: shell.glassColor
-        borderColor: shell.borderColor
-        accentSoftColor: shell.accentSoftColor
+        textColor: Theme.textColor
+        mutedColor: Theme.mutedTextColor
+        glassColor: Theme.glassColor
+        borderColor: Theme.borderColor
+        accentSoftColor: Theme.accentSoftColor
 
         onClicked: topWindow.openStatusPanel()
     }

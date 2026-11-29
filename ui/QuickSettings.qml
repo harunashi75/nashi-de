@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 import "quicksettings"
+import NashiUI
 
 Rectangle {
     id: quickRoot
@@ -15,43 +16,27 @@ Rectangle {
 
     visible: false
 
-    readonly property var nashiRoot:
-        Window.window
 
     readonly property color nashiText:
-        nashiRoot && nashiRoot.textColor !== undefined
-            ? nashiRoot.textColor
-            : "#f5f7fa"
+        Theme.textColor
 
     readonly property color nashiMuted:
-        nashiRoot && nashiRoot.mutedTextColor !== undefined
-            ? nashiRoot.mutedTextColor
-            : "#aab2bf"
+        Theme.mutedTextColor
 
     readonly property color nashiSubtle:
-        nashiRoot && nashiRoot.subtleTextColor !== undefined
-            ? nashiRoot.subtleTextColor
-            : "#858e9c"
+        Theme.subtleTextColor
 
     readonly property color nashiControl:
-        nashiRoot && nashiRoot.controlColor !== undefined
-            ? nashiRoot.controlColor
-            : Qt.rgba(0.11, 0.12, 0.14, 0.82)
+        Theme.controlColor
 
     readonly property color nashiBorder:
-        nashiRoot && nashiRoot.borderColor !== undefined
-            ? nashiRoot.borderColor
-            : Qt.rgba(1, 1, 1, 0.12)
+        Theme.borderColor
 
     readonly property color nashiHairline:
-        nashiRoot && nashiRoot.hairlineColor !== undefined
-            ? nashiRoot.hairlineColor
-            : Qt.rgba(1, 1, 1, 0.08)
+        Theme.hairlineColor
 
     readonly property color nashiAccent:
-        nashiRoot && nashiRoot.accentColor !== undefined
-            ? nashiRoot.accentColor
-            : "#007aff"
+        Theme.accentColor
 
     color: nashiControl
 
@@ -193,16 +178,9 @@ Rectangle {
                 mutedColor: quickRoot.nashiMuted
                 hairlineColor: quickRoot.nashiHairline
 
-                themeMode:
-                    quickRoot.nashiRoot
-                        ? quickRoot.nashiRoot.themeMode
-                        : "auto"
+                themeMode: Theme.themeMode
 
-                onCycleThemeRequested: {
-                    if (quickRoot.nashiRoot) {
-                        quickRoot.nashiRoot.cycleTheme()
-                    }
-                }
+                onCycleThemeRequested: Theme.cycleTheme()
             }
         }
 
@@ -221,10 +199,7 @@ Rectangle {
             mutedColor: quickRoot.nashiMuted
             hairlineColor: quickRoot.nashiHairline
 
-            nashiPalette:
-                quickRoot.nashiRoot
-                    ? quickRoot.nashiRoot.nashiPalette
-                    : "bubblegum"
+            nashiPalette: Theme.nashiPalette
 
             onPaletteRequested: function(paletteName) {
                 if (!ThemeManager)
@@ -276,26 +251,14 @@ Rectangle {
                 text: "Nashi"
 
                 color: quickRoot.nashiMuted
-                font.family: quickRoot.nashiRoot
-                    && quickRoot.nashiRoot.serifFamily !== undefined
-                    ? quickRoot.nashiRoot.serifFamily
-                    : "serif"
+                font.family: Theme.serifFamily
                 font.pixelSize: 13
             }
 
             Text {
-                text: {
-                    if (!nashiRoot)
-                        return ""
-
-                    if (nashiRoot.themeMode === "dark")
-                        return "Sombre"
-
-                    if (nashiRoot.themeMode === "light")
-                        return "Clair"
-
-                    return "Auto"
-                }
+                text: Theme.themeMode === "dark"
+                    ? "Sombre"
+                    : Theme.themeMode === "light" ? "Clair" : "Auto"
 
                 color: quickRoot.nashiSubtle
                 font.pixelSize: 9

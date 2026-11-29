@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import NashiUI
 
 // Calculatrice rapide (bulle au-dessus du dock, comme la maquette).
 Rectangle {

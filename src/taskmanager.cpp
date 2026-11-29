@@ -4,8 +4,8 @@
 #include <QDBusError>
 #include <QDebug>
 #include <QVariantMap>
-#include <QDBusInterface>
-#include <QDBusReply>
+#include <QDBusMessage>
+#include <QDBusPendingCallWatcher>
 #include <QJsonDocument>
 #include <QJsonArray>
 #include <QJsonObject>
@@ -71,27 +71,45 @@ void TaskManager::sendWindowCommand(
         << "commande fenêtre envoyée:"
         << m_pendingWindowCommand;
 
-    QDBusInterface globalAccel(
+    // Le script KWin réagit au raccourci et vient chercher la commande
+    // par takeWindowCommand().
+    QDBusMessage message = QDBusMessage::createMethodCall(
         QStringLiteral("org.kde.kglobalaccel"),
         QStringLiteral("/component/kwin"),
-        QStringLiteral(
-            "org.kde.kglobalaccel.Component"
-        ),
-        QDBusConnection::sessionBus()
+        QStringLiteral("org.kde.kglobalaccel.Component"),
+        QStringLiteral("invokeShortcut")
     );
 
-    if (!globalAccel.isValid())
-    {
-        qWarning()
-            << "Nashi TaskManager:"
-            << "KGlobalAccel indisponible";
+    message << QStringLiteral("Nashi Window Command");
 
-        return;
-    }
+    callAsync(message, QStringLiteral("KGlobalAccel indisponible:"));
+}
 
-    globalAccel.call(
-        QStringLiteral("invokeShortcut"),
-        QStringLiteral("Nashi Window Command")
+void TaskManager::callAsync(
+    const QDBusMessage &message,
+    const QString &failure
+)
+{
+    auto *watcher = new QDBusPendingCallWatcher(
+        QDBusConnection::sessionBus().asyncCall(message),
+        this
+    );
+
+    connect(
+        watcher,
+        &QDBusPendingCallWatcher::finished,
+        this,
+        [watcher, failure]()
+        {
+            watcher->deleteLater();
+
+            if (watcher->isError()) {
+                qWarning()
+                    << "Nashi TaskManager:"
+                    << failure
+                    << watcher->error().message();
+            }
+        }
     );
 }
 
@@ -219,29 +237,18 @@ void TaskManager::toggleWindow(
     if (internalId.isEmpty())
         return;
 
-    QDBusInterface runner(
+    QDBusMessage message = QDBusMessage::createMethodCall(
         QStringLiteral("org.kde.KWin"),
         QStringLiteral("/WindowsRunner"),
         QStringLiteral("org.kde.krunner1"),
-        QDBusConnection::sessionBus()
+        QStringLiteral("Run")
     );
 
-    if (!runner.isValid())
-    {
-        qWarning()
-            << "Nashi TaskManager:"
-            << "WindowsRunner KWin indisponible";
-        return;
-    }
+    message
+        << QStringLiteral("0_%1").arg(internalId)
+        << QString();
 
-    const QString matchId =
-        QStringLiteral("0_%1").arg(internalId);
-
-    runner.call(
-        QStringLiteral("Run"),
-        matchId,
-        QString()
-    );
+    callAsync(message, QStringLiteral("WindowsRunner KWin indisponible:"));
 }
 
 void TaskManager::minimizeWindow(

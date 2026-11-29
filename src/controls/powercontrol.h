@@ -40,7 +40,9 @@ public:
     Q_INVOKABLE void powerOff();
     Q_INVOKABLE void reboot();
 
-    // Relit les capacités (service de verrouillage apparu, etc.)
+    // Relit les capacités (service de verrouillage apparu, etc.).
+    // Asynchrone : capabilitiesChanged est émis quand les réponses
+    // de D-Bus arrivent.
     Q_INVOKABLE void refreshCapabilities();
 
 signals:
@@ -49,8 +51,10 @@ signals:
 
 private:
     void updateBattery();
-    bool logindAllows(const QString &method) const;
     void logindCall(const QString &method);
+
+    // Ignore les réponses d'une relecture dépassée
+    quint64 m_capabilitiesGeneration = 0;
 
     bool m_batteryAvailable = false;
     int m_batteryPercent = -1;

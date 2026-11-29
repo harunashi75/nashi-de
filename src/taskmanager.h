@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QDBusMessage>
 #include <QObject>
 #include <QString>
 #include <QVariantList>
@@ -74,6 +75,12 @@ signals:
     void windowsChanged();
 
 private:
+    // Appel D-Bus sans attendre la réponse ; l'échec est journalisé.
+    void callAsync(
+        const QDBusMessage &message,
+        const QString &failure
+    );
+
     QVariantList m_windows;
 
     QString m_pendingWindowCommand;

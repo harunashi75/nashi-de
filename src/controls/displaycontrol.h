@@ -2,7 +2,11 @@
 #define DISPLAYCONTROL_H
 
 #include <QObject>
+#include <QString>
 
+// Luminosité de l'écran. Lecture dans /sys/class/backlight, écriture
+// par logind (Session.SetBrightness sur D-Bus) : pas de droits root,
+// pas d'outil externe, aucun appel bloquant.
 class DisplayControl : public QObject
 {
     Q_OBJECT
@@ -36,7 +40,17 @@ private:
     int m_brightness = 80;
     bool m_brightnessAvailable = false;
 
-    void updateBrightnessAvailability();
+    // Rétroéclairage choisi (ex. « intel_backlight ») et sa valeur max
+    QString m_device;
+    int m_maxBrightness = 0;
+
+    // Curseur : un seul appel logind à la fois, la dernière valeur
+    // demandée attend son tour.
+    bool m_busy = false;
+    int m_pendingLevel = -1;
+
+    void detectBacklight();
+    void sendBrightness();
 };
 
 #endif // DISPLAYCONTROL_H

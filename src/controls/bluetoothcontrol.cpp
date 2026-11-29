@@ -1,31 +1,143 @@
 #include "bluetoothcontrol.h"
 
+#include <QCollator>
+#include <QDBusArgument>
+#include <QDBusConnection>
+#include <QDBusMetaType>
+#include <QDBusObjectPath>
+#include <QDBusPendingCallWatcher>
+#include <QDBusServiceWatcher>
+#include <QDBusVariant>
 #include <QDebug>
-#include <QProcessEnvironment>
-#include <QRegularExpression>
+
+#include <algorithm>
+
+namespace
+{
+constexpr auto BluezService = "org.bluez";
+constexpr auto AdapterInterface = "org.bluez.Adapter1";
+constexpr auto DeviceInterface = "org.bluez.Device1";
+constexpr auto BatteryInterface = "org.bluez.Battery1";
+constexpr auto ObjectManagerInterface = "org.freedesktop.DBus.ObjectManager";
+constexpr auto PropertiesInterface = "org.freedesktop.DBus.Properties";
+
+// La connexion à un appareil peut prendre du temps (appairage audio…)
+constexpr int DeviceCallTimeoutMs = 30000;
+
+bool isTracked(const QString &iface)
+{
+    return iface == QLatin1String(AdapterInterface)
+        || iface == QLatin1String(DeviceInterface)
+        || iface == QLatin1String(BatteryInterface);
+}
+
+// a{sa{sv}} : interfaces d'un objet et leurs propriétés
+QMap<QString, QVariantMap> readInterfaces(const QVariant &value)
+{
+    QMap<QString, QVariantMap> interfaces;
+
+    if (value.canConvert<QDBusArgument>())
+        value.value<QDBusArgument>() >> interfaces;
+
+    return interfaces;
+}
+
+void callAsync(
+    QObject *context,
+    const QDBusMessage &message,
+    const QString &what,
+    int timeout = -1
+)
+{
+    auto *watcher = new QDBusPendingCallWatcher(
+        QDBusConnection::systemBus().asyncCall(message, timeout),
+        context
+    );
+
+    QObject::connect(
+        watcher,
+        &QDBusPendingCallWatcher::finished,
+        context,
+        [watcher, what]()
+        {
+            watcher->deleteLater();
+
+            if (watcher->isError()) {
+                qWarning()
+                    << "Nashi BluetoothControl:"
+                    << what
+                    << watcher->error().message();
+            }
+        }
+    );
+}
+}
 
 BluetoothControl::BluetoothControl(QObject *parent)
     : QObject(parent)
 {
-    updateBluetoothStatus();
-    updateBluetoothDevices();
-    startBluetoothMonitor();
-}
+    QDBusConnection bus = QDBusConnection::systemBus();
 
-BluetoothControl::~BluetoothControl()
-{
-    if (!m_bluetoothMonitor)
+    if (!bus.isConnected()) {
+        qWarning()
+            << "Nashi BluetoothControl:"
+            << "bus système D-Bus indisponible";
         return;
-
-    if (m_bluetoothMonitor->state() == QProcess::NotRunning)
-        return;
-
-    m_bluetoothMonitor->terminate();
-
-    if (!m_bluetoothMonitor->waitForFinished(500)) {
-        m_bluetoothMonitor->kill();
-        m_bluetoothMonitor->waitForFinished(500);
     }
+
+    const QString service = QString::fromLatin1(BluezService);
+
+    bus.connect(
+        service,
+        QStringLiteral("/"),
+        QString::fromLatin1(ObjectManagerInterface),
+        QStringLiteral("InterfacesAdded"),
+        this,
+        SLOT(onInterfacesAdded(QDBusMessage))
+    );
+
+    bus.connect(
+        service,
+        QStringLiteral("/"),
+        QString::fromLatin1(ObjectManagerInterface),
+        QStringLiteral("InterfacesRemoved"),
+        this,
+        SLOT(onInterfacesRemoved(QDBusMessage))
+    );
+
+    // Chemin vide : tous les objets de BlueZ
+    bus.connect(
+        service,
+        QString(),
+        QString::fromLatin1(PropertiesInterface),
+        QStringLiteral("PropertiesChanged"),
+        this,
+        SLOT(onPropertiesChanged(QDBusMessage))
+    );
+
+    // bluetoothd démarré, arrêté ou redémarré
+    m_serviceWatcher = new QDBusServiceWatcher(
+        service,
+        bus,
+        QDBusServiceWatcher::WatchForOwnerChange,
+        this
+    );
+
+    connect(
+        m_serviceWatcher,
+        &QDBusServiceWatcher::serviceOwnerChanged,
+        this,
+        [this](const QString &, const QString &, const QString &newOwner)
+        {
+            m_objects.clear();
+            publish();
+
+            if (!newOwner.isEmpty())
+                loadObjects();
+        }
+    );
+
+    loadObjects();
 }
 
 bool BluetoothControl::bluetoothAvailable() const
@@ -43,70 +155,268 @@ QString BluetoothControl::bluetoothControllerName() const
     return m_bluetoothControllerName;
 }
 
-void BluetoothControl::updateBluetoothStatus()
+QVariantList BluetoothControl::bluetoothDevices() const
 {
-    QProcess proc;
+    return m_bluetoothDevices;
+}
 
-    QProcessEnvironment env =
-        QProcessEnvironment::systemEnvironment();
+// ============================================================
+// Copie locale des objets BlueZ
+// ============================================================
 
-    env.insert(
-        QStringLiteral("LC_ALL"),
-        QStringLiteral("C")
+void BluetoothControl::loadObjects()
+{
+    const QDBusMessage message = QDBusMessage::createMethodCall(
+        QString::fromLatin1(BluezService),
+        QStringLiteral("/"),
+        QString::fromLatin1(ObjectManagerInterface),
+        QStringLiteral("GetManagedObjects")
     );
 
-    proc.setProcessEnvironment(env);
-
-    proc.start(
-        QStringLiteral("bluetoothctl"),
-        QStringList() << QStringLiteral("show")
+    auto *watcher = new QDBusPendingCallWatcher(
+        QDBusConnection::systemBus().asyncCall(message),
+        this
     );
 
-    bool available = false;
+    connect(
+        watcher,
+        &QDBusPendingCallWatcher::finished,
+        this,
+        [this, watcher]()
+        {
+            watcher->deleteLater();
+
+            m_objects.clear();
+
+            // Erreur : BlueZ absent, donc pas de Bluetooth
+            if (!watcher->isError()) {
+                const QDBusMessage reply = watcher->reply();
+
+                // a{oa{sa{sv}}}
+                const QDBusArgument arg =
+                    reply.arguments().value(0).value<QDBusArgument>();
+
+                arg.beginMap();
+
+                while (!arg.atEnd()) {
+                    QDBusObjectPath path;
+                    Interfaces interfaces;
+
+                    arg.beginMapEntry();
+                    arg >> path >> interfaces;
+                    arg.endMapEntry();
+
+                    mergeInterfaces(path.path(), interfaces);
+                }
+
+                arg.endMap();
+            }
+
+            publish();
+        }
+    );
+}
+
+void BluetoothControl::mergeInterfaces(
+    const QString &path,
+    const Interfaces &interfaces
+)
+{
+    for (auto it = interfaces.cbegin(); it != interfaces.cend(); ++it) {
+        if (isTracked(it.key()))
+            m_objects[path][it.key()] = it.value();
+    }
+}
+
+void BluetoothControl::onInterfacesAdded(const QDBusMessage &message)
+{
+    const QVariantList args = message.arguments();
+
+    if (args.size() < 2)
+        return;
+
+    const QString path =
+        args.at(0).value<QDBusObjectPath>().path();
+
+    mergeInterfaces(path, readInterfaces(args.at(1)));
+    publish();
+}
+
+void BluetoothControl::onInterfacesRemoved(const QDBusMessage &message)
+{
+    const QVariantList args = message.arguments();
+
+    if (args.size() < 2)
+        return;
+
+    const QString path =
+        args.at(0).value<QDBusObjectPath>().path();
+
+    auto object = m_objects.find(path);
+
+    if (object == m_objects.end())
+        return;
+
+    const QStringList removed = args.at(1).toStringList();
+
+    for (const QString &iface : removed)
+        object->remove(iface);
+
+    if (object->isEmpty())
+        m_objects.erase(object);
+
+    publish();
+}
+
+void BluetoothControl::onPropertiesChanged(const QDBusMessage &message)
+{
+    const QVariantList args = message.arguments();
+
+    if (args.size() < 3)
+        return;
+
+    const QString iface = args.at(0).toString();
+
+    auto object = m_objects.find(message.path());
+
+    if (object == m_objects.end() || !object->contains(iface))
+        return;
+
+    QVariantMap &props = (*object)[iface];
+
+    const QVariantMap changed = qdbus_cast<QVariantMap>(args.at(1));
+
+    for (auto it = changed.cbegin(); it != changed.cend(); ++it)
+        props.insert(it.key(), it.value());
+
+    const QStringList invalidated = args.at(2).toStringList();
+
+    for (const QString &key : invalidated)
+        props.remove(key);
+
+    publish();
+}
+
+// ============================================================
+// Lecture de l'état
+// ============================================================
+
+QString BluetoothControl::adapterPath() const
+{
+    // Premier contrôleur (hci0 avant hci1), comme bluetoothctl
+    for (auto it = m_objects.cbegin(); it != m_objects.cend(); ++it) {
+        if (it->contains(QString::fromLatin1(AdapterInterface)))
+            return it.key();
+    }
+
+    return {};
+}
+
+QString BluetoothControl::devicePath(const QString &address) const
+{
+    const QString adapter = adapterPath();
+
+    for (auto it = m_objects.cbegin(); it != m_objects.cend(); ++it) {
+        const QVariantMap device =
+            it->value(QString::fromLatin1(DeviceInterface));
+
+        if (device.isEmpty())
+            continue;
+
+        if (
+            device.value(QStringLiteral("Adapter"))
+                .value<QDBusObjectPath>().path() == adapter
+            && device.value(QStringLiteral("Address")).toString()
+                .compare(address, Qt::CaseInsensitive) == 0
+        ) {
+            return it.key();
+        }
+    }
+
+    return {};
+}
+
+void BluetoothControl::publish()
+{
+    const QString adapter = adapterPath();
+
+    const bool available = !adapter.isEmpty();
     bool enabled = false;
     QString controllerName;
+    QVariantList devices;
 
-    if (
-        proc.waitForFinished(3000)
-        && proc.exitStatus() == QProcess::NormalExit
-        && proc.exitCode() == 0
-    ) {
-        const QString output =
-            QString::fromUtf8(
-                proc.readAllStandardOutput()
-            );
+    if (available) {
+        const QVariantMap props =
+            m_objects.value(adapter)
+                .value(QString::fromLatin1(AdapterInterface));
 
-        // bluetoothctl show réussit seulement si un
-        // contrôleur BlueZ utilisable est disponible.
-        available = true;
+        enabled = props.value(QStringLiteral("Powered")).toBool();
+        controllerName = props.value(QStringLiteral("Alias")).toString();
 
-        const QStringList lines =
-            output.split('\n');
+        for (auto it = m_objects.cbegin(); it != m_objects.cend(); ++it) {
+            const QVariantMap device =
+                it->value(QString::fromLatin1(DeviceInterface));
 
-        for (const QString &rawLine : lines) {
-            const QString line =
-                rawLine.trimmed();
+            if (device.isEmpty())
+                continue;
 
-            if (line.startsWith(
-                    QStringLiteral("Powered:")))
-            {
-                enabled =
-                    line.section(':', 1)
-                        .trimmed()
-                        .compare(
-                            QStringLiteral("yes"),
-                            Qt::CaseInsensitive
-                        ) == 0;
+            if (
+                device.value(QStringLiteral("Adapter"))
+                    .value<QDBusObjectPath>().path() != adapter
+            ) {
+                continue;
             }
 
-            if (line.startsWith(
-                    QStringLiteral("Alias:")))
-            {
-                controllerName =
-                    line.section(':', 1)
-                        .trimmed();
-            }
+            const QString address =
+                device.value(QStringLiteral("Address")).toString();
+
+            QString name = device.value(QStringLiteral("Alias")).toString();
+
+            if (name.isEmpty())
+                name = device.value(QStringLiteral("Name")).toString();
+
+            if (name.isEmpty())
+                name = address;
+
+            const QVariantMap batteryProps =
+                it->value(QString::fromLatin1(BatteryInterface));
+
+            const int battery =
+                batteryProps.contains(QStringLiteral("Percentage"))
+                    ? batteryProps.value(QStringLiteral("Percentage")).toInt()
+                    : -1;
+
+            devices.append(QVariantMap {
+                { QStringLiteral("address"), address },
+                { QStringLiteral("name"), name },
+                { QStringLiteral("icon"),
+                  device.value(QStringLiteral("Icon")).toString() },
+                { QStringLiteral("paired"),
+                  device.value(QStringLiteral("Paired")).toBool() },
+                { QStringLiteral("trusted"),
+                  device.value(QStringLiteral("Trusted")).toBool() },
+                { QStringLiteral("connected"),
+                  device.value(QStringLiteral("Connected")).toBool() },
+                { QStringLiteral("battery"), battery },
+            });
         }
+
+        // Ordre stable : la liste ne saute pas quand un appareil
+        // se connecte pendant qu'on clique dessus.
+        QCollator collator;
+        collator.setCaseSensitivity(Qt::CaseInsensitive);
+
+        std::stable_sort(
+            devices.begin(),
+            devices.end(),
+            [&collator](const QVariant &a, const QVariant &b)
+            {
+                return collator.compare(
+                    a.toMap().value(QStringLiteral("name")).toString(),
+                    b.toMap().value(QStringLiteral("name")).toString()
+                ) < 0;
+            }
+        );
     }
 
     if (m_bluetoothAvailable != available) {
@@ -119,82 +429,20 @@ void BluetoothControl::updateBluetoothStatus()
         emit bluetoothEnabledChanged();
     }
 
-    if (
-        m_bluetoothControllerName
-        != controllerName
-    ) {
-        m_bluetoothControllerName =
-            controllerName;
-
+    if (m_bluetoothControllerName != controllerName) {
+        m_bluetoothControllerName = controllerName;
         emit bluetoothControllerNameChanged();
     }
-}
 
-void BluetoothControl::startBluetoothMonitor()
-{
-    if (m_bluetoothMonitor)
-        return;
-
-    m_bluetoothMonitor =
-        new QProcess(this);
-
-    QProcessEnvironment env =
-        QProcessEnvironment::systemEnvironment();
-
-    env.insert(
-        QStringLiteral("LC_ALL"),
-        QStringLiteral("C")
-    );
-
-    m_bluetoothMonitor
-        ->setProcessEnvironment(env);
-
-    connect(
-        m_bluetoothMonitor,
-        &QProcess::readyReadStandardOutput,
-        this,
-        [this]()
-        {
-            const QByteArray output =
-                m_bluetoothMonitor
-                    ->readAllStandardOutput();
-
-            if (output.isEmpty())
-                return;
-
-            updateBluetoothStatus();
-            updateBluetoothDevices();
-        }
-    );
-
-    connect(
-        m_bluetoothMonitor,
-        &QProcess::readyReadStandardError,
-        this,
-        [this]()
-        {
-            m_bluetoothMonitor
-                ->readAllStandardError();
-        }
-    );
-
-    m_bluetoothMonitor->start(
-        QStringLiteral("bluetoothctl"),
-        QStringList()
-            << QStringLiteral("--monitor")
-    );
-
-    if (!m_bluetoothMonitor
-            ->waitForStarted(2000))
-    {
-        qWarning()
-            << "Nashi BluetoothControl:"
-            << "impossible de démarrer"
-            << "le moniteur Bluetooth:"
-            << m_bluetoothMonitor
-                   ->errorString();
+    if (m_bluetoothDevices != devices) {
+        m_bluetoothDevices = devices;
+        emit bluetoothDevicesChanged();
     }
 }
+
+// ============================================================
+// Actions
+// ============================================================
 
 void BluetoothControl::setBluetoothEnabled(bool enabled)
 {
@@ -205,49 +453,27 @@ void BluetoothControl::setBluetoothEnabled(bool enabled)
     if (m_bluetoothEnabled == enabled)
         return;
 
-    QProcess proc;
-
-    QProcessEnvironment env =
-        QProcessEnvironment::systemEnvironment();
-
-    env.insert(
-        QStringLiteral("LC_ALL"),
-        QStringLiteral("C")
+    QDBusMessage message = QDBusMessage::createMethodCall(
+        QString::fromLatin1(BluezService),
+        adapterPath(),
+        QString::fromLatin1(PropertiesInterface),
+        QStringLiteral("Set")
     );
 
-    proc.setProcessEnvironment(env);
+    message
+        << QString::fromLatin1(AdapterInterface)
+        << QStringLiteral("Powered")
+        << QVariant::fromValue(QDBusVariant(enabled));
 
-    proc.start(
-        QStringLiteral("bluetoothctl"),
-        QStringList()
-            << QStringLiteral("power")
-            << (enabled
-                    ? QStringLiteral("on")
-                    : QStringLiteral("off"))
+    message.setInteractiveAuthorizationAllowed(true);
+
+    // Le nouvel état arrive par PropertiesChanged : on ne suppose
+    // jamais que l'appel a réussi.
+    callAsync(
+        this,
+        message,
+        QStringLiteral("impossible de modifier le Bluetooth:")
     );
-
-    if (!proc.waitForFinished(5000)) {
-        qWarning()
-            << "Nashi BluetoothControl:"
-            << "timeout lors du changement Bluetooth";
-        return;
-    }
-
-    if (
-        proc.exitStatus() != QProcess::NormalExit
-        || proc.exitCode() != 0
-    ) {
-        qWarning()
-            << "Nashi BluetoothControl:"
-            << "impossible de modifier le Bluetooth:"
-            << proc.readAllStandardError();
-
-        return;
-    }
-
-    // On relit toujours BlueZ au lieu de supposer
-    // que la commande a réussi.
-    updateBluetoothStatus();
 }
 
 void BluetoothControl::toggleBluetooth()
@@ -255,231 +481,38 @@ void BluetoothControl::toggleBluetooth()
     if (!m_bluetoothAvailable)
         return;
 
-    setBluetoothEnabled(
-        !m_bluetoothEnabled
-    );
+    setBluetoothEnabled(!m_bluetoothEnabled);
 }
 
-QVariantList BluetoothControl::bluetoothDevices() const
+void BluetoothControl::callDevice(
+    const QString &address,
+    const QString &method
+)
 {
-    return m_bluetoothDevices;
-}
+    const QString path = devicePath(address.trimmed());
 
-void BluetoothControl::updateBluetoothDevices()
-{
-    QVariantList devices;
-
-    if (!m_bluetoothAvailable) {
-        if (m_bluetoothDevices != devices) {
-            m_bluetoothDevices = devices;
-            emit bluetoothDevicesChanged();
-        }
-
+    if (path.isEmpty()) {
+        qWarning()
+            << "Nashi BluetoothControl: appareil inconnu:"
+            << address;
         return;
     }
 
-    QProcess listProc;
-
-    QProcessEnvironment env =
-        QProcessEnvironment::systemEnvironment();
-
-    env.insert(
-        QStringLiteral("LC_ALL"),
-        QStringLiteral("C")
+    QDBusMessage message = QDBusMessage::createMethodCall(
+        QString::fromLatin1(BluezService),
+        path,
+        QString::fromLatin1(DeviceInterface),
+        method
     );
 
-    listProc.setProcessEnvironment(env);
+    message.setInteractiveAuthorizationAllowed(true);
 
-    listProc.start(
-        QStringLiteral("bluetoothctl"),
-        QStringList() << QStringLiteral("devices")
+    callAsync(
+        this,
+        message,
+        QStringLiteral("échec de %1 pour %2:").arg(method, address),
+        DeviceCallTimeoutMs
     );
-
-    if (
-        !listProc.waitForFinished(3000)
-        || listProc.exitStatus() != QProcess::NormalExit
-        || listProc.exitCode() != 0
-    ) {
-        return;
-    }
-
-    const QString output =
-        QString::fromUtf8(
-            listProc.readAllStandardOutput()
-        );
-
-    const QStringList lines =
-        output.split(
-            '\n',
-            Qt::SkipEmptyParts
-        );
-
-    for (const QString &rawLine : lines) {
-        const QString line =
-            rawLine.trimmed();
-
-        if (!line.startsWith(QStringLiteral("Device ")))
-            continue;
-
-        const QString content =
-            line.mid(7);
-
-        const int firstSpace =
-            content.indexOf(' ');
-
-        if (firstSpace <= 0)
-            continue;
-
-        const QString address =
-            content.left(firstSpace).trimmed();
-
-        QString name =
-            content.mid(firstSpace + 1).trimmed();
-
-        // --------------------------------------------
-        // Informations détaillées
-        // --------------------------------------------
-
-        QProcess infoProc;
-        infoProc.setProcessEnvironment(env);
-
-        infoProc.start(
-            QStringLiteral("bluetoothctl"),
-            QStringList()
-                << QStringLiteral("info")
-                << address
-        );
-
-        bool paired = false;
-        bool trusted = false;
-        bool connected = false;
-        int battery = -1;
-        QString icon;
-
-        if (
-            infoProc.waitForFinished(3000)
-            && infoProc.exitStatus() == QProcess::NormalExit
-            && infoProc.exitCode() == 0
-        ) {
-            const QString info =
-                QString::fromUtf8(
-                    infoProc.readAllStandardOutput()
-                );
-
-            const QStringList infoLines =
-                info.split('\n');
-
-            for (const QString &rawInfoLine : infoLines) {
-                const QString infoLine =
-                    rawInfoLine.trimmed();
-
-                if (infoLine.startsWith(QStringLiteral("Alias:"))) {
-                    const QString alias =
-                        infoLine.section(':', 1).trimmed();
-
-                    if (!alias.isEmpty())
-                        name = alias;
-                }
-
-                else if (infoLine.startsWith(QStringLiteral("Icon:"))) {
-                    icon =
-                        infoLine.section(':', 1).trimmed();
-                }
-
-                else if (infoLine.startsWith(QStringLiteral("Paired:"))) {
-                    paired =
-                        infoLine.section(':', 1)
-                            .trimmed()
-                            .compare(
-                                QStringLiteral("yes"),
-                                Qt::CaseInsensitive
-                            ) == 0;
-                }
-
-                else if (infoLine.startsWith(QStringLiteral("Trusted:"))) {
-                    trusted =
-                        infoLine.section(':', 1)
-                            .trimmed()
-                            .compare(
-                                QStringLiteral("yes"),
-                                Qt::CaseInsensitive
-                            ) == 0;
-                }
-
-                else if (infoLine.startsWith(QStringLiteral("Connected:"))) {
-                    connected =
-                        infoLine.section(':', 1)
-                            .trimmed()
-                            .compare(
-                                QStringLiteral("yes"),
-                                Qt::CaseInsensitive
-                            ) == 0;
-                }
-
-                else if (
-                    infoLine.startsWith(
-                        QStringLiteral("Battery Percentage:")
-                    )
-                ) {
-                    QRegularExpression re(
-                        QStringLiteral("\\((\\d+)\\)")
-                    );
-
-                    const QRegularExpressionMatch match =
-                        re.match(infoLine);
-
-                    if (match.hasMatch())
-                        battery =
-                            match.captured(1).toInt();
-                }
-            }
-        }
-
-        QVariantMap device;
-
-        device.insert(
-            QStringLiteral("address"),
-            address
-        );
-
-        device.insert(
-            QStringLiteral("name"),
-            name
-        );
-
-        device.insert(
-            QStringLiteral("icon"),
-            icon
-        );
-
-        device.insert(
-            QStringLiteral("paired"),
-            paired
-        );
-
-        device.insert(
-            QStringLiteral("trusted"),
-            trusted
-        );
-
-        device.insert(
-            QStringLiteral("connected"),
-            connected
-        );
-
-        device.insert(
-            QStringLiteral("battery"),
-            battery
-        );
-
-        devices.append(device);
-    }
-
-    if (m_bluetoothDevices == devices)
-        return;
-
-    m_bluetoothDevices = devices;
-    emit bluetoothDevicesChanged();
 }
 
 void BluetoothControl::connectBluetoothDevice(const QString &address)
@@ -487,108 +520,13 @@ void BluetoothControl::connectBluetoothDevice(const QString &address)
     if (!m_bluetoothAvailable || !m_bluetoothEnabled)
         return;
 
-    if (address.trimmed().isEmpty())
-        return;
-
-    QProcess proc;
-
-    QProcessEnvironment env =
-        QProcessEnvironment::systemEnvironment();
-
-    env.insert(
-        QStringLiteral("LC_ALL"),
-        QStringLiteral("C")
-    );
-
-    proc.setProcessEnvironment(env);
-
-    proc.start(
-        QStringLiteral("bluetoothctl"),
-        QStringList()
-            << QStringLiteral("connect")
-            << address
-    );
-
-    if (!proc.waitForFinished(10000)) {
-        proc.kill();
-        proc.waitForFinished();
-
-        qWarning()
-            << "Nashi Bluetooth:"
-            << "connection timeout:"
-            << address;
-
-        return;
-    }
-
-    if (
-        proc.exitStatus() != QProcess::NormalExit
-        || proc.exitCode() != 0
-    ) {
-        qWarning()
-            << "Nashi Bluetooth:"
-            << "unable to connect:"
-            << address
-            << proc.readAllStandardError();
-
-        return;
-    }
-
-    updateBluetoothDevices();
+    callDevice(address, QStringLiteral("Connect"));
 }
-
 
 void BluetoothControl::disconnectBluetoothDevice(const QString &address)
 {
     if (!m_bluetoothAvailable)
         return;
 
-    if (address.trimmed().isEmpty())
-        return;
-
-    QProcess proc;
-
-    QProcessEnvironment env =
-        QProcessEnvironment::systemEnvironment();
-
-    env.insert(
-        QStringLiteral("LC_ALL"),
-        QStringLiteral("C")
-    );
-
-    proc.setProcessEnvironment(env);
-
-    proc.start(
-        QStringLiteral("bluetoothctl"),
-        QStringList()
-            << QStringLiteral("disconnect")
-            << address
-    );
-
-    if (!proc.waitForFinished(10000)) {
-        proc.kill();
-        proc.waitForFinished();
-
-        qWarning()
-            << "Nashi Bluetooth:"
-            << "disconnection timeout:"
-            << address;
-
-        return;
-    }
-
-    if (
-        proc.exitStatus() != QProcess::NormalExit
-        || proc.exitCode() != 0
-    ) {
-        qWarning()
-            << "Nashi Bluetooth:"
-            << "unable to disconnect:"
-            << address
-            << proc.readAllStandardError();
-
-        return;
-    }
-
-    updateBluetoothDevices();
+    callDevice(address, QStringLiteral("Disconnect"));
 }

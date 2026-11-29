@@ -1,14 +1,13 @@
 #include "powercontrol.h"
 
 #include <QDBusConnection>
-#include <QDBusConnectionInterface>
-#include <QDBusInterface>
 #include <QDBusMessage>
 #include <QDBusPendingCall>
-#include <QDBusReply>
+#include <QDBusPendingCallWatcher>
 #include <QDebug>
 #include <QDir>
 #include <QFile>
+#include <QSharedPointer>
 
 namespace
 {
@@ -110,54 +109,118 @@ void PowerControl::updateBattery()
     emit batteryChanged();
 }
 
-// logind répond "yes" ou "challenge" quand l'action est permise.
-bool PowerControl::logindAllows(const QString &method) const
-{
-    QDBusInterface logind(
-        QString::fromLatin1(LogindService),
-        QString::fromLatin1(LogindPath),
-        QString::fromLatin1(LogindManager),
-        QDBusConnection::systemBus()
-    );
-
-    if (!logind.isValid())
-        return false;
-
-    const QDBusReply<QString> reply = logind.call(method);
-
-    if (!reply.isValid())
-        return false;
-
-    return reply.value() == QStringLiteral("yes")
-        || reply.value() == QStringLiteral("challenge");
-}
-
+// Quatre questions posées en parallèle sur D-Bus ; le résultat est
+// publié quand la dernière réponse arrive.
 void PowerControl::refreshCapabilities()
 {
-    const bool lock =
-        QDBusConnection::sessionBus().interface()
-        && QDBusConnection::sessionBus().interface()
-               ->isServiceRegistered(QString::fromLatin1(ScreenSaverService));
+    struct Answers
+    {
+        quint64 generation = 0;
+        int pending = 4;
+        bool lock = false;
+        bool suspend = false;
+        bool off = false;
+        bool reboot = false;
+    };
 
-    const bool suspend = logindAllows(QStringLiteral("CanSuspend"));
-    const bool off = logindAllows(QStringLiteral("CanPowerOff"));
-    const bool reboot = logindAllows(QStringLiteral("CanReboot"));
+    auto answers = QSharedPointer<Answers>::create();
+    answers->generation = ++m_capabilitiesGeneration;
 
-    if (
-        m_canLock == lock
-        && m_canSuspend == suspend
-        && m_canPowerOff == off
-        && m_canReboot == reboot
-    ) {
-        return;
-    }
+    const auto ask = [this, answers](
+        const QDBusConnection &bus,
+        const QDBusMessage &message,
+        bool Answers::*field,
+        auto accept
+    )
+    {
+        auto *watcher = new QDBusPendingCallWatcher(
+            bus.asyncCall(message),
+            this
+        );
 
-    m_canLock = lock;
-    m_canSuspend = suspend;
-    m_canPowerOff = off;
-    m_canReboot = reboot;
+        connect(
+            watcher,
+            &QDBusPendingCallWatcher::finished,
+            this,
+            [this, answers, watcher, field, accept]()
+            {
+                watcher->deleteLater();
 
-    emit capabilitiesChanged();
+                if (answers->generation != m_capabilitiesGeneration)
+                    return;
+
+                const QDBusMessage reply = watcher->reply();
+
+                (*answers).*field =
+                    reply.type() == QDBusMessage::ReplyMessage
+                    && accept(reply.arguments().value(0));
+
+                if (--answers->pending > 0)
+                    return;
+
+                if (
+                    m_canLock == answers->lock
+                    && m_canSuspend == answers->suspend
+                    && m_canPowerOff == answers->off
+                    && m_canReboot == answers->reboot
+                ) {
+                    return;
+                }
+
+                m_canLock = answers->lock;
+                m_canSuspend = answers->suspend;
+                m_canPowerOff = answers->off;
+                m_canReboot = answers->reboot;
+
+                emit capabilitiesChanged();
+            }
+        );
+    };
+
+    // Un service de verrouillage est-il présent sur le bus de session ?
+    QDBusMessage hasLock = QDBusMessage::createMethodCall(
+        QStringLiteral("org.freedesktop.DBus"),
+        QStringLiteral("/org/freedesktop/DBus"),
+        QStringLiteral("org.freedesktop.DBus"),
+        QStringLiteral("NameHasOwner")
+    );
+
+    hasLock << QString::fromLatin1(ScreenSaverService);
+
+    ask(
+        QDBusConnection::sessionBus(),
+        hasLock,
+        &Answers::lock,
+        [](const QVariant &value) { return value.toBool(); }
+    );
+
+    // logind répond "yes" ou "challenge" quand l'action est permise.
+    const auto logindAllows = [](const QVariant &value)
+    {
+        const QString answer = value.toString();
+
+        return answer == QLatin1String("yes")
+            || answer == QLatin1String("challenge");
+    };
+
+    const auto logindQuestion = [](const QString &method)
+    {
+        return QDBusMessage::createMethodCall(
+            QString::fromLatin1(LogindService),
+            QString::fromLatin1(LogindPath),
+            QString::fromLatin1(LogindManager),
+            method
+        );
+    };
+
+    const QDBusConnection system = QDBusConnection::systemBus();
+
+    ask(system, logindQuestion(QStringLiteral("CanSuspend")),
+        &Answers::suspend, logindAllows);
+    ask(system, logindQuestion(QStringLiteral("CanPowerOff")),
+        &Answers::off, logindAllows);
+    ask(system, logindQuestion(QStringLiteral("CanReboot")),
+        &Answers::reboot, logindAllows);
 }
 
 void PowerControl::logindCall(const QString &method)

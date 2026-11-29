@@ -1,10 +1,17 @@
 #ifndef NETWORKCONTROL_H
 #define NETWORKCONTROL_H
 
+#include <QDBusMessage>
 #include <QObject>
-#include <QProcess>
+#include <QSharedPointer>
 #include <QString>
+#include <QTimer>
 
+class QDBusServiceWatcher;
+
+// État réseau lu directement sur D-Bus auprès de NetworkManager.
+// Tout est asynchrone : aucun appel ne bloque l'interface, et les
+// mises à jour arrivent par les signaux de NetworkManager.
 class NetworkControl : public QObject
 {
     Q_OBJECT
@@ -47,7 +54,6 @@ class NetworkControl : public QObject
 
 public:
     explicit NetworkControl(QObject *parent = nullptr);
-    ~NetworkControl() override;
 
     QString networkType() const;
 
@@ -69,7 +75,22 @@ signals:
     void networkConnectedChanged();
     void ssidChanged();
 
+private slots:
+    void onPropertiesChanged(const QDBusMessage &message);
+
 private:
+    struct State
+    {
+        bool networkAvailable = false;
+        bool wifiAvailable = false;
+        bool wifiEnabled = false;
+        bool networkConnected = false;
+        QString networkType = QStringLiteral("Disconnected");
+        QString ssid;
+    };
+
+    struct Refresh;
+
     bool m_networkAvailable = false;
     bool m_wifiAvailable = false;
     bool m_wifiEnabled = false;
@@ -80,10 +101,18 @@ private:
 
     QString m_ssid;
 
-    QProcess *m_networkMonitor = nullptr;
+    // Regroupe les rafales de signaux en une seule relecture
+    QTimer m_refreshTimer;
 
-    void updateStatus();
-    void startNetworkMonitor();
+    // Ignore les réponses d'une relecture dépassée
+    quint64 m_generation = 0;
+
+    QDBusServiceWatcher *m_serviceWatcher = nullptr;
+
+    void scheduleRefresh();
+    void refresh();
+    void finishRefresh(const QSharedPointer<Refresh> &refresh);
+    void publish(const State &state);
 };
 
 #endif // NETWORKCONTROL_H

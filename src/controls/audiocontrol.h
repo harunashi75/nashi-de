@@ -3,7 +3,11 @@
 
 #include <QObject>
 #include <QProcess>
+#include <QTimer>
 
+// Volume et sourdine de la sortie par défaut, via pactl (PulseAudio ou
+// pipewire-pulse). Tous les appels sont asynchrones : l'interface ne
+// se fige jamais en attendant pactl.
 class AudioControl : public QObject
 {
     Q_OBJECT
@@ -41,10 +45,19 @@ private:
     int m_volume = 70;
     bool m_muted = false;
 
+    // Curseur de volume : un seul pactl à la fois, la dernière
+    // valeur demandée attend son tour (les intermédiaires sont
+    // abandonnées).
+    bool m_volumeBusy = false;
+    int m_pendingVolume = -1;
+
+    // Regroupe les rafales d'événements de « pactl subscribe »
+    QTimer m_refreshTimer;
+
     QProcess *m_audioMonitor = nullptr;
 
-    void updateVolume();
-    void updateMute();
+    void sendVolume();
+    void scheduleRefresh();
     void refreshAudioState();
     void startAudioMonitor();
 };

@@ -1,5 +1,6 @@
 #!/bin/sh
 # Lance Nashi DE : KWin (compositeur Wayland) qui démarre le shell Nashi.
+# Fichier généré par CMake à partir de session/startnashi.in.
 # Installation : voir session/README.md
 
 export XDG_SESSION_TYPE=wayland
@@ -12,8 +13,8 @@ export QT_QPA_PLATFORMTHEME=kde
 export QT_STYLE_OVERRIDE=Breeze
 export QT_QUICK_CONTROLS_STYLE=org.kde.desktop
 
-# Dossier du projet : à adapter s'il est ailleurs.
-export NASHI_DIR="${NASHI_DIR:-$HOME/Downloads/nashi_os}"
+# Script lancé par KWin une fois Wayland prêt (remplaçable pour tester)
+NASHI_SESSION_RUN="${NASHI_SESSION_RUN:-@NASHI_SESSION_RUN_PATH@}"
 
 exec kwin_wayland --no-lockscreen --exit-with-session \
-    "$NASHI_DIR/session/nashi-session-run"
+    "$NASHI_SESSION_RUN"

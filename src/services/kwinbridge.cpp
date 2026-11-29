@@ -37,12 +37,20 @@ QString KWinBridge::findScript()
     const QString relative =
         QStringLiteral("kwin/nashi-bridge/contents/code/main.js");
 
-    const QStringList candidates = {
-        // build/nashi-desktop -> ../kwin/...
-        QCoreApplication::applicationDirPath()
-            + QStringLiteral("/../") + relative,
-        QStringLiteral("/usr/share/nashi/") + relative,
-    };
+    QStringList candidates;
+
+    // Lancé depuis son dossier de build (directement ou par un lien
+    // symbolique) : le script des sources, pour développer sans
+    // réinstaller.
+    if (
+        QFileInfo(QCoreApplication::applicationDirPath()).canonicalFilePath()
+        == QFileInfo(QStringLiteral(NASHI_BUILD_DIR)).canonicalFilePath()
+    ) {
+        candidates << QStringLiteral(NASHI_SOURCE_DIR "/") + relative;
+    }
+
+    // Emplacement installé (cmake --install)
+    candidates << QStringLiteral(NASHI_INSTALL_DATA_DIR "/") + relative;
 
     for (const QString &path : candidates) {
         if (QFileInfo::exists(path))

@@ -2,12 +2,13 @@
 # Lancé PAR KWin (comme application cliente) : à ce moment-là
 # WAYLAND_DISPLAY existe. Prépare l'environnement de la session, démarre
 # les services dont une session KDE a besoin, puis devient le shell.
+# Fichier généré par CMake à partir de session/nashi-session-run.in.
 #
 # Variables d'échappement (utiles pour tester sans toucher à la vraie
 # session) : NASHI_SKIP_ENV_IMPORT=1, NASHI_SKIP_HELPERS=1.
+# Chemins remplaçables : NASHI_BIN (le shell), NASHI_POLKIT_AGENT.
 
-NASHI_DIR="${NASHI_DIR:-$HOME/Downloads/nashi_os}"
-NASHI_BIN="${NASHI_BIN:-$NASHI_DIR/build/nashi-desktop}"
+NASHI_BIN="${NASHI_BIN:-@NASHI_BIN_PATH@}"
 
 # 1. Rend l'environnement graphique visible des services lancés par
 #    D-Bus ou systemd --user (portails, kglobalacceld, applications...).
@@ -30,9 +31,26 @@ fi
 #    contient KDE). La saisie (fcitx5) est déjà lancée par KWin
 #    (kwinrc, [Wayland] InputMethod).
 if [ -z "$NASHI_SKIP_HELPERS" ]; then
-    # Fenêtre d'authentification pour les actions privilégiées
-    POLKIT_AGENT=/usr/lib/polkit-kde-authentication-agent-1
-    if [ -x "$POLKIT_AGENT" ] && ! pgrep -f polkit-kde-authentication-agent-1 >/dev/null 2>&1; then
+    # Fenêtre d'authentification pour les actions privilégiées. Son
+    # emplacement dépend de la distribution : Arch, Fedora, Debian/Ubuntu.
+    POLKIT_AGENT="${NASHI_POLKIT_AGENT:-}"
+    if [ -z "$POLKIT_AGENT" ]; then
+        for candidate in \
+            @NASHI_POLKIT_AGENT_HINT@ \
+            /usr/lib/polkit-kde-authentication-agent-1 \
+            /usr/libexec/polkit-kde-authentication-agent-1 \
+            /usr/libexec/kf6/polkit-kde-authentication-agent-1 \
+            /usr/lib/*/libexec/polkit-kde-authentication-agent-1
+        do
+            if [ -x "$candidate" ]; then
+                POLKIT_AGENT="$candidate"
+                break
+            fi
+        done
+    fi
+
+    if [ -n "$POLKIT_AGENT" ] && [ -x "$POLKIT_AGENT" ] \
+        && ! pgrep -f polkit-kde-authentication-agent-1 >/dev/null 2>&1; then
         "$POLKIT_AGENT" >/dev/null 2>&1 &
     fi
 fi

@@ -128,3 +128,110 @@ target_link_libraries(nashi-desktop
         KF6::KIOGui
         KF6::GlobalAccel
 )
+
+# ============================================================
+# Chemins et installation
+#
+#   cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr/local
+#   cmake --build build -j
+#   sudo cmake --install build
+#
+# Le préfixe (/usr/local par défaut) et chaque dossier GNU
+# (CMAKE_INSTALL_BINDIR, CMAKE_INSTALL_LIBEXECDIR, ...) se règlent
+# à la configuration. DESTDIR est respecté pour l'empaquetage.
+# ============================================================
+
+include(GNUInstallDirs)
+
+set(NASHI_DATA_DIR "${CMAKE_INSTALL_DATADIR}/nashi")
+
+# Les gestionnaires de connexion (SDDM, Plasma Login Manager…) ne
+# lisent pas tous /usr/local/share : par défaut, la session va dans
+# /usr/share quel que soit le préfixe. Un paquet avec le préfixe /usr
+# n'y voit aucune différence.
+set(NASHI_WAYLAND_SESSIONS_DIR
+    "/usr/share/wayland-sessions"
+    CACHE PATH
+    "Dossier des sessions Wayland lu par le gestionnaire de connexion"
+)
+
+# Indice pour l'agent polkit ; nashi-session-run essaie aussi les
+# emplacements courants des distributions s'il n'est pas trouvé ici.
+find_program(NASHI_POLKIT_AGENT
+    NAMES polkit-kde-authentication-agent-1
+    PATHS
+        /usr/lib
+        /usr/libexec
+        /usr/libexec/kf6
+        /usr/lib/${CMAKE_LIBRARY_ARCHITECTURE}/libexec
+    NO_DEFAULT_PATH
+)
+
+if(NASHI_POLKIT_AGENT)
+    set(NASHI_POLKIT_AGENT_HINT "${NASHI_POLKIT_AGENT}")
+else()
+    set(NASHI_POLKIT_AGENT_HINT "")
+endif()
+
+# Le shell cherche le script KWin d'abord dans les sources quand il
+# tourne depuis ce dossier de build, puis à l'emplacement installé.
+target_compile_definitions(nashi-desktop
+    PRIVATE
+        NASHI_BUILD_DIR="${CMAKE_CURRENT_BINARY_DIR}"
+        NASHI_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}"
+        NASHI_INSTALL_DATA_DIR="${CMAKE_INSTALL_FULL_DATADIR}/nashi"
+)
+
+# Scripts de session : les chemins installés y sont écrits ici.
+set(NASHI_BIN_PATH "${CMAKE_INSTALL_FULL_BINDIR}/nashi-desktop")
+set(NASHI_SESSION_RUN_PATH "${CMAKE_INSTALL_FULL_LIBEXECDIR}/nashi-session-run")
+set(NASHI_STARTNASHI_PATH "${CMAKE_INSTALL_FULL_BINDIR}/startnashi")
+
+configure_file(
+    session/startnashi.in
+    ${CMAKE_CURRENT_BINARY_DIR}/session/startnashi
+    @ONLY
+)
+
+configure_file(
+    session/nashi-session-run.in
+    ${CMAKE_CURRENT_BINARY_DIR}/session/nashi-session-run
+    @ONLY
+)
+
+configure_file(
+    session/nashi.desktop.in
+    ${CMAKE_CURRENT_BINARY_DIR}/session/nashi.desktop
+    @ONLY
+)
+
+install(TARGETS nashi-desktop
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+)
+
+install(PROGRAMS ${CMAKE_CURRENT_BINARY_DIR}/session/startnashi
+    DESTINATION ${CMAKE_INSTALL_BINDIR}
+)
+
+install(PROGRAMS ${CMAKE_CURRENT_BINARY_DIR}/session/nashi-session-run
+    DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}
+)
+
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/session/nashi.desktop
+    DESTINATION ${NASHI_WAYLAND_SESSIONS_DIR}
+)
+
+install(DIRECTORY kwin/nashi-bridge
+    DESTINATION ${NASHI_DATA_DIR}/kwin
+)
+
+# Schémas appliqués aux applications KDE par le changement de thème
+install(FILES
+        data/color-schemes/NashiDark.colors
+        data/color-schemes/NashiLight.colors
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/color-schemes
+)
+
+install(FILES LICENSE
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/nashi-desktop
+)

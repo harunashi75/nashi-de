@@ -1,26 +1,60 @@
 # Session Nashi DE
 
-## Installer (une seule fois, droits administrateur)
+## Installer
 
-    cd ~/Downloads/nashi_os
-    cmake -S . -B build && cmake --build build -j
-    sudo install -m 755 session/startnashi /usr/local/bin/startnashi
-    sudo install -m 644 session/nashi.desktop /usr/share/wayland-sessions/nashi.desktop
+Depuis le dossier du projet (n'importe où sur le disque) :
+
+    cmake -S . -B build
+    cmake --build build -j
+    sudo cmake --install build
 
 Puis, à l'écran de connexion (Plasma Login Manager), choisir **Nashi DE**.
-Si le projet n'est pas dans `~/Downloads/nashi_os`, exporter `NASHI_DIR`
-dans `/usr/local/bin/startnashi`.
 
-Facultatif — schémas de couleurs appliqués aux applications KDE quand
-on change de thème dans Nashi :
+Ce qui est installé (préfixe `/usr/local` par défaut) :
 
-    mkdir -p ~/.local/share/color-schemes
-    cp data/color-schemes/*.colors ~/.local/share/color-schemes/
+| Fichier | Emplacement |
+|---|---|
+| shell | `bin/nashi-desktop` |
+| lanceur de session | `bin/startnashi` |
+| préparation de session | `libexec/nashi-session-run` |
+| script KWin | `share/nashi/kwin/nashi-bridge/` |
+| schémas de couleurs KDE | `share/color-schemes/Nashi*.colors` |
+| licence | `share/licenses/nashi-desktop/LICENSE` |
+| entrée de session | `/usr/share/wayland-sessions/nashi.desktop` |
 
-Sans eux, le changement de thème ne concerne que Nashi (un
-avertissement est écrit dans le journal). C'est la seule configuration
-KDE que Nashi modifie : `kwinrc` et les effets de KWin ne sont jamais
+Tout se règle à la configuration :
+
+- `-DCMAKE_INSTALL_PREFIX=/usr` : autre préfixe (paquet de distribution) ;
+- `-DNASHI_WAYLAND_SESSIONS_DIR=…` : autre dossier de sessions (par
+  défaut `/usr/share`, que tous les gestionnaires de connexion lisent) ;
+- `DESTDIR=… cmake --install build` : installation dans un dossier
+  d'empaquetage.
+
+Et au lancement, par variables d'environnement : `NASHI_SESSION_RUN`
+(lu par `startnashi`), `NASHI_BIN` et `NASHI_POLKIT_AGENT` (lus par
+`nashi-session-run`), `NASHI_KWIN_SCRIPT` (lu par le shell).
+
+Les schémas de couleurs installés sont appliqués aux applications KDE
+quand on change de thème dans Nashi. C'est la seule configuration KDE
+que Nashi modifie : `kwinrc` et les effets de KWin ne sont jamais
 touchés.
+
+### Développer sans réinstaller à chaque build
+
+La session lance le shell installé. Pour qu'elle lance directement
+celui du dossier de build, remplacer le shell installé par un lien :
+
+    sudo ln -sf "$PWD/build/nashi-desktop" /usr/local/bin/nashi-desktop
+
+Lancé depuis son dossier de build, le shell utilise le script KWin des
+sources. Un `cmake --install` ultérieur remplace le lien par une copie.
+
+### Depuis une installation antérieure
+
+Les anciens `startnashi` et `nashi.desktop` installés à la main sont
+remplacés aux mêmes emplacements par `cmake --install`. La variable
+`NASHI_DIR` n'existe plus. Les copies manuelles des schémas dans
+`~/.local/share/color-schemes` peuvent être retirées.
 
 L'ancienne session « Nova Desktop » (`/usr/local/bin/startnova`,
 `/usr/share/wayland-sessions/nova.desktop`) peut être retirée.

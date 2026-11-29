@@ -1,0 +1,2 @@
+Volume: mono: 42598 /  65% / -11.22 dB
+        balance 0.00

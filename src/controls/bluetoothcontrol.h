@@ -1,12 +1,12 @@
 #ifndef BLUETOOTHCONTROL_H
 #define BLUETOOTHCONTROL_H
 
+#include "controls/controllogic.h"
+
 #include <QDBusMessage>
-#include <QMap>
 #include <QObject>
 #include <QString>
 #include <QVariantList>
-#include <QVariantMap>
 
 class QDBusServiceWatcher;
 
@@ -74,9 +74,6 @@ private slots:
     void onPropertiesChanged(const QDBusMessage &message);
 
 private:
-    // Interfaces BlueZ suivies pour un objet : nom -> propriétés
-    using Interfaces = QMap<QString, QVariantMap>;
-
     bool m_bluetoothAvailable = false;
     bool m_bluetoothEnabled = false;
 
@@ -84,15 +81,11 @@ private:
     QVariantList m_bluetoothDevices;
 
     // Chemin D-Bus -> interfaces (Adapter1, Device1, Battery1)
-    QMap<QString, Interfaces> m_objects;
+    BluezLogic::Objects m_objects;
 
     QDBusServiceWatcher *m_serviceWatcher = nullptr;
 
     void loadObjects();
-    void mergeInterfaces(const QString &path, const Interfaces &interfaces);
-
-    QString adapterPath() const;
-    QString devicePath(const QString &address) const;
 
     void callDevice(
         const QString &address,

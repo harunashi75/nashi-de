@@ -1,5 +1,7 @@
 #include "powercontrol.h"
 
+#include "controls/controllogic.h"
+
 #include <QDBusConnection>
 #include <QDBusMessage>
 #include <QDBusPendingCall>
@@ -194,13 +196,9 @@ void PowerControl::refreshCapabilities()
         [](const QVariant &value) { return value.toBool(); }
     );
 
-    // logind répond "yes" ou "challenge" quand l'action est permise.
     const auto logindAllows = [](const QVariant &value)
     {
-        const QString answer = value.toString();
-
-        return answer == QLatin1String("yes")
-            || answer == QLatin1String("challenge");
+        return LogindLogic::allows(value.toString());
     };
 
     const auto logindQuestion = [](const QString &method)

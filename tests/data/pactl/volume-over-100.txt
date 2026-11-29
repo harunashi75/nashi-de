@@ -1,0 +1,2 @@
+Volume: front-left: 98304 / 150% / 10.57 dB,   front-right: 98304 / 150% / 10.57 dB
+        balance 0.00

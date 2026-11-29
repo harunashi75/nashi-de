@@ -1,6 +1,8 @@
 #ifndef NETWORKCONTROL_H
 #define NETWORKCONTROL_H
 
+#include "controls/controllogic.h"
+
 #include <QDBusMessage>
 #include <QObject>
 #include <QSharedPointer>

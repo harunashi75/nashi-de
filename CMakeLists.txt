@@ -25,6 +25,23 @@ find_package(KF6GlobalAccel REQUIRED)
 
 qt_standard_project_setup()
 
+# Logique pure des contrôles système, partagée avec les tests
+add_library(nashi-logic STATIC
+    src/controls/controllogic.h
+    src/controls/controllogic.cpp
+)
+
+target_include_directories(nashi-logic
+    PUBLIC
+        ${CMAKE_CURRENT_SOURCE_DIR}/src
+)
+
+target_link_libraries(nashi-logic
+    PUBLIC
+        Qt6::Core
+        Qt6::DBus
+)
+
 qt_add_executable(nashi-desktop
     src/main.cpp
 
@@ -118,6 +135,7 @@ target_include_directories(nashi-desktop
 
 target_link_libraries(nashi-desktop
     PRIVATE
+        nashi-logic
         Qt6::Core
         Qt6::Gui
         Qt6::Quick
@@ -235,3 +253,14 @@ install(FILES
 install(FILES LICENSE
     DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/nashi-desktop
 )
+
+# ============================================================
+# Tests : cmake --build build && ctest --test-dir build
+# ============================================================
+
+option(NASHI_BUILD_TESTS "Compiler les tests (Qt Test)" ON)
+
+if(NASHI_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()

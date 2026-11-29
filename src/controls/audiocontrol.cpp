@@ -1,8 +1,9 @@
 #include "audiocontrol.h"
 
+#include "controls/controllogic.h"
+
 #include <QDebug>
 #include <QProcessEnvironment>
-#include <QRegularExpression>
 
 #include <functional>
 
@@ -132,20 +133,12 @@ void AudioControl::refreshAudioState()
             if (!ok || m_volumeBusy || m_pendingVolume >= 0)
                 return;
 
-            static const QRegularExpression regex(QStringLiteral("(\\d+)%"));
+            const std::optional<int> realVolume = Pactl::parseVolume(output);
 
-            const QRegularExpressionMatch match =
-                regex.match(QString::fromUtf8(output));
-
-            if (!match.hasMatch())
+            if (!realVolume || m_volume == *realVolume)
                 return;
 
-            const int realVolume = match.captured(1).toInt();
-
-            if (m_volume == realVolume)
-                return;
-
-            m_volume = realVolume;
+            m_volume = *realVolume;
             emit volumeChanged();
         }
     );
@@ -158,16 +151,12 @@ void AudioControl::refreshAudioState()
             if (!ok)
                 return;
 
-            const bool realMuted =
-                QString::fromUtf8(output).trimmed().endsWith(
-                    QStringLiteral("yes"),
-                    Qt::CaseInsensitive
-                );
+            const std::optional<bool> realMuted = Pactl::parseMute(output);
 
-            if (m_muted == realMuted)
+            if (!realMuted || m_muted == *realMuted)
                 return;
 
-            m_muted = realMuted;
+            m_muted = *realMuted;
             emit mutedChanged();
         }
     );
@@ -254,10 +243,7 @@ void AudioControl::startAudioMonitor()
                 const QByteArray output =
                     m_audioMonitor->readAllStandardOutput();
 
-                // « Event 'change' on sink #56 », « … on server » quand
-                // la sortie par défaut change. Le reste (clients,
-                // sources…) n'intéresse pas le volume.
-                if (output.contains("sink") || output.contains("server"))
+                if (Pactl::isVolumeEvent(output))
                     scheduleRefresh();
             }
         );

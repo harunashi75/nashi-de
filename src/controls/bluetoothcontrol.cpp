@@ -1,6 +1,5 @@
 #include "bluetoothcontrol.h"
 
-#include <QCollator>
 #include <QDBusArgument>
 #include <QDBusConnection>
 #include <QDBusMetaType>
@@ -10,33 +9,23 @@
 #include <QDBusVariant>
 #include <QDebug>
 
-#include <algorithm>
+using namespace BluezLogic;
 
 namespace
 {
 constexpr auto BluezService = "org.bluez";
-constexpr auto AdapterInterface = "org.bluez.Adapter1";
-constexpr auto DeviceInterface = "org.bluez.Device1";
-constexpr auto BatteryInterface = "org.bluez.Battery1";
 constexpr auto ObjectManagerInterface = "org.freedesktop.DBus.ObjectManager";
 constexpr auto PropertiesInterface = "org.freedesktop.DBus.Properties";
 
 // La connexion à un appareil peut prendre du temps (appairage audio…)
 constexpr int DeviceCallTimeoutMs = 30000;
 
-bool isTracked(const QString &iface)
-{
-    return iface == QLatin1String(AdapterInterface)
-        || iface == QLatin1String(DeviceInterface)
-        || iface == QLatin1String(BatteryInterface);
-}
-
 // a{sa{sv}} : interfaces d'un objet et leurs propriétés
-QMap<QString, QVariantMap> readInterfaces(const QVariant &value)
+Interfaces readInterfaces(const QVariant &value)
 {
-    QMap<QString, QVariantMap> interfaces;
+    Interfaces interfaces;
 
-    if (value.canConvert<QDBusArgument>())
+    if (value.userType() == qMetaTypeId<QDBusArgument>())
         value.value<QDBusArgument>() >> interfaces;
 
     return interfaces;
@@ -206,7 +195,7 @@ void BluetoothControl::loadObjects()
                     arg >> path >> interfaces;
                     arg.endMapEntry();
 
-                    mergeInterfaces(path.path(), interfaces);
+                    mergeInterfaces(m_objects, path.path(), interfaces);
                 }
 
                 arg.endMap();
@@ -217,17 +206,6 @@ void BluetoothControl::loadObjects()
     );
 }
 
-void BluetoothControl::mergeInterfaces(
-    const QString &path,
-    const Interfaces &interfaces
-)
-{
-    for (auto it = interfaces.cbegin(); it != interfaces.cend(); ++it) {
-        if (isTracked(it.key()))
-            m_objects[path][it.key()] = it.value();
-    }
-}
-
 void BluetoothControl::onInterfacesAdded(const QDBusMessage &message)
 {
     const QVariantList args = message.arguments();
@@ -235,10 +213,12 @@ void BluetoothControl::onInterfacesAdded(const QDBusMessage &message)
     if (args.size() < 2)
         return;
 
-    const QString path =
-        args.at(0).value<QDBusObjectPath>().path();
+    mergeInterfaces(
+        m_objects,
+        args.at(0).value<QDBusObjectPath>().path(),
+        readInterfaces(args.at(1))
+    );
 
-    mergeInterfaces(path, readInterfaces(args.at(1)));
     publish();
 }
 
@@ -249,23 +229,14 @@ void BluetoothControl::onInterfacesRemoved(const QDBusMessage &message)
     if (args.size() < 2)
         return;
 
-    const QString path =
-        args.at(0).value<QDBusObjectPath>().path();
+    const bool changed = removeInterfaces(
+        m_objects,
+        args.at(0).value<QDBusObjectPath>().path(),
+        args.at(1).toStringList()
+    );
 
-    auto object = m_objects.find(path);
-
-    if (object == m_objects.end())
-        return;
-
-    const QStringList removed = args.at(1).toStringList();
-
-    for (const QString &iface : removed)
-        object->remove(iface);
-
-    if (object->isEmpty())
-        m_objects.erase(object);
-
-    publish();
+    if (changed)
+        publish();
 }
 
 void BluetoothControl::onPropertiesChanged(const QDBusMessage &message)
@@ -275,149 +246,34 @@ void BluetoothControl::onPropertiesChanged(const QDBusMessage &message)
     if (args.size() < 3)
         return;
 
-    const QString iface = args.at(0).toString();
+    const bool known = applyPropertiesChanged(
+        m_objects,
+        message.path(),
+        args.at(0).toString(),
+        qdbus_cast<QVariantMap>(args.at(1)),
+        args.at(2).toStringList()
+    );
 
-    auto object = m_objects.find(message.path());
-
-    if (object == m_objects.end() || !object->contains(iface))
-        return;
-
-    QVariantMap &props = (*object)[iface];
-
-    const QVariantMap changed = qdbus_cast<QVariantMap>(args.at(1));
-
-    for (auto it = changed.cbegin(); it != changed.cend(); ++it)
-        props.insert(it.key(), it.value());
-
-    const QStringList invalidated = args.at(2).toStringList();
-
-    for (const QString &key : invalidated)
-        props.remove(key);
-
-    publish();
+    if (known)
+        publish();
 }
 
 // ============================================================
-// Lecture de l'état
+// Publication de l'état
 // ============================================================
-
-QString BluetoothControl::adapterPath() const
-{
-    // Premier contrôleur (hci0 avant hci1), comme bluetoothctl
-    for (auto it = m_objects.cbegin(); it != m_objects.cend(); ++it) {
-        if (it->contains(QString::fromLatin1(AdapterInterface)))
-            return it.key();
-    }
-
-    return {};
-}
-
-QString BluetoothControl::devicePath(const QString &address) const
-{
-    const QString adapter = adapterPath();
-
-    for (auto it = m_objects.cbegin(); it != m_objects.cend(); ++it) {
-        const QVariantMap device =
-            it->value(QString::fromLatin1(DeviceInterface));
-
-        if (device.isEmpty())
-            continue;
-
-        if (
-            device.value(QStringLiteral("Adapter"))
-                .value<QDBusObjectPath>().path() == adapter
-            && device.value(QStringLiteral("Address")).toString()
-                .compare(address, Qt::CaseInsensitive) == 0
-        ) {
-            return it.key();
-        }
-    }
-
-    return {};
-}
 
 void BluetoothControl::publish()
 {
-    const QString adapter = adapterPath();
+    const QString adapter = adapterPath(m_objects);
+
+    const QVariantMap props =
+        m_objects.value(adapter).value(AdapterInterface);
 
     const bool available = !adapter.isEmpty();
-    bool enabled = false;
-    QString controllerName;
-    QVariantList devices;
-
-    if (available) {
-        const QVariantMap props =
-            m_objects.value(adapter)
-                .value(QString::fromLatin1(AdapterInterface));
-
-        enabled = props.value(QStringLiteral("Powered")).toBool();
-        controllerName = props.value(QStringLiteral("Alias")).toString();
-
-        for (auto it = m_objects.cbegin(); it != m_objects.cend(); ++it) {
-            const QVariantMap device =
-                it->value(QString::fromLatin1(DeviceInterface));
-
-            if (device.isEmpty())
-                continue;
-
-            if (
-                device.value(QStringLiteral("Adapter"))
-                    .value<QDBusObjectPath>().path() != adapter
-            ) {
-                continue;
-            }
-
-            const QString address =
-                device.value(QStringLiteral("Address")).toString();
-
-            QString name = device.value(QStringLiteral("Alias")).toString();
-
-            if (name.isEmpty())
-                name = device.value(QStringLiteral("Name")).toString();
-
-            if (name.isEmpty())
-                name = address;
-
-            const QVariantMap batteryProps =
-                it->value(QString::fromLatin1(BatteryInterface));
-
-            const int battery =
-                batteryProps.contains(QStringLiteral("Percentage"))
-                    ? batteryProps.value(QStringLiteral("Percentage")).toInt()
-                    : -1;
-
-            devices.append(QVariantMap {
-                { QStringLiteral("address"), address },
-                { QStringLiteral("name"), name },
-                { QStringLiteral("icon"),
-                  device.value(QStringLiteral("Icon")).toString() },
-                { QStringLiteral("paired"),
-                  device.value(QStringLiteral("Paired")).toBool() },
-                { QStringLiteral("trusted"),
-                  device.value(QStringLiteral("Trusted")).toBool() },
-                { QStringLiteral("connected"),
-                  device.value(QStringLiteral("Connected")).toBool() },
-                { QStringLiteral("battery"), battery },
-            });
-        }
-
-        // Ordre stable : la liste ne saute pas quand un appareil
-        // se connecte pendant qu'on clique dessus.
-        QCollator collator;
-        collator.setCaseSensitivity(Qt::CaseInsensitive);
-
-        std::stable_sort(
-            devices.begin(),
-            devices.end(),
-            [&collator](const QVariant &a, const QVariant &b)
-            {
-                return collator.compare(
-                    a.toMap().value(QStringLiteral("name")).toString(),
-                    b.toMap().value(QStringLiteral("name")).toString()
-                ) < 0;
-            }
-        );
-    }
+    const bool enabled = props.value(QStringLiteral("Powered")).toBool();
+    const QString controllerName =
+        props.value(QStringLiteral("Alias")).toString();
+    const QVariantList deviceList = devices(m_objects, adapter);
 
     if (m_bluetoothAvailable != available) {
         m_bluetoothAvailable = available;
@@ -434,8 +290,8 @@ void BluetoothControl::publish()
         emit bluetoothControllerNameChanged();
     }
 
-    if (m_bluetoothDevices != devices) {
-        m_bluetoothDevices = devices;
+    if (m_bluetoothDevices != deviceList) {
+        m_bluetoothDevices = deviceList;
         emit bluetoothDevicesChanged();
     }
 }
@@ -455,13 +311,13 @@ void BluetoothControl::setBluetoothEnabled(bool enabled)
 
     QDBusMessage message = QDBusMessage::createMethodCall(
         QString::fromLatin1(BluezService),
-        adapterPath(),
+        adapterPath(m_objects),
         QString::fromLatin1(PropertiesInterface),
         QStringLiteral("Set")
     );
 
     message
-        << QString::fromLatin1(AdapterInterface)
+        << AdapterInterface
         << QStringLiteral("Powered")
         << QVariant::fromValue(QDBusVariant(enabled));
 
@@ -489,7 +345,7 @@ void BluetoothControl::callDevice(
     const QString &method
 )
 {
-    const QString path = devicePath(address.trimmed());
+    const QString path = devicePath(m_objects, adapterPath(m_objects), address);
 
     if (path.isEmpty()) {
         qWarning()
@@ -501,7 +357,7 @@ void BluetoothControl::callDevice(
     QDBusMessage message = QDBusMessage::createMethodCall(
         QString::fromLatin1(BluezService),
         path,
-        QString::fromLatin1(DeviceInterface),
+        DeviceInterface,
         method
     );
 

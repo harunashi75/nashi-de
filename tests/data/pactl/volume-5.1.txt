@@ -1,0 +1,2 @@
+Volume: front-left: 45875 /  70% / -9.29 dB,   front-right: 45875 /  70% / -9.29 dB,   rear-left: 45875 /  70% / -9.29 dB,   rear-right: 45875 /  70% / -9.29 dB,   front-center: 45875 /  70% / -9.29 dB,   lfe: 45875 /  70% / -9.29 dB
+        balance 0.00

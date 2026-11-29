@@ -20,13 +20,6 @@ constexpr auto NmActiveInterface =
     "org.freedesktop.NetworkManager.Connection.Active";
 constexpr auto PropertiesInterface = "org.freedesktop.DBus.Properties";
 
-// NMDeviceType
-constexpr uint DeviceTypeEthernet = 1;
-constexpr uint DeviceTypeWifi = 2;
-
-// NMDeviceState : NM_DEVICE_STATE_ACTIVATED (« connected » dans nmcli)
-constexpr uint DeviceStateActivated = 100;
-
 QDBusMessage propertiesCall(
     const QString &path,
     const QString &method
@@ -75,12 +68,9 @@ struct NetworkControl::Refresh
     int pendingDevices = 0;
 
     bool networkAvailable = false;
-    bool wifiAvailable = false;
     bool wifiEnabled = false;
-    bool wifiConnected = false;
-    bool ethernetConnected = false;
 
-    QString wifiActiveConnection;
+    QList<NetworkLogic::Device> devices;
 };
 
 NetworkControl::NetworkControl(QObject *parent)
@@ -228,9 +218,14 @@ void NetworkControl::refresh()
 
         state->pendingDevices = int(devices.size());
 
-        for (const QDBusObjectPath &device : devices) {
+        // Une place par interface, dans l'ordre de NetworkManager : les
+        // réponses peuvent arriver dans le désordre, le résultat n'en
+        // dépend pas. Une interface illisible reste « inconnue ».
+        state->devices.resize(devices.size());
+
+        for (qsizetype index = 0; index < devices.size(); ++index) {
             QDBusMessage deviceMessage = propertiesCall(
-                device.path(),
+                devices.at(index).path(),
                 QStringLiteral("GetAll")
             );
 
@@ -239,7 +234,7 @@ void NetworkControl::refresh()
             callAsync(
                 this,
                 deviceMessage,
-                [this, state](QDBusPendingCallWatcher &deviceCall)
+                [this, state, index](QDBusPendingCallWatcher &deviceCall)
                 {
                     if (state->generation != m_generation)
                         return;
@@ -248,32 +243,18 @@ void NetworkControl::refresh()
                         deviceCall;
 
                     if (!deviceReply.isError()) {
-                        const QVariantMap device = deviceReply.value();
+                        const QVariantMap props = deviceReply.value();
 
-                        const uint type =
-                            device.value(QStringLiteral("DeviceType"))
-                                .toUInt();
+                        NetworkLogic::Device &device = state->devices[index];
 
-                        const bool activated =
-                            device.value(QStringLiteral("State")).toUInt()
-                            == DeviceStateActivated;
-
-                        if (type == DeviceTypeWifi) {
-                            state->wifiAvailable = true;
-
-                            if (activated && !state->wifiConnected) {
-                                state->wifiConnected = true;
-                                state->wifiActiveConnection =
-                                    qdbus_cast<QDBusObjectPath>(
-                                        device.value(QStringLiteral(
-                                            "ActiveConnection"
-                                        ))
-                                    ).path();
-                            }
-                        }
-
-                        if (type == DeviceTypeEthernet && activated)
-                            state->ethernetConnected = true;
+                        device.type =
+                            props.value(QStringLiteral("DeviceType")).toUInt();
+                        device.state =
+                            props.value(QStringLiteral("State")).toUInt();
+                        device.activeConnection =
+                            qdbus_cast<QDBusObjectPath>(
+                                props.value(QStringLiteral("ActiveConnection"))
+                            ).path();
                     }
 
                     if (--state->pendingDevices == 0)
@@ -286,28 +267,20 @@ void NetworkControl::refresh()
 
 void NetworkControl::finishRefresh(const QSharedPointer<Refresh> &refresh)
 {
+    const NetworkLogic::Summary summary =
+        NetworkLogic::summarize(refresh->devices);
+
     State state;
 
     state.networkAvailable = refresh->networkAvailable;
-    state.wifiAvailable = refresh->wifiAvailable;
+    state.wifiAvailable = summary.wifiAvailable;
     state.wifiEnabled = refresh->wifiEnabled;
-    state.networkConnected =
-        refresh->ethernetConnected || refresh->wifiConnected;
+    state.networkConnected = summary.connected();
+    state.networkType = summary.networkType;
 
-    // Ethernet est prioritaire pour l'état principal si les deux
-    // sont connectés en même temps.
-    if (refresh->ethernetConnected)
-        state.networkType = QStringLiteral("Wired");
-    else if (refresh->wifiConnected)
-        state.networkType = QStringLiteral("Wi-Fi");
+    const QString activePath = summary.wifiActiveConnection;
 
-    const QString activePath = refresh->wifiActiveConnection;
-
-    if (
-        !refresh->wifiConnected
-        || activePath.isEmpty()
-        || activePath == QLatin1String("/")
-    ) {
+    if (activePath.isEmpty()) {
         publish(state);
         return;
     }

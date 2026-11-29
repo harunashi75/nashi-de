@@ -1,8 +1,10 @@
 #include "thememanager.h"
 
+#include <QDebug>
 #include <QGuiApplication>
 #include <QProcess>
 #include <QSettings>
+#include <QStandardPaths>
 #include <QStyleHints>
 
 ThemeManager::ThemeManager(QObject *parent)
@@ -231,28 +233,63 @@ void ThemeManager::applyNashiThemeToApps()
             ? QStringLiteral("NashiDark")
             : QStringLiteral("NashiLight");
 
-    QProcess::startDetached(
+    // Seul le schéma de couleurs des applications KDE est modifié.
+    // Nashi ne touche plus à kwinrc : écrire blurEnabled puis forcer
+    // un « reconfigure » de KWin à chaque changement de thème changeait
+    // aussi la session Plasma de l'utilisateur et rechargeait tous les
+    // effets, sans rien apporter (le shell ne demande pas de flou).
+    const QString schemeFile =
+        QStandardPaths::locate(
+            QStandardPaths::GenericDataLocation,
+            QStringLiteral("color-schemes/%1.colors").arg(colorScheme)
+        );
+
+    if (schemeFile.isEmpty()) {
+        qWarning()
+            << "Nashi ThemeManager: schéma" << colorScheme
+            << "non installé, applications KDE inchangées"
+            << "(voir session/README.md)";
+        return;
+    }
+
+    auto *proc = new QProcess(this);
+
+    connect(
+        proc,
+        &QProcess::finished,
+        this,
+        [proc, colorScheme](int exitCode, QProcess::ExitStatus status)
+        {
+            proc->deleteLater();
+
+            if (status != QProcess::NormalExit || exitCode != 0) {
+                qWarning()
+                    << "Nashi ThemeManager: plasma-apply-colorscheme"
+                    << colorScheme << "a échoué:"
+                    << proc->readAllStandardError().trimmed();
+            }
+        }
+    );
+
+    connect(
+        proc,
+        &QProcess::errorOccurred,
+        this,
+        [proc](QProcess::ProcessError error)
+        {
+            if (error != QProcess::FailedToStart)
+                return;
+
+            qWarning()
+                << "Nashi ThemeManager: plasma-apply-colorscheme"
+                << "introuvable";
+
+            proc->deleteLater();
+        }
+    );
+
+    proc->start(
         QStringLiteral("plasma-apply-colorscheme"),
-        QStringList() << colorScheme
-    );
-
-    QProcess::startDetached(
-        QStringLiteral("kwriteconfig6"),
-        QStringList()
-            << QStringLiteral("--file")
-            << QStringLiteral("kwinrc")
-            << QStringLiteral("--group")
-            << QStringLiteral("Plugins")
-            << QStringLiteral("--key")
-            << QStringLiteral("blurEnabled")
-            << QStringLiteral("true")
-    );
-
-    QProcess::startDetached(
-        QStringLiteral("qdbus6"),
-        QStringList()
-            << QStringLiteral("org.kde.KWin")
-            << QStringLiteral("/KWin")
-            << QStringLiteral("reconfigure")
+        { colorScheme }
     );
 }

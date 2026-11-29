@@ -17,6 +17,11 @@ on change de thème dans Nashi :
     mkdir -p ~/.local/share/color-schemes
     cp data/color-schemes/*.colors ~/.local/share/color-schemes/
 
+Sans eux, le changement de thème ne concerne que Nashi (un
+avertissement est écrit dans le journal). C'est la seule configuration
+KDE que Nashi modifie : `kwinrc` et les effets de KWin ne sont jamais
+touchés.
+
 L'ancienne session « Nova Desktop » (`/usr/local/bin/startnova`,
 `/usr/share/wayland-sessions/nova.desktop`) peut être retirée.
 

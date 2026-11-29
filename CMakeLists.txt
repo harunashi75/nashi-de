@@ -29,6 +29,9 @@ qt_standard_project_setup()
 add_library(nashi-logic STATIC
     src/controls/controllogic.h
     src/controls/controllogic.cpp
+
+    src/services/windowbridgelogic.h
+    src/services/windowbridgelogic.cpp
 )
 
 target_include_directories(nashi-logic

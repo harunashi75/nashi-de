@@ -5,6 +5,7 @@
 #include <QDBusConnectionInterface>
 #include <QDBusInterface>
 #include <QDBusReply>
+#include <QDBusServiceWatcher>
 #include <QDebug>
 #include <QFileInfo>
 
@@ -14,6 +15,8 @@ constexpr auto KWinService = "org.kde.KWin";
 constexpr auto ScriptingPath = "/Scripting";
 constexpr auto ScriptingInterface = "org.kde.kwin.Scripting";
 constexpr auto PluginName = "nashi-bridge";
+constexpr auto NashiService = "org.nashi.Desktop";
+constexpr auto BridgePath = "/KWinBridge";
 
 QDBusInterface scripting()
 {
@@ -63,13 +66,25 @@ QString KWinBridge::findScript()
 KWinBridge::KWinBridge(QObject *parent)
     : QObject(parent)
 {
+    // Un script KWin abandonne un appel D-Bus sans réponse au bout de
+    // 25 s : on répond toujours avant (au pire avec une liste vide).
+    m_pollTimeout.setSingleShot(true);
+    m_pollTimeout.setInterval(20000);
+
+    connect(
+        &m_pollTimeout,
+        &QTimer::timeout,
+        this,
+        &KWinBridge::answerPoll
+    );
+
     if (qEnvironmentVariableIsSet("NASHI_NO_KWIN_BRIDGE"))
         return;
 
-    QDBusConnectionInterface *bus =
-        QDBusConnection::sessionBus().interface();
+    QDBusConnection bus = QDBusConnection::sessionBus();
+    QDBusConnectionInterface *busInterface = bus.interface();
 
-    if (!bus || !bus->isServiceRegistered(
+    if (!busInterface || !busInterface->isServiceRegistered(
             QString::fromLatin1(KWinService))) {
         qWarning()
             << "Nashi KWinBridge: KWin introuvable sur D-Bus,"
@@ -77,6 +92,81 @@ KWinBridge::KWinBridge(QObject *parent)
         return;
     }
 
+    // Seul ce processus pourra appeler org.nashi.KWinBridge. Suivi en
+    // continu au cas où KWin redémarrerait.
+    m_kwinOwner =
+        busInterface->serviceOwner(QString::fromLatin1(KWinService));
+
+    m_kwinWatcher = new QDBusServiceWatcher(
+        QString::fromLatin1(KWinService),
+        bus,
+        QDBusServiceWatcher::WatchForOwnerChange,
+        this
+    );
+
+    connect(
+        m_kwinWatcher,
+        &QDBusServiceWatcher::serviceOwnerChanged,
+        this,
+        [this](const QString &, const QString &, const QString &newOwner)
+        {
+            m_kwinOwner = newOwner;
+        }
+    );
+
+    // L'interface doit exister avant que le script ne démarre
+    if (!registerEndpoint())
+        return;
+
+    forgetLegacyShortcuts();
+    loadScript();
+}
+
+bool KWinBridge::registerEndpoint()
+{
+    QDBusConnection bus = QDBusConnection::sessionBus();
+
+    if (!bus.registerService(QString::fromLatin1(NashiService))) {
+        qWarning()
+            << "Nashi KWinBridge: impossible d'enregistrer"
+            << NashiService << ":" << bus.lastError().message();
+        return false;
+    }
+
+    // ExportScriptableSlots : seuls pushWindows et pollCommands
+    if (!bus.registerObject(
+            QString::fromLatin1(BridgePath),
+            this,
+            QDBusConnection::ExportScriptableSlots)) {
+        qWarning()
+            << "Nashi KWinBridge: impossible d'exporter"
+            << BridgePath << ":" << bus.lastError().message();
+        return false;
+    }
+
+    return true;
+}
+
+// Les anciennes versions passaient par un faux raccourci global de
+// KWin pour réveiller le script ; il restait dans kglobalshortcutsrc.
+void KWinBridge::forgetLegacyShortcuts()
+{
+    for (const auto *name : { "Nashi Window Command", "Nova Window Command" }) {
+        QDBusMessage message = QDBusMessage::createMethodCall(
+            QStringLiteral("org.kde.kglobalaccel"),
+            QStringLiteral("/kglobalaccel"),
+            QStringLiteral("org.kde.KGlobalAccel"),
+            QStringLiteral("unregister")
+        );
+
+        message << QStringLiteral("kwin") << QString::fromLatin1(name);
+
+        QDBusConnection::sessionBus().asyncCall(message);
+    }
+}
+
+void KWinBridge::loadScript()
+{
     const QString script = findScript();
 
     if (script.isEmpty()) {
@@ -135,4 +225,114 @@ KWinBridge::~KWinBridge()
 bool KWinBridge::isLoaded() const
 {
     return m_loaded;
+}
+
+bool KWinBridge::callerIsKWin()
+{
+    // Appel direct depuis le shell (C++)
+    if (!calledFromDBus())
+        return true;
+
+    const QString sender = message().service();
+
+    if (!m_kwinOwner.isEmpty() && sender == m_kwinOwner)
+        return true;
+
+    qWarning()
+        << "Nashi KWinBridge: appel refusé de" << sender
+        << "(" << message().member() << ")";
+
+    sendErrorReply(
+        QDBusError::AccessDenied,
+        QStringLiteral("org.nashi.KWinBridge est réservé à KWin")
+    );
+
+    return false;
+}
+
+void KWinBridge::pushWindows(const QString &json)
+{
+    if (!callerIsKWin())
+        return;
+
+    QString error;
+
+    const std::optional<QVariantList> windows =
+        WindowBridge::parseWindows(json.toUtf8(), &error);
+
+    if (!windows) {
+        qWarning()
+            << "Nashi KWinBridge: instantané des fenêtres invalide:"
+            << error;
+        return;
+    }
+
+    emit windowsReceived(*windows);
+}
+
+QString KWinBridge::pollCommands()
+{
+    if (!callerIsKWin())
+        return {};
+
+    if (!m_commands.isEmpty()) {
+        const QByteArray json = WindowBridge::encodeCommands(m_commands);
+        m_commands.clear();
+        return QString::fromUtf8(json);
+    }
+
+    // Une seule attente à la fois : la précédente reçoit []
+    answerPoll();
+
+    setDelayedReply(true);
+    m_poll = message();
+    m_pollPending = true;
+    m_pollTimeout.start();
+
+    return {};
+}
+
+void KWinBridge::answerPoll()
+{
+    if (!m_pollPending)
+        return;
+
+    m_pollPending = false;
+    m_pollTimeout.stop();
+
+    const QByteArray json = WindowBridge::encodeCommands(m_commands);
+    m_commands.clear();
+
+    QDBusConnection::sessionBus().send(
+        m_poll.createReply(QString::fromUtf8(json))
+    );
+}
+
+void KWinBridge::sendCommand(const QString &action, const QString &window)
+{
+    const std::optional<WindowBridge::Command> command =
+        WindowBridge::makeCommand(action, window);
+
+    if (!command) {
+        qWarning()
+            << "Nashi KWinBridge: commande ignorée:" << action << window;
+        return;
+    }
+
+    if (!m_loaded) {
+        qWarning()
+            << "Nashi KWinBridge: script KWin absent, commande ignorée:"
+            << action;
+        return;
+    }
+
+    m_commands.append(*command);
+
+    // Script bloqué ou absent : on ne garde que les plus récentes
+    constexpr qsizetype MaxQueuedCommands = 32;
+
+    while (m_commands.size() > MaxQueuedCommands)
+        m_commands.removeFirst();
+
+    answerPoll();
 }

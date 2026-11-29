@@ -125,8 +125,24 @@ int main(int argc, char *argv[])
     PowerControl powerControl(&app);
     TaskManager taskManager;
 
-    // Doit venir après TaskManager : le script appelle org.nashi.Desktop.
+    // Charge le script KWin et lui expose org.nashi.Desktop, réservé à
+    // KWin. Fenêtres : KWin -> pont -> TaskManager ; commandes :
+    // TaskManager -> pont -> KWin.
     KWinBridge kwinBridge;
+
+    QObject::connect(
+        &kwinBridge,
+        &KWinBridge::windowsReceived,
+        &taskManager,
+        &TaskManager::setWindows
+    );
+
+    QObject::connect(
+        &taskManager,
+        &TaskManager::windowCommandRequested,
+        &kwinBridge,
+        &KWinBridge::sendCommand
+    );
     ThemeManager themeManager(&app);
     FavoritesManager favoritesManager;
     NotificationManager notificationManager;

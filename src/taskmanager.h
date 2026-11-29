@@ -1,18 +1,17 @@
 #pragma once
 
-#include <QDBusMessage>
 #include <QObject>
 #include <QString>
 #include <QVariantList>
 
+// Fenêtres ouvertes, pour le dock et le sélecteur de fenêtres.
+//
+// La liste arrive du pont KWin (setWindows) ; les actions demandées
+// par l'interface repartent vers lui (windowCommandRequested). Aucun
+// accès D-Bus ici : voir services/kwinbridge.h.
 class TaskManager : public QObject
 {
     Q_OBJECT
-
-    Q_CLASSINFO(
-        "D-Bus Interface",
-        "org.nashi.TaskManager"
-    )
 
     Q_PROPERTY(
         QVariantList windows
@@ -26,7 +25,8 @@ public:
     QVariantList windows() const;
 
     Q_INVOKABLE void updateWindows();
-    
+
+    // Met la fenêtre au premier plan (la restaure si elle est réduite)
     Q_INVOKABLE void toggleWindow(
         const QString &internalId
     );
@@ -60,28 +60,17 @@ public:
     ) const;
 
 public slots:
-    void updateWindowsSnapshot(
-        const QString &json
-    );
-
-    void sendWindowCommand(
-        const QString &action,
-        const QString &internalId
-    );
-
-    QString takeWindowCommand();
+    void setWindows(const QVariantList &windows);
 
 signals:
     void windowsChanged();
 
-private:
-    // Appel D-Bus sans attendre la réponse ; l'échec est journalisé.
-    void callAsync(
-        const QDBusMessage &message,
-        const QString &failure
+    // action : "minimize", "restore" ou "close"
+    void windowCommandRequested(
+        const QString &action,
+        const QString &internalId
     );
 
+private:
     QVariantList m_windows;
-
-    QString m_pendingWindowCommand;
 };

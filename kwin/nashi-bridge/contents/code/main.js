@@ -1,6 +1,9 @@
+// Pont vers le shell Nashi. Seul KWin a le droit d'appeler cette
+// interface (vérifié côté Nashi). Format des messages :
+// src/services/windowbridgelogic.h
 const service = "org.nashi.Desktop"
-const path = "/TaskManager"
-const iface = "org.nashi.TaskManager"
+const path = "/KWinBridge"
+const iface = "org.nashi.KWinBridge"
 
 function findWindow(internalId) {
     const windows = workspace.stackingOrder
@@ -49,62 +52,70 @@ function closeWindow(internalId) {
     window.closeWindow()
 }
 
-function processNashiWindowCommand() {
+function runCommand(command) {
+    if (
+        !command
+        || typeof command.action !== "string"
+        || typeof command.window !== "string"
+    ) {
+        return
+    }
+
+    switch (command.action) {
+    case "minimize":
+        minimizeWindow(command.window)
+        break
+    case "restore":
+        restoreWindow(command.window)
+        break
+    case "close":
+        closeWindow(command.window)
+        break
+    default:
+        print("Nashi Bridge: action inconnue", command.action)
+    }
+}
+
+function runCommands(json) {
+    let commands
+
+    try {
+        commands = JSON.parse(json)
+    } catch (error) {
+        print("Nashi Bridge: commandes illisibles:", error)
+        return
+    }
+
+    if (!Array.isArray(commands))
+        return
+
+    for (const command of commands)
+        runCommand(command)
+}
+
+// Un script KWin ne peut pas recevoir d'appels D-Bus : il demande les
+// commandes à Nashi, qui garde la réponse jusqu'à ce qu'il y en ait
+// (ou répond [] au bout de 20 s), puis redemande aussitôt. Si Nashi
+// disparaît, l'appel échoue et la boucle s'arrête d'elle-même (Nashi
+// recharge le script à son démarrage).
+function pollCommands() {
     callDBus(
         service,
         path,
         iface,
-        "takeWindowCommand",
+        "pollCommands",
 
-        function(command) {
-            if (!command)
+        function(json) {
+            if (typeof json !== "string")
                 return
 
-            const separator =
-                command.indexOf("|")
-
-            if (separator === -1)
-                return
-
-            const action =
-                command.substring(
-                    0,
-                    separator
-                )
-
-            const internalId =
-                command.substring(
-                    separator + 1
-                )
-
-            if (
-                action === ""
-                || internalId === ""
-            ) {
-                return
+            try {
+                runCommands(json)
+            } catch (error) {
+                print("Nashi Bridge: échec d'une commande:", error)
             }
 
-            print(
-                "Nashi Bridge: command =",
-                action,
-                "window =",
-                internalId
-            )
-
-            if (action === "minimize") {
-                minimizeWindow(internalId)
-                return
-            }
-
-            if (action === "restore") {
-                restoreWindow(internalId)
-                return
-            }
-
-            if (action === "close") {
-                closeWindow(internalId)
-                return
-            }
+            pollCommands()
         }
     )
 }
@@ -200,32 +211,9 @@ function syncWindows(excludedInternalId = "") {
         service,
         path,
         iface,
-        "updateWindowsSnapshot",
+        "pushWindows",
         JSON.stringify(snapshot)
     )
-}
-
-function toggleWindowById(internalId) {
-    const windows = workspace.stackingOrder
-
-    for (const window of windows) {
-        if (String(window.internalId) !== internalId)
-            continue
-
-        if (window.minimized) {
-            window.minimized = false
-            workspace.activeWindow = window
-            return
-        }
-
-        if (window.active) {
-            window.minimized = true
-            return
-        }
-
-        workspace.activeWindow = window
-        return
-    }
 }
 
 function watchWindow(window) {
@@ -257,13 +245,5 @@ for (const window of existingWindows) {
     watchWindow(window)
 }
 
-registerShortcut(
-    "Nashi Window Command",
-    "Nashi Window Command",
-    "",
-    function() {
-        processNashiWindowCommand()
-    }
-)
-
 syncWindows()
+pollCommands()

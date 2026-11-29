@@ -72,6 +72,10 @@ Le shell lui-même :
 
 - charge le script KWin `nashi-bridge` (suivi des fenêtres) et le retire
   en quittant : rien à installer avec `kpackagetool` ;
+- expose au script le service `org.nashi.Desktop` (`/KWinBridge`),
+  réservé au processus KWin : tout autre appelant reçoit
+  « Access denied ». Les commandes de fenêtre (réduire, restaurer,
+  fermer) passent en JSON, sans raccourci global intermédiaire ;
 - fournit le serveur de notifications (`org.freedesktop.Notifications`) ;
 - réserve le raccourci global **Ctrl+Space** (voir ci-dessous) ;
 - impose le style Qt « Basic » à sa propre interface (le style KDE

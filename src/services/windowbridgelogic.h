@@ -1,0 +1,53 @@
+#ifndef WINDOWBRIDGELOGIC_H
+#define WINDOWBRIDGELOGIC_H
+
+// Format des messages échangés avec le script KWin nashi-bridge
+// (kwin/nashi-bridge/contents/code/main.js). Logique pure, testée
+// dans tests/tst_windowbridge.cpp.
+//
+// KWin -> Nashi, pushWindows(json) : instantané des fenêtres
+//   [{ "internalId": "{uuid}", "desktopFileName": "...",
+//      "resourceClass": "...", "title": "...", "pid": "1234",
+//      "active": true, "minimized": false }, ...]
+//
+// Nashi -> KWin, réponse de pollCommands() : commandes à exécuter
+//   [{ "action": "minimize" | "restore" | "close", "window": "{uuid}" }]
+
+#include <QByteArray>
+#include <QList>
+#include <QString>
+#include <QVariantList>
+
+#include <optional>
+
+namespace WindowBridge
+{
+struct Command
+{
+    QString action;
+    QString window;
+
+    bool operator==(const Command &other) const
+    {
+        return action == other.action && window == other.window;
+    }
+};
+
+// Seules actions comprises par le script
+bool isKnownAction(const QString &action);
+
+// Identifiant de fenêtre KWin : un UUID (« {xxxxxxxx-…} »)
+bool isWindowId(const QString &id);
+
+// Commande validée, ou rien si l'action ou la fenêtre est invalide
+std::optional<Command> makeCommand(const QString &action, const QString &window);
+
+QByteArray encodeCommands(const QList<Command> &commands);
+
+// Fenêtres pour QML (mêmes clés que l'instantané). Les entrées sans
+// identifiant valide sont ignorées. Rien si le JSON n'est pas un
+// tableau ; `error` reçoit alors la raison.
+std::optional<QVariantList> parseWindows(const QByteArray &json, QString *error = nullptr);
+}
+
+#endif // WINDOWBRIDGELOGIC_H

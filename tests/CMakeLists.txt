@@ -17,7 +17,19 @@ target_compile_definitions(tst_controllogic
 
 add_test(NAME controllogic COMMAND tst_controllogic)
 
+add_executable(tst_windowbridge
+    tst_windowbridge.cpp
+)
+
+target_link_libraries(tst_windowbridge
+    PRIVATE
+        nashi-logic
+        Qt6::Test
+)
+
+add_test(NAME windowbridge COMMAND tst_windowbridge)
+
 # Messages en anglais et pas d'affichage nécessaire
-set_tests_properties(controllogic PROPERTIES
+set_tests_properties(controllogic windowbridge PROPERTIES
     ENVIRONMENT "LC_ALL=C;QT_QPA_PLATFORM=offscreen"
 )

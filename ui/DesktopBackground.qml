@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
 import NashiUI
+import NashiKit
 
 // Fond du bureau : un fond uni très doux et quatre lavis radiaux
 // (sakura, lilas, pêche, halo central), qui suivent le mode clair /

@@ -3,6 +3,7 @@ import QtQuick.Window
 
 import org.kde.layershell 1.0 as LayerShell
 import NashiUI
+import NashiKit
 
 // Lanceur d'applications : calque plein écran sur la couche "Overlay",
 // affiché seulement quand il est ouvert. Il prend le clavier en

@@ -3,6 +3,7 @@ import QtQuick.Window
 
 import org.kde.layershell 1.0 as LayerShell
 import NashiUI
+import NashiKit
 
 // Étagère verticale à droite (la « Flow Shelf » de la maquette) :
 // centre de contrôle, notifications, thème.

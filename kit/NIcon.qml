@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Controls
-import NashiUI
 
 // Icône symbolique du thème (Breeze), teintée aux couleurs Nashi.
 // Décorative : à placer sous une MouseArea si elle doit être cliquable.

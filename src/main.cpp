@@ -18,7 +18,6 @@
 #include "controls/displaycontrol.h"
 #include "controls/powercontrol.h"
 #include "taskmanager.h"
-#include "managers/thememanager.h"
 #include "appfiltermodel.h"
 #include "favoritesmanager.h"
 #include "managers/notificationmanager.h"
@@ -26,6 +25,11 @@
 #include "services/shortcutmanager.h"
 #include "services/kwinbridge.h"
 #include "qmlsingletons.h"
+
+#include <QtQml/qqmlextensionplugin.h>
+
+// Thème et composants partagés (kit/), embarqués dans le binaire
+Q_IMPORT_QML_PLUGIN(NashiKitPlugin)
 
 // Fermeture propre sur SIGTERM / SIGINT (ce que le système envoie à la
 // fin de la session) : le shell quitte via la boucle d'événements, ce
@@ -144,7 +148,6 @@ int main(int argc, char *argv[])
         &kwinBridge,
         &KWinBridge::sendCommand
     );
-    ThemeManager themeManager(&app);
     FavoritesManager favoritesManager;
     NotificationManager notificationManager;
     NotificationService notificationService(
@@ -183,7 +186,6 @@ int main(int argc, char *argv[])
     DisplayControlSingleton::setInstance(&displayControl);
     PowerControlSingleton::setInstance(&powerControl);
     TaskManagerSingleton::setInstance(&taskManager);
-    ThemeManagerSingleton::setInstance(&themeManager);
     FavoritesManagerSingleton::setInstance(&favoritesManager);
     NotificationManagerSingleton::setInstance(&notificationManager);
     ShortcutsSingleton::setInstance(&shortcutManager);

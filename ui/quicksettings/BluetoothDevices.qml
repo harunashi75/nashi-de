@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 
 import NashiUI
+import NashiKit
 
 // Liste des appareils Bluetooth connus (sous la grille de tuiles).
 Rectangle {

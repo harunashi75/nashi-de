@@ -1,0 +1,52 @@
+#include <QGuiApplication>
+#include <QIcon>
+#include <QQmlApplicationEngine>
+#include <QQuickStyle>
+
+#include <QtQml/qqmlextensionplugin.h>
+
+#include "controls/audiocontrol.h"
+#include "controls/displaycontrol.h"
+#include "settingssingletons.h"
+
+// Thème et composants Nashi (kit/), embarqués dans le binaire
+Q_IMPORT_QML_PLUGIN(NashiKitPlugin)
+
+int main(int argc, char *argv[])
+{
+    QGuiApplication app(argc, argv);
+
+    app.setApplicationName(QStringLiteral("nashi-settings"));
+    app.setApplicationDisplayName(QStringLiteral("Réglages Nashi"));
+    app.setOrganizationName(QStringLiteral("Nashi"));
+    app.setApplicationVersion(QStringLiteral(NASHI_VERSION));
+
+    // Relie la fenêtre à org.nashi.Settings.desktop (icône du dock,
+    // regroupement des fenêtres par le shell)
+    QGuiApplication::setDesktopFileName(QStringLiteral("org.nashi.Settings"));
+    QGuiApplication::setWindowIcon(QIcon::fromTheme(QStringLiteral("preferences-system")));
+
+    // Style « Basic » : les apps Nashi dessinent tout elles-mêmes
+    // (NashiKit), sans hériter de Breeze.
+    QQuickStyle::setStyle(QStringLiteral("Basic"));
+
+    AudioControl audioControl;
+    DisplayControl displayControl;
+
+    AudioControlSingleton::setInstance(&audioControl);
+    DisplayControlSingleton::setInstance(&displayControl);
+
+    QQmlApplicationEngine engine;
+
+    QObject::connect(
+        &engine,
+        &QQmlApplicationEngine::objectCreationFailed,
+        &app,
+        []() { QCoreApplication::exit(EXIT_FAILURE); },
+        Qt::QueuedConnection
+    );
+
+    engine.loadFromModule("NashiSettings", "Main");
+
+    return app.exec();
+}

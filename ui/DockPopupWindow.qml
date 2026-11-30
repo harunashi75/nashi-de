@@ -3,6 +3,7 @@ import QtQuick.Window
 
 import org.kde.layershell 1.0 as LayerShell
 import NashiUI
+import NashiKit
 
 // Bulles ancrées au-dessus du dock (Contrôles, Calculatrice), avec la
 // petite pointe vers le bouton, comme dans la maquette.

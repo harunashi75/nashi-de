@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import NashiUI
+import NashiKit
 
 // Bouton d'alimentation du panneau (verrouiller, veille, menu).
 Rectangle {

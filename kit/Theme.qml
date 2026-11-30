@@ -1,7 +1,6 @@
 pragma Singleton
 
 import QtQuick
-import NashiUI
 
 // Nashi Design Language : jetons de thème partagés par toute
 // l'interface (couleurs, typographie, rayons, animations, mise en
@@ -157,6 +156,16 @@ QtObject {
 
     readonly property color controlColor:
         strongGlassColor
+
+    // Fond des fenêtres d'apps Nashi (NWindow) : presque opaque, le
+    // shell ne demande pas de flou à KWin.
+    readonly property color windowColor:
+        darkMode
+            ? Qt.rgba(36 / 255, 28 / 255, 46 / 255, 0.97)
+            : Qt.rgba(255 / 255, 250 / 255, 253 / 255, 0.97)
+
+    // Rouge doux (fermer, actions destructives)
+    readonly property color dangerColor: "#ff647c"
 
     // Cartes et boutons posés sur un panneau (panneau d'état…)
     readonly property color panelCardColor:

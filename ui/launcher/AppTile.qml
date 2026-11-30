@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import NashiUI
+import NashiKit
 
 // Tuile d'une application dans la Library : icône, nom, catégorie,
 // étoile si l'application est épinglée au dock. Clic : lancer ;

@@ -45,3 +45,23 @@ add_test(NAME taskmanager COMMAND tst_taskmanager)
 set_tests_properties(controllogic windowbridge taskmanager PROPERTIES
     ENVIRONMENT "LC_ALL=C;QT_QPA_PLATFORM=offscreen"
 )
+
+add_executable(tst_thememanager
+    tst_thememanager.cpp
+)
+
+target_link_libraries(tst_thememanager
+    PRIVATE
+        nashi-kit
+        Qt6::Test
+)
+
+target_include_directories(tst_thememanager
+    PRIVATE
+        ${PROJECT_SOURCE_DIR}/kit
+)
+
+add_test(NAME thememanager COMMAND tst_thememanager)
+set_tests_properties(thememanager PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+)

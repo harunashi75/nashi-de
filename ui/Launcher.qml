@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import NashiUI
+import NashiKit
 
 // Nashi Library : la feuille d'applications de la maquette v10
 // (grand verre arrondi, titre à gauche, recherche à droite, tuiles

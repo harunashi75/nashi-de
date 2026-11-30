@@ -5,6 +5,7 @@ import QtQuick.Window
 
 import org.kde.layershell 1.0 as LayerShell
 import NashiUI
+import NashiKit
 
 // Menu du clic droit sur le bureau (maquette : #quick-menu).
 //
@@ -20,7 +21,6 @@ Window {
     property real menuX: 0
     property real menuY: 0
 
-    signal customizeRequested()
     signal libraryRequested()
 
     function openAt(x, y) {
@@ -60,7 +60,7 @@ Window {
         {
             text: "Personnaliser Nashi",
             icon: "preferences-desktop-theme-symbolic",
-            run: function() { menuWindow.customizeRequested() }
+            run: function() { AppLauncher.launch("org.nashi.Settings") }
         },
         {
             text: "Toutes les apps",

@@ -4,6 +4,7 @@ import QtQuick.Window
 import org.kde.layershell 1.0 as LayerShell
 
 import NashiUI
+import NashiKit
 
 Window {
     id: rootWindow
@@ -165,7 +166,6 @@ Window {
     DesktopMenuWindow {
         id: desktopMenu
 
-        onCustomizeRequested: openControlCenter()
         onLibraryRequested: launcherWindow.toggle()
     }
 

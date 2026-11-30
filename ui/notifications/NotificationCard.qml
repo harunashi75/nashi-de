@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import NashiUI
+import NashiKit
 
 // Carte d'une notification dans le centre de notifications : icône,
 // application, heure, résumé, corps et bouton de suppression. Teintée

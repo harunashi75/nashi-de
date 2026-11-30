@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import NashiUI
+import NashiKit
 
 Rectangle {
     id: dockRoot
@@ -257,7 +258,7 @@ Rectangle {
             borderColor: dockRoot.nashiBorder
 
             onClicked: {
-                AppLauncher.launch("systemsettings")
+                AppLauncher.launch("org.nashi.Settings")
             }
         }
 

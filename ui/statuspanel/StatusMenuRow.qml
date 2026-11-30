@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import NashiUI
+import NashiKit
 
 // Ligne du menu d'alimentation (éteindre, redémarrer, quitter).
 Rectangle {

@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import NashiUI
+import NashiKit
 
 // Centre de notifications (étagère de droite) : liste des
 // notifications reçues (NotificationCard), tout effacer.

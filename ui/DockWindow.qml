@@ -3,6 +3,7 @@ import QtQuick.Window
 
 import org.kde.layershell 1.0 as LayerShell
 import NashiUI
+import NashiKit
 
 // Dock en vraie surface layer-shell :
 //  - couche "Top", ancré en bas (le compositeur le centre),

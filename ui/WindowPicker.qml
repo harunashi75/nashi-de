@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import NashiUI
+import NashiKit
 
 // Sélecteur de fenêtres d'une application (plusieurs fenêtres ouvertes,
 // clic sur son icône du dock) : une carte par fenêtre (WindowCard).

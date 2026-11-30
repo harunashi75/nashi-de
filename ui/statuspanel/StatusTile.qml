@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import NashiUI
+import NashiKit
 
 // Tuile d'état du panneau : titre, sous-titre et icône.
 Rectangle {

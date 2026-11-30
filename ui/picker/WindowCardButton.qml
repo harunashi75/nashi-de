@@ -1,5 +1,6 @@
 import QtQuick
 import NashiUI
+import NashiKit
 
 // Petit bouton carré des cartes de fenêtre (réduire / restaurer,
 // fermer) : fond neutre, teinté au survol.

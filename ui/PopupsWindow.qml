@@ -4,6 +4,7 @@ import QtQuick.Window
 import org.kde.layershell 1.0 as LayerShell
 
 import NashiUI
+import NashiKit
 
 // Réglages rapides, centre de notifications et popup de notification :
 // une seule surface sur la couche "Overlay", collée en haut à droite

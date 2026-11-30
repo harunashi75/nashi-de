@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Controls
-import NashiUI
 
 // Curseur Nashi : piste ronde, remplissage en accent, poignée blanche.
 Slider {

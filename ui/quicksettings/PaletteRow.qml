@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import NashiUI
+import NashiKit
 
 // Choix de la couleur d'accent : une ligne pleine largeur,
 // avec trois pastilles.

@@ -4,6 +4,7 @@ import QtQuick.Window
 import org.kde.layershell 1.0 as LayerShell
 
 import NashiUI
+import NashiKit
 
 // Haut de l'écran, comme dans la maquette : il n'y a plus de barre.
 // L'île dynamique est au centre, la pastille d'état à droite.

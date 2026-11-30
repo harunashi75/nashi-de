@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 
 import NashiUI
+import NashiKit
 
 // Tuile « Apparence » : affiche le mode (clair / sombre / auto)
 // et le fait tourner au clic. Même taille que les autres tuiles.

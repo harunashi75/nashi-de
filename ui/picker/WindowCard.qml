@@ -1,5 +1,6 @@
 import QtQuick
 import NashiUI
+import NashiKit
 
 // Carte d'une fenêtre dans le sélecteur : aperçu symbolique, titre,
 // état (active / ouverte / réduite) et boutons réduire / fermer.

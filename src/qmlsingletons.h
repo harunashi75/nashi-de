@@ -25,7 +25,6 @@
 #include "controls/powercontrol.h"
 #include "favoritesmanager.h"
 #include "managers/notificationmanager.h"
-#include "managers/thememanager.h"
 #include "services/shortcutmanager.h"
 #include "taskmanager.h"
 
@@ -125,13 +124,6 @@ struct PowerControlSingleton : QmlSingleton<PowerControl>
 
 // Shell
 
-struct ThemeManagerSingleton : QmlSingleton<ThemeManager>
-{
-    Q_GADGET
-    QML_FOREIGN(ThemeManager)
-    QML_SINGLETON
-    QML_NAMED_ELEMENT(ThemeManager)
-};
 
 struct NotificationManagerSingleton : QmlSingleton<NotificationManager>
 {

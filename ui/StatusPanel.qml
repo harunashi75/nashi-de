@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import NashiUI
+import NashiKit
 
 // Panneau d'état (s'ouvre depuis la pastille en haut à droite), comme
 // le panneau « Nova Desktop » de la maquette : profil, quatre tuiles

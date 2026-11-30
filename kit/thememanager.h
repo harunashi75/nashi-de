@@ -1,12 +1,23 @@
 #ifndef THEMEMANAGER_H
 #define THEMEMANAGER_H
 
+#include <QFileSystemWatcher>
 #include <QObject>
 #include <QString>
+#include <QtQml/qqmlregistration.h>
 
+// Mode (auto / clair / sombre) et palette de Nashi, partagés par le
+// shell et toutes les apps Nashi.
+//
+// L'état vit dans ~/.config/Nashi/NashiDesktop.conf. Chaque processus
+// a sa propre instance (singleton QML créé par le moteur) et surveille
+// ce fichier : un changement fait dans Réglages se voit aussitôt dans
+// le shell, et inversement.
 class ThemeManager : public QObject
 {
     Q_OBJECT
+    QML_ELEMENT
+    QML_SINGLETON
 
     Q_PROPERTY(
         QString mode
@@ -61,7 +72,12 @@ private:
 
     bool m_dark = false;
 
+    QFileSystemWatcher m_watcher;
+    QString m_settingsPath;
+
     void loadSettings();
+    void watchSettings();
+    void reloadFromDisk();
     void saveSettings();
     void updateEffectiveTheme(bool applyToSystem = false);
 };

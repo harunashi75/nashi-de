@@ -6,6 +6,7 @@ import QtQuick.Window
 
 import org.kde.layershell 1.0 as LayerShell
 import NashiUI
+import NashiKit
 
 // Recherche du dock (maquette : #dock-search + #search-pop).
 //

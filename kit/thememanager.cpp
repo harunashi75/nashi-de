@@ -1,6 +1,8 @@
 #include "thememanager.h"
 
 #include <QDebug>
+#include <QDir>
+#include <QFileInfo>
 #include <QGuiApplication>
 #include <QProcess>
 #include <QSettings>
@@ -12,6 +14,7 @@ ThemeManager::ThemeManager(QObject *parent)
 {
     loadSettings();
     updateEffectiveTheme();
+    watchSettings();
 
     if (QGuiApplication::styleHints()) {
         connect(
@@ -137,12 +140,65 @@ void ThemeManager::cycleMode()
     setAutoMode();
 }
 
+void ThemeManager::watchSettings()
+{
+    m_settingsPath =
+        QSettings(
+            QStringLiteral("Nashi"),
+            QStringLiteral("NashiDesktop")
+        ).fileName();
+
+    // QSettings écrit dans un fichier temporaire puis le renomme : le
+    // fichier surveillé disparaît à chaque écriture. On surveille donc
+    // aussi le dossier, et on remet le fichier sous surveillance.
+    const QString dir = QFileInfo(m_settingsPath).absolutePath();
+    QDir().mkpath(dir);
+    m_watcher.addPath(dir);
+
+    if (QFileInfo::exists(m_settingsPath))
+        m_watcher.addPath(m_settingsPath);
+
+    auto onChange = [this]()
+    {
+        if (QFileInfo::exists(m_settingsPath)
+            && !m_watcher.files().contains(m_settingsPath)) {
+            m_watcher.addPath(m_settingsPath);
+        }
+
+        reloadFromDisk();
+    };
+
+    connect(&m_watcher, &QFileSystemWatcher::fileChanged, this, onChange);
+    connect(&m_watcher, &QFileSystemWatcher::directoryChanged, this, onChange);
+}
+
+// Changement venu d'un autre processus Nashi : on suit, sans
+// réappliquer le schéma KDE (celui qui a changé le thème l'a fait).
+void ThemeManager::reloadFromDisk()
+{
+    const QString oldMode = m_mode;
+    const QString oldPalette = m_palette;
+
+    loadSettings();
+
+    if (m_palette != oldPalette)
+        emit paletteChanged();
+
+    if (m_mode != oldMode) {
+        emit modeChanged();
+        updateEffectiveTheme();
+    }
+}
+
 void ThemeManager::loadSettings()
 {
     QSettings settings(
         QStringLiteral("Nashi"),
         QStringLiteral("NashiDesktop")
     );
+
+    // Relit le disque : un autre processus a pu écrire depuis
+    settings.sync();
 
     const QString savedMode =
         settings.value(

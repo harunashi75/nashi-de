@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 import NashiUI
+import NashiKit
 
 Rectangle {
     id: quickRoot

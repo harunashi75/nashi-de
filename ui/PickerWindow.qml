@@ -3,6 +3,7 @@ import QtQuick.Window
 
 import org.kde.layershell 1.0 as LayerShell
 import NashiUI
+import NashiKit
 
 // Sélecteur de fenêtres : calque plein écran sur la couche "Overlay",
 // affiché seulement quand le sélecteur est ouvert (sinon il

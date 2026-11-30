@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Réglages Nashi
+GenericName=Réglages
+Comment=Apparence, son, écran et informations sur Nashi
+Exec=@NASHI_SETTINGS_BIN_PATH@
+Icon=preferences-system
+Categories=Settings;DesktopSettings;Qt;
+Keywords=réglages;paramètres;thème;apparence;son;volume;luminosité;settings;
+StartupWMClass=nashi-settings

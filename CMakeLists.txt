@@ -28,6 +28,9 @@ find_package(KF6GlobalAccel REQUIRED)
 # et le binaire installé ne trouve plus Main.qml (écran noir).
 qt_standard_project_setup(REQUIRES 6.5)
 
+# Thème et composants partagés avec les apps (import NashiKit)
+add_subdirectory(kit)
+
 # Logique sans interface (contrôles système, pont KWin, fenêtres),
 # partagée avec les tests
 add_library(nashi-logic STATIC
@@ -39,6 +42,13 @@ add_library(nashi-logic STATIC
 
     src/taskmanager.h
     src/taskmanager.cpp
+
+    # Contrôles système, partagés avec l'app Réglages
+    src/controls/audiocontrol.h
+    src/controls/audiocontrol.cpp
+
+    src/controls/displaycontrol.h
+    src/controls/displaycontrol.cpp
 )
 
 target_include_directories(nashi-logic
@@ -65,24 +75,15 @@ qt_add_executable(nashi-desktop
     src/appscanner.h
     src/appscanner.cpp
 
-    src/controls/audiocontrol.h
-    src/controls/audiocontrol.cpp
-
     src/controls/networkcontrol.h
     src/controls/networkcontrol.cpp
 
     src/controls/bluetoothcontrol.h
     src/controls/bluetoothcontrol.cpp
 
-    src/controls/displaycontrol.h
-    src/controls/displaycontrol.cpp
-
     src/controls/powercontrol.h
     src/controls/powercontrol.cpp
 
-
-    src/managers/thememanager.h
-    src/managers/thememanager.cpp
 
     src/qmlsingleton.h
     src/qmlsingletons.h
@@ -106,18 +107,12 @@ qt_add_executable(nashi-desktop
     src/services/shortcutmanager.cpp
 )
 
-# Jetons de thème partagés (Theme.accentColor…)
-set_source_files_properties(ui/Theme.qml
-    PROPERTIES QT_QML_SINGLETON_TYPE TRUE
-)
-
 qt_add_qml_module(nashi-desktop
     URI NashiUI
     VERSION 1.0
 
     QML_FILES
         ui/Main.qml
-        ui/Theme.qml
         ui/DesktopBackground.qml
         ui/Dock.qml
         ui/DockWindow.qml
@@ -141,8 +136,6 @@ qt_add_qml_module(nashi-desktop
         ui/VolumeOsdWindow.qml
         ui/DesktopMenuWindow.qml
         ui/TopWindow.qml
-        ui/NIcon.qml
-        ui/NSlider.qml
         ui/QuickSettings.qml
         ui/WindowPicker.qml
         ui/picker/WindowCard.qml
@@ -171,6 +164,7 @@ target_include_directories(nashi-desktop
 target_link_libraries(nashi-desktop
     PRIVATE
         nashi-logic
+        nashi-kitplugin
         Qt6::Core
         Qt6::Gui
         Qt6::Quick
@@ -288,6 +282,12 @@ install(FILES
 install(FILES LICENSE
     DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/nashi-desktop
 )
+
+# ============================================================
+# Apps Nashi (même thème que le shell, via NashiKit)
+# ============================================================
+
+add_subdirectory(apps/settings)
 
 # ============================================================
 # Tests : cmake --build build && ctest --test-dir build

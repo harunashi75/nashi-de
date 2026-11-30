@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import NashiUI
+import NashiKit
 
 Item {
     id: itemRoot

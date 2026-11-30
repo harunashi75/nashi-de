@@ -3,6 +3,7 @@ import QtQuick.Window
 
 import org.kde.layershell 1.0 as LayerShell
 import NashiUI
+import NashiKit
 
 // Indicateur de volume (maquette : #osd) : petite pastille au-dessus
 // du dock, affichée quand on change le volume au clavier, qui

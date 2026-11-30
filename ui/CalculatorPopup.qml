@@ -204,7 +204,7 @@ Rectangle {
 
                     Behavior on scale {
                         NumberAnimation {
-                            duration: 90
+                            duration: 90 * Theme.motionScale
                         }
                     }
 

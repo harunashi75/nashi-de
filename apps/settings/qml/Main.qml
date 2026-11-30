@@ -16,9 +16,9 @@ NWindow {
     iconName: "preferences-system-symbolic"
 
     width: 940
-    height: 640
+    height: 680
     minimumWidth: 760
-    minimumHeight: 500
+    minimumHeight: 560
 
     visible: true
 
@@ -26,8 +26,13 @@ NWindow {
 
     readonly property var pages: [
         { id: "appearance", text: "Apparence", icon: "preferences-desktop-theme-symbolic" },
+        { id: "wallpaper", text: "Fond d'écran", icon: "preferences-desktop-wallpaper" },
+        { id: "network", text: "Réseau", icon: "network-wireless-symbolic" },
+        { id: "bluetooth", text: "Bluetooth", icon: "preferences-system-bluetooth-symbolic" },
         { id: "sound", text: "Son", icon: "audio-volume-high-symbolic" },
         { id: "display", text: "Écran", icon: "video-display-symbolic" },
+        { id: "shortcuts", text: "Raccourcis", icon: "preferences-desktop-keyboard-shortcut-symbolic" },
+        { id: "accessibility", text: "Accessibilité", icon: "preferences-desktop-accessibility-symbolic" },
         { id: "about", text: "À propos", icon: "help-about-symbolic" }
     ]
 
@@ -112,6 +117,11 @@ NWindow {
 
                 sourceComponent: {
                     switch (window.page) {
+                    case "wallpaper": return wallpaperPage
+                    case "network": return networkPage
+                    case "bluetooth": return bluetoothPage
+                    case "shortcuts": return shortcutsPage
+                    case "accessibility": return accessibilityPage
                     case "sound": return soundPage
                     case "display": return displayPage
                     case "about": return aboutPage
@@ -157,5 +167,30 @@ NWindow {
     Component {
         id: aboutPage
         AboutPage {}
+    }
+
+    Component {
+        id: wallpaperPage
+        WallpaperPage {}
+    }
+
+    Component {
+        id: networkPage
+        NetworkPage {}
+    }
+
+    Component {
+        id: bluetoothPage
+        BluetoothPage {}
+    }
+
+    Component {
+        id: shortcutsPage
+        ShortcutsPage {}
+    }
+
+    Component {
+        id: accessibilityPage
+        AccessibilityPage {}
     }
 }

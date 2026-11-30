@@ -39,6 +39,37 @@ class ThemeManager : public QObject
         NOTIFY paletteChanged
     )
 
+    // Fond d'écran : "" = fond Nashi (lavis de la palette),
+    // "color:#rrggbb" = couleur unie, sinon chemin d'une image
+    Q_PROPERTY(
+        QString wallpaper
+        READ wallpaper
+        WRITE setWallpaper
+        NOTIFY wallpaperChanged
+    )
+
+    // Confort & accessibilité (maquette : .access-card)
+    Q_PROPERTY(
+        bool calmInterface
+        READ calmInterface
+        WRITE setCalmInterface
+        NOTIFY calmInterfaceChanged
+    )
+
+    Q_PROPERTY(
+        bool reduceTransparency
+        READ reduceTransparency
+        WRITE setReduceTransparency
+        NOTIFY reduceTransparencyChanged
+    )
+
+    Q_PROPERTY(
+        bool reduceMotion
+        READ reduceMotion
+        WRITE setReduceMotion
+        NOTIFY reduceMotionChanged
+    )
+
 public:
     explicit ThemeManager(QObject *parent = nullptr);
 
@@ -49,6 +80,18 @@ public:
 
     QString palette() const;
     void setPalette(const QString &palette);
+
+    QString wallpaper() const;
+    void setWallpaper(const QString &wallpaper);
+
+    bool calmInterface() const;
+    void setCalmInterface(bool calm);
+
+    bool reduceTransparency() const;
+    void setReduceTransparency(bool reduce);
+
+    bool reduceMotion() const;
+    void setReduceMotion(bool reduce);
 
     Q_INVOKABLE void setAutoMode();
     Q_INVOKABLE void setLightMode();
@@ -65,12 +108,21 @@ signals:
     void modeChanged();
     void darkChanged();
     void paletteChanged();
+    void wallpaperChanged();
+    void calmInterfaceChanged();
+    void reduceTransparencyChanged();
+    void reduceMotionChanged();
 
 private:
     QString m_mode = QStringLiteral("auto");
     QString m_palette = QStringLiteral("bubblegum");
 
     bool m_dark = false;
+
+    QString m_wallpaper;
+    bool m_calmInterface = false;
+    bool m_reduceTransparency = false;
+    bool m_reduceMotion = false;
 
     QFileSystemWatcher m_watcher;
     QString m_settingsPath;

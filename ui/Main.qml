@@ -50,7 +50,10 @@ Window {
     // Widgets du bureau (couche Background, sous les fenêtres)
     // ============================================================
 
+    // Masquée par « Interface calme » (Réglages > Accessibilité)
     ClockCard {
+        visible: !Theme.calmInterface
+
         anchors.left: parent.left
         anchors.leftMargin: 24
         anchors.top: parent.top

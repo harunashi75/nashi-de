@@ -31,7 +31,7 @@ Rectangle {
 
         Behavior on y {
             NumberAnimation {
-                duration: 180
+                duration: 180 * Theme.motionScale
                 easing.type: Easing.OutCubic
             }
         }

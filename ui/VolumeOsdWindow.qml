@@ -66,13 +66,13 @@ Window {
 
         Behavior on opacity {
             NumberAnimation {
-                duration: 200
+                duration: 200 * Theme.motionScale
             }
         }
 
         Behavior on y {
             NumberAnimation {
-                duration: 200
+                duration: 200 * Theme.motionScale
                 easing.type: Easing.OutCubic
             }
         }
@@ -121,7 +121,7 @@ Window {
 
                     Behavior on width {
                         NumberAnimation {
-                            duration: 120
+                            duration: 120 * Theme.motionScale
                         }
                     }
                 }

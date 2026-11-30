@@ -8,6 +8,7 @@
 #include <QSettings>
 #include <QStandardPaths>
 #include <QStyleHints>
+#include <QUrl>
 
 ThemeManager::ThemeManager(QObject *parent)
     : QObject(parent)
@@ -81,6 +82,72 @@ void ThemeManager::setMintPalette()
 void ThemeManager::setSkyPalette()
 {
     setPalette(QStringLiteral("sky"));
+}
+
+QString ThemeManager::wallpaper() const
+{
+    return m_wallpaper;
+}
+
+void ThemeManager::setWallpaper(const QString &wallpaper)
+{
+    // Les sélecteurs de fichiers renvoient des URL file://
+    QString value = wallpaper.trimmed();
+
+    if (value.startsWith(QStringLiteral("file://")))
+        value = QUrl(value).toLocalFile();
+
+    if (m_wallpaper == value)
+        return;
+
+    m_wallpaper = value;
+    saveSettings();
+    emit wallpaperChanged();
+}
+
+bool ThemeManager::calmInterface() const
+{
+    return m_calmInterface;
+}
+
+void ThemeManager::setCalmInterface(bool calm)
+{
+    if (m_calmInterface == calm)
+        return;
+
+    m_calmInterface = calm;
+    saveSettings();
+    emit calmInterfaceChanged();
+}
+
+bool ThemeManager::reduceTransparency() const
+{
+    return m_reduceTransparency;
+}
+
+void ThemeManager::setReduceTransparency(bool reduce)
+{
+    if (m_reduceTransparency == reduce)
+        return;
+
+    m_reduceTransparency = reduce;
+    saveSettings();
+    emit reduceTransparencyChanged();
+}
+
+bool ThemeManager::reduceMotion() const
+{
+    return m_reduceMotion;
+}
+
+void ThemeManager::setReduceMotion(bool reduce)
+{
+    if (m_reduceMotion == reduce)
+        return;
+
+    m_reduceMotion = reduce;
+    saveSettings();
+    emit reduceMotionChanged();
 }
 
 void ThemeManager::setMode(const QString &mode)
@@ -178,11 +245,27 @@ void ThemeManager::reloadFromDisk()
 {
     const QString oldMode = m_mode;
     const QString oldPalette = m_palette;
+    const QString oldWallpaper = m_wallpaper;
+    const bool oldCalm = m_calmInterface;
+    const bool oldTransparency = m_reduceTransparency;
+    const bool oldMotion = m_reduceMotion;
 
     loadSettings();
 
     if (m_palette != oldPalette)
         emit paletteChanged();
+
+    if (m_wallpaper != oldWallpaper)
+        emit wallpaperChanged();
+
+    if (m_calmInterface != oldCalm)
+        emit calmInterfaceChanged();
+
+    if (m_reduceTransparency != oldTransparency)
+        emit reduceTransparencyChanged();
+
+    if (m_reduceMotion != oldMotion)
+        emit reduceMotionChanged();
 
     if (m_mode != oldMode) {
         emit modeChanged();
@@ -231,6 +314,15 @@ void ThemeManager::loadSettings()
     } else {
         m_palette = QStringLiteral("bubblegum");
     }
+
+    m_wallpaper = settings.value(QStringLiteral("appearance/wallpaper")).toString();
+
+    m_calmInterface =
+        settings.value(QStringLiteral("accessibility/calmInterface"), false).toBool();
+    m_reduceTransparency =
+        settings.value(QStringLiteral("accessibility/reduceTransparency"), false).toBool();
+    m_reduceMotion =
+        settings.value(QStringLiteral("accessibility/reduceMotion"), false).toBool();
 }
 
 void ThemeManager::saveSettings()
@@ -249,6 +341,12 @@ void ThemeManager::saveSettings()
         QStringLiteral("appearance/palette"),
         m_palette
     );
+
+    settings.setValue(QStringLiteral("appearance/wallpaper"), m_wallpaper);
+
+    settings.setValue(QStringLiteral("accessibility/calmInterface"), m_calmInterface);
+    settings.setValue(QStringLiteral("accessibility/reduceTransparency"), m_reduceTransparency);
+    settings.setValue(QStringLiteral("accessibility/reduceMotion"), m_reduceMotion);
 
     settings.sync();
 }

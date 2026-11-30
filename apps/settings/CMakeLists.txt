@@ -8,6 +8,12 @@ qt_add_executable(nashi-settings
     systeminfo.cpp
 
     settingssingletons.h
+
+    wallpaperlibrary.h
+    wallpaperlibrary.cpp
+
+    shortcuthelper.h
+    shortcuthelper.cpp
 )
 
 qt_add_qml_module(nashi-settings
@@ -25,6 +31,13 @@ qt_add_qml_module(nashi-settings
         qml/SoundPage.qml
         qml/DisplayPage.qml
         qml/AboutPage.qml
+        qml/NetworkPage.qml
+        qml/BluetoothPage.qml
+        qml/WallpaperPage.qml
+        qml/ShortcutsPage.qml
+        qml/AccessibilityPage.qml
+        qml/ErrorBanner.qml
+        qml/ShortcutRecorder.qml
 )
 
 target_link_libraries(nashi-settings
@@ -35,6 +48,7 @@ target_link_libraries(nashi-settings
         Qt6::Gui
         Qt6::Quick
         Qt6::QuickControls2
+        KF6::GlobalAccel
 )
 
 target_compile_definitions(nashi-settings

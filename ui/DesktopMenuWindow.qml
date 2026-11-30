@@ -135,13 +135,13 @@ Window {
 
         Behavior on opacity {
             NumberAnimation {
-                duration: 140
+                duration: 140 * Theme.motionScale
             }
         }
 
         Behavior on scale {
             NumberAnimation {
-                duration: 140
+                duration: 140 * Theme.motionScale
                 easing.type: Easing.OutCubic
             }
         }

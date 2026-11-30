@@ -80,7 +80,7 @@ Rectangle {
             from: 0
             to: 1
 
-            duration: 150
+            duration: 150 * Theme.motionScale
             easing.type: Easing.OutCubic
         }
 
@@ -91,7 +91,7 @@ Rectangle {
             from: -6
             to: 0
 
-            duration: 150
+            duration: 150 * Theme.motionScale
             easing.type: Easing.OutCubic
         }
     }

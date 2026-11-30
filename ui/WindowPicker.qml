@@ -101,7 +101,7 @@ Item {
 
         Behavior on color {
             ColorAnimation {
-                duration: 180
+                duration: 180 * Theme.motionScale
             }
         }
 
@@ -368,7 +368,7 @@ Item {
             from: 0
             to: 1
 
-            duration: 170
+            duration: 170 * Theme.motionScale
             easing.type:
                 Easing.OutCubic
         }
@@ -380,7 +380,7 @@ Item {
             from: 10
             to: 0
 
-            duration: 170
+            duration: 170 * Theme.motionScale
             easing.type:
                 Easing.OutCubic
         }
@@ -392,7 +392,7 @@ Item {
             from: 0.97
             to: 1
 
-            duration: 170
+            duration: 170 * Theme.motionScale
             easing.type:
                 Easing.OutCubic
         }
@@ -404,7 +404,7 @@ Item {
             from: 0.97
             to: 1
 
-            duration: 170
+            duration: 170 * Theme.motionScale
             easing.type:
                 Easing.OutCubic
         }

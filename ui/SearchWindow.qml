@@ -118,7 +118,7 @@ Window {
 
             Behavior on y {
                 NumberAnimation {
-                    duration: 200
+                    duration: 200 * Theme.motionScale
                     easing.type: Easing.OutCubic
                 }
             }
@@ -126,7 +126,7 @@ Window {
 
         Behavior on opacity {
             NumberAnimation {
-                duration: 200
+                duration: 200 * Theme.motionScale
             }
         }
 
@@ -194,7 +194,7 @@ Window {
 
                     Behavior on color {
                         ColorAnimation {
-                            duration: 120
+                            duration: 120 * Theme.motionScale
                         }
                     }
 
@@ -358,7 +358,7 @@ Window {
 
         Behavior on width {
             NumberAnimation {
-                duration: 280
+                duration: 280 * Theme.motionScale
                 easing.type: Easing.OutCubic
             }
         }

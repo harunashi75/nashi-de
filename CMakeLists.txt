@@ -49,6 +49,18 @@ add_library(nashi-logic STATIC
 
     src/controls/displaycontrol.h
     src/controls/displaycontrol.cpp
+
+    src/controls/networkcontrol.h
+    src/controls/networkcontrol.cpp
+
+    src/controls/wifinetworks.h
+    src/controls/wifinetworks.cpp
+
+    src/controls/bluetoothcontrol.h
+    src/controls/bluetoothcontrol.cpp
+
+    src/controls/powercontrol.h
+    src/controls/powercontrol.cpp
 )
 
 target_include_directories(nashi-logic
@@ -74,16 +86,6 @@ qt_add_executable(nashi-desktop
 
     src/appscanner.h
     src/appscanner.cpp
-
-    src/controls/networkcontrol.h
-    src/controls/networkcontrol.cpp
-
-    src/controls/bluetoothcontrol.h
-    src/controls/bluetoothcontrol.cpp
-
-    src/controls/powercontrol.h
-    src/controls/powercontrol.cpp
-
 
     src/qmlsingleton.h
     src/qmlsingletons.h

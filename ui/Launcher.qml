@@ -66,7 +66,7 @@ Rectangle {
             property: "opacity"
             from: 0
             to: 1
-            duration: 220
+            duration: 220 * Theme.motionScale
             easing.type: Easing.OutCubic
         }
 
@@ -75,7 +75,7 @@ Rectangle {
             property: "y"
             from: 14
             to: 0
-            duration: 260
+            duration: 260 * Theme.motionScale
             easing.type: Easing.OutCubic
         }
 
@@ -84,7 +84,7 @@ Rectangle {
             property: "xScale"
             from: 0.97
             to: 1
-            duration: 260
+            duration: 260 * Theme.motionScale
             easing.type: Easing.OutCubic
         }
 
@@ -93,7 +93,7 @@ Rectangle {
             property: "yScale"
             from: 0.97
             to: 1
-            duration: 260
+            duration: 260 * Theme.motionScale
             easing.type: Easing.OutCubic
         }
     }
@@ -194,7 +194,7 @@ Rectangle {
 
                 Behavior on color {
                     ColorAnimation {
-                        duration: 130
+                        duration: 130 * Theme.motionScale
                     }
                 }
 

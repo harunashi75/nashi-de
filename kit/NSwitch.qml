@@ -27,7 +27,7 @@ Rectangle {
 
     Behavior on color {
         ColorAnimation {
-            duration: 200
+            duration: 200 * Theme.motionScale
         }
     }
 
@@ -43,7 +43,7 @@ Rectangle {
 
         Behavior on x {
             NumberAnimation {
-                duration: 200
+                duration: 200 * Theme.motionScale
                 easing.type: Easing.OutCubic
             }
         }

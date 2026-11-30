@@ -57,7 +57,7 @@ Slider {
 
         Behavior on scale {
             NumberAnimation {
-                duration: 120
+                duration: 120 * Theme.motionScale
                 easing.type: Easing.OutCubic
             }
         }

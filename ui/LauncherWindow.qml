@@ -45,7 +45,7 @@ Window {
 
         Behavior on color {
             ColorAnimation {
-                duration: 160
+                duration: 160 * Theme.motionScale
             }
         }
 

@@ -99,7 +99,7 @@ Rectangle {
             property: "opacity"
             from: 0
             to: 1
-            duration: 180
+            duration: 180 * Theme.motionScale
             easing.type: Easing.OutCubic
         }
 
@@ -108,7 +108,7 @@ Rectangle {
             property: "x"
             from: 24
             to: 0
-            duration: 220
+            duration: 220 * Theme.motionScale
             easing.type: Easing.OutCubic
         }
 
@@ -126,7 +126,7 @@ Rectangle {
             property: "opacity"
             from: 1
             to: 0
-            duration: 160
+            duration: 160 * Theme.motionScale
             easing.type: Easing.InCubic
         }
 
@@ -135,7 +135,7 @@ Rectangle {
             property: "x"
             from: 0
             to: 16
-            duration: 180
+            duration: 180 * Theme.motionScale
             easing.type: Easing.InCubic
         }
     }

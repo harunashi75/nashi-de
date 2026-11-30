@@ -6,7 +6,10 @@
 #include <QtQml/qqmlextensionplugin.h>
 
 #include "controls/audiocontrol.h"
+#include "controls/bluetoothcontrol.h"
 #include "controls/displaycontrol.h"
+#include "controls/networkcontrol.h"
+#include "controls/wifinetworks.h"
 #include "settingssingletons.h"
 
 // Thème et composants Nashi (kit/), embarqués dans le binaire
@@ -35,6 +38,14 @@ int main(int argc, char *argv[])
 
     AudioControlSingleton::setInstance(&audioControl);
     DisplayControlSingleton::setInstance(&displayControl);
+
+    NetworkControl networkControl;
+    WifiNetworks wifiNetworks;
+    BluetoothControl bluetoothControl;
+
+    NetworkControlSingleton::setInstance(&networkControl);
+    WifiNetworksSingleton::setInstance(&wifiNetworks);
+    BluetoothControlSingleton::setInstance(&bluetoothControl);
 
     QQmlApplicationEngine engine;
 

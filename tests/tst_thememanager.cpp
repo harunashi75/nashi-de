@@ -41,6 +41,38 @@ private slots:
         QTRY_COMPARE(shell.palette(), QStringLiteral("bubblegum"));
     }
 
+    void wallpaperAndAccessibilityFollowOtherInstance()
+    {
+        ThemeManager shell;
+        ThemeManager settingsApp;
+
+        // Les sélecteurs de fichiers renvoient une URL file://
+        settingsApp.setWallpaper(QStringLiteral("file:///tmp/fond%20nashi.png"));
+        QCOMPARE(settingsApp.wallpaper(), QStringLiteral("/tmp/fond nashi.png"));
+        QTRY_COMPARE(shell.wallpaper(), QStringLiteral("/tmp/fond nashi.png"));
+
+        settingsApp.setWallpaper(QStringLiteral("color:#e9f5f1"));
+        QTRY_COMPARE(shell.wallpaper(), QStringLiteral("color:#e9f5f1"));
+
+        QSignalSpy calmSpy(&shell, &ThemeManager::calmInterfaceChanged);
+
+        settingsApp.setCalmInterface(!shell.calmInterface());
+        settingsApp.setReduceTransparency(true);
+        settingsApp.setReduceMotion(true);
+
+        QTRY_COMPARE(shell.calmInterface(), settingsApp.calmInterface());
+        QTRY_VERIFY(shell.reduceTransparency());
+        QTRY_VERIFY(shell.reduceMotion());
+        QVERIFY(calmSpy.count() >= 1);
+
+        // Remise à zéro pour les autres tests
+        settingsApp.setWallpaper({});
+        settingsApp.setCalmInterface(false);
+        settingsApp.setReduceTransparency(false);
+        settingsApp.setReduceMotion(false);
+        QTRY_VERIFY(!shell.reduceMotion());
+    }
+
     void rejectsUnknownPalette()
     {
         ThemeManager manager;

@@ -30,13 +30,13 @@ Rectangle {
 
     Behavior on color {
         ColorAnimation {
-            duration: 130
+            duration: 130 * Theme.motionScale
         }
     }
 
     Behavior on scale {
         NumberAnimation {
-            duration: 140
+            duration: 140 * Theme.motionScale
             easing.type: Easing.OutCubic
         }
     }

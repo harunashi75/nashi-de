@@ -22,6 +22,30 @@ QtObject {
     readonly property string nashiPalette:
         ThemeManager.palette
 
+    readonly property string wallpaper:
+        ThemeManager.wallpaper
+
+    // Confort & accessibilité (Réglages > Accessibilité)
+    readonly property bool calmInterface:
+        ThemeManager.calmInterface
+
+    readonly property bool reduceTransparency:
+        ThemeManager.reduceTransparency
+
+    readonly property bool reduceMotion:
+        ThemeManager.reduceMotion
+
+    // Multiplie toutes les durées d'animation : 0 = aucune animation
+    readonly property real motionScale:
+        reduceMotion ? 0 : 1
+
+    // Surface en verre : rendue opaque si « Réduire la transparence »
+    function glass(c) {
+        return reduceTransparency
+            ? Qt.rgba(c.r, c.g, c.b, Math.max(c.a, 0.98))
+            : c
+    }
+
     function setTheme(mode) {
         ThemeManager.mode = mode
     }
@@ -100,14 +124,18 @@ QtObject {
     // ------------------------------------------------------------
 
     readonly property color glassColor:
-        darkMode
-            ? Qt.rgba(38 / 255, 29 / 255, 48 / 255, 0.72)
-            : Qt.rgba(255 / 255, 250 / 255, 253 / 255, 0.74)
+        glass(
+            darkMode
+                ? Qt.rgba(38 / 255, 29 / 255, 48 / 255, 0.72)
+                : Qt.rgba(255 / 255, 250 / 255, 253 / 255, 0.74)
+        )
 
     readonly property color strongGlassColor:
-        darkMode
-            ? Qt.rgba(40 / 255, 31 / 255, 51 / 255, 0.93)
-            : Qt.rgba(255 / 255, 252 / 255, 254 / 255, 0.94)
+        glass(
+            darkMode
+                ? Qt.rgba(40 / 255, 31 / 255, 51 / 255, 0.93)
+                : Qt.rgba(255 / 255, 252 / 255, 254 / 255, 0.94)
+        )
 
     readonly property color cardColor:
         darkMode
@@ -139,17 +167,19 @@ QtObject {
                         darkMode ? 0.08 : 0.32)
 
     readonly property color dockColor:
-        nashiPalette === "mint"
-            ? (darkMode
-                ? Qt.rgba(24 / 255, 44 / 255, 40 / 255, 0.78)
-                : Qt.rgba(240 / 255, 252 / 255, 247 / 255, 0.76))
-            : nashiPalette === "sky"
+        glass(
+            nashiPalette === "mint"
                 ? (darkMode
-                    ? Qt.rgba(26 / 255, 36 / 255, 58 / 255, 0.78)
-                    : Qt.rgba(241 / 255, 247 / 255, 255 / 255, 0.76))
-                : (darkMode
-                    ? Qt.rgba(46 / 255, 31 / 255, 50 / 255, 0.78)
-                    : Qt.rgba(255 / 255, 245 / 255, 250 / 255, 0.76))
+                    ? Qt.rgba(24 / 255, 44 / 255, 40 / 255, 0.78)
+                    : Qt.rgba(240 / 255, 252 / 255, 247 / 255, 0.76))
+                : nashiPalette === "sky"
+                    ? (darkMode
+                        ? Qt.rgba(26 / 255, 36 / 255, 58 / 255, 0.78)
+                        : Qt.rgba(241 / 255, 247 / 255, 255 / 255, 0.76))
+                    : (darkMode
+                        ? Qt.rgba(46 / 255, 31 / 255, 50 / 255, 0.78)
+                        : Qt.rgba(255 / 255, 245 / 255, 250 / 255, 0.76))
+        )
 
     readonly property color panelColor:
         surfaceTintColor
@@ -160,9 +190,11 @@ QtObject {
     // Fond des fenêtres d'apps Nashi (NWindow) : presque opaque, le
     // shell ne demande pas de flou à KWin.
     readonly property color windowColor:
-        darkMode
-            ? Qt.rgba(36 / 255, 28 / 255, 46 / 255, 0.97)
-            : Qt.rgba(255 / 255, 250 / 255, 253 / 255, 0.97)
+        glass(
+            darkMode
+                ? Qt.rgba(36 / 255, 28 / 255, 46 / 255, 0.97)
+                : Qt.rgba(255 / 255, 250 / 255, 253 / 255, 0.97)
+        )
 
     // Rouge doux (fermer, actions destructives)
     readonly property color dangerColor: "#ff647c"
@@ -189,9 +221,9 @@ QtObject {
     // NDL Motion
     // ------------------------------------------------------------
 
-    readonly property int motionFast: 160
-    readonly property int motionNormal: 260
-    readonly property int motionSlow: 420
+    readonly property int motionFast: 160 * motionScale
+    readonly property int motionNormal: 260 * motionScale
+    readonly property int motionSlow: 420 * motionScale
 
     // ------------------------------------------------------------
     // NDL Desktop Layout

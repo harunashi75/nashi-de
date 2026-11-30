@@ -4,6 +4,8 @@
 
 #include <QAction>
 #include <QDebug>
+#include <QDir>
+#include <QFileInfo>
 #include <QKeySequence>
 #include <QSettings>
 
@@ -19,8 +21,6 @@ constexpr int VolumeSmallStep = 1;
 ShortcutManager::ShortcutManager(QObject *parent)
     : QObject(parent)
 {
-    QSettings settings;
-
     registerVolumeAction(
         QStringLiteral("increase_volume"),
         QStringLiteral("Increase Volume"),
@@ -46,25 +46,6 @@ ShortcutManager::ShortcutManager(QObject *parent)
         QStringLiteral("Mute"),
         QKeySequence(Qt::Key_VolumeMute)
     );
-
-    m_launcherShortcut =
-        settings.value(
-            QStringLiteral("shortcuts/launcher"),
-            QString::fromLatin1(DefaultLauncherShortcut)
-        ).toString();
-
-    const QKeySequence sequence(
-        m_launcherShortcut,
-        QKeySequence::PortableText
-    );
-
-    if (sequence.isEmpty()) {
-        qWarning()
-            << "Nashi Shortcuts: raccourci invalide :"
-            << m_launcherShortcut;
-
-        return;
-    }
 
     m_launcherAction = new QAction(
         QStringLiteral("Ouvrir la Library"),
@@ -93,14 +74,102 @@ ShortcutManager::ShortcutManager(QObject *parent)
         &ShortcutManager::launcherRequested
     );
 
-    if (!KGlobalAccel::self()->setGlobalShortcut(
-            m_launcherAction,
-            sequence
-        )) {
-        qWarning()
-            << "Nashi Shortcuts: impossible de réserver"
-            << m_launcherShortcut;
+    // Enregistre l'action avec la touche par défaut (ou celle déjà
+    // connue de KDE), puis applique celle des réglages Nashi.
+    KGlobalAccel::self()->setGlobalShortcut(
+        m_launcherAction,
+        QKeySequence(QString::fromLatin1(DefaultLauncherShortcut))
+    );
+
+    applyLauncherShortcut();
+    watchSettings();
+}
+
+// Réglages partagés de Nashi : ~/.config/Nashi/NashiDesktop.conf,
+// modifiés par l'app Réglages.
+QString ShortcutManager::configuredLauncherShortcut() const
+{
+    QSettings settings(QStringLiteral("Nashi"), QStringLiteral("NashiDesktop"));
+    settings.sync();
+
+    QString value = settings.value(QStringLiteral("shortcuts/launcher")).toString();
+
+    // Ancien emplacement (~/.config/Nashi/Nashi.conf)
+    if (value.isEmpty()) {
+        value = QSettings(QStringLiteral("Nashi"), QStringLiteral("Nashi"))
+                    .value(QStringLiteral("shortcuts/launcher"))
+                    .toString();
     }
+
+    return value.isEmpty() ? QString::fromLatin1(DefaultLauncherShortcut) : value;
+}
+
+void ShortcutManager::applyLauncherShortcut()
+{
+    const QString wanted = configuredLauncherShortcut();
+    const QKeySequence sequence(wanted, QKeySequence::PortableText);
+
+    if (sequence.isEmpty()) {
+        qWarning() << "Nashi Shortcuts: raccourci invalide :" << wanted;
+        return;
+    }
+
+    const QList<QKeySequence> current =
+        KGlobalAccel::self()->shortcut(m_launcherAction);
+
+    if (current.isEmpty() || current.first() != sequence) {
+        // NoAutoloading : les réglages Nashi l'emportent sur la valeur
+        // mémorisée par KDE
+        KGlobalAccel::self()->setShortcut(
+            m_launcherAction,
+            { sequence },
+            KGlobalAccel::NoAutoloading
+        );
+    }
+
+    const QList<QKeySequence> effective =
+        KGlobalAccel::self()->shortcut(m_launcherAction);
+
+    const QString effectiveText = effective.isEmpty()
+        ? QString()
+        : effective.first().toString(QKeySequence::PortableText);
+
+    if (effectiveText != wanted) {
+        qWarning()
+            << "Nashi Shortcuts: impossible de réserver" << wanted
+            << "(déjà utilisé ?), raccourci actuel :" << effectiveText;
+    }
+
+    if (m_launcherShortcut != effectiveText) {
+        m_launcherShortcut = effectiveText;
+        emit launcherShortcutChanged();
+    }
+}
+
+void ShortcutManager::watchSettings()
+{
+    const QString path = QSettings(QStringLiteral("Nashi"), QStringLiteral("NashiDesktop")).fileName();
+    const QString dir = QFileInfo(path).absolutePath();
+
+    // QSettings remplace le fichier à chaque écriture : on surveille
+    // aussi le dossier (même méthode que ThemeManager)
+    QDir().mkpath(dir);
+    m_watcher.addPath(dir);
+
+    if (QFileInfo::exists(path))
+        m_watcher.addPath(path);
+
+    auto onChange = [this, path]()
+    {
+        if (QFileInfo::exists(path) && !m_watcher.files().contains(path))
+            m_watcher.addPath(path);
+
+        if (configuredLauncherShortcut() != m_launcherShortcut)
+            applyLauncherShortcut();
+    };
+
+    connect(&m_watcher, &QFileSystemWatcher::fileChanged, this, onChange);
+    connect(&m_watcher, &QFileSystemWatcher::directoryChanged, this, onChange);
 }
 
 QString ShortcutManager::launcherShortcut() const

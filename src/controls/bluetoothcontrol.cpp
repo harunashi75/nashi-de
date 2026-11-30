@@ -31,11 +31,15 @@ Interfaces readInterfaces(const QVariant &value)
     return interfaces;
 }
 
+// `onError` reçoit le message D-Bus ; `onSuccess` n'est appelé que si
+// l'appel a réussi.
 void callAsync(
     QObject *context,
     const QDBusMessage &message,
     const QString &what,
-    int timeout = -1
+    int timeout = -1,
+    std::function<void()> onSuccess = {},
+    std::function<void(const QString &)> onError = {}
 )
 {
     auto *watcher = new QDBusPendingCallWatcher(
@@ -47,7 +51,7 @@ void callAsync(
         watcher,
         &QDBusPendingCallWatcher::finished,
         context,
-        [watcher, what]()
+        [watcher, what, onSuccess, onError]()
         {
             watcher->deleteLater();
 
@@ -56,7 +60,15 @@ void callAsync(
                     << "Nashi BluetoothControl:"
                     << what
                     << watcher->error().message();
+
+                if (onError)
+                    onError(watcher->error().message());
+
+                return;
             }
+
+            if (onSuccess)
+                onSuccess();
         }
     );
 }
@@ -274,6 +286,8 @@ void BluetoothControl::publish()
     const QString controllerName =
         props.value(QStringLiteral("Alias")).toString();
     const QVariantList deviceList = devices(m_objects, adapter);
+    const bool discovering =
+        props.value(QStringLiteral("Discovering")).toBool();
 
     if (m_bluetoothAvailable != available) {
         m_bluetoothAvailable = available;
@@ -294,6 +308,16 @@ void BluetoothControl::publish()
         m_bluetoothDevices = deviceList;
         emit bluetoothDevicesChanged();
     }
+
+    if (m_discovering != discovering) {
+        m_discovering = discovering;
+        emit discoveringChanged();
+    }
+}
+
+bool BluetoothControl::discovering() const
+{
+    return m_discovering;
 }
 
 // ============================================================
@@ -342,7 +366,8 @@ void BluetoothControl::toggleBluetooth()
 
 void BluetoothControl::callDevice(
     const QString &address,
-    const QString &method
+    const QString &method,
+    std::function<void()> onSuccess
 )
 {
     const QString path = devicePath(m_objects, adapterPath(m_objects), address);
@@ -367,7 +392,19 @@ void BluetoothControl::callDevice(
         this,
         message,
         QStringLiteral("échec de %1 pour %2:").arg(method, address),
-        DeviceCallTimeoutMs
+        DeviceCallTimeoutMs,
+        onSuccess,
+        [this, method](const QString &error)
+        {
+            const QString action =
+                method == QLatin1String("Pair") ? QStringLiteral("L'appairage")
+                : method == QLatin1String("Connect") ? QStringLiteral("La connexion")
+                : QStringLiteral("La déconnexion");
+
+            emit errorOccurred(
+                QStringLiteral("%1 a échoué : %2").arg(action, error)
+            );
+        }
     );
 }
 
@@ -385,4 +422,106 @@ void BluetoothControl::disconnectBluetoothDevice(const QString &address)
         return;
 
     callDevice(address, QStringLiteral("Disconnect"));
+}
+
+// ============================================================
+// Recherche et appairage
+// ============================================================
+
+void BluetoothControl::callAdapter(const QString &method, const QString &what)
+{
+    const QString adapter = adapterPath(m_objects);
+
+    if (adapter.isEmpty())
+        return;
+
+    QDBusMessage message = QDBusMessage::createMethodCall(
+        QString::fromLatin1(BluezService),
+        adapter,
+        AdapterInterface,
+        method
+    );
+
+    callAsync(this, message, what);
+}
+
+void BluetoothControl::startDiscovery()
+{
+    if (!m_bluetoothAvailable || !m_bluetoothEnabled || m_discovering)
+        return;
+
+    callAdapter(
+        QStringLiteral("StartDiscovery"),
+        QStringLiteral("impossible de lancer la recherche:")
+    );
+}
+
+void BluetoothControl::stopDiscovery()
+{
+    if (!m_discovering)
+        return;
+
+    callAdapter(
+        QStringLiteral("StopDiscovery"),
+        QStringLiteral("impossible d'arrêter la recherche:")
+    );
+}
+
+void BluetoothControl::setDeviceTrusted(const QString &path)
+{
+    QDBusMessage message = QDBusMessage::createMethodCall(
+        QString::fromLatin1(BluezService),
+        path,
+        QString::fromLatin1(PropertiesInterface),
+        QStringLiteral("Set")
+    );
+
+    message
+        << DeviceInterface
+        << QStringLiteral("Trusted")
+        << QVariant::fromValue(QDBusVariant(true));
+
+    callAsync(this, message, QStringLiteral("impossible de marquer l'appareil comme fiable:"));
+}
+
+void BluetoothControl::pairDevice(const QString &address)
+{
+    if (!m_bluetoothAvailable || !m_bluetoothEnabled)
+        return;
+
+    // Pendant une recherche, l'appairage est plus lent et moins fiable
+    stopDiscovery();
+
+    callDevice(address, QStringLiteral("Pair"), [this, address]()
+    {
+        const QString path =
+            devicePath(m_objects, adapterPath(m_objects), address);
+
+        // Fiable : l'appareil pourra se reconnecter tout seul
+        if (!path.isEmpty())
+            setDeviceTrusted(path);
+
+        callDevice(address, QStringLiteral("Connect"));
+    });
+}
+
+void BluetoothControl::removeDevice(const QString &address)
+{
+    const QString adapter = adapterPath(m_objects);
+    const QString path = devicePath(m_objects, adapter, address);
+
+    if (path.isEmpty())
+        return;
+
+    QDBusMessage message = QDBusMessage::createMethodCall(
+        QString::fromLatin1(BluezService),
+        adapter,
+        AdapterInterface,
+        QStringLiteral("RemoveDevice")
+    );
+
+    message << QVariant::fromValue(QDBusObjectPath(path));
+    message.setInteractiveAuthorizationAllowed(true);
+
+    callAsync(this, message, QStringLiteral("impossible d'oublier %1:").arg(address));
 }

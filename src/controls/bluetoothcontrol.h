@@ -8,6 +8,8 @@
 #include <QString>
 #include <QVariantList>
 
+#include <functional>
+
 class QDBusServiceWatcher;
 
 // État Bluetooth lu directement sur D-Bus auprès de BlueZ
@@ -36,6 +38,13 @@ class BluetoothControl : public QObject
         NOTIFY bluetoothControllerNameChanged
     )
 
+    // Recherche de nouveaux appareils en cours (Adapter1.Discovering)
+    Q_PROPERTY(
+        bool discovering
+        READ discovering
+        NOTIFY discoveringChanged
+    )
+
     Q_PROPERTY(
         QVariantList bluetoothDevices
         READ bluetoothDevices
@@ -50,6 +59,7 @@ public:
 
     QString bluetoothControllerName() const;
     QVariantList bluetoothDevices() const;
+    bool discovering() const;
 
     Q_INVOKABLE void setBluetoothEnabled(bool enabled);
     Q_INVOKABLE void toggleBluetooth();
@@ -62,11 +72,26 @@ public:
         const QString &address
     );
 
+    // Recherche des appareils à proximité (ils apparaissent dans
+    // bluetoothDevices avec paired = false)
+    Q_INVOKABLE void startDiscovery();
+    Q_INVOKABLE void stopDiscovery();
+
+    // Appaire, marque comme fiable puis connecte
+    Q_INVOKABLE void pairDevice(const QString &address);
+
+    // Oublie l'appareil (il faudra l'appairer à nouveau)
+    Q_INVOKABLE void removeDevice(const QString &address);
+
 signals:
     void bluetoothAvailableChanged();
     void bluetoothEnabledChanged();
     void bluetoothControllerNameChanged();
     void bluetoothDevicesChanged();
+    void discoveringChanged();
+
+    // Échec d'une action demandée (message lisible, en français)
+    void errorOccurred(const QString &message);
 
 private slots:
     void onInterfacesAdded(const QDBusMessage &message);
@@ -79,6 +104,7 @@ private:
 
     QString m_bluetoothControllerName;
     QVariantList m_bluetoothDevices;
+    bool m_discovering = false;
 
     // Chemin D-Bus -> interfaces (Adapter1, Device1, Battery1)
     BluezLogic::Objects m_objects;
@@ -89,8 +115,12 @@ private:
 
     void callDevice(
         const QString &address,
-        const QString &method
+        const QString &method,
+        std::function<void()> onSuccess = {}
     );
+
+    void setDeviceTrusted(const QString &path);
+    void callAdapter(const QString &method, const QString &what);
 
     void publish();
 };

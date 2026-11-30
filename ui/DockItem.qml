@@ -62,7 +62,7 @@ Item {
 
             Behavior on y {
                 NumberAnimation {
-                    duration: 160
+                    duration: 160 * Theme.motionScale
                     easing.type: Easing.OutCubic
                 }
             }
@@ -76,14 +76,14 @@ Item {
 
         Behavior on scale {
             NumberAnimation {
-                duration: 160
+                duration: 160 * Theme.motionScale
                 easing.type: Easing.OutCubic
             }
         }
 
         Behavior on color {
             ColorAnimation {
-                duration: 140
+                duration: 140 * Theme.motionScale
             }
         }
 
@@ -196,7 +196,7 @@ Item {
 
             Behavior on width {
                 NumberAnimation {
-                    duration: 120
+                    duration: 120 * Theme.motionScale
                     easing.type: Easing.OutCubic
                 }
             }

@@ -60,7 +60,7 @@ Window {
         dockPopup.openAt("control", mainDock.controlScreenX())
     }
 
-    function openStatusPanel() {
+    function toggleStatusPanel() {
         dockPopup.close()
         popups.closeAll()
         statusPanel.toggle()
@@ -78,7 +78,7 @@ Window {
 
         shell: rootWindow
 
-        onOpenStatusPanel: openStatusPanel()
+        onOpenStatusPanel: toggleStatusPanel()
         onOpenNotifications: openNotificationsPanel()
     }
 

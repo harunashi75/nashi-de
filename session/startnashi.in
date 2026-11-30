@@ -16,5 +16,16 @@ export QT_QUICK_CONTROLS_STYLE=org.kde.desktop
 # Script lancé par KWin une fois Wayland prêt (remplaçable pour tester)
 NASHI_SESSION_RUN="${NASHI_SESSION_RUN:-@NASHI_SESSION_RUN_PATH@}"
 
+# Journal de session : le gestionnaire de connexion écrase le sien à
+# chaque connexion, ce qui efface la cause d'un écran noir. On garde
+# donc les deux derniers dans ~/.local/state/nashi/.
+NASHI_LOG_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/nashi"
+if mkdir -p "$NASHI_LOG_DIR" 2>/dev/null; then
+    [ -f "$NASHI_LOG_DIR/session.log" ] \
+        && mv -f "$NASHI_LOG_DIR/session.log" "$NASHI_LOG_DIR/session.log.1"
+    exec >"$NASHI_LOG_DIR/session.log" 2>&1
+    echo "startnashi: $(date) pid $$ vt=${XDG_VTNR:-?} seat=${XDG_SEAT:-?}"
+fi
+
 exec kwin_wayland --no-lockscreen --exit-with-session \
     "$NASHI_SESSION_RUN"

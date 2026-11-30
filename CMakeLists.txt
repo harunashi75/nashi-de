@@ -23,7 +23,10 @@ find_package(KF6Service REQUIRED)
 find_package(KF6KIO REQUIRED)
 find_package(KF6GlobalAccel REQUIRED)
 
-qt_standard_project_setup()
+# REQUIRES 6.5 : les modules QML sont embarqués sous qrc:/qt/qml/,
+# chemin d'import par défaut. Sans ça, le qmldir finit sous :/NashiUI/
+# et le binaire installé ne trouve plus Main.qml (écran noir).
+qt_standard_project_setup(REQUIRES 6.5)
 
 # Logique sans interface (contrôles système, pont KWin, fenêtres),
 # partagée avec les tests

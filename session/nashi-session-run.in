@@ -10,6 +10,8 @@
 
 NASHI_BIN="${NASHI_BIN:-@NASHI_BIN_PATH@}"
 
+echo "nashi-session-run: WAYLAND_DISPLAY=$WAYLAND_DISPLAY, shell=$NASHI_BIN"
+
 # 1. Rend l'environnement graphique visible des services lancés par
 #    D-Bus ou systemd --user (portails, kglobalacceld, applications...).
 if [ -z "$NASHI_SKIP_ENV_IMPORT" ]; then

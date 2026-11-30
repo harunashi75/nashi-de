@@ -57,6 +57,14 @@ struct AppFilterModelSingleton : QmlSingleton<AppFilterModel>
     QML_NAMED_ELEMENT(AppFilterModel)
 };
 
+struct AppSearchModelSingleton : QmlSingleton<AppSearchModel>
+{
+    Q_GADGET
+    QML_FOREIGN(AppSearchModel)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(AppSearchModel)
+};
+
 struct FavoritesManagerSingleton : QmlSingleton<FavoritesManager>
 {
     Q_GADGET

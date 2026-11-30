@@ -10,12 +10,42 @@
 namespace
 {
 constexpr auto DefaultLauncherShortcut = "Ctrl+Space";
+
+// Mêmes pas que plasma-pa
+constexpr int VolumeStep = 5;
+constexpr int VolumeSmallStep = 1;
 }
 
 ShortcutManager::ShortcutManager(QObject *parent)
     : QObject(parent)
 {
     QSettings settings;
+
+    registerVolumeAction(
+        QStringLiteral("increase_volume"),
+        QStringLiteral("Increase Volume"),
+        QKeySequence(Qt::Key_VolumeUp)
+    );
+    registerVolumeAction(
+        QStringLiteral("decrease_volume"),
+        QStringLiteral("Decrease Volume"),
+        QKeySequence(Qt::Key_VolumeDown)
+    );
+    registerVolumeAction(
+        QStringLiteral("increase_volume_small"),
+        QStringLiteral("Increase Volume by 1%"),
+        QKeySequence(Qt::ShiftModifier | Qt::Key_VolumeUp)
+    );
+    registerVolumeAction(
+        QStringLiteral("decrease_volume_small"),
+        QStringLiteral("Decrease Volume by 1%"),
+        QKeySequence(Qt::ShiftModifier | Qt::Key_VolumeDown)
+    );
+    registerVolumeAction(
+        QStringLiteral("mute"),
+        QStringLiteral("Mute"),
+        QKeySequence(Qt::Key_VolumeMute)
+    );
 
     m_launcherShortcut =
         settings.value(
@@ -76,4 +106,45 @@ ShortcutManager::ShortcutManager(QObject *parent)
 QString ShortcutManager::launcherShortcut() const
 {
     return m_launcherShortcut;
+}
+
+void ShortcutManager::registerVolumeAction(
+    const QString &name,
+    const QString &text,
+    const QKeySequence &defaultKey
+)
+{
+    auto *action = new QAction(text, this);
+
+    action->setObjectName(name);
+    action->setProperty("componentName", QStringLiteral("kmix"));
+    action->setProperty(
+        "componentDisplayName",
+        QStringLiteral("Audio Volume")
+    );
+
+    int step = 0;
+
+    if (name == QLatin1String("increase_volume"))
+        step = VolumeStep;
+    else if (name == QLatin1String("decrease_volume"))
+        step = -VolumeStep;
+    else if (name == QLatin1String("increase_volume_small"))
+        step = VolumeSmallStep;
+    else if (name == QLatin1String("decrease_volume_small"))
+        step = -VolumeSmallStep;
+
+    connect(action, &QAction::triggered, this, [this, step]() {
+        if (step == 0)
+            emit muteToggleRequested();
+        else
+            emit volumeStepRequested(step);
+    });
+
+    // Autoloading : la touche déjà enregistrée par l'utilisateur
+    // (kglobalshortcutsrc) l'emporte sur celle par défaut.
+    if (!KGlobalAccel::self()->setGlobalShortcut(action, defaultKey)) {
+        qWarning()
+            << "Nashi Shortcuts: impossible de réserver" << name;
+    }
 }

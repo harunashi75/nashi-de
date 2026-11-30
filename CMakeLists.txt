@@ -137,6 +137,9 @@ qt_add_qml_module(nashi-desktop
         ui/statuspanel/StatusMenuRow.qml
         ui/StatusPanelWindow.qml
         ui/DockPopupWindow.qml
+        ui/SearchWindow.qml
+        ui/VolumeOsdWindow.qml
+        ui/DesktopMenuWindow.qml
         ui/TopWindow.qml
         ui/NIcon.qml
         ui/NSlider.qml

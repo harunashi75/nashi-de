@@ -118,6 +118,7 @@ int main(int argc, char *argv[])
     AppLauncher appLauncher;
     AppListModel appListModel;
     AppFilterModel appFilterModel;
+    AppSearchModel appSearchModel;
     AudioControl audioControl(&app);
     NetworkControl networkControl(&app);
     BluetoothControl bluetoothControl(&app);
@@ -159,6 +160,7 @@ int main(int argc, char *argv[])
     ShortcutManager shortcutManager;
 
     appFilterModel.setSourceModel(&appListModel);
+    appSearchModel.setSourceModel(&appListModel);
 
     QQmlApplicationEngine engine;
 
@@ -174,6 +176,7 @@ int main(int argc, char *argv[])
     AppLauncherSingleton::setInstance(&appLauncher);
     AppListModelSingleton::setInstance(&appListModel);
     AppFilterModelSingleton::setInstance(&appFilterModel);
+    AppSearchModelSingleton::setInstance(&appSearchModel);
     AudioControlSingleton::setInstance(&audioControl);
     NetworkControlSingleton::setInstance(&networkControl);
     BluetoothControlSingleton::setInstance(&bluetoothControl);

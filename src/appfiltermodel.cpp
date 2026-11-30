@@ -87,10 +87,21 @@ bool AppFilterModel::lessThan(
             ->data(sourceRight, AppListModel::NameRole)
             .toString();
 
-    // Pendant une recherche :
-    // tri alphabétique classique.
-    if (!m_searchText.trimmed().isEmpty())
+    // Pendant une recherche : les noms qui commencent par le texte
+    // cherché d'abord (« fi » -> Firefox avant Profils), puis ordre
+    // alphabétique.
+    const QString query = m_searchText.trimmed();
+
+    if (!query.isEmpty())
     {
+        const bool leftPrefix =
+            leftName.startsWith(query, Qt::CaseInsensitive);
+        const bool rightPrefix =
+            rightName.startsWith(query, Qt::CaseInsensitive);
+
+        if (leftPrefix != rightPrefix)
+            return leftPrefix;
+
         return QString::localeAwareCompare(
             leftName,
             rightName

@@ -37,3 +37,13 @@ protected:
 private:
     QString m_searchText;
 };
+
+// Second filtre sur la même liste, pour la recherche du dock : il ne
+// doit pas partager son texte avec celui de la Library.
+class AppSearchModel : public AppFilterModel
+{
+    Q_OBJECT
+
+public:
+    using AppFilterModel::AppFilterModel;
+};

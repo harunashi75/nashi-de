@@ -33,6 +33,18 @@ Window {
         anchors.fill: parent
     }
 
+    // Clic droit sur le bureau : menu rapide
+    MouseArea {
+        anchors.fill: parent
+
+        acceptedButtons: Qt.RightButton
+
+        onPressed: function(mouse) {
+            closeTransientSurfaces()
+            desktopMenu.openAt(mouse.x, mouse.y)
+        }
+    }
+
     // ============================================================
     // Widgets du bureau (couche Background, sous les fenêtres)
     // ============================================================
@@ -52,6 +64,14 @@ Window {
     // ============================================================
     // Nashi Shell : surfaces layer-shell séparées
     // ============================================================
+
+    // Ferme les bulles et panneaux passagers (avant d'en ouvrir un autre)
+    function closeTransientSurfaces() {
+        statusPanel.close()
+        popups.closeAll()
+        dockPopup.close()
+        dockSearch.close()
+    }
 
     // Déclencheurs partagés (pastille d'état, étagère, île)
     function openControlCenter() {
@@ -117,6 +137,45 @@ Window {
         function onLauncherRequested() {
             launcherWindow.toggle()
         }
+
+        // Touches de volume du clavier (composant KDE « kmix »)
+        function onVolumeStepRequested(step) {
+            // Monter le son le rétablit, comme sous Plasma
+            if (step > 0 && AudioControl.muted)
+                AudioControl.setMuted(false)
+
+            AudioControl.setVolume(
+                Math.max(0, Math.min(100, AudioControl.volume + step))
+            )
+            volumeOsd.show()
+        }
+
+        function onMuteToggleRequested() {
+            AudioControl.toggleMute()
+            volumeOsd.show()
+        }
+    }
+
+    // Indicateur de volume au-dessus du dock
+    VolumeOsdWindow {
+        id: volumeOsd
+    }
+
+    // Menu du clic droit sur le bureau
+    DesktopMenuWindow {
+        id: desktopMenu
+
+        onCustomizeRequested: openControlCenter()
+        onLibraryRequested: launcherWindow.toggle()
+    }
+
+    // Recherche d'apps du dock
+    SearchWindow {
+        id: dockSearch
+
+        bottomOffset: mainDock.reservedZone + 16
+
+        onLibraryRequested: launcherWindow.toggle()
     }
 
     PickerWindow {
@@ -141,6 +200,13 @@ Window {
         shell: rootWindow
 
         onToggleLauncher: launcherWindow.toggle()
+
+        onSearchRequested: function(screenX, screenCenterY) {
+            statusPanel.close()
+            popups.closeAll()
+            dockPopup.close()
+            dockSearch.openAt(screenX, screenCenterY)
+        }
 
         onPopupRequested: function(mode, screenX) {
             statusPanel.close()

@@ -24,6 +24,15 @@ Rectangle {
 
     signal toggleLauncher()
 
+    // Recherche d'apps (la saisie se fait dans SearchWindow, posée
+    // par-dessus la pastille)
+    signal searchRequested()
+
+    // Abscisse (dans le dock) du centre de la pastille de recherche
+    function searchCenterX() {
+        return searchPill.mapToItem(dockRoot, searchPill.width / 2, 0).x
+    }
+
     // Abscisse (dans le dock) du bouton Contrôles, pour ancrer la bulle
     function controlCenterX() {
         return controlItem.mapToItem(dockRoot, controlItem.width / 2, 0).x
@@ -158,8 +167,8 @@ Rectangle {
         }
 
         // ========================================================
-        // Recherche (la seule barre de recherche visible : comme la
-        // maquette, elle vit dans le dock et ouvre le lanceur)
+        // Recherche (comme la maquette, elle vit dans le dock et
+        // affiche les apps trouvées dans une bulle au-dessus)
         // ========================================================
 
         Rectangle {
@@ -219,7 +228,7 @@ Rectangle {
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
 
-                onClicked: dockRoot.toggleLauncher()
+                onClicked: dockRoot.searchRequested()
             }
         }
 

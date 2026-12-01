@@ -13,6 +13,24 @@ export QT_QPA_PLATFORMTHEME=kde
 export QT_STYLE_OVERRIDE=Breeze
 export QT_QUICK_CONTROLS_STYLE=org.kde.desktop
 
+# Options KWin propres à la session. Les autres réglages de KWin
+# continuent à venir de la configuration de l'utilisateur.
+if [ -z "${NASHI_USE_SYSTEM_THEME:-}" ]; then
+    NASHI_THEME_DATA="${NASHI_THEME_DATA:-@CMAKE_INSTALL_FULL_DATADIR@}"
+    if [ -d "$NASHI_THEME_DATA/icons/Nashi/cursors" ]; then
+        export XCURSOR_THEME=Nashi
+        export XCURSOR_SIZE="${XCURSOR_SIZE:-24}"
+        export XCURSOR_PATH="$NASHI_THEME_DATA/icons:${XCURSOR_PATH:-${XDG_DATA_HOME:-$HOME/.local/share}/icons:$HOME/.icons:/usr/local/share/icons:/usr/share/icons:/usr/share/pixmaps}"
+    fi
+    if [ -d "$NASHI_THEME_DATA/nashi/session-config" ]; then
+        export XDG_CONFIG_DIRS="$NASHI_THEME_DATA/nashi/session-config:${XDG_CONFIG_DIRS:-/etc/xdg}"
+    fi
+    case ":${XDG_DATA_DIRS:-/usr/local/share:/usr/share}:" in
+        *":$NASHI_THEME_DATA:"*) ;;
+        *) export XDG_DATA_DIRS="$NASHI_THEME_DATA:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" ;;
+    esac
+fi
+
 # Script lancé par KWin une fois Wayland prêt (remplaçable pour tester)
 NASHI_SESSION_RUN="${NASHI_SESSION_RUN:-@NASHI_SESSION_RUN_PATH@}"
 
@@ -27,5 +45,8 @@ if mkdir -p "$NASHI_LOG_DIR" 2>/dev/null; then
     echo "startnashi: $(date) pid $$ vt=${XDG_VTNR:-?} seat=${XDG_SEAT:-?}"
 fi
 
-exec kwin_wayland --exit-with-session \
-    "$NASHI_SESSION_RUN"
+set -- --exit-with-session "$NASHI_SESSION_RUN"
+if command -v Xwayland >/dev/null 2>&1; then
+    set -- --xwayland "$@"
+fi
+exec kwin_wayland "$@"

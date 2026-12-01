@@ -14,6 +14,9 @@ qt_add_executable(nashi-settings
 
     shortcuthelper.h
     shortcuthelper.cpp
+
+    startupsettings.h
+    startupsettings.cpp
 )
 
 qt_add_qml_module(nashi-settings
@@ -30,6 +33,7 @@ qt_add_qml_module(nashi-settings
         qml/SoundPage.qml
         qml/DisplayPage.qml
         qml/PowerPage.qml
+        qml/StartupPage.qml
         qml/AboutPage.qml
         qml/NetworkPage.qml
         qml/BluetoothPage.qml
@@ -54,6 +58,7 @@ target_link_libraries(nashi-settings
 target_compile_definitions(nashi-settings
     PRIVATE
         NASHI_VERSION="${PROJECT_VERSION}"
+        NASHI_LOGIN_BACKGROUND="${CMAKE_INSTALL_FULL_DATADIR}/nashi/login/nashi-login.jpg"
 )
 
 # Entrée de menu : l'app apparaît dans la Library et la recherche

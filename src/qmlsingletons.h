@@ -27,6 +27,7 @@
 #include "favoritesmanager.h"
 #include "managers/notificationmanager.h"
 #include "services/shortcutmanager.h"
+#include "services/trayservice.h"
 #include "taskmanager.h"
 
 #include <QtQml/qqmlregistration.h>
@@ -132,6 +133,14 @@ struct WorkspaceControlSingleton : QmlSingleton<WorkspaceControl>
 };
 
 // Shell
+
+struct TrayServiceSingleton : QmlSingleton<TrayService>
+{
+    Q_GADGET
+    QML_FOREIGN(TrayService)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(TrayService)
+};
 
 
 struct NotificationManagerSingleton : QmlSingleton<NotificationManager>

@@ -19,6 +19,7 @@ find_package(Qt6 REQUIRED COMPONENTS
     DBus
 )
 
+find_package(KF6Config REQUIRED)
 find_package(KF6Service REQUIRED)
 find_package(KF6KIO REQUIRED)
 find_package(KF6GlobalAccel REQUIRED)
@@ -110,6 +111,12 @@ qt_add_executable(nashi-desktop
 
     src/services/shortcutmanager.h
     src/services/shortcutmanager.cpp
+
+    src/services/autostart.h
+    src/services/autostart.cpp
+
+    src/services/trayservice.h
+    src/services/trayservice.cpp
 )
 
 qt_add_qml_module(nashi-desktop
@@ -132,6 +139,8 @@ qt_add_qml_module(nashi-desktop
         ui/VolumeOsdWindow.qml
         ui/DesktopMenuWindow.qml
         ui/TopWindow.qml
+        ui/TrayPopupWindow.qml
+        ui/panel/TrayButton.qml
         ui/QuickPanel.qml
         ui/panel/PanelButton.qml
         ui/WindowPicker.qml
@@ -157,6 +166,7 @@ target_link_libraries(nashi-desktop
         Qt6::Quick
         Qt6::QuickControls2
         Qt6::DBus
+        KF6::ConfigCore
         KF6::Service
         KF6::KIOCore
         KF6::KIOGui
@@ -187,6 +197,12 @@ set(NASHI_WAYLAND_SESSIONS_DIR
     "/usr/share/wayland-sessions"
     CACHE PATH
     "Dossier des sessions Wayland lu par le gestionnaire de connexion"
+)
+
+set(NASHI_SDDM_THEMES_DIR
+    "/usr/share/sddm/themes"
+    CACHE PATH
+    "Dossier des thèmes lu par SDDM"
 )
 
 # Indice pour l'agent polkit ; nashi-session-run essaie aussi les
@@ -253,6 +269,38 @@ install(PROGRAMS ${CMAKE_CURRENT_BINARY_DIR}/session/nashi-session-run
 
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/session/nashi.desktop
     DESTINATION ${NASHI_WAYLAND_SESSIONS_DIR}
+)
+
+install(DIRECTORY session/login/sddm/
+    DESTINATION ${NASHI_SDDM_THEMES_DIR}/nashi
+)
+
+install(FILES kit/NWallpaper.qml
+    DESTINATION ${NASHI_SDDM_THEMES_DIR}/nashi
+)
+
+install(FILES session/login/nashi-login.jpg
+    DESTINATION ${NASHI_DATA_DIR}/login
+)
+
+install(DIRECTORY data/themes/cursor/
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/Nashi
+)
+
+install(DIRECTORY data/themes/decoration/
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/aurorae/themes/Nashi
+)
+
+set(NASHI_AURORAE_LIBRARY "org.kde.kwin.aurorae")
+if(EXISTS "${QT6_INSTALL_PREFIX}/${QT6_INSTALL_PLUGINS}/org.kde.kdecoration3/org.kde.kwin.aurorae.v2.so")
+    set(NASHI_AURORAE_LIBRARY "org.kde.kwin.aurorae.v2")
+endif()
+configure_file(data/themes/session/kwinrc.in ${CMAKE_CURRENT_BINARY_DIR}/session/theme/kwinrc @ONLY)
+
+install(FILES
+    ${CMAKE_CURRENT_BINARY_DIR}/session/theme/kwinrc
+    data/themes/session/kcminputrc
+    DESTINATION ${NASHI_DATA_DIR}/session-config
 )
 
 install(DIRECTORY kwin/nashi-bridge

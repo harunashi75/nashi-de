@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="24">
+  <g id="active-center" transform="translate(0 0)">
+  <circle cx="12" cy="12" r="11" fill="#3b354d"/>
+  <path d="M8 8h8v8H8Zm4 2v4m-2-2h4" fill="none" stroke="#f0e9ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="inactive-center" transform="translate(24 0)">
+  <circle cx="12" cy="12" r="11" fill="#35343f"/>
+  <path d="M8 8h8v8H8Zm4 2v4m-2-2h4" fill="none" stroke="#aaa4ba" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="hover-center" transform="translate(48 0)">
+  <circle cx="12" cy="12" r="11" fill="#c5b5ff"/>
+  <path d="M8 8h8v8H8Zm4 2v4m-2-2h4" fill="none" stroke="#21183d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="pressed-center" transform="translate(72 0)">
+  <circle cx="12" cy="12" r="11" fill="#a995ed"/>
+  <path d="M8 8h8v8H8Zm4 2v4m-2-2h4" fill="none" stroke="#21183d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="deactivated-center" transform="translate(96 0)">
+  <circle cx="12" cy="12" r="11" fill="#2d2b36"/>
+  <path d="M8 8h8v8H8Zm4 2v4m-2-2h4" fill="none" stroke="#6d687c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

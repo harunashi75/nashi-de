@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="140">
+  <g transform="translate(0 0)" fill="#252337">
+  <path id="decoration-topleft" d="M0 41V13Q0 0 12 0V41Z"/>
+  <rect id="decoration-top" x="12" width="32" height="41"/>
+  <path id="decoration-topright" d="M44 41V0Q56 0 56 13V41Z"/>
+  <rect id="decoration-left" y="41" width="12" height="12" fill="#655780"/>
+  <rect id="decoration-right" x="44" y="41" width="12" height="12" fill="#655780"/>
+  <rect id="decoration-center" x="12" y="41" width="32" height="12" opacity="0"/>
+  <rect id="decoration-bottomleft" y="53" width="12" height="4" fill="#655780"/>
+  <rect id="decoration-bottom" x="12" y="53" width="32" height="4" fill="#655780"/>
+  <rect id="decoration-bottomright" x="44" y="53" width="12" height="4" fill="#655780"/>
+  </g>
+  <g transform="translate(0 70)" fill="#25252e">
+  <path id="decoration-inactive-topleft" d="M0 41V13Q0 0 12 0V41Z"/>
+  <rect id="decoration-inactive-top" x="12" width="32" height="41"/>
+  <path id="decoration-inactive-topright" d="M44 41V0Q56 0 56 13V41Z"/>
+  <rect id="decoration-inactive-left" y="41" width="12" height="12" fill="#494751"/>
+  <rect id="decoration-inactive-right" x="44" y="41" width="12" height="12" fill="#494751"/>
+  <rect id="decoration-inactive-center" x="12" y="41" width="32" height="12" opacity="0"/>
+  <rect id="decoration-inactive-bottomleft" y="53" width="12" height="4" fill="#494751"/>
+  <rect id="decoration-inactive-bottom" x="12" y="53" width="32" height="4" fill="#494751"/>
+  <rect id="decoration-inactive-bottomright" x="44" y="53" width="12" height="4" fill="#494751"/>
+  </g>
+  <rect id="decoration-maximized-center" x="64" width="40" height="40" fill="#252337"/>
+  <rect id="decoration-maximized-inactive-center" x="64" y="70" width="40" height="40" fill="#25252e"/>
+</svg>

@@ -20,6 +20,12 @@ Window {
 
     signal openStatusPanel()
     signal openNotifications()
+    signal showTrayOverflow()
+
+    readonly property int trayLimit: Math.max(1, Math.min(6, Math.floor((width - 520) / 40)))
+    readonly property var activeTrayItems: TrayService.items.filter(item => !item.passive)
+    readonly property var trayOverflow: activeTrayItems.slice(trayLimit)
+        .concat(TrayService.items.filter(item => item.passive))
 
     // ------------------------------------------------------------
     // Géométrie
@@ -145,10 +151,9 @@ Window {
         Text {
             anchors.centerIn: parent
 
-            text: topWindow.now.toLocaleDateString(
-                      Qt.locale("fr_FR"), "ddd d MMM")
-                + "  ·  "
-                + Qt.formatTime(topWindow.now, "HH:mm")
+            text: (topWindow.width > 660
+                   ? topWindow.now.toLocaleDateString(Qt.locale("fr_FR"), "ddd d MMM") + "  ·  "
+                   : "") + Qt.formatTime(topWindow.now, "HH:mm")
 
             color: Theme.textColor
             font.pixelSize: 14
@@ -165,6 +170,37 @@ Window {
             anchors.verticalCenter: parent.verticalCenter
 
             spacing: 6
+
+            Row {
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: 2
+                visible: topWindow.activeTrayItems.length > 0
+
+                Repeater {
+                    model: topWindow.activeTrayItems.slice(0, topWindow.trayLimit)
+
+                    TrayButton {
+                        required property var modelData
+                        width: implicitWidth
+                        height: implicitHeight
+                        trayItem: modelData
+                    }
+                }
+            }
+
+            BarButton {
+                visible: topWindow.trayOverflow.length > 0
+                implicitWidth: 34
+                Accessible.role: Accessible.Button
+                Accessible.name: "Afficher les icônes d’applications"
+                onClicked: topWindow.showTrayOverflow()
+
+                NIcon {
+                    name: "go-down-symbolic"
+                    tint: Theme.textColor
+                    size: 15
+                }
+            }
 
             BarButton {
 

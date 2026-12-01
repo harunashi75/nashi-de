@@ -35,6 +35,7 @@ NWindow {
         { id: "wallpaper", text: "Fond d'écran" },
         { id: "shortcuts", text: "Raccourcis" },
         { id: "accessibility", text: "Accessibilité" },
+        { id: "startup", text: "Démarrage" },
         { id: "about", text: "À propos" }
     ]
 
@@ -63,23 +64,38 @@ NWindow {
 
             spacing: 5
 
-            Repeater {
-                model: window.pages
-
-                delegate: NavItem {
-                    required property var modelData
-
-                    Layout.fillWidth: true
-
-                    text: modelData.text
-                    selected: window.page === modelData.id
-
-                    onClicked: window.page = modelData.id
-                }
-            }
-
-            Item {
+            Flickable {
+                Layout.fillWidth: true
                 Layout.fillHeight: true
+                contentWidth: width
+                contentHeight: navigation.height
+                boundsBehavior: Flickable.StopAtBounds
+                clip: true
+
+                Column {
+                    id: navigation
+                    width: parent.width
+                    spacing: 5
+
+                    Repeater {
+                        model: window.pages
+
+                        delegate: NavItem {
+                            required property var modelData
+
+                            width: navigation.width
+                            height: implicitHeight
+                            text: modelData.text
+                            selected: window.page === modelData.id
+
+                            onClicked: window.page = modelData.id
+                        }
+                    }
+                }
+
+                ScrollBar.vertical: ScrollBar {
+                    policy: ScrollBar.AsNeeded
+                }
             }
 
             Text {
@@ -126,6 +142,7 @@ NWindow {
                     case "sound": return soundPage
                     case "display": return displayPage
                     case "power": return powerPage
+                    case "startup": return startupPage
                     case "about": return aboutPage
                     default: return appearancePage
                     }
@@ -171,6 +188,11 @@ NWindow {
     Component {
         id: powerPage
         PowerPage {}
+    }
+
+    Component {
+        id: startupPage
+        StartupPage {}
     }
 
     Component {

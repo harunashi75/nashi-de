@@ -71,6 +71,7 @@ Window {
 
     // Ferme les panneaux passagers (avant d'en ouvrir un autre)
     function closeTransientSurfaces() {
+        trayPopup.closeTray()
         statusPanel.close()
         popups.closeAll()
         launcherWindow.close()
@@ -78,6 +79,7 @@ Window {
 
     // Déclencheurs de la barre du haut : un seul panneau à la fois
     function toggleStatusPanel() {
+        trayPopup.closeTray()
         popups.closeAll()
         popups.dismissToast()
         launcherWindow.close()
@@ -85,12 +87,14 @@ Window {
     }
 
     function openNotificationsPanel() {
+        trayPopup.closeTray()
         statusPanel.close()
         launcherWindow.close()
         popups.toggleNotifications()
     }
 
     function toggleLauncher() {
+        trayPopup.closeTray()
         statusPanel.close()
         popups.closeAll()
         launcherWindow.toggle()
@@ -105,6 +109,19 @@ Window {
 
         onOpenStatusPanel: toggleStatusPanel()
         onOpenNotifications: openNotificationsPanel()
+        onShowTrayOverflow: trayPopup.toggleItems()
+    }
+
+    TrayPopupWindow {
+        id: trayPopup
+        topOffset: topBar.barBottom + 14
+        overflowItems: topBar.trayOverflow
+        onOpened: {
+            statusPanel.close()
+            popups.closeAll()
+            popups.dismissToast()
+            launcherWindow.close()
+        }
     }
 
     // Notifications : sous la barre, à droite
@@ -122,7 +139,7 @@ Window {
         // rapides » occupe déjà sa place : la notification reste dans
         // le centre (pastille sur la cloche)
         function onNotificationAdded(notification) {
-            if (!rootWindow.doNotDisturb && !statusPanel.open)
+            if (!rootWindow.doNotDisturb && !statusPanel.open && !trayPopup.visible)
                 popups.showNotification(notification)
         }
     }

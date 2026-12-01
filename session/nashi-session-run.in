@@ -18,7 +18,7 @@ echo "nashi-session-run: WAYLAND_DISPLAY=$WAYLAND_DISPLAY, shell=$NASHI_BIN"
 if [ -z "$NASHI_SKIP_ENV_IMPORT" ]; then
     VARS="WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE \
 XDG_SESSION_DESKTOP XDG_MENU_PREFIX QT_QPA_PLATFORMTHEME QT_STYLE_OVERRIDE \
-QT_QUICK_CONTROLS_STYLE"
+QT_QUICK_CONTROLS_STYLE XCURSOR_THEME XCURSOR_SIZE XCURSOR_PATH"
 
     if command -v dbus-update-activation-environment >/dev/null 2>&1; then
         # shellcheck disable=SC2086
@@ -29,10 +29,8 @@ QT_QUICK_CONTROLS_STYLE"
     fi
 fi
 
-# 2. Services de session. NE PAS lancer l'autostart XDG complet : il
-#    démarrerait plasmashell par-dessus Nashi (XDG_CURRENT_DESKTOP
-#    contient KDE). La saisie (fcitx5) est déjà lancée par KWin
-#    (kwinrc, [Wayland] InputMethod).
+# 2. Services de session. Le shell traite les entrées XDG après
+#    l'initialisation de ses surfaces et de ses services.
 if [ -z "$NASHI_SKIP_HELPERS" ]; then
     # Fenêtre d'authentification pour les actions privilégiées. Son
     # emplacement dépend de la distribution : Arch, Fedora, Debian/Ubuntu.

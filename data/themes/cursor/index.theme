@@ -1,0 +1,5 @@
+[Icon Theme]
+Name=Nashi
+Comment=Lavender cursor theme for Nashi DE
+Comment[fr]=Curseurs lavande de Nashi DE
+Inherits=breeze_cursors

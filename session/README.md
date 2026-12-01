@@ -8,7 +8,7 @@ Depuis le dossier du projet (n'importe où sur le disque) :
     cmake --build build -j
     sudo cmake --install build
 
-Puis, à l'écran de connexion (Plasma Login Manager), choisir **Nashi DE**.
+Puis, à l'écran de connexion, choisir **Nashi DE** dans le sélecteur de sessions.
 
 Pour les fonctions d'énergie et de verrouillage, installer aussi
 PowerDevil et KScreenLocker de Plasma 6, avec leurs modules de réglages
@@ -25,12 +25,17 @@ Ce qui est installé (préfixe `/usr/local` par défaut) :
 | schémas de couleurs KDE | `share/color-schemes/Nashi*.colors` |
 | licence | `share/licenses/nashi-desktop/LICENSE` |
 | entrée de session | `/usr/share/wayland-sessions/nashi.desktop` |
+| thème de connexion Nashi pour SDDM Qt 6 | `/usr/share/sddm/themes/nashi/` |
+| fond de connexion pour Plasma Login Manager | `share/nashi/login/nashi-login.jpg` |
+| curseurs Nashi | `share/icons/Nashi/` |
+| décorations de fenêtre Nashi | `share/aurorae/themes/Nashi/` |
 
 Tout se règle à la configuration :
 
 - `-DCMAKE_INSTALL_PREFIX=/usr` : autre préfixe (paquet de distribution) ;
 - `-DNASHI_WAYLAND_SESSIONS_DIR=…` : autre dossier de sessions (par
-  défaut `/usr/share`, que tous les gestionnaires de connexion lisent) ;
+  défaut `/usr/share/wayland-sessions`) ;
+- Le dossier des thèmes SDDM se règle avec `-DNASHI_SDDM_THEMES_DIR=…`.
 - `DESTDIR=… cmake --install build` : installation dans un dossier
   d'empaquetage.
 
@@ -82,9 +87,12 @@ Le shell lui-même :
   « Access denied ». Les commandes de fenêtre (réduire, restaurer,
   fermer) passent en JSON, sans raccourci global intermédiaire ;
 - fournit le serveur de notifications (`org.freedesktop.Notifications`) ;
+- affiche les icônes StatusNotifierItem dans la barre du haut ;
 - lance PowerDevil après le serveur de notifications si le service est
   installé et qu'aucune instance ne tourne déjà sur le bus de session.
   Le shell arrête le processus qu'il a lancé en quittant ;
+- lance les applications déclarées dans les dossiers XDG d'autostart
+  après l'initialisation du shell ;
 - réserve le raccourci global **Ctrl+Space** (voir ci-dessous) ;
 - impose le style Qt « Basic » à sa propre interface (le style KDE
   ferait disparaître les icônes), sans changer l'environnement des
@@ -116,10 +124,61 @@ par KScreenLocker. Nashi demande aussi à logind de verrouiller sa session
 à la fermeture du capot, même si le profil PowerDevil laisse la machine
 allumée.
 
-## Pas encore couvert
+## Applications au démarrage
 
-- **Autostart XDG** : volontairement non lancé (il démarrerait
-  plasmashell). Les applications qui doivent démarrer avec la session
-  doivent être ajoutées à `session/nashi-session-run`.
-- Aucun fond d'écran, thème de curseur ou décoration de fenêtre propre à
-  Nashi : ce sont ceux de KDE (Breeze).
+Dans **Réglages Nashi → Démarrage → Applications au démarrage**, le
+bouton **Gérer** ouvre le module KDE qui ajoute, désactive ou retire les
+applications et les scripts à lancer à la prochaine connexion.
+
+Nashi lit les fichiers `.desktop` dans `${XDG_CONFIG_HOME:-~/.config}/autostart`
+et dans les dossiers `autostart` des répertoires de `XDG_CONFIG_DIRS`
+(`/etc/xdg` par défaut). Une entrée personnelle de même nom a priorité,
+y compris avec `Hidden=true`. Les règles `OnlyShowIn` et `NotShowIn`
+s'appliquent à l'identité **Nashi**. Les entrées réservées à Plasma
+restent dans Plasma, et les services déjà pris en charge par la session
+gardent leur démarrage propre. `NASHI_SKIP_AUTOSTART=1` désactive le
+lancement des applications pour un essai de session.
+
+## Écran de connexion
+
+### Avec Plasma Login Manager
+
+Dans **Réglages Nashi → Démarrage → Écran de connexion**, copier le chemin
+du fond Nashi et ouvrir **Configurer**. Dans le module, sélectionner le
+type de fond **Image**, ajouter l'image depuis ce chemin, puis appliquer.
+L'interface de connexion de Plasma utilise alors le fond Nashi.
+
+### Avec SDDM Qt 6
+
+Le thème Nashi fournit son propre formulaire de connexion. SDDM gère
+l'authentification et le lancement de la session. Si SDDM Qt 6 est le
+gestionnaire de connexion du système, sélectionner le thème `nashi`
+en ajoutant ce réglage dans `/etc/sddm.conf.d/50-nashi.conf`.
+
+    [Theme]
+    Current=nashi
+
+Le thème prend effet au prochain démarrage de SDDM. Le greeter Qt 6 de
+la distribution permet de tester le rendu dans une fenêtre.
+
+    sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/nashi
+
+Le binaire peut s'appeler `sddm-greeter` sur certaines distributions.
+
+## Curseurs et décorations de fenêtre
+
+À la connexion, Nashi charge son thème de curseurs et ses barres de titre
+Aurorae. Le thème s'applique aux fenêtres décorées par KWin. Les
+applications qui dessinent leur propre barre de titre gardent leur style.
+Les réglages de thème sont chargés uniquement dans la session Nashi.
+`NASHI_USE_SYSTEM_THEME=1` permet de démarrer la session avec ses thèmes
+système. Les curseurs rares utilisent Breeze en secours.
+
+## Icônes d'applications
+
+La zone de notification de la barre du haut affiche les icônes
+StatusNotifierItem. Le clic gauche active l'application, le clic droit
+ouvre son menu et la flèche donne accès aux icônes en surplus ou passives.
+Les applications X11 qui publient des icônes XEmbed utilisent XWayland
+et le pont `xembedsniproxy` de Plasma lorsque ces deux composants sont
+installés.

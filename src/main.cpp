@@ -8,6 +8,7 @@
 #include <sys/socket.h>
 #include <unistd.h>
 #include <QFile>
+#include <QFileInfo>
 #include <QDBusConnection>
 #include <QDBusConnectionInterface>
 #include <QProcess>
@@ -27,6 +28,8 @@
 #include "services/notificationservice.h"
 #include "services/shortcutmanager.h"
 #include "services/kwinbridge.h"
+#include "services/autostart.h"
+#include "services/trayservice.h"
 #include "qmlsingletons.h"
 
 #include <QtQml/qqmlextensionplugin.h>
@@ -131,7 +134,8 @@ int main(int argc, char *argv[])
     BluetoothControl bluetoothControl(&app);
     DisplayControl displayControl(&app);
     PowerControl powerControl(&app);
-    if (qEnvironmentVariable("XDG_SESSION_DESKTOP") == QStringLiteral("Nashi"))
+    const bool nashiSession = qEnvironmentVariable("XDG_SESSION_DESKTOP") == QStringLiteral("Nashi");
+    if (nashiSession)
         powerControl.lockOnLidClose();
     WorkspaceControl workspaceControl(&app);
     TaskManager taskManager;
@@ -166,6 +170,10 @@ int main(int argc, char *argv[])
     // avec un avertissement et Nashi continue sans.
     notificationService.registerService();
 
+    TrayService trayService(&app);
+    if (nashiSession)
+        trayService.start();
+
     ShortcutManager shortcutManager;
 
     appFilterModel.setSourceModel(&appListModel);
@@ -195,6 +203,7 @@ int main(int argc, char *argv[])
     TaskManagerSingleton::setInstance(&taskManager);
     FavoritesManagerSingleton::setInstance(&favoritesManager);
     NotificationManagerSingleton::setInstance(&notificationManager);
+    TrayServiceSingleton::setInstance(&trayService);
     ShortcutsSingleton::setInstance(&shortcutManager);
 
     engine.loadFromModule("NashiUI", "Main");
@@ -215,10 +224,28 @@ int main(int argc, char *argv[])
         }
     }
 
+    QProcess xembedProxy;
+    if (nashiSession && !qEnvironmentVariableIsEmpty("DISPLAY")
+        && qEnvironmentVariableIsEmpty("NASHI_SKIP_HELPERS")) {
+        QString proxyPath = QStandardPaths::findExecutable(QStringLiteral("xembedsniproxy"));
+        const QString libexecPath = QStringLiteral("/usr/libexec/xembedsniproxy");
+        if (proxyPath.isEmpty() && QFileInfo(libexecPath).isExecutable())
+            proxyPath = libexecPath;
+        if (!proxyPath.isEmpty()) {
+            xembedProxy.setProcessChannelMode(QProcess::ForwardedChannels);
+            xembedProxy.start(proxyPath, {});
+        }
+    }
+
+    if (nashiSession && qEnvironmentVariableIsEmpty("NASHI_SKIP_AUTOSTART"))
+        startSessionApplications(&app);
+
     const int result = app.exec();
-    if (powerDevil.state() != QProcess::NotRunning) {
-        powerDevil.terminate();
-        powerDevil.waitForFinished(1500);
+    for (auto *helper : {&xembedProxy, &powerDevil}) {
+        if (helper->state() != QProcess::NotRunning) {
+            helper->terminate();
+            helper->waitForFinished(1500);
+        }
     }
     return result;
 }

@@ -20,7 +20,7 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        color: Theme.desktopBaseColor
+        color: "#151727"
     }
 
     // linear-gradient(145deg, #202b50, #514269 60%, #171e39)

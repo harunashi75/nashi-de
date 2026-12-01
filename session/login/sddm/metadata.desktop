@@ -1,0 +1,9 @@
+[SddmGreeterTheme]
+Name=Nashi
+Description=Nashi DE login screen
+Description[fr]=Écran de connexion Nashi DE
+Type=sddm-theme
+MainScript=Main.qml
+Theme-Id=nashi
+Theme-API=2.0
+QtVersion=6

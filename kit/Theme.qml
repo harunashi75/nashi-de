@@ -125,9 +125,6 @@ QtObject {
     // surface : boutons, tuiles, groupes posés sur un panneau
     // ------------------------------------------------------------
 
-    // Couleur du bureau sous le fond d'écran
-    readonly property color desktopBaseColor: "#151727"
-
     readonly property color basePanelColor:
         darkMode ? "#20212b" : "#f9f8ff"
 

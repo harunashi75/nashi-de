@@ -8,10 +8,11 @@
 // KWin -> Nashi, pushWindows(json) : instantané des fenêtres
 //   [{ "internalId": "{uuid}", "desktopFileName": "...",
 //      "resourceClass": "...", "title": "...", "pid": "1234",
-//      "active": true, "minimized": false }, ...]
+//      "active": true, "minimized": false, "desktops": ["id"] }, ...]
 //
 // Nashi -> KWin, réponse de pollCommands() : commandes à exécuter
-//   [{ "action": "minimize" | "restore" | "close", "window": "{uuid}" }]
+//   [{ "action": "minimize" | "restore" | "close" | "move",
+//      "window": "{uuid}", "desktop": "id" (move seulement) }]
 
 #include <QByteArray>
 #include <QList>
@@ -26,10 +27,11 @@ struct Command
 {
     QString action;
     QString window;
+    QString desktop;
 
     bool operator==(const Command &other) const
     {
-        return action == other.action && window == other.window;
+        return action == other.action && window == other.window && desktop == other.desktop;
     }
 };
 
@@ -40,7 +42,8 @@ bool isKnownAction(const QString &action);
 bool isWindowId(const QString &id);
 
 // Commande validée, ou rien si l'action ou la fenêtre est invalide
-std::optional<Command> makeCommand(const QString &action, const QString &window);
+std::optional<Command> makeCommand(
+    const QString &action, const QString &window, const QString &desktop = {});
 
 QByteArray encodeCommands(const QList<Command> &commands);
 

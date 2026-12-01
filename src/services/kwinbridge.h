@@ -46,7 +46,7 @@ public:
 
 public slots:
     // Appelés par TaskManager (pas exportés sur D-Bus)
-    void sendCommand(const QString &action, const QString &window);
+    void sendCommand(const QString &action, const QString &window, const QString &desktop = {});
 
     // Exportés sur D-Bus, pour le script KWin seulement
     Q_SCRIPTABLE void pushWindows(const QString &json);

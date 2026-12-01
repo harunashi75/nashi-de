@@ -9,6 +9,8 @@ import NashiKit
 Window {
     id: rootWindow
 
+    width: screen ? screen.width : 800
+    height: screen ? screen.height : 600
     visible: true
     title: "Nashi Desktop"
     color: "transparent"
@@ -53,7 +55,8 @@ Window {
     // Grande horloge à droite (maquette : .hero). Masquée par
     // « Interface calme » (Réglages > Accessibilité).
     HeroClock {
-        visible: !Theme.calmInterface
+        visible: ThemeManager.desktopClock && !Theme.calmInterface
+        compact: rootWindow.width < 650
 
         anchors.right: parent.right
         anchors.rightMargin: parent.width * 0.06
@@ -65,12 +68,9 @@ Window {
     // Nashi Shell : surfaces layer-shell séparées
     // ============================================================
 
-    // « Ne pas déranger » (Paramètres rapides) : pas de bulle de
-    // notification, elles restent dans le centre de notifications
-    property bool doNotDisturb: false
-
     // Ferme les panneaux passagers (avant d'en ouvrir un autre)
     function closeTransientSurfaces() {
+        desktopMenu.close()
         trayPopup.closeTray()
         statusPanel.close()
         popups.closeAll()
@@ -78,12 +78,13 @@ Window {
     }
 
     // Déclencheurs de la barre du haut : un seul panneau à la fois
-    function toggleStatusPanel() {
+    function toggleStatusPanel(page) {
+        desktopMenu.close()
         trayPopup.closeTray()
         popups.closeAll()
         popups.dismissToast()
         launcherWindow.close()
-        statusPanel.toggle()
+        statusPanel.toggle(page)
     }
 
     function openNotificationsPanel() {
@@ -107,7 +108,7 @@ Window {
 
         shell: rootWindow
 
-        onOpenStatusPanel: toggleStatusPanel()
+        onOpenPanel: page => toggleStatusPanel(page)
         onOpenNotifications: openNotificationsPanel()
         onShowTrayOverflow: trayPopup.toggleItems()
     }
@@ -129,7 +130,7 @@ Window {
         id: popups
 
         topOffset: topBar.barBottom + 14
-        rightOffset: Theme.desktopSideInset
+        rightOffset: topBar.sideGap
     }
 
     Connections {
@@ -139,8 +140,23 @@ Window {
         // rapides » occupe déjà sa place : la notification reste dans
         // le centre (pastille sur la cloche)
         function onNotificationAdded(notification) {
-            if (!rootWindow.doNotDisturb && !statusPanel.open && !trayPopup.visible)
+            if (!ThemeManager.doNotDisturb && ThemeManager.notificationBanners
+                && !statusPanel.open && !trayPopup.visible)
                 popups.showNotification(notification)
+        }
+    }
+
+    Connections {
+        target: ThemeManager
+
+        function onDoNotDisturbChanged() {
+            if (ThemeManager.doNotDisturb)
+                popups.dismissToast()
+        }
+
+        function onNotificationBannersChanged() {
+            if (!ThemeManager.notificationBanners)
+                popups.dismissToast()
         }
     }
 
@@ -199,8 +215,7 @@ Window {
 
         topOffset: topBar.barBottom + 14
 
-        doNotDisturb: rootWindow.doNotDisturb
-        onDoNotDisturbToggled: rootWindow.doNotDisturb = !rootWindow.doNotDisturb
+        bottomOffset: mainDock.reservedZone + 8
     }
 
     // Dock : ◉ (lanceur), apps épinglées, Paramètres
@@ -210,6 +225,11 @@ Window {
         shell: rootWindow
 
         onToggleLauncher: rootWindow.toggleLauncher()
+
+        onContextRequested: app => {
+            rootWindow.closeTransientSurfaces()
+            statusPanel.openDockMenu(app)
+        }
 
         onWindowPickerRequested:
             function(windows, appName, appIcon, desktopId) {

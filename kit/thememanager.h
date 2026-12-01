@@ -71,6 +71,11 @@ class ThemeManager : public QObject
         NOTIFY reduceMotionChanged
     )
 
+    Q_PROPERTY(bool desktopClock READ desktopClock WRITE setDesktopClock NOTIFY desktopClockChanged)
+    Q_PROPERTY(int dockSize READ dockSize WRITE setDockSize NOTIFY dockSizeChanged)
+    Q_PROPERTY(bool doNotDisturb READ doNotDisturb WRITE setDoNotDisturb NOTIFY doNotDisturbChanged)
+    Q_PROPERTY(bool notificationBanners READ notificationBanners WRITE setNotificationBanners NOTIFY notificationBannersChanged)
+
 public:
     explicit ThemeManager(QObject *parent = nullptr);
 
@@ -94,6 +99,15 @@ public:
     bool reduceMotion() const;
     void setReduceMotion(bool reduce);
 
+    bool desktopClock() const;
+    void setDesktopClock(bool visible);
+    int dockSize() const;
+    void setDockSize(int size);
+    bool doNotDisturb() const;
+    void setDoNotDisturb(bool enabled);
+    bool notificationBanners() const;
+    void setNotificationBanners(bool enabled);
+
     Q_INVOKABLE void setAutoMode();
     Q_INVOKABLE void setLightMode();
     Q_INVOKABLE void setDarkMode();
@@ -112,6 +126,10 @@ signals:
     void calmInterfaceChanged();
     void reduceTransparencyChanged();
     void reduceMotionChanged();
+    void desktopClockChanged();
+    void dockSizeChanged();
+    void doNotDisturbChanged();
+    void notificationBannersChanged();
 
 private:
     QString m_mode = QStringLiteral("auto");
@@ -123,6 +141,10 @@ private:
     bool m_calmInterface = false;
     bool m_reduceTransparency = false;
     bool m_reduceMotion = false;
+    bool m_desktopClock = true;
+    int m_dockSize = 48;
+    bool m_doNotDisturb = false;
+    bool m_notificationBanners = true;
 
     QFileSystemWatcher m_watcher;
     QString m_settingsPath;

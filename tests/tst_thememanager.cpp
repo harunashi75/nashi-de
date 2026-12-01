@@ -1,7 +1,8 @@
 #include "thememanager.h"
 
 #include <QSignalSpy>
-#include <QStandardPaths>
+#include <QSettings>
+#include <QTemporaryDir>
 #include <QtTest>
 
 // Le thème est partagé entre le shell et les apps par le fichier de
@@ -10,11 +11,13 @@ class TestThemeManager : public QObject
 {
     Q_OBJECT
 
+    QTemporaryDir m_config;
+
 private slots:
     void initTestCase()
     {
-        // Réglages dans ~/.qttest : ne touche pas la vraie config
-        QStandardPaths::setTestModeEnabled(true);
+        QVERIFY(m_config.isValid());
+        QSettings::setPath(QSettings::NativeFormat, QSettings::UserScope, m_config.path());
     }
 
     void paletteFollowsOtherInstance()
@@ -71,6 +74,29 @@ private slots:
         settingsApp.setReduceTransparency(false);
         settingsApp.setReduceMotion(false);
         QTRY_VERIFY(!shell.reduceMotion());
+    }
+
+    void desktopAndNotificationSettingsFollowOtherInstance()
+    {
+        ThemeManager shell;
+        ThemeManager settingsApp;
+
+        QVERIFY(shell.desktopClock());
+        QCOMPARE(shell.dockSize(), 48);
+        QVERIFY(!shell.doNotDisturb());
+        QVERIFY(shell.notificationBanners());
+
+        settingsApp.setDesktopClock(false);
+        settingsApp.setDockSize(80);
+        settingsApp.setNotificationBanners(false);
+
+        QTRY_VERIFY(!shell.desktopClock());
+        QTRY_COMPARE(shell.dockSize(), 64);
+        QTRY_VERIFY(!shell.notificationBanners());
+
+        shell.setDoNotDisturb(true);
+        QTRY_VERIFY(settingsApp.doNotDisturb());
+        QCOMPARE(settingsApp.dockSize(), 64);
     }
 
     void rejectsUnknownPalette()

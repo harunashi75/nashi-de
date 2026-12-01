@@ -65,10 +65,12 @@ Item {
 
             spacing: 8
 
-            Item {
+            Rectangle {
                 Layout.alignment: Qt.AlignHCenter
-                Layout.preferredWidth: 40
-                Layout.preferredHeight: 40
+                Layout.preferredWidth: 48
+                Layout.preferredHeight: 48
+                radius: 17
+                color: Qt.tint(Theme.panelColor, Theme.withAlpha(Theme.accentColor, 0.13))
 
                 // Icône : nom de thème ou chemin absolu
                 Button {
@@ -80,8 +82,8 @@ Item {
                     icon.name: tile.appIcon.startsWith("/") ? "" : tile.appIcon
                     icon.source: tile.appIcon.startsWith("/") ? "file://" + tile.appIcon : ""
 
-                    icon.width: 34
-                    icon.height: 34
+                    icon.width: 28
+                    icon.height: 28
                     icon.color: "transparent"
 
                     background: null
@@ -122,7 +124,7 @@ Item {
                 text: tile.appName
 
                 color: Theme.textColor
-                font.pixelSize: 13
+                font.pixelSize: 12
 
                 elide: Text.ElideRight
                 horizontalAlignment: Text.AlignHCenter

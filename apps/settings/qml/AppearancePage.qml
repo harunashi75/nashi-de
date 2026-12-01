@@ -4,11 +4,6 @@ import QtQuick.Layouts
 
 import NashiKit
 
-// Apparence (maquette Nashi DE 1.1 : settings('Apparence')) :
-//   - groupe 1 : Thème, Couleur d'accent
-//   - groupe 2 : Fond d'écran (préréglages)
-// En plus de la maquette : les couleurs Nashi des apps KDE.
-// Tout s'applique aussitôt au shell (ThemeManager partage son état).
 ColumnLayout {
     id: page
 
@@ -22,107 +17,122 @@ ColumnLayout {
         subtitle: "Personnalisez votre espace de travail."
     }
 
-    // ============================================================
-    // Thème et couleur d'accent
-    // ============================================================
+    SectionLabel { text: "Mode" }
 
-    NCard {
-        Layout.fillWidth: true
-
-        spacing: 0
+    SettingsGroup {
+        padding: 15
 
         RowLayout {
             Layout.fillWidth: true
-            Layout.topMargin: -2
-            Layout.bottomMargin: 10
+            spacing: 8
 
-            Text {
-                Layout.fillWidth: true
-
-                text: "Thème"
-                color: Theme.textColor
-                font.pixelSize: 14
-                font.weight: Font.Bold
-            }
-
-            NSegmented {
-                Layout.preferredWidth: 270
-                implicitHeight: 38
-
-                options: [
-                    { value: "auto", text: "Auto" },
-                    { value: "light", text: "Clair" },
-                    { value: "dark", text: "Sombre" }
+            Repeater {
+                model: [
+                    { value: "auto", label: "Automatique" },
+                    { value: "light", label: "Clair" },
+                    { value: "dark", label: "Sombre" }
                 ]
 
-                current: ThemeManager.mode
-                onActivated: (value) => ThemeManager.mode = value
-            }
-        }
+                delegate: Button {
+                    id: modeButton
 
-        RowLayout {
-            Layout.fillWidth: true
-            Layout.bottomMargin: -2
+                    required property var modelData
+                    readonly property bool selected: ThemeManager.mode === modelData.value
+                    readonly property bool previewDark: modelData.value === "dark"
+                        || (modelData.value === "auto" && Theme.darkMode)
 
-            Text {
-                Layout.fillWidth: true
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 150
+                    text: modelData.label
+                    Accessible.checkable: true
+                    Accessible.checked: selected
+                    padding: 8
 
-                text: "Couleur d'accent"
-                color: Theme.textColor
-                font.pixelSize: 14
-                font.weight: Font.Bold
-            }
+                    onClicked: ThemeManager.mode = modelData.value
 
-            Row {
-                spacing: 4
+                    background: Rectangle {
+                        radius: 18
+                        color: modeButton.hovered ? Theme.surfaceHoverColor : Theme.panelColor
+                        border.width: modeButton.selected || modeButton.visualFocus ? 2 : 0
+                        border.color: Theme.accentColor
+                    }
 
-                Repeater {
-                    model: ThemeManager.palettes()
+                    contentItem: ColumnLayout {
+                        spacing: 8
 
-                    delegate: Rectangle {
-                        id: swatch
+                        Rectangle {
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: 65
+                            radius: 12
+                            color: modeButton.previewDark ? "#20212b" : "#eae8f4"
 
-                        required property string modelData
+                            Column {
+                                anchors.fill: parent
+                                anchors.margins: 8
+                                spacing: 6
 
-                        readonly property bool selected:
-                            ThemeManager.palette === modelData
+                                Rectangle {
+                                    width: parent.width * 0.75
+                                    height: 8
+                                    radius: 4
+                                    color: Theme.accentColor
+                                }
 
-                        width: 34
-                        height: 34
-                        radius: 17
-
-                        color: Theme.accents[modelData]
-
-                        border.width: 2
-                        border.color: selected
-                            ? Theme.textColor
-                            : Qt.rgba(1, 1, 1, 0.33)
+                                Rectangle {
+                                    width: parent.width
+                                    height: 32
+                                    radius: 10
+                                    color: modeButton.previewDark ? "#393b4b" : "#ffffff"
+                                }
+                            }
+                        }
 
                         Text {
-                            anchors.centerIn: parent
-
-                            visible: swatch.selected
-                            text: "✓"
-                            color: Theme.inkColor
-                            font.pixelSize: 14
-                            font.weight: Font.Bold
-                        }
-
-                        ToolTip.visible: swatchMouse.containsMouse
-                        ToolTip.delay: 400
-                        ToolTip.text: Theme.accentNames[modelData]
-
-                        MouseArea {
-                            id: swatchMouse
-
-                            anchors.fill: parent
-
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-
-                            onClicked: ThemeManager.palette = swatch.modelData
+                            Layout.alignment: Qt.AlignHCenter
+                            text: modeButton.text
+                            color: Theme.textColor
+                            font.pixelSize: 13
                         }
                     }
+                }
+            }
+        }
+    }
+
+    SectionLabel { text: "Couleur d’accent" }
+
+    SettingsGroup {
+        padding: 15
+
+        Row {
+            spacing: 8
+
+            Repeater {
+                model: ThemeManager.palettes()
+
+                delegate: Button {
+                    id: swatch
+
+                    required property string modelData
+                    readonly property bool selected: ThemeManager.palette === modelData
+                    implicitWidth: 35
+                    implicitHeight: 35
+                    text: Theme.accentNames[modelData]
+                    Accessible.checkable: true
+                    Accessible.checked: selected
+                    ToolTip.visible: hovered
+                    ToolTip.delay: 400
+                    ToolTip.text: text
+
+                    contentItem: Item {}
+                    background: Rectangle {
+                        radius: width / 2
+                        color: Theme.accents[swatch.modelData]
+                        border.width: swatch.selected || swatch.visualFocus ? 2 : 0
+                        border.color: Theme.textColor
+                    }
+
+                    onClicked: ThemeManager.palette = modelData
                 }
             }
         }
@@ -132,17 +142,11 @@ ColumnLayout {
     // Fond d'écran : fond Nashi, puis les dégradés de la maquette
     // ============================================================
 
-    NCard {
-        Layout.fillWidth: true
+    SectionLabel { text: "Fond d’écran" }
 
+    SettingsGroup {
+        padding: 15
         spacing: 10
-
-        Text {
-            text: "Fond d'écran"
-            color: Theme.textColor
-            font.pixelSize: 14
-            font.weight: Font.Bold
-        }
 
         RowLayout {
             Layout.fillWidth: true
@@ -151,9 +155,9 @@ ColumnLayout {
             Repeater {
                 model: [
                     { value: "", label: "Nashi" },
-                    { value: "gradient:#514269", label: "Prune" },
-                    { value: "gradient:#244b57", label: "Sarcelle" },
-                    { value: "gradient:#784b58", label: "Vieux rose" }
+                    { value: "gradient:#235b62", label: "Océan" },
+                    { value: "gradient:#784b58", label: "Crépuscule" },
+                    { value: "gradient:#426953", label: "Forêt" }
                 ]
 
                 delegate: Rectangle {
@@ -167,7 +171,7 @@ ColumnLayout {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 65
 
-                    radius: Theme.radiusPill
+                    radius: 12
                     color: "transparent"
 
                     // Aperçu : le vrai fond, en miniature, aux coins
@@ -191,11 +195,9 @@ ColumnLayout {
 
                     // Coins arrondis : clip ne suit pas le rayon, alors
                     // un cadre de la couleur du groupe recouvre les
-                    // coins. Son bord intérieur a le rayon de l'aperçu ;
-                    // son épaisseur doit dépasser rayon × (√2 − 1)
-                    // (24 → 10) sans atteindre l'aperçu voisin.
+                    // coins.
                     Rectangle {
-                        readonly property int band: 11
+                        readonly property int band: 6
 
                         anchors.fill: parent
                         anchors.margins: -band

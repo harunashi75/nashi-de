@@ -63,6 +63,7 @@ Window {
 
         width: Math.min(560, parent.width * 0.94)
         height: implicitHeight
+        maximumHeight: parent.height - launcherWindow.bottomOffset - Theme.desktopContentTop
 
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom

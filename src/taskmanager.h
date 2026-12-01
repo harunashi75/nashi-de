@@ -43,6 +43,8 @@ public:
         const QString &internalId
     );
 
+    Q_INVOKABLE void moveWindow(const QString &internalId, const QString &desktop);
+
     Q_INVOKABLE bool isAppRunning(
         const QString &desktopId
     ) const;
@@ -64,6 +66,7 @@ public slots:
 
 signals:
     void windowsChanged();
+    void windowMoveRequested(const QString &internalId, const QString &desktop);
 
     // action : "minimize", "restore" ou "close"
     void windowCommandRequested(

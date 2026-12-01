@@ -37,6 +37,11 @@ function restoreWindow(internalId) {
     if (window.minimized)
         window.minimized = false
 
+    const desktops = Array.from(window.desktops)
+
+    if (desktops.length && !desktops.includes(workspace.currentDesktop))
+        workspace.currentDesktop = desktops[0]
+
     workspace.activeWindow = window
 }
 
@@ -71,6 +76,14 @@ function runCommand(command) {
     case "close":
         closeWindow(command.window)
         break
+    case "move": {
+        const window = findWindow(command.window)
+        const desktop = Array.from(workspace.desktops).find(d => d.id === command.desktop)
+
+        if (window && desktop)
+            window.desktops = [desktop]
+        break
+    }
     default:
         print("Nashi Bridge: action inconnue", command.action)
     }
@@ -203,7 +216,8 @@ function syncWindows(excludedInternalId = "") {
             active:
                 isActive,
             minimized:
-                window.minimized
+                window.minimized,
+            desktops: Array.from(window.desktops, desktop => desktop.id)
         })
     }
 
@@ -220,8 +234,9 @@ function watchWindow(window) {
     if (!window)
         return
 
-    window.minimizedChanged.connect(syncWindows)
-    window.captionChanged.connect(syncWindows)
+    window.minimizedChanged.connect(() => syncWindows())
+    window.captionChanged.connect(() => syncWindows())
+    window.desktopsChanged.connect(() => syncWindows())
 }
 
 workspace.windowAdded.connect(function(window) {

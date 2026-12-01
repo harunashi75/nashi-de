@@ -117,8 +117,8 @@ l'écran se règle par profil, notamment sur secteur et sur batterie.
 PowerDevil applique aussi les autres réglages des profils, dont la veille
 de la machine.
 
-Le verrouillage de KWin s'utilise depuis le panneau rapide ou la page
-Énergie. Le module **Verrouillage automatique** permet de régler le
+Le verrouillage de KWin s’utilise depuis le menu **Session** de la barre
+du haut ou la page **Énergie**. Le module **Verrouillage automatique** permet de régler le
 délai d'inactivité et le verrouillage avant la veille, activé par défaut
 par KScreenLocker. Nashi demande aussi à logind de verrouiller sa session
 à la fermeture du capot, même si le profil PowerDevil laisse la machine

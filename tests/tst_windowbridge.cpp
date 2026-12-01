@@ -70,6 +70,18 @@ private slots:
             { "action", "close" }, { "window", Dolphin } }));
     }
 
+    void moveRequiresADesktop()
+    {
+        const QString desktop = QStringLiteral("espace-2");
+        QVERIFY(!makeCommand(QStringLiteral("move"), Konsole));
+        QVERIFY(!makeCommand(QStringLiteral("close"), Konsole, desktop));
+
+        const auto move = makeCommand(QStringLiteral("move"), Konsole, desktop);
+        QVERIFY(move);
+        QCOMPARE(QJsonDocument::fromJson(encodeCommands({ *move })).array().first().toObject(),
+                 (QJsonObject { { "action", "move" }, { "window", Konsole }, { "desktop", desktop } }));
+    }
+
     void noCommandsIsEmptyArray()
     {
         // Réponse d'attente expirée : le script relance simplement
@@ -89,6 +101,7 @@ private slots:
                 { "title", "~ : bash — Konsole" },
                 { "pid", "4242" },
                 { "active", true },
+                { "desktops", QJsonArray { "espace-1", "espace-2" } },
                 { "minimized", false },
             },
             QJsonObject {
@@ -115,9 +128,12 @@ private slots:
         QCOMPARE(konsole.value("active").toBool(), true);
         QCOMPARE(windows->at(1).toMap().value("minimized").toBool(), true);
 
+        QCOMPARE(konsole.value("desktops").toStringList(), (QStringList { "espace-1", "espace-2" }));
+        QVERIFY(windows->at(1).toMap().value("desktops").toStringList().isEmpty());
+
         // Clés lues par TaskManager et le QML
         QCOMPARE(konsole.keys(), (QStringList {
-            "active", "desktopFileName", "internalId", "minimized",
+            "active", "desktopFileName", "desktops", "internalId", "minimized",
             "pid", "resourceClass", "title" }));
     }
 

@@ -156,7 +156,18 @@ int main(int argc, char *argv[])
         &taskManager,
         &TaskManager::windowCommandRequested,
         &kwinBridge,
-        &KWinBridge::sendCommand
+        [&kwinBridge](const QString &action, const QString &window) {
+            kwinBridge.sendCommand(action, window);
+        }
+    );
+
+    QObject::connect(
+        &taskManager,
+        &TaskManager::windowMoveRequested,
+        &kwinBridge,
+        [&kwinBridge](const QString &window, const QString &desktop) {
+            kwinBridge.sendCommand(QStringLiteral("move"), window, desktop);
+        }
     );
     FavoritesManager favoritesManager;
     NotificationManager notificationManager;

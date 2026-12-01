@@ -1,62 +1,49 @@
 import QtQuick
+import QtQuick.Controls
 
-// Interrupteur Nashi (maquette : .ndl-switch).
-//
-// N'inverse pas `checked` lui-même : il émet toggled(nouvelleValeur)
-// et la source (réglage, objet C++) met à jour la liaison.
-//
-//   NSwitch {
-//       checked: AudioControl.muted
-//       onToggled: (value) => AudioControl.setMuted(value)
-//   }
-Rectangle {
+Control {
     id: control
 
+    // Le réglage reste la source de vérité de checked.
+    implicitWidth: 46
+    implicitHeight: 27
+    padding: 0
+    focusPolicy: Qt.StrongFocus
+    hoverEnabled: true
+
     property bool checked: false
+    Accessible.role: Accessible.CheckBox
+    Accessible.checkable: true
+    Accessible.checked: checked
+    Accessible.onToggleAction: toggled(!checked)
 
     signal toggled(bool value)
 
-    implicitWidth: 42
-    implicitHeight: 24
+    Keys.onSpacePressed: toggled(!checked)
+    Keys.onReturnPressed: toggled(!checked)
 
-    radius: height / 2
-
-    color: checked
-        ? Theme.accentColor
-        : Qt.rgba(0.5, 0.5, 0.5, mouse.containsMouse ? 0.32 : 0.25)
-
-    Behavior on color {
-        ColorAnimation {
-            duration: 200 * Theme.motionScale
-        }
+    TapHandler {
+        cursorShape: Qt.PointingHandCursor
+        onTapped: control.toggled(!control.checked)
     }
 
-    Rectangle {
-        width: 18
-        height: 18
-        radius: 9
+    background: Rectangle {
+        radius: height / 2
+        color: control.checked ? Theme.accentColor : Theme.panelColor
+        border.width: control.activeFocus ? 2 : 0
+        border.color: control.checked ? Theme.inkColor : Theme.accentColor
 
-        x: control.checked ? control.width - width - 3 : 3
-        anchors.verticalCenter: parent.verticalCenter
+        Rectangle {
+            width: 21
+            height: 21
+            radius: width / 2
+            x: control.checked ? parent.width - width - 3 : 3
+            anchors.verticalCenter: parent.verticalCenter
+            color: control.checked ? Theme.inkColor : Theme.mutedTextColor
 
-        color: "white"
-
-        Behavior on x {
-            NumberAnimation {
-                duration: 200 * Theme.motionScale
-                easing.type: Easing.OutCubic
+            Behavior on x {
+                NumberAnimation { duration: Theme.motionFast }
             }
         }
-    }
-
-    MouseArea {
-        id: mouse
-
-        anchors.fill: parent
-
-        hoverEnabled: true
-        cursorShape: Qt.PointingHandCursor
-
-        onClicked: control.toggled(!control.checked)
     }
 }

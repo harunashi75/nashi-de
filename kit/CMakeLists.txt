@@ -21,6 +21,29 @@ qt_add_qml_module(nashi-kit
         thememanager.h
         thememanager.cpp
 
+    RESOURCES
+        icons/settings-back.svg
+        icons/settings-appearance.svg
+        icons/settings-desktop.svg
+        icons/settings-network.svg
+        icons/settings-bluetooth.svg
+        icons/settings-display.svg
+        icons/settings-sound.svg
+        icons/settings-notifications.svg
+        icons/settings-power.svg
+        icons/settings-keyboard.svg
+        icons/settings-account.svg
+        icons/settings-about.svg
+        icons/shell-launcher.svg
+        icons/shell-overview.svg
+        icons/shell-bell.svg
+        icons/shell-power.svg
+        icons/shell-wifi.svg
+        icons/shell-offline.svg
+        icons/shell-sound.svg
+        icons/shell-mute.svg
+        icons/shell-battery.svg
+
     QML_FILES
         Theme.qml
         NIcon.qml

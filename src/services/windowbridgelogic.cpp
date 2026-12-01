@@ -4,6 +4,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonParseError>
+#include <QStringList>
 #include <QUuid>
 #include <QVariantMap>
 
@@ -13,7 +14,8 @@ bool isKnownAction(const QString &action)
 {
     return action == QLatin1String("minimize")
         || action == QLatin1String("restore")
-        || action == QLatin1String("close");
+        || action == QLatin1String("close")
+        || action == QLatin1String("move");
 }
 
 bool isWindowId(const QString &id)
@@ -21,12 +23,16 @@ bool isWindowId(const QString &id)
     return !QUuid::fromString(id).isNull();
 }
 
-std::optional<Command> makeCommand(const QString &action, const QString &window)
+std::optional<Command> makeCommand(
+    const QString &action, const QString &window, const QString &desktop)
 {
     if (!isKnownAction(action) || !isWindowId(window))
         return std::nullopt;
 
-    return Command { action, window };
+    if ((action == QLatin1String("move")) != !desktop.isEmpty())
+        return std::nullopt;
+
+    return Command { action, window, desktop };
 }
 
 QByteArray encodeCommands(const QList<Command> &commands)
@@ -34,10 +40,13 @@ QByteArray encodeCommands(const QList<Command> &commands)
     QJsonArray array;
 
     for (const Command &command : commands) {
-        array.append(QJsonObject {
+        QJsonObject object {
             { QStringLiteral("action"), command.action },
             { QStringLiteral("window"), command.window },
-        });
+        };
+        if (!command.desktop.isEmpty())
+            object.insert(QStringLiteral("desktop"), command.desktop);
+        array.append(object);
     }
 
     return QJsonDocument(array).toJson(QJsonDocument::Compact);
@@ -80,6 +89,12 @@ std::optional<QVariantList> parseWindows(const QByteArray &json, QString *error)
         if (!isWindowId(internalId))
             continue;
 
+        QStringList desktops;
+        for (const auto &desktop : object.value(QStringLiteral("desktops")).toArray()) {
+            if (desktop.isString() && !desktop.toString().isEmpty())
+                desktops.append(desktop.toString());
+        }
+
         windows.append(QVariantMap {
             { QStringLiteral("internalId"), internalId },
             { QStringLiteral("desktopFileName"),
@@ -92,6 +107,7 @@ std::optional<QVariantList> parseWindows(const QByteArray &json, QString *error)
               object.value(QStringLiteral("pid")).toString() },
             { QStringLiteral("active"),
               object.value(QStringLiteral("active")).toBool() },
+            { QStringLiteral("desktops"), desktops },
             { QStringLiteral("minimized"),
               object.value(QStringLiteral("minimized")).toBool() },
         });

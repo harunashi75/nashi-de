@@ -3,25 +3,11 @@ import QtQuick.Layouts
 import NashiUI
 import NashiKit
 
-// « Paramètres rapides » (maquette Nashi DE 1.1 : #quick), ouvert par
-// le bouton d'état de la barre du haut :
-//   - quatre tuiles : Wi-Fi, Bluetooth, Apparence, Ne pas déranger
-//   - Luminosité et Volume
-//   - batterie et bouton ⚙ (Réglages Nashi)
-// En plus de la maquette, l'alimentation (verrouiller, veille,
-// éteindre…) est rangée tout en bas.
 Rectangle {
     id: root
 
-    // Masque les bulles de notification (géré par Main)
-    property bool doNotDisturb: false
-
-    property bool powerMenuOpen: false
-
     signal closeRequested()
-    signal doNotDisturbToggled()
 
-    width: 350
     implicitHeight: column.implicitHeight + 40
 
     radius: 28
@@ -147,11 +133,11 @@ Rectangle {
 
                 text: "Ne pas déranger"
                 iconName: "notifications-disabled-symbolic"
-                detail: root.doNotDisturb ? "Activé" : "Désactivé"
+                detail: ThemeManager.doNotDisturb ? "Activé" : "Désactivé"
 
-                active: root.doNotDisturb
+                active: ThemeManager.doNotDisturb
 
-                onClicked: root.doNotDisturbToggled()
+                onClicked: ThemeManager.doNotDisturb = !ThemeManager.doNotDisturb
             }
         }
 
@@ -241,106 +227,6 @@ Rectangle {
             }
         }
 
-        // ========================================================
-        // Alimentation (hors maquette, rangée en bas)
-        // ========================================================
-
-        Rectangle {
-            Layout.fillWidth: true
-            Layout.topMargin: 14
-            Layout.bottomMargin: 14
-
-            height: 1
-            color: Theme.hairlineColor
-        }
-
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: 8
-
-            PanelButton {
-                Layout.fillWidth: true
-
-                iconName: "system-lock-screen-symbolic"
-                text: "Verrouiller"
-                enabled: PowerControl ? PowerControl.canLock : false
-
-                onClicked: {
-                    root.closeRequested()
-                    PowerControl.lock()
-                }
-            }
-
-            PanelButton {
-                Layout.fillWidth: true
-
-                iconName: "system-shutdown-symbolic"
-                text: "Éteindre…"
-                active: root.powerMenuOpen
-
-                onClicked: root.powerMenuOpen = !root.powerMenuOpen
-            }
-        }
-
-        // Second geste volontaire avant d'éteindre
-        GridLayout {
-            Layout.fillWidth: true
-            Layout.topMargin: 8
-
-            visible: root.powerMenuOpen
-
-            columns: 2
-            columnSpacing: 8
-            rowSpacing: 8
-
-            PanelButton {
-                Layout.fillWidth: true
-
-                text: "Veille"
-                iconName: "system-suspend-symbolic"
-                enabled: PowerControl ? PowerControl.canSuspend : false
-
-                onClicked: {
-                    root.closeRequested()
-                    PowerControl.suspend()
-                }
-            }
-
-            PanelButton {
-                Layout.fillWidth: true
-
-                text: "Redémarrer"
-                iconName: "system-reboot-symbolic"
-                enabled: PowerControl ? PowerControl.canReboot : false
-
-                onClicked: {
-                    root.closeRequested()
-                    PowerControl.reboot()
-                }
-            }
-
-            PanelButton {
-                Layout.fillWidth: true
-
-                text: "Éteindre"
-                iconName: "system-shutdown-symbolic"
-                enabled: PowerControl ? PowerControl.canPowerOff : false
-
-                onClicked: {
-                    root.closeRequested()
-                    PowerControl.powerOff()
-                }
-            }
-
-            PanelButton {
-                Layout.fillWidth: true
-
-                text: "Déconnexion"
-                iconName: "system-log-out-symbolic"
-
-                onClicked: Qt.quit()
-            }
-        }
     }
 
     // Ligne « ☀ Luminosité » + curseur

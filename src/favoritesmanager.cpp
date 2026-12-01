@@ -1,5 +1,6 @@
 #include "favoritesmanager.h"
 
+#include <KService>
 #include <QSettings>
 
 FavoritesManager::FavoritesManager(QObject *parent)
@@ -53,8 +54,35 @@ void FavoritesManager::load()
 {
     QSettings settings;
 
-    m_favorites =
-        settings.value("launcher/favorites").toStringList();
+    const auto key = QStringLiteral("launcher/favorites");
+    if (settings.contains(key)) {
+        m_favorites = settings.value(key).toStringList();
+        return;
+    }
+
+    // La première session épingle les applications disponibles pour la suite.
+    const QList<QStringList> suggested = {
+        { "org.nashi.Files", "org.kde.dolphin", "org.gnome.Nautilus" },
+        { "org.nashi.Browser", "firefox", "org.kde.falkon", "chromium" },
+        { "org.nashi.Terminal", "org.kde.konsole", "org.gnome.Console" },
+        { "org.nashi.Media", "vlc", "org.kde.haruna" },
+        { "org.nashi.PDF", "org.kde.okular", "org.gnome.Evince" },
+        { "org.nashi.Notes", "org.kde.knotes" },
+        { "org.nashi.Calculator", "org.kde.kcalc", "org.gnome.Calculator" },
+        { "org.nashi.Editor", "org.kde.kate", "org.gnome.TextEditor" },
+        { "org.nashi.Calendar", "org.kde.korganizer", "org.gnome.Calendar" },
+        { "org.nashi.Store", "org.kde.discover", "org.gnome.Software" },
+    };
+
+    for (const auto &alternatives : suggested) {
+        for (const auto &id : alternatives) {
+            const auto service = KService::serviceByDesktopName(id);
+            if (service && !service->noDisplay()) {
+                m_favorites.append(id);
+                break;
+            }
+        }
+    }
 }
 
 void FavoritesManager::save()

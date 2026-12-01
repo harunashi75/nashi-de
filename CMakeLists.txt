@@ -131,11 +131,16 @@ qt_add_qml_module(nashi-desktop
         ui/PickerWindow.qml
         ui/PopupsWindow.qml
         ui/DockItem.qml
+        ui/DockMenu.qml
         ui/Launcher.qml
         ui/launcher/AppTile.qml
         ui/HeroClock.qml
         ui/LauncherWindow.qml
         ui/StatusPanelWindow.qml
+        ui/CalendarPanel.qml
+        ui/SessionPanel.qml
+        ui/OverviewPanel.qml
+        ui/ShellButton.qml
         ui/VolumeOsdWindow.qml
         ui/DesktopMenuWindow.qml
         ui/TopWindow.qml

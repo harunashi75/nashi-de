@@ -5,9 +5,9 @@ import NashiKit
 
 // Intertitre de section dans une page
 Text {
-    Layout.topMargin: 14
+    Layout.topMargin: 17
 
-    color: Theme.textColor
-    font.pixelSize: 15
-    font.weight: Font.Bold
+    color: Theme.mutedTextColor
+    font.pixelSize: 14
+    font.weight: Font.DemiBold
 }

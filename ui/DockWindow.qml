@@ -15,6 +15,7 @@ Window {
     required property Window shell
 
     signal toggleLauncher()
+    signal contextRequested(var app)
 
     signal windowPickerRequested(
         var windows,
@@ -27,6 +28,8 @@ Window {
     // Géométrie
     // ------------------------------------------------------------
 
+    readonly property int availableWidth: shell.width > 24 ? shell.width
+        : shell.screen ? shell.screen.width : 800
     readonly property int bottomGap: Theme.desktopBottomInset
     readonly property int reservedZone: dock.height + bottomGap
 
@@ -62,6 +65,16 @@ Window {
         anchors.bottom: parent.bottom
         anchors.bottomMargin: dockWindow.bottomGap
         anchors.horizontalCenter: parent.horizontalCenter
+
+        maximumWidth: Math.max(1, dockWindow.availableWidth - 24)
+
+        onContextRequested: (desktopId, name, center) => {
+            dockWindow.contextRequested({
+                id: desktopId,
+                name: name,
+                center: center + (dockWindow.availableWidth - dockWindow.width) / 2
+            })
+        }
 
         onToggleLauncher: dockWindow.toggleLauncher()
 

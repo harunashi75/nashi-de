@@ -1,0 +1,256 @@
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+import NashiKit
+import NashiUI
+
+Rectangle {
+    id: overview
+
+    signal closeRequested()
+
+    readonly property var windows: TaskManager.windows
+    readonly property var desktopIds: WorkspaceControl.desktopIds
+
+    function windowsOn(desktop) {
+        return windows.filter(window => !window.desktops.length || window.desktops.includes(desktop))
+    }
+
+    function workspaceText(window) {
+        if (window.desktops.length === 0)
+            return desktopIds.length > 1 ? "Tous les espaces" : "Espace 1"
+
+        return window.desktops.map(desktop => desktopIds.indexOf(desktop) + 1)
+            .filter(position => position > 0)
+            .map(position => "Espace " + position).join(", ")
+    }
+
+    radius: 28
+    color: Theme.panelColor
+    border.color: Theme.borderColor
+    border.width: 1
+
+    MouseArea { anchors.fill: parent }
+
+    ScrollView {
+        anchors.fill: parent
+        anchors.margins: overview.width < 650 ? 12 : 25
+        contentWidth: availableWidth
+        clip: true
+
+        ColumnLayout {
+            width: parent.width
+            spacing: 14
+
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 12
+
+                Text {
+                    Layout.fillWidth: true
+                    text: "Espaces de travail"
+                    color: Theme.textColor
+                    font.pixelSize: overview.width < 650 ? 22 : 28
+                    font.bold: true
+                }
+
+                ShellButton {
+                    text: "Fermer"
+                    onClicked: overview.closeRequested()
+                }
+            }
+
+            GridLayout {
+                id: spaces
+
+                Layout.fillWidth: true
+                columns: overview.width < 650 ? 2 : 3
+                uniformCellWidths: true
+                columnSpacing: 12
+                rowSpacing: 12
+
+                Repeater {
+                    model: overview.desktopIds
+
+                    delegate: Button {
+                        id: space
+
+                        required property string modelData
+                        required property int index
+                        readonly property bool current: index === WorkspaceControl.currentIndex
+                        readonly property var windows: overview.windowsOn(modelData)
+
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: 200
+                        padding: 12
+                        text: "Espace " + (index + 1)
+                        Accessible.checkable: true
+                        Accessible.checked: current
+
+                        background: Rectangle {
+                            radius: 24
+                            color: space.hovered ? Theme.surfaceHoverColor : Theme.surfaceColor
+                            border.width: space.current || space.visualFocus ? 2 : 0
+                            border.color: Theme.accentColor
+                        }
+
+                        contentItem: ColumnLayout {
+                            spacing: 6
+
+                            Rectangle {
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: Math.max(65, Math.min(140, overview.height * 0.20))
+                                radius: 16
+                                gradient: Gradient {
+                                    orientation: Gradient.Horizontal
+                                    GradientStop { position: 0; color: "#34476d" }
+                                    GradientStop { position: 1; color: "#806b9b" }
+                                }
+
+                                Repeater {
+                                    model: space.windows.slice(0, 5)
+
+                                    delegate: Rectangle {
+                                        required property int index
+                                        required property var modelData
+                                        x: parent.width * (0.08 + index * 0.09)
+                                        y: parent.height * (0.12 + index * 0.06)
+                                        width: parent.width * 0.52
+                                        height: parent.height * 0.62
+                                        radius: 5
+                                        color: modelData.active ? Theme.accentColor : "#cce9e9f0"
+                                        opacity: modelData.minimized ? 0.42 : 0.90
+                                    }
+                                }
+                            }
+
+                            Text {
+                                text: space.text
+                                color: Theme.textColor
+                                font.pixelSize: 14
+                                font.weight: Font.DemiBold
+                            }
+
+                            Text {
+                                text: space.windows.length + (space.windows.length > 1 ? " fenêtres" : " fenêtre")
+                                color: Theme.mutedTextColor
+                                font.pixelSize: 12
+                            }
+                        }
+
+                        onClicked: {
+                            WorkspaceControl.activate(index)
+                            overview.closeRequested()
+                        }
+                    }
+                }
+            }
+
+            Text {
+                visible: overview.windows.length === 0
+                text: "Aucune fenêtre ouverte"
+                color: Theme.mutedTextColor
+                font.pixelSize: 14
+            }
+
+            GridLayout {
+                id: tasks
+
+                Layout.fillWidth: true
+                columns: Math.max(1, Math.floor((width + 12) / 242))
+                uniformCellWidths: true
+                columnSpacing: 12
+                rowSpacing: 12
+
+                Repeater {
+                    model: overview.windows
+
+                    delegate: Rectangle {
+                        id: task
+
+                        required property var modelData
+                        readonly property var app: AppListModel.appByDesktopId(modelData.desktopFileName)
+                        readonly property string label: modelData.title || app.name || modelData.resourceClass
+
+                        Layout.fillWidth: true
+                        Layout.minimumWidth: 0
+                        Layout.preferredWidth: 230
+                        implicitHeight: 68
+                        radius: 22
+                        color: Theme.surfaceColor
+
+                        RowLayout {
+                            anchors.fill: parent
+                            anchors.margins: 9
+                            spacing: 4
+
+                            Button {
+                                id: activate
+
+                                Layout.fillWidth: true
+                                Layout.minimumWidth: 0
+                                Layout.fillHeight: true
+                                padding: 5
+                                text: task.label
+
+                                background: Rectangle {
+                                    radius: 14
+                                    color: activate.hovered ? Theme.surfaceHoverColor : "transparent"
+                                    border.width: activate.visualFocus ? 2 : 0
+                                    border.color: Theme.accentColor
+                                }
+
+                                contentItem: RowLayout {
+                                    spacing: 8
+
+                                    NIcon {
+                                        source: "qrc:/qt/qml/NashiKit/icons/shell-overview.svg"
+                                        tint: Theme.accentTextColor
+                                        size: 22
+                                    }
+
+                                    ColumnLayout {
+                                        Layout.fillWidth: true
+                                        spacing: 3
+
+                                        Text {
+                                            Layout.fillWidth: true
+                                            text: task.label
+                                            color: Theme.textColor
+                                            font.pixelSize: 13
+                                            elide: Text.ElideRight
+                                        }
+
+                                        Text {
+                                            Layout.fillWidth: true
+                                            text: [overview.workspaceText(task.modelData),
+                                                   task.modelData.minimized ? "Réduite" : ""].filter(Boolean).join(" · ")
+                                            color: Theme.mutedTextColor
+                                            font.pixelSize: 11
+                                            elide: Text.ElideRight
+                                        }
+                                    }
+                                }
+
+                                onClicked: {
+                                    const windowId = task.modelData.internalId
+                                    overview.closeRequested()
+                                    TaskManager.restoreWindow(windowId)
+                                }
+                            }
+
+                            ShellButton {
+                                implicitWidth: 32
+                                text: "×"
+                                Accessible.name: "Fermer " + task.label
+                                onClicked: TaskManager.closeWindow(task.modelData.internalId)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

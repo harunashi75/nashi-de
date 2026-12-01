@@ -235,6 +235,31 @@ void AppListModel::refreshUsage()
     }
 }
 
+QVariantList AppListModel::recentApplications() const
+{
+    QVector<const AppItem *> recent;
+    for (const AppItem &app : m_apps) {
+        if (app.lastUsed.isValid())
+            recent.append(&app);
+    }
+
+    const auto end = recent.begin() + qMin<qsizetype>(4, recent.size());
+    std::partial_sort(recent.begin(), end, recent.end(),
+        [](const AppItem *left, const AppItem *right) {
+            return left->lastUsed > right->lastUsed;
+        });
+
+    QVariantList result;
+    for (auto app = recent.begin(); app != end; ++app) {
+        result.append(QVariantMap {
+            { "name", (*app)->name },
+            { "desktopId", (*app)->desktopId },
+        });
+    }
+
+    return result;
+}
+
 QVariantMap AppListModel::appByDesktopId(
     const QString &desktopId
 ) const

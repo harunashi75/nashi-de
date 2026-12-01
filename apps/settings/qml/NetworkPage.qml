@@ -41,35 +41,39 @@ ColumnLayout {
         id: errorBanner
     }
 
-    SettingRow {
-        visible: NetworkControl.networkAvailable && NetworkControl.wifiAvailable
+    SettingsGroup {
+        SettingRow {
+            visible: NetworkControl.networkAvailable && NetworkControl.wifiAvailable
 
-        title: "Wi-Fi"
-        description: NetworkControl.wifiEnabled
-            ? "Activé"
-            : "Désactivé : aucun réseau sans fil ne sera utilisé."
-        iconName: "network-wireless-symbolic"
+            title: "Wi-Fi"
+            description: NetworkControl.wifiEnabled
+                ? "Activé"
+                : "Désactivé : aucun réseau sans fil ne sera utilisé."
+            iconName: "network-wireless-symbolic"
 
-        NSwitch {
-            checked: NetworkControl.wifiEnabled
-            onToggled: (value) => NetworkControl.setWifiEnabled(value)
+            NSwitch {
+                checked: NetworkControl.wifiEnabled
+                onToggled: (value) => NetworkControl.setWifiEnabled(value)
+            }
         }
-    }
 
-    SettingRow {
-        visible: NetworkControl.networkAvailable && !NetworkControl.wifiAvailable
+        SettingRow {
+            divider: true
+            visible: NetworkControl.networkAvailable && !NetworkControl.wifiAvailable
 
-        title: "Pas de carte Wi-Fi"
-        description: "Cet ordinateur n'a pas d'interface sans fil (ou elle est désactivée)."
-        iconName: "network-wireless-symbolic"
-    }
+            title: "Pas de carte Wi-Fi"
+            description: "Cet ordinateur n'a pas d'interface sans fil (ou elle est désactivée)."
+            iconName: "network-wireless-symbolic"
+        }
 
-    SettingRow {
-        visible: NetworkControl.networkConnected && NetworkControl.ssid === ""
+        SettingRow {
+            divider: true
+            visible: NetworkControl.networkConnected && NetworkControl.ssid === ""
 
-        title: "Connexion filaire"
-        description: "Connecté"
-        iconName: "network-wired-symbolic"
+            title: "Connexion filaire"
+            description: "Connecté"
+            iconName: "network-wired-symbolic"
+        }
     }
 
     // ============================================================

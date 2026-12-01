@@ -26,6 +26,11 @@ qt_add_qml_module(nashi-settings
     QML_FILES
         qml/Main.qml
         qml/NavItem.qml
+        qml/SettingsGroup.qml
+        qml/DesktopPage.qml
+        qml/NotificationsPage.qml
+        qml/KeyboardPage.qml
+        qml/AccountPage.qml
         qml/PageHeader.qml
         qml/SectionLabel.qml
         qml/SettingRow.qml

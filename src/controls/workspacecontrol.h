@@ -16,12 +16,14 @@ class WorkspaceControl : public QObject
 {
     Q_OBJECT
 
+    Q_PROPERTY(QStringList desktopIds READ desktopIds NOTIFY desktopsChanged)
     Q_PROPERTY(int count READ count NOTIFY desktopsChanged)
     Q_PROPERTY(int currentIndex READ currentIndex NOTIFY currentChanged)
 
 public:
     explicit WorkspaceControl(QObject *parent = nullptr);
 
+    QStringList desktopIds() const;
     int count() const;
     int currentIndex() const;
 

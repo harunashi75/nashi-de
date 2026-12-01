@@ -84,6 +84,12 @@ QVariantList TaskManager::windowsForApp(
     return result;
 }
 
+void TaskManager::moveWindow(const QString &internalId, const QString &desktop)
+{
+    if (!internalId.isEmpty() && !desktop.isEmpty())
+        emit windowMoveRequested(internalId, desktop);
+}
+
 bool TaskManager::isAppRunning(
     const QString &desktopId
 ) const

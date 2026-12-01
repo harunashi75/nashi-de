@@ -1,57 +1,70 @@
 import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
 
 import NashiKit
 
-// Entrée de la navigation (maquette Nashi DE 1.1 : .side button) :
-// pilule transparente, pleine d'accent quand sa page est affichée.
-Rectangle {
-    id: item
+Button {
+    id: card
 
-    property string text: ""
-    property bool selected: false
+    property string summary
+    property url iconSource
 
-    signal clicked()
+    implicitHeight: 77
+    padding: 15
+    hoverEnabled: true
+    Accessible.description: summary
 
-    implicitHeight: 42
-
-    radius: height / 2
-
-    color: selected
-        ? Theme.accentColor
-        : mouse.containsMouse
-            ? Theme.surfaceColor
-            : "transparent"
-
-    Behavior on color {
-        ColorAnimation {
-            duration: Theme.motionFast
-        }
+    background: Rectangle {
+        radius: 22
+        color: card.hovered ? Theme.surfaceHoverColor : Theme.surfaceColor
+        border.width: card.visualFocus ? 2 : 0
+        border.color: Theme.accentColor
     }
 
-    Row {
-        anchors.left: parent.left
-        anchors.leftMargin: 16
-        anchors.verticalCenter: parent.verticalCenter
+    contentItem: RowLayout {
+        spacing: 12
 
-        spacing: 11
+        Rectangle {
+            Layout.preferredWidth: 43
+            Layout.preferredHeight: 43
+            radius: 16
+            color: Qt.tint(Theme.panelColor, Theme.withAlpha(Theme.accentColor, 0.19))
+
+            NIcon {
+                anchors.centerIn: parent
+                source: card.iconSource
+                tint: Theme.accentTextColor
+                size: 21
+            }
+        }
+
+        ColumnLayout {
+            Layout.fillWidth: true
+            spacing: 4
+
+            Text {
+                Layout.fillWidth: true
+                text: card.text
+                color: Theme.textColor
+                font.pixelSize: 14
+                font.weight: Font.DemiBold
+                elide: Text.ElideRight
+            }
+
+            Text {
+                Layout.fillWidth: true
+                text: card.summary
+                color: Theme.mutedTextColor
+                font.pixelSize: 11
+                wrapMode: Text.WordWrap
+            }
+        }
 
         Text {
-            anchors.verticalCenter: parent.verticalCenter
-
-            text: item.text
-            color: item.selected ? Theme.inkColor : Theme.textColor
-            font.pixelSize: 14
+            text: "›"
+            color: Theme.mutedTextColor
+            font.pixelSize: 20
         }
-    }
-
-    MouseArea {
-        id: mouse
-
-        anchors.fill: parent
-
-        hoverEnabled: true
-        cursorShape: Qt.PointingHandCursor
-
-        onClicked: item.clicked()
     }
 }

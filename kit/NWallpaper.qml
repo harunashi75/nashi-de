@@ -1,20 +1,24 @@
 import QtQuick
 import QtQuick.Shapes
 
-// Fond par défaut de Nashi DE 1.1 (maquette : #wall) : un dégradé
+// Fond par défaut de Nashi DE 1.3 (maquette : #wall) : un dégradé
 // nuit / prune, deux halos radiaux et une grande vague inclinée. Il
 // est le même en clair et en sombre. Utilisé par le bureau et par
 // les aperçus de Réglages (à n'importe quelle taille).
 //
-// Avec une teinte (presetColor, préréglages de Réglages > Apparence),
-// le fond devient linear-gradient(145deg, teinte, #171e39), sans les
-// halos, comme les boutons « Fond d'écran » de la maquette ; la vague
-// reste.
+// Les préréglages Océan, Crépuscule et Forêt ont leur propre halo.
+// Une autre teinte conserve le dégradé personnalisé.
 Item {
     id: wallpaper
 
     property color presetColor: "transparent"
     readonly property bool hasPreset: presetColor.a > 0
+    readonly property var presets: ({
+        "#235b62": { start: "#183a51", end: "#142438", halo: "#70c8cc" },
+        "#784b58": { start: "#51364e", end: "#28233e", halo: "#e5a6bc" },
+        "#426953": { start: "#263e42", end: "#172b32", halo: "#a4c9a2" }
+    })
+    readonly property var preset: presets[presetColor.toString()]
 
     clip: true
 
@@ -47,15 +51,17 @@ Item {
 
                 GradientStop {
                     position: 0
-                    color: wallpaper.hasPreset ? wallpaper.presetColor : "#202b50"
+                    color: wallpaper.preset ? wallpaper.preset.start
+                        : wallpaper.hasPreset ? wallpaper.presetColor : "#202b50"
                 }
                 GradientStop {
-                    position: 0.6
-                    color: wallpaper.hasPreset
+                    position: wallpaper.preset ? 0.5 : 0.6
+                    color: wallpaper.preset ? wallpaper.presetColor
+                        : wallpaper.hasPreset
                         ? Qt.tint(wallpaper.presetColor, "#99171e39")
                         : "#514269"
                 }
-                GradientStop { position: 1; color: "#171e39" }
+                GradientStop { position: 1; color: wallpaper.preset ? wallpaper.preset.end : "#171e39" }
             }
 
             startX: 0
@@ -113,11 +119,11 @@ Item {
 
     // Lilas, en haut à droite
     Wash {
-        visible: !wallpaper.hasPreset
+        visible: !wallpaper.hasPreset || !!wallpaper.preset
         cx: 0.75
         cy: 0.15
-        reach: 0.45
-        tint: "#b9a2d9"
+        reach: wallpaper.preset ? 0.48 : 0.45
+        tint: wallpaper.preset ? wallpaper.preset.halo : "#b9a2d9"
     }
 
     // Bleu, en bas à gauche

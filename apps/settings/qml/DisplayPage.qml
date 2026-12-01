@@ -5,7 +5,7 @@ import QtQuick.Window
 import NashiKit
 import NashiSettings
 
-// Affichage (maquette Nashi DE 1.1 : settings('Affichage')) :
+// Affichage :
 // résolution de l'écran, puis la luminosité (même contrôle que le
 // shell)
 ColumnLayout {
@@ -76,25 +76,28 @@ ColumnLayout {
         }
     }
 
-    SettingRow {
-        visible: !DisplayControl.brightnessAvailable
+    SettingsGroup {
+        SettingRow {
+            visible: !DisplayControl.brightnessAvailable
 
-        title: "Luminosité non réglable"
-        description: "Cet écran ne permet pas de régler la luminosité depuis "
-            + "le système (souvent le cas des écrans de bureau externes). "
-            + "Utilisez les boutons de l'écran."
-        iconName: "video-display-symbolic"
-    }
+            title: "Luminosité non réglable"
+            description: "Cet écran ne permet pas de régler la luminosité depuis "
+                + "le système (souvent le cas des écrans de bureau externes). "
+                + "Utilisez les boutons de l'écran."
+            iconName: "video-display-symbolic"
+        }
 
-    SettingRow {
-        title: "Résolution, disposition, mise à l'échelle"
-        description: "Gérées par KWin. En attendant une page Nashi, "
-            + "elles restent dans les paramètres KDE."
-        iconName: "preferences-desktop-display-symbolic"
+        SettingRow {
+            divider: !DisplayControl.brightnessAvailable
+            title: "Résolution, disposition, mise à l'échelle"
+            description: "Gérées par KWin. En attendant une page Nashi, "
+                + "elles restent dans les paramètres KDE."
+            iconName: "preferences-desktop-display-symbolic"
 
-        NButton {
-            text: "Ouvrir"
-            onClicked: Qt.openUrlExternally("systemsettings://kcm_kscreen")
+            NButton {
+                text: "Ouvrir"
+                onClicked: Qt.openUrlExternally("systemsettings://kcm_kscreen")
+            }
         }
     }
 }

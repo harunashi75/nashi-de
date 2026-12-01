@@ -4,7 +4,7 @@ import QtQuick.Layouts
 import NashiUI
 import NashiKit
 
-// Lanceur (maquette Nashi DE 1.1 : #launcher), ouvert par le bouton ◉
+// Lanceur (maquette Nashi DE 1.3 : #launcher), ouvert par le bouton ◉
 // du dock : recherche, « Applications », la grille des apps, puis
 // « Session locale » et le bouton Paramètres.
 // Clic : lancer ; clic droit sur une app : l'épingler au dock.
@@ -12,6 +12,20 @@ Rectangle {
     id: launcherRoot
 
     signal closeRequested()
+    property int maximumHeight: 560
+    property var recentApps: []
+
+    Connections {
+        target: AppListModel
+
+        function onDataChanged() {
+            launcherRoot.recentApps = AppListModel.recentApplications()
+        }
+
+        function onModelReset() {
+            launcherRoot.recentApps = AppListModel.recentApplications()
+        }
+    }
 
     width: 560
     implicitHeight: column.implicitHeight + 40
@@ -24,6 +38,7 @@ Rectangle {
 
     // Remet la recherche à zéro et donne le focus au champ
     function prepare() {
+        recentApps = AppListModel.recentApplications()
         searchInput.text = ""
         AppFilterModel.searchText = ""
         appGrid.positionViewAtBeginning()
@@ -88,6 +103,7 @@ Rectangle {
         // ========================================================
 
         RowLayout {
+            id: heading
             Layout.fillWidth: true
             Layout.topMargin: 10
             Layout.bottomMargin: 10
@@ -108,6 +124,43 @@ Rectangle {
             }
         }
 
+        Flow {
+            id: recent
+
+            Layout.fillWidth: true
+            Layout.bottomMargin: visible ? 10 : 0
+            visible: searchInput.text.trim() === "" && launcherRoot.recentApps.length > 0
+            spacing: 6
+
+            Repeater {
+                model: launcherRoot.recentApps
+
+                delegate: ShellButton {
+                    required property var modelData
+
+                    implicitHeight: 28
+                    implicitWidth: Math.min(126, implicitContentWidth + 18)
+                    text: modelData.name
+                    Accessible.description: "Application récente"
+
+                    contentItem: Text {
+                        text: modelData.name
+                        color: Theme.textColor
+                        font.pixelSize: 11
+                        elide: Text.ElideRight
+                        leftPadding: 8
+                        rightPadding: 8
+                        verticalAlignment: Text.AlignVCenter
+                    }
+
+                    onClicked: {
+                        AppLauncher.launch(modelData.desktopId)
+                        launcherRoot.closeRequested()
+                    }
+                }
+            }
+        }
+
         // ========================================================
         // Tuiles (maquette : .tiles, minmax(105px, 1fr))
         // ========================================================
@@ -118,14 +171,16 @@ Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: Math.min(
                 Math.max(1, Math.ceil(count / columns)) * cellHeight,
-                3 * cellHeight
+                3 * cellHeight,
+                Math.max(38, launcherRoot.maximumHeight - searchInput.height
+                    - heading.height - footer.height - (recent.visible ? recent.height + 10 : 0) - 70)
             )
 
             readonly property int columns:
                 Math.max(1, Math.floor((width + 10) / 115))
 
             cellWidth: width / columns
-            cellHeight: 112
+            cellHeight: 100
 
             clip: true
             model: AppFilterModel
@@ -171,6 +226,7 @@ Rectangle {
         // ========================================================
 
         RowLayout {
+            id: footer
             Layout.fillWidth: true
             Layout.topMargin: 10
 

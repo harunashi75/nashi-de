@@ -308,10 +308,11 @@ void KWinBridge::answerPoll()
     );
 }
 
-void KWinBridge::sendCommand(const QString &action, const QString &window)
+void KWinBridge::sendCommand(
+    const QString &action, const QString &window, const QString &desktop)
 {
     const std::optional<WindowBridge::Command> command =
-        WindowBridge::makeCommand(action, window);
+        WindowBridge::makeCommand(action, window, desktop);
 
     if (!command) {
         qWarning()

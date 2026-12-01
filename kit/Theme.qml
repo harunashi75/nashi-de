@@ -55,7 +55,7 @@ QtObject {
     }
 
     // ============================================================
-    // Nashi DE 1.1 (design/Nashi_DE_V1_1.html)
+    // Nashi DE 1.3
     //
     // Surfaces ardoise unies et un accent pastel unique. Le texte
     // posé sur l'accent est toujours à l'encre (inkColor).
@@ -207,9 +207,9 @@ QtObject {
     readonly property int topBarHeight: 50
     readonly property int topBarRadius: 32
 
-    readonly property int dockHeight: 66
+    readonly property int dockHeight: dockButtonSize + 18
     readonly property int dockRadius: 30
-    readonly property int dockButtonSize: 48
+    readonly property int dockButtonSize: ThemeManager.dockSize
     readonly property int dockButtonRadius: 18
 
     readonly property int desktopContentTop:

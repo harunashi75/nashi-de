@@ -7,162 +7,224 @@ import QtQuick.Layouts
 import NashiKit
 import NashiSettings
 
-// Réglages Nashi (maquette Nashi DE 1.1 : fenêtre « Paramètres ») :
-// navigation à gauche (Apparence, Réseau, Affichage, Son, À propos, et
-// les pages en plus rangées avant À propos), page à droite.
 NWindow {
     id: window
 
     title: "Réglages Nashi"
     iconSource: "qrc:/nashi/icons/org.nashi.Settings.svg"
-
     width: 940
     height: 680
-    minimumWidth: 760
-    minimumHeight: 560
-
+    minimumWidth: 620
+    minimumHeight: 420
     visible: true
 
-    property string page: "appearance"
-
-    readonly property var pages: [
-        { id: "appearance", text: "Apparence" },
-        { id: "network", text: "Réseau" },
-        { id: "bluetooth", text: "Bluetooth" },
-        { id: "display", text: "Affichage" },
-        { id: "power", text: "Énergie" },
-        { id: "sound", text: "Son" },
-        { id: "wallpaper", text: "Fond d'écran" },
-        { id: "shortcuts", text: "Raccourcis" },
-        { id: "accessibility", text: "Accessibilité" },
-        { id: "startup", text: "Démarrage" },
-        { id: "about", text: "À propos" }
+    // Also set by --page for links from the shell.
+    property string page: "home"
+    readonly property var groups: [
+        { title: "Personnalisation", pages: [
+            { id: "appearance", icon: "appearance", title: "Apparence", summary: "Thème, couleurs, fond d’écran", view: appearancePage },
+            { id: "desktop", icon: "desktop", title: "Bureau et dock", summary: "Horloge, taille du dock", view: desktopPage },
+            { id: "wallpaper", icon: "display", title: "Fond d’écran", summary: "Images et couleurs", view: wallpaperPage }
+        ] },
+        { title: "Connectivité", pages: [
+            { id: "network", icon: "network", title: "Réseau", summary: "Wi-Fi, connexion", view: networkPage },
+            { id: "bluetooth", icon: "bluetooth", title: "Bluetooth", summary: "Appareils et connexion", view: bluetoothPage }
+        ] },
+        { title: "Matériel", pages: [
+            { id: "display", icon: "display", title: "Affichage", summary: "Luminosité, écrans", view: displayPage },
+            { id: "sound", icon: "sound", title: "Son", summary: "Volume, sortie audio", view: soundPage }
+        ] },
+        { title: "Système", pages: [
+            { id: "notifications", icon: "notifications", title: "Notifications", summary: "Ne pas déranger, alertes", view: notificationsPage },
+            { id: "power", icon: "power", title: "Énergie", summary: "Veille, batterie", view: powerPage },
+            { id: "keyboard", icon: "keyboard", title: "Clavier et souris", summary: "Disposition, vitesse, raccourcis", view: keyboardPage },
+            { id: "shortcuts", icon: "keyboard", title: "Raccourcis", summary: "Lanceur, fenêtres, volume", view: shortcutsPage },
+            { id: "account", icon: "account", title: "Compte", summary: "Session locale, verrouillage", view: accountPage },
+            { id: "accessibility", icon: "desktop", title: "Accessibilité", summary: "Confort visuel et animations", view: accessibilityPage },
+            { id: "startup", icon: "power", title: "Démarrage", summary: "Applications et écran de connexion", view: startupPage },
+            { id: "about", icon: "about", title: "À propos", summary: "Version, informations système", view: aboutPage }
+        ] }
     ]
 
-    RowLayout {
-        anchors {
-            fill: parent
-            leftMargin: 18
-            rightMargin: 8
-            bottomMargin: 18
-            topMargin: 0
+    readonly property var selectedPage: {
+        for (const group of groups) {
+            const entry = group.pages.find(candidate => candidate.id === page)
+            if (entry)
+                return entry
         }
+        return null
+    }
+    readonly property var results: {
+        const query = normalize(search.text)
+        return groups.map(group => ({
+            title: group.title,
+            pages: group.pages.filter(entry =>
+                normalize([entry.title, entry.summary, group.title].join(" ")).includes(query))
+        })).filter(group => group.pages.length > 0)
+    }
 
-        spacing: 15
+    function normalize(value) {
+        return value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    }
 
-        // ========================================================
-        // Navigation
-        // ========================================================
+    function navigate(id) {
+        search.clear()
+        page = id
+        flick.contentY = 0
+        if (id === "home")
+            search.forceActiveFocus()
+        else
+            back.forceActiveFocus(Qt.OtherFocusReason)
+    }
 
-        // Largeur fixe : sans fillWidth: false, la colonne hériterait
-        // du fillWidth de ses entrées et mangerait toute la place.
-        ColumnLayout {
-            Layout.preferredWidth: 160
-            Layout.maximumWidth: 160
-            Layout.fillWidth: false
-            Layout.fillHeight: true
+    ColumnLayout {
+        anchors.fill: parent
+        anchors.margins: 12
+        anchors.topMargin: 5
+        spacing: 12
 
-            spacing: 5
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 8
 
-            Flickable {
+            Button {
+                id: back
+
+                visible: !!window.selectedPage && search.text === ""
+                implicitWidth: 42
+                implicitHeight: 42
+                Accessible.name: "Retour aux paramètres"
+                icon.source: "qrc:/qt/qml/NashiKit/icons/settings-back.svg"
+                icon.color: Theme.textColor
+                icon.width: 21
+                icon.height: 21
+                background: Rectangle {
+                    radius: height / 2
+                    color: back.hovered ? Theme.surfaceHoverColor : Theme.surfaceColor
+                    border.width: back.visualFocus ? 2 : 0
+                    border.color: Theme.accentColor
+                }
+                onClicked: window.navigate("home")
+            }
+
+            NTextField {
+                id: search
+
                 Layout.fillWidth: true
-                Layout.fillHeight: true
-                contentWidth: width
-                contentHeight: navigation.height
-                boundsBehavior: Flickable.StopAtBounds
-                clip: true
+                implicitHeight: 42
+                placeholderText: "Rechercher un réglage…"
+                Accessible.name: placeholderText
+                selectByMouse: true
 
-                Column {
-                    id: navigation
-                    width: parent.width
-                    spacing: 5
-
-                    Repeater {
-                        model: window.pages
-
-                        delegate: NavItem {
-                            required property var modelData
-
-                            width: navigation.width
-                            height: implicitHeight
-                            text: modelData.text
-                            selected: window.page === modelData.id
-
-                            onClicked: window.page = modelData.id
-                        }
-                    }
+                onTextChanged: flick.contentY = 0
+                onAccepted: {
+                    if (text.trim() !== "" && window.results.length > 0)
+                        window.navigate(window.results[0].pages[0].id)
                 }
-
-                ScrollBar.vertical: ScrollBar {
-                    policy: ScrollBar.AsNeeded
+                Keys.onEscapePressed: {
+                    if (text !== "")
+                        clear()
+                    else
+                        window.navigate("home")
                 }
-            }
-
-            Text {
-                Layout.leftMargin: 14
-
-                text: "Nashi DE " + SystemInfo.nashiVersion
-                color: Theme.subtleTextColor
-                font.pixelSize: 11
             }
         }
-
-        // ========================================================
-        // Page
-        // ========================================================
 
         Flickable {
             id: flick
 
             Layout.fillWidth: true
             Layout.fillHeight: true
-
             contentWidth: width
-            contentHeight: pageLoader.height + 24
-
+            contentHeight: pageLoader.height + 12
             clip: true
             boundsBehavior: Flickable.StopAtBounds
 
             ScrollBar.vertical: ScrollBar {
                 policy: ScrollBar.AsNeeded
+                width: 6
             }
 
             Loader {
                 id: pageLoader
 
-                width: flick.width - 14
+                x: 5
+                y: 4
+                width: flick.width - 13
+                sourceComponent: window.selectedPage && search.text === ""
+                    ? window.selectedPage.view : homePage
+                onLoaded: flick.contentY = 0
+            }
+        }
 
-                sourceComponent: {
-                    switch (window.page) {
-                    case "wallpaper": return wallpaperPage
-                    case "network": return networkPage
-                    case "bluetooth": return bluetoothPage
-                    case "shortcuts": return shortcutsPage
-                    case "accessibility": return accessibilityPage
-                    case "sound": return soundPage
-                    case "display": return displayPage
-                    case "power": return powerPage
-                    case "startup": return startupPage
-                    case "about": return aboutPage
-                    default: return appearancePage
+        Text {
+            Layout.leftMargin: 5
+            text: "Nashi DE " + SystemInfo.nashiVersion
+            color: Theme.mutedTextColor
+            font.pixelSize: 11
+        }
+    }
+
+    Component {
+        id: homePage
+
+        ColumnLayout {
+            spacing: 0
+
+            PageHeader { title: "Paramètres" }
+
+            Text {
+                visible: window.results.length === 0
+                text: "Aucun réglage trouvé"
+                color: Theme.mutedTextColor
+                font.pixelSize: 14
+            }
+
+            Repeater {
+                model: window.results
+
+                delegate: ColumnLayout {
+                    id: group
+
+                    required property var modelData
+                    Layout.fillWidth: true
+                    spacing: 9
+
+                    SectionLabel {
+                        Layout.leftMargin: 4
+                        text: group.modelData.title
                     }
-                }
 
-                // Petit fondu à chaque changement de page
-                onLoaded: {
-                    flick.contentY = 0
-                    fadeIn.restart()
-                }
+                    GridLayout {
+                        id: cards
 
-                NumberAnimation {
-                    id: fadeIn
+                        Layout.fillWidth: true
+                        columns: Math.min(group.modelData.pages.length, Math.max(1, Math.floor((width + 9) / 229)))
+                        columnSpacing: 9
+                        rowSpacing: 9
+                        uniformCellWidths: true
 
-                    target: pageLoader
-                    property: "opacity"
-                    from: 0
-                    to: 1
-                    duration: Theme.motionNormal
-                    easing.type: Easing.OutCubic
+                        Repeater {
+                            model: group.modelData.pages
+
+                            delegate: NavItem {
+                                required property var modelData
+                                required property int index
+
+                                Layout.fillWidth: true
+                                Layout.minimumWidth: 0
+                                Layout.preferredWidth: 220
+                                Layout.column: index % cards.columns
+                                Layout.row: Math.floor(index / cards.columns)
+
+                                text: modelData.title
+                                summary: modelData.summary
+                                iconSource: "qrc:/qt/qml/NashiKit/icons/settings-" + modelData.icon + ".svg"
+                                onClicked: window.navigate(modelData.id)
+                            }
+                        }
+
+                    }
                 }
             }
         }
@@ -170,58 +232,23 @@ NWindow {
 
     Component {
         id: appearancePage
-        AppearancePage {
-            onPageRequested: (id) => window.page = id
-        }
+        AppearancePage { onPageRequested: page => window.navigate(page) }
     }
-
+    Component { id: soundPage; SoundPage {} }
+    Component { id: displayPage; DisplayPage {} }
+    Component { id: powerPage; PowerPage {} }
+    Component { id: startupPage; StartupPage {} }
+    Component { id: aboutPage; AboutPage {} }
+    Component { id: wallpaperPage; WallpaperPage {} }
+    Component { id: networkPage; NetworkPage {} }
+    Component { id: bluetoothPage; BluetoothPage {} }
+    Component { id: shortcutsPage; ShortcutsPage {} }
+    Component { id: accessibilityPage; AccessibilityPage {} }
+    Component { id: desktopPage; DesktopPage {} }
+    Component { id: notificationsPage; NotificationsPage {} }
     Component {
-        id: soundPage
-        SoundPage {}
+        id: keyboardPage
+        KeyboardPage { onShortcutsRequested: window.navigate("shortcuts") }
     }
-
-    Component {
-        id: displayPage
-        DisplayPage {}
-    }
-
-    Component {
-        id: powerPage
-        PowerPage {}
-    }
-
-    Component {
-        id: startupPage
-        StartupPage {}
-    }
-
-    Component {
-        id: aboutPage
-        AboutPage {}
-    }
-
-    Component {
-        id: wallpaperPage
-        WallpaperPage {}
-    }
-
-    Component {
-        id: networkPage
-        NetworkPage {}
-    }
-
-    Component {
-        id: bluetoothPage
-        BluetoothPage {}
-    }
-
-    Component {
-        id: shortcutsPage
-        ShortcutsPage {}
-    }
-
-    Component {
-        id: accessibilityPage
-        AccessibilityPage {}
-    }
+    Component { id: accountPage; AccountPage {} }
 }

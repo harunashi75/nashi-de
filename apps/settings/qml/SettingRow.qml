@@ -17,16 +17,28 @@ Rectangle {
     property string title: ""
     property string description: ""
     property string iconName: ""
+    property bool divider: false
 
     // Contrôle placé à droite
     default property alias control: controlSlot.data
 
     Layout.fillWidth: true
-    implicitHeight: Math.max(64, texts.implicitHeight + 26)
+    implicitHeight: Math.max(57, texts.implicitHeight + 24, controlSlot.implicitHeight + 12)
 
-    radius: Theme.radiusMedium
+    radius: 23
 
     color: Theme.cardColor
+
+    Rectangle {
+        visible: row.divider
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.leftMargin: 15
+        anchors.rightMargin: 15
+        height: 1
+        color: Theme.hairlineColor
+    }
 
     RowLayout {
         anchors {
@@ -67,7 +79,7 @@ Rectangle {
 
                 text: row.title
                 color: Theme.textColor
-                font.pixelSize: 13
+                font.pixelSize: 14
                 font.weight: Font.DemiBold
                 elide: Text.ElideRight
             }
@@ -78,7 +90,7 @@ Rectangle {
                 visible: text !== ""
                 text: row.description
                 color: Theme.mutedTextColor
-                font.pixelSize: 11
+                font.pixelSize: 12
                 wrapMode: Text.WordWrap
             }
         }
@@ -87,7 +99,7 @@ Rectangle {
             id: controlSlot
 
             Layout.preferredWidth: childrenRect.width
-            Layout.preferredHeight: childrenRect.height
+            implicitHeight: childrenRect.height
         }
     }
 }

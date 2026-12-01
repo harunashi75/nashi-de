@@ -10,65 +10,40 @@ import NashiSettings
 ColumnLayout {
     spacing: 10
 
-    // Bandeau : badge Nashi (comme celui de l'île) et version
-    Rectangle {
+    PageHeader { title: "À propos" }
+
+    NCard {
         Layout.fillWidth: true
-        implicitHeight: 150
+        radius: 23
 
-        radius: 26
-
-        gradient: Gradient {
-            orientation: Gradient.Horizontal
-
-            GradientStop { position: 0.0; color: Theme.accentSoftColor }
-            GradientStop { position: 1.0; color: Theme.accentSofterColor }
-        }
-
-        border.width: 1
-        border.color: Theme.hairlineColor
-
-        Row {
-            anchors.left: parent.left
-            anchors.leftMargin: 26
-            anchors.verticalCenter: parent.verticalCenter
-
-            spacing: 22
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 14
 
             Rectangle {
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.preferredWidth: 60
+                Layout.preferredHeight: 60
+                radius: 16
+                color: Qt.tint(Theme.panelColor, Theme.withAlpha(Theme.accentColor, 0.19))
 
-                width: 78
-                height: 78
-
-                radius: 39
-
-                gradient: Gradient {
-                    orientation: Gradient.Horizontal
-
-                    GradientStop { position: 0.0; color: Theme.accentColor }
-                    GradientStop { position: 1.0; color: Theme.accentSecondaryColor }
-                }
-
-                Rectangle {
+                Text {
                     anchors.centerIn: parent
-
-                    width: 24
-                    height: 24
-                    radius: 12
-
-                    color: Theme.inkColor
+                    text: "N"
+                    color: Theme.accentTextColor
+                    font.pixelSize: 30
+                    font.bold: true
                 }
             }
 
-            Column {
-                anchors.verticalCenter: parent.verticalCenter
+            ColumnLayout {
+                Layout.fillWidth: true
                 spacing: 4
 
                 Text {
                     text: "Nashi DE"
                     color: Theme.textColor
-                    font.pixelSize: 30
-                    font.weight: Font.Bold
+                    font.pixelSize: 24
+                    font.bold: true
                 }
 
                 Text {
@@ -76,13 +51,6 @@ ColumnLayout {
                         + " · KWin + Qt " + SystemInfo.qtVersion
                     color: Theme.mutedTextColor
                     font.pixelSize: 13
-                }
-
-                Text {
-                    text: "Un bureau doux, fait maison ✨"
-                    color: Theme.accentTextColor
-                    font.pixelSize: 13
-                    font.weight: Font.DemiBold
                 }
             }
         }

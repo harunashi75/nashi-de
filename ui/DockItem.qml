@@ -28,6 +28,7 @@ Item {
 
     property bool isRunning: false
     property bool isActive: false
+    property bool isMinimized: false
     property int windowCount: 0
 
     property color accentColor: "#007aff"
@@ -35,6 +36,11 @@ Item {
     property color borderColor: Theme.borderColor
 
     signal clicked()
+    signal contextRequested()
+
+    Accessible.role: Accessible.Button
+    Accessible.name: tooltipText
+    Accessible.onPressAction: clicked()
 
     // ============================================================
     // Icône
@@ -43,13 +49,22 @@ Item {
     Rectangle {
         id: bg
 
-        anchors.fill: parent
+        anchors.left: parent.left
+        anchors.right: parent.right
+        height: parent.height
 
         radius: Theme.dockButtonRadius
 
-        color: mouseArea.containsMouse
-            ? Theme.surfaceHoverColor
+        color: itemRoot.brand ? itemRoot.accentColor
+            : mouseArea.containsMouse ? Theme.surfaceHoverColor
+            : itemRoot.isActive ? Qt.tint(Theme.surfaceColor, Theme.withAlpha(itemRoot.accentColor, 0.22))
             : Theme.surfaceColor
+
+        y: mouseArea.containsMouse && !Theme.reduceMotion ? -2 : 0
+
+        Behavior on y {
+            NumberAnimation { duration: Theme.motionFast }
+        }
 
         scale: mouseArea.pressed ? 0.94 : 1.0
 
@@ -90,30 +105,12 @@ Item {
             visible: itemRoot.iconName !== "" || itemRoot.iconSource.toString() !== ""
         }
 
-        // ========================================================
-        // Emoji Nashi
-        // ========================================================
-
-        Rectangle {
+        NIcon {
             anchors.centerIn: parent
-
-            width: 22
-            height: 22
-            radius: 11
-
             visible: itemRoot.brand
-
-            color: "transparent"
-            border.color: Theme.accentColor
-            border.width: 2.5
-
-            Rectangle {
-                anchors.centerIn: parent
-                width: 10
-                height: 10
-                radius: 5
-                color: Theme.accentColor
-            }
+            source: "qrc:/qt/qml/NashiKit/icons/shell-launcher.svg"
+            tint: Theme.inkColor
+            size: 25
         }
 
         NIcon {
@@ -162,6 +159,7 @@ Item {
                 parent.horizontalCenter
 
             visible: itemRoot.isRunning
+            opacity: itemRoot.isMinimized ? 0.45 : 1
 
             Behavior on width {
                 NumberAnimation {
@@ -230,8 +228,13 @@ Item {
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
 
-        onClicked: {
-            itemRoot.clicked()
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+
+        onClicked: function(event) {
+            if (event.button === Qt.RightButton)
+                itemRoot.contextRequested()
+            else
+                itemRoot.clicked()
         }
     }
 

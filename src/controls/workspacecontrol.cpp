@@ -88,6 +88,11 @@ void WorkspaceControl::onCountChanged(uint)
     refresh();
 }
 
+QStringList WorkspaceControl::desktopIds() const
+{
+    return m_desktopIds;
+}
+
 int WorkspaceControl::count() const
 {
     return int(m_desktopIds.size());

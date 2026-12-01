@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Window
@@ -7,348 +9,307 @@ import org.kde.layershell 1.0 as LayerShell
 import NashiUI
 import NashiKit
 
-// Barre du haut de Nashi DE 1.1 : une pilule pleine largeur, posée à
-// 14 px du bord. À gauche les bureaux virtuels, au centre la date et
-// l'heure, à droite les notifications et l'état du système.
-// Surface layer-shell "Top" : elle réserve sa hauteur pour que les
-// fenêtres maximisées s'arrêtent dessous.
 Window {
     id: topWindow
 
-    // Fenêtre de fond du shell (plein écran) : sert pour la largeur
     required property Window shell
 
-    signal openStatusPanel()
+    signal openPanel(string page)
     signal openNotifications()
     signal showTrayOverflow()
 
-    readonly property int trayLimit: Math.max(1, Math.min(6, Math.floor((width - 520) / 40)))
+    readonly property bool compact: width < 650
+    readonly property string icons: "qrc:/qt/qml/NashiKit/icons/shell-"
+    readonly property int trayLimit: Math.max(0, Math.min(6, Math.floor((width - 630) / 40)))
     readonly property var activeTrayItems: TrayService.items.filter(item => !item.passive)
     readonly property var trayOverflow: activeTrayItems.slice(trayLimit)
         .concat(TrayService.items.filter(item => item.passive))
-
-    // ------------------------------------------------------------
-    // Géométrie
-    // ------------------------------------------------------------
-
-    readonly property int topGap: Theme.desktopTopInset
-    readonly property int sideGap: Theme.desktopSideInset
-    readonly property int barHeight: Theme.topBarHeight
-
-    // Bas de la barre : les panneaux s'ouvrent 14 px plus bas
-    readonly property int barBottom: topGap + barHeight
-
+    readonly property int sideGap: compact ? 8 : Theme.desktopSideInset
+    readonly property int barBottom: Theme.desktopTopInset + Theme.topBarHeight
     readonly property int reservedZone: barBottom + 6
-
-    // ------------------------------------------------------------
-    // Fenêtre
-    // ------------------------------------------------------------
+    property date now: new Date()
 
     visible: true
     title: "Nashi Top"
     color: "transparent"
     flags: Qt.Window | Qt.FramelessWindowHint
     transientParent: null
-
-    width: shell.width
+    width: shell.width > 0 ? shell.width : screen ? screen.width : 800
     height: reservedZone
 
     LayerShell.Window.scope: "nashi-top"
     LayerShell.Window.layer: LayerShell.Window.LayerTop
-    LayerShell.Window.anchors:
-        LayerShell.Window.AnchorTop
-        | LayerShell.Window.AnchorLeft
-        | LayerShell.Window.AnchorRight
+    LayerShell.Window.anchors: LayerShell.Window.AnchorTop
+        | LayerShell.Window.AnchorLeft | LayerShell.Window.AnchorRight
     LayerShell.Window.exclusionZone: reservedZone
-    LayerShell.Window.keyboardInteractivity:
-        LayerShell.Window.KeyboardInteractivityNone
-
-    // Heure affichée, rafraîchie à chaque minute
-    property date now: new Date()
+    LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityNone
 
     Timer {
         interval: 1000
         running: true
         repeat: true
-
         onTriggered: {
-            const current = new Date()
-
-            if (current.getMinutes() !== topWindow.now.getMinutes()
-                || current.getDate() !== topWindow.now.getDate())
-                topWindow.now = current
+            const time = new Date()
+            if (Math.floor(time.getTime() / 60000) !== Math.floor(topWindow.now.getTime() / 60000))
+                topWindow.now = time
         }
     }
 
     Rectangle {
         id: bar
 
-        anchors {
-            top: parent.top
-            topMargin: topWindow.topGap
-            left: parent.left
-            leftMargin: topWindow.sideGap
-            right: parent.right
-            rightMargin: topWindow.sideGap
-        }
-
-        height: topWindow.barHeight
+        anchors.top: parent.top
+        anchors.topMargin: Theme.desktopTopInset
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.leftMargin: topWindow.sideGap
+        anchors.rightMargin: topWindow.sideGap
+        height: Theme.topBarHeight
         radius: Theme.topBarRadius
-
-        color: Theme.glassColor
+        color: Theme.panelColor
         border.color: Theme.borderColor
         border.width: 1
 
-        // --------------------------------------------------------
-        // Gauche : bureaux virtuels
-        // --------------------------------------------------------
-
-        BarButton {
-            id: workspaces
+        Row {
+            id: workspaceRow
 
             anchors.left: parent.left
-            anchors.leftMargin: 7
+            anchors.leftMargin: topWindow.compact ? 5 : 10
             anchors.verticalCenter: parent.verticalCenter
+            spacing: topWindow.compact ? 3 : 7
 
-            visible: WorkspaceControl.count > 1
+            Rectangle {
+                id: workspaces
 
-            onClicked: WorkspaceControl.next()
+                readonly property int buttonWidth: topWindow.compact ? 23 : 28
+                visible: WorkspaceControl.count > 0 && width >= buttonWidth + 8
+                width: Math.min(workspaceButtons.implicitWidth + 8, Math.max(0, bar.width / 2 - (topWindow.compact ? 82 : 145)))
+                height: 36
+                radius: 18
+                color: Theme.surfaceColor
 
-            Row {
-                spacing: 6
+                Flickable {
+                    id: workspaceScroll
 
-                Repeater {
-                    model: WorkspaceControl.count
+                    anchors.fill: parent
+                    anchors.margins: 4
+                    contentWidth: workspaceButtons.implicitWidth
+                    contentHeight: height
+                    clip: true
+                    boundsBehavior: Flickable.StopAtBounds
 
-                    Rectangle {
-                        required property int index
+                    function revealCurrent() {
+                        const button = workspaceRepeater.itemAt(WorkspaceControl.currentIndex)
+                        if (!button)
+                            return
 
-                        readonly property bool current:
-                            index === WorkspaceControl.currentIndex
+                        if (button.x < contentX)
+                            contentX = button.x
+                        else if (button.x + button.width > contentX + width)
+                            contentX = button.x + button.width - width
+                    }
 
-                        width: 9
-                        height: 9
-                        radius: 4.5
+                    onWidthChanged: Qt.callLater(revealCurrent)
+                    Connections {
+                        target: WorkspaceControl
+                        function onCurrentChanged() { Qt.callLater(workspaceScroll.revealCurrent) }
+                    }
 
-                        color: current ? Theme.textColor : "transparent"
-                        border.color: Theme.textColor
-                        border.width: 1.5
+                    Row {
+                        id: workspaceButtons
+                        spacing: 4
 
-                        Behavior on color {
-                            ColorAnimation {
-                                duration: Theme.motionFast
+                        Repeater {
+                            id: workspaceRepeater
+
+                            model: WorkspaceControl.desktopIds
+
+                            delegate: ShellButton {
+                                id: workspace
+
+                                required property int index
+                                required property string modelData
+                                readonly property bool occupied: TaskManager.windows.some(window =>
+                                    window.desktops.length === 0 || window.desktops.includes(modelData))
+
+                                implicitWidth: workspaces.buttonWidth
+                                implicitHeight: 28
+                                quiet: true
+                                text: index + 1
+                                selected: index === WorkspaceControl.currentIndex
+                                Accessible.name: "Espace " + text
+                                Accessible.checkable: true
+                                Accessible.checked: selected
+
+                                onClicked: WorkspaceControl.activate(index)
+
+                                Rectangle {
+                                    anchors.horizontalCenter: parent.horizontalCenter
+                                    anchors.bottom: parent.bottom
+                                    anchors.bottomMargin: 2
+                                    visible: workspace.occupied
+                                    width: 4
+                                    height: 4
+                                    radius: 2
+                                    color: workspace.selected ? Theme.inkColor : Theme.mutedTextColor
+                                }
                             }
                         }
                     }
                 }
             }
+
+            IconButton {
+                iconKey: "overview"
+                label: "Vue d’ensemble"
+                onClicked: topWindow.openPanel("overview")
+            }
         }
 
-        // --------------------------------------------------------
-        // Centre : date · heure
-        // --------------------------------------------------------
+        ShellButton {
+            id: clock
 
-        Text {
             anchors.centerIn: parent
+            implicitWidth: implicitContentWidth + (topWindow.compact ? 10 : 22)
+            quiet: true
+            text: (bar.width >= 780
+                ? topWindow.now.toLocaleDateString(Qt.locale("fr_FR"), "ddd d MMM") + "  ·  "
+                : "") + Qt.formatTime(topWindow.now, "HH:mm")
+            Accessible.name: "Calendrier · " + text
 
-            text: (topWindow.width > 660
-                   ? topWindow.now.toLocaleDateString(Qt.locale("fr_FR"), "ddd d MMM") + "  ·  "
-                   : "") + Qt.formatTime(topWindow.now, "HH:mm")
-
-            color: Theme.textColor
-            font.pixelSize: 14
-            font.weight: Font.Medium
+            onClicked: topWindow.openPanel("calendar")
         }
-
-        // --------------------------------------------------------
-        // Droite : notifications, état du système
-        // --------------------------------------------------------
 
         Row {
             anchors.right: parent.right
-            anchors.rightMargin: 7
+            anchors.rightMargin: topWindow.compact ? 5 : 10
             anchors.verticalCenter: parent.verticalCenter
+            spacing: topWindow.compact ? 3 : 7
 
-            spacing: 6
+            Repeater {
+                model: topWindow.activeTrayItems.slice(0, topWindow.trayLimit)
 
-            Row {
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: 2
-                visible: topWindow.activeTrayItems.length > 0
-
-                Repeater {
-                    model: topWindow.activeTrayItems.slice(0, topWindow.trayLimit)
-
-                    TrayButton {
-                        required property var modelData
-                        width: implicitWidth
-                        height: implicitHeight
-                        trayItem: modelData
-                    }
+                delegate: TrayButton {
+                    required property var modelData
+                    width: implicitWidth
+                    height: implicitHeight
+                    trayItem: modelData
                 }
             }
 
-            BarButton {
+            IconButton {
                 visible: topWindow.trayOverflow.length > 0
-                implicitWidth: 34
-                Accessible.role: Accessible.Button
-                Accessible.name: "Afficher les icônes d’applications"
+                icon.name: "go-down-symbolic"
+                label: "Afficher les icônes d’applications"
                 onClicked: topWindow.showTrayOverflow()
-
-                NIcon {
-                    name: "go-down-symbolic"
-                    tint: Theme.textColor
-                    size: 15
-                }
             }
 
-            BarButton {
-
+            IconButton {
+                iconKey: "bell"
+                label: "Notifications"
                 onClicked: topWindow.openNotifications()
 
-                NIcon {
-                    name: "notifications-symbolic"
-                    tint: Theme.textColor
-                    size: 16
-                }
-
-                // Pastille des non lues
                 Rectangle {
-                    readonly property int unread:
-                        NotificationManager
-                            ? NotificationManager.unreadCount
-                            : 0
+                    anchors.top: parent.top
+                    anchors.right: parent.right
+                    readonly property int unread: NotificationManager.unreadCount
 
                     visible: unread > 0
-
-                    width: Math.max(16, unreadText.implicitWidth + 8)
-                    height: 16
-                    radius: 8
-
+                    width: Math.max(14, unreadText.implicitWidth + 6)
+                    height: 14
+                    radius: 7
                     color: Theme.accentColor
 
                     Text {
                         id: unreadText
 
                         anchors.centerIn: parent
-
                         text: parent.unread > 9 ? "9+" : parent.unread
                         color: Theme.inkColor
-                        font.pixelSize: 10
-                        font.weight: Font.Bold
+                        font.pixelSize: 9
+                        font.bold: true
                     }
                 }
             }
 
-            BarButton {
+            ShellButton {
+                id: status
 
-                onClicked: topWindow.openStatusPanel()
+                implicitWidth: controls.implicitWidth + (topWindow.compact ? 12 : 26)
+                Accessible.name: "Paramètres rapides"
+                onClicked: topWindow.openPanel("quick")
 
-                // Réseau
-                NIcon {
-                    name: {
-                        if (!NetworkControl
-                            || !NetworkControl.networkConnected)
-                            return "network-offline-symbolic"
+                contentItem: Item {
+                    implicitWidth: controls.implicitWidth
+                    implicitHeight: controls.implicitHeight
 
-                        return NetworkControl.networkType === "Wired"
-                            ? "network-wired-symbolic"
-                            : "network-wireless-symbolic"
+                    Row {
+                        id: controls
+
+                        anchors.centerIn: parent
+                        spacing: topWindow.compact ? 4 : 8
+
+                        NIcon {
+                            anchors.verticalCenter: parent.verticalCenter
+                            name: NetworkControl.networkType === "Wired" && NetworkControl.networkConnected
+                                ? "network-wired-symbolic" : ""
+                            source: topWindow.icons + (NetworkControl.networkConnected ? "wifi.svg" : "offline.svg")
+                            tint: Theme.textColor
+                            size: 16
+                        }
+
+                        NIcon {
+                            anchors.verticalCenter: parent.verticalCenter
+                            source: topWindow.icons + (AudioControl.muted || AudioControl.volume === 0 ? "mute.svg" : "sound.svg")
+                            tint: Theme.textColor
+                            size: 16
+                        }
+
+                        NIcon {
+                            anchors.verticalCenter: parent.verticalCenter
+                            visible: PowerControl.batteryAvailable && !topWindow.compact
+                            name: PowerControl.batteryCharging ? "battery-full-charging-symbolic" : ""
+                            source: topWindow.icons + "battery.svg"
+                            tint: Theme.textColor
+                            size: 16
+                        }
+
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            visible: PowerControl.batteryAvailable && PowerControl.batteryPercent >= 0 && !topWindow.compact
+                            text: PowerControl.batteryPercent + " %"
+                            color: Theme.textColor
+                            font.pixelSize: 12
+                        }
                     }
-
-                    tint: Theme.textColor
-                    size: 16
                 }
+            }
 
-                // Volume
-                NIcon {
-                    readonly property int volume:
-                        AudioControl ? AudioControl.volume : 70
-
-                    readonly property bool muted:
-                        AudioControl ? AudioControl.muted : false
-
-                    name: muted || volume === 0
-                        ? "audio-volume-muted-symbolic"
-                        : volume < 35
-                            ? "audio-volume-low-symbolic"
-                            : volume < 70
-                                ? "audio-volume-medium-symbolic"
-                                : "audio-volume-high-symbolic"
-
-                    tint: Theme.textColor
-                    size: 16
-                }
-
-                // Batterie (seulement s'il y en a une)
-                NIcon {
-                    visible: PowerControl && PowerControl.batteryAvailable
-
-                    name: PowerControl && PowerControl.batteryCharging
-                        ? "battery-full-charging-symbolic"
-                        : "battery-080-symbolic"
-
-                    tint: Theme.textColor
-                    size: 16
-                }
-
-                Text {
-                    visible: PowerControl
-                        && PowerControl.batteryAvailable
-                        && PowerControl.batteryPercent >= 0
-
-                    text: PowerControl
-                        ? PowerControl.batteryPercent + " %"
-                        : ""
-
-                    color: Theme.textColor
-                    font.pixelSize: 13
-                    font.weight: Font.Medium
-                }
+            IconButton {
+                iconKey: "power"
+                label: "Session"
+                onClicked: topWindow.openPanel("session")
             }
         }
     }
 
-    // Bouton en pilule de la barre (fond surface, comme les <button>
-    // de la maquette). Son contenu est posé en ligne.
-    component BarButton: Rectangle {
+    component IconButton: ShellButton {
         id: button
 
-        default property alias content: contentRow.data
+        property string iconKey: ""
+        property string label: ""
+        implicitWidth: topWindow.compact ? 29 : 36
+        Accessible.name: label
+        icon.source: iconKey === "" ? "" : topWindow.icons + iconKey + ".svg"
 
-        signal clicked()
-
-        implicitWidth: contentRow.implicitWidth + 28
-        implicitHeight: 36
-
-        radius: height / 2
-
-        color: buttonMouse.containsMouse
-            ? Theme.surfaceHoverColor
-            : Theme.surfaceColor
-
-        Behavior on color {
-            ColorAnimation {
-                duration: Theme.motionFast
+        contentItem: Item {
+            NIcon {
+                anchors.centerIn: parent
+                name: button.icon.name
+                source: button.icon.source
+                tint: Theme.textColor
+                size: 20
             }
-        }
-
-        Row {
-            id: contentRow
-
-            anchors.centerIn: parent
-            spacing: 10
-        }
-
-        MouseArea {
-            id: buttonMouse
-
-            anchors.fill: parent
-
-            hoverEnabled: true
-            cursorShape: Qt.PointingHandCursor
-
-            onClicked: button.clicked()
         }
     }
 }

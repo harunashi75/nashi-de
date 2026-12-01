@@ -5,38 +5,36 @@ import org.kde.layershell 1.0 as LayerShell
 import NashiUI
 import NashiKit
 
-// « Paramètres rapides » : calque plein écran sur la couche "Overlay",
-// affiché seulement quand il est ouvert ; un clic en dehors le ferme.
 Window {
     id: statusWindow
 
-    property bool open: false
+    property string page: ""
+    readonly property bool open: page !== ""
+    property int topOffset: 76
+    property int bottomOffset: 90
+    property var dockApp: ({ id: "", name: "", center: 0 })
 
-    // Haut du panneau (sous la barre du haut)
-    property int topOffset: 78
-    property alias powerMenuOpen: panel.powerMenuOpen
-    property alias doNotDisturb: panel.doNotDisturb
+    function openDockMenu(app) {
+        dockApp = app
+        page = "dock"
+        dismiss.forceActiveFocus()
+    }
 
-    signal doNotDisturbToggled()
-
-    function toggle() {
-        open = !open
+    function toggle(page) {
+        statusWindow.page = statusWindow.page === page ? "" : page
+        if (open) {
+            dismiss.forceActiveFocus()
+            if (statusWindow.page === "session")
+                PowerControl.refreshCapabilities()
+        }
     }
 
     function close() {
-        open = false
-    }
-
-    onOpenChanged: {
-        if (open && PowerControl)
-            PowerControl.refreshCapabilities()
-
-        if (!open)
-            panel.powerMenuOpen = false
+        page = ""
     }
 
     visible: open
-    title: "Nashi Status"
+    title: "Nashi Panels"
     color: "transparent"
     flags: Qt.Window | Qt.FramelessWindowHint
     transientParent: null
@@ -49,23 +47,73 @@ Window {
         | LayerShell.Window.AnchorLeft
         | LayerShell.Window.AnchorRight
     LayerShell.Window.exclusionZone: -1
-    LayerShell.Window.keyboardInteractivity:
-        LayerShell.Window.KeyboardInteractivityNone
+    LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityExclusive
 
-    MouseArea {
+    Item {
+        id: dismiss
+
         anchors.fill: parent
+        Keys.onEscapePressed: statusWindow.close()
 
-        onClicked: statusWindow.close()
+        MouseArea {
+            anchors.fill: parent
+            onClicked: statusWindow.close()
+        }
+
+        Loader {
+            x: statusWindow.page === "overview" ? sideInset
+                : statusWindow.page === "calendar" ? (parent.width - width) / 2
+                : statusWindow.page === "dock"
+                    ? Math.max(sideInset, Math.min(parent.width - width - sideInset, statusWindow.dockApp.center - width / 2))
+                    : parent.width - width - sideInset
+            y: statusWindow.page === "dock"
+                ? Math.max(statusWindow.topOffset, parent.height - statusWindow.bottomOffset - height)
+                : statusWindow.topOffset
+            width: statusWindow.page === "overview" ? parent.width - 2 * sideInset
+                : Math.min(preferredWidth, parent.width - 2 * sideInset)
+            height: statusWindow.page === "overview"
+                ? Math.max(0, parent.height - y - statusWindow.bottomOffset)
+                : implicitHeight
+
+            readonly property int sideInset: parent.width < 650 ? 8 : Theme.desktopSideInset
+            readonly property int preferredWidth: statusWindow.page === "session" ? 260
+                : statusWindow.page === "calendar" ? 340
+                : statusWindow.page === "dock" ? 235 : 350
+
+            sourceComponent: {
+                switch (statusWindow.page) {
+                case "quick": return quick
+                case "calendar": return calendar
+                case "session": return session
+                case "overview": return overview
+                case "dock": return dockMenu
+                default: return null
+                }
+            }
+        }
     }
 
-    QuickPanel {
-        id: panel
-
-        // Sous la barre, aligné sur son bord droit
-        x: parent.width - width - Theme.desktopSideInset
-        y: statusWindow.topOffset
-
-        onCloseRequested: statusWindow.close()
-        onDoNotDisturbToggled: statusWindow.doNotDisturbToggled()
+    Component {
+        id: quick
+        QuickPanel { onCloseRequested: statusWindow.close() }
+    }
+    Component {
+        id: calendar
+        CalendarPanel { onCloseRequested: statusWindow.close() }
+    }
+    Component {
+        id: session
+        SessionPanel { onCloseRequested: statusWindow.close() }
+    }
+    Component {
+        id: dockMenu
+        DockMenu {
+            app: statusWindow.dockApp
+            onCloseRequested: statusWindow.close()
+        }
+    }
+    Component {
+        id: overview
+        OverviewPanel { onCloseRequested: statusWindow.close() }
     }
 }

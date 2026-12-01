@@ -48,6 +48,8 @@ public:
     Q_INVOKABLE void loadApplications();
     Q_INVOKABLE void refreshUsage();
 
+    Q_INVOKABLE QVariantList recentApplications() const;
+
     Q_INVOKABLE QVariantMap appByDesktopId(
         const QString &desktopId
     ) const;

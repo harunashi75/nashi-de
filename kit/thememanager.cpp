@@ -247,6 +247,79 @@ void ThemeManager::watchSettings()
     connect(&m_watcher, &QFileSystemWatcher::directoryChanged, this, onChange);
 }
 
+namespace {
+
+void writePreference(const QString &key, const QVariant &value)
+{
+    QSettings settings(QStringLiteral("Nashi"), QStringLiteral("NashiDesktop"));
+    settings.setValue(key, value);
+    settings.sync();
+}
+
+} // namespace
+
+bool ThemeManager::desktopClock() const
+{
+    return m_desktopClock;
+}
+
+void ThemeManager::setDesktopClock(bool visible)
+{
+    if (m_desktopClock == visible)
+        return;
+
+    m_desktopClock = visible;
+    writePreference(QStringLiteral("desktop/clock"), visible);
+    emit desktopClockChanged();
+}
+
+int ThemeManager::dockSize() const
+{
+    return m_dockSize;
+}
+
+void ThemeManager::setDockSize(int size)
+{
+    size = qBound(36, size, 64);
+
+    if (m_dockSize == size)
+        return;
+
+    m_dockSize = size;
+    writePreference(QStringLiteral("desktop/dockSize"), size);
+    emit dockSizeChanged();
+}
+
+bool ThemeManager::doNotDisturb() const
+{
+    return m_doNotDisturb;
+}
+
+void ThemeManager::setDoNotDisturb(bool enabled)
+{
+    if (m_doNotDisturb == enabled)
+        return;
+
+    m_doNotDisturb = enabled;
+    writePreference(QStringLiteral("notifications/doNotDisturb"), enabled);
+    emit doNotDisturbChanged();
+}
+
+bool ThemeManager::notificationBanners() const
+{
+    return m_notificationBanners;
+}
+
+void ThemeManager::setNotificationBanners(bool enabled)
+{
+    if (m_notificationBanners == enabled)
+        return;
+
+    m_notificationBanners = enabled;
+    writePreference(QStringLiteral("notifications/banners"), enabled);
+    emit notificationBannersChanged();
+}
+
 // Changement venu d'un autre processus Nashi : on suit, sans
 // réappliquer le schéma KDE (celui qui a changé le thème l'a fait).
 void ThemeManager::reloadFromDisk()
@@ -257,6 +330,10 @@ void ThemeManager::reloadFromDisk()
     const bool oldCalm = m_calmInterface;
     const bool oldTransparency = m_reduceTransparency;
     const bool oldMotion = m_reduceMotion;
+    const bool oldDesktopClock = m_desktopClock;
+    const int oldDockSize = m_dockSize;
+    const bool oldDoNotDisturb = m_doNotDisturb;
+    const bool oldNotificationBanners = m_notificationBanners;
 
     loadSettings();
 
@@ -274,6 +351,18 @@ void ThemeManager::reloadFromDisk()
 
     if (m_reduceMotion != oldMotion)
         emit reduceMotionChanged();
+
+    if (m_desktopClock != oldDesktopClock)
+        emit desktopClockChanged();
+
+    if (m_dockSize != oldDockSize)
+        emit dockSizeChanged();
+
+    if (m_doNotDisturb != oldDoNotDisturb)
+        emit doNotDisturbChanged();
+
+    if (m_notificationBanners != oldNotificationBanners)
+        emit notificationBannersChanged();
 
     if (m_mode != oldMode) {
         emit modeChanged();
@@ -326,6 +415,11 @@ void ThemeManager::loadSettings()
         settings.value(QStringLiteral("accessibility/reduceTransparency"), false).toBool();
     m_reduceMotion =
         settings.value(QStringLiteral("accessibility/reduceMotion"), false).toBool();
+
+    m_desktopClock = settings.value(QStringLiteral("desktop/clock"), true).toBool();
+    m_dockSize = qBound(36, settings.value(QStringLiteral("desktop/dockSize"), 48).toInt(), 64);
+    m_doNotDisturb = settings.value(QStringLiteral("notifications/doNotDisturb"), false).toBool();
+    m_notificationBanners = settings.value(QStringLiteral("notifications/banners"), true).toBool();
 }
 
 void ThemeManager::saveSettings()

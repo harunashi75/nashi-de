@@ -2,12 +2,13 @@ import QtQuick
 import NashiUI
 import NashiKit
 
-// Grande horloge du bureau (maquette Nashi DE 1.1 : .hero), alignée à
+// Grande horloge du bureau (maquette Nashi DE 1.3 : .hero), alignée à
 // droite sur le fond d'écran. Toujours en blanc : elle est posée sur
 // le fond, pas sur un panneau.
 Column {
     id: root
 
+    property bool compact: false
     property date now: new Date()
 
     spacing: 2
@@ -37,7 +38,7 @@ Column {
     HeroText {
         text: Qt.formatTime(root.now, "HH:mm")
 
-        font.pixelSize: 72
+        font.pixelSize: root.compact ? 48 : 72
         font.weight: Font.Light
         font.letterSpacing: -5
     }
@@ -49,10 +50,4 @@ Column {
         bottomPadding: 10
     }
 
-    HeroText {
-        text: "Votre espace, à votre rythme."
-
-        font.pixelSize: 13
-        opacity: 0.9
-    }
 }

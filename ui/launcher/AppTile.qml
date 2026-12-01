@@ -4,8 +4,8 @@ import QtQuick.Layouts
 import NashiUI
 import NashiKit
 
-// Tuile d'une application dans la Library : icône, nom, catégorie,
-// étoile si l'application est épinglée au dock. Clic : lancer ;
+// Tuile d'une application du lanceur (maquette : .tile) : icône et
+// nom, étoile si l'application est épinglée au dock. Clic : lancer ;
 // clic droit : épingler / désépingler.
 //
 // Délégué de AppFilterModel : les rôles du modèle arrivent par les
@@ -18,8 +18,13 @@ Item {
     required property string appIcon
     required property string appCategory
 
-    // L'application a été lancée (la Library se referme)
+    // L'application a été lancée (le lanceur se referme)
     signal launched()
+
+    function launch() {
+        AppLauncher.launch(tile.desktopId)
+        tile.launched()
+    }
 
     property bool favorite: FavoritesManager.isFavorite(tile.desktopId)
 
@@ -33,15 +38,14 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        anchors.margins: 8
+        anchors.rightMargin: 10
+        anchors.bottomMargin: 10
 
         radius: Theme.radiusMedium
 
         // Tuile de la maquette (.tile) : surface unie, liseré
         // d'accent au survol.
-        color: mouse.containsMouse
-            ? Theme.surfaceHoverColor
-            : Theme.surfaceColor
+        color: Theme.surfaceColor
 
         border.width: 1
         border.color: mouse.containsMouse
@@ -59,25 +63,25 @@ Item {
             anchors.centerIn: parent
             width: parent.width - 12
 
-            spacing: 4
+            spacing: 8
 
             Item {
                 Layout.alignment: Qt.AlignHCenter
-                Layout.preferredWidth: 56
-                Layout.preferredHeight: 56
+                Layout.preferredWidth: 40
+                Layout.preferredHeight: 40
 
                 // Icône : nom de thème ou chemin absolu
                 Button {
                     anchors.centerIn: parent
 
-                    width: 52
-                    height: 52
+                    width: 40
+                    height: 40
 
                     icon.name: tile.appIcon.startsWith("/") ? "" : tile.appIcon
                     icon.source: tile.appIcon.startsWith("/") ? "file://" + tile.appIcon : ""
 
-                    icon.width: 46
-                    icon.height: 46
+                    icon.width: 34
+                    icon.height: 34
                     icon.color: "transparent"
 
                     background: null
@@ -118,24 +122,12 @@ Item {
                 text: tile.appName
 
                 color: Theme.textColor
-                font.pixelSize: 12
-                font.weight: Font.DemiBold
+                font.pixelSize: 13
 
                 elide: Text.ElideRight
                 horizontalAlignment: Text.AlignHCenter
             }
 
-            Text {
-                Layout.fillWidth: true
-
-                text: tile.appCategory
-
-                color: Theme.mutedTextColor
-                font.pixelSize: 10
-
-                elide: Text.ElideRight
-                horizontalAlignment: Text.AlignHCenter
-            }
         }
     }
 
@@ -155,8 +147,7 @@ Item {
                 return
             }
 
-            AppLauncher.launch(tile.desktopId)
-            tile.launched()
+            tile.launch()
         }
     }
 }

@@ -24,19 +24,7 @@ Slider {
             height: parent.height
             radius: parent.radius
 
-            gradient: Gradient {
-                orientation: Gradient.Horizontal
-
-                GradientStop {
-                    position: 0
-                    color: Qt.lighter(control.accent, 1.25)
-                }
-
-                GradientStop {
-                    position: 1
-                    color: control.accent
-                }
-            }
+            color: control.accent
         }
     }
 

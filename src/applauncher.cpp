@@ -5,6 +5,8 @@
 #include <QDBusPendingCall>
 
 #include <KIO/ApplicationLauncherJob>
+#include <KIO/CommandLauncherJob>
+#include <KShell>
 #include <KService>
 
 #include <QDebug>
@@ -128,6 +130,49 @@ void AppLauncher::toggleOverview()
     );
 
     message << QStringLiteral("Overview");
+
+    QDBusConnection::sessionBus().asyncCall(message);
+}
+
+void AppLauncher::openSettings(const QString &page)
+{
+    const QString desktopId = QStringLiteral("org.nashi.Settings");
+
+    const KService::Ptr service =
+        KService::serviceByDesktopName(desktopId);
+
+    if (!service) {
+        qWarning() << "Nashi: Réglages Nashi introuvable";
+        return;
+    }
+
+    if (page.isEmpty()) {
+        launch(desktopId);
+        return;
+    }
+
+    // Exec du .desktop, suivi de la page à afficher
+    const QString command = service->exec()
+        + QStringLiteral(" --page ")
+        + KShell::quoteArg(page);
+
+    auto *job = new KIO::CommandLauncherJob(command, this);
+    job->setDesktopName(desktopId);
+    job->start();
+
+    recordLaunch(desktopId);
+}
+
+void AppLauncher::showDesktop()
+{
+    QDBusMessage message = QDBusMessage::createMethodCall(
+        QStringLiteral("org.kde.KWin"),
+        QStringLiteral("/KWin"),
+        QStringLiteral("org.kde.KWin"),
+        QStringLiteral("showDesktop")
+    );
+
+    message << true;
 
     QDBusConnection::sessionBus().asyncCall(message);
 }

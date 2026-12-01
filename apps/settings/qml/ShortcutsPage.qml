@@ -6,7 +6,7 @@ import QtQuick.Layouts
 import NashiKit
 import NashiSettings
 
-// Raccourcis : celui de la Library (modifiable, appliqué aussitôt par
+// Raccourcis : celui du lanceur (modifiable, appliqué aussitôt par
 // le shell) et les touches multimédia gérées par Nashi.
 ColumnLayout {
     id: page
@@ -25,7 +25,7 @@ ColumnLayout {
     }
 
     SettingRow {
-        title: "Ouvrir la Library"
+        title: "Ouvrir le lanceur"
         description: "Toutes vos apps, en grand. Cliquez sur la touche pour la changer."
         iconName: "preferences-desktop-keyboard-shortcut-symbolic"
 

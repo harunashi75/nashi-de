@@ -1,3 +1,4 @@
+#include <QCommandLineParser>
 #include <QGuiApplication>
 #include <QIcon>
 #include <QQmlApplicationEngine>
@@ -47,7 +48,22 @@ int main(int argc, char *argv[])
     WifiNetworksSingleton::setInstance(&wifiNetworks);
     BluetoothControlSingleton::setInstance(&bluetoothControl);
 
+    // --page <id> : page ouverte au lancement (menu du bureau du shell,
+    // « Paramètres d'affichage » → display)
+    QCommandLineParser parser;
+    parser.addHelpOption();
+    parser.addOption({ QStringLiteral("page"),
+                       QStringLiteral("Page affichée à l'ouverture."),
+                       QStringLiteral("id") });
+    parser.process(app);
+
     QQmlApplicationEngine engine;
+
+    if (parser.isSet(QStringLiteral("page"))) {
+        engine.setInitialProperties({
+            { QStringLiteral("page"), parser.value(QStringLiteral("page")) }
+        });
+    }
 
     QObject::connect(
         &engine,

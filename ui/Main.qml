@@ -65,28 +65,39 @@ Window {
     // Nashi Shell : surfaces layer-shell séparées
     // ============================================================
 
-    // Ferme les bulles et panneaux passagers (avant d'en ouvrir un autre)
+    // « Ne pas déranger » (Paramètres rapides) : pas de bulle de
+    // notification, elles restent dans le centre de notifications
+    property bool doNotDisturb: false
+
+    // Ferme les panneaux passagers (avant d'en ouvrir un autre)
     function closeTransientSurfaces() {
         statusPanel.close()
         popups.closeAll()
-        dockPopup.close()
-        dockSearch.close()
+        launcherWindow.close()
     }
 
-    // Déclencheurs partagés (barre du haut)
+    // Déclencheurs de la barre du haut : un seul panneau à la fois
     function toggleStatusPanel() {
-        dockPopup.close()
         popups.closeAll()
+        popups.dismissToast()
+        launcherWindow.close()
         statusPanel.toggle()
     }
 
     function openNotificationsPanel() {
         statusPanel.close()
-        dockPopup.close()
+        launcherWindow.close()
         popups.toggleNotifications()
     }
 
-    // Haut : barre en pilule (bureaux, date et heure, état)
+    function toggleLauncher() {
+        statusPanel.close()
+        popups.closeAll()
+        launcherWindow.toggle()
+    }
+
+    // Haut : barre en pilule (bureaux, date et heure, notifications,
+    // paramètres rapides)
     TopWindow {
         id: topBar
 
@@ -107,21 +118,28 @@ Window {
     Connections {
         target: NotificationManager
 
+        // Pas de bulle si « Ne pas déranger » ou si « Paramètres
+        // rapides » occupe déjà sa place : la notification reste dans
+        // le centre (pastille sur la cloche)
         function onNotificationAdded(notification) {
-            popups.showNotification(notification)
+            if (!rootWindow.doNotDisturb && !statusPanel.open)
+                popups.showNotification(notification)
         }
     }
 
+    // Lanceur : au-dessus du dock (maquette : bottom 90px)
     LauncherWindow {
         id: launcherWindow
+
+        bottomOffset: mainDock.reservedZone + 8
     }
 
-    // Raccourci global (KWin) : ouvre / ferme la Library
+    // Raccourci global (KWin) : ouvre / ferme le lanceur
     Connections {
         target: Shortcuts
 
         function onLauncherRequested() {
-            launcherWindow.toggle()
+            rootWindow.toggleLauncher()
         }
 
         // Touches de volume du clavier (composant KDE « kmix »)
@@ -151,55 +169,30 @@ Window {
     DesktopMenuWindow {
         id: desktopMenu
 
-        onLibraryRequested: launcherWindow.toggle()
-    }
-
-    // Recherche d'apps du dock
-    SearchWindow {
-        id: dockSearch
-
-        bottomOffset: mainDock.reservedZone + 16
-
-        onLibraryRequested: launcherWindow.toggle()
+        onRefreshRequested: AppListModel.loadApplications()
     }
 
     PickerWindow {
         id: windowPicker
     }
 
-    // Panneau d'état (pastille en haut à droite)
+    // Paramètres rapides (bouton d'état de la barre du haut)
     StatusPanelWindow {
         id: statusPanel
 
         topOffset: topBar.barBottom + 14
+
+        doNotDisturb: rootWindow.doNotDisturb
+        onDoNotDisturbToggled: rootWindow.doNotDisturb = !rootWindow.doNotDisturb
     }
 
-    // Bulles au-dessus du dock : Contrôles, Calculatrice
-    DockPopupWindow {
-        id: dockPopup
-
-        bottomOffset: mainDock.reservedZone + 16
-    }
-
+    // Dock : ◉ (lanceur), apps épinglées, Paramètres
     DockWindow {
         id: mainDock
 
         shell: rootWindow
 
-        onToggleLauncher: launcherWindow.toggle()
-
-        onSearchRequested: function(screenX, screenCenterY) {
-            statusPanel.close()
-            popups.closeAll()
-            dockPopup.close()
-            dockSearch.openAt(screenX, screenCenterY)
-        }
-
-        onPopupRequested: function(mode, screenX) {
-            statusPanel.close()
-            popups.closeAll()
-            dockPopup.openAt(mode, screenX)
-        }
+        onToggleLauncher: rootWindow.toggleLauncher()
 
         onWindowPickerRequested:
             function(windows, appName, appIcon, desktopId) {

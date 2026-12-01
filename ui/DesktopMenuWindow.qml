@@ -7,7 +7,7 @@ import org.kde.layershell 1.0 as LayerShell
 import NashiUI
 import NashiKit
 
-// Menu du clic droit sur le bureau (maquette : #quick-menu).
+// Menu du clic droit sur le bureau (maquette Nashi DE 1.1 : #contextmenu).
 //
 // Calque plein écran sur la couche "Overlay", affiché seulement quand
 // le menu est ouvert ; un clic en dehors ou Échap le ferme, un autre
@@ -21,7 +21,8 @@ Window {
     property real menuX: 0
     property real menuY: 0
 
-    signal libraryRequested()
+    // « Actualiser le bureau » : relire la liste des applications
+    signal refreshRequested()
 
     function openAt(x, y) {
         menuX = x
@@ -34,44 +35,44 @@ Window {
         opened = false
     }
 
-    // Entrées : texte, icône symbolique, action
+    // Entrées de la maquette (#contextmenu) : texte, icône, action
     readonly property var entries: [
         {
-            text: "Nouveau terminal",
+            text: "Ouvrir les fichiers",
+            icon: "system-file-manager-symbolic",
+            run: function() { AppLauncher.launch("org.kde.dolphin") }
+        },
+        {
+            text: "Ouvrir le terminal",
             icon: "utilities-terminal-symbolic",
             run: function() { AppLauncher.launch("org.kde.konsole") }
         },
+        { separator: true },
         {
-            text: "Dossier personnel",
-            icon: "user-home-symbolic",
-            run: function() { AppLauncher.launch("org.kde.dolphin") }
+            text: "Actualiser le bureau",
+            icon: "view-refresh-symbolic",
+            run: function() { menuWindow.refreshRequested() }
+        },
+        {
+            text: "Afficher le bureau",
+            icon: "user-desktop-symbolic",
+            run: function() { AppLauncher.showDesktop() }
         },
         { separator: true },
         {
-            text: Theme.darkMode ? "Passer en mode clair" : "Passer en mode sombre",
-            icon: Theme.darkMode ? "weather-clear-symbolic" : "weather-clear-night-symbolic",
-            run: function() {
-                if (Theme.darkMode)
-                    ThemeManager.setLightMode()
-                else
-                    ThemeManager.setDarkMode()
-            }
-        },
-        {
-            text: "Personnaliser Nashi",
+            text: "Personnaliser",
             icon: "preferences-desktop-theme-symbolic",
-            run: function() { AppLauncher.launch("org.nashi.Settings") }
+            run: function() { AppLauncher.openSettings("appearance") }
         },
         {
-            text: "Toutes les apps",
-            icon: "view-app-grid-symbolic",
-            run: function() { menuWindow.libraryRequested() }
+            text: "Paramètres d’affichage",
+            icon: "video-display-symbolic",
+            run: function() { AppLauncher.openSettings("display") }
         },
-        { separator: true },
         {
-            text: "Paramètres système",
+            text: "Paramètres",
             icon: "preferences-system-symbolic",
-            run: function() { AppLauncher.launch("systemsettings") }
+            run: function() { AppLauncher.openSettings("") }
         }
     ]
 

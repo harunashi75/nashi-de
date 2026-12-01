@@ -25,19 +25,6 @@ Rectangle {
 
     signal toggleLauncher()
 
-    // Recherche d'apps (la saisie se fait dans SearchWindow, posée
-    // par-dessus la pastille)
-    signal searchRequested()
-
-    // Abscisse (dans le dock) du centre de la pastille de recherche
-    function searchCenterX() {
-        return searchPill.mapToItem(dockRoot, searchPill.width / 2, 0).x
-    }
-
-    // Ouvre une bulle au-dessus du dock ("control" | "calc"),
-    // centrée sur le bouton (abscisse dans le dock).
-    signal popupRequested(string mode, real centerX)
-
     signal windowPickerRequested(
         var windows,
         string appName,
@@ -57,7 +44,7 @@ Rectangle {
 
         DockItem {
             brand: true
-            tooltipText: "Lanceur Nashi"
+            tooltipText: "Nashi DE — Lanceur"
 
             accentColor: dockRoot.nashiAccent
             borderColor: dockRoot.nashiBorder
@@ -163,144 +150,17 @@ Rectangle {
         }
 
         // ========================================================
-        // Recherche (comme la maquette, elle vit dans le dock et
-        // affiche les apps trouvées dans une bulle au-dessus)
-        // ========================================================
-
-        Rectangle {
-            id: searchPill
-
-            Layout.preferredWidth: 200
-            Layout.preferredHeight: Theme.dockButtonSize
-
-            radius: height / 2
-
-            color: searchMouse.containsMouse
-                ? Theme.surfaceHoverColor
-                : Theme.surfaceColor
-
-            Behavior on color {
-                ColorAnimation {
-                    duration: 140 * Theme.motionScale
-                }
-            }
-
-            Row {
-                anchors.left: parent.left
-                anchors.leftMargin: 16
-                anchors.verticalCenter: parent.verticalCenter
-
-                spacing: 10
-
-                NIcon {
-                    anchors.verticalCenter: parent.verticalCenter
-
-                    name: "system-search-symbolic"
-                    tint: Theme.mutedTextColor
-                    size: 16
-                }
-
-                Text {
-                    anchors.verticalCenter: parent.verticalCenter
-
-                    text: "Rechercher dans Nashi"
-
-                    color: Theme.mutedTextColor
-                    font.pixelSize: 12
-                }
-            }
-
-            MouseArea {
-                id: searchMouse
-
-                anchors.fill: parent
-
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-
-                onClicked: dockRoot.searchRequested()
-            }
-        }
-
-        // ========================================================
-        // Séparation
-        // ========================================================
-
-        Rectangle {
-            Layout.preferredWidth: 2
-            Layout.preferredHeight: 28
-
-            radius: 1
-
-            color: Theme.hairlineColor
-        }
-
-        // ========================================================
-        // Paramètres Nashi
+        // Réglages Nashi (dernier bouton du dock de la maquette)
         // ========================================================
 
         DockItem {
             iconName: "preferences-system"
-            tooltipText: "Réglages"
+            tooltipText: "Paramètres"
 
             accentColor: dockRoot.nashiAccent
             borderColor: dockRoot.nashiBorder
 
-            onClicked: {
-                AppLauncher.launch("org.nashi.Settings")
-            }
-        }
-
-        // ========================================================
-        // Calculatrice
-        // ========================================================
-
-        DockItem {
-            id: calcItem
-
-            iconName: "accessories-calculator"
-            tooltipText: "Calculatrice"
-
-            accentColor: dockRoot.nashiAccent
-            borderColor: dockRoot.nashiBorder
-
-            onClicked: dockRoot.popupRequested(
-                "calc",
-                calcItem.mapToItem(dockRoot, calcItem.width / 2, 0).x
-            )
-        }
-
-        // ========================================================
-        // Espaces (vue d'ensemble KWin)
-        // ========================================================
-
-        DockItem {
-            symbolIcon: "virtual-desktops-symbolic"
-            tooltipText: "Espaces"
-
-            accentColor: dockRoot.nashiAccent
-            borderColor: dockRoot.nashiBorder
-
-            onClicked: AppLauncher.toggleOverview()
-        }
-
-        // ========================================================
-        // Contrôles
-        // ========================================================
-
-        DockItem {
-            id: controlItem
-
-            symbolIcon: "view-media-equalizer-symbolic"
-            tooltipText: "Contrôles"
-
-            accentColor: dockRoot.nashiAccent
-            borderColor: dockRoot.nashiBorder
-
-            onClicked: dockRoot.popupRequested(
-                "control",
-                controlItem.mapToItem(dockRoot, controlItem.width / 2, 0).x
-            )
+            onClicked: AppLauncher.openSettings("")
         }
     }
 }

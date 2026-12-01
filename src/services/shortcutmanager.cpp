@@ -67,7 +67,7 @@ void ShortcutManager::registerVolumeActions()
 void ShortcutManager::registerLauncherAction()
 {
     m_launcherAction = new QAction(
-        QStringLiteral("Ouvrir la Library"),
+        QStringLiteral("Ouvrir le lanceur"),
         this
     );
 

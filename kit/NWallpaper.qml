@@ -4,9 +4,17 @@ import QtQuick.Shapes
 // Fond par défaut de Nashi DE 1.1 (maquette : #wall) : un dégradé
 // nuit / prune, deux halos radiaux et une grande vague inclinée. Il
 // est le même en clair et en sombre. Utilisé par le bureau et par
-// l'aperçu de Réglages > Fond d'écran (à n'importe quelle taille).
+// les aperçus de Réglages (à n'importe quelle taille).
+//
+// Avec une teinte (presetColor, préréglages de Réglages > Apparence),
+// le fond devient linear-gradient(145deg, teinte, #171e39), sans les
+// halos, comme les boutons « Fond d'écran » de la maquette ; la vague
+// reste.
 Item {
     id: wallpaper
+
+    property color presetColor: "transparent"
+    readonly property bool hasPreset: presetColor.a > 0
 
     clip: true
 
@@ -37,8 +45,16 @@ Item {
                 x2: baseGradient.width / 2 + baseGradient.dirX * baseGradient.halfLength
                 y2: baseGradient.height / 2 + baseGradient.dirY * baseGradient.halfLength
 
-                GradientStop { position: 0; color: "#202b50" }
-                GradientStop { position: 0.6; color: "#514269" }
+                GradientStop {
+                    position: 0
+                    color: wallpaper.hasPreset ? wallpaper.presetColor : "#202b50"
+                }
+                GradientStop {
+                    position: 0.6
+                    color: wallpaper.hasPreset
+                        ? Qt.tint(wallpaper.presetColor, "#99171e39")
+                        : "#514269"
+                }
                 GradientStop { position: 1; color: "#171e39" }
             }
 
@@ -97,6 +113,7 @@ Item {
 
     // Lilas, en haut à droite
     Wash {
+        visible: !wallpaper.hasPreset
         cx: 0.75
         cy: 0.15
         reach: 0.45
@@ -105,6 +122,7 @@ Item {
 
     // Bleu, en bas à gauche
     Wash {
+        visible: !wallpaper.hasPreset
         cx: 0.2
         cy: 0.8
         reach: 0.5

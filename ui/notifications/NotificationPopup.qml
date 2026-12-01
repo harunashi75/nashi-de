@@ -44,6 +44,18 @@ Rectangle {
             showNextNotification()
     }
 
+    // Ferme la bulle et oublie la file (un panneau s'ouvre au même
+    // endroit)
+    function dismiss() {
+        notificationQueue = []
+        hideTimer.stop()
+
+        if (opacity > 0)
+            hideAnimation.restart()
+        else
+            notificationActive = false
+    }
+
     function showNextNotification() {
         if (notificationQueue.length === 0) {
             notificationActive = false

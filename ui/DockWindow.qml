@@ -16,11 +16,6 @@ Window {
 
     signal toggleLauncher()
 
-    // Recherche : centre de la pastille en coordonnées écran
-    signal searchRequested(real screenX, real screenCenterY)
-
-    // Bulle au-dessus du dock : abscisse du bouton en coordonnées écran
-    signal popupRequested(string mode, real screenX)
     signal windowPickerRequested(
         var windows,
         string appName,
@@ -69,20 +64,6 @@ Window {
         anchors.horizontalCenter: parent.horizontalCenter
 
         onToggleLauncher: dockWindow.toggleLauncher()
-
-        onSearchRequested: dockWindow.searchRequested(
-            (shell.width - dock.width) / 2 + dock.searchCenterX(),
-            shell.height - dockWindow.bottomGap - dock.height / 2
-        )
-
-        onPopupRequested: function(mode, centerX) {
-            // Le dock est centré par le compositeur : son bord gauche
-            // est à (largeur écran - largeur dock) / 2.
-            dockWindow.popupRequested(
-                mode,
-                (shell.width - dock.width) / 2 + centerX
-            )
-        }
 
         onWindowPickerRequested:
             function(windows, appName, appIcon, desktopId) {

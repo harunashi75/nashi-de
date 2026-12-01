@@ -18,7 +18,13 @@ Window {
     property int rightOffset: 12
 
     function toggleNotifications() {
+        notificationPopup.dismiss()
         notificationCenter.toggle()
+    }
+
+    // Un panneau s'ouvre sous la barre : la bulle ne doit pas le cacher
+    function dismissToast() {
+        notificationPopup.dismiss()
     }
 
     function closeAll() {
@@ -26,14 +32,16 @@ Window {
     }
 
     function showNotification(notification) {
-        notificationPopup.showNotification(notification)
+        // Centre ouvert : la notification y apparaît déjà
+        if (!notificationCenter.visible)
+            notificationPopup.showNotification(notification)
     }
 
     // ------------------------------------------------------------
     // Fenêtre
     // ------------------------------------------------------------
 
-    readonly property int contentWidth: 360
+    readonly property int contentWidth: 350
 
     visible: notificationCenter.visible
              || notificationPopup.visible

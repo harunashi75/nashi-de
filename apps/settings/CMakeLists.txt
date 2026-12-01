@@ -26,7 +26,6 @@ qt_add_qml_module(nashi-settings
         qml/PageHeader.qml
         qml/SectionLabel.qml
         qml/SettingRow.qml
-        qml/PaletteCard.qml
         qml/AppearancePage.qml
         qml/SoundPage.qml
         qml/DisplayPage.qml

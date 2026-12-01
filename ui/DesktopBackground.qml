@@ -3,21 +3,28 @@ import NashiUI
 import NashiKit
 
 // Fond du bureau. Par défaut (Theme.wallpaper vide) : NWallpaper, le
-// fond de la maquette Nashi DE 1.1. Sinon, la couleur unie
-// ("color:#rrggbb") ou l'image choisie dans Réglages > Fond d'écran,
-// posée par-dessus en fondu.
+// fond de la maquette Nashi DE 1.1, ou l'un de ses dégradés
+// ("gradient:#rrggbb"). Sinon, la couleur unie ("color:#rrggbb") ou
+// l'image choisie dans Réglages, posée par-dessus en fondu.
 Item {
     id: desktopAtmosphere
 
     readonly property bool solidWallpaper:
         Theme.wallpaper.startsWith("color:")
 
+    readonly property bool gradientWallpaper:
+        Theme.wallpaper.startsWith("gradient:")
+
     readonly property bool imageWallpaper:
-        Theme.wallpaper !== "" && !solidWallpaper
+        Theme.wallpaper !== "" && !solidWallpaper && !gradientWallpaper
 
     // Fond par défaut, partagé avec l'aperçu de Réglages
     NWallpaper {
         anchors.fill: parent
+
+        presetColor: desktopAtmosphere.gradientWallpaper
+            ? Theme.wallpaper.substring(9)
+            : "transparent"
     }
 
     // ------------------------------------------------------------

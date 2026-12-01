@@ -3,9 +3,10 @@ import QtQuick.Layouts
 import NashiUI
 import NashiKit
 
-// Carte d'une notification dans le centre de notifications : icône,
-// application, heure, résumé, corps et bouton de suppression. Teintée
-// d'accent tant qu'elle n'est pas lue, bordée de rouge si urgente.
+// Une notification du centre de notifications (maquette Nashi DE 1.1 :
+// .note) : titre en gras, texte, heure en petit. Liseré d'accent tant
+// qu'elle n'est pas lue, rouge si elle est urgente ; × au survol pour
+// la retirer.
 //
 // `notification` : une entrée de NotificationManager.notifications.
 Rectangle {
@@ -13,187 +14,126 @@ Rectangle {
 
     required property var notification
 
-    property int urgency:
-        card.notification.urgency !== undefined
-            ? card.notification.urgency
-            : 1
+    readonly property int urgency:
+        notification.urgency !== undefined ? notification.urgency : 1
 
-    height: notificationContent.implicitHeight + 22
+    height: content.implicitHeight + 24
 
-    radius: 22
+    radius: 16
+    color: Theme.surfaceColor
 
-    color:
-        card.notification.read
-            ? Theme.cardColor
-            : Qt.rgba(
-                Theme.accentColor.r,
-                Theme.accentColor.g,
-                Theme.accentColor.b,
-                0.13
-            )
+    border.width: urgency === 2 || !notification.read ? 1 : 0
+    border.color: urgency === 2
+        ? Theme.dangerColor
+        : Theme.withAlpha(Theme.accentColor, 0.55)
 
-    border.color:
-        urgency === 2
-            ? Qt.rgba(
-                1.0,
-                0.35,
-                0.35,
-                0.55
-            )
-            : card.notification.read
-                ? Theme.hairlineColor
-                : Qt.rgba(
-                    Theme.accentColor.r,
-                    Theme.accentColor.g,
-                    Theme.accentColor.b,
-                    0.30
-                )
+    // « À l'instant », « Il y a 5 min », sinon l'heure
+    function age(timestamp) {
+        const minutes = Math.floor((Date.now() - timestamp) / 60000)
 
-    border.width:
-        urgency === 2 ? 1.5 : 1
+        if (minutes < 1)
+            return "À l'instant"
 
-    RowLayout {
-        id: notificationContent
+        if (minutes < 60)
+            return "Il y a " + minutes + " min"
 
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.top: parent.top
+        return Qt.formatTime(new Date(timestamp), "HH:mm")
+    }
 
-        anchors.margins: 11
+    ColumnLayout {
+        id: content
 
-        spacing: 10
-
-        // ========================================
-        // Icône
-        // ========================================
-
-        Rectangle {
-            Layout.preferredWidth: 34
-            Layout.preferredHeight: 34
-
-            Layout.alignment: Qt.AlignTop
-
-            radius: 14
-
-            color: Qt.rgba(
-                Theme.accentColor.r,
-                Theme.accentColor.g,
-                Theme.accentColor.b,
-                0.15
-            )
-
-            NIcon {
-                anchors.centerIn: parent
-
-                name: "notifications-symbolic"
-                tint: Theme.accentTextColor
-                size: 17
-            }
+        anchors {
+            left: parent.left
+            right: parent.right
+            top: parent.top
+            margins: 12
+            rightMargin: 30
         }
 
-        // ========================================
-        // Texte
-        // ========================================
-
-        ColumnLayout {
-            Layout.fillWidth: true
-            spacing: 3
-
-            RowLayout {
-                Layout.fillWidth: true
-
-                Text {
-                    Layout.fillWidth: true
-
-                    text: card.notification.appName
-
-                    color: Theme.mutedTextColor
-
-                    font.pixelSize: 9
-                    font.bold: true
-
-                    elide: Text.ElideRight
-                }
-
-                Text {
-                    text: {
-                        const date =
-                            new Date(
-                                card.notification.timestamp
-                            )
-
-                        return Qt.formatTime(
-                            date,
-                            "HH:mm"
-                        )
-                    }
-
-                    color: Theme.mutedTextColor
-                    font.pixelSize: 8
-                }
-            }
-
-            Text {
-                Layout.fillWidth: true
-
-                text: card.notification.summary
-
-                color: Theme.textColor
-
-                font.pixelSize: 12
-                font.bold: true
-
-                wrapMode: Text.Wrap
-            }
-
-            Text {
-                Layout.fillWidth: true
-
-                visible: card.notification.body !== ""
-
-                text: card.notification.body
-
-                color: Theme.mutedTextColor
-                font.pixelSize: 10
-
-                wrapMode: Text.Wrap
-            }
-        }
-
-        // ========================================
-        // Supprimer
-        // ========================================
+        spacing: 4
 
         Text {
-            Layout.alignment: Qt.AlignTop
+            Layout.fillWidth: true
 
+            text: card.notification.summary !== ""
+                ? card.notification.summary
+                : card.notification.appName
+
+            color: Theme.textColor
+            font.pixelSize: 14
+            font.weight: Font.Bold
+            wrapMode: Text.Wrap
+        }
+
+        Text {
+            Layout.fillWidth: true
+
+            visible: text !== ""
+            text: card.notification.body
+            textFormat: Text.PlainText
+
+            color: Theme.textColor
+            font.pixelSize: 13
+            wrapMode: Text.Wrap
+            maximumLineCount: 4
+            elide: Text.ElideRight
+        }
+
+        Text {
+            Layout.fillWidth: true
+
+            text: (card.notification.appName !== ""
+                    && card.notification.summary !== ""
+                        ? card.notification.appName + " · "
+                        : "")
+                + card.age(card.notification.timestamp)
+
+            color: Theme.mutedTextColor
+            font.pixelSize: 11
+            elide: Text.ElideRight
+        }
+    }
+
+    MouseArea {
+        id: hover
+
+        anchors.fill: parent
+        hoverEnabled: true
+        acceptedButtons: Qt.NoButton
+    }
+
+    // Retirer
+    Rectangle {
+        anchors.top: parent.top
+        anchors.right: parent.right
+        anchors.margins: 8
+
+        width: 22
+        height: 22
+        radius: 11
+
+        visible: hover.containsMouse || removeMouse.containsMouse
+
+        color: removeMouse.containsMouse
+            ? Theme.surfaceHoverColor
+            : "transparent"
+
+        Text {
+            anchors.centerIn: parent
             text: "×"
+            color: Theme.mutedTextColor
+            font.pixelSize: 16
+        }
 
-            color:
-                removeMouse.containsMouse
-                    ? Theme.accentColor
-                    : Theme.mutedTextColor
+        MouseArea {
+            id: removeMouse
 
-            font.pixelSize: 18
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
 
-            MouseArea {
-                id: removeMouse
-
-                anchors.fill: parent
-                anchors.margins: -6
-
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-
-                onClicked: {
-                    if (NotificationManager) {
-                        NotificationManager
-                            .removeNotification(
-                                card.notification.id
-                            )
-                    }
-                }
-            }
+            onClicked: NotificationManager.removeNotification(card.notification.id)
         }
     }
 }

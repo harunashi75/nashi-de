@@ -7,8 +7,9 @@ import QtQuick.Layouts
 import NashiKit
 import NashiSettings
 
-// Réglages Nashi (maquette : #settings) : navigation à gauche, page à
-// droite.
+// Réglages Nashi (maquette Nashi DE 1.1 : fenêtre « Paramètres ») :
+// navigation à gauche (Apparence, Réseau, Affichage, Son, À propos, et
+// les pages en plus rangées avant À propos), page à droite.
 NWindow {
     id: window
 
@@ -25,15 +26,15 @@ NWindow {
     property string page: "appearance"
 
     readonly property var pages: [
-        { id: "appearance", text: "Apparence", icon: "preferences-desktop-theme-symbolic" },
-        { id: "wallpaper", text: "Fond d'écran", icon: "preferences-desktop-wallpaper" },
-        { id: "network", text: "Réseau", icon: "network-wireless-symbolic" },
-        { id: "bluetooth", text: "Bluetooth", icon: "preferences-system-bluetooth-symbolic" },
-        { id: "sound", text: "Son", icon: "audio-volume-high-symbolic" },
-        { id: "display", text: "Écran", icon: "video-display-symbolic" },
-        { id: "shortcuts", text: "Raccourcis", icon: "preferences-desktop-keyboard-shortcut-symbolic" },
-        { id: "accessibility", text: "Accessibilité", icon: "preferences-desktop-accessibility-symbolic" },
-        { id: "about", text: "À propos", icon: "help-about-symbolic" }
+        { id: "appearance", text: "Apparence" },
+        { id: "network", text: "Réseau" },
+        { id: "bluetooth", text: "Bluetooth" },
+        { id: "display", text: "Affichage" },
+        { id: "sound", text: "Son" },
+        { id: "wallpaper", text: "Fond d'écran" },
+        { id: "shortcuts", text: "Raccourcis" },
+        { id: "accessibility", text: "Accessibilité" },
+        { id: "about", text: "À propos" }
     ]
 
     RowLayout {
@@ -42,10 +43,10 @@ NWindow {
             leftMargin: 18
             rightMargin: 8
             bottomMargin: 18
-            topMargin: 4
+            topMargin: 0
         }
 
-        spacing: 20
+        spacing: 15
 
         // ========================================================
         // Navigation
@@ -54,12 +55,12 @@ NWindow {
         // Largeur fixe : sans fillWidth: false, la colonne hériterait
         // du fillWidth de ses entrées et mangerait toute la place.
         ColumnLayout {
-            Layout.preferredWidth: 210
-            Layout.maximumWidth: 210
+            Layout.preferredWidth: 160
+            Layout.maximumWidth: 160
             Layout.fillWidth: false
             Layout.fillHeight: true
 
-            spacing: 6
+            spacing: 5
 
             Repeater {
                 model: window.pages
@@ -70,7 +71,6 @@ NWindow {
                     Layout.fillWidth: true
 
                     text: modelData.text
-                    iconName: modelData.icon
                     selected: window.page === modelData.id
 
                     onClicked: window.page = modelData.id
@@ -151,7 +151,9 @@ NWindow {
 
     Component {
         id: appearancePage
-        AppearancePage {}
+        AppearancePage {
+            onPageRequested: (id) => window.page = id
+        }
     }
 
     Component {

@@ -5,8 +5,8 @@ import org.kde.layershell 1.0 as LayerShell
 import NashiUI
 import NashiKit
 
-// Panneau d'état : calque plein écran sur la couche "Overlay", affiché
-// seulement quand il est ouvert ; un clic en dehors le ferme.
+// « Paramètres rapides » : calque plein écran sur la couche "Overlay",
+// affiché seulement quand il est ouvert ; un clic en dehors le ferme.
 Window {
     id: statusWindow
 
@@ -15,6 +15,9 @@ Window {
     // Haut du panneau (sous la barre du haut)
     property int topOffset: 78
     property alias powerMenuOpen: panel.powerMenuOpen
+    property alias doNotDisturb: panel.doNotDisturb
+
+    signal doNotDisturbToggled()
 
     function toggle() {
         open = !open
@@ -55,7 +58,7 @@ Window {
         onClicked: statusWindow.close()
     }
 
-    StatusPanel {
+    QuickPanel {
         id: panel
 
         // Sous la barre, aligné sur son bord droit
@@ -63,5 +66,6 @@ Window {
         y: statusWindow.topOffset
 
         onCloseRequested: statusWindow.close()
+        onDoNotDisturbToggled: statusWindow.doNotDisturbToggled()
     }
 }

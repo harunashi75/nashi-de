@@ -4,260 +4,128 @@ import QtQuick.Layouts
 import NashiUI
 import NashiKit
 
-// Nashi Library : la feuille d'applications de la maquette v10
-// (grand verre arrondi, titre à gauche, recherche à droite, tuiles
-// « icône / nom / catégorie »).
+// Lanceur (maquette Nashi DE 1.1 : #launcher), ouvert par le bouton ◉
+// du dock : recherche, « Applications », la grille des apps, puis
+// « Session locale » et le bouton Paramètres.
+// Clic : lancer ; clic droit sur une app : l'épingler au dock.
 Rectangle {
     id: launcherRoot
 
-    radius: 28
-    z: 99
-    visible: false
+    signal closeRequested()
 
-    color: Theme.strongGlassColor
+    width: 560
+    implicitHeight: column.implicitHeight + 40
+
+    radius: 28
+    color: Theme.panelColor
 
     border.color: Theme.borderColor
     border.width: 1
 
-    // ============================================================
-    // Ouverture / fermeture
-    // ============================================================
-
-    function toggle() {
-        launcherRoot.visible = !launcherRoot.visible
-
-        if (launcherRoot.visible)
-            prepare()
-    }
-
+    // Remet la recherche à zéro et donne le focus au champ
     function prepare() {
         searchInput.text = ""
         AppFilterModel.searchText = ""
+        appGrid.positionViewAtBeginning()
         searchInput.forceActiveFocus()
-        openAnimation.restart()
     }
 
-    function close() {
-        launcherRoot.visible = false
-    }
-
-    transform: [
-        Translate {
-            id: launcherTranslate
-            y: 0
-        },
-
-        Scale {
-            id: launcherScale
-
-            origin.x: launcherRoot.width / 2
-            origin.y: launcherRoot.height / 2
-
-            xScale: 1
-            yScale: 1
-        }
-    ]
-
-    ParallelAnimation {
-        id: openAnimation
-
-        NumberAnimation {
-            target: launcherRoot
-            property: "opacity"
-            from: 0
-            to: 1
-            duration: 220 * Theme.motionScale
-            easing.type: Easing.OutCubic
-        }
-
-        NumberAnimation {
-            target: launcherTranslate
-            property: "y"
-            from: 14
-            to: 0
-            duration: 260 * Theme.motionScale
-            easing.type: Easing.OutCubic
-        }
-
-        NumberAnimation {
-            target: launcherScale
-            property: "xScale"
-            from: 0.97
-            to: 1
-            duration: 260 * Theme.motionScale
-            easing.type: Easing.OutCubic
-        }
-
-        NumberAnimation {
-            target: launcherScale
-            property: "yScale"
-            from: 0.97
-            to: 1
-            duration: 260 * Theme.motionScale
-            easing.type: Easing.OutCubic
-        }
-    }
-
-    // Les clics sur la feuille ne doivent pas fermer la Library
+    // Les clics dans le panneau ne le ferment pas
     MouseArea {
         anchors.fill: parent
     }
 
-    // ============================================================
-    // Contenu
-    // ============================================================
-
     ColumnLayout {
-        anchors.fill: parent
-        anchors.margins: 28
+        id: column
 
-        spacing: 20
+        anchors {
+            left: parent.left
+            right: parent.right
+            top: parent.top
+            margins: 20
+        }
+
+        spacing: 0
 
         // ========================================================
-        // En-tête : titre à gauche, recherche à droite
+        // Recherche
+        // ========================================================
+
+        TextField {
+            id: searchInput
+
+            Layout.fillWidth: true
+            implicitHeight: 48
+
+            leftPadding: 16
+            rightPadding: 16
+
+            placeholderText: "Rechercher une application…"
+            placeholderTextColor: Theme.mutedTextColor
+
+            color: Theme.textColor
+            selectionColor: Theme.accentColor
+            selectedTextColor: Theme.inkColor
+            font.pixelSize: 14
+
+            selectByMouse: true
+
+            background: Rectangle {
+                radius: Theme.radiusPill
+                color: Theme.surfaceColor
+            }
+
+            onTextChanged: AppFilterModel.searchText = text
+
+            // Entrée : lance la première app trouvée
+            Keys.onReturnPressed: appGrid.launchFirst()
+            Keys.onEnterPressed: appGrid.launchFirst()
+            Keys.onEscapePressed: launcherRoot.closeRequested()
+        }
+
+        // ========================================================
+        // « Applications »
         // ========================================================
 
         RowLayout {
             Layout.fillWidth: true
-            spacing: 16
+            Layout.topMargin: 10
+            Layout.bottomMargin: 10
 
-            // Tuile de marque
-            Rectangle {
-                Layout.preferredWidth: 48
-                Layout.preferredHeight: 48
-
-                radius: 17
-
-                gradient: Gradient {
-                    orientation: Gradient.Horizontal
-
-                    GradientStop {
-                        position: 0
-                        color: Theme.accentSecondaryColor
-                    }
-
-                    GradientStop {
-                        position: 1
-                        color: Theme.accentColor
-                    }
-                }
-
-                Rectangle {
-                    anchors.centerIn: parent
-                    width: 14
-                    height: 14
-                    radius: 7
-                    color: Theme.inkColor
-                }
-            }
-
-            ColumnLayout {
-                spacing: 2
-
-                Text {
-                    text: "Nashi Library"
-
-                    color: Theme.textColor
-
-                    font.pixelSize: 28
-                    font.letterSpacing: -0.6
-                }
-
-                Text {
-                    text: "Toutes vos apps, un seul espace."
-
-                    color: Theme.mutedTextColor
-                    font.pixelSize: 13
-                }
-            }
-
-            Item {
+            Text {
                 Layout.fillWidth: true
+
+                text: "Applications"
+                color: Theme.textColor
+                font.pixelSize: 17
+                font.weight: Font.Bold
             }
 
-            // Recherche
-            Rectangle {
-                Layout.preferredWidth: 300
-                Layout.preferredHeight: 44
-
-                radius: 16
-
-                color: searchInput.activeFocus
-                    ? Theme.surfaceHoverColor
-                    : Theme.surfaceColor
-
-                border.width: searchInput.activeFocus ? 2 : 1
-                border.color: searchInput.activeFocus
-                    ? Theme.accentColor
-                    : Theme.hairlineColor
-
-                Behavior on color {
-                    ColorAnimation {
-                        duration: 130 * Theme.motionScale
-                    }
-                }
-
-                RowLayout {
-                    anchors.fill: parent
-                    anchors.leftMargin: 14
-                    anchors.rightMargin: 12
-
-                    spacing: 10
-
-                    NIcon {
-                        name: "system-search-symbolic"
-                        tint: Theme.mutedTextColor
-                        size: 17
-                    }
-
-                    TextField {
-                        id: searchInput
-
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
-
-                        placeholderText: "Rechercher une app…"
-                        placeholderTextColor: Theme.mutedTextColor
-
-                        color: Theme.textColor
-                        font.pixelSize: 14
-
-                        background: null
-                        selectByMouse: true
-
-                        onTextChanged: {
-                            AppFilterModel.searchText = text
-                        }
-
-                        Keys.onEscapePressed: launcherRoot.close()
-                    }
-
-                    Text {
-                        text: "Échap"
-
-                        color: Theme.subtleTextColor
-                        font.pixelSize: 10
-                    }
-                }
+            Text {
+                text: "Nashi DE"
+                color: Theme.mutedTextColor
+                font.pixelSize: 12
             }
         }
 
         // ========================================================
-        // Grille d'applications
+        // Tuiles (maquette : .tiles, minmax(105px, 1fr))
         // ========================================================
 
         GridView {
             id: appGrid
 
             Layout.fillWidth: true
-            Layout.fillHeight: true
+            Layout.preferredHeight: Math.min(
+                Math.max(1, Math.ceil(count / columns)) * cellHeight,
+                3 * cellHeight
+            )
 
-            // Colonnes adaptatives (comme minmax(115px, 1fr))
             readonly property int columns:
-                Math.max(3, Math.floor(width / 128))
+                Math.max(1, Math.floor((width + 10) / 115))
 
-            cellWidth: Math.floor(width / columns)
-            cellHeight: 138
+            cellWidth: width / columns
+            cellHeight: 112
 
             clip: true
             model: AppFilterModel
@@ -269,11 +137,19 @@ Rectangle {
                 width: 6
             }
 
+            function launchFirst() {
+                if (count === 0)
+                    return
+
+                currentIndex = 0
+                currentItem.launch()
+            }
+
             delegate: AppTile {
                 width: appGrid.cellWidth
                 height: appGrid.cellHeight
 
-                onLaunched: launcherRoot.close()
+                onLaunched: launcherRoot.closeRequested()
             }
 
             Text {
@@ -291,30 +167,54 @@ Rectangle {
         }
 
         // ========================================================
-        // Pied : aide
+        // Session et Paramètres (maquette : .row)
         // ========================================================
 
         RowLayout {
             Layout.fillWidth: true
+            Layout.topMargin: 10
 
-            Text {
+            Row {
                 Layout.fillWidth: true
+                spacing: 10
 
-                text: appGrid.count + (
-                    appGrid.count === 1
-                        ? " application"
-                        : " applications"
-                )
+                // ◉
+                Rectangle {
+                    anchors.verticalCenter: parent.verticalCenter
 
-                color: Theme.subtleTextColor
-                font.pixelSize: 11
+                    width: 16
+                    height: 16
+                    radius: 8
+
+                    color: "transparent"
+                    border.color: Theme.accentColor
+                    border.width: 2
+
+                    Rectangle {
+                        anchors.centerIn: parent
+                        width: 7
+                        height: 7
+                        radius: 3.5
+                        color: Theme.accentColor
+                    }
+                }
+
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+
+                    text: "Session locale"
+                    color: Theme.textColor
+                    font.pixelSize: 14
+                }
             }
 
-            Text {
-                text: "Clic droit pour épingler une application"
+            PanelButton {
+                text: "Paramètres"
 
-                color: Theme.subtleTextColor
-                font.pixelSize: 11
+                onClicked: {
+                    launcherRoot.closeRequested()
+                    AppLauncher.openSettings("")
+                }
             }
         }
     }

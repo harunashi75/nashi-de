@@ -128,30 +128,15 @@ qt_add_qml_module(nashi-desktop
         ui/launcher/AppTile.qml
         ui/HeroClock.qml
         ui/LauncherWindow.qml
-        ui/CalculatorPopup.qml
-        ui/StatusPanel.qml
-        ui/statuspanel/StatusTile.qml
-        ui/statuspanel/StatusPowerButton.qml
-        ui/statuspanel/StatusMenuRow.qml
         ui/StatusPanelWindow.qml
-        ui/DockPopupWindow.qml
-        ui/SearchWindow.qml
         ui/VolumeOsdWindow.qml
         ui/DesktopMenuWindow.qml
         ui/TopWindow.qml
-        ui/QuickSettings.qml
+        ui/QuickPanel.qml
+        ui/panel/PanelButton.qml
         ui/WindowPicker.qml
         ui/picker/WindowCard.qml
         ui/picker/WindowCardButton.qml
-
-        ui/quicksettings/NetworkCard.qml
-        ui/quicksettings/AppearanceCard.qml
-        ui/quicksettings/PaletteRow.qml
-        ui/quicksettings/BluetoothDevices.qml
-        ui/quicksettings/FocusCard.qml
-        ui/quicksettings/VolumeSlider.qml
-        ui/quicksettings/BrightnessSlider.qml
-        ui/quicksettings/BluetoothCard.qml
 
         ui/notifications/NotificationCenter.qml
         ui/notifications/NotificationCard.qml

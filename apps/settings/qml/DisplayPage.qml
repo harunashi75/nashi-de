@@ -1,16 +1,31 @@
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Window
 
 import NashiKit
 import NashiSettings
 
-// Écran : luminosité (même contrôle que le shell)
+// Affichage (maquette Nashi DE 1.1 : settings('Affichage')) :
+// résolution de l'écran, puis la luminosité (même contrôle que le
+// shell)
 ColumnLayout {
     spacing: 10
 
     PageHeader {
-        title: "Écran"
-        subtitle: "Luminosité de l'écran."
+        title: "Affichage"
+    }
+
+    NCard {
+        Layout.fillWidth: true
+
+        Text {
+            text: "Résolution : "
+                + Math.round(Screen.width * Screen.devicePixelRatio)
+                + " × "
+                + Math.round(Screen.height * Screen.devicePixelRatio)
+            color: Theme.textColor
+            font.pixelSize: 14
+        }
     }
 
     NCard {

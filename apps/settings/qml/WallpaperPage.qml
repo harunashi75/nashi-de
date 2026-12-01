@@ -251,6 +251,7 @@ ColumnLayout {
         Tile {
             readonly property bool custom: page.current !== ""
                 && !page.current.startsWith("color:")
+                && !page.current.startsWith("gradient:")
                 && !WallpaperLibrary.images.some(i => i.path === page.current)
 
             visible: custom

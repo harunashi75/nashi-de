@@ -5,22 +5,36 @@ import org.kde.layershell 1.0 as LayerShell
 import NashiUI
 import NashiKit
 
-// Lanceur d'applications : calque plein écran sur la couche "Overlay",
-// affiché seulement quand il est ouvert. Il prend le clavier en
-// exclusivité (la saisie marche sans cliquer d'abord) et un clic en
-// dehors le ferme.
+// Lanceur : calque plein écran sur la couche "Overlay", affiché
+// seulement quand il est ouvert. Le panneau est centré au-dessus du
+// dock (maquette : bottom 90px). Il prend le clavier en exclusivité
+// (la saisie marche sans cliquer d'abord) et un clic en dehors le
+// ferme.
 Window {
     id: launcherWindow
 
+    // Distance entre le bas de l'écran et le bas du panneau
+    property int bottomOffset: 90
+
+    property bool opened: false
+
     function toggle() {
-        launcher.toggle()
+        if (opened)
+            close()
+        else
+            open()
+    }
+
+    function open() {
+        opened = true
+        launcher.prepare()
     }
 
     function close() {
-        launcher.close()
+        opened = false
     }
 
-    visible: launcher.visible
+    visible: opened
     title: "Nashi Launcher"
     color: "transparent"
     flags: Qt.Window | Qt.FramelessWindowHint
@@ -37,37 +51,40 @@ Window {
     LayerShell.Window.keyboardInteractivity:
         LayerShell.Window.KeyboardInteractivityExclusive
 
-    // Voile léger + clic en dehors pour fermer
-    Rectangle {
+    // Clic en dehors : ferme
+    MouseArea {
         anchors.fill: parent
 
-        color: Qt.rgba(0.08, 0.08, 0.13, launcher.visible ? 0.28 : 0)
-
-        Behavior on color {
-            ColorAnimation {
-                duration: 160 * Theme.motionScale
-            }
-        }
-
-        MouseArea {
-            anchors.fill: parent
-
-            onClicked: launcher.close()
-        }
+        onClicked: launcherWindow.close()
     }
 
-    // Même géométrie que la maquette : 90 px en haut, 125 px en bas
-    // (place du dock), 980 px de large au maximum.
     Launcher {
         id: launcher
 
-        width: Math.min(
-            980,
-            parent.width - 2 * Math.max(parent.width * 0.05, 35)
-        )
-        height: Math.max(360, parent.height - 90 - 125)
+        width: Math.min(560, parent.width * 0.94)
+        height: implicitHeight
 
         anchors.horizontalCenter: parent.horizontalCenter
-        y: 90
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: launcherWindow.bottomOffset
+
+        opacity: launcherWindow.opened ? 1 : 0
+        scale: launcherWindow.opened ? 1 : 0.97
+        transformOrigin: Item.Bottom
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: Theme.motionFast
+            }
+        }
+
+        Behavior on scale {
+            NumberAnimation {
+                duration: Theme.motionFast
+                easing.type: Easing.OutCubic
+            }
+        }
+
+        onCloseRequested: launcherWindow.close()
     }
 }

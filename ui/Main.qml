@@ -171,6 +171,10 @@ Window {
     Connections {
         target: Shortcuts
 
+        function onClipboardRequested() {
+            rootWindow.toggleStatusPanel("clipboard")
+        }
+
         function onLauncherRequested() {
             rootWindow.toggleLauncher()
         }

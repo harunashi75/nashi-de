@@ -12,6 +12,7 @@ public:
     explicit AppLauncher(QObject *parent = nullptr);
 
     Q_INVOKABLE void launch(const QString &desktopId);
+    Q_INVOKABLE void launchFirstAvailable(const QStringList &desktopIds);
 
     // Affiche / masque l'effet « Overview » de KWin (vue des espaces).
     Q_INVOKABLE void toggleOverview();

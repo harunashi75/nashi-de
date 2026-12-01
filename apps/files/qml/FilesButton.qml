@@ -1,0 +1,34 @@
+import QtQuick
+import QtQuick.Controls
+import NashiKit
+
+Button {
+    id: button
+
+    property bool selected: false
+
+    implicitWidth: Math.max(34, implicitContentWidth + 20)
+    implicitHeight: 36
+    padding: 0
+    hoverEnabled: true
+    Accessible.name: text
+    ToolTip.visible: hovered && ToolTip.text !== ""
+    ToolTip.delay: 500
+
+    contentItem: Text {
+        text: button.text
+        color: button.selected ? Theme.inkColor : Theme.textColor
+        font.pixelSize: 14
+        horizontalAlignment: Text.AlignHCenter
+        verticalAlignment: Text.AlignVCenter
+        opacity: button.enabled ? 1 : 0.48
+    }
+
+    background: Rectangle {
+        radius: 16
+        color: button.selected ? Theme.accentColor
+            : button.hovered ? Theme.surfaceHoverColor : Theme.surfaceColor
+        border.width: button.visualFocus ? 2 : 0
+        border.color: Theme.accentColor
+    }
+}

@@ -61,6 +61,17 @@ void AppLauncher::launch(const QString &desktopId)
     job->start();
 }
 
+void AppLauncher::launchFirstAvailable(const QStringList &desktopIds)
+{
+    for (const QString &id : desktopIds) {
+        if (KService::serviceByDesktopName(id)) {
+            launch(id);
+            return;
+        }
+    }
+    qWarning() << "Nashi: aucune application disponible parmi" << desktopIds;
+}
+
 void AppLauncher::recordLaunch(const QString &desktopId)
 {
     QSettings settings;

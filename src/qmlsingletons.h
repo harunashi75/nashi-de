@@ -25,6 +25,7 @@
 #include "controls/powercontrol.h"
 #include "controls/workspacecontrol.h"
 #include "favoritesmanager.h"
+#include "managers/clipboardhistory.h"
 #include "managers/notificationmanager.h"
 #include "services/shortcutmanager.h"
 #include "services/trayservice.h"
@@ -142,6 +143,14 @@ struct TrayServiceSingleton : QmlSingleton<TrayService>
     QML_NAMED_ELEMENT(TrayService)
 };
 
+
+struct ClipboardHistorySingleton : QmlSingleton<ClipboardHistory>
+{
+    Q_GADGET
+    QML_FOREIGN(ClipboardHistory)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(ClipboardHistory)
+};
 
 struct NotificationManagerSingleton : QmlSingleton<NotificationManager>
 {

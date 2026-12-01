@@ -185,7 +185,8 @@ int main(int argc, char *argv[])
     if (nashiSession)
         trayService.start();
 
-    ShortcutManager shortcutManager;
+    ClipboardHistory clipboardHistory(nashiSession, &app);
+    ShortcutManager shortcutManager(clipboardHistory.available());
 
     appFilterModel.setSourceModel(&appListModel);
     appSearchModel.setSourceModel(&appListModel);
@@ -213,6 +214,7 @@ int main(int argc, char *argv[])
     WorkspaceControlSingleton::setInstance(&workspaceControl);
     TaskManagerSingleton::setInstance(&taskManager);
     FavoritesManagerSingleton::setInstance(&favoritesManager);
+    ClipboardHistorySingleton::setInstance(&clipboardHistory);
     NotificationManagerSingleton::setInstance(&notificationManager);
     TrayServiceSingleton::setInstance(&trayService);
     ShortcutsSingleton::setInstance(&shortcutManager);

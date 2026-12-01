@@ -29,12 +29,13 @@ class ShortcutManager : public QObject
     )
 
 public:
-    explicit ShortcutManager(QObject *parent = nullptr);
+    explicit ShortcutManager(bool clipboardHistoryAvailable, QObject *parent = nullptr);
 
     QString launcherShortcut() const;
 
 signals:
     void launcherRequested();
+    void clipboardRequested();
     void launcherShortcutChanged();
 
     // Pas en pourcentage : positif pour monter, négatif pour baisser

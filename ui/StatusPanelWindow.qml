@@ -77,6 +77,7 @@ Window {
 
             readonly property int sideInset: parent.width < 650 ? 8 : Theme.desktopSideInset
             readonly property int preferredWidth: statusWindow.page === "session" ? 260
+                : statusWindow.page === "clipboard" ? 380
                 : statusWindow.page === "calendar" ? 340
                 : statusWindow.page === "dock" ? 235 : 350
 
@@ -84,6 +85,7 @@ Window {
                 switch (statusWindow.page) {
                 case "quick": return quick
                 case "calendar": return calendar
+                case "clipboard": return clipboard
                 case "session": return session
                 case "overview": return overview
                 case "dock": return dockMenu
@@ -96,6 +98,13 @@ Window {
     Component {
         id: quick
         QuickPanel { onCloseRequested: statusWindow.close() }
+    }
+    Component {
+        id: clipboard
+        ClipboardPanel {
+            maximumListHeight: Math.max(45, Math.min(360, statusWindow.height - statusWindow.topOffset - 130))
+            onCloseRequested: statusWindow.close()
+        }
     }
     Component {
         id: calendar

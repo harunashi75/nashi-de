@@ -20,7 +20,7 @@ Window {
 
     readonly property bool compact: width < 650
     readonly property string icons: "qrc:/qt/qml/NashiKit/icons/shell-"
-    readonly property int trayLimit: Math.max(0, Math.min(6, Math.floor((width - 630) / 40)))
+    readonly property int trayLimit: Math.max(0, Math.min(6, Math.floor((width - 680) / 40)))
     readonly property var activeTrayItems: TrayService.items.filter(item => !item.passive)
     readonly property var trayOverflow: activeTrayItems.slice(trayLimit)
         .concat(TrayService.items.filter(item => item.passive))
@@ -169,7 +169,9 @@ Window {
         ShellButton {
             id: clock
 
-            anchors.centerIn: parent
+            anchors.verticalCenter: parent.verticalCenter
+            x: Math.min(Math.max((bar.width - width) / 2, workspaceRow.x + workspaceRow.width + 4),
+                        statusButtons.x - width - 4)
             implicitWidth: implicitContentWidth + (topWindow.compact ? 10 : 22)
             quiet: true
             text: (bar.width >= 780
@@ -181,6 +183,7 @@ Window {
         }
 
         Row {
+            id: statusButtons
             anchors.right: parent.right
             anchors.rightMargin: topWindow.compact ? 5 : 10
             anchors.verticalCenter: parent.verticalCenter
@@ -202,6 +205,13 @@ Window {
                 icon.name: "go-down-symbolic"
                 label: "Afficher les icônes d’applications"
                 onClicked: topWindow.showTrayOverflow()
+            }
+
+            IconButton {
+                visible: ClipboardHistory.available
+                iconKey: "clipboard"
+                label: "Historique du presse-papiers"
+                onClicked: topWindow.openPanel("clipboard")
             }
 
             IconButton {

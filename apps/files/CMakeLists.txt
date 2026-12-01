@@ -1,0 +1,29 @@
+qt_add_executable(nashi-files main.cpp)
+
+qt_add_qml_module(nashi-files
+    URI NashiFiles
+    VERSION 1.0
+    SOURCES
+        directorymodel.h directorymodel.cpp
+        fileactions.h fileactions.cpp
+    QML_FILES
+        qml/Main.qml
+        qml/FolderPane.qml
+        qml/FilesButton.qml
+)
+
+qt_add_resources(nashi-files "nashi_files_icon"
+    PREFIX "/nashi/icons"
+    BASE "."
+    FILES org.nashi.Files.svg
+)
+
+target_link_libraries(nashi-files PRIVATE nashi-kitplugin Qt6::Quick Qt6::QuickControls2 KF6::KIOCore KF6::KIOGui)
+target_compile_definitions(nashi-files PRIVATE
+    NASHI_TERMINAL_BIN="${CMAKE_INSTALL_FULL_BINDIR}/nashi-terminal"
+)
+
+configure_file(org.nashi.Files.desktop.in org.nashi.Files.desktop @ONLY)
+install(TARGETS nashi-files RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.nashi.Files.desktop" DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(FILES org.nashi.Files.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)

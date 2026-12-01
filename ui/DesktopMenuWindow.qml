@@ -40,12 +40,12 @@ Window {
         {
             text: "Ouvrir les fichiers",
             icon: "system-file-manager-symbolic",
-            run: function() { AppLauncher.launch("org.kde.dolphin") }
+            run: function() { AppLauncher.launchFirstAvailable(["org.nashi.Files", "org.kde.dolphin", "org.gnome.Nautilus"]) }
         },
         {
             text: "Ouvrir le terminal",
             icon: "utilities-terminal-symbolic",
-            run: function() { AppLauncher.launch("org.kde.konsole") }
+            run: function() { AppLauncher.launchFirstAvailable(["org.nashi.Terminal", "org.kde.konsole", "org.gnome.Console"]) }
         },
         { separator: true },
         {

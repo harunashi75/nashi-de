@@ -20,7 +20,7 @@ constexpr int VolumeStep = 5;
 constexpr int VolumeSmallStep = 1;
 }
 
-ShortcutManager::ShortcutManager(QObject *parent)
+ShortcutManager::ShortcutManager(bool clipboardHistoryAvailable, QObject *parent)
     : QObject(parent)
 {
     // Sous une session Plasma, plasma-pa gère déjà ces touches : les
@@ -33,6 +33,15 @@ ShortcutManager::ShortcutManager(QObject *parent)
         registerVolumeActions();
 
     registerLauncherAction();
+
+    if (clipboardHistoryAvailable) {
+        auto *action = new QAction(QStringLiteral("Afficher l’historique du presse-papiers"), this);
+        action->setObjectName(QStringLiteral("clipboard-history"));
+        action->setProperty("componentName", QStringLiteral("nashi-desktop"));
+        action->setProperty("componentDisplayName", QStringLiteral("Nashi"));
+        connect(action, &QAction::triggered, this, &ShortcutManager::clipboardRequested);
+        KGlobalAccel::self()->setGlobalShortcut(action, QKeySequence(Qt::MetaModifier | Qt::Key_V));
+    }
 }
 
 void ShortcutManager::registerVolumeActions()

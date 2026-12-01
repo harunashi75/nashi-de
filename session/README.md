@@ -12,13 +12,15 @@ Puis, à l'écran de connexion, choisir **Nashi DE** dans le sélecteur de sessi
 
 Pour les fonctions d'énergie et de verrouillage, installer aussi
 PowerDevil et KScreenLocker de Plasma 6, avec leurs modules de réglages
-accessibles via `kcmshell6`.
+accessibles via `kcmshell6`. Nashi Terminal utilise le composant Konsole
+fourni par le paquet **Konsole**.
 
 Ce qui est installé (préfixe `/usr/local` par défaut) :
 
 | Fichier | Emplacement |
 |---|---|
 | shell | `bin/nashi-desktop` |
+| applications | `bin/nashi-files`, `bin/nashi-terminal`, `bin/nashi-settings` |
 | lanceur de session | `bin/startnashi` |
 | préparation de session | `libexec/nashi-session-run` |
 | script KWin | `share/nashi/kwin/nashi-bridge/` |
@@ -108,6 +110,19 @@ fcitx5. Pour changer, ajouter dans `~/.config/Nashi/Nashi.conf` :
     launcher=Alt+Space
 
 ou le modifier dans Réglages système > Raccourcis > Nashi.
+
+## Fichiers, terminal et presse-papiers
+
+**Nashi Files** et **Nashi Terminal** sont accessibles dans le lanceur et
+depuis le menu du bureau. Nashi Files affiche jusqu’à quatre dossiers à
+la fois. La recherche et la barre de chemin agissent sur la vue
+sélectionnée. Dans le menu du dossier, **Ouvrir dans Nashi Terminal**
+démarre un shell dans ce dossier.
+
+L’icône **Presse-papiers** de la barre du haut ouvre jusqu’à 25 textes
+récents de la session Nashi. Le raccourci est **Meta+V** s’il est libre. Sélectionner une
+entrée la replace dans le presse-papiers. Le panneau permet aussi de
+retirer une entrée, de vider tout l’historique ou de suspendre la capture.
 
 ## Énergie et verrouillage
 

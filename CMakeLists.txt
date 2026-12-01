@@ -16,6 +16,7 @@ find_package(Qt6 REQUIRED COMPONENTS
     Gui
     Quick
     QuickControls2
+    Widgets
     DBus
 )
 
@@ -23,6 +24,8 @@ find_package(KF6Config REQUIRED)
 find_package(KF6Service REQUIRED)
 find_package(KF6KIO REQUIRED)
 find_package(KF6GlobalAccel REQUIRED)
+find_package(KF6Parts REQUIRED)
+find_package(KF6GuiAddons REQUIRED)
 
 # REQUIRES 6.5 : les modules QML sont embarqués sous qrc:/qt/qml/,
 # chemin d'import par défaut. Sans ça, le qmldir finit sous :/NashiUI/
@@ -100,6 +103,9 @@ qt_add_executable(nashi-desktop
     src/favoritesmanager.h
     src/favoritesmanager.cpp
 
+    src/managers/clipboardhistory.h
+    src/managers/clipboardhistory.cpp
+
     src/managers/notificationmanager.h
     src/managers/notificationmanager.cpp
 
@@ -138,6 +144,7 @@ qt_add_qml_module(nashi-desktop
         ui/LauncherWindow.qml
         ui/StatusPanelWindow.qml
         ui/CalendarPanel.qml
+        ui/ClipboardPanel.qml
         ui/SessionPanel.qml
         ui/OverviewPanel.qml
         ui/ShellButton.qml
@@ -182,6 +189,7 @@ target_link_libraries(nashi-desktop
         KF6::KIOCore
         KF6::KIOGui
         KF6::GlobalAccel
+        KF6::GuiAddons
 )
 
 # ============================================================
@@ -334,6 +342,8 @@ install(FILES LICENSE
 # ============================================================
 
 add_subdirectory(apps/settings)
+add_subdirectory(apps/terminal)
+add_subdirectory(apps/files)
 
 # ============================================================
 # Tests : cmake --build build && ctest --test-dir build

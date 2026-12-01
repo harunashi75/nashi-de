@@ -10,6 +10,7 @@ Item {
     height: Theme.dockButtonSize
 
     property string iconName: ""
+    property url iconSource: ""
     property string fallbackText: "❓"
 
     // Icône symbolique du thème (monochrome, teintée), pour les
@@ -78,6 +79,7 @@ Item {
             height: 32
 
             icon.name: itemRoot.iconName
+            icon.source: itemRoot.iconSource
             icon.width: 26
             icon.height: 26
             icon.color: "transparent"
@@ -85,8 +87,7 @@ Item {
             background: null
             enabled: false
 
-            visible:
-                itemRoot.iconName !== ""
+            visible: itemRoot.iconName !== "" || itemRoot.iconSource.toString() !== ""
         }
 
         // ========================================================

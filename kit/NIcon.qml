@@ -7,6 +7,7 @@ Button {
     id: root
 
     property string name: ""
+    property url source: ""
     property color tint: "#888888"
     property int size: 18
 
@@ -14,6 +15,7 @@ Button {
     implicitHeight: size
 
     icon.name: root.name
+    icon.source: root.source
     icon.width: root.size
     icon.height: root.size
     icon.color: root.tint

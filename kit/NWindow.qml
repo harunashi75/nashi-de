@@ -18,6 +18,7 @@ Window {
     id: win
 
     property string iconName: ""
+    property url iconSource: ""
 
     // Contenu : sous la barre de titre
     default property alias content: body.data
@@ -91,10 +92,11 @@ Window {
                 NIcon {
                     anchors.verticalCenter: parent.verticalCenter
 
-                    visible: win.iconName !== ""
+                    visible: win.iconName !== "" || win.iconSource.toString() !== ""
                     name: win.iconName
-                    tint: Theme.accentTextColor
-                    size: 17
+                    source: win.iconSource
+                    tint: win.iconSource.toString() === "" ? Theme.accentTextColor : "transparent"
+                    size: win.iconSource.toString() === "" ? 17 : 20
                 }
 
                 Text {

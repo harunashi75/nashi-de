@@ -14,7 +14,7 @@ NWindow {
     id: window
 
     title: "Réglages Nashi"
-    iconName: "preferences-system-symbolic"
+    iconSource: "qrc:/nashi/icons/org.nashi.Settings.svg"
 
     width: 940
     height: 680

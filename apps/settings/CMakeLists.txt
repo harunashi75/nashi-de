@@ -44,6 +44,12 @@ qt_add_qml_module(nashi-settings
         qml/ShortcutRecorder.qml
 )
 
+qt_add_resources(nashi-settings "nashi_settings_icon"
+    PREFIX "/nashi/icons"
+    BASE "icons"
+    FILES icons/org.nashi.Settings.svg
+)
+
 target_link_libraries(nashi-settings
     PRIVATE
         nashi-logic
@@ -76,4 +82,8 @@ install(TARGETS nashi-settings
 
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.nashi.Settings.desktop
     DESTINATION ${CMAKE_INSTALL_DATADIR}/applications
+)
+
+install(FILES icons/org.nashi.Settings.svg
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps
 )

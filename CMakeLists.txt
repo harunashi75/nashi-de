@@ -152,6 +152,12 @@ qt_add_qml_module(nashi-desktop
         ui/notifications/NotificationPopup.qml
 )
 
+qt_add_resources(nashi-desktop "nashi_settings_icon"
+    PREFIX "/nashi/icons"
+    BASE "apps/settings/icons"
+    FILES apps/settings/icons/org.nashi.Settings.svg
+)
+
 target_include_directories(nashi-desktop
     PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/src

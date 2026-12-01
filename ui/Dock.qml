@@ -154,8 +154,8 @@ Rectangle {
         // ========================================================
 
         DockItem {
-            iconName: "preferences-system"
-            tooltipText: "Paramètres"
+            iconSource: "qrc:/nashi/icons/org.nashi.Settings.svg"
+            tooltipText: "Réglages Nashi"
 
             accentColor: dockRoot.nashiAccent
             borderColor: dockRoot.nashiBorder

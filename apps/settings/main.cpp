@@ -29,7 +29,7 @@ int main(int argc, char *argv[])
     // Relie la fenêtre à org.nashi.Settings.desktop (icône du dock,
     // regroupement des fenêtres par le shell)
     QGuiApplication::setDesktopFileName(QStringLiteral("org.nashi.Settings"));
-    QGuiApplication::setWindowIcon(QIcon::fromTheme(QStringLiteral("preferences-system")));
+    QGuiApplication::setWindowIcon(QIcon(QStringLiteral(":/nashi/icons/org.nashi.Settings.svg")));
 
     // Style « Basic » : les apps Nashi dessinent tout elles-mêmes
     // (NashiKit), sans hériter de Breeze.

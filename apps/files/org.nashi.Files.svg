@@ -1,5 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="3" y="3" width="58" height="58" rx="19" fill="#21183d"/>
-  <path d="M16 22h13l5 5h14v17H16z" fill="#b7a8ff" stroke="#b7a8ff" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M17 29h29" stroke="#21183d" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="tile" x1="6" y1="3" x2="54" y2="61" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#39324f"/>
+      <stop offset="1" stop-color="#20212b"/>
+    </linearGradient>
+    <linearGradient id="folder" x1="19" y1="25" x2="47" y2="48" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#daeaff"/>
+      <stop offset="1" stop-color="#a8d2ff"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="3" y="3" width="58" height="58" rx="18" fill="url(#tile)"
+        stroke="#b7a8ff" stroke-opacity=".5" stroke-width="1.5"/>
+  <path d="M13 22a4 4 0 0 1 4-4h9l5 5h16a4 4 0 0 1 4 4v13H13z" fill="#769ed2"/>
+  <path d="M13 29a4 4 0 0 1 4-4h30a4 4 0 0 1 4 4v13a5 5 0 0 1-5 5H18a5 5 0 0 1-5-5z"
+        fill="url(#folder)"/>
+  <path d="M20 34h12" fill="none" stroke="#456492" stroke-width="2.5" stroke-linecap="round"/>
 </svg>

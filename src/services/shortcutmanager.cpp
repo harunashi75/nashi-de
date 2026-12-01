@@ -4,6 +4,8 @@
 
 #include <QAction>
 #include <QDebug>
+#include <QDBusConnection>
+#include <QDBusConnectionInterface>
 #include <QDir>
 #include <QFileInfo>
 #include <QKeySequence>
@@ -20,6 +22,20 @@ constexpr int VolumeSmallStep = 1;
 
 ShortcutManager::ShortcutManager(QObject *parent)
     : QObject(parent)
+{
+    // Sous une session Plasma, plasma-pa gère déjà ces touches : les
+    // reprendre les volerait aux boutons de volume de KDE.
+    const auto *bus = QDBusConnection::sessionBus().interface();
+    const bool plasmaRunning = bus
+        && bus->isServiceRegistered(QStringLiteral("org.kde.plasmashell"));
+
+    if (!plasmaRunning)
+        registerVolumeActions();
+
+    registerLauncherAction();
+}
+
+void ShortcutManager::registerVolumeActions()
 {
     registerVolumeAction(
         QStringLiteral("increase_volume"),
@@ -46,7 +62,10 @@ ShortcutManager::ShortcutManager(QObject *parent)
         QStringLiteral("Mute"),
         QKeySequence(Qt::Key_VolumeMute)
     );
+}
 
+void ShortcutManager::registerLauncherAction()
+{
     m_launcherAction = new QAction(
         QStringLiteral("Ouvrir la Library"),
         this

@@ -45,6 +45,8 @@ private:
     QString configuredLauncherShortcut() const;
     void applyLauncherShortcut();
     void watchSettings();
+    void registerVolumeActions();
+    void registerLauncherAction();
 
     void registerVolumeAction(
         const QString &name,

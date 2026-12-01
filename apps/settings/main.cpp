@@ -10,6 +10,7 @@
 #include "controls/bluetoothcontrol.h"
 #include "controls/displaycontrol.h"
 #include "controls/networkcontrol.h"
+#include "controls/powercontrol.h"
 #include "controls/wifinetworks.h"
 #include "settingssingletons.h"
 
@@ -43,10 +44,12 @@ int main(int argc, char *argv[])
     NetworkControl networkControl;
     WifiNetworks wifiNetworks;
     BluetoothControl bluetoothControl;
+    PowerControl powerControl;
 
     NetworkControlSingleton::setInstance(&networkControl);
     WifiNetworksSingleton::setInstance(&wifiNetworks);
     BluetoothControlSingleton::setInstance(&bluetoothControl);
+    PowerControlSingleton::setInstance(&powerControl);
 
     // --page <id> : page ouverte au lancement (menu du bureau du shell,
     // « Paramètres d'affichage » → display)

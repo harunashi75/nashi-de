@@ -22,9 +22,12 @@ class PowerControl : public QObject
     Q_PROPERTY(bool canSuspend READ canSuspend NOTIFY capabilitiesChanged)
     Q_PROPERTY(bool canPowerOff READ canPowerOff NOTIFY capabilitiesChanged)
     Q_PROPERTY(bool canReboot READ canReboot NOTIFY capabilitiesChanged)
+    Q_PROPERTY(bool powerManagementAvailable READ powerManagementAvailable NOTIFY capabilitiesChanged)
 
 public:
     explicit PowerControl(QObject *parent = nullptr);
+
+    void lockOnLidClose();
 
     bool batteryAvailable() const;
     int batteryPercent() const;
@@ -34,11 +37,14 @@ public:
     bool canSuspend() const;
     bool canPowerOff() const;
     bool canReboot() const;
+    bool powerManagementAvailable() const;
 
     Q_INVOKABLE void lock();
     Q_INVOKABLE void suspend();
     Q_INVOKABLE void powerOff();
     Q_INVOKABLE void reboot();
+    Q_INVOKABLE bool openPowerSettings();
+    Q_INVOKABLE bool openLockSettings();
 
     // Relit les capacités (service de verrouillage apparu, etc.).
     // Asynchrone : capabilitiesChanged est émis quand les réponses
@@ -48,6 +54,9 @@ public:
 signals:
     void batteryChanged();
     void capabilitiesChanged();
+
+private slots:
+    void onLogindPropertiesChanged(const QString &interface, const QVariantMap &properties);
 
 private:
     void updateBattery();
@@ -64,6 +73,7 @@ private:
     bool m_canSuspend = false;
     bool m_canPowerOff = false;
     bool m_canReboot = false;
+    bool m_powerManagementAvailable = false;
 
     QTimer m_batteryTimer;
 };

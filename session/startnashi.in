@@ -27,5 +27,5 @@ if mkdir -p "$NASHI_LOG_DIR" 2>/dev/null; then
     echo "startnashi: $(date) pid $$ vt=${XDG_VTNR:-?} seat=${XDG_SEAT:-?}"
 fi
 
-exec kwin_wayland --no-lockscreen --exit-with-session \
+exec kwin_wayland --exit-with-session \
     "$NASHI_SESSION_RUN"

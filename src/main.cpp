@@ -8,6 +8,9 @@
 #include <sys/socket.h>
 #include <unistd.h>
 #include <QFile>
+#include <QDBusConnection>
+#include <QDBusConnectionInterface>
+#include <QProcess>
 #include <QStandardPaths>
 
 #include "applauncher.h"
@@ -128,6 +131,8 @@ int main(int argc, char *argv[])
     BluetoothControl bluetoothControl(&app);
     DisplayControl displayControl(&app);
     PowerControl powerControl(&app);
+    if (qEnvironmentVariable("XDG_SESSION_DESKTOP") == QStringLiteral("Nashi"))
+        powerControl.lockOnLidClose();
     WorkspaceControl workspaceControl(&app);
     TaskManager taskManager;
 
@@ -197,5 +202,23 @@ int main(int argc, char *argv[])
     if (engine.rootObjects().isEmpty())
         return EXIT_FAILURE;
 
-    return app.exec();
+    QProcess powerDevil;
+    const QString powerDevilPath = qEnvironmentVariable("NASHI_POWERDEVIL");
+    if (!powerDevilPath.isEmpty() && qEnvironmentVariableIsEmpty("NASHI_SKIP_HELPERS")) {
+        auto *bus = QDBusConnection::sessionBus().interface();
+        if (bus && !bus->isServiceRegistered(QStringLiteral("org.kde.Solid.PowerManagement")).value()) {
+            powerDevil.setProcessChannelMode(QProcess::ForwardedChannels);
+            QObject::connect(&powerDevil, &QProcess::errorOccurred, &app, [&powerDevil]() {
+                qWarning() << "Nashi PowerDevil:" << powerDevil.errorString();
+            });
+            powerDevil.start(powerDevilPath, {});
+        }
+    }
+
+    const int result = app.exec();
+    if (powerDevil.state() != QProcess::NotRunning) {
+        powerDevil.terminate();
+        powerDevil.waitForFinished(1500);
+    }
+    return result;
 }

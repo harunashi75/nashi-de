@@ -29,6 +29,7 @@ qt_add_qml_module(nashi-settings
         qml/AppearancePage.qml
         qml/SoundPage.qml
         qml/DisplayPage.qml
+        qml/PowerPage.qml
         qml/AboutPage.qml
         qml/NetworkPage.qml
         qml/BluetoothPage.qml

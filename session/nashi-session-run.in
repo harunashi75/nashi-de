@@ -6,7 +6,8 @@
 #
 # Variables d'échappement (utiles pour tester sans toucher à la vraie
 # session) : NASHI_SKIP_ENV_IMPORT=1, NASHI_SKIP_HELPERS=1.
-# Chemins remplaçables : NASHI_BIN (le shell), NASHI_POLKIT_AGENT.
+# Chemins remplaçables : NASHI_BIN (le shell), NASHI_POLKIT_AGENT,
+# NASHI_POWERDEVIL.
 
 NASHI_BIN="${NASHI_BIN:-@NASHI_BIN_PATH@}"
 
@@ -55,6 +56,24 @@ if [ -z "$NASHI_SKIP_HELPERS" ]; then
         && ! pgrep -f polkit-kde-authentication-agent-1 >/dev/null 2>&1; then
         "$POLKIT_AGENT" >/dev/null 2>&1 &
     fi
+
+    # Le shell lance PowerDevil après avoir enregistré les notifications
+    # et l'arrête en quittant la session.
+    if [ -z "${NASHI_POWERDEVIL:-}" ]; then
+        NASHI_POWERDEVIL=$(command -v org_kde_powerdevil)
+        for candidate in \
+            /usr/lib/org_kde_powerdevil \
+            /usr/libexec/org_kde_powerdevil \
+            /usr/libexec/kf6/org_kde_powerdevil \
+            /usr/lib/*/libexec/org_kde_powerdevil
+        do
+            [ -n "$NASHI_POWERDEVIL" ] && break
+            if [ -x "$candidate" ]; then
+                NASHI_POWERDEVIL="$candidate"
+            fi
+        done
+    fi
+    export NASHI_POWERDEVIL
 fi
 
 # 3. Le shell. exec : sa fin termine la session (kwin --exit-with-session).

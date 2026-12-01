@@ -30,6 +30,7 @@ NWindow {
         { id: "network", text: "Réseau" },
         { id: "bluetooth", text: "Bluetooth" },
         { id: "display", text: "Affichage" },
+        { id: "power", text: "Énergie" },
         { id: "sound", text: "Son" },
         { id: "wallpaper", text: "Fond d'écran" },
         { id: "shortcuts", text: "Raccourcis" },
@@ -124,6 +125,7 @@ NWindow {
                     case "accessibility": return accessibilityPage
                     case "sound": return soundPage
                     case "display": return displayPage
+                    case "power": return powerPage
                     case "about": return aboutPage
                     default: return appearancePage
                     }
@@ -164,6 +166,11 @@ NWindow {
     Component {
         id: displayPage
         DisplayPage {}
+    }
+
+    Component {
+        id: powerPage
+        PowerPage {}
     }
 
     Component {

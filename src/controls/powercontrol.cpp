@@ -6,9 +6,11 @@
 #include <QDBusMessage>
 #include <QDBusPendingCall>
 #include <QDBusPendingCallWatcher>
+#include <QDBusServiceWatcher>
 #include <QDebug>
 #include <QDir>
 #include <QFile>
+#include <QProcess>
 #include <QSharedPointer>
 
 namespace
@@ -16,10 +18,13 @@ namespace
 constexpr auto LogindService = "org.freedesktop.login1";
 constexpr auto LogindPath = "/org/freedesktop/login1";
 constexpr auto LogindManager = "org.freedesktop.login1.Manager";
+constexpr auto LogindSessionPath = "/org/freedesktop/login1/session/self";
+constexpr auto LogindSession = "org.freedesktop.login1.Session";
 
 constexpr auto ScreenSaverService = "org.freedesktop.ScreenSaver";
 constexpr auto ScreenSaverPath = "/ScreenSaver";
 constexpr auto ScreenSaverInterface = "org.freedesktop.ScreenSaver";
+constexpr auto PowerManagementService = "org.kde.Solid.PowerManagement";
 
 QString readFile(const QString &path)
 {
@@ -35,6 +40,16 @@ QString readFile(const QString &path)
 PowerControl::PowerControl(QObject *parent)
     : QObject(parent)
 {
+    auto *services = new QDBusServiceWatcher(
+        QString::fromLatin1(ScreenSaverService),
+        QDBusConnection::sessionBus(),
+        QDBusServiceWatcher::WatchForOwnerChange,
+        this
+    );
+    services->addWatchedService(QString::fromLatin1(PowerManagementService));
+    connect(services, &QDBusServiceWatcher::serviceOwnerChanged,
+            this, &PowerControl::refreshCapabilities);
+
     updateBattery();
     refreshCapabilities();
 
@@ -50,6 +65,35 @@ PowerControl::PowerControl(QObject *parent)
     m_batteryTimer.start();
 }
 
+void PowerControl::lockOnLidClose()
+{
+    QDBusConnection::systemBus().connect(
+        QString::fromLatin1(LogindService),
+        QString::fromLatin1(LogindPath),
+        QStringLiteral("org.freedesktop.DBus.Properties"),
+        QStringLiteral("PropertiesChanged"),
+        this,
+        SLOT(onLogindPropertiesChanged(QString,QVariantMap))
+    );
+}
+
+void PowerControl::onLogindPropertiesChanged(const QString &interface, const QVariantMap &properties)
+{
+    if (interface != QLatin1String(LogindManager)
+        || !properties.value(QStringLiteral("LidClosed")).toBool()) {
+        return;
+    }
+
+    // Cible la session de ce shell, même si un autre bureau utilise le bus utilisateur.
+    const auto message = QDBusMessage::createMethodCall(
+        QString::fromLatin1(LogindService),
+        QString::fromLatin1(LogindSessionPath),
+        QString::fromLatin1(LogindSession),
+        QStringLiteral("Lock")
+    );
+    QDBusConnection::systemBus().asyncCall(message);
+}
+
 bool PowerControl::batteryAvailable() const { return m_batteryAvailable; }
 int PowerControl::batteryPercent() const { return m_batteryPercent; }
 bool PowerControl::batteryCharging() const { return m_batteryCharging; }
@@ -58,6 +102,7 @@ bool PowerControl::canLock() const { return m_canLock; }
 bool PowerControl::canSuspend() const { return m_canSuspend; }
 bool PowerControl::canPowerOff() const { return m_canPowerOff; }
 bool PowerControl::canReboot() const { return m_canReboot; }
+bool PowerControl::powerManagementAvailable() const { return m_powerManagementAvailable; }
 
 void PowerControl::updateBattery()
 {
@@ -111,15 +156,15 @@ void PowerControl::updateBattery()
     emit batteryChanged();
 }
 
-// Quatre questions posées en parallèle sur D-Bus ; le résultat est
-// publié quand la dernière réponse arrive.
+// Interroge D-Bus en parallèle et publie le résultat complet.
 void PowerControl::refreshCapabilities()
 {
     struct Answers
     {
         quint64 generation = 0;
-        int pending = 4;
+        int pending = 5;
         bool lock = false;
+        bool powerManagement = false;
         bool suspend = false;
         bool off = false;
         bool reboot = false;
@@ -162,6 +207,7 @@ void PowerControl::refreshCapabilities()
 
                 if (
                     m_canLock == answers->lock
+                    && m_powerManagementAvailable == answers->powerManagement
                     && m_canSuspend == answers->suspend
                     && m_canPowerOff == answers->off
                     && m_canReboot == answers->reboot
@@ -170,6 +216,7 @@ void PowerControl::refreshCapabilities()
                 }
 
                 m_canLock = answers->lock;
+                m_powerManagementAvailable = answers->powerManagement;
                 m_canSuspend = answers->suspend;
                 m_canPowerOff = answers->off;
                 m_canReboot = answers->reboot;
@@ -179,22 +226,21 @@ void PowerControl::refreshCapabilities()
         );
     };
 
-    // Un service de verrouillage est-il présent sur le bus de session ?
-    QDBusMessage hasLock = QDBusMessage::createMethodCall(
-        QStringLiteral("org.freedesktop.DBus"),
-        QStringLiteral("/org/freedesktop/DBus"),
-        QStringLiteral("org.freedesktop.DBus"),
-        QStringLiteral("NameHasOwner")
-    );
+    const auto askService = [&ask](const char *service, bool Answers::*field)
+    {
+        QDBusMessage message = QDBusMessage::createMethodCall(
+            QStringLiteral("org.freedesktop.DBus"),
+            QStringLiteral("/org/freedesktop/DBus"),
+            QStringLiteral("org.freedesktop.DBus"),
+            QStringLiteral("NameHasOwner")
+        );
+        message << QString::fromLatin1(service);
+        ask(QDBusConnection::sessionBus(), message, field,
+            [](const QVariant &value) { return value.toBool(); });
+    };
 
-    hasLock << QString::fromLatin1(ScreenSaverService);
-
-    ask(
-        QDBusConnection::sessionBus(),
-        hasLock,
-        &Answers::lock,
-        [](const QVariant &value) { return value.toBool(); }
-    );
+    askService(ScreenSaverService, &Answers::lock);
+    askService(PowerManagementService, &Answers::powerManagement);
 
     const auto logindAllows = [](const QVariant &value)
     {
@@ -269,4 +315,16 @@ void PowerControl::reboot()
 {
     if (m_canReboot)
         logindCall(QStringLiteral("Reboot"));
+}
+
+bool PowerControl::openPowerSettings()
+{
+    return QProcess::startDetached(QStringLiteral("kcmshell6"),
+                                   { QStringLiteral("kcm_powerdevilprofilesconfig") });
+}
+
+bool PowerControl::openLockSettings()
+{
+    return QProcess::startDetached(QStringLiteral("kcmshell6"),
+                                   { QStringLiteral("kcm_screenlocker") });
 }

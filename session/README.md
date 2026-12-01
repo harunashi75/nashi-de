@@ -10,6 +10,10 @@ Depuis le dossier du projet (n'importe où sur le disque) :
 
 Puis, à l'écran de connexion (Plasma Login Manager), choisir **Nashi DE**.
 
+Pour les fonctions d'énergie et de verrouillage, installer aussi
+PowerDevil et KScreenLocker de Plasma 6, avec leurs modules de réglages
+accessibles via `kcmshell6`.
+
 Ce qui est installé (préfixe `/usr/local` par défaut) :
 
 | Fichier | Emplacement |
@@ -32,12 +36,13 @@ Tout se règle à la configuration :
 
 Et au lancement, par variables d'environnement : `NASHI_SESSION_RUN`
 (lu par `startnashi`), `NASHI_BIN` et `NASHI_POLKIT_AGENT` (lus par
-`nashi-session-run`), `NASHI_KWIN_SCRIPT` (lu par le shell).
+`nashi-session-run`), `NASHI_POWERDEVIL` (chemin vers `org_kde_powerdevil`)
+et `NASHI_KWIN_SCRIPT` (lu par le shell).
 
 Les schémas de couleurs installés sont appliqués aux applications KDE
-quand on change de thème dans Nashi. C'est la seule configuration KDE
-que Nashi modifie : `kwinrc` et les effets de KWin ne sont jamais
-touchés.
+quand on change de thème dans Nashi. Les réglages d'énergie et de
+verrouillage sont enregistrés par les modules KDE et partagés avec
+Plasma pour le même compte.
 
 ### Développer sans réinstaller à chaque build
 
@@ -77,6 +82,9 @@ Le shell lui-même :
   « Access denied ». Les commandes de fenêtre (réduire, restaurer,
   fermer) passent en JSON, sans raccourci global intermédiaire ;
 - fournit le serveur de notifications (`org.freedesktop.Notifications`) ;
+- lance PowerDevil après le serveur de notifications si le service est
+  installé et qu'aucune instance ne tourne déjà sur le bus de session.
+  Le shell arrête le processus qu'il a lancé en quittant ;
 - réserve le raccourci global **Ctrl+Space** (voir ci-dessous) ;
 - impose le style Qt « Basic » à sa propre interface (le style KDE
   ferait disparaître les icônes), sans changer l'environnement des
@@ -93,12 +101,23 @@ fcitx5. Pour changer, ajouter dans `~/.config/Nashi/Nashi.conf` :
 
 ou le modifier dans Réglages système > Raccourcis > Nashi.
 
+## Énergie et verrouillage
+
+Dans **Réglages Nashi → Énergie**, le bouton **Configurer** sous **Mise en
+veille de l’écran** ouvre les profils KDE. Le délai d'extinction de
+l'écran se règle par profil, notamment sur secteur et sur batterie.
+PowerDevil applique aussi les autres réglages des profils, dont la veille
+de la machine.
+
+Le verrouillage de KWin s'utilise depuis le panneau rapide ou la page
+Énergie. Le module **Verrouillage automatique** permet de régler le
+délai d'inactivité et le verrouillage avant la veille, activé par défaut
+par KScreenLocker. Nashi demande aussi à logind de verrouiller sa session
+à la fermeture du capot, même si le profil PowerDevil laisse la machine
+allumée.
+
 ## Pas encore couvert
 
-- **Verrouillage d'écran** : KWin est lancé avec `--no-lockscreen`, donc
-  le bouton « Verrouiller » est grisé.
-- **Gestion d'énergie** (extinction/mise en veille automatiques de
-  l'écran) : `powerdevil` n'est pas démarré.
 - **Autostart XDG** : volontairement non lancé (il démarrerait
   plasmashell). Les applications qui doivent démarrer avec la session
   doivent être ajoutées à `session/nashi-session-run`.

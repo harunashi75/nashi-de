@@ -10,6 +10,7 @@
 #include "controls/bluetoothcontrol.h"
 #include "controls/displaycontrol.h"
 #include "controls/networkcontrol.h"
+#include "controls/powercontrol.h"
 #include "controls/wifinetworks.h"
 
 #include <QtQml/qqmlregistration.h>
@@ -52,4 +53,12 @@ struct BluetoothControlSingleton : QmlSingleton<BluetoothControl>
     QML_FOREIGN(BluetoothControl)
     QML_SINGLETON
     QML_NAMED_ELEMENT(BluetoothControl)
+};
+
+struct PowerControlSingleton : QmlSingleton<PowerControl>
+{
+    Q_GADGET
+    QML_FOREIGN(PowerControl)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(PowerControl)
 };

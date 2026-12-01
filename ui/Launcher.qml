@@ -10,7 +10,7 @@ import NashiKit
 Rectangle {
     id: launcherRoot
 
-    radius: 38
+    radius: 28
     z: 99
     visible: false
 
@@ -147,7 +147,7 @@ Rectangle {
                     width: 14
                     height: 14
                     radius: 7
-                    color: Qt.rgba(1, 1, 1, 0.92)
+                    color: Theme.inkColor
                 }
             }
 
@@ -159,7 +159,6 @@ Rectangle {
 
                     color: Theme.textColor
 
-                    font.family: Theme.serifFamily
                     font.pixelSize: 28
                     font.letterSpacing: -0.6
                 }
@@ -183,9 +182,9 @@ Rectangle {
 
                 radius: 16
 
-                color: Theme.darkMode
-                    ? Qt.rgba(1, 1, 1, searchInput.activeFocus ? 0.12 : 0.07)
-                    : Qt.rgba(1, 1, 1, searchInput.activeFocus ? 0.98 : 0.7)
+                color: searchInput.activeFocus
+                    ? Theme.surfaceHoverColor
+                    : Theme.surfaceColor
 
                 border.width: searchInput.activeFocus ? 2 : 1
                 border.color: searchInput.activeFocus

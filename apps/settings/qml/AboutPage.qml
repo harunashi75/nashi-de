@@ -56,7 +56,7 @@ ColumnLayout {
                     height: 24
                     radius: 12
 
-                    color: Qt.rgba(1, 1, 1, 0.92)
+                    color: Theme.inkColor
                 }
             }
 
@@ -67,7 +67,6 @@ ColumnLayout {
                 Text {
                     text: "Nashi DE"
                     color: Theme.textColor
-                    font.family: Theme.serifFamily
                     font.pixelSize: 30
                     font.weight: Font.Bold
                 }
@@ -81,7 +80,7 @@ ColumnLayout {
 
                 Text {
                     text: "Un bureau doux, fait maison ✨"
-                    color: Theme.accentColor
+                    color: Theme.accentTextColor
                     font.pixelSize: 13
                     font.weight: Font.DemiBold
                 }

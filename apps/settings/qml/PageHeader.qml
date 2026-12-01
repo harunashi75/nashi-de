@@ -16,8 +16,9 @@ ColumnLayout {
     Text {
         text: parent.title
         color: Theme.textColor
-        font.pixelSize: 22
+        font.pixelSize: 28
         font.weight: Font.Bold
+        font.letterSpacing: -1
     }
 
     Text {

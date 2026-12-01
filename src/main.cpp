@@ -128,6 +128,7 @@ int main(int argc, char *argv[])
     BluetoothControl bluetoothControl(&app);
     DisplayControl displayControl(&app);
     PowerControl powerControl(&app);
+    WorkspaceControl workspaceControl(&app);
     TaskManager taskManager;
 
     // Charge le script KWin et lui expose org.nashi.Desktop, réservé à
@@ -185,6 +186,7 @@ int main(int argc, char *argv[])
     BluetoothControlSingleton::setInstance(&bluetoothControl);
     DisplayControlSingleton::setInstance(&displayControl);
     PowerControlSingleton::setInstance(&powerControl);
+    WorkspaceControlSingleton::setInstance(&workspaceControl);
     TaskManagerSingleton::setInstance(&taskManager);
     FavoritesManagerSingleton::setInstance(&favoritesManager);
     NotificationManagerSingleton::setInstance(&notificationManager);

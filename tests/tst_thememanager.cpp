@@ -22,8 +22,8 @@ private slots:
         ThemeManager shell;
         ThemeManager settingsApp;
 
-        shell.setPalette(QStringLiteral("bubblegum"));
-        QTRY_COMPARE(settingsApp.palette(), QStringLiteral("bubblegum"));
+        shell.setPalette(QStringLiteral("lilac"));
+        QTRY_COMPARE(settingsApp.palette(), QStringLiteral("lilac"));
 
         QSignalSpy spy(&shell, &ThemeManager::paletteChanged);
 
@@ -37,8 +37,8 @@ private slots:
         shell.setPalette(QStringLiteral("sky"));
         QTRY_COMPARE(settingsApp.palette(), QStringLiteral("sky"));
 
-        settingsApp.setPalette(QStringLiteral("bubblegum"));
-        QTRY_COMPARE(shell.palette(), QStringLiteral("bubblegum"));
+        settingsApp.setPalette(QStringLiteral("sun"));
+        QTRY_COMPARE(shell.palette(), QStringLiteral("sun"));
     }
 
     void wallpaperAndAccessibilityFollowOtherInstance()
@@ -80,6 +80,15 @@ private slots:
 
         manager.setPalette(QStringLiteral("rainbow"));
         QCOMPARE(manager.palette(), QStringLiteral("sky"));
+    }
+
+    // Avant Nashi DE 1.1, l'accent rose s'appelait "bubblegum"
+    void migratesLegacyPalette()
+    {
+        ThemeManager manager;
+
+        manager.setPalette(QStringLiteral("bubblegum"));
+        QCOMPARE(manager.palette(), QStringLiteral("rose"));
     }
 };
 

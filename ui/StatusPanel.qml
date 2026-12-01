@@ -14,10 +14,10 @@ Rectangle {
 
     property bool powerMenuOpen: false
 
-    implicitWidth: 360
+    implicitWidth: 350
     implicitHeight: column.implicitHeight + 36
 
-    radius: 30
+    radius: 28
     color: Theme.strongGlassColor
 
     border.color: Theme.borderColor
@@ -69,7 +69,7 @@ Rectangle {
                     width: 16
                     height: 16
                     radius: 8
-                    color: Qt.rgba(1, 1, 1, 0.92)
+                    color: Theme.inkColor
                 }
             }
 
@@ -85,7 +85,7 @@ Rectangle {
                 }
 
                 Text {
-                    text: "Nashi Design Language 1.0"
+                    text: "Nashi DE 1.1"
 
                     color: Theme.mutedTextColor
                     font.pixelSize: 11
@@ -164,9 +164,7 @@ Rectangle {
 
             // Couleur d'accent
             StatusTile {
-                title: Theme.nashiPalette === "mint"
-                    ? "Menthe"
-                    : Theme.nashiPalette === "sky" ? "Ciel" : "Sakura"
+                title: Theme.accentNames[Theme.nashiPalette] || ""
 
                 subtitle: "Couleur"
 

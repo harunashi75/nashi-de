@@ -5,30 +5,29 @@ import NashiUI
 import NashiKit
 
 // Choix de la couleur d'accent : une ligne pleine largeur,
-// avec trois pastilles.
+// une pastille par accent du design (Theme.accents).
 Rectangle {
     id: root
 
     readonly property bool dark: textColor.hslLightness > 0.6
     readonly property color cardBase:
-        dark ? Qt.rgba(1, 1, 1, 0.07) : Qt.rgba(1, 1, 1, 0.74)
+        Theme.surfaceColor
 
     Layout.fillWidth: true
     Layout.preferredHeight: 64
 
     property color textColor: "#f5f7fa"
     property color mutedColor: "#aab2bf"
-    property color hairlineColor: Qt.rgba(1, 1, 1, 0.08)
+    property color hairlineColor: Theme.hairlineColor
 
-    property string nashiPalette: "bubblegum"
+    property string nashiPalette: "lilac"
 
     signal paletteRequested(string paletteName)
 
-    radius: 22
+    radius: Theme.radiusMedium
     color: root.cardBase
 
-    border.color: hairlineColor
-    border.width: 1
+    border.width: 0
 
     Column {
         anchors.left: parent.left
@@ -47,11 +46,7 @@ Rectangle {
         }
 
         Text {
-            text: root.nashiPalette === "mint"
-                ? "Menthe"
-                : root.nashiPalette === "sky"
-                    ? "Ciel"
-                    : "Sakura"
+            text: Theme.accentNames[root.nashiPalette] || ""
 
             color: root.mutedColor
             font.pixelSize: 11
@@ -63,27 +58,18 @@ Rectangle {
         anchors.rightMargin: 14
         anchors.verticalCenter: parent.verticalCenter
 
-        spacing: 10
+        spacing: 6
 
-        Swatch {
-            label: "Sakura"
-            paletteName: "bubblegum"
-            firstColor: "#d66fa2"
-            secondColor: "#f6b9d1"
-        }
+        Repeater {
+            model: Object.keys(Theme.accents)
 
-        Swatch {
-            label: "Menthe"
-            paletteName: "mint"
-            firstColor: "#4fb99c"
-            secondColor: "#bfe9dc"
-        }
+            Swatch {
+                required property string modelData
 
-        Swatch {
-            label: "Ciel"
-            paletteName: "sky"
-            firstColor: "#6a9fe8"
-            secondColor: "#bfd8f7"
+                label: Theme.accentNames[modelData]
+                paletteName: modelData
+                swatchColor: Theme.accents[modelData]
+            }
         }
     }
 
@@ -92,41 +78,28 @@ Rectangle {
 
         required property string label
         required property string paletteName
-        required property color firstColor
-        required property color secondColor
+        required property color swatchColor
 
         readonly property bool selected:
             root.nashiPalette === paletteName
 
-        width: 36
-        height: 36
-        radius: 18
+        width: 30
+        height: 30
+        radius: 15
 
         color: "transparent"
 
         border.width: selected ? 2 : 0
-        border.color: firstColor
+        border.color: Theme.textColor
 
         Rectangle {
             anchors.centerIn: parent
 
-            width: 26
-            height: 26
-            radius: 13
+            width: 22
+            height: 22
+            radius: 11
 
-            gradient: Gradient {
-                orientation: Gradient.Horizontal
-
-                GradientStop {
-                    position: 0
-                    color: swatch.secondColor
-                }
-
-                GradientStop {
-                    position: 1
-                    color: swatch.firstColor
-                }
-            }
+            color: swatch.swatchColor
         }
 
         scale: swatchMouse.pressed

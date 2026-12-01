@@ -32,6 +32,7 @@ qt_add_qml_module(nashi-kit
         NButton.qml
         NSegmented.qml
         NTextField.qml
+        NWallpaper.qml
 )
 
 target_link_libraries(nashi-kit

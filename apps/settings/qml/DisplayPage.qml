@@ -26,7 +26,7 @@ ColumnLayout {
 
             NIcon {
                 name: "display-brightness-symbolic"
-                tint: Theme.accentColor
+                tint: Theme.accentTextColor
                 size: 20
             }
 

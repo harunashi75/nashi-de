@@ -6,10 +6,10 @@ import NashiKit
 Rectangle {
     id: dockRoot
 
-    height: 74
-    radius: 27
+    height: Theme.dockHeight
+    radius: Theme.dockRadius
 
-    width: dockLayout.implicitWidth + 24
+    width: dockLayout.implicitWidth + 18
 
     color: Theme.dockColor
 
@@ -32,11 +32,6 @@ Rectangle {
     // Abscisse (dans le dock) du centre de la pastille de recherche
     function searchCenterX() {
         return searchPill.mapToItem(dockRoot, searchPill.width / 2, 0).x
-    }
-
-    // Abscisse (dans le dock) du bouton Contrôles, pour ancrer la bulle
-    function controlCenterX() {
-        return controlItem.mapToItem(dockRoot, controlItem.width / 2, 0).x
     }
 
     // Ouvre une bulle au-dessus du dock ("control" | "calc"),
@@ -176,19 +171,13 @@ Rectangle {
             id: searchPill
 
             Layout.preferredWidth: 200
-            Layout.preferredHeight: 49
+            Layout.preferredHeight: Theme.dockButtonSize
 
-            radius: 17
-
-            readonly property bool dark:
-                Theme.darkMode
+            radius: height / 2
 
             color: searchMouse.containsMouse
-                ? Qt.rgba(1, 1, 1, dark ? 0.16 : 0.85)
-                : Qt.rgba(1, 1, 1, dark ? 0.08 : 0.55)
-
-            border.color: dockRoot.nashiBorder
-            border.width: 1
+                ? Theme.surfaceHoverColor
+                : Theme.surfaceColor
 
             Behavior on color {
                 ColorAnimation {
@@ -239,11 +228,11 @@ Rectangle {
 
         Rectangle {
             Layout.preferredWidth: 2
-            Layout.preferredHeight: 30
+            Layout.preferredHeight: 28
 
             radius: 1
 
-            color: Qt.rgba(0.47, 0.33, 0.55, 0.16)
+            color: Theme.hairlineColor
         }
 
         // ========================================================

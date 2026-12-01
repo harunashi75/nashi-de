@@ -15,7 +15,7 @@ Rectangle {
     Layout.fillWidth: true
     Layout.preferredHeight: 84
 
-    radius: 22
+    radius: Theme.radiusMedium
 
     color: Theme.panelCardColor
 

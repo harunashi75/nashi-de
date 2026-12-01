@@ -4,6 +4,7 @@
 #include <QFileSystemWatcher>
 #include <QObject>
 #include <QString>
+#include <QStringList>
 #include <QtQml/qqmlregistration.h>
 
 // Mode (auto / clair / sombre) et palette de Nashi, partagés par le
@@ -98,9 +99,8 @@ public:
     Q_INVOKABLE void setDarkMode();
     Q_INVOKABLE void cycleMode();
 
-    Q_INVOKABLE void setBubblegumPalette();
-    Q_INVOKABLE void setMintPalette();
-    Q_INVOKABLE void setSkyPalette();
+    // Accents proposés : lilac, mint, rose, sky, sun
+    Q_INVOKABLE QStringList palettes() const;
 
     Q_INVOKABLE void applyNashiThemeToApps();
 
@@ -115,7 +115,7 @@ signals:
 
 private:
     QString m_mode = QStringLiteral("auto");
-    QString m_palette = QStringLiteral("bubblegum");
+    QString m_palette = QStringLiteral("lilac");
 
     bool m_dark = false;
 
@@ -126,6 +126,8 @@ private:
 
     QFileSystemWatcher m_watcher;
     QString m_settingsPath;
+
+    static QString normalizePalette(const QString &palette);
 
     void loadSettings();
     void watchSettings();

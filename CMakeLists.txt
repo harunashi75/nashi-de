@@ -61,6 +61,9 @@ add_library(nashi-logic STATIC
 
     src/controls/powercontrol.h
     src/controls/powercontrol.cpp
+
+    src/controls/workspacecontrol.h
+    src/controls/workspacecontrol.cpp
 )
 
 target_include_directories(nashi-logic
@@ -123,10 +126,8 @@ qt_add_qml_module(nashi-desktop
         ui/DockItem.qml
         ui/Launcher.qml
         ui/launcher/AppTile.qml
-        ui/StatusPill.qml
-        ui/ClockCard.qml
+        ui/HeroClock.qml
         ui/LauncherWindow.qml
-        ui/ShelfWindow.qml
         ui/CalculatorPopup.qml
         ui/StatusPanel.qml
         ui/statuspanel/StatusTile.qml
@@ -142,7 +143,6 @@ qt_add_qml_module(nashi-desktop
         ui/WindowPicker.qml
         ui/picker/WindowCard.qml
         ui/picker/WindowCardButton.qml
-        ui/island/DynamicIsland.qml
 
         ui/quicksettings/NetworkCard.qml
         ui/quicksettings/AppearanceCard.qml

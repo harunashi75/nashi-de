@@ -1,11 +1,11 @@
 import QtQuick
 import QtQuick.Window
 
-// Fenêtre d'app Nashi (maquette : .window + .win-bar).
+// Fenêtre d'app Nashi (maquette Nashi DE 1.1 : .window + .bar).
 //
 // Sans décoration KWin : NWindow dessine sa propre barre de titre
-// (54 px, titre à gauche, boutons — □ × à droite), ses coins arrondis
-// et un liseré d'accent quand elle est active. Glisser la barre
+// (icône et titre à gauche, boutons ronds − □ × à droite), ses coins
+// arrondis (26 px) et un liseré discret. Glisser la barre
 // déplace la fenêtre, double-clic l'agrandit, les bords la
 // redimensionnent (via le compositeur : startSystemMove/Resize).
 //
@@ -30,7 +30,7 @@ Window {
         || visibility === Window.FullScreen
 
     readonly property int cornerRadius: maximized ? 0 : Theme.radiusLarge
-    readonly property int headerHeight: 54
+    readonly property int headerHeight: 56
 
     function toggleMaximized() {
         if (maximized)
@@ -52,17 +52,6 @@ Window {
 
         radius: win.cornerRadius
         color: Theme.windowColor
-
-        // Voile d'accent en haut (maquette : surface-tint -> glass)
-        Rectangle {
-            anchors.fill: parent
-            radius: parent.radius
-
-            gradient: Gradient {
-                GradientStop { position: 0.0; color: Theme.surfaceTintColor }
-                GradientStop { position: 0.55; color: "transparent" }
-            }
-        }
 
         // ========================================================
         // Barre de titre
@@ -94,17 +83,17 @@ Window {
 
             Row {
                 anchors.left: parent.left
-                anchors.leftMargin: 19
+                anchors.leftMargin: 18
                 anchors.verticalCenter: parent.verticalCenter
 
-                spacing: 9
+                spacing: 10
 
                 NIcon {
                     anchors.verticalCenter: parent.verticalCenter
 
                     visible: win.iconName !== ""
                     name: win.iconName
-                    tint: Theme.accentColor
+                    tint: Theme.accentTextColor
                     size: 17
                 }
 
@@ -113,17 +102,17 @@ Window {
 
                     text: win.title
                     color: Theme.textColor
-                    font.pixelSize: 13
+                    font.pixelSize: 14
                     font.weight: Font.Bold
                 }
             }
 
             Row {
                 anchors.right: parent.right
-                anchors.rightMargin: 14
+                anchors.rightMargin: 15
                 anchors.verticalCenter: parent.verticalCenter
 
-                spacing: 6
+                spacing: 8
 
                 Row {
                     id: extraRow
@@ -133,7 +122,7 @@ Window {
                 }
 
                 NWindowButton {
-                    glyph: "—"
+                    glyph: "−"
                     onClicked: win.showMinimized()
                 }
 
@@ -165,19 +154,18 @@ Window {
             }
         }
 
-        // Liseré : accent quand la fenêtre est active (maquette :
-        // .window.active), discret sinon. Par-dessus le contenu.
+        // Liseré (maquette : border 1px #ffffff15), un peu plus marqué
+        // quand la fenêtre est active. Par-dessus le contenu.
         Rectangle {
             anchors.fill: parent
 
             radius: parent.radius
             color: "transparent"
 
-            border.width: win.active && !win.maximized ? 2 : 1
+            border.width: win.maximized ? 0 : 1
             border.color: win.active
-                ? Qt.rgba(Theme.accentColor.r, Theme.accentColor.g,
-                          Theme.accentColor.b, 0.55)
-                : Theme.hairlineColor
+                ? Theme.withAlpha(Theme.accentColor, 0.35)
+                : Theme.borderColor
 
             Behavior on border.color {
                 ColorAnimation {

@@ -2,8 +2,8 @@ import QtQuick
 
 import NashiKit
 
-// Entrée de la navigation (maquette : .s-item) : surlignée en accent
-// quand sa page est affichée.
+// Entrée de la navigation (maquette Nashi DE 1.1 : .side button) :
+// pilule transparente, pleine d'accent quand sa page est affichée.
 Rectangle {
     id: item
 
@@ -15,12 +15,12 @@ Rectangle {
 
     implicitHeight: 42
 
-    radius: 14
+    radius: height / 2
 
     color: selected
-        ? Theme.accentSoftColor
+        ? Theme.accentColor
         : mouse.containsMouse
-            ? Theme.cardColor
+            ? Theme.surfaceColor
             : "transparent"
 
     Behavior on color {
@@ -31,7 +31,7 @@ Rectangle {
 
     Row {
         anchors.left: parent.left
-        anchors.leftMargin: 14
+        anchors.leftMargin: 16
         anchors.verticalCenter: parent.verticalCenter
 
         spacing: 11
@@ -40,9 +40,11 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
 
             name: item.iconName
-            tint: item.selected || mouse.containsMouse
-                ? Theme.accentColor
-                : Theme.mutedTextColor
+            tint: item.selected
+                ? Theme.inkColor
+                : mouse.containsMouse
+                    ? Theme.textColor
+                    : Theme.mutedTextColor
             size: 17
         }
 
@@ -50,7 +52,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
 
             text: item.text
-            color: item.selected ? Theme.accentColor : Theme.textColor
+            color: item.selected ? Theme.inkColor : Theme.textColor
             font.pixelSize: 13
             font.weight: item.selected ? Font.DemiBold : Font.Normal
         }

@@ -11,7 +11,7 @@ Rectangle {
     width: 360
     height: contentColumn.implicitHeight + 36
 
-    radius: 30
+    radius: 28
     z: 200
 
     visible: false
@@ -201,16 +201,8 @@ Rectangle {
             nashiPalette: Theme.nashiPalette
 
             onPaletteRequested: function(paletteName) {
-                if (!ThemeManager)
-                    return
-
-                if (paletteName === "bubblegum") {
-                    ThemeManager.setBubblegumPalette()
-                } else if (paletteName === "mint") {
-                    ThemeManager.setMintPalette()
-                } else if (paletteName === "sky") {
-                    ThemeManager.setSkyPalette()
-                }
+                if (ThemeManager)
+                    ThemeManager.palette = paletteName
             }
         }
 
@@ -250,7 +242,6 @@ Rectangle {
                 text: "Nashi"
 
                 color: quickRoot.nashiMuted
-                font.family: Theme.serifFamily
                 font.pixelSize: 13
             }
 

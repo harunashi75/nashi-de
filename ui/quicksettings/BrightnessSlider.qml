@@ -10,9 +10,9 @@ Rectangle {
 
     readonly property bool dark: textColor.hslLightness > 0.6
     readonly property color cardBase:
-        dark ? Qt.rgba(1, 1, 1, 0.07) : Qt.rgba(1, 1, 1, 0.74)
+        Theme.surfaceColor
     readonly property color cardHover:
-        dark ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(1, 1, 1, 0.96)
+        Theme.surfaceHoverColor
 
     Layout.fillWidth: true
     Layout.preferredHeight: 76
@@ -20,19 +20,18 @@ Rectangle {
     property color textColor: "#f5f7fa"
     property color accentColor: "#d66fa2"
     property color mutedColor: "#aab2bf"
-    property color hairlineColor: Qt.rgba(1, 1, 1, 0.08)
+    property color hairlineColor: Theme.hairlineColor
 
     visible:
         DisplayControl
             ? DisplayControl.brightnessAvailable
             : false
 
-    radius: 22
+    radius: Theme.radiusMedium
 
     color: root.cardBase
 
-    border.color: hairlineColor
-    border.width: 1
+    border.width: 0
 
     ColumnLayout {
         anchors.fill: parent

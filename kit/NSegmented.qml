@@ -33,11 +33,9 @@ Rectangle {
     implicitWidth: 330
     implicitHeight: 42
 
-    radius: 15
+    radius: height / 2
 
-    color: Theme.panelCardColor
-    border.width: 1
-    border.color: Theme.hairlineColor
+    color: Theme.surfaceColor
 
     // Pastille du choix courant
     Rectangle {
@@ -48,12 +46,10 @@ Rectangle {
         width: control.segmentWidth
         height: control.height - 8
 
-        radius: 11
+        radius: height / 2
 
-        color: Theme.strongGlassColor
-        border.width: 1
-        border.color: Qt.rgba(Theme.accentColor.r, Theme.accentColor.g,
-                              Theme.accentColor.b, 0.45)
+        // Choix courant : plein d'accent (maquette : button.active)
+        color: Theme.accentColor
 
         Behavior on x {
             NumberAnimation {
@@ -92,7 +88,7 @@ Rectangle {
                         visible: (segment.modelData.icon || "") !== ""
                         name: segment.modelData.icon || ""
                         tint: segment.selected
-                            ? Theme.accentColor
+                            ? Theme.inkColor
                             : Theme.mutedTextColor
                         size: 15
                     }
@@ -102,8 +98,8 @@ Rectangle {
 
                         text: segment.modelData.text
                         color: segment.selected
-                            ? Theme.textColor
-                            : Theme.mutedTextColor
+                            ? Theme.inkColor
+                            : Theme.textColor
                         font.pixelSize: 13
                         font.weight: segment.selected
                             ? Font.DemiBold

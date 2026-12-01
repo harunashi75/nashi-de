@@ -23,6 +23,7 @@
 #include "controls/displaycontrol.h"
 #include "controls/networkcontrol.h"
 #include "controls/powercontrol.h"
+#include "controls/workspacecontrol.h"
 #include "favoritesmanager.h"
 #include "managers/notificationmanager.h"
 #include "services/shortcutmanager.h"
@@ -120,6 +121,14 @@ struct PowerControlSingleton : QmlSingleton<PowerControl>
     QML_FOREIGN(PowerControl)
     QML_SINGLETON
     QML_NAMED_ELEMENT(PowerControl)
+};
+
+struct WorkspaceControlSingleton : QmlSingleton<WorkspaceControl>
+{
+    Q_GADGET
+    QML_FOREIGN(WorkspaceControl)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(WorkspaceControl)
 };
 
 // Shell

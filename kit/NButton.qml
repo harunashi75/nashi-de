@@ -13,7 +13,7 @@ Rectangle {
     implicitWidth: row.implicitWidth + 32
     implicitHeight: 38
 
-    radius: 14
+    radius: height / 2
 
     color: primary
         ? (mouse.pressed
@@ -21,12 +21,11 @@ Rectangle {
             : mouse.containsMouse
                 ? Qt.lighter(Theme.accentColor, 1.08)
                 : Theme.accentColor)
+        // Posé sur une carte (surface) : un ton au-dessus pour rester
+        // visible
         : (mouse.containsMouse
-            ? Theme.panelCardHoverColor
-            : Theme.panelCardColor)
-
-    border.width: primary ? 0 : 1
-    border.color: Theme.hairlineColor
+            ? Qt.lighter(Theme.surfaceHoverColor, Theme.darkMode ? 1.15 : 0.97)
+            : Theme.surfaceHoverColor)
 
     Behavior on color {
         ColorAnimation {
@@ -53,7 +52,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
 
             text: button.text
-            color: button.primary ? "white" : Theme.textColor
+            color: button.primary ? Theme.inkColor : Theme.textColor
             font.pixelSize: 13
             font.weight: Font.DemiBold
         }

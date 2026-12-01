@@ -6,8 +6,8 @@ import NashiKit
 Item {
     id: itemRoot
 
-    width: 52
-    height: 52
+    width: Theme.dockButtonSize
+    height: Theme.dockButtonSize
 
     property string iconName: ""
     property string fallbackText: "❓"
@@ -16,7 +16,7 @@ Item {
     // boutons propres à Nashi (lanceur, réglages, quitter).
     property string symbolIcon: ""
 
-    // Tuile de marque Nashi (dégradé + pastille), pour le lanceur.
+    // Bouton du lanceur : le « ◉ » de la maquette, à l'accent.
     property bool brand: false
     readonly property bool dark:
         Theme.darkMode
@@ -31,8 +31,7 @@ Item {
 
     property color accentColor: "#007aff"
 
-    property color borderColor:
-        Qt.rgba(1, 1, 1, 0.12)
+    property color borderColor: Theme.borderColor
 
     signal clicked()
 
@@ -45,38 +44,17 @@ Item {
 
         anchors.fill: parent
 
-        radius: 18
+        radius: Theme.dockButtonRadius
 
-        // Pastille claire et douce (ni gris, ni sombre)
         color: mouseArea.containsMouse
-            ? Qt.rgba(1, 1, 1, itemRoot.dark ? 0.16 : 0.78)
-            : Qt.rgba(1, 1, 1, itemRoot.dark ? 0.08 : 0.50)
+            ? Theme.surfaceHoverColor
+            : Theme.surfaceColor
 
-        border.color: itemRoot.borderColor
-        border.width: 1
-
-        // La maquette monte réellement les icônes,
-        // plutôt que de seulement les agrandir.
-        transform: Translate {
-            y: mouseArea.containsMouse ? -8 : 0
-
-            Behavior on y {
-                NumberAnimation {
-                    duration: 160 * Theme.motionScale
-                    easing.type: Easing.OutCubic
-                }
-            }
-        }
-
-        scale: mouseArea.containsMouse
-            ? 1.08
-            : 1.0
-
-        transformOrigin: Item.Bottom
+        scale: mouseArea.pressed ? 0.94 : 1.0
 
         Behavior on scale {
             NumberAnimation {
-                duration: 160 * Theme.motionScale
+                duration: 120 * Theme.motionScale
                 easing.type: Easing.OutCubic
             }
         }
@@ -96,12 +74,12 @@ Item {
 
             anchors.centerIn: parent
 
-            width: 34
-            height: 34
+            width: 32
+            height: 32
 
             icon.name: itemRoot.iconName
-            icon.width: 27
-            icon.height: 27
+            icon.width: 26
+            icon.height: 26
             icon.color: "transparent"
 
             background: null
@@ -118,32 +96,22 @@ Item {
         Rectangle {
             anchors.centerIn: parent
 
-            width: 33
-            height: 33
-            radius: 12
+            width: 22
+            height: 22
+            radius: 11
 
             visible: itemRoot.brand
 
-            gradient: Gradient {
-                orientation: Gradient.Horizontal
-
-                GradientStop {
-                    position: 0
-                    color: Theme.accentSecondaryColor
-                }
-
-                GradientStop {
-                    position: 1
-                    color: itemRoot.accentColor
-                }
-            }
+            color: "transparent"
+            border.color: Theme.accentColor
+            border.width: 2.5
 
             Rectangle {
                 anchors.centerIn: parent
-                width: 11
-                height: 11
-                radius: 5.5
-                color: Qt.rgba(1, 1, 1, 0.92)
+                width: 10
+                height: 10
+                radius: 5
+                color: Theme.accentColor
             }
         }
 
@@ -177,17 +145,17 @@ Item {
             id: runningIndicator
 
             width: itemRoot.isActive
-                ? 16
-                : 5
+                ? 14
+                : 6
 
-            height: 5
+            height: 4
 
             radius: height / 2
 
             color: itemRoot.accentColor
 
             anchors.bottom: parent.bottom
-            anchors.bottomMargin: -5
+            anchors.bottomMargin: 3
 
             anchors.horizontalCenter:
                 parent.horizontalCenter
@@ -225,8 +193,7 @@ Item {
 
             color: itemRoot.accentColor
 
-            border.color:
-                Qt.rgba(1, 1, 1, 0.30)
+            border.color: Theme.basePanelColor
 
             border.width: 1
 
@@ -238,7 +205,7 @@ Item {
                         ? "9+"
                         : itemRoot.windowCount
 
-                color: "white"
+                color: Theme.inkColor
 
                 font.pixelSize:
                     itemRoot.windowCount > 9
@@ -275,8 +242,8 @@ Item {
         delay: 350
         text: itemRoot.tooltipText
 
-        // Au-dessus de l'icône (qui monte au survol)
-        y: -height - 14
+        // Au-dessus de l'icône
+        y: -height - 18
         x: (itemRoot.width - width) / 2
 
         padding: 9
@@ -294,7 +261,7 @@ Item {
             radius: height / 2
             color: Theme.strongGlassColor
             border.width: 1
-            border.color: itemRoot.borderColor
+            border.color: Theme.borderColor
         }
     }
 }

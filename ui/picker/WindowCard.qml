@@ -135,7 +135,7 @@ Rectangle {
                     visible: card.window.active
 
                     text: "●"
-                    color: Theme.accentColor
+                    color: Theme.accentTextColor
 
                     font.pixelSize: 8
 
@@ -147,7 +147,7 @@ Rectangle {
                         ? "Minimized"
                         : card.window.active ? "Active" : "Open"
 
-                    color: card.window.active ? Theme.accentColor : Theme.mutedTextColor
+                    color: card.window.active ? Theme.accentTextColor : Theme.mutedTextColor
 
                     font.pixelSize: 9
 

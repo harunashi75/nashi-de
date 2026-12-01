@@ -31,7 +31,7 @@ Rectangle {
         text: recorder.recording
             ? "Appuyez sur les touches…"
             : ShortcutHelper.displayText(recorder.sequence)
-        color: recorder.recording ? Theme.accentColor : Theme.textColor
+        color: recorder.recording ? Theme.accentTextColor : Theme.textColor
         font.pixelSize: 13
         font.weight: Font.DemiBold
     }

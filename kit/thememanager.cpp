@@ -48,18 +48,9 @@ QString ThemeManager::palette() const
 
 void ThemeManager::setPalette(const QString &palette)
 {
-    const QString normalized =
-        palette.trimmed().toLower();
+    const QString normalized = normalizePalette(palette);
 
-    if (
-        normalized != QStringLiteral("bubblegum")
-        && normalized != QStringLiteral("mint")
-        && normalized != QStringLiteral("sky")
-    ) {
-        return;
-    }
-
-    if (m_palette == normalized)
+    if (normalized.isEmpty() || m_palette == normalized)
         return;
 
     m_palette = normalized;
@@ -69,19 +60,36 @@ void ThemeManager::setPalette(const QString &palette)
     emit paletteChanged();
 }
 
-void ThemeManager::setBubblegumPalette()
+QStringList ThemeManager::palettes() const
 {
-    setPalette(QStringLiteral("bubblegum"));
+    // Ordre des pastilles d'accent de la maquette Nashi DE 1.1
+    return {
+        QStringLiteral("lilac"),
+        QStringLiteral("mint"),
+        QStringLiteral("rose"),
+        QStringLiteral("sky"),
+        QStringLiteral("sun"),
+    };
 }
 
-void ThemeManager::setMintPalette()
+// Nom de palette accepté, ou "" s'il est inconnu. Les anciens noms
+// (avant Nashi DE 1.1) sont repris : "bubblegum" devient "rose".
+QString ThemeManager::normalizePalette(const QString &palette)
 {
-    setPalette(QStringLiteral("mint"));
-}
+    const QString normalized = palette.trimmed().toLower();
 
-void ThemeManager::setSkyPalette()
-{
-    setPalette(QStringLiteral("sky"));
+    if (normalized == QStringLiteral("bubblegum"))
+        return QStringLiteral("rose");
+
+    static const QStringList known = {
+        QStringLiteral("lilac"),
+        QStringLiteral("mint"),
+        QStringLiteral("rose"),
+        QStringLiteral("sky"),
+        QStringLiteral("sun"),
+    };
+
+    return known.contains(normalized) ? normalized : QString();
 }
 
 QString ThemeManager::wallpaper() const
@@ -299,21 +307,16 @@ void ThemeManager::loadSettings()
         m_mode = QStringLiteral("auto");
     }
 
-    const QString savedPalette =
+    const QString savedPalette = normalizePalette(
         settings.value(
             QStringLiteral("appearance/palette"),
-            QStringLiteral("bubblegum")
-        ).toString().toLower();
+            QStringLiteral("lilac")
+        ).toString()
+    );
 
-    if (
-        savedPalette == QStringLiteral("bubblegum")
-        || savedPalette == QStringLiteral("mint")
-        || savedPalette == QStringLiteral("sky")
-    ) {
-        m_palette = savedPalette;
-    } else {
-        m_palette = QStringLiteral("bubblegum");
-    }
+    m_palette = savedPalette.isEmpty()
+        ? QStringLiteral("lilac")
+        : savedPalette;
 
     m_wallpaper = settings.value(QStringLiteral("appearance/wallpaper")).toString();
 

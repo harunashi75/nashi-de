@@ -5,8 +5,8 @@ import QtQuick.Controls
 Slider {
     id: control
 
-    property color accent: "#d66fa2"
-    property color trackColor: Qt.rgba(0.47, 0.33, 0.55, 0.16)
+    property color accent: Theme.accentColor
+    property color trackColor: Theme.surfaceColor
 
     implicitHeight: 26
 

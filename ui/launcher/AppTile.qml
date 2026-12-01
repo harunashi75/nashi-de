@@ -35,30 +35,19 @@ Item {
         anchors.fill: parent
         anchors.margins: 8
 
-        radius: 24
+        radius: Theme.radiusMedium
 
-        // Carte légèrement teintée d'accent (maquette :
-        // gradient(accent-softer, card-bg)), plus claire
-        // et soulevée au survol.
-        color: Theme.darkMode
-            ? Qt.rgba(1, 1, 1, mouse.containsMouse ? 0.13 : 0.06)
-            : Qt.rgba(1, 1, 1, mouse.containsMouse ? 0.98 : 0.62)
+        // Tuile de la maquette (.tile) : surface unie, liseré
+        // d'accent au survol.
+        color: mouse.containsMouse
+            ? Theme.surfaceHoverColor
+            : Theme.surfaceColor
 
         border.width: 1
         border.color: mouse.containsMouse
-            ? Qt.rgba(Theme.accentColor.r, Theme.accentColor.g, Theme.accentColor.b, 0.35)
-            : Theme.hairlineColor
+            ? Theme.accentColor
+            : "transparent"
 
-        transform: Translate {
-            y: mouse.containsMouse ? -5 : 0
-
-            Behavior on y {
-                NumberAnimation {
-                    duration: 180 * Theme.motionScale
-                    easing.type: Easing.OutCubic
-                }
-            }
-        }
 
         Behavior on color {
             ColorAnimation {
@@ -117,7 +106,7 @@ Item {
                         anchors.centerIn: parent
 
                         text: "★"
-                        color: "white"
+                        color: Theme.inkColor
                         font.pixelSize: 10
                     }
                 }

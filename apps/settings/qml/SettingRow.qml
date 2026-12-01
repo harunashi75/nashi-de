@@ -3,7 +3,7 @@ import QtQuick.Layouts
 
 import NashiKit
 
-// Ligne de réglage (maquette : .access-card) : titre et explication à
+// Ligne de réglage (maquette : .group .row) : titre et explication à
 // gauche, contrôle à droite (interrupteur, bouton…).
 //
 //   SettingRow {
@@ -24,11 +24,9 @@ Rectangle {
     Layout.fillWidth: true
     implicitHeight: Math.max(64, texts.implicitHeight + 26)
 
-    radius: 18
+    radius: Theme.radiusMedium
 
     color: Theme.cardColor
-    border.width: 1
-    border.color: Theme.hairlineColor
 
     RowLayout {
         anchors {
@@ -52,7 +50,7 @@ Rectangle {
                 anchors.centerIn: parent
 
                 name: row.iconName
-                tint: Theme.accentColor
+                tint: Theme.accentTextColor
                 size: 18
             }
         }

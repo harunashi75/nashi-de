@@ -13,7 +13,7 @@ Rectangle {
     width: 360
     height: Math.min(540, Math.max(200, contentColumn.implicitHeight + 36))
 
-    radius: 30
+    radius: 28
     color: Theme.strongGlassColor
 
     border.color: Theme.hairlineColor
@@ -106,7 +106,7 @@ Rectangle {
 
                 color:
                     clearMouse.containsMouse
-                        ? Qt.rgba(1, 1, 1, 0.5)
+                        ? Theme.surfaceHoverColor
                         : Theme.cardColor
 
                 border.color: Theme.hairlineColor
@@ -242,7 +242,7 @@ Rectangle {
 
             color:
                 testMouse.containsMouse
-                    ? Qt.rgba(1, 1, 1, 0.5)
+                    ? Theme.surfaceHoverColor
                     : Theme.cardColor
 
             border.color: Theme.hairlineColor

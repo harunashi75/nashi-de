@@ -1,7 +1,7 @@
 import QtQuick
 
-// Bouton de la barre de titre (maquette : .win-dots .win-dot) :
-// petite tuile arrondie, soulevée au survol ; rouge doux pour fermer.
+// Bouton de la barre de titre (maquette Nashi DE 1.1 : .bar button) :
+// rond, surface unie ; rouge doux au survol pour fermer.
 Rectangle {
     id: button
 
@@ -10,31 +10,15 @@ Rectangle {
 
     signal clicked()
 
-    width: 33
-    height: 29
-    radius: 10
+    width: 28
+    height: 28
+    radius: 14
 
     color: mouse.containsMouse
         ? (danger
-            ? Qt.rgba(1, 100 / 255, 124 / 255, 0.14)
-            : Theme.panelCardHoverColor)
-        : Theme.cardColor
-
-    border.width: 1
-    border.color: mouse.containsMouse && danger
-        ? Qt.rgba(1, 100 / 255, 124 / 255, 0.28)
-        : Theme.borderColor
-
-    transform: Translate {
-        y: mouse.containsMouse ? -2 : 0
-
-        Behavior on y {
-            NumberAnimation {
-                duration: 180 * Theme.motionScale
-                easing.type: Easing.OutCubic
-            }
-        }
-    }
+            ? Theme.withAlpha(Theme.dangerColor, 0.22)
+            : Theme.surfaceHoverColor)
+        : Theme.surfaceColor
 
     Behavior on color {
         ColorAnimation {
@@ -48,9 +32,9 @@ Rectangle {
         text: button.glyph
         color: mouse.containsMouse && button.danger
             ? Theme.dangerColor
-            : Theme.mutedTextColor
-        font.pixelSize: button.glyph === "×" ? 18 : 12
-        font.weight: Font.Bold
+            : Theme.textColor
+        font.pixelSize: button.glyph === "×" ? 17 : 13
+        font.weight: Font.Medium
     }
 
     MouseArea {

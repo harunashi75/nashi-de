@@ -7,24 +7,22 @@ TextField {
     id: field
 
     implicitHeight: 40
-    leftPadding: 14
-    rightPadding: 14
+    leftPadding: 16
+    rightPadding: 16
 
     color: Theme.textColor
     placeholderTextColor: Theme.subtleTextColor
     selectionColor: Theme.accentColor
-    selectedTextColor: "white"
+    selectedTextColor: Theme.inkColor
     font.pixelSize: 13
 
     background: Rectangle {
-        radius: 14
+        radius: height / 2
 
-        color: Theme.panelCardColor
+        color: Theme.surfaceColor
 
-        border.width: field.activeFocus ? 2 : 1
-        border.color: field.activeFocus
-            ? Theme.accentColor
-            : Theme.hairlineColor
+        border.width: field.activeFocus ? 2 : 0
+        border.color: Theme.accentColor
 
         Behavior on border.color {
             ColorAnimation {

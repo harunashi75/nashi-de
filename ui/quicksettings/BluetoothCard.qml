@@ -9,9 +9,9 @@ Rectangle {
 
     readonly property bool dark: textColor.hslLightness > 0.6
     readonly property color cardBase:
-        dark ? Qt.rgba(1, 1, 1, 0.07) : Qt.rgba(1, 1, 1, 0.74)
+        Theme.surfaceColor
     readonly property color cardHover:
-        dark ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(1, 1, 1, 0.96)
+        Theme.surfaceHoverColor
 
     Layout.fillWidth: true
 
@@ -19,7 +19,7 @@ Rectangle {
     property color mutedColor: "#aab2bf"
     property color controlColor: Qt.rgba(0.11, 0.12, 0.14, 0.82)
     property color accentColor: "#007aff"
-    property color hairlineColor: Qt.rgba(1, 1, 1, 0.08)
+    property color hairlineColor: Theme.hairlineColor
 
     Layout.preferredHeight: 84
 
@@ -31,36 +31,16 @@ Rectangle {
     readonly property bool active:
         BluetoothControl ? BluetoothControl.bluetoothEnabled : false
 
-    radius: 22
+    radius: Theme.radiusMedium
 
     color:
-        bluetoothHeaderMouse.containsMouse
+        root.active
+            ? root.accentColor
+            : bluetoothHeaderMouse.containsMouse
             ? root.cardHover
             : root.cardBase
 
-    border.color: root.active
-        ? Qt.rgba(1, 1, 1, 0.35)
-        : root.hairlineColor
-    border.width: 1
-
-    // État actif : tuile en dégradé d'accent, texte blanc (maquette).
-    Gradient {
-        id: activeGradient
-
-        orientation: Gradient.Horizontal
-
-        GradientStop {
-            position: 0
-            color: root.accentColor
-        }
-
-        GradientStop {
-            position: 1
-            color: Qt.lighter(root.accentColor, 1.3)
-        }
-    }
-
-    gradient: root.active ? activeGradient : null
+    border.width: 0
 
     // ============================================================
     // En-tête Bluetooth
@@ -90,7 +70,7 @@ Rectangle {
             Text {
                 text: "Bluetooth"
 
-                color: root.active ? "white" : root.textColor
+                color: root.active ? Theme.inkColor : root.textColor
 
                 font.pixelSize: 14
                 font.weight: Font.DemiBold
@@ -131,7 +111,7 @@ Rectangle {
 
                 color:
                     root.active
-                        ? Qt.rgba(1, 1, 1, 0.88)
+                        ? Qt.rgba(33 / 255, 24 / 255, 61 / 255, 0.72)
                         : root.mutedColor
 
                 font.pixelSize: 11
@@ -158,7 +138,7 @@ Rectangle {
 
             color:
                 root.active
-                    ? Qt.rgba(1, 1, 1, 0.38)
+                    ? Qt.rgba(33 / 255, 24 / 255, 61 / 255, 0.28)
                     : root.controlColor
 
             border.color: root.hairlineColor

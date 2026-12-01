@@ -11,6 +11,9 @@ Window {
     id: statusWindow
 
     property bool open: false
+
+    // Haut du panneau (sous la barre du haut)
+    property int topOffset: 78
     property alias powerMenuOpen: panel.powerMenuOpen
 
     function toggle() {
@@ -55,9 +58,9 @@ Window {
     StatusPanel {
         id: panel
 
-        // Sous la pastille d'état (haut à droite)
-        x: parent.width - width - 16
-        y: 66
+        // Sous la barre, aligné sur son bord droit
+        x: parent.width - width - Theme.desktopSideInset
+        y: statusWindow.topOffset
 
         onCloseRequested: statusWindow.close()
     }

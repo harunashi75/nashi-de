@@ -117,13 +117,13 @@ Window {
     Rectangle {
         id: menu
 
-        width: 230
+        width: 245
         height: column.implicitHeight + 16
 
         x: Math.min(menuWindow.menuX, menuWindow.width - width - 12)
         y: Math.min(menuWindow.menuY, menuWindow.height - height - 12)
 
-        radius: 20
+        radius: 22
 
         color: Theme.controlColor
         border.color: Theme.borderColor
@@ -171,7 +171,7 @@ Window {
                     required property var modelData
 
                     width: column.width
-                    height: modelData.separator ? 9 : 38
+                    height: modelData.separator ? 11 : 41
 
                     Rectangle {
                         visible: entry.modelData.separator === true
@@ -189,10 +189,10 @@ Window {
 
                         anchors.fill: parent
 
-                        radius: 13
+                        radius: Theme.radiusSmall
 
                         color: entryMouse.containsMouse
-                            ? Theme.panelCardHoverColor
+                            ? Theme.surfaceColor
                             : "transparent"
 
                         Row {
@@ -207,7 +207,7 @@ Window {
 
                                 name: entry.modelData.icon || ""
                                 tint: entryMouse.containsMouse
-                                    ? Theme.accentColor
+                                    ? Theme.accentTextColor
                                     : Theme.mutedTextColor
                                 size: 16
                             }

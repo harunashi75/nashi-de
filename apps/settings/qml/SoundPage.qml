@@ -33,7 +33,7 @@ ColumnLayout {
                         : AudioControl.volume < 67
                             ? "audio-volume-medium-symbolic"
                             : "audio-volume-high-symbolic"
-                tint: Theme.accentColor
+                tint: Theme.accentTextColor
                 size: 20
             }
 

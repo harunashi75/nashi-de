@@ -50,19 +50,15 @@ Window {
     // Widgets du bureau (couche Background, sous les fenêtres)
     // ============================================================
 
-    // Masquée par « Interface calme » (Réglages > Accessibilité)
-    ClockCard {
+    // Grande horloge à droite (maquette : .hero). Masquée par
+    // « Interface calme » (Réglages > Accessibilité).
+    HeroClock {
         visible: !Theme.calmInterface
 
-        anchors.left: parent.left
-        anchors.leftMargin: 24
+        anchors.right: parent.right
+        anchors.rightMargin: parent.width * 0.06
         anchors.top: parent.top
-        anchors.topMargin: 76
-
-        textColor: Theme.textColor
-        mutedColor: Theme.mutedTextColor
-        glassColor: Theme.glassColor
-        borderColor: Theme.borderColor
+        anchors.topMargin: parent.height * 0.19
     }
 
     // ============================================================
@@ -77,13 +73,7 @@ Window {
         dockSearch.close()
     }
 
-    // Déclencheurs partagés (pastille d'état, étagère, île)
-    function openControlCenter() {
-        statusPanel.close()
-        popups.closeAll()
-        dockPopup.openAt("control", mainDock.controlScreenX())
-    }
-
+    // Déclencheurs partagés (barre du haut)
     function toggleStatusPanel() {
         dockPopup.close()
         popups.closeAll()
@@ -96,7 +86,7 @@ Window {
         popups.toggleNotifications()
     }
 
-    // Haut : île dynamique au centre, pastille d'état à droite
+    // Haut : barre en pilule (bureaux, date et heure, état)
     TopWindow {
         id: topBar
 
@@ -106,20 +96,12 @@ Window {
         onOpenNotifications: openNotificationsPanel()
     }
 
-    // Droite : étagère (centre de contrôle, notifications, thème)
-    ShelfWindow {
-        id: shelf
-
-        onControlCenterRequested: openControlCenter()
-        onNotificationsRequested: openNotificationsPanel()
-    }
-
-    // Popups : à gauche de l'étagère, sous la ligne de l'île
+    // Notifications : sous la barre, à droite
     PopupsWindow {
         id: popups
 
-        topOffset: shelf.topOffset
-        rightOffset: shelf.sideOffset + shelf.width + 12
+        topOffset: topBar.barBottom + 14
+        rightOffset: Theme.desktopSideInset
     }
 
     Connections {
@@ -188,6 +170,8 @@ Window {
     // Panneau d'état (pastille en haut à droite)
     StatusPanelWindow {
         id: statusPanel
+
+        topOffset: topBar.barBottom + 14
     }
 
     // Bulles au-dessus du dock : Contrôles, Calculatrice

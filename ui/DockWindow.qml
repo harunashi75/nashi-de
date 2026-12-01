@@ -28,17 +28,11 @@ Window {
         string desktopId
     )
 
-    // Abscisse écran du bouton Contrôles (pour les déclencheurs qui
-    // ne viennent pas du dock : pastille d'état, étagère).
-    function controlScreenX() {
-        return (shell.width - dock.width) / 2 + dock.controlCenterX()
-    }
-
     // ------------------------------------------------------------
     // Géométrie
     // ------------------------------------------------------------
 
-    readonly property int bottomGap: 18
+    readonly property int bottomGap: Theme.desktopBottomInset
     readonly property int reservedZone: dock.height + bottomGap
 
     // Marge au-dessus du dock pour les info-bulles.

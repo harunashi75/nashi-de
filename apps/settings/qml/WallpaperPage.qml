@@ -8,7 +8,7 @@ import QtQuick.Layouts
 import NashiKit
 import NashiSettings
 
-// Fond d'écran : fond Nashi (lavis de la palette), couleur unie, ou
+// Fond d'écran : fond Nashi (NWallpaper), couleur unie, ou
 // image. Appliqué tout de suite au bureau.
 ColumnLayout {
     id: page
@@ -17,10 +17,11 @@ ColumnLayout {
 
     readonly property string current: ThemeManager.wallpaper
 
-    // Couleurs douces, assorties aux palettes Nashi
+    // Couleurs assorties au fond Nashi (maquette : prune, sarcelle,
+    // vieux rose), puis des tons plus sombres et plus clairs
     readonly property var colors: [
-        "#f6eaf3", "#fdf1e7", "#e9f5f1", "#eaf1fb",
-        "#2b2033", "#1a1421", "#1f2e2a", "#1d2638"
+        "#514269", "#244b57", "#784b58", "#202b50",
+        "#151727", "#2c2e3b", "#eae8f4", "#f9f8ff"
     ]
 
     readonly property int tileWidth: 196
@@ -45,7 +46,7 @@ ColumnLayout {
         width: page.tileWidth
         height: page.tileHeight + (label !== "" ? 26 : 0)
 
-        radius: 18
+        radius: Theme.radiusMedium
         color: "transparent"
 
         Rectangle {
@@ -54,7 +55,7 @@ ColumnLayout {
             width: parent.width
             height: page.tileHeight
 
-            radius: 18
+            radius: Theme.radiusMedium
             color: Theme.cardColor
 
             border.width: tile.selected ? 3 : 1
@@ -101,13 +102,11 @@ ColumnLayout {
                 radius: 11
 
                 color: Theme.accentColor
-                border.width: 2
-                border.color: "white"
 
                 Text {
                     anchors.centerIn: parent
                     text: "✓"
-                    color: "white"
+                    color: Theme.inkColor
                     font.pixelSize: 12
                     font.weight: Font.Bold
                 }
@@ -168,24 +167,9 @@ ColumnLayout {
 
             onPicked: ThemeManager.wallpaper = ""
 
-            // Aperçu : les lavis de la palette sur fond doux
-            Rectangle {
+            // Aperçu : le vrai fond, en miniature
+            NWallpaper {
                 anchors.fill: parent
-                radius: 15
-
-                gradient: Gradient {
-                    orientation: Gradient.Horizontal
-
-                    GradientStop {
-                        position: 0.0
-                        color: Theme.darkMode ? "#3a2440" : Theme.accentSecondaryColor
-                    }
-
-                    GradientStop {
-                        position: 1.0
-                        color: Theme.darkMode ? "#1a1421" : "#efe9fb"
-                    }
-                }
             }
         }
     }
@@ -222,7 +206,7 @@ ColumnLayout {
 
                     visible: swatch.selected
                     text: "✓"
-                    color: Qt.color(swatch.modelData).hslLightness > 0.5 ? "#33253c" : "white"
+                    color: Qt.color(swatch.modelData).hslLightness > 0.5 ? "#25243a" : "white"
                     font.pixelSize: 16
                     font.weight: Font.Bold
                 }

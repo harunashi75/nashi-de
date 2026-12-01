@@ -2,7 +2,7 @@ pragma Singleton
 
 import QtQuick
 
-// Nashi Design Language : jetons de thème partagés par toute
+// Nashi DE : jetons de thème partagés par toute
 // l'interface (couleurs, typographie, rayons, animations, mise en
 // page du bureau). Dérivés du mode et de la palette de ThemeManager.
 //
@@ -55,170 +55,143 @@ QtObject {
     }
 
     // ============================================================
-    // Nashi Design Language 1.0
+    // Nashi DE 1.1 (design/Nashi_DE_V1_1.html)
+    //
+    // Surfaces ardoise unies et un accent pastel unique. Le texte
+    // posé sur l'accent est toujours à l'encre (inkColor).
     // ============================================================
 
     // ------------------------------------------------------------
-    // NDL Accent Palette
-    //
-    // Palette douce et chaleureuse (prune / lilas / sakura),
-    // dans l'esprit d'Airi Mini : jamais de couleur criarde,
-    // un accent lisible et un second ton pastel pour les dégradés.
+    // Accent (Réglages > Apparence) : lilas, menthe, rose, ciel, soleil
     // ------------------------------------------------------------
+
+    readonly property var accents: ({
+        lilac: "#b7a8ff",
+        mint: "#9bd8c3",
+        rose: "#ffb5c7",
+        sky: "#a8d2ff",
+        sun: "#f6d08b"
+    })
+
+    readonly property var accentNames: ({
+        lilac: "Lilas",
+        mint: "Menthe",
+        rose: "Rose",
+        sky: "Ciel",
+        sun: "Soleil"
+    })
 
     readonly property color accentColor:
-        nashiPalette === "mint"
-            ? "#4fb99c"
-            : nashiPalette === "sky"
-                ? "#6a9fe8"
-                : "#d66fa2"
+        accents[nashiPalette] || accents.lilac
 
+    // Second ton pour les dégradés : l'accent tiré vers le bleu nuit
+    // du fond d'écran
     readonly property color accentSecondaryColor:
-        nashiPalette === "mint"
-            ? "#bfe9dc"
-            : nashiPalette === "sky"
-                ? "#bfd8f7"
-                : "#f6b9d1"
+        Qt.tint(accentColor, Qt.rgba(85 / 255, 108 / 255, 170 / 255, 0.45))
 
-    readonly property color accentSoftColor:
-        nashiPalette === "mint"
-            ? Qt.rgba(79 / 255, 185 / 255, 156 / 255, 0.18)
-            : nashiPalette === "sky"
-                ? Qt.rgba(106 / 255, 159 / 255, 232 / 255, 0.18)
-                : Qt.rgba(214 / 255, 111 / 255, 162 / 255, 0.16)
+    function withAlpha(c, a) {
+        return Qt.rgba(c.r, c.g, c.b, a)
+    }
 
-    readonly property color accentSofterColor:
-        nashiPalette === "mint"
-            ? Qt.rgba(79 / 255, 185 / 255, 156 / 255, 0.08)
-            : nashiPalette === "sky"
-                ? Qt.rgba(106 / 255, 159 / 255, 232 / 255, 0.08)
-                : Qt.rgba(214 / 255, 111 / 255, 162 / 255, 0.08)
+    readonly property color accentSoftColor: withAlpha(accentColor, 0.22)
+    readonly property color accentSofterColor: withAlpha(accentColor, 0.10)
+    readonly property color glowColor: withAlpha(accentColor, 0.30)
 
-    readonly property color glowColor:
-        nashiPalette === "mint"
-            ? Qt.rgba(79 / 255, 185 / 255, 156 / 255, 0.25)
-            : nashiPalette === "sky"
-                ? Qt.rgba(106 / 255, 159 / 255, 232 / 255, 0.25)
-                : Qt.rgba(214 / 255, 111 / 255, 162 / 255, 0.25)
+    // Accent utilisé comme couleur de texte ou d'icône : le pastel
+    // est assombri en mode clair pour rester lisible
+    readonly property color accentTextColor:
+        darkMode ? accentColor : Qt.darker(accentColor, 2.0)
+
+    // Encre posée sur l'accent (texte, icônes, coches)
+    readonly property color inkColor: "#21183d"
 
     // ------------------------------------------------------------
-    // NDL Typography
-    //
-    // Encre prune plutôt que noir ou gris-bleu : plus doux à l'oeil.
+    // Texte
     // ------------------------------------------------------------
 
     readonly property color textColor:
-        darkMode ? "#f7eefa" : "#33253c"
+        darkMode ? "#e9e9f0" : "#25243a"
 
     readonly property color mutedTextColor:
-        darkMode ? "#bcaac6" : "#705e76"
+        darkMode ? "#a6a8b9" : "#68677a"
 
     readonly property color subtleTextColor:
-        darkMode ? "#917f9c" : "#9a8aa3"
-
-    readonly property string serifFamily:
-        "Georgia, Noto Serif, Times New Roman, serif"
+        darkMode ? "#7d7f91" : "#9796a8"
 
     // ------------------------------------------------------------
-    // NDL Glass Surfaces
+    // Surfaces
+    //
+    // panel : barre, dock, panneaux, fenêtres
+    // surface : boutons, tuiles, groupes posés sur un panneau
     // ------------------------------------------------------------
 
+    // Couleur du bureau sous le fond d'écran
+    readonly property color desktopBaseColor: "#151727"
+
+    readonly property color basePanelColor:
+        darkMode ? "#20212b" : "#f9f8ff"
+
+    readonly property color surfaceColor:
+        darkMode ? "#2c2e3b" : "#eae8f4"
+
+    readonly property color surfaceHoverColor:
+        darkMode ? "#363848" : "#dfdcee"
+
+    // Légère transparence seulement, jamais de verre dépoli
     readonly property color glassColor:
-        glass(
-            darkMode
-                ? Qt.rgba(38 / 255, 29 / 255, 48 / 255, 0.72)
-                : Qt.rgba(255 / 255, 250 / 255, 253 / 255, 0.74)
-        )
+        glass(withAlpha(basePanelColor, 0.96))
 
     readonly property color strongGlassColor:
-        glass(
-            darkMode
-                ? Qt.rgba(40 / 255, 31 / 255, 51 / 255, 0.93)
-                : Qt.rgba(255 / 255, 252 / 255, 254 / 255, 0.94)
-        )
+        basePanelColor
 
     readonly property color cardColor:
-        darkMode
-            ? Qt.rgba(255 / 255, 255 / 255, 255 / 255, 0.06)
-            : Qt.rgba(255 / 255, 255 / 255, 255 / 255, 0.64)
+        surfaceColor
 
     readonly property color borderColor:
         darkMode
-            ? Qt.rgba(255 / 255, 255 / 255, 255 / 255, 0.14)
-            : Qt.rgba(255 / 255, 255 / 255, 255 / 255, 0.90)
+            ? Qt.rgba(1, 1, 1, 0.08)
+            : Qt.rgba(37 / 255, 36 / 255, 58 / 255, 0.08)
 
     readonly property color hairlineColor:
         darkMode
-            ? Qt.rgba(255 / 255, 255 / 255, 255 / 255, 0.09)
-            : Qt.rgba(121 / 255, 85 / 255, 139 / 255, 0.14)
-
-    // ------------------------------------------------------------
-    // NDL Tinted Surfaces
-    // ------------------------------------------------------------
+            ? Qt.rgba(1, 1, 1, 0.07)
+            : Qt.rgba(37 / 255, 36 / 255, 58 / 255, 0.10)
 
     readonly property color surfaceTintColor:
-        nashiPalette === "mint"
-            ? Qt.rgba(215 / 255, 250 / 255, 238 / 255,
-                    darkMode ? 0.08 : 0.30)
-            : nashiPalette === "sky"
-                ? Qt.rgba(215 / 255, 232 / 255, 255 / 255,
-                        darkMode ? 0.08 : 0.30)
-                : Qt.rgba(255 / 255, 226 / 255, 238 / 255,
-                        darkMode ? 0.08 : 0.32)
+        withAlpha(accentColor, darkMode ? 0.05 : 0.08)
 
-    readonly property color dockColor:
-        glass(
-            nashiPalette === "mint"
-                ? (darkMode
-                    ? Qt.rgba(24 / 255, 44 / 255, 40 / 255, 0.78)
-                    : Qt.rgba(240 / 255, 252 / 255, 247 / 255, 0.76))
-                : nashiPalette === "sky"
-                    ? (darkMode
-                        ? Qt.rgba(26 / 255, 36 / 255, 58 / 255, 0.78)
-                        : Qt.rgba(241 / 255, 247 / 255, 255 / 255, 0.76))
-                    : (darkMode
-                        ? Qt.rgba(46 / 255, 31 / 255, 50 / 255, 0.78)
-                        : Qt.rgba(255 / 255, 245 / 255, 250 / 255, 0.76))
-        )
+    readonly property color dockColor: glassColor
 
-    readonly property color panelColor:
-        surfaceTintColor
+    readonly property color panelColor: basePanelColor
 
-    readonly property color controlColor:
-        strongGlassColor
+    readonly property color controlColor: basePanelColor
 
-    // Fond des fenêtres d'apps Nashi (NWindow) : presque opaque, le
-    // shell ne demande pas de flou à KWin.
-    readonly property color windowColor:
-        glass(
-            darkMode
-                ? Qt.rgba(36 / 255, 28 / 255, 46 / 255, 0.97)
-                : Qt.rgba(255 / 255, 250 / 255, 253 / 255, 0.97)
-        )
+    // Fond des fenêtres d'apps Nashi (NWindow)
+    readonly property color windowColor: basePanelColor
 
     // Rouge doux (fermer, actions destructives)
-    readonly property color dangerColor: "#ff647c"
+    readonly property color dangerColor: "#ff7b8e"
 
-    // Cartes et boutons posés sur un panneau (panneau d'état…)
-    readonly property color panelCardColor:
-        darkMode ? Qt.rgba(1, 1, 1, 0.07) : Qt.rgba(1, 1, 1, 0.72)
+    // Cartes et boutons posés sur un panneau
+    readonly property color panelCardColor: surfaceColor
 
-    readonly property color panelCardHoverColor:
-        darkMode ? Qt.rgba(1, 1, 1, 0.13) : Qt.rgba(1, 1, 1, 0.98)
+    readonly property color panelCardHoverColor: surfaceHoverColor
+
+    // Ombre portée des panneaux flottants
+    readonly property color shadowColor: Qt.rgba(0, 0, 0, 0.30)
 
     // ------------------------------------------------------------
-    // NDL Geometry
-    //
-    // Grands rayons : tout est arrondi, rien n'a d'angle vif.
+    // Géométrie : tout est arrondi, boutons en pilule
     // ------------------------------------------------------------
 
     readonly property int radiusSmall: 14
     readonly property int radiusMedium: 20
-    readonly property int radiusLarge: 28
-    readonly property int radiusXLarge: 36
+    readonly property int radiusLarge: 26
+    readonly property int radiusXLarge: 32
+    readonly property int radiusPill: 24
 
     // ------------------------------------------------------------
-    // NDL Motion
+    // Animations
     // ------------------------------------------------------------
 
     readonly property int motionFast: 160 * motionScale
@@ -226,29 +199,24 @@ QtObject {
     readonly property int motionSlow: 420 * motionScale
 
     // ------------------------------------------------------------
-    // NDL Desktop Layout
+    // Bureau
     // ------------------------------------------------------------
 
     readonly property int desktopTopInset: 14
     readonly property int desktopSideInset: 18
-    readonly property int desktopBottomInset: 18
+    readonly property int desktopBottomInset: 16
 
-    readonly property int islandHeight: 44
-    readonly property int islandCollapsedWidth: 196
-    readonly property int islandExpandedWidth: 365
-    readonly property int islandExpandedHeight: 78
+    // Barre du haut : pilule pleine largeur
+    readonly property int topBarHeight: 50
+    readonly property int topBarRadius: 32
 
-    readonly property int flowShelfWidth: 58
-    readonly property int flowShelfButtonSize: 44
-
-    readonly property int dockHeight: 74
-    readonly property int dockRadius: 27
-    readonly property int dockButtonSize: 55
-
-    readonly property int systemStatusHeight: 38
+    readonly property int dockHeight: 66
+    readonly property int dockRadius: 30
+    readonly property int dockButtonSize: 48
+    readonly property int dockButtonRadius: 18
 
     readonly property int desktopContentTop:
-        desktopTopInset + islandHeight + 18
+        desktopTopInset + topBarHeight + 14
 
     readonly property int desktopContentBottom:
         desktopBottomInset + dockHeight + 20

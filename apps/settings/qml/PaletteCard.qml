@@ -3,39 +3,29 @@ import QtQuick.Layouts
 
 import NashiKit
 
-// Carte de palette (maquette : .theme-card) : aperçu en dégradé, nom,
-// liseré d'accent et coche quand elle est choisie.
+// Carte d'accent : aperçu du bureau Nashi DE 1.1 (fond nuit, barre en
+// pilule, dock) teinté par l'accent, son nom, et un liseré d'accent
+// quand elle est choisie.
 Rectangle {
     id: card
 
     property string paletteId: ""
-    property string emoji: ""
     property string name: ""
-    property color accent: "#d66fa2"
-    property color accentSecondary: "#f6b9d1"
+    property color accent: Theme.accentColor
 
     readonly property bool selected: ThemeManager.palette === paletteId
 
     Layout.fillWidth: true
-    implicitHeight: 150
+    implicitHeight: 128
 
-    radius: 22
+    radius: Theme.radiusMedium
 
-    color: selected ? Theme.strongGlassColor : Theme.cardColor
+    color: mouse.containsMouse && !selected
+        ? Theme.surfaceHoverColor
+        : Theme.cardColor
 
-    border.width: selected ? 2 : 1
-    border.color: selected ? accent : Theme.hairlineColor
-
-    transform: Translate {
-        y: mouse.containsMouse && !card.selected ? -3 : 0
-
-        Behavior on y {
-            NumberAnimation {
-                duration: 180 * Theme.motionScale
-                easing.type: Easing.OutCubic
-            }
-        }
-    }
+    border.width: 2
+    border.color: selected ? accent : "transparent"
 
     Behavior on border.color {
         ColorAnimation {
@@ -45,51 +35,58 @@ Rectangle {
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: 12
+        anchors.margins: 10
 
-        spacing: 10
+        spacing: 8
 
-        // Aperçu : dégradé de la palette, avec une mini « île » et un
-        // mini dock
+        // Aperçu : le fond par défaut en miniature
         Rectangle {
             Layout.fillWidth: true
             Layout.fillHeight: true
 
-            radius: 15
+            radius: 12
+            clip: true
 
             gradient: Gradient {
                 orientation: Gradient.Horizontal
 
-                GradientStop { position: 0.0; color: card.accentSecondary }
-                GradientStop { position: 1.0; color: Qt.lighter(card.accentSecondary, 1.12) }
+                GradientStop { position: 0.0; color: "#202b50" }
+                GradientStop { position: 0.6; color: "#514269" }
+                GradientStop { position: 1.0; color: "#171e39" }
             }
 
+            // Barre du haut
             Rectangle {
-                anchors.horizontalCenter: parent.horizontalCenter
-                y: 8
+                anchors.top: parent.top
+                anchors.topMargin: 6
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.leftMargin: 6
+                anchors.rightMargin: 6
 
-                width: parent.width * 0.38
-                height: 9
-                radius: 5
+                height: 8
+                radius: 4
 
-                color: "#2b2033"
-                opacity: 0.85
+                color: "#20212b"
             }
 
+            // Dock : lanceur, puis une app ouverte à l'accent
             Rectangle {
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.bottom: parent.bottom
-                anchors.bottomMargin: 8
+                anchors.bottomMargin: 6
 
-                width: parent.width * 0.6
+                width: dockRow.implicitWidth + 8
                 height: 14
-                radius: 6
+                radius: 7
 
-                color: Qt.rgba(1, 1, 1, 0.75)
+                color: "#20212b"
 
                 Row {
+                    id: dockRow
+
                     anchors.centerIn: parent
-                    spacing: 4
+                    spacing: 3
 
                     Repeater {
                         model: 4
@@ -97,10 +94,11 @@ Rectangle {
                         Rectangle {
                             required property int index
 
-                            width: 7
-                            height: 7
-                            radius: 3.5
-                            color: index === 0 ? card.accent : Qt.rgba(0, 0, 0, 0.15)
+                            width: 8
+                            height: 8
+                            radius: 3
+
+                            color: index === 0 ? card.accent : "#2c2e3b"
                         }
                     }
                 }
@@ -112,22 +110,21 @@ Rectangle {
 
                 anchors.top: parent.top
                 anchors.right: parent.right
-                anchors.margins: 7
+                anchors.topMargin: 18
+                anchors.rightMargin: 6
 
-                width: 22
-                height: 22
-                radius: 11
+                width: 20
+                height: 20
+                radius: 10
 
                 color: card.accent
-                border.width: 2
-                border.color: "white"
 
                 Text {
                     anchors.centerIn: parent
 
                     text: "✓"
-                    color: "white"
-                    font.pixelSize: 12
+                    color: Theme.inkColor
+                    font.pixelSize: 11
                     font.weight: Font.Bold
                 }
             }
@@ -136,7 +133,7 @@ Rectangle {
         Text {
             Layout.alignment: Qt.AlignHCenter
 
-            text: card.emoji + "  " + card.name
+            text: card.name
             color: card.selected ? Theme.textColor : Theme.mutedTextColor
             font.pixelSize: 13
             font.weight: Font.DemiBold

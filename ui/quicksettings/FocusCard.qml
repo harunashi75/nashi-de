@@ -8,9 +8,9 @@ Rectangle {
 
     readonly property bool dark: textColor.hslLightness > 0.6
     readonly property color cardBase:
-        dark ? Qt.rgba(1, 1, 1, 0.07) : Qt.rgba(1, 1, 1, 0.74)
+        Theme.surfaceColor
     readonly property color cardHover:
-        dark ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(1, 1, 1, 0.96)
+        Theme.surfaceHoverColor
 
     Layout.fillWidth: true
     Layout.preferredHeight: 84
@@ -18,39 +18,18 @@ Rectangle {
     property color textColor: "#f5f7fa"
     property color mutedColor: "#aab2bf"
     property color accentColor: "#007aff"
-    property color hairlineColor: Qt.rgba(1, 1, 1, 0.08)
+    property color hairlineColor: Theme.hairlineColor
 
     property bool focusEnabled: false
     readonly property bool active: focusEnabled
 
-    radius: 22
+    radius: Theme.radiusMedium
 
-    color: focusMouse.containsMouse ? root.cardHover : root.cardBase
+    color: root.active
+        ? root.accentColor
+        : focusMouse.containsMouse ? root.cardHover : root.cardBase
 
-    border.color: root.active
-        ? Qt.rgba(1, 1, 1, 0.35)
-        : hairlineColor
-
-    border.width: 1
-
-    // État actif : tuile en dégradé d'accent, texte blanc (maquette).
-    Gradient {
-        id: activeGradient
-
-        orientation: Gradient.Horizontal
-
-        GradientStop {
-            position: 0
-            color: root.accentColor
-        }
-
-        GradientStop {
-            position: 1
-            color: Qt.lighter(root.accentColor, 1.3)
-        }
-    }
-
-    gradient: root.active ? activeGradient : null
+    border.width: 0
 
     Column {
         anchors.left: parent.left
@@ -63,7 +42,7 @@ Rectangle {
         Text {
             text: "Focus"
 
-            color: root.active ? "white" : root.textColor
+            color: root.active ? Theme.inkColor : root.textColor
 
             font.pixelSize: 14
             font.bold: true
@@ -76,7 +55,7 @@ Rectangle {
                     : "Désactivé"
 
             color: root.active
-                ? Qt.rgba(1, 1, 1, 0.88)
+                ? Qt.rgba(33 / 255, 24 / 255, 61 / 255, 0.72)
                 : root.mutedColor
 
             font.pixelSize: 11

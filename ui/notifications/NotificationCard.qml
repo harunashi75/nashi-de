@@ -86,7 +86,7 @@ Rectangle {
                 anchors.centerIn: parent
 
                 name: "notifications-symbolic"
-                tint: Theme.accentColor
+                tint: Theme.accentTextColor
                 size: 17
             }
         }

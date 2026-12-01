@@ -3,7 +3,7 @@ import QtQuick.Layouts
 
 import NashiKit
 
-// Apparence : palette, mode clair / sombre, apps KDE. Les changements
+// Apparence : couleur d'accent, mode clair / sombre, apps KDE. Les changements
 // s'appliquent aussitôt au shell (ThemeManager partage son état).
 ColumnLayout {
     spacing: 10
@@ -15,36 +15,24 @@ ColumnLayout {
     }
 
     SectionLabel {
-        text: "Palette"
+        text: "Couleur d'accent"
     }
 
-    // Couleurs : les mêmes que Theme.qml
+    // Les accents de Theme.accents, dans l'ordre de la maquette
     RowLayout {
         Layout.fillWidth: true
-        spacing: 12
+        spacing: 10
 
-        PaletteCard {
-            paletteId: "bubblegum"
-            emoji: "🌸"
-            name: "Bubblegum"
-            accent: "#d66fa2"
-            accentSecondary: "#f6b9d1"
-        }
+        Repeater {
+            model: ThemeManager.palettes()
 
-        PaletteCard {
-            paletteId: "mint"
-            emoji: "🌿"
-            name: "Mint"
-            accent: "#4fb99c"
-            accentSecondary: "#bfe9dc"
-        }
+            PaletteCard {
+                required property string modelData
 
-        PaletteCard {
-            paletteId: "sky"
-            emoji: "🩵"
-            name: "Sky"
-            accent: "#6a9fe8"
-            accentSecondary: "#bfd8f7"
+                paletteId: modelData
+                name: Theme.accentNames[modelData]
+                accent: Theme.accents[modelData]
+            }
         }
     }
 

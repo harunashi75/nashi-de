@@ -349,9 +349,7 @@ Window {
 
         radius: 17
 
-        color: Theme.darkMode
-            ? Qt.lighter(Theme.dockColor, 1.25)
-            : Qt.rgba(1, 1, 1, 0.96)
+        color: Theme.surfaceColor
 
         border.width: 2
         border.color: Theme.accentColor
@@ -376,7 +374,7 @@ Window {
             anchors.verticalCenter: parent.verticalCenter
 
             name: "system-search-symbolic"
-            tint: Theme.accentColor
+            tint: Theme.accentTextColor
             size: 16
         }
 

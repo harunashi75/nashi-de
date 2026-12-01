@@ -15,7 +15,7 @@ Rectangle {
     Layout.fillWidth: true
     Layout.preferredHeight: 48
 
-    radius: 18
+    radius: Theme.radiusSmall
 
     opacity: enabled ? 1 : 0.4
 

@@ -9,16 +9,16 @@ Rectangle {
 
     property color textColor: "#33253c"
     property color mutedColor: "#705e76"
-    property color accentColor: "#d66fa2"
-    property color glassColor: Qt.rgba(1, 1, 1, 0.94)
-    property color borderColor: Qt.rgba(1, 1, 1, 0.9)
-    property color hairlineColor: Qt.rgba(0.47, 0.33, 0.55, 0.14)
+    property color accentColor: Theme.accentColor
+    property color glassColor: Theme.strongGlassColor
+    property color borderColor: Theme.borderColor
+    property color hairlineColor: Theme.hairlineColor
     property bool dark: false
 
     implicitWidth: 280
     implicitHeight: column.implicitHeight + 36
 
-    radius: 30
+    radius: 28
     color: glassColor
 
     border.color: borderColor
@@ -133,9 +133,7 @@ Rectangle {
 
             radius: 20
 
-            color: root.dark
-                ? Qt.rgba(1, 1, 1, 0.07)
-                : Qt.rgba(1, 1, 1, 0.75)
+            color: Theme.surfaceColor
 
             border.color: root.hairlineColor
             border.width: 1
@@ -190,12 +188,8 @@ Rectangle {
                     color: isEquals
                         ? root.accentColor
                         : keyMouse.containsMouse
-                            ? (root.dark
-                                ? Qt.rgba(1, 1, 1, 0.14)
-                                : Qt.rgba(1, 1, 1, 0.98))
-                            : (root.dark
-                                ? Qt.rgba(1, 1, 1, 0.07)
-                                : Qt.rgba(1, 1, 1, 0.65))
+                            ? Theme.surfaceHoverColor
+                            : Theme.surfaceColor
 
                     border.color: root.hairlineColor
                     border.width: isEquals ? 0 : 1
@@ -214,7 +208,7 @@ Rectangle {
                         text: key.modelData
 
                         color: key.isEquals
-                            ? "white"
+                            ? Theme.inkColor
                             : key.isOperator || key.modelData === "C"
                                 ? root.accentColor
                                 : root.textColor

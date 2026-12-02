@@ -1,10 +1,17 @@
 #include "directorymodel.h"
 
+#include <KIO/Job>
+#include <KIO/PreviewJob>
+#include <QCollator>
 #include <QDir>
+#include <QLocale>
 #include <QMimeDatabase>
+#include <QPixmap>
+
+#include <algorithm>
 
 namespace {
-enum Role { FileName = Qt::UserRole + 1, FileUrl, IsDirectory, IconName };
+enum Role { FileName = Qt::UserRole + 1, FileUrl, IsDirectory, IconName, SizeLabel, DateLabel, FilePreview };
 
 QString searchKey(const QString &text)
 {
@@ -33,16 +40,51 @@ DirectoryModel::DirectoryModel(QObject *parent)
     connect(&m_files, &QAbstractItemModel::rowsRemoved, this, scheduleRefresh);
     connect(&m_files, &QAbstractItemModel::layoutChanged, this, scheduleRefresh);
     connect(&m_files, &QAbstractItemModel::dataChanged, this, scheduleRefresh);
+
+    m_trash.setAutoErrorHandlingEnabled(false);
+    m_trash.setShowHiddenFiles(true);
+    connect(&m_trash, &KCoreDirLister::newItems, this, scheduleRefresh);
+    connect(&m_trash, &KCoreDirLister::itemsDeleted, this, scheduleRefresh);
+    connect(&m_trash, &KCoreDirLister::refreshItems, this, scheduleRefresh);
+    connect(&m_trash, &KCoreDirLister::completed, this, scheduleRefresh);
+    connect(&m_trash, &KCoreDirLister::jobError, this, [this](KIO::Job *job) {
+        if (inTrash())
+            emit failed(job->errorString());
+    });
+
+    m_previewDelay.setSingleShot(true);
+    m_previewDelay.setInterval(35);
+    connect(&m_previewDelay, &QTimer::timeout, this, &DirectoryModel::startPreviews);
 }
 
-QUrl DirectoryModel::folder() const { return QUrl::fromLocalFile(m_path); }
-QString DirectoryModel::path() const { return m_path; }
-QString DirectoryModel::title() const { return m_path == QDir::rootPath() ? m_path : QFileInfo(m_path).fileName(); }
+DirectoryModel::~DirectoryModel() { clearPreviews(); }
+
+QUrl DirectoryModel::folder() const { return m_folder; }
+QString DirectoryModel::path() const { return inTrash() ? m_folder.toDisplayString() : m_folder.toLocalFile(); }
+QString DirectoryModel::title() const
+{
+    if (inTrash())
+        return tr("Corbeille");
+    return path() == QDir::rootPath() ? path() : m_folder.fileName();
+}
+bool DirectoryModel::inTrash() const { return m_folder.scheme() == QStringLiteral("trash"); }
 bool DirectoryModel::canGoBack() const { return m_position > 0; }
 bool DirectoryModel::canGoForward() const { return m_position + 1 < m_history.size(); }
-bool DirectoryModel::canGoUp() const { return !m_path.isEmpty() && m_path != QDir::rootPath(); }
+bool DirectoryModel::canGoUp() const { return !m_folder.isEmpty() && m_folder.path() != QDir::rootPath(); }
 QString DirectoryModel::search() const { return m_search; }
 bool DirectoryModel::showHidden() const { return m_files.filter().testFlag(QDir::Hidden); }
+DirectoryModel::SortColumn DirectoryModel::sortColumn() const { return m_sortColumn; }
+bool DirectoryModel::sortDescending() const { return m_sortDescending; }
+
+void DirectoryModel::sortBy(SortColumn column, bool descending)
+{
+    if (column == m_sortColumn && descending == m_sortDescending)
+        return;
+    m_sortColumn = column;
+    m_sortDescending = descending;
+    refresh();
+    emit sortChanged();
+}
 
 void DirectoryModel::setSearch(const QString &text)
 {
@@ -72,14 +114,23 @@ bool DirectoryModel::readableDirectory(const QString &path)
 
 bool DirectoryModel::openFolder(const QUrl &url)
 {
-    if (!url.isLocalFile())
-        return false;
-    const QString destination = QDir::cleanPath(url.toLocalFile());
-    if (!readableDirectory(destination)) {
-        emit failed(tr("Impossible d’ouvrir le dossier « %1 ».").arg(destination));
+    QUrl destination = url;
+    if (url.isLocalFile()) {
+        const QString path = QDir::cleanPath(url.toLocalFile());
+        if (!readableDirectory(path)) {
+            emit failed(tr("Impossible d’ouvrir le dossier « %1 ».").arg(path));
+            return false;
+        }
+        destination = QUrl::fromLocalFile(path);
+    } else if (url.scheme() == QStringLiteral("trash") && url.isValid()
+               && url.authority().isEmpty() && url.path().startsWith(QLatin1Char('/'))) {
+        destination = url.adjusted(QUrl::NormalizePathSegments | QUrl::RemoveQuery | QUrl::RemoveFragment);
+        if (destination.path() != QDir::rootPath())
+            destination = destination.adjusted(QUrl::StripTrailingSlash);
+    } else {
         return false;
     }
-    if (destination == m_path)
+    if (destination == m_folder)
         return true;
 
     m_history.resize(m_position + 1);
@@ -91,14 +142,20 @@ bool DirectoryModel::openFolder(const QUrl &url)
 
 bool DirectoryModel::openPath(const QString &text)
 {
-    if (text.startsWith(QStringLiteral("file://")))
+    if (text.startsWith(QStringLiteral("file://")) || text.startsWith(QStringLiteral("trash:/")))
         return openFolder(QUrl(text));
 
     QString destination = text;
     if (destination == QStringLiteral("~") || destination.startsWith(QStringLiteral("~/")))
         destination.replace(0, 1, QDir::homePath());
-    if (QDir::isRelativePath(destination))
-        destination = QDir(m_path).absoluteFilePath(destination);
+    if (QDir::isRelativePath(destination)) {
+        if (inTrash()) {
+            QUrl url = m_folder;
+            url.setPath(QDir::cleanPath(m_folder.path() + QLatin1Char('/') + destination));
+            return openFolder(url);
+        }
+        destination = QDir(m_folder.toLocalFile()).absoluteFilePath(destination);
+    }
     return openFolder(QUrl::fromLocalFile(destination));
 }
 
@@ -107,15 +164,21 @@ void DirectoryModel::goForward() { goToHistory(m_position + 1); }
 
 void DirectoryModel::goUp()
 {
-    if (canGoUp())
+    if (!canGoUp())
+        return;
+    if (inTrash())
+        openFolder(m_folder.adjusted(QUrl::RemoveFilename));
+    else
         openPath(QStringLiteral(".."));
 }
 
 void DirectoryModel::reload()
 {
-    if (!m_path.isEmpty()) {
+    if (inTrash()) {
+        m_trash.updateDirectory(m_folder);
+    } else if (m_folder.isLocalFile()) {
         m_files.setRootPath(QString());
-        m_files.setRootPath(m_path);
+        m_files.setRootPath(m_folder.toLocalFile());
         refresh();
     }
 }
@@ -124,9 +187,9 @@ void DirectoryModel::goToHistory(int index)
 {
     if (index < 0 || index >= m_history.size())
         return;
-    const QString destination = m_history.at(index);
-    if (!readableDirectory(destination)) {
-        emit failed(tr("Le dossier « %1 » n’est plus accessible.").arg(destination));
+    const QUrl destination = m_history.at(index);
+    if (destination.isLocalFile() && !readableDirectory(destination.toLocalFile())) {
+        emit failed(tr("Le dossier « %1 » n’est plus accessible.").arg(destination.toLocalFile()));
         m_history.removeAt(index);
         if (index < m_position)
             --m_position;
@@ -137,10 +200,18 @@ void DirectoryModel::goToHistory(int index)
     applyLocation(destination);
 }
 
-void DirectoryModel::applyLocation(const QString &path)
+void DirectoryModel::applyLocation(const QUrl &folder)
 {
-    m_path = path;
-    m_files.setRootPath(path);
+    clearPreviews();
+    const QUrl previous = m_folder;
+    m_folder = folder;
+    if (inTrash())
+        m_trash.openUrl(m_folder);
+    else {
+        if (previous.scheme() == QStringLiteral("trash"))
+            m_trash.forgetDirs(previous);
+        m_files.setRootPath(m_folder.toLocalFile());
+    }
     if (m_search.isEmpty())
         refresh();
     else
@@ -150,23 +221,143 @@ void DirectoryModel::applyLocation(const QString &path)
 
 void DirectoryModel::refresh()
 {
-    QFileInfoList entries;
-    const QModelIndex root = m_files.index(m_path);
-    if (!m_path.isEmpty() && root.isValid()) {
-        const int rows = m_files.rowCount(root);
+    QList<Entry> entries;
+    if (inTrash()) {
+        const auto items = m_trash.itemsForDir(m_folder);
+        entries.reserve(items.size());
+        for (const auto &item : items) {
+            const QString name = item.text();
+            if (m_searchKey.isEmpty() || searchKey(name).contains(m_searchKey))
+                entries.append({item.url(), name, item.isDir(), item.iconName(),
+                                item.isDir() ? -1 : qint64(item.size()), item.time(KFileItem::ModificationTime)});
+        }
+    } else if (m_folder.isLocalFile()) {
+        const QModelIndex root = m_files.index(m_folder.toLocalFile());
+        const int rows = root.isValid() ? m_files.rowCount(root) : 0;
         entries.reserve(rows);
         for (int row = 0; row < rows; ++row) {
             const QFileInfo info = m_files.fileInfo(m_files.index(row, 0, root));
             if (m_searchKey.isEmpty() || searchKey(info.fileName()).contains(m_searchKey))
-                entries.append(info);
+                entries.append({QUrl::fromLocalFile(info.absoluteFilePath()), info.fileName(), info.isDir(), {},
+                                info.isDir() ? -1 : info.size(), info.lastModified()});
         }
     }
+
+    QCollator names;
+    names.setCaseSensitivity(Qt::CaseInsensitive);
+    names.setNumericMode(true);
+    std::sort(entries.begin(), entries.end(), [&](const Entry &first, const Entry &second) {
+        if (first.directory != second.directory)
+            return first.directory;
+        if (m_sortColumn == Size && first.bytes != second.bytes)
+            return m_sortDescending ? first.bytes > second.bytes : first.bytes < second.bytes;
+        if (m_sortColumn == Modified && first.modified != second.modified)
+            return m_sortDescending ? first.modified > second.modified : first.modified < second.modified;
+        const int nameOrder = names.compare(first.name, second.name);
+        if (nameOrder != 0)
+            return m_sortColumn == Name && m_sortDescending ? nameOrder > 0 : nameOrder < 0;
+        return first.url.toEncoded() < second.url.toEncoded();
+    });
 
     if (entries == m_entries)
         return;
     beginResetModel();
     m_entries = std::move(entries);
+    m_rows.clear();
+    m_rows.reserve(m_entries.size());
+    for (int row = 0; row < m_entries.size(); ++row)
+        m_rows.insert(m_entries.at(row).url, row);
     endResetModel();
+}
+
+bool DirectoryModel::Entry::operator==(const Entry &other) const
+{
+    return url == other.url && name == other.name && directory == other.directory && icon == other.icon
+        && bytes == other.bytes && modified == other.modified;
+}
+
+bool DirectoryModel::Preview::matches(const Entry &entry) const
+{
+    return bytes == entry.bytes && modified == entry.modified;
+}
+
+int DirectoryModel::rowForUrl(const QUrl &url) const { return m_rows.value(url, -1); }
+
+void DirectoryModel::requestPreview(const QUrl &url)
+{
+    const int row = rowForUrl(url);
+    if (row < 0 || !url.isLocalFile() || m_entries.at(row).directory)
+        return;
+    const auto &entry = m_entries.at(row);
+    if (const auto *preview = m_previews.object(url); preview && preview->matches(entry))
+        return;
+    const auto inFlight = m_previewInFlight.constFind(url);
+    if (inFlight != m_previewInFlight.cend() && inFlight->matches(entry))
+        return;
+    m_pendingPreviews.insert(url);
+    if (!m_previewJob && !m_previewDelay.isActive())
+        m_previewDelay.start();
+}
+
+void DirectoryModel::cancelPreviewRequest(const QUrl &url)
+{
+    m_pendingPreviews.remove(url);
+}
+
+void DirectoryModel::startPreviews()
+{
+    KFileItemList items;
+    while (!m_pendingPreviews.isEmpty() && items.size() < 24) {
+        const auto pending = m_pendingPreviews.begin();
+        const QUrl url = *pending;
+        m_pendingPreviews.erase(pending);
+        const int row = rowForUrl(url);
+        if (row < 0)
+            continue;
+        const auto &entry = m_entries.at(row);
+        items.append(KFileItem(url));
+        m_previewInFlight.insert(url, {entry.bytes, entry.modified, {}});
+    }
+    if (items.isEmpty())
+        return;
+
+    m_previewJob = KIO::filePreview(items, QSize(96, 96));
+    connect(m_previewJob, &KIO::PreviewJob::gotPreview, this, [this](const KFileItem &item, const QPixmap &preview) {
+        storePreview(item.url(), preview.toImage());
+    });
+    connect(m_previewJob, &KIO::PreviewJob::failed, this, [this](const KFileItem &item) {
+        storePreview(item.url(), {});
+    });
+    connect(m_previewJob, &KJob::result, this, [this] {
+        m_previewJob = nullptr;
+        m_previewInFlight.clear();
+        if (!m_pendingPreviews.isEmpty())
+            m_previewDelay.start();
+    });
+}
+
+void DirectoryModel::storePreview(const QUrl &url, const QImage &image)
+{
+    const auto requested = m_previewInFlight.constFind(url);
+    const int row = rowForUrl(url);
+    if (requested == m_previewInFlight.cend() || (row >= 0 && !requested->matches(m_entries.at(row))))
+        return;
+    m_previews.insert(url, new Preview{requested->bytes, requested->modified, image});
+    if (row >= 0)
+        emit dataChanged(index(row, 0), index(row, 0), {FilePreview});
+}
+
+void DirectoryModel::clearPreviews()
+{
+    m_previewDelay.stop();
+    if (m_previewJob) {
+        disconnect(m_previewJob, nullptr, this, nullptr);
+        m_previewJob->kill(KJob::Quietly);
+        m_previewJob = nullptr;
+    }
+    m_pendingPreviews.clear();
+    m_previewInFlight.clear();
+    m_previews.clear();
 }
 
 int DirectoryModel::rowCount(const QModelIndex &parent) const
@@ -188,19 +379,29 @@ QVariant DirectoryModel::data(const QModelIndex &index, int role) const
 {
     if (!index.isValid() || index.row() < 0 || index.row() >= m_entries.size())
         return {};
-    const QFileInfo &info = m_entries.at(index.row());
+    const Entry &entry = m_entries.at(index.row());
     switch (role) {
     case Qt::DisplayRole:
     case FileName:
-        return info.fileName();
+        return entry.name;
     case FileUrl:
-        return QUrl::fromLocalFile(info.absoluteFilePath());
+        return entry.url;
     case IsDirectory:
-        return info.isDir();
+        return entry.directory;
     case IconName:
-        if (info.isDir())
+        if (!entry.icon.isEmpty())
+            return entry.icon;
+        if (entry.directory)
             return QStringLiteral("folder");
-        return QMimeDatabase().mimeTypeForFile(info.fileName(), QMimeDatabase::MatchExtension).iconName();
+        return QMimeDatabase().mimeTypeForFile(entry.name, QMimeDatabase::MatchExtension).iconName();
+    case SizeLabel:
+        return entry.bytes < 0 ? QString() : QLocale().formattedDataSize(entry.bytes);
+    case DateLabel:
+        return entry.modified.isValid() ? QLocale().toString(entry.modified, QLocale::ShortFormat) : QString();
+    case FilePreview: {
+        const auto *preview = m_previews.object(entry.url);
+        return preview && preview->matches(entry) ? preview->image : QImage();
+    }
     default:
         return {};
     }
@@ -213,5 +414,8 @@ QHash<int, QByteArray> DirectoryModel::roleNames() const
         { FileUrl, "fileUrl" },
         { IsDirectory, "isDirectory" },
         { IconName, "iconName" },
+        { SizeLabel, "sizeLabel" },
+        { DateLabel, "dateLabel" },
+        { FilePreview, "filePreview" },
     };
 }

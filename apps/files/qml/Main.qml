@@ -25,9 +25,10 @@ NWindow {
         current = panes.itemAt(activeIndex)
     }
     readonly property var directory: current ? current.directory : null
+    readonly property bool localFolder: !!directory && !directory.inTrash
     readonly property var selection: current ? current.selectedUrls : []
     readonly property bool fileShortcutsEnabled: !address.activeFocus && !search.activeFocus
-        && !nameDialog.visible && !trashDialog.visible
+        && !nameDialog.visible && !trashDialog.visible && !emptyTrashDialog.visible
 
     title: "Nashi Files"
     iconSource: "qrc:/nashi/icons/org.nashi.Files.svg"
@@ -80,19 +81,17 @@ NWindow {
         syncCurrentPane()
     }
 
-    function newFolder() {
-        if (directory) {
-            nameDialog.target = directory.folder
-            nameDialog.renameItem = false
-            nameField.text = ""
-            nameDialog.open()
-        }
+    function newEntry(folder, file) {
+        nameDialog.target = folder
+        nameDialog.operation = file ? "file" : "folder"
+        nameField.text = ""
+        nameDialog.open()
     }
 
     function rename(url, name) {
         if (url.toString() !== "") {
             nameDialog.target = url
-            nameDialog.renameItem = true
+            nameDialog.operation = "rename"
             nameField.text = name
             nameDialog.open()
         }
@@ -123,8 +122,16 @@ NWindow {
     Shortcut { sequence: "Alt+Left"; onActivated: window.directory?.goBack() }
     Shortcut { sequence: "Alt+Right"; onActivated: window.directory?.goForward() }
     Shortcut { sequence: "Alt+Up"; onActivated: window.directory?.goUp() }
-    Shortcut { sequence: "Ctrl+H"; onActivated: if (window.directory) window.directory.showHidden = !window.directory.showHidden }
-    Shortcut { sequence: "Ctrl+Shift+N"; onActivated: window.newFolder() }
+    Shortcut {
+        sequence: "Ctrl+H"
+        enabled: window.localFolder
+        onActivated: window.directory.showHidden = !window.directory.showHidden
+    }
+    Shortcut {
+        sequence: "Ctrl+Shift+N"
+        enabled: window.localFolder && !FileActions.busy && window.fileShortcutsEnabled
+        onActivated: window.newEntry(window.directory.folder, false)
+    }
     Shortcut {
         sequences: [StandardKey.SelectAll]
         enabled: !!window.current && window.fileShortcutsEnabled
@@ -132,27 +139,27 @@ NWindow {
     }
     Shortcut {
         sequence: "F2"
-        enabled: window.selection.length === 1 && !FileActions.busy && window.fileShortcutsEnabled
+        enabled: window.localFolder && window.selection.length === 1 && !FileActions.busy && window.fileShortcutsEnabled
         onActivated: window.rename(window.selection[0], window.current.selectedName)
     }
     Shortcut {
         sequence: "Delete"
-        enabled: window.selection.length > 0 && !FileActions.busy && window.fileShortcutsEnabled
+        enabled: window.localFolder && window.selection.length > 0 && !FileActions.busy && window.fileShortcutsEnabled
         onActivated: window.trash(window.selection, window.current.selectedName)
     }
     Shortcut {
         sequences: [StandardKey.Copy]
-        enabled: window.selection.length > 0 && window.fileShortcutsEnabled
+        enabled: window.localFolder && window.selection.length > 0 && window.fileShortcutsEnabled
         onActivated: FileActions.copyToClipboard(window.selection, false)
     }
     Shortcut {
         sequences: [StandardKey.Cut]
-        enabled: window.selection.length > 0 && window.fileShortcutsEnabled
+        enabled: window.localFolder && window.selection.length > 0 && window.fileShortcutsEnabled
         onActivated: FileActions.copyToClipboard(window.selection, true)
     }
     Shortcut {
         sequences: [StandardKey.Paste]
-        enabled: !!window.directory && FileActions.canPaste && !FileActions.busy && window.fileShortcutsEnabled
+        enabled: window.localFolder && FileActions.canPaste && !FileActions.busy && window.fileShortcutsEnabled
         onActivated: FileActions.paste(window.directory.folder)
     }
 
@@ -256,8 +263,8 @@ NWindow {
                     PathButton {
                         text: "＋"
                         ToolTip.text: "Nouveau dossier"
-                        enabled: !!window.directory && !FileActions.busy
-                        onClicked: window.newFolder()
+                        enabled: window.localFolder && !FileActions.busy
+                        onClicked: window.newEntry(window.directory.folder, false)
                     }
                 }
             }
@@ -356,6 +363,8 @@ NWindow {
                     width: placeList.width
                     quiet: true
                     text: modelData.name
+                    ToolTip.text: modelData.name
+                    ToolTip.visible: hovered && contentItem.truncated
                     selected: !!window.directory && modelData.url.toString() === window.directory.folder.toString()
                     onClicked: window.directory?.openFolder(modelData.url)
 
@@ -408,6 +417,11 @@ NWindow {
                         onActivated: window.activeIndex = index
                         onCloseRequested: window.closePane(index)
                         onError: message => window.status(message, true)
+                        onBackgroundContextRequested: (x, y) => {
+                            backgroundMenu.folder = directory.folder
+                            backgroundMenu.inTrash = directory.inTrash
+                            backgroundMenu.popup(pane, x, y)
+                        }
                         onContextRequested: (file, name, isDirectory, urls, x, y) => {
                             itemMenu.target = file
                             itemMenu.itemName = name
@@ -421,15 +435,41 @@ NWindow {
             }
         }
 
-        Text {
+        RowLayout {
             Layout.fillWidth: true
             Layout.leftMargin: 7
-            textFormat: Text.PlainText
-            text: FileActions.busy ? "Opération en cours…" : window.statusText
-            color: window.statusIsError ? Theme.dangerColor : Theme.mutedTextColor
-            font.pixelSize: 12
-            elide: Text.ElideRight
-            visible: text !== ""
+            visible: FileActions.busy || window.statusText !== ""
+
+            Text {
+                Layout.fillWidth: true
+                textFormat: Text.PlainText
+                text: FileActions.transferLabel !== ""
+                    ? FileActions.transferLabel + (FileActions.transferPercent < 0 ? "" : " " + FileActions.transferPercent + " %")
+                    : FileActions.busy ? "Opération en cours…"
+                    : window.statusText
+                color: !FileActions.busy && window.statusIsError && window.statusText !== ""
+                    ? Theme.dangerColor : Theme.mutedTextColor
+                font.pixelSize: 12
+                elide: Text.ElideRight
+            }
+
+            ProgressBar {
+                visible: FileActions.transferLabel !== ""
+                Layout.preferredWidth: window.compact ? 70 : 130
+                from: 0
+                to: 100
+                value: Math.max(0, FileActions.transferPercent)
+                indeterminate: FileActions.transferPercent < 0
+                Accessible.name: FileActions.transferLabel
+            }
+
+            FilesButton {
+                visible: FileActions.transferLabel !== ""
+                enabled: FileActions.transferCancellable
+                implicitHeight: 28
+                text: "Annuler"
+                onClicked: FileActions.cancelTransfer()
+            }
         }
     }
 
@@ -464,12 +504,16 @@ NWindow {
             onTriggered: window.setPaneCount(1)
         }
         MenuSeparator {}
-        MenuItem { text: "Nouveau dossier"; onTriggered: window.newFolder() }
+        MenuItem {
+            text: "Nouveau dossier"
+            enabled: window.localFolder && !FileActions.busy
+            onTriggered: window.newEntry(window.directory.folder, false)
+        }
         MenuItem {
             text: "Ouvrir un dossier…"
             enabled: !!window.directory
             onTriggered: {
-                openFolderDialog.currentFolder = window.directory.folder
+                openFolderDialog.currentFolder = window.localFolder ? window.directory.folder : FileActions.home
                 openFolderDialog.open()
             }
         }
@@ -483,18 +527,70 @@ NWindow {
         MenuSeparator {}
         MenuItem {
             text: "Coller"
-            enabled: FileActions.canPaste && !FileActions.busy
+            enabled: window.localFolder && FileActions.canPaste && !FileActions.busy
             onTriggered: FileActions.paste(window.directory.folder)
         }
         MenuItem {
             text: "Afficher les fichiers cachés"
             checkable: true
-            checked: !!window.directory && window.directory.showHidden
+            enabled: window.localFolder
+            checked: window.localFolder && window.directory.showHidden
             onTriggered: window.directory.showHidden = checked
         }
         MenuItem {
+            text: "Afficher les miniatures"
+            checkable: true
+            enabled: !!window.current
+            checked: !!window.current && window.current.showPreviews
+            onTriggered: window.current.showPreviews = checked
+        }
+        MenuItem {
             text: "Ouvrir dans Nashi Terminal"
+            enabled: window.localFolder
             onTriggered: FileActions.openTerminal(window.directory.folder)
+        }
+        MenuItem {
+            text: "Vider la corbeille…"
+            visible: !!window.directory && window.directory.inTrash
+            enabled: !FileActions.busy
+            onTriggered: emptyTrashDialog.open()
+        }
+    }
+
+    FileMenu {
+        id: backgroundMenu
+
+        property url folder
+        property bool inTrash
+
+        MenuItem {
+            text: "Nouveau fichier…"
+            visible: !backgroundMenu.inTrash
+            enabled: !FileActions.busy
+            onTriggered: window.newEntry(backgroundMenu.folder, true)
+        }
+        MenuItem {
+            text: "Nouveau dossier…"
+            visible: !backgroundMenu.inTrash
+            enabled: !FileActions.busy
+            onTriggered: window.newEntry(backgroundMenu.folder, false)
+        }
+        MenuItem {
+            text: "Coller"
+            visible: !backgroundMenu.inTrash
+            enabled: FileActions.canPaste && !FileActions.busy
+            onTriggered: FileActions.paste(backgroundMenu.folder)
+        }
+        MenuItem {
+            text: "Propriétés…"
+            visible: !backgroundMenu.inTrash
+            onTriggered: FileActions.showProperties(backgroundMenu.folder, window)
+        }
+        MenuItem {
+            text: "Vider la corbeille…"
+            visible: backgroundMenu.inTrash
+            enabled: !FileActions.busy
+            onTriggered: emptyTrashDialog.open()
         }
     }
 
@@ -506,6 +602,8 @@ NWindow {
         property string itemName
         property bool isDirectory
         property DirectoryModel source
+        readonly property bool inTrash: !!source && source.inTrash
+        readonly property bool atTrashRoot: inTrash && source.folder.toString() === FileActions.trashUrl.toString()
 
         MenuItem {
             text: "Ouvrir"
@@ -517,18 +615,40 @@ NWindow {
                     FileActions.openFile(itemMenu.target)
             }
         }
-        MenuItem { text: "Copier"; onTriggered: FileActions.copyToClipboard(itemMenu.targets, false) }
-        MenuItem { text: "Couper"; onTriggered: FileActions.copyToClipboard(itemMenu.targets, true) }
+        MenuItem {
+            text: "Ouvrir avec…"
+            visible: !itemMenu.isDirectory
+            enabled: itemMenu.targets.length === 1
+            onTriggered: FileActions.openWith(itemMenu.target)
+        }
+        MenuItem {
+            text: "Copier"
+            visible: !itemMenu.inTrash
+            onTriggered: FileActions.copyToClipboard(itemMenu.targets, false)
+        }
+        MenuItem {
+            text: "Couper"
+            visible: !itemMenu.inTrash
+            onTriggered: FileActions.copyToClipboard(itemMenu.targets, true)
+        }
         MenuItem {
             text: "Renommer…"
+            visible: !itemMenu.inTrash
             enabled: !FileActions.busy && itemMenu.targets.length === 1
             onTriggered: window.rename(itemMenu.target, itemMenu.itemName)
         }
-        MenuSeparator {}
+        MenuSeparator { visible: !itemMenu.inTrash }
         MenuItem {
             text: "Mettre à la corbeille…"
+            visible: !itemMenu.inTrash
             enabled: !FileActions.busy
             onTriggered: window.trash(itemMenu.targets, itemMenu.itemName)
+        }
+        MenuItem {
+            text: "Restaurer"
+            visible: itemMenu.atTrashRoot
+            enabled: !FileActions.busy
+            onTriggered: FileActions.restore(itemMenu.targets)
         }
     }
 
@@ -542,21 +662,23 @@ NWindow {
     Dialog {
         id: nameDialog
 
-        property bool renameItem: false
+        property string operation: "folder"
         property url target
 
         anchors.centerIn: parent
         width: Math.min(parent.width - 28, 385)
         modal: true
-        title: renameItem ? "Renommer" : "Nouveau dossier"
+        title: operation === "rename" ? "Renommer" : operation === "file" ? "Nouveau fichier" : "Nouveau dossier"
         standardButtons: Dialog.Ok | Dialog.Cancel
         onOpened: {
             nameField.forceActiveFocus()
             nameField.selectAll()
         }
         onAccepted: {
-            if (renameItem)
+            if (operation === "rename")
                 FileActions.rename(target, nameField.text)
+            else if (operation === "file")
+                FileActions.createFile(target, nameField.text)
             else
                 FileActions.createFolder(target, nameField.text)
         }
@@ -587,6 +709,23 @@ NWindow {
             text: trashDialog.targets.length === 1
                 ? "Déplacer « " + trashDialog.itemName + " » vers la corbeille ?"
                 : "Déplacer " + trashDialog.targets.length + " éléments vers la corbeille ?"
+            color: Theme.textColor
+            wrapMode: Text.WordWrap
+        }
+        background: Rectangle { radius: 22; color: Theme.panelColor; border.color: Theme.borderColor }
+    }
+
+    Dialog {
+        id: emptyTrashDialog
+
+        anchors.centerIn: parent
+        width: Math.min(parent.width - 28, 385)
+        modal: true
+        title: "Vider la corbeille"
+        standardButtons: Dialog.Ok | Dialog.Cancel
+        onAccepted: FileActions.emptyTrash()
+        contentItem: Text {
+            text: "Supprimer définitivement tous les éléments de la corbeille ?"
             color: Theme.textColor
             wrapMode: Text.WordWrap
         }

@@ -1,17 +1,31 @@
 #include "fileactions.h"
 
+#include <KIO/ApplicationLauncherJob>
 #include <KIO/CopyJob>
+#include <KIO/EmptyTrashJob>
+#include <KIO/JobUiDelegateExtension>
+#include <KIO/JobUiDelegateFactory>
 #include <KIO/MkdirJob>
 #include <KIO/OpenUrlJob>
+#include <KIO/RestoreJob>
+#include <KPropertiesDialog>
+#include <Solid/Device>
+#include <Solid/DeviceNotifier>
+#include <Solid/StorageAccess>
+#include <Solid/StorageVolume>
 
 #include <QClipboard>
 #include <QDir>
+#include <QFile>
 #include <QFileInfo>
 #include <QGuiApplication>
 #include <QMimeData>
 #include <QProcess>
 #include <QSet>
 #include <QStandardPaths>
+#include <QWindow>
+
+#include <algorithm>
 
 namespace {
 const auto CutSelection = QStringLiteral("application/x-kde-cutselection");
@@ -35,10 +49,16 @@ QList<QUrl> localSources(const QList<QUrl> &urls)
 FileActions::FileActions(QObject *parent)
     : QObject(parent)
 {
+    // Nashi conserve dans le presse-papiers les éléments coupés que le transfert laisse en place.
+    KIO::setDefaultJobUiDelegateExtension(nullptr);
     connect(QGuiApplication::clipboard(), &QClipboard::dataChanged, this, [this] {
         ++m_clipboardRevision;
         emit clipboardChanged();
     });
+    auto *devices = Solid::DeviceNotifier::instance();
+    connect(devices, &Solid::DeviceNotifier::deviceAdded, this, &FileActions::refreshPlaces);
+    connect(devices, &Solid::DeviceNotifier::deviceRemoved, this, &FileActions::refreshPlaces);
+    refreshPlaces();
 }
 
 QUrl FileActions::home() const
@@ -46,19 +66,30 @@ QUrl FileActions::home() const
     return QUrl::fromLocalFile(QDir::homePath());
 }
 
-QVariantList FileActions::places() const
+QUrl FileActions::trashUrl() const
+{
+    return QUrl(QStringLiteral("trash:/"));
+}
+
+QVariantList FileActions::places() const { return m_places; }
+
+void FileActions::refreshPlaces()
 {
     QVariantList places;
-    QStringList seen;
-    auto add = [&](const QString &name, const QString &icon, const QString &path) {
-        if (!QFileInfo(path).isDir() || seen.contains(path))
+    QSet<QUrl> seen;
+    auto addUrl = [&](const QString &name, const QString &icon, const QUrl &url) {
+        if (seen.contains(url))
             return;
-        seen.append(path);
+        seen.insert(url);
         places.append(QVariantMap {
             { QStringLiteral("name"), name },
             { QStringLiteral("icon"), icon },
-            { QStringLiteral("url"), QUrl::fromLocalFile(path) },
+            { QStringLiteral("url"), url },
         });
+    };
+    const auto add = [&](const QString &name, const QString &icon, const QString &path) {
+        if (QFileInfo(path).isDir())
+            addUrl(name, icon, QUrl::fromLocalFile(QDir::cleanPath(path)));
     };
     add(tr("Accueil"), QStringLiteral("user-home-symbolic"), QDir::homePath());
     add(tr("Documents"), QStringLiteral("folder-documents-symbolic"), QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation));
@@ -68,7 +99,25 @@ QVariantList FileActions::places() const
     add(tr("Bureau"), QStringLiteral("user-desktop-symbolic"), QStandardPaths::writableLocation(QStandardPaths::DesktopLocation));
     add(tr("Vidéos"), QStringLiteral("folder-videos-symbolic"), QStandardPaths::writableLocation(QStandardPaths::MoviesLocation));
     add(tr("Système de fichiers"), QStringLiteral("drive-harddisk-symbolic"), QDir::rootPath());
-    return places;
+    addUrl(tr("Corbeille"), QStringLiteral("user-trash-symbolic"), trashUrl());
+
+    const auto devices = Solid::Device::listFromType(Solid::DeviceInterface::StorageAccess);
+    for (const auto &device : devices) {
+        const auto *access = device.as<Solid::StorageAccess>();
+        if (!access)
+            continue;
+        connect(access, &Solid::StorageAccess::accessibilityChanged, this, &FileActions::refreshPlaces,
+                Qt::UniqueConnection);
+        if (!access->isAccessible() || access->isIgnored())
+            continue;
+        const auto *volume = device.as<Solid::StorageVolume>();
+        const QString label = volume && !volume->label().isEmpty() ? volume->label() : device.description();
+        add(label.isEmpty() ? access->filePath() : label, device.icon(), access->filePath());
+    }
+    if (m_places != places) {
+        m_places = std::move(places);
+        emit placesChanged();
+    }
 }
 
 bool FileActions::canPaste() const
@@ -78,16 +127,52 @@ bool FileActions::canPaste() const
 }
 
 bool FileActions::busy() const { return m_busy; }
+QString FileActions::transferLabel() const { return m_transferLabel; }
+
+int FileActions::transferPercent() const
+{
+    if (!m_transfer || (!m_transfer->totalAmount(KJob::Bytes) && !m_transfer->totalAmount(KJob::Files)
+                        && !m_transfer->totalAmount(KJob::Directories)))
+        return -1;
+    return m_transfer->percent();
+}
+
+bool FileActions::transferCancellable() const
+{
+    return m_transfer && m_transfer->capabilities().testFlag(KJob::Killable);
+}
+
+void FileActions::cancelTransfer()
+{
+    if (transferCancellable())
+        m_transfer->kill(KJob::EmitResult);
+}
 
 void FileActions::openFile(const QUrl &url)
 {
-    if (!url.isLocalFile())
+    if (!url.isLocalFile() && url.scheme() != trashUrl().scheme())
         return;
     auto *job = new KIO::OpenUrlJob(url);
     job->setRunExecutables(false);
     connect(job, &KJob::result, this, [this](KJob *completed) {
         if (completed->error())
             emit failed(completed->errorString());
+    });
+    job->start();
+}
+
+void FileActions::openWith(const QUrl &url)
+{
+    if (!url.isLocalFile() && url.scheme() != trashUrl().scheme())
+        return;
+    auto *job = new KIO::ApplicationLauncherJob(this);
+    job->setUrls({url});
+    job->setUiDelegate(KIO::createDefaultJobUiDelegate(KJobUiDelegate::AutoHandlingDisabled, nullptr));
+    connect(job, &KJob::result, this, [this](KJob *completed) {
+        if (completed->error() && completed->error() != KIO::ERR_USER_CANCELED
+            && completed->error() != KJob::KilledJobError) {
+            emit failed(completed->errorString());
+        }
     });
     job->start();
 }
@@ -124,6 +209,36 @@ void FileActions::createFolder(const QUrl &folder, const QString &name)
     track(KIO::mkdir(destination), tr("Dossier créé."));
 }
 
+void FileActions::createFile(const QUrl &folder, const QString &name)
+{
+    if (m_busy || !folder.isLocalFile())
+        return;
+    if (!validName(name)) {
+        emit failed(tr("Ce nom de fichier est invalide."));
+        return;
+    }
+    QFile file(QDir(folder.toLocalFile()).filePath(name));
+    if (!file.open(QIODevice::WriteOnly | QIODevice::NewOnly)) {
+        emit failed(tr("Impossible de créer « %1 » (%2).").arg(name, file.errorString()));
+        return;
+    }
+    file.close();
+    emit finished(tr("Fichier créé."));
+}
+
+void FileActions::showProperties(const QUrl &folder, QWindow *window)
+{
+    if (!folder.isLocalFile())
+        return;
+    auto *dialog = new KPropertiesDialog(folder);
+    if (window) {
+        dialog->winId();
+        dialog->windowHandle()->setTransientParent(window);
+        dialog->setWindowModality(Qt::WindowModal);
+    }
+    dialog->show();
+}
+
 void FileActions::rename(const QUrl &url, const QString &name)
 {
     if (m_busy || !url.isLocalFile())
@@ -142,10 +257,37 @@ void FileActions::rename(const QUrl &url, const QString &name)
 void FileActions::trash(const QList<QUrl> &urls)
 {
     const auto sources = localSources(urls);
-    if (!m_busy && !sources.isEmpty())
-        track(KIO::trash(sources, KIO::HideProgressInfo),
-            sources.size() == 1 ? tr("Élément mis à la corbeille.")
-                                : tr("%1 éléments mis à la corbeille.").arg(sources.size()));
+    if (m_busy || sources.isEmpty())
+        return;
+    auto *job = KIO::trash(sources, KIO::HideProgressInfo);
+    connect(job, &KJob::result, this, &FileActions::trashChanged);
+    track(job, sources.size() == 1 ? tr("Élément mis à la corbeille.")
+                                   : tr("%1 éléments mis à la corbeille.").arg(sources.size()));
+}
+
+void FileActions::restore(const QList<QUrl> &urls)
+{
+    if (m_busy || urls.isEmpty())
+        return;
+    const auto topLevelTrashItem = [this](const QUrl &url) {
+        const QString path = url.path();
+        return url.scheme() == trashUrl().scheme() && path.startsWith(QLatin1Char('/'))
+            && path.size() > 1 && !path.mid(1).contains(QLatin1Char('/'));
+    };
+    if (!std::all_of(urls.cbegin(), urls.cend(), topLevelTrashItem))
+        return;
+    auto *job = KIO::restoreFromTrash(urls, KIO::HideProgressInfo);
+    connect(job, &KJob::result, this, &FileActions::trashChanged);
+    track(job, urls.size() == 1 ? tr("Élément restauré.") : tr("Éléments restaurés."));
+}
+
+void FileActions::emptyTrash()
+{
+    if (m_busy)
+        return;
+    auto *job = KIO::emptyTrash();
+    connect(job, &KJob::result, this, &FileActions::trashChanged);
+    track(job, tr("Corbeille vidée."));
 }
 
 void FileActions::copyToClipboard(const QList<QUrl> &urls, bool cut)
@@ -183,12 +325,26 @@ void FileActions::paste(const QUrl &folder)
 
     if (cut) {
         const quint64 requestedRevision = m_clipboardRevision;
-        connect(job, &KJob::result, this, [this, clipboard, requestedRevision](KJob *completed) {
-            if (!completed->error() && requestedRevision == m_clipboardRevision)
+        connect(job, &KJob::result, this, [this, clipboard, requestedRevision, sources] {
+            if (requestedRevision != m_clipboardRevision)
+                return;
+            QList<QUrl> remaining;
+            for (const auto &url : sources) {
+                const QFileInfo info(url.toLocalFile());
+                if (info.exists() || info.isSymLink())
+                    remaining.append(url);
+            }
+            if (remaining.isEmpty())
                 clipboard->clear();
+            else if (remaining.size() != sources.size()) {
+                auto *mime = new QMimeData;
+                mime->setUrls(remaining);
+                mime->setData(CutSelection, "1");
+                clipboard->setMimeData(mime);
+            }
         });
     }
-    track(job, cut ? tr("Éléments déplacés.") : tr("Éléments copiés."));
+    trackTransfer(job, cut);
 }
 
 QByteArray FileActions::uriList(const QList<QUrl> &urls) const
@@ -234,22 +390,38 @@ bool FileActions::drop(const QList<QUrl> &urls, const QUrl &folder, Qt::DropActi
     const bool move = action == Qt::MoveAction;
     auto *job = move ? KIO::move(sources, folder, KIO::HideProgressInfo)
                      : KIO::copy(sources, folder, KIO::HideProgressInfo);
-    track(job, move ? tr("Éléments déplacés.") : tr("Éléments copiés."));
+    trackTransfer(job, move);
     return true;
+}
+
+void FileActions::trackTransfer(KJob *job, bool move)
+{
+    job->setUiDelegate(KIO::createDefaultJobUiDelegate(KJobUiDelegate::AutoHandlingDisabled, nullptr));
+    m_transfer = job;
+    m_transferLabel = move ? tr("Déplacement en cours…") : tr("Copie en cours…");
+    connect(job, &KJob::percentChanged, this, &FileActions::transferChanged);
+    connect(job, &KJob::totalAmountChanged, this, &FileActions::transferChanged);
+    track(job, move ? tr("Déplacement terminé.") : tr("Copie terminée."));
+    emit transferChanged();
 }
 
 void FileActions::track(KJob *job, const QString &message)
 {
     m_busy = true;
-    emit busyChanged();
-    job->setUiDelegate(nullptr);
-
     connect(job, &KJob::result, this, [this, message](KJob *completed) {
         m_busy = false;
+        if (m_transfer == completed) {
+            m_transfer = nullptr;
+            m_transferLabel.clear();
+            emit transferChanged();
+        }
         emit busyChanged();
-        if (completed->error())
+        if (completed->error() == KJob::KilledJobError || completed->error() == KIO::ERR_USER_CANCELED)
+            emit finished(tr("Opération annulée."));
+        else if (completed->error())
             emit failed(completed->errorString());
         else
             emit finished(message);
     });
+    emit busyChanged();
 }

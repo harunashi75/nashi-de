@@ -1,7 +1,7 @@
+#include <QApplication>
 #include <QCommandLineParser>
 #include <QDir>
 #include <QFileInfo>
-#include <QGuiApplication>
 #include <QIcon>
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
@@ -13,7 +13,7 @@ Q_IMPORT_QML_PLUGIN(NashiKitPlugin)
 
 int main(int argc, char *argv[])
 {
-    QGuiApplication app(argc, argv);
+    QApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("nashi-files"));
     app.setApplicationDisplayName(QStringLiteral("Nashi Files"));
     app.setOrganizationName(QStringLiteral("Nashi"));

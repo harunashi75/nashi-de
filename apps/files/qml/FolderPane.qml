@@ -29,10 +29,11 @@ Rectangle {
     signal backgroundContextRequested(real x, real y)
     signal error(string message)
 
+    // Maquette : .folder-pane (liseré gris #8884, accent si active)
     radius: 20
     color: Theme.panelColor
     border.width: activePane ? 2 : 1
-    border.color: activePane || paneDrop.containsDrag ? Theme.accentColor : Theme.borderColor
+    border.color: activePane || paneDrop.containsDrag ? Theme.accentColor : Theme.withAlpha("#888888", 0.27)
 
     Drag.dragType: Drag.Automatic
     Drag.source: dragSource
@@ -166,6 +167,7 @@ Rectangle {
 
         Layout.minimumWidth: 0
         implicitHeight: 26
+        radius: 6
         quiet: !sorted
         text: label + (sorted ? (directory.sortDescending ? " ↓" : " ↑") : "")
         Accessible.name: label + (sorted ? (directory.sortDescending ? ", tri décroissant" : ", tri croissant") : "")
@@ -231,7 +233,8 @@ Rectangle {
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: pane.compact ? 5 : 8
-        spacing: 6
+        anchors.topMargin: pane.compact ? 6 : 10
+        spacing: 7
 
         RowLayout {
             Layout.fillWidth: true
@@ -318,7 +321,7 @@ Rectangle {
             Layout.fillWidth: true
             Layout.fillHeight: true
             cellWidth: pane.listMode ? width : width / Math.max(1, Math.floor(width / (pane.compact ? 72 : 96)))
-            cellHeight: pane.listMode ? 34 : 66
+            cellHeight: pane.listMode ? 34 : 92
             clip: true
             currentIndex: -1
             keyNavigationEnabled: false
@@ -420,6 +423,7 @@ Rectangle {
                     destination: entry.fileUrl
                 }
 
+                // Maquette : .file-grid .tile (surface, survol = liseré accent)
                 Rectangle {
                     id: tile
 
@@ -429,8 +433,7 @@ Rectangle {
                     anchors.topMargin: pane.listMode ? 1 : 3
                     anchors.bottomMargin: anchors.topMargin
                     radius: pane.listMode ? 7 : 13
-                    color: entry.selected || folderDrop.containsDrag ? Theme.accentSoftColor
-                        : pointer.containsMouse ? Theme.surfaceHoverColor : Theme.surfaceColor
+                    color: entry.selected || folderDrop.containsDrag ? Theme.accentSoftColor : Theme.surfaceColor
                     border.width: folderDrop.containsDrag ? 2
                         : entry.selected || entry.keyboardCurrent || pointer.containsMouse ? 1 : 0
                     border.color: Theme.accentColor
@@ -446,15 +449,15 @@ Rectangle {
                         Item {
                             ColumnLayout {
                                 anchors.centerIn: parent
-                                width: parent.width - 12
-                                spacing: 5
+                                width: parent.width - 8
+                                spacing: 4
 
                                 EntryIcon {
                                     Layout.alignment: Qt.AlignHCenter
-                                    Layout.preferredWidth: hasPreview ? Math.min(56, tile.width - 12) : 24
-                                    Layout.preferredHeight: hasPreview ? Math.min(44, tile.height - 22) : 24
+                                    Layout.preferredWidth: hasPreview ? Math.min(56, tile.width - 8) : 26
+                                    Layout.preferredHeight: hasPreview ? 44 : 26
                                     iconName: entry.iconName
-                                    iconSize: 24
+                                    iconSize: 26
                                     preview: entry.filePreview
                                 }
 
@@ -465,7 +468,9 @@ Rectangle {
                                     text: entry.fileName
                                     color: Theme.textColor
                                     font.pixelSize: 12
-                                    elide: Text.ElideMiddle
+                                    wrapMode: Text.Wrap
+                                    maximumLineCount: 2
+                                    elide: Text.ElideRight
                                 }
                             }
                         }

@@ -6,10 +6,11 @@
 
 class QFrame;
 class QLabel;
-class QKeyEvent;
 class QLineEdit;
 class QPushButton;
+class QShortcut;
 class QStackedWidget;
+class QTabBar;
 class QToolButton;
 class QTimer;
 class QVBoxLayout;
@@ -26,14 +27,12 @@ public:
 protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
     void changeEvent(QEvent *event) override;
-
-private slots:
-    void checkShortcut(QKeyEvent *event, bool &overrideShortcut);
+    void closeEvent(QCloseEvent *event) override;
 
 private:
-    bool filterOutputEvent(QWidget *widget, QEvent *event);
-    void interrupt();
     void buildTitleBar(QWidget *parent);
+    void buildTabBar(QWidget *parent, QVBoxLayout *layout);
+    void buildSearchBar(QWidget *parent, QVBoxLayout *layout);
     void buildCommandBar(QWidget *parent);
     void buildOutputPanel(QWidget *parent);
     void buildFooter(QWidget *parent);
@@ -41,28 +40,48 @@ private:
     void newTab();
     void switchTab(TerminalPage *page);
     void removeTab(TerminalPage *page);
+    void requestCloseTab(TerminalPage *page);
+    void closeForegroundProcess();
+    bool confirmTermination(const QString &message, const QString &action);
+    void selectTab(int offset);
+    void updateTabLabel(TerminalPage *page);
+    void notifyBell(TerminalPage *page);
+    void showSearch();
+    void hideSearch();
+    void findOutput(bool backwards, bool restart = false);
+    void showSettings();
+    void applyViewSettings(TerminalPage *page);
+    void zoom(int step);
     void toggleMenu();
     void closeMenu();
-    void submit();
-    void browseHistory(int direction);
+    void updateCommandBar();
+    void focusInput();
     void clearOutput();
     void refreshControls();
     void setBusy(bool busy);
     void updateMaximizeButton();
     void toggleMaximized();
-    void applyProfile(TerminalPage *page);
+    void applyOutputColors(TerminalPage *page);
+    QString accentName() const;
     void applyTheme();
     Qt::Edges resizeEdges(const QPoint &position) const;
 
     ThemeManager m_theme;
     QWidget *m_surface = nullptr;
     QWidget *m_titleBar = nullptr;
+    QLabel *m_titleIcon = nullptr;
+    QWidget *m_content = nullptr;
     QToolButton *m_maximize = nullptr;
     QFrame *m_commandBar = nullptr;
-    QLabel *m_prompt = nullptr;
     QLineEdit *m_command = nullptr;
     QPushButton *m_run = nullptr;
     QFrame *m_output = nullptr;
+    QTabBar *m_tabs = nullptr;
+    QWidget *m_searchBar = nullptr;
+    QLineEdit *m_search = nullptr;
+    QLabel *m_searchStatus = nullptr;
+    QShortcut *m_findNext = nullptr;
+    QShortcut *m_findPrevious = nullptr;
     QStackedWidget *m_stack = nullptr;
     QLabel *m_status = nullptr;
     QLabel *m_statusDot = nullptr;
@@ -74,7 +93,15 @@ private:
     QVBoxLayout *m_menuItems = nullptr;
     QTimer *m_poll = nullptr;
     TerminalPage *m_current = nullptr;
+    bool m_showCommandBar = false;
     bool m_busy = false;
-    bool m_terminalAvailable = true;
+    QString m_shell;
+    int m_fontSize = 13;
+    int m_zoom = 0;
+    int m_historyLimit = 10000;
+    bool m_notifications = true;
+    bool m_shellFailed = false;
+    bool m_confirmingClose = false;
+    bool m_closing = false;
     int m_nextTab = 1;
 };

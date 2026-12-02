@@ -32,6 +32,7 @@ NWindow {
 
     title: "Nashi Files"
     iconSource: "qrc:/nashi/icons/org.nashi.Files.svg"
+    glyphSource: "qrc:/qt/qml/NashiKit/icons/app-files.svg"
     width: 1080
     height: 720
     minimumWidth: 485
@@ -176,9 +177,11 @@ NWindow {
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: window.compact ? 6 : 12
-        anchors.topMargin: 4
-        spacing: 9
+        // Maquette : 6 px (cadre) + 8 px (page) + 12 px (contenu)
+        anchors.leftMargin: window.compact ? 18 : 26
+        anchors.rightMargin: window.compact ? 18 : 26
+        anchors.bottomMargin: 20
+        spacing: 10
 
         RowLayout {
             Layout.fillWidth: true
@@ -343,7 +346,7 @@ NWindow {
         RowLayout {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            spacing: 9
+            spacing: 10
 
             ListView {
                 id: placeList
@@ -362,6 +365,8 @@ NWindow {
                     required property var modelData
                     width: placeList.width
                     quiet: true
+                    implicitHeight: window.compact ? 38 : 41
+                    radius: 24
                     text: modelData.name
                     ToolTip.text: modelData.name
                     ToolTip.visible: hovered && contentItem.truncated
@@ -435,10 +440,10 @@ NWindow {
             }
         }
 
+        // Ligne d'état sous les vues (maquette : <small> de .files-main)
         RowLayout {
             Layout.fillWidth: true
-            Layout.leftMargin: 7
-            visible: FileActions.busy || window.statusText !== ""
+            Layout.leftMargin: window.sidebarWidth + 10
 
             Text {
                 Layout.fillWidth: true
@@ -446,7 +451,9 @@ NWindow {
                 text: FileActions.transferLabel !== ""
                     ? FileActions.transferLabel + (FileActions.transferPercent < 0 ? "" : " " + FileActions.transferPercent + " %")
                     : FileActions.busy ? "Opération en cours…"
-                    : window.statusText
+                    : window.statusText !== "" ? window.statusText
+                    : "Explorateur local · " + (window.paneCount === 1 ? "1 vue" : window.paneCount + " vues")
+                        + (window.localFolder && window.directory.showHidden ? " · fichiers cachés visibles" : "")
                 color: !FileActions.busy && window.statusIsError && window.statusText !== ""
                     ? Theme.dangerColor : Theme.mutedTextColor
                 font.pixelSize: 12
@@ -480,36 +487,80 @@ NWindow {
         Accessible.name: ToolTip.text
     }
 
+    // Menus de la maquette (.app-menu) : panneau arrondi, entrées
+    // transparentes aux coins arrondis, surlignées par la surface
     component FileMenu: Menu {
-        padding: 6
+        padding: 10
         background: Rectangle {
-            implicitWidth: 235
-            radius: 18
+            implicitWidth: 260
+            radius: 20
             color: Theme.panelColor
-            border.color: Theme.borderColor
+            border.color: Theme.withAlpha("#888888", 0.2)
+        }
+    }
+
+    component FileMenuItem: MenuItem {
+        id: menuItem
+
+        implicitHeight: 38
+        leftPadding: 12
+        rightPadding: 12
+        hoverEnabled: true
+
+        contentItem: Text {
+            leftPadding: menuItem.checkable ? 22 : 0
+            textFormat: Text.PlainText
+            text: menuItem.text
+            color: Theme.textColor
+            opacity: menuItem.enabled ? 1 : 0.45
+            font.pixelSize: 14
+            elide: Text.ElideRight
+            verticalAlignment: Text.AlignVCenter
+        }
+        indicator: Text {
+            x: menuItem.leftPadding
+            anchors.verticalCenter: parent.verticalCenter
+            visible: menuItem.checkable
+            text: menuItem.checked ? "✓" : ""
+            color: Theme.accentTextColor
+            font.pixelSize: 14
+        }
+        arrow: null
+        background: Rectangle {
+            radius: 14
+            color: menuItem.highlighted ? Theme.surfaceColor : "transparent"
+        }
+    }
+
+    component FileMenuSeparator: MenuSeparator {
+        topPadding: 4
+        bottomPadding: 4
+        contentItem: Rectangle {
+            implicitHeight: 1
+            color: Theme.borderColor
         }
     }
 
     FileMenu {
         id: folderMenu
 
-        MenuItem {
+        FileMenuItem {
             text: "＋ Ajouter une vue"
             enabled: window.paneCount < 4
             onTriggered: window.setPaneCount(window.paneCount + 1)
         }
-        MenuItem {
+        FileMenuItem {
             text: "Vue unique"
             enabled: window.paneCount > 1
             onTriggered: window.setPaneCount(1)
         }
-        MenuSeparator {}
-        MenuItem {
-            text: "Nouveau dossier"
+        FileMenuSeparator {}
+        FileMenuItem {
+            text: "＋ Nouveau dossier"
             enabled: window.localFolder && !FileActions.busy
             onTriggered: window.newEntry(window.directory.folder, false)
         }
-        MenuItem {
+        FileMenuItem {
             text: "Ouvrir un dossier…"
             enabled: !!window.directory
             onTriggered: {
@@ -517,39 +568,39 @@ NWindow {
                 openFolderDialog.open()
             }
         }
-        MenuItem {
-            text: "Actualiser"
+        FileMenuItem {
+            text: "↻ Actualiser"
             onTriggered: {
                 for (let i = 0; i < window.paneCount; ++i)
                     panes.itemAt(i)?.directory.reload()
             }
         }
-        MenuSeparator {}
-        MenuItem {
+        FileMenuSeparator {}
+        FileMenuItem {
             text: "Coller"
             enabled: window.localFolder && FileActions.canPaste && !FileActions.busy
             onTriggered: FileActions.paste(window.directory.folder)
         }
-        MenuItem {
+        FileMenuItem {
             text: "Afficher les fichiers cachés"
             checkable: true
             enabled: window.localFolder
             checked: window.localFolder && window.directory.showHidden
             onTriggered: window.directory.showHidden = checked
         }
-        MenuItem {
+        FileMenuItem {
             text: "Afficher les miniatures"
             checkable: true
             enabled: !!window.current
             checked: !!window.current && window.current.showPreviews
             onTriggered: window.current.showPreviews = checked
         }
-        MenuItem {
+        FileMenuItem {
             text: "Ouvrir dans Nashi Terminal"
             enabled: window.localFolder
             onTriggered: FileActions.openTerminal(window.directory.folder)
         }
-        MenuItem {
+        FileMenuItem {
             text: "Vider la corbeille…"
             visible: !!window.directory && window.directory.inTrash
             enabled: !FileActions.busy
@@ -563,30 +614,30 @@ NWindow {
         property url folder
         property bool inTrash
 
-        MenuItem {
+        FileMenuItem {
             text: "Nouveau fichier…"
             visible: !backgroundMenu.inTrash
             enabled: !FileActions.busy
             onTriggered: window.newEntry(backgroundMenu.folder, true)
         }
-        MenuItem {
+        FileMenuItem {
             text: "Nouveau dossier…"
             visible: !backgroundMenu.inTrash
             enabled: !FileActions.busy
             onTriggered: window.newEntry(backgroundMenu.folder, false)
         }
-        MenuItem {
+        FileMenuItem {
             text: "Coller"
             visible: !backgroundMenu.inTrash
             enabled: FileActions.canPaste && !FileActions.busy
             onTriggered: FileActions.paste(backgroundMenu.folder)
         }
-        MenuItem {
+        FileMenuItem {
             text: "Propriétés…"
             visible: !backgroundMenu.inTrash
             onTriggered: FileActions.showProperties(backgroundMenu.folder, window)
         }
-        MenuItem {
+        FileMenuItem {
             text: "Vider la corbeille…"
             visible: backgroundMenu.inTrash
             enabled: !FileActions.busy
@@ -605,7 +656,7 @@ NWindow {
         readonly property bool inTrash: !!source && source.inTrash
         readonly property bool atTrashRoot: inTrash && source.folder.toString() === FileActions.trashUrl.toString()
 
-        MenuItem {
+        FileMenuItem {
             text: "Ouvrir"
             enabled: itemMenu.targets.length === 1
             onTriggered: {
@@ -615,36 +666,36 @@ NWindow {
                     FileActions.openFile(itemMenu.target)
             }
         }
-        MenuItem {
+        FileMenuItem {
             text: "Ouvrir avec…"
             visible: !itemMenu.isDirectory
             enabled: itemMenu.targets.length === 1
             onTriggered: FileActions.openWith(itemMenu.target)
         }
-        MenuItem {
+        FileMenuItem {
             text: "Copier"
             visible: !itemMenu.inTrash
             onTriggered: FileActions.copyToClipboard(itemMenu.targets, false)
         }
-        MenuItem {
+        FileMenuItem {
             text: "Couper"
             visible: !itemMenu.inTrash
             onTriggered: FileActions.copyToClipboard(itemMenu.targets, true)
         }
-        MenuItem {
+        FileMenuItem {
             text: "Renommer…"
             visible: !itemMenu.inTrash
             enabled: !FileActions.busy && itemMenu.targets.length === 1
             onTriggered: window.rename(itemMenu.target, itemMenu.itemName)
         }
-        MenuSeparator { visible: !itemMenu.inTrash }
-        MenuItem {
+        FileMenuSeparator { visible: !itemMenu.inTrash }
+        FileMenuItem {
             text: "Mettre à la corbeille…"
             visible: !itemMenu.inTrash
             enabled: !FileActions.busy
             onTriggered: window.trash(itemMenu.targets, itemMenu.itemName)
         }
-        MenuItem {
+        FileMenuItem {
             text: "Restaurer"
             visible: itemMenu.atTrashRoot
             enabled: !FileActions.busy

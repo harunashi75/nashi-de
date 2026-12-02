@@ -65,3 +65,11 @@ add_test(NAME thememanager COMMAND tst_thememanager)
 set_tests_properties(thememanager PROPERTIES
     ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
 )
+
+add_executable(tst_terminal tst_terminal.cpp)
+target_link_libraries(tst_terminal PRIVATE nashi-terminal-ui Qt6::Test)
+add_test(NAME terminal COMMAND tst_terminal)
+set_tests_properties(terminal PROPERTIES
+    ENVIRONMENT "LC_ALL=C.UTF-8;QT_QPA_PLATFORM=offscreen;DBUS_SESSION_BUS_ADDRESS=unix:path=/dev/null"
+    TIMEOUT 45
+)

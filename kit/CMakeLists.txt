@@ -44,6 +44,7 @@ qt_add_qml_module(nashi-kit
         icons/shell-sound.svg
         icons/shell-mute.svg
         icons/shell-battery.svg
+        icons/app-files.svg
 
     QML_FILES
         Theme.qml

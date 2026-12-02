@@ -19,6 +19,9 @@ Window {
 
     property string iconName: ""
     property url iconSource: ""
+    // Pictogramme au trait (SVG blanc), teinté à l'accent comme
+    // dans la maquette 1.3 ; prioritaire sur iconName / iconSource
+    property url glyphSource: ""
 
     // Contenu : sous la barre de titre
     default property alias content: body.data
@@ -90,13 +93,15 @@ Window {
                 spacing: 10
 
                 NIcon {
+                    readonly property bool glyph: win.glyphSource.toString() !== ""
+
                     anchors.verticalCenter: parent.verticalCenter
 
-                    visible: win.iconName !== "" || win.iconSource.toString() !== ""
-                    name: win.iconName
-                    source: win.iconSource
-                    tint: win.iconSource.toString() === "" ? Theme.accentTextColor : "transparent"
-                    size: win.iconSource.toString() === "" ? 17 : 20
+                    visible: glyph || win.iconName !== "" || win.iconSource.toString() !== ""
+                    name: glyph ? "" : win.iconName
+                    source: glyph ? win.glyphSource : win.iconSource
+                    tint: glyph || win.iconSource.toString() === "" ? Theme.accentTextColor : "transparent"
+                    size: glyph || win.iconSource.toString() !== "" ? 20 : 17
                 }
 
                 Text {

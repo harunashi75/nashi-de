@@ -24,7 +24,6 @@ find_package(KF6Config REQUIRED)
 find_package(KF6Service REQUIRED)
 find_package(KF6KIO REQUIRED)
 find_package(KF6GlobalAccel REQUIRED)
-find_package(KF6Parts REQUIRED)
 find_package(KF6GuiAddons REQUIRED)
 
 # REQUIRES 6.5 : les modules QML sont embarqués sous qrc:/qt/qml/,

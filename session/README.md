@@ -2,6 +2,10 @@
 
 ## Installer
 
+Nashi Terminal requiert **libvterm 0.3** ou ultérieur et ses fichiers de
+développement, ainsi que `pkg-config` pour la compilation. Sur Arch,
+installer les paquets `libvterm` et `pkgconf`.
+
 Depuis le dossier du projet (n'importe où sur le disque) :
 
     cmake -S . -B build
@@ -12,8 +16,7 @@ Puis, à l'écran de connexion, choisir **Nashi DE** dans le sélecteur de sessi
 
 Pour les fonctions d'énergie et de verrouillage, installer aussi
 PowerDevil et KScreenLocker de Plasma 6, avec leurs modules de réglages
-accessibles via `kcmshell6`. Nashi Terminal utilise le composant Konsole
-fourni par le paquet **Konsole**.
+accessibles via `kcmshell6`.
 
 Ce qui est installé (préfixe `/usr/local` par défaut) :
 
@@ -118,6 +121,28 @@ depuis le menu du bureau. Nashi Files affiche jusqu’à quatre dossiers à
 la fois. La recherche et la barre de chemin agissent sur la vue
 sélectionnée. Dans le menu du dossier, **Ouvrir dans Nashi Terminal**
 démarre un shell dans ce dossier.
+
+Nashi Terminal démarre le shell interactif indiqué par `$SHELL`. Les
+réglages du terminal permettent de choisir le shell des nouveaux onglets,
+la taille du texte, la longueur du défilement, la barre de commande et
+les notifications de sonnerie. Chaque shell utilise son historique natif.
+Avec Bash, les commandes sont ajoutées à l’historique dès le retour de
+l’invite, même si plusieurs onglets sont ouverts. Tab complète la saisie,
+Ctrl+R recherche une commande et Ctrl+D termine la session quand la ligne
+est vide.
+
+- Ctrl+Maj+T ouvre un onglet et Ctrl+Maj+W le ferme. Ctrl+Page précédente
+  ou suivante change d’onglet. Alt+1 à Alt+9 sélectionne un onglet par son
+  numéro. La fermeture demande confirmation si des processus sont actifs.
+- Ctrl+Plus, Ctrl+Moins et Ctrl+0 modifient ou réinitialisent le zoom.
+- Ctrl+Maj+C copie la sélection et Ctrl+Maj+V colle. Maj+Page précédente
+  ou suivante parcourt le défilement.
+- Ctrl+Maj+F recherche dans la sortie et le défilement de l’onglet courant.
+  F3 et Maj+F3 parcourent les résultats. Ctrl+clic ouvre les liens HTTP(S)
+  imprimés dans la sortie.
+- Une sonnerie dans un onglet ou une fenêtre en arrière-plan marque
+  l’onglet et déclenche une notification du bureau.
+
 
 L’icône **Presse-papiers** de la barre du haut ouvre jusqu’à 25 textes
 récents de la session Nashi. Le raccourci est **Meta+V** s’il est libre. Sélectionner une

@@ -21,7 +21,7 @@ int main(int argc, char *argv[])
     QGuiApplication app(argc, argv);
 
     app.setApplicationName(QStringLiteral("nashi-settings"));
-    app.setApplicationDisplayName(QStringLiteral("Réglages Nashi"));
+    app.setApplicationDisplayName(QStringLiteral("Nashi Settings"));
     app.setOrganizationName(QStringLiteral("Nashi"));
     app.setApplicationVersion(QStringLiteral(NASHI_VERSION));
 

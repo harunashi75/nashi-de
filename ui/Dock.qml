@@ -170,7 +170,7 @@ Rectangle {
             }
 
             // ========================================================
-            // Réglages Nashi (dernier bouton du dock de la maquette)
+            // Nashi Settings (dernier bouton du dock de la maquette)
             // ========================================================
 
             DockItem {
@@ -187,7 +187,7 @@ Rectangle {
                 isActive: windows.some(window => window.active)
                 isMinimized: isRunning && windows.every(window => window.minimized)
                 windowCount: windows.length
-                tooltipText: "Réglages Nashi"
+                tooltipText: "Nashi Settings"
 
                 accentColor: dockRoot.nashiAccent
                 borderColor: dockRoot.nashiBorder

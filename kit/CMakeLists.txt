@@ -20,6 +20,7 @@ qt_add_qml_module(nashi-kit
     SOURCES
         thememanager.h
         thememanager.cpp
+        windowmetrics.h
 
     RESOURCES
         icons/settings-back.svg
@@ -52,6 +53,9 @@ qt_add_qml_module(nashi-kit
         icons/shell-mute.svg
         icons/shell-battery.svg
         icons/app-files.svg
+        icons/app-settings.svg
+        icons/window-maximize.svg
+        icons/window-restore.svg
 
     QML_FILES
         Theme.qml

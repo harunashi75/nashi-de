@@ -1,4 +1,4 @@
-# Réglages Nashi : première app de la suite Nashi. Même thème que le
+# Nashi Settings : première app de la suite Nashi. Même thème que le
 # shell (NashiKit), même logique de contrôle que le shell (nashi-logic).
 
 find_package(KF6Screen REQUIRED)

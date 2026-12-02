@@ -34,7 +34,9 @@ Window {
         || visibility === Window.FullScreen
 
     readonly property int cornerRadius: maximized ? 0 : Theme.radiusLarge
-    readonly property int headerHeight: 56
+    readonly property int headerHeight: WindowMetrics.HeaderHeight
+    readonly property bool compactWindow: width <= WindowMetrics.CompactWidth
+    readonly property int contentMargin: compactWindow ? WindowMetrics.CompactContentMargin : WindowMetrics.ContentMargin
 
     function toggleMaximized() {
         if (maximized)
@@ -87,10 +89,10 @@ Window {
 
             Row {
                 anchors.left: parent.left
-                anchors.leftMargin: 18
+                anchors.leftMargin: WindowMetrics.TitleLeftMargin
                 anchors.verticalCenter: parent.verticalCenter
 
-                spacing: 10
+                spacing: WindowMetrics.TitleIconSpacing
 
                 NIcon {
                     readonly property bool glyph: win.glyphSource.toString() !== ""
@@ -101,7 +103,8 @@ Window {
                     name: glyph ? "" : win.iconName
                     source: glyph ? win.glyphSource : win.iconSource
                     tint: glyph || win.iconSource.toString() === "" ? Theme.accentTextColor : "transparent"
-                    size: glyph || win.iconSource.toString() !== "" ? 20 : 17
+                    size: glyph || win.iconSource.toString() !== "" ? WindowMetrics.TitleIconSize : 17
+                    horizontalPadding: 0
                 }
 
                 Text {
@@ -116,10 +119,10 @@ Window {
 
             Row {
                 anchors.right: parent.right
-                anchors.rightMargin: 15
+                anchors.rightMargin: WindowMetrics.TitleRightMargin
                 anchors.verticalCenter: parent.verticalCenter
 
-                spacing: 8
+                spacing: WindowMetrics.TitleButtonSpacing
 
                 Row {
                     id: extraRow
@@ -130,17 +133,21 @@ Window {
 
                 NWindowButton {
                     glyph: "−"
+                    Accessible.name: "Réduire"
                     onClicked: win.showMinimized()
                 }
 
                 NWindowButton {
-                    glyph: win.maximized ? "❐" : "□"
+                    iconSource: win.maximized ? "qrc:/qt/qml/NashiKit/icons/window-restore.svg"
+                        : "qrc:/qt/qml/NashiKit/icons/window-maximize.svg"
+                    Accessible.name: win.maximized ? "Restaurer" : "Agrandir"
                     onClicked: win.toggleMaximized()
                 }
 
                 NWindowButton {
                     glyph: "×"
                     danger: true
+                    Accessible.name: "Fermer"
                     onClicked: win.close()
                 }
             }

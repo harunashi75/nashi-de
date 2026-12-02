@@ -153,7 +153,7 @@ void AppLauncher::openSettings(const QString &page)
         KService::serviceByDesktopName(desktopId);
 
     if (!service) {
-        qWarning() << "Nashi: Réglages Nashi introuvable";
+        qWarning() << "Nashi: Nashi Settings introuvable";
         return;
     }
 

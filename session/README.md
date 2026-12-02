@@ -14,7 +14,7 @@ Depuis le dossier du projet (n'importe où sur le disque) :
 
 Puis, à l'écran de connexion, choisir **Nashi DE** dans le sélecteur de sessions.
 
-Réglages Nashi utilise **libkscreen** de Plasma 6 pour la configuration
+Nashi Settings utilise **libkscreen** de Plasma 6 pour la configuration
 des écrans. Pour l’énergie et le verrouillage, installer aussi PowerDevil
 et KScreenLocker de Plasma 6. Le module de verrouillage automatique est
 accessible via `kcmshell6`.
@@ -151,7 +151,7 @@ retirer une entrée, de vider tout l’historique ou de suspendre la capture.
 
 ## Énergie et verrouillage
 
-Dans **Réglages Nashi → Énergie**, les délais d’atténuation et d’extinction
+Dans **Nashi Settings → Énergie**, les délais d’atténuation et d’extinction
 de l’écran, l’action après inactivité et l’action du capot se règlent par
 profil PowerDevil, sur secteur, sur batterie ou quand la batterie est
 faible. Les modes de puissance sont proposés lorsque le service les expose.
@@ -165,7 +165,7 @@ allumée.
 
 ## Affichage
 
-Dans **Réglages Nashi → Affichage**, sélectionnez un écran pour régler sa
+Dans **Nashi Settings → Affichage**, sélectionnez un écran pour régler sa
 résolution, sa fréquence et son échelle. Glissez les écrans dans le schéma
 pour les disposer. Après **Appliquer**, le compositeur revient à la
 configuration précédente si le test n’est pas confirmé dans les 15 secondes.
@@ -188,7 +188,7 @@ dans Konsole avec l’outil de la distribution ou Pacman.
 
 ## Applications au démarrage
 
-Dans **Réglages Nashi → Démarrage → Applications au démarrage**, le
+Dans **Nashi Settings → Démarrage → Applications au démarrage**, le
 bouton **Gérer** ouvre le module KDE qui ajoute, désactive ou retire les
 applications et les scripts à lancer à la prochaine connexion.
 
@@ -205,7 +205,7 @@ lancement des applications pour un essai de session.
 
 ### Avec Plasma Login Manager
 
-Dans **Réglages Nashi → Démarrage → Écran de connexion**, copier le chemin
+Dans **Nashi Settings → Démarrage → Écran de connexion**, copier le chemin
 du fond Nashi et ouvrir **Configurer**. Dans le module, sélectionner le
 type de fond **Image**, ajouter l'image depuis ce chemin, puis appliquer.
 L'interface de connexion de Plasma utilise alors le fond Nashi.

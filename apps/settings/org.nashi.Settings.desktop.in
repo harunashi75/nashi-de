@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Réglages Nashi
+Name=Nashi Settings
 GenericName=Réglages
 Comment=Apparence, son, écran et informations sur Nashi
 Exec=@NASHI_SETTINGS_BIN_PATH@

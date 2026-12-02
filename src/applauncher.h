@@ -17,7 +17,7 @@ public:
     // Affiche / masque l'effet « Overview » de KWin (vue des espaces).
     Q_INVOKABLE void toggleOverview();
 
-    // Ouvre Réglages Nashi sur une page ("appearance", "display"…)
+    // Ouvre Nashi Settings sur une page ("appearance", "display"…)
     Q_INVOKABLE void openSettings(const QString &page = QString());
 
     // Masque toutes les fenêtres (« Afficher le bureau » de KWin)

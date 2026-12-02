@@ -13,7 +13,7 @@ NWindow {
     required property url initialFolder
     property string initialError: ""
     readonly property int paneCount: paneRows.count
-    readonly property bool compact: width <= 650
+    readonly property bool compact: compactWindow
     readonly property int sidebarWidth: compact ? 95 : 160
     property int activeIndex: 0
     property string statusText: initialError
@@ -177,10 +177,8 @@ NWindow {
 
     ColumnLayout {
         anchors.fill: parent
-        // Maquette : 6 px (cadre) + 8 px (page) + 12 px (contenu)
-        anchors.leftMargin: window.compact ? 18 : 26
-        anchors.rightMargin: window.compact ? 18 : 26
-        anchors.bottomMargin: 20
+        anchors.margins: window.contentMargin
+        anchors.topMargin: WindowMetrics.ContentTopMargin
         spacing: 10
 
         RowLayout {

@@ -10,8 +10,9 @@ import NashiSettings
 NWindow {
     id: window
 
-    title: "Réglages Nashi"
+    title: "Nashi Settings"
     iconSource: "qrc:/nashi/icons/org.nashi.Settings.svg"
+    glyphSource: "qrc:/qt/qml/NashiKit/icons/app-settings.svg"
     width: 940
     height: 680
     minimumWidth: 620
@@ -168,10 +169,12 @@ NWindow {
     }
 
     ColumnLayout {
+        id: contentLayout
+
         anchors.fill: parent
-        anchors.margins: 12
-        anchors.topMargin: 5
-        spacing: 12
+        anchors.margins: window.contentMargin
+        anchors.topMargin: WindowMetrics.ContentTopMargin
+        spacing: 10
 
         RowLayout {
             Layout.fillWidth: true
@@ -183,7 +186,7 @@ NWindow {
                 visible: !!window.selectedPage && search.text === ""
                 implicitWidth: 42
                 implicitHeight: 42
-                Accessible.name: "Retour aux paramètres"
+                Accessible.name: "Retour aux réglages"
                 icon.source: "qrc:/qt/qml/NashiKit/icons/settings-back.svg"
                 icon.color: Theme.textColor
                 icon.width: 21
@@ -231,6 +234,10 @@ NWindow {
             boundsBehavior: Flickable.StopAtBounds
 
             ScrollBar.vertical: ScrollBar {
+                parent: contentLayout.parent
+                x: contentLayout.x + flick.x + flick.width + 4
+                y: contentLayout.y + flick.y
+                height: flick.height
                 policy: ScrollBar.AsNeeded
                 width: 6
             }
@@ -238,9 +245,8 @@ NWindow {
             Loader {
                 id: pageLoader
 
-                x: 5
                 y: 4
-                width: flick.width - 13
+                width: flick.width
                 sourceComponent: window.selectedPage && search.text === ""
                     ? window.selectedPage.view : homePage
                 onLoaded: flick.contentY = 0
@@ -248,7 +254,6 @@ NWindow {
         }
 
         Text {
-            Layout.leftMargin: 5
             text: "Nashi DE " + SystemInfo.nashiVersion
             color: Theme.mutedTextColor
             font.pixelSize: 11
@@ -261,7 +266,7 @@ NWindow {
         ColumnLayout {
             spacing: 0
 
-            PageHeader { title: "Paramètres" }
+            PageHeader { title: "Réglages" }
 
             Text {
                 visible: window.results.length === 0

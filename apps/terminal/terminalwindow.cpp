@@ -2,6 +2,7 @@
 
 #include "outputview.h"
 #include "ptysession.h"
+#include "windowmetrics.h"
 
 #include <QApplication>
 #include <QCheckBox>
@@ -101,13 +102,13 @@ TerminalWindow::TerminalWindow(const QString &directory, const QString &argument
     buildTitleBar(m_surface);
     frame->addWidget(m_titleBar);
 
-    // Maquette : cadre 6 px + page 8 px + .terminal-main 8 px
     m_content = new QWidget(m_surface);
     m_content->setMouseTracking(true);
     frame->addWidget(m_content, 1);
     auto *content = m_content;
     auto *layout = new QVBoxLayout(content);
-    layout->setContentsMargins(22, 6, 22, 22);
+    layout->setContentsMargins(WindowMetrics::ContentMargin, WindowMetrics::ContentTopMargin,
+        WindowMetrics::ContentMargin, WindowMetrics::ContentMargin);
     layout->setSpacing(10);
     const QSettings settings;
     m_showCommandBar = settings.value(QStringLiteral("showCommandBar"), false).toBool();
@@ -180,17 +181,18 @@ TerminalWindow::~TerminalWindow()
 void TerminalWindow::buildTitleBar(QWidget *parent)
 {
     m_titleBar = new QWidget(parent);
+    m_titleBar->setFixedHeight(WindowMetrics::HeaderHeight);
     m_titleBar->setMouseTracking(true);
     auto *row = new QHBoxLayout(m_titleBar);
-    // Maquette : .bar (padding 13 px 15 px, pictogramme accent)
-    row->setContentsMargins(15, 13, 15, 13);
-    row->setSpacing(8);
+    row->setContentsMargins(WindowMetrics::TitleLeftMargin, 0, WindowMetrics::TitleRightMargin, 0);
+    row->setSpacing(WindowMetrics::TitleButtonSpacing);
 
     m_titleIcon = new QLabel(m_titleBar);
-    m_titleIcon->setFixedSize(25, 20);
+    m_titleIcon->setFixedSize(WindowMetrics::TitleIconSize, WindowMetrics::TitleIconSize);
     m_titleIcon->setAlignment(Qt::AlignCenter);
     m_titleIcon->setAttribute(Qt::WA_TransparentForMouseEvents);
     row->addWidget(m_titleIcon);
+    row->addSpacing(WindowMetrics::TitleIconSpacing - WindowMetrics::TitleButtonSpacing);
     auto *title = new QLabel(windowTitle(), m_titleBar);
     title->setObjectName(QStringLiteral("title"));
     title->setAttribute(Qt::WA_TransparentForMouseEvents);
@@ -203,7 +205,7 @@ void TerminalWindow::buildTitleBar(QWidget *parent)
         button->setToolTip(label);
         button->setAccessibleName(label);
         button->setCursor(Qt::PointingHandCursor);
-        button->setFixedSize(28, 28);
+        button->setFixedSize(WindowMetrics::TitleButtonSize, WindowMetrics::TitleButtonSize);
         row->addWidget(button);
         return button;
     };
@@ -234,7 +236,8 @@ void TerminalWindow::buildTitleBar(QWidget *parent)
     menuLayout->addWidget(scroll);
 
     auto *minimize = addButton(QStringLiteral("−"), QStringLiteral("Réduire"));
-    m_maximize = addButton(QStringLiteral("□"), QStringLiteral("Agrandir"));
+    m_maximize = addButton({}, QStringLiteral("Agrandir"));
+    m_maximize->setIconSize(QSize(WindowMetrics::MaximizeIconSize, WindowMetrics::MaximizeIconSize));
     auto *close = addButton(QStringLiteral("×"), QStringLiteral("Fermer"));
     close->setObjectName(QStringLiteral("close"));
     connect(minimize, &QToolButton::clicked, this, &QWidget::showMinimized);
@@ -486,11 +489,24 @@ Qt::Edges TerminalWindow::resizeEdges(const QPoint &position) const
     return edges;
 }
 
+void TerminalWindow::resizeEvent(QResizeEvent *event)
+{
+    QMainWindow::resizeEvent(event);
+    if (m_content) {
+        const int margin = width() <= WindowMetrics::CompactWidth
+            ? WindowMetrics::CompactContentMargin : WindowMetrics::ContentMargin;
+        m_content->layout()->setContentsMargins(margin, WindowMetrics::ContentTopMargin, margin, margin);
+    }
+}
+
 void TerminalWindow::changeEvent(QEvent *event)
 {
     QMainWindow::changeEvent(event);
-    if (event->type() == QEvent::WindowStateChange && m_maximize)
+    if (event->type() == QEvent::WindowStateChange && m_maximize) {
         updateMaximizeButton();
+        m_surface->setProperty("maximized", isMaximized());
+        restyle(m_surface);
+    }
     if (event->type() == QEvent::ActivationChange && isActiveWindow() && m_current) {
         m_current->hasBell = false;
         updateTabLabel(m_current);
@@ -521,11 +537,12 @@ void TerminalWindow::updateMaximizeButton()
 {
     const bool maximized = isMaximized();
     const auto label = maximized ? QStringLiteral("Restaurer") : QStringLiteral("Agrandir");
-    m_maximize->setText(maximized ? QStringLiteral("❐") : QStringLiteral("□"));
+    const auto icon = maximized ? QStringLiteral(":/qt/qml/NashiKit/icons/window-restore.svg")
+                                : QStringLiteral(":/qt/qml/NashiKit/icons/window-maximize.svg");
+    const QColor color(m_theme.dark() ? QStringLiteral("#e9e9f0") : QStringLiteral("#25243a"));
+    m_maximize->setIcon(QIcon(tintedGlyph(icon, color, WindowMetrics::MaximizeIconSize, devicePixelRatioF())));
     m_maximize->setToolTip(label);
     m_maximize->setAccessibleName(label);
-    m_surface->setProperty("maximized", maximized);
-    restyle(m_surface);
 }
 
 void TerminalWindow::toggleMaximized()
@@ -1087,7 +1104,9 @@ void TerminalWindow::applyTheme()
     )").arg(panel, surface, text, muted, accent, hover, border, prompt, disabledAccent));
 
     const qreal ratio = devicePixelRatioF();
-    m_titleIcon->setPixmap(tintedGlyph(QStringLiteral(":/nashi/icons/glyph-terminal.svg"), QColor(prompt), 20, ratio));
+    m_titleIcon->setPixmap(tintedGlyph(QStringLiteral(":/nashi/icons/glyph-terminal.svg"),
+        dark ? accentColor : accentColor.darker(200), WindowMetrics::TitleIconSize, ratio));
+    updateMaximizeButton();
     QIcon run;
     run.addPixmap(tintedGlyph(QStringLiteral(":/nashi/icons/glyph-run.svg"), QColor(0x21, 0x18, 0x3d), 19, ratio));
     run.addPixmap(tintedGlyph(QStringLiteral(":/nashi/icons/glyph-run.svg"), QColor(0x21, 0x18, 0x3d, 115), 19, ratio),

@@ -6,13 +6,17 @@ Rectangle {
     id: button
 
     property string glyph: ""
+    property url iconSource: ""
     property bool danger: false
 
     signal clicked()
 
-    width: 28
-    height: 28
-    radius: 14
+    Accessible.role: Accessible.Button
+    Accessible.onPressAction: button.clicked()
+
+    width: WindowMetrics.TitleButtonSize
+    height: width
+    radius: width / 2
 
     color: mouse.containsMouse
         ? (danger
@@ -27,6 +31,7 @@ Rectangle {
     }
 
     Text {
+        visible: !icon.visible
         anchors.centerIn: parent
 
         text: button.glyph
@@ -35,6 +40,18 @@ Rectangle {
             : Theme.textColor
         font.pixelSize: button.glyph === "×" ? 17 : 13
         font.weight: Font.Medium
+    }
+
+    NIcon {
+        id: icon
+
+        anchors.centerIn: parent
+        visible: button.iconSource.toString() !== ""
+        source: button.iconSource
+        tint: Theme.textColor
+        size: WindowMetrics.MaximizeIconSize
+        horizontalPadding: 0
+        Accessible.ignored: true
     }
 
     MouseArea {

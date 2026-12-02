@@ -80,7 +80,14 @@ ColumnLayout {
 
     RowLayout {
         Layout.fillWidth: true
-        SectionLabel { text: "File d’impression"; Layout.fillWidth: true }
+        Layout.topMargin: 17
+
+        SectionLabel {
+            Layout.fillWidth: true
+            Layout.topMargin: 0
+            text: "File d’impression"
+        }
+
         NButton {
             text: "Actualiser"
             enabled: !PrinterSettings.busy

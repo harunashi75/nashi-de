@@ -190,12 +190,15 @@ Rectangle {
         required property string iconName
         required property var preview
         required property int iconSize
+        property bool folderGlyph: false
         readonly property bool hasPreview: pane.showPreviews && thumbnail.hasImage
 
         NIcon {
             anchors.centerIn: parent
-            name: visual.iconName
-            tint: "transparent"
+            name: visual.folderGlyph ? "" : visual.iconName
+            source: visual.folderGlyph ? "qrc:/qt/qml/NashiKit/icons/app-files.svg" : ""
+            tint: visual.folderGlyph ? Theme.accentTextColor : "transparent"
+            horizontalPadding: 0
             size: visual.iconSize
             visible: !visual.hasPreview
         }
@@ -490,7 +493,8 @@ Rectangle {
                                     Layout.preferredWidth: 22
                                     Layout.preferredHeight: 22
                                     iconName: entry.iconName
-                                    iconSize: 18
+                                    iconSize: entry.isDirectory ? 20 : 18
+                                    folderGlyph: entry.isDirectory
                                     preview: entry.filePreview
                                 }
                                 DetailsText {

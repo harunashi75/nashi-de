@@ -6,12 +6,14 @@ import QtQuick.Controls
 TextField {
     id: field
 
+    property bool inCard: false
+
     implicitHeight: 40
     leftPadding: 16
     rightPadding: 16
 
     color: Theme.textColor
-    placeholderTextColor: Theme.subtleTextColor
+    placeholderTextColor: inCard ? Theme.mutedTextColor : Theme.subtleTextColor
     selectionColor: Theme.accentColor
     selectedTextColor: Theme.inkColor
     font.pixelSize: 13
@@ -19,10 +21,12 @@ TextField {
     background: Rectangle {
         radius: height / 2
 
-        color: Theme.surfaceColor
+        color: field.inCard ? Theme.controlColor : Theme.surfaceColor
 
-        border.width: field.activeFocus ? 2 : 0
-        border.color: Theme.accentColor
+        border.width: field.activeFocus ? 2 : (field.inCard ? 1 : 0)
+        border.color: field.inCard
+            ? (field.activeFocus ? Theme.accentTextColor : Theme.withAlpha(Theme.textColor, 0.54))
+            : Theme.accentColor
 
         Behavior on border.color {
             ColorAnimation {

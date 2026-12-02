@@ -58,6 +58,7 @@ ColumnLayout {
 
             NTextField {
                 width: 240
+                inCard: true
                 placeholderText: "Tapez quelques caractères…"
                 Accessible.name: "Essai de la disposition du clavier"
                 selectByMouse: true

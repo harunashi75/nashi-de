@@ -106,6 +106,7 @@ ColumnLayout {
                 NTextField {
                     id: zoneQuery
                     Layout.preferredWidth: 240
+                    inCard: true
                     enabled: page.editClock
                     placeholderText: "Ex. Toronto"
                     Accessible.name: "Rechercher un fuseau horaire"

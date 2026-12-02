@@ -129,8 +129,7 @@ OutputView::OutputView(QWidget *parent)
     setInputMethodHints(Qt::ImhHiddenText | Qt::ImhSensitiveData | Qt::ImhNoPredictiveText);
     setAccessibleName(QStringLiteral("Écran du terminal"));
     setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    // Une largeur stable évite de redimensionner le PTY quand l'historique apparaît.
-    setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOn);
+    setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     viewport()->setAutoFillBackground(false);
     viewport()->setMouseTracking(true);
     viewport()->setCursor(Qt::IBeamCursor);
@@ -289,7 +288,10 @@ void OutputView::setFontSize(int pixels)
 
 void OutputView::resizeGrid()
 {
-    const int columns = qBound(2, (viewport()->width() - 2 * Padding) / m_cellWidth, 65535);
+    // On réserve la largeur du défilement même quand la barre est masquée,
+    // pour éviter de redimensionner le PTY quand l’historique apparaît.
+    const int width = maximumViewportSize().width() - verticalScrollBar()->sizeHint().width();
+    const int columns = qBound(2, (width - 2 * Padding) / m_cellWidth, 65535);
     const int rows = qBound(2, (viewport()->height() - 2 * Padding) / m_cellHeight, 65535);
     if (columns == m_columns && rows == m_rows)
         return;

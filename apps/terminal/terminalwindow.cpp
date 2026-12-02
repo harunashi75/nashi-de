@@ -221,13 +221,15 @@ void TerminalWindow::buildTitleBar(QWidget *parent)
     menuLayout->setContentsMargins(8, 8, 8, 8);
     auto *scroll = new QScrollArea(m_menu);
     scroll->setObjectName(QStringLiteral("menuScroll"));
+    scroll->setFrameShape(QFrame::NoFrame);
     scroll->setWidgetResizable(true);
     scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    scroll->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     auto *menuContent = new QWidget(scroll);
     menuContent->setObjectName(QStringLiteral("menuContent"));
     m_menuItems = new QVBoxLayout(menuContent);
     m_menuItems->setContentsMargins(0, 0, 0, 0);
-    m_menuItems->setSpacing(4);
+    m_menuItems->setSpacing(3);
     scroll->setWidget(menuContent);
     menuLayout->addWidget(scroll);
 
@@ -246,7 +248,7 @@ void TerminalWindow::buildTabBar(QWidget *parent, QVBoxLayout *layout)
     m_tabs = new QTabBar(parent);
     m_tabs->setObjectName(QStringLiteral("terminalTabs"));
     m_tabs->setAccessibleName(QStringLiteral("Onglets du terminal"));
-    m_tabs->setTabsClosable(true);
+    m_tabs->setDrawBase(false);
     m_tabs->setExpanding(false);
     m_tabs->setElideMode(Qt::ElideRight);
     m_tabs->setUsesScrollButtons(true);
@@ -587,7 +589,19 @@ void TerminalWindow::addTab(const QString &directory)
     {
         const QSignalBlocker blocker(m_tabs);
         m_stack->addWidget(page);
-        m_tabs->addTab(page->title);
+        const int index = m_tabs->addTab(page->title);
+        auto *close = new QToolButton(m_tabs);
+        close->setObjectName(QStringLiteral("closeTab"));
+        close->setText(QStringLiteral("×"));
+        close->setToolTip(QStringLiteral("Fermer l’onglet"));
+        close->setAccessibleName(close->toolTip());
+        close->setCursor(Qt::PointingHandCursor);
+        close->setFocusPolicy(Qt::NoFocus);
+        close->setFixedSize(32, 20);
+        m_tabs->setTabButton(index, QTabBar::RightSide, close);
+        connect(close, &QToolButton::clicked, page, [this, page] {
+            emit m_tabs->tabCloseRequested(m_stack->indexOf(page));
+        });
     }
     updateTabLabel(page);
     applyOutputColors(page);
@@ -781,7 +795,9 @@ void TerminalWindow::toggleMenu()
     m_menuItems->addStretch();
 
     const int top = m_titleBar->geometry().bottom() + 3;
-    m_menu->resize(m_menu->width(), qMin(m_menuItems->sizeHint().height() + 16, height() - top - 8));
+    const QMargins insets = m_menu->contentsMargins() + m_menu->layout()->contentsMargins();
+    const int menuHeight = m_menuItems->sizeHint().height() + insets.top() + insets.bottom();
+    m_menu->resize(m_menu->width(), qMin(menuHeight, height() - top - 8));
     m_menu->move(width() - m_menu->width() - 12, top);
     m_menu->show();
     m_menu->raise();
@@ -1051,18 +1067,23 @@ void TerminalWindow::applyTheme()
         QToolButton:focus { border-color: %5; }
         QToolButton:checked { background: %5; color: #21183d; }
         QToolButton#close:hover { background: #ffb5c7; color: #21183d; }
+        QToolButton#closeTab { background: transparent; border: 0; border-radius: 6px;
+                               margin: 0 7px; font-size: 14px; }
+        QToolButton#closeTab:hover, QToolButton#closeTab:pressed { background: %6; }
         QFrame#terminalMenuPanel { background: %1; border: 1px solid %7; border-radius: 20px; }
         QScrollArea#menuScroll, QWidget#menuContent { background: %1; border: 0; }
         QPushButton#menuItem { background: transparent; color: %3; border: 1px solid transparent; border-radius: 12px;
-                               padding: 7px 10px; text-align: left; font-size: 13px; }
+                               padding: 4px 10px; text-align: left; font-size: 13px; }
         QPushButton#menuItem:hover { background: %2; }
         QPushButton#menuItem:focus { border-color: %5; }
         QPushButton#menuItem:checked { background: %5; color: #21183d; }
         QPushButton#menuItem:disabled { color: %4; }
-        QScrollBar:vertical { background: %2; width: 7px; margin: 2px; }
-        QScrollBar::handle:vertical { background: %4; border-radius: 3px; min-height: 20px; }
-        QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
-        QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { background: transparent; }
+        QFrame#outputPanel QScrollBar:vertical { background: transparent; width: 6px; margin: 4px 0; }
+        QFrame#outputPanel QScrollBar::handle:vertical { background: %4; border-radius: 3px; min-height: 20px; }
+        QFrame#outputPanel QScrollBar::add-line:vertical,
+        QFrame#outputPanel QScrollBar::sub-line:vertical { height: 0; }
+        QFrame#outputPanel QScrollBar::add-page:vertical,
+        QFrame#outputPanel QScrollBar::sub-page:vertical { background: transparent; }
     )").arg(panel, surface, text, muted, accent, hover, border, prompt, disabledAccent));
 
     const qreal ratio = devicePixelRatioF();

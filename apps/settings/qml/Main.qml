@@ -110,7 +110,7 @@ NWindow {
         { title: "Personnalisation", pages: [
             { id: "appearance", icon: "appearance", title: "Apparence", summary: "Thème, couleurs, fond d’écran", view: appearancePage },
             { id: "desktop", icon: "desktop", title: "Bureau et dock", summary: "Horloge, taille du dock", view: desktopPage },
-            { id: "wallpaper", icon: "display", title: "Fond d’écran", summary: "Images et couleurs", view: wallpaperPage }
+            { id: "wallpaper", icon: "wallpaper", title: "Fond d’écran", summary: "Images et couleurs", view: wallpaperPage }
         ] },
         { title: "Connectivité", pages: [
             { id: "network", icon: "network", title: "Réseau", summary: "Wi-Fi, VPN, DNS et adresses IP", view: networkPage },
@@ -128,7 +128,7 @@ NWindow {
             { id: "keyboard", icon: "keyboard", title: "Clavier et souris", summary: "Disposition, vitesse, pavé tactile", view: keyboardPage },
             { id: "shortcuts", icon: "keyboard", title: "Raccourcis", summary: "Lanceur, fenêtres, volume", view: shortcutsPage },
             { id: "account", icon: "account", title: "Compte", summary: "Session locale, verrouillage", view: accountPage },
-            { id: "accessibility", icon: "desktop", title: "Accessibilité", summary: "Confort visuel et animations", view: accessibilityPage },
+            { id: "accessibility", icon: "accessibility", title: "Accessibilité", summary: "Confort visuel et animations", view: accessibilityPage },
             { id: "startup", icon: "power", title: "Démarrage", summary: "Applications et écran de connexion", view: startupPage },
             { id: "default-apps", iconName: "preferences-desktop-default-applications-symbolic", title: "Applications par défaut", summary: "Navigateur, courrier, documents et médias", view: defaultAppsPage },
             { id: "updates", iconName: "system-software-update-symbolic", title: "Mises à jour", summary: "Dépôts et mises à jour système", view: updatesPage },

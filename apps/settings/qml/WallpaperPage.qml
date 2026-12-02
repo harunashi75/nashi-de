@@ -150,26 +150,39 @@ ColumnLayout {
     }
 
     // ============================================================
-    // Nashi et couleurs
+    // Fonds prédéfinis et couleurs
     // ============================================================
 
     SectionLabel {
-        text: "Nashi"
+        text: "Fonds prédéfinis"
     }
 
     Flow {
         Layout.fillWidth: true
         spacing: 14
 
-        Tile {
-            label: "Fond Nashi"
-            selected: page.current === ""
+        Repeater {
+            model: [
+                { color: "transparent", label: "Fond Nashi" },
+                { color: "#235b62", label: "Océan" },
+                { color: "#784b58", label: "Crépuscule" },
+                { color: "#426953", label: "Forêt" }
+            ]
 
-            onPicked: ThemeManager.wallpaper = ""
+            delegate: Tile {
+                id: preset
 
-            // Aperçu : le vrai fond, en miniature
-            NWallpaper {
-                anchors.fill: parent
+                required property var modelData
+                readonly property string value: modelData.color === "transparent" ? "" : "gradient:" + modelData.color
+
+                label: modelData.label
+                selected: page.current === value
+                onPicked: ThemeManager.wallpaper = value
+
+                NWallpaper {
+                    anchors.fill: parent
+                    presetColor: preset.modelData.color
+                }
             }
         }
     }

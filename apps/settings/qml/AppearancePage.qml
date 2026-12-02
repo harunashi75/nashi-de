@@ -5,11 +5,6 @@ import QtQuick.Layouts
 import NashiKit
 
 ColumnLayout {
-    id: page
-
-    // Ouvre une autre page de Réglages (Fond d'écran → plus de choix)
-    signal pageRequested(string page)
-
     spacing: 10
 
     PageHeader {
@@ -135,118 +130,6 @@ ColumnLayout {
                     onClicked: ThemeManager.palette = modelData
                 }
             }
-        }
-    }
-
-    // ============================================================
-    // Fond d'écran : fond Nashi, puis les dégradés de la maquette
-    // ============================================================
-
-    SectionLabel { text: "Fond d’écran" }
-
-    SettingsGroup {
-        padding: 15
-        spacing: 10
-
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: 12
-
-            Repeater {
-                model: [
-                    { value: "", label: "Nashi" },
-                    { value: "gradient:#235b62", label: "Océan" },
-                    { value: "gradient:#784b58", label: "Crépuscule" },
-                    { value: "gradient:#426953", label: "Forêt" }
-                ]
-
-                delegate: Rectangle {
-                    id: preset
-
-                    required property var modelData
-
-                    readonly property bool selected:
-                        ThemeManager.wallpaper === modelData.value
-
-                    Layout.fillWidth: true
-                    Layout.preferredHeight: 65
-
-                    radius: 12
-                    color: "transparent"
-
-                    // Aperçu : le vrai fond, en miniature, aux coins
-                    // arrondis par le masque de la carte
-                    Rectangle {
-                        id: mask
-
-                        anchors.fill: parent
-                        radius: parent.radius
-                        clip: true
-                        color: "transparent"
-
-                        NWallpaper {
-                            anchors.fill: parent
-
-                            presetColor: preset.modelData.value === ""
-                                ? "transparent"
-                                : preset.modelData.value.substring(9)
-                        }
-                    }
-
-                    // Coins arrondis : clip ne suit pas le rayon, alors
-                    // un cadre de la couleur du groupe recouvre les
-                    // coins.
-                    Rectangle {
-                        readonly property int band: 6
-
-                        anchors.fill: parent
-                        anchors.margins: -band
-
-                        radius: preset.radius + band
-                        color: "transparent"
-
-                        border.width: band
-                        border.color: Theme.cardColor
-                    }
-
-                    Rectangle {
-                        anchors.fill: parent
-
-                        radius: parent.radius
-                        color: "transparent"
-
-                        border.width: preset.selected ? 3 : 0
-                        border.color: Theme.accentColor
-                    }
-
-                    Text {
-                        anchors.left: parent.left
-                        anchors.bottom: parent.bottom
-                        anchors.margins: 10
-                        anchors.leftMargin: 14
-
-                        text: preset.modelData.label
-                        color: "white"
-                        style: Text.Raised
-                        styleColor: Qt.rgba(0, 0, 0, 0.3)
-                        font.pixelSize: 12
-                        font.weight: Font.DemiBold
-                    }
-
-                    MouseArea {
-                        anchors.fill: parent
-                        cursorShape: Qt.PointingHandCursor
-
-                        onClicked: ThemeManager.wallpaper = preset.modelData.value
-                    }
-                }
-            }
-        }
-
-        // Plus de choix (couleurs, images) : page Fond d'écran
-        NButton {
-            text: "Couleurs et images…"
-            onClicked: page.pageRequested("wallpaper")
         }
     }
 

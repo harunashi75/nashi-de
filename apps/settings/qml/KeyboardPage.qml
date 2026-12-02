@@ -7,62 +7,143 @@ ColumnLayout {
     id: page
 
     signal shortcutsRequested()
+    property string selectedPointer: ""
+    readonly property var pointer: InputSettings.pointers.find(device => device.id === selectedPointer)
+        ?? InputSettings.pointers[0] ?? ({})
+
     spacing: 10
+
+    Connections {
+        target: InputSettings
+        function onFailed(message) { errorBanner.show(message) }
+    }
 
     PageHeader { title: "Clavier et souris" }
 
     ErrorBanner { id: errorBanner }
 
+    SectionLabel { text: "Clavier" }
+
     SettingsGroup {
         SettingRow {
-            title: "Clavier"
-            description: "Disposition et options de saisie."
+            title: "Disposition principale"
+            description: InputSettings.layouts.length === 0 ? "Registre des dispositions XKB indisponible." : ""
 
-            NButton {
-                text: "Configurer"
-                onClicked: {
-                    if (!StartupSettings.openKeyboard())
-                        errorBanner.show("Impossible d’ouvrir le module clavier de KDE.")
-                }
+            SettingCombo {
+                Accessible.name: "Disposition principale"
+                enabled: InputSettings.layouts.length > 0
+                model: InputSettings.layouts
+                selectedId: InputSettings.layout
+                placeholder: "Disposition système"
+                onChosen: id => InputSettings.setLayout(id)
             }
         }
 
         SettingRow {
-            title: "Souris"
-            description: "Vitesse et comportement du pointeur."
+            visible: InputSettings.variants.length > 1 && InputSettings.layout !== ""
             divider: true
+            title: "Variante"
 
-            NButton {
-                text: "Configurer"
-                onClicked: {
-                    if (!StartupSettings.openMouse())
-                        errorBanner.show("Impossible d’ouvrir le module souris de KDE.")
-                }
+            SettingCombo {
+                Accessible.name: "Variante du clavier"
+                model: InputSettings.variants
+                selectedId: InputSettings.variant
+                onChosen: id => InputSettings.setVariant(id)
             }
         }
 
         SettingRow {
-            title: "Pavé tactile"
-            description: "Gestes et toucher pour cliquer."
             divider: true
+            title: "Essai de saisie"
 
-            NButton {
-                text: "Configurer"
-                onClicked: {
-                    if (!StartupSettings.openTouchpad())
-                        errorBanner.show("Impossible d’ouvrir le module pavé tactile de KDE.")
-                }
+            NTextField {
+                width: 240
+                placeholderText: "Tapez quelques caractères…"
+                Accessible.name: "Essai de la disposition du clavier"
+                selectByMouse: true
             }
         }
 
         SettingRow {
+            divider: true
             title: "Raccourcis"
-            description: "Raccourcis du lanceur et commandes de fenêtres."
-            divider: true
+            description: "Lanceur, fenêtres et volume."
 
             NButton {
                 text: "Ouvrir"
                 onClicked: page.shortcutsRequested()
+            }
+        }
+    }
+
+    SectionLabel { text: "Souris et pavé tactile" }
+
+    SettingsGroup {
+        SettingRow {
+            title: {
+                if (InputSettings.pointers.length > 0)
+                    return "Périphérique"
+                if (!InputSettings.pointersReady)
+                    return "Recherche des périphériques…"
+                if (!InputSettings.pointersAvailable)
+                    return "Service de réglage du pointeur indisponible"
+                return "Aucun pointeur configurable"
+            }
+            description: page.pointer.id
+                ? page.pointer.touchpad ? "Pavé tactile" : "Souris ou autre pointeur"
+                : ""
+
+            SettingCombo {
+                visible: InputSettings.pointers.length > 0
+                enabled: !InputSettings.busy
+                Accessible.name: "Périphérique de pointage"
+                model: InputSettings.pointers
+                selectedId: page.pointer.id ?? ""
+                onChosen: id => page.selectedPointer = id
+            }
+        }
+
+        SettingRow {
+            visible: page.pointer.pointerAcceleration !== undefined
+            divider: true
+            title: "Vitesse du pointeur"
+            description: Math.round((speed.pressed ? speed.valueAt(speed.position) : speed.savedValue) * 100) + " %"
+
+            SettingSlider {
+                id: speed
+                width: 190
+                enabled: !InputSettings.busy
+                Accessible.name: "Vitesse du pointeur"
+                from: -1
+                to: 1
+                stepSize: 0.05
+                savedValue: page.pointer.pointerAcceleration ?? 0
+                onCommitted: value => InputSettings.setPointerProperty(page.pointer.id, "pointerAcceleration", value)
+            }
+        }
+
+        Repeater {
+            model: [
+                { key: "leftHanded", title: "Mode gaucher" },
+                { key: "naturalScroll", title: "Défilement naturel" },
+                { key: "tapToClick", title: "Toucher pour cliquer" },
+                { key: "disableWhileTyping", title: "Ignorer le pavé tactile pendant la frappe" }
+            ]
+
+            SettingRow {
+                id: option
+
+                required property var modelData
+                visible: page.pointer[modelData.key] !== undefined
+                divider: true
+                title: modelData.title
+
+                NSwitch {
+                    enabled: !InputSettings.busy
+                    Accessible.name: option.title
+                    checked: page.pointer[option.modelData.key] ?? false
+                    onToggled: value => InputSettings.setPointerProperty(page.pointer.id, option.modelData.key, value)
+                }
             }
         }
     }

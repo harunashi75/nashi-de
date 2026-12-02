@@ -9,6 +9,12 @@ qt_add_executable(nashi-settings
 
     settingssingletons.h
 
+    audiosettings.h
+    audiosettings.cpp
+
+    inputsettings.h
+    inputsettings.cpp
+
     wallpaperlibrary.h
     wallpaperlibrary.cpp
 
@@ -36,6 +42,9 @@ qt_add_qml_module(nashi-settings
         qml/SettingRow.qml
         qml/AppearancePage.qml
         qml/SoundPage.qml
+        qml/AudioDirection.qml
+        qml/SettingCombo.qml
+        qml/SettingSlider.qml
         qml/DisplayPage.qml
         qml/PowerPage.qml
         qml/StartupPage.qml
@@ -61,9 +70,11 @@ target_link_libraries(nashi-settings
         nashi-kitplugin
         Qt6::Core
         Qt6::Gui
+        Qt6::DBus
         Qt6::Quick
         Qt6::QuickControls2
         KF6::GlobalAccel
+        KF6::ConfigCore
 )
 
 target_compile_definitions(nashi-settings

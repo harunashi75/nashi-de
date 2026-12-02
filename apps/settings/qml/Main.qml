@@ -32,12 +32,12 @@ NWindow {
         ] },
         { title: "Matériel", pages: [
             { id: "display", icon: "display", title: "Affichage", summary: "Luminosité, écrans", view: displayPage },
-            { id: "sound", icon: "sound", title: "Son", summary: "Volume, sortie audio", view: soundPage }
+            { id: "sound", icon: "sound", title: "Son", summary: "Sorties, entrées, micro et volume", view: soundPage }
         ] },
         { title: "Système", pages: [
             { id: "notifications", icon: "notifications", title: "Notifications", summary: "Ne pas déranger, alertes", view: notificationsPage },
             { id: "power", icon: "power", title: "Énergie", summary: "Veille, batterie", view: powerPage },
-            { id: "keyboard", icon: "keyboard", title: "Clavier et souris", summary: "Disposition, vitesse, raccourcis", view: keyboardPage },
+            { id: "keyboard", icon: "keyboard", title: "Clavier et souris", summary: "Disposition, vitesse, pavé tactile", view: keyboardPage },
             { id: "shortcuts", icon: "keyboard", title: "Raccourcis", summary: "Lanceur, fenêtres, volume", view: shortcutsPage },
             { id: "account", icon: "account", title: "Compte", summary: "Session locale, verrouillage", view: accountPage },
             { id: "accessibility", icon: "desktop", title: "Accessibilité", summary: "Confort visuel et animations", view: accessibilityPage },

@@ -49,6 +49,8 @@ add_library(nashi-logic STATIC
     # Contrôles système, partagés avec l'app Réglages
     src/controls/audiocontrol.h
     src/controls/audiocontrol.cpp
+    src/controls/pactlprocess.h
+    src/controls/pactlprocess.cpp
 
     src/controls/displaycontrol.h
     src/controls/displaycontrol.cpp

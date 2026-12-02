@@ -6,7 +6,6 @@
 
 #include <QtQml/qqmlextensionplugin.h>
 
-#include "controls/audiocontrol.h"
 #include "controls/bluetoothcontrol.h"
 #include "controls/displaycontrol.h"
 #include "controls/networkcontrol.h"
@@ -35,10 +34,8 @@ int main(int argc, char *argv[])
     // (NashiKit), sans hériter de Breeze.
     QQuickStyle::setStyle(QStringLiteral("Basic"));
 
-    AudioControl audioControl;
     DisplayControl displayControl;
 
-    AudioControlSingleton::setInstance(&audioControl);
     DisplayControlSingleton::setInstance(&displayControl);
 
     NetworkControl networkControl;

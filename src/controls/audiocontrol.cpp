@@ -2,81 +2,9 @@
 
 #include "controls/controllogic.h"
 
-#include <QDebug>
-#include <QProcessEnvironment>
-
-#include <functional>
-
-namespace
-{
-constexpr int CommandTimeoutMs = 3000;
-constexpr int MonitorRestartDelayMs = 2000;
-
-QProcessEnvironment pactlEnvironment()
-{
-    // Sortie en anglais, quelle que soit la langue de la session
-    QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
-    env.insert(QStringLiteral("LC_ALL"), QStringLiteral("C"));
-    return env;
-}
-
-// Lance pactl sans bloquer. `done` reçoit le succès et la sortie
-// standard ; un pactl qui ne répond pas est tué au bout du délai.
-void runPactl(
-    QObject *context,
-    const QStringList &args,
-    std::function<void(bool, const QByteArray &)> done = {}
-)
-{
-    auto *proc = new QProcess(context);
-    proc->setProcessEnvironment(pactlEnvironment());
-
-    QObject::connect(
-        proc,
-        &QProcess::finished,
-        context,
-        [proc, done](int exitCode, QProcess::ExitStatus status)
-        {
-            if (done) {
-                done(
-                    status == QProcess::NormalExit && exitCode == 0,
-                    proc->readAllStandardOutput()
-                );
-            }
-
-            proc->deleteLater();
-        }
-    );
-
-    QObject::connect(
-        proc,
-        &QProcess::errorOccurred,
-        context,
-        [proc, done](QProcess::ProcessError error)
-        {
-            // finished() n'est pas émis si le programme n'a pas démarré
-            if (error != QProcess::FailedToStart)
-                return;
-
-            if (done)
-                done(false, {});
-
-            proc->deleteLater();
-        }
-    );
-
-    QTimer::singleShot(CommandTimeoutMs, proc, [proc]()
-    {
-        if (proc->state() != QProcess::NotRunning)
-            proc->kill();
-    });
-
-    proc->start(QStringLiteral("pactl"), args);
-}
-}
-
 AudioControl::AudioControl(QObject *parent)
     : QObject(parent)
+    , m_audioMonitor(this)
 {
     m_refreshTimer.setSingleShot(true);
     m_refreshTimer.setInterval(50);
@@ -88,22 +16,13 @@ AudioControl::AudioControl(QObject *parent)
         &AudioControl::refreshAudioState
     );
 
+    connect(&m_audioMonitor, &PactlMonitor::connected, this, &AudioControl::scheduleRefresh);
+    connect(&m_audioMonitor, &PactlMonitor::eventReceived, this, [this](const QByteArray &line)
+    {
+        if (Pactl::isVolumeEvent(line))
+            scheduleRefresh();
+    });
     refreshAudioState();
-    startAudioMonitor();
-}
-
-AudioControl::~AudioControl()
-{
-    if (!m_audioMonitor)
-        return;
-
-    // Pas de redémarrage du moniteur pendant la fermeture
-    m_audioMonitor->disconnect(this);
-
-    if (m_audioMonitor->state() != QProcess::NotRunning) {
-        m_audioMonitor->kill();
-        m_audioMonitor->waitForFinished(500);
-    }
 }
 
 int AudioControl::volume() const
@@ -123,7 +42,7 @@ void AudioControl::scheduleRefresh()
 
 void AudioControl::refreshAudioState()
 {
-    runPactl(
+    Pactl::run(
         this,
         { QStringLiteral("get-sink-volume"), QStringLiteral("@DEFAULT_SINK@") },
         [this](bool ok, const QByteArray &output)
@@ -143,7 +62,7 @@ void AudioControl::refreshAudioState()
         }
     );
 
-    runPactl(
+    Pactl::run(
         this,
         { QStringLiteral("get-sink-mute"), QStringLiteral("@DEFAULT_SINK@") },
         [this](bool ok, const QByteArray &output)
@@ -185,7 +104,7 @@ void AudioControl::sendVolume()
     m_pendingVolume = -1;
     m_volumeBusy = true;
 
-    runPactl(
+    Pactl::run(
         this,
         {
             QStringLiteral("set-sink-volume"),
@@ -209,7 +128,7 @@ void AudioControl::sendVolume()
 
 void AudioControl::setMuted(bool muted)
 {
-    runPactl(
+    Pactl::run(
         this,
         {
             QStringLiteral("set-sink-mute"),
@@ -226,74 +145,4 @@ void AudioControl::setMuted(bool muted)
 void AudioControl::toggleMute()
 {
     setMuted(!m_muted);
-}
-
-void AudioControl::startAudioMonitor()
-{
-    if (!m_audioMonitor) {
-        m_audioMonitor = new QProcess(this);
-        m_audioMonitor->setProcessEnvironment(pactlEnvironment());
-
-        connect(
-            m_audioMonitor,
-            &QProcess::readyReadStandardOutput,
-            this,
-            [this]()
-            {
-                const QByteArray output =
-                    m_audioMonitor->readAllStandardOutput();
-
-                if (Pactl::isVolumeEvent(output))
-                    scheduleRefresh();
-            }
-        );
-
-        connect(
-            m_audioMonitor,
-            &QProcess::readyReadStandardError,
-            this,
-            [this]()
-            {
-                m_audioMonitor->readAllStandardError();
-            }
-        );
-
-        connect(
-            m_audioMonitor,
-            &QProcess::errorOccurred,
-            this,
-            [this](QProcess::ProcessError error)
-            {
-                if (error == QProcess::FailedToStart) {
-                    qWarning()
-                        << "Nashi AudioControl:"
-                        << "impossible de démarrer le moniteur audio:"
-                        << m_audioMonitor->errorString();
-                }
-            }
-        );
-
-        // pipewire-pulse redémarré : on se réabonne et on relit l'état
-        connect(
-            m_audioMonitor,
-            &QProcess::finished,
-            this,
-            [this]()
-            {
-                QTimer::singleShot(MonitorRestartDelayMs, this, [this]()
-                {
-                    startAudioMonitor();
-                    scheduleRefresh();
-                });
-            }
-        );
-    }
-
-    if (m_audioMonitor->state() != QProcess::NotRunning)
-        return;
-
-    m_audioMonitor->start(
-        QStringLiteral("pactl"),
-        { QStringLiteral("subscribe") }
-    );
 }

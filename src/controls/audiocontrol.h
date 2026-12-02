@@ -2,7 +2,7 @@
 #define AUDIOCONTROL_H
 
 #include <QObject>
-#include <QProcess>
+#include "controls/pactlprocess.h"
 #include <QTimer>
 
 // Volume et sourdine de la sortie par défaut, via pactl (PulseAudio ou
@@ -28,7 +28,6 @@ class AudioControl : public QObject
 
 public:
     explicit AudioControl(QObject *parent = nullptr);
-    ~AudioControl() override;
 
     int volume() const;
     Q_INVOKABLE void setVolume(int level);
@@ -54,12 +53,11 @@ private:
     // Regroupe les rafales d'événements de « pactl subscribe »
     QTimer m_refreshTimer;
 
-    QProcess *m_audioMonitor = nullptr;
+    PactlMonitor m_audioMonitor;
 
     void sendVolume();
     void scheduleRefresh();
     void refreshAudioState();
-    void startAudioMonitor();
 };
 
 #endif // AUDIOCONTROL_H

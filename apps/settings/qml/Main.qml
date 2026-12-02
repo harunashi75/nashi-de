@@ -119,10 +119,10 @@ NWindow {
         { title: "Matériel", pages: [
             { id: "display", icon: "display", title: "Affichage", summary: "Résolution, échelle, écrans, luminosité", view: displayPage },
             { id: "sound", icon: "sound", title: "Son", summary: "Sorties, entrées, micro et volume", view: soundPage },
-            { id: "printers", iconName: "printer-symbolic", title: "Imprimantes", summary: "Imprimante par défaut, file d’impression", view: printersPage }
+            { id: "printers", icon: "printers", title: "Imprimantes", summary: "Imprimante par défaut, file d’impression", view: printersPage }
         ] },
         { title: "Système", pages: [
-            { id: "region", iconName: "preferences-system-time-symbolic", title: "Langue, région et heure", summary: "Langue, formats, date, fuseau et synchronisation", view: regionPage },
+            { id: "region", icon: "region", title: "Langue, région et heure", summary: "Langue, formats, date, fuseau et synchronisation", view: regionPage },
             { id: "notifications", icon: "notifications", title: "Notifications", summary: "Ne pas déranger, alertes", view: notificationsPage },
             { id: "power", icon: "power", title: "Énergie", summary: "Veille, délais, capot, batterie et profils", view: powerPage },
             { id: "keyboard", icon: "keyboard", title: "Clavier et souris", summary: "Disposition, vitesse, pavé tactile", view: keyboardPage },
@@ -130,8 +130,8 @@ NWindow {
             { id: "account", icon: "account", title: "Compte", summary: "Session locale, verrouillage", view: accountPage },
             { id: "accessibility", icon: "accessibility", title: "Accessibilité", summary: "Confort visuel et animations", view: accessibilityPage },
             { id: "startup", icon: "power", title: "Démarrage", summary: "Applications et écran de connexion", view: startupPage },
-            { id: "default-apps", iconName: "preferences-desktop-default-applications-symbolic", title: "Applications par défaut", summary: "Navigateur, courrier, documents et médias", view: defaultAppsPage },
-            { id: "updates", iconName: "system-software-update-symbolic", title: "Mises à jour", summary: "Dépôts et mises à jour système", view: updatesPage },
+            { id: "default-apps", icon: "default-apps", title: "Applications par défaut", summary: "Navigateur, courrier, documents et médias", view: defaultAppsPage },
+            { id: "updates", icon: "updates", title: "Mises à jour", summary: "Dépôts et mises à jour système", view: updatesPage },
             { id: "about", icon: "about", title: "À propos", summary: "Version, informations système", view: aboutPage }
         ] }
     ]
@@ -309,8 +309,7 @@ NWindow {
 
                                 text: modelData.title
                                 summary: modelData.summary
-                                iconName: modelData.iconName ?? ""
-                                iconSource: modelData.icon ? "qrc:/qt/qml/NashiKit/icons/settings-" + modelData.icon + ".svg" : ""
+                                iconSource: "qrc:/qt/qml/NashiKit/icons/settings-" + modelData.icon + ".svg"
                                 onClicked: window.navigate(modelData.id)
                             }
                         }

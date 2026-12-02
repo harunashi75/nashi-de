@@ -30,6 +30,10 @@ qt_add_qml_module(nashi-kit
         icons/settings-network.svg
         icons/settings-bluetooth.svg
         icons/settings-display.svg
+        icons/settings-printers.svg
+        icons/settings-region.svg
+        icons/settings-default-apps.svg
+        icons/settings-updates.svg
         icons/settings-sound.svg
         icons/settings-notifications.svg
         icons/settings-power.svg

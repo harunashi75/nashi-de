@@ -174,6 +174,16 @@ int DirectoryModel::rowCount(const QModelIndex &parent) const
     return parent.isValid() ? 0 : m_entries.size();
 }
 
+QUrl DirectoryModel::urlAt(int row) const
+{
+    return data(index(row, 0), FileUrl).toUrl();
+}
+
+QString DirectoryModel::nameAt(int row) const
+{
+    return data(index(row, 0), FileName).toString();
+}
+
 QVariant DirectoryModel::data(const QModelIndex &index, int role) const
 {
     if (!index.isValid() || index.row() < 0 || index.row() >= m_entries.size())

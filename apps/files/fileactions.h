@@ -1,5 +1,7 @@
 #pragma once
 
+#include <QByteArray>
+#include <QList>
 #include <QObject>
 #include <QUrl>
 #include <QVariantList>
@@ -29,9 +31,12 @@ public:
     Q_INVOKABLE void openTerminal(const QUrl &folder);
     Q_INVOKABLE void createFolder(const QUrl &folder, const QString &name);
     Q_INVOKABLE void rename(const QUrl &url, const QString &name);
-    Q_INVOKABLE void trash(const QUrl &url);
-    Q_INVOKABLE void copyToClipboard(const QUrl &url, bool cut);
+    Q_INVOKABLE void trash(const QList<QUrl> &urls);
+    Q_INVOKABLE void copyToClipboard(const QList<QUrl> &urls, bool cut);
     Q_INVOKABLE void paste(const QUrl &folder);
+    Q_INVOKABLE QByteArray uriList(const QList<QUrl> &urls) const;
+    Q_INVOKABLE bool canDrop(const QList<QUrl> &urls, const QUrl &folder) const;
+    Q_INVOKABLE bool drop(const QList<QUrl> &urls, const QUrl &folder, Qt::DropAction action);
 
 signals:
     void clipboardChanged();

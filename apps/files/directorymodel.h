@@ -39,6 +39,8 @@ public:
     Q_INVOKABLE void goForward();
     Q_INVOKABLE void goUp();
     Q_INVOKABLE void reload();
+    Q_INVOKABLE QUrl urlAt(int row) const;
+    Q_INVOKABLE QString nameAt(int row) const;
 
     int rowCount(const QModelIndex &parent = {}) const override;
     QVariant data(const QModelIndex &index, int role) const override;

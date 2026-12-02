@@ -10,10 +10,26 @@
 #include <QGuiApplication>
 #include <QMimeData>
 #include <QProcess>
+#include <QSet>
 #include <QStandardPaths>
 
 namespace {
 const auto CutSelection = QStringLiteral("application/x-kde-cutselection");
+
+QList<QUrl> localSources(const QList<QUrl> &urls)
+{
+    QList<QUrl> sources;
+    QSet<QUrl> seen;
+    for (const QUrl &url : urls) {
+        if (!url.isLocalFile() || !QDir::isAbsolutePath(url.toLocalFile()))
+            return {};
+        if (!seen.contains(url)) {
+            seen.insert(url);
+            sources.append(url);
+        }
+    }
+    return sources;
+}
 }
 
 FileActions::FileActions(QObject *parent)
@@ -123,21 +139,29 @@ void FileActions::rename(const QUrl &url, const QString &name)
     track(KIO::moveAs(url, destination, KIO::HideProgressInfo), tr("Élément renommé."));
 }
 
-void FileActions::trash(const QUrl &url)
+void FileActions::trash(const QList<QUrl> &urls)
 {
-    if (!m_busy && url.isLocalFile())
-        track(KIO::trash(url, KIO::HideProgressInfo), tr("Élément mis à la corbeille."));
+    const auto sources = localSources(urls);
+    if (!m_busy && !sources.isEmpty())
+        track(KIO::trash(sources, KIO::HideProgressInfo),
+            sources.size() == 1 ? tr("Élément mis à la corbeille.")
+                                : tr("%1 éléments mis à la corbeille.").arg(sources.size()));
 }
 
-void FileActions::copyToClipboard(const QUrl &url, bool cut)
+void FileActions::copyToClipboard(const QList<QUrl> &urls, bool cut)
 {
-    if (!url.isLocalFile())
+    const auto sources = localSources(urls);
+    if (sources.isEmpty())
         return;
     auto *mime = new QMimeData;
-    mime->setUrls({url});
+    mime->setUrls(sources);
     mime->setData(CutSelection, cut ? "1" : "0");
     QGuiApplication::clipboard()->setMimeData(mime);
-    emit finished(cut ? tr("Élément coupé.") : tr("Élément copié."));
+    if (sources.size() == 1)
+        emit finished(cut ? tr("Élément coupé.") : tr("Élément copié."));
+    else
+        emit finished(cut ? tr("%1 éléments coupés.").arg(sources.size())
+                          : tr("%1 éléments copiés.").arg(sources.size()));
 }
 
 void FileActions::paste(const QUrl &folder)
@@ -147,17 +171,11 @@ void FileActions::paste(const QUrl &folder)
 
     auto *clipboard = QGuiApplication::clipboard();
     const auto *mime = clipboard->mimeData();
-    QList<QUrl> sources;
-    for (const QUrl &url : mime->urls()) {
-        if (!url.isLocalFile()) {
-            emit failed(tr("Seuls les fichiers et dossiers locaux peuvent être collés ici."));
-            return;
-        }
-        if (!sources.contains(url))
-            sources.append(url);
-    }
-    if (sources.isEmpty())
+    const auto sources = localSources(mime->urls());
+    if (sources.isEmpty()) {
+        emit failed(tr("Seuls les fichiers et dossiers locaux peuvent être collés ici."));
         return;
+    }
 
     const bool cut = mime->data(CutSelection) == "1";
     auto *job = cut ? KIO::move(sources, folder, KIO::HideProgressInfo)
@@ -171,6 +189,53 @@ void FileActions::paste(const QUrl &folder)
         });
     }
     track(job, cut ? tr("Éléments déplacés.") : tr("Éléments copiés."));
+}
+
+QByteArray FileActions::uriList(const QList<QUrl> &urls) const
+{
+    QMimeData mime;
+    mime.setUrls(localSources(urls));
+    return mime.data(QStringLiteral("text/uri-list"));
+}
+
+bool FileActions::canDrop(const QList<QUrl> &urls, const QUrl &folder) const
+{
+    if (m_busy || !folder.isLocalFile() || urls.isEmpty())
+        return false;
+    const QFileInfo directory(folder.toLocalFile());
+    if (!directory.isDir())
+        return false;
+    const QString destination = directory.canonicalFilePath();
+    if (destination.isEmpty())
+        return false;
+    for (const QUrl &url : urls) {
+        if (!url.isLocalFile() || !QDir::isAbsolutePath(url.toLocalFile()))
+            return false;
+        const QFileInfo source(url.toLocalFile());
+        if (source.dir().canonicalPath() == destination)
+            return false;
+        if (source.isDir() && !source.isSymLink()) {
+            const QString path = source.canonicalFilePath();
+            const QString prefix = path.endsWith(QLatin1Char('/')) ? path : path + QLatin1Char('/');
+            if (destination == path || destination.startsWith(prefix))
+                return false;
+        }
+    }
+    return true;
+}
+
+bool FileActions::drop(const QList<QUrl> &urls, const QUrl &folder, Qt::DropAction action)
+{
+    if (action != Qt::CopyAction && action != Qt::MoveAction)
+        return false;
+    const auto sources = localSources(urls);
+    if (!canDrop(sources, folder))
+        return false;
+    const bool move = action == Qt::MoveAction;
+    auto *job = move ? KIO::move(sources, folder, KIO::HideProgressInfo)
+                     : KIO::copy(sources, folder, KIO::HideProgressInfo);
+    track(job, move ? tr("Éléments déplacés.") : tr("Éléments copiés."));
+    return true;
 }
 
 void FileActions::track(KJob *job, const QString &message)

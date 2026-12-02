@@ -25,6 +25,9 @@ NWindow {
         current = panes.itemAt(activeIndex)
     }
     readonly property var directory: current ? current.directory : null
+    readonly property var selection: current ? current.selectedUrls : []
+    readonly property bool fileShortcutsEnabled: !address.activeFocus && !search.activeFocus
+        && !nameDialog.visible && !trashDialog.visible
 
     title: "Nashi Files"
     iconSource: "qrc:/nashi/icons/org.nashi.Files.svg"
@@ -95,9 +98,9 @@ NWindow {
         }
     }
 
-    function trash(url, name) {
-        if (url.toString() !== "") {
-            trashDialog.target = url
+    function trash(urls, name) {
+        if (urls.length > 0) {
+            trashDialog.targets = urls
             trashDialog.itemName = name
             trashDialog.open()
         }
@@ -123,31 +126,33 @@ NWindow {
     Shortcut { sequence: "Ctrl+H"; onActivated: if (window.directory) window.directory.showHidden = !window.directory.showHidden }
     Shortcut { sequence: "Ctrl+Shift+N"; onActivated: window.newFolder() }
     Shortcut {
+        sequences: [StandardKey.SelectAll]
+        enabled: !!window.current && window.fileShortcutsEnabled
+        onActivated: window.current.selectAll()
+    }
+    Shortcut {
         sequence: "F2"
-        enabled: window.current && window.current.selectedIndex >= 0 && !FileActions.busy
-        onActivated: window.rename(window.current.selectedUrl, window.current.selectedName)
+        enabled: window.selection.length === 1 && !FileActions.busy && window.fileShortcutsEnabled
+        onActivated: window.rename(window.selection[0], window.current.selectedName)
     }
     Shortcut {
         sequence: "Delete"
-        enabled: window.current && window.current.selectedIndex >= 0 && !FileActions.busy && !address.activeFocus && !search.activeFocus
-        onActivated: window.trash(window.current.selectedUrl, window.current.selectedName)
+        enabled: window.selection.length > 0 && !FileActions.busy && window.fileShortcutsEnabled
+        onActivated: window.trash(window.selection, window.current.selectedName)
     }
     Shortcut {
         sequences: [StandardKey.Copy]
-        enabled: window.current && window.current.selectedIndex >= 0 && !address.activeFocus && !search.activeFocus
-            && !nameDialog.visible
-        onActivated: FileActions.copyToClipboard(window.current.selectedUrl, false)
+        enabled: window.selection.length > 0 && window.fileShortcutsEnabled
+        onActivated: FileActions.copyToClipboard(window.selection, false)
     }
     Shortcut {
         sequences: [StandardKey.Cut]
-        enabled: window.current && window.current.selectedIndex >= 0 && !address.activeFocus && !search.activeFocus
-            && !nameDialog.visible
-        onActivated: FileActions.copyToClipboard(window.current.selectedUrl, true)
+        enabled: window.selection.length > 0 && window.fileShortcutsEnabled
+        onActivated: FileActions.copyToClipboard(window.selection, true)
     }
     Shortcut {
         sequences: [StandardKey.Paste]
-        enabled: !!window.directory && FileActions.canPaste && !FileActions.busy && !address.activeFocus && !search.activeFocus
-            && !nameDialog.visible
+        enabled: !!window.directory && FileActions.canPaste && !FileActions.busy && window.fileShortcutsEnabled
         onActivated: FileActions.paste(window.directory.folder)
     }
 
@@ -403,10 +408,11 @@ NWindow {
                         onActivated: window.activeIndex = index
                         onCloseRequested: window.closePane(index)
                         onError: message => window.status(message, true)
-                        onContextRequested: (file, name, isDirectory, x, y) => {
+                        onContextRequested: (file, name, isDirectory, urls, x, y) => {
                             itemMenu.target = file
                             itemMenu.itemName = name
                             itemMenu.isDirectory = isDirectory
+                            itemMenu.targets = urls
                             itemMenu.source = directory
                             itemMenu.popup(pane, x, y)
                         }
@@ -496,12 +502,14 @@ NWindow {
         id: itemMenu
 
         property url target
+        property var targets: []
         property string itemName
         property bool isDirectory
         property DirectoryModel source
 
         MenuItem {
             text: "Ouvrir"
+            enabled: itemMenu.targets.length === 1
             onTriggered: {
                 if (itemMenu.isDirectory)
                     itemMenu.source?.openFolder(itemMenu.target)
@@ -509,18 +517,18 @@ NWindow {
                     FileActions.openFile(itemMenu.target)
             }
         }
-        MenuItem { text: "Copier"; onTriggered: FileActions.copyToClipboard(itemMenu.target, false) }
-        MenuItem { text: "Couper"; onTriggered: FileActions.copyToClipboard(itemMenu.target, true) }
+        MenuItem { text: "Copier"; onTriggered: FileActions.copyToClipboard(itemMenu.targets, false) }
+        MenuItem { text: "Couper"; onTriggered: FileActions.copyToClipboard(itemMenu.targets, true) }
         MenuItem {
             text: "Renommer…"
-            enabled: !FileActions.busy
+            enabled: !FileActions.busy && itemMenu.targets.length === 1
             onTriggered: window.rename(itemMenu.target, itemMenu.itemName)
         }
         MenuSeparator {}
         MenuItem {
             text: "Mettre à la corbeille…"
             enabled: !FileActions.busy
-            onTriggered: window.trash(itemMenu.target, itemMenu.itemName)
+            onTriggered: window.trash(itemMenu.targets, itemMenu.itemName)
         }
     }
 
@@ -565,7 +573,7 @@ NWindow {
     Dialog {
         id: trashDialog
 
-        property url target
+        property var targets: []
         property string itemName
 
         anchors.centerIn: parent
@@ -573,10 +581,12 @@ NWindow {
         modal: true
         title: "Mettre à la corbeille"
         standardButtons: Dialog.Ok | Dialog.Cancel
-        onAccepted: FileActions.trash(target)
+        onAccepted: FileActions.trash(targets)
         contentItem: Text {
             textFormat: Text.PlainText
-            text: "Déplacer « " + trashDialog.itemName + " » vers la corbeille ?"
+            text: trashDialog.targets.length === 1
+                ? "Déplacer « " + trashDialog.itemName + " » vers la corbeille ?"
+                : "Déplacer " + trashDialog.targets.length + " éléments vers la corbeille ?"
             color: Theme.textColor
             wrapMode: Text.WordWrap
         }

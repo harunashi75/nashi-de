@@ -8,6 +8,7 @@ Button {
     id: card
 
     property string summary
+    property string iconName: ""
     property url iconSource
 
     implicitHeight: 77
@@ -33,6 +34,7 @@ Button {
 
             NIcon {
                 anchors.centerIn: parent
+                name: card.iconName
                 source: card.iconSource
                 tint: Theme.accentTextColor
                 size: 21

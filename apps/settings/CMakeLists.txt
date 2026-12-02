@@ -2,6 +2,7 @@
 # shell (NashiKit), même logique de contrôle que le shell (nashi-logic).
 
 find_package(KF6Screen REQUIRED)
+find_package(Qt6 REQUIRED COMPONENTS Network)
 
 qt_add_executable(nashi-settings
     main.cpp
@@ -10,6 +11,19 @@ qt_add_executable(nashi-settings
     systeminfo.cpp
 
     settingssingletons.h
+
+    settingscommand.h
+    settingscommand.cpp
+    regionsettings.h
+    regionsettings.cpp
+    networksettings.h
+    networksettings.cpp
+    defaultapps.h
+    defaultapps.cpp
+    printersettings.h
+    printersettings.cpp
+    updatesettings.h
+    updatesettings.cpp
 
     audiosettings.h
     audiosettings.cpp
@@ -59,6 +73,11 @@ qt_add_qml_module(nashi-settings
         qml/StartupPage.qml
         qml/AboutPage.qml
         qml/NetworkPage.qml
+        qml/NetworkDetails.qml
+        qml/RegionPage.qml
+        qml/DefaultAppsPage.qml
+        qml/PrintersPage.qml
+        qml/UpdatesPage.qml
         qml/BluetoothPage.qml
         qml/WallpaperPage.qml
         qml/ShortcutsPage.qml
@@ -80,10 +99,12 @@ target_link_libraries(nashi-settings
         Qt6::Core
         Qt6::Gui
         Qt6::DBus
+        Qt6::Network
         Qt6::Quick
         Qt6::QuickControls2
         KF6::GlobalAccel
         KF6::ConfigCore
+        KF6::Service
         KF6::Screen
 )
 

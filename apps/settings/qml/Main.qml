@@ -113,14 +113,16 @@ NWindow {
             { id: "wallpaper", icon: "display", title: "Fond d’écran", summary: "Images et couleurs", view: wallpaperPage }
         ] },
         { title: "Connectivité", pages: [
-            { id: "network", icon: "network", title: "Réseau", summary: "Wi-Fi, connexion", view: networkPage },
+            { id: "network", icon: "network", title: "Réseau", summary: "Wi-Fi, VPN, DNS et adresses IP", view: networkPage },
             { id: "bluetooth", icon: "bluetooth", title: "Bluetooth", summary: "Appareils et connexion", view: bluetoothPage }
         ] },
         { title: "Matériel", pages: [
             { id: "display", icon: "display", title: "Affichage", summary: "Résolution, échelle, écrans, luminosité", view: displayPage },
-            { id: "sound", icon: "sound", title: "Son", summary: "Sorties, entrées, micro et volume", view: soundPage }
+            { id: "sound", icon: "sound", title: "Son", summary: "Sorties, entrées, micro et volume", view: soundPage },
+            { id: "printers", iconName: "printer-symbolic", title: "Imprimantes", summary: "Imprimante par défaut, file d’impression", view: printersPage }
         ] },
         { title: "Système", pages: [
+            { id: "region", iconName: "preferences-system-time-symbolic", title: "Langue, région et heure", summary: "Langue, formats, date, fuseau et synchronisation", view: regionPage },
             { id: "notifications", icon: "notifications", title: "Notifications", summary: "Ne pas déranger, alertes", view: notificationsPage },
             { id: "power", icon: "power", title: "Énergie", summary: "Veille, délais, capot, batterie et profils", view: powerPage },
             { id: "keyboard", icon: "keyboard", title: "Clavier et souris", summary: "Disposition, vitesse, pavé tactile", view: keyboardPage },
@@ -128,6 +130,8 @@ NWindow {
             { id: "account", icon: "account", title: "Compte", summary: "Session locale, verrouillage", view: accountPage },
             { id: "accessibility", icon: "desktop", title: "Accessibilité", summary: "Confort visuel et animations", view: accessibilityPage },
             { id: "startup", icon: "power", title: "Démarrage", summary: "Applications et écran de connexion", view: startupPage },
+            { id: "default-apps", iconName: "preferences-desktop-default-applications-symbolic", title: "Applications par défaut", summary: "Navigateur, courrier, documents et médias", view: defaultAppsPage },
+            { id: "updates", iconName: "system-software-update-symbolic", title: "Mises à jour", summary: "Dépôts et mises à jour système", view: updatesPage },
             { id: "about", icon: "about", title: "À propos", summary: "Version, informations système", view: aboutPage }
         ] }
     ]
@@ -305,7 +309,8 @@ NWindow {
 
                                 text: modelData.title
                                 summary: modelData.summary
-                                iconSource: "qrc:/qt/qml/NashiKit/icons/settings-" + modelData.icon + ".svg"
+                                iconName: modelData.iconName ?? ""
+                                iconSource: modelData.icon ? "qrc:/qt/qml/NashiKit/icons/settings-" + modelData.icon + ".svg" : ""
                                 onClicked: window.navigate(modelData.id)
                             }
                         }
@@ -332,6 +337,10 @@ NWindow {
     Component { id: aboutPage; AboutPage {} }
     Component { id: wallpaperPage; WallpaperPage {} }
     Component { id: networkPage; NetworkPage {} }
+    Component { id: regionPage; RegionPage {} }
+    Component { id: defaultAppsPage; DefaultAppsPage {} }
+    Component { id: printersPage; PrintersPage {} }
+    Component { id: updatesPage; UpdatesPage {} }
     Component { id: bluetoothPage; BluetoothPage {} }
     Component { id: shortcutsPage; ShortcutsPage {} }
     Component { id: accessibilityPage; AccessibilityPage {} }

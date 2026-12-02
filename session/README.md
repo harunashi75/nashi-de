@@ -170,6 +170,22 @@ résolution, sa fréquence et son échelle. Glissez les écrans dans le schéma
 pour les disposer. Après **Appliquer**, le compositeur revient à la
 configuration précédente si le test n’est pas confirmé dans les 15 secondes.
 
+## Langue, réseau et maintenance
+
+**Langue, région et heure** utilise les services systemd `locale1` et
+`timedate1` et propose les locales installées. Les applications qui
+suivent les réglages système chargent la langue et les formats à leur
+prochain lancement dans une nouvelle session.
+
+**Réseau** utilise `nmcli` pour les informations de connexion, les DNS des
+profils actifs et les VPN NetworkManager. L’import OpenVPN requiert le
+module NetworkManager correspondant. Les imprimantes utilisent les
+outils CUPS et leur gestionnaire pour l’ajout de matériel.
+
+**Mises à jour** utilise PackageKit ou, quand il est installé,
+`checkupdates` sur Arch. Sur Arch, Réglages ouvre la mise à jour complète
+dans Konsole avec l’outil de la distribution ou Pacman.
+
 ## Applications au démarrage
 
 Dans **Réglages Nashi → Démarrage → Applications au démarrage**, le

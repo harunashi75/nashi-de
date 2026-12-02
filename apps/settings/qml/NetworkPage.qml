@@ -29,7 +29,7 @@ ColumnLayout {
     PageHeader {
         title: "Réseau"
         subtitle: !NetworkControl.networkAvailable
-            ? "NetworkManager ne répond pas : le réseau ne peut pas être géré."
+            ? (NetworkSettings.available ? "" : "Le service NetworkManager est indisponible.")
             : NetworkControl.networkConnected
                 ? (NetworkControl.ssid !== ""
                     ? "Connecté au Wi-Fi « " + NetworkControl.ssid + " »."
@@ -42,6 +42,8 @@ ColumnLayout {
     }
 
     SettingsGroup {
+        visible: NetworkControl.networkAvailable
+
         SettingRow {
             visible: NetworkControl.networkAvailable && NetworkControl.wifiAvailable
 
@@ -75,6 +77,8 @@ ColumnLayout {
             iconName: "network-wired-symbolic"
         }
     }
+
+    NetworkDetails {}
 
     // ============================================================
     // Réseaux à proximité

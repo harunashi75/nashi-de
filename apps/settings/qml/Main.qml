@@ -20,6 +20,92 @@ NWindow {
 
     // Also set by --page for links from the shell.
     property string page: "home"
+    property var screenController: null
+    property bool closeAfterScreenTest: false
+
+    onClosing: event => {
+        if (!screenController || (!screenController.busy && !screenController.preview))
+            return
+        event.accepted = false
+        closeAfterScreenTest = true
+        if (screenController.preview)
+            screenController.revert()
+    }
+
+    Connections {
+        target: window.screenController
+        function onTransactionChanged() {
+            if (window.closeAfterScreenTest) {
+                if (window.screenController.preview)
+                    window.screenController.revert()
+                else if (!window.screenController.busy)
+                    Qt.callLater(() => window.close())
+                return
+            }
+            if (window.screenController.preview)
+                screenConfirmation.open()
+            else
+                screenConfirmation.close()
+        }
+    }
+
+    Dialog {
+        id: screenConfirmation
+
+        anchors.centerIn: Overlay.overlay
+        width: Math.min(420, window.width - 48)
+        padding: 20
+        modal: true
+        closePolicy: Popup.NoAutoClose
+        title: "Conserver cette disposition ?"
+
+        palette.window: Theme.cardColor
+        palette.windowText: Theme.textColor
+        palette.button: Theme.surfaceColor
+        palette.buttonText: Theme.textColor
+
+        background: Rectangle {
+            radius: Theme.radiusMedium
+            color: Theme.cardColor
+            border.color: Theme.hairlineColor
+        }
+
+        header: Label {
+            text: screenConfirmation.title
+            color: Theme.textColor
+            font.pixelSize: 16
+            font.weight: Font.DemiBold
+            topPadding: 18
+            leftPadding: 20
+            rightPadding: 20
+        }
+
+        contentItem: Text {
+            text: "Rétablissement de l’affichage précédent dans "
+                + (window.screenController?.secondsLeft ?? 0) + " s."
+            color: Theme.textColor
+            font.pixelSize: 14
+            wrapMode: Text.WordWrap
+        }
+
+        footer: DialogButtonBox {
+            background: Item {}
+            Button {
+                text: "Rétablir"
+                DialogButtonBox.buttonRole: DialogButtonBox.RejectRole
+            }
+            Button {
+                text: "Conserver"
+                highlighted: true
+                palette.highlight: Theme.accentColor
+                palette.highlightedText: Theme.inkColor
+                DialogButtonBox.buttonRole: DialogButtonBox.AcceptRole
+            }
+        }
+
+        onAccepted: window.screenController?.confirm()
+        onRejected: window.screenController?.revert()
+    }
     readonly property var groups: [
         { title: "Personnalisation", pages: [
             { id: "appearance", icon: "appearance", title: "Apparence", summary: "Thème, couleurs, fond d’écran", view: appearancePage },
@@ -31,12 +117,12 @@ NWindow {
             { id: "bluetooth", icon: "bluetooth", title: "Bluetooth", summary: "Appareils et connexion", view: bluetoothPage }
         ] },
         { title: "Matériel", pages: [
-            { id: "display", icon: "display", title: "Affichage", summary: "Luminosité, écrans", view: displayPage },
+            { id: "display", icon: "display", title: "Affichage", summary: "Résolution, échelle, écrans, luminosité", view: displayPage },
             { id: "sound", icon: "sound", title: "Son", summary: "Sorties, entrées, micro et volume", view: soundPage }
         ] },
         { title: "Système", pages: [
             { id: "notifications", icon: "notifications", title: "Notifications", summary: "Ne pas déranger, alertes", view: notificationsPage },
-            { id: "power", icon: "power", title: "Énergie", summary: "Veille, batterie", view: powerPage },
+            { id: "power", icon: "power", title: "Énergie", summary: "Veille, délais, capot, batterie et profils", view: powerPage },
             { id: "keyboard", icon: "keyboard", title: "Clavier et souris", summary: "Disposition, vitesse, pavé tactile", view: keyboardPage },
             { id: "shortcuts", icon: "keyboard", title: "Raccourcis", summary: "Lanceur, fenêtres, volume", view: shortcutsPage },
             { id: "account", icon: "account", title: "Compte", summary: "Session locale, verrouillage", view: accountPage },
@@ -235,7 +321,12 @@ NWindow {
         AppearancePage { onPageRequested: page => window.navigate(page) }
     }
     Component { id: soundPage; SoundPage {} }
-    Component { id: displayPage; DisplayPage {} }
+    Component {
+        id: displayPage
+        DisplayPage {
+            Component.onCompleted: window.screenController = ScreenSettings
+        }
+    }
     Component { id: powerPage; PowerPage {} }
     Component { id: startupPage; StartupPage {} }
     Component { id: aboutPage; AboutPage {} }

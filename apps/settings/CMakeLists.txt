@@ -1,6 +1,8 @@
 # Réglages Nashi : première app de la suite Nashi. Même thème que le
 # shell (NashiKit), même logique de contrôle que le shell (nashi-logic).
 
+find_package(KF6Screen REQUIRED)
+
 qt_add_executable(nashi-settings
     main.cpp
 
@@ -14,6 +16,12 @@ qt_add_executable(nashi-settings
 
     inputsettings.h
     inputsettings.cpp
+
+    powersettings.h
+    powersettings.cpp
+
+    screensettings.h
+    screensettings.cpp
 
     wallpaperlibrary.h
     wallpaperlibrary.cpp
@@ -46,6 +54,7 @@ qt_add_qml_module(nashi-settings
         qml/SettingCombo.qml
         qml/SettingSlider.qml
         qml/DisplayPage.qml
+        qml/ScreenArrangement.qml
         qml/PowerPage.qml
         qml/StartupPage.qml
         qml/AboutPage.qml
@@ -75,7 +84,10 @@ target_link_libraries(nashi-settings
         Qt6::QuickControls2
         KF6::GlobalAccel
         KF6::ConfigCore
+        KF6::Screen
 )
+
+target_compile_features(nashi-settings PRIVATE cxx_std_20)
 
 target_compile_definitions(nashi-settings
     PRIVATE

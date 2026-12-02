@@ -317,12 +317,6 @@ void PowerControl::reboot()
         logindCall(QStringLiteral("Reboot"));
 }
 
-bool PowerControl::openPowerSettings()
-{
-    return QProcess::startDetached(QStringLiteral("kcmshell6"),
-                                   { QStringLiteral("kcm_powerdevilprofilesconfig") });
-}
-
 bool PowerControl::openLockSettings()
 {
     return QProcess::startDetached(QStringLiteral("kcmshell6"),

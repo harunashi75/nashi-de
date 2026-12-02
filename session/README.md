@@ -14,9 +14,10 @@ Depuis le dossier du projet (n'importe où sur le disque) :
 
 Puis, à l'écran de connexion, choisir **Nashi DE** dans le sélecteur de sessions.
 
-Pour les fonctions d'énergie et de verrouillage, installer aussi
-PowerDevil et KScreenLocker de Plasma 6, avec leurs modules de réglages
-accessibles via `kcmshell6`.
+Réglages Nashi utilise **libkscreen** de Plasma 6 pour la configuration
+des écrans. Pour l’énergie et le verrouillage, installer aussi PowerDevil
+et KScreenLocker de Plasma 6. Le module de verrouillage automatique est
+accessible via `kcmshell6`.
 
 Ce qui est installé (préfixe `/usr/local` par défaut) :
 
@@ -50,9 +51,8 @@ Et au lancement, par variables d'environnement : `NASHI_SESSION_RUN`
 et `NASHI_KWIN_SCRIPT` (lu par le shell).
 
 Les schémas de couleurs installés sont appliqués aux applications KDE
-quand on change de thème dans Nashi. Les réglages d'énergie et de
-verrouillage sont enregistrés par les modules KDE et partagés avec
-Plasma pour le même compte.
+quand on change de thème dans Nashi. Les réglages d’énergie, d’affichage sous KWin et de verrouillage sont
+partagés avec Plasma pour le même compte.
 
 ### Développer sans réinstaller à chaque build
 
@@ -151,11 +151,10 @@ retirer une entrée, de vider tout l’historique ou de suspendre la capture.
 
 ## Énergie et verrouillage
 
-Dans **Réglages Nashi → Énergie**, le bouton **Configurer** sous **Mise en
-veille de l’écran** ouvre les profils KDE. Le délai d'extinction de
-l'écran se règle par profil, notamment sur secteur et sur batterie.
-PowerDevil applique aussi les autres réglages des profils, dont la veille
-de la machine.
+Dans **Réglages Nashi → Énergie**, les délais d’atténuation et d’extinction
+de l’écran, l’action après inactivité et l’action du capot se règlent par
+profil PowerDevil, sur secteur, sur batterie ou quand la batterie est
+faible. Les modes de puissance sont proposés lorsque le service les expose.
 
 Le verrouillage de KWin s’utilise depuis le menu **Session** de la barre
 du haut ou la page **Énergie**. Le module **Verrouillage automatique** permet de régler le
@@ -163,6 +162,13 @@ délai d'inactivité et le verrouillage avant la veille, activé par défaut
 par KScreenLocker. Nashi demande aussi à logind de verrouiller sa session
 à la fermeture du capot, même si le profil PowerDevil laisse la machine
 allumée.
+
+## Affichage
+
+Dans **Réglages Nashi → Affichage**, sélectionnez un écran pour régler sa
+résolution, sa fréquence et son échelle. Glissez les écrans dans le schéma
+pour les disposer. Après **Appliquer**, le compositeur revient à la
+configuration précédente si le test n’est pas confirmé dans les 15 secondes.
 
 ## Applications au démarrage
 

@@ -43,7 +43,6 @@ public:
     Q_INVOKABLE void suspend();
     Q_INVOKABLE void powerOff();
     Q_INVOKABLE void reboot();
-    Q_INVOKABLE bool openPowerSettings();
     Q_INVOKABLE bool openLockSettings();
 
     // Relit les capacités (service de verrouillage apparu, etc.).

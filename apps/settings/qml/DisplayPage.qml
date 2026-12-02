@@ -1,102 +1,196 @@
 import QtQuick
+import QtQuick.Controls
 import QtQuick.Layouts
-import QtQuick.Window
 
 import NashiKit
 import NashiSettings
 
-// Affichage :
-// résolution de l'écran, puis la luminosité (même contrôle que le
-// shell)
 ColumnLayout {
+    id: page
+
+    property int selectedOutput: -1
+    readonly property var outputs: ScreenSettings.outputs
+    readonly property var output: outputs.find(candidate => candidate.id === selectedOutput)
+        ?? outputs.find(candidate => candidate.primary) ?? outputs[0] ?? ({})
+    readonly property int enabledCount: outputs.filter(candidate => candidate.enabled).length
+    readonly property bool editable: !ScreenSettings.busy && !ScreenSettings.preview
+    readonly property var scaleChoices: {
+        const scales = []
+        for (let value = 75; value <= 200; value += 5)
+            scales.push(value)
+        scales.push(225, 250, 275, 300, 350, 400)
+        const current = Math.round((output.scale ?? 1) * 1000) / 10
+        if (!scales.includes(current)) {
+            scales.push(current)
+            scales.sort((a, b) => a - b)
+        }
+        return scales.map(percent => ({ id: String(percent), label: percent + " %" }))
+    }
+
     spacing: 10
+    Component.onCompleted: ScreenSettings.refresh()
 
-    PageHeader {
-        title: "Affichage"
+    Connections {
+        target: ScreenSettings
+        function onFailed(message) { errorBanner.show(message) }
     }
 
-    NCard {
+    RowLayout {
         Layout.fillWidth: true
+        PageHeader {
+            title: "Affichage"
+        }
 
-        Text {
-            text: "Résolution : "
-                + Math.round(Screen.width * Screen.devicePixelRatio)
-                + " × "
-                + Math.round(Screen.height * Screen.devicePixelRatio)
-            color: Theme.textColor
-            font.pixelSize: 14
+        Button {
+            visible: ScreenSettings.dirty
+            text: "Annuler"
+            enabled: page.editable && ScreenSettings.dirty
+            palette.button: Theme.surfaceColor
+            palette.buttonText: Theme.textColor
+            onClicked: ScreenSettings.reset()
+        }
+
+        Button {
+            visible: ScreenSettings.dirty || ScreenSettings.busy
+            text: ScreenSettings.busy ? "Application…" : "Appliquer"
+            enabled: page.editable && ScreenSettings.dirty
+            highlighted: true
+            palette.highlight: Theme.accentColor
+            palette.highlightedText: Theme.inkColor
+            onClicked: ScreenSettings.apply()
         }
     }
 
-    NCard {
+    ErrorBanner { id: errorBanner }
+
+    SettingsGroup {
+        visible: page.outputs.length === 0
+        SettingRow {
+            title: !ScreenSettings.ready ? "Recherche des écrans…"
+                : ScreenSettings.available ? "Aucun écran détecté" : "KScreen est indisponible"
+
+            NButton {
+                visible: ScreenSettings.ready
+                text: "Réessayer"
+                onClicked: ScreenSettings.refresh()
+            }
+        }
+    }
+
+    ScreenArrangement {
+        visible: page.enabledCount > 0
+        outputs: page.outputs
+        selectedId: page.output.id ?? -1
+        editable: page.editable
+        onSelected: id => page.selectedOutput = id
+    }
+
+    Text {
+        visible: page.enabledCount > 1
+        text: "Glissez les écrans pour les disposer. Les flèches déplacent l’écran sélectionné."
+        color: Theme.mutedTextColor
+        font.pixelSize: 12
         Layout.fillWidth: true
-        Layout.topMargin: 8
-
-        visible: DisplayControl.brightnessAvailable
-        spacing: 12
-
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: 10
-
-            NIcon {
-                name: "display-brightness-symbolic"
-                tint: Theme.accentTextColor
-                size: 20
-            }
-
-            Text {
-                Layout.fillWidth: true
-
-                text: "Luminosité"
-                color: Theme.textColor
-                font.pixelSize: 14
-                font.weight: Font.DemiBold
-            }
-
-            Text {
-                text: DisplayControl.brightness + " %"
-                color: Theme.mutedTextColor
-                font.pixelSize: 13
-                font.weight: Font.DemiBold
-            }
-        }
-
-        NSlider {
-            Layout.fillWidth: true
-
-            accent: Theme.accentColor
-
-            from: 1
-            to: 100
-            stepSize: 1
-            value: DisplayControl.brightness
-
-            onMoved: DisplayControl.setBrightness(Math.round(value))
-        }
+        wrapMode: Text.WordWrap
     }
 
     SettingsGroup {
-        SettingRow {
-            visible: !DisplayControl.brightnessAvailable
+        visible: page.outputs.length > 0
 
-            title: "Luminosité non réglable"
-            description: "Cet écran ne permet pas de régler la luminosité depuis "
-                + "le système (souvent le cas des écrans de bureau externes). "
-                + "Utilisez les boutons de l'écran."
-            iconName: "video-display-symbolic"
+        SettingRow {
+            title: "Écran"
+            description: page.output.primary ? "Écran principal" : ""
+
+            SettingCombo {
+                Accessible.name: "Écran à régler"
+                model: page.outputs.map(output => ({ id: String(output.id), label: output.label }))
+                selectedId: page.output.id === undefined ? "" : String(page.output.id)
+                visible: page.outputs.length > 1
+                enabled: page.editable
+                onChosen: id => page.selectedOutput = Number(id)
+            }
+
+            Text {
+                visible: page.outputs.length === 1
+                width: 240
+                text: page.output.label ?? ""
+                elide: Text.ElideRight
+                color: Theme.textColor
+                font.pixelSize: 13
+            }
         }
 
         SettingRow {
-            divider: !DisplayControl.brightnessAvailable
-            title: "Résolution, disposition, mise à l'échelle"
-            description: "Gérées par KWin. En attendant une page Nashi, "
-                + "elles restent dans les paramètres KDE."
-            iconName: "preferences-desktop-display-symbolic"
+            visible: page.outputs.length > 1
+            divider: true
+            title: "Écran actif"
+
+            NSwitch {
+                Accessible.name: "Écran actif"
+                enabled: page.editable && (!page.output.enabled || (page.output.canDisable === true && page.enabledCount > 1))
+                checked: page.output.enabled ?? false
+                onToggled: enabled => ScreenSettings.setEnabled(page.output.id, enabled)
+            }
+        }
+
+        SettingRow {
+            visible: page.output.enabled === true && page.enabledCount > 1 && !page.output.primary
+            divider: true
+            title: "Écran principal"
 
             NButton {
-                text: "Ouvrir"
-                onClicked: Qt.openUrlExternally("systemsettings://kcm_kscreen")
+                text: "Définir comme principal"
+                enabled: page.editable
+                onClicked: ScreenSettings.setPrimary(page.output.id)
+            }
+        }
+
+        SettingRow {
+            visible: page.output.enabled === true
+            divider: true
+            title: "Résolution et fréquence"
+
+            SettingCombo {
+                Accessible.name: "Résolution et fréquence de rafraîchissement"
+                model: page.output.modes ?? []
+                selectedId: page.output.mode ?? ""
+                enabled: page.editable && count > 1
+                onChosen: id => ScreenSettings.setMode(page.output.id, id)
+            }
+        }
+
+        SettingRow {
+            visible: page.output.enabled === true
+            divider: true
+            title: "Mise à l’échelle"
+
+            SettingCombo {
+                Accessible.name: "Mise à l’échelle"
+                model: page.scaleChoices
+                selectedId: String(Math.round((page.output.scale ?? 1) * 1000) / 10)
+                enabled: page.editable
+                onChosen: id => ScreenSettings.setScale(page.output.id, Number(id) / 100)
+            }
+        }
+    }
+
+    SectionLabel { text: "Luminosité" }
+
+    SettingsGroup {
+        SettingRow {
+            title: DisplayControl.brightnessAvailable ? "Luminosité" : "Luminosité non réglable"
+            description: DisplayControl.brightnessAvailable ? DisplayControl.brightness + " %"
+                : "Utilisez les commandes de l’écran."
+
+            NSlider {
+                width: 190
+                visible: DisplayControl.brightnessAvailable
+                Accessible.name: "Luminosité"
+                from: 1
+                to: 100
+                stepSize: 1
+                value: DisplayControl.brightness
+                onMoved: DisplayControl.setBrightness(Math.round(value))
             }
         }
     }

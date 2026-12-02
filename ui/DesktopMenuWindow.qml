@@ -61,7 +61,7 @@ Window {
         { separator: true },
         {
             text: "Personnaliser",
-            icon: "preferences-desktop-theme-symbolic",
+            iconSource: "qrc:/qt/qml/NashiKit/icons/settings-appearance.svg",
             run: function() { AppLauncher.openSettings("appearance") }
         },
         {
@@ -207,10 +207,12 @@ Window {
                                 anchors.verticalCenter: parent.verticalCenter
 
                                 name: entry.modelData.icon || ""
+                                source: entry.modelData.iconSource || ""
                                 tint: entryMouse.containsMouse
                                     ? Theme.accentTextColor
-                                    : Theme.mutedTextColor
-                                size: 16
+                                    : Theme.textColor
+                                size: 22
+                                horizontalPadding: 0
                             }
 
                             Text {

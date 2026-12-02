@@ -85,21 +85,16 @@ Item {
         // Vraie icône d'application
         // ========================================================
 
-        Button {
+        NIcon {
             id: iconBtn
 
             anchors.centerIn: parent
 
-            width: 32
-            height: 32
-
-            icon.name: itemRoot.iconName
-            icon.source: itemRoot.iconSource
-            icon.width: 26
-            icon.height: 26
-            icon.color: "transparent"
-
-            background: null
+            name: itemRoot.iconName
+            source: itemRoot.iconSource
+            size: 26
+            horizontalPadding: 0
+            tint: "transparent"
             enabled: false
 
             visible: itemRoot.iconName !== "" || itemRoot.iconSource.toString() !== ""

@@ -85,7 +85,7 @@ Rectangle {
             }
 
             Repeater {
-                model: 42
+                model: calendar.firstDay + calendar.monthLength
 
                 delegate: Rectangle {
                     required property int index

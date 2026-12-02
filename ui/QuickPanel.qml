@@ -52,6 +52,7 @@ Rectangle {
             columns: 2
             columnSpacing: 10
             rowSpacing: 10
+            uniformCellWidths: true
 
             PanelButton {
                 Layout.fillWidth: true
@@ -113,9 +114,9 @@ Rectangle {
                 Layout.fillWidth: true
 
                 text: "Apparence"
-                iconName: Theme.darkMode
-                    ? "weather-clear-night-symbolic"
-                    : "weather-clear-symbolic"
+                iconName: Theme.darkMode ? "weather-clear-night-symbolic" : ""
+                iconSource: Theme.darkMode ? "" : "qrc:/qt/qml/NashiKit/icons/shell-sun.svg"
+                iconSize: 20
                 detail: Theme.darkMode ? "Sombre" : "Clair"
 
                 active: !Theme.darkMode

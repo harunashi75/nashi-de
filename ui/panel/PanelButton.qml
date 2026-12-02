@@ -10,6 +10,8 @@ Rectangle {
 
     property string text: ""
     property string iconName: ""
+    property url iconSource: ""
+    property int iconSize: 16
     property bool active: false
 
     // Petit texte sous le libellé (état de la tuile), facultatif
@@ -43,10 +45,12 @@ Rectangle {
         NIcon {
             anchors.verticalCenter: parent.verticalCenter
 
-            visible: button.iconName !== ""
+            visible: button.iconName !== "" || button.iconSource.toString() !== ""
             name: button.iconName
+            source: button.iconSource
             tint: button.active ? Theme.inkColor : Theme.textColor
-            size: 16
+            size: button.iconSize
+            horizontalPadding: 0
         }
 
         Column {

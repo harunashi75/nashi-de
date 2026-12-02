@@ -11,15 +11,18 @@ Rectangle {
 
     required property url initialFolder
     property bool activePane: false
+    property bool canClose: false
+    property bool compact: false
     property alias directory: directory
     property alias selectedIndex: grid.currentIndex
     readonly property url selectedUrl: grid.currentItem ? grid.currentItem.fileUrl : ""
     readonly property string selectedName: grid.currentItem ? grid.currentItem.fileName : ""
     signal activated()
+    signal closeRequested()
     signal contextRequested(url file, string name, bool isDirectory, real x, real y)
     signal error(string message)
 
-    radius: 21
+    radius: 20
     color: Theme.panelColor
     border.width: activePane ? 2 : 1
     border.color: activePane ? Theme.accentColor : Theme.borderColor
@@ -47,48 +50,38 @@ Rectangle {
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: 9
-        spacing: 7
+        anchors.margins: pane.compact ? 5 : 8
+        spacing: 6
 
         RowLayout {
             Layout.fillWidth: true
             spacing: 6
 
-            Rectangle {
-                Layout.preferredWidth: 31
-                Layout.preferredHeight: 31
-                radius: 10
-                color: Theme.accentSoftColor
-
-                NIcon {
-                    anchors.centerIn: parent
-                    name: "folder-symbolic"
-                    tint: Theme.accentTextColor
-                    size: 16
-                }
-            }
-
             Text {
                 Layout.fillWidth: true
+                Layout.leftMargin: 5
                 textFormat: Text.PlainText
-                text: directory.title
-                color: Theme.textColor
-                elide: Text.ElideRight
-                font.weight: Font.DemiBold
-                font.pixelSize: 13
+                text: directory.folder.toString() === FileActions.home.toString() ? "Accueil" : directory.path
+                color: pane.activePane ? Theme.textColor : Theme.mutedTextColor
+                elide: Text.ElideMiddle
+                font.weight: Font.Medium
+                font.pixelSize: 12
+                ToolTip.text: directory.path
+                ToolTip.visible: headingHover.hovered && truncated
+                ToolTip.delay: 500
+
+                HoverHandler { id: headingHover }
             }
 
             FilesButton {
-                implicitHeight: 30
-                text: "↑"
-                ToolTip.text: "Dossier parent"
+                visible: pane.canClose
+                implicitWidth: 25
+                implicitHeight: 24
+                quiet: true
+                text: "×"
+                ToolTip.text: "Fermer cette vue"
                 Accessible.name: ToolTip.text
-                enabled: directory.canGoUp
-
-                onClicked: {
-                    pane.activated()
-                    directory.goUp()
-                }
+                onClicked: pane.closeRequested()
             }
 
             TapHandler {
@@ -101,8 +94,8 @@ Rectangle {
 
             Layout.fillWidth: true
             Layout.fillHeight: true
-            cellWidth: width / Math.max(1, Math.floor(width / 112))
-            cellHeight: 88
+            cellWidth: width / Math.max(1, Math.floor(width / (pane.compact ? 72 : 96)))
+            cellHeight: 66
             clip: true
             currentIndex: -1
             boundsBehavior: Flickable.StopAtBounds
@@ -142,7 +135,7 @@ Rectangle {
                 Rectangle {
                     anchors.fill: parent
                     anchors.margins: 3
-                    radius: 16
+                    radius: 13
                     color: grid.currentIndex === entry.index ? Theme.accentSoftColor
                         : pointer.hovered ? Theme.surfaceHoverColor : Theme.surfaceColor
                     border.width: grid.currentIndex === entry.index ? 1 : 0
@@ -157,7 +150,7 @@ Rectangle {
                             Layout.alignment: Qt.AlignHCenter
                             name: entry.iconName
                             tint: "transparent"
-                            size: 31
+                            size: 24
                         }
 
                         Text {
@@ -191,10 +184,6 @@ Rectangle {
                         pane.activated()
                         grid.currentIndex = entry.index
                         grid.forceActiveFocus()
-                    }
-                    onDoubleTapped: {
-                        pane.activated()
-                        grid.currentIndex = entry.index
                         pane.openSelection()
                     }
                 }
@@ -211,16 +200,16 @@ Rectangle {
                 }
             }
 
-            Text {
-                anchors.centerIn: parent
-                width: parent.width - 16
-                visible: grid.count === 0
-                text: directory.search.trim() === "" ? "Dossier vide" : "Aucun résultat"
-                color: Theme.mutedTextColor
-                font.pixelSize: 13
-                horizontalAlignment: Text.AlignHCenter
-                wrapMode: Text.WordWrap
-            }
+        }
+
+        Text {
+            Layout.fillWidth: true
+            Layout.leftMargin: 5
+            text: grid.count > 0 ? (grid.count + (grid.count === 1 ? " élément" : " éléments"))
+                : (directory.search.trim() === "" ? "0 élément · Dossier vide" : "0 élément · Aucun résultat")
+            color: Theme.mutedTextColor
+            font.pixelSize: 11
+            elide: Text.ElideRight
         }
     }
 }

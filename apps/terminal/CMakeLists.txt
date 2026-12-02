@@ -1,4 +1,4 @@
-qt_add_executable(nashi-terminal main.cpp)
+qt_add_executable(nashi-terminal main.cpp terminalwindow.cpp terminalwindow.h)
 
 qt_add_resources(nashi-terminal "nashi_terminal_icon"
     PREFIX "/nashi/icons"

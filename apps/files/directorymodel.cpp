@@ -111,6 +111,15 @@ void DirectoryModel::goUp()
         openPath(QStringLiteral(".."));
 }
 
+void DirectoryModel::reload()
+{
+    if (!m_path.isEmpty()) {
+        m_files.setRootPath(QString());
+        m_files.setRootPath(m_path);
+        refresh();
+    }
+}
+
 void DirectoryModel::goToHistory(int index)
 {
     if (index < 0 || index >= m_history.size())
@@ -132,7 +141,10 @@ void DirectoryModel::applyLocation(const QString &path)
 {
     m_path = path;
     m_files.setRootPath(path);
-    refresh();
+    if (m_search.isEmpty())
+        refresh();
+    else
+        setSearch(QString());
     emit locationChanged();
 }
 

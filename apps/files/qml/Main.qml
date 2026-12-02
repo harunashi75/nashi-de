@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuick.Dialogs as NativeDialogs
 import NashiKit
 import NashiFiles
 
@@ -11,7 +12,9 @@ NWindow {
 
     required property url initialFolder
     property string initialError: ""
-    property int paneCount: 1
+    readonly property int paneCount: paneRows.count
+    readonly property bool compact: width <= 650
+    readonly property int sidebarWidth: compact ? 95 : 160
     property int activeIndex: 0
     property string statusText: initialError
     property bool statusIsError: initialError !== ""
@@ -27,7 +30,7 @@ NWindow {
     iconSource: "qrc:/nashi/icons/org.nashi.Files.svg"
     width: 1080
     height: 720
-    minimumWidth: 690
+    minimumWidth: 485
     minimumHeight: 450
     visible: true
 
@@ -45,9 +48,33 @@ NWindow {
         dismissStatus.restart()
     }
 
+    ListModel {
+        id: paneRows
+    }
+
+    Component.onCompleted: {
+        paneRows.append({ startFolder: initialFolder.toString() })
+        syncCurrentPane()
+    }
+
     function setPaneCount(count) {
-        activeIndex = Math.min(activeIndex, count - 1)
-        paneCount = count
+        const folder = directory ? directory.folder : initialFolder
+        while (paneCount < count)
+            paneRows.append({ startFolder: folder.toString() })
+        while (paneCount > count)
+            closePane(activeIndex === paneCount - 1 ? paneCount - 2 : paneCount - 1)
+        syncCurrentPane()
+    }
+
+    function closePane(index) {
+        if (paneCount <= 1 || index < 0 || index >= paneCount)
+            return
+        paneRows.remove(index)
+        if (index < activeIndex)
+            --activeIndex
+        else if (index === activeIndex)
+            activeIndex = Math.min(index, paneCount - 1)
+        syncCurrentPane()
     }
 
     function newFolder() {
@@ -124,21 +151,35 @@ NWindow {
         onActivated: FileActions.paste(window.directory.folder)
     }
 
+    headerItems: FilesButton {
+        id: folderOptions
+
+        text: "≡"
+        width: 28
+        height: 28
+        ToolTip.text: "Menu de Nashi Files"
+        Accessible.name: ToolTip.text
+        onClicked: folderMenu.popup(folderOptions, width - folderMenu.width, height + 6)
+    }
+
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: 12
+        anchors.margins: window.compact ? 6 : 12
         anchors.topMargin: 4
         spacing: 9
 
         RowLayout {
             Layout.fillWidth: true
-            spacing: 5
+            spacing: window.compact ? 5 : 10
 
             NTextField {
                 id: search
 
-                Layout.preferredWidth: Math.min(200, window.width * 0.22)
+                Layout.preferredWidth: window.sidebarWidth
+                Layout.maximumWidth: window.sidebarWidth
                 implicitHeight: 38
+                leftPadding: 12
+                rightPadding: 8
                 placeholderText: "Rechercher…"
                 Accessible.name: "Rechercher dans le dossier actif"
                 text: window.directory ? window.directory.search : ""
@@ -148,98 +189,142 @@ NWindow {
                 }
             }
 
-            FilesButton {
-                text: "‹"
-                ToolTip.text: "Précédent"
-                Accessible.name: ToolTip.text
-                enabled: !!window.directory && window.directory.canGoBack
-                onClicked: window.directory.goBack()
-            }
-
-            FilesButton {
-                text: "›"
-                ToolTip.text: "Suivant"
-                Accessible.name: ToolTip.text
-                enabled: !!window.directory && window.directory.canGoForward
-                onClicked: window.directory.goForward()
-            }
-
-            FilesButton {
-                text: "↑"
-                ToolTip.text: "Dossier parent"
-                Accessible.name: ToolTip.text
-                enabled: !!window.directory && window.directory.canGoUp
-                onClicked: window.directory.goUp()
-            }
-
-            NTextField {
-                id: address
-
-                Layout.fillWidth: true
-                Layout.minimumWidth: 85
-                implicitHeight: 38
-                Accessible.name: "Chemin du dossier actif"
-                selectByMouse: true
-                text: window.directory ? window.directory.path : ""
-
-                onAccepted: {
-                    if (window.directory && window.directory.openPath(text))
-                        focus = false
-                }
-
-                Keys.onEscapePressed: {
-                    text = Qt.binding(() => window.directory ? window.directory.path : "")
-                    focus = false
-                }
-            }
-
-            FilesButton {
-                text: "+"
-                ToolTip.text: "Nouveau dossier"
-                Accessible.name: ToolTip.text
-                enabled: !FileActions.busy
-                onClicked: window.newFolder()
-            }
-
             Rectangle {
-                Layout.preferredWidth: layoutOptions.implicitWidth + 8
-                Layout.preferredHeight: 42
+                Layout.fillWidth: true
+                Layout.minimumWidth: 100
+                implicitHeight: 38
                 radius: 18
                 color: Theme.surfaceColor
 
-                Row {
-                    id: layoutOptions
+                RowLayout {
+                    anchors.fill: parent
+                    anchors.margins: 3
+                    spacing: 1
 
-                    anchors.centerIn: parent
-                    spacing: 3
+                    PathButton {
+                        text: "‹"
+                        ToolTip.text: "Précédent"
+                        enabled: !!window.directory && window.directory.canGoBack
+                        onClicked: window.directory.goBack()
+                    }
 
-                    Repeater {
-                        model: 4
+                    PathButton {
+                        text: "›"
+                        ToolTip.text: "Suivant"
+                        enabled: !!window.directory && window.directory.canGoForward
+                        onClicked: window.directory.goForward()
+                    }
 
-                        delegate: FilesButton {
-                            required property int index
+                    PathButton {
+                        text: "↑"
+                        ToolTip.text: "Dossier parent"
+                        enabled: !!window.directory && window.directory.canGoUp
+                        onClicked: window.directory.goUp()
+                    }
 
-                            text: index + 1
-                            implicitWidth: 27
-                            implicitHeight: 31
-                            selected: window.paneCount === index + 1
-                            Accessible.checkable: true
-                            Accessible.checked: selected
-                            Accessible.name: index === 0 ? "Une vue" : (index + 1) + " vues"
-                            ToolTip.text: Accessible.name
-                            onClicked: window.setPaneCount(index + 1)
+                    NTextField {
+                        id: address
+
+                        Layout.fillWidth: true
+                        Layout.minimumWidth: 0
+                        implicitHeight: 32
+                        leftPadding: 5
+                        rightPadding: 5
+                        Accessible.name: "Chemin du dossier actif"
+                        selectByMouse: true
+                        background: null
+                        text: window.directory ? window.directory.path : ""
+
+                        function restorePath() {
+                            text = Qt.binding(() => window.directory ? window.directory.path : "")
+                            focus = false
                         }
+
+                        onAccepted: {
+                            if (window.directory)
+                                window.directory.openPath(text)
+                            restorePath()
+                        }
+                        Keys.onEscapePressed: restorePath()
+                    }
+
+                    PathButton {
+                        text: "＋"
+                        ToolTip.text: "Nouveau dossier"
+                        enabled: !!window.directory && !FileActions.busy
+                        onClicked: window.newFolder()
                     }
                 }
             }
 
-            FilesButton {
-                id: folderOptions
+            Row {
+                spacing: 4
 
-                text: "⋯"
-                ToolTip.text: "Options du dossier"
-                Accessible.name: ToolTip.text
-                onClicked: folderMenu.popup(folderOptions, 0, height + 3)
+                Repeater {
+                    model: 4
+
+                    delegate: FilesButton {
+                        id: layoutButton
+
+                        required property int index
+
+                        text: index + 1
+                        implicitWidth: window.compact ? 34 : 43
+                        implicitHeight: 31
+                        selected: window.paneCount === index + 1
+                        Accessible.checkable: true
+                        Accessible.checked: selected
+                        Accessible.name: index === 0 ? "Une vue" : (index + 1) + " vues"
+                        ToolTip.text: Accessible.name
+                        onClicked: window.setPaneCount(index + 1)
+
+                        contentItem: Item {
+                            Row {
+                                anchors.centerIn: parent
+                                spacing: window.compact ? 3 : 5
+
+                                Item {
+                                    id: gridGlyph
+
+                                    width: window.compact ? 13 : 17
+                                    height: 14
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    readonly property color stroke: layoutButton.selected ? Theme.inkColor : Theme.textColor
+
+                                    Rectangle {
+                                        anchors.fill: parent
+                                        radius: 2
+                                        color: "transparent"
+                                        border.color: gridGlyph.stroke
+                                    }
+                                    Rectangle {
+                                        anchors.horizontalCenter: parent.horizontalCenter
+                                        anchors.top: parent.top
+                                        anchors.bottom: parent.bottom
+                                        width: 1
+                                        visible: layoutButton.index > 0
+                                        color: gridGlyph.stroke
+                                    }
+                                    Rectangle {
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        anchors.right: parent.right
+                                        width: layoutButton.index === 2 ? parent.width / 2 : parent.width
+                                        height: 1
+                                        visible: layoutButton.index >= 2
+                                        color: gridGlyph.stroke
+                                    }
+                                }
+
+                                Text {
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    text: layoutButton.text
+                                    color: gridGlyph.stroke
+                                    font.pixelSize: 12
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
 
@@ -248,66 +333,35 @@ NWindow {
             Layout.fillHeight: true
             spacing: 9
 
-            Rectangle {
-                Layout.preferredWidth: window.width < 850 ? 142 : 174
+            ListView {
+                id: placeList
+
+                Layout.preferredWidth: window.sidebarWidth
+                Layout.maximumWidth: window.sidebarWidth
                 Layout.fillHeight: true
-                radius: 21
-                color: Theme.surfaceColor
+                spacing: 5
+                clip: true
+                boundsBehavior: Flickable.StopAtBounds
+                model: FileActions.places
 
-                ColumnLayout {
-                    anchors.fill: parent
-                    anchors.margins: 8
-                    spacing: 7
+                delegate: FilesButton {
+                    id: place
 
-                    Text {
-                        Layout.leftMargin: 6
-                        Layout.topMargin: 5
-                        text: "Emplacements"
-                        color: Theme.mutedTextColor
-                        font.pixelSize: 12
-                        font.weight: Font.DemiBold
-                    }
+                    required property var modelData
+                    width: placeList.width
+                    quiet: true
+                    text: modelData.name
+                    selected: !!window.directory && modelData.url.toString() === window.directory.folder.toString()
+                    onClicked: window.directory?.openFolder(modelData.url)
 
-                    ListView {
-                        id: placeList
-
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
-                        spacing: 4
-                        clip: true
-                        boundsBehavior: Flickable.StopAtBounds
-                        model: FileActions.places
-
-                        delegate: FilesButton {
-                            id: place
-
-                            required property var modelData
-                            width: placeList.width
-                            text: modelData.name
-                            selected: !!window.directory && modelData.url.toString() === window.directory.folder.toString()
-                            onClicked: window.directory?.openFolder(modelData.url)
-
-                            contentItem: RowLayout {
-                                anchors.fill: parent
-                                anchors.leftMargin: 8
-                                anchors.rightMargin: 7
-                                spacing: 6
-
-                                NIcon {
-                                    name: place.modelData.icon
-                                    tint: place.selected ? Theme.inkColor : Theme.accentTextColor
-                                    size: 16
-                                }
-
-                                Text {
-                                    Layout.fillWidth: true
-                                    text: place.text
-                                    elide: Text.ElideRight
-                                    color: place.selected ? Theme.inkColor : Theme.textColor
-                                    font.pixelSize: 12
-                                }
-                            }
-                        }
+                    contentItem: Text {
+                        leftPadding: window.compact ? 7 : 16
+                        rightPadding: 5
+                        text: place.text
+                        elide: Text.ElideRight
+                        verticalAlignment: Text.AlignVCenter
+                        color: place.selected ? Theme.inkColor : Theme.textColor
+                        font.pixelSize: window.compact ? 12 : 14
                     }
                 }
             }
@@ -327,7 +381,7 @@ NWindow {
                 Repeater {
                     id: panes
 
-                    model: window.paneCount
+                    model: paneRows
                     onItemAdded: Qt.callLater(window.syncCurrentPane)
                     onItemRemoved: Qt.callLater(window.syncCurrentPane)
 
@@ -335,13 +389,19 @@ NWindow {
                         id: pane
 
                         required property int index
+                        required property string startFolder
                         Layout.fillWidth: true
                         Layout.fillHeight: true
-                        Layout.columnSpan: window.paneCount === 3 && index === 2 ? 2 : 1
-                        initialFolder: index === 0 ? window.initialFolder : FileActions.home
+                        Layout.column: window.paneCount === 3 ? (index === 0 ? 0 : 1) : index % folders.columns
+                        Layout.row: window.paneCount === 3 ? Math.max(0, index - 1) : Math.floor(index / folders.columns)
+                        Layout.rowSpan: window.paneCount === 3 && index === 0 ? 2 : 1
+                        initialFolder: startFolder
                         activePane: index === window.activeIndex
+                        canClose: window.paneCount > 1
+                        compact: window.compact
 
                         onActivated: window.activeIndex = index
+                        onCloseRequested: window.closePane(index)
                         onError: message => window.status(message, true)
                         onContextRequested: (file, name, isDirectory, x, y) => {
                             itemMenu.target = file
@@ -367,6 +427,13 @@ NWindow {
         }
     }
 
+    component PathButton: FilesButton {
+        quiet: true
+        implicitWidth: window.compact ? 24 : 30
+        implicitHeight: 31
+        Accessible.name: ToolTip.text
+    }
+
     component FileMenu: Menu {
         padding: 6
         background: Rectangle {
@@ -380,7 +447,34 @@ NWindow {
     FileMenu {
         id: folderMenu
 
+        MenuItem {
+            text: "＋ Ajouter une vue"
+            enabled: window.paneCount < 4
+            onTriggered: window.setPaneCount(window.paneCount + 1)
+        }
+        MenuItem {
+            text: "Vue unique"
+            enabled: window.paneCount > 1
+            onTriggered: window.setPaneCount(1)
+        }
+        MenuSeparator {}
         MenuItem { text: "Nouveau dossier"; onTriggered: window.newFolder() }
+        MenuItem {
+            text: "Ouvrir un dossier…"
+            enabled: !!window.directory
+            onTriggered: {
+                openFolderDialog.currentFolder = window.directory.folder
+                openFolderDialog.open()
+            }
+        }
+        MenuItem {
+            text: "Actualiser"
+            onTriggered: {
+                for (let i = 0; i < window.paneCount; ++i)
+                    panes.itemAt(i)?.directory.reload()
+            }
+        }
+        MenuSeparator {}
         MenuItem {
             text: "Coller"
             enabled: FileActions.canPaste && !FileActions.busy
@@ -428,6 +522,13 @@ NWindow {
             enabled: !FileActions.busy
             onTriggered: window.trash(itemMenu.target, itemMenu.itemName)
         }
+    }
+
+    NativeDialogs.FolderDialog {
+        id: openFolderDialog
+
+        title: "Ouvrir un dossier"
+        onAccepted: window.directory?.openFolder(selectedFolder)
     }
 
     Dialog {

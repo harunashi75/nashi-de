@@ -6,6 +6,7 @@ Button {
     id: button
 
     property bool selected: false
+    property bool quiet: false
 
     implicitWidth: Math.max(34, implicitContentWidth + 20)
     implicitHeight: 36
@@ -27,7 +28,8 @@ Button {
     background: Rectangle {
         radius: 16
         color: button.selected ? Theme.accentColor
-            : button.hovered ? Theme.surfaceHoverColor : Theme.surfaceColor
+            : button.hovered ? Theme.surfaceHoverColor
+            : button.quiet ? "transparent" : Theme.surfaceColor
         border.width: button.visualFocus ? 2 : 0
         border.color: Theme.accentColor
     }

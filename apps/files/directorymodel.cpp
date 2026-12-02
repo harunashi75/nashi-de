@@ -12,6 +12,7 @@
 
 namespace {
 enum Role { FileName = Qt::UserRole + 1, FileUrl, IsDirectory, IconName, SizeLabel, DateLabel, FilePreview };
+const QLocale displayLocale(QLocale::French, QLocale::France);
 
 QString searchKey(const QString &text)
 {
@@ -395,9 +396,11 @@ QVariant DirectoryModel::data(const QModelIndex &index, int role) const
             return QStringLiteral("folder");
         return QMimeDatabase().mimeTypeForFile(entry.name, QMimeDatabase::MatchExtension).iconName();
     case SizeLabel:
-        return entry.bytes < 0 ? QString() : QLocale().formattedDataSize(entry.bytes);
+        if (entry.bytes == 1)
+            return QStringLiteral("1 octet");
+        return entry.bytes < 0 ? QString() : displayLocale.formattedDataSize(entry.bytes);
     case DateLabel:
-        return entry.modified.isValid() ? QLocale().toString(entry.modified, QLocale::ShortFormat) : QString();
+        return entry.modified.isValid() ? displayLocale.toString(entry.modified, QLocale::ShortFormat) : QString();
     case FilePreview: {
         const auto *preview = m_previews.object(entry.url);
         return preview && preview->matches(entry) ? preview->image : QImage();

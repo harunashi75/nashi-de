@@ -21,8 +21,10 @@ Rectangle {
     readonly property var selectedUrls: Array.from(selectedRows, row => directory.urlAt(row))
     readonly property string selectedName: selectedRows.size === 1
         ? directory.nameAt(selectedRows.values().next().value) : ""
-    readonly property real sizeColumnWidth: Math.min(105, grid.width * 0.22)
-    readonly property real dateColumnWidth: Math.min(170, grid.width * 0.35)
+    readonly property bool showSizeColumn: grid.width >= 300
+    readonly property bool showDateColumn: grid.width >= 400
+    readonly property real sizeColumnWidth: Math.min(105, grid.width * 0.2)
+    readonly property real dateColumnWidth: Math.min(150, grid.width * 0.3)
     signal activated()
     signal closeRequested()
     signal contextRequested(url file, string name, bool isDirectory, var urls, real x, real y)
@@ -166,7 +168,7 @@ Rectangle {
         property int alignment: Text.AlignLeft
 
         Layout.minimumWidth: 0
-        implicitHeight: 26
+        implicitHeight: pane.compact ? 23 : 26
         radius: 6
         quiet: !sorted
         text: label + (sorted ? (directory.sortDescending ? " ↓" : " ↑") : "")
@@ -215,13 +217,15 @@ Rectangle {
     component DetailsText: Text {
         id: details
 
+        property string additionalDetails: ""
+
         textFormat: Text.PlainText
         color: Theme.mutedTextColor
         font.pixelSize: 11
         elide: Text.ElideRight
         verticalAlignment: Text.AlignVCenter
-        ToolTip.text: text
-        ToolTip.visible: truncated && valueHover.hovered
+        ToolTip.text: additionalDetails === "" ? text : text + "\n" + additionalDetails
+        ToolTip.visible: (truncated || additionalDetails !== "") && valueHover.hovered
         ToolTip.delay: 500
         HoverHandler { id: valueHover }
     }
@@ -237,7 +241,7 @@ Rectangle {
         anchors.fill: parent
         anchors.margins: pane.compact ? 5 : 8
         anchors.topMargin: pane.compact ? 6 : 10
-        spacing: 7
+        spacing: pane.compact && pane.listMode ? 4 : 7
 
         RowLayout {
             Layout.fillWidth: true
@@ -305,16 +309,51 @@ Rectangle {
                 label: "Nom"
             }
             SortHeader {
+                visible: pane.showSizeColumn
                 Layout.preferredWidth: pane.sizeColumnWidth
                 column: DirectoryModel.Size
                 label: "Taille"
                 alignment: Text.AlignRight
             }
             SortHeader {
+                visible: pane.showDateColumn
                 Layout.preferredWidth: pane.dateColumnWidth
                 column: DirectoryModel.Modified
                 label: "Date"
                 ToolTip.text: "Date de modification"
+            }
+            FilesButton {
+                id: otherSort
+
+                visible: !pane.showDateColumn
+                implicitWidth: 44
+                implicitHeight: pane.compact ? 23 : 26
+                radius: 6
+                quiet: true
+                text: "Tri ▾"
+                ToolTip.text: "Autres options de tri"
+                Accessible.name: ToolTip.text
+                onClicked: sortMenu.open()
+
+                Menu {
+                    id: sortMenu
+
+                    x: otherSort.width - width
+                    y: otherSort.height
+
+                    MenuItem {
+                        visible: !pane.showSizeColumn
+                        height: visible ? implicitHeight : 0
+                        text: "Taille" + (directory.sortColumn === DirectoryModel.Size
+                            ? (directory.sortDescending ? " ↓" : " ↑") : "")
+                        onTriggered: pane.sortBy(DirectoryModel.Size)
+                    }
+                    MenuItem {
+                        text: "Date de modification" + (directory.sortColumn === DirectoryModel.Modified
+                            ? (directory.sortDescending ? " ↓" : " ↑") : "")
+                        onTriggered: pane.sortBy(DirectoryModel.Modified)
+                    }
+                }
             }
         }
 
@@ -324,7 +363,7 @@ Rectangle {
             Layout.fillWidth: true
             Layout.fillHeight: true
             cellWidth: pane.listMode ? width : width / Math.max(1, Math.floor(width / (pane.compact ? 72 : 96)))
-            cellHeight: pane.listMode ? 34 : 92
+            cellHeight: pane.listMode ? (pane.compact ? 28 : 34) : 92
             clip: true
             currentIndex: -1
             keyNavigationEnabled: false
@@ -399,6 +438,10 @@ Rectangle {
                 required property string sizeLabel
                 required property string dateLabel
                 required property var filePreview
+                readonly property string hiddenDetails: [
+                    pane.showSizeColumn ? "" : sizeLabel,
+                    pane.showDateColumn ? "" : dateLabel
+                ].filter(detail => detail !== "").join("\n")
                 readonly property bool selected: pane.selectedRows.has(index)
                 readonly property bool keyboardCurrent: grid.activeFocus && grid.currentIndex === index
                 readonly property bool needsPreview: visible && pane.showPreviews && !isDirectory
@@ -504,14 +547,17 @@ Rectangle {
                                     color: Theme.textColor
                                     font.pixelSize: 12
                                     elide: Text.ElideMiddle
+                                    additionalDetails: entry.hiddenDetails
                                 }
                                 DetailsText {
+                                    visible: pane.showSizeColumn
                                     Layout.preferredWidth: pane.sizeColumnWidth
                                     Layout.minimumWidth: 0
                                     text: entry.sizeLabel
                                     horizontalAlignment: Text.AlignRight
                                 }
                                 DetailsText {
+                                    visible: pane.showDateColumn
                                     Layout.preferredWidth: pane.dateColumnWidth
                                     Layout.minimumWidth: 0
                                     text: entry.dateLabel
@@ -523,6 +569,7 @@ Rectangle {
 
                 Accessible.role: Accessible.ListItem
                 Accessible.name: fileName
+                Accessible.description: pane.listMode ? hiddenDetails : ""
                 Accessible.selected: selected
                 Accessible.onPressAction: {
                     pane.activateGrid()

@@ -17,8 +17,8 @@ export QT_QUICK_CONTROLS_STYLE=org.kde.desktop
 # continuent à venir de la configuration de l'utilisateur.
 if [ -z "${NASHI_USE_SYSTEM_THEME:-}" ]; then
     NASHI_THEME_DATA="${NASHI_THEME_DATA:-@CMAKE_INSTALL_FULL_DATADIR@}"
-    if [ -d "$NASHI_THEME_DATA/icons/Nashi/cursors" ]; then
-        export XCURSOR_THEME=Nashi
+    if [ -d "$NASHI_THEME_DATA/icons/Bibata-Modern-Classic/cursors" ]; then
+        export XCURSOR_THEME=Bibata-Modern-Classic
         export XCURSOR_SIZE="${XCURSOR_SIZE:-24}"
         export XCURSOR_PATH="$NASHI_THEME_DATA/icons:${XCURSOR_PATH:-${XDG_DATA_HOME:-$HOME/.local/share}/icons:$HOME/.icons:/usr/local/share/icons:/usr/share/icons:/usr/share/pixmaps}"
     fi

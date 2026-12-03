@@ -1,5 +1,4 @@
 [Icon Theme]
-Name=Nashi
-Comment=Lavender cursor theme for Nashi DE
-Comment[fr]=Curseurs lavande de Nashi DE
-Inherits=breeze_cursors
+Name=Bibata-Modern-Classic
+Comment=Black and rounded edge Bibata (v2.0.6). XCursors
+Inherits="hicolor"

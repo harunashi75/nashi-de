@@ -31,7 +31,7 @@ Ce qui est installé (préfixe `/usr/local` par défaut) :
 | schémas de couleurs KDE | `share/color-schemes/Nashi*.colors` |
 | licence | `share/licenses/nashi-desktop/LICENSE` |
 | entrée de session | `/usr/share/wayland-sessions/nashi.desktop` |
-| curseurs Nashi | `share/icons/Nashi/` |
+| curseurs Bibata Modern Classic | `share/icons/Bibata-Modern-Classic/` |
 | décorations de fenêtre Nashi | `share/aurorae/themes/Nashi/` |
 
 Tout se règle à la configuration :
@@ -206,12 +206,12 @@ choisit dans leurs réglages (`kcm_plasmalogin`, `kcm_screenlocker`).
 
 ## Curseurs et décorations de fenêtre
 
-À la connexion, Nashi charge son thème de curseurs et ses barres de titre
-Aurorae. Le thème s'applique aux fenêtres décorées par KWin. Les
+À la connexion, Nashi charge les curseurs Bibata Modern Classic (GPL-3.0,
+voir `data/themes/cursor/README`) et ses barres de titre Aurorae. Le thème s'applique aux fenêtres décorées par KWin. Les
 applications qui dessinent leur propre barre de titre gardent leur style.
 Les réglages de thème sont chargés uniquement dans la session Nashi.
 `NASHI_USE_SYSTEM_THEME=1` permet de démarrer la session avec ses thèmes
-système. Les curseurs rares utilisent Breeze en secours.
+système.
 
 ## Icônes d'applications
 

@@ -285,7 +285,7 @@ install(FILES ${CMAKE_CURRENT_BINARY_DIR}/session/nashi.desktop
 )
 
 install(DIRECTORY data/themes/cursor/
-    DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/Nashi
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/Bibata-Modern-Classic
 )
 
 install(DIRECTORY data/themes/decoration/

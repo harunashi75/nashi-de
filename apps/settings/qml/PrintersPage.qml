@@ -35,7 +35,10 @@ ColumnLayout {
         onAccepted: PrinterSettings.cancelJob(page.jobToCancel)
     }
 
-    PageHeader { title: "Imprimantes" }
+    PageHeader {
+        title: "Imprimantes"
+        subtitle: "Imprimante par défaut, file d’impression"
+    }
     ErrorBanner { id: errorBanner }
 
     SettingsGroup {

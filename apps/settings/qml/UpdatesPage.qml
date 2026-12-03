@@ -37,7 +37,10 @@ ColumnLayout {
         }
     }
 
-    PageHeader { title: "Mises à jour" }
+    PageHeader {
+        title: "Mises à jour"
+        subtitle: "Dépôts et mises à jour système"
+    }
     ErrorBanner { id: errorBanner }
 
     SettingsGroup {

@@ -5,7 +5,10 @@ import NashiKit
 ColumnLayout {
     spacing: 10
 
-    PageHeader { title: "Bureau et dock" }
+    PageHeader {
+        title: "Bureau et dock"
+        subtitle: "Horloge, taille du dock"
+    }
 
     SettingsGroup {
         SettingRow {

@@ -74,6 +74,7 @@ private:
     QWidget *m_content = nullptr;
     QToolButton *m_maximize = nullptr;
     QFrame *m_commandBar = nullptr;
+    QWidget *m_tabRow = nullptr;
     QLineEdit *m_command = nullptr;
     QPushButton *m_run = nullptr;
     QFrame *m_output = nullptr;

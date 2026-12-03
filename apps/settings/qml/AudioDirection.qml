@@ -54,12 +54,11 @@ ColumnLayout {
             visible: section.hasDefault
             divider: true
             title: section.volumeTitle
-            description: Math.round(volumeSlider.pressed
-                ? volumeSlider.valueAt(volumeSlider.position) : volumeSlider.savedValue) + " %"
 
             SettingSlider {
                 id: volumeSlider
-                width: 190
+                width: 230
+                valueText: Math.round(pressed ? valueAt(position) : savedValue) + " %"
                 enabled: !AudioSettings.busy
                 Accessible.name: section.volumeTitle
                 from: 0

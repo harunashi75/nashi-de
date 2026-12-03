@@ -8,6 +8,20 @@ NSlider {
     required property real savedValue
     signal committed(real value)
 
+    property string valueText: ""
+
+    trackColor: Theme.controlColor
+
+    rightPadding: valueText === "" ? 6 : 52
+
+    Text {
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        text: slider.valueText
+        color: Theme.textColor
+        font.pixelSize: 12
+    }
+
     live: false
     snapMode: Slider.SnapAlways
 

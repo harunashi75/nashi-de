@@ -33,6 +33,7 @@
 #include <QScopedValueRollback>
 #include <QScrollArea>
 #include <QSettings>
+#include <QSysInfo>
 #include <QShortcut>
 #include <QSignalBlocker>
 #include <QSpinBox>
@@ -111,7 +112,7 @@ TerminalWindow::TerminalWindow(const QString &directory, const QString &argument
         WindowMetrics::ContentMargin, WindowMetrics::ContentMargin);
     layout->setSpacing(10);
     const QSettings settings;
-    m_showCommandBar = settings.value(QStringLiteral("showCommandBar"), false).toBool();
+    m_showCommandBar = settings.value(QStringLiteral("showCommandBar"), true).toBool();
     m_shell = settings.value(QStringLiteral("shell")).toString();
     m_fontSize = qBound(MinimumFontSize, settings.value(QStringLiteral("fontSize"), 13).toInt(), MaximumFontSize);
     m_historyLimit = qBound(0, settings.value(QStringLiteral("scrollbackLines"), 10000).toInt(), MaximumHistory);
@@ -262,7 +263,11 @@ void TerminalWindow::buildTabBar(QWidget *parent, QVBoxLayout *layout)
     add->setToolTip(QStringLiteral("Nouvel onglet (Ctrl+Maj+T)"));
     add->setFixedSize(28, 28);
     row->addWidget(add);
-    layout->addLayout(row);
+    m_tabRow = new QWidget(parent);
+    m_tabRow->setLayout(row);
+    row->setContentsMargins(0, 0, 0, 0);
+    m_tabRow->hide();
+    layout->addWidget(m_tabRow);
 
     connect(add, &QToolButton::clicked, this, &TerminalWindow::newTab);
     connect(m_tabs, &QTabBar::currentChanged, this, [this](int index) {
@@ -314,6 +319,11 @@ void TerminalWindow::buildCommandBar(QWidget *parent)
     row->setContentsMargins(14, 7, 8, 7);
     row->setSpacing(10);
 
+    auto *prompt = new QLabel(QStringLiteral("%1@%2 $").arg(qEnvironmentVariable("USER"), QSysInfo::machineHostName()), m_commandBar);
+    prompt->setObjectName(QStringLiteral("commandPrompt"));
+    prompt->setTextFormat(Qt::PlainText);
+    row->addWidget(prompt);
+
     m_command = new QLineEdit(m_commandBar);
     m_command->setObjectName(QStringLiteral("command"));
     m_command->setPlaceholderText(QStringLiteral("Saisir une commande…"));
@@ -361,7 +371,7 @@ void TerminalWindow::buildOutputPanel(QWidget *parent)
     m_status = new QLabel(m_output);
     m_status->setObjectName(QStringLiteral("status"));
     header->addWidget(m_status, 1);
-    m_clear = new QPushButton(QStringLiteral("Effacer l’historique"), m_output);
+    m_clear = new QPushButton(QStringLiteral("Effacer"), m_output);
     m_clear->setObjectName(QStringLiteral("clear"));
     m_clear->setToolTip(QStringLiteral("Effacer le défilement de cet onglet"));
     m_clear->setCursor(Qt::PointingHandCursor);
@@ -616,6 +626,7 @@ void TerminalWindow::addTab(const QString &directory)
         close->setFocusPolicy(Qt::NoFocus);
         close->setFixedSize(32, 20);
         m_tabs->setTabButton(index, QTabBar::RightSide, close);
+        m_tabRow->setVisible(m_tabs->count() > 1);
         connect(close, &QToolButton::clicked, page, [this, page] {
             emit m_tabs->tabCloseRequested(m_stack->indexOf(page));
         });
@@ -734,6 +745,7 @@ void TerminalWindow::removeTab(TerminalPage *page)
         const QSignalBlocker blocker(m_tabs);
         m_stack->removeWidget(page);
         m_tabs->removeTab(index);
+        m_tabRow->setVisible(m_tabs->count() > 1);
     }
     if (page == m_current) {
         m_current = nullptr;
@@ -1064,6 +1076,7 @@ void TerminalWindow::applyTheme()
         QLineEdit#terminalSearch { background: %2; color: %3; border: 1px solid %7;
                                    border-radius: 10px; padding: 6px 10px; }
         QLabel#message, QLabel#status { color: %4; font-size: 12px; }
+        QLabel#commandPrompt { color: %8; font-family: monospace; font-size: 13px; font-weight: 600; }
         QLabel#footer { color: %4; font-size: 11px; }
         QLabel#statusDot { background: #8bcba4; border-radius: 3px; }
         QLabel#statusDot[busy="true"] { background: %5; }

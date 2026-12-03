@@ -9,6 +9,7 @@ ColumnLayout {
 
     PageHeader {
         title: "Démarrage"
+        subtitle: "Applications et écran de connexion"
     }
 
     ErrorBanner {

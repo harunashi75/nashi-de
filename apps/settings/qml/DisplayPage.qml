@@ -39,6 +39,7 @@ ColumnLayout {
         Layout.fillWidth: true
         PageHeader {
             title: "Affichage"
+            subtitle: "Résolution, échelle, écrans, luminosité"
         }
 
         Button {

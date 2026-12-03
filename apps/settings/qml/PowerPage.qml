@@ -94,7 +94,10 @@ ColumnLayout {
         function onFailed(message) { errorBanner.show(message) }
     }
 
-    PageHeader { title: "Énergie" }
+    PageHeader {
+        title: "Énergie"
+        subtitle: "Veille, délais, capot, batterie et profils"
+    }
 
     ErrorBanner { id: errorBanner }
 

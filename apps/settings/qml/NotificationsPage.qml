@@ -5,7 +5,10 @@ import NashiKit
 ColumnLayout {
     spacing: 10
 
-    PageHeader { title: "Notifications" }
+    PageHeader {
+        title: "Notifications"
+        subtitle: "Ne pas déranger, alertes"
+    }
 
     SettingsGroup {
         SettingRow {

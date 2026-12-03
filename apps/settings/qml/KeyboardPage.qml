@@ -18,7 +18,10 @@ ColumnLayout {
         function onFailed(message) { errorBanner.show(message) }
     }
 
-    PageHeader { title: "Clavier et souris" }
+    PageHeader {
+        title: "Clavier et souris"
+        subtitle: "Disposition, vitesse, pavé tactile"
+    }
 
     ErrorBanner { id: errorBanner }
 
@@ -108,11 +111,11 @@ ColumnLayout {
             visible: page.pointer.pointerAcceleration !== undefined
             divider: true
             title: "Vitesse du pointeur"
-            description: Math.round((speed.pressed ? speed.valueAt(speed.position) : speed.savedValue) * 100) + " %"
 
             SettingSlider {
                 id: speed
-                width: 190
+                width: 230
+                valueText: Math.round((pressed ? valueAt(position) : savedValue) * 100) + " %"
                 enabled: !InputSettings.busy
                 Accessible.name: "Vitesse du pointeur"
                 from: -1

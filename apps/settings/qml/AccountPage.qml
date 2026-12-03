@@ -6,7 +6,10 @@ import NashiSettings
 ColumnLayout {
     spacing: 10
 
-    PageHeader { title: "Compte" }
+    PageHeader {
+        title: "Compte"
+        subtitle: "Session locale, verrouillage"
+    }
 
     ErrorBanner { id: errorBanner }
 

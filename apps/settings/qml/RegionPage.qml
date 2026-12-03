@@ -49,7 +49,10 @@ ColumnLayout {
         onTriggered: RegionSettings.refreshClock()
     }
 
-    PageHeader { title: "Langue, région et heure" }
+    PageHeader {
+        title: "Langue, région et heure"
+        subtitle: "Langue, formats, date, fuseau et synchronisation"
+    }
     ErrorBanner { id: errorBanner }
 
     SectionLabel { text: "Langue et formats" }

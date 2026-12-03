@@ -10,7 +10,10 @@ ColumnLayout {
         function onFailed(message) { errorBanner.show(message) }
     }
 
-    PageHeader { title: "Son" }
+    PageHeader {
+        title: "Son"
+        subtitle: "Sorties, entrées, micro et volume"
+    }
 
     ErrorBanner { id: errorBanner }
 

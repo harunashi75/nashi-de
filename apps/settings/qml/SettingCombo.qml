@@ -21,6 +21,14 @@ ComboBox {
     palette.base: Theme.cardColor
     palette.text: Theme.textColor
 
+    background: Rectangle {
+        implicitHeight: 38
+        radius: 16
+        color: combo.hovered ? Theme.surfaceHoverColor : Theme.controlColor
+        border.width: combo.visualFocus ? 2 : 0
+        border.color: Theme.accentColor
+    }
+
     contentItem: Text {
         leftPadding: combo.mirrored ? 1 : 12
         rightPadding: combo.mirrored ? 12 : 1

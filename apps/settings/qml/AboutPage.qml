@@ -10,7 +10,10 @@ import NashiSettings
 ColumnLayout {
     spacing: 10
 
-    PageHeader { title: "À propos" }
+    PageHeader {
+        title: "À propos"
+        subtitle: "Version, informations système"
+    }
 
     NCard {
         Layout.fillWidth: true

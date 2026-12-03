@@ -32,10 +32,11 @@ def generate_decoration():
     write_svg(directory / "decoration.svg", 104, 140, frame)
 
     glyphs = {
-        "close": "M8 8l8 8m0-8l-8 8",
-        "minimize": "M7.5 12h9",
-        "maximize": "M8 8h8v8H8Z",
-        "restore": "M7 10h7v7H7Zm3 0V7h7v7h-3",
+        # Pleins, comme les pictogrammes Adwaita
+        "close": "M8 9.4L9.4 8l2.6 2.6L14.6 8 16 9.4 13.4 12l2.6 2.6-1.4 1.4-2.6-2.6L9.4 16 8 14.6l2.6-2.6Z",
+        "minimize": "M8 14h8v2H8Z",
+        "maximize": "M8 8h8v8H8Zm2 2v4h4v-4Z",
+        "restore": "M9 9h6v6H9Zm2 2v2h2v-2Z",
         "help": "M9 9a3 3 0 1 1 3 3v1m0 3h.01",
         "alldesktops": "M8 8h8v8H8Zm4 2v4m-2-2h4",
         "keepabove": "M7 13l5-5 5 5M7 17h10",
@@ -44,20 +45,24 @@ def generate_decoration():
         "appmenu": "M7 8h10M7 12h10M7 16h10",
     }
     for button, glyph in glyphs.items():
+        # (état, voile de la pastille, couleur du pictogramme)
         states = [
-            ("active", "#3b354d", "#f0e9ff"),
-            ("inactive", "#35343f", "#aaa4ba"),
-            ("hover", "#f0a4ba" if button == "close" else "#c5b5ff", "#21183d"),
-            ("pressed", "#d885a2" if button == "close" else "#a995ed", "#21183d"),
-            ("deactivated", "#2d2b36", "#6d687c"),
+            ("active", 0.1, "#f0e9ff"),
+            ("inactive", 0.05, "#aaa4ba"),
+            ("hover", 0.15, "#f0e9ff"),
+            ("pressed", 0.3, "#f0e9ff"),
+            ("deactivated", 0.05, "#6d687c"),
         ]
+        filled = button in ("close", "minimize", "maximize", "restore")
         elements = []
-        for index, (state, fill, stroke) in enumerate(states):
+        for index, (state, veil, color) in enumerate(states):
+            paint = (f'fill="{color}" fill-rule="evenodd"' if filled else
+                     f'fill="none" stroke="{color}" stroke-width="1.6"'
+                     ' stroke-linecap="round" stroke-linejoin="round"')
             elements.extend([
                 f'<g id="{state}-center" transform="translate({24 * index} 0)">',
-                f'<circle cx="12" cy="12" r="11" fill="{fill}"/>',
-                f'<path d="{glyph}" fill="none" stroke="{stroke}" stroke-width="1.6"'
-                ' stroke-linecap="round" stroke-linejoin="round"/>',
+                f'<circle cx="12" cy="12" r="12" fill="#f0e9ff" fill-opacity="{veil}"/>',
+                f'<path d="{glyph}" {paint}/>',
                 '</g>',
             ])
         write_svg(directory / f"{button}.svg", 24 * len(states), 24, elements)

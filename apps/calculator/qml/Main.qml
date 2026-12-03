@@ -55,6 +55,7 @@ NWindow {
         id: menuButton
 
         iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
+        flat: true
         Accessible.name: "Menu de Nashi Calculator"
         onClicked: window.toggleHistory(menuButton)
     }

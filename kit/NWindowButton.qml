@@ -1,12 +1,12 @@
 import QtQuick
 
-// Bouton de la barre de titre (maquette Nashi DE 1.1 : .bar button) :
-// rond, surface unie ; rouge doux au survol pour fermer.
+// Bouton de la barre de titre, comme dans les apps GTK4 (libadwaita) :
+// pastille ronde translucide. « flat » : le hamburger, sans fond au repos.
 Rectangle {
     id: button
 
     property url iconSource: ""
-    property bool danger: false
+    property bool flat: false
 
     signal clicked()
 
@@ -19,19 +19,17 @@ Rectangle {
     Accessible.role: Accessible.Button
     Accessible.onPressAction: button.clicked()
 
-    width: WindowMetrics.TitleButtonSize
+    width: flat ? WindowMetrics.TitleMenuButtonSize : WindowMetrics.TitleButtonSize
     height: width
-    radius: width / 2
+    radius: flat ? WindowMetrics.TitleMenuButtonRadius : width / 2
 
-    color: mouse.containsMouse
-        ? (danger
-            ? Theme.withAlpha(Theme.dangerColor, 0.22)
-            : Theme.surfaceHoverColor)
-        : Theme.surfaceColor
+    // Voiles de libadwaita sur la couleur du texte
+    color: Theme.withAlpha(Theme.textColor,
+        mouse.pressed ? 0.3 : mouse.containsMouse ? (flat ? 0.1 : 0.15) : flat ? 0 : 0.1)
 
     Behavior on color {
         ColorAnimation {
-            duration: 180 * Theme.motionScale
+            duration: 200 * Theme.motionScale
         }
     }
 
@@ -40,7 +38,7 @@ Rectangle {
 
         anchors.centerIn: parent
         source: button.iconSource
-        tint: mouse.containsMouse && button.danger ? Theme.dangerColor : Theme.textColor
+        tint: Theme.textColor
         size: WindowMetrics.TitleGlyphSize
         horizontalPadding: 0
         Accessible.ignored: true

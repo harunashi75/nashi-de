@@ -21,7 +21,10 @@ public:
         TitleIconSize = 20,
         TitleIconSpacing = 10,
         TitleButtonSize = 24,
-        TitleButtonSpacing = 10,
+        TitleButtonSpacing = 13,
+        // Hamburger : bouton plat de libadwaita
+        TitleMenuButtonSize = 34,
+        TitleMenuButtonRadius = 9,
         TitleGlyphSize = 16,
 
         // Formes partagées avec le Terminal (maquette 1.3)

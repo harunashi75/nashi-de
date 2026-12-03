@@ -187,6 +187,7 @@ NWindow {
         id: folderOptions
 
         iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
+        flat: true
         Accessible.name: "Menu de Nashi Files"
         ToolTip.text: Accessible.name
         ToolTip.visible: menuHover.hovered

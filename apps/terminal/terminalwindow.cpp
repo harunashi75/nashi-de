@@ -216,6 +216,7 @@ void TerminalWindow::buildTitleBar(QWidget *parent)
     m_menuButton = addButton({}, QStringLiteral("Menu du terminal"));
     m_menuButton->setObjectName(QStringLiteral("terminalMenu"));
     m_menuButton->setCheckable(true);
+    m_menuButton->setFixedSize(WindowMetrics::TitleMenuButtonSize, WindowMetrics::TitleMenuButtonSize);
     connect(m_menuButton, &QToolButton::clicked, this, &TerminalWindow::toggleMenu);
 
     m_menu = new QFrame(parent);
@@ -1126,9 +1127,12 @@ void TerminalWindow::applyTheme()
         QToolButton:hover, QToolButton:pressed { background: %6; }
         QToolButton:focus { border-color: %5; }
         QToolButton:checked { background: %5; color: #21183d; }
-        QToolButton[titleButton="true"] { border-radius: 12px; padding: 0; }
-        QToolButton#terminalMenu:checked { background: %6; border-color: %5; }
-        QToolButton#close:hover { background: #ffb5c7; color: #21183d; }
+        QToolButton[titleButton="true"] { background: @veil10; border-radius: 12px; padding: 0; }
+        QToolButton[titleButton="true"]:hover { background: @veil15; }
+        QToolButton[titleButton="true"]:pressed { background: @veil30; }
+        QToolButton#terminalMenu { background: transparent; border-radius: @menubutton; }
+        QToolButton#terminalMenu:hover { background: @veil10; }
+        QToolButton#terminalMenu:checked, QToolButton#terminalMenu:pressed { background: @veil30; }
         QTabBar QToolButton#closeTab { background: transparent; color: %4; border: 0; border-radius: 6px;
                                margin: 0 7px; font-size: 14px; }
         QToolButton#closeTab:hover, QToolButton#closeTab:pressed { background: %6; }
@@ -1155,6 +1159,11 @@ void TerminalWindow::applyTheme()
     };
     for (const auto &[name, radius] : shapes)
         style.replace(QLatin1String(name), QStringLiteral("%1px").arg(radius));
+    const QColor veil(text);
+    for (const int percent : {10, 15, 30})
+        style.replace(QStringLiteral("@veil%1").arg(percent), QStringLiteral("rgba(%1, %2, %3, %4)")
+            .arg(veil.red()).arg(veil.green()).arg(veil.blue()).arg(percent * 255 / 100));
+    style.replace(QLatin1String("@menubutton"), QStringLiteral("%1px").arg(WindowMetrics::TitleMenuButtonRadius));
     setStyleSheet(style);
 
     const qreal ratio = devicePixelRatioF();

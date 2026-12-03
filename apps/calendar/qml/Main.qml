@@ -94,6 +94,7 @@ NWindow {
         id: menuButton
 
         iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
+        flat: true
         Accessible.name: "Menu de Nashi Calendar"
         onClicked: appMenu.visible ? appMenu.close() : appMenu.popup(menuButton, width - appMenu.width, height + 8)
     }

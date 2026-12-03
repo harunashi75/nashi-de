@@ -35,7 +35,7 @@ QString displayCategory(const QStringList &categories)
             return QString::fromUtf8(rule.label);
     }
 
-    return QStringLiteral("Application");
+    return QStringLiteral("Autres");
 }
 }
 
@@ -255,6 +255,34 @@ QVariantList AppListModel::recentApplications() const
             { "name", (*app)->name },
             { "desktopId", (*app)->desktopId },
         });
+    }
+
+    return result;
+}
+
+QVariantList AppListModel::sections() const
+{
+    static const char *const order[] = {
+        "Internet", "Bureautique", "Création", "Multimédia", "Développement",
+        "Jeux", "Éducation", "Science", "Utilitaires", "Système", "Autres",
+    };
+
+    QVariantList result;
+    for (const char *label : order) {
+        const QString name = QString::fromUtf8(label);
+        QVariantList apps;
+        // m_apps est trié par nom : les sections le sont aussi
+        for (const AppItem &app : m_apps) {
+            if (app.category == name) {
+                apps.append(QVariantMap {
+                    { "desktopId", app.desktopId },
+                    { "name", app.name },
+                    { "icon", app.icon },
+                });
+            }
+        }
+        if (!apps.isEmpty())
+            result.append(QVariantMap { { "name", name }, { "apps", apps } });
     }
 
     return result;

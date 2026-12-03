@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -7,13 +9,26 @@ import NashiKit
 // Lanceur (maquette Nashi DE 1.3 : #launcher), ouvert par le bouton ◉
 // du dock : recherche, « Applications », la grille des apps, puis
 // « Session locale » et le bouton Paramètres.
-// Clic : lancer ; clic droit sur une app : l'épingler au dock.
+// Les applications sont rangées par catégorie ; une recherche donne une
+// seule grille. Clic : lancer ; clic droit : menu (ouvrir, épingler).
 Rectangle {
     id: launcherRoot
 
     signal closeRequested()
     property int maximumHeight: 560
     property var recentApps: []
+    property var sections: []
+    readonly property bool searching: searchInput.text.trim() !== ""
+
+    // Application visée par le menu du clic droit
+    property string menuAppId: ""
+
+    function showMenu(tile: Item, desktopId: string, x: real, y: real) {
+        menuAppId = desktopId
+        const point = tile.mapToItem(launcherRoot, x, y)
+        appMenu.pinned = FavoritesManager.isFavorite(desktopId)
+        appMenu.popup(launcherRoot, point.x, point.y)
+    }
 
     Connections {
         target: AppListModel
@@ -23,6 +38,7 @@ Rectangle {
         }
 
         function onModelReset() {
+            launcherRoot.sections = AppListModel.sections()
             launcherRoot.recentApps = AppListModel.recentApplications()
         }
     }
@@ -38,7 +54,10 @@ Rectangle {
 
     // Remet la recherche à zéro et donne le focus au champ
     function prepare() {
+        appMenu.close()
         recentApps = AppListModel.recentApplications()
+        sections = AppListModel.sections()
+        browser.contentY = 0
         searchInput.text = ""
         AppFilterModel.searchText = ""
         appGrid.positionViewAtBeginning()
@@ -113,7 +132,7 @@ Rectangle {
 
             Layout.fillWidth: true
             Layout.bottomMargin: visible ? 10 : 0
-            visible: searchInput.text.trim() === "" && launcherRoot.recentApps.length > 0
+            visible: !launcherRoot.searching && launcherRoot.recentApps.length > 0
             spacing: 6
 
             Repeater {
@@ -149,55 +168,128 @@ Rectangle {
         // Tuiles (maquette : .tiles, minmax(105px, 1fr))
         // ========================================================
 
-        GridView {
-            id: appGrid
+        Item {
+            id: apps
+
+            readonly property int columns: Math.max(1, Math.floor((width + 10) / 115))
+            readonly property real cellWidth: width / columns
+            readonly property int cellHeight: 100
+            readonly property real availableHeight: Math.max(38, launcherRoot.maximumHeight
+                - searchInput.height - heading.height - footer.height
+                - (recent.visible ? recent.height + 10 : 0) - 70)
 
             Layout.fillWidth: true
-            Layout.preferredHeight: Math.min(
-                Math.max(1, Math.ceil(count / columns)) * cellHeight,
-                3 * cellHeight,
-                Math.max(38, launcherRoot.maximumHeight - searchInput.height
-                    - heading.height - footer.height - (recent.visible ? recent.height + 10 : 0) - 70)
-            )
+            // Hauteur stable pendant la recherche, quatre rangées et demie au plus
+            Layout.preferredHeight: Math.min(450, availableHeight)
 
-            readonly property int columns:
-                Math.max(1, Math.floor((width + 10) / 115))
+            // Toutes les applications, par catégorie
+            Flickable {
+                id: browser
 
-            cellWidth: width / columns
-            cellHeight: 100
+                anchors.fill: parent
+                visible: !launcherRoot.searching
+                contentWidth: width
+                contentHeight: sectionColumn.implicitHeight
+                clip: true
+                boundsBehavior: Flickable.StopAtBounds
 
-            clip: true
-            model: AppFilterModel
+                ScrollBar.vertical: NScrollBar {
+                    width: 6
+                }
 
-            boundsBehavior: Flickable.StopAtBounds
+                Column {
+                    id: sectionColumn
 
-            ScrollBar.vertical: NScrollBar {
-                width: 6
+                    width: browser.width
+
+                    Repeater {
+                        model: launcherRoot.sections
+
+                        delegate: Column {
+                            id: section
+
+                            required property var modelData
+
+                            width: sectionColumn.width
+
+                            Text {
+                                text: section.modelData.name
+                                color: Theme.mutedTextColor
+                                font.pixelSize: 12
+                                font.weight: Font.DemiBold
+                                leftPadding: 4
+                                topPadding: 4
+                                bottomPadding: 8
+                            }
+
+                            Grid {
+                                columns: apps.columns
+
+                                Repeater {
+                                    model: section.modelData.apps
+
+                                    delegate: AppTile {
+                                        id: sectionTile
+
+                                        required property var modelData
+
+                                        desktopId: modelData.desktopId
+                                        appName: modelData.name
+                                        appIcon: modelData.icon
+                                        width: apps.cellWidth
+                                        height: apps.cellHeight
+
+                                        onLaunched: launcherRoot.closeRequested()
+                                        onMenuRequested: (x, y) => launcherRoot.showMenu(sectionTile, desktopId, x, y)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
 
-            function launchFirst() {
-                if (count === 0)
-                    return
+            // Résultats de la recherche
+            GridView {
+                id: appGrid
 
-                currentIndex = 0
-                currentItem.launch()
-            }
+                anchors.fill: parent
+                visible: launcherRoot.searching
+                cellWidth: apps.cellWidth
+                cellHeight: apps.cellHeight
+                clip: true
+                model: AppFilterModel
+                boundsBehavior: Flickable.StopAtBounds
 
-            delegate: AppTile {
-                width: appGrid.cellWidth
-                height: appGrid.cellHeight
+                ScrollBar.vertical: NScrollBar {
+                    width: 6
+                }
 
-                onLaunched: launcherRoot.closeRequested()
+                function launchFirst() {
+                    if (!launcherRoot.searching || count === 0)
+                        return
+
+                    currentIndex = 0
+                    currentItem.launch()
+                }
+
+                delegate: AppTile {
+                    id: resultTile
+
+                    width: appGrid.cellWidth
+                    height: appGrid.cellHeight
+
+                    onLaunched: launcherRoot.closeRequested()
+                    onMenuRequested: (x, y) => launcherRoot.showMenu(resultTile, desktopId, x, y)
+                }
             }
 
             Text {
                 anchors.centerIn: parent
 
-                visible: appGrid.count === 0
+                visible: launcherRoot.searching ? appGrid.count === 0 : launcherRoot.sections.length === 0
 
-                text: searchInput.text === ""
-                    ? "Aucune application"
-                    : "Aucun résultat"
+                text: launcherRoot.searching ? "Aucun résultat" : "Aucune application"
 
                 color: Theme.mutedTextColor
                 font.pixelSize: 14
@@ -255,6 +347,27 @@ Rectangle {
                     AppLauncher.openSettings("")
                 }
             }
+        }
+    }
+
+    NMenu {
+        id: appMenu
+
+        property bool pinned: false
+
+        NMenuItem {
+            text: "Ouvrir"
+            onTriggered: {
+                AppLauncher.launch(launcherRoot.menuAppId)
+                launcherRoot.closeRequested()
+            }
+        }
+
+        NMenuItem {
+            text: appMenu.pinned ? "Retirer du dock" : "Épingler au dock"
+            // Nashi Settings a déjà son bouton fixe dans le dock
+            visible: launcherRoot.menuAppId !== "org.nashi.Settings"
+            onTriggered: FavoritesManager.toggleFavorite(launcherRoot.menuAppId)
         }
     }
 }

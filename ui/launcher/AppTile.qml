@@ -6,20 +6,19 @@ import NashiKit
 
 // Tuile d'une application du lanceur (maquette : .tile) : icône et
 // nom, étoile si l'application est épinglée au dock. Clic : lancer ;
-// clic droit : épingler / désépingler.
-//
-// Délégué de AppFilterModel : les rôles du modèle arrivent par les
-// propriétés `required`.
+// clic droit : menu.
 Item {
     id: tile
 
     required property string desktopId
     required property string appName
     required property string appIcon
-    required property string appCategory
 
     // L'application a été lancée (le lanceur se referme)
     signal launched()
+
+    // Clic droit, en coordonnées de la tuile
+    signal menuRequested(real x, real y)
 
     function launch() {
         AppLauncher.launch(tile.desktopId)
@@ -145,7 +144,7 @@ Item {
 
         onClicked: function(event) {
             if (event.button === Qt.RightButton) {
-                FavoritesManager.toggleFavorite(tile.desktopId)
+                tile.menuRequested(event.x, event.y)
                 return
             }
 

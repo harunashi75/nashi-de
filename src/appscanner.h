@@ -50,6 +50,10 @@ public:
 
     Q_INVOKABLE QVariantList recentApplications() const;
 
+    // Toutes les applications rangées par catégorie, pour le lanceur :
+    // [{ "name": "Internet", "apps": [{ "desktopId", "name", "icon" }] }]
+    Q_INVOKABLE QVariantList sections() const;
+
     Q_INVOKABLE QVariantMap appByDesktopId(
         const QString &desktopId
     ) const;

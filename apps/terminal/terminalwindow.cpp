@@ -112,7 +112,7 @@ TerminalWindow::TerminalWindow(const QString &directory, const QString &argument
         WindowMetrics::ContentMargin, WindowMetrics::ContentMargin);
     layout->setSpacing(10);
     const QSettings settings;
-    m_showCommandBar = settings.value(QStringLiteral("showCommandBar"), true).toBool();
+    m_showCommandBar = settings.value(QStringLiteral("showCommandBar"), false).toBool();
     m_shell = settings.value(QStringLiteral("shell")).toString();
     m_fontSize = qBound(MinimumFontSize, settings.value(QStringLiteral("fontSize"), 13).toInt(), MaximumFontSize);
     m_historyLimit = qBound(0, settings.value(QStringLiteral("scrollbackLines"), 10000).toInt(), MaximumHistory);
@@ -132,9 +132,10 @@ TerminalWindow::TerminalWindow(const QString &directory, const QString &argument
     buildSearchBar(content, layout);
     buildOutputPanel(content);
     layout->addWidget(m_output, 1);
-    auto *footer = new QWidget(content);
+    // Une seule carte : état en haut, sortie, puis pied discret
+    auto *footer = new QWidget(m_output);
     buildFooter(footer);
-    layout->addWidget(footer);
+    m_output->layout()->addWidget(footer);
 
     new QShortcut(NewTab, this, [this] { newTab(); });
     new QShortcut(CloseTab, this, [this] { requestCloseTab(m_current); });
@@ -206,22 +207,25 @@ void TerminalWindow::buildTitleBar(QWidget *parent)
         button->setToolTip(label);
         button->setAccessibleName(label);
         button->setCursor(Qt::PointingHandCursor);
+        button->setProperty("titleButton", true);
         button->setFixedSize(WindowMetrics::TitleButtonSize, WindowMetrics::TitleButtonSize);
         row->addWidget(button);
         return button;
     };
 
-    m_menuButton = addButton(QStringLiteral("≡"), QStringLiteral("Menu du terminal"));
+    m_menuButton = addButton({}, QStringLiteral("Menu du terminal"));
     m_menuButton->setObjectName(QStringLiteral("terminalMenu"));
     m_menuButton->setCheckable(true);
     connect(m_menuButton, &QToolButton::clicked, this, &TerminalWindow::toggleMenu);
 
     m_menu = new QFrame(parent);
     m_menu->setObjectName(QStringLiteral("terminalMenuPanel"));
-    m_menu->setFixedWidth(222);
+    m_menu->setFixedWidth(WindowMetrics::MenuWidth);
     m_menu->hide();
     auto *menuLayout = new QVBoxLayout(m_menu);
-    menuLayout->setContentsMargins(8, 8, 8, 8);
+    // 1 px de bordure compris dans la marge
+    menuLayout->setContentsMargins(WindowMetrics::MenuPadding - 1, WindowMetrics::MenuPadding - 1,
+        WindowMetrics::MenuPadding - 1, WindowMetrics::MenuPadding - 1);
     auto *scroll = new QScrollArea(m_menu);
     scroll->setObjectName(QStringLiteral("menuScroll"));
     scroll->setFrameShape(QFrame::NoFrame);
@@ -232,14 +236,14 @@ void TerminalWindow::buildTitleBar(QWidget *parent)
     menuContent->setObjectName(QStringLiteral("menuContent"));
     m_menuItems = new QVBoxLayout(menuContent);
     m_menuItems->setContentsMargins(0, 0, 0, 0);
-    m_menuItems->setSpacing(3);
+    m_menuItems->setSpacing(WindowMetrics::MenuSpacing);
     scroll->setWidget(menuContent);
     menuLayout->addWidget(scroll);
 
-    auto *minimize = addButton(QStringLiteral("−"), QStringLiteral("Réduire"));
+    auto *minimize = addButton({}, QStringLiteral("Réduire"));
     m_maximize = addButton({}, QStringLiteral("Agrandir"));
-    m_maximize->setIconSize(QSize(WindowMetrics::MaximizeIconSize, WindowMetrics::MaximizeIconSize));
-    auto *close = addButton(QStringLiteral("×"), QStringLiteral("Fermer"));
+    auto *close = addButton({}, QStringLiteral("Fermer"));
+    minimize->setObjectName(QStringLiteral("minimize"));
     close->setObjectName(QStringLiteral("close"));
     connect(minimize, &QToolButton::clicked, this, &QWidget::showMinimized);
     connect(m_maximize, &QToolButton::clicked, this, &TerminalWindow::toggleMaximized);
@@ -359,7 +363,7 @@ void TerminalWindow::buildOutputPanel(QWidget *parent)
     m_output = new QFrame(parent);
     m_output->setObjectName(QStringLiteral("outputPanel"));
     auto *column = new QVBoxLayout(m_output);
-    column->setContentsMargins(14, 10, 14, 10);
+    column->setContentsMargins(18, 14, 18, 12);
     column->setSpacing(7);
 
     auto *header = new QHBoxLayout;
@@ -387,7 +391,7 @@ void TerminalWindow::buildOutputPanel(QWidget *parent)
 void TerminalWindow::buildFooter(QWidget *parent)
 {
     auto *row = new QHBoxLayout(parent);
-    row->setContentsMargins(5, 0, 5, 0);
+    row->setContentsMargins(0, 0, 0, 0);
     row->setSpacing(8);
 
     m_sessionLabel = new QLabel(parent);
@@ -550,7 +554,7 @@ void TerminalWindow::updateMaximizeButton()
     const auto icon = maximized ? QStringLiteral(":/qt/qml/NashiKit/icons/window-restore.svg")
                                 : QStringLiteral(":/qt/qml/NashiKit/icons/window-maximize.svg");
     const QColor color(m_theme.dark() ? QStringLiteral("#e9e9f0") : QStringLiteral("#25243a"));
-    m_maximize->setIcon(QIcon(tintedGlyph(icon, color, WindowMetrics::MaximizeIconSize, devicePixelRatioF())));
+    m_maximize->setIcon(QIcon(tintedGlyph(icon, color, WindowMetrics::TitleGlyphSize, devicePixelRatioF())));
     m_maximize->setToolTip(label);
     m_maximize->setAccessibleName(label);
 }
@@ -777,11 +781,24 @@ void TerminalWindow::toggleMenu()
         auto *button = new QPushButton(label, m_menuItems->parentWidget());
         button->setCursor(Qt::PointingHandCursor);
         button->setObjectName(QStringLiteral("menuItem"));
+        button->setFixedHeight(WindowMetrics::MenuItemHeight);
         m_menuItems->addWidget(button);
         return button;
     };
 
-    auto *create = addButton(QStringLiteral("＋ Nouvel onglet"));
+    const auto addSeparator = [this] {
+        auto *line = new QFrame(m_menuItems->parentWidget());
+        line->setObjectName(QStringLiteral("menuSeparator"));
+        line->setFixedHeight(1);
+        auto *holder = new QVBoxLayout;
+        holder->setContentsMargins(10, 4, 10, 4);
+        holder->addWidget(line);
+        auto *wrapper = new QWidget(m_menuItems->parentWidget());
+        wrapper->setLayout(holder);
+        m_menuItems->addWidget(wrapper);
+    };
+
+    auto *create = addButton(QStringLiteral("Nouvel onglet"));
     create->setToolTip(NewTab.toString(QKeySequence::NativeText));
     connect(create, &QPushButton::clicked, this, [this] {
         closeMenu();
@@ -795,9 +812,18 @@ void TerminalWindow::toggleMenu()
         requestCloseTab(m_current);
     });
 
+    addSeparator();
     auto *commandBar = addButton(QStringLiteral("Barre de commande"));
     commandBar->setCheckable(true);
     commandBar->setChecked(m_showCommandBar);
+    // Coche à droite, comme dans les menus de Nashi Files
+    auto *check = new QLabel(m_showCommandBar ? QStringLiteral("✓") : QString(), commandBar);
+    check->setObjectName(QStringLiteral("menuCheck"));
+    check->setAttribute(Qt::WA_TransparentForMouseEvents);
+    auto *checkRow = new QHBoxLayout(commandBar);
+    checkRow->setContentsMargins(0, 0, 12, 0);
+    checkRow->addStretch();
+    checkRow->addWidget(check);
     connect(commandBar, &QPushButton::clicked, this, [this](bool checked) {
         m_showCommandBar = checked;
         QSettings().setValue(QStringLiteral("showCommandBar"), checked);
@@ -818,16 +844,19 @@ void TerminalWindow::toggleMenu()
         closeForegroundProcess();
     });
 
+    addSeparator();
     auto *settings = addButton(QStringLiteral("Réglages…"));
     connect(settings, &QPushButton::clicked, this, &TerminalWindow::showSettings);
 
     m_menuItems->addStretch();
 
-    const int top = m_titleBar->geometry().bottom() + 3;
+    // Aligné sous le bouton du menu, comme dans Nashi Files
+    const QPoint anchor = m_menuButton->mapTo(this, QPoint(m_menuButton->width(), m_menuButton->height() + 8));
+    m_menuItems->activate();
     const QMargins insets = m_menu->contentsMargins() + m_menu->layout()->contentsMargins();
     const int menuHeight = m_menuItems->sizeHint().height() + insets.top() + insets.bottom();
-    m_menu->resize(m_menu->width(), qMin(menuHeight, height() - top - 8));
-    m_menu->move(width() - m_menu->width() - 12, top);
+    m_menu->resize(m_menu->width(), qMin(menuHeight, height() - anchor.y() - 8));
+    m_menu->move(qMax(8, anchor.x() - m_menu->width()), anchor.y());
     m_menu->show();
     m_menu->raise();
     create->setFocus();
@@ -1070,8 +1099,8 @@ void TerminalWindow::applyTheme()
         QLabel { color: %3; }
         QLabel#title { font-size: 14px; font-weight: 700; }
         QTabBar::tab { background: %2; color: %4; border: 1px solid transparent;
-                       border-radius: @item; padding: 6px 12px; margin-right: 4px; }
-        QTabBar::tab:selected { border-color: %5; color: %3; }
+                       border-radius: @control; padding: 8px 14px; margin-right: 6px; }
+        QTabBar::tab:selected { background: %5; color: #21183d; }
         QTabBar::tab:hover { background: %6; }
         QLineEdit#terminalSearch { background: %2; color: %3; border: 1px solid %7;
                                    border-radius: @control; padding: 6px 10px; }
@@ -1096,18 +1125,20 @@ void TerminalWindow::applyTheme()
         QToolButton:hover, QToolButton:pressed { background: %6; }
         QToolButton:focus { border-color: %5; }
         QToolButton:checked { background: %5; color: #21183d; }
+        QToolButton[titleButton="true"] { border-radius: 12px; padding: 0; }
+        QToolButton#terminalMenu:checked { background: %6; border-color: %5; }
         QToolButton#close:hover { background: #ffb5c7; color: #21183d; }
-        QToolButton#closeTab { background: transparent; border: 0; border-radius: 6px;
+        QTabBar QToolButton#closeTab { background: transparent; color: %4; border: 0; border-radius: 6px;
                                margin: 0 7px; font-size: 14px; }
         QToolButton#closeTab:hover, QToolButton#closeTab:pressed { background: %6; }
         QFrame#terminalMenuPanel { background: %1; border: 1px solid %7; border-radius: @menu; }
         QScrollArea#menuScroll, QWidget#menuContent { background: %1; border: 0; }
-        QPushButton#menuItem { background: transparent; color: %3; border: 1px solid transparent; border-radius: @item;
-                               padding: 4px 10px; text-align: left; font-size: 13px; }
-        QPushButton#menuItem:hover { background: %2; }
-        QPushButton#menuItem:focus { border-color: %5; }
-        QPushButton#menuItem:checked { background: %5; color: #21183d; }
+        QFrame#menuSeparator { background: %7; border: 0; }
+        QPushButton#menuItem { background: transparent; color: %3; border: 1px solid transparent; border-radius: 12px;
+                               padding: 0 11px; text-align: left; font-size: 13px; }
+        QPushButton#menuItem:hover, QPushButton#menuItem:focus { background: %2; }
         QPushButton#menuItem:disabled { color: %4; }
+        QLabel#menuCheck { color: %8; font-size: 13px; }
         QFrame#outputPanel QScrollBar:vertical { background: transparent; width: 6px; margin: 4px 0; }
         QFrame#outputPanel QScrollBar::handle:vertical { background: %4; border-radius: 3px; min-height: 20px; }
         QFrame#outputPanel QScrollBar::add-line:vertical,
@@ -1129,6 +1160,16 @@ void TerminalWindow::applyTheme()
     m_titleIcon->setPixmap(tintedGlyph(QStringLiteral(":/nashi/icons/glyph-terminal.svg"),
         dark ? accentColor : accentColor.darker(200), WindowMetrics::TitleIconSize, ratio));
     updateMaximizeButton();
+    const std::pair<const char *, const char *> buttons[] = {
+        {"terminalMenu", "menu"}, {"minimize", "minimize"}, {"close", "close"},
+    };
+    for (const auto &[name, glyph] : buttons) {
+        auto *button = m_titleBar->findChild<QToolButton *>(QLatin1String(name));
+        button->setIconSize(QSize(WindowMetrics::TitleGlyphSize, WindowMetrics::TitleGlyphSize));
+        button->setIcon(QIcon(tintedGlyph(QStringLiteral(":/qt/qml/NashiKit/icons/window-%1.svg").arg(QLatin1String(glyph)),
+            QColor(text), WindowMetrics::TitleGlyphSize, ratio)));
+    }
+    m_maximize->setIconSize(QSize(WindowMetrics::TitleGlyphSize, WindowMetrics::TitleGlyphSize));
     QIcon run;
     run.addPixmap(tintedGlyph(QStringLiteral(":/nashi/icons/glyph-run.svg"), QColor(0x21, 0x18, 0x3d), 19, ratio));
     run.addPixmap(tintedGlyph(QStringLiteral(":/nashi/icons/glyph-run.svg"), QColor(0x21, 0x18, 0x3d, 115), 19, ratio),

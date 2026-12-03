@@ -168,7 +168,7 @@ Window {
                 }
 
                 NWindowButton {
-                    glyph: "−"
+                    iconSource: "qrc:/qt/qml/NashiKit/icons/window-minimize.svg"
                     Accessible.name: "Réduire"
                     onClicked: win.showMinimized()
                 }
@@ -181,7 +181,7 @@ Window {
                 }
 
                 NWindowButton {
-                    glyph: "×"
+                    iconSource: "qrc:/qt/qml/NashiKit/icons/window-close.svg"
                     danger: true
                     Accessible.name: "Fermer"
                     onClicked: win.close()

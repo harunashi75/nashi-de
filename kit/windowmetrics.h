@@ -20,9 +20,9 @@ public:
         TitleRightMargin = 15,
         TitleIconSize = 20,
         TitleIconSpacing = 10,
-        TitleButtonSize = 28,
-        TitleButtonSpacing = 8,
-        MaximizeIconSize = 13,
+        TitleButtonSize = 24,
+        TitleButtonSpacing = 10,
+        TitleGlyphSize = 16,
 
         // Formes partagées avec le Terminal (maquette 1.3)
         RadiusWindow = 26,
@@ -31,6 +31,13 @@ public:
         RadiusControl = 16,
         RadiusMenuItem = 14,
         ControlHeight = 38,
+        // Menus : identiques dans les trois apps
+        MenuWidth = 240,
+        MenuPadding = 8,
+        MenuItemHeight = 34,
+        MenuItemRadius = 12,
+        MenuSpacing = 0,
+        MenuFontSize = 13,
     };
     Q_ENUM(Metric)
 };

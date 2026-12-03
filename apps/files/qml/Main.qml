@@ -47,6 +47,25 @@ NWindow {
     palette.midlight: Theme.accentSoftColor
     palette.dark: Theme.borderColor
 
+    function placeGlyph(icon) {
+        const glyphs = {
+            "user-home-symbolic": "home", "folder-documents-symbolic": "documents",
+            "folder-pictures-symbolic": "pictures", "folder-music-symbolic": "music",
+            "folder-download-symbolic": "download", "user-desktop-symbolic": "desktop",
+            "folder-videos-symbolic": "videos", "user-trash-symbolic": "trash"
+        }
+        return glyphs[icon] ?? "drive"
+    }
+
+    // Fil d'Ariane du dossier actif : « / » puis un bouton par dossier
+    readonly property var crumbs: {
+        if (!localFolder)
+            return []
+        const parts = directory.path.split("/").filter(part => part !== "")
+        return [{ name: "/", path: "/" }].concat(parts.map((part, i) =>
+            ({ name: part, path: "/" + parts.slice(0, i + 1).join("/") })))
+    }
+
     function status(message, error) {
         statusText = message
         statusIsError = error
@@ -164,15 +183,16 @@ NWindow {
         onActivated: FileActions.paste(window.directory.folder)
     }
 
-    headerItems: FilesButton {
+    headerItems: NWindowButton {
         id: folderOptions
 
-        text: "≡"
-        width: 28
-        height: 28
-        ToolTip.text: "Menu de Nashi Files"
-        Accessible.name: ToolTip.text
-        onClicked: folderMenu.popup(folderOptions, width - folderMenu.width, height + 6)
+        iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
+        Accessible.name: "Menu de Nashi Files"
+        ToolTip.text: Accessible.name
+        ToolTip.visible: menuHover.hovered
+        ToolTip.delay: 500
+        HoverHandler { id: menuHover }
+        onClicked: folderMenu.popup(folderOptions, width - folderMenu.width, height + 8)
     }
 
     ColumnLayout {
@@ -205,8 +225,8 @@ NWindow {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.minimumWidth: 100
-                implicitHeight: 38
-                radius: 18
+                implicitHeight: Theme.controlHeight
+                radius: Theme.radiusControl
                 color: Theme.surfaceColor
 
                 RowLayout {
@@ -247,6 +267,41 @@ NWindow {
                         selectByMouse: true
                         background: null
                         text: window.directory ? window.directory.path : ""
+                        color: crumbBar.visible ? "transparent" : Theme.textColor
+
+                        ListView {
+                            id: crumbBar
+
+                            anchors.fill: parent
+                            visible: !address.activeFocus && count > 0
+                            orientation: ListView.Horizontal
+                            boundsBehavior: Flickable.StopAtBounds
+                            clip: true
+                            model: window.crumbs
+                            onCountChanged: Qt.callLater(positionViewAtEnd)
+                            onWidthChanged: Qt.callLater(positionViewAtEnd)
+
+                            delegate: FilesButton {
+                                required property var modelData
+                                required property int index
+
+                                quiet: true
+                                height: crumbBar.height
+                                radius: Theme.radiusMenuItem
+                                text: index > 0 ? "› " + modelData.name : modelData.name
+                                onClicked: window.directory.openPath(modelData.path)
+                            }
+
+                            // Clic dans le vide : saisir un chemin
+                            TapHandler {
+                                onTapped: eventPoint => {
+                                    if (crumbBar.indexAt(eventPoint.position.x + crumbBar.contentX, 4) < 0) {
+                                        address.forceActiveFocus()
+                                        address.selectAll()
+                                    }
+                                }
+                            }
+                        }
 
                         function restorePath() {
                             text = Qt.binding(() => window.directory ? window.directory.path : "")
@@ -270,8 +325,17 @@ NWindow {
                 }
             }
 
-            Row {
-                spacing: 4
+            Rectangle {
+                implicitWidth: viewButtons.implicitWidth + 6
+                implicitHeight: Theme.controlHeight
+                radius: Theme.radiusControl
+                color: Theme.surfaceColor
+
+              Row {
+                id: viewButtons
+
+                anchors.centerIn: parent
+                spacing: 2
 
                 Repeater {
                     model: 4
@@ -282,8 +346,10 @@ NWindow {
                         required property int index
 
                         text: index + 1
-                        implicitWidth: window.compact ? 34 : 43
-                        implicitHeight: 31
+                        implicitWidth: window.compact ? 28 : 36
+                        implicitHeight: 32
+                        radius: Theme.radiusMenuItem
+                        quiet: true
                         selected: window.paneCount === index + 1
                         Accessible.checkable: true
                         Accessible.checked: selected
@@ -327,17 +393,11 @@ NWindow {
                                         color: gridGlyph.stroke
                                     }
                                 }
-
-                                Text {
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    text: layoutButton.text
-                                    color: gridGlyph.stroke
-                                    font.pixelSize: 12
-                                }
                             }
                         }
                     }
                 }
+            }
             }
         }
 
@@ -352,33 +412,73 @@ NWindow {
                 Layout.preferredWidth: window.sidebarWidth
                 Layout.maximumWidth: window.sidebarWidth
                 Layout.fillHeight: true
-                spacing: 5
+                spacing: 4
                 clip: true
                 boundsBehavior: Flickable.StopAtBounds
                 model: FileActions.places
 
-                delegate: FilesButton {
-                    id: place
+                delegate: Column {
+                    id: placeRow
 
                     required property var modelData
-                    width: placeList.width
-                    quiet: true
-                    implicitHeight: window.compact ? 38 : 41
-                    radius: 24
-                    text: modelData.name
-                    ToolTip.text: modelData.name
-                    ToolTip.visible: hovered && contentItem.truncated
-                    selected: !!window.directory && modelData.url.toString() === window.directory.folder.toString()
-                    onClicked: window.directory?.openFolder(modelData.url)
+                    required property int index
+                    // Premier emplacement qui n'est pas un dossier personnel
+                    readonly property bool systemStart: modelData.icon === "drive-harddisk-symbolic"
+                        && modelData.url.toString() === "file:///"
 
-                    contentItem: Text {
-                        leftPadding: window.compact ? 7 : 16
-                        rightPadding: 5
-                        text: place.text
-                        elide: Text.ElideRight
-                        verticalAlignment: Text.AlignVCenter
-                        color: place.selected ? Theme.inkColor : Theme.textColor
-                        font.pixelSize: window.compact ? 12 : 14
+                    width: placeList.width
+                    spacing: 4
+
+                    Text {
+                        visible: placeRow.index === 0 || placeRow.systemStart
+                        text: placeRow.index === 0 ? "Dossiers" : "Système"
+                        color: Theme.mutedTextColor
+                        font.pixelSize: Theme.fontSmall
+                        font.weight: Font.DemiBold
+                        leftPadding: 12
+                        topPadding: placeRow.index === 0 ? 2 : 12
+                        bottomPadding: 4
+                    }
+
+                    FilesButton {
+                        id: place
+
+                        width: parent.width
+                        quiet: true
+                        implicitHeight: Theme.controlHeight
+                        text: placeRow.modelData.name
+                        ToolTip.text: placeRow.modelData.name
+                        ToolTip.visible: hovered && label.truncated
+                        selected: !!window.directory
+                            && placeRow.modelData.url.toString() === window.directory.folder.toString()
+                        onClicked: window.directory?.openFolder(placeRow.modelData.url)
+
+                        contentItem: RowLayout {
+                            spacing: 8
+
+                            NIcon {
+                                Layout.leftMargin: window.compact ? 6 : 12
+                                source: "qrc:/qt/qml/NashiKit/icons/place-"
+                                    + window.placeGlyph(placeRow.modelData.icon) + ".svg"
+                                tint: place.selected ? Theme.inkColor : Theme.accentTextColor
+                                size: 18
+                                horizontalPadding: 0
+                                visible: !window.compact
+                            }
+
+                            Text {
+                                id: label
+
+                                Layout.fillWidth: true
+                                Layout.leftMargin: window.compact ? 7 : 0
+                                Layout.rightMargin: 5
+                                textFormat: Text.PlainText
+                                text: place.text
+                                elide: Text.ElideRight
+                                color: place.selected ? Theme.inkColor : Theme.textColor
+                                font.pixelSize: window.compact ? 12 : 13
+                            }
+                        }
                     }
                 }
             }
@@ -494,6 +594,8 @@ NWindow {
     component FileMenuSeparator: MenuSeparator {
         topPadding: 4
         bottomPadding: 4
+        leftPadding: 10
+        rightPadding: 10
         contentItem: Rectangle {
             implicitHeight: 1
             color: Theme.borderColor
@@ -504,7 +606,7 @@ NWindow {
         id: folderMenu
 
         FileMenuItem {
-            text: "＋ Ajouter une vue"
+            text: "Ajouter une vue"
             enabled: window.paneCount < 4
             onTriggered: window.setPaneCount(window.paneCount + 1)
         }
@@ -515,7 +617,7 @@ NWindow {
         }
         FileMenuSeparator {}
         FileMenuItem {
-            text: "＋ Nouveau dossier"
+            text: "Nouveau dossier"
             enabled: window.localFolder && !FileActions.busy
             onTriggered: window.newEntry(window.directory.folder, false)
         }
@@ -528,7 +630,7 @@ NWindow {
             }
         }
         FileMenuItem {
-            text: "↻ Actualiser"
+            text: "Actualiser"
             onTriggered: {
                 for (let i = 0; i < window.paneCount; ++i)
                     panes.itemAt(i)?.directory.reload()

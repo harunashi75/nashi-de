@@ -4,24 +4,24 @@ import QtQuick.Controls
 MenuItem {
     id: item
 
-    implicitHeight: Theme.controlHeight
+    implicitHeight: visible ? WindowMetrics.MenuItemHeight : 0
     leftPadding: 12
     rightPadding: 12
     hoverEnabled: true
 
     contentItem: Text {
-        leftPadding: item.checkable ? 22 : 0
+        rightPadding: item.checkable ? 22 : 0
         textFormat: Text.PlainText
         text: item.text
         color: Theme.textColor
         opacity: item.enabled ? 1 : Theme.disabledOpacity
-        font.pixelSize: Theme.fontBody
+        font.pixelSize: WindowMetrics.MenuFontSize
         elide: Text.ElideRight
         verticalAlignment: Text.AlignVCenter
     }
 
     indicator: Text {
-        x: item.leftPadding
+        x: item.width - width - item.rightPadding
         anchors.verticalCenter: parent.verticalCenter
         visible: item.checkable && item.checked
         text: "✓"
@@ -30,7 +30,7 @@ MenuItem {
     }
 
     background: Rectangle {
-        radius: Theme.radiusMenuItem
+        radius: WindowMetrics.MenuItemRadius
         color: item.highlighted || item.hovered ? Theme.surfaceColor : "transparent"
     }
 }

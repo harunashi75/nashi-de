@@ -56,6 +56,19 @@ qt_add_qml_module(nashi-kit
         icons/app-settings.svg
         icons/window-maximize.svg
         icons/window-restore.svg
+        icons/window-minimize.svg
+        icons/window-close.svg
+        icons/window-menu.svg
+        icons/place-home.svg
+        icons/place-documents.svg
+        icons/place-pictures.svg
+        icons/place-music.svg
+        icons/place-download.svg
+        icons/place-desktop.svg
+        icons/place-videos.svg
+        icons/place-drive.svg
+        icons/place-trash.svg
+        icons/place-folder.svg
 
     QML_FILES
         Theme.qml

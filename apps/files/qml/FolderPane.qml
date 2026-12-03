@@ -32,10 +32,10 @@ Rectangle {
     signal error(string message)
 
     // Maquette : .folder-pane (liseré gris #8884, accent si active)
-    radius: 20
-    color: Theme.panelColor
-    border.width: activePane ? 2 : 1
-    border.color: activePane || paneDrop.containsDrag ? Theme.accentColor : Theme.withAlpha("#888888", 0.27)
+    radius: Theme.radiusCard
+    color: Theme.surfaceColor
+    border.width: paneDrop.containsDrag ? 2 : activePane && canClose ? 1 : 0
+    border.color: paneDrop.containsDrag ? Theme.accentColor : Theme.withAlpha(Theme.accentColor, 0.7)
 
     Drag.dragType: Drag.Automatic
     Drag.source: dragSource
@@ -198,7 +198,7 @@ Rectangle {
         NIcon {
             anchors.centerIn: parent
             name: visual.folderGlyph ? "" : visual.iconName
-            source: visual.folderGlyph ? "qrc:/qt/qml/NashiKit/icons/app-files.svg" : ""
+            source: visual.folderGlyph ? "qrc:/qt/qml/NashiKit/icons/place-folder.svg" : ""
             tint: visual.folderGlyph ? Theme.accentTextColor : "transparent"
             horizontalPadding: 0
             size: visual.iconSize
@@ -239,8 +239,8 @@ Rectangle {
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: pane.compact ? 5 : 8
-        anchors.topMargin: pane.compact ? 6 : 10
+        anchors.margins: pane.compact ? 8 : 14
+        anchors.topMargin: pane.compact ? 8 : 12
         spacing: pane.compact && pane.listMode ? 4 : 7
 
         RowLayout {
@@ -478,10 +478,12 @@ Rectangle {
                     anchors.rightMargin: anchors.leftMargin
                     anchors.topMargin: pane.listMode ? 1 : 3
                     anchors.bottomMargin: anchors.topMargin
-                    radius: pane.listMode ? 7 : 13
-                    color: entry.selected || folderDrop.containsDrag ? Theme.accentSoftColor : Theme.surfaceColor
+                    radius: pane.listMode ? 10 : Theme.radiusControl
+                    color: entry.selected || folderDrop.containsDrag ? Theme.accentSoftColor
+                        : pointer.containsMouse ? Theme.surfaceHoverColor
+                        : pane.listMode ? "transparent" : Theme.panelColor
                     border.width: folderDrop.containsDrag ? 2
-                        : entry.selected || entry.keyboardCurrent || pointer.containsMouse ? 1 : 0
+                        : entry.selected || entry.keyboardCurrent ? 1 : 0
                     border.color: Theme.accentColor
 
                     Loader {
@@ -500,10 +502,11 @@ Rectangle {
 
                                 EntryIcon {
                                     Layout.alignment: Qt.AlignHCenter
-                                    Layout.preferredWidth: hasPreview ? Math.min(56, tile.width - 8) : 26
-                                    Layout.preferredHeight: hasPreview ? 44 : 26
+                                    Layout.preferredWidth: hasPreview ? Math.min(56, tile.width - 8) : 34
+                                    Layout.preferredHeight: hasPreview ? 44 : 34
                                     iconName: entry.iconName
-                                    iconSize: 26
+                                    iconSize: entry.isDirectory ? 34 : 28
+                                    folderGlyph: entry.isDirectory
                                     preview: entry.filePreview
                                 }
 

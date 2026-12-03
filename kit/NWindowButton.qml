@@ -5,11 +5,16 @@ import QtQuick
 Rectangle {
     id: button
 
-    property string glyph: ""
     property url iconSource: ""
     property bool danger: false
 
     signal clicked()
+
+    activeFocusOnTab: true
+    border.width: activeFocus ? 2 : 0
+    border.color: Theme.accentTextColor
+    Keys.onSpacePressed: clicked()
+    Keys.onReturnPressed: clicked()
 
     Accessible.role: Accessible.Button
     Accessible.onPressAction: button.clicked()
@@ -30,26 +35,13 @@ Rectangle {
         }
     }
 
-    Text {
-        visible: !icon.visible
-        anchors.centerIn: parent
-
-        text: button.glyph
-        color: mouse.containsMouse && button.danger
-            ? Theme.dangerColor
-            : Theme.textColor
-        font.pixelSize: button.glyph === "×" ? 17 : 13
-        font.weight: Font.Medium
-    }
-
     NIcon {
         id: icon
 
         anchors.centerIn: parent
-        visible: button.iconSource.toString() !== ""
         source: button.iconSource
-        tint: Theme.textColor
-        size: WindowMetrics.MaximizeIconSize
+        tint: mouse.containsMouse && button.danger ? Theme.dangerColor : Theme.textColor
+        size: WindowMetrics.TitleGlyphSize
         horizontalPadding: 0
         Accessible.ignored: true
     }

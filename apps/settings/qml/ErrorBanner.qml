@@ -62,7 +62,8 @@ Rectangle {
         }
 
         NWindowButton {
-            glyph: "×"
+            iconSource: "qrc:/qt/qml/NashiKit/icons/window-close.svg"
+            Accessible.name: "Masquer le message"
             danger: true
             onClicked: banner.message = ""
         }

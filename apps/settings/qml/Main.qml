@@ -257,35 +257,33 @@ NWindow {
                         text: group.modelData.title
                     }
 
-                    GridLayout {
+                    // Tuiles carrées : mêmes colonnes et même taille dans
+                    // toutes les catégories, quelle que soit la largeur.
+                    Grid {
                         id: cards
 
+                        readonly property int minimumSide: 156
+                        readonly property real side: Math.floor((width - (columns - 1) * spacing) / columns)
+
                         Layout.fillWidth: true
-                        columns: Math.min(group.modelData.pages.length, Math.max(1, Math.floor((width + 9) / 229)))
-                        columnSpacing: 9
-                        rowSpacing: 9
-                        uniformCellWidths: true
+                        Layout.bottomMargin: 8
+                        columns: Math.max(1, Math.floor((width + spacing) / (minimumSide + spacing)))
+                        spacing: 9
 
                         Repeater {
                             model: group.modelData.pages
 
                             delegate: NavItem {
                                 required property var modelData
-                                required property int index
 
-                                Layout.fillWidth: true
-                                Layout.minimumWidth: 0
-                                Layout.preferredWidth: 220
-                                Layout.column: index % cards.columns
-                                Layout.row: Math.floor(index / cards.columns)
-
+                                width: cards.side
+                                height: cards.side
                                 text: modelData.title
                                 summary: modelData.summary
                                 iconSource: "qrc:/qt/qml/NashiKit/icons/settings-" + modelData.icon + ".svg"
                                 onClicked: window.navigate(modelData.id)
                             }
                         }
-
                     }
                 }
             }

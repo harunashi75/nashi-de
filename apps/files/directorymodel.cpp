@@ -322,7 +322,7 @@ void DirectoryModel::startPreviews()
     if (items.isEmpty())
         return;
 
-    m_previewJob = KIO::filePreview(items, QSize(96, 96));
+    m_previewJob = KIO::filePreview(items, QSize(128, 128));
     connect(m_previewJob, &KIO::PreviewJob::gotPreview, this, [this](const KFileItem &item, const QPixmap &preview) {
         storePreview(item.url(), preview.toImage());
     });

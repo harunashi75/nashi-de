@@ -97,6 +97,26 @@ Rectangle {
         selectedRows = selection
     }
 
+    // Sélection des tuiles touchées par le rectangle (coordonnées du contenu).
+    // La géométrie est calculée : les entrées hors écran n’ont pas de delegate.
+    function selectArea(area: rect, base: var, toggle: bool) {
+        const columns = Math.max(1, Math.round(grid.width / grid.cellWidth))
+        const inset = listMode ? 1 : grid.tileMargin
+        const selection = new Set(base)
+        for (let i = 0; i < grid.count; ++i) {
+            const x = (i % columns) * grid.cellWidth
+            const y = grid.originY + Math.floor(i / columns) * grid.cellHeight
+            if (area.x + area.width < x + inset || area.x > x + grid.cellWidth - inset
+                    || area.y + area.height < y + inset || area.y > y + grid.cellHeight - inset)
+                continue
+            if (toggle && base.has(i))
+                selection.delete(i)
+            else
+                selection.add(i)
+        }
+        selectedRows = selection
+    }
+
     function sortBy(column: int) {
         activateGrid()
         const selection = selectedUrls
@@ -362,8 +382,11 @@ Rectangle {
 
             Layout.fillWidth: true
             Layout.fillHeight: true
-            cellWidth: pane.listMode ? width : width / Math.max(1, Math.floor(width / (pane.compact ? 72 : 96)))
-            cellHeight: pane.listMode ? (pane.compact ? 28 : 34) : 92
+            // Mêmes tailles que Dolphin par défaut (64 px), réduites en vue compacte
+            readonly property int iconExtent: pane.compact ? 48 : 64
+            readonly property int tileMargin: 4
+            cellWidth: pane.listMode ? width : width / Math.max(1, Math.floor(width / (pane.compact ? 92 : 120)))
+            cellHeight: pane.listMode ? (pane.compact ? 28 : 34) : iconExtent + 54
             clip: true
             currentIndex: -1
             keyNavigationEnabled: false
@@ -374,6 +397,28 @@ Rectangle {
             MouseArea {
                 id: backgroundPointer
 
+                property bool banding: false
+                property point start
+                property var baseSelection: new Set()
+                property bool toggle: false
+
+                // Rectangle tiré depuis le point de départ jusqu’au pointeur
+                function updateBand() {
+                    const x = Math.max(0, Math.min(width, mouseX)) + grid.contentX
+                    const y = Math.max(0, Math.min(height, mouseY)) + grid.contentY
+                    band.x = Math.min(start.x, x)
+                    band.y = Math.min(start.y, y)
+                    band.width = Math.abs(x - start.x)
+                    band.height = Math.abs(y - start.y)
+                    pane.selectArea(Qt.rect(band.x, band.y, band.width, band.height), baseSelection, toggle)
+                }
+
+                function endBand() {
+                    if (banding && pane.selectedRows.size > 0)
+                        pane.selectionAnchor = pane.selectedRows.values().next().value
+                    banding = false
+                }
+
                 parent: grid.contentItem
                 x: grid.contentX
                 y: grid.contentY
@@ -381,14 +426,72 @@ Rectangle {
                 height: grid.height
                 z: -1
                 acceptedButtons: Qt.LeftButton | Qt.RightButton
-                onClicked: mouse => {
+                preventStealing: true
+                onPressed: mouse => {
                     pane.activateGrid()
-                    pane.clearSelection()
+                    if (mouse.button !== Qt.LeftButton)
+                        return
+                    toggle = (mouse.modifiers & Qt.ControlModifier) !== 0
+                    if (!toggle && (mouse.modifiers & Qt.ShiftModifier) === 0)
+                        pane.clearSelection()
+                    baseSelection = new Set(pane.selectedRows)
+                    start = Qt.point(mouse.x + grid.contentX, mouse.y + grid.contentY)
+                }
+                onPositionChanged: mouse => {
+                    if ((pressedButtons & Qt.LeftButton) === 0)
+                        return
+                    const threshold = Application.styleHints.startDragDistance
+                    if (!banding && Math.abs(mouse.x + grid.contentX - start.x) < threshold
+                            && Math.abs(mouse.y + grid.contentY - start.y) < threshold)
+                        return
+                    banding = true
+                    updateBand()
+                }
+                onReleased: endBand()
+                onCanceled: endBand()
+                onClicked: mouse => {
                     if (mouse.button === Qt.RightButton) {
+                        pane.clearSelection()
                         const point = backgroundPointer.mapToItem(pane, mouse.x, mouse.y)
                         pane.backgroundContextRequested(point.x, point.y)
                     }
                 }
+            }
+
+            // La vue peut aussi défiler à la molette pendant la sélection
+            onContentYChanged: {
+                if (backgroundPointer.banding)
+                    Qt.callLater(() => {
+                        if (backgroundPointer.banding)
+                            backgroundPointer.updateBand()
+                    })
+            }
+
+            // Défilement automatique quand le pointeur sort en haut ou en bas
+            Timer {
+                interval: 30
+                repeat: true
+                running: backgroundPointer.banding
+                    && (backgroundPointer.mouseY < 0 || backgroundPointer.mouseY > grid.height)
+                onTriggered: {
+                    const overshoot = backgroundPointer.mouseY < 0
+                        ? backgroundPointer.mouseY : backgroundPointer.mouseY - grid.height
+                    const bottom = grid.originY + Math.max(0, grid.contentHeight - grid.height)
+                    grid.contentY = Math.max(grid.originY,
+                        Math.min(bottom, grid.contentY + Math.max(-24, Math.min(24, overshoot))))
+                }
+            }
+
+            Rectangle {
+                id: band
+
+                parent: grid.contentItem
+                z: 2
+                visible: backgroundPointer.banding
+                color: Theme.withAlpha(Theme.accentColor, 0.2)
+                border.width: 1
+                border.color: Theme.accentColor
+                radius: 3
             }
 
             Keys.onPressed: event => {
@@ -474,9 +577,9 @@ Rectangle {
                     id: tile
 
                     anchors.fill: parent
-                    anchors.leftMargin: pane.listMode ? 2 : 3
+                    anchors.leftMargin: pane.listMode ? 2 : grid.tileMargin
                     anchors.rightMargin: anchors.leftMargin
-                    anchors.topMargin: pane.listMode ? 1 : 3
+                    anchors.topMargin: pane.listMode ? 1 : grid.tileMargin
                     anchors.bottomMargin: anchors.topMargin
                     radius: pane.listMode ? 10 : Theme.radiusControl
                     color: entry.selected || folderDrop.containsDrag ? Theme.accentSoftColor
@@ -502,10 +605,11 @@ Rectangle {
 
                                 EntryIcon {
                                     Layout.alignment: Qt.AlignHCenter
-                                    Layout.preferredWidth: hasPreview ? Math.min(56, tile.width - 8) : 34
-                                    Layout.preferredHeight: hasPreview ? 44 : 34
+                                    Layout.preferredWidth: hasPreview ? Math.min(grid.iconExtent + 16, tile.width - 8)
+                                        : grid.iconExtent
+                                    Layout.preferredHeight: grid.iconExtent
                                     iconName: entry.iconName
-                                    iconSize: entry.isDirectory ? 34 : 28
+                                    iconSize: grid.iconExtent
                                     folderGlyph: entry.isDirectory
                                     preview: entry.filePreview
                                 }

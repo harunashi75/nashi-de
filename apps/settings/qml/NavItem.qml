@@ -10,8 +10,7 @@ Button {
     property string summary
     property url iconSource
 
-    implicitHeight: 77
-    padding: 15
+    padding: 12
     hoverEnabled: true
     Accessible.description: summary
 
@@ -22,33 +21,37 @@ Button {
         border.color: Theme.accentColor
     }
 
-    contentItem: RowLayout {
-        spacing: 12
-
-        Rectangle {
-            Layout.preferredWidth: 43
-            Layout.preferredHeight: 43
-            radius: 16
-            color: Qt.tint(Theme.panelColor, Theme.withAlpha(Theme.accentColor, 0.19))
-
-            NIcon {
-                anchors.centerIn: parent
-                source: card.iconSource
-                tint: Theme.accentTextColor
-                size: 21
-            }
-        }
-
+    contentItem: Item {
         ColumnLayout {
-            Layout.fillWidth: true
-            spacing: 4
+            anchors.centerIn: parent
+            width: parent.width
+            spacing: 6
+
+            Rectangle {
+                Layout.alignment: Qt.AlignHCenter
+                Layout.preferredWidth: 48
+                Layout.preferredHeight: 48
+                radius: 17
+                color: Qt.tint(Theme.panelColor, Theme.withAlpha(Theme.accentColor, 0.19))
+
+                NIcon {
+                    anchors.centerIn: parent
+                    source: card.iconSource
+                    tint: Theme.accentTextColor
+                    size: 24
+                }
+            }
 
             Text {
                 Layout.fillWidth: true
+                Layout.topMargin: 2
                 text: card.text
                 color: Theme.textColor
-                font.pixelSize: 14
+                font.pixelSize: 13
                 font.weight: Font.DemiBold
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WordWrap
+                maximumLineCount: 2
                 elide: Text.ElideRight
             }
 
@@ -57,14 +60,11 @@ Button {
                 text: card.summary
                 color: Theme.mutedTextColor
                 font.pixelSize: 11
+                horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WordWrap
+                maximumLineCount: 3
+                elide: Text.ElideRight
             }
-        }
-
-        Text {
-            text: "›"
-            color: Theme.mutedTextColor
-            font.pixelSize: 20
         }
     }
 }

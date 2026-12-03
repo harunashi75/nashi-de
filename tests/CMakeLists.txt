@@ -77,3 +77,7 @@ set_tests_properties(terminal PROPERTIES
 add_executable(tst_calendar tst_calendar.cpp)
 target_link_libraries(tst_calendar PRIVATE nashi-calendar-store Qt6::Test)
 add_test(NAME calendar COMMAND tst_calendar)
+
+add_executable(tst_calculator tst_calculator.cpp)
+target_link_libraries(tst_calculator PRIVATE nashi-calculator-logic Qt6::Test)
+add_test(NAME calculator COMMAND tst_calculator)

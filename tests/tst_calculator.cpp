@@ -1,0 +1,75 @@
+#include "calculator.h"
+
+#include <QTemporaryDir>
+#include <QTest>
+
+class CalculatorTest : public QObject
+{
+    Q_OBJECT
+
+    static void type(Calculator &calculator, const QString &keys)
+    {
+        for (const QChar key : keys)
+            calculator.press(key);
+    }
+
+private slots:
+    void evaluates_data()
+    {
+        QTest::addColumn<QString>("expression");
+        QTest::addColumn<QString>("result");
+        QTest::newRow("priority") << "2+3*4" << "14";
+        QTest::newRow("brackets") << "(2+3)*4" << "20";
+        QTest::newRow("rounding") << "0.1+0.2" << "0.3";
+        QTest::newRow("percent") << "200*15%" << "30";
+        QTest::newRow("unary") << "-(5)+-2" << "-7";
+        QTest::newRow("negative zero") << "-(0)" << "0";
+        QTest::newRow("exponent") << "1e+15*2" << "2e+15";
+        QTest::newRow("division by zero") << "1/0" << "";
+        QTest::newRow("incomplete") << "2+" << "";
+        QTest::newRow("unclosed") << "(2" << "";
+        QTest::newRow("two dots") << "1.2.3" << "";
+        QTest::newRow("implicit product") << "2(3)" << "";
+    }
+
+    void evaluates()
+    {
+        QFETCH(QString, expression);
+        QFETCH(QString, result);
+        QCOMPARE(Calculator::evaluate(expression).value_or(QString()), result);
+    }
+
+    void keysAndHistory()
+    {
+        QTemporaryDir dir;
+        const QString path = dir.filePath("history.ini");
+        Calculator calculator(path);
+        type(calculator, "6*7=");
+        QCOMPARE(calculator.display(), "42");
+        QCOMPARE(calculator.previous(), "6×7 =");
+        type(calculator, "+1="); // un opérateur continue le résultat
+        QCOMPARE(calculator.display(), "43");
+        type(calculator, "5"); // un chiffre recommence
+        QCOMPARE(calculator.display(), "5");
+        calculator.press("±");
+        QCOMPARE(calculator.display(), "−(5)");
+        type(calculator, "C1/0=");
+        QCOMPARE(calculator.display(), "Erreur");
+        calculator.press("⌫");
+        QCOMPARE(calculator.display(), "0");
+
+        type(calculator, "05+00.5+100");
+        QCOMPARE(calculator.display(), "5+0,5+100");
+        type(calculator, "C");
+
+        Calculator reread(path);
+        QCOMPARE(reread.history().size(), 2);
+        reread.recall(1);
+        QCOMPARE(reread.display(), "42");
+        reread.clearHistory();
+        QVERIFY(Calculator(path).history().isEmpty());
+    }
+};
+
+QTEST_GUILESS_MAIN(CalculatorTest)
+#include "tst_calculator.moc"

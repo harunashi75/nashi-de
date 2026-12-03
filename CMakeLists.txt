@@ -327,6 +327,7 @@ add_subdirectory(apps/settings)
 add_subdirectory(apps/terminal)
 add_subdirectory(apps/files)
 add_subdirectory(apps/calendar)
+add_subdirectory(apps/calculator)
 
 # ============================================================
 # Tests : cmake --build build && ctest --test-dir build

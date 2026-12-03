@@ -52,6 +52,7 @@ qt_add_qml_module(nashi-kit
         icons/shell-sun.svg
         icons/shell-mute.svg
         icons/shell-battery.svg
+        icons/app-calculator.svg
         icons/app-calendar.svg
         icons/app-files.svg
         icons/app-settings.svg

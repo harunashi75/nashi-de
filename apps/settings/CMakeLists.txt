@@ -113,7 +113,6 @@ target_compile_features(nashi-settings PRIVATE cxx_std_20)
 target_compile_definitions(nashi-settings
     PRIVATE
         NASHI_VERSION="${PROJECT_VERSION}"
-        NASHI_LOGIN_BACKGROUND="${CMAKE_INSTALL_FULL_DATADIR}/nashi/login/nashi-login.jpg"
 )
 
 # Entrée de menu : l'app apparaît dans la Library et la recherche

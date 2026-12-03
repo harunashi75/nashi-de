@@ -209,20 +209,13 @@ include(GNUInstallDirs)
 
 set(NASHI_DATA_DIR "${CMAKE_INSTALL_DATADIR}/nashi")
 
-# Les gestionnaires de connexion (SDDM, Plasma Login Manager…) ne
-# lisent pas tous /usr/local/share : par défaut, la session va dans
-# /usr/share quel que soit le préfixe. Un paquet avec le préfixe /usr
-# n'y voit aucune différence.
+# Les gestionnaires de connexion ne lisent pas tous /usr/local/share :
+# par défaut, la session va dans /usr/share quel que soit le préfixe.
+# Un paquet avec le préfixe /usr n'y voit aucune différence.
 set(NASHI_WAYLAND_SESSIONS_DIR
     "/usr/share/wayland-sessions"
     CACHE PATH
     "Dossier des sessions Wayland lu par le gestionnaire de connexion"
-)
-
-set(NASHI_SDDM_THEMES_DIR
-    "/usr/share/sddm/themes"
-    CACHE PATH
-    "Dossier des thèmes lu par SDDM"
 )
 
 # Indice pour l'agent polkit ; nashi-session-run essaie aussi les
@@ -289,18 +282,6 @@ install(PROGRAMS ${CMAKE_CURRENT_BINARY_DIR}/session/nashi-session-run
 
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/session/nashi.desktop
     DESTINATION ${NASHI_WAYLAND_SESSIONS_DIR}
-)
-
-install(DIRECTORY session/login/sddm/
-    DESTINATION ${NASHI_SDDM_THEMES_DIR}/nashi
-)
-
-install(FILES kit/NWallpaper.qml
-    DESTINATION ${NASHI_SDDM_THEMES_DIR}/nashi
-)
-
-install(FILES session/login/nashi-login.jpg
-    DESTINATION ${NASHI_DATA_DIR}/login
 )
 
 install(DIRECTORY data/themes/cursor/

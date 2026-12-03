@@ -31,8 +31,6 @@ Ce qui est installé (préfixe `/usr/local` par défaut) :
 | schémas de couleurs KDE | `share/color-schemes/Nashi*.colors` |
 | licence | `share/licenses/nashi-desktop/LICENSE` |
 | entrée de session | `/usr/share/wayland-sessions/nashi.desktop` |
-| thème de connexion Nashi pour SDDM Qt 6 | `/usr/share/sddm/themes/nashi/` |
-| fond de connexion pour Plasma Login Manager | `share/nashi/login/nashi-login.jpg` |
 | curseurs Nashi | `share/icons/Nashi/` |
 | décorations de fenêtre Nashi | `share/aurorae/themes/Nashi/` |
 
@@ -41,7 +39,6 @@ Tout se règle à la configuration :
 - `-DCMAKE_INSTALL_PREFIX=/usr` : autre préfixe (paquet de distribution) ;
 - `-DNASHI_WAYLAND_SESSIONS_DIR=…` : autre dossier de sessions (par
   défaut `/usr/share/wayland-sessions`) ;
-- Le dossier des thèmes SDDM se règle avec `-DNASHI_SDDM_THEMES_DIR=…`.
 - `DESTDIR=… cmake --install build` : installation dans un dossier
   d'empaquetage.
 
@@ -201,31 +198,11 @@ restent dans Plasma, et les services déjà pris en charge par la session
 gardent leur démarrage propre. `NASHI_SKIP_AUTOSTART=1` désactive le
 lancement des applications pour un essai de session.
 
-## Écran de connexion
+## Écrans de connexion et de verrouillage
 
-### Avec Plasma Login Manager
-
-Dans **Nashi Settings → Démarrage → Écran de connexion**, copier le chemin
-du fond Nashi et ouvrir **Configurer**. Dans le module, sélectionner le
-type de fond **Image**, ajouter l'image depuis ce chemin, puis appliquer.
-L'interface de connexion de Plasma utilise alors le fond Nashi.
-
-### Avec SDDM Qt 6
-
-Le thème Nashi fournit son propre formulaire de connexion. SDDM gère
-l'authentification et le lancement de la session. Si SDDM Qt 6 est le
-gestionnaire de connexion du système, sélectionner le thème `nashi`
-en ajoutant ce réglage dans `/etc/sddm.conf.d/50-nashi.conf`.
-
-    [Theme]
-    Current=nashi
-
-Le thème prend effet au prochain démarrage de SDDM. Le greeter Qt 6 de
-la distribution permet de tester le rendu dans une fenêtre.
-
-    sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/nashi
-
-Le binaire peut s'appeler `sddm-greeter` sur certaines distributions.
+Nashi ne fournit pas d'écran propre : la session utilise ceux de KDE
+(Plasma Login Manager et KScreenLocker). Le fond d'écran de chacun se
+choisit dans leurs réglages (`kcm_plasmalogin`, `kcm_screenlocker`).
 
 ## Curseurs et décorations de fenêtre
 

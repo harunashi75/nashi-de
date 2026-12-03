@@ -34,35 +34,14 @@ ColumnLayout {
         SettingRow {
             divider: true
             title: "Écran de connexion"
-            description: "Dans Plasma Login Manager, choisir le type Image puis ajouter le fond Nashi."
+            description: "Géré par KDE (Plasma Login Manager)."
             iconName: "preferences-system-login-symbolic"
 
-            RowLayout {
-                NButton {
-                    id: copyPath
-                    text: "Copier le chemin"
-                    onClicked: {
-                        if (StartupSettings.copyLoginBackgroundPath()) {
-                            text = "Chemin copié"
-                            resetCopyText.restart()
-                        } else {
-                            errorBanner.show("Le fond Nashi n’est pas installé.")
-                        }
-                    }
-
-                    Timer {
-                        id: resetCopyText
-                        interval: 2200
-                        onTriggered: copyPath.text = "Copier le chemin"
-                    }
-                }
-
-                NButton {
-                    text: "Configurer"
-                    onClicked: {
-                        if (!StartupSettings.openLogin())
-                            errorBanner.show("Impossible d’ouvrir les réglages de Plasma Login Manager.")
-                    }
+            NButton {
+                text: "Configurer"
+                onClicked: {
+                    if (!StartupSettings.openLogin())
+                        errorBanner.show("Impossible d’ouvrir les réglages de Plasma Login Manager.")
                 }
             }
         }

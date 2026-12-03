@@ -215,11 +215,23 @@ Rectangle {
         property bool folderGlyph: false
         readonly property bool hasPreview: pane.showPreviews && thumbnail.hasImage
 
+        // Glyphe selon le type MIME ; vide : icône du thème (.desktop…)
+        readonly property string glyph: {
+            if (folderGlyph || iconName.startsWith("folder") || iconName === "inode-directory")
+                return "place-folder"
+            if (/zip|tar|compress|archive|package|-7z|-rar/.test(iconName))
+                return "file-archive"
+            const kind = /^(text|image|audio|video)-/.exec(iconName)
+            if (kind)
+                return "file-" + kind[1]
+            return /^(application|unknown)/.test(iconName) ? "file-generic" : ""
+        }
+
         NIcon {
             anchors.centerIn: parent
-            name: visual.folderGlyph ? "" : visual.iconName
-            source: visual.folderGlyph ? "qrc:/qt/qml/NashiKit/icons/place-folder.svg" : ""
-            tint: visual.folderGlyph ? Theme.accentTextColor : "transparent"
+            name: visual.glyph !== "" ? "" : visual.iconName
+            source: visual.glyph !== "" ? "qrc:/qt/qml/NashiKit/icons/" + visual.glyph + ".svg" : ""
+            tint: visual.glyph !== "" ? Theme.accentTextColor : "transparent"
             horizontalPadding: 0
             size: visual.iconSize
             visible: !visual.hasPreview

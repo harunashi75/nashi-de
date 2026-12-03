@@ -178,12 +178,6 @@ if(Qt6WebEngineQuick_FOUND)
     target_compile_definitions(nashi-desktop PRIVATE NASHI_HAS_WEBENGINE)
 endif()
 
-qt_add_resources(nashi-desktop "nashi_settings_icon"
-    PREFIX "/nashi/icons"
-    BASE "apps/settings/icons"
-    FILES apps/settings/icons/org.nashi.Settings.svg
-)
-
 target_include_directories(nashi-desktop
     PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/src

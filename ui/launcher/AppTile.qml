@@ -71,22 +71,18 @@ Item {
                 radius: 17
                 color: Qt.tint(Theme.panelColor, Theme.withAlpha(Theme.accentColor, 0.13))
 
-                // Icône : nom de thème ou chemin absolu
-                Button {
+                // Icône : glyphe Nashi à l'accent, sinon nom de thème
+                // ou chemin absolu, en couleurs
+                NIcon {
                     anchors.centerIn: parent
 
-                    width: 44
-                    height: 44
+                    readonly property bool path: tile.appIcon.startsWith("/")
 
-                    icon.name: tile.appIcon.startsWith("/") ? "" : tile.appIcon
-                    icon.source: tile.appIcon.startsWith("/") ? "file://" + tile.appIcon : ""
-
-                    icon.width: 34
-                    icon.height: 34
-                    icon.color: "transparent"
-
-                    background: null
-                    enabled: false
+                    name: path ? "" : tile.appIcon
+                    source: path ? "file://" + tile.appIcon : ""
+                    size: glyph !== "" ? 28 : 34
+                    horizontalPadding: 0
+                    tint: glyph !== "" ? Theme.accentTextColor : "transparent"
                 }
 
                 // Favori

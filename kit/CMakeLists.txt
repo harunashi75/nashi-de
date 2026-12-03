@@ -52,6 +52,37 @@ qt_add_qml_module(nashi-kit
         icons/shell-sun.svg
         icons/shell-mute.svg
         icons/shell-battery.svg
+        icons/app-terminal.svg
+        icons/shell-moon.svg
+        icons/shell-bell-off.svg
+        icons/shell-wired.svg
+        icons/shell-wifi-good.svg
+        icons/shell-wifi-ok.svg
+        icons/shell-wifi-weak.svg
+        icons/shell-volume-low.svg
+        icons/shell-volume-medium.svg
+        icons/shell-battery-charging.svg
+        icons/action-refresh.svg
+        icons/action-lock.svg
+        icons/action-suspend.svg
+        icons/action-logout.svg
+        icons/action-restart.svg
+        icons/action-download.svg
+        icons/action-open.svg
+        icons/action-warning.svg
+        icons/action-run.svg
+        icons/action-login.svg
+        icons/device-headphones.svg
+        icons/device-mouse.svg
+        icons/device-phone.svg
+        icons/device-screensaver.svg
+        icons/device-app.svg
+        icons/file-generic.svg
+        icons/file-text.svg
+        icons/file-image.svg
+        icons/file-audio.svg
+        icons/file-video.svg
+        icons/file-archive.svg
         icons/app-calculator.svg
         icons/app-calendar.svg
         icons/app-files.svg

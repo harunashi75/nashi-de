@@ -518,7 +518,8 @@ void TerminalWindow::changeEvent(QEvent *event)
     QMainWindow::changeEvent(event);
     if (event->type() == QEvent::WindowStateChange && m_maximize) {
         updateMaximizeButton();
-        m_surface->setProperty("maximized", isMaximized());
+        // Pas « maximized » : propriété de QWidget en lecture seule
+        m_surface->setProperty("windowMaximized", isMaximized() || isFullScreen());
         restyle(m_surface);
     }
     if (event->type() == QEvent::ActivationChange && isActiveWindow() && m_current) {
@@ -1095,7 +1096,7 @@ void TerminalWindow::applyTheme()
 
     QString style = QStringLiteral(R"(
         QWidget#surface { background: %1; border: 1px solid %7; border-radius: @window; }
-        QWidget#surface[maximized="true"] { border: 0; border-radius: 0; }
+        QWidget#surface[windowMaximized="true"] { border: 0; border-radius: 0; }
         QLabel { color: %3; }
         QLabel#title { font-size: 14px; font-weight: 700; }
         QTabBar::tab { background: %2; color: %4; border: 1px solid transparent;

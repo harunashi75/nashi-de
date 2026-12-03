@@ -335,20 +335,20 @@ Rectangle {
                 Accessible.name: ToolTip.text
                 onClicked: sortMenu.open()
 
-                Menu {
+                NMenu {
                     id: sortMenu
 
                     x: otherSort.width - width
                     y: otherSort.height
 
-                    MenuItem {
+                    NMenuItem {
                         visible: !pane.showSizeColumn
                         height: visible ? implicitHeight : 0
                         text: "Taille" + (directory.sortColumn === DirectoryModel.Size
                             ? (directory.sortDescending ? " ↓" : " ↑") : "")
                         onTriggered: pane.sortBy(DirectoryModel.Size)
                     }
-                    MenuItem {
+                    NMenuItem {
                         text: "Date de modification" + (directory.sortColumn === DirectoryModel.Modified
                             ? (directory.sortDescending ? " ↓" : " ↑") : "")
                         onTriggered: pane.sortBy(DirectoryModel.Modified)
@@ -369,7 +369,7 @@ Rectangle {
             keyNavigationEnabled: false
             boundsBehavior: Flickable.StopAtBounds
 
-            ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded; width: 6 }
+            ScrollBar.vertical: NScrollBar {}
 
             MouseArea {
                 id: backgroundPointer

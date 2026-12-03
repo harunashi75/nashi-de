@@ -187,8 +187,7 @@ Rectangle {
 
             boundsBehavior: Flickable.StopAtBounds
 
-            ScrollBar.vertical: ScrollBar {
-                policy: ScrollBar.AsNeeded
+            ScrollBar.vertical: NScrollBar {
                 width: 6
             }
 

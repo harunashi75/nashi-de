@@ -67,7 +67,7 @@ Rectangle {
             spacing: 5
             model: ClipboardHistory.entries
             boundsBehavior: Flickable.StopAtBounds
-            ScrollBar.vertical: ScrollBar { width: 6 }
+            ScrollBar.vertical: NScrollBar {}
 
             delegate: RowLayout {
                 id: item

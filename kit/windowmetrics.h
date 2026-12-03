@@ -23,6 +23,14 @@ public:
         TitleButtonSize = 28,
         TitleButtonSpacing = 8,
         MaximizeIconSize = 13,
+
+        // Formes partagées avec le Terminal (maquette 1.3)
+        RadiusWindow = 26,
+        RadiusMenu = 20,
+        RadiusCard = 22,
+        RadiusControl = 16,
+        RadiusMenuItem = 14,
+        ControlHeight = 38,
     };
     Q_ENUM(Metric)
 };

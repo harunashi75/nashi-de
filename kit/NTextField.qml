@@ -9,6 +9,7 @@ TextField {
     property bool inCard: false
 
     implicitHeight: 40
+    opacity: enabled ? 1 : Theme.disabledOpacity
     leftPadding: 16
     rightPadding: 16
 

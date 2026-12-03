@@ -487,48 +487,9 @@ NWindow {
 
     // Menus de la maquette (.app-menu) : panneau arrondi, entrées
     // transparentes aux coins arrondis, surlignées par la surface
-    component FileMenu: Menu {
-        padding: 10
-        background: Rectangle {
-            implicitWidth: 260
-            radius: 20
-            color: Theme.panelColor
-            border.color: Theme.withAlpha("#888888", 0.2)
-        }
-    }
+    component FileMenu: NMenu {}
 
-    component FileMenuItem: MenuItem {
-        id: menuItem
-
-        implicitHeight: 38
-        leftPadding: 12
-        rightPadding: 12
-        hoverEnabled: true
-
-        contentItem: Text {
-            leftPadding: menuItem.checkable ? 22 : 0
-            textFormat: Text.PlainText
-            text: menuItem.text
-            color: Theme.textColor
-            opacity: menuItem.enabled ? 1 : 0.45
-            font.pixelSize: 14
-            elide: Text.ElideRight
-            verticalAlignment: Text.AlignVCenter
-        }
-        indicator: Text {
-            x: menuItem.leftPadding
-            anchors.verticalCenter: parent.verticalCenter
-            visible: menuItem.checkable
-            text: menuItem.checked ? "✓" : ""
-            color: Theme.accentTextColor
-            font.pixelSize: 14
-        }
-        arrow: null
-        background: Rectangle {
-            radius: 14
-            color: menuItem.highlighted ? Theme.surfaceColor : "transparent"
-        }
-    }
+    component FileMenuItem: NMenuItem {}
 
     component FileMenuSeparator: MenuSeparator {
         topPadding: 4
@@ -708,7 +669,7 @@ NWindow {
         onAccepted: window.directory?.openFolder(selectedFolder)
     }
 
-    Dialog {
+    NDialog {
         id: nameDialog
 
         property string operation: "folder"
@@ -738,10 +699,9 @@ NWindow {
             Accessible.name: placeholderText
             onAccepted: nameDialog.accept()
         }
-        background: Rectangle { radius: 22; color: Theme.panelColor; border.color: Theme.borderColor }
     }
 
-    Dialog {
+    NDialog {
         id: trashDialog
 
         property var targets: []
@@ -761,10 +721,9 @@ NWindow {
             color: Theme.textColor
             wrapMode: Text.WordWrap
         }
-        background: Rectangle { radius: 22; color: Theme.panelColor; border.color: Theme.borderColor }
     }
 
-    Dialog {
+    NDialog {
         id: emptyTrashDialog
 
         anchors.centerIn: parent
@@ -778,6 +737,5 @@ NWindow {
             color: Theme.textColor
             wrapMode: Text.WordWrap
         }
-        background: Rectangle { radius: 22; color: Theme.panelColor; border.color: Theme.borderColor }
     }
 }

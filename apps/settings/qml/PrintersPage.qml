@@ -26,7 +26,7 @@ ColumnLayout {
         function onFailed(message) { errorBanner.show(message) }
     }
 
-    Dialog {
+    NDialog {
         id: cancelJob
         anchors.centerIn: Overlay.overlay
         modal: true

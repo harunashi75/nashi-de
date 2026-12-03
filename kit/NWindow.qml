@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls
 import QtQuick.Window
 
 // Fenêtre d'app Nashi (maquette Nashi DE 1.1 : .window + .bar).
@@ -50,6 +51,41 @@ Window {
 
     minimumWidth: 480
     minimumHeight: 320
+
+    // Infobulle partagée par tous les « ToolTip.text » de la fenêtre
+    Item {
+        id: toolTipStyle
+
+        Component.onCompleted: {
+            const tip = toolTipStyle.ToolTip.toolTip
+            tip.padding = 8
+            tip.leftPadding = 12
+            tip.rightPadding = 12
+            tip.contentItem = toolTipText.createObject(toolTipStyle, { tip: tip })
+            tip.background = toolTipBackground.createObject(toolTipStyle)
+        }
+
+        Component {
+            id: toolTipText
+            Text {
+                property var tip
+                textFormat: Text.PlainText
+                text: tip.text
+                color: Theme.textColor
+                font.pixelSize: Theme.fontSmall
+                wrapMode: Text.Wrap
+            }
+        }
+
+        Component {
+            id: toolTipBackground
+            Rectangle {
+                radius: Theme.radiusMenuItem
+                color: Theme.surfaceHoverColor
+                border.color: Theme.borderColor
+            }
+        }
+    }
 
     Rectangle {
         id: frame

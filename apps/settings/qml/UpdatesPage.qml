@@ -19,7 +19,7 @@ ColumnLayout {
         function onFailed(message) { errorBanner.show(message) }
     }
 
-    Dialog {
+    NDialog {
         id: installConfirmation
         anchors.centerIn: Overlay.overlay
         width: Math.min(420, page.width - 24)

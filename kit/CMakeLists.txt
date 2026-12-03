@@ -68,6 +68,11 @@ qt_add_qml_module(nashi-kit
         NButton.qml
         NSegmented.qml
         NTextField.qml
+        NScrollBar.qml
+        NMenu.qml
+        NMenuItem.qml
+        NComboBox.qml
+        NDialog.qml
         NWallpaper.qml
 )
 

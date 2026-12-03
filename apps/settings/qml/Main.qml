@@ -50,36 +50,14 @@ NWindow {
         }
     }
 
-    Dialog {
+    NDialog {
         id: screenConfirmation
 
         anchors.centerIn: Overlay.overlay
         width: Math.min(420, window.width - 48)
-        padding: 20
         modal: true
         closePolicy: Popup.NoAutoClose
         title: "Conserver cette disposition ?"
-
-        palette.window: Theme.cardColor
-        palette.windowText: Theme.textColor
-        palette.button: Theme.surfaceColor
-        palette.buttonText: Theme.textColor
-
-        background: Rectangle {
-            radius: Theme.radiusMedium
-            color: Theme.cardColor
-            border.color: Theme.hairlineColor
-        }
-
-        header: Label {
-            text: screenConfirmation.title
-            color: Theme.textColor
-            font.pixelSize: 16
-            font.weight: Font.DemiBold
-            topPadding: 18
-            leftPadding: 20
-            rightPadding: 20
-        }
 
         contentItem: Text {
             text: "Rétablissement de l’affichage précédent dans "
@@ -89,19 +67,10 @@ NWindow {
             wrapMode: Text.WordWrap
         }
 
-        footer: DialogButtonBox {
-            background: Item {}
-            Button {
-                text: "Rétablir"
-                DialogButtonBox.buttonRole: DialogButtonBox.RejectRole
-            }
-            Button {
-                text: "Conserver"
-                highlighted: true
-                palette.highlight: Theme.accentColor
-                palette.highlightedText: Theme.inkColor
-                DialogButtonBox.buttonRole: DialogButtonBox.AcceptRole
-            }
+        standardButtons: Dialog.Ok | Dialog.Cancel
+        Component.onCompleted: {
+            standardButton(Dialog.Ok).text = "Conserver"
+            standardButton(Dialog.Cancel).text = "Rétablir"
         }
 
         onAccepted: window.screenController?.confirm()
@@ -233,13 +202,11 @@ NWindow {
             clip: true
             boundsBehavior: Flickable.StopAtBounds
 
-            ScrollBar.vertical: ScrollBar {
+            ScrollBar.vertical: NScrollBar {
                 parent: contentLayout.parent
                 x: contentLayout.x + flick.x + flick.width + 4
                 y: contentLayout.y + flick.y
                 height: flick.height
-                policy: ScrollBar.AsNeeded
-                width: 6
             }
 
             Loader {

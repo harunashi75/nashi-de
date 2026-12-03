@@ -13,7 +13,18 @@ Rectangle {
     implicitWidth: row.implicitWidth + 32
     implicitHeight: 38
 
-    radius: height / 2
+    radius: Theme.radiusControl
+    opacity: enabled ? 1 : Theme.disabledOpacity
+    border.width: activeFocus ? 2 : 0
+    border.color: primary ? Theme.textColor : Theme.accentTextColor
+
+    activeFocusOnTab: true
+    Accessible.role: Accessible.Button
+    Accessible.name: text
+    Accessible.onPressAction: button.clicked()
+    Keys.onSpacePressed: clicked()
+    Keys.onReturnPressed: clicked()
+    Keys.onEnterPressed: clicked()
 
     color: primary
         ? (mouse.pressed

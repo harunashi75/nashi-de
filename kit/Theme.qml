@@ -187,6 +187,22 @@ QtObject {
     readonly property int radiusXLarge: 32
     readonly property int radiusPill: 24
 
+    // Par usage : ce sont ceux à employer dans les composants
+    readonly property int radiusCard: WindowMetrics.RadiusCard
+    readonly property int radiusControl: WindowMetrics.RadiusControl
+    readonly property int radiusMenu: WindowMetrics.RadiusMenu
+    readonly property int radiusMenuItem: WindowMetrics.RadiusMenuItem
+    readonly property int controlHeight: WindowMetrics.ControlHeight
+
+    // Texte
+    readonly property int fontTitle: 27
+    readonly property int fontBody: 14
+    readonly property int fontSmall: 12
+    readonly property int fontCaption: 11
+
+    // États
+    readonly property real disabledOpacity: 0.45
+
     // ------------------------------------------------------------
     // Animations
     // ------------------------------------------------------------

@@ -6,9 +6,10 @@ Slider {
     id: control
 
     property color accent: Theme.accentColor
-    property color trackColor: Theme.surfaceColor
+    property color trackColor: Theme.surfaceHoverColor
 
     implicitHeight: 26
+    opacity: enabled ? 1 : Theme.disabledOpacity
 
     background: Rectangle {
         x: control.leftPadding
@@ -39,7 +40,7 @@ Slider {
 
         color: "white"
         border.width: 2
-        border.color: control.accent
+        border.color: control.visualFocus ? Theme.textColor : control.accent
 
         scale: control.pressed ? 1.12 : 1.0
 

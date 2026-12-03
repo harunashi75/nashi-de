@@ -10,6 +10,7 @@ Control {
     padding: 0
     focusPolicy: Qt.StrongFocus
     hoverEnabled: true
+    opacity: enabled ? 1 : Theme.disabledOpacity
 
     property bool checked: false
     Accessible.role: Accessible.CheckBox

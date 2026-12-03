@@ -10,8 +10,6 @@ NSlider {
 
     property string valueText: ""
 
-    trackColor: Theme.controlColor
-
     rightPadding: valueText === "" ? 6 : 52
 
     Text {

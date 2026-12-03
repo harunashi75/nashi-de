@@ -1064,30 +1064,30 @@ void TerminalWindow::applyTheme()
     const QString disabledAccent = QStringLiteral("rgba(%1, %2, %3, 105)")
         .arg(accentColor.red()).arg(accentColor.green()).arg(accentColor.blue());
 
-    setStyleSheet(QStringLiteral(R"(
-        QWidget#surface { background: %1; border: 1px solid %7; border-radius: 26px; }
+    QString style = QStringLiteral(R"(
+        QWidget#surface { background: %1; border: 1px solid %7; border-radius: @window; }
         QWidget#surface[maximized="true"] { border: 0; border-radius: 0; }
         QLabel { color: %3; }
         QLabel#title { font-size: 14px; font-weight: 700; }
         QTabBar::tab { background: %2; color: %4; border: 1px solid transparent;
-                       border-radius: 10px; padding: 6px 12px; margin-right: 4px; }
+                       border-radius: @item; padding: 6px 12px; margin-right: 4px; }
         QTabBar::tab:selected { border-color: %5; color: %3; }
         QTabBar::tab:hover { background: %6; }
         QLineEdit#terminalSearch { background: %2; color: %3; border: 1px solid %7;
-                                   border-radius: 10px; padding: 6px 10px; }
+                                   border-radius: @control; padding: 6px 10px; }
         QLabel#message, QLabel#status { color: %4; font-size: 12px; }
         QLabel#commandPrompt { color: %8; font-family: monospace; font-size: 13px; font-weight: 600; }
         QLabel#footer { color: %4; font-size: 11px; }
         QLabel#statusDot { background: #8bcba4; border-radius: 3px; }
         QLabel#statusDot[busy="true"] { background: %5; }
-        QFrame#commandBar, QFrame#outputPanel { background: %2; border: 1px solid transparent; border-radius: 22px; }
+        QFrame#commandBar, QFrame#outputPanel { background: %2; border: 1px solid transparent; border-radius: @card; }
         QFrame#commandBar[focused="true"] { border-color: %5; }
         QLineEdit#command { background: transparent; border: 0; color: %3; placeholder-text-color: %4;
                             selection-background-color: %5; selection-color: #21183d; font-size: 14px; }
         QPushButton#run { background: %5; border: 0; border-radius: 15px; }
         QPushButton#run:focus { border: 2px solid %8; }
         QPushButton#run:disabled { background: %9; color: %4; }
-        QPushButton#clear { background: %1; color: %3; border: 1px solid transparent; border-radius: 11px;
+        QPushButton#clear { background: %1; color: %3; border: 1px solid transparent; border-radius: @item;
                             padding: 5px 11px; font-size: 12px; }
         QPushButton#clear:hover { background: %6; }
         QPushButton#clear:focus { border-color: %5; }
@@ -1100,9 +1100,9 @@ void TerminalWindow::applyTheme()
         QToolButton#closeTab { background: transparent; border: 0; border-radius: 6px;
                                margin: 0 7px; font-size: 14px; }
         QToolButton#closeTab:hover, QToolButton#closeTab:pressed { background: %6; }
-        QFrame#terminalMenuPanel { background: %1; border: 1px solid %7; border-radius: 20px; }
+        QFrame#terminalMenuPanel { background: %1; border: 1px solid %7; border-radius: @menu; }
         QScrollArea#menuScroll, QWidget#menuContent { background: %1; border: 0; }
-        QPushButton#menuItem { background: transparent; color: %3; border: 1px solid transparent; border-radius: 12px;
+        QPushButton#menuItem { background: transparent; color: %3; border: 1px solid transparent; border-radius: @item;
                                padding: 4px 10px; text-align: left; font-size: 13px; }
         QPushButton#menuItem:hover { background: %2; }
         QPushButton#menuItem:focus { border-color: %5; }
@@ -1114,7 +1114,16 @@ void TerminalWindow::applyTheme()
         QFrame#outputPanel QScrollBar::sub-line:vertical { height: 0; }
         QFrame#outputPanel QScrollBar::add-page:vertical,
         QFrame#outputPanel QScrollBar::sub-page:vertical { background: transparent; }
-    )").arg(panel, surface, text, muted, accent, hover, border, prompt, disabledAccent));
+            QToolTip { background: %6; color: %3; border: 1px solid %7; padding: 6px 10px; }
+)").arg(panel, surface, text, muted, accent, hover, border, prompt, disabledAccent);
+    const std::pair<const char *, int> shapes[] = {
+        {"@window", WindowMetrics::RadiusWindow}, {"@menu", WindowMetrics::RadiusMenu},
+        {"@card", WindowMetrics::RadiusCard}, {"@control", WindowMetrics::RadiusControl},
+        {"@item", WindowMetrics::RadiusMenuItem},
+    };
+    for (const auto &[name, radius] : shapes)
+        style.replace(QLatin1String(name), QStringLiteral("%1px").arg(radius));
+    setStyleSheet(style);
 
     const qreal ratio = devicePixelRatioF();
     m_titleIcon->setPixmap(tintedGlyph(QStringLiteral(":/nashi/icons/glyph-terminal.svg"),

@@ -326,6 +326,7 @@ install(FILES LICENSE
 add_subdirectory(apps/settings)
 add_subdirectory(apps/terminal)
 add_subdirectory(apps/files)
+add_subdirectory(apps/calendar)
 
 # ============================================================
 # Tests : cmake --build build && ctest --test-dir build

@@ -73,3 +73,7 @@ set_tests_properties(terminal PROPERTIES
     ENVIRONMENT "LC_ALL=C.UTF-8;QT_QPA_PLATFORM=offscreen;DBUS_SESSION_BUS_ADDRESS=unix:path=/dev/null"
     TIMEOUT 45
 )
+
+add_executable(tst_calendar tst_calendar.cpp)
+target_link_libraries(tst_calendar PRIVATE nashi-calendar-store Qt6::Test)
+add_test(NAME calendar COMMAND tst_calendar)

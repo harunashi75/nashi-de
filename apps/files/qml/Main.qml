@@ -192,7 +192,7 @@ NWindow {
         ToolTip.visible: menuHover.hovered
         ToolTip.delay: 500
         HoverHandler { id: menuHover }
-        onClicked: folderMenu.popup(folderOptions, width - folderMenu.width, height + 8)
+        onClicked: folderMenu.visible ? folderMenu.close() : folderMenu.popup(folderOptions, width - folderMenu.width, height + 8)
     }
 
     ColumnLayout {
@@ -604,6 +604,9 @@ NWindow {
 
     FileMenu {
         id: folderMenu
+
+        // Un appui sur le bouton ne ferme pas : son clic s'en charge
+        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
 
         FileMenuItem {
             text: "Ajouter une vue"

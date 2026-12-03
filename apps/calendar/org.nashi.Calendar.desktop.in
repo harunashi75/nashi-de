@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Nashi Calendar
+GenericName=Calendrier
+Comment=Organiser ses événements
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-calendar
+Icon=org.nashi.Calendar
+Categories=Office;Calendar;Qt;
+Keywords=calendrier;agenda;événements;calendar;
+StartupWMClass=nashi-calendar

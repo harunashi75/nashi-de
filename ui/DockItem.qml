@@ -225,7 +225,14 @@ Item {
 
         acceptedButtons: Qt.LeftButton | Qt.RightButton
 
+        // Après un clic, l'info-bulle ne revient qu'au prochain survol
+        property bool dismissed: false
+
+        onExited: dismissed = false
+
         onClicked: function(event) {
+            dismissed = true
+
             if (event.button === Qt.RightButton)
                 itemRoot.contextRequested()
             else
@@ -237,6 +244,7 @@ Item {
         id: tip
 
         visible: mouseArea.containsMouse
+                 && !mouseArea.dismissed
                  && itemRoot.tooltipText !== ""
         delay: 350
         text: itemRoot.tooltipText

@@ -97,6 +97,7 @@ qt_add_executable(nashi-desktop
 
     src/qmlsingleton.h
     src/qmlsingletons.h
+    src/windowmask.h
 
     src/appfiltermodel.h
     src/appfiltermodel.cpp

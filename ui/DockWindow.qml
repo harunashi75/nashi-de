@@ -11,7 +11,9 @@ import NashiKit
 //  - "autohide" : caché, revient quand le pointeur touche le bord ;
 //  - "dodge"    : visible tant qu'aucune fenêtre ne le recouvre ;
 //  - "hidden"   : pas de dock.
-// Caché, la fenêtre se réduit à un liseré pour laisser passer les clics.
+// La surface garde toujours la même taille (la redimensionner laissait
+// des images fantômes) : seule la zone qui reçoit le pointeur change.
+// Caché, elle se réduit à un liseré pour laisser passer les clics.
 Window {
     id: dockWindow
 
@@ -52,7 +54,7 @@ Window {
     readonly property int reservedZone: !vertical && mode !== "hidden"
         ? thickness : Theme.desktopBottomInset
 
-    // Marge pour les info-bulles, seulement pendant le survol
+    // Marge transparente pour les info-bulles
     readonly property int tooltipHeadroom: vertical ? 220 : 44
     readonly property int hiddenStrip: 3
 
@@ -102,7 +104,10 @@ Window {
     }
 
     onWantedChanged: updateReveal()
-    Component.onCompleted: revealed = wanted
+    Component.onCompleted: {
+        revealed = wanted
+        applyInputRect()
+    }
 
     // Court délai à l'apparition, plus long avant de se cacher
     Timer {
@@ -116,8 +121,25 @@ Window {
     // Fenêtre
     // ------------------------------------------------------------
 
-    readonly property int surfaceThickness: !revealed && reveal === 0 ? hiddenStrip
-        : thickness + (hover.hovered ? tooltipHeadroom : 0)
+    readonly property int surfaceThickness: thickness + tooltipHeadroom
+
+    // Bande le long du bord, de la longueur du dock
+    readonly property rect inputRect: {
+        const depth = !revealed && reveal === 0 ? hiddenStrip : thickness
+        const start = Math.floor(((vertical ? height : width) - dock.length) / 2)
+        if (position === "left")
+            return Qt.rect(0, start, depth, dock.length)
+        if (position === "right")
+            return Qt.rect(width - depth, start, depth, dock.length)
+        return Qt.rect(start, height - depth, dock.length, depth)
+    }
+
+    function applyInputRect() {
+        WindowMask.setInputRect(dockWindow, inputRect)
+    }
+
+    onInputRectChanged: applyInputRect()
+    onVisibleChanged: applyInputRect()
 
     visible: mode !== "hidden"
     title: "Nashi Dock"
@@ -125,8 +147,8 @@ Window {
     flags: Qt.Window | Qt.FramelessWindowHint
     transientParent: null
 
-    width: vertical ? surfaceThickness : dock.width
-    height: vertical ? dock.height : surfaceThickness
+    width: vertical ? surfaceThickness : dock.maximumLength
+    height: vertical ? dock.maximumLength : surfaceThickness
 
     LayerShell.Window.scope: "nashi-dock"
     LayerShell.Window.layer: LayerShell.Window.LayerTop

@@ -81,7 +81,7 @@ Rectangle {
                     NIcon {
                         name: action.modelData.icon
                         tint: action.selected ? Theme.inkColor : Theme.textColor
-                        size: 16
+                        size: 20
                     }
 
                     Text {

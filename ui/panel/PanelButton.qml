@@ -11,7 +11,7 @@ Rectangle {
     property string text: ""
     property string iconName: ""
     property url iconSource: ""
-    property int iconSize: 16
+    property int iconSize: 18
     property bool active: false
 
     // Petit texte sous le libellé (état de la tuile), facultatif
@@ -24,7 +24,16 @@ Rectangle {
 
     radius: Math.min(height / 2, Theme.radiusPill)
 
-    opacity: enabled ? 1 : 0.45
+    opacity: enabled ? 1 : Theme.disabledOpacity
+    border.width: activeFocus ? 2 : 0
+    border.color: active ? Theme.textColor : Theme.accentTextColor
+
+    activeFocusOnTab: true
+    Accessible.role: Accessible.Button
+    Accessible.name: detail !== "" ? text + ", " + detail : text
+    Accessible.onPressAction: button.clicked()
+    Keys.onSpacePressed: clicked()
+    Keys.onReturnPressed: clicked()
 
     color: active
         ? (mouse.containsMouse ? Qt.lighter(Theme.accentColor, 1.06) : Theme.accentColor)
@@ -40,7 +49,7 @@ Rectangle {
         id: content
 
         anchors.centerIn: parent
-        spacing: 9
+        spacing: 8
 
         NIcon {
             anchors.verticalCenter: parent.verticalCenter
@@ -59,8 +68,11 @@ Rectangle {
             Text {
                 text: button.text
                 color: button.active ? Theme.inkColor : Theme.textColor
-                font.pixelSize: 14
+                font.pixelSize: button.detail !== "" ? 13 : 14
                 font.weight: Font.Medium
+                elide: Text.ElideRight
+                // Tuiles : le libellé garde une marge dans sa case
+                width: button.detail !== "" ? Math.min(implicitWidth, button.width - 42) : implicitWidth
             }
 
             Text {
@@ -71,7 +83,7 @@ Rectangle {
                     : Theme.mutedTextColor
                 font.pixelSize: 11
                 elide: Text.ElideRight
-                width: Math.min(implicitWidth, button.width - 64)
+                width: Math.min(implicitWidth, button.width - 42)
             }
         }
     }

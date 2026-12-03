@@ -26,4 +26,6 @@ Button {
     background: null
     focusPolicy: Qt.NoFocus
     hoverEnabled: false
+    // Un Button actif avalerait les clics du bouton qui le porte
+    enabled: false
 }

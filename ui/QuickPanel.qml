@@ -36,7 +36,7 @@ Rectangle {
         Text {
             Layout.bottomMargin: 12
 
-            text: "Paramètres rapides"
+            text: "Réglages rapides"
             color: Theme.textColor
             font.pixelSize: 20
             font.weight: Font.Bold
@@ -133,6 +133,7 @@ Rectangle {
                 Layout.fillWidth: true
 
                 text: "Ne pas déranger"
+                Accessible.description: "Notifications silencieuses"
                 iconName: "notifications-disabled-symbolic"
                 detail: ThemeManager.doNotDisturb ? "Activé" : "Désactivé"
 
@@ -251,7 +252,7 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 name: sliderRow.iconName
                 tint: Theme.textColor
-                size: 15
+                size: 18
             }
 
             Text {

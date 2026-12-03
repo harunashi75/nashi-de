@@ -15,11 +15,11 @@ Rectangle {
     readonly property var targetWindow: windows.find(window => window.active)
         || windows.find(window => !window.minimized) || windows[0]
 
-    implicitWidth: 235
-    implicitHeight: contents.implicitHeight + 16
-    radius: 22
+    implicitWidth: WindowMetrics.MenuWidth
+    implicitHeight: contents.implicitHeight + 2 * WindowMetrics.MenuPadding
+    radius: Theme.radiusMenu
     color: Theme.panelColor
-    border.color: Theme.borderColor
+    border.color: Theme.withAlpha(Theme.textColor, 0.12)
     border.width: 1
 
     MouseArea { anchors.fill: parent }
@@ -28,8 +28,8 @@ Rectangle {
         id: contents
 
         anchors.fill: parent
-        anchors.margins: 8
-        spacing: 3
+        anchors.margins: WindowMetrics.MenuPadding
+        spacing: WindowMetrics.MenuSpacing
 
         Text {
             Layout.fillWidth: true
@@ -100,7 +100,12 @@ Rectangle {
         id: action
 
         Layout.fillWidth: true
+        implicitHeight: WindowMetrics.MenuItemHeight
         quiet: true
+        background: Rectangle {
+            radius: WindowMetrics.MenuItemRadius
+            color: action.hovered || action.visualFocus ? Theme.surfaceColor : "transparent"
+        }
 
         contentItem: Text {
             leftPadding: 10

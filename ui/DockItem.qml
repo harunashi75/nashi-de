@@ -257,8 +257,8 @@ Item {
         }
 
         background: Rectangle {
-            radius: height / 2
-            color: Theme.strongGlassColor
+            radius: Theme.radiusMenuItem
+            color: Theme.surfaceHoverColor
             border.width: 1
             border.color: Theme.borderColor
         }

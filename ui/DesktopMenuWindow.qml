@@ -65,12 +65,12 @@ Window {
             run: function() { AppLauncher.openSettings("appearance") }
         },
         {
-            text: "Paramètres d’affichage",
+            text: "Réglages d’affichage",
             icon: "video-display-symbolic",
             run: function() { AppLauncher.openSettings("display") }
         },
         {
-            text: "Paramètres",
+            text: "Réglages",
             icon: "preferences-system-symbolic",
             run: function() { AppLauncher.openSettings("") }
         }
@@ -93,12 +93,35 @@ Window {
     LayerShell.Window.keyboardInteractivity:
         LayerShell.Window.KeyboardInteractivityExclusive
 
+    property int current: -1
+    onVisibleChanged: current = -1
+
+    function move(step) {
+        let next = current
+        do
+            next = (next + step + entries.length) % entries.length
+        while (entries[next].separator)
+        current = next
+    }
+
+    function activate() {
+        const entry = entries[current]
+        if (!entry)
+            return
+        close()
+        entry.run()
+    }
+
     Item {
         id: keyCatcher
 
         anchors.fill: parent
 
         Keys.onEscapePressed: menuWindow.close()
+        Keys.onUpPressed: menuWindow.move(-1)
+        Keys.onDownPressed: menuWindow.move(1)
+        Keys.onReturnPressed: menuWindow.activate()
+        Keys.onEnterPressed: menuWindow.activate()
     }
 
     // Clic dehors : ferme ; clic droit : déplace le menu
@@ -118,16 +141,16 @@ Window {
     Rectangle {
         id: menu
 
-        width: 245
-        height: column.implicitHeight + 16
+        width: WindowMetrics.MenuWidth
+        height: column.implicitHeight + 2 * WindowMetrics.MenuPadding
 
         x: Math.min(menuWindow.menuX, menuWindow.width - width - 12)
         y: Math.min(menuWindow.menuY, menuWindow.height - height - 12)
 
-        radius: 22
+        radius: Theme.radiusMenu
 
         color: Theme.controlColor
-        border.color: Theme.borderColor
+        border.color: Theme.withAlpha(Theme.textColor, 0.12)
         border.width: 1
 
         opacity: menuWindow.opened ? 1 : 0
@@ -160,7 +183,7 @@ Window {
                 left: parent.left
                 right: parent.right
                 top: parent.top
-                margins: 8
+                margins: WindowMetrics.MenuPadding
             }
 
             Repeater {
@@ -170,9 +193,10 @@ Window {
                     id: entry
 
                     required property var modelData
+                    required property int index
 
                     width: column.width
-                    height: modelData.separator ? 11 : 41
+                    height: modelData.separator ? 9 : WindowMetrics.MenuItemHeight
 
                     Rectangle {
                         visible: entry.modelData.separator === true
@@ -190,9 +214,9 @@ Window {
 
                         anchors.fill: parent
 
-                        radius: Theme.radiusSmall
+                        radius: WindowMetrics.MenuItemRadius
 
-                        color: entryMouse.containsMouse
+                        color: entryMouse.containsMouse || menuWindow.current === entry.index
                             ? Theme.surfaceColor
                             : "transparent"
 
@@ -211,7 +235,7 @@ Window {
                                 tint: entryMouse.containsMouse
                                     ? Theme.accentTextColor
                                     : Theme.textColor
-                                size: 22
+                                size: 18
                                 horizontalPadding: 0
                             }
 
@@ -220,7 +244,7 @@ Window {
 
                                 text: entry.modelData.text || ""
                                 color: Theme.textColor
-                                font.pixelSize: 13
+                                font.pixelSize: WindowMetrics.MenuFontSize
                             }
                         }
 

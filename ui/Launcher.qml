@@ -66,29 +66,13 @@ Rectangle {
         // Recherche
         // ========================================================
 
-        TextField {
+        NTextField {
             id: searchInput
 
             Layout.fillWidth: true
-            implicitHeight: 48
-
-            leftPadding: 16
-            rightPadding: 16
-
+            implicitHeight: 44
             placeholderText: "Rechercher une application…"
-            placeholderTextColor: Theme.mutedTextColor
-
-            color: Theme.textColor
-            selectionColor: Theme.accentColor
-            selectedTextColor: Theme.inkColor
-            font.pixelSize: 14
-
             selectByMouse: true
-
-            background: Rectangle {
-                radius: Theme.radiusPill
-                color: Theme.surfaceColor
-            }
 
             onTextChanged: AppFilterModel.searchText = text
 
@@ -264,7 +248,7 @@ Rectangle {
             }
 
             PanelButton {
-                text: "Paramètres"
+                text: "Réglages"
 
                 onClicked: {
                     launcherRoot.closeRequested()

@@ -79,7 +79,7 @@ Window {
             readonly property int preferredWidth: statusWindow.page === "session" ? 260
                 : statusWindow.page === "clipboard" ? 380
                 : statusWindow.page === "calendar" ? 340
-                : statusWindow.page === "dock" ? 235 : 350
+                : statusWindow.page === "dock" ? WindowMetrics.MenuWidth : 350
 
             sourceComponent: {
                 switch (statusWindow.page) {

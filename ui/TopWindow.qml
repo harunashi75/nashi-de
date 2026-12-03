@@ -246,7 +246,7 @@ Window {
                 id: status
 
                 implicitWidth: controls.implicitWidth + (topWindow.compact ? 12 : 26)
-                Accessible.name: "Paramètres rapides"
+                Accessible.name: "Réglages rapides"
                 onClicked: topWindow.openPanel("quick")
 
                 contentItem: Item {
@@ -265,14 +265,14 @@ Window {
                                 ? "network-wired-symbolic" : ""
                             source: topWindow.icons + (NetworkControl.networkConnected ? "wifi.svg" : "offline.svg")
                             tint: Theme.textColor
-                            size: 16
+                            size: 18
                         }
 
                         NIcon {
                             anchors.verticalCenter: parent.verticalCenter
                             source: topWindow.icons + (AudioControl.muted || AudioControl.volume === 0 ? "mute.svg" : "sound.svg")
                             tint: Theme.textColor
-                            size: 16
+                            size: 18
                         }
 
                         NIcon {
@@ -281,7 +281,7 @@ Window {
                             name: PowerControl.batteryCharging ? "battery-full-charging-symbolic" : ""
                             source: topWindow.icons + "battery.svg"
                             tint: Theme.textColor
-                            size: 16
+                            size: 18
                         }
 
                         Text {

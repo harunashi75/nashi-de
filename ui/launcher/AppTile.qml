@@ -76,14 +76,14 @@ Item {
                 Button {
                     anchors.centerIn: parent
 
-                    width: 40
-                    height: 40
+                    width: 44
+                    height: 44
 
                     icon.name: tile.appIcon.startsWith("/") ? "" : tile.appIcon
                     icon.source: tile.appIcon.startsWith("/") ? "file://" + tile.appIcon : ""
 
-                    icon.width: 28
-                    icon.height: 28
+                    icon.width: 34
+                    icon.height: 34
                     icon.color: "transparent"
 
                     background: null

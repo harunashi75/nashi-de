@@ -73,6 +73,11 @@ class ThemeManager : public QObject
 
     Q_PROPERTY(bool desktopClock READ desktopClock WRITE setDesktopClock NOTIFY desktopClockChanged)
     Q_PROPERTY(int dockSize READ dockSize WRITE setDockSize NOTIFY dockSizeChanged)
+    // Dock : visibilité, bord de l'écran, mode panneau, apps ouvertes
+    Q_PROPERTY(QString dockMode READ dockMode WRITE setDockMode NOTIFY dockModeChanged)
+    Q_PROPERTY(QString dockPosition READ dockPosition WRITE setDockPosition NOTIFY dockPositionChanged)
+    Q_PROPERTY(bool dockExtend READ dockExtend WRITE setDockExtend NOTIFY dockExtendChanged)
+    Q_PROPERTY(bool dockShowRunning READ dockShowRunning WRITE setDockShowRunning NOTIFY dockShowRunningChanged)
     Q_PROPERTY(bool doNotDisturb READ doNotDisturb WRITE setDoNotDisturb NOTIFY doNotDisturbChanged)
     Q_PROPERTY(bool notificationBanners READ notificationBanners WRITE setNotificationBanners NOTIFY notificationBannersChanged)
 
@@ -103,6 +108,14 @@ public:
     void setDesktopClock(bool visible);
     int dockSize() const;
     void setDockSize(int size);
+    QString dockMode() const;
+    void setDockMode(const QString &mode);
+    QString dockPosition() const;
+    void setDockPosition(const QString &position);
+    bool dockExtend() const;
+    void setDockExtend(bool extend);
+    bool dockShowRunning() const;
+    void setDockShowRunning(bool show);
     bool doNotDisturb() const;
     void setDoNotDisturb(bool enabled);
     bool notificationBanners() const;
@@ -128,6 +141,10 @@ signals:
     void reduceMotionChanged();
     void desktopClockChanged();
     void dockSizeChanged();
+    void dockModeChanged();
+    void dockPositionChanged();
+    void dockExtendChanged();
+    void dockShowRunningChanged();
     void doNotDisturbChanged();
     void notificationBannersChanged();
 
@@ -143,6 +160,10 @@ private:
     bool m_reduceMotion = false;
     bool m_desktopClock = true;
     int m_dockSize = 48;
+    QString m_dockMode = QStringLiteral("always");
+    QString m_dockPosition = QStringLiteral("bottom");
+    bool m_dockExtend = false;
+    bool m_dockShowRunning = true;
     bool m_doNotDisturb = false;
     bool m_notificationBanners = true;
 

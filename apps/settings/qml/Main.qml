@@ -79,7 +79,7 @@ NWindow {
     readonly property var groups: [
         { title: "Personnalisation", pages: [
             { id: "appearance", icon: "appearance", title: "Apparence", summary: "Thème et couleur d’accent", view: appearancePage },
-            { id: "desktop", icon: "desktop", title: "Bureau et dock", summary: "Horloge, taille du dock", view: desktopPage },
+            { id: "desktop", icon: "desktop", title: "Bureau et dock", summary: "Horloge, visibilité et position du dock", view: desktopPage },
             { id: "wallpaper", icon: "wallpaper", title: "Fond d’écran", summary: "Dégradés, couleurs et images", view: wallpaperPage }
         ] },
         { title: "Connectivité", pages: [

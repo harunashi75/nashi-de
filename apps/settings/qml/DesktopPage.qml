@@ -7,7 +7,7 @@ ColumnLayout {
 
     PageHeader {
         title: "Bureau et dock"
-        subtitle: "Horloge, taille du dock"
+        subtitle: "Horloge, visibilité et position du dock"
     }
 
     SettingsGroup {
@@ -46,6 +46,66 @@ ColumnLayout {
                     font.pixelSize: 12
                     horizontalAlignment: Text.AlignRight
                 }
+            }
+        }
+
+        SettingRow {
+            title: "Visibilité du dock"
+            description: "Masquage automatique : approchez le pointeur du bord."
+            divider: true
+
+            SettingCombo {
+                width: 220
+                Accessible.name: "Visibilité du dock"
+                model: [
+                    { id: "always", label: "Toujours visible" },
+                    { id: "autohide", label: "Masquage automatique" },
+                    { id: "dodge", label: "Éviter les fenêtres" },
+                    { id: "hidden", label: "Masqué" }
+                ]
+                selectedId: ThemeManager.dockMode
+                onChosen: id => ThemeManager.dockMode = id
+            }
+        }
+
+        SettingRow {
+            title: "Position à l’écran"
+            divider: true
+
+            SettingCombo {
+                width: 220
+                Accessible.name: "Position du dock"
+                model: [
+                    { id: "bottom", label: "En bas" },
+                    { id: "left", label: "À gauche" },
+                    { id: "right", label: "À droite" }
+                ]
+                selectedId: ThemeManager.dockPosition
+                onChosen: id => ThemeManager.dockPosition = id
+            }
+        }
+
+        SettingRow {
+            title: "Mode panneau"
+            description: "Étendre le dock sur tout le bord de l’écran."
+            divider: true
+
+            NSwitch {
+                Accessible.name: "Mode panneau"
+                checked: ThemeManager.dockExtend
+                onToggled: value => ThemeManager.dockExtend = value
+            }
+        }
+
+        SettingRow {
+            title: "Applications ouvertes"
+            description: "Afficher aussi les applications non épinglées."
+            divider: true
+
+            NSwitch {
+                Accessible.name: "Applications ouvertes"
+                checked: ThemeManager.dockShowRunning
+                onToggled: value => ThemeManager.dockShowRunning = value
             }
         }
     }

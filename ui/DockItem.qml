@@ -241,9 +241,12 @@ Item {
         delay: 350
         text: itemRoot.tooltipText
 
-        // Au-dessus de l'icône
-        y: -height - 18
-        x: (itemRoot.width - width) / 2
+        // Du côté opposé au bord de l'écran qui porte le dock
+        x: ThemeManager.dockPosition === "left" ? itemRoot.width + 18
+            : ThemeManager.dockPosition === "right" ? -width - 18
+            : (itemRoot.width - width) / 2
+        y: ThemeManager.dockPosition === "bottom" ? -height - 18
+            : (itemRoot.height - height) / 2
 
         padding: 9
         leftPadding: 14

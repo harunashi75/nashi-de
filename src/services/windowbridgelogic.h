@@ -8,7 +8,8 @@
 // KWin -> Nashi, pushWindows(json) : instantané des fenêtres
 //   [{ "internalId": "{uuid}", "desktopFileName": "...",
 //      "resourceClass": "...", "title": "...", "pid": "1234",
-//      "active": true, "minimized": false, "desktops": ["id"] }, ...]
+//      "active": true, "minimized": false, "desktops": ["id"],
+//      "x": 0, "y": 0, "width": 800, "height": 600 }, ...]
 //
 // Nashi -> KWin, réponse de pollCommands() : commandes à exécuter
 //   [{ "action": "minimize" | "restore" | "close" | "move",

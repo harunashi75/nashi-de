@@ -256,6 +256,20 @@ void writePreference(const QString &key, const QVariant &value)
     settings.sync();
 }
 
+const QStringList dockModes {
+    QStringLiteral("always"), QStringLiteral("autohide"),
+    QStringLiteral("dodge"), QStringLiteral("hidden")
+};
+const QStringList dockPositions {
+    QStringLiteral("bottom"), QStringLiteral("left"), QStringLiteral("right")
+};
+
+// Valeur lue dans le fichier, ou la première (par défaut) si inconnue
+QString knownValue(const QString &value, const QStringList &known)
+{
+    return known.contains(value) ? value : known.first();
+}
+
 } // namespace
 
 bool ThemeManager::desktopClock() const
@@ -288,6 +302,66 @@ void ThemeManager::setDockSize(int size)
     m_dockSize = size;
     writePreference(QStringLiteral("desktop/dockSize"), size);
     emit dockSizeChanged();
+}
+
+QString ThemeManager::dockMode() const
+{
+    return m_dockMode;
+}
+
+void ThemeManager::setDockMode(const QString &value)
+{
+    if (m_dockMode == value || !dockModes.contains(value))
+        return;
+
+    m_dockMode = value;
+    writePreference(QStringLiteral("dock/mode"), value);
+    emit dockModeChanged();
+}
+
+QString ThemeManager::dockPosition() const
+{
+    return m_dockPosition;
+}
+
+void ThemeManager::setDockPosition(const QString &value)
+{
+    if (m_dockPosition == value || !dockPositions.contains(value))
+        return;
+
+    m_dockPosition = value;
+    writePreference(QStringLiteral("dock/position"), value);
+    emit dockPositionChanged();
+}
+
+bool ThemeManager::dockExtend() const
+{
+    return m_dockExtend;
+}
+
+void ThemeManager::setDockExtend(bool value)
+{
+    if (m_dockExtend == value)
+        return;
+
+    m_dockExtend = value;
+    writePreference(QStringLiteral("dock/extend"), value);
+    emit dockExtendChanged();
+}
+
+bool ThemeManager::dockShowRunning() const
+{
+    return m_dockShowRunning;
+}
+
+void ThemeManager::setDockShowRunning(bool value)
+{
+    if (m_dockShowRunning == value)
+        return;
+
+    m_dockShowRunning = value;
+    writePreference(QStringLiteral("dock/showRunning"), value);
+    emit dockShowRunningChanged();
 }
 
 bool ThemeManager::doNotDisturb() const
@@ -332,6 +406,10 @@ void ThemeManager::reloadFromDisk()
     const bool oldMotion = m_reduceMotion;
     const bool oldDesktopClock = m_desktopClock;
     const int oldDockSize = m_dockSize;
+    const auto old_dockMode = m_dockMode;
+    const auto old_dockPosition = m_dockPosition;
+    const auto old_dockExtend = m_dockExtend;
+    const auto old_dockShowRunning = m_dockShowRunning;
     const bool oldDoNotDisturb = m_doNotDisturb;
     const bool oldNotificationBanners = m_notificationBanners;
 
@@ -357,6 +435,18 @@ void ThemeManager::reloadFromDisk()
 
     if (m_dockSize != oldDockSize)
         emit dockSizeChanged();
+
+    if (m_dockMode != old_dockMode)
+        emit dockModeChanged();
+
+    if (m_dockPosition != old_dockPosition)
+        emit dockPositionChanged();
+
+    if (m_dockExtend != old_dockExtend)
+        emit dockExtendChanged();
+
+    if (m_dockShowRunning != old_dockShowRunning)
+        emit dockShowRunningChanged();
 
     if (m_doNotDisturb != oldDoNotDisturb)
         emit doNotDisturbChanged();
@@ -418,6 +508,10 @@ void ThemeManager::loadSettings()
 
     m_desktopClock = settings.value(QStringLiteral("desktop/clock"), true).toBool();
     m_dockSize = qBound(36, settings.value(QStringLiteral("desktop/dockSize"), 48).toInt(), 64);
+    m_dockMode = knownValue(settings.value(QStringLiteral("dock/mode")).toString(), dockModes);
+    m_dockPosition = knownValue(settings.value(QStringLiteral("dock/position")).toString(), dockPositions);
+    m_dockExtend = settings.value(QStringLiteral("dock/extend"), false).toBool();
+    m_dockShowRunning = settings.value(QStringLiteral("dock/showRunning"), true).toBool();
     m_doNotDisturb = settings.value(QStringLiteral("notifications/doNotDisturb"), false).toBool();
     m_notificationBanners = settings.value(QStringLiteral("notifications/banners"), true).toBool();
 }

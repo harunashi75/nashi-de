@@ -227,6 +227,7 @@ Window {
         id: mainDock
 
         shell: rootWindow
+        holdOpen: statusPanel.page === "dock" || windowPicker.visible
 
         onToggleLauncher: rootWindow.toggleLauncher()
 

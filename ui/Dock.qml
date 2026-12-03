@@ -6,11 +6,34 @@ import NashiKit
 Rectangle {
     id: dockRoot
 
-    height: Theme.dockHeight
+    readonly property bool vertical: ThemeManager.dockPosition !== "bottom"
+
+    // Place disponible le long du bord ; le mode panneau la prend toute
+    property int maximumLength: 10000
+    readonly property int length: ThemeManager.dockExtend ? maximumLength
+        : Math.min(maximumLength, (vertical ? dockLayout.implicitHeight : dockLayout.implicitWidth) + 18)
+
+    width: vertical ? Theme.dockHeight : length
+    height: vertical ? length : Theme.dockHeight
     radius: Theme.dockRadius
 
-    property int maximumWidth: 10000
-    width: Math.min(maximumWidth, dockLayout.implicitWidth + 18)
+    // Épinglées, puis les applications ouvertes qui ne le sont pas.
+    // Une chaîne : le Repeater n'est reconstruit que si la liste change.
+    readonly property string appIds: {
+        const pinned = FavoritesManager.favorites.filter(id => id !== settings.desktopId)
+        const ids = Array.from(pinned)
+        if (ThemeManager.dockShowRunning) {
+            const known = pinned.concat(settings.desktopId, ids).map(id => id.toLowerCase())
+            for (const window of TaskManager.windows) {
+                const names = [window.desktopFileName, window.resourceClass].filter(name => name !== "")
+                if (names.length === 0 || names.some(name => known.includes(name.toLowerCase())))
+                    continue
+                known.push(names[0].toLowerCase())
+                ids.push(names[0])
+            }
+        }
+        return ids.join("\n")
+    }
 
     color: Theme.dockColor
 
@@ -34,22 +57,31 @@ Rectangle {
         string desktopId
     )
 
+    // Centre d'un bouton le long du dock, pour placer son menu
+    function itemCenter(item: Item): real {
+        const point = item.mapToItem(dockRoot, item.width / 2, item.height / 2)
+        return vertical ? point.y : point.x
+    }
+
     Flickable {
         id: viewport
 
         anchors.fill: parent
         anchors.margins: 9
-        contentWidth: dockLayout.implicitWidth
-        contentHeight: height
-        clip: contentWidth > width
+        contentWidth: dockRoot.vertical ? width : dockLayout.implicitWidth
+        contentHeight: dockRoot.vertical ? dockLayout.implicitHeight : height
+        clip: contentWidth > width || contentHeight > height
         boundsBehavior: Flickable.StopAtBounds
-        flickableDirection: Flickable.HorizontalFlick
+        flickableDirection: dockRoot.vertical ? Flickable.VerticalFlick : Flickable.HorizontalFlick
 
-        RowLayout {
+        GridLayout {
             id: dockLayout
 
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: 8
+            x: Math.max(0, (viewport.width - implicitWidth) / 2)
+            y: Math.max(0, (viewport.height - implicitHeight) / 2)
+            columns: dockRoot.vertical ? 1 : 1000
+            rowSpacing: 8
+            columnSpacing: 8
 
             // ========================================================
             // Nashi Launcher
@@ -72,7 +104,7 @@ Rectangle {
             // ========================================================
 
             Repeater {
-                model: FavoritesManager.favorites.filter(id => id !== settings.desktopId)
+                model: dockRoot.appIds === "" ? [] : dockRoot.appIds.split("\n")
 
                 delegate: DockItem {
                     id: favoriteItem
@@ -132,7 +164,7 @@ Rectangle {
                     }
 
                     onContextRequested: dockRoot.contextRequested(modelData, tooltipText,
-                        mapToItem(dockRoot, width / 2, 0).x)
+                        dockRoot.itemCenter(favoriteItem))
 
                     onClicked: {
                         const windows =
@@ -193,7 +225,7 @@ Rectangle {
                 borderColor: dockRoot.nashiBorder
 
                 onContextRequested: dockRoot.contextRequested(desktopId, tooltipText,
-                    mapToItem(dockRoot, width / 2, 0).x)
+                    dockRoot.itemCenter(settings))
 
                 onClicked: {
                     if (windows.length === 0)

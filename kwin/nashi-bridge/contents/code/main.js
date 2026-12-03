@@ -217,7 +217,12 @@ function syncWindows(excludedInternalId = "") {
                 isActive,
             minimized:
                 window.minimized,
-            desktops: Array.from(window.desktops, desktop => desktop.id)
+            desktops: Array.from(window.desktops, desktop => desktop.id),
+            // Géométrie : pour le dock qui évite les fenêtres
+            x: window.frameGeometry.x,
+            y: window.frameGeometry.y,
+            width: window.frameGeometry.width,
+            height: window.frameGeometry.height
         })
     }
 
@@ -237,6 +242,12 @@ function watchWindow(window) {
     window.minimizedChanged.connect(() => syncWindows())
     window.captionChanged.connect(() => syncWindows())
     window.desktopsChanged.connect(() => syncWindows())
+    // Pas à chaque image d'un déplacement : seulement à la fin
+    window.frameGeometryChanged.connect(() => {
+        if (!window.move && !window.resize)
+            syncWindows()
+    })
+    window.interactiveMoveResizeFinished.connect(() => syncWindows())
 }
 
 workspace.windowAdded.connect(function(window) {

@@ -5,14 +5,21 @@ import org.kde.layershell 1.0 as LayerShell
 import NashiUI
 import NashiKit
 
-// Dock en vraie surface layer-shell :
-//  - couche "Top", ancré en bas (le compositeur le centre),
-//  - réserve sa place : les fenêtres maximisées s'arrêtent au-dessus.
+// Dock en vraie surface layer-shell (couche "Top"), ancré en bas, à
+// gauche ou à droite. Visibilité (ThemeManager.dockMode) :
+//  - "always"   : réserve sa place, les fenêtres maximisées s'arrêtent avant ;
+//  - "autohide" : caché, revient quand le pointeur touche le bord ;
+//  - "dodge"    : visible tant qu'aucune fenêtre ne le recouvre ;
+//  - "hidden"   : pas de dock.
+// Caché, la fenêtre se réduit à un liseré pour laisser passer les clics.
 Window {
     id: dockWindow
 
-    // Fenêtre de fond du shell (plein écran) : sert pour la largeur
+    // Fenêtre de fond du shell (plein écran) : sert pour les dimensions
     required property Window shell
+
+    // Un menu du dock est ouvert : ne pas se cacher
+    property bool holdOpen: false
 
     signal toggleLauncher()
     signal contextRequested(var app)
@@ -28,61 +35,151 @@ Window {
     // Géométrie
     // ------------------------------------------------------------
 
-    readonly property int availableWidth: shell.width > 24 ? shell.width
+    readonly property string mode: ThemeManager.dockMode
+    readonly property string position: ThemeManager.dockPosition
+    readonly property bool vertical: position !== "bottom"
+
+    readonly property int screenWidth: shell.width > 24 ? shell.width
         : shell.screen ? shell.screen.width : 800
-    readonly property int bottomGap: Theme.desktopBottomInset
-    readonly property int reservedZone: dock.height + bottomGap
+    readonly property int screenHeight: shell.height > 24 ? shell.height
+        : shell.screen ? shell.screen.height : 600
+    // Place prise par la barre du haut
+    readonly property int topReserved: Theme.desktopTopInset + Theme.topBarHeight + 6
+    readonly property int edgeGap: vertical ? Theme.desktopSideInset : Theme.desktopBottomInset
+    readonly property int thickness: Theme.dockHeight + edgeGap
 
-    // Marge au-dessus du dock pour les info-bulles.
-    readonly property int tooltipHeadroom: 44
+    // Hauteur à laisser libre en bas pour les panneaux du shell
+    readonly property int reservedZone: !vertical && mode !== "hidden"
+        ? thickness : Theme.desktopBottomInset
+
+    // Marge pour les info-bulles, seulement pendant le survol
+    readonly property int tooltipHeadroom: vertical ? 220 : 44
+    readonly property int hiddenStrip: 3
 
     // ------------------------------------------------------------
+    // Visibilité
     // ------------------------------------------------------------
+
+    // Une fenêtre du bureau courant recouvre la place du dock
+    readonly property bool overlapped: {
+        if (mode !== "dodge" || !shell.screen)
+            return false
+        const left = shell.screen.virtualX + (position === "left" ? edgeGap
+            : position === "right" ? screenWidth - thickness
+            : (screenWidth - dock.width) / 2)
+        const top = shell.screen.virtualY + (vertical
+            ? topReserved + (screenHeight - topReserved - dock.height) / 2
+            : screenHeight - thickness)
+        const desktop = WorkspaceControl.desktopIds[WorkspaceControl.currentIndex]
+        return TaskManager.windows.some(window => !window.minimized
+            && (!desktop || window.desktops.length === 0 || window.desktops.includes(desktop))
+            && window.x < left + dock.width && window.x + window.width > left
+            && window.y < top + dock.height && window.y + window.height > top)
+    }
+
+    readonly property bool wanted: mode === "always" || holdOpen
+        || (mode === "dodge" && !overlapped)
+    property bool revealed: true
+
+    // 0 = caché, 1 = en place
+    property real reveal: revealed ? 1 : 0
+    Behavior on reveal {
+        NumberAnimation {
+            duration: Theme.motionNormal
+            easing.type: Easing.OutCubic
+        }
+    }
+
+    function updateReveal() {
+        if (wanted) {
+            revealTimer.stop()
+            revealed = true
+        } else if (hover.hovered === revealed) {
+            revealTimer.stop()
+        } else {
+            revealTimer.restart()
+        }
+    }
+
+    onWantedChanged: updateReveal()
+    Component.onCompleted: revealed = wanted
+
+    // Court délai à l'apparition, plus long avant de se cacher
+    Timer {
+        id: revealTimer
+
+        interval: dockWindow.revealed ? 400 : 120
+        onTriggered: dockWindow.revealed = dockWindow.wanted || hover.hovered
+    }
 
     // ------------------------------------------------------------
     // Fenêtre
     // ------------------------------------------------------------
 
-    visible: true
+    readonly property int surfaceThickness: !revealed && reveal === 0 ? hiddenStrip
+        : thickness + (hover.hovered ? tooltipHeadroom : 0)
+
+    visible: mode !== "hidden"
     title: "Nashi Dock"
     color: "transparent"
     flags: Qt.Window | Qt.FramelessWindowHint
     transientParent: null
 
-    width: dock.width
-    height: reservedZone + tooltipHeadroom
+    width: vertical ? surfaceThickness : dock.width
+    height: vertical ? dock.height : surfaceThickness
 
     LayerShell.Window.scope: "nashi-dock"
     LayerShell.Window.layer: LayerShell.Window.LayerTop
-    LayerShell.Window.anchors: LayerShell.Window.AnchorBottom
-    LayerShell.Window.exclusionZone: reservedZone
+    LayerShell.Window.anchors: position === "left" ? LayerShell.Window.AnchorLeft
+        : position === "right" ? LayerShell.Window.AnchorRight
+        : LayerShell.Window.AnchorBottom
+    LayerShell.Window.exclusionZone: mode === "always" ? thickness : 0
     LayerShell.Window.keyboardInteractivity:
         LayerShell.Window.KeyboardInteractivityNone
 
-    Dock {
-        id: dock
+    Item {
+        anchors.fill: parent
 
-        anchors.bottom: parent.bottom
-        anchors.bottomMargin: dockWindow.bottomGap
-        anchors.horizontalCenter: parent.horizontalCenter
+        HoverHandler {
+            id: hover
 
-        maximumWidth: Math.max(1, dockWindow.availableWidth - 24)
-
-        onContextRequested: (desktopId, name, center) => {
-            dockWindow.contextRequested({
-                id: desktopId,
-                name: name,
-                center: center + (dockWindow.availableWidth - dockWindow.width) / 2
-            })
+            onHoveredChanged: dockWindow.updateReveal()
         }
 
-        onToggleLauncher: dockWindow.toggleLauncher()
+        Dock {
+            id: dock
 
-        onWindowPickerRequested:
-            function(windows, appName, appIcon, desktopId) {
-                dockWindow.windowPickerRequested(
-                    windows, appName, appIcon, desktopId
-                )
+            readonly property real slide: (1 - dockWindow.reveal) * dockWindow.thickness
+
+            x: dockWindow.position === "left" ? dockWindow.edgeGap - slide
+                : dockWindow.position === "right" ? parent.width - dockWindow.edgeGap - width + slide
+                : (parent.width - width) / 2
+            y: dockWindow.vertical ? (parent.height - height) / 2
+                : parent.height - dockWindow.edgeGap - height + slide
+            visible: dockWindow.reveal > 0
+
+            maximumLength: Math.max(1, dockWindow.vertical
+                ? dockWindow.screenHeight - dockWindow.topReserved - 24
+                : dockWindow.screenWidth - 24)
+
+            onContextRequested: (desktopId, name, center) => {
+                dockWindow.contextRequested({
+                    id: desktopId,
+                    name: name,
+                    center: center + (dockWindow.vertical
+                        ? dockWindow.topReserved + (dockWindow.screenHeight - dockWindow.topReserved - dock.height) / 2
+                        : (dockWindow.screenWidth - dock.width) / 2)
+                })
             }
+
+            onToggleLauncher: dockWindow.toggleLauncher()
+
+            onWindowPickerRequested:
+                function(windows, appName, appIcon, desktopId) {
+                    dockWindow.windowPickerRequested(
+                        windows, appName, appIcon, desktopId
+                    )
+                }
+        }
     }
 }

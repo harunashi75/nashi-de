@@ -108,6 +108,10 @@ std::optional<QVariantList> parseWindows(const QByteArray &json, QString *error)
             { QStringLiteral("active"),
               object.value(QStringLiteral("active")).toBool() },
             { QStringLiteral("desktops"), desktops },
+            { QStringLiteral("x"), object.value(QStringLiteral("x")).toDouble() },
+            { QStringLiteral("y"), object.value(QStringLiteral("y")).toDouble() },
+            { QStringLiteral("width"), object.value(QStringLiteral("width")).toDouble() },
+            { QStringLiteral("height"), object.value(QStringLiteral("height")).toDouble() },
             { QStringLiteral("minimized"),
               object.value(QStringLiteral("minimized")).toBool() },
         });

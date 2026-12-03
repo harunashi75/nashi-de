@@ -12,6 +12,8 @@ Window {
     readonly property bool open: page !== ""
     property int topOffset: 76
     property int bottomOffset: 90
+    // Distance au bord quand le dock est à gauche ou à droite
+    readonly property int dockSideOffset: Theme.desktopSideInset + Theme.dockHeight + 8
     property var dockApp: ({ id: "", name: "", center: 0 })
 
     function openDockMenu(app) {
@@ -64,10 +66,14 @@ Window {
             x: statusWindow.page === "overview" ? sideInset
                 : statusWindow.page === "calendar" ? (parent.width - width) / 2
                 : statusWindow.page === "dock"
-                    ? Math.max(sideInset, Math.min(parent.width - width - sideInset, statusWindow.dockApp.center - width / 2))
+                    ? (ThemeManager.dockPosition === "left" ? statusWindow.dockSideOffset
+                        : ThemeManager.dockPosition === "right" ? parent.width - width - statusWindow.dockSideOffset
+                        : Math.max(sideInset, Math.min(parent.width - width - sideInset, statusWindow.dockApp.center - width / 2)))
                     : parent.width - width - sideInset
             y: statusWindow.page === "dock"
-                ? Math.max(statusWindow.topOffset, parent.height - statusWindow.bottomOffset - height)
+                ? Math.max(statusWindow.topOffset, ThemeManager.dockPosition === "bottom"
+                    ? parent.height - statusWindow.bottomOffset - height
+                    : Math.min(parent.height - height - 8, statusWindow.dockApp.center - height / 2))
                 : statusWindow.topOffset
             width: statusWindow.page === "overview" ? parent.width - 2 * sideInset
                 : Math.min(preferredWidth, parent.width - 2 * sideInset)

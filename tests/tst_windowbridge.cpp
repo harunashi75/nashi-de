@@ -103,6 +103,7 @@ private slots:
                 { "active", true },
                 { "desktops", QJsonArray { "espace-1", "espace-2" } },
                 { "minimized", false },
+                { "x", 10 }, { "y", 80 }, { "width", 800 }, { "height", 600 },
             },
             QJsonObject {
                 { "internalId", Dolphin },
@@ -126,6 +127,8 @@ private slots:
         QCOMPARE(konsole.value("title").toString(), QStringLiteral("~ : bash — Konsole"));
         QCOMPARE(konsole.value("pid").toString(), QStringLiteral("4242"));
         QCOMPARE(konsole.value("active").toBool(), true);
+        QCOMPARE(konsole.value("y").toInt(), 80);
+        QCOMPARE(konsole.value("width").toInt(), 800);
         QCOMPARE(windows->at(1).toMap().value("minimized").toBool(), true);
 
         QCOMPARE(konsole.value("desktops").toStringList(), (QStringList { "espace-1", "espace-2" }));
@@ -133,8 +136,8 @@ private slots:
 
         // Clés lues par TaskManager et le QML
         QCOMPARE(konsole.keys(), (QStringList {
-            "active", "desktopFileName", "desktops", "internalId", "minimized",
-            "pid", "resourceClass", "title" }));
+            "active", "desktopFileName", "desktops", "height", "internalId", "minimized",
+            "pid", "resourceClass", "title", "width", "x", "y" }));
     }
 
     void windowsWithoutValidIdAreSkipped()

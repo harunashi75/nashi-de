@@ -25,6 +25,14 @@ QtObject {
     readonly property string wallpaper:
         ThemeManager.wallpaper
 
+    // Fond animé Nashi Flow : "" (suit le thème), "flow:dark",
+    // "flow:light". "nashi" = ancien fond fixe.
+    readonly property bool flowWallpaper:
+        wallpaper === "" || wallpaper.startsWith("flow:")
+
+    readonly property bool flowLight:
+        wallpaper === "flow:light" || (wallpaper === "" && !darkMode)
+
     // Confort & accessibilité (Réglages > Accessibilité)
     readonly property bool calmInterface:
         ThemeManager.calmInterface

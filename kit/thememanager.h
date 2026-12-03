@@ -40,7 +40,8 @@ class ThemeManager : public QObject
         NOTIFY paletteChanged
     )
 
-    // Fond d'écran : "" = fond Nashi (lavis de la palette),
+    // Fond d'écran : "" = Nashi Flow selon le thème, "flow:dark",
+    // "flow:light", "nashi" = fond fixe, "gradient:#rrggbb",
     // "color:#rrggbb" = couleur unie, sinon chemin d'une image
     Q_PROPERTY(
         QString wallpaper

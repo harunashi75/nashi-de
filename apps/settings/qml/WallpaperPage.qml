@@ -8,7 +8,7 @@ import QtQuick.Layouts
 import NashiKit
 import NashiSettings
 
-// Fond d'écran : fond Nashi (NWallpaper), couleur unie, ou
+// Fond d'écran : Nashi Flow (animé), fond fixe, couleur unie, ou
 // image. Appliqué tout de suite au bureau.
 ColumnLayout {
     id: page
@@ -154,6 +154,45 @@ ColumnLayout {
     // ============================================================
 
     SectionLabel {
+        text: "Nashi Flow (animé)"
+    }
+
+    // Aperçus fixes : les teintes de ui/wallpaper/nashi-flow.html
+    Flow {
+        Layout.fillWidth: true
+        spacing: 14
+
+        Repeater {
+            model: [
+                { value: "", label: "Selon le thème", light: !Theme.darkMode },
+                { value: "flow:dark", label: "Sombre", light: false },
+                { value: "flow:light", label: "Clair", light: true }
+            ]
+
+            delegate: Tile {
+                id: flow
+
+                required property var modelData
+
+                label: modelData.label
+                selected: page.current === modelData.value
+                onPicked: ThemeManager.wallpaper = modelData.value
+
+                Rectangle {
+                    anchors.fill: parent
+
+                    gradient: Gradient {
+                        GradientStop { position: 0; color: flow.modelData.light ? "#f9f8ff" : "#151326" }
+                        GradientStop { position: 0.35; color: flow.modelData.light ? "#c5b5f5" : "#514080" }
+                        GradientStop { position: 0.65; color: flow.modelData.light ? "#e8e0fa" : "#8069b7" }
+                        GradientStop { position: 1; color: flow.modelData.light ? "#b7a8ff" : "#281d45" }
+                    }
+                }
+            }
+        }
+    }
+
+    SectionLabel {
         text: "Fonds prédéfinis"
     }
 
@@ -163,7 +202,7 @@ ColumnLayout {
 
         Repeater {
             model: [
-                { color: "transparent", label: "Fond Nashi" },
+                { color: "transparent", label: "Fond Nashi fixe" },
                 { color: "#235b62", label: "Océan" },
                 { color: "#784b58", label: "Crépuscule" },
                 { color: "#426953", label: "Forêt" }
@@ -173,7 +212,7 @@ ColumnLayout {
                 id: preset
 
                 required property var modelData
-                readonly property string value: modelData.color === "transparent" ? "" : "gradient:" + modelData.color
+                readonly property string value: modelData.color === "transparent" ? "nashi" : "gradient:" + modelData.color
 
                 label: modelData.label
                 selected: page.current === value
@@ -263,6 +302,8 @@ ColumnLayout {
         // Image choisie hors de la bibliothèque : affichée en premier
         Tile {
             readonly property bool custom: page.current !== ""
+                && page.current !== "nashi"
+                && !page.current.startsWith("flow:")
                 && !page.current.startsWith("color:")
                 && !page.current.startsWith("gradient:")
                 && !WallpaperLibrary.images.some(i => i.path === page.current)

@@ -20,6 +20,9 @@ find_package(Qt6 REQUIRED COMPONENTS
     DBus
 )
 
+# Fond animé en HTML. Facultatif : sans lui, fond fixe.
+find_package(Qt6 OPTIONAL_COMPONENTS WebEngineQuick)
+
 find_package(KF6Config REQUIRED)
 find_package(KF6Service REQUIRED)
 find_package(KF6KIO REQUIRED)
@@ -164,7 +167,16 @@ qt_add_qml_module(nashi-desktop
         ui/notifications/NotificationCenter.qml
         ui/notifications/NotificationCard.qml
         ui/notifications/NotificationPopup.qml
+        ui/wallpaper/FlowWallpaper.qml
+
+    RESOURCES
+        ui/wallpaper/nashi-flow.html
 )
+
+if(Qt6WebEngineQuick_FOUND)
+    target_link_libraries(nashi-desktop PRIVATE Qt6::WebEngineQuick)
+    target_compile_definitions(nashi-desktop PRIVATE NASHI_HAS_WEBENGINE)
+endif()
 
 qt_add_resources(nashi-desktop "nashi_settings_icon"
     PREFIX "/nashi/icons"

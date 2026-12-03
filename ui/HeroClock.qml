@@ -3,8 +3,8 @@ import NashiUI
 import NashiKit
 
 // Grande horloge du bureau (maquette Nashi DE 1.3 : .hero), alignée à
-// droite sur le fond d'écran. Toujours en blanc : elle est posée sur
-// le fond, pas sur un panneau.
+// droite sur le fond d'écran. En blanc, sauf sur le Nashi Flow clair
+// où elle passe à l'encre.
 Column {
     id: root
 
@@ -30,8 +30,8 @@ Column {
     component HeroText: Text {
         anchors.right: parent.right
 
-        color: "white"
-        style: Text.Raised
+        color: Theme.flowLight ? "#35294f" : "white"
+        style: Theme.flowLight ? Text.Normal : Text.Raised
         styleColor: Qt.rgba(0, 0, 0, 0.25)
     }
 

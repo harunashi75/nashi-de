@@ -2,10 +2,10 @@ import QtQuick
 import NashiUI
 import NashiKit
 
-// Fond du bureau. Par défaut (Theme.wallpaper vide) : NWallpaper, le
-// fond de la maquette Nashi DE 1.1, ou l'un de ses dégradés
-// ("gradient:#rrggbb"). Sinon, la couleur unie ("color:#rrggbb") ou
-// l'image choisie dans Réglages, posée par-dessus en fondu.
+// Fond du bureau. Par défaut : Nashi Flow, le fond animé en HTML.
+// Sinon le fond fixe NWallpaper ("nashi") ou l'un de ses dégradés
+// ("gradient:#rrggbb"), la couleur unie ("color:#rrggbb") ou l'image
+// choisie dans Réglages, posée par-dessus en fondu.
 Item {
     id: desktopAtmosphere
 
@@ -16,7 +16,16 @@ Item {
         Theme.wallpaper.startsWith("gradient:")
 
     readonly property bool imageWallpaper:
-        Theme.wallpaper !== "" && !solidWallpaper && !gradientWallpaper
+        !Theme.flowWallpaper && Theme.wallpaper !== "nashi"
+        && !solidWallpaper && !gradientWallpaper
+
+    // Une fenêtre du bureau courant occupe presque tout l'écran
+    readonly property bool covered: {
+        const desktop = WorkspaceControl.desktopIds[WorkspaceControl.currentIndex]
+        return TaskManager.windows.some(window => !window.minimized
+            && (!desktop || window.desktops.length === 0 || window.desktops.includes(desktop))
+            && window.width >= width * 0.98 && window.height >= height * 0.8)
+    }
 
     // Fond par défaut, partagé avec l'aperçu de Réglages
     NWallpaper {
@@ -25,6 +34,16 @@ Item {
         presetColor: desktopAtmosphere.gradientWallpaper
             ? Theme.wallpaper.substring(9)
             : "transparent"
+    }
+
+    // Nashi Flow, par-dessus le fond fixe qui sert de secours
+    Loader {
+        anchors.fill: parent
+
+        active: Theme.flowWallpaper
+        source: "wallpaper/FlowWallpaper.qml"
+
+        onLoaded: item.covered = Qt.binding(() => desktopAtmosphere.covered)
     }
 
     // ------------------------------------------------------------

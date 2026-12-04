@@ -146,3 +146,32 @@ void AudioControl::toggleMute()
 {
     setMuted(!m_muted);
 }
+
+void AudioControl::toggleMicrophone()
+{
+    if (m_microphoneBusy)
+        return;
+    m_microphoneBusy = true;
+    Pactl::run(this, {QStringLiteral("get-default-source")}, [this](bool ok, const QByteArray &output) {
+        const QString source = QString::fromUtf8(output).trimmed();
+        // Une source « monitor » représente la sortie audio, pas un micro.
+        if (!ok || source.isEmpty() || source.endsWith(QLatin1String(".monitor"))) {
+            m_microphoneBusy = false;
+            return;
+        }
+        Pactl::run(this, {QStringLiteral("set-source-mute"), source, QStringLiteral("toggle")},
+                   [this, source](bool changed, const QByteArray &) {
+            if (!changed) {
+                m_microphoneBusy = false;
+                return;
+            }
+            Pactl::run(this, {QStringLiteral("get-source-mute"), source}, [this](bool read, const QByteArray &state) {
+                m_microphoneBusy = false;
+                if (read) {
+                    if (const auto muted = Pactl::parseMute(state))
+                        emit microphoneToggled(*muted);
+                }
+            });
+        });
+    });
+}

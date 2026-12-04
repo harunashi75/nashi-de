@@ -199,6 +199,60 @@ Rectangle {
             }
         }
 
+        RowLayout {
+            id: media
+
+            readonly property var player: MediaControl.player
+
+            visible: !!player.name
+            Layout.fillWidth: true
+            Layout.bottomMargin: 10
+            spacing: 4
+
+            ColumnLayout {
+                Layout.fillWidth: true
+                Layout.minimumWidth: 0
+                spacing: 1
+
+                Text {
+                    Layout.fillWidth: true
+                    text: media.player.title || media.player.name || ""
+                    textFormat: Text.PlainText
+                    elide: Text.ElideRight
+                    color: Theme.textColor
+                    font.weight: Font.DemiBold
+                }
+                Text {
+                    Layout.fillWidth: true
+                    text: media.player.artist || (media.player.title ? media.player.name : "") || ""
+                    visible: text !== ""
+                    textFormat: Text.PlainText
+                    elide: Text.ElideRight
+                    color: Theme.mutedTextColor
+                    font.pixelSize: 12
+                }
+            }
+
+            MediaButton {
+                text: qsTr("Piste précédente")
+                iconName: "media-skip-backward-symbolic"
+                enabled: !!media.player.canPrevious
+                onClicked: MediaControl.previous()
+            }
+            MediaButton {
+                text: media.player.playing ? qsTr("Mettre en pause") : qsTr("Lire")
+                iconName: media.player.playing ? "media-playback-pause-symbolic" : "media-playback-start-symbolic"
+                enabled: !!media.player.canPlayPause
+                onClicked: MediaControl.playPause()
+            }
+            MediaButton {
+                text: qsTr("Piste suivante")
+                iconName: "media-skip-forward-symbolic"
+                enabled: !!media.player.canNext
+                onClicked: MediaControl.next()
+            }
+        }
+
         // ========================================================
         // Batterie et Réglages (maquette : .row)
         // ========================================================
@@ -229,6 +283,19 @@ Rectangle {
             }
         }
 
+    }
+
+    component MediaButton: ShellButton {
+        id: button
+        required property string iconName
+        implicitWidth: 34
+        Accessible.name: text
+        contentItem: NIcon {
+            name: button.iconName
+            size: 18
+            tint: Theme.textColor
+            opacity: button.enabled ? 1 : Theme.disabledOpacity
+        }
     }
 
     // Ligne « ☀ Luminosité » + curseur

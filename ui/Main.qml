@@ -188,18 +188,27 @@ Window {
             AudioControl.setVolume(
                 Math.max(0, Math.min(100, AudioControl.volume + step))
             )
-            volumeOsd.show()
+            hardwareOsd.show("volume")
         }
 
         function onMuteToggleRequested() {
             AudioControl.toggleMute()
-            volumeOsd.show()
+            hardwareOsd.show("volume")
         }
     }
 
-    // Indicateur de volume au-dessus du dock
-    VolumeOsdWindow {
-        id: volumeOsd
+    Connections {
+        target: DisplayControl
+        function onBrightnessIndicator(level) { hardwareOsd.show("brightness", level) }
+    }
+
+    Connections {
+        target: AudioControl
+        function onMicrophoneToggled(muted) { hardwareOsd.show("microphone", muted ? 0 : 1) }
+    }
+
+    HardwareOsdWindow {
+        id: hardwareOsd
 
         bottomOffset: mainDock.reservedZone
     }

@@ -5,9 +5,7 @@ import org.kde.layershell 1.0 as LayerShell
 import NashiUI
 import NashiKit
 
-// Indicateur de volume (maquette : #osd) : petite pastille au-dessus
-// du dock, affichée quand on change le volume au clavier, qui
-// s'efface seule après 1,2 s.
+// Indicateur temporaire au-dessus du dock.
 Window {
     id: osdWindow
 
@@ -17,13 +15,18 @@ Window {
     // Hauteur à laisser libre en bas (place du dock)
     property int bottomOffset: 90
 
-    function show() {
+    property string mode: "volume"
+    property int hardwareValue: 0
+
+    function show(mode, value) {
+        osdWindow.mode = mode
+        osdWindow.hardwareValue = value ?? 0
         shown = true
         hideTimer.restart()
     }
 
-    readonly property int level: AudioControl.volume
-    readonly property bool muted: AudioControl.muted
+    readonly property int level: mode === "volume" ? AudioControl.volume : hardwareValue
+    readonly property bool muted: mode === "volume" && AudioControl.muted
 
     visible: shown || card.opacity > 0
     title: "Nashi OSD"
@@ -90,7 +93,10 @@ Window {
             NIcon {
                 anchors.verticalCenter: parent.verticalCenter
 
-                name: osdWindow.muted || osdWindow.level === 0
+                name: osdWindow.mode === "brightness" ? "display-brightness-symbolic"
+                    : osdWindow.mode === "microphone"
+                        ? (osdWindow.level ? "audio-input-microphone-symbolic" : "microphone-sensitivity-muted-symbolic")
+                    : osdWindow.muted || osdWindow.level === 0
                     ? "audio-volume-muted-symbolic"
                     : osdWindow.level < 34
                         ? "audio-volume-low-symbolic"
@@ -105,6 +111,7 @@ Window {
             Rectangle {
                 id: bar
 
+                visible: osdWindow.mode !== "microphone"
                 anchors.verticalCenter: parent.verticalCenter
 
                 width: parent.width - 18 - valueText.width - 2 * parent.spacing
@@ -135,10 +142,12 @@ Window {
 
                 anchors.verticalCenter: parent.verticalCenter
 
-                width: 30
-                horizontalAlignment: Text.AlignRight
+                width: osdWindow.mode === "microphone" ? implicitWidth : 50
+                horizontalAlignment: osdWindow.mode === "microphone" ? Text.AlignLeft : Text.AlignRight
 
-                text: osdWindow.muted ? "—" : osdWindow.level
+                text: osdWindow.mode === "microphone"
+                    ? (osdWindow.level ? qsTr("Micro réactivé") : qsTr("Micro coupé"))
+                    : osdWindow.muted ? "—" : qsTr("%1 %").arg(osdWindow.level)
                 color: Theme.textColor
                 font.pixelSize: 13
                 font.weight: Font.Bold

@@ -29,8 +29,10 @@ ShortcutManager::ShortcutManager(bool clipboardHistoryAvailable, QObject *parent
     const bool plasmaRunning = bus
         && bus->isServiceRegistered(QStringLiteral("org.kde.plasmashell"));
 
-    if (!plasmaRunning)
+    if (!plasmaRunning) {
         registerVolumeActions();
+        registerMediaActions();
+    }
 
     registerLauncherAction();
 
@@ -41,6 +43,38 @@ ShortcutManager::ShortcutManager(bool clipboardHistoryAvailable, QObject *parent
         action->setProperty("componentDisplayName", QStringLiteral("Nashi"));
         connect(action, &QAction::triggered, this, &ShortcutManager::clipboardRequested);
         KGlobalAccel::self()->setGlobalShortcut(action, QKeySequence(Qt::MetaModifier | Qt::Key_V));
+    }
+}
+
+void ShortcutManager::registerMediaActions()
+{
+    struct Action {
+        const char *group;
+        const char *id;
+        const char *label;
+        Qt::Key key;
+        void (ShortcutManager::*signal)();
+    };
+    const Action actions[] = {
+        {"kmix", "mic_mute", QT_TR_NOOP("Couper ou réactiver le micro"), Qt::Key_MicMute, &ShortcutManager::microphoneToggleRequested},
+        {"mediacontrol", "playpausemedia", QT_TR_NOOP("Lire ou mettre en pause"), Qt::Key_MediaPlay, &ShortcutManager::mediaPlayPauseRequested},
+        {"mediacontrol", "nextmedia", QT_TR_NOOP("Piste suivante"), Qt::Key_MediaNext, &ShortcutManager::mediaNextRequested},
+        {"mediacontrol", "previousmedia", QT_TR_NOOP("Piste précédente"), Qt::Key_MediaPrevious, &ShortcutManager::mediaPreviousRequested},
+        {"mediacontrol", "stopmedia", QT_TR_NOOP("Arrêter la lecture"), Qt::Key_MediaStop, &ShortcutManager::mediaStopRequested},
+    };
+    for (const auto &shortcut : actions) {
+        auto *action = new QAction(tr(shortcut.label), this);
+        action->setObjectName(QString::fromLatin1(shortcut.id));
+        action->setProperty("componentName", QString::fromLatin1(shortcut.group));
+        action->setProperty("componentDisplayName",
+            shortcut.key == Qt::Key_MicMute ? QStringLiteral("Audio Volume") : tr("Multimédia"));
+        action->setAutoRepeat(false);
+        connect(action, &QAction::triggered, this, shortcut.signal);
+        QList<QKeySequence> keys = {QKeySequence(shortcut.key)};
+        if (shortcut.key == Qt::Key_MediaPlay)
+            keys.append(QKeySequence(Qt::Key_MediaTogglePlayPause));
+        if (!KGlobalAccel::self()->setGlobalShortcut(action, keys))
+            qWarning() << "Nashi Shortcuts: impossible de réserver" << shortcut.id;
     }
 }
 

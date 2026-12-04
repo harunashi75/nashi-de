@@ -21,6 +21,7 @@
 #include "controls/audiocontrol.h"
 #include "controls/bluetoothcontrol.h"
 #include "controls/displaycontrol.h"
+#include "controls/mediacontrol.h"
 #include "controls/networkcontrol.h"
 #include "controls/powercontrol.h"
 #include "controls/workspacecontrol.h"
@@ -33,6 +34,14 @@
 #include "taskmanager.h"
 
 #include <QtQml/qqmlregistration.h>
+
+struct MediaControlSingleton : QmlSingleton<MediaControl>
+{
+    Q_GADGET
+    QML_FOREIGN(MediaControl)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(MediaControl)
+};
 
 // Applications
 

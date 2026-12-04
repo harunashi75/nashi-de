@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Controls
 import QtQuick.Layouts
 
 import NashiKit
@@ -23,7 +24,10 @@ ColumnLayout {
     property string pairing: ""
 
     // La recherche consomme de l'énergie : on l'arrête en quittant
-    Component.onDestruction: BluetoothControl.stopDiscovery()
+    Component.onDestruction: {
+        BluetoothControl.stopDiscovery()
+        BluetoothControl.cancelPairing()
+    }
 
     Connections {
         target: BluetoothControl
@@ -33,10 +37,73 @@ ColumnLayout {
             errorBanner.show(message)
         }
 
-        function onBluetoothDevicesChanged() {
-            if (page.pairing !== ""
-                && page.pairedDevices.some(d => d.address === page.pairing)) {
-                page.pairing = ""
+        function onPairingFinished() { page.pairing = "" }
+
+        function onPairingPromptChanged() {
+            if (BluetoothControl.pairingPrompt.type) {
+                pairingCode.text = ""
+                pairingDialog.open()
+            } else {
+                pairingDialog.close()
+            }
+        }
+    }
+
+    NDialog {
+        id: pairingDialog
+
+        readonly property var prompt: BluetoothControl.pairingPrompt
+        readonly property bool passkey: prompt.type === "passkey"
+        readonly property bool needsInput: passkey || prompt.type === "pin"
+        parent: Overlay.overlay
+        anchors.centerIn: parent
+        width: parent ? Math.min(parent.width - 24, 410) : 410
+        modal: true
+        title: qsTr("Appairage Bluetooth")
+        standardButtons: prompt.type === "display" ? Dialog.Cancel : Dialog.Ok | Dialog.Cancel
+        onAccepted: BluetoothControl.answerPairing(pairingCode.text)
+        onRejected: BluetoothControl.cancelPairing()
+        onOpened: {
+            if (needsInput)
+                pairingCode.forceActiveFocus()
+            const ok = standardButton(Dialog.Ok)
+            if (ok)
+                ok.enabled = Qt.binding(() => !needsInput || pairingCode.acceptableInput)
+        }
+
+        contentItem: ColumnLayout {
+            spacing: 10
+
+            Text {
+                Layout.fillWidth: true
+                wrapMode: Text.WordWrap
+                textFormat: Text.PlainText
+                color: Theme.textColor
+                text: pairingDialog.prompt.type === "display"
+                    ? qsTr("Saisissez ce code sur l’autre appareil, puis validez sur celui-ci.")
+                    : pairingDialog.needsInput ? qsTr("Saisissez le code indiqué par l’autre appareil.")
+                    : pairingDialog.prompt.code ? qsTr("Confirmez que ce code correspond sur les deux appareils.")
+                    : qsTr("Autoriser l’appairage de l’appareil sélectionné ?")
+            }
+            Text {
+                visible: !!pairingDialog.prompt.code
+                text: pairingDialog.prompt.code || ""
+                textFormat: Text.PlainText
+                font.pixelSize: 23
+                color: Theme.accentTextColor
+            }
+            NTextField {
+                id: pairingCode
+                visible: pairingDialog.needsInput
+                Layout.fillWidth: true
+                placeholderText: qsTr("Code d’appairage")
+                Accessible.name: placeholderText
+                maximumLength: pairingDialog.passkey ? 6 : 16
+                inputMethodHints: pairingDialog.passkey ? Qt.ImhDigitsOnly : Qt.ImhNone
+                validator: RegularExpressionValidator {
+                    regularExpression: pairingDialog.passkey ? /^[0-9]{1,6}$/ : /^[ -~]{1,16}$/
+                }
+                onAccepted: pairingDialog.accept()
             }
         }
     }
@@ -256,11 +323,16 @@ ColumnLayout {
                 id: nearby
 
                 NButton {
-                    visible: page.pairing !== nearby.modelData.address
-                    primary: true
-                    text: "Appairer"
+                    readonly property bool pending: page.pairing === nearby.modelData.address
+                    enabled: pending || page.pairing === ""
+                    primary: !pending
+                    text: pending ? qsTr("Annuler") : qsTr("Appairer")
 
                     onClicked: {
+                        if (pending) {
+                            BluetoothControl.cancelPairing()
+                            return
+                        }
                         page.pairing = nearby.modelData.address
                         BluetoothControl.pairDevice(nearby.modelData.address)
                     }

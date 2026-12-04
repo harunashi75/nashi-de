@@ -26,6 +26,7 @@ class DisplayControl : public QObject
 
 public:
     explicit DisplayControl(QObject *parent = nullptr);
+    void watchBrightnessKeys();
 
     int brightness() const;
     Q_INVOKABLE void setBrightness(int level);
@@ -35,6 +36,10 @@ public:
 signals:
     void brightnessChanged();
     void brightnessAvailableChanged();
+    void brightnessIndicator(int level);
+
+private slots:
+    void onPowerDevilBrightness(const QString &display, int value);
 
 private:
     int m_brightness = 80;
@@ -43,6 +48,7 @@ private:
     // Rétroéclairage choisi (ex. « intel_backlight ») et sa valeur max
     QString m_device;
     int m_maxBrightness = 0;
+    quint64 m_indicatorGeneration = 0;
 
     // Curseur : un seul appel logind à la fois, la dernière valeur
     // demandée attend son tour.

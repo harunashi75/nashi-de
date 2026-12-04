@@ -5,12 +5,46 @@
 #include <QDBusConnection>
 #include <QDBusMessage>
 #include <QDBusPendingCallWatcher>
+#include <QDBusVariant>
 #include <QDebug>
+
+namespace {
+const auto BrightnessService = QStringLiteral("org.kde.ScreenBrightness");
+const auto BrightnessPath = QStringLiteral("/org/kde/ScreenBrightness");
+}
 
 DisplayControl::DisplayControl(QObject *parent)
     : QObject(parent)
 {
     detectBacklight();
+}
+
+void DisplayControl::watchBrightnessKeys()
+{
+    QDBusConnection::sessionBus().connect(BrightnessService, BrightnessPath, BrightnessService,
+        QStringLiteral("BrightnessChanged"), this, SLOT(onPowerDevilBrightness(QString,int)));
+}
+
+void DisplayControl::onPowerDevilBrightness(const QString &display, int value)
+{
+    if (display.isEmpty() || display.contains(QLatin1Char('/')))
+        return;
+    auto message = QDBusMessage::createMethodCall(BrightnessService, BrightnessPath + QLatin1Char('/') + display,
+        QStringLiteral("org.freedesktop.DBus.Properties"), QStringLiteral("Get"));
+    message << QStringLiteral("org.kde.ScreenBrightness.Display") << QStringLiteral("MaxBrightness");
+    const auto generation = ++m_indicatorGeneration;
+    auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(message, 1000), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, value, generation] {
+        watcher->deleteLater();
+        if (watcher->isError() || generation != m_indicatorGeneration)
+            return;
+        const int maximum = watcher->reply().arguments().value(0).value<QDBusVariant>().variant().toInt();
+        if (maximum <= 0)
+            return;
+        if (!m_busy)
+            detectBacklight();
+        emit brightnessIndicator(BacklightLogic::toPercent(value, maximum));
+    });
 }
 
 int DisplayControl::brightness() const

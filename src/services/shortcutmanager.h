@@ -41,6 +41,11 @@ signals:
     // Pas en pourcentage : positif pour monter, négatif pour baisser
     void volumeStepRequested(int step);
     void muteToggleRequested();
+    void microphoneToggleRequested();
+    void mediaPlayPauseRequested();
+    void mediaNextRequested();
+    void mediaPreviousRequested();
+    void mediaStopRequested();
 
 private:
     QString configuredLauncherShortcut() const;
@@ -48,6 +53,7 @@ private:
     void watchSettings();
     void registerVolumeActions();
     void registerLauncherAction();
+    void registerMediaActions();
 
     void registerVolumeAction(
         const QString &name,

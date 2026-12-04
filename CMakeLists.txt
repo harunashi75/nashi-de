@@ -61,6 +61,8 @@ add_library(nashi-logic STATIC
 
     src/controls/displaycontrol.h
     src/controls/displaycontrol.cpp
+    src/controls/mediacontrol.h
+    src/controls/mediacontrol.cpp
 
     src/controls/networkcontrol.h
     src/controls/networkcontrol.cpp
@@ -70,6 +72,8 @@ add_library(nashi-logic STATIC
 
     src/controls/bluetoothcontrol.h
     src/controls/bluetoothcontrol.cpp
+    src/controls/bluetoothagent.h
+    src/controls/bluetoothagent.cpp
 
     src/controls/powercontrol.h
     src/controls/powercontrol.cpp
@@ -157,7 +161,7 @@ qt_add_qml_module(nashi-desktop
         ui/SessionPanel.qml
         ui/OverviewPanel.qml
         ui/ShellButton.qml
-        ui/VolumeOsdWindow.qml
+        ui/HardwareOsdWindow.qml
         ui/DesktopMenuWindow.qml
         ui/TopWindow.qml
         ui/TrayPopupWindow.qml

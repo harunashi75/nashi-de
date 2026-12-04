@@ -35,14 +35,17 @@ public:
     bool muted() const;
     Q_INVOKABLE void setMuted(bool muted);
     Q_INVOKABLE void toggleMute();
+    void toggleMicrophone();
 
 signals:
     void volumeChanged();
     void mutedChanged();
+    void microphoneToggled(bool muted);
 
 private:
     int m_volume = 70;
     bool m_muted = false;
+    bool m_microphoneBusy = false;
 
     // Curseur de volume : un seul pactl à la fois, la dernière
     // valeur demandée attend son tour (les intermédiaires sont

@@ -1,4 +1,5 @@
 #include "bluetoothcontrol.h"
+#include "bluetoothagent.h"
 
 #include <QDBusArgument>
 #include <QDBusConnection>
@@ -397,8 +398,7 @@ void BluetoothControl::callDevice(
         [this, method](const QString &error)
         {
             const QString action =
-                method == QLatin1String("Pair") ? QStringLiteral("L'appairage")
-                : method == QLatin1String("Connect") ? QStringLiteral("La connexion")
+                method == QLatin1String("Connect") ? QStringLiteral("La connexion")
                 : QStringLiteral("La déconnexion");
 
             emit errorOccurred(
@@ -486,23 +486,47 @@ void BluetoothControl::setDeviceTrusted(const QString &path)
 
 void BluetoothControl::pairDevice(const QString &address)
 {
-    if (!m_bluetoothAvailable || !m_bluetoothEnabled)
+    const QString path = devicePath(m_objects, adapterPath(m_objects), address);
+    if (!m_bluetoothEnabled || path.isEmpty()) {
+        emit errorOccurred(tr("Cet appareil Bluetooth est indisponible."));
+        emit pairingFinished();
+        return;
+    }
+    if (!m_agent) {
+        m_agent = new BluetoothAgent(this);
+        connect(m_agent, &BluetoothAgent::promptChanged, this, &BluetoothControl::pairingPromptChanged);
+    }
+    if (m_agent->busy())
         return;
 
     // Pendant une recherche, l'appairage est plus lent et moins fiable
     stopDiscovery();
-
-    callDevice(address, QStringLiteral("Pair"), [this, address]()
-    {
-        const QString path =
-            devicePath(m_objects, adapterPath(m_objects), address);
-
-        // Fiable : l'appareil pourra se reconnecter tout seul
-        if (!path.isEmpty())
-            setDeviceTrusted(path);
-
+    m_agent->pair(path, [this, address, path](bool paired, const QString &error) {
+        emit pairingFinished();
+        if (!error.isEmpty())
+            emit errorOccurred(tr("L’appairage a échoué (%1).").arg(error));
+        if (!paired || devicePath(m_objects, adapterPath(m_objects), address) != path)
+            return;
+        setDeviceTrusted(path);
         callDevice(address, QStringLiteral("Connect"));
     });
+}
+
+QVariantMap BluetoothControl::pairingPrompt() const
+{
+    return m_agent ? m_agent->prompt() : QVariantMap{};
+}
+
+void BluetoothControl::answerPairing(const QString &code)
+{
+    if (m_agent)
+        m_agent->answer(code);
+}
+
+void BluetoothControl::cancelPairing()
+{
+    if (m_agent)
+        m_agent->cancel();
 }
 
 void BluetoothControl::removeDevice(const QString &address)

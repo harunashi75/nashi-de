@@ -120,6 +120,21 @@ fcitx5. Pour changer, ajouter dans `~/.config/Nashi/Nashi.conf` :
 
 ou le modifier dans Réglages système > Raccourcis > Nashi.
 
+## Matériel et raccourcis
+
+Spectacle permet de capturer une zone, la fenêtre active ou l’écran entier
+dans la session Wayland. Le paquet `spectacle` fournit l’outil de capture.
+
+Les touches de luminosité passent par PowerDevil et le shell affiche le
+niveau reçu. Les touches multimédia pilotent le lecteur MPRIS actif. Les
+réglages rapides affichent le titre, l’artiste et les commandes disponibles.
+La touche de coupure du micro bascule la sourdine de l’entrée audio par
+défaut via `pactl` et affiche son état après confirmation.
+
+Dans **Réglages → Bluetooth**, **Appairer** ouvre la confirmation ou la
+saisie du code lorsque BlueZ le demande. Pour un clavier qui attend un
+code, le dialogue affiche le code à saisir sur le périphérique.
+
 ## Fichiers, terminal et presse-papiers
 
 **Nashi Files** et **Nashi Terminal** sont accessibles dans le lanceur et

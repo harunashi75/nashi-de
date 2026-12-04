@@ -69,13 +69,23 @@ du code, de la compilation, des tests (8 suites réussies) et des journaux.
 
 ### Matériel et raccourcis
 
-- [ ] **[T]** Capture d'écran : zone, fenêtre, écran entier
+- [x] **[T]** Capture d'écran : zone, fenêtre, écran entier
+      — vérifié le 2026-12-04 (trois PNG avec Spectacle dans KWin virtuel).
 - [ ] **[T]** Touches de luminosité et indicateur à l'écran
-- [ ] **[+]** Touches multimédia et lecteur dans le panneau rapide (MPRIS)
-- [ ] **[+]** Coupure du micro au clavier, avec indicateur
+      — indicateur testé le 2026-12-04 sur un signal PowerDevil simulé.
+      Touches et réglage réel à vérifier avec un écran compatible.
+- [x] **[+]** Touches multimédia et lecteur dans le panneau rapide (MPRIS)
+      — fait le 2026-12-04 (deux lecteurs de test, raccourcis dans KWin virtuel).
+- [x] **[+]** Coupure du micro au clavier, avec indicateur
+      — fait le 2026-12-04 (cycle couper/rétablir et affichage dans KWin virtuel,
+      serveur audio simulé).
 - [ ] **[T]** Appairage Bluetooth avec code (ajouter un agent en cas d'échec)
+      — agent ajouté et testé le 2026-12-04 avec BlueZ simulé
+      (confirmation, saisie d’un PIN, annulation). Périphérique réel à vérifier.
 - [ ] **[T]** Wi-Fi, sur une machine qui a une carte
+      — aucune interface Wi-Fi sur la machine de test le 2026-12-04.
 - [ ] **[T]** Imprimante réelle
+      — aucun service CUPS local ni imprimante de test accessible le 2026-12-04.
 
 ### Applications tierces
 

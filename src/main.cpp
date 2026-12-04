@@ -19,6 +19,7 @@
 #include "controls/networkcontrol.h"
 #include "controls/bluetoothcontrol.h"
 #include "controls/displaycontrol.h"
+#include "controls/mediacontrol.h"
 #include "controls/powercontrol.h"
 #include "taskmanager.h"
 #include "appfiltermodel.h"
@@ -109,11 +110,14 @@ int main(int argc, char *argv[])
     NetworkControl networkControl(&app);
     BluetoothControl bluetoothControl(&app);
     DisplayControl displayControl(&app);
+    MediaControl mediaControl(&app);
     PowerControl powerControl(&app);
     powerControl.setManagedSession(!readyPath.isEmpty());
     const bool nashiSession = qEnvironmentVariable("XDG_SESSION_DESKTOP") == QStringLiteral("Nashi");
-    if (nashiSession)
+    if (nashiSession) {
         powerControl.lockOnLidClose();
+        displayControl.watchBrightnessKeys();
+    }
     WorkspaceControl workspaceControl(&app);
     TaskManager taskManager;
     // Activé par la barre du haut si son indicateur est affiché
@@ -171,6 +175,11 @@ int main(int argc, char *argv[])
 
     ClipboardHistory clipboardHistory(nashiSession, &app);
     ShortcutManager shortcutManager(clipboardHistory.available());
+    QObject::connect(&shortcutManager, &ShortcutManager::microphoneToggleRequested, &audioControl, &AudioControl::toggleMicrophone);
+    QObject::connect(&shortcutManager, &ShortcutManager::mediaPlayPauseRequested, &mediaControl, &MediaControl::playPause);
+    QObject::connect(&shortcutManager, &ShortcutManager::mediaNextRequested, &mediaControl, &MediaControl::next);
+    QObject::connect(&shortcutManager, &ShortcutManager::mediaPreviousRequested, &mediaControl, &MediaControl::previous);
+    QObject::connect(&shortcutManager, &ShortcutManager::mediaStopRequested, &mediaControl, &MediaControl::stop);
 
     appFilterModel.setSourceModel(&appListModel);
     appSearchModel.setSourceModel(&appListModel);
@@ -194,6 +203,7 @@ int main(int argc, char *argv[])
     NetworkControlSingleton::setInstance(&networkControl);
     BluetoothControlSingleton::setInstance(&bluetoothControl);
     DisplayControlSingleton::setInstance(&displayControl);
+    MediaControlSingleton::setInstance(&mediaControl);
     PowerControlSingleton::setInstance(&powerControl);
     WorkspaceControlSingleton::setInstance(&workspaceControl);
     TaskManagerSingleton::setInstance(&taskManager);

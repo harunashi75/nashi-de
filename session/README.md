@@ -153,11 +153,13 @@ retirer une entrée, de vider tout l’historique ou de suspendre la capture.
 
 ## Moniteur système
 
-**Moniteur système** affiche l’usage du processeur, de la mémoire et du
-disque, et la liste de vos processus, que l’on peut rechercher, trier et
+**Moniteur système** affiche l’usage du processeur, du GPU (pilotes qui
+publient `gpu_busy_percent`, comme AMD), de la mémoire et du disque,
+l’activité, les débits et l’espace occupé des disques USB branchés, et la liste de vos processus, que l’on peut rechercher, trier et
 arrêter. Dans **Nashi Settings → Bureau et dock**, l’option **Moniteur
 système dans la barre du haut** ajoute un indicateur du processeur et de
-la mémoire ; un clic ouvre l’application.
+la mémoire, ainsi que l’activité USB quand un disque USB est branché ;
+un clic ouvre l’application.
 
 ## Énergie et verrouillage
 

@@ -53,11 +53,15 @@ NWindow {
         iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
         flat: true
         Accessible.name: "Menu du Moniteur système"
-        onClicked: menu.popup(menuButton, 0, menuButton.height + 8)
+        onClicked: menu.visible ? menu.close()
+            : menu.popup(menuButton, width - menu.width, height + 8)
     }
 
     NMenu {
         id: menu
+
+        // Un appui sur le bouton ne ferme pas : son clic s'en charge
+        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
 
         NMenuItem {
             text: "Actualiser"
@@ -93,39 +97,80 @@ NWindow {
             onActivated: value => window.page = value
         }
 
-        ColumnLayout {
+        Flickable {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
             visible: window.page === "overview"
-            spacing: 10
+            contentHeight: cards.implicitHeight
+            clip: true
+            boundsBehavior: Flickable.StopAtBounds
+            ScrollBar.vertical: NScrollBar {}
 
-            UsageCard {
-                Layout.fillWidth: true
-                title: "CPU"
-                value: window.stats.cpu
+            ColumnLayout {
+                id: cards
+
+                width: parent.width - 12
+                spacing: 10
+
+                UsageCard {
+                    Layout.fillWidth: true
+                    title: "CPU"
+                    value: window.stats.cpu
+                }
+
+                UsageCard {
+                    Layout.fillWidth: true
+                    visible: window.stats.gpuAvailable
+                    title: "GPU"
+                    value: window.stats.gpu
+                    detail: [
+                        window.stats.gpuMemoryTotal > 0 ? "Mémoire vidéo : "
+                            + window.usage(window.stats.gpuMemoryUsed, window.stats.gpuMemoryTotal) : "",
+                        window.stats.gpuTemperature > 0
+                            ? Math.round(window.stats.gpuTemperature) + " °C" : ""
+                    ].filter(part => part !== "").join(" · ")
+                }
+
+                UsageCard {
+                    Layout.fillWidth: true
+                    title: "Mémoire"
+                    value: window.stats.memory
+                    detail: window.usage(window.stats.memoryUsed, window.stats.memoryTotal)
+                }
+
+                UsageCard {
+                    Layout.fillWidth: true
+                    visible: window.stats.swapTotal > 0
+                    title: "Mémoire d’échange"
+                    value: window.stats.swap
+                    detail: window.usage(window.stats.swapUsed, window.stats.swapTotal)
+                }
+
+                UsageCard {
+                    Layout.fillWidth: true
+                    title: "Disque"
+                    value: window.stats.disk
+                    detail: window.usage(window.stats.diskUsed, window.stats.diskTotal)
+                }
+
+                // Un compteur par disque USB : le % est son activité
+                Repeater {
+                    model: window.stats.usbDisks.length
+
+                    UsageCard {
+                        required property int index
+                        readonly property var disk: window.stats.usbDisks[index]
+                            ?? ({ name: "", activity: 0, readRate: 0, writeRate: 0, used: 0, total: 0 })
+
+                        Layout.fillWidth: true
+                        title: "USB " + disk.name + " · activité"
+                        value: disk.activity
+                        detail: "Lecture " + window.size(disk.readRate) + "/s · Écriture "
+                            + window.size(disk.writeRate) + "/s"
+                            + (disk.total > 0 ? "\n" + window.usage(disk.used, disk.total) + " occupés" : "")
+                    }
+                }
             }
-
-            UsageCard {
-                Layout.fillWidth: true
-                title: "Mémoire"
-                value: window.stats.memory
-                detail: window.usage(window.stats.memoryUsed, window.stats.memoryTotal)
-            }
-
-            UsageCard {
-                Layout.fillWidth: true
-                visible: window.stats.swapTotal > 0
-                title: "Mémoire d’échange"
-                value: window.stats.swap
-                detail: window.usage(window.stats.swapUsed, window.stats.swapTotal)
-            }
-
-            UsageCard {
-                Layout.fillWidth: true
-                title: "Disque"
-                value: window.stats.disk
-                detail: window.usage(window.stats.diskUsed, window.stats.diskTotal)
-            }
-
-            Item { Layout.fillHeight: true }
         }
 
         ColumnLayout {

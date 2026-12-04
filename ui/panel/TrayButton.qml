@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
 
 import NashiKit
@@ -112,20 +111,9 @@ Rectangle {
         }
     }
 
-    ToolTip {
-        visible: !button.showLabel && pointer.containsMouse && button.trayItem.title.length > 0
-        delay: 700
-        timeout: 2800
+    PanelToolTip {
+        target: button
         text: button.trayItem.title
-        contentItem: Text {
-            text: button.trayItem.title
-            textFormat: Text.PlainText
-            color: Theme.textColor
-        }
-        background: Rectangle {
-            color: Theme.panelColor
-            radius: 8
-            border.color: Theme.borderColor
-        }
+        wanted: !button.showLabel && pointer.containsMouse
     }
 }

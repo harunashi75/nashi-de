@@ -33,6 +33,45 @@ private slots:
         QCOMPARE(stats.cpu(), 50.0);
     }
 
+    void gpuAndUsbFromSys()
+    {
+        QTemporaryDir sys;
+        const auto write = [&sys](const QString &name, const QByteArray &content) {
+            QVERIFY(QDir(sys.path()).mkpath(QFileInfo(name).path()));
+            QFile file(sys.filePath(name));
+            QVERIFY(file.open(QIODevice::WriteOnly));
+            file.write(content);
+        };
+        write("class/drm/card0/device/gpu_busy_percent", "37\n");
+        write("class/drm/card0/device/hwmon/hwmon3/temp1_input", "52000\n");
+        // Dossier réel sous un bus « usb », et un disque interne à ignorer
+        write("block/usb1/size", "100\n"); // ni stat ni lien : ignoré
+        write("devices/usb2/sdz/size", "2048\n");
+        write("devices/usb2/sdz/device/model", "Cle Test  \n");
+        write("devices/usb2/sdz/stat", "1 0 100 0 1 0 200 0 0 1000 0\n");
+        write("devices/ata1/sdy/size", "2048\n");
+        write("devices/ata1/sdy/stat", "1 0 100 0 1 0 200 0 0 1000 0\n");
+        QVERIFY(QFile::link(sys.filePath("devices/usb2/sdz"), sys.filePath("block/sdz")));
+        QVERIFY(QFile::link(sys.filePath("devices/ata1/sdy"), sys.filePath("block/sdy")));
+
+        SystemStats stats(nullptr, sys.path(), sys.path());
+        stats.refresh();
+        QVERIFY(stats.gpuAvailable());
+        QCOMPARE(stats.gpu(), 37.0);
+        QCOMPARE(stats.gpuTemperature(), 52.0);
+        QCOMPARE(stats.usbDisks().size(), 1);
+        QCOMPARE(stats.usbDisks().first().toMap().value("name").toString(), QStringLiteral("Cle Test"));
+        QCOMPARE(stats.usbDisks().first().toMap().value("activity").toDouble(), 0.0);
+
+        QTest::qWait(100);
+        write("devices/usb2/sdz/stat", "1 0 100 0 1 0 400 0 0 999999 0\n");
+        stats.refresh();
+        const QVariantMap disk = stats.usbDisks().first().toMap();
+        QCOMPARE(disk.value("activity").toDouble(), 100.0);
+        QVERIFY(disk.value("writeRate").toDouble() > 0);
+        QCOMPARE(disk.value("readRate").toDouble(), 0.0);
+    }
+
     void processNameWithParentheses()
     {
         ProcessModel::Process process;

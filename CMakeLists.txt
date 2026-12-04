@@ -161,6 +161,7 @@ qt_add_qml_module(nashi-desktop
         ui/TopWindow.qml
         ui/TrayPopupWindow.qml
         ui/panel/TrayButton.qml
+        ui/PanelToolTip.qml
         ui/QuickPanel.qml
         ui/panel/PanelButton.qml
         ui/WindowPicker.qml

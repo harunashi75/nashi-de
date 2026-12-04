@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Window
 
@@ -21,7 +20,8 @@ Window {
 
     readonly property bool compact: width < 650
     readonly property string icons: "qrc:/qt/qml/NashiKit/icons/shell-"
-    readonly property int trayLimit: Math.max(0, Math.min(6, Math.floor((width - 680 - (ThemeManager.monitorTray ? 120 : 0)) / 40)))
+    readonly property int trayLimit: Math.max(0, Math.min(6, Math.floor((width - 680 - (ThemeManager.monitorTray ? 120 : 0)
+        - (ThemeManager.monitorTray && SystemStats.usbDisks.length > 0 ? 72 : 0)) / 40)))
     readonly property var activeTrayItems: TrayService.items.filter(item => !item.passive)
     readonly property var trayOverflow: activeTrayItems.slice(trayLimit)
         .concat(TrayService.items.filter(item => item.passive))
@@ -210,15 +210,26 @@ Window {
             ShellButton {
                 id: monitor
 
-                readonly property string summary: "Processeur " + Math.round(SystemStats.cpu)
-                    + " %, mémoire " + Math.round(SystemStats.memory) + " %"
+                // Activité du disque USB le plus occupé, -1 sans disque USB
+                readonly property real usb: SystemStats.usbDisks.reduce(
+                    (most, disk) => Math.max(most, disk.activity), -1)
+                readonly property string summary: [
+                    "Processeur " + Math.round(SystemStats.cpu) + " %",
+                    "Mémoire " + Math.round(SystemStats.memory) + " %"
+                ].concat(SystemStats.gpuAvailable ? ["GPU " + Math.round(SystemStats.gpu) + " %"] : [])
+                    .concat(SystemStats.usbDisks.map(disk =>
+                        disk.name + " : " + Math.round(disk.activity) + " %")).join("\n")
 
                 visible: ThemeManager.monitorTray
                 implicitWidth: topWindow.compact ? 29 : monitorRow.implicitWidth + 20
                 Accessible.name: "Moniteur système · " + summary
-                ToolTip.text: summary
-                ToolTip.visible: hovered
                 onClicked: AppLauncher.launch("org.nashi.Monitor")
+
+                PanelToolTip {
+                    target: monitor
+                    text: monitor.summary
+                    wanted: monitor.hovered
+                }
 
                 contentItem: Item {
                     Row {
@@ -249,6 +260,17 @@ Window {
                                 font.features: ({ tnum: 1 })
                                 horizontalAlignment: Text.AlignRight
                             }
+                        }
+
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            visible: monitor.usb >= 0 && !topWindow.compact
+                            width: 66
+                            text: "USB " + Math.round(monitor.usb) + " %"
+                            color: Theme.textColor
+                            font.pixelSize: 12
+                            font.features: ({ tnum: 1 })
+                            horizontalAlignment: Text.AlignRight
                         }
                     }
                 }

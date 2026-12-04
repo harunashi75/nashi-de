@@ -507,6 +507,8 @@ Rectangle {
             }
 
             Keys.onPressed: event => {
+                if (event.modifiers & Qt.AltModifier)
+                    return
                 if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
                     const entry = grid.currentItem
                     if (entry && pane.selectedRows.has(entry.index) && pane.selectedRows.size === 1)

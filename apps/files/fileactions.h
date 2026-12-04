@@ -5,7 +5,6 @@
 #include <QObject>
 #include <QUrl>
 #include <QVariantList>
-#include <QWindow>
 #include <QtQml/qqmlregistration.h>
 
 class KJob;
@@ -41,7 +40,6 @@ public:
     Q_INVOKABLE void openTerminal(const QUrl &folder);
     Q_INVOKABLE void createFolder(const QUrl &folder, const QString &name);
     Q_INVOKABLE void createFile(const QUrl &folder, const QString &name);
-    Q_INVOKABLE void showProperties(const QUrl &folder, QWindow *window);
     Q_INVOKABLE void rename(const QUrl &url, const QString &name);
     Q_INVOKABLE void trash(const QList<QUrl> &urls);
     Q_INVOKABLE void restore(const QList<QUrl> &urls);

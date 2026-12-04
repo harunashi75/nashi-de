@@ -9,10 +9,12 @@ qt_add_qml_module(nashi-files
         directorymodel.h directorymodel.cpp
         fileactions.h fileactions.cpp
         filethumbnail.h filethumbnail.cpp
+        fileproperties.h fileproperties.cpp
     QML_FILES
         qml/Main.qml
         qml/FolderPane.qml
         qml/FilesButton.qml
+        qml/PropertiesDialog.qml
 )
 
 qt_add_resources(nashi-files "nashi_files_icon"

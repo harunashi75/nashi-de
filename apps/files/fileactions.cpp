@@ -8,7 +8,6 @@
 #include <KIO/MkdirJob>
 #include <KIO/OpenUrlJob>
 #include <KIO/RestoreJob>
-#include <KPropertiesDialog>
 #include <Solid/Device>
 #include <Solid/DeviceNotifier>
 #include <Solid/StorageAccess>
@@ -23,7 +22,6 @@
 #include <QProcess>
 #include <QSet>
 #include <QStandardPaths>
-#include <QWindow>
 
 #include <algorithm>
 
@@ -224,19 +222,6 @@ void FileActions::createFile(const QUrl &folder, const QString &name)
     }
     file.close();
     emit finished(tr("Fichier créé."));
-}
-
-void FileActions::showProperties(const QUrl &folder, QWindow *window)
-{
-    if (!folder.isLocalFile())
-        return;
-    auto *dialog = new KPropertiesDialog(folder);
-    if (window) {
-        dialog->winId();
-        dialog->windowHandle()->setTransientParent(window);
-        dialog->setWindowModality(Qt::WindowModal);
-    }
-    dialog->show();
 }
 
 void FileActions::rename(const QUrl &url, const QString &name)

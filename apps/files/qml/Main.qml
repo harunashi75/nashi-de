@@ -28,7 +28,7 @@ NWindow {
     readonly property bool localFolder: !!directory && !directory.inTrash
     readonly property var selection: current ? current.selectedUrls : []
     readonly property bool fileShortcutsEnabled: !address.activeFocus && !search.activeFocus
-        && !nameDialog.visible && !trashDialog.visible && !emptyTrashDialog.visible
+        && !nameDialog.visible && !propertiesDialog.visible && !trashDialog.visible && !emptyTrashDialog.visible
 
     title: "Nashi Files"
     iconSource: "qrc:/nashi/icons/org.nashi.Files.svg"
@@ -161,6 +161,12 @@ NWindow {
         sequence: "F2"
         enabled: window.localFolder && window.selection.length === 1 && !FileActions.busy && window.fileShortcutsEnabled
         onActivated: window.rename(window.selection[0], window.current.selectedName)
+    }
+    Shortcut {
+        sequences: ["Alt+Return", "Alt+Enter"]
+        enabled: window.localFolder && window.fileShortcutsEnabled
+        onActivated: propertiesDialog.show(window.selection.length > 0
+            ? window.selection : [window.directory.folder])
     }
     Shortcut {
         sequence: "Delete"
@@ -696,7 +702,7 @@ NWindow {
         FileMenuItem {
             text: "Propriétés…"
             visible: !backgroundMenu.inTrash
-            onTriggered: FileActions.showProperties(backgroundMenu.folder, window)
+            onTriggered: propertiesDialog.show([backgroundMenu.folder])
         }
         FileMenuItem {
             text: "Vider la corbeille…"
@@ -762,6 +768,12 @@ NWindow {
             enabled: !FileActions.busy
             onTriggered: FileActions.restore(itemMenu.targets)
         }
+        FileMenuSeparator { visible: !itemMenu.inTrash }
+        FileMenuItem {
+            text: "Propriétés…"
+            visible: !itemMenu.inTrash
+            onTriggered: propertiesDialog.show(itemMenu.targets)
+        }
     }
 
     NativeDialogs.FolderDialog {
@@ -769,6 +781,10 @@ NWindow {
 
         title: "Ouvrir un dossier"
         onAccepted: window.directory?.openFolder(selectedFolder)
+    }
+
+    PropertiesDialog {
+        id: propertiesDialog
     }
 
     NDialog {

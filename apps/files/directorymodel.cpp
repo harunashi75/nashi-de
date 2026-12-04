@@ -1,4 +1,5 @@
 #include "directorymodel.h"
+#include "filelocation.h"
 
 #include <KIO/Job>
 #include <KIO/PreviewJob>
@@ -42,15 +43,23 @@ DirectoryModel::DirectoryModel(QObject *parent)
     connect(&m_files, &QAbstractItemModel::layoutChanged, this, scheduleRefresh);
     connect(&m_files, &QAbstractItemModel::dataChanged, this, scheduleRefresh);
 
-    m_trash.setAutoErrorHandlingEnabled(false);
-    m_trash.setShowHiddenFiles(true);
-    connect(&m_trash, &KCoreDirLister::newItems, this, scheduleRefresh);
-    connect(&m_trash, &KCoreDirLister::itemsDeleted, this, scheduleRefresh);
-    connect(&m_trash, &KCoreDirLister::refreshItems, this, scheduleRefresh);
-    connect(&m_trash, &KCoreDirLister::completed, this, scheduleRefresh);
-    connect(&m_trash, &KCoreDirLister::jobError, this, [this](KIO::Job *job) {
-        if (inTrash())
+    m_lister.setAutoErrorHandlingEnabled(false);
+    m_lister.setShowHiddenFiles(true);
+    connect(&m_lister, &KCoreDirLister::newItems, this, scheduleRefresh);
+    connect(&m_lister, &KCoreDirLister::itemsDeleted, this, scheduleRefresh);
+    connect(&m_lister, &KCoreDirLister::refreshItems, this, scheduleRefresh);
+    connect(&m_lister, &KCoreDirLister::completed, this, scheduleRefresh);
+    connect(&m_lister, &KCoreDirLister::jobError, this, [this](KIO::Job *job) {
+        if (!local())
             emit failed(job->errorString());
+    });
+    connect(&m_lister, &KCoreDirLister::redirection, this, [this](const QUrl &from, const QUrl &to) {
+        if (from == m_folder && isNetworkLocation(to)) {
+            m_history[m_position] = to;
+            m_folder = to;
+            refresh();
+            emit locationChanged();
+        }
     });
 
     m_previewDelay.setSingleShot(true);
@@ -61,14 +70,17 @@ DirectoryModel::DirectoryModel(QObject *parent)
 DirectoryModel::~DirectoryModel() { clearPreviews(); }
 
 QUrl DirectoryModel::folder() const { return m_folder; }
-QString DirectoryModel::path() const { return inTrash() ? m_folder.toDisplayString() : m_folder.toLocalFile(); }
+QString DirectoryModel::path() const { return local() ? m_folder.toLocalFile() : m_folder.toDisplayString(); }
 QString DirectoryModel::title() const
 {
     if (inTrash())
         return tr("Corbeille");
+    if (!local() && m_folder.path() == QStringLiteral("/"))
+        return m_folder.host();
     return path() == QDir::rootPath() ? path() : m_folder.fileName();
 }
 bool DirectoryModel::inTrash() const { return m_folder.scheme() == QStringLiteral("trash"); }
+bool DirectoryModel::local() const { return m_folder.isLocalFile(); }
 bool DirectoryModel::canGoBack() const { return m_position > 0; }
 bool DirectoryModel::canGoForward() const { return m_position + 1 < m_history.size(); }
 bool DirectoryModel::canGoUp() const { return !m_folder.isEmpty() && m_folder.path() != QDir::rootPath(); }
@@ -104,6 +116,7 @@ void DirectoryModel::setShowHidden(bool show)
     auto filters = m_files.filter();
     filters.setFlag(QDir::Hidden, show);
     m_files.setFilter(filters);
+    refresh();
     emit showHiddenChanged();
 }
 
@@ -116,7 +129,7 @@ bool DirectoryModel::readableDirectory(const QString &path)
 bool DirectoryModel::openFolder(const QUrl &url)
 {
     QUrl destination = url;
-    if (url.isLocalFile()) {
+    if (url.isLocalFile() && isFileLocation(url)) {
         const QString path = QDir::cleanPath(url.toLocalFile());
         if (!readableDirectory(path)) {
             emit failed(tr("Impossible d’ouvrir le dossier « %1 ».").arg(path));
@@ -128,6 +141,10 @@ bool DirectoryModel::openFolder(const QUrl &url)
         destination = url.adjusted(QUrl::NormalizePathSegments | QUrl::RemoveQuery | QUrl::RemoveFragment);
         if (destination.path() != QDir::rootPath())
             destination = destination.adjusted(QUrl::StripTrailingSlash);
+    } else if (isNetworkLocation(url)) {
+        destination = url.adjusted(QUrl::NormalizePathSegments | QUrl::StripTrailingSlash);
+        if (destination.path().isEmpty())
+            destination.setPath(QStringLiteral("/"));
     } else {
         return false;
     }
@@ -143,20 +160,28 @@ bool DirectoryModel::openFolder(const QUrl &url)
 
 bool DirectoryModel::openPath(const QString &text)
 {
-    if (text.startsWith(QStringLiteral("file://")) || text.startsWith(QStringLiteral("trash:/")))
-        return openFolder(QUrl(text));
+    if (text.contains(QStringLiteral("://")) || text.startsWith(QStringLiteral("trash:/"))) {
+        if (openFolder(QUrl(text)))
+            return true;
+        const auto scheme = QUrl(text).scheme();
+        if (scheme != QStringLiteral("file"))
+            emit failed(tr("Adresse invalide. Utilisez smb://serveur/partage ou sftp://utilisateur@serveur/dossier."));
+        return false;
+    }
 
     QString destination = text;
     if (destination == QStringLiteral("~") || destination.startsWith(QStringLiteral("~/")))
         destination.replace(0, 1, QDir::homePath());
-    if (QDir::isRelativePath(destination)) {
-        if (inTrash()) {
-            QUrl url = m_folder;
-            url.setPath(QDir::cleanPath(m_folder.path() + QLatin1Char('/') + destination));
-            return openFolder(url);
-        }
-        destination = QDir(m_folder.toLocalFile()).absoluteFilePath(destination);
+    if ((inTrash() && QDir::isRelativePath(destination)) || isNetworkLocation(m_folder)) {
+        if (text.startsWith(QLatin1Char('~')))
+            return openFolder(QUrl::fromLocalFile(destination));
+        auto url = m_folder;
+        url.setPath(QDir::cleanPath(destination.startsWith(QLatin1Char('/')) ? destination
+                              : m_folder.path() + QLatin1Char('/') + destination), QUrl::DecodedMode);
+        return openFolder(url);
     }
+    if (QDir::isRelativePath(destination))
+        destination = QDir(m_folder.toLocalFile()).absoluteFilePath(destination);
     return openFolder(QUrl::fromLocalFile(destination));
 }
 
@@ -167,20 +192,44 @@ void DirectoryModel::goUp()
 {
     if (!canGoUp())
         return;
-    if (inTrash())
-        openFolder(m_folder.adjusted(QUrl::RemoveFilename));
-    else
-        openPath(QStringLiteral(".."));
+    openPath(QStringLiteral(".."));
 }
 
 void DirectoryModel::reload()
 {
-    if (inTrash()) {
-        m_trash.updateDirectory(m_folder);
+    if (!local() && !m_folder.isEmpty()) {
+        m_lister.openUrl(m_folder, KCoreDirLister::Reload);
     } else if (m_folder.isLocalFile()) {
         m_files.setRootPath(QString());
         m_files.setRootPath(m_folder.toLocalFile());
         refresh();
+    }
+}
+
+void DirectoryModel::forgetMount(const QUrl &mount, const QUrl &fallback)
+{
+    const QString root = mount.toLocalFile();
+    const QString prefix = root + QLatin1Char('/');
+    const auto onMount = [&](const QUrl &url) {
+        return url.isLocalFile() && (url.toLocalFile() == root || url.toLocalFile().startsWith(prefix));
+    };
+    const bool currentRemoved = onMount(m_folder);
+    const auto previousCount = m_history.size();
+    for (qsizetype index = m_history.size(); index > 0;) {
+        --index;
+        if (onMount(m_history.at(index))) {
+            m_history.removeAt(index);
+            if (index <= m_position)
+                --m_position;
+        }
+    }
+    if (currentRemoved) {
+        const QUrl safeFolder = !onMount(fallback) && readableDirectory(fallback.toLocalFile())
+            ? fallback : QUrl::fromLocalFile(QDir::rootPath());
+        m_history.insert(++m_position, safeFolder);
+        applyLocation(safeFolder);
+    } else if (m_history.size() != previousCount) {
+        emit locationChanged();
     }
 }
 
@@ -206,11 +255,11 @@ void DirectoryModel::applyLocation(const QUrl &folder)
     clearPreviews();
     const QUrl previous = m_folder;
     m_folder = folder;
-    if (inTrash())
-        m_trash.openUrl(m_folder);
-    else {
-        if (previous.scheme() == QStringLiteral("trash"))
-            m_trash.forgetDirs(previous);
+    if (!local()) {
+        m_lister.openUrl(m_folder);
+    } else {
+        if (!previous.isEmpty() && !previous.isLocalFile())
+            m_lister.forgetDirs(previous);
         m_files.setRootPath(m_folder.toLocalFile());
     }
     if (m_search.isEmpty())
@@ -223,10 +272,12 @@ void DirectoryModel::applyLocation(const QUrl &folder)
 void DirectoryModel::refresh()
 {
     QList<Entry> entries;
-    if (inTrash()) {
-        const auto items = m_trash.itemsForDir(m_folder);
+    if (!local()) {
+        const auto items = m_lister.itemsForDir(m_folder);
         entries.reserve(items.size());
         for (const auto &item : items) {
+            if (!inTrash() && (!isNetworkLocation(item.url()) || (!showHidden() && item.isHidden())))
+                continue;
             const QString name = item.text();
             if (m_searchKey.isEmpty() || searchKey(name).contains(m_searchKey))
                 entries.append({item.url(), name, item.isDir(), item.iconName(),

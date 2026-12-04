@@ -261,6 +261,7 @@ target_compile_definitions(nashi-desktop
         NASHI_BUILD_DIR="${CMAKE_CURRENT_BINARY_DIR}"
         NASHI_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}"
         NASHI_INSTALL_DATA_DIR="${CMAKE_INSTALL_FULL_DATADIR}/nashi"
+        NASHI_FILES_BIN="${CMAKE_INSTALL_FULL_BINDIR}/nashi-files"
 )
 
 # Scripts de session : les chemins installés y sont écrits ici.

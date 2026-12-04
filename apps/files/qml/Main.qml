@@ -19,16 +19,20 @@ NWindow {
     property string statusText: initialError
     property bool statusIsError: initialError !== ""
     property FolderPane current: null
+    property FolderPane mountPane: null
+    property url mountFrom
     onActiveIndexChanged: syncCurrentPane()
 
     function syncCurrentPane() {
         current = panes.itemAt(activeIndex)
     }
     readonly property var directory: current ? current.directory : null
-    readonly property bool localFolder: !!directory && !directory.inTrash
+    readonly property bool localFolder: !!directory && directory.local
+    readonly property bool fileFolder: !!directory && !directory.inTrash
     readonly property var selection: current ? current.selectedUrls : []
     readonly property bool fileShortcutsEnabled: !address.activeFocus && !search.activeFocus
-        && !nameDialog.visible && !propertiesDialog.visible && !openWithDialog.visible && !trashDialog.visible && !emptyTrashDialog.visible
+        && !nameDialog.visible && !propertiesDialog.visible && !openWithDialog.visible && !trashDialog.visible
+        && !emptyTrashDialog.visible && !deleteDialog.visible && !networkDialog.visible && !transfersDialog.visible
 
     title: "Nashi Files"
     iconSource: "qrc:/nashi/icons/org.nashi.Files.svg"
@@ -70,6 +74,12 @@ NWindow {
         statusText = message
         statusIsError = error
         dismissStatus.restart()
+    }
+
+    function mountDevice(udi) {
+        mountPane = current
+        mountFrom = current ? current.directory.folder : initialFolder
+        FileActions.manageDevice(udi, FileActions.MountDevice)
     }
 
     ListModel {
@@ -125,6 +135,14 @@ NWindow {
         }
     }
 
+    function confirmDelete(urls, name) {
+        if (urls.length > 0) {
+            deleteDialog.targets = urls
+            deleteDialog.itemName = name
+            deleteDialog.open()
+        }
+    }
+
     Timer {
         id: dismissStatus
         interval: 5500
@@ -135,6 +153,11 @@ NWindow {
         target: FileActions
         function onFailed(message) { window.status(message, true) }
         function onFinished(message) { window.status(message, false) }
+        function onDeviceMounted(folder) {
+            if (window.mountPane && window.mountPane.directory.folder === window.mountFrom)
+                window.mountPane.directory.openFolder(folder)
+            window.mountPane = null
+        }
     }
 
     Shortcut { sequence: "Ctrl+L"; onActivated: { address.forceActiveFocus(); address.selectAll() } }
@@ -144,12 +167,12 @@ NWindow {
     Shortcut { sequence: "Alt+Up"; onActivated: window.directory?.goUp() }
     Shortcut {
         sequence: "Ctrl+H"
-        enabled: window.localFolder
+        enabled: window.fileFolder
         onActivated: window.directory.showHidden = !window.directory.showHidden
     }
     Shortcut {
         sequence: "Ctrl+Shift+N"
-        enabled: window.localFolder && !FileActions.busy && window.fileShortcutsEnabled
+        enabled: window.fileFolder && !FileActions.busy && window.fileShortcutsEnabled
         onActivated: window.newEntry(window.directory.folder, false)
     }
     Shortcut {
@@ -159,7 +182,7 @@ NWindow {
     }
     Shortcut {
         sequence: "F2"
-        enabled: window.localFolder && window.selection.length === 1 && !FileActions.busy && window.fileShortcutsEnabled
+        enabled: window.fileFolder && window.selection.length === 1 && !FileActions.busy && window.fileShortcutsEnabled
         onActivated: window.rename(window.selection[0], window.current.selectedName)
     }
     Shortcut {
@@ -174,18 +197,28 @@ NWindow {
         onActivated: window.trash(window.selection, window.current.selectedName)
     }
     Shortcut {
+        sequence: "Shift+Delete"
+        enabled: window.selection.length > 0 && !FileActions.busy && window.fileShortcutsEnabled
+        onActivated: window.confirmDelete(window.selection, window.current.selectedName)
+    }
+    Shortcut {
+        sequences: [StandardKey.Undo]
+        enabled: FileActions.canUndo && window.fileShortcutsEnabled
+        onActivated: FileActions.undo()
+    }
+    Shortcut {
         sequences: [StandardKey.Copy]
-        enabled: window.localFolder && window.selection.length > 0 && window.fileShortcutsEnabled
+        enabled: window.fileFolder && window.selection.length > 0 && window.fileShortcutsEnabled
         onActivated: FileActions.copyToClipboard(window.selection, false)
     }
     Shortcut {
-        sequences: [StandardKey.Cut]
-        enabled: window.localFolder && window.selection.length > 0 && window.fileShortcutsEnabled
+        sequence: "Ctrl+X"
+        enabled: window.fileFolder && window.selection.length > 0 && window.fileShortcutsEnabled
         onActivated: FileActions.copyToClipboard(window.selection, true)
     }
     Shortcut {
         sequences: [StandardKey.Paste]
-        enabled: window.localFolder && FileActions.canPaste && !FileActions.busy && window.fileShortcutsEnabled
+        enabled: window.fileFolder && FileActions.canPaste && FileActions.canStartTransfer && window.fileShortcutsEnabled
         onActivated: FileActions.paste(window.directory.folder)
     }
 
@@ -322,7 +355,7 @@ NWindow {
                     PathButton {
                         text: "＋"
                         ToolTip.text: "Nouveau dossier"
-                        enabled: window.localFolder && !FileActions.busy
+                        enabled: window.fileFolder && !FileActions.busy
                         onClicked: window.newEntry(window.directory.folder, false)
                     }
                 }
@@ -425,6 +458,7 @@ NWindow {
 
                     required property var modelData
                     required property int index
+                    readonly property bool device: !!modelData.udi
                     // Premier emplacement qui n'est pas un dossier personnel
                     readonly property bool systemStart: modelData.icon === "drive-harddisk-symbolic"
                         && modelData.url.toString() === "file:///"
@@ -443,43 +477,74 @@ NWindow {
                         bottomPadding: 4
                     }
 
-                    FilesButton {
-                        id: place
-
+                    RowLayout {
                         width: parent.width
-                        quiet: true
-                        implicitHeight: Theme.controlHeight
-                        text: placeRow.modelData.name
-                        ToolTip.text: placeRow.modelData.name
-                        ToolTip.visible: hovered && label.truncated
-                        selected: !!window.directory
-                            && placeRow.modelData.url.toString() === window.directory.folder.toString()
-                        onClicked: window.directory?.openFolder(placeRow.modelData.url)
+                        spacing: 0
 
-                        contentItem: RowLayout {
-                            spacing: 8
+                        FilesButton {
+                            id: place
 
-                            NIcon {
-                                Layout.leftMargin: window.compact ? 6 : 12
-                                source: "qrc:/qt/qml/NashiKit/icons/place-"
-                                    + window.placeGlyph(placeRow.modelData.icon) + ".svg"
-                                tint: place.selected ? Theme.inkColor : Theme.accentTextColor
-                                size: 18
-                                horizontalPadding: 0
-                                visible: !window.compact
+                            Layout.fillWidth: true
+                            Layout.minimumWidth: 0
+                            quiet: true
+                            implicitHeight: Theme.controlHeight
+                            text: placeRow.modelData.name
+                            enabled: !placeRow.device || placeRow.modelData.mounted || !FileActions.storageBusy
+                            ToolTip.text: placeRow.device && !placeRow.modelData.mounted
+                                ? qsTr("Monter %1").arg(text) : text
+                            ToolTip.visible: hovered && (label.truncated || (placeRow.device && !placeRow.modelData.mounted))
+                            selected: !!window.directory
+                                && placeRow.modelData.url.toString() === window.directory.folder.toString()
+                            onClicked: {
+                                if (placeRow.device && !placeRow.modelData.mounted)
+                                    window.mountDevice(placeRow.modelData.udi)
+                                else
+                                    window.directory?.openFolder(placeRow.modelData.url)
                             }
 
-                            Text {
-                                id: label
+                            contentItem: RowLayout {
+                                spacing: 8
 
-                                Layout.fillWidth: true
-                                Layout.leftMargin: window.compact ? 7 : 0
-                                Layout.rightMargin: 5
-                                textFormat: Text.PlainText
-                                text: place.text
-                                elide: Text.ElideRight
-                                color: place.selected ? Theme.inkColor : Theme.textColor
-                                font.pixelSize: window.compact ? 12 : 13
+                                NIcon {
+                                    Layout.leftMargin: window.compact ? 6 : 12
+                                    source: "qrc:/qt/qml/NashiKit/icons/place-"
+                                        + window.placeGlyph(placeRow.modelData.icon) + ".svg"
+                                    tint: place.selected ? Theme.inkColor : Theme.accentTextColor
+                                    size: 18
+                                    horizontalPadding: 0
+                                    visible: !window.compact
+                                }
+
+                                Text {
+                                    id: label
+
+                                    Layout.fillWidth: true
+                                    Layout.leftMargin: window.compact ? 7 : 0
+                                    Layout.rightMargin: 5
+                                    textFormat: Text.PlainText
+                                    text: place.text
+                                    elide: Text.ElideRight
+                                    color: place.selected ? Theme.inkColor : Theme.textColor
+                                    font.pixelSize: window.compact ? 12 : 13
+                                }
+                            }
+                        }
+
+                        FilesButton {
+                            visible: placeRow.device
+                            enabled: !FileActions.storageBusy
+                            Layout.preferredWidth: 26
+                            implicitHeight: Theme.controlHeight
+                            quiet: true
+                            text: "⋯"
+                            ToolTip.text: qsTr("Actions pour %1").arg(placeRow.modelData.name)
+                            Accessible.name: ToolTip.text
+                            onClicked: {
+                                volumeMenu.udi = placeRow.modelData.udi
+                                volumeMenu.mounted = placeRow.modelData.mounted
+                                volumeMenu.canEject = placeRow.modelData.ejectMethod !== ""
+                                const point = mapToItem(window.contentItem, 0, height)
+                                volumeMenu.popup(window.contentItem, point.x, point.y)
                             }
                         }
                     }
@@ -526,6 +591,7 @@ NWindow {
                         onBackgroundContextRequested: (x, y) => {
                             backgroundMenu.folder = directory.folder
                             backgroundMenu.inTrash = directory.inTrash
+                            backgroundMenu.local = directory.local
                             backgroundMenu.popup(pane, x, y)
                         }
                         onContextRequested: (file, name, isDirectory, urls, x, y) => {
@@ -549,34 +615,43 @@ NWindow {
             Text {
                 Layout.fillWidth: true
                 textFormat: Text.PlainText
-                text: FileActions.transferLabel !== ""
-                    ? FileActions.transferLabel + (FileActions.transferPercent < 0 ? "" : " " + FileActions.transferPercent + " %")
+                text: window.statusText !== "" ? window.statusText
+                    : FileActions.transfers.length === 1 ? FileActions.transfers[0].label
+                    : FileActions.transfers.length > 1 ? qsTr("%1 transferts en cours").arg(FileActions.transfers.length)
                     : FileActions.busy ? "Opération en cours…"
-                    : window.statusText !== "" ? window.statusText
-                    : "Explorateur local · " + (window.paneCount === 1 ? "1 vue" : window.paneCount + " vues")
-                        + (window.localFolder && window.directory.showHidden ? " · fichiers cachés visibles" : "")
-                color: !FileActions.busy && window.statusIsError && window.statusText !== ""
+                    : (window.paneCount === 1 ? "1 vue" : window.paneCount + " vues")
+                        + (window.fileFolder && window.directory.showHidden ? " · fichiers cachés visibles" : "")
+                color: window.statusIsError && window.statusText !== ""
                     ? Theme.dangerColor : Theme.mutedTextColor
                 font.pixelSize: 12
                 elide: Text.ElideRight
             }
 
             ProgressBar {
-                visible: FileActions.transferLabel !== ""
+                readonly property var transfer: FileActions.transfers[0]
+                visible: FileActions.transfers.length === 1
                 Layout.preferredWidth: window.compact ? 70 : 130
                 from: 0
                 to: 100
-                value: Math.max(0, FileActions.transferPercent)
-                indeterminate: FileActions.transferPercent < 0
-                Accessible.name: FileActions.transferLabel
+                value: Math.max(0, transfer?.percent ?? 0)
+                indeterminate: !!transfer && transfer.percent < 0
+                Accessible.name: transfer?.label ?? ""
             }
 
             FilesButton {
-                visible: FileActions.transferLabel !== ""
-                enabled: FileActions.transferCancellable
+                readonly property var transfer: FileActions.transfers[0]
+                visible: FileActions.transfers.length === 1
+                enabled: transfer?.cancellable ?? false
                 implicitHeight: 28
                 text: "Annuler"
-                onClicked: FileActions.cancelTransfer()
+                onClicked: FileActions.cancelTransfer(transfer.id)
+            }
+
+            FilesButton {
+                visible: FileActions.transfers.length > 1
+                implicitHeight: 28
+                text: qsTr("Transferts")
+                onClicked: transfersDialog.open()
             }
         }
     }
@@ -606,6 +681,32 @@ NWindow {
     }
 
     FileMenu {
+        id: volumeMenu
+
+        property string udi
+        property bool mounted
+        property bool canEject
+
+        FileMenuItem {
+            text: qsTr("Monter")
+            visible: !volumeMenu.mounted
+            onTriggered: window.mountDevice(volumeMenu.udi)
+        }
+        FileMenuItem {
+            text: qsTr("Démonter")
+            visible: volumeMenu.mounted
+            enabled: !FileActions.busy
+            onTriggered: FileActions.manageDevice(volumeMenu.udi, FileActions.UnmountDevice)
+        }
+        FileMenuItem {
+            text: qsTr("Éjecter le disque")
+            visible: volumeMenu.canEject
+            enabled: !FileActions.busy
+            onTriggered: FileActions.manageDevice(volumeMenu.udi, FileActions.EjectDevice)
+        }
+    }
+
+    FileMenu {
         id: folderMenu
 
         // Un appui sur le bouton ne ferme pas : son clic s'en charge
@@ -624,8 +725,13 @@ NWindow {
         FileMenuSeparator {}
         FileMenuItem {
             text: "Nouveau dossier"
-            enabled: window.localFolder && !FileActions.busy
+            enabled: window.fileFolder && !FileActions.busy
             onTriggered: window.newEntry(window.directory.folder, false)
+        }
+        FileMenuItem {
+            text: qsTr("Se connecter à un serveur…")
+            enabled: !!window.directory
+            onTriggered: networkDialog.open()
         }
         FileMenuItem {
             text: "Ouvrir un dossier…"
@@ -644,15 +750,20 @@ NWindow {
         }
         FileMenuSeparator {}
         FileMenuItem {
+            text: qsTr("Annuler la dernière opération")
+            enabled: FileActions.canUndo
+            onTriggered: FileActions.undo()
+        }
+        FileMenuItem {
             text: "Coller"
-            enabled: window.localFolder && FileActions.canPaste && !FileActions.busy
+            enabled: window.fileFolder && FileActions.canPaste && FileActions.canStartTransfer
             onTriggered: FileActions.paste(window.directory.folder)
         }
         FileMenuItem {
             text: "Afficher les fichiers cachés"
             checkable: true
-            enabled: window.localFolder
-            checked: window.localFolder && window.directory.showHidden
+            enabled: window.fileFolder
+            checked: window.fileFolder && window.directory.showHidden
             onTriggered: window.directory.showHidden = checked
         }
         FileMenuItem {
@@ -668,6 +779,12 @@ NWindow {
             onTriggered: FileActions.openTerminal(window.directory.folder)
         }
         FileMenuItem {
+            text: qsTr("Monter les supports au branchement")
+            checkable: true
+            checked: FileActions.autoMount
+            onTriggered: FileActions.autoMount = checked
+        }
+        FileMenuItem {
             text: "Vider la corbeille…"
             visible: !!window.directory && window.directory.inTrash
             enabled: !FileActions.busy
@@ -680,6 +797,7 @@ NWindow {
 
         property url folder
         property bool inTrash
+        property bool local
 
         FileMenuItem {
             text: "Nouveau fichier…"
@@ -696,17 +814,17 @@ NWindow {
         FileMenuItem {
             text: "Coller"
             visible: !backgroundMenu.inTrash
-            enabled: FileActions.canPaste && !FileActions.busy
+            enabled: FileActions.canPaste && FileActions.canStartTransfer
             onTriggered: FileActions.paste(backgroundMenu.folder)
         }
         FileMenuItem {
             text: "Ouvrir dans Nashi Terminal"
-            visible: !backgroundMenu.inTrash
+            visible: backgroundMenu.local
             onTriggered: FileActions.openTerminal(backgroundMenu.folder)
         }
         FileMenuItem {
             text: "Propriétés…"
-            visible: !backgroundMenu.inTrash
+            visible: backgroundMenu.local
             onTriggered: propertiesDialog.show([backgroundMenu.folder])
         }
         FileMenuItem {
@@ -726,6 +844,7 @@ NWindow {
         property bool isDirectory
         property DirectoryModel source
         readonly property bool inTrash: !!source && source.inTrash
+        readonly property bool local: !!source && source.local
         readonly property bool atTrashRoot: inTrash && source.folder.toString() === FileActions.trashUrl.toString()
 
         FileMenuItem {
@@ -740,13 +859,13 @@ NWindow {
         }
         FileMenuItem {
             text: "Ouvrir avec…"
-            visible: !itemMenu.isDirectory
+            visible: !itemMenu.isDirectory && (itemMenu.local || itemMenu.inTrash)
             enabled: itemMenu.targets.length === 1
             onTriggered: openWithDialog.show(itemMenu.target, itemMenu.itemName)
         }
         FileMenuItem {
             text: "Ouvrir dans Nashi Terminal"
-            visible: itemMenu.isDirectory && !itemMenu.inTrash
+            visible: itemMenu.isDirectory && itemMenu.local
             enabled: itemMenu.targets.length === 1
             onTriggered: FileActions.openTerminal(itemMenu.target)
         }
@@ -768,8 +887,20 @@ NWindow {
         }
         FileMenuSeparator { visible: !itemMenu.inTrash }
         FileMenuItem {
+            text: qsTr("Compresser…")
+            visible: itemMenu.local
+            enabled: itemMenu.targets.length > 0
+            onTriggered: FileActions.compress(itemMenu.targets)
+        }
+        FileMenuItem {
+            text: qsTr("Extraire…")
+            visible: itemMenu.local && !itemMenu.isDirectory && itemMenu.targets.length === 1
+                && FileActions.isArchive(itemMenu.target)
+            onTriggered: FileActions.extractArchive(itemMenu.target)
+        }
+        FileMenuItem {
             text: "Mettre à la corbeille…"
-            visible: !itemMenu.inTrash
+            visible: itemMenu.local
             enabled: !FileActions.busy
             onTriggered: window.trash(itemMenu.targets, itemMenu.itemName)
         }
@@ -779,10 +910,15 @@ NWindow {
             enabled: !FileActions.busy
             onTriggered: FileActions.restore(itemMenu.targets)
         }
-        FileMenuSeparator { visible: !itemMenu.inTrash }
+        FileMenuItem {
+            text: qsTr("Supprimer définitivement…")
+            enabled: !FileActions.busy && itemMenu.targets.length > 0
+            onTriggered: window.confirmDelete(itemMenu.targets, itemMenu.itemName)
+        }
+        FileMenuSeparator { visible: itemMenu.local }
         FileMenuItem {
             text: "Propriétés…"
-            visible: !itemMenu.inTrash
+            visible: itemMenu.local
             onTriggered: propertiesDialog.show(itemMenu.targets)
         }
     }
@@ -792,6 +928,90 @@ NWindow {
 
         title: "Ouvrir un dossier"
         onAccepted: window.directory?.openFolder(selectedFolder)
+    }
+
+    NDialog {
+        id: networkDialog
+
+        anchors.centerIn: parent
+        width: Math.min(parent.width - 28, 450)
+        modal: true
+        title: qsTr("Se connecter à un serveur")
+        standardButtons: Dialog.Open | Dialog.Cancel
+        onOpened: serverField.forceActiveFocus()
+        onAccepted: {
+            const location = serverField.text.trim()
+            serverField.clear()
+            if (/^(smb|sftp):\/\//i.test(location))
+                window.directory?.openPath(location)
+            else
+                window.status(qsTr("Saisissez une adresse qui commence par smb:// ou sftp://."), true)
+        }
+        contentItem: NTextField {
+            id: serverField
+
+            placeholderText: "smb://serveur/partage"
+            Accessible.name: qsTr("Adresse SMB ou SFTP")
+            onAccepted: networkDialog.accept()
+        }
+    }
+
+    NDialog {
+        id: transfersDialog
+
+        anchors.centerIn: parent
+        width: Math.min(parent.width - 28, 540)
+        modal: true
+        title: qsTr("Transferts en cours")
+        standardButtons: Dialog.Close
+        Connections {
+            target: FileActions
+            function onTransfersChanged() {
+                if (FileActions.transfers.length === 0)
+                    transfersDialog.close()
+            }
+        }
+        contentItem: ListView {
+            id: transferList
+
+            implicitHeight: Math.min(contentHeight, 220)
+            clip: true
+            spacing: 8
+            model: FileActions.transfers.length
+            ScrollBar.vertical: ScrollBar {}
+            delegate: RowLayout {
+                id: transferRow
+
+                required property int index
+                readonly property var transfer: FileActions.transfers[index]
+                width: transferList.width
+                spacing: 8
+
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    Text {
+                        Layout.fillWidth: true
+                        text: transferRow.transfer?.label ?? ""
+                        textFormat: Text.PlainText
+                        color: Theme.textColor
+                        elide: Text.ElideMiddle
+                    }
+                    ProgressBar {
+                        Layout.fillWidth: true
+                        to: 100
+                        value: Math.max(0, transferRow.transfer?.percent ?? 0)
+                        indeterminate: (transferRow.transfer?.percent ?? -1) < 0
+                        Accessible.name: transferRow.transfer?.label ?? ""
+                    }
+                }
+                FilesButton {
+                    text: qsTr("Annuler")
+                    enabled: transferRow.transfer?.cancellable ?? false
+                    Accessible.name: qsTr("Annuler %1").arg(transferRow.transfer?.label ?? "")
+                    onClicked: FileActions.cancelTransfer(transferRow.transfer.id)
+                }
+            }
+        }
     }
 
     OpenWithDialog {
@@ -851,6 +1071,37 @@ NWindow {
             text: trashDialog.targets.length === 1
                 ? "Déplacer « " + trashDialog.itemName + " » vers la corbeille ?"
                 : "Déplacer " + trashDialog.targets.length + " éléments vers la corbeille ?"
+            color: Theme.textColor
+            wrapMode: Text.WordWrap
+        }
+    }
+
+    NDialog {
+        id: deleteDialog
+
+        property var targets: []
+        property string itemName
+
+        anchors.centerIn: parent
+        width: Math.min(parent.width - 28, 420)
+        modal: true
+        title: qsTr("Supprimer définitivement")
+        standardButtons: Dialog.Ok | Dialog.Cancel
+        onOpened: {
+            standardButton(Dialog.Ok).text = qsTr("Supprimer")
+            standardButton(Dialog.Cancel).forceActiveFocus()
+        }
+        onAccepted: {
+            const urls = targets
+            targets = []
+            FileActions.deletePermanently(urls)
+        }
+        onRejected: targets = []
+        contentItem: Text {
+            textFormat: Text.PlainText
+            text: deleteDialog.targets.length === 1
+                ? qsTr("Supprimer définitivement « %1 » ? Cette action est irréversible.").arg(deleteDialog.itemName)
+                : qsTr("Supprimer définitivement %1 éléments ? Cette action est irréversible.").arg(deleteDialog.targets.length)
             color: Theme.textColor
             wrapMode: Text.WordWrap
         }

@@ -24,6 +24,7 @@ class DirectoryModel : public QAbstractListModel
     Q_PROPERTY(QString path READ path NOTIFY locationChanged)
     Q_PROPERTY(QString title READ title NOTIFY locationChanged)
     Q_PROPERTY(bool inTrash READ inTrash NOTIFY locationChanged)
+    Q_PROPERTY(bool local READ local NOTIFY locationChanged)
     Q_PROPERTY(bool canGoBack READ canGoBack NOTIFY locationChanged)
     Q_PROPERTY(bool canGoForward READ canGoForward NOTIFY locationChanged)
     Q_PROPERTY(bool canGoUp READ canGoUp NOTIFY locationChanged)
@@ -43,6 +44,7 @@ public:
     QString path() const;
     QString title() const;
     bool inTrash() const;
+    bool local() const;
     bool canGoBack() const;
     bool canGoForward() const;
     bool canGoUp() const;
@@ -59,6 +61,7 @@ public:
     Q_INVOKABLE void goForward();
     Q_INVOKABLE void goUp();
     Q_INVOKABLE void reload();
+    Q_INVOKABLE void forgetMount(const QUrl &mount, const QUrl &fallback);
     Q_INVOKABLE QUrl urlAt(int row) const;
     Q_INVOKABLE QString nameAt(int row) const;
     Q_INVOKABLE int rowForUrl(const QUrl &url) const;
@@ -106,7 +109,7 @@ private:
     void storePreview(const QUrl &url, const QImage &image);
 
     QFileSystemModel m_files;
-    KCoreDirLister m_trash;
+    KCoreDirLister m_lister;
     QList<Entry> m_entries;
     QHash<QUrl, int> m_rows;
     QTimer m_refresh;

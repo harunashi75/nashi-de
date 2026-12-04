@@ -1,5 +1,9 @@
+#include "fileactions.h"
+#include "filelocation.h"
+
 #include <QApplication>
 #include <QCommandLineParser>
+#include <QDBusConnection>
 #include <QDir>
 #include <QFileInfo>
 #include <QIcon>
@@ -25,24 +29,36 @@ int main(int argc, char *argv[])
     QCommandLineParser parser;
     parser.setApplicationDescription(QStringLiteral("Gestionnaire de fichiers de Nashi"));
     parser.addHelpOption();
-    parser.addPositionalArgument(QStringLiteral("dossier"), QStringLiteral("Dossier local à ouvrir."), QStringLiteral("[dossier]"));
+    parser.addOption({QStringLiteral("automount"), QStringLiteral("Surveiller les volumes amovibles pour la session.")});
+    parser.addPositionalArgument(QStringLiteral("dossier"), QStringLiteral("Dossier ou adresse SMB/SFTP à ouvrir."), QStringLiteral("[dossier]"));
     parser.process(app);
 
-    QString location = QDir::homePath();
+    if (parser.isSet(QStringLiteral("automount"))) {
+        if (!QDBusConnection::sessionBus().registerService(QStringLiteral("org.nashi.Files.Automount")))
+            return EXIT_FAILURE;
+        FileActions actions;
+        app.setQuitOnLastWindowClosed(false);
+        actions.startAutoMountMonitor();
+        return app.exec();
+    }
+
+    QUrl location = QUrl::fromLocalFile(QDir::homePath());
     QString error;
     if (!parser.positionalArguments().isEmpty()) {
         const QString argument = parser.positionalArguments().first();
         const QUrl url = QUrl::fromUserInput(argument, QDir::currentPath(), QUrl::AssumeLocalFile);
         const QFileInfo info(url.toLocalFile());
-        if (url.isLocalFile() && info.isDir() && info.isReadable() && info.isExecutable())
-            location = info.absoluteFilePath();
+        if (isNetworkLocation(url))
+            location = url;
+        else if (isFileLocation(url) && info.isDir() && info.isReadable() && info.isExecutable())
+            location = QUrl::fromLocalFile(info.absoluteFilePath());
         else
-            error = QStringLiteral("Impossible d’ouvrir « %1 ».").arg(argument);
+            error = QStringLiteral("Impossible d’ouvrir « %1 ».").arg(url.toDisplayString(QUrl::RemovePassword));
     }
 
     QQmlApplicationEngine engine;
     engine.setInitialProperties({
-        { QStringLiteral("initialFolder"), QUrl::fromLocalFile(location) },
+        { QStringLiteral("initialFolder"), location },
         { QStringLiteral("initialError"), error },
     });
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app,

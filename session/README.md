@@ -124,6 +124,29 @@ la fois. La recherche et la barre de chemin agissent sur la vue
 sélectionnée. Dans le menu du dossier, **Ouvrir dans Nashi Terminal**
 démarre un shell dans ce dossier.
 
+Avec `udisks2` et l’agent polkit de la session, les volumes des clés USB et
+disques amovibles apparaissent dans la barre latérale. Cliquer sur un volume
+non monté l’ouvre après le montage. Son menu **⋯** permet de le démonter ou
+d’éjecter le disque lorsque le matériel le permet. L’éjection démonte les
+volumes affichés du même disque avant de demander son retrait à UDisks.
+
+Le menu de Nashi Files contient **Monter les supports au branchement**.
+L’option est désactivée par défaut. Une fois activée dans la session Nashi,
+elle s’applique aux supports branchés ensuite, même lorsque Files est fermé.
+
+Le menu contextuel local propose **Compresser…** et **Extraire…** avec
+**Ark**. Pour accéder à un partage, utiliser **Se connecter à un serveur…**
+ou saisir `smb://serveur/partage` ou `sftp://utilisateur@serveur/dossier`
+dans la barre d’adresse (**Ctrl+L**). Ces protocoles nécessitent les workers
+SMB et SFTP de KIO, fournis par `kio-extras` sur Arch.
+
+Les copies et déplacements vers des dossiers indépendants peuvent avancer
+en parallèle. Le bouton **Transferts** affiche leur progression et permet
+de les annuler individuellement. En cas de conflit, le dialogue propose de
+remplacer, renommer ou ignorer les éléments. **Ctrl+Z** annule la dernière
+opération enregistrée. Un transfert qui a remplacé un fichier et la
+suppression définitive avec **Maj+Suppr** sont irréversibles.
+
 Nashi Terminal démarre le shell interactif indiqué par `$SHELL`. Les
 réglages du terminal permettent de choisir le shell des nouveaux onglets,
 la taille du texte, la longueur du défilement et les notifications de

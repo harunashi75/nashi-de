@@ -9,6 +9,7 @@ qt_add_qml_module(nashi-files
     VERSION 1.0
     SOURCES
         directorymodel.h directorymodel.cpp
+        filelocation.h
         fileactions.h fileactions.cpp
         filethumbnail.h filethumbnail.cpp
         fileproperties.h fileproperties.cpp
@@ -27,7 +28,7 @@ qt_add_resources(nashi-files "nashi_files_icon"
 )
 
 target_link_libraries(nashi-files PRIVATE
-    nashi-kitplugin Qt6::Quick Qt6::QuickControls2 Qt6::Widgets
+    nashi-kitplugin Qt6::Quick Qt6::QuickControls2 Qt6::Widgets Qt6::DBus
     KF6::KIOCore KF6::KIOGui KF6::KIOWidgets KF6::Solid KF6::ConfigCore KF6::Service
 )
 target_compile_definitions(nashi-files PRIVATE

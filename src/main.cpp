@@ -261,11 +261,24 @@ int main(int argc, char *argv[])
         }
     }
 
+    QProcess filesAutomount;
+    if (nashiSession && qEnvironmentVariableIsEmpty("NASHI_SKIP_HELPERS")) {
+        QString filesPath = QCoreApplication::applicationDirPath() + QStringLiteral("/nashi-files");
+        if (!QFileInfo(filesPath).isExecutable())
+            filesPath = QStringLiteral(NASHI_BUILD_DIR "/apps/files/nashi-files");
+        if (!QFileInfo(filesPath).isExecutable())
+            filesPath = QStringLiteral(NASHI_FILES_BIN);
+        if (QFileInfo(filesPath).isExecutable()) {
+            filesAutomount.setProcessChannelMode(QProcess::ForwardedChannels);
+            filesAutomount.start(filesPath, {QStringLiteral("--platform"), QStringLiteral("offscreen"), QStringLiteral("--automount")});
+        }
+    }
+
     if (nashiSession && qEnvironmentVariableIsEmpty("NASHI_SKIP_AUTOSTART"))
         startSessionApplications(&app);
 
     const int result = app.exec();
-    for (auto *helper : {&xembedProxy, &powerDevil}) {
+    for (auto *helper : {&xembedProxy, &powerDevil, &filesAutomount}) {
         if (helper->state() != QProcess::NotRunning) {
             helper->terminate();
             helper->waitForFinished(1500);

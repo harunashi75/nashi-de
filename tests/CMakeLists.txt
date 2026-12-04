@@ -85,3 +85,16 @@ add_test(NAME calculator COMMAND tst_calculator)
 add_executable(tst_monitor tst_monitor.cpp)
 target_link_libraries(tst_monitor PRIVATE nashi-monitor-logic Qt6::Test)
 add_test(NAME monitor COMMAND tst_monitor)
+
+find_package(KF6Solid REQUIRED)
+add_executable(tst_fileactions tst_fileactions.cpp
+    ${PROJECT_SOURCE_DIR}/apps/files/fileactions.cpp
+    ${PROJECT_SOURCE_DIR}/apps/files/fileactions.h
+)
+target_include_directories(tst_fileactions PRIVATE ${PROJECT_SOURCE_DIR}/apps/files)
+target_link_libraries(tst_fileactions PRIVATE Qt6::Test Qt6::Widgets Qt6::Qml Qt6::DBus
+    KF6::KIOCore KF6::KIOGui KF6::KIOWidgets KF6::Solid KF6::ConfigCore KF6::Service
+)
+target_compile_definitions(tst_fileactions PRIVATE NASHI_TERMINAL_BIN="nashi-terminal")
+add_test(NAME fileactions COMMAND tst_fileactions)
+set_tests_properties(fileactions PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 90)

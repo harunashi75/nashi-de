@@ -46,7 +46,7 @@ Rectangle {
     QtObject { id: dragSource }
 
     function startFileDrag() {
-        if (pane.Drag.active || FileActions.busy || selectedUrls.length === 0)
+        if (pane.Drag.active || !FileActions.canStartTransfer || selectedUrls.length === 0)
             return
         pane.Drag.mimeData = { "text/uri-list": FileActions.uriList(selectedUrls) }
         pane.Drag.active = true
@@ -160,6 +160,7 @@ Rectangle {
 
     Connections {
         target: FileActions
+        function onMountRemoved(folder) { directory.forgetMount(folder, FileActions.home) }
         function onTrashChanged() {
             if (directory.inTrash)
                 directory.reload()
@@ -169,7 +170,7 @@ Rectangle {
     component FileDropArea: DropArea {
         required property url destination
 
-        enabled: !FileActions.busy
+        enabled: FileActions.canStartTransfer
         onEntered: event => {
             event.accepted = event.hasUrls && FileActions.canDrop(event.urls, destination)
         }
@@ -582,7 +583,7 @@ Rectangle {
                     id: folderDrop
 
                     anchors.fill: tile
-                    enabled: entry.isDirectory && !FileActions.busy
+                    enabled: entry.isDirectory && FileActions.canStartTransfer
                     destination: entry.fileUrl
                 }
 
@@ -733,7 +734,7 @@ Rectangle {
                     parent: tile
                     acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
                     target: null
-                    enabled: !directory.inTrash && !FileActions.busy
+                    enabled: !directory.inTrash && FileActions.canStartTransfer
                     onActiveChanged: {
                         if (!active)
                             return

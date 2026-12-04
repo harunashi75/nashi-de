@@ -1,0 +1,146 @@
+# Feuille de route Nashi DE
+
+Objectif : un environnement de bureau basé sur Qt 6, KDE Frameworks 6 et KWin,
+qui s'installe et fonctionne **sans le bureau Plasma**.
+
+## Comment suivre
+
+- `[ ]` à faire, `[x]` fait ou vérifié.
+- Repères : **[C]** constaté dans le code ou les journaux, **[T]** à tester
+  (peut-être déjà fonctionnel), **[+]** amélioration ou ajout.
+- Quand une ligne est cochée, ajouter la date et le commit ou le résultat du
+  test, par exemple : `— fait le 2026-12-05 (abc1234)`.
+- Un test qui échoue reste décoché, avec une note sur ce qui a été observé.
+
+Liste établie le 2026-12-03 (commit `9f69b1c`), à partir d'une lecture partielle
+du code, de la compilation, des tests (8 suites réussies) et des journaux.
+
+## Par où commencer
+
+1. Passer tous les **[T]** : la liste va sûrement raccourcir.
+2. Clés USB, puis conflits de copie.
+3. Relance automatique du shell.
+4. Une semaine d'usage réel, en notant chaque retour dans Plasma.
+5. Essai en machine virtuelle sans `plasma-desktop`, avant la phase 3.
+
+## Phase 1 : utilisable tous les jours
+
+### Fichiers
+
+- [x] **[C]** Monter, démonter et éjecter les clés USB et disques
+      — fait le 2026-12-03 (test avec deux volumes USB simulés et un volume
+      occupé, essai sur matériel réel à faire)
+- [x] **[+]** Montage automatique en option — fait le 2026-12-03
+      (réglage et branchement simulés, essai sur matériel réel à faire)
+- [x] **[C]** Dialogue de conflit : remplacer, renommer, ignorer, appliquer à tous
+      — fait le 2026-12-03 (tests KIO sur deux conflits par transfert)
+- [x] **[C]** Extraire et compresser des archives
+      — fait le 2026-12-03 (archive tar.gz créée et extraite avec Ark)
+- [x] **[+]** Annuler (Ctrl+Z) — fait le 2026-12-03
+      (copie, déplacement, renommage et corbeille vérifiés)
+- [x] **[+]** Suppression définitive (Maj+Suppr)
+      — fait le 2026-12-03 (raccourci, annulation et confirmation testés)
+- [x] **[+]** Plusieurs transferts à la fois — fait le 2026-12-03
+      (deux transferts indépendants, annulation individuelle)
+- [x] **[+]** Partages réseau (SMB, SFTP) — fait le 2026-12-03
+      (navigation et copies bidirectionnelles sur des serveurs de test locaux)
+- [x] **[+]** Tests des copies, déplacements et suppressions
+      — fait le 2026-12-03 (9 suites CTest réussies, dont `fileactions`)
+
+### Session et robustesse
+
+- [ ] **[C]** Relancer le shell après un plantage sans terminer la session ni
+      fermer les applications (aujourd'hui : `--exit-with-session`)
+- [ ] **[T]** Verrouillage manuel
+- [ ] **[T]** Verrouillage automatique et avant la veille
+- [ ] **[T]** Veille, réveil, hibernation
+- [ ] **[T]** Extinction avec des applications ouvertes
+- [ ] **[T]** Branchement et débranchement d'un écran à chaud
+
+### Matériel et raccourcis
+
+- [ ] **[T]** Capture d'écran : zone, fenêtre, écran entier
+- [ ] **[T]** Touches de luminosité et indicateur à l'écran
+- [ ] **[+]** Touches multimédia et lecteur dans le panneau rapide (MPRIS)
+- [ ] **[+]** Coupure du micro au clavier, avec indicateur
+- [ ] **[T]** Appairage Bluetooth avec code (ajouter un agent en cas d'échec)
+- [ ] **[T]** Wi-Fi, sur une machine qui a une carte
+- [ ] **[T]** Imprimante réelle
+
+### Applications tierces
+
+- [ ] **[T]** Partage d'écran en visio et dans OBS
+- [ ] **[T]** Sélecteur de fichiers dans Firefox et les Flatpak
+- [ ] **[T]** Trousseau KWallet déverrouillé à la connexion
+- [ ] **[T]** Saisie japonaise avec fcitx5 (messages `kwin_virtualkeyboard` dans
+      le journal de session)
+- [ ] **[C]** Changer le raccourci par défaut du lanceur : `Ctrl+Space` est en
+      conflit avec fcitx5
+
+## Phase 2 : confort
+
+- [ ] **[C]** Multi-écran : fond, barre et dock par écran, choix de l'écran principal
+- [ ] **[+]** Veilleuse (lumière nocturne de KWin)
+- [ ] **[T]** Alt+Tab, mosaïque et effets de KWin
+- [ ] **[+]** Réglages et style Nashi pour Alt+Tab, mosaïque et effets
+- [ ] **[+]** Règles de fenêtres
+- [ ] **[+]** Gestes du pavé tactile
+- [ ] **[+]** Recherche dans le lanceur : fichiers, calculs, actions système
+- [ ] **[+]** Visionneuse d'images (application existante au début)
+- [ ] **[+]** Éditeur de texte (application existante au début)
+- [ ] **[+]** Lecteur PDF (application existante au début)
+- [ ] **[+]** Assistant au premier lancement
+
+## Phase 3 : indépendance vis-à-vis de Plasma
+
+### Dépendances à remplacer
+
+- [ ] Comptes utilisateurs : page Nashi à la place de `kcm_users`
+- [ ] Démarrage automatique : page Nashi à la place de `kcm_autostart`
+- [ ] Écran de connexion : page Nashi à la place de `kcm_plasmalogin`
+- [ ] Verrouillage : page Nashi à la place de `kcm_screenlocker`
+- [ ] Imprimantes : remplacer l'appel à `kcmshell6`
+- [ ] **[C]** Mises à jour : Nashi Terminal à la place de Konsole
+- [ ] **[C]** Couleurs : écrire le schéma avec KConfig à la place de
+      `plasma-apply-colorscheme`
+- [ ] **[C]** Menu : fournir `nashi-applications.menu` à la place de
+      `XDG_MENU_PREFIX=plasma-`
+- [ ] Portails : fournir `nashi-portals.conf` (backend KDE conservé au début)
+- [ ] Rendre `xembedsniproxy` facultatif
+- [ ] Écran de connexion : garder celui de KDE ou choisir un autre gestionnaire
+- [ ] Icônes et style Breeze : garder en dépendance ou créer un thème
+- [ ] **[C]** Configuration partagée avec Plasma (énergie, écrans, verrouillage) :
+      la séparer ou assumer le partage
+
+### Composants conservés
+
+KWin, KDE Frameworks, KScreenLocker, PowerDevil, libkscreen et l'agent polkit :
+les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
+
+### Validation
+
+- [ ] Lister les dépendances obligatoires et facultatives
+- [ ] Installer et utiliser Nashi dans une machine virtuelle **sans**
+      `plasma-desktop`
+
+## Phase 4 : qualité et diffusion
+
+- [ ] README à la racine : captures, dépendances, installation
+- [ ] PKGBUILD pour Arch
+- [ ] Intégration continue : compilation et tests à chaque envoi
+- [ ] **[C]** Corriger `Binding loop` sur un dialogue de Files
+      (`apps/files/qml/Main.qml`)
+- [ ] **[C]** Corriger `Invalid QML element name "WindowMetrics"`
+- [ ] **[C]** Traductions : au minimum anglais et français
+- [ ] Accessibilité : navigation au clavier et lecteur d'écran, surtout dans le shell
+- [ ] Découper les gros fichiers (`terminalwindow.cpp`, `apps/files/qml/Main.qml`)
+- [ ] Mesurer la mémoire et le démarrage, surtout le fond animé WebEngine
+- [ ] Numéros de version et journal des changements
+
+## Journal
+
+Retours dans Plasma, problèmes rencontrés, décisions.
+
+| Date | Note |
+|---|---|
+| 2026-12-03 | Création de la feuille de route |

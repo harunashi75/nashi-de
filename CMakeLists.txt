@@ -314,6 +314,7 @@ configure_file(data/themes/session/kwinrc.in ${CMAKE_CURRENT_BINARY_DIR}/session
 install(FILES
     ${CMAKE_CURRENT_BINARY_DIR}/session/theme/kwinrc
     data/themes/session/kcminputrc
+    data/themes/session/kdeglobals
     DESTINATION ${NASHI_DATA_DIR}/session-config
 )
 

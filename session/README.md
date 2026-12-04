@@ -19,6 +19,11 @@ des écrans. Pour l’énergie et le verrouillage, installer aussi PowerDevil
 et KScreenLocker de Plasma 6. Le module de verrouillage automatique est
 accessible via `kcmshell6`.
 
+La session utilise les polices **Ubuntu** et **Ubuntu Mono** par défaut
+(Ubuntu Font Licence 1.0). Sur Arch, installer le paquet
+`ttf-ubuntu-font-family` ; sans lui, une police de remplacement est
+utilisée.
+
 Ce qui est installé (préfixe `/usr/local` par défaut) :
 
 | Fichier | Emplacement |
@@ -209,7 +214,8 @@ choisit dans leurs réglages (`kcm_plasmalogin`, `kcm_screenlocker`).
 À la connexion, Nashi charge les curseurs Bibata Modern Classic (GPL-3.0,
 voir `data/themes/cursor/README`) et ses barres de titre Aurorae. Le thème s'applique aux fenêtres décorées par KWin. Les
 applications qui dessinent leur propre barre de titre gardent leur style.
-Les réglages de thème sont chargés uniquement dans la session Nashi.
+Les réglages de thème, polices comprises, sont chargés uniquement dans la
+session Nashi. Une police choisie par l'utilisateur reste prioritaire.
 `NASHI_USE_SYSTEM_THEME=1` permet de démarrer la session avec ses thèmes
 système.
 

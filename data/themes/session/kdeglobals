@@ -1,0 +1,9 @@
+[General]
+font=Ubuntu,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+menuFont=Ubuntu,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+toolBarFont=Ubuntu,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+smallestReadableFont=Ubuntu,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+fixed=Ubuntu Mono,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+
+[WM]
+activeFont=Ubuntu,10,-1,5,700,0,0,0,0,0,0,0,0,0,0,1

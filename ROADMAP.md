@@ -106,7 +106,8 @@ du code, de la compilation, des tests (8 suites réussies) et des journaux.
 - [ ] **[+]** Règles de fenêtres
 - [ ] **[+]** Gestes du pavé tactile
 - [ ] **[+]** Recherche dans le lanceur : fichiers, calculs, actions système
-- [ ] **[+]** Visionneuse d'images (application existante au début)
+- [x] **[+]** Visionneuse d'images — fait le 2026-12-04
+      (Nashi Photos, testée hors écran)
 - [ ] **[+]** Éditeur de texte (application existante au début)
 - [x] **[+]** Lecteur PDF — fait le 2026-12-04
       (Nashi PDF, testé hors écran ; impression à essayer sur une vraie imprimante)

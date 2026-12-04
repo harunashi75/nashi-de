@@ -110,3 +110,11 @@ add_executable(tst_pdffolder tst_pdffolder.cpp
 target_include_directories(tst_pdffolder PRIVATE ${PROJECT_SOURCE_DIR}/apps/pdf)
 target_link_libraries(tst_pdffolder PRIVATE Qt6::Test Qt6::Qml)
 add_test(NAME pdffolder COMMAND tst_pdffolder)
+
+add_executable(tst_photofolder tst_photofolder.cpp
+    ${PROJECT_SOURCE_DIR}/apps/photos/photofolder.cpp
+    ${PROJECT_SOURCE_DIR}/apps/photos/photofolder.h
+)
+target_include_directories(tst_photofolder PRIVATE ${PROJECT_SOURCE_DIR}/apps/photos)
+target_link_libraries(tst_photofolder PRIVATE Qt6::Test Qt6::Gui Qt6::Qml)
+add_test(NAME photofolder COMMAND tst_photofolder)

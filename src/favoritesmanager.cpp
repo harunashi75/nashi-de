@@ -66,6 +66,7 @@ void FavoritesManager::load()
         { "org.nashi.Browser", "firefox", "org.kde.falkon", "chromium" },
         { "org.nashi.Terminal", "org.kde.konsole", "org.gnome.Console" },
         { "org.nashi.Media", "vlc", "org.kde.haruna" },
+        { "org.nashi.Photos", "org.kde.gwenview", "org.gnome.Loupe" },
         { "org.nashi.PDF", "org.kde.okular", "org.gnome.Evince" },
         { "org.nashi.Notes", "org.kde.knotes" },
         { "org.nashi.Calculator", "org.kde.kcalc", "org.gnome.Calculator" },

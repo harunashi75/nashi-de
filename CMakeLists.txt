@@ -371,6 +371,7 @@ add_subdirectory(apps/terminal)
 add_subdirectory(apps/files)
 add_subdirectory(apps/calendar)
 add_subdirectory(apps/calculator)
+add_subdirectory(apps/photos)
 
 # Lecteur PDF : seulement si le module Qt PDF est installé
 find_package(Qt6 OPTIONAL_COMPONENTS Pdf)

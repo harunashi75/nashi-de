@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Nashi Photos
+GenericName=Visionneuse d'images
+Comment=Regarder des photos et des images
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-photos %F
+Icon=org.nashi.Photos
+Categories=Graphics;Viewer;Qt;
+Keywords=photo;image;visionneuse;galerie;
+MimeType=image/png;image/jpeg;image/gif;image/webp;image/bmp;image/tiff;image/svg+xml;image/avif;image/heif;image/jxl;
+StartupWMClass=nashi-photos

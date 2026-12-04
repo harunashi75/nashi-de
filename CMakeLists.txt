@@ -37,6 +37,9 @@ qt_standard_project_setup(REQUIRES 6.5)
 # Thème et composants partagés avec les apps (import NashiKit)
 add_subdirectory(kit)
 
+# Avant le shell, qui reprend sa lecture de /proc
+add_subdirectory(apps/monitor)
+
 # Logique sans interface (contrôles système, pont KWin, fenêtres),
 # partagée avec les tests
 add_library(nashi-logic STATIC
@@ -192,6 +195,7 @@ target_include_directories(nashi-desktop
 target_link_libraries(nashi-desktop
     PRIVATE
         nashi-logic
+        nashi-monitor-logic
         nashi-kitplugin
         Qt6::Core
         Qt6::Gui

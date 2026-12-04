@@ -79,6 +79,8 @@ class ThemeManager : public QObject
     Q_PROPERTY(QString dockPosition READ dockPosition WRITE setDockPosition NOTIFY dockPositionChanged)
     Q_PROPERTY(bool dockExtend READ dockExtend WRITE setDockExtend NOTIFY dockExtendChanged)
     Q_PROPERTY(bool dockShowRunning READ dockShowRunning WRITE setDockShowRunning NOTIFY dockShowRunningChanged)
+    // Indicateur CPU et mémoire dans la barre du haut
+    Q_PROPERTY(bool monitorTray READ monitorTray WRITE setMonitorTray NOTIFY monitorTrayChanged)
     Q_PROPERTY(bool doNotDisturb READ doNotDisturb WRITE setDoNotDisturb NOTIFY doNotDisturbChanged)
     Q_PROPERTY(bool notificationBanners READ notificationBanners WRITE setNotificationBanners NOTIFY notificationBannersChanged)
 
@@ -117,6 +119,8 @@ public:
     void setDockExtend(bool extend);
     bool dockShowRunning() const;
     void setDockShowRunning(bool show);
+    bool monitorTray() const;
+    void setMonitorTray(bool show);
     bool doNotDisturb() const;
     void setDoNotDisturb(bool enabled);
     bool notificationBanners() const;
@@ -146,6 +150,7 @@ signals:
     void dockPositionChanged();
     void dockExtendChanged();
     void dockShowRunningChanged();
+    void monitorTrayChanged();
     void doNotDisturbChanged();
     void notificationBannersChanged();
 
@@ -165,6 +170,7 @@ private:
     QString m_dockPosition = QStringLiteral("bottom");
     bool m_dockExtend = false;
     bool m_dockShowRunning = true;
+    bool m_monitorTray = false;
     bool m_doNotDisturb = false;
     bool m_notificationBanners = true;
 

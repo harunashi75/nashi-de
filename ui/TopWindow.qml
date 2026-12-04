@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Window
 
@@ -20,7 +21,7 @@ Window {
 
     readonly property bool compact: width < 650
     readonly property string icons: "qrc:/qt/qml/NashiKit/icons/shell-"
-    readonly property int trayLimit: Math.max(0, Math.min(6, Math.floor((width - 680) / 40)))
+    readonly property int trayLimit: Math.max(0, Math.min(6, Math.floor((width - 680 - (ThemeManager.monitorTray ? 120 : 0)) / 40)))
     readonly property var activeTrayItems: TrayService.items.filter(item => !item.passive)
     readonly property var trayOverflow: activeTrayItems.slice(trayLimit)
         .concat(TrayService.items.filter(item => item.passive))
@@ -53,6 +54,12 @@ Window {
             if (Math.floor(time.getTime() / 60000) !== Math.floor(topWindow.now.getTime() / 60000))
                 topWindow.now = time
         }
+    }
+
+    Binding {
+        target: SystemStats
+        property: "active"
+        value: ThemeManager.monitorTray
     }
 
     Rectangle {
@@ -197,6 +204,53 @@ Window {
                     width: implicitWidth
                     height: implicitHeight
                     trayItem: modelData
+                }
+            }
+
+            ShellButton {
+                id: monitor
+
+                readonly property string summary: "Processeur " + Math.round(SystemStats.cpu)
+                    + " %, mémoire " + Math.round(SystemStats.memory) + " %"
+
+                visible: ThemeManager.monitorTray
+                implicitWidth: topWindow.compact ? 29 : monitorRow.implicitWidth + 20
+                Accessible.name: "Moniteur système · " + summary
+                ToolTip.text: summary
+                ToolTip.visible: hovered
+                onClicked: AppLauncher.launch("org.nashi.Monitor")
+
+                contentItem: Item {
+                    Row {
+                        id: monitorRow
+
+                        anchors.centerIn: parent
+                        spacing: 6
+
+                        NIcon {
+                            anchors.verticalCenter: parent.verticalCenter
+                            source: "qrc:/qt/qml/NashiKit/icons/app-monitor.svg"
+                            tint: Theme.textColor
+                            size: 18
+                        }
+
+                        // Largeur fixe : la barre ne bouge pas à chaque mesure
+                        Repeater {
+                            model: topWindow.compact ? [] : [SystemStats.cpu, SystemStats.memory]
+
+                            Text {
+                                required property real modelData
+
+                                anchors.verticalCenter: parent.verticalCenter
+                                width: 34
+                                text: Math.round(modelData) + " %"
+                                color: Theme.textColor
+                                font.pixelSize: 12
+                                font.features: ({ tnum: 1 })
+                                horizontalAlignment: Text.AlignRight
+                            }
+                        }
+                    }
                 }
             }
 

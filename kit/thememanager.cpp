@@ -304,6 +304,21 @@ void ThemeManager::setDockSize(int size)
     emit dockSizeChanged();
 }
 
+bool ThemeManager::monitorTray() const
+{
+    return m_monitorTray;
+}
+
+void ThemeManager::setMonitorTray(bool show)
+{
+    if (m_monitorTray == show)
+        return;
+
+    m_monitorTray = show;
+    writePreference(QStringLiteral("panel/monitorTray"), show);
+    emit monitorTrayChanged();
+}
+
 QString ThemeManager::dockMode() const
 {
     return m_dockMode;
@@ -410,6 +425,7 @@ void ThemeManager::reloadFromDisk()
     const auto old_dockPosition = m_dockPosition;
     const auto old_dockExtend = m_dockExtend;
     const auto old_dockShowRunning = m_dockShowRunning;
+    const bool oldMonitorTray = m_monitorTray;
     const bool oldDoNotDisturb = m_doNotDisturb;
     const bool oldNotificationBanners = m_notificationBanners;
 
@@ -447,6 +463,9 @@ void ThemeManager::reloadFromDisk()
 
     if (m_dockShowRunning != old_dockShowRunning)
         emit dockShowRunningChanged();
+
+    if (m_monitorTray != oldMonitorTray)
+        emit monitorTrayChanged();
 
     if (m_doNotDisturb != oldDoNotDisturb)
         emit doNotDisturbChanged();
@@ -512,6 +531,7 @@ void ThemeManager::loadSettings()
     m_dockPosition = knownValue(settings.value(QStringLiteral("dock/position")).toString(), dockPositions);
     m_dockExtend = settings.value(QStringLiteral("dock/extend"), false).toBool();
     m_dockShowRunning = settings.value(QStringLiteral("dock/showRunning"), true).toBool();
+    m_monitorTray = settings.value(QStringLiteral("panel/monitorTray"), false).toBool();
     m_doNotDisturb = settings.value(QStringLiteral("notifications/doNotDisturb"), false).toBool();
     m_notificationBanners = settings.value(QStringLiteral("notifications/banners"), true).toBool();
 }

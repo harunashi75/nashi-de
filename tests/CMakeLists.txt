@@ -81,3 +81,7 @@ add_test(NAME calendar COMMAND tst_calendar)
 add_executable(tst_calculator tst_calculator.cpp)
 target_link_libraries(tst_calculator PRIVATE nashi-calculator-logic Qt6::Test)
 add_test(NAME calculator COMMAND tst_calculator)
+
+add_executable(tst_monitor tst_monitor.cpp)
+target_link_libraries(tst_monitor PRIVATE nashi-monitor-logic Qt6::Test)
+add_test(NAME monitor COMMAND tst_monitor)

@@ -147,6 +147,8 @@ int main(int argc, char *argv[])
         powerControl.lockOnLidClose();
     WorkspaceControl workspaceControl(&app);
     TaskManager taskManager;
+    // Activé par la barre du haut si son indicateur est affiché
+    SystemStats systemStats;
 
     // Charge le script KWin et lui expose org.nashi.Desktop, réservé à
     // KWin. Fenêtres : KWin -> pont -> TaskManager ; commandes :
@@ -226,6 +228,7 @@ int main(int argc, char *argv[])
     NotificationManagerSingleton::setInstance(&notificationManager);
     TrayServiceSingleton::setInstance(&trayService);
     ShortcutsSingleton::setInstance(&shortcutManager);
+    SystemStatsSingleton::setInstance(&systemStats);
 
     engine.loadFromModule("NashiUI", "Main");
 

@@ -29,6 +29,7 @@
 #include "managers/notificationmanager.h"
 #include "services/shortcutmanager.h"
 #include "services/trayservice.h"
+#include "systemstats.h"
 #include "taskmanager.h"
 
 #include <QtQml/qqmlregistration.h>
@@ -134,6 +135,14 @@ struct WorkspaceControlSingleton : QmlSingleton<WorkspaceControl>
 };
 
 // Shell
+
+struct SystemStatsSingleton : QmlSingleton<SystemStats>
+{
+    Q_GADGET
+    QML_FOREIGN(SystemStats)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(SystemStats)
+};
 
 struct TrayServiceSingleton : QmlSingleton<TrayService>
 {

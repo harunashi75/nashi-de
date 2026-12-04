@@ -29,7 +29,7 @@ Ce qui est installé (préfixe `/usr/local` par défaut) :
 | Fichier | Emplacement |
 |---|---|
 | shell | `bin/nashi-desktop` |
-| applications | `bin/nashi-files`, `bin/nashi-terminal`, `bin/nashi-settings` |
+| applications | `bin/nashi-files`, `bin/nashi-terminal`, `bin/nashi-settings`, `bin/nashi-monitor` |
 | lanceur de session | `bin/startnashi` |
 | préparation de session | `libexec/nashi-session-run` |
 | script KWin | `share/nashi/kwin/nashi-bridge/` |
@@ -150,6 +150,14 @@ L’icône **Presse-papiers** de la barre du haut ouvre jusqu’à 25 textes
 récents de la session Nashi. Le raccourci est **Meta+V** s’il est libre. Sélectionner une
 entrée la replace dans le presse-papiers. Le panneau permet aussi de
 retirer une entrée, de vider tout l’historique ou de suspendre la capture.
+
+## Moniteur système
+
+**Moniteur système** affiche l’usage du processeur, de la mémoire et du
+disque, et la liste de vos processus, que l’on peut rechercher, trier et
+arrêter. Dans **Nashi Settings → Bureau et dock**, l’option **Moniteur
+système dans la barre du haut** ajoute un indicateur du processeur et de
+la mémoire ; un clic ouvre l’application.
 
 ## Énergie et verrouillage
 

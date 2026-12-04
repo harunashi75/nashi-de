@@ -7,7 +7,7 @@ ColumnLayout {
 
     PageHeader {
         title: "Bureau et dock"
-        subtitle: "Horloge, visibilité et position du dock"
+        subtitle: "Horloge, barre du haut, visibilité et position du dock"
     }
 
     SettingsGroup {
@@ -19,6 +19,18 @@ ColumnLayout {
                 Accessible.name: "Horloge du bureau"
                 checked: ThemeManager.desktopClock
                 onToggled: value => ThemeManager.desktopClock = value
+            }
+        }
+
+        SettingRow {
+            title: "Moniteur système dans la barre du haut"
+            description: "Afficher l’usage du processeur et de la mémoire."
+            divider: true
+
+            NSwitch {
+                Accessible.name: "Moniteur système dans la barre du haut"
+                checked: ThemeManager.monitorTray
+                onToggled: value => ThemeManager.monitorTray = value
             }
         }
 

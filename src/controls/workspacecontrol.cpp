@@ -122,6 +122,39 @@ void WorkspaceControl::activate(int index)
     QDBusConnection::sessionBus().asyncCall(message);
 }
 
+void WorkspaceControl::add()
+{
+    QDBusMessage message = QDBusMessage::createMethodCall(
+        KWinService,
+        ManagerPath,
+        ManagerInterface,
+        QStringLiteral("createDesktop")
+    );
+
+    // La liste se met à jour avec le signal countChanged de KWin
+    message << uint(m_desktopIds.size())
+            << QStringLiteral("Espace %1").arg(m_desktopIds.size() + 1);
+
+    QDBusConnection::sessionBus().asyncCall(message);
+}
+
+void WorkspaceControl::remove(int index)
+{
+    if (m_desktopIds.size() < 2 || index < 0 || index >= m_desktopIds.size())
+        return;
+
+    QDBusMessage message = QDBusMessage::createMethodCall(
+        KWinService,
+        ManagerPath,
+        ManagerInterface,
+        QStringLiteral("removeDesktop")
+    );
+
+    message << m_desktopIds.at(index);
+
+    QDBusConnection::sessionBus().asyncCall(message);
+}
+
 void WorkspaceControl::next()
 {
     if (m_desktopIds.size() < 2)

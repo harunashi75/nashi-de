@@ -57,6 +57,14 @@ Rectangle {
                 }
 
                 ShellButton {
+                    text: "+"
+                    // KWin s'arrête à 20 bureaux ; sans lui, la liste est vide
+                    enabled: overview.desktopIds.length > 0 && overview.desktopIds.length < 20
+                    Accessible.name: "Ajouter un espace de travail"
+                    onClicked: WorkspaceControl.add()
+                }
+
+                ShellButton {
                     text: "Fermer"
                     onClicked: overview.closeRequested()
                 }
@@ -138,6 +146,21 @@ Rectangle {
                                 color: Theme.mutedTextColor
                                 font.pixelSize: 12
                             }
+                        }
+
+                        // Le dernier espace ne peut pas être retiré ; ses
+                        // fenêtres passent sur un voisin (KWin s'en charge)
+                        ShellButton {
+                            z: 1
+                            anchors.top: parent.top
+                            anchors.right: parent.right
+                            anchors.margins: 18
+                            implicitWidth: 28
+                            implicitHeight: 28
+                            visible: overview.desktopIds.length > 1
+                            text: "×"
+                            Accessible.name: "Retirer " + space.text
+                            onClicked: WorkspaceControl.remove(space.index)
                         }
 
                         onClicked: {

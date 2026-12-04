@@ -29,6 +29,12 @@ public:
 
     Q_INVOKABLE void activate(int index);
 
+    // Ajoute un espace de travail après le dernier
+    Q_INVOKABLE void add();
+
+    // Retire un espace de travail (jamais le dernier)
+    Q_INVOKABLE void remove(int index);
+
     // Bureau suivant, en revenant au premier après le dernier
     Q_INVOKABLE void next();
 

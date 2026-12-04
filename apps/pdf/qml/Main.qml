@@ -19,7 +19,7 @@ NWindow {
     readonly property var view: viewLoader.item
     readonly property string fileName: decodeURIComponent(window.pdf.source.toString().split("/").pop())
     // « width » et « page » suivent la taille de la fenêtre ; « » : zoom libre
-    property string fitMode: "width"
+    property string fitMode: ""
     property bool sidebarOpen: false
     property bool passwordRefused: false
     // 100 % : un point PDF (1/72 de pouce) sur 96/72 pixel logique
@@ -31,7 +31,7 @@ NWindow {
         passwordDialog.close()
         passwordRefused = false
         locked = false
-        fitMode = "width"
+        fitMode = ""
         searchField.text = ""
         const previous = pdf
         pdf = blankDocument
@@ -441,7 +441,8 @@ NWindow {
                         searchString: searchField.text
                         onWidthChanged: Qt.callLater(window.applyFit)
                         onHeightChanged: Qt.callLater(window.applyFit)
-                        Component.onCompleted: Qt.callLater(window.applyFit)
+                        // Un document s'ouvre en taille réelle
+                        Component.onCompleted: Qt.callLater(window.actualZoom)
                     }
                 }
             }

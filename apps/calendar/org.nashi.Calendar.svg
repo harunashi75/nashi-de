@@ -1,11 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="tile" x1="32" y1="2" x2="32" y2="62" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#3a3352"/>
-      <stop offset="1" stop-color="#252334"/>
+    <linearGradient id="tile" x1="6" y1="3" x2="54" y2="61" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#39324f"/>
+      <stop offset="1" stop-color="#20212b"/>
     </linearGradient>
   </defs>
 
-  <rect x="2.5" y="2.5" width="59" height="59" rx="19" fill="url(#tile)" stroke="#b7a8ff" stroke-opacity=".28"/>
-  <path transform="translate(12.8 12.8) scale(1.6)" d="M3 5h18v16H3z M7 2v6 M17 2v6 M3 10h18 M7 14h2 M13 14h2 M7 17h2" fill="none" stroke="#c4b8ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="3" width="58" height="58" rx="18" fill="url(#tile)"
+        stroke="#b7a8ff" stroke-opacity=".5" stroke-width="1.5"/>
+  <rect x="14" y="17" width="36" height="32" rx="7" fill="#e9e9f0"/>
+  <path d="M14 27v-3a7 7 0 0 1 7-7h22a7 7 0 0 1 7 7v3z" fill="#b7a8ff"/>
+  <path d="M23 13v8M41 13v8" fill="none" stroke="#e9e9f0" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#456492">
+    <circle cx="23" cy="34" r="2.5"/><circle cx="32" cy="34" r="2.5"/><circle cx="41" cy="34" r="2.5"/>
+    <circle cx="23" cy="42" r="2.5"/><circle cx="32" cy="42" r="2.5"/>
+  </g>
 </svg>

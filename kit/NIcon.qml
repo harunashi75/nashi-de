@@ -14,11 +14,6 @@ Button {
 
     // Nom de thème -> glyphe de kit/icons ; un nom absent vient du thème
     readonly property var glyphs: ({
-        "org.nashi.Files": "app-files",
-        "org.nashi.Terminal": "app-terminal",
-        "org.nashi.Calculator": "app-calculator",
-        "org.nashi.Calendar": "app-calendar",
-        "org.nashi.Settings": "app-settings",
         "network-wireless-symbolic": "shell-wifi",
         "network-wireless-signal-excellent-symbolic": "shell-wifi",
         "network-wireless-signal-good-symbolic": "shell-wifi-good",

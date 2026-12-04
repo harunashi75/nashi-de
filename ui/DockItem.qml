@@ -92,9 +92,8 @@ Item {
 
             name: itemRoot.iconName
             source: itemRoot.iconSource
-            // Apps Nashi : glyphe de la maquette, teinté comme le texte.
-            // Les autres gardent leur icône en couleurs.
-            size: glyph !== "" ? 26 : 30
+            // Les applications gardent leur icône en couleurs
+            size: glyph !== "" ? 26 : 32
             horizontalPadding: 0
             tint: glyph !== "" ? Theme.textColor : "transparent"
             enabled: false

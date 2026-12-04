@@ -16,12 +16,10 @@
 #include <QDir>
 #include <QElapsedTimer>
 #include <QFileInfo>
-#include <QFontDatabase>
 #include <QFormLayout>
 #include <QFrame>
 #include <QHBoxLayout>
 #include <QIcon>
-#include <QInputMethodEvent>
 #include <QKeyEvent>
 #include <QLabel>
 #include <QLineEdit>
@@ -33,7 +31,6 @@
 #include <QScopedValueRollback>
 #include <QScrollArea>
 #include <QSettings>
-#include <QSysInfo>
 #include <QShortcut>
 #include <QSignalBlocker>
 #include <QSpinBox>
@@ -48,13 +45,12 @@
 namespace {
 const auto NewTab = QKeySequence(QStringLiteral("Ctrl+Shift+T"));
 const auto CloseTab = QKeySequence(QStringLiteral("Ctrl+Shift+W"));
-const auto FocusCommand = QKeySequence(QStringLiteral("Ctrl+Shift+L"));
 constexpr int ResizeMargin = 6;
 constexpr int MinimumFontSize = 8;
 constexpr int MaximumFontSize = 32;
 constexpr int MaximumHistory = 100000;
 
-// Pictogramme SVG blanc recoloré (barre de titre, bouton Exécuter).
+// Pictogramme SVG blanc recoloré (barre de titre).
 QPixmap tintedGlyph(const QString &path, const QColor &color, int size, qreal ratio)
 {
     QPixmap pixmap = QIcon(path).pixmap(QSize(size, size), ratio);
@@ -112,15 +108,11 @@ TerminalWindow::TerminalWindow(const QString &directory, const QString &argument
         WindowMetrics::ContentMargin, WindowMetrics::ContentMargin);
     layout->setSpacing(10);
     const QSettings settings;
-    m_showCommandBar = settings.value(QStringLiteral("showCommandBar"), false).toBool();
     m_shell = settings.value(QStringLiteral("shell")).toString();
     m_fontSize = qBound(MinimumFontSize, settings.value(QStringLiteral("fontSize"), 13).toInt(), MaximumFontSize);
     m_historyLimit = qBound(0, settings.value(QStringLiteral("scrollbackLines"), 10000).toInt(), MaximumHistory);
     m_notifications = settings.value(QStringLiteral("bellNotifications"), true).toBool();
     buildTabBar(content, layout);
-    buildCommandBar(content);
-    m_commandBar->hide();
-    layout->addWidget(m_commandBar);
 
     m_message = new QLabel(argumentError, content);
     m_message->setObjectName(QStringLiteral("message"));
@@ -156,7 +148,6 @@ TerminalWindow::TerminalWindow(const QString &directory, const QString &argument
     zoomIn->setKeys({QKeySequence(QStringLiteral("Ctrl++")), QKeySequence(QStringLiteral("Ctrl+="))});
     new QShortcut(QKeySequence(QStringLiteral("Ctrl+-")), this, [this] { zoom(-1); });
     new QShortcut(QKeySequence(QStringLiteral("Ctrl+0")), this, [this] { zoom(0); });
-    new QShortcut(FocusCommand, this, [this] { focusInput(); });
     new QShortcut(QKeySequence(Qt::ALT | Qt::Key_F10), this, [this] { toggleMaximized(); });
 
     m_poll = new QTimer(this);
@@ -204,7 +195,6 @@ void TerminalWindow::buildTitleBar(QWidget *parent)
     const auto addButton = [this, row](const QString &glyph, const QString &label) {
         auto *button = new QToolButton(m_titleBar);
         button->setText(glyph);
-        button->setToolTip(label);
         button->setAccessibleName(label);
         button->setCursor(Qt::PointingHandCursor);
         button->setProperty("titleButton", true);
@@ -316,49 +306,6 @@ void TerminalWindow::buildSearchBar(QWidget *parent, QVBoxLayout *layout)
     layout->addWidget(m_searchBar);
 }
 
-void TerminalWindow::buildCommandBar(QWidget *parent)
-{
-    m_commandBar = new QFrame(parent);
-    m_commandBar->setObjectName(QStringLiteral("commandBar"));
-    auto *row = new QHBoxLayout(m_commandBar);
-    row->setContentsMargins(14, 7, 8, 7);
-    row->setSpacing(10);
-
-    auto *prompt = new QLabel(QStringLiteral("%1@%2 $").arg(qEnvironmentVariable("USER"), QSysInfo::machineHostName()), m_commandBar);
-    prompt->setObjectName(QStringLiteral("commandPrompt"));
-    prompt->setTextFormat(Qt::PlainText);
-    row->addWidget(prompt);
-
-    m_command = new QLineEdit(m_commandBar);
-    m_command->setObjectName(QStringLiteral("command"));
-    m_command->setPlaceholderText(QStringLiteral("Saisir une commande…"));
-    m_command->setAccessibleName(QStringLiteral("Saisie du terminal"));
-    m_command->setAccessibleDescription(QStringLiteral("Le texte apparaît dans l’écran du terminal selon les réglages du programme."));
-    m_command->setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
-    // Les touches sont relayées à la grille avant toute édition locale.
-    m_command->setEchoMode(QLineEdit::NoEcho);
-    m_command->setAcceptDrops(false);
-    m_command->setContextMenuPolicy(Qt::NoContextMenu);
-    m_command->setAttribute(Qt::WA_InputMethodEnabled);
-    m_command->setInputMethodHints(Qt::ImhHiddenText | Qt::ImhSensitiveData | Qt::ImhNoPredictiveText);
-    row->addWidget(m_command, 1);
-
-    m_run = new QPushButton(m_commandBar);
-    m_run->setIconSize(QSize(19, 19));
-    m_run->setObjectName(QStringLiteral("run"));
-    m_run->setAccessibleName(QStringLiteral("Exécuter la commande"));
-    m_run->setToolTip(QStringLiteral("Exécuter (Entrée)"));
-    m_run->setCursor(Qt::PointingHandCursor);
-    m_run->setFixedSize(36, 36);
-    row->addWidget(m_run);
-
-    connect(m_run, &QPushButton::clicked, this, [this] {
-        if (m_current)
-            m_current->view->sendEnter();
-        focusInput();
-    });
-}
-
 void TerminalWindow::buildOutputPanel(QWidget *parent)
 {
     m_output = new QFrame(parent);
@@ -429,22 +376,6 @@ bool TerminalWindow::eventFilter(QObject *watched, QEvent *event)
         }
         if (key->key() == Qt::Key_Enter || key->key() == Qt::Key_Return) {
             findOutput(key->modifiers().testFlag(Qt::ShiftModifier));
-            return true;
-        }
-    }
-
-    if (watched == m_command) {
-        if (event->type() == QEvent::FocusIn || event->type() == QEvent::FocusOut) {
-            m_commandBar->setProperty("focused", event->type() == QEvent::FocusIn);
-            restyle(m_commandBar);
-        } else if (m_current && event->type() == QEvent::KeyPress) {
-            m_current->view->sendKey(static_cast<QKeyEvent *>(event));
-            return true;
-        } else if (m_current && event->type() == QEvent::InputMethod) {
-            m_current->view->sendText(static_cast<QInputMethodEvent *>(event)->commitString());
-            return true;
-        } else if (event->type() == QEvent::MouseButtonRelease
-            && static_cast<QMouseEvent *>(event)->button() == Qt::MiddleButton) {
             return true;
         }
     }
@@ -589,7 +520,6 @@ void TerminalWindow::addTab(const QString &directory)
     connect(page->view, &OutputView::bell, this, [this, page] { notifyBell(page); });
     connect(page->view, &OutputView::alternateScreenChanged, this, [this, page] {
         if (page == m_current) {
-            updateCommandBar();
             refreshControls();
             if (!m_searchBar->isHidden())
                 findOutput(true, true);
@@ -626,8 +556,7 @@ void TerminalWindow::addTab(const QString &directory)
         auto *close = new QToolButton(m_tabs);
         close->setObjectName(QStringLiteral("closeTab"));
         close->setText(QStringLiteral("×"));
-        close->setToolTip(QStringLiteral("Fermer l’onglet"));
-        close->setAccessibleName(close->toolTip());
+        close->setAccessibleName(QStringLiteral("Fermer l’onglet"));
         close->setCursor(Qt::PointingHandCursor);
         close->setFocusPolicy(Qt::NoFocus);
         close->setFixedSize(32, 20);
@@ -664,7 +593,12 @@ void TerminalWindow::switchTab(TerminalPage *page)
         page->hasBell = false;
         updateTabLabel(page);
     }
-    updateCommandBar();
+    for (int i = 0; i < m_tabs->count(); ++i) {
+        if (auto *close = m_tabs->tabButton(i, QTabBar::RightSide)) {
+            close->setProperty("onSelected", i == m_tabs->currentIndex());
+            restyle(close);
+        }
+    }
     refreshControls();
     if (page && !m_searchBar->isHidden()) {
         findOutput(true, true);
@@ -687,8 +621,6 @@ void TerminalWindow::updateTabLabel(TerminalPage *page)
     if (index < 0)
         return;
     m_tabs->setTabText(index, page->hasBell ? page->title + QStringLiteral(" •") : page->title);
-    m_tabs->setTabToolTip(index, page->hasBell ? QStringLiteral("Sonnerie · %1").arg(page->session->shellName())
-                                             : page->session->shellName());
 }
 
 bool TerminalWindow::confirmTermination(const QString &message, const QString &action)
@@ -815,25 +747,6 @@ void TerminalWindow::toggleMenu()
     });
 
     addSeparator();
-    auto *commandBar = addButton(QStringLiteral("Barre de commande"));
-    commandBar->setCheckable(true);
-    commandBar->setChecked(m_showCommandBar);
-    // Coche à droite, comme dans les menus de Nashi Files
-    auto *check = new QLabel(m_showCommandBar ? QStringLiteral("✓") : QString(), commandBar);
-    check->setObjectName(QStringLiteral("menuCheck"));
-    check->setAttribute(Qt::WA_TransparentForMouseEvents);
-    auto *checkRow = new QHBoxLayout(commandBar);
-    checkRow->setContentsMargins(0, 0, 12, 0);
-    checkRow->addStretch();
-    checkRow->addWidget(check);
-    connect(commandBar, &QPushButton::clicked, this, [this](bool checked) {
-        m_showCommandBar = checked;
-        QSettings().setValue(QStringLiteral("showCommandBar"), checked);
-        closeMenu();
-        updateCommandBar();
-        focusInput();
-    });
-
     auto *search = addButton(QStringLiteral("Rechercher…"));
     search->setToolTip(QStringLiteral("Ctrl+Maj+F"));
     search->setEnabled(m_current != nullptr);
@@ -870,16 +783,9 @@ void TerminalWindow::closeMenu()
     m_menuButton->setChecked(false);
 }
 
-void TerminalWindow::updateCommandBar()
-{
-    m_commandBar->setVisible(m_showCommandBar && m_current && !m_current->view->alternateScreen());
-}
-
 void TerminalWindow::focusInput()
 {
-    if (!m_commandBar->isHidden())
-        m_command->setFocus();
-    else if (m_current)
+    if (m_current)
         m_current->view->setFocus();
 }
 
@@ -916,9 +822,6 @@ void TerminalWindow::refreshControls()
     if (m_status->text() != status)
         m_status->setText(status);
 
-    m_command->setEnabled(running);
-    // Maquette : le bouton reste en accent plein ; une commande vide est ignorée.
-    m_run->setEnabled(running);
     m_clear->setEnabled(running && !m_current->view->alternateScreen());
 
     if (!m_current)
@@ -1000,9 +903,6 @@ void TerminalWindow::showSettings()
     history->setRange(0, MaximumHistory);
     history->setValue(m_historyLimit);
     layout->addRow(QStringLiteral("Lignes de défilement"), history);
-    auto *command = new QCheckBox(QStringLiteral("Afficher la barre de commande"), &dialog);
-    command->setChecked(m_showCommandBar);
-    layout->addRow(command);
     auto *notifications = new QCheckBox(QStringLiteral("Notifier les sonneries en arrière-plan"), &dialog);
     notifications->setChecked(m_notifications);
     layout->addRow(notifications);
@@ -1029,17 +929,14 @@ void TerminalWindow::showSettings()
         m_fontSize = font->value();
         m_zoom = 0;
         m_historyLimit = history->value();
-        m_showCommandBar = command->isChecked();
         m_notifications = notifications->isChecked();
         QSettings settings;
         settings.setValue(QStringLiteral("shell"), m_shell);
         settings.setValue(QStringLiteral("fontSize"), m_fontSize);
         settings.setValue(QStringLiteral("scrollbackLines"), m_historyLimit);
-        settings.setValue(QStringLiteral("showCommandBar"), m_showCommandBar);
         settings.setValue(QStringLiteral("bellNotifications"), m_notifications);
         for (int i = 0; i < m_stack->count(); ++i)
             applyViewSettings(static_cast<TerminalPage *>(m_stack->widget(i)));
-        updateCommandBar();
         if (!m_current)
             newTab();
         else if (!m_searchBar->isHidden())
@@ -1091,10 +988,6 @@ void TerminalWindow::applyTheme()
     const QString border = dark ? QStringLiteral("#434454") : QStringLiteral("#ded9ec");
     const QString accent = accentName();
     const QColor accentColor(accent);
-    const QString prompt = dark ? accent : accentColor.darker(185).name();
-    const QString disabledAccent = QStringLiteral("rgba(%1, %2, %3, 105)")
-        .arg(accentColor.red()).arg(accentColor.green()).arg(accentColor.blue());
-
     QString style = QStringLiteral(R"(
         QWidget#surface { background: %1; border: 1px solid %7; border-radius: @window; }
         QWidget#surface[windowMaximized="true"] { border: 0; border-radius: 0; }
@@ -1103,21 +996,14 @@ void TerminalWindow::applyTheme()
         QTabBar::tab { background: %2; color: %4; border: 1px solid transparent;
                        border-radius: @control; padding: 8px 14px; margin-right: 6px; }
         QTabBar::tab:selected { background: %5; color: #21183d; }
-        QTabBar::tab:hover { background: %6; }
+        QTabBar::tab:hover:!selected { background: %6; }
         QLineEdit#terminalSearch { background: %2; color: %3; border: 1px solid %7;
                                    border-radius: @control; padding: 6px 10px; }
         QLabel#message, QLabel#status { color: %4; font-size: 12px; }
-        QLabel#commandPrompt { color: %8; font-family: monospace; font-size: 13px; font-weight: 600; }
         QLabel#footer { color: %4; font-size: 11px; }
         QLabel#statusDot { background: #8bcba4; border-radius: 3px; }
         QLabel#statusDot[busy="true"] { background: %5; }
-        QFrame#commandBar, QFrame#outputPanel { background: %2; border: 1px solid transparent; border-radius: @card; }
-        QFrame#commandBar[focused="true"] { border-color: %5; }
-        QLineEdit#command { background: transparent; border: 0; color: %3; placeholder-text-color: %4;
-                            selection-background-color: %5; selection-color: #21183d; font-size: 14px; }
-        QPushButton#run { background: %5; border: 0; border-radius: 15px; }
-        QPushButton#run:focus { border: 2px solid %8; }
-        QPushButton#run:disabled { background: %9; color: %4; }
+        QFrame#outputPanel { background: %2; border: 1px solid transparent; border-radius: @card; }
         QPushButton#clear { background: %1; color: %3; border: 1px solid transparent; border-radius: @item;
                             padding: 5px 11px; font-size: 12px; }
         QPushButton#clear:hover { background: %6; }
@@ -1130,12 +1016,15 @@ void TerminalWindow::applyTheme()
         QToolButton[titleButton="true"] { background: @veil10; border-radius: 12px; padding: 0; }
         QToolButton[titleButton="true"]:hover { background: @veil15; }
         QToolButton[titleButton="true"]:pressed { background: @veil30; }
-        QToolButton#terminalMenu { background: transparent; border-radius: @menubutton; }
+        QToolButton#terminalMenu { background: transparent; border-radius: @hamburger; }
         QToolButton#terminalMenu:hover { background: @veil10; }
         QToolButton#terminalMenu:checked, QToolButton#terminalMenu:pressed { background: @veil30; }
         QTabBar QToolButton#closeTab { background: transparent; color: %4; border: 0; border-radius: 6px;
                                margin: 0 7px; font-size: 14px; }
         QToolButton#closeTab:hover, QToolButton#closeTab:pressed { background: %6; }
+        QTabBar QToolButton#closeTab[onSelected="true"] { color: #21183d; }
+        QTabBar QToolButton#closeTab[onSelected="true"]:hover,
+        QTabBar QToolButton#closeTab[onSelected="true"]:pressed { background: rgba(33, 24, 61, 40); }
         QFrame#terminalMenuPanel { background: %1; border: 1px solid %7; border-radius: @menu; }
         QScrollArea#menuScroll, QWidget#menuContent { background: %1; border: 0; }
         QFrame#menuSeparator { background: %7; border: 0; }
@@ -1143,7 +1032,6 @@ void TerminalWindow::applyTheme()
                                padding: 0 11px; text-align: left; font-size: 13px; }
         QPushButton#menuItem:hover, QPushButton#menuItem:focus { background: %2; }
         QPushButton#menuItem:disabled { color: %4; }
-        QLabel#menuCheck { color: %8; font-size: 13px; }
         QFrame#outputPanel QScrollBar:vertical { background: transparent; width: 6px; margin: 4px 0; }
         QFrame#outputPanel QScrollBar::handle:vertical { background: %4; border-radius: 3px; min-height: 20px; }
         QFrame#outputPanel QScrollBar::add-line:vertical,
@@ -1151,7 +1039,7 @@ void TerminalWindow::applyTheme()
         QFrame#outputPanel QScrollBar::add-page:vertical,
         QFrame#outputPanel QScrollBar::sub-page:vertical { background: transparent; }
             QToolTip { background: %6; color: %3; border: 1px solid %7; padding: 6px 10px; }
-)").arg(panel, surface, text, muted, accent, hover, border, prompt, disabledAccent);
+)").arg(panel, surface, text, muted, accent, hover, border);
     const std::pair<const char *, int> shapes[] = {
         {"@window", WindowMetrics::RadiusWindow}, {"@menu", WindowMetrics::RadiusMenu},
         {"@card", WindowMetrics::RadiusCard}, {"@control", WindowMetrics::RadiusControl},
@@ -1163,7 +1051,7 @@ void TerminalWindow::applyTheme()
     for (const int percent : {10, 15, 30})
         style.replace(QStringLiteral("@veil%1").arg(percent), QStringLiteral("rgba(%1, %2, %3, %4)")
             .arg(veil.red()).arg(veil.green()).arg(veil.blue()).arg(percent * 255 / 100));
-    style.replace(QLatin1String("@menubutton"), QStringLiteral("%1px").arg(WindowMetrics::TitleMenuButtonRadius));
+    style.replace(QLatin1String("@hamburger"), QStringLiteral("%1px").arg(WindowMetrics::TitleMenuButtonRadius));
     setStyleSheet(style);
 
     const qreal ratio = devicePixelRatioF();
@@ -1180,12 +1068,6 @@ void TerminalWindow::applyTheme()
             QColor(text), WindowMetrics::TitleGlyphSize, ratio)));
     }
     m_maximize->setIconSize(QSize(WindowMetrics::TitleGlyphSize, WindowMetrics::TitleGlyphSize));
-    QIcon run;
-    run.addPixmap(tintedGlyph(QStringLiteral(":/nashi/icons/glyph-run.svg"), QColor(0x21, 0x18, 0x3d), 19, ratio));
-    run.addPixmap(tintedGlyph(QStringLiteral(":/nashi/icons/glyph-run.svg"), QColor(0x21, 0x18, 0x3d, 115), 19, ratio),
-        QIcon::Disabled);
-    m_run->setIcon(run);
-
     for (int i = 0; i < m_stack->count(); ++i)
         applyOutputColors(static_cast<TerminalPage *>(m_stack->widget(i)));
 }

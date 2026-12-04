@@ -34,7 +34,6 @@ private:
     void buildTitleBar(QWidget *parent);
     void buildTabBar(QWidget *parent, QVBoxLayout *layout);
     void buildSearchBar(QWidget *parent, QVBoxLayout *layout);
-    void buildCommandBar(QWidget *parent);
     void buildOutputPanel(QWidget *parent);
     void buildFooter(QWidget *parent);
     void addTab(const QString &directory);
@@ -55,7 +54,6 @@ private:
     void zoom(int step);
     void toggleMenu();
     void closeMenu();
-    void updateCommandBar();
     void focusInput();
     void clearOutput();
     void refreshControls();
@@ -73,10 +71,7 @@ private:
     QLabel *m_titleIcon = nullptr;
     QWidget *m_content = nullptr;
     QToolButton *m_maximize = nullptr;
-    QFrame *m_commandBar = nullptr;
     QWidget *m_tabRow = nullptr;
-    QLineEdit *m_command = nullptr;
-    QPushButton *m_run = nullptr;
     QFrame *m_output = nullptr;
     QTabBar *m_tabs = nullptr;
     QWidget *m_searchBar = nullptr;
@@ -95,7 +90,6 @@ private:
     QVBoxLayout *m_menuItems = nullptr;
     QTimer *m_poll = nullptr;
     TerminalPage *m_current = nullptr;
-    bool m_showCommandBar = false;
     bool m_busy = false;
     QString m_shell;
     int m_fontSize = 13;

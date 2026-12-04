@@ -121,8 +121,8 @@ démarre un shell dans ce dossier.
 
 Nashi Terminal démarre le shell interactif indiqué par `$SHELL`. Les
 réglages du terminal permettent de choisir le shell des nouveaux onglets,
-la taille du texte, la longueur du défilement, la barre de commande et
-les notifications de sonnerie. Chaque shell utilise son historique natif.
+la taille du texte, la longueur du défilement et les notifications de
+sonnerie. Chaque shell utilise son historique natif.
 Avec Bash, les commandes sont ajoutées à l’historique dès le retour de
 l’invite, même si plusieurs onglets sont ouverts. Tab complète la saisie,
 Ctrl+R recherche une commande et Ctrl+D termine la session quand la ligne

@@ -214,7 +214,7 @@ Rectangle {
                     return TaskManager.windowsForApp(desktopId)
                 }
 
-                iconName: "org.nashi.Settings"
+                iconSource: "qrc:/nashi/icons/org.nashi.Settings.svg"
                 isRunning: windows.length > 0
                 isActive: windows.some(window => window.active)
                 isMinimized: isRunning && windows.every(window => window.minimized)

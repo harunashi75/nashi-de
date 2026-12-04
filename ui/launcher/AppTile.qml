@@ -71,8 +71,7 @@ Item {
                 radius: 17
                 color: Qt.tint(Theme.panelColor, Theme.withAlpha(Theme.accentColor, 0.13))
 
-                // Icône : glyphe Nashi à l'accent, sinon nom de thème
-                // ou chemin absolu, en couleurs
+                // Icône : nom de thème ou chemin absolu, en couleurs
                 NIcon {
                     anchors.centerIn: parent
 
@@ -80,7 +79,7 @@ Item {
 
                     name: path ? "" : tile.appIcon
                     source: path ? "file://" + tile.appIcon : ""
-                    size: glyph !== "" ? 28 : 34
+                    size: glyph !== "" ? 28 : 36
                     horizontalPadding: 0
                     tint: glyph !== "" ? Theme.accentTextColor : "transparent"
                 }

@@ -10,7 +10,7 @@ add_library(nashi-terminal-ui STATIC
 qt_add_resources(nashi-terminal-ui "nashi_terminal_icon"
     PREFIX "/nashi/icons"
     BASE "."
-    FILES org.nashi.Terminal.svg glyph-terminal.svg glyph-run.svg
+    FILES org.nashi.Terminal.svg glyph-terminal.svg
 )
 
 target_include_directories(nashi-terminal-ui PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} ${PROJECT_SOURCE_DIR}/kit)

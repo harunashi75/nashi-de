@@ -322,7 +322,7 @@ void TerminalTest::savesSettings()
         auto *buttons = dialog->findChild<QDialogButtonBox *>();
         const auto spinBoxes = dialog->findChildren<QSpinBox *>();
         const auto checkBoxes = dialog->findChildren<QCheckBox *>();
-        if (!path || !buttons || spinBoxes.size() != 2 || checkBoxes.size() != 2) {
+        if (!path || !buttons || spinBoxes.size() != 2 || checkBoxes.size() != 1) {
             dialog->reject();
             return;
         }
@@ -332,14 +332,12 @@ void TerminalTest::savesSettings()
         path->setText(bash);
         spinBoxes[0]->setValue(19);
         spinBoxes[1]->setValue(1234);
-        checkBoxes[0]->setChecked(true);
-        checkBoxes[1]->setChecked(false);
+        checkBoxes[0]->setChecked(false);
         buttons->button(QDialogButtonBox::Save)->click();
     });
     settings->click();
     QVERIFY(rejectedInvalidPath);
     QCOMPARE(window.findChild<OutputView *>()->font().pixelSize(), 19);
-    QVERIFY(window.findChild<QLineEdit *>(QStringLiteral("command"))->isVisible());
     const QSettings stored;
     QCOMPARE(stored.value(QStringLiteral("shell")).toString(), bash);
     QCOMPARE(stored.value(QStringLiteral("fontSize")).toInt(), 19);

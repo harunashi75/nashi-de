@@ -1117,24 +1117,26 @@ void TerminalWindow::applyTheme()
     const QString border = dark ? QStringLiteral("#434454") : QStringLiteral("#ded9ec");
     const QString accent = accentName();
     const QColor accentColor(accent);
+    // Qt dessine des coins carrés dès que le rayon dépasse la moitié de la
+    // hauteur : les min-height gardent les arrondis quelle que soit la police.
     QString style = QStringLiteral(R"(
         QWidget#surface { background: %1; border: 1px solid %7; border-radius: @window; }
         QWidget#surface[windowMaximized="true"] { border: 0; border-radius: 0; }
         QLabel { color: %3; }
         QLabel#title { font-size: 14px; font-weight: 700; }
         QTabBar::tab { background: %2; color: %4; border: 1px solid transparent;
-                       border-radius: @control; padding: 8px 14px; margin-right: 6px; }
+                       border-radius: @control; padding: 8px 14px; margin-right: 6px; min-height: 18px; }
         QTabBar::tab:selected { background: %5; color: #21183d; }
         QTabBar::tab:hover:!selected { background: %6; }
         QLineEdit#terminalSearch { background: %2; color: %3; border: 1px solid %7;
-                                   border-radius: @control; padding: 6px 10px; }
+                                   border-radius: @control; padding: 6px 10px; min-height: 20px; }
         QLabel#message, QLabel#status { color: %4; font-size: 12px; }
         QLabel#footer { color: %4; font-size: 11px; }
         QLabel#statusDot { background: #8bcba4; border-radius: 3px; }
         QLabel#statusDot[busy="true"] { background: %5; }
         QFrame#outputPanel { background: %2; border: 1px solid transparent; border-radius: @card; }
         QPushButton#clear { background: %1; color: %3; border: 1px solid transparent; border-radius: @item;
-                            padding: 5px 11px; font-size: 12px; }
+                            padding: 5px 11px; font-size: 12px; min-height: 18px; }
         QPushButton#clear:hover { background: %6; }
         QPushButton#clear:focus { border-color: %5; }
         QPushButton#clear:disabled { color: %4; }
@@ -1174,21 +1176,22 @@ void TerminalWindow::applyTheme()
         QDialog QLabel#dialogTitle { font-size: 16px; }
         QFrame#card { background: %2; border: 0; border-radius: @control; }
         QDialog QLineEdit, QDialog QSpinBox { background: %1; color: %3; border: 1px solid transparent;
-            border-radius: @item; padding: 5px 10px; font-size: 12px;
+            border-radius: @item; padding: 5px 10px; font-size: 12px; min-height: 18px;
             selection-background-color: %5; selection-color: #21183d; }
         QDialog QSpinBox { padding: 0 6px; }
         QDialog QLineEdit:focus, QDialog QSpinBox:focus { border-color: %5; }
         QDialog QToolButton { background: %1; border-radius: @item; }
         QDialog QToolButton:hover, QDialog QToolButton:pressed { background: %6; }
         QDialog QPushButton { background: %2; color: %3; border: 2px solid transparent; border-radius: @control;
-            padding: 7px 16px; font-size: 13px; font-weight: 600; }
+            padding: 7px 16px; font-size: 13px; font-weight: 600; min-height: 16px; }
         QDialog QPushButton:hover { background: %6; }
         QDialog QPushButton:focus { border-color: %5; }
         QDialog QPushButton#primary { background: %5; color: #21183d; }
         QDialog QPushButton#primary:focus { border-color: %3; }
         QDialog QPushButton#destructive { background: #ff7b8e; color: #21183d; }
         QMessageBox QLabel { font-size: 13px; padding: 6px; }
-            QToolTip { background: %6; color: %3; border: 1px solid %7; padding: 6px 10px; }
+        QToolTip { background: %6; color: %3; border: 1px solid %7; border-radius: @item;
+                   padding: 0 5px; font-size: 12px; }
 )").arg(panel, surface, text, muted, accent, hover, border);
     const std::pair<const char *, int> shapes[] = {
         {"@window", WindowMetrics::RadiusWindow}, {"@menu", WindowMetrics::RadiusMenu},

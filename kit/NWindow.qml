@@ -61,7 +61,12 @@ Window {
             tip.padding = 8
             tip.leftPadding = 12
             tip.rightPadding = 12
-            tip.contentItem = toolTipText.createObject(toolTipStyle, { tip: tip })
+            // Qt ne place dans la bulle qu'un élément sans parent visuel ;
+            // sinon le texte reste caché sous la fenêtre. toolTipStyle en
+            // reste propriétaire.
+            const label = toolTipText.createObject(toolTipStyle, { tip: tip })
+            label.parent = null
+            tip.contentItem = label
             tip.background = toolTipBackground.createObject(toolTipStyle)
         }
 

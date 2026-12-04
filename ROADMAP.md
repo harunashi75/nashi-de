@@ -108,7 +108,9 @@ du code, de la compilation, des tests (8 suites réussies) et des journaux.
 - [ ] **[+]** Recherche dans le lanceur : fichiers, calculs, actions système
 - [ ] **[+]** Visionneuse d'images (application existante au début)
 - [ ] **[+]** Éditeur de texte (application existante au début)
-- [ ] **[+]** Lecteur PDF (application existante au début)
+- [x] **[+]** Lecteur PDF — fait le 2026-12-04
+      (Nashi PDF, testé hors écran ; essai en session réelle à faire,
+      impression à ajouter)
 - [ ] **[+]** Assistant au premier lancement
 
 ## Phase 3 : indépendance vis-à-vis de Plasma

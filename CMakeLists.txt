@@ -372,6 +372,14 @@ add_subdirectory(apps/files)
 add_subdirectory(apps/calendar)
 add_subdirectory(apps/calculator)
 
+# Lecteur PDF : seulement si le module Qt PDF est installé
+find_package(Qt6 OPTIONAL_COMPONENTS Pdf)
+if(Qt6Pdf_FOUND)
+    add_subdirectory(apps/pdf)
+else()
+    message(STATUS "Qt PDF absent : nashi-pdf ne sera pas compilé")
+endif()
+
 # ============================================================
 # Tests : cmake --build build && ctest --test-dir build
 # ============================================================

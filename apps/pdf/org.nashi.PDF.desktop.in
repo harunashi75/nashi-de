@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Nashi PDF
+GenericName=Lecteur PDF
+Comment=Lire des documents PDF
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-pdf %f
+Icon=org.nashi.PDF
+Categories=Office;Viewer;Qt;
+Keywords=pdf;document;lecteur;
+MimeType=application/pdf;
+StartupWMClass=nashi-pdf

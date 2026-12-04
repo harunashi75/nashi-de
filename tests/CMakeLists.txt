@@ -102,3 +102,11 @@ target_link_libraries(tst_fileactions PRIVATE Qt6::Test Qt6::Widgets Qt6::Qml Qt
 target_compile_definitions(tst_fileactions PRIVATE NASHI_TERMINAL_BIN="nashi-terminal")
 add_test(NAME fileactions COMMAND tst_fileactions)
 set_tests_properties(fileactions PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 90)
+
+add_executable(tst_pdffolder tst_pdffolder.cpp
+    ${PROJECT_SOURCE_DIR}/apps/pdf/pdffolder.cpp
+    ${PROJECT_SOURCE_DIR}/apps/pdf/pdffolder.h
+)
+target_include_directories(tst_pdffolder PRIVATE ${PROJECT_SOURCE_DIR}/apps/pdf)
+target_link_libraries(tst_pdffolder PRIVATE Qt6::Test Qt6::Qml)
+add_test(NAME pdffolder COMMAND tst_pdffolder)

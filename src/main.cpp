@@ -3,15 +3,11 @@
 #include <QQuickStyle>
 #include <QIcon>
 #include <QDir>
-#include <QSocketNotifier>
 #include <csignal>
-#include <sys/socket.h>
-#include <unistd.h>
 #include <QFile>
-#include <QFileInfo>
-#include <QDBusConnection>
-#include <QDBusConnectionInterface>
-#include <QProcess>
+#include <KSignalHandler>
+#include <QScreen>
+#include <QTimer>
 #ifdef NASHI_HAS_WEBENGINE
 #include <QtWebEngineQuick/qtwebenginequickglobal.h>
 #endif
@@ -31,7 +27,7 @@
 #include "services/notificationservice.h"
 #include "services/shortcutmanager.h"
 #include "services/kwinbridge.h"
-#include "services/autostart.h"
+#include "sessionprotocol.h"
 #include "services/trayservice.h"
 #include "qmlsingletons.h"
 
@@ -39,44 +35,6 @@
 
 // Thème et composants partagés (kit/), embarqués dans le binaire
 Q_IMPORT_QML_PLUGIN(NashiKitPlugin)
-
-// Fermeture propre sur SIGTERM / SIGINT (ce que le système envoie à la
-// fin de la session) : le shell quitte via la boucle d'événements, ce
-// qui retire le script KWin et libère les noms D-Bus.
-static int g_signalFd[2] = { -1, -1 };
-
-static void onUnixSignal(int)
-{
-    const char byte = 1;
-    // write() est async-signal-safe ; le résultat est volontairement ignoré
-    [[maybe_unused]] const ssize_t n = ::write(g_signalFd[0], &byte, 1);
-}
-
-static void installSignalHandlers(QCoreApplication &app)
-{
-    if (::socketpair(AF_UNIX, SOCK_STREAM, 0, g_signalFd) != 0)
-        return;
-
-    auto *notifier = new QSocketNotifier(
-        g_signalFd[1],
-        QSocketNotifier::Read,
-        &app
-    );
-
-    QObject::connect(notifier, &QSocketNotifier::activated, &app, [&app]() {
-        char byte;
-        [[maybe_unused]] const ssize_t n = ::read(g_signalFd[1], &byte, 1);
-        app.quit();
-    });
-
-    struct sigaction action {};
-    action.sa_handler = onUnixSignal;
-    sigemptyset(&action.sa_mask);
-    action.sa_flags = SA_RESTART;
-
-    sigaction(SIGTERM, &action, nullptr);
-    sigaction(SIGINT, &action, nullptr);
-}
 
 // Le projet s'appelait Nova : reprend les réglages et les favoris
 // existants (~/.config/Nova -> ~/.config/Nashi) au premier lancement.
@@ -118,6 +76,10 @@ int main(int argc, char *argv[])
 #endif
 
     QGuiApplication app(argc, argv);
+    app.setQuitOnLastWindowClosed(false);
+    QCoreApplication::setQuitLockEnabled(false);
+    const QString readyPath = qEnvironmentVariable(NashiSession::ReadyFileVariable);
+    qunsetenv(NashiSession::ReadyFileVariable);
 
     // Toute l'interface est dessinée sur mesure : on part du style de
     // base de Qt. Le style KDE (org.kde.desktop, imposé par la session
@@ -129,7 +91,13 @@ int main(int argc, char *argv[])
     app.setOrganizationName("Nashi");
 
     migrateLegacyConfig();
-    installSignalHandlers(app);
+    auto *signalHandler = KSignalHandler::self();
+    signalHandler->watchSignal(SIGTERM);
+    signalHandler->watchSignal(SIGINT);
+    QObject::connect(signalHandler, &KSignalHandler::signalReceived, &app, [&](int signal) {
+        if (signal == SIGTERM || signal == SIGINT)
+            app.quit();
+    });
 
     QIcon::setThemeName("breeze");
 
@@ -142,6 +110,7 @@ int main(int argc, char *argv[])
     BluetoothControl bluetoothControl(&app);
     DisplayControl displayControl(&app);
     PowerControl powerControl(&app);
+    powerControl.setManagedSession(!readyPath.isEmpty());
     const bool nashiSession = qEnvironmentVariable("XDG_SESSION_DESKTOP") == QStringLiteral("Nashi");
     if (nashiSession)
         powerControl.lockOnLidClose();
@@ -181,6 +150,11 @@ int main(int argc, char *argv[])
     );
     FavoritesManager favoritesManager;
     NotificationManager notificationManager;
+    QObject::connect(&powerControl, &PowerControl::actionFailed, &notificationManager,
+        [&notificationManager](const QString &message) {
+            notificationManager.addNotification(QStringLiteral("Nashi"), QObject::tr("Action de session interrompue"),
+                                                message, QStringLiteral("dialog-warning"));
+        });
     NotificationService notificationService(
         &notificationManager,
         &app
@@ -235,54 +209,31 @@ int main(int argc, char *argv[])
     if (engine.rootObjects().isEmpty())
         return EXIT_FAILURE;
 
-    QProcess powerDevil;
-    const QString powerDevilPath = qEnvironmentVariable("NASHI_POWERDEVIL");
-    if (!powerDevilPath.isEmpty() && qEnvironmentVariableIsEmpty("NASHI_SKIP_HELPERS")) {
-        auto *bus = QDBusConnection::sessionBus().interface();
-        if (bus && !bus->isServiceRegistered(QStringLiteral("org.kde.Solid.PowerManagement")).value()) {
-            powerDevil.setProcessChannelMode(QProcess::ForwardedChannels);
-            QObject::connect(&powerDevil, &QProcess::errorOccurred, &app, [&powerDevil]() {
-                qWarning() << "Nashi PowerDevil:" << powerDevil.errorString();
-            });
-            powerDevil.start(powerDevilPath, {});
-        }
+    // Le protocole layer-shell ferme les surfaces attachées à une sortie
+    // retirée. Recréer l’interface recrée aussi ses surfaces Wayland.
+    QTimer screenChange;
+    screenChange.setSingleShot(true);
+    screenChange.setInterval(150);
+    const auto scheduleScreenUpdate = [&screenChange] { screenChange.start(); };
+    QObject::connect(&app, &QGuiApplication::screenAdded, &screenChange, scheduleScreenUpdate);
+    QObject::connect(&app, &QGuiApplication::screenRemoved, &screenChange, scheduleScreenUpdate);
+    QObject::connect(&app, &QGuiApplication::primaryScreenChanged, &screenChange, scheduleScreenUpdate);
+    QObject::connect(&screenChange, &QTimer::timeout, &app, [&] {
+        const auto *screen = app.primaryScreen();
+        if (!screen || (app.platformName() == QStringLiteral("wayland") && screen->name().isEmpty()))
+            return;
+        for (auto *root : engine.rootObjects())
+            delete root;
+        engine.loadFromModule("NashiUI", "Main");
+        if (engine.rootObjects().isEmpty())
+            app.exit(EXIT_FAILURE);
+    });
+
+    if (!readyPath.isEmpty()) {
+        QFile ready(readyPath);
+        if (!ready.open(QIODevice::WriteOnly | QIODevice::NewOnly) && !QFile::exists(readyPath))
+            qWarning().noquote() << "Nashi: impossible de signaler le démarrage au superviseur:" << ready.errorString();
     }
 
-    QProcess xembedProxy;
-    if (nashiSession && !qEnvironmentVariableIsEmpty("DISPLAY")
-        && qEnvironmentVariableIsEmpty("NASHI_SKIP_HELPERS")) {
-        QString proxyPath = QStandardPaths::findExecutable(QStringLiteral("xembedsniproxy"));
-        const QString libexecPath = QStringLiteral("/usr/libexec/xembedsniproxy");
-        if (proxyPath.isEmpty() && QFileInfo(libexecPath).isExecutable())
-            proxyPath = libexecPath;
-        if (!proxyPath.isEmpty()) {
-            xembedProxy.setProcessChannelMode(QProcess::ForwardedChannels);
-            xembedProxy.start(proxyPath, {});
-        }
-    }
-
-    QProcess filesAutomount;
-    if (nashiSession && qEnvironmentVariableIsEmpty("NASHI_SKIP_HELPERS")) {
-        QString filesPath = QCoreApplication::applicationDirPath() + QStringLiteral("/nashi-files");
-        if (!QFileInfo(filesPath).isExecutable())
-            filesPath = QStringLiteral(NASHI_BUILD_DIR "/apps/files/nashi-files");
-        if (!QFileInfo(filesPath).isExecutable())
-            filesPath = QStringLiteral(NASHI_FILES_BIN);
-        if (QFileInfo(filesPath).isExecutable()) {
-            filesAutomount.setProcessChannelMode(QProcess::ForwardedChannels);
-            filesAutomount.start(filesPath, {QStringLiteral("--platform"), QStringLiteral("offscreen"), QStringLiteral("--automount")});
-        }
-    }
-
-    if (nashiSession && qEnvironmentVariableIsEmpty("NASHI_SKIP_AUTOSTART"))
-        startSessionApplications(&app);
-
-    const int result = app.exec();
-    for (auto *helper : {&xembedProxy, &powerDevil, &filesAutomount}) {
-        if (helper->state() != QProcess::NotRunning) {
-            helper->terminate();
-            helper->waitForFinished(1500);
-        }
-    }
-    return result;
+    return app.exec();
 }

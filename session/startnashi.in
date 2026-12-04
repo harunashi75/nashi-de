@@ -1,5 +1,5 @@
 #!/bin/sh
-# Lance Nashi DE : KWin (compositeur Wayland) qui démarre le shell Nashi.
+# Lance KWin puis le superviseur de la session Nashi.
 # Fichier généré par CMake à partir de session/startnashi.in.
 # Installation : voir session/README.md
 

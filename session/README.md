@@ -32,6 +32,7 @@ Ce qui est installé (préfixe `/usr/local` par défaut) :
 | applications | `bin/nashi-files`, `bin/nashi-terminal`, `bin/nashi-settings`, `bin/nashi-monitor` |
 | lanceur de session | `bin/startnashi` |
 | préparation de session | `libexec/nashi-session-run` |
+| superviseur de session | `libexec/nashi-session-supervisor` |
 | script KWin | `share/nashi/kwin/nashi-bridge/` |
 | schémas de couleurs KDE | `share/color-schemes/Nashi*.colors` |
 | licence | `share/licenses/nashi-desktop/LICENSE` |
@@ -81,9 +82,17 @@ L'ancienne session « Nova Desktop » (`/usr/local/bin/startnova`,
 `startnashi` lance `kwin_wayland`, qui démarre `nashi-session-run`, qui :
 
 1. importe l'environnement graphique dans D-Bus et systemd --user ;
-2. démarre l'agent d'authentification polkit ;
-3. devient le shell (`build/nashi-desktop`) — quitter le shell termine
-   la session.
+2. repère les services de session ;
+3. démarre le superviseur, qui lance l’agent polkit et le shell.
+
+KWin suit le superviseur. Si le shell s’arrête de façon inattendue, le
+superviseur le relance pendant que les applications restent ouvertes. Le délai
+entre les tentatives augmente jusqu’à 30 secondes en cas d’échecs répétés.
+Le superviseur gère les auxiliaires jusqu’à la fin de la session et lance
+les applications XDG une seule fois, après le premier démarrage du shell.
+
+**Fermer la session** demande aux applications Wayland de fermer leurs
+fenêtres, puis arrête le superviseur si KWin confirme la fermeture.
 
 Le shell lui-même :
 
@@ -95,11 +104,6 @@ Le shell lui-même :
   fermer) passent en JSON, sans raccourci global intermédiaire ;
 - fournit le serveur de notifications (`org.freedesktop.Notifications`) ;
 - affiche les icônes StatusNotifierItem dans la barre du haut ;
-- lance PowerDevil après le serveur de notifications si le service est
-  installé et qu'aucune instance ne tourne déjà sur le bus de session.
-  Le shell arrête le processus qu'il a lancé en quittant ;
-- lance les applications déclarées dans les dossiers XDG d'autostart
-  après l'initialisation du shell ;
 - réserve le raccourci global **Ctrl+Space** (voir ci-dessous) ;
 - impose le style Qt « Basic » à sa propre interface (le style KDE
   ferait disparaître les icônes), sans changer l'environnement des
@@ -241,6 +245,12 @@ lancement des applications pour un essai de session.
 Nashi ne fournit pas d'écran propre : la session utilise ceux de KDE
 (Plasma Login Manager et KScreenLocker). Le fond d'écran de chacun se
 choisit dans leurs réglages (`kcm_plasmalogin`, `kcm_screenlocker`).
+
+Le menu **Session** propose le verrouillage, la veille et l’hibernation
+selon les capacités annoncées par le système. KScreenLocker applique les
+réglages d’inactivité et de verrouillage avant la veille. Lors d’une
+extinction ou d’un redémarrage depuis Nashi, KWin demande aux applications
+Wayland de fermer leurs fenêtres avant l’appel à logind.
 
 ## Curseurs et décorations de fenêtre
 

@@ -48,7 +48,7 @@ Rectangle {
 
             Text {
                 Layout.fillWidth: true
-                text: "Session locale"
+                text: PowerControl.sessionEnding ? "Fermeture des applications…" : "Session locale"
                 color: Theme.mutedTextColor
                 font.pixelSize: 13
             }
@@ -58,6 +58,9 @@ Rectangle {
             model: [
                 { id: "lock", label: "Verrouiller", icon: "system-lock-screen-symbolic", enabled: PowerControl.canLock },
                 { id: "sleep", label: "Mettre en veille", icon: "system-suspend-symbolic", enabled: PowerControl.canSuspend },
+                ...(PowerControl.canHibernate ? [
+                    { id: "hibernate", label: "Hiberner", icon: "system-suspend-hibernate-symbolic", enabled: true }
+                ] : []),
                 { id: "logout", label: "Fermer la session", icon: "system-log-out-symbolic", enabled: true },
                 { id: "reboot", label: "Redémarrer", icon: "system-reboot-symbolic", enabled: PowerControl.canReboot },
                 { id: "off", label: "Éteindre", icon: "system-shutdown-symbolic", enabled: PowerControl.canPowerOff }
@@ -68,7 +71,7 @@ Rectangle {
 
                 required property var modelData
                 Layout.fillWidth: true
-                enabled: modelData.enabled
+                enabled: modelData.enabled && !PowerControl.sessionEnding
                 text: panel.pendingAction === modelData.id ? "Confirmer · " + modelData.label : modelData.label
                 selected: panel.pendingAction === modelData.id
 
@@ -106,7 +109,9 @@ Rectangle {
                     } else {
                         panel.closeRequested()
                         if (id === "logout")
-                            Qt.quit()
+                            PowerControl.logout()
+                        else if (id === "hibernate")
+                            PowerControl.hibernate()
                         else if (id === "reboot")
                             PowerControl.reboot()
                         else

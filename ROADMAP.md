@@ -49,13 +49,23 @@ du code, de la compilation, des tests (8 suites réussies) et des journaux.
 
 ### Session et robustesse
 
-- [ ] **[C]** Relancer le shell après un plantage sans terminer la session ni
-      fermer les applications (aujourd'hui : `--exit-with-session`)
-- [ ] **[T]** Verrouillage manuel
+- [x] **[C]** Relancer le shell après un plantage sans terminer la session ni
+      fermer les applications — fait le 2026-12-03 (KWin et le client Wayland
+      gardent leur PID après un `SIGKILL` du shell, démarrage XDG exécuté une fois)
+- [x] **[T]** Verrouillage manuel — vérifié le 2026-12-03
+      (activation de KScreenLocker dans KWin virtuel)
 - [ ] **[T]** Verrouillage automatique et avant la veille
+      — inactivité et verrouillage sur le signal de veille vérifiés le
+      2026-12-03 avec KWin virtuel et logind simulé. Veille réelle à vérifier.
 - [ ] **[T]** Veille, réveil, hibernation
+      — appels veille et hibernation et signal de reprise vérifiés le
+      2026-12-03 avec logind simulé. Cycle matériel à vérifier.
 - [ ] **[T]** Extinction avec des applications ouvertes
+      — fermeture Wayland avant l’appel à logind et abandon sur refus de KWin
+      vérifiés le 2026-12-03. Extinction réelle et XWayland à vérifier.
 - [ ] **[T]** Branchement et débranchement d'un écran à chaud
+      — surfaces recréées avec le même shell lors de la désactivation et
+      réactivation d’un écran virtuel le 2026-12-03. Branchement physique à vérifier.
 
 ### Matériel et raccourcis
 

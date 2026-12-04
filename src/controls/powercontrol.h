@@ -20,14 +20,17 @@ class PowerControl : public QObject
 
     Q_PROPERTY(bool canLock READ canLock NOTIFY capabilitiesChanged)
     Q_PROPERTY(bool canSuspend READ canSuspend NOTIFY capabilitiesChanged)
+    Q_PROPERTY(bool canHibernate READ canHibernate NOTIFY capabilitiesChanged)
     Q_PROPERTY(bool canPowerOff READ canPowerOff NOTIFY capabilitiesChanged)
     Q_PROPERTY(bool canReboot READ canReboot NOTIFY capabilitiesChanged)
     Q_PROPERTY(bool powerManagementAvailable READ powerManagementAvailable NOTIFY capabilitiesChanged)
+    Q_PROPERTY(bool sessionEnding READ sessionEnding NOTIFY sessionEndingChanged)
 
 public:
     explicit PowerControl(QObject *parent = nullptr);
 
     void lockOnLidClose();
+    void setManagedSession(bool managed);
 
     bool batteryAvailable() const;
     int batteryPercent() const;
@@ -35,12 +38,16 @@ public:
 
     bool canLock() const;
     bool canSuspend() const;
+    bool canHibernate() const;
     bool canPowerOff() const;
     bool canReboot() const;
     bool powerManagementAvailable() const;
+    bool sessionEnding() const;
 
     Q_INVOKABLE void lock();
     Q_INVOKABLE void suspend();
+    Q_INVOKABLE void hibernate();
+    Q_INVOKABLE void logout();
     Q_INVOKABLE void powerOff();
     Q_INVOKABLE void reboot();
     Q_INVOKABLE bool openLockSettings();
@@ -53,13 +60,18 @@ public:
 signals:
     void batteryChanged();
     void capabilitiesChanged();
+    void sessionEndingChanged();
+    void actionFailed(const QString &message);
 
 private slots:
     void onLogindPropertiesChanged(const QString &interface, const QVariantMap &properties);
 
 private:
     void updateBattery();
-    void logindCall(const QString &method);
+    void logindCall(const QString &method, bool ending = false);
+    void endSession(const QString &method);
+    void setSessionEnding(bool ending);
+    void reportActionFailure(const QString &message);
 
     // Ignore les réponses d'une relecture dépassée
     quint64 m_capabilitiesGeneration = 0;
@@ -70,9 +82,12 @@ private:
 
     bool m_canLock = false;
     bool m_canSuspend = false;
+    bool m_canHibernate = false;
     bool m_canPowerOff = false;
     bool m_canReboot = false;
     bool m_powerManagementAvailable = false;
+    bool m_managedSession = false;
+    bool m_sessionEnding = false;
 
     QTimer m_batteryTimer;
 };

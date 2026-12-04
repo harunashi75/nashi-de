@@ -1,7 +1,9 @@
 #include "powercontrol.h"
 
 #include "controls/controllogic.h"
+#include "sessionprotocol.h"
 
+#include <QCoreApplication>
 #include <QDBusConnection>
 #include <QDBusMessage>
 #include <QDBusPendingCall>
@@ -100,9 +102,12 @@ bool PowerControl::batteryCharging() const { return m_batteryCharging; }
 
 bool PowerControl::canLock() const { return m_canLock; }
 bool PowerControl::canSuspend() const { return m_canSuspend; }
+bool PowerControl::canHibernate() const { return m_canHibernate; }
 bool PowerControl::canPowerOff() const { return m_canPowerOff; }
 bool PowerControl::canReboot() const { return m_canReboot; }
 bool PowerControl::powerManagementAvailable() const { return m_powerManagementAvailable; }
+bool PowerControl::sessionEnding() const { return m_sessionEnding; }
+void PowerControl::setManagedSession(bool managed) { m_managedSession = managed; }
 
 void PowerControl::updateBattery()
 {
@@ -162,10 +167,11 @@ void PowerControl::refreshCapabilities()
     struct Answers
     {
         quint64 generation = 0;
-        int pending = 5;
+        int pending = 6;
         bool lock = false;
         bool powerManagement = false;
         bool suspend = false;
+        bool hibernate = false;
         bool off = false;
         bool reboot = false;
     };
@@ -209,6 +215,7 @@ void PowerControl::refreshCapabilities()
                     m_canLock == answers->lock
                     && m_powerManagementAvailable == answers->powerManagement
                     && m_canSuspend == answers->suspend
+                    && m_canHibernate == answers->hibernate
                     && m_canPowerOff == answers->off
                     && m_canReboot == answers->reboot
                 ) {
@@ -218,6 +225,7 @@ void PowerControl::refreshCapabilities()
                 m_canLock = answers->lock;
                 m_powerManagementAvailable = answers->powerManagement;
                 m_canSuspend = answers->suspend;
+                m_canHibernate = answers->hibernate;
                 m_canPowerOff = answers->off;
                 m_canReboot = answers->reboot;
 
@@ -261,13 +269,29 @@ void PowerControl::refreshCapabilities()
 
     ask(system, logindQuestion(QStringLiteral("CanSuspend")),
         &Answers::suspend, logindAllows);
+    ask(system, logindQuestion(QStringLiteral("CanHibernate")),
+        &Answers::hibernate, logindAllows);
     ask(system, logindQuestion(QStringLiteral("CanPowerOff")),
         &Answers::off, logindAllows);
     ask(system, logindQuestion(QStringLiteral("CanReboot")),
         &Answers::reboot, logindAllows);
 }
 
-void PowerControl::logindCall(const QString &method)
+void PowerControl::reportActionFailure(const QString &message)
+{
+    qWarning().noquote() << "Nashi PowerControl:" << message;
+    emit actionFailed(message);
+}
+
+void PowerControl::setSessionEnding(bool ending)
+{
+    if (m_sessionEnding == ending)
+        return;
+    m_sessionEnding = ending;
+    emit sessionEndingChanged();
+}
+
+void PowerControl::logindCall(const QString &method, bool ending)
 {
     QDBusMessage message = QDBusMessage::createMethodCall(
         QString::fromLatin1(LogindService),
@@ -279,7 +303,48 @@ void PowerControl::logindCall(const QString &method)
     // true = autoriser l'interaction (polkit) si nécessaire
     message << true;
 
-    QDBusConnection::systemBus().asyncCall(message);
+    auto *call = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(message, 120000), this);
+    connect(call, &QDBusPendingCallWatcher::finished, this, [this, call, ending] {
+        call->deleteLater();
+        if (ending)
+            setSessionEnding(false);
+        if (call->isError())
+            reportActionFailure(call->error().message());
+    });
+}
+
+void PowerControl::endSession(const QString &method)
+{
+    if (m_sessionEnding)
+        return;
+    if (!m_managedSession) {
+        if (method.isEmpty())
+            QCoreApplication::quit();
+        else
+            logindCall(method);
+        return;
+    }
+
+    setSessionEnding(true);
+    // KWin demande aux clients Wayland de fermer leurs fenêtres. Une
+    // réponse reçue trop tard ne déclenche pas l’arrêt de la session.
+    const auto message = QDBusMessage::createMethodCall(
+        QStringLiteral("org.kde.KWin"), QStringLiteral("/Session"),
+        QStringLiteral("org.kde.KWin.Session"), QStringLiteral("closeWaylandWindows"));
+    auto *call = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(message, 45000), this);
+    connect(call, &QDBusPendingCallWatcher::finished, this, [this, call, method] {
+        call->deleteLater();
+        const auto reply = call->reply();
+        if (call->isError() || !reply.arguments().value(0).toBool()) {
+            setSessionEnding(false);
+            reportActionFailure(tr("La session reste ouverte. La fermeture des applications a été annulée ou n’a pas abouti."));
+            return;
+        }
+        if (method.isEmpty())
+            QCoreApplication::exit(NashiSession::LogoutExitCode);
+        else
+            logindCall(method, true);
+    });
 }
 
 void PowerControl::lock()
@@ -296,25 +361,41 @@ void PowerControl::lock()
         QStringLiteral("Lock")
     );
 
-    QDBusConnection::sessionBus().asyncCall(message);
+    auto *call = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(message), this);
+    connect(call, &QDBusPendingCallWatcher::finished, this, [this, call] {
+        call->deleteLater();
+        if (call->isError())
+            reportActionFailure(call->error().message());
+    });
 }
 
 void PowerControl::suspend()
 {
-    if (m_canSuspend)
+    if (m_canSuspend && !m_sessionEnding)
         logindCall(QStringLiteral("Suspend"));
+}
+
+void PowerControl::hibernate()
+{
+    if (m_canHibernate && !m_sessionEnding)
+        logindCall(QStringLiteral("Hibernate"));
+}
+
+void PowerControl::logout()
+{
+    endSession({});
 }
 
 void PowerControl::powerOff()
 {
     if (m_canPowerOff)
-        logindCall(QStringLiteral("PowerOff"));
+        endSession(QStringLiteral("PowerOff"));
 }
 
 void PowerControl::reboot()
 {
     if (m_canReboot)
-        logindCall(QStringLiteral("Reboot"));
+        endSession(QStringLiteral("Reboot"));
 }
 
 bool PowerControl::openLockSettings()

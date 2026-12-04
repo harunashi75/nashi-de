@@ -86,6 +86,10 @@ add_executable(tst_monitor tst_monitor.cpp)
 target_link_libraries(tst_monitor PRIVATE nashi-monitor-logic Qt6::Test)
 add_test(NAME monitor COMMAND tst_monitor)
 
+add_test(NAME session_supervisor
+    COMMAND sh ${CMAKE_CURRENT_SOURCE_DIR}/tst_session_supervisor.sh $<TARGET_FILE:nashi-session-supervisor>)
+set_tests_properties(session_supervisor PROPERTIES TIMEOUT 15)
+
 find_package(KF6Solid REQUIRED)
 add_executable(tst_fileactions tst_fileactions.cpp
     ${PROJECT_SOURCE_DIR}/apps/files/fileactions.cpp

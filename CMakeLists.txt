@@ -24,6 +24,7 @@ find_package(Qt6 REQUIRED COMPONENTS
 find_package(Qt6 OPTIONAL_COMPONENTS WebEngineQuick)
 
 find_package(KF6Config REQUIRED)
+find_package(KF6CoreAddons REQUIRED)
 find_package(KF6Service REQUIRED)
 find_package(KF6KIO REQUIRED)
 find_package(KF6GlobalAccel REQUIRED)
@@ -80,6 +81,8 @@ add_library(nashi-logic STATIC
 target_include_directories(nashi-logic
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/src
+    PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/session
 )
 
 target_link_libraries(nashi-logic
@@ -126,8 +129,6 @@ qt_add_executable(nashi-desktop
     src/services/shortcutmanager.h
     src/services/shortcutmanager.cpp
 
-    src/services/autostart.h
-    src/services/autostart.cpp
 
     src/services/trayservice.h
     src/services/trayservice.cpp
@@ -191,6 +192,7 @@ qt_add_resources(nashi-desktop "nashi_settings_icon"
 target_include_directories(nashi-desktop
     PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/src
+        ${CMAKE_CURRENT_SOURCE_DIR}/session
 )
 
 target_link_libraries(nashi-desktop
@@ -204,6 +206,7 @@ target_link_libraries(nashi-desktop
         Qt6::QuickControls2
         Qt6::DBus
         KF6::ConfigCore
+        KF6::CoreAddons
         KF6::Service
         KF6::KIOCore
         KF6::KIOGui
@@ -261,7 +264,22 @@ target_compile_definitions(nashi-desktop
         NASHI_BUILD_DIR="${CMAKE_CURRENT_BINARY_DIR}"
         NASHI_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}"
         NASHI_INSTALL_DATA_DIR="${CMAKE_INSTALL_FULL_DATADIR}/nashi"
-        NASHI_FILES_BIN="${CMAKE_INSTALL_FULL_BINDIR}/nashi-files"
+)
+
+add_executable(nashi-session-supervisor
+    session/supervisor.cpp
+    src/services/autostart.cpp
+)
+set_target_properties(nashi-session-supervisor PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/session"
+)
+target_include_directories(nashi-session-supervisor PRIVATE src)
+target_link_libraries(nashi-session-supervisor PRIVATE
+    Qt6::Gui Qt6::DBus KF6::CoreAddons KF6::ConfigCore KF6::Service KF6::KIOGui
+)
+target_compile_definitions(nashi-session-supervisor PRIVATE
+    NASHI_BUILD_DIR="${CMAKE_CURRENT_BINARY_DIR}"
+    NASHI_FILES_BIN="${CMAKE_INSTALL_FULL_BINDIR}/nashi-files"
 )
 
 # Scripts de session : les chemins installés y sont écrits ici.
@@ -298,6 +316,7 @@ install(PROGRAMS ${CMAKE_CURRENT_BINARY_DIR}/session/startnashi
 install(PROGRAMS ${CMAKE_CURRENT_BINARY_DIR}/session/nashi-session-run
     DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}
 )
+install(TARGETS nashi-session-supervisor RUNTIME DESTINATION ${CMAKE_INSTALL_LIBEXECDIR})
 
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/session/nashi.desktop
     DESTINATION ${NASHI_WAYLAND_SESSIONS_DIR}

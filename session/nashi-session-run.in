@@ -1,7 +1,6 @@
 #!/bin/sh
 # Lancé PAR KWin (comme application cliente) : à ce moment-là
-# WAYLAND_DISPLAY existe. Prépare l'environnement de la session, démarre
-# les services dont une session KDE a besoin, puis devient le shell.
+# WAYLAND_DISPLAY existe. Prépare l'environnement et lance le superviseur.
 # Fichier généré par CMake à partir de session/nashi-session-run.in.
 #
 # Variables d'échappement (utiles pour tester sans toucher à la vraie
@@ -29,8 +28,7 @@ QT_QUICK_CONTROLS_STYLE XCURSOR_THEME XCURSOR_SIZE XCURSOR_PATH"
     fi
 fi
 
-# 2. Services de session. Le shell traite les entrées XDG après
-#    l'initialisation de ses surfaces et de ses services.
+# 2. Trouve les services que le superviseur démarrera.
 if [ -z "$NASHI_SKIP_HELPERS" ]; then
     # Fenêtre d'authentification pour les actions privilégiées. Son
     # emplacement dépend de la distribution : Arch, Fedora, Debian/Ubuntu.
@@ -52,11 +50,13 @@ if [ -z "$NASHI_SKIP_HELPERS" ]; then
 
     if [ -n "$POLKIT_AGENT" ] && [ -x "$POLKIT_AGENT" ] \
         && ! pgrep -f polkit-kde-authentication-agent-1 >/dev/null 2>&1; then
-        "$POLKIT_AGENT" >/dev/null 2>&1 &
+        NASHI_POLKIT_AGENT="$POLKIT_AGENT"
+    else
+        NASHI_POLKIT_AGENT=""
     fi
+    export NASHI_POLKIT_AGENT
 
-    # Le shell lance PowerDevil après avoir enregistré les notifications
-    # et l'arrête en quittant la session.
+    # PowerDevil démarre après l'enregistrement des notifications.
     if [ -z "${NASHI_POWERDEVIL:-}" ]; then
         NASHI_POWERDEVIL=$(command -v org_kde_powerdevil)
         for candidate in \
@@ -74,5 +74,6 @@ if [ -z "$NASHI_SKIP_HELPERS" ]; then
     export NASHI_POWERDEVIL
 fi
 
-# 3. Le shell. exec : sa fin termine la session (kwin --exit-with-session).
-exec "$NASHI_BIN"
+# 3. KWin suit le superviseur. Le script et le superviseur sont installés
+#    dans le même dossier, comme dans le dossier de compilation.
+exec "$(dirname "$0")/nashi-session-supervisor" "$NASHI_BIN"

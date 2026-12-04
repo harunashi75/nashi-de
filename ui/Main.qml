@@ -200,6 +200,8 @@ Window {
     // Indicateur de volume au-dessus du dock
     VolumeOsdWindow {
         id: volumeOsd
+
+        bottomOffset: mainDock.reservedZone
     }
 
     // Menu du clic droit sur le bureau

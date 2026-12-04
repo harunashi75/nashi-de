@@ -14,6 +14,9 @@ Window {
     // Pastille visible (la fenêtre reste ouverte pendant le fondu)
     property bool shown: false
 
+    // Hauteur à laisser libre en bas (place du dock)
+    property int bottomOffset: 90
+
     function show() {
         shown = true
         hideTimer.restart()
@@ -31,13 +34,13 @@ Window {
     width: card.width
     height: card.height + 20
 
-    // exclusionZone 0 : la marge part du haut de la zone réservée par
-    // le dock, donc la pastille reste au-dessus de lui.
+    // Le dock ne réserve sa place qu'en mode « toujours visible » : on
+    // ignore les zones réservées (-1) et on compte sa hauteur nous-mêmes.
     LayerShell.Window.scope: "nashi-osd"
     LayerShell.Window.layer: LayerShell.Window.LayerOverlay
     LayerShell.Window.anchors: LayerShell.Window.AnchorBottom
-    LayerShell.Window.margins.bottom: 8
-    LayerShell.Window.exclusionZone: 0
+    LayerShell.Window.margins.bottom: bottomOffset
+    LayerShell.Window.exclusionZone: -1
     LayerShell.Window.keyboardInteractivity:
         LayerShell.Window.KeyboardInteractivityNone
 

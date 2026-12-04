@@ -28,7 +28,7 @@ NWindow {
     readonly property bool localFolder: !!directory && !directory.inTrash
     readonly property var selection: current ? current.selectedUrls : []
     readonly property bool fileShortcutsEnabled: !address.activeFocus && !search.activeFocus
-        && !nameDialog.visible && !propertiesDialog.visible && !trashDialog.visible && !emptyTrashDialog.visible
+        && !nameDialog.visible && !propertiesDialog.visible && !openWithDialog.visible && !trashDialog.visible && !emptyTrashDialog.visible
 
     title: "Nashi Files"
     iconSource: "qrc:/nashi/icons/org.nashi.Files.svg"
@@ -700,6 +700,11 @@ NWindow {
             onTriggered: FileActions.paste(backgroundMenu.folder)
         }
         FileMenuItem {
+            text: "Ouvrir dans Nashi Terminal"
+            visible: !backgroundMenu.inTrash
+            onTriggered: FileActions.openTerminal(backgroundMenu.folder)
+        }
+        FileMenuItem {
             text: "Propriétés…"
             visible: !backgroundMenu.inTrash
             onTriggered: propertiesDialog.show([backgroundMenu.folder])
@@ -737,7 +742,13 @@ NWindow {
             text: "Ouvrir avec…"
             visible: !itemMenu.isDirectory
             enabled: itemMenu.targets.length === 1
-            onTriggered: FileActions.openWith(itemMenu.target)
+            onTriggered: openWithDialog.show(itemMenu.target, itemMenu.itemName)
+        }
+        FileMenuItem {
+            text: "Ouvrir dans Nashi Terminal"
+            visible: itemMenu.isDirectory && !itemMenu.inTrash
+            enabled: itemMenu.targets.length === 1
+            onTriggered: FileActions.openTerminal(itemMenu.target)
         }
         FileMenuItem {
             text: "Copier"
@@ -781,6 +792,10 @@ NWindow {
 
         title: "Ouvrir un dossier"
         onAccepted: window.directory?.openFolder(selectedFolder)
+    }
+
+    OpenWithDialog {
+        id: openWithDialog
     }
 
     PropertiesDialog {

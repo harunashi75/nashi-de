@@ -1,4 +1,6 @@
 find_package(KF6Solid REQUIRED)
+find_package(KF6Config REQUIRED)
+find_package(KF6Service REQUIRED)
 
 qt_add_executable(nashi-files main.cpp)
 
@@ -15,6 +17,7 @@ qt_add_qml_module(nashi-files
         qml/FolderPane.qml
         qml/FilesButton.qml
         qml/PropertiesDialog.qml
+        qml/OpenWithDialog.qml
 )
 
 qt_add_resources(nashi-files "nashi_files_icon"
@@ -25,7 +28,7 @@ qt_add_resources(nashi-files "nashi_files_icon"
 
 target_link_libraries(nashi-files PRIVATE
     nashi-kitplugin Qt6::Quick Qt6::QuickControls2 Qt6::Widgets
-    KF6::KIOCore KF6::KIOGui KF6::KIOWidgets KF6::Solid
+    KF6::KIOCore KF6::KIOGui KF6::KIOWidgets KF6::Solid KF6::ConfigCore KF6::Service
 )
 target_compile_definitions(nashi-files PRIVATE
     NASHI_TERMINAL_BIN="${CMAKE_INSTALL_FULL_BINDIR}/nashi-terminal"

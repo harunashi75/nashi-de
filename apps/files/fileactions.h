@@ -36,7 +36,9 @@ public:
     bool transferCancellable() const;
 
     Q_INVOKABLE void openFile(const QUrl &url);
-    Q_INVOKABLE void openWith(const QUrl &url);
+    // Applications proposées par « Ouvrir avec… » : les compatibles d’abord
+    Q_INVOKABLE QVariantList applicationsFor(const QUrl &url) const;
+    Q_INVOKABLE void openWith(const QUrl &url, const QString &application, bool remember);
     Q_INVOKABLE void openTerminal(const QUrl &folder);
     Q_INVOKABLE void createFolder(const QUrl &folder, const QString &name);
     Q_INVOKABLE void createFile(const QUrl &folder, const QString &name);
@@ -65,6 +67,7 @@ private:
     void track(KJob *job, const QString &message);
     void trackTransfer(KJob *job, bool move);
     static bool validName(const QString &name);
+    void rememberApplication(const QUrl &url, const QString &application);
 
     quint64 m_clipboardRevision = 0;
     bool m_busy = false;

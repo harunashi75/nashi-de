@@ -46,8 +46,18 @@ Dialog {
             leftPadding: 18
             rightPadding: 18
 
+            // Les boutons standard de Qt arrivent en anglais
+            readonly property string label: {
+                const plain = text.replace("&", "").replace(/(\.\.\.|…)$/, "")
+                return ({ "OK": "OK", "Cancel": "Annuler", "Close": "Fermer",
+                    "Yes": "Oui", "No": "Non", "Open": "Ouvrir" })[plain] ?? plain
+            }
+            Accessible.name: label
+
+            opacity: enabled ? 1 : Theme.disabledOpacity
+
             contentItem: Text {
-                text: choice.text.replace("&", "")
+                text: choice.label
                 color: choice.primary ? Theme.inkColor : Theme.textColor
                 font.pixelSize: 13
                 font.weight: Font.DemiBold

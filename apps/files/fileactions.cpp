@@ -1,5 +1,9 @@
 #include "fileactions.h"
 
+#include <KApplicationTrader>
+#include <KConfig>
+#include <KConfigGroup>
+#include <KService>
 #include <KIO/ApplicationLauncherJob>
 #include <KIO/CopyJob>
 #include <KIO/EmptyTrashJob>
@@ -18,6 +22,8 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QGuiApplication>
+#include <QMimeDatabase>
+#include <QRegularExpression>
 #include <QMimeData>
 #include <QProcess>
 #include <QSet>
@@ -159,13 +165,47 @@ void FileActions::openFile(const QUrl &url)
     job->start();
 }
 
-void FileActions::openWith(const QUrl &url)
+QVariantList FileActions::applicationsFor(const QUrl &url) const
+{
+    QVariantList applications;
+    QSet<QString> seen;
+    const auto add = [&](const KService::Ptr &service, bool recommended) {
+        if (!service->isApplication() || service->noDisplay() || seen.contains(service->storageId()))
+            return;
+        seen.insert(service->storageId());
+        applications.append(QVariantMap {
+            { QStringLiteral("id"), service->storageId() },
+            { QStringLiteral("name"), service->name() },
+            { QStringLiteral("icon"), service->icon() },
+            { QStringLiteral("recommended"), recommended },
+        });
+    };
+    const auto offers = KApplicationTrader::queryByMimeType(QMimeDatabase().mimeTypeForUrl(url).name());
+    for (const auto &service : offers)
+        add(service, true);
+
+    auto others = KService::allServices();
+    std::sort(others.begin(), others.end(), [](const KService::Ptr &a, const KService::Ptr &b) {
+        return QString::localeAwareCompare(a->name(), b->name()) < 0;
+    });
+    for (const auto &service : std::as_const(others))
+        add(service, false);
+    return applications;
+}
+
+void FileActions::openWith(const QUrl &url, const QString &application, bool remember)
 {
     if (!url.isLocalFile() && url.scheme() != trashUrl().scheme())
         return;
-    auto *job = new KIO::ApplicationLauncherJob(this);
+    const auto service = KService::serviceByStorageId(application);
+    if (!service) {
+        emit failed(tr("Cette application n’est plus disponible."));
+        return;
+    }
+    if (remember)
+        rememberApplication(url, application);
+    auto *job = new KIO::ApplicationLauncherJob(service, this);
     job->setUrls({url});
-    job->setUiDelegate(KIO::createDefaultJobUiDelegate(KJobUiDelegate::AutoHandlingDisabled, nullptr));
     connect(job, &KJob::result, this, [this](KJob *completed) {
         if (completed->error() && completed->error() != KIO::ERR_USER_CANCELED
             && completed->error() != KJob::KilledJobError) {
@@ -173,6 +213,29 @@ void FileActions::openWith(const QUrl &url)
         }
     });
     job->start();
+}
+
+// Association écrite comme dans Réglages > Applications par défaut
+void FileActions::rememberApplication(const QUrl &url, const QString &application)
+{
+    const QString desktop = qEnvironmentVariable("XDG_CURRENT_DESKTOP").section(QLatin1Char(':'), 0, 0).toLower();
+    static const QRegularExpression valid(QStringLiteral("^[a-z0-9_-]+$"));
+    const QString file = valid.match(desktop).hasMatch() ? desktop + QStringLiteral("-mimeapps.list")
+                                                         : QStringLiteral("mimeapps.list");
+    KConfig config(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QLatin1Char('/') + file,
+                   KConfig::SimpleConfig);
+    auto defaults = config.group(QStringLiteral("Default Applications"));
+    const QString type = QMimeDatabase().mimeTypeForUrl(url).name();
+    auto values = defaults.readXdgListEntry(type);
+    values.removeAll(application);
+    values.prepend(application);
+    defaults.writeXdgListEntry(type, values);
+    if (defaults.isEntryImmutable(type) || !config.sync()) {
+        config.markAsClean();
+        emit failed(tr("Impossible d’enregistrer l’application par défaut."));
+        return;
+    }
+    QProcess::startDetached(QStringLiteral("kbuildsycoca6"), {});
 }
 
 void FileActions::openTerminal(const QUrl &folder)

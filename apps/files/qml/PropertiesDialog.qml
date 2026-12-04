@@ -25,7 +25,6 @@ NDialog {
     title: "Propriétés"
     standardButtons: Dialog.Close
     onClosed: properties.stop()
-    Component.onCompleted: standardButton(Dialog.Close).text = "Fermer"
 
     FileProperties {
         id: properties

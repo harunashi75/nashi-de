@@ -5,10 +5,12 @@ qt_add_qml_module(nashi-pdf
     VERSION 1.0
     SOURCES
         pdffolder.h pdffolder.cpp
+        pdfprinter.h pdfprinter.cpp
     QML_FILES
         qml/Main.qml
         qml/PdfSidebar.qml
         qml/PdfOpenDialog.qml
+        qml/PdfPrintDialog.qml
 )
 
 qt_add_resources(nashi-pdf "nashi_pdf_icon"

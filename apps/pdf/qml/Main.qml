@@ -22,6 +22,56 @@ NWindow {
     property string fitMode: ""
     property bool sidebarOpen: false
     property bool passwordRefused: false
+    // Décoché : glisser fait défiler ; coché : glisser sélectionne le texte
+    property bool textSelection: false
+    // La table interne de PdfMultiPageView, que Qt n'expose pas
+    readonly property Flickable table: view ? Array.from(view.children).find(
+        child => child.columnWidthProvider !== undefined) ?? null : null
+    // Page pas plus large que la vue : aucun défilement horizontal
+    readonly property bool fitsWidth: {
+        if (!table || !loaded)
+            return false
+        const turned = view.pageRotation % 180 !== 0
+        return (turned ? window.pdf.maxPageHeight : window.pdf.maxPageWidth) * view.renderScale <= view.width
+    }
+    property string notice: ""
+    property bool noticeIsError: false
+    onFitsWidthChanged: Qt.callLater(lockHorizontal)
+
+    function lockHorizontal() {
+        if (!table || !fitsWidth)
+            return
+        const centered = table.originX + Math.max(0, table.contentWidth - table.width) / 2
+        if (Math.abs(table.contentX - centered) > 0.5)
+            table.contentX = centered
+    }
+
+    Binding {
+        when: window.table !== null
+        target: window.table
+        property: "flickableDirection"
+        value: window.fitsWidth ? Flickable.VerticalFlick : Flickable.HorizontalAndVerticalFlick
+    }
+    Binding {
+        when: window.table !== null
+        target: window.table
+        // La souris passe par notre geste ; molette et tactile restent
+        property: "acceptedButtons"
+        value: Qt.NoButton
+    }
+    // Les sauts de page et la recherche déplacent aussi la vue de côté
+    Connections {
+        target: window.table
+        function onContentXChanged() { Qt.callLater(window.lockHorizontal) }
+        function onContentWidthChanged() { Qt.callLater(window.lockHorizontal) }
+        function onWidthChanged() { Qt.callLater(window.lockHorizontal) }
+    }
+
+    Timer {
+        id: dismissNotice
+        interval: 6000
+        onTriggered: window.notice = ""
+    }
     // 100 % : un point PDF (1/72 de pouce) sur 96/72 pixel logique
     readonly property real actualSize: 96 / 72
 
@@ -60,10 +110,22 @@ NWindow {
         view.pageRotation = (view.pageRotation + 90) % 360
         Qt.callLater(() => {
             applyFit()
-            // La vue de Qt garde l'ancienne largeur de colonne : un second
-            // changement d'échelle, imperceptible, refait la mise en page
-            Qt.callLater(() => { if (view) view.renderScale *= 1.00001 })
+            Qt.callLater(relayout)
         })
+    }
+
+    // La vue de Qt calcule sa largeur avant d'avoir la nouvelle échelle
+    // ou rotation : refaire la mise en page ensuite
+    function relayout() {
+        if (!table)
+            return
+        table.forceLayout()
+        lockHorizontal()
+    }
+
+    Connections {
+        target: window.view
+        function onRenderScaleChanged() { Qt.callLater(window.relayout) }
     }
 
     function setFit(mode) {
@@ -87,7 +149,10 @@ NWindow {
 
     function goToPage(page) {
         if (view && loaded)
-            view.goToPage(Math.max(0, Math.min(window.pdf.pageCount - 1, page)))
+            // Avec le zoom actuel : goToPage reprendrait celui, périmé,
+            // de l'historique de navigation de Qt
+            view.goToLocation(Math.max(0, Math.min(window.pdf.pageCount - 1, page)),
+                Qt.point(-1, -1), view.renderScale)
     }
 
     function findNext(backwards) {
@@ -154,6 +219,20 @@ NWindow {
         onFileChosen: file => window.open(file)
     }
 
+    PdfPrintDialog {
+        id: printDialog
+
+        anchors.centerIn: Overlay.overlay
+        width: 360
+        file: window.pdf.source
+        locked: window.locked
+        onReported: (success, message) => {
+            window.notice = message
+            window.noticeIsError = !success
+            dismissNotice.restart()
+        }
+    }
+
     NDialog {
         id: passwordDialog
 
@@ -189,6 +268,7 @@ NWindow {
     }
 
     Shortcut { sequences: [StandardKey.Open]; onActivated: fileDialog.open() }
+    Shortcut { sequences: [StandardKey.Print]; enabled: window.loaded; onActivated: printDialog.open() }
     Shortcut { sequences: [StandardKey.Quit, StandardKey.Close]; onActivated: window.close() }
     Shortcut {
         sequences: [StandardKey.Find]
@@ -302,6 +382,21 @@ NWindow {
                 text: "Pivoter d’un quart de tour"
                 onClicked: window.rotate()
             }
+            MenuEntry {
+                enabled: window.loaded
+                text: "Sélection de texte"
+                checkable: true
+                checked: window.textSelection
+                onClicked: {
+                    window.textSelection = !window.textSelection
+                    checked = Qt.binding(() => window.textSelection)
+                }
+            }
+            MenuEntry {
+                enabled: window.loaded && !!window.view && window.view.selectedText !== ""
+                text: "Copier la sélection"
+                onClicked: window.view.copySelectionToClipboard()
+            }
         }
     }
 
@@ -403,6 +498,10 @@ NWindow {
                 Accessible.name: "Agrandir le zoom"
                 onClicked: window.zoom(1.2)
             }
+            NButton {
+                text: "Imprimer"
+                onClicked: printDialog.open()
+            }
         }
 
         RowLayout {
@@ -436,6 +535,41 @@ NWindow {
                     anchors.margins: 6
                     active: window.loaded
 
+                    // Glisser fait défiler, y compris sur la page, où la
+                    // sélection de Qt capterait sinon le geste. Les clics
+                    // (liens) passent toujours.
+                    DragHandler {
+                        property point start
+
+                        enabled: !window.textSelection && window.table !== null
+                        target: null
+                        acceptedDevices: PointerDevice.Mouse | PointerDevice.Stylus
+                        grabPermissions: PointerHandler.CanTakeOverFromAnything
+                        onActiveChanged: {
+                            if (active)
+                                start = Qt.point(window.table.contentX, window.table.contentY)
+                            else if (window.table)
+                                window.table.returnToBounds()
+                        }
+                        onActiveTranslationChanged: {
+                            if (!active)
+                                return
+                            const table = window.table
+                            const maxY = table.originY + Math.max(0, table.contentHeight - table.height)
+                            table.contentY = Math.max(table.originY,
+                                Math.min(maxY, start.y - activeTranslation.y))
+                            if (!window.fitsWidth) {
+                                const maxX = table.originX + Math.max(0, table.contentWidth - table.width)
+                                table.contentX = Math.max(table.originX,
+                                    Math.min(maxX, start.x - activeTranslation.x))
+                            }
+                        }
+                    }
+
+                    HoverHandler {
+                        cursorShape: window.textSelection ? Qt.IBeamCursor : undefined
+                    }
+
                     sourceComponent: PdfMultiPageView {
                         document: window.pdf
                         searchString: searchField.text
@@ -446,6 +580,16 @@ NWindow {
                     }
                 }
             }
+        }
+
+        Text {
+            Layout.fillWidth: true
+            visible: window.notice !== ""
+            textFormat: Text.PlainText
+            wrapMode: Text.Wrap
+            text: window.notice
+            color: window.noticeIsError ? Theme.dangerColor : Theme.mutedTextColor
+            font.pixelSize: Theme.fontSmall
         }
 
         // Accueil (maquette : titre « Lecteur PDF » et bandeau)

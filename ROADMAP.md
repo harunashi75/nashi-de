@@ -104,9 +104,18 @@ et dans une vraie session Nashi.
 
 - [ ] **[T]** Partage d'écran en visio et dans OBS
       — le 2026-12-05, xdg-desktop-portal choisit le backend KDE pour
-      ScreenCast sous `Nashi:KDE` (journal verbeux, bus privé). Session
-      Nashi le 2026-12-05 : `xdg-desktop-portal-kde` actif, OBS installé ;
-      partage réel à essayer.
+      ScreenCast sous `Nashi:KDE` (journal verbeux, bus privé). Test réel
+      dans la session Nashi le 2026-12-05 : **échec** dans Discord. Le portail
+      `xdg-desktop-portal` répond « No such interface
+      org.freedesktop.impl.portal.ScreenCast » : le backend KDE (démarré à
+      06:39:08, une seconde après KWin) n'expose que 10 interfaces (ni
+      ScreenCast, ni Screenshot, ni RemoteDesktop, ni GlobalShortcuts), alors
+      que le plugin `screencast` de KWin est chargé. Cause (relancer le
+      backend n'y change rien) : il n'expose ces interfaces que si
+      `XDG_CURRENT_DESKTOP` vaut exactement `KDE`, alors que la session
+      utilise `Nashi:KDE` (vérifié sur un bus privé avec le même binaire).
+      Correction : surcharge systemd `nashi-portal-kde.conf`, à installer puis
+      à essayer dans Discord.
 - [x] **[T]** Sélecteur de fichiers dans Firefox et les Flatpak
       — le 2026-12-05, backend KDE choisi pour FileChooser ; la session exporte
       `GTK_USE_PORTAL=1`, car Firefox ne voit pas `Nashi:KDE` comme KDE.

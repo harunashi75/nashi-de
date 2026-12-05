@@ -128,6 +128,14 @@ groupe `[shortcuts]` de `~/.config/Nashi/NashiDesktop.conf`.
   lit `kde-portals.conf` et utilise `xdg-desktop-portal-kde` (sélecteur de
   fichiers, partage d'écran, captures). Le partage d'écran passe par
   PipeWire, en visio comme dans OBS (source « Capture d'écran (PipeWire) »).
+  Attention : ce backend n'expose le partage d'écran (ScreenCast), les
+  captures, le bureau à distance et les raccourcis globaux que si son propre
+  environnement contient `XDG_CURRENT_DESKTOP=KDE` exactement. Nashi installe
+  donc une surcharge systemd, `plasma-xdg-desktop-portal-kde.service.d/nashi.conf`,
+  qui fixe cette valeur pour ce seul service. Pour vérifier :
+  `busctl --user get-property org.freedesktop.portal.Desktop /org/freedesktop/portal/desktop org.freedesktop.portal.ScreenCast AvailableSourceTypes`
+  doit afficher `u 1` ou plus (et non `u 0`). Après l'installation, relancer
+  le backend : `systemctl --user daemon-reload && pkill -f xdg-desktop-portal-kde`.
 - **Sélecteur de fichiers** : la session exporte `GTK_USE_PORTAL=1`.
   Firefox et les applications GTK ouvrent ainsi le sélecteur de KDE, comme
   les Flatpak. Une valeur déjà définie est conservée.

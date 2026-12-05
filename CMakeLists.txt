@@ -347,6 +347,13 @@ install(FILES ${CMAKE_CURRENT_BINARY_DIR}/session/nashi.desktop
     DESTINATION ${NASHI_WAYLAND_SESSIONS_DIR}
 )
 
+# Le backend KDE des portails ne propose le partage d'écran que sous
+# XDG_CURRENT_DESKTOP=KDE. systemd --user lit aussi <préfixe>/lib/systemd/user.
+install(FILES session/nashi-portal-kde.conf
+    DESTINATION lib/systemd/user/plasma-xdg-desktop-portal-kde.service.d
+    RENAME nashi.conf
+)
+
 install(DIRECTORY data/themes/cursor/
     DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/Bibata-Modern-Classic
 )

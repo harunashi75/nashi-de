@@ -8,7 +8,7 @@ import QtQuick.Layouts
 import NashiKit
 import NashiSettings
 
-// Fond d'écran : Nashi Flow (animé), fond fixe, couleur unie, ou
+// Section « fond d'écran » de la page Apparence : Nashi Flow (animé), fond fixe, couleur unie, ou
 // image. Appliqué tout de suite au bureau.
 ColumnLayout {
     id: page
@@ -26,11 +26,6 @@ ColumnLayout {
 
     readonly property int tileWidth: 196
     readonly property int tileHeight: 118
-
-    PageHeader {
-        title: "Fond d'écran"
-        subtitle: "Le fond du bureau change dès que vous cliquez."
-    }
 
     // Vignette sélectionnable
     component Tile: Rectangle {

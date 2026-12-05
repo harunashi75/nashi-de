@@ -78,9 +78,8 @@ NWindow {
     }
     readonly property var groups: [
         { title: "Personnalisation", pages: [
-            { id: "appearance", icon: "appearance", title: "Apparence", summary: "Thème et couleur d’accent", view: appearancePage },
-            { id: "desktop", icon: "desktop", title: "Bureau et dock", summary: "Horloge, visibilité et position du dock", view: desktopPage },
-            { id: "wallpaper", icon: "wallpaper", title: "Fond d’écran", summary: "Dégradés, couleurs et images", view: wallpaperPage }
+            { id: "appearance", icon: "appearance", title: "Apparence", summary: "Thème, couleurs, fond d’écran", view: appearancePage },
+            { id: "desktop", icon: "desktop", title: "Bureau et dock", summary: "Horloge, visibilité et position du dock", view: desktopPage }
         ] },
         { title: "Connectivité", pages: [
             { id: "network", icon: "network", title: "Réseau", summary: "Wi-Fi, VPN, DNS et adresses IP", view: networkPage },
@@ -301,7 +300,6 @@ NWindow {
     Component { id: powerPage; PowerPage {} }
     Component { id: startupPage; StartupPage {} }
     Component { id: aboutPage; AboutPage {} }
-    Component { id: wallpaperPage; WallpaperPage {} }
     Component { id: networkPage; NetworkPage {} }
     Component { id: regionPage; RegionPage {} }
     Component { id: defaultAppsPage; DefaultAppsPage {} }

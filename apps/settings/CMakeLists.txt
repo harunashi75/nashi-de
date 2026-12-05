@@ -79,7 +79,7 @@ qt_add_qml_module(nashi-settings
         qml/PrintersPage.qml
         qml/UpdatesPage.qml
         qml/BluetoothPage.qml
-        qml/WallpaperPage.qml
+        qml/WallpaperSection.qml
         qml/ShortcutsPage.qml
         qml/AccessibilityPage.qml
         qml/ErrorBanner.qml

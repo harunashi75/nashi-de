@@ -150,3 +150,11 @@ set_tests_properties(editor PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 add_executable(tst_launchersearch tst_launchersearch.cpp)
 target_link_libraries(tst_launchersearch PRIVATE nashi-logic Qt6::Test)
 add_test(NAME launchersearch COMMAND tst_launchersearch)
+
+add_executable(tst_nightlight tst_nightlight.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/nightlightsettings.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/nightlightsettings.h
+)
+target_include_directories(tst_nightlight PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
+target_link_libraries(tst_nightlight PRIVATE Qt6::Test Qt6::DBus Qt6::Qml KF6::ConfigCore)
+add_test(NAME nightlight COMMAND tst_nightlight)

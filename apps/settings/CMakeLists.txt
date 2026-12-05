@@ -37,6 +37,9 @@ qt_add_executable(nashi-settings
     screensettings.h
     screensettings.cpp
 
+    nightlightsettings.h
+    nightlightsettings.cpp
+
     wallpaperlibrary.h
     wallpaperlibrary.cpp
 

@@ -116,7 +116,10 @@ du code, de la compilation, des tests (8 suites réussies) et des journaux.
 ## Phase 2 : confort
 
 - [ ] **[C]** Multi-écran : fond, barre et dock par écran, choix de l'écran principal
-- [ ] **[+]** Veilleuse (lumière nocturne de KWin)
+- [x] **[+]** Veilleuse (lumière nocturne de KWin) — fait le 2026-12-05
+      (Réglages › Affichage, format de KWin 6.8 : `kwinrc` et `knighttimerc` ;
+      relecture par KWin vérifiée dans KWin virtuel, `tst_nightlight` ;
+      couleurs réelles à voir dans la session)
 - [ ] **[T]** Alt+Tab, mosaïque et effets de KWin
 - [ ] **[+]** Réglages et style Nashi pour Alt+Tab, mosaïque et effets
 - [ ] **[+]** Règles de fenêtres

@@ -86,7 +86,7 @@ NWindow {
             { id: "bluetooth", icon: "bluetooth", title: "Bluetooth", summary: "Appareils et connexion", view: bluetoothPage }
         ] },
         { title: "Matériel", pages: [
-            { id: "display", icon: "display", title: "Affichage", summary: "Résolution, échelle, écrans, luminosité", view: displayPage },
+            { id: "display", icon: "display", title: "Affichage", summary: "Résolution, échelle, écrans, luminosité, veilleuse", view: displayPage },
             { id: "sound", icon: "sound", title: "Son", summary: "Sorties, entrées, micro et volume", view: soundPage },
             { id: "printers", icon: "printers", title: "Imprimantes", summary: "Imprimante par défaut, file d’impression", view: printersPage }
         ] },

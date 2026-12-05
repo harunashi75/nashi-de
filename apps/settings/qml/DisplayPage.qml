@@ -39,7 +39,7 @@ ColumnLayout {
         Layout.fillWidth: true
         PageHeader {
             title: "Affichage"
-            subtitle: "Résolution, échelle, écrans, luminosité"
+            subtitle: "Résolution, échelle, écrans, luminosité, veilleuse"
         }
 
         Button {
@@ -192,6 +192,113 @@ ColumnLayout {
                 stepSize: 1
                 value: DisplayControl.brightness
                 onMoved: DisplayControl.setBrightness(Math.round(value))
+            }
+        }
+    }
+
+    SectionLabel { text: "Veilleuse" }
+
+    SettingsGroup {
+        id: nightLight
+
+        // Toutes les demi-heures, pour les horaires personnalisés
+        readonly property var times: {
+            const list = []
+            for (let minutes = 0; minutes < 24 * 60; minutes += 30) {
+                const label = String(Math.floor(minutes / 60)).padStart(2, "0") + ":" + String(minutes % 60).padStart(2, "0")
+                list.push({ id: label, label: label })
+            }
+            return list
+        }
+        function withTime(time) {
+            return times.some(entry => entry.id === time) ? times
+                : times.concat([{ id: time, label: time }]).sort((a, b) => a.id.localeCompare(b.id))
+        }
+
+        SettingRow {
+            title: "Veilleuse"
+            description: !NightLightSettings.available ? "Indisponible : KWin ne la propose pas ici."
+                : !NightLightSettings.active ? "Des couleurs plus chaudes le soir, pour reposer les yeux."
+                : NightLightSettings.running ? "Active en ce moment · " + NightLightSettings.currentTemperature + " K"
+                : NightLightSettings.mode === "Times" ? "En attente jusqu’à " + NightLightSettings.eveningBegin
+                : "En attente du coucher du soleil"
+
+            NSwitch {
+                Accessible.name: "Veilleuse"
+                enabled: NightLightSettings.available
+                checked: NightLightSettings.active
+                onToggled: value => NightLightSettings.setActive(value)
+            }
+        }
+
+        SettingRow {
+            visible: NightLightSettings.active
+            divider: true
+            title: "Quand"
+
+            SettingCombo {
+                Accessible.name: "Quand activer la veilleuse"
+                model: [
+                    { id: "Automatic", label: "Du coucher au lever du soleil" },
+                    { id: "Times", label: "Horaires personnalisés" },
+                    { id: "Constant", label: "Toujours" }
+                ]
+                selectedId: NightLightSettings.mode
+                onChosen: id => NightLightSettings.setMode(id)
+            }
+        }
+
+        SettingRow {
+            visible: NightLightSettings.active && NightLightSettings.mode === "Times"
+            divider: true
+            title: "De"
+            description: "Début de la soirée"
+
+            SettingCombo {
+                width: 110
+                Accessible.name: "Heure de début"
+                model: nightLight.withTime(NightLightSettings.eveningBegin)
+                selectedId: NightLightSettings.eveningBegin
+                onChosen: id => NightLightSettings.setEveningBegin(id)
+            }
+        }
+
+        SettingRow {
+            visible: NightLightSettings.active && NightLightSettings.mode === "Times"
+            divider: true
+            title: "À"
+            description: "Retour aux couleurs normales"
+
+            SettingCombo {
+                width: 110
+                Accessible.name: "Heure de fin"
+                model: nightLight.withTime(NightLightSettings.morningBegin)
+                selectedId: NightLightSettings.morningBegin
+                onChosen: id => NightLightSettings.setMorningBegin(id)
+            }
+        }
+
+        SettingRow {
+            visible: NightLightSettings.active
+            divider: true
+            title: "Température"
+            description: "Plus la valeur est basse, plus la lumière est chaude."
+
+            SettingSlider {
+                // Valeur sous le doigt : « value » ne change qu'au relâchement
+                readonly property int shown: Math.round((from + visualPosition * (to - from)) / 100) * 100
+
+                width: 230
+                Accessible.name: "Température de la veilleuse"
+                from: 1500
+                to: 6000
+                stepSize: 100
+                savedValue: NightLightSettings.temperature
+                valueText: shown + " K"
+                // Aperçu sur l'écran tant que le curseur est tenu
+                onPressedChanged: pressed ? NightLightSettings.preview(shown) : NightLightSettings.stopPreview()
+                onShownChanged: if (pressed) NightLightSettings.preview(shown)
+                onCommitted: value => NightLightSettings.setTemperature(value)
             }
         }
     }

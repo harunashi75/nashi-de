@@ -99,7 +99,7 @@ NWindow {
             { id: "shortcuts", icon: "keyboard", title: "Raccourcis", summary: "Lanceur, fenêtres, volume", view: shortcutsPage },
             { id: "account", icon: "account", title: "Compte", summary: "Profil, mot de passe, autres comptes", view: accountPage },
             { id: "accessibility", icon: "accessibility", title: "Accessibilité", summary: "Confort visuel et animations", view: accessibilityPage },
-            { id: "startup", icon: "power", title: "Démarrage", summary: "Applications et écran de connexion", view: startupPage },
+            { id: "startup", icon: "power", title: "Démarrage", summary: "Applications au démarrage, écran de connexion", view: startupPage },
             { id: "default-apps", icon: "default-apps", title: "Applications par défaut", summary: "Navigateur, courrier, documents et médias", view: defaultAppsPage },
             { id: "updates", icon: "updates", title: "Mises à jour", summary: "Dépôts et mises à jour système", view: updatesPage },
             { id: "about", icon: "about", title: "À propos", summary: "Version, informations système", view: aboutPage }

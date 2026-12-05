@@ -30,6 +30,7 @@ find_package(KF6KIO REQUIRED)
 find_package(KF6GlobalAccel REQUIRED)
 find_package(KF6GuiAddons REQUIRED)
 find_package(KF6Screen REQUIRED)
+find_package(KF6Auth REQUIRED)
 
 # REQUIRES 6.5 : les modules QML sont embarqués sous qrc:/qt/qml/,
 # chemin d'import par défaut. Sans ça, le qmldir finit sous :/NashiUI/

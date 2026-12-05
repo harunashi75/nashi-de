@@ -57,8 +57,8 @@ qt_add_executable(nashi-settings
     shortcuthelper.h
     shortcuthelper.cpp
 
-    startupsettings.h
-    startupsettings.cpp
+    loginsettings.h
+    loginsettings.cpp
 
     accountsettings.h
     accountsettings.cpp
@@ -138,6 +138,8 @@ target_link_libraries(nashi-settings
         KF6::ConfigCore
         KF6::Service
         KF6::Screen
+        KF6::AuthCore
+        KF6::CoreAddons
         crypt
 )
 

@@ -11,6 +11,19 @@ import NashiSettings
 ColumnLayout {
     id: page
 
+    readonly property var login: LoginSettings.settings
+    readonly property var users: AccountSettings.users.map(user => ({
+        id: user.userName, label: user.realName && user.realName !== user.userName
+            ? user.realName + " (" + user.userName + ")" : user.userName
+    }))
+    readonly property var sessions: LoginSettings.sessions.map(session => ({ id: session.id, label: session.name }))
+    // Session Nashi par défaut pour la connexion automatique
+    readonly property string defaultSession: LoginSettings.sessions.some(session => session.id === "nashi.desktop")
+        ? "nashi.desktop" : (LoginSettings.sessions[0]?.id ?? "")
+    // Fond du bureau Nashi, s'il s'agit d'une image
+    readonly property string desktopWallpaper: /\.(png|jpe?g|webp|avif|jxl)$/i.test(ThemeManager.wallpaper)
+        ? ThemeManager.wallpaper : ""
+
     spacing: 10
 
     PageHeader {
@@ -112,22 +125,213 @@ ColumnLayout {
         wrapMode: Text.WordWrap
     }
 
-    SectionLabel { text: "Connexion" }
+    SectionLabel { text: "Écran de connexion" }
+
+    Text {
+        Layout.fillWidth: true
+
+        visible: !LoginSettings.available
+        text: "Plasma Login Manager n’est pas installé : ces réglages ne s’appliquent qu’à lui."
+        color: Theme.mutedTextColor
+        font.pixelSize: 12
+        wrapMode: Text.WordWrap
+    }
 
     SettingsGroup {
+        visible: LoginSettings.available
+        enabled: !LoginSettings.busy
+
         SettingRow {
-            title: "Écran de connexion"
-            description: "Géré par KDE (Plasma Login Manager)."
+            title: "Connexion automatique"
+            description: "Ouvrir une session sans mot de passe au démarrage de l’ordinateur."
             iconName: "preferences-system-login-symbolic"
 
-            NButton {
-                text: "Configurer"
-                onClicked: {
-                    if (!StartupSettings.openLogin())
-                        errorBanner.show("Impossible d’ouvrir les réglages de Plasma Login Manager.")
+            NSwitch {
+                Accessible.name: "Connexion automatique"
+                checked: page.login.autologinUser !== ""
+                onToggled: value => {
+                    if (!value) {
+                        LoginSettings.set("autologinUser", "")
+                        return
+                    }
+                    LoginSettings.set("autologinUser", AccountSettings.currentUser.userName ?? "")
+                    if (page.login.autologinSession === "")
+                        LoginSettings.set("autologinSession", page.defaultSession)
                 }
             }
         }
+
+        SettingRow {
+            visible: page.login.autologinUser !== ""
+            divider: true
+            title: "Compte"
+
+            SettingCombo {
+                Accessible.name: "Compte ouvert automatiquement"
+                model: page.users
+                selectedId: page.login.autologinUser
+                placeholder: page.login.autologinUser
+                onChosen: id => LoginSettings.set("autologinUser", id)
+            }
+        }
+
+        SettingRow {
+            visible: page.login.autologinUser !== ""
+            divider: true
+            title: "Session"
+
+            SettingCombo {
+                Accessible.name: "Session ouverte automatiquement"
+                model: page.sessions
+                selectedId: page.login.autologinSession
+                placeholder: page.login.autologinSession
+                onChosen: id => LoginSettings.set("autologinSession", id)
+            }
+        }
+
+        SettingRow {
+            visible: page.login.autologinUser !== ""
+            divider: true
+            title: "Rouvrir la session après une déconnexion"
+            description: "Sinon, l’écran de connexion s’affiche."
+
+            NSwitch {
+                Accessible.name: "Rouvrir la session après une déconnexion"
+                checked: page.login.relogin === true
+                onToggled: value => LoginSettings.set("relogin", value)
+            }
+        }
+
+        SettingRow {
+            divider: true
+            title: "Compte proposé"
+
+            SettingCombo {
+                Accessible.name: "Compte proposé"
+                model: [{ id: "", label: "Le dernier utilisé" }].concat(page.users)
+                selectedId: page.login.preselectedUser
+                placeholder: page.login.preselectedUser
+                onChosen: id => LoginSettings.set("preselectedUser", id)
+            }
+        }
+
+        SettingRow {
+            divider: true
+            title: "Session proposée"
+
+            SettingCombo {
+                Accessible.name: "Session proposée"
+                model: [{ id: "", label: "La dernière utilisée" }].concat(page.sessions)
+                selectedId: page.login.preselectedSession
+                placeholder: page.login.preselectedSession
+                onChosen: id => LoginSettings.set("preselectedSession", id)
+            }
+        }
+
+        SettingRow {
+            divider: true
+            title: "Afficher l’horloge"
+
+            NSwitch {
+                Accessible.name: "Afficher l’horloge"
+                checked: page.login.showClock === true
+                onToggled: value => LoginSettings.set("showClock", value)
+            }
+        }
+
+        SettingRow {
+            divider: true
+            title: "Fond d’écran"
+            description: page.login.otherWallpaper ? "Réglé dans KDE (couleur, image du jour…)."
+                : page.login.wallpaperUnknown ? "Image choisie ailleurs : elle sera remplacée par le fond par défaut "
+                    + "à l’enregistrement, sauf si vous la choisissez de nouveau."
+                : page.login.wallpaper !== "" ? page.login.wallpaper.split("/").pop()
+                : "Fond par défaut de KDE."
+
+            Row {
+                spacing: 8
+
+                NButton {
+                    visible: page.desktopWallpaper !== "" && page.desktopWallpaper !== page.login.wallpaper
+                    text: "Fond du bureau"
+                    onClicked: LoginSettings.set("wallpaper", page.desktopWallpaper)
+                }
+                NButton {
+                    text: "Image…"
+                    onClicked: loginWallpaperDialog.open()
+                }
+                NButton {
+                    visible: page.login.wallpaper !== "" || page.login.otherWallpaper
+                    text: "Par défaut"
+                    onClicked: LoginSettings.set("wallpaper", "")
+                }
+            }
+        }
+
+        SettingRow {
+            divider: true
+            title: "Reprendre mes réglages"
+            description: "Disposition du clavier, écrans, polices et lumière nocturne de votre session."
+
+            NButton {
+                text: "Copier"
+                onClicked: LoginSettings.syncUserSettings()
+            }
+        }
+    }
+
+    // Un seul mot de passe pour tous les changements
+    RowLayout {
+        Layout.fillWidth: true
+
+        visible: LoginSettings.available && (LoginSettings.dirty || LoginSettings.busy)
+        spacing: 8
+
+        Text {
+            Layout.fillWidth: true
+            text: LoginSettings.busy ? "Enregistrement…"
+                : "Le mot de passe d’un administrateur sera demandé pour enregistrer."
+            color: Theme.mutedTextColor
+            font.pixelSize: 12
+            wrapMode: Text.WordWrap
+        }
+        NButton {
+            text: "Annuler"
+            enabled: !LoginSettings.busy
+            onClicked: LoginSettings.revert()
+        }
+        NButton {
+            primary: true
+            text: "Appliquer"
+            enabled: !LoginSettings.busy
+            onClicked: LoginSettings.apply()
+        }
+    }
+
+    Text {
+        id: syncDone
+
+        Layout.fillWidth: true
+
+        visible: false
+        text: "Réglages copiés : ils seront utilisés à la prochaine ouverture de l’écran de connexion."
+        color: Theme.mutedTextColor
+        font.pixelSize: 12
+        wrapMode: Text.WordWrap
+    }
+
+    Connections {
+        target: LoginSettings
+        function onFailed(message) { errorBanner.show(message) }
+        function onSynced() { syncDone.visible = true }
+    }
+
+    FileDialog {
+        id: loginWallpaperDialog
+
+        title: "Fond de l’écran de connexion"
+        nameFilters: [ "Images (*.png *.jpg *.jpeg *.webp *.avif *.jxl)" ]
+        onAccepted: LoginSettings.set("wallpaper", selectedFile)
     }
 
     AutostartAppDialog { id: appDialog }

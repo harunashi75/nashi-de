@@ -205,7 +205,11 @@ et dans une vraie session Nashi.
       application, ajout d'une application ou d'un script, retrait ; mêmes
       règles que la session, `autostartrules.cpp` ; `tst_autostartsettings`,
       validé à l'usage)
-- [ ] Écran de connexion : page Nashi à la place de `kcm_plasmalogin`
+- [x] Écran de connexion : page Nashi à la place de `kcm_plasmalogin`
+      — fait le 2026-12-05 (Réglages › Démarrage : connexion automatique,
+      compte et session proposés, horloge, fond, copie des réglages ; même
+      assistant KAuth que le module de KDE, un seul mot de passe par
+      « Appliquer » ; `tst_loginsettings`, validé à l'usage)
 - [ ] Verrouillage : page Nashi à la place de `kcm_screenlocker`
 - [ ] Imprimantes : remplacer l'appel à `kcmshell6`
 - [ ] **[C]** Mises à jour : Nashi Terminal à la place de Konsole

@@ -1,0 +1,24 @@
+[Desktop Entry]
+Type=Application
+Name=Nashi Shot
+GenericName=Capture d'écran
+Comment=Capturer l'écran, une fenêtre ou une zone
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-shot
+Icon=org.nashi.Shot
+Categories=Graphics;Utility;Qt;
+Keywords=capture;écran;screenshot;image;
+StartupWMClass=nashi-shot
+X-KDE-DBUS-Restricted-Interfaces=org.kde.KWin.ScreenShot2
+Actions=Region;ActiveWindow;FullScreen;
+
+[Desktop Action Region]
+Name=Capturer une zone
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-shot -r
+
+[Desktop Action ActiveWindow]
+Name=Capturer la fenêtre active
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-shot -a
+
+[Desktop Action FullScreen]
+Name=Capturer tout l'écran
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-shot -f

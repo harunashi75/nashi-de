@@ -71,6 +71,8 @@ du code, de la compilation, des tests (8 suites réussies) et des journaux.
 
 - [x] **[T]** Capture d'écran : zone, fenêtre, écran entier
       — vérifié le 2026-12-04 (trois PNG avec Spectacle dans KWin virtuel).
+- [x] **[T]** Nashi Shot : captures et raccourcis après installation
+      — fonctionnement confirmé à l’usage le 2026-12-04.
 - [ ] **[T]** Touches de luminosité et indicateur à l'écran
       — indicateur testé le 2026-12-04 sur un signal PowerDevil simulé.
       Touches et réglage réel à vérifier avec un écran compatible.

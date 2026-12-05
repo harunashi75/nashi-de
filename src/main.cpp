@@ -2,6 +2,7 @@
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
 #include <QIcon>
+#include <QProcess>
 #include <QDir>
 #include <csignal>
 #include <QFile>
@@ -175,6 +176,10 @@ int main(int argc, char *argv[])
 
     ClipboardHistory clipboardHistory(nashiSession, &app);
     ShortcutManager shortcutManager(clipboardHistory.available());
+    QObject::connect(&shortcutManager, &ShortcutManager::screenshotRequested, &app,
+        [](const QStringList &arguments) {
+            QProcess::startDetached(QStandardPaths::findExecutable(QStringLiteral("nashi-shot")), arguments);
+        });
     QObject::connect(&shortcutManager, &ShortcutManager::microphoneToggleRequested, &audioControl, &AudioControl::toggleMicrophone);
     QObject::connect(&shortcutManager, &ShortcutManager::mediaPlayPauseRequested, &mediaControl, &MediaControl::playPause);
     QObject::connect(&shortcutManager, &ShortcutManager::mediaNextRequested, &mediaControl, &MediaControl::next);

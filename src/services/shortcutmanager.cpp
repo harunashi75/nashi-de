@@ -10,6 +10,7 @@
 #include <QFileInfo>
 #include <QKeySequence>
 #include <QSettings>
+#include <QStandardPaths>
 
 namespace
 {
@@ -32,6 +33,7 @@ ShortcutManager::ShortcutManager(bool clipboardHistoryAvailable, QObject *parent
     if (!plasmaRunning) {
         registerVolumeActions();
         registerMediaActions();
+        registerScreenshotActions();
     }
 
     registerLauncherAction();
@@ -43,6 +45,56 @@ ShortcutManager::ShortcutManager(bool clipboardHistoryAvailable, QObject *parent
         action->setProperty("componentDisplayName", QStringLiteral("Nashi"));
         connect(action, &QAction::triggered, this, &ShortcutManager::clipboardRequested);
         KGlobalAccel::self()->setGlobalShortcut(action, QKeySequence(Qt::MetaModifier | Qt::Key_V));
+    }
+}
+
+void ShortcutManager::registerScreenshotActions()
+{
+    // Sans Nashi Shot, les touches restent à l'outil déjà installé
+    if (QStandardPaths::findExecutable(QStringLiteral("nashi-shot")).isEmpty())
+        return;
+
+    struct Action {
+        const char *id;
+        QString label;
+        QList<QKeySequence> keys;
+        QStringList arguments;
+    };
+    const Action actions[] = {
+        {"screenshot", tr("Capturer l’écran"), {QKeySequence(Qt::Key_Print)}, {QStringLiteral("-f")}},
+        {"screenshot-region", tr("Capturer une zone"),
+            {QKeySequence(Qt::MetaModifier | Qt::ShiftModifier | Qt::Key_S),
+                QKeySequence(Qt::MetaModifier | Qt::ShiftModifier | Qt::Key_Print)},
+            {QStringLiteral("-r")}},
+        {"screenshot-window", tr("Capturer la fenêtre active"),
+            {QKeySequence(Qt::MetaModifier | Qt::Key_Print)}, {QStringLiteral("-a")}},
+        {"screenshot-save", tr("Enregistrer l’écran sans ouvrir de fenêtre"),
+            {QKeySequence(Qt::ShiftModifier | Qt::Key_Print)}, {QStringLiteral("-f"), QStringLiteral("-b")}},
+    };
+    for (const auto &shortcut : actions) {
+        auto *action = new QAction(shortcut.label, this);
+        action->setObjectName(QString::fromLatin1(shortcut.id));
+        action->setProperty("componentName", QStringLiteral("nashi-desktop"));
+        action->setProperty("componentDisplayName", QStringLiteral("Nashi"));
+        action->setAutoRepeat(false);
+        connect(action, &QAction::triggered, this,
+            [this, arguments = shortcut.arguments] { emit screenshotRequested(arguments); });
+
+        KGlobalAccel::self()->setDefaultShortcut(action, shortcut.keys);
+        KGlobalAccel::self()->setShortcut(action, shortcut.keys);
+        // Une touche prise par Spectacle laisse un raccourci vide, que KDE
+        // mémorise : la reprendre dès qu'elle est libre
+        if (KGlobalAccel::self()->shortcut(action).isEmpty()) {
+            QList<QKeySequence> free;
+            for (const auto &key : shortcut.keys) {
+                if (KGlobalAccel::isGlobalShortcutAvailable(key))
+                    free.append(key);
+            }
+            if (free.isEmpty())
+                qWarning() << "Nashi Shortcuts: touches déjà prises pour" << shortcut.id;
+            else
+                KGlobalAccel::self()->setShortcut(action, free, KGlobalAccel::NoAutoloading);
+        }
     }
 }
 

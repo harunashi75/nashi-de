@@ -118,3 +118,14 @@ add_executable(tst_photofolder tst_photofolder.cpp
 target_include_directories(tst_photofolder PRIVATE ${PROJECT_SOURCE_DIR}/apps/photos)
 target_link_libraries(tst_photofolder PRIVATE Qt6::Test Qt6::Gui Qt6::Qml)
 add_test(NAME photofolder COMMAND tst_photofolder)
+
+add_executable(tst_shot tst_shot.cpp
+    ${PROJECT_SOURCE_DIR}/apps/shot/shotdocument.cpp
+    ${PROJECT_SOURCE_DIR}/apps/shot/shotdocument.h
+    ${PROJECT_SOURCE_DIR}/apps/shot/kwincapture.cpp
+    ${PROJECT_SOURCE_DIR}/apps/shot/kwincapture.h
+)
+target_include_directories(tst_shot PRIVATE ${PROJECT_SOURCE_DIR}/apps/shot)
+target_link_libraries(tst_shot PRIVATE Qt6::Test Qt6::Gui Qt6::Qml Qt6::DBus KF6::GuiAddons)
+add_test(NAME shot COMMAND tst_shot)
+set_tests_properties(shot PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

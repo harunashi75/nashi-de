@@ -47,6 +47,11 @@ Window {
             icon: "utilities-terminal-symbolic",
             run: function() { AppLauncher.launchFirstAvailable(["org.nashi.Terminal", "org.kde.konsole", "org.gnome.Console"]) }
         },
+        {
+            text: "Capture d’écran",
+            iconSource: "qrc:/qt/qml/NashiKit/icons/app-shot.svg",
+            run: function() { AppLauncher.launch("org.nashi.Shot") }
+        },
         { separator: true },
         {
             text: "Actualiser le bureau",

@@ -89,6 +89,7 @@ qt_add_qml_module(nashi-kit
         icons/app-monitor.svg
         icons/app-pdf.svg
         icons/app-photos.svg
+        icons/app-shot.svg
         icons/app-settings.svg
         icons/window-maximize.svg
         icons/window-restore.svg

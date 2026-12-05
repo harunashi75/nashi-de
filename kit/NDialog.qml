@@ -50,7 +50,7 @@ Dialog {
             readonly property string label: {
                 const plain = text.replace("&", "").replace(/(\.\.\.|…)$/, "")
                 return ({ "OK": "OK", "Cancel": "Annuler", "Close": "Fermer",
-                    "Yes": "Oui", "No": "Non", "Open": "Ouvrir" })[plain] ?? plain
+                    "Yes": "Oui", "No": "Non", "Open": "Ouvrir", "Save": "Enregistrer" })[plain] ?? plain
             }
             Accessible.name: label
 

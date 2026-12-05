@@ -122,8 +122,19 @@ ou le modifier dans Réglages système > Raccourcis > Nashi.
 
 ## Matériel et raccourcis
 
-Spectacle permet de capturer une zone, la fenêtre active ou l’écran entier
-dans la session Wayland. Le paquet `spectacle` fournit l’outil de capture.
+**Nashi Shot** capture tous les écrans, l’écran actuel, la fenêtre active,
+une fenêtre désignée d’un clic ou une zone. Il s’ouvre depuis le lanceur,
+le menu du bureau ou au clavier :
+
+| Touches | Action |
+|---|---|
+| Impr écran | tous les écrans |
+| Meta+Maj+S, Meta+Maj+Impr | zone |
+| Meta+Impr | fenêtre active |
+| Maj+Impr | enregistrer sans ouvrir de fenêtre |
+
+En ligne de commande : `nashi-shot --help`. Spectacle n’est plus
+nécessaire ; s’il reste installé, il garde ces touches.
 
 Les touches de luminosité passent par PowerDevil et le shell affiche le
 niveau reçu. Les touches multimédia pilotent le lecteur MPRIS actif. Les

@@ -2,6 +2,7 @@
 
 #include <QFileSystemWatcher>
 #include <QObject>
+#include <QStringList>
 
 class QAction;
 
@@ -47,6 +48,9 @@ signals:
     void mediaPreviousRequested();
     void mediaStopRequested();
 
+    // Options de nashi-shot
+    void screenshotRequested(const QStringList &arguments);
+
 private:
     QString configuredLauncherShortcut() const;
     void applyLauncherShortcut();
@@ -54,6 +58,7 @@ private:
     void registerVolumeActions();
     void registerLauncherAction();
     void registerMediaActions();
+    void registerScreenshotActions();
 
     void registerVolumeAction(
         const QString &name,

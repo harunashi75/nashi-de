@@ -6,6 +6,7 @@
 #include <QDBusMessage>
 #include <QDBusPendingCallWatcher>
 #include <QDBusPendingReply>
+#include <QFile>
 
 namespace {
 
@@ -155,9 +156,28 @@ QVariantMap Mpris::metadata() const
     map.insert(QStringLiteral("xesam:title"), m_title);
     if (!m_artist.isEmpty())
         map.insert(QStringLiteral("xesam:artist"), QStringList { m_artist });
+    if (!m_coverUrl.isEmpty())
+        map.insert(QStringLiteral("mpris:artUrl"), m_coverUrl.toString(QUrl::FullyEncoded));
     if (m_duration > 0)
         map.insert(QStringLiteral("mpris:length"), m_duration * 1000);
     return map;
+}
+
+void Mpris::setCover(const QVariant &cover)
+{
+    const QImage image = cover.value<QImage>();
+    if (image == m_cover)
+        return;
+    m_cover = image;
+    if (!m_coverUrl.isEmpty())
+        QFile::remove(m_coverUrl.toLocalFile());
+    m_coverUrl.clear();
+    // Un nom neuf à chaque fois : les images sont mises en cache par adresse
+    const QString file = m_coverDir.filePath(QStringLiteral("cover-%1.png").arg(++m_coverCount));
+    if (!image.isNull() && image.save(file))
+        m_coverUrl = QUrl::fromLocalFile(file);
+    emit coverChanged();
+    emit metadataChanged();
 }
 
 void Mpris::seeked(qint64 position)

@@ -1,8 +1,10 @@
 #pragma once
 
 #include <QDBusObjectPath>
+#include <QImage>
 #include <QObject>
 #include <QStringList>
+#include <QTemporaryDir>
 #include <QUrl>
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
@@ -20,6 +22,9 @@ class Mpris : public QObject
     Q_PROPERTY(QString title MEMBER m_title NOTIFY metadataChanged)
     Q_PROPERTY(QString artist MEMBER m_artist NOTIFY metadataChanged)
     Q_PROPERTY(QUrl url MEMBER m_url NOTIFY metadataChanged)
+    // Pochette lue dans le fichier (QImage), et sa copie affichable
+    Q_PROPERTY(QVariant cover READ cover WRITE setCover NOTIFY coverChanged)
+    Q_PROPERTY(QUrl coverUrl READ coverUrl NOTIFY coverChanged)
     // En millisecondes, comme MediaPlayer
     Q_PROPERTY(qint64 duration MEMBER m_duration NOTIFY metadataChanged)
     Q_PROPERTY(qint64 position MEMBER m_position NOTIFY positionChanged)
@@ -33,6 +38,10 @@ public:
 
     bool keepAwake() const { return m_keepAwake; }
     void setKeepAwake(bool awake);
+
+    QVariant cover() const { return m_cover; }
+    void setCover(const QVariant &cover);
+    QUrl coverUrl() const { return m_coverUrl; }
 
     // Après un saut demandé par l'utilisateur
     Q_INVOKABLE void seeked(qint64 position);
@@ -48,6 +57,7 @@ public:
 signals:
     void statusChanged();
     void metadataChanged();
+    void coverChanged();
     void positionChanged();
     void volumeChanged();
     void capabilitiesChanged();
@@ -73,6 +83,10 @@ private:
     QString m_title;
     QString m_artist;
     QUrl m_url;
+    QImage m_cover;
+    QUrl m_coverUrl;
+    QTemporaryDir m_coverDir;
+    int m_coverCount = 0;
     qint64 m_duration = 0;
     qint64 m_position = 0;
     double m_volume = 1.0;

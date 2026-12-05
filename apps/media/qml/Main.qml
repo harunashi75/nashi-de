@@ -169,6 +169,8 @@ NWindow {
         title: window.trackTitle
         artist: window.artist
         url: window.source
+        cover: window.hasMedia ? player.metaData.value(MediaMetaData.ThumbnailImage)
+            || player.metaData.value(MediaMetaData.CoverArtImage) : undefined
         duration: player.duration
         position: player.position
         volume: settings.volume
@@ -357,7 +359,22 @@ NWindow {
             visible: !video.visible || window.notice !== ""
             spacing: 12
 
+            Image {
+                id: cover
+
+                // Place restante au-dessus des commandes, sous le titre
+                readonly property real side: Math.max(82, Math.min(360, stage.width - 48, stage.height - 220))
+
+                anchors.horizontalCenter: parent.horizontalCenter
+                width: side
+                height: side
+                visible: status === Image.Ready
+                source: mpris.coverUrl
+                fillMode: Image.PreserveAspectFit
+                mipmap: true
+            }
             Rectangle {
+                visible: !cover.visible
                 anchors.horizontalCenter: parent.horizontalCenter
                 width: 82
                 height: 82

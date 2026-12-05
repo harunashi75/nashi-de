@@ -115,9 +115,8 @@ du code, de la compilation, des tests (8 suites réussies) et des journaux.
 - [ ] **[+]** Éditeur de texte (application existante au début)
 - [x] **[+]** Lecteur PDF — fait le 2026-12-04
       (Nashi PDF, testé hors écran ; impression à essayer sur une vraie imprimante)
-- [ ] **[T]** Lecteur audio et vidéo : Nashi Media, ajouté le 2026-12-04
-      (lecture et MPRIS testés hors écran ; image vidéo, son, plein écran et
-      mise en veille à vérifier en usage réel)
+- [x] **[+]** Lecteur audio et vidéo — fait le 2026-12-04
+      (Nashi Media, fonctionnement confirmé à l’usage, pochettes des MP3 ajoutées)
 - [ ] **[+]** Assistant au premier lancement
 
 ## Phase 3 : indépendance vis-à-vis de Plasma

@@ -22,7 +22,8 @@ NWindow {
     property string fitMode: ""
     property bool sidebarOpen: false
     property bool passwordRefused: false
-    // Décoché : glisser fait défiler ; coché : glisser sélectionne le texte
+    // Décoché : glisser fait défiler ; coché : glisser (clic gauche)
+    // sélectionne le texte et le clic droit continue de faire défiler
     property bool textSelection: false
     // La table interne de PdfMultiPageView, que Qt n'expose pas
     readonly property Flickable table: view ? Array.from(view.children).find(
@@ -155,6 +156,43 @@ NWindow {
                 Qt.point(-1, -1), view.renderScale)
     }
 
+    // copySelectionToClipboard() de Qt ne regarde que la page au centre
+    // de la vue : copier le texte retenu, quelle que soit sa page
+    function copySelection() {
+        if (!view || view.selectedText === "")
+            return
+        clipboardProxy.text = view.selectedText
+        clipboardProxy.selectAll()
+        clipboardProxy.copy()
+        clipboardProxy.clear()
+    }
+
+    // Sous Wayland, Qt peut présenter la souris comme un pavé tactile.
+    // La sélection de PdfMultiPageView n'accepte que souris et stylet :
+    // l'ouvrir aussi au pavé tactile, page par page
+    function acceptTouchPad() {
+        if (!table)
+            return
+        const mouseOnly = PointerDevice.Mouse | PointerDevice.Stylus
+        for (const page of table.contentItem.children) {
+            // Les gestionnaires sont dans la feuille, enfant de la case
+            for (const paper of page.children) {
+                for (const handler of paper.resources) {
+                    if (handler.acceptedDevices === mouseOnly)
+                        handler.acceptedDevices = mouseOnly | PointerDevice.TouchPad
+                }
+            }
+        }
+    }
+
+    onTableChanged: Qt.callLater(acceptTouchPad)
+
+    // Les pages sont créées au fil du défilement
+    Connections {
+        target: window.table?.contentItem ?? null
+        function onChildrenChanged() { Qt.callLater(window.acceptTouchPad) }
+    }
+
     function findNext(backwards) {
         if (!view || view.searchModel.count === 0)
             return
@@ -180,7 +218,7 @@ NWindow {
     glyphSource: "qrc:/qt/qml/NashiKit/icons/app-pdf.svg"
     width: 920
     height: 720
-    minimumWidth: 560
+    minimumWidth: 620
     minimumHeight: 420
     visible: true
 
@@ -208,6 +246,13 @@ NWindow {
             }
             onStatusChanged: if (opened.status === PdfDocument.Ready) Qt.callLater(window.applyFit)
         }
+    }
+
+    // Seul accès au presse-papiers depuis QML
+    TextEdit {
+        id: clipboardProxy
+        visible: false
+        textFormat: TextEdit.PlainText
     }
 
     PdfOpenDialog {
@@ -277,7 +322,7 @@ NWindow {
     }
     Shortcut { sequences: [StandardKey.FindNext]; onActivated: window.findNext(false) }
     Shortcut { sequences: [StandardKey.FindPrevious]; onActivated: window.findNext(true) }
-    Shortcut { sequences: [StandardKey.Copy]; onActivated: window.view?.copySelectionToClipboard() }
+    Shortcut { sequences: [StandardKey.Copy]; onActivated: window.copySelection() }
     Shortcut { sequences: [StandardKey.ZoomIn, "Ctrl+="]; onActivated: window.zoom(1.2) }
     Shortcut { sequences: [StandardKey.ZoomOut]; onActivated: window.zoom(1 / 1.2) }
     Shortcut { sequence: "Ctrl+0"; onActivated: window.actualZoom() }
@@ -395,7 +440,7 @@ NWindow {
             MenuEntry {
                 enabled: window.loaded && !!window.view && window.view.selectedText !== ""
                 text: "Copier la sélection"
-                onClicked: window.view.copySelectionToClipboard()
+                onClicked: window.copySelection()
             }
         }
     }
@@ -482,6 +527,13 @@ NWindow {
             Item { Layout.fillWidth: true }
 
             NButton {
+                text: "Sélection"
+                primary: window.textSelection
+                Accessible.name: "Sélection de texte"
+                onClicked: window.textSelection = !window.textSelection
+            }
+
+            NButton {
                 text: "−"
                 Accessible.name: "Réduire le zoom"
                 onClicked: window.zoom(1 / 1.2)
@@ -541,9 +593,12 @@ NWindow {
                     DragHandler {
                         property point start
 
-                        enabled: !window.textSelection && window.table !== null
+                        enabled: window.table !== null
                         target: null
+                        acceptedButtons: window.textSelection ? Qt.RightButton
+                            : Qt.LeftButton | Qt.RightButton
                         acceptedDevices: PointerDevice.Mouse | PointerDevice.Stylus
+                            | PointerDevice.TouchPad
                         grabPermissions: PointerHandler.CanTakeOverFromAnything
                         onActiveChanged: {
                             if (active)
@@ -567,7 +622,8 @@ NWindow {
                     }
 
                     HoverHandler {
-                        cursorShape: window.textSelection ? Qt.IBeamCursor : undefined
+                        cursorShape: window.textSelection ? Qt.IBeamCursor
+                            : Qt.OpenHandCursor
                     }
 
                     sourceComponent: PdfMultiPageView {

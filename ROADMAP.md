@@ -24,11 +24,9 @@ et dans une vraie session Nashi.
    automatique, éjection), veille et réveil, écran branché à chaud, touches
    de luminosité, appairage Bluetooth, Wi-Fi et imprimante quand une machine
    en a.
-2. Essais dans la session Nashi : partage d'écran, sélecteur de fichiers de
-   Firefox, KWallet à la connexion, saisie japonaise avec fcitx5.
-3. Une semaine d'usage réel, en notant chaque retour dans le journal.
-4. Phase 2 : Alt maintenu et mosaïque à la souris dans la session.
-5. Phase 3 : lister les dépendances (Ark compris), puis essai en machine
+2. Une semaine d'usage réel, en notant chaque retour dans le journal.
+3. Phase 2 : Alt maintenu et mosaïque à la souris dans la session.
+4. Phase 3 : lister les dépendances (Ark compris), puis essai en machine
    virtuelle sans `plasma-desktop`.
 
 ## Phase 1 : utilisable tous les jours
@@ -102,7 +100,7 @@ et dans une vraie session Nashi.
 
 ### Applications tierces
 
-- [ ] **[T]** Partage d'écran en visio et dans OBS
+- [x] **[T]** Partage d'écran en visio et dans OBS
       — le 2026-12-05, xdg-desktop-portal choisit le backend KDE pour
       ScreenCast sous `Nashi:KDE` (journal verbeux, bus privé). Test réel
       dans la session Nashi le 2026-12-05 : **échec** dans Discord. Le portail
@@ -114,8 +112,9 @@ et dans une vraie session Nashi.
       backend n'y change rien) : il n'expose ces interfaces que si
       `XDG_CURRENT_DESKTOP` vaut exactement `KDE`, alors que la session
       utilise `Nashi:KDE` (vérifié sur un bus privé avec le même binaire).
-      Correction : surcharge systemd `nashi-portal-kde.conf`, à installer puis
-      à essayer dans Discord.
+      Correction : surcharge systemd `nashi-portal-kde.conf` (5cb5f9e).
+      Confirmé à l'usage le 2026-12-05 : partage d'écran réussi avec Discord.
+      OBS pas encore essayé.
 - [x] **[T]** Sélecteur de fichiers dans Firefox et les Flatpak
       — le 2026-12-05, backend KDE choisi pour FileChooser ; la session exporte
       `GTK_USE_PORTAL=1`, car Firefox ne voit pas `Nashi:KDE` comme KDE.

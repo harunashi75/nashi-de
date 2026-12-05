@@ -1,5 +1,7 @@
 #include "shortcuthelper.h"
 
+#include <KConfig>
+#include <KConfigGroup>
 #include <KGlobalAccel>
 #include <KGlobalShortcutInfo>
 
@@ -8,7 +10,10 @@
 
 namespace
 {
-constexpr auto DefaultLauncherShortcut = "Ctrl+Space";
+// Aucun raccourci personnel par défaut (voir ShortcutManager du shell)
+constexpr auto DefaultLauncherShortcut = "";
+constexpr auto SystemLauncherComponent = "plasmashell";
+constexpr auto SystemLauncherAction = "activate application launcher";
 
 QSettings nashiSettings()
 {
@@ -34,7 +39,8 @@ void ShortcutHelper::setLauncherShortcut(const QString &shortcut)
 {
     const QKeySequence sequence(shortcut, QKeySequence::PortableText);
 
-    if (sequence.isEmpty())
+    // Vide : pas de raccourci personnel
+    if (!shortcut.isEmpty() && sequence.isEmpty())
         return;
 
     const QString text = sequence.toString(QKeySequence::PortableText);
@@ -55,6 +61,25 @@ void ShortcutHelper::setLauncherShortcut(const QString &shortcut)
 void ShortcutHelper::resetLauncherShortcut()
 {
     setLauncherShortcut(QString::fromLatin1(DefaultLauncherShortcut));
+}
+
+QString ShortcutHelper::systemLauncherKeys() const
+{
+    // kglobalshortcutsrc : « actuelles,par défaut,nom », touches séparées
+    // par des tabulations
+    const KConfig config(QStringLiteral("kglobalshortcutsrc"), KConfig::NoGlobals);
+    const QString entry = config.group(QString::fromLatin1(SystemLauncherComponent))
+        .readEntry(SystemLauncherAction, QString());
+    const QString current = entry.isEmpty()
+        ? QStringLiteral("Meta\tAlt+F1")
+        : entry.section(QLatin1Char(','), 0, 0);
+
+    QStringList keys;
+    for (const QString &key : current.split(QLatin1Char('\t'), Qt::SkipEmptyParts)) {
+        if (key != QLatin1String("none"))
+            keys.append(displayText(key));
+    }
+    return keys.join(QStringLiteral(" ou "));
 }
 
 QString ShortcutHelper::sequenceFromKey(int key, int modifiers) const
@@ -100,6 +125,12 @@ QString ShortcutHelper::conflictFor(const QString &sequence) const
         if (owner.componentUniqueName() == QLatin1String("nashi-desktop")
             && owner.uniqueName() == QLatin1String("toggle-launcher")) {
             continue;
+        }
+
+        // Touches standard du lanceur : elles l'ouvrent déjà
+        if (owner.componentUniqueName() == QLatin1String(SystemLauncherComponent)
+            && owner.uniqueName() == QLatin1String(SystemLauncherAction)) {
+            return QStringLiteral("l’ouverture standard du lanceur");
         }
 
         return QStringLiteral("%1 — %2")

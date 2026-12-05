@@ -104,21 +104,45 @@ Le shell lui-même :
   fermer) passent en JSON, sans raccourci global intermédiaire ;
 - fournit le serveur de notifications (`org.freedesktop.Notifications`) ;
 - affiche les icônes StatusNotifierItem dans la barre du haut ;
-- réserve le raccourci global **Ctrl+Space** (voir ci-dessous) ;
+- ouvre le lanceur avec **Meta** ou **Alt+F1** (voir ci-dessous) ;
 - impose le style Qt « Basic » à sa propre interface (le style KDE
   ferait disparaître les icônes), sans changer l'environnement des
   autres applications.
 
 ## Raccourci du lanceur
 
-Par défaut `Ctrl+Space`. **Attention** : c'est aussi le raccourci par
-défaut de fcitx5 pour basculer la saisie (Mozc). KWin l'intercepte avant
-fcitx5. Pour changer, ajouter dans `~/.config/Nashi/Nashi.conf` :
+Le lanceur s'ouvre en appuyant sur **Meta** seule ou sur **Alt+F1**. Nashi
+reprend pour cela l'action standard de KDE « Activate Application Launcher »
+(composant `plasmashell`) quand Plasma ne tourne pas : les touches choisies
+dans Plasma valent aussi pour Nashi, sans conflit entre les deux sessions.
 
-    [shortcuts]
-    launcher=Alt+Space
+Un raccourci personnel peut s'y ajouter dans **Nashi Settings →
+Raccourcis**. Il n'y en a aucun par défaut. L'ancien `Ctrl+Space` est
+libéré au premier démarrage, car c'est la touche de fcitx5 pour basculer
+la saisie et KWin l'interceptait. Le réglage est la clé `launcher` du
+groupe `[shortcuts]` de `~/.config/Nashi/NashiDesktop.conf`.
 
-ou le modifier dans Réglages système > Raccourcis > Nashi.
+## Applications tierces
+
+- **Portails** : avec `XDG_CURRENT_DESKTOP=Nashi:KDE`, xdg-desktop-portal
+  lit `kde-portals.conf` et utilise `xdg-desktop-portal-kde` (sélecteur de
+  fichiers, partage d'écran, captures). Le partage d'écran passe par
+  PipeWire, en visio comme dans OBS (source « Capture d'écran (PipeWire) »).
+- **Sélecteur de fichiers** : la session exporte `GTK_USE_PORTAL=1`.
+  Firefox et les applications GTK ouvrent ainsi le sélecteur de KDE, comme
+  les Flatpak. Une valeur déjà définie est conservée.
+- **Portefeuille KWallet** : le module PAM `pam_kwallet5` de l'écran de
+  connexion le déverrouille quand son mot de passe est celui de la session.
+  Nashi lance `pam_kwallet_init` en premier parmi les applications au
+  démarrage. Pour vérifier :
+  `qdbus6 org.kde.kwalletd6 /modules/kwalletd6 org.kde.KWallet.isOpen kdewallet`.
+- **Saisie japonaise** : choisir fcitx5 dans Réglages système → Clavier →
+  Clavier virtuel. KWin le lance, et les applications Wayland l'utilisent
+  directement. Pour les applications XWayland, la session exporte
+  `XMODIFIERS=@im=fcitx` (ou `@im=ibus`) quand KWin lance l'une de ces
+  méthodes. Le message `kwin_virtualkeyboard: Input method is trying to
+  show itself but without a context` du journal est sans conséquence :
+  fcitx5 demande à s'afficher alors qu'aucun champ de texte n'a le focus.
 
 ## Matériel et raccourcis
 

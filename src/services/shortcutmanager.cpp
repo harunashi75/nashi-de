@@ -14,7 +14,15 @@
 
 namespace
 {
-constexpr auto DefaultLauncherShortcut = "Ctrl+Space";
+// Aucun raccourci personnel par défaut : Ctrl+Space est la touche de
+// fcitx5 pour basculer la saisie, et KWin l'intercepterait avant lui.
+// Le lanceur s'ouvre avec les touches standard (Meta, Alt+F1).
+constexpr auto DefaultLauncherShortcut = "";
+
+// Action « Ouvrir le lanceur » de KDE (composant plasmashell) : Nashi la
+// reprend hors Plasma, avec les touches choisies par l'utilisateur.
+constexpr auto SystemLauncherComponent = "plasmashell";
+constexpr auto SystemLauncherAction = "activate application launcher";
 
 // Mêmes pas que plasma-pa
 constexpr int VolumeStep = 5;
@@ -34,6 +42,7 @@ ShortcutManager::ShortcutManager(bool clipboardHistoryAvailable, QObject *parent
         registerVolumeActions();
         registerMediaActions();
         registerScreenshotActions();
+        registerSystemLauncherAction();
     }
 
     registerLauncherAction();
@@ -159,6 +168,26 @@ void ShortcutManager::registerVolumeActions()
     );
 }
 
+void ShortcutManager::registerSystemLauncherAction()
+{
+    auto *action = new QAction(QStringLiteral("Activate Application Launcher"), this);
+    action->setObjectName(QString::fromLatin1(SystemLauncherAction));
+    action->setProperty("componentName", QString::fromLatin1(SystemLauncherComponent));
+    action->setProperty("componentDisplayName", QString::fromLatin1(SystemLauncherComponent));
+    action->setAutoRepeat(false);
+    connect(action, &QAction::triggered, this, &ShortcutManager::launcherRequested);
+
+    // Meta seule : raccourci « modificateur seul », géré par KWin au
+    // relâchement de la touche. Autoloading : les touches réglées dans
+    // Plasma s'appliquent aussi à Nashi.
+    const QList<QKeySequence> keys = {
+        QKeySequence::fromString(QStringLiteral("Meta"), QKeySequence::PortableText),
+        QKeySequence(Qt::AltModifier | Qt::Key_F1),
+    };
+    if (!KGlobalAccel::self()->setGlobalShortcut(action, keys))
+        qWarning() << "Nashi Shortcuts: impossible de réserver" << SystemLauncherAction;
+}
+
 void ShortcutManager::registerLauncherAction()
 {
     m_launcherAction = new QAction(
@@ -188,12 +217,9 @@ void ShortcutManager::registerLauncherAction()
         &ShortcutManager::launcherRequested
     );
 
-    // Enregistre l'action avec la touche par défaut (ou celle déjà
-    // connue de KDE), puis applique celle des réglages Nashi.
-    KGlobalAccel::self()->setGlobalShortcut(
-        m_launcherAction,
-        QKeySequence(QString::fromLatin1(DefaultLauncherShortcut))
-    );
+    // Enregistre l'action sans touche par défaut, puis applique celle
+    // des réglages Nashi (aucune si l'utilisateur n'en a pas choisi).
+    KGlobalAccel::self()->setDefaultShortcut(m_launcherAction, {});
 
     applyLauncherShortcut();
     watchSettings();
@@ -206,16 +232,14 @@ QString ShortcutManager::configuredLauncherShortcut() const
     QSettings settings(QStringLiteral("Nashi"), QStringLiteral("NashiDesktop"));
     settings.sync();
 
-    QString value = settings.value(QStringLiteral("shortcuts/launcher")).toString();
+    const auto key = QStringLiteral("shortcuts/launcher");
+    if (settings.contains(key))
+        return settings.value(key).toString();
 
     // Ancien emplacement (~/.config/Nashi/Nashi.conf)
-    if (value.isEmpty()) {
-        value = QSettings(QStringLiteral("Nashi"), QStringLiteral("Nashi"))
-                    .value(QStringLiteral("shortcuts/launcher"))
-                    .toString();
-    }
-
-    return value.isEmpty() ? QString::fromLatin1(DefaultLauncherShortcut) : value;
+    return QSettings(QStringLiteral("Nashi"), QStringLiteral("Nashi"))
+        .value(key, QString::fromLatin1(DefaultLauncherShortcut))
+        .toString();
 }
 
 void ShortcutManager::applyLauncherShortcut()
@@ -223,23 +247,24 @@ void ShortcutManager::applyLauncherShortcut()
     const QString wanted = configuredLauncherShortcut();
     const QKeySequence sequence(wanted, QKeySequence::PortableText);
 
-    if (sequence.isEmpty()) {
+    if (!wanted.isEmpty() && sequence.isEmpty()) {
         qWarning() << "Nashi Shortcuts: raccourci invalide :" << wanted;
         return;
     }
 
-    const QList<QKeySequence> current =
-        KGlobalAccel::self()->shortcut(m_launcherAction);
+    const QList<QKeySequence> wantedKeys = sequence.isEmpty()
+        ? QList<QKeySequence>{}
+        : QList<QKeySequence>{ sequence };
 
-    if (current.isEmpty() || current.first() != sequence) {
-        // NoAutoloading : les réglages Nashi l'emportent sur la valeur
-        // mémorisée par KDE
-        KGlobalAccel::self()->setShortcut(
-            m_launcherAction,
-            { sequence },
-            KGlobalAccel::NoAutoloading
-        );
-    }
+    // Vide : libère la touche (l'ancien Ctrl+Space par défaut revient
+    // ainsi à fcitx5). NoAutoloading : les réglages Nashi l'emportent
+    // sur la valeur mémorisée par KDE. Toujours envoyé au démon :
+    // shortcut() ne lit qu'une copie locale, vide au démarrage.
+    KGlobalAccel::self()->setShortcut(
+        m_launcherAction,
+        wantedKeys,
+        KGlobalAccel::NoAutoloading
+    );
 
     const QList<QKeySequence> effective =
         KGlobalAccel::self()->shortcut(m_launcherAction);

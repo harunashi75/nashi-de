@@ -13,7 +13,8 @@ class ShortcutHelper : public QObject
     QML_ELEMENT
     QML_SINGLETON
 
-    // Texte « portable » (Ctrl+Space), comme dans les réglages
+    // Raccourci personnel, en texte « portable » (Ctrl+Alt+K) ; vide
+    // par défaut
     Q_PROPERTY(
         QString launcherShortcut
         READ launcherShortcut
@@ -28,6 +29,10 @@ public:
     void setLauncherShortcut(const QString &shortcut);
 
     Q_INVOKABLE void resetLauncherShortcut();
+
+    // Touches standard qui ouvrent aussi le lanceur (« Meta ou Alt+F1 »),
+    // communes avec Plasma
+    Q_INVOKABLE QString systemLauncherKeys() const;
 
     // Touche pressée (Keys.onPressed) -> « Ctrl+Alt+K ». Vide si seule
     // une touche de modification est enfoncée.

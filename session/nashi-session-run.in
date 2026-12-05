@@ -12,12 +12,27 @@ NASHI_BIN="${NASHI_BIN:-@NASHI_BIN_PATH@}"
 
 echo "nashi-session-run: WAYLAND_DISPLAY=$WAYLAND_DISPLAY, shell=$NASHI_BIN"
 
+# 0. Méthode de saisie lancée par KWin (Réglages système > Clavier
+#    virtuel) : les applications Wayland la trouvent seules, mais celles
+#    de XWayland ont besoin de XMODIFIERS pour fcitx5 ou IBus.
+if [ -z "${XMODIFIERS:-}" ]; then
+    NASHI_INPUT_METHOD=""
+    if command -v kreadconfig6 >/dev/null 2>&1; then
+        NASHI_INPUT_METHOD=$(kreadconfig6 --file kwinrc --group Wayland --key InputMethod 2>/dev/null)
+    fi
+    case "$NASHI_INPUT_METHOD" in
+        *[Ff]citx*) export XMODIFIERS=@im=fcitx ;;
+        *[Ii][Bb]us*) export XMODIFIERS=@im=ibus ;;
+    esac
+fi
+
 # 1. Rend l'environnement graphique visible des services lancés par
 #    D-Bus ou systemd --user (portails, kglobalacceld, applications...).
 if [ -z "$NASHI_SKIP_ENV_IMPORT" ]; then
     VARS="WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE \
 XDG_SESSION_DESKTOP XDG_MENU_PREFIX QT_QPA_PLATFORMTHEME QT_STYLE_OVERRIDE \
-QT_QUICK_CONTROLS_STYLE XCURSOR_THEME XCURSOR_SIZE XCURSOR_PATH"
+QT_QUICK_CONTROLS_STYLE XCURSOR_THEME XCURSOR_SIZE XCURSOR_PATH \
+GTK_USE_PORTAL XMODIFIERS"
 
     if command -v dbus-update-activation-environment >/dev/null 2>&1; then
         # shellcheck disable=SC2086

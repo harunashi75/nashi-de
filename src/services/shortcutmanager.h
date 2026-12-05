@@ -9,10 +9,12 @@ class QAction;
 // Raccourcis globaux de Nashi (via KGlobalAccel, donc gérés par KWin :
 // ils marchent même quand aucune fenêtre Nashi n'a le focus clavier).
 //
-// Raccourci du lanceur : « Ctrl+Space » par défaut, modifiable dans
+// Lanceur : Meta seule et Alt+F1, par l'action standard de KDE
+// (plasmashell / « activate application launcher ») que Nashi reprend
+// hors Plasma. Un raccourci personnel s'y ajoute s'il est choisi dans
 // Nashi Settings > Raccourcis (clé shortcuts/launcher du fichier partagé
-// ~/.config/Nashi/NashiDesktop.conf). Le changement s'applique tout de
-// suite : le fichier est surveillé.
+// ~/.config/Nashi/NashiDesktop.conf, vide par défaut). Le changement
+// s'applique tout de suite : le fichier est surveillé.
 //
 // Touches de volume du clavier : KDE les range dans le composant
 // « kmix » (increase_volume, decrease_volume, mute…), qu'écoute
@@ -59,6 +61,7 @@ private:
     void registerLauncherAction();
     void registerMediaActions();
     void registerScreenshotActions();
+    void registerSystemLauncherAction();
 
     void registerVolumeAction(
         const QString &name,

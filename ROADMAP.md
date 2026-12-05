@@ -92,12 +92,26 @@ du code, de la compilation, des tests (8 suites réussies) et des journaux.
 ### Applications tierces
 
 - [ ] **[T]** Partage d'écran en visio et dans OBS
+      — le 2026-12-05, xdg-desktop-portal choisit le backend KDE pour
+      ScreenCast sous `Nashi:KDE` (journal verbeux, bus privé). Partage réel
+      à essayer dans la session Nashi.
 - [ ] **[T]** Sélecteur de fichiers dans Firefox et les Flatpak
+      — le 2026-12-05, backend KDE choisi pour FileChooser ; la session exporte
+      `GTK_USE_PORTAL=1`, car Firefox ne voit pas `Nashi:KDE` comme KDE.
+      Firefox à essayer dans la session, Flatpak non installé ici.
 - [ ] **[T]** Trousseau KWallet déverrouillé à la connexion
+      — le 2026-12-05, `pam_kwallet5` est dans le PAM de plasmalogin et
+      `pam_kwallet_init` passe par l'autostart Nashi, désormais lancé en
+      premier (phase 0). Vérification à faire après une connexion à Nashi.
 - [ ] **[T]** Saisie japonaise avec fcitx5 (messages `kwin_virtualkeyboard` dans
       le journal de session)
-- [ ] **[C]** Changer le raccourci par défaut du lanceur : `Ctrl+Space` est en
-      conflit avec fcitx5
+      — le 2026-12-05, fcitx5 démarre avec KWin et utilise le protocole Wayland
+      natif ; le message du journal est sans gravité. `XMODIFIERS` est
+      ajouté pour les applications XWayland. Saisie réelle à essayer.
+- [x] **[C]** Changer le raccourci par défaut du lanceur : `Ctrl+Space` est en
+      conflit avec fcitx5 — fait le 2026-12-05 (Meta ou Alt+F1 via l'action
+      standard de KDE, raccourci personnel facultatif ; `Ctrl+Space` libéré et
+      ouverture vérifiés dans KWin virtuel)
 
 ## Phase 2 : confort
 
@@ -172,3 +186,4 @@ Retours dans Plasma, problèmes rencontrés, décisions.
 | Date | Note |
 |---|---|
 | 2026-12-03 | Création de la feuille de route |
+| 2026-12-05 | Lanceur sur Meta et Alt+F1 en reprenant l'action `plasmashell`, comme les touches de volume avec `kmix` : pas de conflit avec Plasma sur le même compte |

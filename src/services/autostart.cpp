@@ -9,6 +9,7 @@
 #include <QDebug>
 #include <QDir>
 #include <QFileInfo>
+#include <QMap>
 #include <QSet>
 #include <QStandardPaths>
 
@@ -45,6 +46,10 @@ void startSessionApplications(QObject *parent)
     if (!inputMethod.fileName().isEmpty())
         seen.insert(inputMethod.fileName());
 
+    // Ordre de Plasma : phase 0 (services de base, comme pam_kwallet_init
+    // qui déverrouille le portefeuille) avant les applications.
+    QMap<int, QList<KService::Ptr>> phases;
+
     const auto configDirs = QStandardPaths::standardLocations(QStandardPaths::GenericConfigLocation);
     for (const QString &configDir : configDirs) {
         const QDir autostartDir(QDir(configDir).filePath(QStringLiteral("autostart")));
@@ -57,14 +62,23 @@ void startSessionApplications(QObject *parent)
             // Une entrée personnelle masquée remplace aussi l'entrée système.
             seen.insert(id);
             const QString path = entry.absoluteFilePath();
-            if (!appliesToNashi(KDesktopFile(path)))
+            const KDesktopFile file(path);
+            if (!appliesToNashi(file))
                 continue;
 
             const auto service = KService::Ptr(new KService(path));
             if (!service->isValid())
                 continue;
 
+            const int phase = file.desktopGroup().readEntry("X-KDE-autostart-phase", 2);
+            phases[qBound(0, phase, 2)].append(service);
+        }
+    }
+
+    for (const auto &services : std::as_const(phases)) {
+        for (const auto &service : services) {
             auto *job = new KIO::ApplicationLauncherJob(service, parent);
+            const QString id = service->entryPath();
             QObject::connect(job, &KJob::result, parent, [job, id]() {
                 if (job->error())
                     qWarning() << "Nashi Autostart:" << id << job->errorText();

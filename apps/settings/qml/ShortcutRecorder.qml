@@ -5,7 +5,7 @@ import NashiSettings
 
 // Saisie d'un raccourci : un clic, puis la combinaison de touches.
 // Échap annule. Émet recorded(séquence) avec le texte « portable »
-// (Ctrl+Space) ; à l'appelant de vérifier les conflits et d'enregistrer.
+// (Ctrl+Alt+K) ; à l'appelant de vérifier les conflits et d'enregistrer.
 Rectangle {
     id: recorder
 
@@ -30,7 +30,9 @@ Rectangle {
 
         text: recorder.recording
             ? "Appuyez sur les touches…"
-            : ShortcutHelper.displayText(recorder.sequence)
+            : recorder.sequence === ""
+                ? "Ajouter un raccourci"
+                : ShortcutHelper.displayText(recorder.sequence)
         color: recorder.recording ? Theme.accentTextColor : Theme.textColor
         font.pixelSize: 13
         font.weight: Font.DemiBold

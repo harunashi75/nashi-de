@@ -26,7 +26,11 @@ ColumnLayout {
 
     SettingRow {
         title: "Ouvrir le lanceur"
-        description: "Toutes vos apps, en grand. Cliquez sur la touche pour la changer."
+        description: {
+            const keys = ShortcutHelper.systemLauncherKeys()
+            return (keys !== "" ? "Toujours avec " + keys + ". " : "")
+                + "Ajoutez un raccourci personnel si vous le souhaitez."
+        }
         iconName: "preferences-desktop-keyboard-shortcut-symbolic"
 
         Row {
@@ -49,8 +53,8 @@ ColumnLayout {
             }
 
             NButton {
-                visible: ShortcutHelper.launcherShortcut !== "Ctrl+Space"
-                text: "Par défaut"
+                visible: ShortcutHelper.launcherShortcut !== ""
+                text: "Retirer"
                 onClicked: ShortcutHelper.resetLauncherShortcut()
             }
         }

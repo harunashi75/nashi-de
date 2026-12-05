@@ -17,6 +17,15 @@ Rectangle {
     height: vertical ? length : Theme.dockHeight
     radius: Theme.dockRadius
 
+    // Réordonnancement des épinglées : rien n'est enregistré avant le
+    // relâchement, les voisines s'écartent seulement à l'écran
+    readonly property int pinnedCount:
+        FavoritesManager.favorites.filter(id => id !== settings.desktopId).length
+    readonly property real slot: Theme.dockButtonSize + 8
+    property int dragFrom: -1
+    property int dragTo: -1
+    property real dragOffset: 0
+
     // Épinglées, puis les applications ouvertes qui ne le sont pas.
     // Une chaîne : le Repeater n'est reconstruit que si la liste change.
     readonly property string appIds: {
@@ -110,6 +119,46 @@ Rectangle {
                     id: favoriteItem
 
                     required property string modelData
+                    required property int index
+
+                    // Décalage le long du dock pendant un réordonnancement
+                    readonly property real shift: {
+                        if (dockRoot.dragFrom < 0)
+                            return 0
+                        if (index === dockRoot.dragFrom)
+                            return dockRoot.dragOffset
+                        if (index > dockRoot.dragFrom && index <= dockRoot.dragTo)
+                            return -dockRoot.slot
+                        if (index < dockRoot.dragFrom && index >= dockRoot.dragTo)
+                            return dockRoot.slot
+                        return 0
+                    }
+
+                    movable: index < dockRoot.pinnedCount
+                    z: dragging ? 1 : 0
+
+                    transform: Translate {
+                        x: dockRoot.vertical ? 0 : favoriteItem.shift
+                        y: dockRoot.vertical ? favoriteItem.shift : 0
+                    }
+
+                    onDragMoved: (offset) => {
+                        const along = dockRoot.vertical ? offset.y : offset.x
+                        dockRoot.dragOffset = Math.max(-index * dockRoot.slot,
+                            Math.min((dockRoot.pinnedCount - 1 - index) * dockRoot.slot, along))
+                        dockRoot.dragTo = index + Math.round(dockRoot.dragOffset / dockRoot.slot)
+                        dockRoot.dragFrom = index
+                    }
+
+                    onDragFinished: (accepted) => {
+                        const ids = dockRoot.appIds.split("\n")
+                        const from = dockRoot.dragFrom
+                        const to = dockRoot.dragTo
+                        dockRoot.dragFrom = dockRoot.dragTo = -1
+                        // En dernier : la liste change et détruit ce bouton
+                        if (accepted && from >= 0 && from !== to)
+                            FavoritesManager.moveFavorite(ids[from], ids[to])
+                    }
 
                     property var appData:
                         AppListModel.appByDesktopId(modelData)

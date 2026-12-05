@@ -50,6 +50,19 @@ void FavoritesManager::toggleFavorite(const QString &desktopId)
         addFavorite(desktopId);
 }
 
+void FavoritesManager::moveFavorite(const QString &desktopId, const QString &targetId)
+{
+    const auto from = m_favorites.indexOf(desktopId);
+    const auto to = m_favorites.indexOf(targetId);
+    if (from < 0 || to < 0 || from == to)
+        return;
+
+    m_favorites.move(from, to);
+
+    save();
+    emit favoritesChanged();
+}
+
 void FavoritesManager::load()
 {
     QSettings settings;

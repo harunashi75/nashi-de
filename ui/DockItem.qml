@@ -38,6 +38,12 @@ Item {
     signal clicked()
     signal contextRequested()
 
+    // Glisser pour réordonner : écart depuis le point d'appui, dans la scène
+    property bool movable: false
+    readonly property bool dragging: mouseArea.dragging
+    signal dragMoved(point offset)
+    signal dragFinished(bool accepted)
+
     Accessible.role: Accessible.Button
     Accessible.name: tooltipText
     Accessible.onPressAction: clicked()
@@ -60,7 +66,7 @@ Item {
             : itemRoot.isActive ? Qt.tint(Theme.surfaceColor, Theme.withAlpha(itemRoot.accentColor, 0.22))
             : Theme.surfaceColor
 
-        y: mouseArea.containsMouse && !Theme.reduceMotion ? -2 : 0
+        y: mouseArea.containsMouse && !itemRoot.dragging && !Theme.reduceMotion ? -2 : 0
 
         Behavior on y {
             NumberAnimation { duration: Theme.motionFast }
@@ -231,7 +237,49 @@ Item {
 
         onExited: dismissed = false
 
+        property bool dragging: false
+        property bool dragged: false
+        property point origin
+
+        // Sinon le défilement du dock reprend le geste
+        preventStealing: itemRoot.movable
+
+        onPressed: function(event) {
+            dragged = false
+            origin = mapToItem(null, event.x, event.y)
+        }
+
+        onPositionChanged: function(event) {
+            if (!itemRoot.movable || !(pressedButtons & Qt.LeftButton))
+                return
+
+            const point = mapToItem(null, event.x, event.y)
+            const offset = Qt.point(point.x - origin.x, point.y - origin.y)
+            if (!dragging && Math.hypot(offset.x, offset.y) < Qt.styleHints.startDragDistance)
+                return
+
+            dragging = dragged = dismissed = true
+            itemRoot.dragMoved(offset)
+        }
+
+        onReleased: {
+            if (dragging) {
+                dragging = false
+                itemRoot.dragFinished(true)
+            }
+        }
+
+        onCanceled: {
+            if (dragging) {
+                dragging = false
+                itemRoot.dragFinished(false)
+            }
+        }
+
         onClicked: function(event) {
+            if (dragged)
+                return
+
             dismissed = true
 
             if (event.button === Qt.RightButton)

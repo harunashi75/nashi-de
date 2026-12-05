@@ -23,6 +23,8 @@ public:
     Q_INVOKABLE void addFavorite(const QString &desktopId);
     Q_INVOKABLE void removeFavorite(const QString &desktopId);
     Q_INVOKABLE void toggleFavorite(const QString &desktopId);
+    // Place un favori à la position qu'occupe targetId
+    Q_INVOKABLE void moveFavorite(const QString &desktopId, const QString &targetId);
 
 signals:
     void favoritesChanged();

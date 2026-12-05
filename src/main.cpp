@@ -101,7 +101,8 @@ int main(int argc, char *argv[])
             app.quit();
     });
 
-    QIcon::setThemeName("breeze");
+    QIcon::setThemeName("Nashi");
+    QIcon::setFallbackThemeName("breeze");
 
     AppLauncher appLauncher;
     AppListModel appListModel;

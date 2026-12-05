@@ -330,6 +330,21 @@ install(DIRECTORY data/themes/cursor/
     DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/Bibata-Modern-Classic
 )
 
+# Thème d'icônes Nashi, généré à partir de la base MIME du système
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+set(NASHI_ICONS_STAMP "${CMAKE_CURRENT_BINARY_DIR}/icons/Nashi/index.theme")
+add_custom_command(
+    OUTPUT ${NASHI_ICONS_STAMP}
+    COMMAND Python3::Interpreter ${CMAKE_CURRENT_SOURCE_DIR}/data/themes/icons/generate.py
+        ${CMAKE_CURRENT_BINARY_DIR}/icons
+    DEPENDS data/themes/icons/generate.py
+    VERBATIM
+)
+add_custom_target(nashi-icons ALL DEPENDS ${NASHI_ICONS_STAMP})
+install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/icons/Nashi
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/icons
+)
+
 install(DIRECTORY data/themes/decoration/
     DESTINATION ${CMAKE_INSTALL_DATADIR}/aurorae/themes/Nashi
 )

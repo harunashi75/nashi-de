@@ -213,26 +213,13 @@ Rectangle {
         required property string iconName
         required property var preview
         required property int iconSize
-        property bool folderGlyph: false
         readonly property bool hasPreview: pane.showPreviews && thumbnail.hasImage
 
-        // Glyphe selon le type MIME ; vide : icône du thème (.desktop…)
-        readonly property string glyph: {
-            if (folderGlyph || iconName.startsWith("folder") || iconName === "inode-directory")
-                return "place-folder"
-            if (/zip|tar|compress|archive|package|-7z|-rar/.test(iconName))
-                return "file-archive"
-            const kind = /^(text|image|audio|video)-/.exec(iconName)
-            if (kind)
-                return "file-" + kind[1]
-            return /^(application|unknown)/.test(iconName) ? "file-generic" : ""
-        }
-
+        // Dossiers et types de fichiers viennent du thème d'icônes, en couleurs
         NIcon {
             anchors.centerIn: parent
-            name: visual.glyph !== "" ? "" : visual.iconName
-            source: visual.glyph !== "" ? "qrc:/qt/qml/NashiKit/icons/" + visual.glyph + ".svg" : ""
-            tint: visual.glyph !== "" ? Theme.accentTextColor : "transparent"
+            name: visual.iconName
+            tint: "transparent"
             horizontalPadding: 0
             size: visual.iconSize
             visible: !visual.hasPreview
@@ -625,7 +612,6 @@ Rectangle {
                                     Layout.preferredHeight: grid.iconExtent
                                     iconName: entry.iconName
                                     iconSize: grid.iconExtent
-                                    folderGlyph: entry.isDirectory
                                     preview: entry.filePreview
                                 }
 
@@ -659,7 +645,6 @@ Rectangle {
                                     Layout.preferredHeight: 22
                                     iconName: entry.iconName
                                     iconSize: entry.isDirectory ? 20 : 18
-                                    folderGlyph: entry.isDirectory
                                     preview: entry.filePreview
                                 }
                                 DetailsText {

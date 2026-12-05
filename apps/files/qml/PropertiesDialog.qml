@@ -136,15 +136,8 @@ NDialog {
                 spacing: 12
 
                 NIcon {
-                    readonly property string glyph: {
-                        const kind = /^(text|image|audio|video)-/.exec(properties.iconName)
-                        return properties.isDirectory ? "place-folder"
-                            : /zip|tar|compress|archive|package|-7z|-rar/.test(properties.iconName) ? "file-archive"
-                            : kind ? "file-" + kind[1] : "file-generic"
-                    }
-
-                    source: "qrc:/qt/qml/NashiKit/icons/" + glyph + ".svg"
-                    tint: Theme.accentTextColor
+                    name: properties.iconName
+                    tint: "transparent"
                     horizontalPadding: 0
                     size: 40
                 }

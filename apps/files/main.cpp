@@ -23,7 +23,8 @@ int main(int argc, char *argv[])
     app.setOrganizationName(QStringLiteral("Nashi"));
     app.setDesktopFileName(QStringLiteral("org.nashi.Files"));
     app.setWindowIcon(QIcon(QStringLiteral(":/nashi/icons/org.nashi.Files.svg")));
-    QIcon::setThemeName(QStringLiteral("breeze"));
+    QIcon::setThemeName(QStringLiteral("Nashi"));
+    QIcon::setFallbackThemeName(QStringLiteral("breeze"));
     QQuickStyle::setStyle(QStringLiteral("Basic"));
 
     QCommandLineParser parser;

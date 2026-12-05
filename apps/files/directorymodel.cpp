@@ -7,11 +7,34 @@
 #include <QDir>
 #include <QLocale>
 #include <QMimeDatabase>
+#include <QStandardPaths>
 #include <QPixmap>
 
 #include <algorithm>
 
 namespace {
+
+// Icône des dossiers personnels XDG ; « folder » pour les autres
+QString folderIcon(const QString &path)
+{
+    static const std::pair<QStandardPaths::StandardLocation, const char *> places[] = {
+        // Accueil en premier : un dossier XDG désactivé pointe sur lui
+        { QStandardPaths::HomeLocation, "user-home" },
+        { QStandardPaths::DesktopLocation, "user-desktop" },
+        { QStandardPaths::DocumentsLocation, "folder-documents" },
+        { QStandardPaths::DownloadLocation, "folder-download" },
+        { QStandardPaths::MusicLocation, "folder-music" },
+        { QStandardPaths::PicturesLocation, "folder-pictures" },
+        { QStandardPaths::MoviesLocation, "folder-videos" },
+        { QStandardPaths::PublicShareLocation, "folder-publicshare" },
+        { QStandardPaths::TemplatesLocation, "folder-templates" },
+    };
+    for (const auto &[location, icon] : places) {
+        if (path == QStandardPaths::writableLocation(location))
+            return QString::fromLatin1(icon);
+    }
+    return QStringLiteral("folder");
+}
 enum Role { FileName = Qt::UserRole + 1, FileUrl, IsDirectory, IconName, SizeLabel, DateLabel, FilePreview };
 const QLocale displayLocale(QLocale::French, QLocale::France);
 
@@ -444,7 +467,7 @@ QVariant DirectoryModel::data(const QModelIndex &index, int role) const
         if (!entry.icon.isEmpty())
             return entry.icon;
         if (entry.directory)
-            return QStringLiteral("folder");
+            return folderIcon(entry.url.toLocalFile());
         return QMimeDatabase().mimeTypeForFile(entry.name, QMimeDatabase::MatchExtension).iconName();
     case SizeLabel:
         if (entry.bytes == 1)

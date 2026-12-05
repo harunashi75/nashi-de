@@ -30,6 +30,14 @@ if [ -z "${NASHI_USE_SYSTEM_THEME:-}" ]; then
     if [ -d "$NASHI_THEME_DATA/nashi/session-config" ]; then
         export XDG_CONFIG_DIRS="$NASHI_THEME_DATA/nashi/session-config:${XDG_CONFIG_DIRS:-/etc/xdg}"
     fi
+    # Décoration claire ou sombre : le shell réécrit ce fichier quand le
+    # thème change, puis demande à KWin de le relire.
+    NASHI_DECORATIONS="$NASHI_THEME_DATA/nashi/decoration"
+    if [ -n "${XDG_RUNTIME_DIR:-}" ] && mkdir -p "$XDG_RUNTIME_DIR/nashi-config" \
+        && cp -f "$NASHI_DECORATIONS/light/kwinrc" "$XDG_RUNTIME_DIR/nashi-config/kwinrc"; then
+        export NASHI_DECORATIONS
+        export XDG_CONFIG_DIRS="$XDG_RUNTIME_DIR/nashi-config:${XDG_CONFIG_DIRS:-/etc/xdg}"
+    fi
     case ":${XDG_DATA_DIRS:-/usr/local/share:/usr/share}:" in
         *":$NASHI_THEME_DATA:"*) ;;
         *) export XDG_DATA_DIRS="$NASHI_THEME_DATA:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" ;;

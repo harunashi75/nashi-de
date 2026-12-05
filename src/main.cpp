@@ -18,6 +18,7 @@
 #include "applauncher.h"
 #include "welcomestate.h"
 #include "services/screenorder.h"
+#include "services/decorationtheme.h"
 #include "appscanner.h"
 #include "controls/audiocontrol.h"
 #include "controls/networkcontrol.h"
@@ -184,6 +185,8 @@ int main(int argc, char *argv[])
     // autre (Plasma, dunst…) possède déjà le nom, l'enregistrement échoue
     // avec un avertissement et Nashi continue sans.
     notificationService.registerService();
+
+    followDecorationTheme(&app);
 
     TrayService trayService(&app);
     if (nashiSession)

@@ -38,7 +38,7 @@ Ce qui est installé (préfixe `/usr/local` par défaut) :
 | licence | `share/licenses/nashi-desktop/LICENSE` |
 | entrée de session | `/usr/share/wayland-sessions/nashi.desktop` |
 | curseurs Bibata Modern Classic | `share/icons/Bibata-Modern-Classic/` |
-| décorations de fenêtre Nashi | `share/aurorae/themes/Nashi/` |
+| décorations de fenêtre Nashi | `share/aurorae/themes/Nashi/` et `NashiLight/` |
 
 Tout se règle à la configuration :
 

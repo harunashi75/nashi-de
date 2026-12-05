@@ -149,6 +149,8 @@ qt_add_executable(nashi-desktop
     src/services/screenorder.h
     src/services/screenorder.cpp
 
+    src/services/decorationtheme.h
+    src/services/decorationtheme.cpp
 
     src/services/trayservice.h
     src/services/trayservice.cpp
@@ -219,10 +221,14 @@ target_include_directories(nashi-desktop
 # Les en-têtes de libkscreen (ScreenOrder) demandent C++20
 target_compile_features(nashi-desktop PRIVATE cxx_std_20)
 
+# thememanager.h, pour la décoration des fenêtres
+target_include_directories(nashi-desktop PRIVATE ${PROJECT_SOURCE_DIR}/kit)
+
 target_link_libraries(nashi-desktop
     PRIVATE
         nashi-logic
         nashi-monitor-logic
+        nashi-kit
         nashi-kitplugin
         Qt6::Core
         Qt6::Gui
@@ -377,12 +383,25 @@ install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/icons/Nashi
 install(DIRECTORY data/themes/decoration/
     DESTINATION ${CMAKE_INSTALL_DATADIR}/aurorae/themes/Nashi
 )
+install(DIRECTORY data/themes/decoration-light/
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/aurorae/themes/NashiLight
+)
 
 set(NASHI_AURORAE_LIBRARY "org.kde.kwin.aurorae")
 if(EXISTS "${QT6_INSTALL_PREFIX}/${QT6_INSTALL_PLUGINS}/org.kde.kdecoration3/org.kde.kwin.aurorae.v2.so")
     set(NASHI_AURORAE_LIBRARY "org.kde.kwin.aurorae.v2")
 endif()
 configure_file(data/themes/session/kwinrc.in ${CMAKE_CURRENT_BINARY_DIR}/session/theme/kwinrc @ONLY)
+foreach(variant IN ITEMS light:NashiLight dark:Nashi)
+    string(REPLACE ":" ";" variant "${variant}")
+    list(GET variant 0 mode)
+    list(GET variant 1 NASHI_DECORATION)
+    configure_file(data/themes/session/decoration.in
+        ${CMAKE_CURRENT_BINARY_DIR}/session/decoration/${mode}/kwinrc @ONLY)
+endforeach()
+install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/session/decoration
+    DESTINATION ${NASHI_DATA_DIR}
+)
 
 install(FILES
     ${CMAKE_CURRENT_BINARY_DIR}/session/theme/kwinrc

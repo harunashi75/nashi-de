@@ -1,7 +1,3 @@
-[org.kde.kdecoration2]
-library[$i]=@NASHI_AURORAE_LIBRARY@
-theme[$i]=__aurorae__svg__Nashi
-
 # Alt+Tab : sélecteur Nashi par défaut (modifiable dans Réglages › Fenêtres)
 [TabBox]
 LayoutName=nashi

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="130" height="192">
+  <g id="decoration-topleft" transform="translate(0 0)"><path d="M0 24A24 24 0 0 1 24 0V56H0Z" fill="#bdb8d4"/><path d="M1 24A23 23 0 0 1 24 1V56H1Z" fill="#f9f8ff"/></g>
+  <g id="decoration-top" transform="translate(24 0)"><path d="M0 0H32V56H0Z" fill="#bdb8d4"/><path d="M0 1H32V56H0Z" fill="#f9f8ff"/></g>
+  <g id="decoration-topright" transform="translate(56 0)"><path d="M0 0A24 24 0 0 1 24 24V56H0Z" fill="#bdb8d4"/><path d="M0 1A23 23 0 0 1 23 24V56H0Z" fill="#f9f8ff"/></g>
+  <g id="decoration-left" transform="translate(0 56)"><path d="M0 0H24V12H0Z" fill="#bdb8d4"/><path d="M1 0H24V12H1Z" fill="#f9f8ff"/></g>
+  <g id="decoration-right" transform="translate(56 56)"><path d="M0 0H24V12H0Z" fill="#bdb8d4"/><path d="M0 0H23V12H0Z" fill="#f9f8ff"/></g>
+  <g id="decoration-bottomleft" transform="translate(0 68)"><path d="M0 0H24V24H18A18 18 0 0 1 0 6Z" fill="#bdb8d4"/><path d="M1 0H24V23H18A17 17 0 0 1 1 6Z" fill="#f9f8ff"/></g>
+  <g id="decoration-bottom" transform="translate(24 68)"><path d="M0 0H32V24H0Z" fill="#bdb8d4"/><path d="M0 0H32V23H0Z" fill="#f9f8ff"/></g>
+  <g id="decoration-bottomright" transform="translate(56 68)"><path d="M0 0H24V6A18 18 0 0 1 6 24H0Z" fill="#bdb8d4"/><path d="M0 0H23V6A17 17 0 0 1 6 23H0Z" fill="#f9f8ff"/></g>
+  <rect id="decoration-center" x="24" y="56" width="32" height="12" opacity="0"/>
+  <g id="decoration-inactive-topleft" transform="translate(0 100)"><path d="M0 24A24 24 0 0 1 24 0V56H0Z" fill="#d2cfe0"/><path d="M1 24A23 23 0 0 1 24 1V56H1Z" fill="#f9f8ff"/></g>
+  <g id="decoration-inactive-top" transform="translate(24 100)"><path d="M0 0H32V56H0Z" fill="#d2cfe0"/><path d="M0 1H32V56H0Z" fill="#f9f8ff"/></g>
+  <g id="decoration-inactive-topright" transform="translate(56 100)"><path d="M0 0A24 24 0 0 1 24 24V56H0Z" fill="#d2cfe0"/><path d="M0 1A23 23 0 0 1 23 24V56H0Z" fill="#f9f8ff"/></g>
+  <g id="decoration-inactive-left" transform="translate(0 156)"><path d="M0 0H24V12H0Z" fill="#d2cfe0"/><path d="M1 0H24V12H1Z" fill="#f9f8ff"/></g>
+  <g id="decoration-inactive-right" transform="translate(56 156)"><path d="M0 0H24V12H0Z" fill="#d2cfe0"/><path d="M0 0H23V12H0Z" fill="#f9f8ff"/></g>
+  <g id="decoration-inactive-bottomleft" transform="translate(0 168)"><path d="M0 0H24V24H18A18 18 0 0 1 0 6Z" fill="#d2cfe0"/><path d="M1 0H24V23H18A17 17 0 0 1 1 6Z" fill="#f9f8ff"/></g>
+  <g id="decoration-inactive-bottom" transform="translate(24 168)"><path d="M0 0H32V24H0Z" fill="#d2cfe0"/><path d="M0 0H32V23H0Z" fill="#f9f8ff"/></g>
+  <g id="decoration-inactive-bottomright" transform="translate(56 168)"><path d="M0 0H24V6A18 18 0 0 1 6 24H0Z" fill="#d2cfe0"/><path d="M0 0H23V6A17 17 0 0 1 6 23H0Z" fill="#f9f8ff"/></g>
+  <rect id="decoration-inactive-center" x="24" y="156" width="32" height="12" opacity="0"/>
+  <rect id="decoration-maximized-center" x="90" y="0" width="40" height="40" fill="#f9f8ff"/>
+  <rect id="decoration-maximized-inactive-center" x="90" y="100" width="40" height="40" fill="#f9f8ff"/>
+</svg>

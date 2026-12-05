@@ -1,0 +1,4 @@
+# Décoration des fenêtres : version claire ou sombre selon le thème Nashi
+[org.kde.kdecoration2]
+library[$i]=@NASHI_AURORAE_LIBRARY@
+theme[$i]=__aurorae__svg__@NASHI_DECORATION@

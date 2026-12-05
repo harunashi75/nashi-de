@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Génère le thème d'icônes Nashi (dossiers et types de fichiers).
+"""Génère le thème d'icônes Nashi (dossiers, types de fichiers, symboliques).
 
 Usage : generate.py <dossier de sortie>
 
@@ -231,6 +231,95 @@ def mime_names():
     return names
 
 
+# ---------------------------------------------------------------- Symboliques
+
+# Pictogrammes au trait de la maquette, partagés avec NashiKit
+GLYPHS = Path(__file__).resolve().parents[3] / "kit" / "icons"
+
+# glyphe de kit/icons -> noms freedesktop (« -symbolic » ajouté en plus)
+KIT_SYMBOLS = {
+    "shell-wifi": ["network-wireless", "network-wireless-signal-excellent"],
+    "shell-wifi-good": ["network-wireless-signal-good"],
+    "shell-wifi-ok": ["network-wireless-signal-ok"],
+    "shell-wifi-weak": ["network-wireless-signal-weak"],
+    "shell-wired": ["network-wired"],
+    "settings-bluetooth": ["preferences-system-bluetooth", "preferences-system-bluetooth-activated",
+                           "network-bluetooth", "network-bluetooth-activated", "bluetooth"],
+    "shell-moon": ["weather-clear-night"],
+    "shell-bell": ["notifications", "preferences-desktop-notification"],
+    "shell-bell-off": ["notifications-disabled"],
+    "shell-sun": ["display-brightness"],
+    "shell-mute": ["audio-volume-muted"],
+    "shell-volume-low": ["audio-volume-low"],
+    "shell-volume-medium": ["audio-volume-medium"],
+    "shell-sound": ["audio-volume-high"],
+    "shell-battery": ["battery"],
+    "shell-battery-charging": ["battery-full-charging"],
+    "shell-power": ["system-shutdown"],
+    "action-refresh": ["view-refresh"],
+    "action-lock": ["system-lock-screen", "object-locked"],
+    "action-suspend": ["system-suspend", "media-playback-pause"],
+    "action-run": ["system-run", "media-playback-start"],
+    "action-logout": ["system-log-out"],
+    "action-restart": ["system-reboot"],
+    "action-download": ["go-down"],
+    "action-open": ["document-open"],
+    "action-login": ["preferences-system-login"],
+    "action-warning": ["dialog-warning", "messagebox_warning"],
+    "settings-desktop": ["user-desktop"],
+    "settings-display": ["video-display"],
+    "settings-account": ["user-identity"],
+    "settings-keyboard": ["input-keyboard", "preferences-desktop-keyboard-shortcut"],
+    "settings-accessibility": ["preferences-desktop-accessibility"],
+    "device-app": ["application-x-executable"],
+    "device-screensaver": ["preferences-desktop-screensaver"],
+    "device-headphones": ["audio-headphones"],
+    "device-mouse": ["input-mouse"],
+    "device-phone": ["phone"],
+    "place-home": ["user-home", "go-home"],
+    "place-documents": ["folder-documents"],
+    "place-download": ["folder-download"],
+    "place-music": ["folder-music"],
+    "place-pictures": ["folder-pictures"],
+    "place-videos": ["folder-videos"],
+    "place-trash": ["user-trash"],
+    "place-drive": ["drive-harddisk"],
+}
+
+# Noms dont la version en couleurs existe ailleurs : « -symbolic » seulement
+SYMBOLIC_ONLY = {
+    "shell-settings": ["preferences-system"],
+    "app-files": ["system-file-manager"],
+    "app-terminal": ["utilities-terminal"],
+    "place-folder": ["folder"],
+}
+
+
+def symbolic(glyph):
+    """Reprend un glyphe en lui faisant suivre la couleur de texte du thème."""
+    source = (GLYPHS / f"{glyph}.svg").read_text(encoding="utf-8")
+    opening = source.index(">", source.index("<svg")) + 1
+    head, body = source[:opening], source[opening:source.rindex("</svg>")]
+    attributes = head[head.index("fill="):-1]
+    # KDE remplace la feuille « current-color-scheme » selon le thème clair ou sombre
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">\n'
+            '  <style type="text/css" id="current-color-scheme">.ColorScheme-Text { color:#232629; }</style>\n'
+            f'  <g class="ColorScheme-Text" {attributes}>{body}</g>\n</svg>\n').replace("#fff", "currentColor")
+
+
+def write_symbols(directory):
+    for mapping, plain in ((KIT_SYMBOLS, True), (SYMBOLIC_ONLY, False)):
+        for glyph, names in mapping.items():
+            content = symbolic(glyph)
+            targets = [f"{name}-symbolic" for name in names] + (names if plain else [])
+            # Les dossiers en couleurs gardent leur nom sans suffixe
+            targets = [name for name in targets
+                       if name not in PLACES and not any(name in aliases for _, aliases in PLACES.values())]
+            (directory / f"{targets[0]}.svg").write_text(content, encoding="utf-8")
+            for name in targets[1:]:
+                link(directory, name, targets[0])
+
+
 # ---------------------------------------------------------------- Écriture
 
 def link(directory, name, target):
@@ -243,6 +332,9 @@ def generate(root):
     places, mimetypes = root / "places", root / "mimetypes"
     places.mkdir(parents=True)
     mimetypes.mkdir()
+    symbols = root / "symbolic"
+    symbols.mkdir()
+    write_symbols(symbols)
 
     for name, (content, aliases) in PLACES.items():
         (places / f"{name}.svg").write_text(content, encoding="utf-8")
@@ -258,9 +350,14 @@ def generate(root):
     sections = "".join(
         f"\n[{directory}]\nSize=64\nMinSize=16\nMaxSize=512\nType=Scalable\nContext={context}\n"
         for directory, context in (("places", "Places"), ("mimetypes", "MimeTypes")))
+    sections += "\n[symbolic]\nSize=16\nMinSize=8\nMaxSize=512\nType=Scalable\nContext=Actions\n"
     (root / "index.theme").write_text(
         "[Icon Theme]\nName=Nashi\nComment=Dossiers et fichiers aux couleurs de Nashi\n"
-        "Inherits=breeze,hicolor\nExample=folder\nDirectories=places,mimetypes\n" + sections,
+        "Inherits=breeze,hicolor\nExample=folder\nDirectories=places,mimetypes,symbolic\n"
+        # Sans cette ligne, KDE ne recolore pas les symboliques (ni ceux de Breeze)
+        "FollowsColorScheme=true\n"
+        "DesktopDefault=48\nToolbarDefault=22\nMainToolbarDefault=22\nSmallDefault=16\n"
+        "PanelDefault=48\nDialogDefault=32\n" + sections,
         encoding="utf-8")
 
 

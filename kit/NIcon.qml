@@ -30,7 +30,7 @@ Button {
         "audio-volume-high-symbolic": "shell-sound",
         "battery-symbolic": "shell-battery",
         "battery-full-charging-symbolic": "shell-battery-charging",
-        "preferences-system-symbolic": "app-settings",
+        "preferences-system-symbolic": "shell-settings",
         "system-file-manager-symbolic": "app-files",
         "utilities-terminal-symbolic": "app-terminal",
         "view-refresh-symbolic": "action-refresh",

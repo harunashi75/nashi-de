@@ -32,11 +32,11 @@ def generate_decoration():
     write_svg(directory / "decoration.svg", 104, 140, frame)
 
     glyphs = {
-        # Pleins, comme les pictogrammes Adwaita
-        "close": "M8 9.4L9.4 8l2.6 2.6L14.6 8 16 9.4 13.4 12l2.6 2.6-1.4 1.4-2.6-2.6L9.4 16 8 14.6l2.6-2.6Z",
-        "minimize": "M8 14h8v2H8Z",
-        "maximize": "M8 8h8v8H8Zm2 2v4h4v-4Z",
-        "restore": "M9 9h6v6H9Zm2 2v2h2v-2Z",
+        # Au trait et arrondis, comme kit/icons
+        "close": "M9 9l6 6M15 9l-6 6",
+        "minimize": "M8.5 12h7",
+        "maximize": "M10.5 8.5h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2Z",
+        "restore": "M10 10.5h2a1.5 1.5 0 0 1 1.5 1.5v2a1.5 1.5 0 0 1-1.5 1.5h-2A1.5 1.5 0 0 1 8.5 14v-2a1.5 1.5 0 0 1 1.5-1.5ZM11 8.5h2.5a2 2 0 0 1 2 2V13",
         "help": "M9 9a3 3 0 1 1 3 3v1m0 3h.01",
         "alldesktops": "M8 8h8v8H8Zm4 2v4m-2-2h4",
         "keepabove": "M7 13l5-5 5 5M7 17h10",
@@ -53,11 +53,9 @@ def generate_decoration():
             ("pressed", 0.3, "#f0e9ff"),
             ("deactivated", 0.05, "#6d687c"),
         ]
-        filled = button in ("close", "minimize", "maximize", "restore")
         elements = []
         for index, (state, veil, color) in enumerate(states):
-            paint = (f'fill="{color}" fill-rule="evenodd"' if filled else
-                     f'fill="none" stroke="{color}" stroke-width="1.6"'
+            paint = (f'fill="none" stroke="{color}" stroke-width="1.6"'
                      ' stroke-linecap="round" stroke-linejoin="round"')
             elements.extend([
                 f'<g id="{state}-center" transform="translate({24 * index} 0)">',

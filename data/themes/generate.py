@@ -9,27 +9,36 @@ ROOT = Path(__file__).resolve().parent
 
 def generate_decoration():
     directory = ROOT / "decoration"
+    # Fond des fenêtres de NashiDark : la barre de titre se fond dans l'appli.
+    # Coins de 24 en haut et 18 en bas ; avec des bords de 6 (voir Nashirc),
+    # le contenu carré reste à l'intérieur des arrondis.
+    background, maximized = "#20212b", []
     frame = []
-    for row, (prefix, color, edge) in enumerate([
-        ("decoration", "#252337", "#655780"),
-        ("decoration-inactive", "#25252e", "#494751"),
+    for row, (prefix, edge) in enumerate([
+        ("decoration", "#4d4a66"),
+        ("decoration-inactive", "#383746"),
     ]):
-        frame.append(f'<g transform="translate(0 {row * 70})" fill="{color}">')
-        frame.extend([
-            f'<path id="{prefix}-topleft" d="M0 41V13Q0 0 12 0V41Z"/>',
-            f'<rect id="{prefix}-top" x="12" width="32" height="41"/>',
-            f'<path id="{prefix}-topright" d="M44 41V0Q56 0 56 13V41Z"/>',
-            f'<rect id="{prefix}-left" y="41" width="12" height="12" fill="{edge}"/>',
-            f'<rect id="{prefix}-right" x="44" y="41" width="12" height="12" fill="{edge}"/>',
-            f'<rect id="{prefix}-center" x="12" y="41" width="32" height="12" opacity="0"/>',
-            f'<rect id="{prefix}-bottomleft" y="53" width="12" height="4" fill="{edge}"/>',
-            f'<rect id="{prefix}-bottom" x="12" y="53" width="32" height="4" fill="{edge}"/>',
-            f'<rect id="{prefix}-bottomright" x="44" y="53" width="12" height="4" fill="{edge}"/>',
-            '</g>',
-        ])
-    frame.append('<rect id="decoration-maximized-center" x="64" width="40" height="40" fill="#252337"/>')
-    frame.append('<rect id="decoration-maximized-inactive-center" x="64" y="70" width="40" height="40" fill="#25252e"/>')
-    write_svg(directory / "decoration.svg", 104, 140, frame)
+        # (nom, x, y, forme extérieure couleur contour, intérieur en retrait d'un pixel)
+        # Aucun trait : Qt compte leur épaisseur dans la taille de l'élément,
+        # ce qui laisse des jours entre les morceaux répétés du cadre.
+        parts = [
+            ("topleft", 0, 0, "M0 24A24 24 0 0 1 24 0V56H0Z", "M1 24A23 23 0 0 1 24 1V56H1Z"),
+            ("top", 24, 0, "M0 0H32V56H0Z", "M0 1H32V56H0Z"),
+            ("topright", 56, 0, "M0 0A24 24 0 0 1 24 24V56H0Z", "M0 1A23 23 0 0 1 23 24V56H0Z"),
+            ("left", 0, 56, "M0 0H24V12H0Z", "M1 0H24V12H1Z"),
+            ("right", 56, 56, "M0 0H24V12H0Z", "M0 0H23V12H0Z"),
+            ("bottomleft", 0, 68, "M0 0H24V24H18A18 18 0 0 1 0 6Z", "M1 0H24V23H18A17 17 0 0 1 1 6Z"),
+            ("bottom", 24, 68, "M0 0H32V24H0Z", "M0 0H32V23H0Z"),
+            ("bottomright", 56, 68, "M0 0H24V6A18 18 0 0 1 6 24H0Z", "M0 0H23V6A17 17 0 0 1 6 23H0Z"),
+        ]
+        for name, x, y, outer, inner in parts:
+            frame.append(f'<g id="{prefix}-{name}" transform="translate({x} {y + row * 100})">'
+                         f'<path d="{outer}" fill="{edge}"/>'
+                         f'<path d="{inner}" fill="{background}"/></g>')
+        frame.append(f'<rect id="{prefix}-center" x="24" y="{56 + row * 100}" width="32" height="12" opacity="0"/>')
+        maximized.append(f'<rect id="decoration-maximized{prefix.removeprefix("decoration")}-center"'
+                         f' x="90" y="{row * 100}" width="40" height="40" fill="{background}"/>')
+    write_svg(directory / "decoration.svg", 130, 192, frame + maximized)
 
     glyphs = {
         # Au trait et arrondis, comme kit/icons

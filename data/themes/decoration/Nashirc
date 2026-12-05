@@ -1,6 +1,6 @@
 [General]
-ActiveTextColor=244,239,255,255
-InactiveTextColor=183,177,198,255
+ActiveTextColor=233,233,240,255
+InactiveTextColor=166,168,185,255
 TitleAlignment=Left
 LeftButtons=M
 RightButtons=IAX
@@ -8,15 +8,21 @@ Shadow=false
 Animation=120
 
 [Layout]
-BorderLeft=4
-BorderRight=4
-BorderBottom=4
-TitleEdgeTop=8
-TitleEdgeBottom=8
-TitleEdgeLeft=8
-TitleEdgeRight=8
-TitleBorderLeft=8
-TitleHeight=25
+BorderLeft=6
+BorderRight=6
+BorderBottom=6
+# En-tête de 56, marges et boutons comme les applications Nashi
+TitleEdgeTop=16
+TitleEdgeBottom=16
+TitleEdgeLeft=18
+TitleEdgeRight=15
+TitleEdgeTopMaximized=16
+TitleEdgeBottomMaximized=16
+TitleEdgeLeftMaximized=18
+TitleEdgeRightMaximized=15
+TitleBorderLeft=10
+TitleBorderRight=10
+TitleHeight=24
 ButtonWidth=24
 ButtonHeight=24
 ButtonSpacing=13

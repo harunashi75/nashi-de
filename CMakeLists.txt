@@ -89,6 +89,10 @@ add_library(nashi-logic STATIC
     # Écran principal et ordre des écrans du shell
     src/services/screenorderlogic.h
     src/services/screenorderlogic.cpp
+
+    # Assistant au premier lancement
+    src/welcomestate.h
+    src/welcomestate.cpp
 )
 
 target_include_directories(nashi-logic

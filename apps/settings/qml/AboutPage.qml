@@ -124,4 +124,18 @@ ColumnLayout {
             }
         }
     }
+
+    SectionLabel { text: "Premiers pas" }
+
+    SettingsGroup {
+        SettingRow {
+            title: "Assistant d’accueil"
+            description: "Apparence, fond d’écran, clavier et raccourcis utiles."
+
+            NButton {
+                text: "Ouvrir"
+                onClicked: WelcomeSettings.openWelcome()
+            }
+        }
+    }
 }

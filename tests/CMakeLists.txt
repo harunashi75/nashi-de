@@ -186,3 +186,7 @@ add_test(NAME gesturesettings COMMAND tst_gesturesettings)
 add_executable(tst_screenorder tst_screenorder.cpp)
 target_link_libraries(tst_screenorder PRIVATE nashi-logic Qt6::Test)
 add_test(NAME screenorder COMMAND tst_screenorder)
+
+add_executable(tst_welcomestate tst_welcomestate.cpp)
+target_link_libraries(tst_welcomestate PRIVATE nashi-logic Qt6::Test)
+add_test(NAME welcomestate COMMAND tst_welcomestate)

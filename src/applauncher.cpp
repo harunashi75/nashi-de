@@ -180,6 +180,20 @@ void AppLauncher::openSettings(const QString &page)
     recordLaunch(desktopId);
 }
 
+void AppLauncher::openWelcome()
+{
+    const QString desktopId = QStringLiteral("org.nashi.Settings");
+    const KService::Ptr service = KService::serviceByDesktopName(desktopId);
+    if (!service) {
+        qWarning() << "Nashi: Nashi Settings introuvable, pas d'assistant d'accueil";
+        return;
+    }
+
+    auto *job = new KIO::CommandLauncherJob(service->exec() + QStringLiteral(" --welcome"), this);
+    job->setDesktopName(desktopId);
+    job->start();
+}
+
 void AppLauncher::openFile(const QString &path)
 {
     auto *job = new KIO::OpenUrlJob(QUrl::fromLocalFile(path), this);

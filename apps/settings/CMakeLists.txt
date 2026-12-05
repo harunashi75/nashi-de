@@ -48,6 +48,9 @@ qt_add_executable(nashi-settings
     gesturesettings.h
     gesturesettings.cpp
 
+    welcomesettings.h
+    welcomesettings.cpp
+
     wallpaperlibrary.h
     wallpaperlibrary.cpp
 
@@ -97,6 +100,9 @@ qt_add_qml_module(nashi-settings
         qml/AccessibilityPage.qml
         qml/ErrorBanner.qml
         qml/ShortcutRecorder.qml
+        qml/Welcome.qml
+        qml/ModeChooser.qml
+        qml/AccentChooser.qml
 )
 
 qt_add_resources(nashi-settings "nashi_settings_icon"

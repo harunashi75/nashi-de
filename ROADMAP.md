@@ -157,7 +157,12 @@ du code, de la compilation, des tests (8 suites réussies) et des journaux.
       (Nashi PDF, testé hors écran ; impression à essayer sur une vraie imprimante)
 - [x] **[+]** Lecteur audio et vidéo — fait le 2026-12-04
       (Nashi Media, fonctionnement confirmé à l’usage, pochettes des MP3 ajoutées)
-- [ ] **[+]** Assistant au premier lancement
+- [x] **[+]** Assistant au premier lancement — fait le 2026-12-05
+      (`nashi-settings --welcome`, ouvert par le shell à la première
+      connexion : apparence, fond d'écran, clavier et dock, raccourcis utiles ;
+      jamais montré à qui a déjà réglé son bureau ; à rouvrir depuis
+      Réglages › À propos. Ouverture et fermeture vérifiées dans KWin virtuel,
+      `tst_welcomestate`)
 
 ## Phase 3 : indépendance vis-à-vis de Plasma
 

@@ -20,6 +20,9 @@ public:
     // Ouvre Nashi Settings sur une page ("appearance", "display"…)
     Q_INVOKABLE void openSettings(const QString &page = QString());
 
+    // Ouvre l'assistant au premier lancement (nashi-settings --welcome)
+    void openWelcome();
+
     // Ouvre un fichier ou un dossier avec l'application par défaut
     Q_INVOKABLE void openFile(const QString &path);
 

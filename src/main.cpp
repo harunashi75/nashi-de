@@ -8,6 +8,7 @@
 #include <QFile>
 #include <KSignalHandler>
 #include <QScreen>
+#include <QSettings>
 #include <QTimer>
 #ifdef NASHI_HAS_WEBENGINE
 #include <QtWebEngineQuick/qtwebenginequickglobal.h>
@@ -15,6 +16,7 @@
 #include <QStandardPaths>
 
 #include "applauncher.h"
+#include "welcomestate.h"
 #include "services/screenorder.h"
 #include "appscanner.h"
 #include "controls/audiocontrol.h"
@@ -94,6 +96,14 @@ int main(int argc, char *argv[])
     app.setOrganizationName("Nashi");
 
     migrateLegacyConfig();
+
+    // Premier lancement d'une vraie session : assistant d'accueil. Lu
+    // avant que l'interface n'enregistre ses préférences.
+    bool showWelcome = false;
+    if (!readyPath.isEmpty()) {
+        QSettings preferences(QStringLiteral("Nashi"), QStringLiteral("NashiDesktop"));
+        showWelcome = WelcomeState::shouldShow(preferences);
+    }
     auto *signalHandler = KSignalHandler::self();
     signalHandler->watchSignal(SIGTERM);
     signalHandler->watchSignal(SIGINT);
@@ -252,6 +262,10 @@ int main(int argc, char *argv[])
         if (engine.rootObjects().isEmpty())
             app.exit(EXIT_FAILURE);
     });
+
+    // Laisse le bureau apparaître avant l'assistant
+    if (showWelcome)
+        QTimer::singleShot(2500, &appLauncher, &AppLauncher::openWelcome);
 
     if (!readyPath.isEmpty()) {
         QFile ready(readyPath);

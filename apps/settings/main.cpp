@@ -55,6 +55,9 @@ int main(int argc, char *argv[])
     parser.addOption({ QStringLiteral("page"),
                        QStringLiteral("Page affichée à l'ouverture."),
                        QStringLiteral("id") });
+    // --welcome : assistant au premier lancement, ouvert par le shell
+    parser.addOption({ QStringLiteral("welcome"),
+                       QStringLiteral("Assistant au premier lancement.") });
     parser.process(app);
 
     QQmlApplicationEngine engine;
@@ -73,7 +76,8 @@ int main(int argc, char *argv[])
         Qt::QueuedConnection
     );
 
-    engine.loadFromModule("NashiSettings", "Main");
+    engine.loadFromModule("NashiSettings",
+        parser.isSet(QStringLiteral("welcome")) ? "Welcome" : "Main");
 
     return app.exec();
 }

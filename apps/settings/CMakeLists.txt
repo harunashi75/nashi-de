@@ -59,6 +59,9 @@ qt_add_executable(nashi-settings
 
     startupsettings.h
     startupsettings.cpp
+
+    accountsettings.h
+    accountsettings.cpp
 )
 
 qt_add_qml_module(nashi-settings
@@ -103,6 +106,10 @@ qt_add_qml_module(nashi-settings
         qml/Welcome.qml
         qml/ModeChooser.qml
         qml/AccentChooser.qml
+        qml/Avatar.qml
+        qml/PasswordDialog.qml
+        qml/NewUserDialog.qml
+        qml/UserDialog.qml
 )
 
 qt_add_resources(nashi-settings "nashi_settings_icon"
@@ -125,6 +132,7 @@ target_link_libraries(nashi-settings
         KF6::ConfigCore
         KF6::Service
         KF6::Screen
+        crypt
 )
 
 target_compile_features(nashi-settings PRIVATE cxx_std_20)

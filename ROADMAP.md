@@ -195,7 +195,11 @@ et dans une vraie session Nashi.
 
 ### Dépendances à remplacer
 
-- [ ] Comptes utilisateurs : page Nashi à la place de `kcm_users`
+- [x] Comptes utilisateurs : page Nashi à la place de `kcm_users`
+      — fait le 2026-12-05 (Réglages › Compte par AccountsService et
+      polkit : photo, nom, mot de passe, administrateur, création et
+      suppression ; `tst_accountsettings` sur un faux service, validé à
+      l'usage dans la session)
 - [ ] Démarrage automatique : page Nashi à la place de `kcm_autostart`
 - [ ] Écran de connexion : page Nashi à la place de `kcm_plasmalogin`
 - [ ] Verrouillage : page Nashi à la place de `kcm_screenlocker`

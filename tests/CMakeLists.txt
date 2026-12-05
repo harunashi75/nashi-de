@@ -192,3 +192,12 @@ add_test(NAME screenorder COMMAND tst_screenorder)
 add_executable(tst_welcomestate tst_welcomestate.cpp)
 target_link_libraries(tst_welcomestate PRIVATE nashi-logic Qt6::Test)
 add_test(NAME welcomestate COMMAND tst_welcomestate)
+
+# Faux AccountsService sur un bus de session privé
+add_executable(tst_accountsettings tst_accountsettings.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/accountsettings.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/accountsettings.h
+)
+target_include_directories(tst_accountsettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
+target_link_libraries(tst_accountsettings PRIVATE Qt6::Test Qt6::DBus Qt6::Gui Qt6::Qml crypt)
+add_test(NAME accountsettings COMMAND dbus-run-session -- $<TARGET_FILE:tst_accountsettings>)

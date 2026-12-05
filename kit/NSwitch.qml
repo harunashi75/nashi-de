@@ -31,8 +31,12 @@ Control {
     background: Rectangle {
         radius: height / 2
         color: control.checked ? Theme.accentColor : Theme.panelColor
-        border.width: control.activeFocus ? 2 : 0
-        border.color: control.checked ? Theme.inkColor : Theme.accentColor
+        // Éteint, un contour fin garde le rail visible quand il a la
+        // couleur du fond (dialogues)
+        border.width: control.activeFocus ? 2 : (control.checked ? 0 : 1)
+        border.color: control.checked ? Theme.inkColor
+            : control.activeFocus ? Theme.accentColor
+            : Theme.withAlpha(Theme.textColor, 0.3)
 
         Rectangle {
             width: 21

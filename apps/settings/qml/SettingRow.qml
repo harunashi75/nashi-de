@@ -18,6 +18,8 @@ Rectangle {
     property string description: ""
     property string iconName: ""
     property bool divider: false
+    // Élément à gauche à la place de l'icône (photo de profil…)
+    property Component leading: null
 
     // Contrôle placé à droite
     default property alias control: controlSlot.data
@@ -48,6 +50,12 @@ Rectangle {
         }
 
         spacing: 14
+
+        Loader {
+            active: row.leading !== null
+            visible: active
+            sourceComponent: row.leading
+        }
 
         Rectangle {
             visible: row.iconName !== ""

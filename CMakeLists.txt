@@ -390,6 +390,7 @@ add_subdirectory(apps/calculator)
 add_subdirectory(apps/photos)
 add_subdirectory(apps/shot)
 add_subdirectory(apps/notes)
+add_subdirectory(apps/editor)
 
 # Lecteur PDF : seulement si le module Qt PDF est installé
 find_package(Qt6 OPTIONAL_COMPONENTS Pdf)

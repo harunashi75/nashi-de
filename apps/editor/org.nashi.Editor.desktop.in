@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Nashi Editor
+GenericName=Éditeur de texte
+Comment=Écrire et organiser son code
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-editor %F
+Icon=org.nashi.Editor
+Categories=Development;TextEditor;Utility;Qt;
+Keywords=texte;code;éditeur;programmation;
+MimeType=text/plain;text/markdown;text/x-c;text/x-csrc;text/x-chdr;text/x-c++src;text/x-c++hdr;text/x-cmake;text/x-python;text/x-python3;text/x-shellscript;application/x-shellscript;text/css;text/html;application/xml;text/xml;application/json;text/javascript;application/javascript;text/x-qml;text/rust;text/x-rust;application/toml;text/x-log;
+StartupWMClass=nashi-editor

@@ -141,3 +141,8 @@ add_executable(tst_mediafolder tst_mediafolder.cpp
 target_include_directories(tst_mediafolder PRIVATE ${PROJECT_SOURCE_DIR}/apps/media)
 target_link_libraries(tst_mediafolder PRIVATE Qt6::Test Qt6::Qml)
 add_test(NAME mediafolder COMMAND tst_mediafolder)
+
+add_executable(tst_editor tst_editor.cpp)
+target_link_libraries(tst_editor PRIVATE nashi-editor-core Qt6::Test)
+add_test(NAME editor COMMAND tst_editor)
+set_tests_properties(editor PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

@@ -126,7 +126,10 @@ du code, de la compilation, des tests (8 suites réussies) et des journaux.
       (Nashi Photos, testée hors écran)
 - [x] **[+]** Bloc-notes — fait le 2026-12-04
       (Nashi Notes, testé hors écran ; saisie et usage réel à essayer)
-- [ ] **[+]** Éditeur de texte (application existante au début)
+- [x] **[+]** Éditeur de texte — fait le 2026-12-05
+      (Nashi Editor d'après la maquette : onglets, explorateur de projet,
+      coloration, rechercher/remplacer ; testé hors écran et par `tst_editor`,
+      saisie réelle à essayer)
 - [x] **[+]** Lecteur PDF — fait le 2026-12-04
       (Nashi PDF, testé hors écran ; impression à essayer sur une vraie imprimante)
 - [x] **[+]** Lecteur audio et vidéo — fait le 2026-12-04

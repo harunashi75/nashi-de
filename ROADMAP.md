@@ -118,12 +118,14 @@ et dans une vraie session Nashi.
       `pam_kwallet_init` passe par l'autostart Nashi, désormais lancé en
       premier (phase 0). Vérifié le 2026-12-05 dans la session Nashi :
       `PAM_KWALLET5_LOGIN` défini, collection `kdewallet` déverrouillée.
-- [ ] **[T]** Saisie japonaise avec fcitx5 (messages `kwin_virtualkeyboard` dans
+- [x] **[T]** Saisie japonaise avec fcitx5 (messages `kwin_virtualkeyboard` dans
       le journal de session)
       — le 2026-12-05, fcitx5 démarre avec KWin et utilise le protocole Wayland
       natif ; le message du journal est sans gravité. `XMODIFIERS` est
       ajouté pour les applications XWayland. Session Nashi le 2026-12-05 :
-      fcitx5 lancé, `XMODIFIERS=@im=fcitx`. Saisie réelle à essayer.
+      fcitx5 lancé, `XMODIFIERS=@im=fcitx`, Mozc dans le profil. Saisie
+      confirmée à l'usage le 2026-12-05 (Ctrl+Espace, conversion en kanji).
+      Applications XWayland non essayées séparément.
 - [x] **[C]** Changer le raccourci par défaut du lanceur : `Ctrl+Space` est en
       conflit avec fcitx5 — fait le 2026-12-05 (Meta ou Alt+F1 via l'action
       standard de KDE, raccourci personnel facultatif ; `Ctrl+Space` libéré et

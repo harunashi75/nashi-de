@@ -146,3 +146,7 @@ add_executable(tst_editor tst_editor.cpp)
 target_link_libraries(tst_editor PRIVATE nashi-editor-core Qt6::Test)
 add_test(NAME editor COMMAND tst_editor)
 set_tests_properties(editor PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(tst_launchersearch tst_launchersearch.cpp)
+target_link_libraries(tst_launchersearch PRIVATE nashi-logic Qt6::Test)
+add_test(NAME launchersearch COMMAND tst_launchersearch)

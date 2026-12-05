@@ -105,6 +105,7 @@ int main(int argc, char *argv[])
     QIcon::setFallbackThemeName("breeze");
 
     AppLauncher appLauncher;
+    LauncherSearch launcherSearch;
     AppListModel appListModel;
     AppFilterModel appFilterModel;
     AppSearchModel appSearchModel;
@@ -202,6 +203,7 @@ int main(int argc, char *argv[])
     // Objets confiés au QML (voir qmlsingletons.h). NotificationService
     // n'est pas exposé : c'est un service D-Bus.
     AppLauncherSingleton::setInstance(&appLauncher);
+    LauncherSearchSingleton::setInstance(&launcherSearch);
     AppListModelSingleton::setInstance(&appListModel);
     AppFilterModelSingleton::setInstance(&appFilterModel);
     AppSearchModelSingleton::setInstance(&appSearchModel);

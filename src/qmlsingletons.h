@@ -26,6 +26,7 @@
 #include "controls/powercontrol.h"
 #include "controls/workspacecontrol.h"
 #include "favoritesmanager.h"
+#include "launchersearch.h"
 #include "managers/clipboardhistory.h"
 #include "managers/notificationmanager.h"
 #include "services/shortcutmanager.h"
@@ -51,6 +52,14 @@ struct AppLauncherSingleton : QmlSingleton<AppLauncher>
     QML_FOREIGN(AppLauncher)
     QML_SINGLETON
     QML_NAMED_ELEMENT(AppLauncher)
+};
+
+struct LauncherSearchSingleton : QmlSingleton<LauncherSearch>
+{
+    Q_GADGET
+    QML_FOREIGN(LauncherSearch)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(LauncherSearch)
 };
 
 struct AppListModelSingleton : QmlSingleton<AppListModel>

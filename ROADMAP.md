@@ -121,7 +121,9 @@ du code, de la compilation, des tests (8 suites réussies) et des journaux.
 - [ ] **[+]** Réglages et style Nashi pour Alt+Tab, mosaïque et effets
 - [ ] **[+]** Règles de fenêtres
 - [ ] **[+]** Gestes du pavé tactile
-- [ ] **[+]** Recherche dans le lanceur : fichiers, calculs, actions système
+- [x] **[+]** Recherche dans le lanceur : fichiers, calculs, actions système
+      — fait le 2026-12-05 (calcul, actions et apps vus hors écran,
+      `tst_launchersearch` ; ouverture des fichiers à essayer dans la session)
 - [x] **[+]** Visionneuse d'images — fait le 2026-12-04
       (Nashi Photos, testée hors écran)
 - [x] **[+]** Bloc-notes — fait le 2026-12-04

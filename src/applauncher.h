@@ -20,6 +20,12 @@ public:
     // Ouvre Nashi Settings sur une page ("appearance", "display"…)
     Q_INVOKABLE void openSettings(const QString &page = QString());
 
+    // Ouvre un fichier ou un dossier avec l'application par défaut
+    Q_INVOKABLE void openFile(const QString &path);
+
+    // Copie un texte (résultat d'un calcul) dans le presse-papiers
+    Q_INVOKABLE void copyText(const QString &text);
+
     // Masque toutes les fenêtres (« Afficher le bureau » de KWin)
     Q_INVOKABLE void showDesktop();
 

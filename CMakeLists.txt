@@ -80,6 +80,10 @@ add_library(nashi-logic STATIC
 
     src/controls/workspacecontrol.h
     src/controls/workspacecontrol.cpp
+
+    # Recherche du lanceur : calculs et fichiers
+    src/launchersearch.h
+    src/launchersearch.cpp
 )
 
 target_include_directories(nashi-logic

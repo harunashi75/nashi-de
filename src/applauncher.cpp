@@ -6,6 +6,12 @@
 
 #include <KIO/ApplicationLauncherJob>
 #include <KIO/CommandLauncherJob>
+#include <KIO/JobUiDelegateFactory>
+#include <KIO/OpenUrlJob>
+
+#include <QClipboard>
+#include <QGuiApplication>
+#include <QUrl>
 #include <KShell>
 #include <KService>
 
@@ -172,6 +178,18 @@ void AppLauncher::openSettings(const QString &page)
     job->start();
 
     recordLaunch(desktopId);
+}
+
+void AppLauncher::openFile(const QString &path)
+{
+    auto *job = new KIO::OpenUrlJob(QUrl::fromLocalFile(path), this);
+    job->setUiDelegate(KIO::createDefaultJobUiDelegate(KJobUiDelegate::AutoHandlingEnabled, nullptr));
+    job->start();
+}
+
+void AppLauncher::copyText(const QString &text)
+{
+    QGuiApplication::clipboard()->setText(text);
 }
 
 void AppLauncher::showDesktop()

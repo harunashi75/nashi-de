@@ -140,6 +140,15 @@ void TerminalTest::searchScrollbackAndOpenLink()
     QTest::keyClick(&links, Qt::Key_C, Qt::ControlModifier | Qt::ShiftModifier);
     QCOMPARE(QApplication::clipboard()->text(), QStringLiteral("https"));
 
+    QSignalSpy menu(&links, &OutputView::contextMenuRequested);
+    QTest::mouseClick(links.viewport(), Qt::RightButton, Qt::NoModifier, start);
+    QCOMPARE(menu.size(), 1);
+    QVERIFY(links.hasSelection());
+    links.selectAll();
+    links.copySelection();
+    QVERIFY(QApplication::clipboard()->text().contains(QStringLiteral("https")));
+    QVERIFY(!QApplication::clipboard()->text().endsWith(QLatin1Char('\n')));
+
     const QString wrapped = QStringLiteral("https://example.org/") + QString(links.gridSize().width(), QLatin1Char('a'));
     links.feed(wrapped.toUtf8());
     QTest::mouseClick(links.viewport(), Qt::LeftButton, Qt::ControlModifier, QPoint(20, 8 + 3 * rowHeight));

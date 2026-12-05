@@ -28,6 +28,10 @@ public:
     void sendKey(QKeyEvent *event);
     void sendText(const QString &text);
     void sendEnter();
+    bool hasSelection() const { return m_anchor != m_selectionEnd; }
+    void copySelection() const;
+    void paste();
+    void selectAll();
     bool alternateScreen() const { return m_alternate; }
     QSize gridSize() const { return {m_columns, m_rows}; }
 
@@ -37,6 +41,7 @@ signals:
     void alternateScreenChanged();
     void bell();
     void linkActivated(const QUrl &url);
+    void contextMenuRequested(const QPoint &globalPosition);
 
 protected:
     bool event(QEvent *event) override;
@@ -63,8 +68,6 @@ private:
     VTermScreenCell cellAt(int row, int column) const;
     QPoint cellPosition(const QPointF &point) const;
     bool selected(int row, int column) const;
-    void copySelection() const;
-    void paste();
     bool reportMouse(const QInputEvent *event) const;
 
     VTerm *m_terminal;

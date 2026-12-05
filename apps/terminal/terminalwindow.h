@@ -53,6 +53,11 @@ private:
     void applyViewSettings(TerminalPage *page);
     void zoom(int step);
     void toggleMenu();
+    void showContextMenu(const QPoint &globalPosition);
+    void clearMenu();
+    QPushButton *addMenuItem(const QString &label);
+    void addMenuSeparator();
+    void openMenu(const QPoint &anchor);
     void closeMenu();
     void focusInput();
     void clearOutput();

@@ -6,6 +6,7 @@
 
 #include <QApplication>
 #include <QCheckBox>
+#include <QClipboard>
 #include <QCloseEvent>
 #include <QDBusConnection>
 #include <QDBusMessage>
@@ -567,6 +568,7 @@ void TerminalWindow::addTab(const QString &directory)
     });
     connect(page->view, &OutputView::input, page->session, &PtySession::write);
     connect(page->view, &OutputView::linkActivated, this, [](const QUrl &url) { QDesktopServices::openUrl(url); });
+    connect(page->view, &OutputView::contextMenuRequested, this, &TerminalWindow::showContextMenu);
     connect(page->view, &OutputView::bell, this, [this, page] { notifyBell(page); });
     connect(page->view, &OutputView::alternateScreenChanged, this, [this, page] {
         if (page == m_current) {
@@ -765,39 +767,15 @@ void TerminalWindow::toggleMenu()
         return;
     }
 
-    while (auto *item = m_menuItems->takeAt(0)) {
-        delete item->widget();
-        delete item;
-    }
+    clearMenu();
 
-    const auto addButton = [this](const QString &label) {
-        auto *button = new QPushButton(label, m_menuItems->parentWidget());
-        button->setCursor(Qt::PointingHandCursor);
-        button->setObjectName(QStringLiteral("menuItem"));
-        button->setFixedHeight(WindowMetrics::MenuItemHeight);
-        m_menuItems->addWidget(button);
-        return button;
-    };
-
-    const auto addSeparator = [this] {
-        auto *line = new QFrame(m_menuItems->parentWidget());
-        line->setObjectName(QStringLiteral("menuSeparator"));
-        line->setFixedHeight(1);
-        auto *holder = new QVBoxLayout;
-        holder->setContentsMargins(10, 4, 10, 4);
-        holder->addWidget(line);
-        auto *wrapper = new QWidget(m_menuItems->parentWidget());
-        wrapper->setLayout(holder);
-        m_menuItems->addWidget(wrapper);
-    };
-
-    auto *create = addButton(QStringLiteral("Nouvel onglet"));
+    auto *create = addMenuItem(QStringLiteral("Nouvel onglet"));
     create->setToolTip(NewTab.toString(QKeySequence::NativeText));
     connect(create, &QPushButton::clicked, this, [this] {
         closeMenu();
         newTab();
     });
-    auto *closeTab = addButton(QStringLiteral("Fermer l’onglet"));
+    auto *closeTab = addMenuItem(QStringLiteral("Fermer l’onglet"));
     closeTab->setToolTip(CloseTab.toString(QKeySequence::NativeText));
     closeTab->setEnabled(m_current != nullptr);
     connect(closeTab, &QPushButton::clicked, this, [this] {
@@ -805,35 +783,106 @@ void TerminalWindow::toggleMenu()
         requestCloseTab(m_current);
     });
 
-    addSeparator();
-    auto *search = addButton(QStringLiteral("Rechercher…"));
+    addMenuSeparator();
+    auto *search = addMenuItem(QStringLiteral("Rechercher…"));
     search->setToolTip(QStringLiteral("Ctrl+Maj+F"));
     search->setEnabled(m_current != nullptr);
     connect(search, &QPushButton::clicked, this, &TerminalWindow::showSearch);
 
-    auto *stop = addButton(QStringLiteral("Arrêter le processus…"));
+    auto *stop = addMenuItem(QStringLiteral("Arrêter le processus…"));
     stop->setEnabled(m_current && m_current->session->busy());
     connect(stop, &QPushButton::clicked, this, [this] {
         closeMenu();
         closeForegroundProcess();
     });
 
-    addSeparator();
-    auto *settings = addButton(QStringLiteral("Réglages…"));
+    addMenuSeparator();
+    auto *settings = addMenuItem(QStringLiteral("Réglages…"));
     connect(settings, &QPushButton::clicked, this, &TerminalWindow::showSettings);
-
-    m_menuItems->addStretch();
 
     // Aligné sous le bouton du menu, comme dans Nashi Files
     const QPoint anchor = m_menuButton->mapTo(this, QPoint(m_menuButton->width(), m_menuButton->height() + 8));
+    openMenu(anchor - QPoint(m_menu->width(), 0));
+    create->setFocus();
+}
+
+void TerminalWindow::showContextMenu(const QPoint &globalPosition)
+{
+    if (!m_current)
+        return;
+    closeMenu();
+    clearMenu();
+    OutputView *view = m_current->view;
+
+    const auto add = [this](const QString &label, const QString &shortcut, bool enabled, auto action) {
+        auto *button = addMenuItem(label);
+        button->setToolTip(shortcut);
+        button->setEnabled(enabled);
+        connect(button, &QPushButton::clicked, this, [this, action] {
+            closeMenu();
+            focusInput();
+            action();
+        });
+    };
+    add(QStringLiteral("Copier"), QStringLiteral("Ctrl+Maj+C"), view->hasSelection(),
+        [view] { view->copySelection(); });
+    add(QStringLiteral("Coller"), QStringLiteral("Ctrl+Maj+V"), !QApplication::clipboard()->text().isEmpty(),
+        [view] { view->paste(); });
+    add(QStringLiteral("Tout sélectionner"), {}, true, [view] { view->selectAll(); });
+    addMenuSeparator();
+    add(QStringLiteral("Rechercher…"), QStringLiteral("Ctrl+Maj+F"), true, [this] { showSearch(); });
+    add(QStringLiteral("Effacer l’affichage"), {}, !view->alternateScreen(), [this] { clearOutput(); });
+    addMenuSeparator();
+    add(QStringLiteral("Nouvel onglet"), NewTab.toString(QKeySequence::NativeText), true, [this] { newTab(); });
+    add(QStringLiteral("Fermer l’onglet"), CloseTab.toString(QKeySequence::NativeText), true,
+        [this] { requestCloseTab(m_current); });
+
+    openMenu(mapFromGlobal(globalPosition));
+}
+
+void TerminalWindow::clearMenu()
+{
+    while (auto *item = m_menuItems->takeAt(0)) {
+        delete item->widget();
+        delete item;
+    }
+}
+
+QPushButton *TerminalWindow::addMenuItem(const QString &label)
+{
+    auto *button = new QPushButton(label, m_menuItems->parentWidget());
+    button->setCursor(Qt::PointingHandCursor);
+    button->setObjectName(QStringLiteral("menuItem"));
+    button->setFixedHeight(WindowMetrics::MenuItemHeight);
+    m_menuItems->addWidget(button);
+    return button;
+}
+
+void TerminalWindow::addMenuSeparator()
+{
+    auto *line = new QFrame(m_menuItems->parentWidget());
+    line->setObjectName(QStringLiteral("menuSeparator"));
+    line->setFixedHeight(1);
+    auto *holder = new QVBoxLayout;
+    holder->setContentsMargins(10, 4, 10, 4);
+    holder->addWidget(line);
+    auto *wrapper = new QWidget(m_menuItems->parentWidget());
+    wrapper->setLayout(holder);
+    m_menuItems->addWidget(wrapper);
+}
+
+// Place le menu à partir de son coin haut gauche, sans sortir de la fenêtre.
+void TerminalWindow::openMenu(const QPoint &anchor)
+{
+    m_menuItems->addStretch();
     m_menuItems->activate();
     const QMargins insets = m_menu->contentsMargins() + m_menu->layout()->contentsMargins();
     const int menuHeight = m_menuItems->sizeHint().height() + insets.top() + insets.bottom();
-    m_menu->resize(m_menu->width(), qMin(menuHeight, height() - anchor.y() - 8));
-    m_menu->move(qMax(8, anchor.x() - m_menu->width()), anchor.y());
+    m_menu->resize(m_menu->width(), qMin(menuHeight, height() - 16));
+    m_menu->move(qBound(8, anchor.x(), qMax(8, width() - m_menu->width() - 8)),
+        qBound(8, anchor.y(), qMax(8, height() - m_menu->height() - 8)));
     m_menu->show();
     m_menu->raise();
-    create->setFocus();
 }
 
 void TerminalWindow::closeMenu()

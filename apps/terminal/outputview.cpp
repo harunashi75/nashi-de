@@ -606,6 +606,18 @@ void OutputView::copySelection() const
     QApplication::clipboard()->setText(text);
 }
 
+void OutputView::selectAll()
+{
+    // S'arrête à la dernière ligne écrite, sans les lignes vides de l'écran.
+    QList<int> columns;
+    int last = historySize() + m_rows - 1;
+    while (last >= 0 && rowText(last, columns).trimmed().isEmpty())
+        --last;
+    m_anchor = {};
+    m_selectionEnd = last < 0 ? QPoint() : QPoint(m_columns - 1, last);
+    viewport()->update();
+}
+
 QString OutputView::rowText(int row, QList<int> &columns) const
 {
     QString text;
@@ -751,6 +763,9 @@ void OutputView::mousePressEvent(QMouseEvent *event)
         const auto mods = modifiers(event->modifiers());
         vterm_mouse_move(m_terminal, pos.y(), pos.x(), mods);
         vterm_mouse_button(m_terminal, m_mouseButton, true, mods);
+    } else if (event->button() == Qt::RightButton) {
+        // Si un programme capte la souris, Maj+clic droit ouvre le menu.
+        emit contextMenuRequested(event->globalPosition().toPoint());
     } else if (event->button() == Qt::LeftButton) {
         m_anchor = m_selectionEnd = pos + QPoint(0, m_scrollRow);
         m_selecting = true;

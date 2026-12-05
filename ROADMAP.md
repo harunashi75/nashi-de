@@ -25,7 +25,7 @@ et dans une vraie session Nashi.
    de luminosité, appairage Bluetooth, Wi-Fi et imprimante quand une machine
    en a.
 2. Une semaine d'usage réel, en notant chaque retour dans le journal.
-3. Phase 2 : Alt maintenu et mosaïque à la souris dans la session.
+3. Phase 2 : mosaïque à la souris dans la session.
 4. Phase 3 : lister les dépendances (Ark compris), puis essai en machine
    virtuelle sans `plasma-desktop`.
 
@@ -151,11 +151,12 @@ et dans une vraie session Nashi.
       (Réglages › Affichage, format de KWin 6.8 : `kwinrc` et `knighttimerc` ;
       relecture par KWin vérifiée dans KWin virtuel, `tst_nightlight` ;
       couleurs réelles à voir dans la session)
-- [ ] **[T]** Alt+Tab, mosaïque et effets de KWin
-      — le 2026-12-05 dans KWin virtuel : « Walk Through Windows » invoqué,
-      effets chargés et retirés à la demande. Le sélecteur Nashi est chargé
-      sans erreur par `kwin-tabbox-preview`. Alt maintenu et mosaïque à la
-      souris à essayer dans la session.
+- [x] **[T]** Alt+Tab — le 2026-12-05 dans KWin virtuel (« Walk Through
+      Windows », sélecteur Nashi chargé sans erreur par
+      `kwin-tabbox-preview`), puis confirmé à l'usage le 2026-12-05.
+- [ ] **[T]** Mosaïque et effets de KWin
+      — le 2026-12-05 dans KWin virtuel : effets chargés et retirés à la
+      demande. Mosaïque à la souris à essayer dans la session.
 - [x] **[+]** Réglages et style Nashi pour Alt+Tab, mosaïque et effets
       — fait le 2026-12-05 (sélecteur Alt+Tab « Nashi » sans Plasma, par
       défaut dans la session ; page Réglages › Fenêtres, `tst_windowsettings`)

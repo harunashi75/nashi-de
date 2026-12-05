@@ -110,6 +110,8 @@ du code, de la compilation, des tests (8 suites réussies) et des journaux.
 - [ ] **[+]** Recherche dans le lanceur : fichiers, calculs, actions système
 - [x] **[+]** Visionneuse d'images — fait le 2026-12-04
       (Nashi Photos, testée hors écran)
+- [x] **[+]** Bloc-notes — fait le 2026-12-04
+      (Nashi Notes, testé hors écran ; saisie et usage réel à essayer)
 - [ ] **[+]** Éditeur de texte (application existante au début)
 - [x] **[+]** Lecteur PDF — fait le 2026-12-04
       (Nashi PDF, testé hors écran ; impression à essayer sur une vraie imprimante)

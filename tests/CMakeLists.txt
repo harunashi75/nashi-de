@@ -129,3 +129,7 @@ target_include_directories(tst_shot PRIVATE ${PROJECT_SOURCE_DIR}/apps/shot)
 target_link_libraries(tst_shot PRIVATE Qt6::Test Qt6::Gui Qt6::Qml Qt6::DBus KF6::GuiAddons)
 add_test(NAME shot COMMAND tst_shot)
 set_tests_properties(shot PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(tst_notes tst_notes.cpp)
+target_link_libraries(tst_notes PRIVATE nashi-notes-store Qt6::Test)
+add_test(NAME notes COMMAND tst_notes)

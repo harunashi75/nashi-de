@@ -166,3 +166,11 @@ add_executable(tst_windowsettings tst_windowsettings.cpp
 target_include_directories(tst_windowsettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
 target_link_libraries(tst_windowsettings PRIVATE Qt6::Test Qt6::DBus Qt6::Qml KF6::ConfigCore)
 add_test(NAME windowsettings COMMAND tst_windowsettings)
+
+add_executable(tst_windowrules tst_windowrules.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/windowrules.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/windowrules.h
+)
+target_include_directories(tst_windowrules PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
+target_link_libraries(tst_windowrules PRIVATE Qt6::Test Qt6::DBus Qt6::Qml KF6::ConfigCore KF6::Service)
+add_test(NAME windowrules COMMAND tst_windowrules)

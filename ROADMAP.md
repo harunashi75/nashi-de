@@ -128,7 +128,10 @@ du code, de la compilation, des tests (8 suites réussies) et des journaux.
 - [x] **[+]** Réglages et style Nashi pour Alt+Tab, mosaïque et effets
       — fait le 2026-12-05 (sélecteur Alt+Tab « Nashi » sans Plasma, par
       défaut dans la session ; page Réglages › Fenêtres, `tst_windowsettings`)
-- [ ] **[+]** Règles de fenêtres
+- [x] **[+]** Règles de fenêtres — fait le 2026-12-05 (Réglages › Fenêtres ›
+      Règles des applications : premier plan, agrandie, plein écran, sans
+      bordure, hors barre des tâches, bureau ; écrit `kwinrulesrc`. Règle
+      appliquée par KWin virtuel vérifiée, `tst_windowrules`)
 - [ ] **[+]** Gestes du pavé tactile
 - [x] **[+]** Recherche dans le lanceur : fichiers, calculs, actions système
       — fait le 2026-12-05 (calcul, actions et apps vus hors écran,

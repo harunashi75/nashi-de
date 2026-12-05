@@ -14,7 +14,7 @@ ColumnLayout {
 
     PageHeader {
         title: "Fenêtres"
-        subtitle: "Changement de fenêtre, mosaïque et effets"
+        subtitle: "Changement de fenêtre, mosaïque, effets et règles"
     }
 
     SectionLabel { text: "Changer de fenêtre (Alt+Tab)" }
@@ -150,6 +150,62 @@ ColumnLayout {
                 Accessible.name: "Fenêtres élastiques"
                 checked: page.options.wobbly === true
                 onToggled: value => WindowSettings.setOption("wobbly", value)
+            }
+        }
+    }
+
+    SectionLabel { text: "Règles des applications" }
+
+    WindowRuleDialog { id: ruleDialog }
+
+    SettingsGroup {
+        SettingRow {
+            title: "Règles"
+            description: WindowRules.rules.length === 0
+                ? "Par exemple : garder une app au premier plan, ou l’ouvrir sur un espace donné."
+                : WindowRules.rules.length + (WindowRules.rules.length === 1 ? " règle" : " règles")
+
+            NButton {
+                text: "＋ Ajouter"
+                onClicked: ruleDialog.edit({})
+            }
+        }
+
+        Repeater {
+            model: WindowRules.rules
+
+            delegate: SettingRow {
+                id: ruleRow
+
+                required property var modelData
+                readonly property var labels: ({
+                    above: "premier plan", maximize: "agrandie", fullscreen: "plein écran",
+                    noborder: "sans barre de titre", skiptaskbar: "hors du dock"
+                })
+
+                divider: true
+                title: modelData.appName
+                description: {
+                    const parts = Object.keys(labels).filter(key => modelData[key] === true).map(key => labels[key])
+                    if (modelData.desktop !== "") {
+                        const target = WindowRules.desktops.find(entry => entry.id === modelData.desktop)
+                        parts.push("sur " + (target ? target.label : "un autre espace"))
+                    }
+                    return parts.length > 0 ? parts.join(" · ") : "Règle avancée (faite dans Plasma)"
+                }
+
+                Row {
+                    spacing: 8
+
+                    NButton {
+                        text: "Modifier"
+                        onClicked: ruleDialog.edit(ruleRow.modelData)
+                    }
+                    NButton {
+                        text: "Supprimer"
+                        onClicked: WindowRules.remove(ruleRow.modelData.id)
+                    }
+                }
             }
         }
     }

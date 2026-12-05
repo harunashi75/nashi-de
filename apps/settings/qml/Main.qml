@@ -80,7 +80,7 @@ NWindow {
         { title: "Personnalisation", pages: [
             { id: "appearance", icon: "appearance", title: "Apparence", summary: "Thème, couleurs, fond d’écran", view: appearancePage },
             { id: "desktop", icon: "desktop", title: "Bureau et dock", summary: "Horloge, visibilité et position du dock", view: desktopPage },
-            { id: "windows", icon: "windows", title: "Fenêtres", summary: "Alt+Tab, mosaïque, effets", view: windowsPage }
+            { id: "windows", icon: "windows", title: "Fenêtres", summary: "Alt+Tab, mosaïque, effets, règles", view: windowsPage }
         ] },
         { title: "Connectivité", pages: [
             { id: "network", icon: "network", title: "Réseau", summary: "Wi-Fi, VPN, DNS et adresses IP", view: networkPage },

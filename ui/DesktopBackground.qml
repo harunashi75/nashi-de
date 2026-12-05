@@ -19,12 +19,21 @@ Item {
         !Theme.flowWallpaper && Theme.wallpaper !== "nashi"
         && !solidWallpaper && !gradientWallpaper
 
-    // Une fenêtre du bureau courant occupe presque tout l'écran
+    // Coin haut gauche de l'écran, en coordonnées globales
+    property real originX: 0
+    property real originY: 0
+
+    // Une fenêtre du bureau courant occupe presque tout cet écran
     readonly property bool covered: {
         const desktop = WorkspaceControl.desktopIds[WorkspaceControl.currentIndex]
-        return TaskManager.windows.some(window => !window.minimized
-            && (!desktop || window.desktops.length === 0 || window.desktops.includes(desktop))
-            && window.width >= width * 0.98 && window.height >= height * 0.8)
+        return TaskManager.windows.some(window => {
+            const centerX = window.x + window.width / 2 - originX
+            const centerY = window.y + window.height / 2 - originY
+            return !window.minimized
+                && (!desktop || window.desktops.length === 0 || window.desktops.includes(desktop))
+                && centerX >= 0 && centerX < width && centerY >= 0 && centerY < height
+                && window.width >= width * 0.98 && window.height >= height * 0.8
+        })
     }
 
     // Fond par défaut, partagé avec l'aperçu de Réglages

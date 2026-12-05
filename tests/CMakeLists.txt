@@ -182,3 +182,7 @@ add_executable(tst_gesturesettings tst_gesturesettings.cpp
 target_include_directories(tst_gesturesettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
 target_link_libraries(tst_gesturesettings PRIVATE Qt6::Test Qt6::DBus Qt6::Qml KF6::ConfigCore)
 add_test(NAME gesturesettings COMMAND tst_gesturesettings)
+
+add_executable(tst_screenorder tst_screenorder.cpp)
+target_link_libraries(tst_screenorder PRIVATE nashi-logic Qt6::Test)
+add_test(NAME screenorder COMMAND tst_screenorder)

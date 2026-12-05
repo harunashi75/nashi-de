@@ -82,15 +82,18 @@ private slots:
         ThemeManager settingsApp;
 
         QVERIFY(shell.desktopClock());
+        QVERIFY(shell.allScreens());
         QCOMPARE(shell.dockSize(), 48);
         QVERIFY(!shell.doNotDisturb());
         QVERIFY(shell.notificationBanners());
 
         settingsApp.setDesktopClock(false);
+        settingsApp.setAllScreens(false);
         settingsApp.setDockSize(80);
         settingsApp.setNotificationBanners(false);
 
         QTRY_VERIFY(!shell.desktopClock());
+        QTRY_VERIFY(!shell.allScreens());
         QTRY_COMPARE(shell.dockSize(), 64);
         QTRY_VERIFY(!shell.notificationBanners());
 

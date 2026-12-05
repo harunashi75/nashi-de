@@ -29,6 +29,7 @@
 #include "launchersearch.h"
 #include "managers/clipboardhistory.h"
 #include "managers/notificationmanager.h"
+#include "services/screenorder.h"
 #include "services/shortcutmanager.h"
 #include "services/trayservice.h"
 #include "systemstats.h"
@@ -193,4 +194,12 @@ struct ShortcutsSingleton : QmlSingleton<ShortcutManager>
     QML_FOREIGN(ShortcutManager)
     QML_SINGLETON
     QML_NAMED_ELEMENT(Shortcuts)
+};
+
+struct ScreenOrderSingleton : QmlSingleton<ScreenOrder>
+{
+    Q_GADGET
+    QML_FOREIGN(ScreenOrder)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(ScreenOrder)
 };

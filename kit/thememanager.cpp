@@ -287,6 +287,16 @@ void ThemeManager::setDesktopClock(bool visible)
     emit desktopClockChanged();
 }
 
+void ThemeManager::setAllScreens(bool all)
+{
+    if (m_allScreens == all)
+        return;
+
+    m_allScreens = all;
+    writePreference(QStringLiteral("desktop/allScreens"), all);
+    emit allScreensChanged();
+}
+
 int ThemeManager::dockSize() const
 {
     return m_dockSize;
@@ -420,6 +430,7 @@ void ThemeManager::reloadFromDisk()
     const bool oldTransparency = m_reduceTransparency;
     const bool oldMotion = m_reduceMotion;
     const bool oldDesktopClock = m_desktopClock;
+    const bool oldAllScreens = m_allScreens;
     const int oldDockSize = m_dockSize;
     const auto old_dockMode = m_dockMode;
     const auto old_dockPosition = m_dockPosition;
@@ -448,6 +459,9 @@ void ThemeManager::reloadFromDisk()
 
     if (m_desktopClock != oldDesktopClock)
         emit desktopClockChanged();
+
+    if (m_allScreens != oldAllScreens)
+        emit allScreensChanged();
 
     if (m_dockSize != oldDockSize)
         emit dockSizeChanged();
@@ -526,6 +540,7 @@ void ThemeManager::loadSettings()
         settings.value(QStringLiteral("accessibility/reduceMotion"), false).toBool();
 
     m_desktopClock = settings.value(QStringLiteral("desktop/clock"), true).toBool();
+    m_allScreens = settings.value(QStringLiteral("desktop/allScreens"), true).toBool();
     m_dockSize = qBound(36, settings.value(QStringLiteral("desktop/dockSize"), 48).toInt(), 64);
     m_dockMode = knownValue(settings.value(QStringLiteral("dock/mode")).toString(), dockModes);
     m_dockPosition = knownValue(settings.value(QStringLiteral("dock/position")).toString(), dockPositions);

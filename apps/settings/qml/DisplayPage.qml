@@ -175,6 +175,28 @@ ColumnLayout {
         }
     }
 
+    SectionLabel {
+        visible: page.enabledCount > 1
+        text: "Plusieurs écrans"
+    }
+
+    SettingsGroup {
+        visible: page.enabledCount > 1
+
+        SettingRow {
+            title: "Barre et dock sur tous les écrans"
+            description: ThemeManager.allScreens
+                ? "Chaque écran a sa barre et son dock ; les panneaux s'ouvrent sur l'écran utilisé"
+                : "Barre et dock sur l'écran principal seulement ; le fond d'écran reste sur tous les écrans"
+
+            NSwitch {
+                Accessible.name: "Barre et dock sur tous les écrans"
+                checked: ThemeManager.allScreens
+                onToggled: value => ThemeManager.allScreens = value
+            }
+        }
+    }
+
     SectionLabel { text: "Luminosité" }
 
     SettingsGroup {

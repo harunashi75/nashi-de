@@ -73,6 +73,8 @@ class ThemeManager : public QObject
     )
 
     Q_PROPERTY(bool desktopClock READ desktopClock WRITE setDesktopClock NOTIFY desktopClockChanged)
+    // Barre et dock aussi sur les écrans secondaires
+    Q_PROPERTY(bool allScreens READ allScreens WRITE setAllScreens NOTIFY allScreensChanged)
     Q_PROPERTY(int dockSize READ dockSize WRITE setDockSize NOTIFY dockSizeChanged)
     // Dock : visibilité, bord de l'écran, mode panneau, apps ouvertes
     Q_PROPERTY(QString dockMode READ dockMode WRITE setDockMode NOTIFY dockModeChanged)
@@ -109,6 +111,8 @@ public:
 
     bool desktopClock() const;
     void setDesktopClock(bool visible);
+    bool allScreens() const { return m_allScreens; }
+    void setAllScreens(bool all);
     int dockSize() const;
     void setDockSize(int size);
     QString dockMode() const;
@@ -145,6 +149,7 @@ signals:
     void reduceTransparencyChanged();
     void reduceMotionChanged();
     void desktopClockChanged();
+    void allScreensChanged();
     void dockSizeChanged();
     void dockModeChanged();
     void dockPositionChanged();
@@ -165,6 +170,7 @@ private:
     bool m_reduceTransparency = false;
     bool m_reduceMotion = false;
     bool m_desktopClock = true;
+    bool m_allScreens = true;
     int m_dockSize = 48;
     QString m_dockMode = QStringLiteral("always");
     QString m_dockPosition = QStringLiteral("bottom");

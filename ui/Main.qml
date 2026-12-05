@@ -9,6 +9,67 @@ import NashiKit
 Window {
     id: rootWindow
 
+    // Écran principal choisi dans Réglages › Affichage (sinon le premier).
+    // main.cpp recrée l'interface quand il change ou quand un écran
+    // apparaît ou disparaît.
+    readonly property var primaryScreen:
+        screenNamed(ScreenOrder.primaryName) ?? Qt.application.screens[0] ?? null
+
+    // Écran où s'ouvrent les panneaux passagers : celui de la barre ou du
+    // dock cliqué, ou l'écran actif pour un raccourci clavier
+    property var panelScreen: primaryScreen
+
+    // Le dock de l'écran des panneaux reste sorti pendant ces panneaux
+    readonly property bool dockHeld: statusPanel.page === "dock" || windowPicker.visible
+
+    function screenNamed(name) {
+        const screens = Qt.application.screens
+        for (let i = 0; i < screens.length; ++i) {
+            if (name && screens[i].name === name)
+                return screens[i]
+        }
+        return null
+    }
+
+    function secondaryScreens() {
+        const screens = Qt.application.screens
+        const result = []
+        for (let i = 0; i < screens.length; ++i) {
+            if (primaryScreen && screens[i].name !== primaryScreen.name)
+                result.push(screens[i])
+        }
+        return result
+    }
+
+    // QScreen d'un écran de Qt.application.screens, pour layer-shell :
+    // c'est lui qui choisit la sortie de la surface
+    function layerScreen(screen) {
+        return screen ? ScreenOrder.screen(screen.name) : null
+    }
+
+    function isPanelScreen(screen) {
+        return panelScreen !== null && screen !== null && panelScreen.name === screen.name
+    }
+
+    // Déplace les panneaux sur screen (fermés d'abord : une surface
+    // layer-shell ne change pas d'écran une fois ouverte)
+    function useScreen(screen) {
+        if (!screen || isPanelScreen(screen))
+            return
+        closeTransientSurfaces()
+        popups.dismissToast()
+        windowPicker.close()
+        panelScreen = screen
+    }
+
+    // Écran actif selon KWin : là où s'ouvrent les panneaux appelés au
+    // clavier
+    function activeScreen() {
+        return screenNamed(ScreenOrder.activeName()) ?? primaryScreen
+    }
+
+    screen: primaryScreen
+    LayerShell.Window.screen: layerScreen(primaryScreen)
     width: screen ? screen.width : 800
     height: screen ? screen.height : 600
     visible: true
@@ -42,10 +103,7 @@ Window {
 
         acceptedButtons: Qt.RightButton
 
-        onPressed: function(mouse) {
-            closeTransientSurfaces()
-            desktopMenu.openAt(mouse.x, mouse.y)
-        }
+        onPressed: mouse => rootWindow.openDesktopMenu(mouse.x, mouse.y, rootWindow.primaryScreen)
     }
 
     // ============================================================
@@ -77,8 +135,10 @@ Window {
         launcherWindow.close()
     }
 
-    // Déclencheurs de la barre du haut : un seul panneau à la fois
-    function toggleStatusPanel(page) {
+    // Déclencheurs de la barre du haut : un seul panneau à la fois.
+    // screen : écran de la barre cliquée (principal par défaut).
+    function toggleStatusPanel(page, screen) {
+        useScreen(screen ?? primaryScreen)
         desktopMenu.close()
         trayPopup.closeTray()
         popups.closeAll()
@@ -87,18 +147,56 @@ Window {
         statusPanel.toggle(page)
     }
 
-    function openNotificationsPanel() {
+    function openNotificationsPanel(screen) {
+        useScreen(screen ?? primaryScreen)
         trayPopup.closeTray()
         statusPanel.close()
         launcherWindow.close()
         popups.toggleNotifications()
     }
 
-    function toggleLauncher() {
+    function toggleLauncher(screen) {
+        useScreen(screen ?? primaryScreen)
         trayPopup.closeTray()
         statusPanel.close()
         popups.closeAll()
         launcherWindow.toggle()
+    }
+
+    function toggleTrayOverflow(screen) {
+        useScreen(screen ?? primaryScreen)
+        trayPopup.toggleItems()
+    }
+
+    function openDesktopMenu(x, y, screen) {
+        useScreen(screen ?? primaryScreen)
+        closeTransientSurfaces()
+        desktopMenu.openAt(x, y)
+    }
+
+    function openDockMenu(app, screen) {
+        useScreen(screen ?? primaryScreen)
+        closeTransientSurfaces()
+        statusPanel.openDockMenu(app)
+    }
+
+    function openWindowPicker(windows, appName, appIcon, desktopId, screen) {
+        useScreen(screen ?? primaryScreen)
+        windowPicker.open(windows, appName, appIcon, desktopId)
+    }
+
+    // Écrans secondaires : fond, barre et dock (ScreenDesktop.qml).
+    // Les fenêtres placées sur un écran précis n'ont pas de parent
+    // transitoire : Qt leur imposerait l'écran de celle-ci.
+    Instantiator {
+        model: rootWindow.secondaryScreens()
+
+        delegate: ScreenDesktop {
+            required property var modelData
+
+            desktop: rootWindow
+            screenInfo: modelData
+        }
     }
 
     // Haut : barre en pilule (bureaux, date et heure, notifications,
@@ -107,14 +205,20 @@ Window {
         id: topBar
 
         shell: rootWindow
+        transientParent: null
+        screen: rootWindow.primaryScreen
+        LayerShell.Window.screen: rootWindow.layerScreen(rootWindow.primaryScreen)
 
         onOpenPanel: page => toggleStatusPanel(page)
         onOpenNotifications: openNotificationsPanel()
-        onShowTrayOverflow: trayPopup.toggleItems()
+        onShowTrayOverflow: toggleTrayOverflow()
     }
 
     TrayPopupWindow {
         id: trayPopup
+        transientParent: null
+        screen: rootWindow.panelScreen
+        LayerShell.Window.screen: rootWindow.layerScreen(rootWindow.panelScreen)
         topOffset: topBar.barBottom + 14
         overflowItems: topBar.trayOverflow
         onOpened: {
@@ -128,6 +232,9 @@ Window {
     // Notifications : sous la barre, à droite
     PopupsWindow {
         id: popups
+        transientParent: null
+        screen: rootWindow.panelScreen
+        LayerShell.Window.screen: rootWindow.layerScreen(rootWindow.panelScreen)
 
         topOffset: topBar.barBottom + 14
         rightOffset: topBar.sideGap
@@ -163,6 +270,9 @@ Window {
     // Lanceur : au-dessus du dock (maquette : bottom 90px)
     LauncherWindow {
         id: launcherWindow
+        transientParent: null
+        screen: rootWindow.panelScreen
+        LayerShell.Window.screen: rootWindow.layerScreen(rootWindow.panelScreen)
 
         bottomOffset: mainDock.reservedZone + 8
     }
@@ -172,11 +282,11 @@ Window {
         target: Shortcuts
 
         function onClipboardRequested() {
-            rootWindow.toggleStatusPanel("clipboard")
+            rootWindow.toggleStatusPanel("clipboard", rootWindow.activeScreen())
         }
 
         function onLauncherRequested() {
-            rootWindow.toggleLauncher()
+            rootWindow.toggleLauncher(rootWindow.activeScreen())
         }
 
         // Touches de volume du clavier (composant KDE « kmix »)
@@ -209,6 +319,9 @@ Window {
 
     HardwareOsdWindow {
         id: hardwareOsd
+        transientParent: null
+        screen: rootWindow.primaryScreen
+        LayerShell.Window.screen: rootWindow.layerScreen(rootWindow.primaryScreen)
 
         bottomOffset: mainDock.reservedZone
     }
@@ -216,17 +329,26 @@ Window {
     // Menu du clic droit sur le bureau
     DesktopMenuWindow {
         id: desktopMenu
+        transientParent: null
+        screen: rootWindow.panelScreen
+        LayerShell.Window.screen: rootWindow.layerScreen(rootWindow.panelScreen)
 
         onRefreshRequested: AppListModel.loadApplications()
     }
 
     PickerWindow {
         id: windowPicker
+        transientParent: null
+        screen: rootWindow.panelScreen
+        LayerShell.Window.screen: rootWindow.layerScreen(rootWindow.panelScreen)
     }
 
     // Paramètres rapides (bouton d'état de la barre du haut)
     StatusPanelWindow {
         id: statusPanel
+        transientParent: null
+        screen: rootWindow.panelScreen
+        LayerShell.Window.screen: rootWindow.layerScreen(rootWindow.panelScreen)
 
         topOffset: topBar.barBottom + 14
 
@@ -238,20 +360,16 @@ Window {
         id: mainDock
 
         shell: rootWindow
-        holdOpen: statusPanel.page === "dock" || windowPicker.visible
+        transientParent: null
+        screen: rootWindow.primaryScreen
+        LayerShell.Window.screen: rootWindow.layerScreen(rootWindow.primaryScreen)
+        holdOpen: rootWindow.dockHeld && rootWindow.isPanelScreen(rootWindow.primaryScreen)
 
         onToggleLauncher: rootWindow.toggleLauncher()
 
-        onContextRequested: app => {
-            rootWindow.closeTransientSurfaces()
-            statusPanel.openDockMenu(app)
-        }
+        onContextRequested: app => rootWindow.openDockMenu(app)
 
-        onWindowPickerRequested:
-            function(windows, appName, appIcon, desktopId) {
-                windowPicker.open(
-                    windows, appName, appIcon, desktopId
-                )
-            }
+        onWindowPickerRequested: (windows, appName, appIcon, desktopId) =>
+            rootWindow.openWindowPicker(windows, appName, appIcon, desktopId)
     }
 }

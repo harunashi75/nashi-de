@@ -15,6 +15,7 @@
 #include <QStandardPaths>
 
 #include "applauncher.h"
+#include "services/screenorder.h"
 #include "appscanner.h"
 #include "controls/audiocontrol.h"
 #include "controls/networkcontrol.h"
@@ -106,6 +107,8 @@ int main(int argc, char *argv[])
 
     AppLauncher appLauncher;
     LauncherSearch launcherSearch;
+    ScreenOrder screenOrder;
+    screenOrder.load();
     AppListModel appListModel;
     AppFilterModel appFilterModel;
     AppSearchModel appSearchModel;
@@ -204,6 +207,7 @@ int main(int argc, char *argv[])
     // n'est pas exposé : c'est un service D-Bus.
     AppLauncherSingleton::setInstance(&appLauncher);
     LauncherSearchSingleton::setInstance(&launcherSearch);
+    ScreenOrderSingleton::setInstance(&screenOrder);
     AppListModelSingleton::setInstance(&appListModel);
     AppFilterModelSingleton::setInstance(&appFilterModel);
     AppSearchModelSingleton::setInstance(&appSearchModel);
@@ -236,6 +240,8 @@ int main(int argc, char *argv[])
     QObject::connect(&app, &QGuiApplication::screenAdded, &screenChange, scheduleScreenUpdate);
     QObject::connect(&app, &QGuiApplication::screenRemoved, &screenChange, scheduleScreenUpdate);
     QObject::connect(&app, &QGuiApplication::primaryScreenChanged, &screenChange, scheduleScreenUpdate);
+    // Écran principal changé dans Réglages › Affichage
+    QObject::connect(&screenOrder, &ScreenOrder::primaryChanged, &screenChange, scheduleScreenUpdate);
     QObject::connect(&screenChange, &QTimer::timeout, &app, [&] {
         const auto *screen = app.primaryScreen();
         if (!screen || (app.platformName() == QStringLiteral("wayland") && screen->name().isEmpty()))

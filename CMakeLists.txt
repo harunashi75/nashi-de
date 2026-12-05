@@ -29,6 +29,7 @@ find_package(KF6Service REQUIRED)
 find_package(KF6KIO REQUIRED)
 find_package(KF6GlobalAccel REQUIRED)
 find_package(KF6GuiAddons REQUIRED)
+find_package(KF6Screen REQUIRED)
 
 # REQUIRES 6.5 : les modules QML sont embarqués sous qrc:/qt/qml/,
 # chemin d'import par défaut. Sans ça, le qmldir finit sous :/NashiUI/
@@ -84,6 +85,10 @@ add_library(nashi-logic STATIC
     # Recherche du lanceur : calculs et fichiers
     src/launchersearch.h
     src/launchersearch.cpp
+
+    # Écran principal et ordre des écrans du shell
+    src/services/screenorderlogic.h
+    src/services/screenorderlogic.cpp
 )
 
 target_include_directories(nashi-logic
@@ -137,6 +142,9 @@ qt_add_executable(nashi-desktop
     src/services/shortcutmanager.h
     src/services/shortcutmanager.cpp
 
+    src/services/screenorder.h
+    src/services/screenorder.cpp
+
 
     src/services/trayservice.h
     src/services/trayservice.cpp
@@ -168,6 +176,7 @@ qt_add_qml_module(nashi-desktop
         ui/HardwareOsdWindow.qml
         ui/DesktopMenuWindow.qml
         ui/TopWindow.qml
+        ui/ScreenDesktop.qml
         ui/TrayPopupWindow.qml
         ui/panel/TrayButton.qml
         ui/PanelToolTip.qml
@@ -203,6 +212,9 @@ target_include_directories(nashi-desktop
         ${CMAKE_CURRENT_SOURCE_DIR}/session
 )
 
+# Les en-têtes de libkscreen (ScreenOrder) demandent C++20
+target_compile_features(nashi-desktop PRIVATE cxx_std_20)
+
 target_link_libraries(nashi-desktop
     PRIVATE
         nashi-logic
@@ -220,6 +232,7 @@ target_link_libraries(nashi-desktop
         KF6::KIOGui
         KF6::GlobalAccel
         KF6::GuiAddons
+        KF6::Screen
 )
 
 # ============================================================

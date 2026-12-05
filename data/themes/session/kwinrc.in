@@ -5,3 +5,7 @@ theme[$i]=__aurorae__svg__Nashi
 # Alt+Tab : sélecteur Nashi par défaut (modifiable dans Réglages › Fenêtres)
 [TabBox]
 LayoutName=nashi
+
+# Gestes du pavé tactile de Nashi (modifiables dans Réglages › Clavier et souris)
+[Plugins]
+nashi-gesturesEnabled=true

@@ -20,7 +20,7 @@ ColumnLayout {
 
     PageHeader {
         title: "Clavier et souris"
-        subtitle: "Disposition, vitesse, pavé tactile"
+        subtitle: "Disposition, vitesse, pavé tactile, gestes"
     }
 
     ErrorBanner { id: errorBanner }
@@ -147,6 +147,41 @@ ColumnLayout {
                     Accessible.name: option.title
                     checked: page.pointer[option.modelData.key] ?? false
                     onToggled: value => InputSettings.setPointerProperty(page.pointer.id, option.modelData.key, value)
+                }
+            }
+        }
+    }
+
+    SectionLabel { text: "Gestes du pavé tactile" }
+
+    SettingsGroup {
+        SettingRow {
+            title: "Gestes Nashi"
+            description: "Quatre doigts vers le haut ouvrent toujours la vue d'ensemble, vers la gauche ou la droite ils changent de bureau"
+
+            NSwitch {
+                Accessible.name: "Gestes Nashi"
+                checked: GestureSettings.enabled
+                onToggled: value => GestureSettings.enabled = value
+            }
+        }
+
+        Repeater {
+            model: GestureSettings.gestures
+
+            SettingRow {
+                id: gesture
+
+                required property var modelData
+                divider: true
+                enabled: GestureSettings.enabled
+                title: modelData.label
+
+                SettingCombo {
+                    Accessible.name: gesture.title
+                    model: GestureSettings.choices
+                    selectedId: GestureSettings.actions[gesture.modelData.id] ?? "none"
+                    onChosen: id => GestureSettings.setAction(gesture.modelData.id, id)
                 }
             }
         }

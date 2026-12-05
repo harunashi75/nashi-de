@@ -371,6 +371,11 @@ install(DIRECTORY kwin/nashi-bridge
     DESTINATION ${NASHI_DATA_DIR}/kwin
 )
 
+# Gestes du pavé tactile, activés par la session (session-config/kwinrc)
+install(DIRECTORY kwin/scripts/nashi-gestures
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/scripts
+)
+
 # Sélecteur de fenêtres (Alt+Tab) sans dépendance à Plasma
 install(DIRECTORY kwin/tabbox/nashi
     DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/tabbox

@@ -132,7 +132,11 @@ du code, de la compilation, des tests (8 suites réussies) et des journaux.
       Règles des applications : premier plan, agrandie, plein écran, sans
       bordure, hors barre des tâches, bureau ; écrit `kwinrulesrc`. Règle
       appliquée par KWin virtuel vérifiée, `tst_windowrules`)
-- [ ] **[+]** Gestes du pavé tactile
+- [x] **[+]** Gestes du pavé tactile — fait le 2026-12-05 (script KWin
+      `nashi-gestures` : 3 doigts vers le haut ou le bas, pincement à
+      4 doigts ; action choisie dans Réglages › Clavier et souris. Actions,
+      chargement et retrait vérifiés dans KWin virtuel, `tst_gesturesettings` ;
+      vrais gestes à essayer sur un pavé tactile)
 - [x] **[+]** Recherche dans le lanceur : fichiers, calculs, actions système
       — fait le 2026-12-05 (calcul, actions et apps vus hors écran,
       `tst_launchersearch` ; ouverture des fichiers à essayer dans la session)

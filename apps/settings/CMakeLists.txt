@@ -45,6 +45,8 @@ qt_add_executable(nashi-settings
 
     windowrules.h
     windowrules.cpp
+    gesturesettings.h
+    gesturesettings.cpp
 
     wallpaperlibrary.h
     wallpaperlibrary.cpp

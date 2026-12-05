@@ -1,0 +1,17 @@
+{
+    "KPlugin": {
+        "Id": "nashi-gestures",
+        "Name": "Nashi Gestures",
+        "Description": "Touchpad gestures of the Nashi desktop",
+        "Version": "1.0",
+        "License": "GPL-3.0-or-later",
+        "Authors": [
+            {
+                "Name": "Nashi"
+            }
+        ]
+    },
+    "X-Plasma-API": "declarativescript",
+    "X-Plasma-MainScript": "ui/main.qml",
+    "KPackageStructure": "KWin/Script"
+}

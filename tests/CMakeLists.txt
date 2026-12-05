@@ -174,3 +174,11 @@ add_executable(tst_windowrules tst_windowrules.cpp
 target_include_directories(tst_windowrules PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
 target_link_libraries(tst_windowrules PRIVATE Qt6::Test Qt6::DBus Qt6::Qml KF6::ConfigCore KF6::Service)
 add_test(NAME windowrules COMMAND tst_windowrules)
+
+add_executable(tst_gesturesettings tst_gesturesettings.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/gesturesettings.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/gesturesettings.h
+)
+target_include_directories(tst_gesturesettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
+target_link_libraries(tst_gesturesettings PRIVATE Qt6::Test Qt6::DBus Qt6::Qml KF6::ConfigCore)
+add_test(NAME gesturesettings COMMAND tst_gesturesettings)

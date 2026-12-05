@@ -33,13 +33,30 @@ Rectangle {
 
         spacing: 0
 
-        Text {
+        // Titre, et accès aux Réglages au-dessus de la colonne de droite
+        RowLayout {
+            Layout.fillWidth: true
             Layout.bottomMargin: 12
 
-            text: "Réglages rapides"
-            color: Theme.textColor
-            font.pixelSize: 20
-            font.weight: Font.Bold
+            Text {
+                Layout.fillWidth: true
+
+                text: "Réglages rapides"
+                color: Theme.textColor
+                font.pixelSize: 20
+                font.weight: Font.Bold
+            }
+
+            PanelButton {
+                Accessible.name: "Réglages"
+                iconName: "preferences-system-symbolic"
+                implicitWidth: 44
+
+                onClicked: {
+                    root.closeRequested()
+                    AppLauncher.openSettings("")
+                }
+            }
         }
 
         // ========================================================
@@ -150,7 +167,6 @@ Rectangle {
         Rectangle {
             Layout.fillWidth: true
             Layout.topMargin: 10
-            Layout.bottomMargin: 10
 
             implicitHeight: sliders.implicitHeight + 30
 
@@ -206,7 +222,7 @@ Rectangle {
 
             visible: !!player.name
             Layout.fillWidth: true
-            Layout.bottomMargin: 10
+            Layout.topMargin: 10
             spacing: 4
 
             ColumnLayout {
@@ -253,36 +269,20 @@ Rectangle {
             }
         }
 
-        // ========================================================
-        // Batterie et Réglages (maquette : .row)
-        // ========================================================
-
-        RowLayout {
+        // Batterie, sur les machines qui en ont une
+        Text {
+            Layout.topMargin: 10
+            visible: !!PowerControl && PowerControl.batteryAvailable
             Layout.fillWidth: true
 
-            Text {
-                Layout.fillWidth: true
+            text: visible
+                ? "Batterie · " + PowerControl.batteryPercent + " %"
+                    + (PowerControl.batteryCharging ? " · en charge" : "")
+                : ""
 
-                text: PowerControl && PowerControl.batteryAvailable
-                    ? "Batterie · " + PowerControl.batteryPercent + " %"
-                        + (PowerControl.batteryCharging ? " · en charge" : "")
-                    : "Sur secteur"
-
-                color: Theme.mutedTextColor
-                font.pixelSize: 13
-            }
-
-            PanelButton {
-                iconName: "preferences-system-symbolic"
-                implicitWidth: 44
-
-                onClicked: {
-                    root.closeRequested()
-                    AppLauncher.openSettings("")
-                }
-            }
+            color: Theme.mutedTextColor
+            font.pixelSize: 13
         }
-
     }
 
     component MediaButton: ShellButton {

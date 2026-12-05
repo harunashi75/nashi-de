@@ -70,12 +70,16 @@ Rectangle {
                 }
             }
 
-            // Tuiles carrées de taille fixe, ajoutées l'une après l'autre
+            // Tuiles ajoutées l'une après l'autre ; leur taille ne dépend pas
+            // de leur nombre
             Flow {
                 id: spaces
 
-                // Deux tuiles par ligne au minimum sur un panneau étroit
-                readonly property real side: Math.max(0, Math.min(170, (width - spacing) / 2))
+                // Cinq tuiles remplissent la largeur : quatre rangées pour les
+                // 20 bureaux. Deux seulement sur un panneau étroit.
+                readonly property int columns: overview.width < 650 ? 2 : 5
+                readonly property real tileWidth:
+                    Math.max(0, Math.floor((width - (columns - 1) * spacing) / columns))
 
                 Layout.fillWidth: true
                 spacing: 12
@@ -91,8 +95,8 @@ Rectangle {
                         readonly property bool current: index === WorkspaceControl.currentIndex
                         readonly property var windows: overview.windowsOn(modelData)
 
-                        width: spaces.side
-                        height: spaces.side
+                        width: spaces.tileWidth
+                        height: 170
                         padding: 12
                         text: "Espace " + (index + 1)
                         Accessible.checkable: true

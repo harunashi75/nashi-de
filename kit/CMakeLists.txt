@@ -34,6 +34,7 @@ qt_add_qml_module(nashi-kit
         icons/settings-region.svg
         icons/settings-default-apps.svg
         icons/settings-updates.svg
+        icons/settings-windows.svg
         icons/settings-sound.svg
         icons/settings-notifications.svg
         icons/settings-power.svg

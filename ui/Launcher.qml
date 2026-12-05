@@ -41,6 +41,7 @@ Rectangle {
         { id: "overview", title: "Vue d’ensemble", subtitle: "Fenêtres et espaces de travail", glyph: "shell-overview", keywords: "vue ensemble overview espaces travail bureaux fenetres", available: true },
         { id: "settings:appearance", title: "Apparence", subtitle: "Réglages", glyph: "settings-appearance", keywords: "apparence theme couleurs accent fond ecran wallpaper", available: true },
         { id: "settings:desktop", title: "Bureau et dock", subtitle: "Réglages", glyph: "settings-desktop", keywords: "bureau dock horloge", available: true },
+        { id: "settings:windows", title: "Fenêtres", subtitle: "Réglages", glyph: "settings-windows", keywords: "fenetres alt tab mosaique effets coin actif", available: true },
         { id: "settings:network", title: "Réseau", subtitle: "Réglages", glyph: "settings-network", keywords: "reseau wifi internet vpn ethernet", available: true },
         { id: "settings:bluetooth", title: "Bluetooth", subtitle: "Réglages", glyph: "settings-bluetooth", keywords: "bluetooth appareils casque", available: true },
         { id: "settings:display", title: "Affichage", subtitle: "Réglages", glyph: "settings-display", keywords: "affichage ecran ecrans resolution echelle luminosite veilleuse", available: true },

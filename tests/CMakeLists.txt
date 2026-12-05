@@ -158,3 +158,11 @@ add_executable(tst_nightlight tst_nightlight.cpp
 target_include_directories(tst_nightlight PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
 target_link_libraries(tst_nightlight PRIVATE Qt6::Test Qt6::DBus Qt6::Qml KF6::ConfigCore)
 add_test(NAME nightlight COMMAND tst_nightlight)
+
+add_executable(tst_windowsettings tst_windowsettings.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/windowsettings.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/windowsettings.h
+)
+target_include_directories(tst_windowsettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
+target_link_libraries(tst_windowsettings PRIVATE Qt6::Test Qt6::DBus Qt6::Qml KF6::ConfigCore)
+add_test(NAME windowsettings COMMAND tst_windowsettings)

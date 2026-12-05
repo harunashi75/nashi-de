@@ -40,6 +40,9 @@ qt_add_executable(nashi-settings
     nightlightsettings.h
     nightlightsettings.cpp
 
+    windowsettings.h
+    windowsettings.cpp
+
     wallpaperlibrary.h
     wallpaperlibrary.cpp
 
@@ -71,6 +74,7 @@ qt_add_qml_module(nashi-settings
         qml/SettingCombo.qml
         qml/SettingSlider.qml
         qml/DisplayPage.qml
+        qml/WindowsPage.qml
         qml/ScreenArrangement.qml
         qml/PowerPage.qml
         qml/StartupPage.qml

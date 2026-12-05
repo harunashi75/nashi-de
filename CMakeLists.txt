@@ -371,6 +371,11 @@ install(DIRECTORY kwin/nashi-bridge
     DESTINATION ${NASHI_DATA_DIR}/kwin
 )
 
+# Sélecteur de fenêtres (Alt+Tab) sans dépendance à Plasma
+install(DIRECTORY kwin/tabbox/nashi
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/tabbox
+)
+
 # Schémas appliqués aux applications KDE par le changement de thème
 install(FILES
         data/color-schemes/NashiDark.colors

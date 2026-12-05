@@ -121,7 +121,13 @@ du code, de la compilation, des tests (8 suites réussies) et des journaux.
       relecture par KWin vérifiée dans KWin virtuel, `tst_nightlight` ;
       couleurs réelles à voir dans la session)
 - [ ] **[T]** Alt+Tab, mosaïque et effets de KWin
-- [ ] **[+]** Réglages et style Nashi pour Alt+Tab, mosaïque et effets
+      — le 2026-12-05 dans KWin virtuel : « Walk Through Windows » invoqué,
+      effets chargés et retirés à la demande. Le sélecteur Nashi est chargé
+      sans erreur par `kwin-tabbox-preview`. Alt maintenu et mosaïque à la
+      souris à essayer dans la session.
+- [x] **[+]** Réglages et style Nashi pour Alt+Tab, mosaïque et effets
+      — fait le 2026-12-05 (sélecteur Alt+Tab « Nashi » sans Plasma, par
+      défaut dans la session ; page Réglages › Fenêtres, `tst_windowsettings`)
 - [ ] **[+]** Règles de fenêtres
 - [ ] **[+]** Gestes du pavé tactile
 - [x] **[+]** Recherche dans le lanceur : fichiers, calculs, actions système

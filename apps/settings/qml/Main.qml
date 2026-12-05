@@ -79,7 +79,8 @@ NWindow {
     readonly property var groups: [
         { title: "Personnalisation", pages: [
             { id: "appearance", icon: "appearance", title: "Apparence", summary: "Thème, couleurs, fond d’écran", view: appearancePage },
-            { id: "desktop", icon: "desktop", title: "Bureau et dock", summary: "Horloge, visibilité et position du dock", view: desktopPage }
+            { id: "desktop", icon: "desktop", title: "Bureau et dock", summary: "Horloge, visibilité et position du dock", view: desktopPage },
+            { id: "windows", icon: "windows", title: "Fenêtres", summary: "Alt+Tab, mosaïque, effets", view: windowsPage }
         ] },
         { title: "Connectivité", pages: [
             { id: "network", icon: "network", title: "Réseau", summary: "Wi-Fi, VPN, DNS et adresses IP", view: networkPage },
@@ -309,6 +310,7 @@ NWindow {
     Component { id: shortcutsPage; ShortcutsPage {} }
     Component { id: accessibilityPage; AccessibilityPage {} }
     Component { id: desktopPage; DesktopPage {} }
+    Component { id: windowsPage; WindowsPage {} }
     Component { id: notificationsPage; NotificationsPage {} }
     Component {
         id: keyboardPage

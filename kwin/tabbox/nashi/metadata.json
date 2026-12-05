@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "KWin/WindowSwitcher",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Nashi DE"
+            }
+        ],
+        "Description": "Window switcher of the Nashi desktop: window thumbnails on a rounded panel",
+        "Description[fr]": "Sélecteur de fenêtres de Nashi : vignettes des fenêtres sur un panneau arrondi",
+        "Icon": "preferences-system-windows-switcher-thumbnail-grid",
+        "Id": "nashi",
+        "License": "GPL",
+        "Name": "Nashi",
+        "Name[fr]": "Nashi"
+    },
+    "X-Plasma-API": "declarativeappletscript"
+}

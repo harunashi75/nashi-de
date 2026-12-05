@@ -62,6 +62,11 @@ qt_add_executable(nashi-settings
 
     accountsettings.h
     accountsettings.cpp
+
+    autostartsettings.h
+    autostartsettings.cpp
+    ${PROJECT_SOURCE_DIR}/src/services/autostartrules.h
+    ${PROJECT_SOURCE_DIR}/src/services/autostartrules.cpp
 )
 
 qt_add_qml_module(nashi-settings
@@ -110,6 +115,7 @@ qt_add_qml_module(nashi-settings
         qml/PasswordDialog.qml
         qml/NewUserDialog.qml
         qml/UserDialog.qml
+        qml/AutostartAppDialog.qml
 )
 
 qt_add_resources(nashi-settings "nashi_settings_icon"

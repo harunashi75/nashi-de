@@ -10,6 +10,5 @@ class StartupSettings : public QObject
     QML_SINGLETON
 
 public:
-    Q_INVOKABLE bool openAutostart();
     Q_INVOKABLE bool openLogin();
 };

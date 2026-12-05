@@ -200,7 +200,11 @@ et dans une vraie session Nashi.
       polkit : photo, nom, mot de passe, administrateur, création et
       suppression ; `tst_accountsettings` sur un faux service, validé à
       l'usage dans la session)
-- [ ] Démarrage automatique : page Nashi à la place de `kcm_autostart`
+- [x] Démarrage automatique : page Nashi à la place de `kcm_autostart`
+      — fait le 2026-12-05 (Réglages › Démarrage : interrupteur par
+      application, ajout d'une application ou d'un script, retrait ; mêmes
+      règles que la session, `autostartrules.cpp` ; `tst_autostartsettings`,
+      validé à l'usage)
 - [ ] Écran de connexion : page Nashi à la place de `kcm_plasmalogin`
 - [ ] Verrouillage : page Nashi à la place de `kcm_screenlocker`
 - [ ] Imprimantes : remplacer l'appel à `kcmshell6`

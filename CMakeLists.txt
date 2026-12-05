@@ -300,6 +300,7 @@ target_compile_definitions(nashi-desktop
 add_executable(nashi-session-supervisor
     session/supervisor.cpp
     src/services/autostart.cpp
+    src/services/autostartrules.cpp
 )
 set_target_properties(nashi-session-supervisor PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/session"

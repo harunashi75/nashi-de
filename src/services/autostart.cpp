@@ -1,4 +1,5 @@
 #include "autostart.h"
+#include "autostartrules.h"
 
 #include <KConfig>
 #include <KConfigGroup>
@@ -17,29 +18,14 @@ namespace
 {
 bool appliesToNashi(const KDesktopFile &file)
 {
-    const auto group = file.desktopGroup();
-    const auto onlyShowIn = group.readXdgListEntry("OnlyShowIn");
-    const auto notShowIn = group.readXdgListEntry("NotShowIn");
-    // KDE figure dans XDG_CURRENT_DESKTOP pour l'intégration des applications.
-    // Les entrées réservées à Plasma doivent rester dans sa session.
-    return file.hasApplicationType()
-        && !group.readEntry("Hidden", false)
-        && !notShowIn.contains(QStringLiteral("Nashi"))
-        && (onlyShowIn.isEmpty() || onlyShowIn.contains(QStringLiteral("Nashi")))
-        && file.tryExec();
+    return !file.desktopGroup().readEntry("Hidden", false) && autostartTargetsNashi(file);
 }
 }
 
 void startSessionApplications(QObject *parent)
 {
     // Le compositeur et les services démarrés par Nashi ont déjà leur cycle de vie.
-    QSet<QString> seen = {
-        QStringLiteral("org.kde.plasmashell.desktop"),
-        QStringLiteral("plasmashell.desktop"),
-        QStringLiteral("powerdevil.desktop"),
-        QStringLiteral("polkit-kde-authentication-agent-1.desktop"),
-        QStringLiteral("xembedsniproxy.desktop"),
-    };
+    QSet<QString> seen = nashiManagedAutostartIds();
 
     const KConfig kwinConfig(QStringLiteral("kwinrc"));
     const QFileInfo inputMethod(kwinConfig.group("Wayland").readEntry("InputMethod", QString{}));

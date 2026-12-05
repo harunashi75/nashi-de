@@ -383,6 +383,14 @@ else()
     message(STATUS "Qt PDF absent : nashi-pdf ne sera pas compilé")
 endif()
 
+# Lecteur audio et vidéo : seulement si Qt Multimedia est installé
+find_package(Qt6 OPTIONAL_COMPONENTS Multimedia)
+if(Qt6Multimedia_FOUND)
+    add_subdirectory(apps/media)
+else()
+    message(STATUS "Qt Multimedia absent : nashi-media ne sera pas compilé")
+endif()
+
 # ============================================================
 # Tests : cmake --build build && ctest --test-dir build
 # ============================================================

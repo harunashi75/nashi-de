@@ -133,3 +133,11 @@ set_tests_properties(shot PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 add_executable(tst_notes tst_notes.cpp)
 target_link_libraries(tst_notes PRIVATE nashi-notes-store Qt6::Test)
 add_test(NAME notes COMMAND tst_notes)
+
+add_executable(tst_mediafolder tst_mediafolder.cpp
+    ${PROJECT_SOURCE_DIR}/apps/media/mediafolder.cpp
+    ${PROJECT_SOURCE_DIR}/apps/media/mediafolder.h
+)
+target_include_directories(tst_mediafolder PRIVATE ${PROJECT_SOURCE_DIR}/apps/media)
+target_link_libraries(tst_mediafolder PRIVATE Qt6::Test Qt6::Qml)
+add_test(NAME mediafolder COMMAND tst_mediafolder)

@@ -1,0 +1,37 @@
+qt_add_executable(nashi-media main.cpp)
+
+qt_add_qml_module(nashi-media
+    URI NashiMedia
+    VERSION 1.0
+    SOURCES
+        mediafolder.h mediafolder.cpp
+        mpris.h mpris.cpp
+    QML_FILES
+        qml/Main.qml
+        qml/MediaButton.qml
+        qml/MediaOpenDialog.qml
+)
+
+qt_add_resources(nashi-media "nashi_media_icon"
+    PREFIX "/nashi/icons"
+    BASE "."
+    FILES org.nashi.Media.svg
+)
+
+qt_add_resources(nashi-media "nashi_media_glyphs"
+    PREFIX "/nashi/media"
+    BASE "icons"
+    FILES
+        icons/previous.svg icons/next.svg icons/play.svg icons/pause.svg
+        icons/volume.svg icons/mute.svg icons/add.svg icons/fullscreen.svg
+)
+
+# Multimedia : le module QML QtMultimedia est chargé à l'exécution
+target_link_libraries(nashi-media PRIVATE
+    nashi-kitplugin Qt6::Quick Qt6::QuickControls2 Qt6::DBus Qt6::Multimedia
+)
+
+configure_file(org.nashi.Media.desktop.in org.nashi.Media.desktop @ONLY)
+install(TARGETS nashi-media RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.nashi.Media.desktop" DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(FILES org.nashi.Media.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)

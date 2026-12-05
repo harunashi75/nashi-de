@@ -1,6 +1,7 @@
 #include "fileactions.h"
+#include "fileconflicts.h"
 
-#include <KIO/RenameDialog>
+#include <QDialog>
 
 #include <QApplication>
 #include <QClipboard>
@@ -10,6 +11,9 @@
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QtTest>
+
+#include <algorithm>
+#include <unistd.h>
 
 namespace {
 QUrl fileUrl(const QDir &root, const QString &path)
@@ -29,13 +33,13 @@ QByteArray readFile(const QUrl &url)
     return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
 }
 
-KIO::RenameDialog *conflictDialog()
+// Les questions de KIO ne doivent plus ouvrir de fenêtre KDE.
+bool kdeDialogVisible()
 {
-    for (auto *widget : QApplication::topLevelWidgets()) {
-        if (auto *dialog = qobject_cast<KIO::RenameDialog *>(widget); dialog && dialog->isVisible())
-            return dialog;
-    }
-    return nullptr;
+    const auto widgets = QApplication::topLevelWidgets();
+    return std::any_of(widgets.cbegin(), widgets.cend(), [](QWidget *widget) {
+        return qobject_cast<QDialog *>(widget) && widget->isVisible();
+    });
 }
 }
 
@@ -159,15 +163,15 @@ private slots:
 
     void conflicts_data()
     {
-        QTest::addColumn<int>("decision");
-        QTest::newRow("skip-all") << int(KIO::Result_AutoSkip);
-        QTest::newRow("rename-all") << int(KIO::Result_AutoRename);
-        QTest::newRow("replace-all") << int(KIO::Result_OverwriteAll);
+        QTest::addColumn<QString>("choice");
+        QTest::newRow("skip-all") << QStringLiteral("skip");
+        QTest::newRow("rename-all") << QStringLiteral("rename");
+        QTest::newRow("replace-all") << QStringLiteral("overwrite");
     }
 
     void conflicts()
     {
-        QFETCH(int, decision);
+        QFETCH(QString, choice);
         QTemporaryDir temp;
         QVERIFY(temp.isValid());
         QDir root(temp.path());
@@ -179,13 +183,22 @@ private slots:
             QVERIFY(writeFile(fileUrl(root, "destination/" + name), "existing"));
             sources.append(source);
         }
-        const bool skip = decision == KIO::Result_AutoSkip;
-        const bool overwrite = decision == KIO::Result_OverwriteAll;
+        const bool skip = choice == QLatin1String("skip");
+        const bool overwrite = choice == QLatin1String("overwrite");
         m_actions.copyToClipboard(sources, skip);
         m_actions.paste(fileUrl(root, "destination"));
-        QTRY_VERIFY(conflictDialog());
-        conflictDialog()->done(decision);
+        auto *conflicts = m_actions.conflicts();
+        QTRY_VERIFY(!conflicts->current().isEmpty());
+        const auto question = conflicts->current();
+        QCOMPARE(question.value("kind").toString(), QStringLiteral("rename"));
+        QCOMPARE(question.value("name").toString(), QStringLiteral("a.txt"));
+        QVERIFY(question.value("multiple").toBool());
+        QVERIFY(question.value("canOverwrite").toBool());
+        QVERIFY(!kdeDialogVisible());
+        conflicts->resolve(choice, true);
         QTRY_VERIFY(!m_actions.busy());
+        QVERIFY(conflicts->current().isEmpty());
+        QVERIFY(!kdeDialogVisible());
         const QDir directory(root.filePath("destination"));
         QCOMPARE(directory.entryList(QDir::Files).size(), skip || overwrite ? 2 : 4);
         QCOMPARE(readFile(fileUrl(directory, "a.txt")), overwrite ? "incoming" : "existing");
@@ -200,6 +213,57 @@ private slots:
             QTRY_VERIFY(!m_actions.busy());
             QCOMPARE(directory.entryList(QDir::Files).size(), 2);
         }
+    }
+
+    void renameConflictWithChosenName()
+    {
+        QTemporaryDir temp;
+        QVERIFY(temp.isValid());
+        QDir root(temp.path());
+        QVERIFY(root.mkdir("destination"));
+        const auto source = fileUrl(root, "note.txt");
+        QVERIFY(writeFile(source, "incoming"));
+        QVERIFY(writeFile(fileUrl(root, "destination/note.txt"), "existing"));
+        m_actions.copyToClipboard({source}, false);
+        m_actions.paste(fileUrl(root, "destination"));
+        auto *conflicts = m_actions.conflicts();
+        QTRY_VERIFY(!conflicts->current().isEmpty());
+        QVERIFY(!conflicts->current().value("multiple").toBool());
+        QVERIFY(!conflicts->current().value("suggestedName").toString().isEmpty());
+        // Un nom avec « / » est refusé et la question reste posée.
+        conflicts->resolve("rename", false, "a/b.txt");
+        QVERIFY(!conflicts->current().isEmpty());
+        conflicts->resolve("rename", false, "note (copie).txt");
+        QTRY_VERIFY(!m_actions.busy());
+        QCOMPARE(readFile(fileUrl(root, "destination/note.txt")), "existing");
+        QCOMPARE(readFile(fileUrl(root, "destination/note (copie).txt")), "incoming");
+        QVERIFY(!kdeDialogVisible());
+    }
+
+    void unreadableItemCanBeSkipped()
+    {
+        if (::geteuid() == 0)
+            QSKIP("root peut lire tous les fichiers");
+        QTemporaryDir temp;
+        QVERIFY(temp.isValid());
+        QDir root(temp.path());
+        QVERIFY(root.mkdir("destination"));
+        const auto locked = fileUrl(root, "locked.txt");
+        const auto open = fileUrl(root, "open.txt");
+        QVERIFY(writeFile(locked, "secret"));
+        QVERIFY(writeFile(open, "open"));
+        QVERIFY(QFile::setPermissions(locked.toLocalFile(), QFileDevice::WriteOwner));
+        m_actions.copyToClipboard({locked, open}, false);
+        m_actions.paste(fileUrl(root, "destination"));
+        auto *conflicts = m_actions.conflicts();
+        QTRY_VERIFY(!conflicts->current().isEmpty());
+        QCOMPARE(conflicts->current().value("kind").toString(), QStringLiteral("skip"));
+        QVERIFY(!conflicts->current().value("message").toString().isEmpty());
+        QVERIFY(!kdeDialogVisible());
+        conflicts->resolve("skip", false);
+        QTRY_VERIFY(!m_actions.busy());
+        QVERIFY(!QFile::exists(fileUrl(root, "destination/locked.txt").toLocalFile()));
+        QCOMPARE(readFile(fileUrl(root, "destination/open.txt")), "open");
     }
 
     void overlappingTransfersAreRejectedAndCancelIsPerJob()

@@ -94,10 +94,12 @@ find_package(KF6Solid REQUIRED)
 add_executable(tst_fileactions tst_fileactions.cpp
     ${PROJECT_SOURCE_DIR}/apps/files/fileactions.cpp
     ${PROJECT_SOURCE_DIR}/apps/files/fileactions.h
+    ${PROJECT_SOURCE_DIR}/apps/files/fileconflicts.cpp
+    ${PROJECT_SOURCE_DIR}/apps/files/fileconflicts.h
 )
 target_include_directories(tst_fileactions PRIVATE ${PROJECT_SOURCE_DIR}/apps/files)
 target_link_libraries(tst_fileactions PRIVATE Qt6::Test Qt6::Widgets Qt6::Qml Qt6::DBus
-    KF6::KIOCore KF6::KIOGui KF6::KIOWidgets KF6::Solid KF6::ConfigCore KF6::Service
+    KF6::KIOCore KF6::KIOGui KF6::KIOWidgets KF6::Solid KF6::ConfigCore KF6::Service KF6::CoreAddons
 )
 target_compile_definitions(tst_fileactions PRIVATE NASHI_TERMINAL_BIN="nashi-terminal")
 add_test(NAME fileactions COMMAND tst_fileactions)

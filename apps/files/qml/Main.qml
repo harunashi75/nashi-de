@@ -33,6 +33,7 @@ NWindow {
     readonly property bool fileShortcutsEnabled: !address.activeFocus && !search.activeFocus
         && !nameDialog.visible && !propertiesDialog.visible && !openWithDialog.visible && !trashDialog.visible
         && !emptyTrashDialog.visible && !deleteDialog.visible && !networkDialog.visible && !transfersDialog.visible
+        && !conflictDialog.visible
 
     title: "Nashi Files"
     iconSource: "qrc:/nashi/icons/org.nashi.Files.svg"
@@ -1020,6 +1021,10 @@ NWindow {
 
     PropertiesDialog {
         id: propertiesDialog
+    }
+
+    ConflictDialog {
+        id: conflictDialog
     }
 
     NDialog {

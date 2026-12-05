@@ -145,6 +145,7 @@ bool containsPath(const QString &parent, const QString &child)
 
 FileActions::FileActions(QObject *parent)
     : QObject(parent)
+    , m_conflicts(new FileConflicts(this))
 {
     static auto *clipboardDelegate = new ClipboardNeutralDelegate;
     clipboardDelegate->setParent(qApp);
@@ -475,6 +476,14 @@ void FileActions::cancelTransfer(int id)
         it->job->kill(KJob::EmitResult);
 }
 
+FileConflicts *FileActions::conflicts() const { return m_conflicts; }
+
+// Conflits et erreurs passent par la boîte de dialogue de Files.
+void FileActions::setJobDelegate(KJob *job) const
+{
+    job->setUiDelegate(m_conflicts->createJobDelegate());
+}
+
 bool FileActions::canUndo() const
 {
     const auto *manager = KIO::FileUndoManager::self();
@@ -634,7 +643,7 @@ void FileActions::createFile(const QUrl &folder, const QString &name)
     }
     const auto destination = fileChild(folder, name);
     auto *job = KIO::storedPut(QByteArray(), destination, -1, KIO::HideProgressInfo);
-    job->setUiDelegate(KIO::createDefaultJobUiDelegate(KJobUiDelegate::AutoHandlingDisabled, nullptr));
+    setJobDelegate(job);
     KIO::FileUndoManager::self()->recordJob(KIO::FileUndoManager::Put, {}, destination, job);
     track(job, tr("Fichier créé."));
 }
@@ -661,6 +670,7 @@ void FileActions::trash(const QList<QUrl> &urls)
     if (busy() || sources.isEmpty())
         return;
     auto *job = KIO::trash(sources, KIO::HideProgressInfo);
+    setJobDelegate(job);
     KIO::FileUndoManager::self()->recordJob(KIO::FileUndoManager::Trash, sources, trashUrl(), job);
     connect(job, &KJob::result, this, &FileActions::trashChanged);
     track(job, sources.size() == 1 ? tr("Élément mis à la corbeille.")
@@ -677,7 +687,7 @@ void FileActions::deletePermanently(const QList<QUrl> &urls)
     if (busy() || urls.isEmpty() || !std::all_of(urls.cbegin(), urls.cend(), deletable))
         return;
     auto *job = KIO::del(urls, KIO::HideProgressInfo);
-    job->setUiDelegate(KIO::createDefaultJobUiDelegate(KJobUiDelegate::AutoHandlingDisabled, nullptr));
+    setJobDelegate(job);
     connect(job, &KJob::result, this, &FileActions::trashChanged);
     track(job, urls.size() == 1 ? tr("Élément supprimé définitivement.")
                                 : tr("Éléments supprimés définitivement."));
@@ -695,6 +705,7 @@ void FileActions::restore(const QList<QUrl> &urls)
     if (!std::all_of(urls.cbegin(), urls.cend(), topLevelTrashItem))
         return;
     auto *job = KIO::restoreFromTrash(urls, KIO::HideProgressInfo);
+    setJobDelegate(job);
     connect(job, &KJob::result, this, &FileActions::trashChanged);
     track(job, urls.size() == 1 ? tr("Élément restauré.") : tr("Éléments restaurés."));
 }
@@ -869,7 +880,7 @@ bool FileActions::startTransfer(const QList<QUrl> &sources, const QUrl &folder, 
         performTransfer(id, sources, folder, move, clipboardRevision);
     } else {
         auto *stat = KIO::stat(folder, KIO::StatJob::DestinationSide, KIO::StatBasic, KIO::HideProgressInfo);
-        stat->setUiDelegate(KIO::createDefaultJobUiDelegate(KJobUiDelegate::AutoHandlingDisabled, nullptr));
+        setJobDelegate(stat);
         m_transfers[id].job = stat;
         connect(stat, &KJob::result, this, [this, stat, id, sources, folder, move, clipboardRevision] {
             if (stat->error()) {
@@ -917,7 +928,7 @@ void FileActions::removeTransfer(int id)
 
 void FileActions::recordTransfer(KIO::CopyJob *job)
 {
-    job->setUiDelegate(KIO::createDefaultJobUiDelegate(KJobUiDelegate::AutoHandlingDisabled, nullptr));
+    setJobDelegate(job);
     auto *manager = KIO::FileUndoManager::self();
     // Le gestionnaire KIO ne conserve pas le contenu remplacé par un écrasement.
     if (auto *handler = KIO::delegateExtension<KIO::AskUserActionInterface *>(job)) {

@@ -17,11 +17,19 @@ du code, de la compilation, des tests (8 suites réussies) et des journaux.
 
 ## Par où commencer
 
-1. Passer tous les **[T]** : la liste va sûrement raccourcir.
-2. Clés USB, puis conflits de copie.
-3. Relance automatique du shell.
-4. Une semaine d'usage réel, en notant chaque retour dans Plasma.
-5. Essai en machine virtuelle sans `plasma-desktop`, avant la phase 3.
+Le code de la phase 1 est fait ; il reste des essais sur du vrai matériel
+et dans une vraie session Nashi.
+
+1. Essais matériels de la phase 1 : clé USB réelle (montage, montage
+   automatique, éjection), veille et réveil, écran branché à chaud, touches
+   de luminosité, appairage Bluetooth, Wi-Fi et imprimante quand une machine
+   en a.
+2. Essais dans la session Nashi : partage d'écran, sélecteur de fichiers de
+   Firefox, KWallet à la connexion, saisie japonaise avec fcitx5.
+3. Une semaine d'usage réel, en notant chaque retour dans le journal.
+4. Phase 2 : Alt maintenu et mosaïque à la souris dans la session.
+5. Phase 3 : lister les dépendances (Ark compris), puis essai en machine
+   virtuelle sans `plasma-desktop`.
 
 ## Phase 1 : utilisable tous les jours
 
@@ -33,7 +41,10 @@ du code, de la compilation, des tests (8 suites réussies) et des journaux.
 - [x] **[+]** Montage automatique en option — fait le 2026-12-03
       (réglage et branchement simulés, essai sur matériel réel à faire)
 - [x] **[C]** Dialogue de conflit : remplacer, renommer, ignorer, appliquer à tous
-      — fait le 2026-12-03 (tests KIO sur deux conflits par transfert)
+      — fait le 2026-12-03 (tests KIO sur deux conflits par transfert) ;
+      boîte Nashi à la place de celle de KDE le 2026-12-05 (conflits et
+      erreurs « ignorer, réessayer », nom choisi, aucune fenêtre KDE ouverte
+      dans `tst_fileactions` ; vue hors écran)
 - [x] **[C]** Extraire et compresser des archives
       — fait le 2026-12-03 (archive tar.gz créée et extraite avec Ark)
 - [x] **[+]** Annuler (Ctrl+Z) — fait le 2026-12-03
@@ -182,6 +193,8 @@ du code, de la compilation, des tests (8 suites réussies) et des journaux.
 - [ ] Rendre `xembedsniproxy` facultatif
 - [ ] Écran de connexion : garder celui de KDE ou choisir un autre gestionnaire
 - [ ] Icônes et style Breeze : garder en dépendance ou créer un thème
+- [ ] **[C]** Archives : Files lance Ark pour extraire et compresser ; le
+      garder en dépendance ou le remplacer
 - [ ] **[C]** Configuration partagée avec Plasma (énergie, écrans, verrouillage) :
       la séparer ou assumer le partage
 
@@ -217,4 +230,5 @@ Retours dans Plasma, problèmes rencontrés, décisions.
 | Date | Note |
 |---|---|
 | 2026-12-03 | Création de la feuille de route |
+| 2026-12-05 | Relecture de la phase 1 : code propre et testé ; boîte de conflit de KDE remplacée par une boîte Nashi, dépendance à Ark ajoutée en phase 3 |
 | 2026-12-05 | Lanceur sur Meta et Alt+F1 en reprenant l'action `plasmashell`, comme les touches de volume avec `kmix` : pas de conflit avec Plasma sur le même compte |

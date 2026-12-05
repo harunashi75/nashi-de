@@ -1,5 +1,7 @@
 #pragma once
 
+#include "fileconflicts.h"
+
 #include <QByteArray>
 #include <KConfigWatcher>
 #include <QList>
@@ -34,6 +36,7 @@ class FileActions final : public QObject
     Q_PROPERTY(bool canStartTransfer READ canStartTransfer NOTIFY busyChanged)
     Q_PROPERTY(QVariantList transfers READ transfers NOTIFY transfersChanged)
     Q_PROPERTY(bool canUndo READ canUndo NOTIFY undoChanged)
+    Q_PROPERTY(FileConflicts *conflicts READ conflicts CONSTANT)
 
 public:
     enum DeviceAction { MountDevice, UnmountDevice, EjectDevice };
@@ -53,6 +56,7 @@ public:
     bool canStartTransfer() const;
     QVariantList transfers() const;
     bool canUndo() const;
+    FileConflicts *conflicts() const;
 
     Q_INVOKABLE void openFile(const QUrl &url);
     Q_INVOKABLE void manageDevice(const QString &udi, DeviceAction action);
@@ -110,10 +114,12 @@ private:
     bool transferOverlaps(const QList<QUrl> &sources, const QUrl &folder) const;
     void updateCutClipboard(const QList<QUrl> &sources, quint64 revision);
     void recordTransfer(KIO::CopyJob *job);
+    void setJobDelegate(KJob *job) const;
     void runArk(const QStringList &arguments, const QString &directory);
     static bool validName(const QString &name);
     void rememberApplication(const QUrl &url, const QString &application);
 
+    FileConflicts *m_conflicts;
     quint64 m_clipboardRevision = 0;
     bool m_busy = false;
     bool m_undoing = false;

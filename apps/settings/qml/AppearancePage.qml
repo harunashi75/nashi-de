@@ -22,6 +22,37 @@ ColumnLayout {
         }
     }
 
+    SettingRow {
+        visible: ThemeManager.mode === "auto"
+        title: "Clair à partir de"
+
+        SettingCombo {
+            Accessible.name: "Heure du thème clair"
+            model: hours.list
+            selectedId: String(ThemeManager.lightHour)
+            onChosen: id => ThemeManager.lightHour = Number(id)
+        }
+    }
+
+    SettingRow {
+        visible: ThemeManager.mode === "auto"
+        title: "Sombre à partir de"
+
+        SettingCombo {
+            Accessible.name: "Heure du thème sombre"
+            model: hours.list
+            selectedId: String(ThemeManager.darkHour)
+            onChosen: id => ThemeManager.darkHour = Number(id)
+        }
+    }
+
+    QtObject {
+        id: hours
+
+        readonly property var list: Array.from({ length: 24 },
+            (_, hour) => ({ id: String(hour), label: String(hour).padStart(2, "0") + " h" }))
+    }
+
     SectionLabel { text: "Couleur d’accent" }
 
     SettingsGroup {

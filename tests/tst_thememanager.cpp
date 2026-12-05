@@ -20,6 +20,31 @@ private slots:
         QSettings::setPath(QSettings::NativeFormat, QSettings::UserScope, m_config.path());
     }
 
+    void lightModeByDefault()
+    {
+        ThemeManager firstStart;
+        QCOMPARE(firstStart.mode(), QStringLiteral("light"));
+        QVERIFY(!firstStart.dark());
+    }
+
+    void autoModeFollowsTheHour()
+    {
+        QVERIFY(ThemeManager::isDarkAt(6, 7, 19));
+        QVERIFY(!ThemeManager::isDarkAt(7, 7, 19));
+        QVERIFY(!ThemeManager::isDarkAt(18, 7, 19));
+        QVERIFY(ThemeManager::isDarkAt(19, 7, 19));
+        // Plage claire passant minuit
+        QVERIFY(!ThemeManager::isDarkAt(2, 22, 6));
+        QVERIFY(ThemeManager::isDarkAt(12, 22, 6));
+
+        ThemeManager shell;
+        ThemeManager settingsApp;
+        settingsApp.setLightHour(8);
+        settingsApp.setDarkHour(20);
+        QTRY_COMPARE(shell.lightHour(), 8);
+        QTRY_COMPARE(shell.darkHour(), 20);
+    }
+
     void paletteFollowsOtherInstance()
     {
         ThemeManager shell;

@@ -253,6 +253,22 @@ Window {
         }
     }
 
+    // Mode auto : l'heure change le thème sans action de l'utilisateur ;
+    // le shell le reporte alors sur les applications KDE
+    Connections {
+        target: ThemeManager
+
+        function onDarkChanged() {
+            if (ThemeManager.mode === "auto")
+                ThemeManager.applyNashiThemeToApps()
+        }
+    }
+
+    Component.onCompleted: {
+        if (ThemeManager.mode === "auto")
+            ThemeManager.applyNashiThemeToApps()
+    }
+
     Connections {
         target: ThemeManager
 

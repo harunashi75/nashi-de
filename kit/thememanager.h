@@ -5,6 +5,7 @@
 #include <QObject>
 #include <QString>
 #include <QStringList>
+#include <QTimer>
 #include <QtQml/qqmlregistration.h>
 
 // Mode (auto / clair / sombre) et palette de Nashi, partagés par le
@@ -26,6 +27,10 @@ class ThemeManager : public QObject
         WRITE setMode
         NOTIFY modeChanged
     )
+
+    // Mode auto : clair à partir de lightHour, sombre à partir de darkHour
+    Q_PROPERTY(int lightHour READ lightHour WRITE setLightHour NOTIFY autoHoursChanged)
+    Q_PROPERTY(int darkHour READ darkHour WRITE setDarkHour NOTIFY autoHoursChanged)
 
     Q_PROPERTY(
         bool dark
@@ -94,6 +99,12 @@ public:
 
     bool dark() const;
 
+    int lightHour() const { return m_lightHour; }
+    void setLightHour(int hour);
+    int darkHour() const { return m_darkHour; }
+    void setDarkHour(int hour);
+    static bool isDarkAt(int hour, int lightHour, int darkHour);
+
     QString palette() const;
     void setPalette(const QString &palette);
 
@@ -143,6 +154,7 @@ public:
 signals:
     void modeChanged();
     void darkChanged();
+    void autoHoursChanged();
     void paletteChanged();
     void wallpaperChanged();
     void calmInterfaceChanged();
@@ -160,10 +172,13 @@ signals:
     void notificationBannersChanged();
 
 private:
-    QString m_mode = QStringLiteral("auto");
+    QString m_mode = QStringLiteral("light");
     QString m_palette = QStringLiteral("lilac");
 
     bool m_dark = false;
+    int m_lightHour = 7;
+    int m_darkHour = 19;
+    QTimer m_clock;
 
     QString m_wallpaper;
     bool m_calmInterface = false;

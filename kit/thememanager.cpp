@@ -7,8 +7,19 @@
 #include <QProcess>
 #include <QSettings>
 #include <QStandardPaths>
-#include <QStyleHints>
+#include <QTime>
 #include <QUrl>
+
+namespace {
+
+void writePreference(const QString &key, const QVariant &value)
+{
+    QSettings settings(QStringLiteral("Nashi"), QStringLiteral("NashiDesktop"));
+    settings.setValue(key, value);
+    settings.sync();
+}
+
+}
 
 ThemeManager::ThemeManager(QObject *parent)
     : QObject(parent)
@@ -17,18 +28,44 @@ ThemeManager::ThemeManager(QObject *parent)
     updateEffectiveTheme();
     watchSettings();
 
-    if (QGuiApplication::styleHints()) {
-        connect(
-            QGuiApplication::styleHints(),
-            &QStyleHints::colorSchemeChanged,
-            this,
-            [this]()
-            {
-                if (m_mode == QStringLiteral("auto"))
-                    updateEffectiveTheme();
-            }
-        );
-    }
+    // Vérifié chaque minute : suit aussi un réveil après une veille ou un
+    // changement d'heure du système
+    connect(&m_clock, &QTimer::timeout, this, [this] {
+        if (m_mode == QStringLiteral("auto"))
+            updateEffectiveTheme();
+    });
+    m_clock.start(60 * 1000);
+}
+
+bool ThemeManager::isDarkAt(int hour, int lightHour, int darkHour)
+{
+    // La plage claire peut passer minuit
+    const bool light = lightHour <= darkHour
+        ? hour >= lightHour && hour < darkHour
+        : hour >= lightHour || hour < darkHour;
+    return !light;
+}
+
+void ThemeManager::setLightHour(int hour)
+{
+    hour = qBound(0, hour, 23);
+    if (m_lightHour == hour)
+        return;
+    m_lightHour = hour;
+    writePreference(QStringLiteral("appearance/lightHour"), hour);
+    emit autoHoursChanged();
+    updateEffectiveTheme(m_mode == QStringLiteral("auto"));
+}
+
+void ThemeManager::setDarkHour(int hour)
+{
+    hour = qBound(0, hour, 23);
+    if (m_darkHour == hour)
+        return;
+    m_darkHour = hour;
+    writePreference(QStringLiteral("appearance/darkHour"), hour);
+    emit autoHoursChanged();
+    updateEffectiveTheme(m_mode == QStringLiteral("auto"));
 }
 
 QString ThemeManager::mode() const
@@ -249,13 +286,6 @@ void ThemeManager::watchSettings()
 
 namespace {
 
-void writePreference(const QString &key, const QVariant &value)
-{
-    QSettings settings(QStringLiteral("Nashi"), QStringLiteral("NashiDesktop"));
-    settings.setValue(key, value);
-    settings.sync();
-}
-
 const QStringList dockModes {
     QStringLiteral("always"), QStringLiteral("autohide"),
     QStringLiteral("dodge"), QStringLiteral("hidden")
@@ -424,6 +454,8 @@ void ThemeManager::setNotificationBanners(bool enabled)
 void ThemeManager::reloadFromDisk()
 {
     const QString oldMode = m_mode;
+    const int oldLightHour = m_lightHour;
+    const int oldDarkHour = m_darkHour;
     const QString oldPalette = m_palette;
     const QString oldWallpaper = m_wallpaper;
     const bool oldCalm = m_calmInterface;
@@ -487,10 +519,15 @@ void ThemeManager::reloadFromDisk()
     if (m_notificationBanners != oldNotificationBanners)
         emit notificationBannersChanged();
 
-    if (m_mode != oldMode) {
+    const bool hoursChanged = m_lightHour != oldLightHour || m_darkHour != oldDarkHour;
+    if (hoursChanged)
+        emit autoHoursChanged();
+
+    if (m_mode != oldMode)
         emit modeChanged();
+
+    if (m_mode != oldMode || hoursChanged)
         updateEffectiveTheme();
-    }
 }
 
 void ThemeManager::loadSettings()
@@ -506,7 +543,7 @@ void ThemeManager::loadSettings()
     const QString savedMode =
         settings.value(
             QStringLiteral("appearance/mode"),
-            QStringLiteral("auto")
+            QStringLiteral("light")
         ).toString().toLower();
 
     if (
@@ -516,8 +553,11 @@ void ThemeManager::loadSettings()
     ) {
         m_mode = savedMode;
     } else {
-        m_mode = QStringLiteral("auto");
+        m_mode = QStringLiteral("light");
     }
+
+    m_lightHour = qBound(0, settings.value(QStringLiteral("appearance/lightHour"), 7).toInt(), 23);
+    m_darkHour = qBound(0, settings.value(QStringLiteral("appearance/darkHour"), 19).toInt(), 23);
 
     const QString savedPalette = normalizePalette(
         settings.value(
@@ -588,10 +628,7 @@ void ThemeManager::updateEffectiveTheme(bool applyToSystem)
         shouldBeDark = false;
     }
     else {
-        shouldBeDark =
-            QGuiApplication::styleHints()
-            && QGuiApplication::styleHints()->colorScheme()
-                == Qt::ColorScheme::Dark;
+        shouldBeDark = isDarkAt(QTime::currentTime().hour(), m_lightHour, m_darkHour);
     }
 
     const bool changed =

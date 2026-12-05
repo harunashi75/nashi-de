@@ -215,7 +215,11 @@ et dans une vraie session Nashi.
       verrouillage à la veille, délai du mot de passe, fond ; écrit
       `kscreenlockerrc` puis `org.kde.screensaver.configure` ;
       `tst_locksettings`, validé à l'usage)
-- [ ] Imprimantes : remplacer l'appel à `kcmshell6`
+- [x] Imprimantes : remplacer l'appel à `kcmshell6`
+      — fait le 2026-12-05 (Réglages › Imprimantes par libcups : ajout sans
+      pilote trouvé ou par adresse, pause, page de test Nashi, suppression,
+      file d'impression ; `tst_printersettings` sur un faux CUPS. Pas encore
+      essayé avec un vrai serveur CUPS : aucun sur la machine de test)
 - [ ] **[C]** Mises à jour : Nashi Terminal à la place de Konsole
 - [ ] **[C]** Couleurs : écrire le schéma avec KConfig à la place de
       `plasma-apply-colorscheme`

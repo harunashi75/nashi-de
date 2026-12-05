@@ -227,3 +227,15 @@ add_executable(tst_locksettings tst_locksettings.cpp
 target_include_directories(tst_locksettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
 target_link_libraries(tst_locksettings PRIVATE Qt6::Test Qt6::DBus Qt6::Qml KF6::ConfigCore)
 add_test(NAME locksettings COMMAND tst_locksettings)
+
+# Service d'impression simulé (aucun CUPS nécessaire)
+add_executable(tst_printersettings tst_printersettings.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/printersettings.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/printersettings.h
+    ${PROJECT_SOURCE_DIR}/apps/settings/printerbackend.h
+    ${PROJECT_SOURCE_DIR}/apps/settings/cupsbackend.cpp
+)
+target_include_directories(tst_printersettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
+target_link_libraries(tst_printersettings PRIVATE Qt6::Test Qt6::Gui Qt6::Qml Qt6::Concurrent Cups::Cups)
+add_test(NAME printersettings COMMAND tst_printersettings)
+set_tests_properties(printersettings PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

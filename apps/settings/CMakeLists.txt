@@ -22,6 +22,8 @@ qt_add_executable(nashi-settings
     defaultapps.cpp
     printersettings.h
     printersettings.cpp
+    printerbackend.h
+    cupsbackend.cpp
     updatesettings.h
     updatesettings.cpp
 
@@ -119,6 +121,8 @@ qt_add_qml_module(nashi-settings
         qml/NewUserDialog.qml
         qml/UserDialog.qml
         qml/AutostartAppDialog.qml
+        qml/AddPrinterDialog.qml
+        qml/PrinterDialog.qml
 )
 
 qt_add_resources(nashi-settings "nashi_settings_icon"
@@ -142,6 +146,8 @@ target_link_libraries(nashi-settings
         KF6::Service
         KF6::Screen
         KF6::AuthCore
+        Qt6::Concurrent
+        Cups::Cups
         KF6::CoreAddons
         crypt
 )

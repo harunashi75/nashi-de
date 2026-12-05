@@ -7,9 +7,12 @@ import QtQuick.Layouts
 import NashiKit
 import NashiSettings
 
+// Imprimantes : liste, imprimante par défaut, ajout et gestion, file
+// d'impression ; par CUPS, sans le gestionnaire de KDE
 ColumnLayout {
     id: page
-    property string jobToCancel: ""
+
+    property int jobToCancel: 0
 
     spacing: 10
     Component.onCompleted: PrinterSettings.refresh()
@@ -24,6 +27,10 @@ ColumnLayout {
     Connections {
         target: PrinterSettings
         function onFailed(message) { errorBanner.show(message) }
+        function onDone(action, message) {
+            if (message !== "")
+                notice.text = message
+        }
     }
 
     NDialog {
@@ -37,46 +44,63 @@ ColumnLayout {
 
     PageHeader {
         title: "Imprimantes"
-        subtitle: "Imprimante par défaut, file d’impression"
+        subtitle: "Ajout, imprimante par défaut, file d’impression"
     }
+
     ErrorBanner { id: errorBanner }
+
+    Text {
+        id: notice
+
+        Layout.fillWidth: true
+
+        visible: text !== ""
+        color: Theme.mutedTextColor
+        font.pixelSize: 12
+        wrapMode: Text.WordWrap
+    }
 
     SettingsGroup {
         SettingRow {
-            title: PrinterSettings.available ? "Imprimantes configurées"
-                : PrinterSettings.ready ? "Service CUPS indisponible" : "Recherche des imprimantes…"
-            description: PrinterSettings.available && PrinterSettings.printers.length === 0
-                ? "Aucune imprimante configurée." : ""
+            visible: !PrinterSettings.available
+            title: PrinterSettings.ready ? "Service d’impression indisponible" : "Recherche des imprimantes…"
+            description: PrinterSettings.ready
+                ? "Installez CUPS (paquet cups) et démarrez-le : systemctl enable --now cups.socket" : ""
+            iconName: "printer-symbolic"
+        }
 
-            NButton {
-                text: "Gérer les imprimantes"
-                onClicked: PrinterSettings.openManager()
+        Repeater {
+            model: PrinterSettings.available ? PrinterSettings.printers : []
+
+            delegate: SettingRow {
+                id: printerRow
+
+                required property var modelData
+                required property int index
+
+                divider: index > 0
+                title: modelData.label + (modelData.isDefault ? " · par défaut" : "")
+                description: [modelData.status, modelData.location].filter(part => part !== "").join(" · ")
+                iconName: "printer-symbolic"
+
+                NButton {
+                    text: "Gérer"
+                    onClicked: printerDialog.edit(printerRow.modelData.id)
+                }
             }
         }
 
         SettingRow {
-            visible: PrinterSettings.available && PrinterSettings.printers.length > 0
-            divider: true
-            title: "Imprimante par défaut"
+            visible: PrinterSettings.available
+            divider: PrinterSettings.printers.length > 0
+            title: PrinterSettings.printers.length > 0 ? "Ajouter une imprimante" : "Aucune imprimante"
+            description: "Sur le réseau ou branchée en USB, sans pilote à installer."
+            iconName: PrinterSettings.printers.length > 0 ? "" : "printer-symbolic"
 
-            SettingCombo {
-                Accessible.name: "Imprimante par défaut"
+            NButton {
+                text: "Ajouter…"
                 enabled: !PrinterSettings.busy
-                model: PrinterSettings.printers
-                selectedId: PrinterSettings.defaultPrinter
-                placeholder: "Sélectionner une imprimante"
-                onChosen: name => PrinterSettings.setDefault(name)
-            }
-        }
-
-        Repeater {
-            model: PrinterSettings.printers
-
-            SettingRow {
-                required property var modelData
-                divider: true
-                title: modelData.label
-                description: modelData.status
+                onClicked: addDialog.start()
             }
         }
     }
@@ -84,6 +108,7 @@ ColumnLayout {
     RowLayout {
         Layout.fillWidth: true
         Layout.topMargin: 17
+        visible: PrinterSettings.available
 
         SectionLabel {
             Layout.fillWidth: true
@@ -93,31 +118,33 @@ ColumnLayout {
 
         NButton {
             text: "Actualiser"
-            enabled: !PrinterSettings.busy
             onClicked: PrinterSettings.refresh()
         }
     }
 
     SettingsGroup {
+        visible: PrinterSettings.available
+
         SettingRow {
             visible: PrinterSettings.jobs.length === 0
-            title: PrinterSettings.available ? "Aucune tâche en attente" : "File d’impression indisponible"
+            title: "Aucune tâche en attente"
         }
 
         Repeater {
             model: PrinterSettings.jobs
 
-            SettingRow {
+            delegate: SettingRow {
                 id: job
+
                 required property var modelData
                 required property int index
 
                 divider: index > 0
-                title: modelData.id
-                description: modelData.owner + " · " + modelData.time
+                title: modelData.title
+                description: [modelData.status, modelData.printer, modelData.owner, modelData.time].join(" · ")
 
                 NButton {
-                    text: "Annuler la tâche"
+                    text: "Annuler"
                     enabled: !PrinterSettings.busy
                     onClicked: {
                         page.jobToCancel = job.modelData.id
@@ -127,4 +154,7 @@ ColumnLayout {
             }
         }
     }
+
+    PrinterDialog { id: printerDialog }
+    AddPrinterDialog { id: addDialog }
 }

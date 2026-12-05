@@ -18,6 +18,7 @@ find_package(Qt6 REQUIRED COMPONENTS
     QuickControls2
     Widgets
     DBus
+    Concurrent
 )
 
 # Fond animé en HTML. Facultatif : sans lui, fond fixe.
@@ -31,6 +32,9 @@ find_package(KF6GlobalAccel REQUIRED)
 find_package(KF6GuiAddons REQUIRED)
 find_package(KF6Screen REQUIRED)
 find_package(KF6Auth REQUIRED)
+
+# Imprimantes : libcups, que Qt utilise déjà pour imprimer
+find_package(Cups REQUIRED)
 
 # REQUIRES 6.5 : les modules QML sont embarqués sous qrc:/qt/qml/,
 # chemin d'import par défaut. Sans ça, le qmldir finit sous :/NashiUI/

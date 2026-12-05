@@ -104,21 +104,26 @@ et dans une vraie session Nashi.
 
 - [ ] **[T]** Partage d'écran en visio et dans OBS
       — le 2026-12-05, xdg-desktop-portal choisit le backend KDE pour
-      ScreenCast sous `Nashi:KDE` (journal verbeux, bus privé). Partage réel
-      à essayer dans la session Nashi.
-- [ ] **[T]** Sélecteur de fichiers dans Firefox et les Flatpak
+      ScreenCast sous `Nashi:KDE` (journal verbeux, bus privé). Session
+      Nashi le 2026-12-05 : `xdg-desktop-portal-kde` actif, OBS installé ;
+      partage réel à essayer.
+- [x] **[T]** Sélecteur de fichiers dans Firefox et les Flatpak
       — le 2026-12-05, backend KDE choisi pour FileChooser ; la session exporte
       `GTK_USE_PORTAL=1`, car Firefox ne voit pas `Nashi:KDE` comme KDE.
-      Firefox à essayer dans la session, Flatpak non installé ici.
-- [ ] **[T]** Trousseau KWallet déverrouillé à la connexion
+      Session Nashi le 2026-12-05 : `GTK_USE_PORTAL=1` présent, portail KDE
+      actif. Firefox confirmé à l'usage le 2026-12-05 : Ctrl+O ouvre la boîte
+      KDE. Flatpak non installé ici, à essayer le jour où il l'est.
+- [x] **[T]** Trousseau KWallet déverrouillé à la connexion
       — le 2026-12-05, `pam_kwallet5` est dans le PAM de plasmalogin et
       `pam_kwallet_init` passe par l'autostart Nashi, désormais lancé en
-      premier (phase 0). Vérification à faire après une connexion à Nashi.
+      premier (phase 0). Vérifié le 2026-12-05 dans la session Nashi :
+      `PAM_KWALLET5_LOGIN` défini, collection `kdewallet` déverrouillée.
 - [ ] **[T]** Saisie japonaise avec fcitx5 (messages `kwin_virtualkeyboard` dans
       le journal de session)
       — le 2026-12-05, fcitx5 démarre avec KWin et utilise le protocole Wayland
       natif ; le message du journal est sans gravité. `XMODIFIERS` est
-      ajouté pour les applications XWayland. Saisie réelle à essayer.
+      ajouté pour les applications XWayland. Session Nashi le 2026-12-05 :
+      fcitx5 lancé, `XMODIFIERS=@im=fcitx`. Saisie réelle à essayer.
 - [x] **[C]** Changer le raccourci par défaut du lanceur : `Ctrl+Space` est en
       conflit avec fcitx5 — fait le 2026-12-05 (Meta ou Alt+F1 via l'action
       standard de KDE, raccourci personnel facultatif ; `Ctrl+Space` libéré et

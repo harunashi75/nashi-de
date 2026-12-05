@@ -70,14 +70,15 @@ Rectangle {
                 }
             }
 
-            GridLayout {
+            // Tuiles carrées de taille fixe, ajoutées l'une après l'autre
+            Flow {
                 id: spaces
 
+                // Deux tuiles par ligne au minimum sur un panneau étroit
+                readonly property real side: Math.max(0, Math.min(170, (width - spacing) / 2))
+
                 Layout.fillWidth: true
-                columns: overview.width < 650 ? 2 : 3
-                uniformCellWidths: true
-                columnSpacing: 12
-                rowSpacing: 12
+                spacing: 12
 
                 Repeater {
                     model: overview.desktopIds
@@ -90,8 +91,8 @@ Rectangle {
                         readonly property bool current: index === WorkspaceControl.currentIndex
                         readonly property var windows: overview.windowsOn(modelData)
 
-                        Layout.fillWidth: true
-                        Layout.preferredWidth: 200
+                        width: spaces.side
+                        height: spaces.side
                         padding: 12
                         text: "Espace " + (index + 1)
                         Accessible.checkable: true
@@ -109,7 +110,7 @@ Rectangle {
 
                             Rectangle {
                                 Layout.fillWidth: true
-                                Layout.preferredHeight: Math.max(65, Math.min(140, overview.height * 0.20))
+                                Layout.fillHeight: true
                                 radius: 16
                                 gradient: Gradient {
                                     orientation: Gradient.Horizontal

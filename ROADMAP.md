@@ -210,7 +210,11 @@ et dans une vraie session Nashi.
       compte et session proposés, horloge, fond, copie des réglages ; même
       assistant KAuth que le module de KDE, un seul mot de passe par
       « Appliquer » ; `tst_loginsettings`, validé à l'usage)
-- [ ] Verrouillage : page Nashi à la place de `kcm_screenlocker`
+- [x] Verrouillage : page Nashi à la place de `kcm_screenlocker`
+      — fait le 2026-12-05 (Réglages › Énergie › Verrouillage : délai,
+      verrouillage à la veille, délai du mot de passe, fond ; écrit
+      `kscreenlockerrc` puis `org.kde.screensaver.configure` ;
+      `tst_locksettings`, validé à l'usage)
 - [ ] Imprimantes : remplacer l'appel à `kcmshell6`
 - [ ] **[C]** Mises à jour : Nashi Terminal à la place de Konsole
 - [ ] **[C]** Couleurs : écrire le schéma avec KConfig à la place de

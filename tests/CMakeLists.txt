@@ -219,3 +219,11 @@ add_executable(tst_loginsettings tst_loginsettings.cpp
 target_include_directories(tst_loginsettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
 target_link_libraries(tst_loginsettings PRIVATE Qt6::Test Qt6::DBus Qt6::Gui Qt6::Qml KF6::ConfigCore KF6::CoreAddons KF6::AuthCore)
 add_test(NAME loginsettings COMMAND tst_loginsettings)
+
+add_executable(tst_locksettings tst_locksettings.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/locksettings.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/locksettings.h
+)
+target_include_directories(tst_locksettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
+target_link_libraries(tst_locksettings PRIVATE Qt6::Test Qt6::DBus Qt6::Qml KF6::ConfigCore)
+add_test(NAME locksettings COMMAND tst_locksettings)

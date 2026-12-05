@@ -50,7 +50,6 @@ public:
     Q_INVOKABLE void logout();
     Q_INVOKABLE void powerOff();
     Q_INVOKABLE void reboot();
-    Q_INVOKABLE bool openLockSettings();
 
     // Relit les capacités (service de verrouillage apparu, etc.).
     // Asynchrone : capabilitiesChanged est émis quand les réponses

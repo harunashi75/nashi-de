@@ -60,6 +60,9 @@ qt_add_executable(nashi-settings
     loginsettings.h
     loginsettings.cpp
 
+    locksettings.h
+    locksettings.cpp
+
     accountsettings.h
     accountsettings.cpp
 

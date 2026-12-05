@@ -12,7 +12,6 @@
 #include <QDebug>
 #include <QDir>
 #include <QFile>
-#include <QProcess>
 #include <QSharedPointer>
 
 namespace
@@ -396,10 +395,4 @@ void PowerControl::reboot()
 {
     if (m_canReboot)
         endSession(QStringLiteral("Reboot"));
-}
-
-bool PowerControl::openLockSettings()
-{
-    return QProcess::startDetached(QStringLiteral("kcmshell6"),
-                                   { QStringLiteral("kcm_screenlocker") });
 }

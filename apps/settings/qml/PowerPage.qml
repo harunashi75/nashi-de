@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Dialogs
 import QtQuick.Layouts
 
 import NashiKit
@@ -14,6 +15,33 @@ ColumnLayout {
     ]
     readonly property var policy: PowerSettings.policy
     readonly property bool editingEnabled: PowerSettings.available && !PowerSettings.busy
+    readonly property var lock: LockSettings.options
+    // Fond du bureau Nashi, s'il s'agit d'une image
+    readonly property string desktopWallpaper: /\.(png|jpe?g|webp|avif|jxl)$/i.test(ThemeManager.wallpaper)
+        ? ThemeManager.wallpaper : ""
+
+    // Délai avant le verrouillage, en minutes (0 = jamais)
+    function lockChoices(current) {
+        const values = [0, 1, 2, 5, 10, 15, 30, 60]
+        if (current > 0 && !values.includes(current)) {
+            values.push(current)
+            values.sort((a, b) => a - b)
+        }
+        return values.map(value => ({ id: String(value), label: value === 0 ? "Jamais" : value + " min" }))
+    }
+
+    // Délai avant le mot de passe, en secondes (-1 = jamais demandé)
+    function graceChoices(current) {
+        const values = [0, 5, 30, 60, 300, 900]
+        if (current > 0 && !values.includes(current)) {
+            values.push(current)
+            values.sort((a, b) => a - b)
+        }
+        const label = value => value === 0 ? "Tout de suite"
+            : value % 60 === 0 ? "Après " + value / 60 + " min" : "Après " + value + " s"
+        return values.map(value => ({ id: String(value), label: label(value) }))
+            .concat([{ id: "-1", label: "Jamais" }])
+    }
 
     spacing: 10
 
@@ -225,18 +253,69 @@ ColumnLayout {
 
     SettingsGroup {
         SettingRow {
-            title: "Verrouillage automatique"
-            description: PowerControl.canLock
-                ? "Délai d’inactivité et verrouillage avant la veille."
+            title: "Verrouiller automatiquement"
+            description: PowerControl.canLock ? "Après ce délai d’inactivité."
                 : "Service de verrouillage indisponible."
             iconName: "preferences-desktop-screensaver-symbolic"
 
-            NButton {
-                text: "Configurer"
-                enabled: PowerControl.canLock
-                onClicked: {
-                    if (!PowerControl.openLockSettings())
-                        errorBanner.show("Impossible d’ouvrir les réglages de verrouillage de KDE.")
+            SettingCombo {
+                Accessible.name: "Verrouiller automatiquement"
+                model: page.lockChoices(page.lock.timeout ?? 0)
+                selectedId: String(page.lock.timeout ?? 0)
+                onChosen: id => LockSettings.setTimeout(Number(id))
+            }
+        }
+
+        SettingRow {
+            divider: true
+            title: "Verrouiller à la mise en veille"
+            description: "La session est verrouillée au réveil."
+
+            NSwitch {
+                Accessible.name: "Verrouiller à la mise en veille"
+                checked: page.lock.lockOnResume === true
+                onToggled: value => LockSettings.setLockOnResume(value)
+            }
+        }
+
+        SettingRow {
+            divider: true
+            title: "Demander le mot de passe"
+            description: (page.lock.grace ?? 0) === -1
+                ? "Un clic ou une touche suffit pour revenir à la session."
+                : "Juste après le verrouillage, on peut revenir sans mot de passe pendant ce délai."
+
+            SettingCombo {
+                Accessible.name: "Demander le mot de passe"
+                model: page.graceChoices(page.lock.grace ?? 0)
+                selectedId: String(page.lock.grace ?? 0)
+                onChosen: id => LockSettings.setGrace(Number(id))
+            }
+        }
+
+        SettingRow {
+            divider: true
+            title: "Fond de l’écran de verrouillage"
+            description: page.lock.otherWallpaper ? "Réglé dans KDE (couleur, image du jour…)."
+                : page.lock.wallpaper ? page.lock.wallpaper.split("/").pop()
+                : "Fond par défaut de KDE."
+
+            Row {
+                spacing: 8
+
+                NButton {
+                    visible: page.desktopWallpaper !== "" && page.desktopWallpaper !== page.lock.wallpaper
+                    text: "Fond du bureau"
+                    onClicked: LockSettings.setWallpaper(page.desktopWallpaper)
+                }
+                NButton {
+                    text: "Image…"
+                    onClicked: lockWallpaperDialog.open()
+                }
+                NButton {
+                    visible: page.lock.wallpaper !== "" || page.lock.otherWallpaper === true
+                    text: "Par défaut"
+                    onClicked: LockSettings.setWallpaper("")
                 }
             }
         }
@@ -252,5 +331,13 @@ ColumnLayout {
                 onClicked: PowerControl.lock()
             }
         }
+    }
+
+    FileDialog {
+        id: lockWallpaperDialog
+
+        title: "Fond de l’écran de verrouillage"
+        nameFilters: [ "Images (*.png *.jpg *.jpeg *.webp *.avif *.jxl)" ]
+        onAccepted: LockSettings.setWallpaper(selectedFile)
     }
 }

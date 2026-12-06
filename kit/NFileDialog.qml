@@ -127,6 +127,12 @@ NDialog {
     title: saving ? "Enregistrer sous" : choosingFolder ? "Choisir un dossier"
         : several ? "Choisir des fichiers" : "Choisir un fichier"
     modal: true
+
+    // Le fond assombri suit les coins arrondis de la fenêtre
+    Overlay.modal: Rectangle {
+        radius: Window.window && Window.window.visibility === Window.Windowed ? Theme.radiusLarge : 0
+        color: Qt.rgba(0, 0, 0, 0.4)
+    }
     focus: true
     onOpened: {
         refresh()

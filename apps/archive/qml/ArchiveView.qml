@@ -48,6 +48,7 @@ ColumnLayout {
     }
 
     RowLayout {
+        Layout.fillWidth: true
         spacing: 8
 
         NButton {
@@ -70,6 +71,7 @@ ColumnLayout {
     }
 
     RowLayout {
+        Layout.fillWidth: true
         spacing: 8
 
         NButton {

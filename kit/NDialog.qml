@@ -8,6 +8,12 @@ Dialog {
     id: dialog
 
     padding: 20
+
+    // Le fond assombri suit les coins arrondis de la fenêtre
+    Overlay.modal: Rectangle {
+        radius: Window.window && Window.window.visibility === Window.Windowed ? Theme.radiusLarge : 0
+        color: Qt.rgba(0, 0, 0, 0.4)
+    }
     topPadding: 12
 
     background: Rectangle {

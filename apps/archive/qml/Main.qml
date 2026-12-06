@@ -198,12 +198,14 @@ NWindow {
         // Résultat de la dernière opération
         Rectangle {
             Layout.fillWidth: true
-            implicitHeight: message.implicitHeight + 24
+            implicitHeight: messageRow.implicitHeight + 24
             visible: window.error !== "" || window.notice !== ""
             radius: Theme.radiusControl
             color: window.error !== "" ? Theme.withAlpha(Theme.dangerColor, 0.16) : Theme.accentSoftColor
 
             RowLayout {
+                id: messageRow
+
                 anchors.fill: parent
                 anchors.margins: 12
                 spacing: 8

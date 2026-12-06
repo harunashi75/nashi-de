@@ -56,6 +56,7 @@ ColumnLayout {
         : (session.staged.length > 0 ? session.fileUrl(folderOf(session.staged[0])) : "")
 
     RowLayout {
+        Layout.fillWidth: true
         spacing: 8
 
         Text {
@@ -140,6 +141,7 @@ ColumnLayout {
     }
 
     RowLayout {
+        Layout.fillWidth: true
         spacing: 8
 
         NTextField {
@@ -161,6 +163,7 @@ ColumnLayout {
     }
 
     RowLayout {
+        Layout.fillWidth: true
         spacing: 8
 
         NButton {

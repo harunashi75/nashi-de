@@ -75,8 +75,7 @@ Rectangle {
     }
     onShowHiddenChanged: refresh()
 
-    color: Theme.surfaceColor
-    radius: Theme.radiusMedium
+    color: "transparent"
 
     component Entry: ItemDelegate {
         id: entry
@@ -93,8 +92,8 @@ Rectangle {
         width: ListView.view ? ListView.view.width : implicitWidth
         leftPadding: 8 + depth * 14
         rightPadding: 8
-        topPadding: 7
-        bottomPadding: 7
+        topPadding: 4
+        bottomPadding: 4
         Accessible.name: label
 
         contentItem: RowLayout {
@@ -105,12 +104,12 @@ Rectangle {
                 visible: entry.inTree
                 Layout.preferredWidth: 8
                 text: entry.chevron
-                color: entry.current ? Theme.inkColor : Theme.mutedTextColor
+                color: Theme.mutedTextColor
                 font.pixelSize: 10
             }
             NIcon {
                 source: "qrc:/qt/qml/NashiKit/icons/" + entry.glyph + ".svg"
-                tint: entry.current ? Theme.inkColor : Theme.accentTextColor
+                tint: Theme.accentTextColor
                 size: 15
             }
             Text {
@@ -118,35 +117,40 @@ Rectangle {
                 textFormat: Text.PlainText
                 text: entry.label
                 elide: Text.ElideRight
-                color: entry.current ? Theme.inkColor : Theme.textColor
+                color: Theme.textColor
                 font.pixelSize: 13
+                font.weight: entry.current ? Font.DemiBold : Font.Normal
             }
             Text {
                 visible: entry.marked
                 text: "●"
-                color: entry.current ? Theme.inkColor : Theme.accentTextColor
+                color: Theme.accentTextColor
                 font.pixelSize: 9
             }
         }
 
         background: Rectangle {
-            radius: 12
-            color: entry.current ? Theme.accentColor
-                : entry.hovered ? Theme.surfaceHoverColor : "transparent"
+            radius: 9
+            color: entry.current ? Theme.accentSoftColor
+                : entry.hovered ? Theme.surfaceColor : "transparent"
             border.width: entry.visualFocus ? 2 : 0
             border.color: Theme.accentTextColor
         }
     }
 
+    HoverHandler { id: panelHover }
+
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: 10
-        spacing: 6
+        anchors.margins: 4
+        spacing: 4
 
         RowLayout {
             Layout.fillWidth: true
-            Layout.leftMargin: 4
-            spacing: 4
+            Layout.leftMargin: 8
+            spacing: 2
+            // Relire et fermer : seulement quand la souris est dans le panneau
+            property real actions: panelHover.hovered ? 1 : 0
 
             Text {
                 Layout.fillWidth: true
@@ -168,6 +172,7 @@ Rectangle {
             }
             ToolButton {
                 visible: panel.root !== ""
+                opacity: parent.actions
                 text: "⟳"
                 font.pixelSize: 14
                 implicitWidth: 28
@@ -181,6 +186,7 @@ Rectangle {
             }
             ToolButton {
                 visible: panel.root !== ""
+                opacity: parent.actions
                 text: "×"
                 font.pixelSize: 15
                 implicitWidth: 28
@@ -218,7 +224,7 @@ Rectangle {
             Layout.fillHeight: true
             visible: panel.root === ""
             clip: true
-            spacing: 2
+            spacing: 0
             boundsBehavior: Flickable.StopAtBounds
             model: panel.openDocuments
             ScrollBar.vertical: NScrollBar {}
@@ -245,7 +251,7 @@ Rectangle {
             Layout.fillHeight: true
             visible: panel.root !== ""
             clip: true
-            spacing: 2
+            spacing: 0
             boundsBehavior: Flickable.StopAtBounds
             model: panel.rows
             ScrollBar.vertical: NScrollBar {}

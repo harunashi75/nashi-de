@@ -5,6 +5,8 @@
 
 #include <QAbstractTextDocumentLayout>
 #include <QDir>
+#include <QRegularExpression>
+#include <QSet>
 #include <QFileInfo>
 #include <QFontDatabase>
 #include <QStandardPaths>
@@ -150,6 +152,44 @@ QVariantList EditorBackend::entries(const QString &folder, const QString &filter
     return result;
 }
 
+QVariantList EditorBackend::projectFiles(const QString &folder, bool showHidden, int limit) const
+{
+    QVariantList result;
+    if (folder.isEmpty())
+        return result;
+
+    static const QSet<QString> skipped = {
+        QStringLiteral(".git"), QStringLiteral("node_modules"), QStringLiteral("build"),
+        QStringLiteral("target"), QStringLiteral("__pycache__"), QStringLiteral(".cache"),
+    };
+    const QDir root(folder);
+    QDir::Filters filters = QDir::Files | QDir::Dirs | QDir::NoDotAndDotDot;
+    if (showHidden)
+        filters |= QDir::Hidden;
+
+    // Parcours en largeur : les fichiers proches de la racine d'abord
+    QStringList queue { root.absolutePath() };
+    for (int i = 0; i < queue.size() && result.size() < limit; ++i) {
+        const auto found = QDir(queue.at(i)).entryInfoList(filters,
+            QDir::DirsFirst | QDir::Name | QDir::IgnoreCase);
+        for (const QFileInfo &info : found) {
+            if (info.isDir()) {
+                if (!info.isSymLink() && !skipped.contains(info.fileName()))
+                    queue.append(info.absoluteFilePath());
+                continue;
+            }
+            if (result.size() >= limit)
+                break;
+            result.append(QVariantMap {
+                { QStringLiteral("name"), info.fileName() },
+                { QStringLiteral("path"), info.absoluteFilePath() },
+                { QStringLiteral("rel"), root.relativeFilePath(info.absoluteFilePath()) },
+            });
+        }
+    }
+    return result;
+}
+
 QString EditorBackend::parentFolder(const QString &path) const
 {
     QDir directory(path);
@@ -259,6 +299,66 @@ int EditorBackend::count(QQuickTextDocument *document, const QString &query, boo
         found = text->find(query, found, flagsFor(caseSensitive));
     }
     return total;
+}
+
+QVariantMap EditorBackend::toggleComment(QQuickTextDocument *document, int start, int end,
+    const QString &token) const
+{
+    QVariantMap result { { QStringLiteral("start"), start }, { QStringLiteral("end"), end } };
+    if (!document || token.isEmpty())
+        return result;
+    QTextDocument *text = document->textDocument();
+    QTextBlock first = text->findBlock(start);
+    QTextBlock last = text->findBlock(end);
+    if (end > start && last.position() == end && last != first)
+        last = last.previous();
+    if (!first.isValid() || !last.isValid())
+        return result;
+
+    // Tout est commenté ? Alors on décommente, sinon on commente
+    bool allCommented = true;
+    bool any = false;
+    qsizetype column = -1;
+    for (QTextBlock b = first; b.isValid() && b.position() <= last.position(); b = b.next()) {
+        const QString line = b.text();
+        const qsizetype lead = line.indexOf(QRegularExpression(QStringLiteral("\\S")));
+        if (lead < 0)
+            continue;
+        any = true;
+        column = column < 0 ? lead : qMin(column, lead);
+        if (!line.mid(lead).startsWith(token))
+            allCommented = false;
+    }
+    if (!any)
+        return result;
+
+    const int before = text->characterCount();
+    QTextCursor edit(text);
+    edit.beginEditBlock();
+    for (QTextBlock b = first; b.isValid() && b.position() <= last.position(); b = b.next()) {
+        const QString line = b.text();
+        const qsizetype lead = line.indexOf(QRegularExpression(QStringLiteral("\\S")));
+        if (lead < 0)
+            continue;
+        QTextCursor cursor(b);
+        if (allCommented) {
+            cursor.setPosition(b.position() + int(lead));
+            int width = int(token.size());
+            if (line.mid(lead + token.size(), 1) == QLatin1String(" "))
+                ++width;
+            cursor.movePosition(QTextCursor::NextCharacter, QTextCursor::KeepAnchor, width);
+            cursor.removeSelectedText();
+        } else {
+            cursor.setPosition(b.position() + int(column));
+            cursor.insertText(token + QLatin1Char(' '));
+        }
+    }
+    edit.endEditBlock();
+
+    const int delta = text->characterCount() - before;
+    result[QStringLiteral("start")] = start;
+    result[QStringLiteral("end")] = qMax(start, end + delta);
+    return result;
 }
 
 QVariantMap EditorBackend::indent(QQuickTextDocument *document, int start, int end,

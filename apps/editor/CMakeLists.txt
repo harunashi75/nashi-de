@@ -17,6 +17,7 @@ qt_add_qml_module(nashi-editor
         qml/Main.qml
         qml/EditorView.qml
         qml/ProjectPanel.qml
+        qml/Palette.qml
 )
 
 qt_add_resources(nashi-editor "nashi_editor_icon"

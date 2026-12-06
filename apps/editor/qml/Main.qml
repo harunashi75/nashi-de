@@ -30,7 +30,7 @@ NWindow {
     readonly property int matches: searchBar.visible && view && findField.text !== ""
         ? backend.count(view.editor.textDocument, findField.text, caseButton.checked) + 0 * view.editor.length
         : 0
-    readonly property bool shortcutsEnabled: !fileDialog.visible && !saveDialog.visible && !lineDialog.visible
+    readonly property bool shortcutsEnabled: !fileDialog.visible && !saveDialog.visible && !lineDialog.visible && !palette.visible
 
     function askOpen() {
         fileDialog.openFor("open", view && view.path !== "" ? backend.parentFolder(view.path) : settings.projectFolder)
@@ -175,6 +175,8 @@ NWindow {
     }
     property bool sessionReady: false
 
+    property bool replaceMode: false
+
     function toggleSearch(replace) {
         if (searchBar.visible && !replace) {
             searchBar.visible = false
@@ -183,6 +185,7 @@ NWindow {
             return
         }
         searchBar.visible = true
+        replaceMode = replace || replaceMode
         if (view && view.editor.selectedText !== "" && !/[\n\u2029]/.test(view.editor.selectedText))
             findField.text = view.editor.selectedText
         if (replace) {
@@ -193,11 +196,12 @@ NWindow {
         }
     }
 
-    function findNext(backward) {
+    // stay : en tapant, on reste sur l'occurrence déjà trouvée
+    function findNext(backward, stay) {
         if (!view || findField.text === "")
             return
         const edit = view.editor
-        const from = backward ? edit.selectionStart : edit.selectionEnd
+        const from = backward || stay ? edit.selectionStart : edit.selectionEnd
         const found = backend.find(edit.textDocument, findField.text, from, backward, caseButton.checked)
         if (found.start < 0)
             return
@@ -229,6 +233,54 @@ NWindow {
             return
         const count = backend.replaceAll(view.editor.textDocument, findField.text, replaceField.text, caseButton.checked)
         show(count === 0 ? "Aucune occurrence." : count === 1 ? "1 occurrence remplacée." : count + " occurrences remplacées.")
+    }
+
+    function openPalette(mode) {
+        if (mode === "files") {
+            const seen = new Set()
+            const items = []
+            for (const v of views) {
+                if (v.path === "")
+                    continue
+                seen.add(v.path)
+                items.push({ label: v.name, detail: backend.displayPath(backend.parentFolder(v.path)),
+                    hint: "ouvert", run: () => window.openPath(v.path, false) })
+            }
+            for (const f of backend.projectFiles(settings.projectFolder, settings.showHidden, 4000)) {
+                if (seen.has(f.path))
+                    continue
+                items.push({ label: f.name, detail: f.rel, hint: "", run: () => window.openPath(f.path, false) })
+            }
+            palette.fileItems = items
+        } else if (mode === "languages") {
+            palette.languageItems = backend.languages.map(name => ({
+                label: name, detail: "", hint: view && view.language === name ? "actuel" : "",
+                run: () => { if (window.view) window.view.language = name }
+            }))
+        } else {
+            const has = view !== null
+            const cmd = (label, hint, run, needsView) => ({ label: label, detail: "", hint: hint, run: run, skip: needsView && !has })
+            palette.commandItems = [
+                cmd("Nouveau fichier", "Ctrl+N", () => window.newDocument()),
+                cmd("Ouvrir un fichier…", "Ctrl+O", () => window.askOpen()),
+                cmd("Ouvrir un dossier…", "", () => fileDialog.openFor("folder", settings.projectFolder)),
+                cmd("Enregistrer", "Ctrl+S", () => window.save(window.view), true),
+                cmd("Enregistrer sous…", "Ctrl+Maj+S", () => window.saveAs(window.view), true),
+                cmd("Fermer l'onglet", "Ctrl+W", () => window.closeTab(window.current), true),
+                cmd("Rechercher", "Ctrl+F", () => window.toggleSearch(false), true),
+                cmd("Remplacer", "Ctrl+H", () => window.toggleSearch(true), true),
+                cmd("Aller à la ligne…", "Ctrl+G", () => lineDialog.open(), true),
+                cmd("Commenter / décommenter", "Ctrl+/", () => window.view.toggleComment(), true),
+                cmd("Changer le langage…", "", () => Qt.callLater(() => window.openPalette("languages")), true),
+                cmd("Afficher / masquer l'explorateur", "Ctrl+B", () => settings.projectVisible = !settings.projectVisible),
+                cmd("Afficher / masquer les fichiers cachés", "", () => settings.showHidden = !settings.showHidden),
+                cmd("Fermer le dossier", "", () => settings.projectFolder = ""),
+                cmd("Zoom avant", "Ctrl++", () => window.zoom(1)),
+                cmd("Zoom arrière", "Ctrl+-", () => window.zoom(-1)),
+                cmd("Zoom par défaut", "Ctrl+0", () => window.zoom(0)),
+            ].filter(item => !item.skip)
+        }
+        palette.openIn(mode)
     }
 
     function zoom(step) {
@@ -325,6 +377,8 @@ NWindow {
     Shortcut { sequences: [StandardKey.FindNext]; enabled: window.shortcutsEnabled; onActivated: window.findNext(false) }
     Shortcut { sequences: [StandardKey.FindPrevious]; enabled: window.shortcutsEnabled; onActivated: window.findNext(true) }
     Shortcut { sequence: "Ctrl+G"; enabled: window.shortcutsEnabled; onActivated: lineDialog.open() }
+    Shortcut { sequence: "Ctrl+P"; enabled: window.shortcutsEnabled; onActivated: window.openPalette("files") }
+    Shortcut { sequences: ["Ctrl+Shift+P", "F1"]; enabled: window.shortcutsEnabled; onActivated: window.openPalette("commands") }
     Shortcut { sequence: "Ctrl+B"; enabled: window.shortcutsEnabled; onActivated: settings.projectVisible = !settings.projectVisible }
     Shortcut { sequences: ["Ctrl+Tab", "Ctrl+PgDown"]; enabled: window.shortcutsEnabled; onActivated: window.select((window.current + 1) % window.views.length) }
     Shortcut { sequences: ["Ctrl+Shift+Tab", "Ctrl+PgUp"]; enabled: window.shortcutsEnabled; onActivated: window.select((window.current + window.views.length - 1) % window.views.length) }
@@ -352,37 +406,23 @@ NWindow {
 
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
 
-        NMenuItem { text: "＋ Nouveau fichier"; onTriggered: window.newDocument() }
+        NMenuItem { text: "Nouveau fichier"; onTriggered: window.newDocument() }
         NMenuItem { text: "Ouvrir un fichier…"; onTriggered: window.askOpen() }
         NMenuItem { text: "Ouvrir un dossier…"; onTriggered: fileDialog.openFor("folder", settings.projectFolder) }
         NMenuItem { text: "Enregistrer"; enabled: window.view !== null; onTriggered: window.save(window.view) }
-        NMenuItem { text: "Enregistrer sous…"; enabled: window.view !== null; onTriggered: window.saveAs(window.view) }
-        NMenuItem { text: "Rechercher / remplacer"; onTriggered: window.toggleSearch(false) }
-        NMenuItem { text: "Aller à la ligne…"; onTriggered: lineDialog.open() }
-        NMenuItem {
-            text: "Explorateur de projet"
-            checkable: true
-            checked: settings.projectVisible
-            onTriggered: settings.projectVisible = !settings.projectVisible
-        }
+        NMenuItem { text: "Palette de commandes…"; onTriggered: window.openPalette("commands") }
         NMenuItem {
             text: "Fichiers cachés"
             checkable: true
             checked: settings.showHidden
             onTriggered: settings.showHidden = !settings.showHidden
         }
-        NMenuItem { text: "Fermer l'onglet"; enabled: window.view !== null; onTriggered: window.closeTab(window.current) }
+    }
 
-        // Raccourcis (maquette : .app-menu small)
-        Text {
-            leftPadding: 12
-            topPadding: 6
-            bottomPadding: 4
-            text: "Ctrl+S · Enregistrer\nCtrl+F · Rechercher\nCtrl+N · Nouveau\nCtrl+G · Aller à la ligne\nCtrl+B · Explorateur"
-            color: Theme.mutedTextColor
-            font.pixelSize: Theme.fontCaption
-            lineHeight: 1.3
-        }
+    Palette {
+        id: palette
+
+        onLineRequested: line => { if (window.view) window.view.goToLine(line) }
     }
 
     NFileDialog {
@@ -503,231 +543,72 @@ NWindow {
         }
     }
 
+
     component Tool: NButton {
-        implicitHeight: 34
+        implicitHeight: 28
+    }
+
+    // Petit bouton plat (ou à bascule) des barres discrètes
+    component Mini: ToolButton {
+        id: mini
+
+        property bool on: false
+
+        implicitWidth: 26
+        implicitHeight: 26
+        hoverEnabled: true
+        contentItem: Text {
+            text: mini.text
+            color: mini.on ? Theme.accentTextColor : Theme.mutedTextColor
+            font.pixelSize: 13
+            font.weight: mini.on ? Font.DemiBold : Font.Normal
+            horizontalAlignment: Text.AlignHCenter
+            verticalAlignment: Text.AlignVCenter
+        }
+        background: Rectangle {
+            radius: 8
+            color: mini.on ? Theme.accentSoftColor
+                : mini.hovered ? Theme.withAlpha(Theme.textColor, 0.08) : "transparent"
+        }
+    }
+
+    component Status: Text {
+        id: status
+
+        signal clicked()
+
+        color: statusMouse.containsMouse && statusMouse.enabled ? Theme.textColor : Theme.mutedTextColor
+        font.pixelSize: Theme.fontCaption
+
+        MouseArea {
+            id: statusMouse
+
+            anchors.fill: parent
+            anchors.margins: -4
+            hoverEnabled: true
+            enabled: status.clickable
+            cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+            onClicked: status.clicked()
+        }
+        property bool clickable: false
     }
 
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: window.contentMargin
         anchors.topMargin: WindowMetrics.ContentTopMargin
-        spacing: 8
+        spacing: 6
 
-        // Barre d'outils (maquette : .ed-tools)
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: 6
-
-            Tool {
-                text: "▤ Projet"
-                Accessible.name: "Explorateur de projet"
-                onClicked: settings.projectVisible = !settings.projectVisible
-            }
-            Tool { text: "＋ Nouveau"; onClicked: window.newDocument() }
-            Tool { text: "Ouvrir"; onClicked: window.askOpen() }
-            Tool {
-                text: "Enregistrer"
-                primary: true
-                enabled: window.view !== null
-                onClicked: window.save(window.view)
-            }
-            Tool {
-                text: "⌕"
-                Accessible.name: "Rechercher"
-                onClicked: window.toggleSearch(false)
-            }
-            Item { Layout.fillWidth: true }
-            NComboBox {
-                id: languageBox
-
-                Layout.preferredWidth: 150
-                implicitHeight: 34
-                model: backend.languages
-                currentIndex: window.view ? Math.max(0, backend.languages.indexOf(window.view.language)) : 0
-                enabled: window.view !== null
-                Accessible.name: "Langage"
-                onActivated: index => {
-                    if (window.view)
-                        window.view.language = backend.languages[index]
-                }
-            }
-        }
-
-        // Onglets (maquette : .ed-tabs)
-        ListView {
-            id: tabs
-
-            Layout.fillWidth: true
-            implicitHeight: 34
-            orientation: ListView.Horizontal
-            spacing: 6
-            clip: true
-            boundsBehavior: Flickable.StopAtBounds
-            model: window.views
-            currentIndex: window.current
-
-            delegate: Rectangle {
-                id: tab
-
-                required property var modelData
-                required property int index
-                readonly property bool active: index === window.current
-
-                width: tabRow.implicitWidth + 16
-                height: 34
-                radius: 15
-                color: active ? Theme.accentColor
-                    : tabMouse.containsMouse ? Theme.surfaceHoverColor : Theme.surfaceColor
-                ToolTip.visible: tabMouse.containsMouse && modelData.path !== ""
-                ToolTip.text: backend.displayPath(modelData.path)
-                ToolTip.delay: 600
-
-                MouseArea {
-                    id: tabMouse
-
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    acceptedButtons: Qt.LeftButton | Qt.MiddleButton
-                    onClicked: mouse => mouse.button === Qt.MiddleButton
-                        ? window.closeTab(tab.index) : window.select(tab.index)
-                }
-
-                Row {
-                    id: tabRow
-
-                    anchors.verticalCenter: parent.verticalCenter
-                    x: 12
-                    spacing: 4
-
-                    Text {
-                        anchors.verticalCenter: parent.verticalCenter
-                        textFormat: Text.PlainText
-                        text: (tab.modelData.dirty ? "● " : "") + tab.modelData.name
-                        color: tab.active ? Theme.inkColor : Theme.textColor
-                        font.pixelSize: 12
-                        font.weight: tab.active ? Font.DemiBold : Font.Normal
-                    }
-                    ToolButton {
-                        anchors.verticalCenter: parent.verticalCenter
-                        implicitWidth: 24
-                        implicitHeight: 24
-                        text: "×"
-                        Accessible.name: "Fermer " + tab.modelData.name
-                        onClicked: window.closeTab(tab.index)
-                        contentItem: Text {
-                            text: "×"
-                            color: tab.active ? Theme.inkColor : Theme.mutedTextColor
-                            font.pixelSize: 15
-                            horizontalAlignment: Text.AlignHCenter
-                            verticalAlignment: Text.AlignVCenter
-                        }
-                        background: Rectangle {
-                            radius: 12
-                            color: parent.hovered ? Theme.withAlpha(tab.active ? Theme.inkColor : Theme.textColor, 0.12) : "transparent"
-                        }
-                    }
-                }
-            }
-        }
-
-        // Rechercher / remplacer (maquette : .ed-search)
-        RowLayout {
-            id: searchBar
-
-            Layout.fillWidth: true
-            visible: false
-            spacing: 5
-
-            NTextField {
-                id: findField
-
-                Layout.fillWidth: true
-                Layout.minimumWidth: 90
-                implicitHeight: 34
-                placeholderText: "Rechercher…"
-                Accessible.name: "Rechercher"
-                onAccepted: window.findNext(false)
-                Keys.onEscapePressed: window.toggleSearch(false)
-            }
-            NTextField {
-                id: replaceField
-
-                Layout.fillWidth: true
-                Layout.minimumWidth: 90
-                implicitHeight: 34
-                placeholderText: "Remplacer par…"
-                Accessible.name: "Remplacer par"
-                onAccepted: window.replaceOne()
-                Keys.onEscapePressed: window.toggleSearch(false)
-            }
-            Text {
-                visible: findField.text !== ""
-                text: window.matches === 0 ? "Aucun résultat" : window.matches + (window.matches === 1 ? " résultat" : " résultats")
-                color: window.matches === 0 ? Theme.dangerColor : Theme.mutedTextColor
-                font.pixelSize: Theme.fontSmall
-            }
-            Tool {
-                id: caseButton
-
-                property bool checked: false
-
-                text: "Aa"
-                primary: checked
-                Accessible.name: "Respecter la casse"
-                onClicked: checked = !checked
-            }
-            Tool { text: "↑"; Accessible.name: "Précédent"; onClicked: window.findNext(true) }
-            Tool { text: "Suivant"; onClicked: window.findNext(false) }
-            Tool { text: "Remplacer"; onClicked: window.replaceOne() }
-            Tool { text: "Tout"; Accessible.name: "Tout remplacer"; onClicked: window.replaceAll() }
-            Tool { text: "×"; Accessible.name: "Fermer la recherche"; onClicked: window.toggleSearch(false) }
-        }
-
-        // Message d'erreur ou d'information
-        Rectangle {
-            Layout.fillWidth: true
-            visible: window.message !== ""
-            implicitHeight: messageText.implicitHeight + 18
-            radius: 15
-            color: Theme.surfaceColor
-
-            Text {
-                id: messageText
-
-                anchors.left: parent.left
-                anchors.right: closeMessage.left
-                anchors.verticalCenter: parent.verticalCenter
-                anchors.leftMargin: 14
-                textFormat: Text.PlainText
-                text: window.message
-                color: Theme.textColor
-                font.pixelSize: Theme.fontSmall
-                wrapMode: Text.Wrap
-            }
-            ToolButton {
-                id: closeMessage
-
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
-                anchors.rightMargin: 6
-                text: "×"
-                Accessible.name: "Fermer le message"
-                onClicked: window.message = ""
-                contentItem: Text { text: "×"; color: Theme.mutedTextColor; font.pixelSize: 15; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
-                background: Item {}
-            }
-        }
-
-        // Explorateur et éditeur (maquette : .ed-work)
         RowLayout {
             Layout.fillWidth: true
             Layout.fillHeight: true
             spacing: 8
 
+            // Explorateur : sans cadre, posé sur le fond de la fenêtre
             ProjectPanel {
                 id: project
 
-                Layout.preferredWidth: 210
+                Layout.preferredWidth: 220
                 Layout.fillHeight: true
                 visible: settings.projectVisible && window.width > 640
                 backend: backend
@@ -742,101 +623,313 @@ NWindow {
                 onCloseFolder: settings.projectFolder = ""
             }
 
-            // Maquette : .ed-core
-            ColumnLayout {
+            // Une seule surface : onglets, texte, recherche
+            Rectangle {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                spacing: 7
+                radius: Theme.radiusMedium
+                color: Theme.surfaceColor
 
-                // Chemin du fichier (maquette : .ed-path)
-                Text {
-                    Layout.fillWidth: true
-                    Layout.leftMargin: 8
-                    textFormat: Text.PlainText
-                    elide: Text.ElideLeft
-                    text: !window.view ? ""
-                        : window.view.path !== "" ? backend.displayPath(window.view.path)
-                        : "Nouveau document, pas encore enregistré"
-                    color: Theme.mutedTextColor
-                    font.pixelSize: Theme.fontSmall
-                }
+                ColumnLayout {
+                    anchors.fill: parent
+                    spacing: 0
 
-                // Le fichier a changé sur le disque
-                Rectangle {
-                    Layout.fillWidth: true
-                    visible: window.view !== null && window.view.conflict !== ""
-                    implicitHeight: 50
-                    radius: 15
-                    color: Theme.accentSoftColor
+                    // Onglets : plats, le × n'apparaît qu'au survol
+                    ListView {
+                        id: tabs
 
-                    RowLayout {
-                        anchors.fill: parent
-                        anchors.leftMargin: 14
-                        anchors.rightMargin: 8
-                        spacing: 6
+                        Layout.fillWidth: true
+                        Layout.topMargin: 6
+                        Layout.leftMargin: 8
+                        Layout.rightMargin: 8
+                        implicitHeight: 32
+                        orientation: ListView.Horizontal
+                        spacing: 2
+                        clip: true
+                        boundsBehavior: Flickable.StopAtBounds
+                        model: window.views
+                        currentIndex: window.current
+                        onCurrentIndexChanged: if (currentIndex >= 0) positionViewAtIndex(currentIndex, ListView.Contain)
 
-                        Text {
-                            Layout.fillWidth: true
-                            text: window.view && window.view.conflict === "deleted"
-                                ? "Ce fichier a été supprimé ou déplacé. Enregistrer le recréera."
-                                : "Ce fichier a été modifié par une autre application."
-                            color: Theme.textColor
-                            font.pixelSize: Theme.fontSmall
-                            wrapMode: Text.Wrap
+                        // Double-clic dans le vide : nouveau fichier
+                        MouseArea {
+                            anchors.fill: parent
+                            z: -1
+                            onDoubleClicked: window.newDocument()
                         }
-                        Tool {
-                            visible: window.view !== null && window.view.conflict === "changed"
-                            text: "Recharger"
-                            onClicked: {
-                                const error = window.view.reload()
-                                if (error !== "")
-                                    window.show(error)
+
+                        delegate: Rectangle {
+                            id: tab
+
+                            required property var modelData
+                            required property int index
+                            readonly property bool active: index === window.current
+                            readonly property bool hot: tabMouse.containsMouse || closeMouse.containsMouse
+
+                            width: Math.min(tabRow.implicitWidth + 22, 220)
+                            height: 32
+                            radius: 10
+                            color: active ? Theme.withAlpha(Theme.textColor, 0.09)
+                                : hot ? Theme.withAlpha(Theme.textColor, 0.05) : "transparent"
+                            ToolTip.visible: tabMouse.containsMouse && modelData.path !== ""
+                            ToolTip.text: backend.displayPath(modelData.path)
+                            ToolTip.delay: 600
+
+                            MouseArea {
+                                id: tabMouse
+
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                acceptedButtons: Qt.LeftButton | Qt.MiddleButton
+                                onClicked: mouse => mouse.button === Qt.MiddleButton
+                                    ? window.closeTab(tab.index) : window.select(tab.index)
+                            }
+
+                            Row {
+                                id: tabRow
+
+                                anchors.verticalCenter: parent.verticalCenter
+                                x: 11
+                                spacing: 6
+
+                                Text {
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    width: Math.min(implicitWidth, 160)
+                                    elide: Text.ElideRight
+                                    textFormat: Text.PlainText
+                                    text: tab.modelData.name
+                                    color: tab.active ? Theme.textColor : Theme.mutedTextColor
+                                    font.pixelSize: 13
+                                    font.weight: tab.active ? Font.DemiBold : Font.Normal
+                                }
+
+                                // Point si modifié, × au survol ou sur l'onglet actif
+                                Item {
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    width: 18
+                                    height: 18
+                                    visible: tab.modelData.dirty || tab.active || tab.hot
+
+                                    Rectangle {
+                                        anchors.fill: parent
+                                        radius: 9
+                                        visible: closeMouse.containsMouse
+                                        color: Theme.withAlpha(Theme.textColor, 0.14)
+                                    }
+                                    Text {
+                                        anchors.centerIn: parent
+                                        text: tab.modelData.dirty && !tab.hot ? "●" : "×"
+                                        color: tab.modelData.dirty && !tab.hot ? Theme.accentTextColor : Theme.mutedTextColor
+                                        font.pixelSize: tab.modelData.dirty && !tab.hot ? 9 : 15
+                                    }
+                                    MouseArea {
+                                        id: closeMouse
+
+                                        anchors.fill: parent
+                                        hoverEnabled: true
+                                        onClicked: window.closeTab(tab.index)
+                                    }
+                                    Accessible.name: "Fermer " + tab.modelData.name
+                                    Accessible.role: Accessible.Button
+                                }
                             }
                         }
-                        Tool {
-                            text: window.view && window.view.conflict === "changed" ? "Garder ma version" : "OK"
-                            onClicked: window.view.keepMine()
+                    }
+
+                    // Le fichier a changé sur le disque
+                    Rectangle {
+                        Layout.fillWidth: true
+                        Layout.margins: 8
+                        visible: window.view !== null && window.view.conflict !== ""
+                        implicitHeight: 40
+                        radius: 12
+                        color: Theme.accentSoftColor
+
+                        RowLayout {
+                            anchors.fill: parent
+                            anchors.leftMargin: 12
+                            anchors.rightMargin: 6
+                            spacing: 6
+
+                            Text {
+                                Layout.fillWidth: true
+                                text: window.view && window.view.conflict === "deleted"
+                                    ? "Ce fichier a été supprimé ou déplacé. Enregistrer le recréera."
+                                    : "Ce fichier a été modifié par une autre application."
+                                color: Theme.textColor
+                                font.pixelSize: Theme.fontSmall
+                                elide: Text.ElideRight
+                            }
+                            Tool {
+                                visible: window.view !== null && window.view.conflict === "changed"
+                                text: "Recharger"
+                                onClicked: {
+                                    const error = window.view.reload()
+                                    if (error !== "")
+                                        window.show(error)
+                                }
+                            }
+                            Tool {
+                                text: window.view && window.view.conflict === "changed" ? "Garder ma version" : "OK"
+                                onClicked: window.view.keepMine()
+                            }
+                        }
+                    }
+
+                    StackLayout {
+                        id: stack
+
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        currentIndex: window.current
+                    }
+                }
+
+                // Rechercher / remplacer : volet flottant en haut à droite
+                Rectangle {
+                    id: searchBar
+
+                    anchors.top: parent.top
+                    anchors.right: parent.right
+                    anchors.topMargin: 44
+                    anchors.rightMargin: 18
+                    z: 5
+                    visible: false
+                    width: Math.min(440, parent.width - 36)
+                    height: searchColumn.implicitHeight + 14
+                    radius: 14
+                    color: Theme.panelColor
+                    border.color: Theme.withAlpha(Theme.textColor, 0.12)
+
+                    ColumnLayout {
+                        id: searchColumn
+
+                        anchors.fill: parent
+                        anchors.margins: 7
+                        spacing: 5
+
+                        RowLayout {
+                            Layout.fillWidth: true
+                            spacing: 2
+
+                            Mini {
+                                text: window.replaceMode ? "⌄" : "›"
+                                Accessible.name: "Afficher le remplacement"
+                                onClicked: window.replaceMode = !window.replaceMode
+                            }
+                            NTextField {
+                                id: findField
+
+                                Layout.fillWidth: true
+                                Layout.minimumWidth: 90
+                                implicitHeight: 30
+                                inCard: true
+                                placeholderText: "Rechercher"
+                                Accessible.name: "Rechercher"
+                                onAccepted: window.findNext(false)
+                                onTextChanged: if (text !== "" && searchBar.visible) window.findNext(false, true)
+                                Keys.onEscapePressed: window.toggleSearch(false)
+                            }
+                            Text {
+                                Layout.leftMargin: 4
+                                Layout.rightMargin: 2
+                                visible: findField.text !== ""
+                                text: window.matches === 0 ? "0" : String(window.matches)
+                                color: window.matches === 0 ? Theme.dangerColor : Theme.mutedTextColor
+                                font.pixelSize: Theme.fontSmall
+                            }
+                            Mini {
+                                id: caseButton
+
+                                text: "Aa"
+                                checkable: true
+                                on: checked
+                                Accessible.name: "Respecter la casse"
+                            }
+                            Mini { text: "↑"; Accessible.name: "Précédent"; onClicked: window.findNext(true) }
+                            Mini { text: "↓"; Accessible.name: "Suivant"; onClicked: window.findNext(false) }
+                            Mini { text: "×"; Accessible.name: "Fermer la recherche"; onClicked: window.toggleSearch(false) }
+                        }
+
+                        RowLayout {
+                            Layout.fillWidth: true
+                            visible: window.replaceMode
+                            spacing: 2
+
+                            Item { implicitWidth: 26 }
+                            NTextField {
+                                id: replaceField
+
+                                Layout.fillWidth: true
+                                Layout.minimumWidth: 90
+                                implicitHeight: 30
+                                inCard: true
+                                placeholderText: "Remplacer par"
+                                Accessible.name: "Remplacer par"
+                                onAccepted: window.replaceOne()
+                                Keys.onEscapePressed: window.toggleSearch(false)
+                            }
+                            Mini { implicitWidth: 64; text: "Remplacer"; onClicked: window.replaceOne() }
+                            Mini { implicitWidth: 40; text: "Tout"; Accessible.name: "Tout remplacer"; onClicked: window.replaceAll() }
                         }
                     }
                 }
 
-                StackLayout {
-                    id: stack
-
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
-                    currentIndex: window.current
-                }
-
-                // Barre d'état (maquette : .ed-status)
-                RowLayout {
-                    Layout.fillWidth: true
-                    Layout.leftMargin: 7
-                    Layout.rightMargin: 7
-                    spacing: 12
+                // Message d'erreur ou d'information
+                Rectangle {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.bottom: parent.bottom
+                    anchors.bottomMargin: 16
+                    z: 6
+                    visible: window.message !== ""
+                    width: Math.min(messageText.implicitWidth + 44, parent.width - 32)
+                    height: messageText.implicitHeight + 18
+                    radius: 14
+                    color: Theme.panelColor
+                    border.color: Theme.withAlpha(Theme.textColor, 0.12)
 
                     Text {
-                        text: window.view ? "Ln " + window.view.position.line + ", Col " + window.view.position.column : ""
-                        color: Theme.mutedTextColor
-                        font.pixelSize: Theme.fontCaption
+                        id: messageText
+
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.verticalCenter: parent.verticalCenter
+                        anchors.margins: 14
+                        textFormat: Text.PlainText
+                        text: window.message
+                        color: Theme.textColor
+                        font.pixelSize: Theme.fontSmall
+                        wrapMode: Text.Wrap
                     }
-                    Item { Layout.fillWidth: true }
-                    Text {
-                        text: !window.view ? ""
-                            : window.view.language + " · " + window.view.editor.length.toLocaleString(Qt.locale(), "f", 0)
-                                + " caractères" + (window.view.large ? " · sans coloration" : "")
-                        color: Theme.mutedTextColor
-                        font.pixelSize: Theme.fontCaption
-                    }
-                    Item { Layout.fillWidth: true }
-                    Text {
-                        text: !window.view ? ""
-                            : (window.view.dirty ? "Modifié" : window.view.path !== "" ? "Enregistré" : "Brouillon")
-                                + " · " + window.view.encoding + (window.view.crlf ? " · CRLF" : " · LF")
-                        color: Theme.mutedTextColor
-                        font.pixelSize: Theme.fontCaption
+                    MouseArea {
+                        anchors.fill: parent
+                        onClicked: window.message = ""
                     }
                 }
+            }
+        }
+
+        // Barre d'état : tout ce qu'on peut cliquer est du texte
+        RowLayout {
+            Layout.fillWidth: true
+            Layout.leftMargin: 10
+            Layout.rightMargin: 10
+            spacing: 14
+
+            Status {
+                clickable: window.view !== null
+                text: window.view ? "Ln " + window.view.position.line + ", Col " + window.view.position.column : ""
+                onClicked: lineDialog.open()
+            }
+            Item { Layout.fillWidth: true }
+            Status {
+                text: !window.view ? "" : (window.view.large ? "sans coloration · " : "")
+                    + window.view.encoding + " · " + (window.view.crlf ? "CRLF" : "LF")
+            }
+            Status {
+                clickable: window.view !== null
+                text: window.view ? window.view.language : ""
+                onClicked: window.openPalette("languages")
             }
         }
     }

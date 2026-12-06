@@ -38,6 +38,9 @@ public:
     // Dossiers puis fichiers, triés, filtrés par nom : { name, path, isDir }
     Q_INVOKABLE QVariantList entries(const QString &folder, const QString &filter,
         bool showHidden) const;
+    // Tous les fichiers du dossier (récursif, sans .git ni node_modules…),
+    // au plus « limit » : { name, path, rel }
+    Q_INVOKABLE QVariantList projectFiles(const QString &folder, bool showHidden, int limit) const;
     Q_INVOKABLE QString parentFolder(const QString &path) const;
     Q_INVOKABLE QString fileName(const QString &path) const;
     Q_INVOKABLE QString join(const QString &folder, const QString &name) const;
@@ -71,6 +74,10 @@ public:
     // renvoie { start, end } de la nouvelle sélection
     Q_INVOKABLE QVariantMap indent(QQuickTextDocument *document, int start, int end,
         bool remove, const QString &unit) const;
+    // Commente ou décommente les lignes [start, end] avec « token » ;
+    // renvoie { start, end } de la nouvelle sélection
+    Q_INVOKABLE QVariantMap toggleComment(QQuickTextDocument *document, int start, int end,
+        const QString &token) const;
 };
 
 // Colore le document d'un TextArea

@@ -108,10 +108,25 @@ Rectangle {
         focusText()
     }
 
+    // Ctrl+/ : commente ou décommente les lignes sélectionnées
+    function toggleComment() {
+        const tokens = { "C / C++": "//", "JavaScript": "//", "QML": "//", "Rust": "//",
+            "Python": "#", "Shell": "#", "CMake": "#", "Configuration": "#" }
+        const token = tokens[language]
+        if (!token)
+            return
+        const range = backend.toggleComment(edit.textDocument, edit.selectionStart, edit.selectionEnd, token)
+        if (edit.selectionStart !== edit.selectionEnd)
+            edit.select(range.start, range.end)
+    }
+
     // Tab : indentation de quatre espaces ; Entrée garde l'indentation
     function handleKey(event) {
         const unit = "    "
-        if (event.key === Qt.Key_Backtab || (event.key === Qt.Key_Tab && (event.modifiers & Qt.ShiftModifier))) {
+        if (event.key === Qt.Key_Slash && (event.modifiers & Qt.ControlModifier)) {
+            toggleComment()
+            event.accepted = true
+        } else if (event.key === Qt.Key_Backtab || (event.key === Qt.Key_Tab && (event.modifiers & Qt.ShiftModifier))) {
             const range = backend.indent(edit.textDocument, edit.selectionStart, edit.selectionEnd, true, unit)
             if (edit.selectionStart !== edit.selectionEnd)
                 edit.select(range.start, range.end)
@@ -138,8 +153,7 @@ Rectangle {
         }
     }
 
-    color: Theme.surfaceColor
-    radius: Theme.radiusMedium
+    color: "transparent"
     clip: true
 
     CodeHighlighter {

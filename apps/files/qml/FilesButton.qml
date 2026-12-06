@@ -9,6 +9,8 @@ Button {
     property bool quiet: false
     property int radius: 16
     property int fontSize: 14
+    // Remonte le texte (glyphes ‹ › dont le centre visuel est trop bas)
+    property int textLift: 0
 
     implicitWidth: Math.max(34, implicitContentWidth + 20)
     implicitHeight: 36
@@ -22,6 +24,7 @@ Button {
         text: button.text
         color: button.selected ? Theme.inkColor : Theme.textColor
         font.pixelSize: button.fontSize
+        bottomPadding: button.textLift
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
         opacity: button.enabled ? 1 : 0.48

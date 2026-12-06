@@ -286,6 +286,7 @@ NWindow {
                     PathButton {
                         text: "‹"
                         fontSize: 22
+                        textLift: 4
                         ToolTip.text: "Précédent"
                         enabled: !!window.directory && window.directory.canGoBack
                         onClicked: window.directory.goBack()
@@ -294,16 +295,10 @@ NWindow {
                     PathButton {
                         text: "›"
                         fontSize: 22
+                        textLift: 4
                         ToolTip.text: "Suivant"
                         enabled: !!window.directory && window.directory.canGoForward
                         onClicked: window.directory.goForward()
-                    }
-
-                    PathButton {
-                        text: "↑"
-                        ToolTip.text: "Dossier parent"
-                        enabled: !!window.directory && window.directory.canGoUp
-                        onClicked: window.directory.goUp()
                     }
 
                     NTextField {
@@ -345,6 +340,7 @@ NWindow {
                                 radius: Theme.radiusMenuItem
                                 text: "›"
                                 fontSize: 18
+                                textLift: 3
                                 Accessible.name: "Dossiers du chemin"
                                 ToolTip.text: "Dossiers parents"
                                 onClicked: crumbMenu.popup(crumbArrow, 0, crumbArrow.height + 4)

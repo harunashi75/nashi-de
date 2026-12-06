@@ -290,3 +290,13 @@ target_include_directories(tst_inputmethodsettings PRIVATE ${PROJECT_SOURCE_DIR}
 target_link_libraries(tst_inputmethodsettings PRIVATE Qt6::Test Qt6::Qml KF6::ConfigCore)
 add_test(NAME inputmethodsettings COMMAND tst_inputmethodsettings)
 
+
+# Disques et Clé USB : lecture d'UDisks sur un instantané fabriqué, copie
+# d'image sur de simples fichiers (jamais sur un vrai disque)
+add_executable(tst_disks tst_disks.cpp
+    ${PROJECT_SOURCE_DIR}/apps/usb/usbsession.cpp
+    ${PROJECT_SOURCE_DIR}/apps/usb/usbsession.h
+)
+target_include_directories(tst_disks PRIVATE ${PROJECT_SOURCE_DIR}/apps/usb)
+target_link_libraries(tst_disks PRIVATE nashi-disks-core nashi-usb-core Qt6::Test Qt6::Concurrent)
+add_test(NAME disks COMMAND tst_disks)

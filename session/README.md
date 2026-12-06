@@ -28,7 +28,7 @@ Ce qui est installé (préfixe `/usr/local` par défaut) :
 | Fichier | Emplacement |
 |---|---|
 | shell | `bin/nashi-desktop` |
-| applications | `bin/nashi-files`, `bin/nashi-terminal`, `bin/nashi-settings`, `bin/nashi-monitor` |
+| applications | `bin/nashi-files`, `bin/nashi-terminal`, `bin/nashi-settings`, `bin/nashi-monitor`, `bin/nashi-disks`, `bin/nashi-usb`, et les autres applications de la suite |
 | lanceur de session | `bin/startnashi` |
 | préparation de session | `libexec/nashi-session-run` |
 | superviseur de session | `libexec/nashi-session-supervisor` |
@@ -282,6 +282,39 @@ Les archives zip ou 7z protégées demandent leur mot de passe. L'extraction
 n'écrase jamais un fichier existant, refuse les chemins absolus, les `..` et
 les liens qui sortent du dossier (`tst_archive`), et une archive en cours
 d'écriture porte l'extension `.part` jusqu'à sa fin.
+
+## Disques
+
+**Disques** (`nashi-disks`) montre les disques, leurs partitions et l'espace
+occupé, et agit par UDisks2 (D-Bus) : monter, démonter, renommer, formater
+(ext4, FAT32, exFAT, NTFS, Btrfs, XFS, F2FS, swap, avec écrasement des
+données en option), vérifier et réparer un système de fichiers, créer ou
+supprimer une partition, effacer un disque pour une nouvelle table (GPT ou
+MBR), éjecter ou éteindre. L'état SMART (santé, température, heures
+d'utilisation) s'affiche quand le disque le donne. Polkit demande le mot de
+passe à l'agent de la session ; les volumes montés sur `/`, `/boot`, `/efi`,
+`/home`, `/usr`, `/var`… ne peuvent être ni démontés, ni formatés, ni supprimés.
+Les partitions que UDisks masque (EFI…) restent visibles, pour que leur place
+ne passe pas pour de l'espace libre.
+
+## Clé USB
+
+**Clé USB** (`nashi-usb [image]`) écrit une image (ISO hybride de distribution,
+`.img`) sur une clé, ou la formate :
+
+- l'écriture ouvre le disque par `OpenDevice` d'UDisks : pas besoin d'être
+  root, et rien n'est lancé avec des droits étendus ; la clé est démontée
+  avant, puis relue et comparée octet par octet si l'option est cochée ;
+- seuls les supports USB et cartes mémoire qui ne servent pas au système sont
+  proposés comme cible ; la clé doit être au moins aussi grande que l'image ;
+- une ISO sans secteur de démarrage (ISO de Windows) est signalée : copiée
+  telle quelle, elle ne démarre pas ; une image compressée (`.gz`, `.xz`,
+  `.zst`, `.zip`) est refusée tant qu'elle n'est pas décompressée ;
+- **Formater** efface la clé, crée une table MBR ou GPT et une partition
+  FAT32, exFAT, NTFS ou ext4, avec le nom choisi.
+
+La copie, la relecture et l'analyse des images sont testées sur de simples
+fichiers (`tst_disks`), jamais sur un vrai disque.
 
 ## Moniteur système
 

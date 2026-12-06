@@ -70,7 +70,8 @@ Qt Test, fourni par `qt6-base`.
 | `plasma-login-manager` | un autre gestionnaire de connexion convient ; Réglages › Démarrage › Écran de connexion ne fonctionne qu'avec lui (assistant KAuth `org.kde.kcontrol.kcmplasmalogin`). **Tire `plasma-workspace`** |
 | `networkmanager` (`nmcli`) | pas de réseau ni de Wi-Fi dans le shell et Réglages ; VPN : modules `networkmanager-openvpn`, etc. |
 | `bluez` | pas de Bluetooth |
-| `udisks2` | pas de clés USB ni de disques amovibles dans Files |
+| `udisks2` | pas de clés USB ni de disques amovibles dans Files ; **Nashi Disques** et **Nashi USB** ne montrent aucun disque |
+| `dosfstools`, `exfatprogs`, `ntfs-3g`, `xfsprogs`, `btrfs-progs`, `f2fs-tools` | Nashi Disques et Nashi USB ne proposent pas de formater dans le système de fichiers correspondant (ext4 vient de `e2fsprogs`, déjà présent) ; la liste vient d'UDisks, qui n'offre que ce qu'il sait créer |
 | `accountsservice` | Réglages › Compte vide |
 | `cups` (service démarré) | pas d'imprimantes ; `lp` et `lpstat` pour imprimer depuis `nashi-pdf` |
 | `packagekit` ou `pacman-contrib` (`checkupdates`) | Réglages › Mises à jour sans liste |

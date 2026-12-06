@@ -1,0 +1,259 @@
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+import NashiKit
+
+// Un disque : informations, volumes et actions sur le volume choisi
+Flickable {
+    id: view
+
+    required property var client
+    required property var drive
+
+    // Clé du volume choisi : début et taille, stables d'un rafraîchissement à l'autre
+    property string volumeKey: ""
+
+    signal volumeAction(string action, var volume)
+    signal driveAction(string action)
+
+    readonly property var volumes: drive.volumes ?? []
+    readonly property int volumeIndex: {
+        for (let i = 0; i < volumes.length; ++i) {
+            if (keyOf(volumes[i]) === volumeKey)
+                return i
+        }
+        return -1
+    }
+    readonly property var volume: volumeIndex >= 0 ? volumes[volumeIndex] : null
+
+    readonly property var kindNames: ({
+        "ssd": "SSD", "hdd": "Disque dur", "disk": "Disque", "usb": "Clé ou disque USB", "sd": "Carte mémoire",
+        "optical": "Lecteur optique", "loop": "Image disque"
+    })
+
+    function keyOf(volume) {
+        return volume.offset + ":" + volume.size + ":" + (volume.path ?? "")
+    }
+
+    function tableName(type) {
+        return type === "gpt" ? "GPT" : type === "dos" ? "MBR (DOS)" : type === "" ? "Aucune" : type
+    }
+
+    function healthText() {
+        const smart = drive.smart
+        if (!smart || !smart.available)
+            return ""
+        const parts = [smart.failing ? "Défaillant" : "En bonne santé"]
+        if (smart.temperature > 0)
+            parts.push(smart.temperature + " °C")
+        if (smart.hours > 0)
+            parts.push(smart.hours + " h d’utilisation")
+        return parts.join(" · ")
+    }
+
+    // Garder le choix tant que le volume existe ; sinon le premier
+    onVolumesChanged: {
+        if (volumeIndex < 0 && volumes.length > 0)
+            volumeKey = keyOf(volumes[0])
+    }
+    onDriveChanged: {
+        if (volumeIndex < 0 && volumes.length > 0)
+            volumeKey = keyOf(volumes[0])
+    }
+
+    contentWidth: width
+    contentHeight: column.implicitHeight
+    clip: true
+    boundsBehavior: Flickable.StopAtBounds
+    ScrollBar.vertical: NScrollBar {}
+
+    NMenu {
+        id: driveMenu
+
+        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
+
+        NMenuItem {
+            text: "Éjecter"
+            enabled: view.drive.ejectable && !view.client.busy
+            onTriggered: view.driveAction("eject")
+        }
+        NMenuItem {
+            text: view.drive.kind === "usb" || view.drive.kind === "sd" ? "Retirer en toute sécurité" : "Éteindre le disque"
+            enabled: view.drive.canPowerOff && !view.client.busy && !view.drive.system
+            onTriggered: view.driveAction("powerOff")
+        }
+        NMenuItem {
+            text: "Effacer et créer une table de partitions…"
+            enabled: view.drive.mediaAvailable && !view.drive.system && !view.client.busy
+            onTriggered: view.driveAction("createTable")
+        }
+        NMenuItem {
+            text: "Actualiser"
+            onTriggered: view.client.refresh()
+        }
+    }
+
+    ColumnLayout {
+        id: column
+
+        width: view.width - 12
+        spacing: 14
+
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 10
+
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 2
+
+                Text {
+                    Layout.fillWidth: true
+                    textFormat: Text.PlainText
+                    text: view.drive.name
+                    color: Theme.textColor
+                    font.pixelSize: 22
+                    font.weight: Font.DemiBold
+                    elide: Text.ElideRight
+                }
+                Text {
+                    Layout.fillWidth: true
+                    textFormat: Text.PlainText
+                    text: [view.kindNames[view.drive.kind] ?? "", view.drive.device].filter(x => x !== "").join(" · ")
+                    color: Theme.mutedTextColor
+                    font.pixelSize: 13
+                    elide: Text.ElideRight
+                }
+            }
+            NWindowButton {
+                id: menuButton
+
+                iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
+                flat: true
+                Accessible.name: "Actions du disque"
+                onClicked: driveMenu.visible ? driveMenu.close()
+                    : driveMenu.popup(menuButton, width - driveMenu.width, height + 8)
+            }
+        }
+
+        NCard {
+            Layout.fillWidth: true
+            visible: view.drive.mediaAvailable
+
+            GridLayout {
+                Layout.fillWidth: true
+                columns: width > 520 ? 4 : 2
+                columnSpacing: 16
+                rowSpacing: 10
+
+                Repeater {
+                    model: [
+                        { name: "Capacité", value: view.client.formatSize(view.drive.size) },
+                        { name: "Partitions", value: view.tableName(view.drive.tableType) },
+                        { name: "Interface", value: view.drive.bus ? view.drive.bus.toUpperCase() : "" },
+                        { name: "Modèle", value: view.drive.model },
+                        { name: "Numéro de série", value: view.drive.serial },
+                        { name: "Version", value: view.drive.revision },
+                        { name: "Santé (SMART)", value: view.healthText() }
+                    ].filter(item => item.value !== "")
+
+                    ColumnLayout {
+                        id: cell
+
+                        required property var modelData
+
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: 1
+                        spacing: 1
+
+                        Text {
+                            text: cell.modelData.name
+                            color: Theme.mutedTextColor
+                            font.pixelSize: Theme.fontCaption
+                        }
+                        Text {
+                            Layout.fillWidth: true
+                            textFormat: Text.PlainText
+                            text: cell.modelData.value
+                            color: cell.modelData.name === "Santé (SMART)" && view.drive.smart.failing
+                                ? Theme.dangerColor : Theme.textColor
+                            font.pixelSize: 13
+                            wrapMode: Text.Wrap
+                            maximumLineCount: 2
+                            elide: Text.ElideRight
+                        }
+                    }
+                }
+            }
+        }
+
+        Text {
+            Layout.fillWidth: true
+            visible: !view.drive.mediaAvailable
+            text: "Aucun support dans ce lecteur."
+            color: Theme.mutedTextColor
+            font.pixelSize: 13
+        }
+
+        // Disque vierge
+        NCard {
+            Layout.fillWidth: true
+            visible: view.drive.blank === true
+
+            Text {
+                Layout.fillWidth: true
+                text: "Ce disque n’a ni table de partitions ni système de fichiers."
+                color: Theme.textColor
+                font.pixelSize: 13
+                wrapMode: Text.Wrap
+            }
+            NButton {
+                primary: true
+                enabled: !view.client.busy
+                text: "Créer une table de partitions…"
+                onClicked: view.driveAction("createTable")
+            }
+        }
+
+        Text {
+            visible: view.volumes.length > 0
+            text: "Volumes"
+            color: Theme.mutedTextColor
+            font.pixelSize: 13
+            font.weight: Font.DemiBold
+        }
+
+        VolumeBar {
+            Layout.fillWidth: true
+            visible: view.volumes.length > 0
+            client: view.client
+            volumes: view.volumes
+            driveSize: view.drive.size
+            currentIndex: view.volumeIndex
+            onChosen: index => view.volumeKey = view.keyOf(view.volumes[index])
+        }
+
+        Loader {
+            Layout.fillWidth: true
+            active: view.volume !== null
+            visible: active
+
+            sourceComponent: VolumeDetails {
+                client: view.client
+                volume: view.volume ?? ({})
+                drive: view.drive
+                onMountRequested: view.volumeAction("mount", view.volume)
+                onUnmountRequested: view.volumeAction("unmount", view.volume)
+                onOpenRequested: view.volumeAction("open", view.volume)
+                onRenameRequested: view.volumeAction("rename", view.volume)
+                onFormatRequested: view.volumeAction("format", view.volume)
+                onCheckRequested: view.volumeAction("check", view.volume)
+                onRepairRequested: view.volumeAction("repair", view.volume)
+                onDeleteRequested: view.volumeAction("delete", view.volume)
+                onCreateRequested: view.volumeAction("create", view.volume)
+            }
+        }
+    }
+}

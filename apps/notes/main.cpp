@@ -1,4 +1,5 @@
 #include "notestore.h"
+#include "translations.h"
 
 #include <QGuiApplication>
 #include <QIcon>
@@ -19,6 +20,7 @@ int main(int argc, char *argv[])
     app.setDesktopFileName(QStringLiteral("org.nashi.Notes"));
     app.setWindowIcon(QIcon(QStringLiteral(":/nashi/icons/org.nashi.Notes.svg")));
     QQuickStyle::setStyle(QStringLiteral("Basic"));
+    Nashi::loadTranslations(app, QStringLiteral("nashi-notes"));
 
     NoteStore store(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
         + QStringLiteral("/notes.json"));

@@ -153,7 +153,7 @@ NWindow {
 
         iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
         flat: true
-        Accessible.name: "Menu de Nashi Notes"
+        Accessible.name: qsTr("Menu de Nashi Notes")
         onClicked: appMenu.visible ? appMenu.close() : appMenu.popup(menuButton, width - appMenu.width, height + 8)
     }
 
@@ -163,9 +163,9 @@ NWindow {
         // Un appui sur le bouton ne ferme pas : son clic s'en charge
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
 
-        NMenuItem { text: "＋ Nouvelle note"; onTriggered: window.create() }
-        NMenuItem { text: "Toutes les notes"; onTriggered: window.home() }
-        NMenuItem { text: "Exporter la note (.txt)"; enabled: window.editing; onTriggered: window.askExport() }
+        NMenuItem { text: "＋ " + qsTr("Nouvelle note"); onTriggered: window.create() }
+        NMenuItem { text: qsTr("Toutes les notes"); onTriggered: window.home() }
+        NMenuItem { text: qsTr("Exporter la note (.txt)"); enabled: window.editing; onTriggered: window.askExport() }
     }
 
     NDialog {
@@ -174,7 +174,7 @@ NWindow {
         anchors.centerIn: Overlay.overlay
         width: Math.min(480, window.width - 40)
         modal: true
-        title: "Exporter la note"
+        title: qsTr("Exporter la note")
         standardButtons: Dialog.Save | Dialog.Cancel
         onOpened: pathField.forceActiveFocus()
         // Le dialogue reste ouvert si l'export échoue
@@ -191,7 +191,7 @@ NWindow {
                 id: pathField
                 Layout.fillWidth: true
                 inCard: true
-                Accessible.name: "Chemin du fichier"
+                Accessible.name: qsTr("Chemin du fichier")
                 onAccepted: exportDialog.accept()
             }
 
@@ -242,10 +242,10 @@ NWindow {
                 NTextField {
                     id: search
                     Layout.fillWidth: true
-                    placeholderText: "Rechercher une note…"
-                    Accessible.name: "Rechercher une note"
+                    placeholderText: qsTr("Rechercher une note…")
+                    Accessible.name: qsTr("Rechercher une note")
                 }
-                NButton { text: "＋ Nouvelle note"; primary: true; onClicked: window.create() }
+                NButton { text: "＋ " + qsTr("Nouvelle note"); primary: true; onClicked: window.create() }
             }
 
             RowLayout {
@@ -257,16 +257,16 @@ NWindow {
                     spacing: 4
 
                     Text {
-                        text: "Mes notes"
+                        text: qsTr("Mes notes")
                         color: Theme.textColor
                         font.pixelSize: 27
                         font.bold: true
                     }
-                    Muted { text: "Vos idées, à votre rythme."; font.pixelSize: 13 }
+                    Muted { text: qsTr("Vos idées, à votre rythme."); font.pixelSize: 13 }
                 }
                 Muted {
                     Layout.alignment: Qt.AlignBottom
-                    text: window.results.length + (window.results.length === 1 ? " note" : " notes")
+                    text: qsTr("%n note(s)", "", window.results.length)
                 }
             }
 
@@ -302,7 +302,7 @@ NWindow {
 
                         activeFocusOnTab: true
                         Accessible.role: Accessible.Button
-                        Accessible.name: cell.modelData.title || "Sans titre"
+                        Accessible.name: cell.modelData.title || qsTr("Sans titre")
                         Accessible.onPressAction: window.openNote(cell.modelData)
                         Keys.onSpacePressed: window.openNote(cell.modelData)
                         Keys.onReturnPressed: window.openNote(cell.modelData)
@@ -316,7 +316,7 @@ NWindow {
                             Text {
                                 Layout.fillWidth: true
                                 textFormat: Text.PlainText
-                                text: cell.modelData.title || "Sans titre"
+                                text: cell.modelData.title || qsTr("Sans titre")
                                 color: Theme.textColor
                                 font.pixelSize: 16
                                 font.bold: true
@@ -326,7 +326,7 @@ NWindow {
                                 Layout.fillWidth: true
                                 Layout.fillHeight: true
                                 // Un extrait suffit : la carte n'a que trois lignes
-                                text: cell.modelData.text.slice(0, 300) || "Note vide"
+                                text: cell.modelData.text.slice(0, 300) || qsTr("Note vide")
                                 font.pixelSize: 13
                                 wrapMode: Text.Wrap
                                 maximumLineCount: 3
@@ -350,7 +350,7 @@ NWindow {
                     anchors.horizontalCenter: parent.horizontalCenter
                     y: 35
                     visible: grid.count === 0
-                    text: search.text.trim() ? "Aucune note trouvée." : "Créez votre première note."
+                    text: search.text.trim() ? qsTr("Aucune note trouvée.") : qsTr("Créez votre première note.")
                     font.pixelSize: 13
                 }
             }
@@ -366,10 +366,10 @@ NWindow {
             RowLayout {
                 spacing: 8
 
-                NButton { text: "← Notes"; onClicked: window.home() }
+                NButton { text: "← " + qsTr("Notes"); onClicked: window.home() }
                 Item { Layout.fillWidth: true }
-                NButton { text: "↓"; Accessible.name: "Exporter"; onClicked: window.askExport() }
-                NButton { text: "Supprimer"; onClicked: window.confirming = true }
+                NButton { text: "↓"; Accessible.name: qsTr("Exporter"); onClicked: window.askExport() }
+                NButton { text: qsTr("Supprimer"); onClicked: window.confirming = true }
             }
 
             Rectangle {
@@ -386,13 +386,13 @@ NWindow {
 
                     Text {
                         Layout.fillWidth: true
-                        text: "Supprimer cette note ?"
+                        text: qsTr("Supprimer cette note ?")
                         color: Theme.textColor
                         font.pixelSize: 13
                         elide: Text.ElideRight
                     }
-                    NButton { text: "Annuler"; onClicked: window.confirming = false }
-                    NButton { text: "Supprimer"; primary: true; onClicked: window.removeNote() }
+                    NButton { text: qsTr("Annuler"); onClicked: window.confirming = false }
+                    NButton { text: qsTr("Supprimer"); primary: true; onClicked: window.removeNote() }
                 }
             }
 
@@ -413,14 +413,14 @@ NWindow {
                         Layout.fillWidth: true
                         padding: 0
                         background: null
-                        placeholderText: "Titre de la note"
+                        placeholderText: qsTr("Titre de la note")
                         placeholderTextColor: Theme.mutedTextColor
                         color: Theme.textColor
                         selectionColor: Theme.accentColor
                         selectedTextColor: Theme.inkColor
                         font.pixelSize: 24
                         font.weight: Font.DemiBold
-                        Accessible.name: "Titre"
+                        Accessible.name: qsTr("Titre")
                         onTextChanged: window.edited()
                         onAccepted: body.forceActiveFocus()
                         KeyNavigation.tab: body
@@ -450,14 +450,14 @@ NWindow {
                             background: null
                             textFormat: TextEdit.PlainText
                             wrapMode: TextEdit.Wrap
-                            placeholderText: "Écrivez ici…"
+                            placeholderText: qsTr("Écrivez ici…")
                             placeholderTextColor: Theme.mutedTextColor
                             color: Theme.textColor
                             selectionColor: Theme.accentColor
                             selectedTextColor: Theme.inkColor
                             selectByMouse: true
                             font.pixelSize: 15
-                            Accessible.name: "Contenu de la note"
+                            Accessible.name: qsTr("Contenu de la note")
                             onTextChanged: window.edited()
                         }
                     }
@@ -470,12 +470,12 @@ NWindow {
 
                 Muted {
                     Layout.fillWidth: true
-                    text: window.dirty ? "Modifications en cours…"
-                        : window.noteId !== "" ? "Enregistré localement" : "Sauvegarde locale"
+                    text: window.dirty ? qsTr("Modifications en cours…")
+                        : window.noteId !== "" ? qsTr("Enregistré localement") : qsTr("Sauvegarde locale")
                 }
                 Muted {
-                    text: window.words + (window.words === 1 ? " mot · " : " mots · ")
-                        + body.length + " caractères"
+                    text: qsTr("%n mot(s)", "", window.words) + " · "
+                        + qsTr("%n caractère(s)", "", body.length)
                 }
             }
         }

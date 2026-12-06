@@ -22,6 +22,8 @@ target_link_libraries(nashi-notes PRIVATE
     nashi-notes-store nashi-kitplugin Qt6::Quick Qt6::QuickControls2
 )
 
+nashi_add_translations(nashi-notes nashi-notes-store)
+
 configure_file(org.nashi.Notes.desktop.in org.nashi.Notes.desktop @ONLY)
 install(TARGETS nashi-notes RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.nashi.Notes.desktop" DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)

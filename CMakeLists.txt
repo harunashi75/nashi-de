@@ -54,6 +54,21 @@ qt_standard_project_setup(REQUIRES 6.5
     I18N_TRANSLATED_LANGUAGES en
 )
 
+# Catalogue d'une application, embarqué sous :/i18n et chargé par
+# Nashi::loadTranslations(app, "<cible>") (kit/translations.h).
+#   nashi_add_translations(<cible> [<cibles de logique>...])
+# Les cibles en plus sont les bibliothèques de l'application dont le
+# texte doit entrer dans le même catalogue.
+function(nashi_add_translations target)
+    target_link_libraries(${target} PRIVATE nashi-kit)
+    qt_add_translations(${target}
+        SOURCE_TARGETS ${target} ${ARGN}
+        TS_FILE_BASE ${target}
+        TS_FILE_DIR i18n
+        RESOURCE_PREFIX /i18n
+    )
+endfunction()
+
 # Thème et composants partagés avec les apps (import NashiKit)
 add_subdirectory(kit)
 

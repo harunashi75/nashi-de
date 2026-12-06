@@ -39,7 +39,7 @@ bool NoteStore::load()
         }
     }
     m_notes = {};
-    m_error = QStringLiteral("Impossible de lire les notes (%1).").arg(m_path);
+    m_error = tr("Impossible de lire les notes (%1).").arg(m_path);
     return false;
 }
 
@@ -89,7 +89,7 @@ bool NoteStore::update(const QString &id, const QJsonObject &replacement)
     QDir().mkpath(QFileInfo(m_path).absolutePath());
     QLockFile lock(m_path + QStringLiteral(".lock"));
     if (!lock.tryLock(2000)) {
-        m_error = QStringLiteral("Impossible d’enregistrer : fichier occupé.");
+        m_error = tr("Impossible d’enregistrer : fichier occupé.");
         return false;
     }
     if (!load())
@@ -111,7 +111,7 @@ bool NoteStore::update(const QString &id, const QJsonObject &replacement)
     QSaveFile file(m_path);
     const QByteArray data = QJsonDocument(notes).toJson();
     if (!file.open(QIODevice::WriteOnly) || file.write(data) != data.size() || !file.commit()) {
-        m_error = QStringLiteral("Impossible d’enregistrer : %1").arg(file.errorString());
+        m_error = tr("Impossible d’enregistrer : %1").arg(file.errorString());
         return false;
     }
     m_notes = notes;
@@ -160,15 +160,15 @@ QString NoteStore::exportText(const QString &path, const QString &title, const Q
         target.replace(0, 1, QDir::homePath());
     const QFileInfo info(target);
     if (target.isEmpty() || !info.isAbsolute())
-        return QStringLiteral("Indiquez un chemin complet.");
+        return tr("Indiquez un chemin complet.");
     if (info.exists())
-        return QStringLiteral("Ce fichier existe déjà.");
+        return tr("Ce fichier existe déjà.");
     if (!QDir().mkpath(info.absolutePath()))
-        return QStringLiteral("Impossible de créer le dossier.");
+        return tr("Impossible de créer le dossier.");
 
     QFile file(target);
     const QByteArray data = (title + QStringLiteral("\n\n") + text).toUtf8();
     if (!file.open(QIODevice::WriteOnly | QIODevice::NewOnly) || file.write(data) != data.size() || !file.flush())
-        return QStringLiteral("Impossible d’exporter : %1").arg(file.errorString());
+        return tr("Impossible d’exporter : %1").arg(file.errorString());
     return {};
 }

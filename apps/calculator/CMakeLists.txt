@@ -20,17 +20,10 @@ qt_add_resources(nashi-calculator "nashi_calculator_icon"
 )
 
 target_link_libraries(nashi-calculator PRIVATE
-    nashi-calculator-logic nashi-kit nashi-kitplugin Qt6::Quick Qt6::QuickControls2
+    nashi-calculator-logic nashi-kitplugin Qt6::Quick Qt6::QuickControls2
 )
 
-# Catalogue anglais, embarqué sous :/i18n (chargé par Nashi::loadTranslations).
-# SOURCE_TARGETS : la logique (calculator.cpp) est dans une autre cible.
-qt_add_translations(nashi-calculator
-    SOURCE_TARGETS nashi-calculator nashi-calculator-logic
-    TS_FILE_BASE nashi-calculator
-    TS_FILE_DIR i18n
-    RESOURCE_PREFIX /i18n
-)
+nashi_add_translations(nashi-calculator nashi-calculator-logic)
 
 configure_file(org.nashi.Calculator.desktop.in org.nashi.Calculator.desktop @ONLY)
 install(TARGETS nashi-calculator RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})

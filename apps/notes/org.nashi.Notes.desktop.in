@@ -1,10 +1,13 @@
 [Desktop Entry]
 Type=Application
 Name=Nashi Notes
-GenericName=Bloc-notes
-Comment=Noter ses idées
+GenericName=Notepad
+GenericName[fr]=Bloc-notes
+Comment=Write down your ideas
+Comment[fr]=Noter ses idées
 Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-notes
 Icon=org.nashi.Notes
 Categories=Office;Utility;Qt;
-Keywords=notes;mémo;bloc-notes;
+Keywords=notes;memo;
+Keywords[fr]=notes;mémo;
 StartupWMClass=nashi-notes

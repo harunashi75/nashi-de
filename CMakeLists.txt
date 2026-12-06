@@ -366,6 +366,12 @@ install(FILES session/nashi-portal-kde.conf
     RENAME nashi.conf
 )
 
+# Choix des backends pour XDG_CURRENT_DESKTOP=Nashi:KDE, lu avant
+# kde-portals.conf (fourni par plasma-workspace)
+install(FILES session/nashi-portals.conf
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/xdg-desktop-portal
+)
+
 install(DIRECTORY data/themes/cursor/
     DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/Bibata-Modern-Classic
 )

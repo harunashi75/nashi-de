@@ -233,7 +233,11 @@ et dans une vraie session Nashi.
       — fait le 2026-12-05 (catégories du lanceur, `.directory` en
       français ; dossier de données propre pour un cache ksycoca distinct
       de Plasma ; `kbuildsycoca6 --menutest`, validé à l'usage)
-- [ ] Portails : fournir `nashi-portals.conf` (backend KDE conservé au début)
+- [x] Portails : fournir `nashi-portals.conf` (backend KDE conservé au début)
+      — fait le 2026-12-05 (`nashi-portals.conf` choisit les backends, lu
+      avant `kde-portals.conf` ; la surcharge systemd `nashi-portal-kde.conf`
+      reste nécessaire pour le partage d'écran ; ScreenCast
+      `AvailableSourceTypes` = 7, validé à l'usage)
 - [ ] Rendre `xembedsniproxy` facultatif
 - [ ] Écran de connexion : garder celui de KDE ou choisir un autre gestionnaire
 - [ ] Icônes et style Breeze : garder en dépendance ou créer un thème

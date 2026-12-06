@@ -124,18 +124,28 @@ groupe `[shortcuts]` de `~/.config/Nashi/NashiDesktop.conf`.
 
 ## Applications tierces
 
-- **Portails** : avec `XDG_CURRENT_DESKTOP=Nashi:KDE`, xdg-desktop-portal
-  lit `kde-portals.conf` et utilise `xdg-desktop-portal-kde` (sélecteur de
-  fichiers, partage d'écran, captures). Le partage d'écran passe par
-  PipeWire, en visio comme dans OBS (source « Capture d'écran (PipeWire) »).
-  Attention : ce backend n'expose le partage d'écran (ScreenCast), les
-  captures, le bureau à distance et les raccourcis globaux que si son propre
-  environnement contient `XDG_CURRENT_DESKTOP=KDE` exactement. Nashi installe
-  donc une surcharge systemd, `plasma-xdg-desktop-portal-kde.service.d/nashi.conf`,
-  qui fixe cette valeur pour ce seul service. Pour vérifier :
-  `busctl --user get-property org.freedesktop.portal.Desktop /org/freedesktop/portal/desktop org.freedesktop.portal.ScreenCast AvailableSourceTypes`
-  doit afficher `u 1` ou plus (et non `u 0`). Après l'installation, relancer
-  le backend : `systemctl --user daemon-reload && pkill -f xdg-desktop-portal-kde`.
+- **Portails** : Nashi installe deux fichiers, qui font deux choses
+  différentes.
+  - `nashi-portals.conf` (dans `share/xdg-desktop-portal`) choisit les
+    backends. Avec `XDG_CURRENT_DESKTOP=Nashi:KDE`, xdg-desktop-portal le lit
+    avant `kde-portals.conf`, qui vient de plasma-workspace et disparaît sans
+    Plasma : backend KDE par défaut (sélecteur de fichiers, partage d'écran,
+    captures), GTK en repli, KWallet pour le trousseau, notifications par
+    Plasma s'il est là, sinon par GTK. Pour vérifier :
+    `/usr/lib/xdg-desktop-portal -v -r` affiche
+    « Using portal configuration file '…/nashi-portals.conf' for desktop 'nashi' ».
+  - `nashi-portal-kde.conf`, installé en surcharge systemd
+    `plasma-xdg-desktop-portal-kde.service.d/nashi.conf`, rend le partage
+    d'écran possible. Le backend KDE n'expose ScreenCast, les captures, le
+    bureau à distance et les raccourcis globaux que si son propre
+    environnement contient `XDG_CURRENT_DESKTOP=KDE` exactement ; aucun
+    `portals.conf` ne peut l'y obliger. Pour vérifier :
+    `busctl --user get-property org.freedesktop.portal.Desktop /org/freedesktop/portal/desktop org.freedesktop.portal.ScreenCast AvailableSourceTypes`
+    doit afficher `u 1` ou plus (et non `u 0`).
+
+  Le partage d'écran passe par PipeWire, en visio comme dans OBS (source
+  « Capture d'écran (PipeWire) »). Après l'installation, relancer les
+  portails : `systemctl --user daemon-reload && pkill -f xdg-desktop-portal`.
 - **Sélecteur de fichiers** : la session exporte `GTK_USE_PORTAL=1`.
   Firefox et les applications GTK ouvrent ainsi le sélecteur de KDE, comme
   les Flatpak. Une valeur déjà définie est conservée.

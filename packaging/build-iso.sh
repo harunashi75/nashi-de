@@ -45,7 +45,23 @@ repo-add -R "$repo/nashi.db.tar.gz" "$repo"/nashi-de-git-*.pkg.tar.zst
 
 echo "==> ISO"
 sed "s|@NASHI_REPO@|$repo|" "$here/iso/pacman.conf" > "$out/pacman.conf"
+# Un essai interrompu peut laisser /proc ou /dev montés dans le dossier de
+# travail : mksquashfs les lirait (des Go de faux fichiers) et rm -rf irait
+# jusque dans le système. On démonte d'abord, et on refuse de continuer si
+# quelque chose reste monté.
+if findmnt -rn -o TARGET | grep -q "^$work/"; then
+    echo "    montages restants dans $work, démontage"
+    findmnt -rn -o TARGET | grep "^$work/" | sort -r | xargs -r sudo umount -l
+    if findmnt -rn -o TARGET | grep -q "^$work/"; then
+        echo "Des montages restent dans $work : à démonter à la main." >&2
+        exit 1
+    fi
+fi
 sudo rm -rf "$work"
 sudo mkarchiso -v -C "$out/pacman.conf" -w "$work" -o "$out/iso" "$here/iso"
+if findmnt -rn -o TARGET | grep -q "^$work/"; then
+    echo "Montages restants dans $work : pas de nettoyage automatique." >&2
+    exit 1
+fi
 sudo rm -rf "$work"
 ls -lh "$out/iso"

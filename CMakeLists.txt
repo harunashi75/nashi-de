@@ -456,6 +456,13 @@ install(DIRECTORY kwin/tabbox/nashi
     DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/tabbox
 )
 
+# Écran de verrouillage : KScreenLocker le charge dans le paquet de shell
+# nommé par PLASMA_DEFAULT_SHELL (startnashi). Sans lui, il cherche celui
+# de plasma-desktop et tombe sur son écran de secours (fond bleu).
+install(DIRECTORY data/lockscreen/org.nashi.shell
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/plasma/shells
+)
+
 # Schémas appliqués aux applications KDE par le changement de thème
 install(FILES
         data/color-schemes/NashiDark.colors

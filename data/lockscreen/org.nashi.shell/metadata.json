@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Shell",
+    "KPlugin": {
+        "Authors": [{ "Name": "Nashi" }],
+        "Description": "Écran de verrouillage Nashi",
+        "Icon": "system-lock-screen",
+        "Id": "org.nashi.shell",
+        "License": "GPL-3.0",
+        "Name": "Nashi",
+        "Version": ""
+    },
+    "X-Plasma-APIVersion": "2"
+}

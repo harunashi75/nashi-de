@@ -352,9 +352,12 @@ lancement des applications pour un essai de session.
 
 ## Écrans de connexion et de verrouillage
 
-Nashi ne fournit pas d'écran propre : la session utilise ceux de KDE
-(Plasma Login Manager et KScreenLocker). Ils se règlent dans Nashi
-Settings : l'écran de connexion (connexion automatique, compte et session
+Nashi fournit son écran de verrouillage (`data/lockscreen/org.nashi.shell`,
+choisi par `PLASMA_DEFAULT_SHELL` dans `startnashi`) : KScreenLocker charge
+par défaut celui de `plasma-desktop` et, sans lui, affiche son écran de
+secours (fond bleu), vu sur du matériel réel sans `plasma-desktop`. L'écran
+de connexion reste celui de KDE (Plasma Login Manager). Ils se règlent dans
+Nashi Settings : l'écran de connexion (connexion automatique, compte et session
 proposés, horloge, fond) dans **Démarrage**, le verrouillage et son fond
 dans **Énergie**.
 

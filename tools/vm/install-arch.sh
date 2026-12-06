@@ -68,6 +68,16 @@ QT_QPA_PLATFORM=offscreen ctest --test-dir "$SRC/build-vm" --output-on-failure \
 echo "== Installation"
 sudo cmake --install "$SRC/build-vm"
 
+if [ "$MODE" = complet ]; then
+    # plasma-workspace fournit l'entrée « Plasma (Wayland) » alors que
+    # plasma-desktop manque : choisie par erreur, elle reste sur son écran
+    # de chargement. Nashi est donc la session proposée d'office.
+    echo "== Session proposée par Plasma Login Manager : Nashi"
+    sudo install -d /etc/plasmalogin.conf.d
+    printf '[Greeter]\nPreselectedSession=nashi.desktop\n' \
+        | sudo tee /etc/plasmalogin.conf.d/nashi.conf >/dev/null
+fi
+
 echo "== Services"
 # shellcheck disable=SC2086
 sudo systemctl enable $SERVICES "$DM"

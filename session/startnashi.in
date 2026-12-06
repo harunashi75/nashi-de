@@ -20,6 +20,12 @@ else
     export XDG_MENU_PREFIX=plasma-
 fi
 
+# Écran de verrouillage Nashi (data/lockscreen). KScreenLocker prend sinon
+# celui de plasma-desktop, absent : il afficherait son écran de secours.
+if [ -f "@CMAKE_INSTALL_FULL_DATADIR@/plasma/shells/org.nashi.shell/metadata.json" ]; then
+    export PLASMA_DEFAULT_SHELL=org.nashi.shell
+fi
+
 export QT_QPA_PLATFORM=wayland
 export QT_QPA_PLATFORMTHEME=kde
 # Style Nashi des applications Qt et Kirigami (style/), Breeze s'il manque.

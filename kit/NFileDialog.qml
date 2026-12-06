@@ -124,8 +124,8 @@ NDialog {
         }
     }
 
-    title: saving ? "Enregistrer sous" : choosingFolder ? "Choisir un dossier"
-        : several ? "Choisir des fichiers" : "Choisir un fichier"
+    title: saving ? qsTr("Enregistrer sous") : choosingFolder ? qsTr("Choisir un dossier")
+        : several ? qsTr("Choisir des fichiers") : qsTr("Choisir un fichier")
     modal: true
 
     // Le fond assombri suit les coins arrondis de la fenêtre
@@ -216,7 +216,7 @@ NDialog {
                     NButton {
                         text: "↑"
                         enabled: dialog.folder !== "/"
-                        Accessible.name: "Dossier parent"
+                        Accessible.name: qsTr("Dossier parent")
                         onClicked: dialog.goUp()
                     }
 
@@ -233,8 +233,8 @@ NDialog {
                         id: filter
 
                         Layout.preferredWidth: 140
-                        placeholderText: "Filtrer"
-                        Accessible.name: "Filtrer par nom"
+                        placeholderText: qsTr("Filtrer")
+                        Accessible.name: qsTr("Filtrer par nom")
                         onTextChanged: if (dialog.visible) dialog.refresh()
                         onAccepted: dialog.accept()
                         Keys.onDownPressed: list.forceActiveFocus()
@@ -334,7 +334,7 @@ NDialog {
                     Text {
                         anchors.centerIn: parent
                         visible: list.count === 0
-                        text: dialog.choosingFolder ? "Aucun sous-dossier ici" : "Dossier vide"
+                        text: dialog.choosingFolder ? qsTr("Aucun sous-dossier ici") : qsTr("Dossier vide")
                         color: Theme.mutedTextColor
                         font.pixelSize: Theme.fontSmall
                     }
@@ -348,7 +348,7 @@ NDialog {
             spacing: 8
 
             Text {
-                text: "Nom"
+                text: qsTr("Nom")
                 color: Theme.textColor
                 font.pixelSize: 13
             }
@@ -357,7 +357,7 @@ NDialog {
 
                 Layout.fillWidth: true
                 inCard: true
-                Accessible.name: "Nom du fichier"
+                Accessible.name: qsTr("Nom du fichier")
                 onTextChanged: dialog.confirmOverwrite = false
                 onAccepted: dialog.accept()
             }
@@ -367,7 +367,7 @@ NDialog {
             Layout.fillWidth: true
             visible: dialog.confirmOverwrite
             textFormat: Text.PlainText
-            text: "« " + nameField.text.trim() + " » existe déjà. Enregistrer de nouveau pour le remplacer."
+            text: qsTr("« %1 » existe déjà. Enregistrer de nouveau pour le remplacer.").arg(nameField.text.trim())
             color: Theme.dangerColor
             font.pixelSize: Theme.fontSmall
             wrapMode: Text.Wrap
@@ -390,11 +390,11 @@ NDialog {
                     anchors.verticalCenter: parent.verticalCenter
                     checked: dialog.showHidden
                     onToggled: value => dialog.showHidden = value
-                    Accessible.name: "Afficher les fichiers cachés"
+                    Accessible.name: qsTr("Afficher les fichiers cachés")
                 }
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
-                    text: "Fichiers cachés"
+                    text: qsTr("Fichiers cachés")
                     color: Theme.mutedTextColor
                     font.pixelSize: Theme.fontSmall
                 }
@@ -408,11 +408,11 @@ NDialog {
                     anchors.verticalCenter: parent.verticalCenter
                     checked: dialog.showAll
                     onToggled: value => dialog.showAll = value
-                    Accessible.name: "Afficher tous les fichiers"
+                    Accessible.name: qsTr("Afficher tous les fichiers")
                 }
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
-                    text: "Tous les fichiers"
+                    text: qsTr("Tous les fichiers")
                     color: Theme.mutedTextColor
                     font.pixelSize: Theme.fontSmall
                 }
@@ -427,15 +427,15 @@ NDialog {
             spacing: 8
 
             NButton {
-                text: "Annuler"
+                text: qsTr("Annuler")
                 onClicked: dialog.close()
             }
             NButton {
                 primary: true
-                text: dialog.saving ? (dialog.confirmOverwrite ? "Remplacer" : "Enregistrer")
-                    : dialog.choosingFolder ? "Choisir"
-                    : dialog.several ? (dialog.picked.length > 0 ? "Ajouter (" + dialog.picked.length + ")" : "Ajouter")
-                    : "Ouvrir"
+                text: dialog.saving ? (dialog.confirmOverwrite ? qsTr("Remplacer") : qsTr("Enregistrer"))
+                    : dialog.choosingFolder ? qsTr("Choisir")
+                    : dialog.several ? (dialog.picked.length > 0 ? qsTr("Ajouter (%1)").arg(dialog.picked.length) : qsTr("Ajouter"))
+                    : qsTr("Ouvrir")
                 enabled: dialog.saving ? nameField.text.trim() !== ""
                     : dialog.choosingFolder || (dialog.several ? dialog.picked.length > 0 : list.count > 0)
                 onClicked: dialog.accept()

@@ -13,11 +13,11 @@ NWindow {
 
     // Disposition de la maquette : 4 colonnes, 6 rangées
     readonly property var keys: [
-        { label: "AC", key: "C", kind: "utility", name: "Tout effacer" },
+        { label: "AC", key: "C", kind: "utility", name: qsTr("Tout effacer") },
         { label: "(", key: "(", kind: "utility" },
         { label: ")", key: ")", kind: "utility" },
-        { label: "⌫", key: "⌫", kind: "utility", name: "Effacer le dernier caractère" },
-        { label: "±", key: "±", kind: "utility", name: "Changer le signe" },
+        { label: "⌫", key: "⌫", kind: "utility", name: qsTr("Effacer le dernier caractère") },
+        { label: "±", key: "±", kind: "utility", name: qsTr("Changer le signe") },
         { label: "%", key: "%", kind: "utility" },
         { label: "÷", key: "/", kind: "op" },
         { label: "×", key: "*", kind: "op" },
@@ -28,7 +28,7 @@ NWindow {
         { label: "1", key: "1" }, { label: "2", key: "2" }, { label: "3", key: "3" },
         { label: "=", key: "=", kind: "primary", rows: 2 },
         { label: "0", key: "0", columns: 2 },
-        { label: ",", key: "." }
+        { label: Qt.locale().decimalPoint, key: ".", name: qsTr("Virgule") }
     ]
 
     function toggleHistory(button) {
@@ -56,7 +56,7 @@ NWindow {
 
         iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
         flat: true
-        Accessible.name: "Menu de Nashi Calculator"
+        Accessible.name: qsTr("Menu de Nashi Calculator")
         onClicked: window.toggleHistory(menuButton)
     }
 
@@ -81,7 +81,7 @@ NWindow {
             spacing: 8
 
             Text {
-                text: "Historique"
+                text: qsTr("Historique")
                 color: Theme.textColor
                 font.pixelSize: 15
                 font.bold: true
@@ -89,7 +89,7 @@ NWindow {
 
             Text {
                 visible: historyList.count === 0
-                text: "Aucun calcul récent"
+                text: qsTr("Aucun calcul récent")
                 color: Theme.mutedTextColor
                 font.pixelSize: Theme.fontSmall
             }
@@ -154,7 +154,7 @@ NWindow {
             NButton {
                 Layout.fillWidth: true
                 enabled: historyList.count > 0
-                text: "Effacer l’historique"
+                text: qsTr("Effacer l’historique")
                 onClicked: window.calculator.clearHistory()
             }
         }
@@ -198,7 +198,7 @@ NWindow {
             Text {
                 Layout.fillWidth: true
                 leftPadding: 5
-                text: "Standard"
+                text: qsTr("Standard")
                 color: Theme.mutedTextColor
                 font.pixelSize: Theme.fontSmall
             }
@@ -206,7 +206,7 @@ NWindow {
             NButton {
                 id: historyButton
                 implicitHeight: 32
-                text: "◷ Historique"
+                text: "◷ " + qsTr("Historique")
                 onClicked: window.toggleHistory(historyButton)
             }
         }
@@ -291,7 +291,7 @@ NWindow {
             Layout.fillWidth: true
             visible: window.height >= 500
             horizontalAlignment: Text.AlignHCenter
-            text: "Clavier numérique · Entrée pour calculer"
+            text: qsTr("Clavier numérique · Entrée pour calculer")
             color: Theme.mutedTextColor
             font.pixelSize: Theme.fontCaption
         }

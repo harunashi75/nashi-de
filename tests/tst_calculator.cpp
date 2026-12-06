@@ -1,7 +1,10 @@
 #include "calculator.h"
 
+#include <QLocale>
 #include <QTemporaryDir>
 #include <QTest>
+
+using namespace Qt::StringLiterals;
 
 class CalculatorTest : public QObject
 {
@@ -14,6 +17,20 @@ class CalculatorTest : public QObject
     }
 
 private slots:
+    // L'affichage suit la langue : on fixe le français, langue source
+    void initTestCase()
+    {
+        QLocale::setDefault(QLocale(QLocale::French, QLocale::France));
+    }
+
+    void decimalPointFollowsLocale()
+    {
+        QCOMPARE(Calculator::pretty(u"0.5*2"_s), u"0,5×2"_s);
+        QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
+        QCOMPARE(Calculator::pretty(u"0.5*2"_s), u"0.5×2"_s);
+        QLocale::setDefault(QLocale(QLocale::French, QLocale::France));
+    }
+
     void evaluates_data()
     {
         QTest::addColumn<QString>("expression");

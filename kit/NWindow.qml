@@ -179,7 +179,7 @@ Window {
                 NWindowButton {
                     anchors.verticalCenter: parent.verticalCenter
                     iconSource: "qrc:/qt/qml/NashiKit/icons/window-minimize.svg"
-                    Accessible.name: "Réduire"
+                    Accessible.name: qsTr("Réduire")
                     onClicked: win.showMinimized()
                 }
 
@@ -187,14 +187,14 @@ Window {
                     anchors.verticalCenter: parent.verticalCenter
                     iconSource: win.maximized ? "qrc:/qt/qml/NashiKit/icons/window-restore.svg"
                         : "qrc:/qt/qml/NashiKit/icons/window-maximize.svg"
-                    Accessible.name: win.maximized ? "Restaurer" : "Agrandir"
+                    Accessible.name: win.maximized ? qsTr("Restaurer") : qsTr("Agrandir")
                     onClicked: win.toggleMaximized()
                 }
 
                 NWindowButton {
                     anchors.verticalCenter: parent.verticalCenter
                     iconSource: "qrc:/qt/qml/NashiKit/icons/window-close.svg"
-                    Accessible.name: "Fermer"
+                    Accessible.name: qsTr("Fermer")
                     onClicked: win.close()
                 }
             }

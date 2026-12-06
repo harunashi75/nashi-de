@@ -25,13 +25,13 @@ QVariantList FileBrowser::places() const
             result.append(QVariantMap {{u"name"_s, name}, {u"glyph"_s, glyph}, {u"path"_s, path}});
     };
     const auto location = [](QStandardPaths::StandardLocation type) { return QStandardPaths::writableLocation(type); };
-    add(u"Accueil"_s, u"home"_s, QDir::homePath());
-    add(u"Bureau"_s, u"desktop"_s, location(QStandardPaths::DesktopLocation));
-    add(u"Documents"_s, u"documents"_s, location(QStandardPaths::DocumentsLocation));
-    add(u"Téléchargements"_s, u"download"_s, location(QStandardPaths::DownloadLocation));
-    add(u"Images"_s, u"pictures"_s, location(QStandardPaths::PicturesLocation));
+    add(tr("Accueil"), u"home"_s, QDir::homePath());
+    add(tr("Bureau"), u"desktop"_s, location(QStandardPaths::DesktopLocation));
+    add(tr("Documents"), u"documents"_s, location(QStandardPaths::DocumentsLocation));
+    add(tr("Téléchargements"), u"download"_s, location(QStandardPaths::DownloadLocation));
+    add(tr("Images"), u"pictures"_s, location(QStandardPaths::PicturesLocation));
     // Racine : donne aussi accès aux clés USB (/run/media)
-    add(u"Ordinateur"_s, u"drive"_s, u"/"_s);
+    add(tr("Ordinateur"), u"drive"_s, u"/"_s);
     return result;
 }
 

@@ -320,7 +320,16 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
 - [ ] **[C]** Corriger `Binding loop` sur un dialogue de Files
       (`apps/files/qml/Main.qml`)
 - [ ] **[C]** Corriger `Invalid QML element name "WindowMetrics"`
-- [ ] **[C]** Traductions : au minimum anglais et français
+- [ ] **[C]** Traductions : au minimum anglais et français. Texte source en
+      français, catalogue anglais par cible (`i18n/<cible>_en.ts`, embarqué),
+      chargé par `Nashi::loadTranslations()` (`kit/translations.h`) selon la
+      langue du système, anglais en repli. Mise à jour des `.ts` :
+      `cmake --build build --target update_translations`
+      - [x] Infrastructure, NashiKit, Calculatrice
+      - [ ] Notes, Capture, Moniteur, Calendrier, Photos, Média, PDF
+      - [ ] Éditeur, Archive, Disques, USB, Terminal, Fichiers, Réglages
+      - [ ] Shell (lanceur, dock, panneaux, écran de verrouillage)
+      - [ ] Fichiers `.desktop` (nom générique, commentaire, mots-clés)
 - [ ] Accessibilité : navigation au clavier et lecteur d'écran, surtout dans le shell
 - [ ] Découper les gros fichiers (`terminalwindow.cpp`, `apps/files/qml/Main.qml`)
 - [ ] Mesurer la mémoire et le démarrage, surtout le fond animé WebEngine

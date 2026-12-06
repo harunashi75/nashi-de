@@ -1,10 +1,13 @@
 [Desktop Entry]
 Type=Application
 Name=Nashi Calculator
-GenericName=Calculatrice
-Comment=Faire des calculs
+GenericName=Calculator
+GenericName[fr]=Calculatrice
+Comment=Do calculations
+Comment[fr]=Faire des calculs
 Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-calculator
 Icon=org.nashi.Calculator
 Categories=Utility;Calculator;Qt;
-Keywords=calculatrice;calcul;calculator;
+Keywords=math;arithmetic;
+Keywords[fr]=calcul;maths;calculator;
 StartupWMClass=nashi-calculator

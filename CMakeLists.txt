@@ -20,6 +20,7 @@ find_package(Qt6 REQUIRED COMPONENTS
     DBus
     Concurrent
     Network
+    LinguistTools
 )
 
 # Fond animé en HTML. Facultatif : sans lui, fond fixe.
@@ -45,7 +46,13 @@ find_package(Cups REQUIRED)
 # REQUIRES 6.5 : les modules QML sont embarqués sous qrc:/qt/qml/,
 # chemin d'import par défaut. Sans ça, le qmldir finit sous :/NashiUI/
 # et le binaire installé ne trouve plus Main.qml (écran noir).
-qt_standard_project_setup(REQUIRES 6.5)
+# Traductions : le texte source est en français ; chaque cible qui appelle
+# qt_add_translations() a un catalogue anglais dans son dossier i18n/.
+# Mise à jour des .ts : cmake --build build --target update_translations
+qt_standard_project_setup(REQUIRES 6.5
+    I18N_SOURCE_LANGUAGE fr
+    I18N_TRANSLATED_LANGUAGES en
+)
 
 # Thème et composants partagés avec les apps (import NashiKit)
 add_subdirectory(kit)

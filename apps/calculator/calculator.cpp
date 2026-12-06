@@ -1,5 +1,6 @@
 #include "calculator.h"
 
+#include <QLocale>
 #include <QRegularExpression>
 #include <QSettings>
 
@@ -122,14 +123,15 @@ std::optional<QString> Calculator::evaluate(const QString &expression)
 
 QString Calculator::pretty(QString text)
 {
-    return text.replace(u'*', u'×').replace(u'/', u'÷').replace(u'.', u',').replace(u'-', u'−')
+    // Séparateur décimal de la langue : « , » en français, « . » en anglais
+    return text.replace(u'*', u'×').replace(u'/', u'÷').replace(u'.', QLocale().decimalPoint()).replace(u'-', u'−')
         .replace(QStringLiteral("e−"), QStringLiteral("e-"));
 }
 
 QString Calculator::display() const
 {
     if (m_error)
-        return QStringLiteral("Erreur");
+        return tr("Erreur");
     return m_expression.isEmpty() ? QStringLiteral("0") : pretty(m_expression);
 }
 

@@ -1,4 +1,5 @@
 #include "calculator.h"
+#include "translations.h"
 
 #include <QGuiApplication>
 #include <QIcon>
@@ -19,6 +20,7 @@ int main(int argc, char *argv[])
     app.setDesktopFileName(QStringLiteral("org.nashi.Calculator"));
     app.setWindowIcon(QIcon(QStringLiteral(":/nashi/icons/org.nashi.Calculator.svg")));
     QQuickStyle::setStyle(QStringLiteral("Basic"));
+    Nashi::loadTranslations(app, QStringLiteral("nashi-calculator"));
 
     Calculator calculator(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
         + QStringLiteral("/history.ini"));

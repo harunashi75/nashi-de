@@ -52,11 +52,13 @@ Dialog {
             leftPadding: 18
             rightPadding: 18
 
-            // Les boutons standard de Qt arrivent en anglais
+            // Les boutons standard de Qt arrivent en anglais quand qtbase
+            // n'a pas de catalogue pour la langue : on les traduit ici
             readonly property string label: {
                 const plain = text.replace("&", "").replace(/(\.\.\.|…)$/, "")
-                return ({ "OK": "OK", "Cancel": "Annuler", "Close": "Fermer",
-                    "Yes": "Oui", "No": "Non", "Open": "Ouvrir", "Save": "Enregistrer" })[plain] ?? plain
+                return ({ "OK": qsTr("OK"), "Cancel": qsTr("Annuler"), "Close": qsTr("Fermer"),
+                    "Yes": qsTr("Oui"), "No": qsTr("Non"), "Open": qsTr("Ouvrir"),
+                    "Save": qsTr("Enregistrer") })[plain] ?? plain
             }
             Accessible.name: label
 

@@ -138,6 +138,18 @@ qt_add_qml_module(nashi-kit
         NWallpaper.qml
 )
 
+# Chargement des traductions, pour les main.cpp (kit/translations.h)
+target_sources(nashi-kit PRIVATE translations.h translations.cpp)
+target_include_directories(nashi-kit PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+# Catalogue nashi-kit, embarqué sous :/i18n
+qt_add_translations(nashi-kit
+    SOURCE_TARGETS nashi-kit
+    TS_FILE_BASE nashi-kit
+    TS_FILE_DIR i18n
+    RESOURCE_PREFIX /i18n
+)
+
 target_link_libraries(nashi-kit
     PUBLIC
         Qt6::Core

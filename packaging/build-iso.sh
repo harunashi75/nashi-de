@@ -21,7 +21,10 @@ fi
 mkdir -p "$repo"
 
 echo "==> Paquet nashi-de-git"
-(cd "$here/arch" && PKGDEST="$repo" makepkg -sf --noconfirm)
+# Copie : makepkg réécrit pkgver dans le PKGBUILD qu'il construit.
+mkdir -p "$out/build"
+cp "$here/arch/PKGBUILD" "$out/build/PKGBUILD"
+(cd "$out/build" && NASHI_SRC="$(dirname "$here")" PKGDEST="$repo" makepkg -sf --noconfirm)
 
 echo "==> Dépôt [nashi]"
 # -R retire du dossier les anciennes versions remplacées.

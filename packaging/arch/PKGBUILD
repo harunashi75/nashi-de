@@ -38,7 +38,9 @@ optdepends=(
 )
 provides=(nashi-de)
 conflicts=(nashi-de)
-source=("${_pkgname}::git+file://$(realpath "${startdir}/../..")")
+# NASHI_SRC : dépôt à construire (build-iso.sh le donne, car il construit
+# dans une copie de ce dossier pour ne pas modifier pkgver ici).
+source=("${_pkgname}::git+file://${NASHI_SRC:-$(realpath "${startdir}/../..")}")
 sha256sums=(SKIP)
 
 pkgver() {

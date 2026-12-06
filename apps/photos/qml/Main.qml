@@ -42,7 +42,7 @@ NWindow {
             return
         const album = folders.album(urls)
         if (album.length === 0) {
-            notice = "Aucune image à ouvrir ici."
+            notice = qsTr("Aucune image à ouvrir ici.")
             return
         }
         notice = ""
@@ -155,7 +155,7 @@ NWindow {
 
         iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
         flat: true
-        Accessible.name: "Menu de Nashi Photos"
+        Accessible.name: qsTr("Menu de Nashi Photos")
         onClicked: window.toggleMenu(menuButton)
     }
 
@@ -183,12 +183,12 @@ NWindow {
             spacing: 4
 
             MenuEntry {
-                text: "Ouvrir des images"
+                text: qsTr("Ouvrir des images")
                 onClicked: fileDialog.open()
             }
             MenuEntry {
                 enabled: window.hasImage
-                text: "Réinitialiser la vue"
+                text: qsTr("Réinitialiser la vue")
                 onClicked: window.reset()
             }
         }
@@ -209,7 +209,7 @@ NWindow {
 
             NButton {
                 primary: true
-                text: "＋ Ouvrir"
+                text: qsTr("＋ Ouvrir")
                 onClicked: fileDialog.open()
             }
             Text {
@@ -223,11 +223,11 @@ NWindow {
             NButton {
                 text: "↻"
                 enabled: window.hasImage
-                Accessible.name: "Pivoter (Ctrl+R)"
+                Accessible.name: qsTr("Pivoter (Ctrl+R)")
                 onClicked: window.turn()
             }
             NButton {
-                text: "Ajuster"
+                text: qsTr("Ajuster")
                 enabled: window.hasImage
                 onClicked: window.reset()
             }
@@ -312,7 +312,7 @@ NWindow {
             Text {
                 anchors.centerIn: parent
                 visible: window.hasImage && !!window.photo && window.photo.status === Image.Error
-                text: "Impossible d’afficher cette image."
+                text: qsTr("Impossible d’afficher cette image.")
                 color: "#eeeeee"
                 font.pixelSize: Theme.fontBody
             }
@@ -334,7 +334,7 @@ NWindow {
                     width: parent.width
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.Wrap
-                    text: "Vos images, simplement."
+                    text: qsTr("Vos images, simplement.")
                     color: "#eeeeee"
                     font.pixelSize: Theme.fontTitle
                     font.bold: true
@@ -343,14 +343,14 @@ NWindow {
                     width: parent.width
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.Wrap
-                    text: window.notice !== "" ? window.notice : "Ouvrez ou déposez vos photos ici."
+                    text: window.notice !== "" ? window.notice : qsTr("Ouvrez ou déposez vos photos ici.")
                     color: "#eeeeee"
                     font.pixelSize: Theme.fontBody
                 }
                 NButton {
                     anchors.horizontalCenter: parent.horizontalCenter
                     primary: true
-                    text: "Choisir des images"
+                    text: qsTr("Choisir des images")
                     onClicked: fileDialog.open()
                 }
             }
@@ -363,19 +363,19 @@ NWindow {
             NButton {
                 text: "‹"
                 enabled: window.images.length > 1
-                Accessible.name: "Image précédente"
+                Accessible.name: qsTr("Image précédente")
                 onClicked: window.step(-1)
             }
             NButton {
                 text: "›"
                 enabled: window.images.length > 1
-                Accessible.name: "Image suivante"
+                Accessible.name: qsTr("Image suivante")
                 onClicked: window.step(1)
             }
             Text {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
-                text: !window.hasImage ? "Aucune image"
+                text: !window.hasImage ? qsTr("Aucune image")
                     : (window.current + 1) + " / " + window.images.length
                         + (window.ready ? " · " + window.photo.implicitWidth + " × " + window.photo.implicitHeight : "")
                 color: Theme.mutedTextColor
@@ -384,7 +384,7 @@ NWindow {
             NButton {
                 text: "−"
                 enabled: window.ready
-                Accessible.name: "Réduire le zoom"
+                Accessible.name: qsTr("Réduire le zoom")
                 onClicked: window.zoomTo(window.shownScale / 1.25)
             }
             Text {
@@ -397,7 +397,7 @@ NWindow {
             NButton {
                 text: "＋"
                 enabled: window.ready
-                Accessible.name: "Agrandir le zoom"
+                Accessible.name: qsTr("Agrandir le zoom")
                 onClicked: window.zoomTo(window.shownScale * 1.25)
             }
         }

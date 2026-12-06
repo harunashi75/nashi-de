@@ -20,6 +20,8 @@ target_link_libraries(nashi-photos PRIVATE
     nashi-kitplugin Qt6::Quick Qt6::QuickControls2
 )
 
+nashi_add_translations(nashi-photos)
+
 configure_file(org.nashi.Photos.desktop.in org.nashi.Photos.desktop @ONLY)
 install(TARGETS nashi-photos RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.nashi.Photos.desktop" DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)

@@ -1,3 +1,5 @@
+#include "translations.h"
+
 #include <QCommandLineParser>
 #include <QDir>
 #include <QGuiApplication>
@@ -19,12 +21,13 @@ int main(int argc, char *argv[])
     app.setDesktopFileName(QStringLiteral("org.nashi.Photos"));
     app.setWindowIcon(QIcon(QStringLiteral(":/nashi/icons/org.nashi.Photos.svg")));
     QQuickStyle::setStyle(QStringLiteral("Basic"));
+    Nashi::loadTranslations(app, QStringLiteral("nashi-photos"));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Visionneuse d'images de Nashi"));
+    parser.setApplicationDescription(QCoreApplication::translate("main", "Visionneuse d'images de Nashi"));
     parser.addHelpOption();
     parser.addPositionalArgument(QStringLiteral("images"),
-        QStringLiteral("Images ou dossier à ouvrir."), QStringLiteral("[images…]"));
+        QCoreApplication::translate("main", "Images ou dossier à ouvrir."), QCoreApplication::translate("main", "[images…]"));
     parser.process(app);
 
     QList<QUrl> images;

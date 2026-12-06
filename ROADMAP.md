@@ -326,8 +326,8 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
       langue du système, anglais en repli. Mise à jour des `.ts` :
       `cmake --build build --target update_translations`
       - [x] Infrastructure, NashiKit, Calculatrice, Notes, Capture,
-            Moniteur, Calendrier
-      - [ ] Photos, Média, PDF
+            Moniteur, Calendrier, Photos
+      - [ ] Média, PDF
       - [ ] Éditeur, Archive, Disques, USB, Terminal, Fichiers, Réglages
       - [ ] Shell (lanceur, dock, panneaux, écran de verrouillage)
       - [ ] Fichiers `.desktop` (nom générique, commentaire, mots-clés)

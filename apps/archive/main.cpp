@@ -1,4 +1,5 @@
 #include "archivesession.h"
+#include "translations.h"
 
 #include <QCommandLineParser>
 #include <QDir>
@@ -22,17 +23,18 @@ int main(int argc, char *argv[])
     app.setDesktopFileName(QStringLiteral("org.nashi.Archive"));
     app.setWindowIcon(QIcon(QStringLiteral(":/nashi/icons/org.nashi.Archive.svg")));
     QQuickStyle::setStyle(QStringLiteral("Basic"));
+    Nashi::loadTranslations(app, QStringLiteral("nashi-archive"));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Gestionnaire d'archives de Nashi"));
+    parser.setApplicationDescription(QCoreApplication::translate("main", "Gestionnaire d'archives de Nashi"));
     parser.addHelpOption();
     parser.addOption({{QStringLiteral("c"), QStringLiteral("compress")},
-                      QStringLiteral("Prépare une nouvelle archive avec les fichiers donnés.")});
+                      QCoreApplication::translate("main", "Prépare une nouvelle archive avec les fichiers donnés.")});
     parser.addOption({{QStringLiteral("x"), QStringLiteral("extract-here")},
-                      QStringLiteral("Extrait l'archive à côté d'elle, sans ouvrir de fenêtre de choix.")});
+                      QCoreApplication::translate("main", "Extrait l'archive à côté d'elle, sans ouvrir de fenêtre de choix.")});
     parser.addPositionalArgument(QStringLiteral("fichiers"),
-                                 QStringLiteral("Archive à ouvrir, ou fichiers à compresser avec --compress."),
-                                 QStringLiteral("[fichiers…]"));
+                                 QCoreApplication::translate("main", "Archive à ouvrir, ou fichiers à compresser avec --compress."),
+                                 QCoreApplication::translate("main", "[fichiers…]"));
     parser.process(app);
 
     QList<QUrl> urls;

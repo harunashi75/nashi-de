@@ -1,16 +1,20 @@
 [Desktop Entry]
 Type=Application
 Name=Nashi Archive
-GenericName=Gestionnaire d’archives
-Comment=Ouvrir, extraire et créer des archives
+GenericName=Archive Manager
+GenericName[fr]=Gestionnaire d’archives
+Comment=Open, extract and create archives
+Comment[fr]=Ouvrir, extraire et créer des archives
 Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-archive %F
 Icon=org.nashi.Archive
 Categories=Utility;Archiving;Compression;Qt;
 MimeType=application/zip;application/x-7z-compressed;application/vnd.rar;application/x-rar;application/x-tar;application/x-compressed-tar;application/x-bzip-compressed-tar;application/x-xz-compressed-tar;application/x-zstd-compressed-tar;application/x-lzma-compressed-tar;application/x-cpio;application/gzip;application/x-bzip;application/x-xz;application/x-cd-image;application/zstd;
-Keywords=zip;tar;7z;rar;archive;compression;extraction;
+Keywords=zip;tar;7z;rar;archive;compression;extract;
+Keywords[fr]=zip;tar;7z;rar;archive;compression;extraction;
 StartupWMClass=nashi-archive
 Actions=Compress;
 
 [Desktop Action Compress]
-Name=Créer une archive…
+Name=Create an Archive…
+Name[fr]=Créer une archive…
 Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-archive --compress

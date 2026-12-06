@@ -1,5 +1,6 @@
 #include "archivebackend.h"
 
+#include <QCoreApplication>
 #include <QDir>
 #include <QDirIterator>
 #include <QFile>
@@ -125,10 +126,10 @@ bool isUnsafePath(const QString &path)
 QList<Format> formats()
 {
     return {
-        {u"zip"_s, u"Zip (compatible partout)"_s, u".zip"_s},
+        {u"zip"_s, QCoreApplication::translate("ArchiveBackend", "Zip (compatible partout)"), u".zip"_s},
         {u"tar.gz"_s, u"Tar + gzip"_s, u".tar.gz"_s},
-        {u"tar.xz"_s, u"Tar + xz (plus petit)"_s, u".tar.xz"_s},
-        {u"tar.zst"_s, u"Tar + zstd (rapide)"_s, u".tar.zst"_s},
+        {u"tar.xz"_s, QCoreApplication::translate("ArchiveBackend", "Tar + xz (plus petit)"), u".tar.xz"_s},
+        {u"tar.zst"_s, QCoreApplication::translate("ArchiveBackend", "Tar + zstd (rapide)"), u".tar.zst"_s},
         {u"7z"_s, u"7-Zip"_s, u".7z"_s},
     };
 }

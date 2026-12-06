@@ -43,7 +43,7 @@ ColumnLayout {
         anchors.centerIn: Overlay.overlay
         width: Math.min(720, Overlay.overlay ? Overlay.overlay.width - 40 : 720)
         height: Math.min(520, Overlay.overlay ? Overlay.overlay.height - 40 : 520)
-        title: "Extraire vers…"
+        title: qsTr("Extraire vers…")
         onChosen: paths => view.session.extract(view.session.fileUrl(paths[0]), view.pendingPaths, false)
     }
 
@@ -52,13 +52,13 @@ ColumnLayout {
         spacing: 8
 
         NButton {
-            text: "Extraire ici"
+            text: qsTr("Extraire ici")
             primary: true
             enabled: !view.session.busy
             onClicked: view.session.extractHere()
         }
         NButton {
-            text: view.selectedPaths.length > 0 ? "Extraire la sélection…" : "Extraire vers…"
+            text: view.selectedPaths.length > 0 ? qsTr("Extraire la sélection…") : qsTr("Extraire vers…")
             enabled: !view.session.busy
             onClicked: {
                 view.pendingPaths = view.selectedPaths
@@ -66,8 +66,8 @@ ColumnLayout {
             }
         }
         Item { Layout.fillWidth: true }
-        NButton { text: "Ouvrir…"; onClicked: view.openRequested() }
-        NButton { text: "Nouvelle"; onClicked: view.composeRequested() }
+        NButton { text: qsTr("Ouvrir…"); onClicked: view.openRequested() }
+        NButton { text: qsTr("Nouvelle"); onClicked: view.composeRequested() }
     }
 
     RowLayout {
@@ -77,13 +77,13 @@ ColumnLayout {
         NButton {
             visible: view.session.folder !== ""
             text: "←"
-            Accessible.name: "Dossier parent"
+            Accessible.name: qsTr("Dossier parent")
             onClicked: view.session.up()
         }
         Text {
             Layout.fillWidth: true
             textFormat: Text.PlainText
-            text: view.session.folder === "" ? "Contenu de l’archive" : view.session.folder
+            text: view.session.folder === "" ? qsTr("Contenu de l’archive") : view.session.folder
             color: Theme.textColor
             font.pixelSize: 15
             font.weight: Font.DemiBold
@@ -91,12 +91,12 @@ ColumnLayout {
         }
         Text {
             visible: view.session.needsPassword
-            text: "🔒 protégée"
+            text: qsTr("🔒 protégée")
             color: Theme.mutedTextColor
             font.pixelSize: Theme.fontCaption
         }
         Text {
-            text: view.session.fileCount + (view.session.fileCount === 1 ? " fichier" : " fichiers")
+            text: qsTr("%n fichier(s)", "", view.session.fileCount)
                 + " · " + view.session.sizeText(view.session.totalSize)
             color: Theme.mutedTextColor
             font.pixelSize: Theme.fontCaption
@@ -180,7 +180,7 @@ ColumnLayout {
             Text {
                 anchors.centerIn: parent
                 visible: list.count === 0
-                text: "Dossier vide"
+                text: qsTr("Dossier vide")
                 color: Theme.mutedTextColor
                 font.pixelSize: 13
             }

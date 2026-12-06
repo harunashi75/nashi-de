@@ -43,7 +43,7 @@ ColumnLayout {
         anchors.centerIn: Overlay.overlay
         width: Math.min(720, Overlay.overlay ? Overlay.overlay.width - 40 : 720)
         height: Math.min(520, Overlay.overlay ? Overlay.overlay.height - 40 : 520)
-        title: "Enregistrer l’archive dans…"
+        title: qsTr("Enregistrer l’archive dans…")
         onChosen: paths => view.destination = view.session.fileUrl(paths[0])
     }
 
@@ -61,13 +61,13 @@ ColumnLayout {
 
         Text {
             Layout.fillWidth: true
-            text: "Nouvelle archive"
+            text: qsTr("Nouvelle archive")
             color: Theme.textColor
             font.pixelSize: 15
             font.weight: Font.DemiBold
         }
-        NButton { text: "Ajouter des fichiers…"; onClicked: view.addFiles() }
-        NButton { text: "Ajouter un dossier…"; onClicked: view.addFolder() }
+        NButton { text: qsTr("Ajouter des fichiers…"); onClicked: view.addFiles() }
+        NButton { text: qsTr("Ajouter un dossier…"); onClicked: view.addFolder() }
     }
 
     Rectangle {
@@ -122,7 +122,7 @@ ColumnLayout {
                         visible: view.width > 520
                     }
                     NButton {
-                        text: "Retirer"
+                        text: qsTr("Retirer")
                         onClicked: view.session.unstage(row.index)
                     }
                 }
@@ -133,7 +133,7 @@ ColumnLayout {
             Text {
                 anchors.centerIn: parent
                 visible: list.count === 0
-                text: "Glissez des fichiers ici ou ajoutez-en."
+                text: qsTr("Glissez des fichiers ici ou ajoutez-en.")
                 color: Theme.mutedTextColor
                 font.pixelSize: 13
             }
@@ -148,8 +148,8 @@ ColumnLayout {
             id: nameField
 
             Layout.fillWidth: true
-            placeholderText: "Nom de l’archive"
-            Accessible.name: "Nom de l’archive"
+            placeholderText: qsTr("Nom de l’archive")
+            Accessible.name: qsTr("Nom de l’archive")
         }
         NComboBox {
             id: formatBox
@@ -158,7 +158,7 @@ ColumnLayout {
             model: view.session.formats
             textRole: "label"
             valueRole: "id"
-            Accessible.name: "Format"
+            Accessible.name: qsTr("Format")
         }
     }
 
@@ -167,13 +167,13 @@ ColumnLayout {
         spacing: 8
 
         NButton {
-            text: "Dossier : " + view.target.toString().split("/").pop()
+            text: qsTr("Dossier : %1").arg(view.target.toString().split("/").pop())
             onClicked: destinationDialog.openFor("folder", decodeURIComponent(view.target.toString().replace("file://", "")))
         }
         Item { Layout.fillWidth: true }
-        NButton { text: "Annuler"; onClicked: view.cancelled() }
+        NButton { text: qsTr("Annuler"); onClicked: view.cancelled() }
         NButton {
-            text: "Créer l’archive"
+            text: qsTr("Créer l’archive")
             primary: true
             enabled: !view.session.busy && view.session.staged.length > 0 && nameField.text.trim() !== ""
             onClicked: view.session.createArchive(view.target, nameField.text, formatBox.currentValue)

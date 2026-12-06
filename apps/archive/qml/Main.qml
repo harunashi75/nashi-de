@@ -102,7 +102,7 @@ NWindow {
 
         iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
         flat: true
-        Accessible.name: "Menu de Nashi Archive"
+        Accessible.name: qsTr("Menu de Nashi Archive")
         onClicked: appMenu.visible ? appMenu.close() : appMenu.popup(menuButton, width - appMenu.width, height + 8)
     }
 
@@ -111,10 +111,10 @@ NWindow {
 
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
 
-        NMenuItem { text: "Ouvrir une archive…"; onTriggered: openDialog.openFor("open", "") }
-        NMenuItem { text: "Nouvelle archive…"; onTriggered: addDialog.openFor("openMany", "") }
+        NMenuItem { text: qsTr("Ouvrir une archive…"); onTriggered: openDialog.openFor("open", "") }
+        NMenuItem { text: qsTr("Nouvelle archive…"); onTriggered: addDialog.openFor("openMany", "") }
         NMenuItem {
-            text: "Fermer l’archive"
+            text: qsTr("Fermer l’archive")
             enabled: window.session.hasArchive && !window.session.busy
             onTriggered: window.session.closeArchive()
         }
@@ -123,7 +123,7 @@ NWindow {
     NFileDialog {
         id: openDialog
 
-        title: "Ouvrir une archive"
+        title: qsTr("Ouvrir une archive")
         anchors.centerIn: Overlay.overlay
         width: Math.min(720, window.width - 40)
         height: Math.min(520, window.height - 40)
@@ -138,7 +138,7 @@ NWindow {
     NFileDialog {
         id: addDialog
 
-        title: "Fichiers à archiver"
+        title: qsTr("Fichiers à archiver")
         anchors.centerIn: Overlay.overlay
         width: Math.min(720, window.width - 40)
         height: Math.min(520, window.height - 40)
@@ -148,7 +148,7 @@ NWindow {
     NFileDialog {
         id: addFolderDialog
 
-        title: "Dossier à archiver"
+        title: qsTr("Dossier à archiver")
         anchors.centerIn: Overlay.overlay
         width: Math.min(720, window.width - 40)
         height: Math.min(520, window.height - 40)
@@ -161,7 +161,7 @@ NWindow {
         anchors.centerIn: Overlay.overlay
         width: Math.min(420, window.width - 40)
         modal: true
-        title: "Archive protégée"
+        title: qsTr("Archive protégée")
         standardButtons: Dialog.Ok | Dialog.Cancel
         onOpened: passwordField.forceActiveFocus()
         onAccepted: window.session.retryWithPassword(passwordField.text)
@@ -171,7 +171,7 @@ NWindow {
 
             Text {
                 Layout.fillWidth: true
-                text: "Entrez le mot de passe de cette archive."
+                text: qsTr("Entrez le mot de passe de cette archive.")
                 color: Theme.mutedTextColor
                 font.pixelSize: Theme.fontSmall
                 wrapMode: Text.Wrap
@@ -182,8 +182,8 @@ NWindow {
                 Layout.fillWidth: true
                 inCard: true
                 echoMode: TextInput.Password
-                placeholderText: "Mot de passe"
-                Accessible.name: "Mot de passe"
+                placeholderText: qsTr("Mot de passe")
+                Accessible.name: qsTr("Mot de passe")
                 onAccepted: passwordDialog.accept()
             }
         }
@@ -222,11 +222,11 @@ NWindow {
                 }
                 NButton {
                     visible: window.error === "" && window.resultFolder.toString() !== ""
-                    text: "Afficher"
+                    text: qsTr("Afficher")
                     onClicked: Qt.openUrlExternally(window.resultFolder)
                 }
                 NButton {
-                    text: "OK"
+                    text: qsTr("OK")
                     onClicked: window.dismissMessages()
                 }
             }
@@ -254,7 +254,7 @@ NWindow {
                         elide: Text.ElideRight
                     }
                     NButton {
-                        text: "Annuler"
+                        text: qsTr("Annuler")
                         onClicked: window.session.cancel()
                     }
                 }
@@ -297,14 +297,14 @@ NWindow {
                 Text {
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
-                    text: "Archives"
+                    text: qsTr("Archives")
                     color: Theme.textColor
                     font.pixelSize: 27
                     font.bold: true
                 }
                 Text {
                     Layout.fillWidth: true
-                    text: "Ouvrez une archive pour voir son contenu et l’extraire, ou glissez des fichiers ici pour en créer une."
+                    text: qsTr("Ouvrez une archive pour voir son contenu et l’extraire, ou glissez des fichiers ici pour en créer une.")
                     color: Theme.mutedTextColor
                     font.pixelSize: 13
                     horizontalAlignment: Text.AlignHCenter
@@ -314,8 +314,8 @@ NWindow {
                     Layout.alignment: Qt.AlignHCenter
                     spacing: 8
 
-                    NButton { text: "Ouvrir une archive…"; primary: true; onClicked: openDialog.openFor("open", "") }
-                    NButton { text: "Nouvelle archive…"; onClicked: addDialog.openFor("openMany", "") }
+                    NButton { text: qsTr("Ouvrir une archive…"); primary: true; onClicked: openDialog.openFor("open", "") }
+                    NButton { text: qsTr("Nouvelle archive…"); onClicked: addDialog.openFor("openMany", "") }
                 }
             }
         }

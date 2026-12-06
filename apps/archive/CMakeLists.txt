@@ -35,6 +35,8 @@ target_link_libraries(nashi-archive PRIVATE
     nashi-archive-core nashi-kitplugin Qt6::Quick Qt6::QuickControls2
 )
 
+nashi_add_translations(nashi-archive nashi-archive-core)
+
 configure_file(org.nashi.Archive.desktop.in org.nashi.Archive.desktop @ONLY)
 install(TARGETS nashi-archive RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.nashi.Archive.desktop" DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)

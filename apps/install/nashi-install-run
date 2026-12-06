@@ -1,0 +1,432 @@
+#!/usr/bin/env bash
+# nashi-install-run : installe Nashi OS sur un disque entier, depuis le
+# système live. Lancé en root par nashi-install (pkexec).
+#
+#   nashi-install-run [--dry-run] <fichier de réglages>
+#
+# Le disque choisi est entièrement effacé : une partition EFI (1 Gio,
+# montée sur /boot) et une partition ext4 pour le reste. Le système est
+# la copie de celui du live (airootfs.sfs), sans Internet, puis tout ce
+# qui ne sert qu'au live est retiré. Démarrage UEFI par systemd-boot.
+#
+# Réglages : une ligne CLÉ=valeur par réglage, toutes obligatoires sauf
+# KEYMAP_VARIANT et FULLNAME (vides permis) :
+#   DISK=/dev/nvme0n1          disque entier à effacer
+#   HOSTNAME=nashi-pc
+#   USERNAME=haru
+#   FULLNAME=Haru
+#   PASSWORD_HASH=$6$...       mot de passe déjà chiffré (crypt)
+#   LOCALE=fr_CA.UTF-8
+#   KEYMAP_LAYOUT=ca
+#   KEYMAP_VARIANT=fr
+#   TIMEZONE=America/Toronto
+#   AUTOLOGIN=0                1 : ouvrir la session sans mot de passe
+#
+# Sortie, une ligne par évènement, lue par nashi-install :
+#   step <étape>      check, partition, format, copy, system, user, boot, finish
+#   progress <0-100>  avancement de la copie
+#   error <code> <détail>
+#   done
+# Les journaux des commandes vont sur la sortie d'erreur.
+#
+# Pour essayer hors du live (sur un fichier image monté en boucle, par
+# exemple) : NASHI_INSTALL_SOURCE (airootfs.sfs), NASHI_INSTALL_KERNEL
+# (vmlinuz-linux) et NASHI_INSTALL_ALLOW_NONLIVE=1.
+
+set -Eeuo pipefail
+umask 022
+
+readonly LIVE_MEDIUM=/run/archiso/bootmnt
+readonly SOURCE=${NASHI_INSTALL_SOURCE:-$LIVE_MEDIUM/arch/x86_64/airootfs.sfs}
+readonly KERNEL=${NASHI_INSTALL_KERNEL:-$LIVE_MEDIUM/arch/boot/x86_64/vmlinuz-linux}
+readonly TARGET=/mnt/nashi-install
+readonly MIN_DISK_BYTES=$((20 * 1024 * 1024 * 1024))
+
+dry_run=0
+current_step=check
+
+event() { printf '%s\n' "$*"; }
+log() { printf 'nashi-install: %s\n' "$*" >&2; }
+
+fail() {
+    local code=$1; shift
+    event "error $code $*"
+    exit 1
+}
+
+# Commande qui touche au disque ou au système cible ; affichée seulement
+# avec --dry-run
+run() {
+    if (( dry_run )); then
+        log "(essai) $*"
+        return 0
+    fi
+    log "$*"
+    "$@" >&2
+}
+
+in_target() { run arch-chroot "$TARGET" "$@"; }
+
+cleanup() {
+    (( dry_run )) && return 0
+    sync || true
+    if mountpoint -q "$TARGET"; then
+        umount -R "$TARGET" || log "démontage de $TARGET impossible"
+    fi
+}
+
+on_error() {
+    local status=$?
+    event "error failed $current_step (code $status, ligne ${BASH_LINENO[0]})"
+    exit "$status"
+}
+trap on_error ERR
+trap cleanup EXIT
+
+# ---------------------------------------------------------------------
+# Réglages
+# ---------------------------------------------------------------------
+
+declare -A config=()
+readonly -a required=(DISK HOSTNAME USERNAME PASSWORD_HASH LOCALE KEYMAP_LAYOUT TIMEZONE AUTOLOGIN)
+readonly -a optional=(FULLNAME KEYMAP_VARIANT)
+
+read_config() {
+    local file=$1 line key value
+    [[ -f $file && -r $file ]] || fail config "fichier de réglages illisible : $file"
+    while IFS= read -r line || [[ -n $line ]]; do
+        [[ -z $line || $line == \#* ]] && continue
+        [[ $line == *=* ]] || fail config "ligne invalide : $line"
+        key=${line%%=*}
+        value=${line#*=}
+        case " ${required[*]} ${optional[*]} " in
+            *" $key "*) ;;
+            *) fail config "réglage inconnu : $key" ;;
+        esac
+        config[$key]=$value
+    done < "$file"
+
+    for key in "${required[@]}"; do
+        [[ -n ${config[$key]:-} ]] || fail config "réglage manquant : $key"
+    done
+
+    # Chaque valeur finit dans un fichier de configuration ou une
+    # commande : formes strictes, rien d'autre ne passe
+    check DISK '^/dev/[A-Za-z0-9/_-]+$'
+    check HOSTNAME '^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$'
+    check USERNAME '^[a-z_][a-z0-9_-]{0,31}$'
+    check PASSWORD_HASH '^\$(6|y|2b)\$[./A-Za-z0-9$]+$'
+    check LOCALE '^[a-z]{2,3}(_[A-Z]{2})?(@[a-z]+)?\.UTF-8$'
+    check KEYMAP_LAYOUT '^[a-z]{2,8}$'
+    check KEYMAP_VARIANT '^[A-Za-z0-9_-]*$'
+    check TIMEZONE '^[A-Za-z0-9_+-]+(/[A-Za-z0-9_+-]+)*$'
+    check AUTOLOGIN '^[01]$'
+    [[ ${config[FULLNAME]:-} != *[:$'\n']* ]] || fail config "nom complet invalide"
+    [[ ${config[USERNAME]} != root ]] || fail config "nom d'utilisateur réservé : root"
+}
+
+check() {
+    local key=$1 pattern=$2
+    [[ ${config[$key]:-} =~ $pattern ]] || fail config "valeur invalide pour $key"
+}
+
+# ---------------------------------------------------------------------
+# Vérifications : rien n'est effacé avant qu'elles passent toutes
+# ---------------------------------------------------------------------
+
+check_system() {
+    current_step=check
+    event "step check"
+
+    (( EUID == 0 || dry_run )) || fail permission "nashi-install-run doit tourner en root"
+    if [[ ${NASHI_INSTALL_ALLOW_NONLIVE:-0} != 1 ]]; then
+        [[ -d $LIVE_MEDIUM ]] || fail notlive "pas de système live ($LIVE_MEDIUM absent)"
+    fi
+    [[ -d /sys/firmware/efi ]] || fail notuefi "l'ordinateur n'a pas démarré en UEFI"
+    [[ -r $SOURCE ]] || fail source "image du système introuvable : $SOURCE"
+    [[ -r $KERNEL ]] || fail source "noyau introuvable : $KERNEL"
+    for tool in sgdisk wipefs mkfs.fat mkfs.ext4 unsquashfs arch-chroot genfstab partprobe; do
+        command -v "$tool" >/dev/null || fail tools "outil manquant : $tool"
+    done
+    [[ -f /usr/share/zoneinfo/${config[TIMEZONE]} ]] || fail config "fuseau horaire inconnu : ${config[TIMEZONE]}"
+
+    local disk=${config[DISK]}
+    [[ -b $disk ]] || fail disk "$disk n'est pas un disque"
+    [[ $(lsblk -dno TYPE "$disk") == disk ]] || fail disk "$disk n'est pas un disque entier"
+
+    local size
+    size=$(lsblk -bdno SIZE "$disk")
+    (( size >= MIN_DISK_BYTES )) || fail small "$disk est trop petit (20 Go au moins)"
+
+    # Le disque du live ne peut pas être effacé pendant qu'on s'en sert
+    if [[ -d $LIVE_MEDIUM ]]; then
+        local medium
+        medium=$(findmnt -no SOURCE "$LIVE_MEDIUM" || true)
+        if [[ -n $medium ]]; then
+            local parent
+            parent=$(lsblk -no PKNAME "$medium" 2>/dev/null | head -n1)
+            [[ "/dev/${parent:-}" != "$disk" && $medium != "$disk" ]] \
+                || fail livedisk "$disk contient le système live"
+        fi
+    fi
+
+    # Rien du disque ne doit être en service (montage, swap)
+    if lsblk -nro MOUNTPOINTS "$disk" | grep -q .; then
+        fail mounted "une partition de $disk est en cours d'utilisation"
+    fi
+    if mountpoint -q "$TARGET"; then
+        fail mounted "$TARGET est déjà monté"
+    fi
+}
+
+# Partition n de $DISK : /dev/sda2, /dev/nvme0n1p2, /dev/mmcblk0p2
+partition() {
+    local disk=${config[DISK]} number=$1
+    if [[ $disk =~ [0-9]$ ]]; then
+        printf '%sp%s' "$disk" "$number"
+    else
+        printf '%s%s' "$disk" "$number"
+    fi
+}
+
+# ---------------------------------------------------------------------
+# Disque
+# ---------------------------------------------------------------------
+
+partition_disk() {
+    current_step=partition
+    event "step partition"
+    local disk=${config[DISK]}
+    run wipefs --all --force "$disk"
+    run sgdisk --zap-all "$disk"
+    run sgdisk \
+        --new=1:0:+1G --typecode=1:ef00 --change-name=1:NASHI_EFI \
+        --new=2:0:0 --typecode=2:8304 --change-name=2:nashi-root \
+        "$disk"
+    run partprobe "$disk"
+    run udevadm settle
+}
+
+format_disk() {
+    current_step=format
+    event "step format"
+    run mkfs.fat -F 32 -n NASHI_EFI "$(partition 1)"
+    run mkfs.ext4 -F -q -L nashi-root "$(partition 2)"
+    run mkdir -p "$TARGET"
+    run mount "$(partition 2)" "$TARGET"
+    run mkdir -p "$TARGET/boot"
+    run mount -o fmask=0077,dmask=0077 "$(partition 1)" "$TARGET/boot"
+}
+
+# ---------------------------------------------------------------------
+# Système : copie du live, puis on retire ce qui n'appartient qu'à lui
+# ---------------------------------------------------------------------
+
+copy_system() {
+    current_step=copy
+    event "step copy"
+    if (( dry_run )); then
+        log "(essai) unsquashfs -percentage -f -d $TARGET $SOURCE"
+        event "progress 100"
+    else
+        # pipefail : un échec d'unsquashfs arrête l'installation
+        local line
+        unsquashfs -percentage -f -d "$TARGET" "$SOURCE" | while IFS= read -r line; do
+            if [[ $line =~ ^[0-9]+$ ]]; then
+                event "progress $line"
+            fi
+        done
+    fi
+    run install -m 0644 "$KERNEL" "$TARGET/boot/vmlinuz-linux"
+}
+
+remove_live_parts() {
+    # Fichiers du profil archiso (packaging/iso/airootfs) qui ne servent
+    # qu'au live : utilisateur nashi, connexion automatique, journal en
+    # mémoire, services du live, démarrage depuis l'ISO
+    local -a live_files=(
+        etc/sddm.conf.d/10-nashi-live.conf
+        etc/sudoers.d/10-nashi-live
+        etc/sysusers.d/nashi-live.conf
+        etc/mkinitcpio.conf.d/archiso.conf
+        etc/ssh/sshd_config.d/10-archiso.conf
+        etc/systemd/journald.conf.d/volatile-storage.conf
+        etc/systemd/logind.conf.d/do-not-suspend.conf
+        etc/systemd/resolved.conf.d/archiso.conf
+        etc/systemd/system/choose-mirror.service
+        etc/systemd/system/multi-user.target.wants/choose-mirror.service
+        etc/systemd/system/pacman-init.service
+        etc/systemd/system/multi-user.target.wants/pacman-init.service
+        etc/systemd/system/livecd-alsa-unmuter.service
+        etc/systemd/system/sound.target.wants/livecd-alsa-unmuter.service
+        etc/systemd/system/etc-pacman.d-gnupg.mount
+        etc/systemd/system-generators/systemd-gpt-auto-generator
+        etc/motd
+        root/.automated_script.sh
+        root/.zlogin
+        usr/local/bin/choose-mirror
+        usr/local/bin/Installation_guide
+        usr/local/bin/livecd-sound
+    )
+    local file
+    for file in "${live_files[@]}"; do
+        run rm -f "$TARGET/$file"
+    done
+    run rm -rf "$TARGET/usr/local/share/livecd-sound" "$TARGET/home/nashi"
+
+    # Utilisateur du live, s'il figure dans l'image
+    if (( dry_run )) || grep -q '^nashi:' "$TARGET/etc/passwd"; then
+        in_target userdel nashi
+    fi
+
+    # Crochets de démarrage depuis l'ISO, inutiles une fois installé
+    if (( dry_run )) || arch-chroot "$TARGET" pacman -Q mkinitcpio-archiso >/dev/null 2>&1; then
+        in_target pacman -Rdd --noconfirm mkinitcpio-archiso
+    fi
+}
+
+configure_system() {
+    current_step=system
+    event "step system"
+    remove_live_parts
+
+    local hostname=${config[HOSTNAME]} locale=${config[LOCALE]}
+    local layout=${config[KEYMAP_LAYOUT]} variant=${config[KEYMAP_VARIANT]:-}
+
+    if (( dry_run )); then
+        log "(essai) genfstab -U $TARGET >> $TARGET/etc/fstab"
+    else
+        genfstab -U "$TARGET" >> "$TARGET/etc/fstab"
+    fi
+
+    write "$TARGET/etc/hostname" "$hostname"
+    write "$TARGET/etc/hosts" "127.0.0.1 localhost
+::1 localhost
+127.0.1.1 $hostname.localdomain $hostname"
+
+    # Langue : celle choisie, plus l'anglais (repli de Nashi)
+    local -a locales=("$locale" en_US.UTF-8)
+    local entry
+    for entry in "${locales[@]}"; do
+        run sed -i "s/^#\\s*\\(${entry//./\\.} UTF-8\\)/\\1/" "$TARGET/etc/locale.gen"
+    done
+    in_target locale-gen
+    write "$TARGET/etc/locale.conf" "LANG=$locale"
+
+    # Heure
+    run ln -sf "/usr/share/zoneinfo/${config[TIMEZONE]}" "$TARGET/etc/localtime"
+    in_target hwclock --systohc
+
+    # Clavier : écran de connexion (X11), console si la disposition y
+    # existe ; celui de la session est écrit pour l'utilisateur
+    write "$TARGET/etc/X11/xorg.conf.d/00-keyboard.conf" "Section \"InputClass\"
+    Identifier \"system-keyboard\"
+    MatchIsKeyboard \"on\"
+    Option \"XkbLayout\" \"$layout\"
+    Option \"XkbVariant\" \"$variant\"
+EndSection"
+    local console=$layout
+    if ! find "$TARGET/usr/share/kbd/keymaps" -name "$console.map.gz" -print -quit 2>/dev/null | grep -q .; then
+        console=us
+    fi
+    write "$TARGET/etc/vconsole.conf" "KEYMAP=$console
+XKBLAYOUT=$layout
+XKBVARIANT=$variant"
+
+    # Services : réseau, Bluetooth, impression ; SDDM l'est déjà
+    in_target systemctl enable NetworkManager.service bluetooth.service cups.service systemd-timesyncd.service
+}
+
+create_user() {
+    current_step=user
+    event "step user"
+    local user=${config[USERNAME]}
+    in_target useradd --create-home --groups wheel --shell /bin/bash \
+        --comment "${config[FULLNAME]:-}" "$user"
+    # Le mot de passe chiffré ne va pas dans le journal
+    if (( dry_run )); then
+        log "(essai) arch-chroot $TARGET usermod --password *** $user"
+    else
+        log "arch-chroot $TARGET usermod --password *** $user"
+        arch-chroot "$TARGET" usermod --password "${config[PASSWORD_HASH]}" "$user" >&2
+    fi
+    in_target passwd --lock root
+
+    write "$TARGET/etc/sudoers.d/10-wheel" "%wheel ALL=(ALL:ALL) ALL"
+    run chmod 0440 "$TARGET/etc/sudoers.d/10-wheel"
+
+    # Clavier de la session (KWin le lit dans kxkbrc)
+    local home="$TARGET/home/$user"
+    write "$home/.config/kxkbrc" "[Layout]
+LayoutList=${config[KEYMAP_LAYOUT]}
+VariantList=${config[KEYMAP_VARIANT]:-}
+Use=true"
+    in_target chown -R "$user:$user" "/home/$user/.config"
+
+    if [[ ${config[AUTOLOGIN]} == 1 ]]; then
+        write "$TARGET/etc/sddm.conf.d/10-autologin.conf" "[Autologin]
+User=$user
+Session=nashi"
+    fi
+}
+
+install_boot() {
+    current_step=boot
+    event "step boot"
+    in_target mkinitcpio -P
+    in_target bootctl install --esp-path=/boot
+
+    local uuid=dummy
+    (( dry_run )) || uuid=$(blkid -s UUID -o value "$(partition 2)")
+    write "$TARGET/boot/loader/loader.conf" "default nashi.conf
+timeout 3
+console-mode max
+editor no"
+    write "$TARGET/boot/loader/entries/nashi.conf" "title   Nashi OS
+linux   /vmlinuz-linux
+initrd  /initramfs-linux.img
+options root=UUID=$uuid rw quiet"
+    write "$TARGET/boot/loader/entries/nashi-fallback.conf" "title   Nashi OS (secours)
+linux   /vmlinuz-linux
+initrd  /initramfs-linux-fallback.img
+options root=UUID=$uuid rw"
+}
+
+# Écrit un fichier de la cible (dossiers créés au besoin)
+write() {
+    local file=$1 content=$2
+    if (( dry_run )); then
+        log "(essai) écrire $file"
+        return 0
+    fi
+    mkdir -p "$(dirname "$file")"
+    printf '%s\n' "$content" > "$file"
+}
+
+finish() {
+    current_step=finish
+    event "step finish"
+    cleanup
+    trap - EXIT
+    event "done"
+}
+
+main() {
+    if [[ ${1:-} == --dry-run ]]; then
+        dry_run=1
+        shift
+    fi
+    [[ $# -eq 1 ]] || { echo "usage : $0 [--dry-run] <réglages>" >&2; exit 2; }
+
+    read_config "$1"
+    check_system
+    partition_disk
+    format_disk
+    copy_system
+    configure_system
+    create_user
+    install_boot
+    finish
+}
+
+main "$@"

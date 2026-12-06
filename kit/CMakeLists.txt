@@ -20,6 +20,8 @@ qt_add_qml_module(nashi-kit
     SOURCES
         thememanager.h
         thememanager.cpp
+        colorscheme.h
+        colorscheme.cpp
         windowmetrics.h
 
     RESOURCES
@@ -136,4 +138,7 @@ target_link_libraries(nashi-kit
         Qt6::Gui
         Qt6::Quick
         Qt6::QuickControls2
+    PRIVATE
+        Qt6::DBus
+        KF6::ConfigCore
 )

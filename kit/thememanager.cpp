@@ -1,10 +1,13 @@
 #include "thememanager.h"
 
+#include "colorscheme.h"
+
+#include <KConfig>
+
 #include <QDebug>
 #include <QDir>
 #include <QFileInfo>
 #include <QGuiApplication>
-#include <QProcess>
 #include <QSettings>
 #include <QStandardPaths>
 #include <QTime>
@@ -669,44 +672,14 @@ void ThemeManager::applyNashiThemeToApps()
         return;
     }
 
-    auto *proc = new QProcess(this);
-
-    connect(
-        proc,
-        &QProcess::finished,
-        this,
-        [proc, colorScheme](int exitCode, QProcess::ExitStatus status)
-        {
-            proc->deleteLater();
-
-            if (status != QProcess::NormalExit || exitCode != 0) {
-                qWarning()
-                    << "Nashi ThemeManager: plasma-apply-colorscheme"
-                    << colorScheme << "a échoué:"
-                    << proc->readAllStandardError().trimmed();
-            }
-        }
-    );
-
-    connect(
-        proc,
-        &QProcess::errorOccurred,
-        this,
-        [proc](QProcess::ProcessError error)
-        {
-            if (error != QProcess::FailedToStart)
-                return;
-
-            qWarning()
-                << "Nashi ThemeManager: plasma-apply-colorscheme"
-                << "introuvable";
-
-            proc->deleteLater();
-        }
-    );
-
-    proc->start(
-        QStringLiteral("plasma-apply-colorscheme"),
-        { colorScheme }
-    );
+    // Écrit directement dans kdeglobals, comme plasma-apply-colorscheme
+    // (qui vient de plasma-workspace), puis prévient les applications
+    KConfig globals(QStringLiteral("kdeglobals"), KConfig::SimpleConfig);
+    bool changed = false;
+    if (!NashiColorScheme::apply(schemeFile, colorScheme, globals, &changed)) {
+        qWarning() << "Nashi ThemeManager: impossible d'appliquer le schéma" << colorScheme;
+        return;
+    }
+    if (changed)
+        NashiColorScheme::notifyApplications();
 }

@@ -223,8 +223,11 @@ et dans une vraie session Nashi.
 - [x] **[C]** Mises à jour : Nashi Terminal à la place de Konsole
       — fait le 2026-12-05 (option `--command` de Nashi Terminal, shell
       gardé ouvert ; commande vérifiée hors écran, validé à l'usage)
-- [ ] **[C]** Couleurs : écrire le schéma avec KConfig à la place de
+- [x] **[C]** Couleurs : écrire le schéma avec KConfig à la place de
       `plasma-apply-colorscheme`
+      — fait le 2026-12-05 (`kit/colorscheme.cpp` : mêmes groupes et même
+      empreinte que Plasma, fondu de KWin et signal « palette changée » ;
+      `tst_colorscheme`, validé à l'usage)
 - [ ] **[C]** Menu : fournir `nashi-applications.menu` à la place de
       `XDG_MENU_PREFIX=plasma-`
 - [ ] Portails : fournir `nashi-portals.conf` (backend KDE conservé au début)

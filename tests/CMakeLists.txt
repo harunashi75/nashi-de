@@ -239,3 +239,12 @@ target_include_directories(tst_printersettings PRIVATE ${PROJECT_SOURCE_DIR}/app
 target_link_libraries(tst_printersettings PRIVATE Qt6::Test Qt6::Gui Qt6::Qml Qt6::Concurrent Cups::Cups)
 add_test(NAME printersettings COMMAND tst_printersettings)
 set_tests_properties(printersettings PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(tst_colorscheme tst_colorscheme.cpp
+    ${PROJECT_SOURCE_DIR}/kit/colorscheme.cpp
+    ${PROJECT_SOURCE_DIR}/kit/colorscheme.h
+)
+target_include_directories(tst_colorscheme PRIVATE ${PROJECT_SOURCE_DIR}/kit)
+target_compile_definitions(tst_colorscheme PRIVATE NASHI_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
+target_link_libraries(tst_colorscheme PRIVATE Qt6::Test Qt6::DBus KF6::ConfigCore)
+add_test(NAME colorscheme COMMAND tst_colorscheme)

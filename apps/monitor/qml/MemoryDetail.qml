@@ -12,12 +12,12 @@ DetailFrame {
     readonly property real cachedOnly: Math.min(resource.cached, Math.max(0, resource.total - resource.used))
     readonly property real buffersOnly: Math.min(resource.buffers, Math.max(0, resource.total - resource.used - cachedOnly))
 
-    title: "Mémoire"
+    title: qsTr("Mémoire")
     subtitle: Fmt.size(resource.total)
 
     GraphCard {
         Layout.fillWidth: true
-        title: "Utilisation de la mémoire"
+        title: qsTr("Utilisation de la mémoire")
         scale: Fmt.size(page.resource.total)
         span: page.span
         graphHeight: 170
@@ -29,7 +29,7 @@ DetailFrame {
         spacing: 8
 
         Text {
-            text: "Composition de la mémoire"
+            text: qsTr("Composition de la mémoire")
             color: Theme.mutedTextColor
             font.pixelSize: Theme.fontSmall
         }
@@ -71,10 +71,10 @@ DetailFrame {
 
             Repeater {
                 model: [
-                    { text: "Utilisée", color: Theme.accentColor },
-                    { text: "En cache", color: Theme.accentSecondaryColor },
-                    { text: "Tampons", color: Theme.accentSoftColor },
-                    { text: "Libre", color: Theme.panelColor }
+                    { text: qsTr("Utilisée"), color: Theme.accentColor },
+                    { text: qsTr("En cache"), color: Theme.accentSecondaryColor },
+                    { text: qsTr("Tampons"), color: Theme.accentSoftColor },
+                    { text: qsTr("Libre"), color: Theme.panelColor }
                 ]
 
                 Row {
@@ -109,7 +109,7 @@ DetailFrame {
     GraphCard {
         Layout.fillWidth: true
         visible: page.resource.swapTotal > 0
-        title: "Mémoire d’échange"
+        title: qsTr("Mémoire d’échange")
         scale: Fmt.size(page.resource.swapTotal)
         span: page.span
         graphHeight: 80
@@ -122,15 +122,15 @@ DetailFrame {
         StatFlow {
             Layout.fillWidth: true
             model: [
-                { label: "Utilisée", value: Fmt.size(page.resource.used), large: true },
-                { label: "Disponible", value: Fmt.size(page.resource.available), large: true },
-                { label: "Libre", value: Fmt.size(page.resource.free), large: true },
-                { label: "En cache", value: Fmt.size(page.resource.cached) },
-                { label: "Tampons", value: Fmt.size(page.resource.buffers) },
-                { label: "Partagée", value: Fmt.size(page.resource.shared) },
-                { label: "À écrire sur disque", value: Fmt.size(page.resource.dirty) },
-                { label: "Échange utilisé", value: page.resource.swapTotal > 0
-                    ? Fmt.size(page.resource.swapUsed) + " sur " + Fmt.size(page.resource.swapTotal) : "" }
+                { label: qsTr("Utilisée"), value: Fmt.size(page.resource.used), large: true },
+                { label: qsTr("Disponible"), value: Fmt.size(page.resource.available), large: true },
+                { label: qsTr("Libre"), value: Fmt.size(page.resource.free), large: true },
+                { label: qsTr("En cache"), value: Fmt.size(page.resource.cached) },
+                { label: qsTr("Tampons"), value: Fmt.size(page.resource.buffers) },
+                { label: qsTr("Partagée"), value: Fmt.size(page.resource.shared) },
+                { label: qsTr("À écrire sur disque"), value: Fmt.size(page.resource.dirty) },
+                { label: qsTr("Échange utilisé"), value: page.resource.swapTotal > 0
+                    ? qsTr("%1 sur %2").arg(Fmt.size(page.resource.swapUsed)).arg(Fmt.size(page.resource.swapTotal)) : "" }
             ]
         }
     }

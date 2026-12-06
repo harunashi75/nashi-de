@@ -1,5 +1,6 @@
 #include "processmodel.h"
 
+#include <QCoreApplication>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -20,13 +21,13 @@ QByteArray readAll(const QString &path)
 QString stateText(QChar state)
 {
     switch (state.toLatin1()) {
-    case 'R': return QStringLiteral("En cours");
-    case 'S': return QStringLiteral("En veille");
-    case 'D': return QStringLiteral("Attente disque");
+    case 'R': return QCoreApplication::translate("ProcessModel", "En cours");
+    case 'S': return QCoreApplication::translate("ProcessModel", "En veille");
+    case 'D': return QCoreApplication::translate("ProcessModel", "Attente disque");
     case 'T':
-    case 't': return QStringLiteral("Suspendu");
-    case 'Z': return QStringLiteral("Zombie");
-    case 'I': return QStringLiteral("Inactif");
+    case 't': return QCoreApplication::translate("ProcessModel", "Suspendu");
+    case 'Z': return QCoreApplication::translate("ProcessModel", "Zombie");
+    case 'I': return QCoreApplication::translate("ProcessModel", "Inactif");
     default: return QString(state);
     }
 }

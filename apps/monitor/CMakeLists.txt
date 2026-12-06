@@ -44,6 +44,8 @@ target_link_libraries(nashi-monitor PRIVATE
     nashi-monitor-logic nashi-kitplugin Qt6::Quick Qt6::QuickControls2
 )
 
+nashi_add_translations(nashi-monitor nashi-monitor-logic)
+
 configure_file(org.nashi.Monitor.desktop.in org.nashi.Monitor.desktop @ONLY)
 install(TARGETS nashi-monitor RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.nashi.Monitor.desktop" DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)

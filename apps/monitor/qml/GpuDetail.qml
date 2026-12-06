@@ -13,8 +13,8 @@ DetailFrame {
 
     GraphCard {
         Layout.fillWidth: true
-        title: "Utilisation du GPU"
-        scale: "100 %"
+        title: qsTr("Utilisation du GPU")
+        scale: Fmt.percent(100)
         span: page.span
         graphHeight: 170
         graph.values: page.resource.history
@@ -23,7 +23,7 @@ DetailFrame {
     GraphCard {
         Layout.fillWidth: true
         visible: page.resource.vramTotal > 0
-        title: "Mémoire vidéo"
+        title: qsTr("Mémoire vidéo")
         scale: Fmt.size(page.resource.vramTotal)
         span: page.span
         graphHeight: 90
@@ -36,20 +36,20 @@ DetailFrame {
         StatFlow {
             Layout.fillWidth: true
             model: [
-                { label: "Utilisation", value: Fmt.percent(page.resource.value), large: true },
-                { label: "Mémoire vidéo", value: page.resource.vramTotal > 0
-                    ? Fmt.size(page.resource.vramUsed) + " sur " + Fmt.size(page.resource.vramTotal) : "", large: true },
-                { label: "Température", value: page.resource.temperature > 0
+                { label: qsTr("Utilisation"), value: Fmt.percent(page.resource.value), large: true },
+                { label: qsTr("Mémoire vidéo"), value: page.resource.vramTotal > 0
+                    ? qsTr("%1 sur %2").arg(Fmt.size(page.resource.vramUsed)).arg(Fmt.size(page.resource.vramTotal)) : "", large: true },
+                { label: qsTr("Température"), value: page.resource.temperature > 0
                     ? Fmt.temperature(page.resource.temperature) : "", large: true },
-                { label: "Consommation", value: page.resource.power > 0
+                { label: qsTr("Consommation"), value: page.resource.power > 0
                     ? Fmt.number(page.resource.power, 0) + " W"
-                        + (page.resource.powerCap > 0 ? " sur " + Fmt.number(page.resource.powerCap, 0) + " W" : "") : "" },
-                { label: "Fréquence du GPU", value: page.resource.coreClock > 0 ? Fmt.frequency(page.resource.coreClock) : "" },
-                { label: "Fréquence de la mémoire", value: page.resource.memoryClock > 0 ? Fmt.frequency(page.resource.memoryClock) : "" },
-                { label: "Ventilateur", value: page.resource.fan > 0 ? page.resource.fan + " tr/min" : "" },
-                { label: "Mémoire partagée (GTT)", value: page.resource.gttTotal > 0
-                    ? Fmt.size(page.resource.gttUsed) + " sur " + Fmt.size(page.resource.gttTotal) : "" },
-                { label: "Pilote", value: page.resource.driver }
+                        + (page.resource.powerCap > 0 ? " " + qsTr("sur %1").arg(Fmt.number(page.resource.powerCap, 0) + " W") : "") : "" },
+                { label: qsTr("Fréquence du GPU"), value: page.resource.coreClock > 0 ? Fmt.frequency(page.resource.coreClock) : "" },
+                { label: qsTr("Fréquence de la mémoire"), value: page.resource.memoryClock > 0 ? Fmt.frequency(page.resource.memoryClock) : "" },
+                { label: qsTr("Ventilateur"), value: page.resource.fan > 0 ? qsTr("%1 tr/min").arg(page.resource.fan) : "" },
+                { label: qsTr("Mémoire partagée (GTT)"), value: page.resource.gttTotal > 0
+                    ? qsTr("%1 sur %2").arg(Fmt.size(page.resource.gttUsed)).arg(Fmt.size(page.resource.gttTotal)) : "" },
+                { label: qsTr("Pilote"), value: page.resource.driver }
             ]
         }
     }

@@ -13,7 +13,7 @@ RowLayout {
     property string selectedId: "cpu"
     readonly property var resource: monitor.resources.find(r => r.id === selectedId)
         ?? monitor.resources[0] ?? null
-    readonly property string span: Math.round(monitor.historyLength * monitor.interval / 1000) + " secondes"
+    readonly property string span: qsTr("%n seconde(s)", "", Math.round(monitor.historyLength * monitor.interval / 1000))
 
     // Les identifiants ne changent que si une ressource apparaît ou
     // disparaît : la liste n'est pas recréée à chaque lecture

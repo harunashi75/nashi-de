@@ -22,17 +22,17 @@ ColumnLayout {
 
     readonly property bool wide: width >= 760
     readonly property var columns: [
-        { key: "name", text: "Nom", width: 0 },
-        { key: "user", text: "Utilisateur", width: wide ? 110 : 0 },
-        { key: "pid", text: "PID", width: 64 },
-        { key: "cpu", text: "CPU", width: 68 },
-        { key: "memory", text: "Mémoire", width: 88 },
-        { key: "disk", text: "Disque", width: 92 }
+        { key: "name", text: qsTr("Nom"), width: 0 },
+        { key: "user", text: qsTr("Utilisateur"), width: wide ? 110 : 0 },
+        { key: "pid", text: qsTr("PID"), width: 64 },
+        { key: "cpu", text: qsTr("CPU"), width: 68 },
+        { key: "memory", text: qsTr("Mémoire"), width: 88 },
+        { key: "disk", text: qsTr("Disque"), width: 92 }
     ]
 
     function totalFor(key) {
         switch (key) {
-        case "cpu": return Fmt.number(page.processes.totalCpu, 1) + " %"
+        case "cpu": return Fmt.percent(page.processes.totalCpu, 1)
         case "memory": return Fmt.size(page.processes.totalMemory)
         case "disk": return Fmt.rate(page.processes.totalDisk)
         case "pid": return page.processes.processCount
@@ -42,7 +42,7 @@ ColumnLayout {
 
     function run(action) {
         page.error = page.processes.send(page.selectedKey, action) ? ""
-            : "Impossible d’agir sur « " + page.selectedName + " » (processus d’un autre compte ou déjà terminé)."
+            : qsTr("Impossible d’agir sur « %1 » (processus d’un autre compte ou déjà terminé).").arg(page.selectedName)
         page.processes.refresh()
     }
 
@@ -54,32 +54,32 @@ ColumnLayout {
 
         NTextField {
             Layout.fillWidth: true
-            placeholderText: "Rechercher un processus, un utilisateur ou un PID"
+            placeholderText: qsTr("Rechercher un processus, un utilisateur ou un PID")
             Accessible.name: placeholderText
             onTextChanged: page.processes.filter = text
         }
 
         Text {
-            text: "Regrouper"
+            text: qsTr("Regrouper")
             color: Theme.mutedTextColor
             font.pixelSize: Theme.fontSmall
         }
 
         NSwitch {
             checked: page.processes.grouped
-            Accessible.name: "Regrouper par programme"
+            Accessible.name: qsTr("Regrouper par programme")
             onToggled: value => page.processes.grouped = value
         }
 
         Text {
-            text: "Les miens"
+            text: qsTr("Les miens")
             color: Theme.mutedTextColor
             font.pixelSize: Theme.fontSmall
         }
 
         NSwitch {
             checked: page.processes.onlyMine
-            Accessible.name: "Seulement mes processus"
+            Accessible.name: qsTr("Seulement mes processus")
             onToggled: value => page.processes.onlyMine = value
         }
     }
@@ -145,7 +145,7 @@ ColumnLayout {
                     anchors.fill: parent
                     cursorShape: Qt.PointingHandCursor
                     Accessible.role: Accessible.Button
-                    Accessible.name: "Trier par " + header.modelData.text
+                    Accessible.name: qsTr("Trier par %1").arg(header.modelData.text)
                     onClicked: page.processes.sortBy(header.modelData.key)
                 }
             }
@@ -188,7 +188,7 @@ ColumnLayout {
             padding: 9
             topPadding: 0
             bottomPadding: 0
-            Accessible.name: name + (group ? ", " + count + " processus" : ", processus " + pid)
+            Accessible.name: name + ", " + (group ? qsTr("%n processus", "", count) : qsTr("processus %1").arg(pid))
             onClicked: {
                 page.selectedKey = key
                 page.selectedName = name
@@ -232,7 +232,7 @@ ColumnLayout {
                                 anchors.margins: -6
                                 cursorShape: Qt.PointingHandCursor
                                 Accessible.role: Accessible.Button
-                                Accessible.name: row.expanded ? "Replier" : "Déplier"
+                                Accessible.name: row.expanded ? qsTr("Replier") : qsTr("Déplier")
                                 onClicked: page.processes.toggleExpanded(row.key)
                             }
                         }
@@ -268,7 +268,7 @@ ColumnLayout {
 
                 Text {
                     Layout.preferredWidth: 68
-                    text: Fmt.number(row.cpu, 1) + " %"
+                    text: Fmt.percent(row.cpu, 1)
                     color: row.cpu >= 50 ? Theme.accentTextColor : Theme.textColor
                     font.pixelSize: Theme.fontSmall
                     font.features: ({ tnum: 1 })
@@ -315,33 +315,33 @@ ColumnLayout {
             textFormat: Text.PlainText
             text: page.error !== "" ? page.error
                 : page.selectedKey !== "" ? page.selectedName
-                    + (page.selectedCount > 1 ? " · " + page.selectedCount + " processus" : "")
-                : page.processes.processCount + " processus"
+                    + (page.selectedCount > 1 ? " · " + qsTr("%n processus", "", page.selectedCount) : "")
+                : qsTr("%n processus", "", page.processes.processCount)
             color: page.error !== "" ? Theme.dangerColor : Theme.mutedTextColor
             font.pixelSize: Theme.fontSmall
             elide: Text.ElideRight
         }
 
         NButton {
-            text: "Suspendre"
+            text: qsTr("Suspendre")
             enabled: page.selectedKey !== ""
             onClicked: page.run("stop")
         }
 
         NButton {
-            text: "Reprendre"
+            text: qsTr("Reprendre")
             enabled: page.selectedKey !== ""
             onClicked: page.run("cont")
         }
 
         NButton {
-            text: "Arrêter"
+            text: qsTr("Arrêter")
             enabled: page.selectedKey !== ""
             onClicked: { page.pending = "term"; confirm.open() }
         }
 
         NButton {
-            text: "Forcer l’arrêt"
+            text: qsTr("Forcer l’arrêt")
             enabled: page.selectedKey !== ""
             onClicked: { page.pending = "kill"; confirm.open() }
         }
@@ -353,14 +353,14 @@ ColumnLayout {
         anchors.centerIn: Overlay.overlay
         width: Math.min(420, page.width - 40)
         modal: true
-        title: (page.pending === "kill" ? "Forcer l’arrêt de " : "Arrêter ") + page.selectedName + " ?"
+        title: (page.pending === "kill" ? qsTr("Forcer l’arrêt de %1 ?") : qsTr("Arrêter %1 ?")).arg(page.selectedName)
         standardButtons: Dialog.Cancel | Dialog.Ok
 
         contentItem: Text {
             width: confirm.availableWidth
             text: page.pending === "kill"
-                ? "Le processus sera tué immédiatement, sans pouvoir enregistrer. Les données non enregistrées seront perdues."
-                : "Les données non enregistrées de ce processus peuvent être perdues."
+                ? qsTr("Le processus sera tué immédiatement, sans pouvoir enregistrer. Les données non enregistrées seront perdues.")
+                : qsTr("Les données non enregistrées de ce processus peuvent être perdues.")
             color: Theme.textColor
             font.pixelSize: 13
             wrapMode: Text.Wrap

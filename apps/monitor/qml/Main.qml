@@ -21,7 +21,7 @@ NWindow {
             processes.refresh()
     }
 
-    title: "Moniteur système"
+    title: qsTr("Moniteur système")
     iconSource: "qrc:/nashi/icons/org.nashi.Monitor.svg"
     glyphSource: "qrc:/qt/qml/NashiKit/icons/app-monitor.svg"
     width: 1040
@@ -54,7 +54,7 @@ NWindow {
 
         iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
         flat: true
-        Accessible.name: "Menu du Moniteur système"
+        Accessible.name: qsTr("Menu du Moniteur système")
         onClicked: menu.visible ? menu.close()
             : menu.popup(menuButton, width - menu.width, height + 8)
     }
@@ -66,16 +66,16 @@ NWindow {
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
 
         NMenuItem {
-            text: "Actualiser"
+            text: qsTr("Actualiser")
             onTriggered: window.refreshAll()
         }
 
         Repeater {
             model: [
-                { text: "Mise à jour toutes les 0,5 s", value: 500 },
-                { text: "Mise à jour toutes les secondes", value: 1000 },
-                { text: "Mise à jour toutes les 2 s", value: 2000 },
-                { text: "Mise à jour toutes les 5 s", value: 5000 }
+                { text: qsTr("Mise à jour toutes les 0,5 s"), value: 500 },
+                { text: qsTr("Mise à jour toutes les secondes"), value: 1000 },
+                { text: qsTr("Mise à jour toutes les 2 s"), value: 2000 },
+                { text: qsTr("Mise à jour toutes les 5 s"), value: 5000 }
             ]
 
             NMenuItem {
@@ -119,8 +119,8 @@ NWindow {
             Layout.alignment: Qt.AlignHCenter
             implicitWidth: 300
             options: [
-                { value: "performance", text: "Performances" },
-                { value: "processes", text: "Processus" }
+                { value: "performance", text: qsTr("Performances") },
+                { value: "processes", text: qsTr("Processus") }
             ]
             current: window.page
             onActivated: value => window.page = value

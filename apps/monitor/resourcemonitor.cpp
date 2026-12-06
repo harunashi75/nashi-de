@@ -300,7 +300,7 @@ QVariantMap ResourceMonitor::refreshCpu(double)
     QVariantMap cpu = m_cpuInfo;
     cpu[QStringLiteral("id")] = QStringLiteral("cpu");
     cpu[QStringLiteral("kind")] = QStringLiteral("cpu");
-    cpu[QStringLiteral("title")] = QStringLiteral("Processeur");
+    cpu[QStringLiteral("title")] = tr("Processeur");
     cpu[QStringLiteral("name")] = m_cpuInfo.value(QStringLiteral("model"));
     cpu[QStringLiteral("value")] = usage;
     cpu[QStringLiteral("fixedScale")] = true;
@@ -352,7 +352,7 @@ QVariantMap ResourceMonitor::refreshMemory()
     QVariantMap memory;
     memory[QStringLiteral("id")] = QStringLiteral("memory");
     memory[QStringLiteral("kind")] = QStringLiteral("memory");
-    memory[QStringLiteral("title")] = QStringLiteral("Mémoire");
+    memory[QStringLiteral("title")] = tr("Mémoire");
     memory[QStringLiteral("name")] = QString();
     memory[QStringLiteral("value")] = percent;
     memory[QStringLiteral("fixedScale")] = true;
@@ -434,9 +434,9 @@ void ResourceMonitor::refreshDisks(double elapsed, QVariantList *out)
         else if (disk.startsWith(u"nvme"))
             type = QStringLiteral("SSD NVMe");
         else if (disk.startsWith(u"mmcblk"))
-            type = QStringLiteral("Carte mémoire");
+            type = tr("Carte mémoire");
         else if (readText(path + QStringLiteral("/queue/rotational")) == u"1")
-            type = QStringLiteral("Disque dur");
+            type = tr("Disque dur");
         else
             type = QStringLiteral("SSD");
 
@@ -450,8 +450,7 @@ void ResourceMonitor::refreshDisks(double elapsed, QVariantList *out)
         QVariantMap map;
         map[QStringLiteral("id")] = QStringLiteral("disk:") + disk;
         map[QStringLiteral("kind")] = QStringLiteral("disk");
-        map[QStringLiteral("title")] = QStringLiteral("Disque ") + QString::number(counters.size() - 1)
-            + QStringLiteral(" (") + disk + u')';
+        map[QStringLiteral("title")] = tr("Disque %1 (%2)").arg(counters.size() - 1).arg(disk);
         map[QStringLiteral("device")] = disk;
         map[QStringLiteral("name")] = model.isEmpty() ? disk : model;
         map[QStringLiteral("type")] = type;
@@ -530,7 +529,7 @@ void ResourceMonitor::refreshNetworks(double elapsed, QVariantList *out)
         push(&series.second, sent);
 
         QString type = wireless ? QStringLiteral("Wi-Fi")
-            : bridge ? QStringLiteral("Ethernet") : QStringLiteral("Virtuelle");
+            : bridge ? QStringLiteral("Ethernet") : tr("Virtuelle");
 
         QVariantMap map;
         map[QStringLiteral("id")] = QStringLiteral("net:") + name;

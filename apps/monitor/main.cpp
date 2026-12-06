@@ -1,5 +1,6 @@
 #include "processmodel.h"
 #include "resourcemonitor.h"
+#include "translations.h"
 
 #include <QGuiApplication>
 #include <QIcon>
@@ -14,11 +15,12 @@ int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("nashi-monitor"));
-    app.setApplicationDisplayName(QStringLiteral("Moniteur système"));
     app.setOrganizationName(QStringLiteral("Nashi"));
     app.setDesktopFileName(QStringLiteral("org.nashi.Monitor"));
     app.setWindowIcon(QIcon(QStringLiteral(":/nashi/icons/org.nashi.Monitor.svg")));
     QQuickStyle::setStyle(QStringLiteral("Basic"));
+    Nashi::loadTranslations(app, QStringLiteral("nashi-monitor"));
+    app.setApplicationDisplayName(QCoreApplication::translate("main", "Moniteur système"));
 
     ResourceMonitor monitor;
     ProcessModel processes;

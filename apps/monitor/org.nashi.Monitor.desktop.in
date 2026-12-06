@@ -1,10 +1,14 @@
 [Desktop Entry]
 Type=Application
-Name=Moniteur système
-GenericName=Moniteur système
-Comment=Surveiller le processeur, la mémoire et les processus
+Name=System Monitor
+Name[fr]=Moniteur système
+GenericName=System Monitor
+GenericName[fr]=Moniteur système
+Comment=Watch the processor, memory and processes
+Comment[fr]=Surveiller le processeur, la mémoire et les processus
 Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-monitor
 Icon=org.nashi.Monitor
 Categories=System;Monitor;Qt;
-Keywords=moniteur;système;processus;cpu;mémoire;monitor;
+Keywords=monitor;system;process;cpu;memory;task;
+Keywords[fr]=moniteur;système;processus;cpu;mémoire;tâche;
 StartupWMClass=nashi-monitor

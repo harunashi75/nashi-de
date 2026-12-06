@@ -9,13 +9,13 @@ DetailFrame {
     required property string span
     property string view: "global"
 
-    title: "Processeur"
+    title: qsTr("Processeur")
     subtitle: resource.model
 
     GraphCard {
         Layout.fillWidth: true
-        title: "Utilisation du processeur"
-        scale: "100 %"
+        title: qsTr("Utilisation du processeur")
+        scale: Fmt.percent(100)
         span: page.span
         graphHeight: 190
         graph.values: page.resource.history
@@ -28,7 +28,7 @@ DetailFrame {
         spacing: 8
 
         Text {
-            text: "Utilisation par cœur logique"
+            text: qsTr("Utilisation par cœur logique")
             color: Theme.mutedTextColor
             font.pixelSize: Theme.fontSmall
         }
@@ -82,8 +82,8 @@ DetailFrame {
         implicitWidth: 280
         implicitHeight: 36
         options: [
-            { value: "global", text: "Global" },
-            { value: "cores", text: "Par cœur" }
+            { value: "global", text: qsTr("Global") },
+            { value: "cores", text: qsTr("Par cœur") }
         ]
         current: page.view
         onActivated: value => page.view = value
@@ -95,12 +95,12 @@ DetailFrame {
         StatFlow {
             Layout.fillWidth: true
             model: [
-                { label: "Utilisation", value: Fmt.percent(page.resource.value), large: true },
-                { label: "Vitesse", value: page.resource.frequency > 0 ? Fmt.frequency(page.resource.frequency) : "", large: true },
-                { label: "Processus", value: page.resource.processes, large: true },
-                { label: "Threads", value: page.resource.threadCount > 0 ? page.resource.threadCount : "", large: true },
-                { label: "Temps de fonctionnement", value: Fmt.duration(page.resource.uptime), large: true },
-                { label: "Température", value: page.resource.temperature > 0 ? Fmt.temperature(page.resource.temperature) : "", large: true }
+                { label: qsTr("Utilisation"), value: Fmt.percent(page.resource.value), large: true },
+                { label: qsTr("Vitesse"), value: page.resource.frequency > 0 ? Fmt.frequency(page.resource.frequency) : "", large: true },
+                { label: qsTr("Processus"), value: page.resource.processes, large: true },
+                { label: qsTr("Threads"), value: page.resource.threadCount > 0 ? page.resource.threadCount : "", large: true },
+                { label: qsTr("Temps de fonctionnement"), value: Fmt.duration(page.resource.uptime), large: true },
+                { label: qsTr("Température"), value: page.resource.temperature > 0 ? Fmt.temperature(page.resource.temperature) : "", large: true }
             ]
         }
     }
@@ -112,19 +112,19 @@ DetailFrame {
             Layout.fillWidth: true
             cellWidth: 200
             model: [
-                { label: "Vitesse maximale", value: page.resource.maxFrequency > 0 ? Fmt.frequency(page.resource.maxFrequency) : "" },
-                { label: "Vitesse minimale", value: page.resource.minFrequency > 0 ? Fmt.frequency(page.resource.minFrequency) : "" },
-                { label: "Régulateur", value: page.resource.governor },
-                { label: "Sockets", value: page.resource.sockets },
-                { label: "Cœurs", value: page.resource.cores },
-                { label: "Processeurs logiques", value: page.resource.threads },
-                { label: "Virtualisation", value: page.resource.hypervisor ? "Machine virtuelle"
-                    : page.resource.virtualization ? "Activée" : "Non disponible" },
-                { label: "Charge moyenne (1 / 5 / 15 min)", value: page.resource.load.map(v => Fmt.number(v, 2)).join("  ") },
-                { label: "Cache L1", value: page.resource.l1d > 0
+                { label: qsTr("Vitesse maximale"), value: page.resource.maxFrequency > 0 ? Fmt.frequency(page.resource.maxFrequency) : "" },
+                { label: qsTr("Vitesse minimale"), value: page.resource.minFrequency > 0 ? Fmt.frequency(page.resource.minFrequency) : "" },
+                { label: qsTr("Régulateur"), value: page.resource.governor },
+                { label: qsTr("Sockets"), value: page.resource.sockets },
+                { label: qsTr("Cœurs"), value: page.resource.cores },
+                { label: qsTr("Processeurs logiques"), value: page.resource.threads },
+                { label: qsTr("Virtualisation"), value: page.resource.hypervisor ? qsTr("Machine virtuelle")
+                    : page.resource.virtualization ? qsTr("Activée") : qsTr("Non disponible") },
+                { label: qsTr("Charge moyenne (1 / 5 / 15 min)"), value: page.resource.load.map(v => Fmt.number(v, 2)).join("  ") },
+                { label: qsTr("Cache L1"), value: page.resource.l1d > 0
                     ? Fmt.size(page.resource.l1d + page.resource.l1i) : "" },
-                { label: "Cache L2", value: page.resource.l2 > 0 ? Fmt.size(page.resource.l2) : "" },
-                { label: "Cache L3", value: page.resource.l3 > 0 ? Fmt.size(page.resource.l3) : "" }
+                { label: qsTr("Cache L2"), value: page.resource.l2 > 0 ? Fmt.size(page.resource.l2) : "" },
+                { label: qsTr("Cache L3"), value: page.resource.l3 > 0 ? Fmt.size(page.resource.l3) : "" }
             ]
         }
     }

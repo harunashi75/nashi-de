@@ -2,16 +2,16 @@ pragma Singleton
 
 import QtQuick
 
-// Formatage des mesures, en français
+// Formatage des mesures, dans la langue du système
 QtObject {
-    readonly property var locale: Qt.locale("fr_FR")
+    readonly property var locale: Qt.locale()
 
     function number(value, decimals) {
         return value.toLocaleString(locale, "f", decimals)
     }
 
     function size(bytes) {
-        const units = ["o", "Kio", "Mio", "Gio", "Tio"]
+        const units = [qsTr("o"), qsTr("Kio"), qsTr("Mio"), qsTr("Gio"), qsTr("Tio")]
         let unit = 0
         while (bytes >= 1024 && unit < units.length - 1) {
             bytes /= 1024
@@ -36,8 +36,9 @@ QtObject {
         return number(value, unit === 0 || value >= 100 ? 0 : 1) + " " + units[unit]
     }
 
-    function percent(value) {
-        return Math.round(value) + " %"
+    // « 50 % » en français, « 50% » en anglais ; entier sans decimals
+    function percent(value, decimals) {
+        return qsTr("%1 %").arg(decimals === undefined ? Math.round(value) : number(value, decimals))
     }
 
     function frequency(mhz) {
@@ -54,7 +55,7 @@ QtObject {
         const pad = value => (value < 10 ? "0" : "") + value
         const time = pad(Math.floor(rest / 3600)) + ":" + pad(Math.floor(rest % 3600 / 60))
             + ":" + pad(rest % 60)
-        return days > 0 ? days + " j " + time : time
+        return days > 0 ? qsTr("%1 j %2").arg(days).arg(time) : time
     }
 
     // Plus grand nombre « rond » (1, 2, 5, 10…) au moins égal à la valeur

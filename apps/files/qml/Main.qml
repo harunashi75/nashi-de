@@ -320,65 +320,46 @@ NWindow {
                         text: window.directory ? window.directory.path : ""
                         color: crumbBar.visible ? "transparent" : Theme.textColor
 
-                        ListView {
+                        // Dossier courant seul ; le › ouvre la liste des dossiers du chemin
+                        Item {
                             id: crumbBar
 
                             anchors.fill: parent
-                            visible: !address.activeFocus && count > 0
-                            orientation: ListView.Horizontal
-                            boundsBehavior: Flickable.StopAtBounds
-                            clip: true
-                            model: window.crumbs
-                            onCountChanged: Qt.callLater(positionViewAtEnd)
-                            onWidthChanged: Qt.callLater(positionViewAtEnd)
+                            visible: !address.activeFocus && window.crumbs.length > 0
 
-                            delegate: Row {
-                                id: crumb
-
-                                required property var modelData
-                                required property int index
-
-                                height: crumbBar.height
-
-                                FilesButton {
-                                    quiet: true
-                                    height: crumb.height
-                                    implicitWidth: Math.max(24, implicitContentWidth + 12)
-                                    radius: Theme.radiusMenuItem
-                                    text: crumb.modelData.name
-                                    selected: false
-                                    onClicked: window.directory.openPath(crumb.modelData.path)
-                                }
-
-                                // Comme Dolphin : la flèche ouvre la liste des sous-dossiers
-                                FilesButton {
-                                    id: crumbArrow
-
-                                    quiet: true
-                                    height: crumb.height
-                                    implicitWidth: 18
-                                    radius: Theme.radiusMenuItem
-                                    text: "›"
-                                    fontSize: 16
-                                    Accessible.name: "Sous-dossiers de " + crumb.modelData.name
-                                    onClicked: {
-                                        crumbMenu.parentPath = crumb.modelData.path
-                                        crumbMenu.nextPath = crumb.index + 1 < window.crumbs.length
-                                            ? window.crumbs[crumb.index + 1].path : ""
-                                        crumbMenu.folders = window.directory.subfolders(crumb.modelData.path)
-                                        crumbMenu.popup(crumbArrow, 0, crumbArrow.height + 4)
-                                    }
+                            // Clic sur le nom ou dans le vide : saisir un chemin
+                            TapHandler {
+                                onTapped: {
+                                    address.forceActiveFocus()
+                                    address.selectAll()
                                 }
                             }
 
-                            // Clic dans le vide : saisir un chemin
-                            TapHandler {
-                                onTapped: eventPoint => {
-                                    if (crumbBar.indexAt(eventPoint.position.x + crumbBar.contentX, 4) < 0) {
-                                        address.forceActiveFocus()
-                                        address.selectAll()
-                                    }
-                                }
+                            FilesButton {
+                                id: crumbArrow
+
+                                anchors.left: parent.left
+                                height: parent.height
+                                quiet: true
+                                implicitWidth: 24
+                                radius: Theme.radiusMenuItem
+                                text: "›"
+                                fontSize: 18
+                                Accessible.name: "Dossiers du chemin"
+                                ToolTip.text: "Dossiers parents"
+                                onClicked: crumbMenu.popup(crumbArrow, 0, crumbArrow.height + 4)
+                            }
+
+                            Text {
+                                anchors.left: crumbArrow.right
+                                anchors.right: parent.right
+                                anchors.verticalCenter: parent.verticalCenter
+                                textFormat: Text.PlainText
+                                text: window.crumbs.length > 0 ? window.crumbs[window.crumbs.length - 1].name : ""
+                                color: Theme.textColor
+                                font.pixelSize: 14
+                                font.weight: Font.DemiBold
+                                elide: Text.ElideMiddle
                             }
                         }
 
@@ -728,26 +709,18 @@ NWindow {
     FileMenu {
         id: crumbMenu
 
-        property string parentPath
-        property string nextPath
-        property var folders: []
-
         height: Math.min(implicitHeight, 360)
 
-        FileMenuItem {
-            visible: crumbMenu.folders.length === 0
-            enabled: false
-            text: "Aucun sous-dossier"
-        }
         Repeater {
-            model: crumbMenu.folders
+            model: window.crumbs
 
             delegate: FileMenuItem {
                 required property var modelData
+                required property int index
 
                 text: modelData.name
                 checkable: true
-                checked: modelData.path === crumbMenu.nextPath
+                checked: index === window.crumbs.length - 1
                 onTriggered: window.directory.openPath(modelData.path)
             }
         }

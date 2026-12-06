@@ -113,25 +113,6 @@ bool DirectoryModel::showHidden() const { return m_files.filter().testFlag(QDir:
 DirectoryModel::SortColumn DirectoryModel::sortColumn() const { return m_sortColumn; }
 bool DirectoryModel::sortDescending() const { return m_sortDescending; }
 
-QVariantList DirectoryModel::subfolders(const QString &path) const
-{
-    QVariantList folders;
-    if (!m_folder.isLocalFile())
-        return folders;
-    QDir::Filters filters = QDir::Dirs | QDir::NoDotAndDotDot;
-    if (showHidden())
-        filters |= QDir::Hidden;
-    QCollator names;
-    names.setCaseSensitivity(Qt::CaseInsensitive);
-    names.setNumericMode(true);
-    const QDir dir(path);
-    QStringList list = dir.entryList(filters);
-    std::sort(list.begin(), list.end(), [&](const QString &a, const QString &b) { return names.compare(a, b) < 0; });
-    for (const QString &name : std::as_const(list))
-        folders.append(QVariantMap{{QStringLiteral("name"), name}, {QStringLiteral("path"), dir.filePath(name)}});
-    return folders;
-}
-
 void DirectoryModel::sortBy(SortColumn column, bool descending)
 {
     if (column == m_sortColumn && descending == m_sortDescending)

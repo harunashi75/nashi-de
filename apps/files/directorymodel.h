@@ -65,7 +65,6 @@ public:
     Q_INVOKABLE QUrl urlAt(int row) const;
     Q_INVOKABLE QString nameAt(int row) const;
     Q_INVOKABLE int rowForUrl(const QUrl &url) const;
-    Q_INVOKABLE QVariantList subfolders(const QString &path) const;
     Q_INVOKABLE void sortBy(SortColumn column, bool descending);
     Q_INVOKABLE void requestPreview(const QUrl &url);
     Q_INVOKABLE void cancelPreviewRequest(const QUrl &url);

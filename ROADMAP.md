@@ -296,9 +296,12 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
 - [x] Installer et utiliser Nashi dans une machine virtuelle **sans**
       `plasma-desktop`
       — fait le 2026-12-06 sur un portable réel (et non une machine
-      virtuelle) : Arch minimale sans bureau, `tools/vm/install-arch.sh
-      --metal`, session Nashi fonctionnelle, quelques bogues mineurs à
-      noter dans le journal
+      virtuelle) : Arch minimale sans bureau, `tools/vm/install-arch.sh`
+      (mode complet : `plasma-workspace` présent, tiré par PowerDevil, le
+      portail KDE et Plasma Login Manager ; `plasma-desktop` absent),
+      installation et compilation sans erreur, session fonctionnelle,
+      quelques bogues mineurs à noter dans le journal. Reste à essayer :
+      `minimal`, sans `plasma-workspace`
 
 ## Phase 4 : qualité et diffusion
 

@@ -24,11 +24,22 @@ echo "==> Paquet nashi-de-git"
 # Copie : makepkg réécrit pkgver dans le PKGBUILD qu'il construit.
 mkdir -p "$out/build"
 cp "$here/arch/PKGBUILD" "$out/build/PKGBUILD"
-(cd "$out/build" && NASHI_SRC="$(dirname "$here")" PKGDEST="$repo" makepkg -sf --noconfirm)
+# Sans -f : si cette version (même commit) est déjà construite, makepkg
+# s'arrête avec le code 13 et l'on garde le paquet existant. Le recompiler
+# donnerait un fichier du même nom mais d'un autre contenu, que pacman
+# refuserait ensuite (somme de contrôle différente de celle déjà en cache).
+rc=0
+(cd "$out/build" && NASHI_SRC="$(dirname "$here")" PKGDEST="$repo" makepkg -s --noconfirm) || rc=$?
+if [ "$rc" = 13 ]; then
+    echo "    déjà construit pour ce commit, paquet conservé"
+elif [ "$rc" != 0 ]; then
+    exit "$rc"
+fi
 
 echo "==> Dépôt [nashi]"
-# -R retire du dossier les anciennes versions remplacées.
-repo-add -R -n "$repo/nashi.db.tar.gz" "$repo"/nashi-de-git-*.pkg.tar.zst
+# -R retire du dossier les anciennes versions remplacées. Pas de -n : il
+# ignorerait un paquet reconstruit et laisserait une somme de contrôle périmée.
+repo-add -R "$repo/nashi.db.tar.gz" "$repo"/nashi-de-git-*.pkg.tar.zst
 
 [ "${1:-}" = "--repo-only" ] && exit 0
 

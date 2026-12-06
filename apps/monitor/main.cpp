@@ -1,5 +1,5 @@
 #include "processmodel.h"
-#include "systemstats.h"
+#include "resourcemonitor.h"
 
 #include <QGuiApplication>
 #include <QIcon>
@@ -20,13 +20,12 @@ int main(int argc, char *argv[])
     app.setWindowIcon(QIcon(QStringLiteral(":/nashi/icons/org.nashi.Monitor.svg")));
     QQuickStyle::setStyle(QStringLiteral("Basic"));
 
-    SystemStats stats;
-    stats.setActive(true);
+    ResourceMonitor monitor;
     ProcessModel processes;
 
     QQmlApplicationEngine engine;
     engine.setInitialProperties({
-        { QStringLiteral("stats"), QVariant::fromValue(&stats) },
+        { QStringLiteral("monitor"), QVariant::fromValue(&monitor) },
         { QStringLiteral("processes"), QVariant::fromValue(&processes) },
     });
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app,

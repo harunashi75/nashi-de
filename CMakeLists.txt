@@ -19,6 +19,7 @@ find_package(Qt6 REQUIRED COMPONENTS
     Widgets
     DBus
     Concurrent
+    Network
 )
 
 # Fond animé en HTML. Facultatif : sans lui, fond fixe.

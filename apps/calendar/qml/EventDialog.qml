@@ -17,11 +17,11 @@ NDialog {
     signal saved(string date)
 
     readonly property var colors: [
-        { name: "Lavande", value: "#b7a8ff" },
-        { name: "Vert", value: "#8bcba4" },
-        { name: "Bleu", value: "#8fc9ed" },
-        { name: "Orange", value: "#f2bd8e" },
-        { name: "Rose", value: "#f2a2ae" }
+        { name: qsTr("Lavande"), value: "#b7a8ff" },
+        { name: qsTr("Vert"), value: "#8bcba4" },
+        { name: qsTr("Bleu"), value: "#8fc9ed" },
+        { name: qsTr("Orange"), value: "#f2bd8e" },
+        { name: qsTr("Rose"), value: "#f2a2ae" }
     ]
 
     // « jj/mm/aaaa » → « aaaa-mm-jj », vide si la date n'existe pas
@@ -61,11 +61,11 @@ NDialog {
         const date = isoDate(dateField.text)
         const time = normalTime(timeField.text)
         if (titleField.text.trim() === "")
-            failure = "Donnez un titre à l’événement."
+            failure = qsTr("Donnez un titre à l’événement.")
         else if (date === "")
-            failure = "Date attendue : jj/mm/aaaa."
+            failure = qsTr("Date attendue : jj/mm/aaaa.")
         else if (time === null)
-            failure = "Heure attendue : hh:mm."
+            failure = qsTr("Heure attendue : hh:mm.")
         else if (!store.save({ id: eventId, title: titleField.text, date: date, time: time,
                 color: colors[colorBox.currentIndex].value, note: noteField.text }))
             failure = store.error
@@ -79,7 +79,7 @@ NDialog {
     width: Math.min(parent.width - 28, 400)
     height: Math.min(parent.height - 28, implicitHeight)
     modal: true
-    title: eventId ? "Modifier l’événement" : "Nouvel événement"
+    title: eventId ? qsTr("Modifier l’événement") : qsTr("Nouvel événement")
 
     component FieldLabel: Text {
         color: Theme.mutedTextColor
@@ -99,35 +99,35 @@ NDialog {
             width: parent.width
             spacing: 5
 
-            FieldLabel { text: "Titre" }
+            FieldLabel { text: qsTr("Titre") }
             NTextField {
                 id: titleField
                 Layout.fillWidth: true
                 maximumLength: 100
-                placeholderText: "Nom de l’événement"
-                Accessible.name: "Titre"
+                placeholderText: qsTr("Nom de l’événement")
+                Accessible.name: qsTr("Titre")
                 onAccepted: dialog.submit()
             }
 
-            FieldLabel { text: "Date" }
+            FieldLabel { text: qsTr("Date") }
             NTextField {
                 id: dateField
                 Layout.fillWidth: true
-                placeholderText: "jj/mm/aaaa"
-                Accessible.name: "Date"
+                placeholderText: qsTr("jj/mm/aaaa")
+                Accessible.name: qsTr("Date")
                 onAccepted: dialog.submit()
             }
 
-            FieldLabel { text: "Heure (facultative)" }
+            FieldLabel { text: qsTr("Heure (facultative)") }
             NTextField {
                 id: timeField
                 Layout.fillWidth: true
                 placeholderText: "hh:mm"
-                Accessible.name: "Heure"
+                Accessible.name: qsTr("Heure")
                 onAccepted: dialog.submit()
             }
 
-            FieldLabel { text: "Couleur" }
+            FieldLabel { text: qsTr("Couleur") }
             NComboBox {
                 id: colorBox
                 Layout.fillWidth: true
@@ -139,24 +139,24 @@ NDialog {
                     border.width: colorBox.visualFocus ? 2 : 0
                     border.color: Theme.accentColor
                 }
-                Accessible.name: "Couleur"
+                Accessible.name: qsTr("Couleur")
             }
 
-            FieldLabel { text: "Notes" }
+            FieldLabel { text: qsTr("Notes") }
             ScrollView {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 70
 
                 TextArea {
                     id: noteField
-                    placeholderText: "Informations complémentaires"
+                    placeholderText: qsTr("Informations complémentaires")
                     placeholderTextColor: Theme.subtleTextColor
                     color: Theme.textColor
                     selectionColor: Theme.accentColor
                     selectedTextColor: Theme.inkColor
                     font.pixelSize: 13
                     wrapMode: TextEdit.Wrap
-                    Accessible.name: "Notes"
+                    Accessible.name: qsTr("Notes")
                     KeyNavigation.priority: KeyNavigation.BeforeItem
                     KeyNavigation.tab: saveButton
                     background: Rectangle {
@@ -197,17 +197,17 @@ NDialog {
 
             NButton {
                 visible: dialog.eventId !== ""
-                text: "Supprimer"
+                text: qsTr("Supprimer")
                 onClicked: confirmRemove.open()
             }
             Item { Layout.fillWidth: true }
             NButton {
-                text: "Annuler"
+                text: qsTr("Annuler")
                 onClicked: dialog.close()
             }
             NButton {
                 id: saveButton
-                text: "Enregistrer"
+                text: qsTr("Enregistrer")
                 primary: true
                 onClicked: dialog.submit()
             }
@@ -219,7 +219,7 @@ NDialog {
 
         anchors.centerIn: parent
         modal: true
-        title: "Supprimer cet événement ?"
+        title: qsTr("Supprimer cet événement ?")
         standardButtons: Dialog.Yes | Dialog.No
         onAccepted: {
             if (dialog.store.remove(dialog.eventId))

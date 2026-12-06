@@ -11,7 +11,8 @@ NWindow {
 
     required property var store
 
-    readonly property var frLocale: Qt.locale("fr_FR")
+    // Dates dans la langue du système ; leurs motifs sont traduits
+    readonly property var uiLocale: Qt.locale()
     property date today: noon(new Date())
     // Jour sélectionné : il détermine aussi le mois ou la semaine affichés
     property date chosen: today
@@ -35,7 +36,7 @@ NWindow {
         const p = k.split("-")
         return new Date(+p[0], p[1] - 1, +p[2], 12)
     }
-    function format(d, pattern) { return d.toLocaleDateString(frLocale, pattern) }
+    function format(d, pattern) { return d.toLocaleDateString(uiLocale, pattern) }
     // « revision » ne sert qu'à réévaluer les liaisons après une écriture
     function eventsOn(d, revision) { return store.eventsOn(key(d)) }
 
@@ -95,7 +96,7 @@ NWindow {
 
         iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
         flat: true
-        Accessible.name: "Menu de Nashi Calendar"
+        Accessible.name: qsTr("Menu de Nashi Calendar")
         onClicked: appMenu.visible ? appMenu.close() : appMenu.popup(menuButton, width - appMenu.width, height + 8)
     }
 
@@ -105,11 +106,11 @@ NWindow {
         // Un appui sur le bouton ne ferme pas : son clic s'en charge
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
 
-        NMenuItem { text: "＋ Nouvel événement"; onTriggered: window.newEvent() }
-        NMenuItem { text: "Aujourd’hui"; onTriggered: window.goToday() }
-        NMenuItem { text: "Vue mensuelle"; checkable: true; checked: window.view === "month"; onTriggered: window.view = "month" }
-        NMenuItem { text: "Vue hebdomadaire"; checkable: true; checked: window.view === "week"; onTriggered: window.view = "week" }
-        NMenuItem { text: "Agenda"; checkable: true; checked: window.view === "agenda"; onTriggered: window.view = "agenda" }
+        NMenuItem { text: qsTr("＋ Nouvel événement"); onTriggered: window.newEvent() }
+        NMenuItem { text: qsTr("Aujourd’hui"); onTriggered: window.goToday() }
+        NMenuItem { text: qsTr("Vue mensuelle"); checkable: true; checked: window.view === "month"; onTriggered: window.view = "month" }
+        NMenuItem { text: qsTr("Vue hebdomadaire"); checkable: true; checked: window.view === "week"; onTriggered: window.view = "week" }
+        NMenuItem { text: qsTr("Agenda"); checkable: true; checked: window.view === "agenda"; onTriggered: window.view = "agenda" }
     }
 
     EventDialog {
@@ -153,29 +154,29 @@ NWindow {
                 font.bold: true
                 text: {
                     const raw = window.view === "week"
-                        ? window.format(window.gridStart, "d MMM") + " – "
-                            + window.format(window.addDays(window.gridStart, 6), "d MMM yyyy")
-                        : window.format(window.chosen, "MMMM yyyy")
+                        ? window.format(window.gridStart, qsTr("d MMM")) + " – "
+                            + window.format(window.addDays(window.gridStart, 6), qsTr("d MMM yyyy"))
+                        : window.format(window.chosen, qsTr("MMMM yyyy"))
                     return raw.charAt(0).toUpperCase() + raw.slice(1)
                 }
             }
 
-            NButton { id: previous; text: "‹"; Accessible.name: "Précédent"; onClicked: window.move(-1) }
-            NButton { id: todayButton; text: "Aujourd’hui"; onClicked: window.goToday() }
-            NButton { id: next; text: "›"; Accessible.name: "Suivant"; onClicked: window.move(1) }
+            NButton { id: previous; text: "‹"; Accessible.name: qsTr("Précédent"); onClicked: window.move(-1) }
+            NButton { id: todayButton; text: qsTr("Aujourd’hui"); onClicked: window.goToday() }
+            NButton { id: next; text: "›"; Accessible.name: qsTr("Suivant"); onClicked: window.move(1) }
             NSegmented {
                 id: switcher
                 width: 240
                 height: 38
                 options: [
-                    { value: "month", text: "Mois" },
-                    { value: "week", text: "Semaine" },
-                    { value: "agenda", text: "Agenda" }
+                    { value: "month", text: qsTr("Mois") },
+                    { value: "week", text: qsTr("Semaine") },
+                    { value: "agenda", text: qsTr("Agenda") }
                 ]
                 current: window.view
                 onActivated: value => window.view = value
             }
-            NButton { id: addButton; text: "＋ Événement"; primary: true; onClicked: window.newEvent() }
+            NButton { id: addButton; text: qsTr("＋ Événement"); primary: true; onClicked: window.newEvent() }
         }
 
         Text {
@@ -209,7 +210,7 @@ NWindow {
                     uniformCellWidths: true
 
                     Repeater {
-                        model: ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"]
+                        model: [qsTr("Lun"), qsTr("Mar"), qsTr("Mer"), qsTr("Jeu"), qsTr("Ven"), qsTr("Sam"), qsTr("Dim")]
                         delegate: Text {
                             required property string modelData
                             Layout.fillWidth: true
@@ -259,8 +260,8 @@ NWindow {
 
                             activeFocusOnTab: true
                             Accessible.role: Accessible.Button
-                            Accessible.name: window.format(day, "dddd d MMMM yyyy")
-                                + (events.length ? ", " + events.length + " événement(s)" : "")
+                            Accessible.name: window.format(day, qsTr("dddd d MMMM yyyy"))
+                                + (events.length ? ", " + qsTr("%n événement(s)", "", events.length) : "")
                             Accessible.onPressAction: window.chosen = day
                             Keys.onSpacePressed: window.chosen = day
                             Keys.onReturnPressed: window.chosen = day
@@ -387,7 +388,7 @@ NWindow {
                     Text {
                         topPadding: 8
                         leftPadding: 5
-                        text: window.format(window.fromKey(group.modelData), "dddd d MMMM")
+                        text: window.format(window.fromKey(group.modelData), qsTr("dddd d MMMM"))
                         color: Theme.mutedTextColor
                         font.pixelSize: 13
                         font.bold: true
@@ -409,7 +410,7 @@ NWindow {
 
                 Text {
                     visible: agenda.count === 0
-                    text: "Aucun événement ce mois-ci."
+                    text: qsTr("Aucun événement ce mois-ci.")
                     color: Theme.mutedTextColor
                     font.pixelSize: 13
                 }
@@ -432,7 +433,7 @@ NWindow {
                     Text {
                         Layout.fillWidth: true
                         text: {
-                            const raw = window.format(window.chosen, "dddd d MMMM")
+                            const raw = window.format(window.chosen, qsTr("dddd d MMMM"))
                             return raw.charAt(0).toUpperCase() + raw.slice(1)
                         }
                         color: Theme.textColor
@@ -443,13 +444,13 @@ NWindow {
 
                     SideText {
                         text: window.chosenEvents.length
-                            ? window.chosenEvents.length + (window.chosenEvents.length > 1 ? " événements" : " événement")
-                            : "Aucun événement prévu"
+                            ? qsTr("%n événement(s)", "", window.chosenEvents.length)
+                            : qsTr("Aucun événement prévu")
                     }
 
                     NButton {
                         visible: !window.compactWindow
-                        text: "＋ Ajouter"
+                        text: qsTr("＋ Ajouter")
                         primary: true
                         onClicked: window.newEvent()
                     }

@@ -39,7 +39,7 @@ bool EventStore::load()
         }
     }
     m_events = {};
-    m_error = QStringLiteral("Impossible de lire les événements (%1).").arg(m_path);
+    m_error = tr("Impossible de lire les événements (%1).").arg(m_path);
     return false;
 }
 
@@ -48,7 +48,7 @@ bool EventStore::write(const QJsonArray &events)
     QSaveFile file(m_path);
     const QByteArray data = QJsonDocument(events).toJson();
     if (!file.open(QIODevice::WriteOnly) || file.write(data) != data.size() || !file.commit()) {
-        m_error = QStringLiteral("Impossible d’enregistrer : %1").arg(file.errorString());
+        m_error = tr("Impossible d’enregistrer : %1").arg(file.errorString());
         return false;
     }
     m_events = events;
@@ -102,7 +102,7 @@ bool EventStore::save(const QVariantMap &event)
     const QColor color(event.value(QStringLiteral("color")).toString());
     if (title.isEmpty() || !QDate::fromString(date, Qt::ISODate).isValid()
         || (!time.isEmpty() && !QTime::fromString(time, QStringLiteral("HH:mm")).isValid())) {
-        m_error = QStringLiteral("Titre, date ou heure invalide.");
+        m_error = tr("Titre, date ou heure invalide.");
         notify();
         return false;
     }
@@ -125,7 +125,7 @@ bool EventStore::save(const QVariantMap &event)
     QLockFile lock(m_path + QStringLiteral(".lock"));
     bool ok = lock.tryLock(2000);
     if (!ok)
-        m_error = QStringLiteral("Impossible d’enregistrer : fichier occupé.");
+        m_error = tr("Impossible d’enregistrer : fichier occupé.");
     if (ok && (ok = load())) {
         QJsonArray events = m_events;
         qsizetype index = 0;
@@ -146,7 +146,7 @@ bool EventStore::remove(const QString &id)
     QLockFile lock(m_path + QStringLiteral(".lock"));
     bool ok = lock.tryLock(2000);
     if (!ok)
-        m_error = QStringLiteral("Impossible de supprimer : fichier occupé.");
+        m_error = tr("Impossible de supprimer : fichier occupé.");
     if (ok && (ok = load())) {
         QJsonArray events;
         for (const QJsonValue &value : std::as_const(m_events)) {

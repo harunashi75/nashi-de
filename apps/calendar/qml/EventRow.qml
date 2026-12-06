@@ -58,7 +58,7 @@ Rectangle {
         Text {
             Layout.fillWidth: true
             textFormat: Text.PlainText
-            text: (row.event.time || "Toute la journée") + (row.event.note ? " · " + row.event.note : "")
+            text: (row.event.time || qsTr("Toute la journée")) + (row.event.note ? " · " + row.event.note : "")
             color: Theme.mutedTextColor
             font.pixelSize: Theme.fontCaption
             wrapMode: Text.Wrap

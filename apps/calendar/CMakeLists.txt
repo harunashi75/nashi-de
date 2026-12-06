@@ -24,6 +24,8 @@ target_link_libraries(nashi-calendar PRIVATE
     nashi-calendar-store nashi-kitplugin Qt6::Quick Qt6::QuickControls2
 )
 
+nashi_add_translations(nashi-calendar nashi-calendar-store)
+
 configure_file(org.nashi.Calendar.desktop.in org.nashi.Calendar.desktop @ONLY)
 install(TARGETS nashi-calendar RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.nashi.Calendar.desktop" DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)

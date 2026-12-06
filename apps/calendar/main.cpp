@@ -1,4 +1,5 @@
 #include "eventstore.h"
+#include "translations.h"
 
 #include <QGuiApplication>
 #include <QIcon>
@@ -19,6 +20,7 @@ int main(int argc, char *argv[])
     app.setDesktopFileName(QStringLiteral("org.nashi.Calendar"));
     app.setWindowIcon(QIcon(QStringLiteral(":/nashi/icons/org.nashi.Calendar.svg")));
     QQuickStyle::setStyle(QStringLiteral("Basic"));
+    Nashi::loadTranslations(app, QStringLiteral("nashi-calendar"));
 
     EventStore store(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
         + QStringLiteral("/events.json"));

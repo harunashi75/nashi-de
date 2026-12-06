@@ -1171,6 +1171,20 @@ void TerminalWindow::showSettings()
         button->setIcon({});
         button->setCursor(Qt::PointingHandCursor);
     }
+    auto *defaults = buttons->addButton(QStringLiteral("Par défaut"), QDialogButtonBox::ResetRole);
+    defaults->setIcon({});
+    defaults->setCursor(Qt::PointingHandCursor);
+    connect(defaults, &QPushButton::clicked, &dialog, [=] {
+        font->setValue(13);
+        spacing->setValue(2);
+        family->setCurrentIndex(0);
+        cursor->setCurrentIndex(0);
+        blink->setChecked(false);
+        history->setValue(10000);
+        copyOnSelect->setChecked(false);
+        middlePaste->setChecked(true);
+        notifications->setChecked(true);
+    });
     layout->addWidget(buttons);
     // La zone défilante prend la hauteur de son contenu, dans les limites de la fenêtre
     scroll->setMinimumHeight(qMin(body->sizeHint().height() + 2, qMax(160, height() - 220)));
@@ -1242,7 +1256,7 @@ void TerminalWindow::addZoomRow()
     layout->addWidget(label, 1);
     const auto button = [row, layout](const QString &text, const QString &name) {
         auto *b = new QPushButton(text, row);
-        b->setObjectName(QStringLiteral("menuItem"));
+        b->setObjectName(QStringLiteral("zoomButton"));
         b->setAccessibleName(name);
         b->setAutoRepeat(true);
         b->setFocusPolicy(Qt::NoFocus);
@@ -1253,7 +1267,7 @@ void TerminalWindow::addZoomRow()
     auto *minus = button(QStringLiteral("−"), QStringLiteral("Zoom arrière"));
     minus->setFixedWidth(30);
     auto *percent = button(QString(), QStringLiteral("Réinitialiser le zoom"));
-    percent->setFixedWidth(54);
+    percent->setFixedWidth(60);
     percent->setToolTip(QStringLiteral("Réinitialiser (Ctrl+0)"));
     auto *plus = button(QStringLiteral("+"), QStringLiteral("Zoom avant"));
     plus->setFixedWidth(30);
@@ -1352,6 +1366,10 @@ void TerminalWindow::applyTheme()
         QPushButton#menuItem { background: transparent; color: %3; border: 1px solid transparent; border-radius: 12px;
                                padding: 0 11px; text-align: left; font-size: 13px; }
         QPushButton#menuItem:hover, QPushButton#menuItem:focus { background: %2; }
+        QPushButton#zoomButton { background: transparent; color: %3; border: 1px solid transparent; border-radius: 12px;
+                                 padding: 0; text-align: center; font-size: 13px; }
+        QPushButton#zoomButton:hover { background: %2; }
+        QPushButton#zoomButton:disabled { color: %4; }
         QPushButton#menuItem:disabled { color: %4; }
         QFrame#outputPanel QScrollBar:vertical { background: transparent; width: 6px; margin: 4px 0; }
         QFrame#outputPanel QScrollBar::handle:vertical { background: %4; border-radius: 3px; min-height: 20px; }

@@ -248,3 +248,12 @@ target_include_directories(tst_colorscheme PRIVATE ${PROJECT_SOURCE_DIR}/kit)
 target_compile_definitions(tst_colorscheme PRIVATE NASHI_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
 target_link_libraries(tst_colorscheme PRIVATE Qt6::Test Qt6::DBus KF6::ConfigCore)
 add_test(NAME colorscheme COMMAND tst_colorscheme)
+
+find_package(KF6ColorScheme REQUIRED)
+add_executable(tst_nashistyle tst_nashistyle.cpp)
+target_compile_definitions(tst_nashistyle PRIVATE NASHI_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
+target_link_libraries(tst_nashistyle PRIVATE Qt6::Test Qt6::Widgets KF6::ColorScheme)
+add_dependencies(tst_nashistyle nashistyle)
+add_test(NAME nashistyle COMMAND tst_nashistyle)
+set_tests_properties(nashistyle PROPERTIES ENVIRONMENT
+    "QT_QPA_PLATFORM=offscreen;QT_PLUGIN_PATH=${PROJECT_BINARY_DIR}/plugins")

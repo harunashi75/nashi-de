@@ -10,3 +10,6 @@ activeFont=Ubuntu,10,-1,5,700,0,0,0,0,0,0,0,0,0,0,1
 
 [Icons]
 Theme=Nashi
+
+[KDE]
+widgetStyle=Nashi

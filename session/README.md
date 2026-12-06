@@ -330,6 +330,27 @@ session Nashi. Une police choisie par l'utilisateur reste prioritaire.
 `NASHI_USE_SYSTEM_THEME=1` permet de démarrer la session avec ses thèmes
 système.
 
+## Style des applications Qt et KDE
+
+Les applications Qt Widgets et Kirigami tierces (Dolphin, Kate, Okular…)
+utilisent le style « Nashi » (`style/`) à la place de Breeze : un plugin
+Qt sur la base de Fusion, qui fait partie de Qt, avec les formes de
+NashiKit (contrôles arrondis, menus arrondis, accent sur le bouton par
+défaut, barres de défilement fines). Les couleurs viennent du schéma
+NashiDark ou NashiLight. Le plugin s'installe dans
+`lib/qt6/plugins/styles` ; sous `/usr/local`, la session ajoute ce dossier à
+`QT_PLUGIN_PATH`. Sans le plugin, la session revient à Breeze. Pour
+essayer une application hors de la session :
+`QT_PLUGIN_PATH=/usr/local/lib/qt6/plugins QT_STYLE_OVERRIDE=Nashi dolphin`.
+
+Le thème d'icônes « Nashi » (`data/themes/icons/generate.py`) dessine les
+dossiers, les types de fichiers et les actions courantes (enregistrer,
+copier, annuler, rechercher, zoom, navigation, lecture, mise en forme…) au
+trait de NashiKit ; KDE les recolore selon le thème clair ou sombre. Les
+icônes qu'il n'a pas viennent de Breeze, puis d'Adwaita et de hicolor.
+Breeze reste installé de toute façon : KWin dépend du paquet `breeze` et
+KDE Frameworks (kiconthemes) de `breeze-icons`.
+
 ## Icônes d'applications
 
 La zone de notification de la barre du haut affiche les icônes

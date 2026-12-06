@@ -248,7 +248,13 @@ et dans une vraie session Nashi.
       moment. KDE l'a choisi pour remplacer SDDM, dont l'avenir est
       incertain ; Réglages › Démarrage le configure déjà par son assistant
       KAuth. À revoir si un autre gestionnaire devient nécessaire.
-- [ ] Icônes et style Breeze : garder en dépendance ou créer un thème
+- [x] Icônes et style Breeze : garder en dépendance ou créer un thème
+      — fait le 2026-12-05 : style Qt « Nashi » (`style/`, sur Fusion) pour
+      les applications Qt Widgets et Kirigami, chargé par la session à la
+      place de Breeze ; le thème d'icônes Nashi dessine aussi les actions
+      courantes et hérite de Breeze, Adwaita puis hicolor
+      (`tst_nashistyle`). Breeze reste une dépendance indirecte : KWin
+      dépend de `breeze`, kiconthemes de `breeze-icons`.
 - [ ] **[C]** Archives : Files lance Ark pour extraire et compresser ; le
       garder en dépendance ou le remplacer
 - [ ] **[C]** Configuration partagée avec Plasma (énergie, écrans, verrouillage) :

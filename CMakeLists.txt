@@ -44,6 +44,12 @@ qt_standard_project_setup(REQUIRES 6.5)
 # Thème et composants partagés avec les apps (import NashiKit)
 add_subdirectory(kit)
 
+# Style Qt des applications tierces
+include(GNUInstallDirs)
+set(NASHI_QT_PLUGIN_DIR "${CMAKE_INSTALL_LIBDIR}/qt6/plugins")
+set(NASHI_QT_PLUGIN_FULL_DIR "${CMAKE_INSTALL_FULL_LIBDIR}/qt6/plugins")
+add_subdirectory(style)
+
 # Avant le shell, qui reprend sa lecture de /proc
 add_subdirectory(apps/monitor)
 

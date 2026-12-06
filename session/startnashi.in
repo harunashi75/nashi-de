@@ -22,7 +22,19 @@ fi
 
 export QT_QPA_PLATFORM=wayland
 export QT_QPA_PLATFORMTHEME=kde
-export QT_STYLE_OVERRIDE=Breeze
+# Style Nashi des applications Qt et Kirigami (style/), Breeze s'il manque.
+# Hors du dossier de plugins de Qt (préfixe /usr/local), la session
+# ajoute le sien.
+NASHI_QT_PLUGINS="@NASHI_QT_PLUGIN_FULL_DIR@"
+if [ -f "$NASHI_QT_PLUGINS/styles/libnashistyle.so" ]; then
+    case ":${QT_PLUGIN_PATH:-}:" in
+        *":$NASHI_QT_PLUGINS:"*) ;;
+        *) export QT_PLUGIN_PATH="$NASHI_QT_PLUGINS${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}" ;;
+    esac
+    export QT_STYLE_OVERRIDE=Nashi
+else
+    export QT_STYLE_OVERRIDE=Breeze
+fi
 export QT_QUICK_CONTROLS_STYLE=org.kde.desktop
 
 # Sélecteur de fichiers du portail (celui de KDE) pour Firefox et les

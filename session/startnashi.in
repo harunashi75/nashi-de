@@ -6,7 +6,19 @@
 export XDG_SESSION_TYPE=wayland
 export XDG_CURRENT_DESKTOP=Nashi:KDE
 export XDG_SESSION_DESKTOP=Nashi
-export XDG_MENU_PREFIX=plasma-
+
+# Menu des applications de Nashi (data/menus), à la place de celui de
+# Plasma. Son dossier de données propre change aussi le nom du cache des
+# applications de KDE (ksycoca, d'après XDG_DATA_DIRS) : la session Nashi
+# et une session Plasma ne se disputent pas le même arbre de menus.
+NASHI_XDG="@CMAKE_INSTALL_FULL_DATADIR@/nashi/xdg"
+if [ -f "$NASHI_XDG/config/menus/nashi-applications.menu" ]; then
+    export XDG_MENU_PREFIX=nashi-
+    export XDG_CONFIG_DIRS="$NASHI_XDG/config:${XDG_CONFIG_DIRS:-/etc/xdg}"
+    export XDG_DATA_DIRS="$NASHI_XDG/data:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+else
+    export XDG_MENU_PREFIX=plasma-
+fi
 
 export QT_QPA_PLATFORM=wayland
 export QT_QPA_PLATFORMTHEME=kde

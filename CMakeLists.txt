@@ -416,6 +416,14 @@ install(FILES
     DESTINATION ${NASHI_DATA_DIR}/session-config
 )
 
+# Menu des applications (XDG_MENU_PREFIX=nashi-, voir session/startnashi.in)
+install(FILES data/menus/nashi-applications.menu
+    DESTINATION ${NASHI_DATA_DIR}/xdg/config/menus
+)
+install(DIRECTORY data/desktop-directories
+    DESTINATION ${NASHI_DATA_DIR}/xdg/data
+)
+
 install(DIRECTORY kwin/nashi-bridge
     DESTINATION ${NASHI_DATA_DIR}/kwin
 )

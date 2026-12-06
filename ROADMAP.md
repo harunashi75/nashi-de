@@ -228,8 +228,11 @@ et dans une vraie session Nashi.
       — fait le 2026-12-05 (`kit/colorscheme.cpp` : mêmes groupes et même
       empreinte que Plasma, fondu de KWin et signal « palette changée » ;
       `tst_colorscheme`, validé à l'usage)
-- [ ] **[C]** Menu : fournir `nashi-applications.menu` à la place de
+- [x] **[C]** Menu : fournir `nashi-applications.menu` à la place de
       `XDG_MENU_PREFIX=plasma-`
+      — fait le 2026-12-05 (catégories du lanceur, `.directory` en
+      français ; dossier de données propre pour un cache ksycoca distinct
+      de Plasma ; `kbuildsycoca6 --menutest`, validé à l'usage)
 - [ ] Portails : fournir `nashi-portals.conf` (backend KDE conservé au début)
 - [ ] Rendre `xembedsniproxy` facultatif
 - [ ] Écran de connexion : garder celui de KDE ou choisir un autre gestionnaire

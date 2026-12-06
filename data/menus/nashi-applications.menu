@@ -1,0 +1,169 @@
+<!DOCTYPE Menu PUBLIC "-//freedesktop//DTD Menu 1.0//EN"
+  "http://www.freedesktop.org/standards/menu-spec/1.0/menu.dtd">
+<!--
+  Menu des applications de la session Nashi (XDG_MENU_PREFIX=nashi-),
+  à la place de plasma-applications.menu de plasma-workspace. KDE en tire
+  l'arbre des applications (boîtes « Ouvrir avec »…). Mêmes catégories,
+  dans le même ordre, que la Library du lanceur (src/appscanner.cpp) :
+  une application va dans la première catégorie qui lui correspond.
+-->
+<Menu>
+  <Name>Applications</Name>
+  <Directory>nashi-main.directory</Directory>
+  <DefaultAppDirs/>
+  <DefaultDirectoryDirs/>
+  <DefaultMergeDirs/>
+
+  <Layout>
+    <Menuname>Games</Menuname>
+    <Menuname>Development</Menuname>
+    <Menuname>Graphics</Menuname>
+    <Menuname>Multimedia</Menuname>
+    <Menuname>Internet</Menuname>
+    <Menuname>Office</Menuname>
+    <Menuname>Education</Menuname>
+    <Menuname>Science</Menuname>
+    <Menuname>System</Menuname>
+    <Menuname>Utilities</Menuname>
+    <Merge type="menus"/>
+    <Menuname>Other</Menuname>
+    <Merge type="files"/>
+  </Layout>
+
+  <Menu>
+    <Name>Games</Name>
+    <Directory>nashi-games.directory</Directory>
+    <Include><Category>Game</Category></Include>
+  </Menu>
+
+  <Menu>
+    <Name>Development</Name>
+    <Directory>nashi-development.directory</Directory>
+    <Include>
+      <And>
+        <Category>Development</Category>
+        <Not><Category>Game</Category></Not>
+      </And>
+    </Include>
+  </Menu>
+
+  <Menu>
+    <Name>Graphics</Name>
+    <Directory>nashi-graphics.directory</Directory>
+    <Include>
+      <And>
+        <Category>Graphics</Category>
+        <Not><Or><Category>Game</Category><Category>Development</Category></Or></Not>
+      </And>
+    </Include>
+  </Menu>
+
+  <Menu>
+    <Name>Multimedia</Name>
+    <Directory>nashi-multimedia.directory</Directory>
+    <Include>
+      <And>
+        <Or><Category>AudioVideo</Category><Category>Audio</Category><Category>Video</Category></Or>
+        <Not><Or><Category>Game</Category><Category>Development</Category><Category>Graphics</Category></Or></Not>
+      </And>
+    </Include>
+  </Menu>
+
+  <Menu>
+    <Name>Internet</Name>
+    <Directory>nashi-internet.directory</Directory>
+    <Include>
+      <And>
+        <Category>Network</Category>
+        <Not><Or>
+          <Category>Game</Category><Category>Development</Category><Category>Graphics</Category>
+          <Category>AudioVideo</Category><Category>Audio</Category><Category>Video</Category>
+        </Or></Not>
+      </And>
+    </Include>
+  </Menu>
+
+  <Menu>
+    <Name>Office</Name>
+    <Directory>nashi-office.directory</Directory>
+    <Include>
+      <And>
+        <Category>Office</Category>
+        <Not><Or>
+          <Category>Game</Category><Category>Development</Category><Category>Graphics</Category>
+          <Category>AudioVideo</Category><Category>Audio</Category><Category>Video</Category>
+          <Category>Network</Category>
+        </Or></Not>
+      </And>
+    </Include>
+  </Menu>
+
+  <Menu>
+    <Name>Education</Name>
+    <Directory>nashi-education.directory</Directory>
+    <Include>
+      <And>
+        <Category>Education</Category>
+        <Not><Or>
+          <Category>Game</Category><Category>Development</Category><Category>Graphics</Category>
+          <Category>AudioVideo</Category><Category>Audio</Category><Category>Video</Category>
+          <Category>Network</Category><Category>Office</Category>
+        </Or></Not>
+      </And>
+    </Include>
+  </Menu>
+
+  <Menu>
+    <Name>Science</Name>
+    <Directory>nashi-science.directory</Directory>
+    <Include>
+      <And>
+        <Category>Science</Category>
+        <Not><Or>
+          <Category>Game</Category><Category>Development</Category><Category>Graphics</Category>
+          <Category>AudioVideo</Category><Category>Audio</Category><Category>Video</Category>
+          <Category>Network</Category><Category>Office</Category><Category>Education</Category>
+        </Or></Not>
+      </And>
+    </Include>
+  </Menu>
+
+  <Menu>
+    <Name>System</Name>
+    <Directory>nashi-system.directory</Directory>
+    <Include>
+      <And>
+        <Or><Category>Settings</Category><Category>System</Category></Or>
+        <Not><Or>
+          <Category>Game</Category><Category>Development</Category><Category>Graphics</Category>
+          <Category>AudioVideo</Category><Category>Audio</Category><Category>Video</Category>
+          <Category>Network</Category><Category>Office</Category><Category>Education</Category>
+          <Category>Science</Category>
+        </Or></Not>
+      </And>
+    </Include>
+  </Menu>
+
+  <Menu>
+    <Name>Utilities</Name>
+    <Directory>nashi-utilities.directory</Directory>
+    <Include>
+      <And>
+        <Category>Utility</Category>
+        <Not><Or>
+          <Category>Game</Category><Category>Development</Category><Category>Graphics</Category>
+          <Category>AudioVideo</Category><Category>Audio</Category><Category>Video</Category>
+          <Category>Network</Category><Category>Office</Category><Category>Education</Category>
+          <Category>Science</Category><Category>Settings</Category><Category>System</Category>
+        </Or></Not>
+      </And>
+    </Include>
+  </Menu>
+
+  <Menu>
+    <Name>Other</Name>
+    <Directory>nashi-other.directory</Directory>
+    <OnlyUnallocated/>
+    <Include><All/></Include>
+  </Menu>
+</Menu>

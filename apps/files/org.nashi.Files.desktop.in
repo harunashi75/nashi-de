@@ -1,11 +1,14 @@
 [Desktop Entry]
 Type=Application
 Name=Nashi Files
-GenericName=Gestionnaire de fichiers
-Comment=Parcourir et organiser les fichiers
+GenericName=File Manager
+GenericName[fr]=Gestionnaire de fichiers
+Comment=Browse and organize files
+Comment[fr]=Parcourir et organiser les fichiers
 Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-files %u
 Icon=org.nashi.Files
 Categories=System;FileTools;FileManager;Qt;
-Keywords=fichiers;dossiers;explorateur;files;
+Keywords=files;folders;explorer;browser;
+Keywords[fr]=fichiers;dossiers;explorateur;files;
 MimeType=inode/directory;
 StartupWMClass=nashi-files

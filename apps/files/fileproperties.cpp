@@ -90,7 +90,7 @@ void FileProperties::load(const QList<QUrl> &urls)
         if (!needsListing)
             m_bytes = info.size();
     } else {
-        m_name = tr("%1 éléments").arg(items.size());
+        m_name = tr("%n élément(s)", "", int(items.size()));
         m_iconName = QStringLiteral("unknown");
         m_type = tr("Sélection multiple");
         m_showContents = true;
@@ -122,7 +122,7 @@ QString FileProperties::size() const
     const QLocale locale;
     QString text = locale.formattedDataSize(m_bytes);
     if (m_bytes >= 1024)
-        text += tr(" (%1 octets)").arg(locale.toString(m_bytes));
+        text = tr("%1 (%2 octets)").arg(text, locale.toString(m_bytes));
     return m_incomplete ? tr("%1, calcul incomplet").arg(text) : text;
 }
 

@@ -10,7 +10,7 @@ NDialog {
     id: dialog
 
     property string errorText: ""
-    readonly property var accessLevels: ["Aucun accès", "Lecture seule", "Lecture et écriture"]
+    readonly property var accessLevels: [qsTr("Aucun accès"), qsTr("Lecture seule"), qsTr("Lecture et écriture")]
 
     function show(urls) {
         errorText = ""
@@ -22,7 +22,7 @@ NDialog {
     anchors.centerIn: parent
     width: Math.min(parent.width - 28, 430)
     modal: true
-    title: "Propriétés"
+    title: qsTr("Propriétés")
     standardButtons: Dialog.Close
     onClosed: properties.stop()
 
@@ -155,36 +155,36 @@ NDialog {
             }
 
             Card {
-                InfoRow { label: "Type"; value: properties.type }
-                InfoRow { label: "Cible"; value: properties.linkTarget }
-                InfoRow { label: "Emplacement"; value: properties.location }
-                InfoRow { label: "Taille"; value: properties.size }
-                InfoRow { label: "Contenu"; value: properties.contents }
-                InfoRow { label: "Espace disque"; value: properties.freeSpace }
+                InfoRow { label: qsTr("Type"); value: properties.type }
+                InfoRow { label: qsTr("Cible"); value: properties.linkTarget }
+                InfoRow { label: qsTr("Emplacement"); value: properties.location }
+                InfoRow { label: qsTr("Taille"); value: properties.size }
+                InfoRow { label: qsTr("Contenu"); value: properties.contents }
+                InfoRow { label: qsTr("Espace disque"); value: properties.freeSpace }
             }
 
             Card {
                 visible: properties.modified !== ""
-                InfoRow { label: "Modifié"; value: properties.modified }
-                InfoRow { label: "Consulté"; value: properties.accessed }
-                InfoRow { label: "Créé"; value: properties.created }
+                InfoRow { label: qsTr("Modifié"); value: properties.modified }
+                InfoRow { label: qsTr("Consulté"); value: properties.accessed }
+                InfoRow { label: qsTr("Créé"); value: properties.created }
             }
 
             Card {
                 visible: properties.ownerAccess >= 0
 
                 AccessRow {
-                    label: "Propriétaire (" + properties.owner + ")"
+                    label: qsTr("Propriétaire (%1)").arg(properties.owner)
                     who: FileProperties.Owner
                     level: properties.ownerAccess
                 }
                 AccessRow {
-                    label: "Groupe (" + properties.group + ")"
+                    label: qsTr("Groupe (%1)").arg(properties.group)
                     who: FileProperties.Group
                     level: properties.groupAccess
                 }
                 AccessRow {
-                    label: "Autres"
+                    label: qsTr("Autres")
                     who: FileProperties.Others
                     level: properties.otherAccess
                 }
@@ -194,14 +194,14 @@ NDialog {
 
                     Text {
                         Layout.fillWidth: true
-                        text: "Exécutable comme programme"
+                        text: qsTr("Exécutable comme programme")
                         color: Theme.textColor
                         font.pixelSize: 12
                     }
                     NSwitch {
                         enabled: properties.editable
                         checked: properties.executable
-                        Accessible.name: "Exécutable comme programme"
+                        Accessible.name: qsTr("Exécutable comme programme")
                         onToggled: value => {
                             dialog.errorText = ""
                             properties.setExecutable(value)

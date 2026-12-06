@@ -477,7 +477,7 @@ QVariant DirectoryModel::data(const QModelIndex &index, int role) const
         return QMimeDatabase().mimeTypeForFile(entry.name, QMimeDatabase::MatchExtension).iconName();
     case SizeLabel:
         if (entry.bytes == 1)
-            return QStringLiteral("1 octet");
+            return tr("1 octet");
         return entry.bytes < 0 ? QString() : displayLocale.formattedDataSize(entry.bytes);
     case DateLabel:
         return entry.modified.isValid() ? displayLocale.toString(entry.modified, QLocale::ShortFormat) : QString();

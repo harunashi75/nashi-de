@@ -39,7 +39,7 @@ NDialog {
     anchors.centerIn: parent
     width: Math.min(parent.width - 28, 400)
     modal: true
-    title: "Ouvrir « " + itemName + " » avec…"
+    title: qsTr("Ouvrir « %1 » avec…").arg(itemName)
     standardButtons: Dialog.Open | Dialog.Cancel
     onOpened: filter.forceActiveFocus()
     // Le bouton Ouvrir suit le choix en cours
@@ -57,7 +57,7 @@ NDialog {
             id: filter
 
             Layout.fillWidth: true
-            placeholderText: "Rechercher une application…"
+            placeholderText: qsTr("Rechercher une application…")
             Accessible.name: placeholderText
             onAccepted: dialog.launch()
         }
@@ -102,7 +102,7 @@ NDialog {
                     contentItem: Column {
                         Text {
                             visible: row.groupStart
-                            text: row.modelData.recommended ? "Recommandées" : "Autres applications"
+                            text: row.modelData.recommended ? qsTr("Recommandées") : qsTr("Autres applications")
                             color: Theme.mutedTextColor
                             font.pixelSize: Theme.fontSmall
                             font.weight: Font.DemiBold
@@ -148,7 +148,7 @@ NDialog {
                 Text {
                     anchors.centerIn: parent
                     visible: list.count === 0
-                    text: "Aucune application"
+                    text: qsTr("Aucune application")
                     color: Theme.mutedTextColor
                     font.pixelSize: 12
                 }
@@ -170,7 +170,7 @@ NDialog {
 
                 Text {
                     Layout.fillWidth: true
-                    text: "Toujours utiliser pour ce type de fichier"
+                    text: qsTr("Toujours utiliser pour ce type de fichier")
                     color: Theme.textColor
                     font.pixelSize: 12
                     wrapMode: Text.WordWrap
@@ -178,7 +178,7 @@ NDialog {
                 NSwitch {
                     id: remember
 
-                    Accessible.name: "Toujours utiliser pour ce type de fichier"
+                    Accessible.name: qsTr("Toujours utiliser pour ce type de fichier")
                     onToggled: value => checked = value
                 }
             }

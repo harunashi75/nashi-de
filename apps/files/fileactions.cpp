@@ -674,7 +674,7 @@ void FileActions::trash(const QList<QUrl> &urls)
     KIO::FileUndoManager::self()->recordJob(KIO::FileUndoManager::Trash, sources, trashUrl(), job);
     connect(job, &KJob::result, this, &FileActions::trashChanged);
     track(job, sources.size() == 1 ? tr("Élément mis à la corbeille.")
-                                   : tr("%1 éléments mis à la corbeille.").arg(sources.size()));
+                                   : tr("%n élément(s) mis à la corbeille.", "", int(sources.size())));
 }
 
 void FileActions::deletePermanently(const QList<QUrl> &urls)
@@ -731,8 +731,8 @@ void FileActions::copyToClipboard(const QList<QUrl> &urls, bool cut)
     if (sources.size() == 1)
         emit finished(cut ? tr("Élément coupé.") : tr("Élément copié."));
     else
-        emit finished(cut ? tr("%1 éléments coupés.").arg(sources.size())
-                          : tr("%1 éléments copiés.").arg(sources.size()));
+        emit finished(cut ? tr("%n élément(s) coupé(s).", "", int(sources.size()))
+                          : tr("%n élément(s) copié(s).", "", int(sources.size())));
 }
 
 void FileActions::paste(const QUrl &folder)

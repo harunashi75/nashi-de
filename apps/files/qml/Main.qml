@@ -246,7 +246,7 @@ NWindow {
 
         iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
         flat: true
-        Accessible.name: "Menu de Nashi Files"
+        Accessible.name: qsTr("Menu de Nashi Files")
         onClicked: folderMenu.visible ? folderMenu.close() : folderMenu.popup(folderOptions, width - folderMenu.width, height + 8)
     }
 
@@ -268,8 +268,8 @@ NWindow {
                 implicitHeight: 38
                 leftPadding: 12
                 rightPadding: 8
-                placeholderText: "Rechercher…"
-                Accessible.name: "Rechercher dans le dossier actif"
+                placeholderText: qsTr("Rechercher…")
+                Accessible.name: qsTr("Rechercher dans le dossier actif")
                 text: window.directory ? window.directory.search : ""
                 onTextEdited: {
                     if (window.directory)
@@ -293,7 +293,7 @@ NWindow {
                         text: "‹"
                         fontSize: 22
                         textLift: 4
-                        ToolTip.text: "Précédent"
+                        ToolTip.text: qsTr("Précédent")
                         enabled: !!window.directory && window.directory.canGoBack
                         onClicked: window.directory.goBack()
                     }
@@ -302,7 +302,7 @@ NWindow {
                         text: "›"
                         fontSize: 22
                         textLift: 4
-                        ToolTip.text: "Suivant"
+                        ToolTip.text: qsTr("Suivant")
                         enabled: !!window.directory && window.directory.canGoForward
                         onClicked: window.directory.goForward()
                     }
@@ -315,7 +315,7 @@ NWindow {
                         implicitHeight: 32
                         leftPadding: 5
                         rightPadding: 5
-                        Accessible.name: "Chemin du dossier actif"
+                        Accessible.name: qsTr("Chemin du dossier actif")
                         selectByMouse: true
                         background: null
                         text: window.directory ? window.directory.path : ""
@@ -347,8 +347,8 @@ NWindow {
                                 text: "›"
                                 fontSize: 18
                                 textLift: 3
-                                Accessible.name: "Dossiers du chemin"
-                                ToolTip.text: "Dossiers parents"
+                                Accessible.name: qsTr("Dossiers du chemin")
+                                ToolTip.text: qsTr("Dossiers parents")
                                 onClicked: crumbMenu.popup(crumbArrow, 0, crumbArrow.height + 4)
                             }
 
@@ -380,7 +380,7 @@ NWindow {
 
                     PathButton {
                         text: "＋"
-                        ToolTip.text: "Nouveau dossier"
+                        ToolTip.text: qsTr("Nouveau dossier")
                         enabled: window.fileFolder && !FileActions.busy
                         onClicked: window.newEntry(window.directory.folder, false)
                     }
@@ -415,7 +415,7 @@ NWindow {
                         selected: window.paneCount === index + 1
                         Accessible.checkable: true
                         Accessible.checked: selected
-                        Accessible.name: index === 0 ? "Une vue" : (index + 1) + " vues"
+                        Accessible.name: index === 0 ? qsTr("Une vue") : qsTr("%n vue(s)", "", index + 1)
                         ToolTip.text: Accessible.name
                         onClicked: window.setPaneCount(index + 1)
 
@@ -494,7 +494,7 @@ NWindow {
 
                     Text {
                         visible: placeRow.index === 0 || placeRow.systemStart
-                        text: placeRow.index === 0 ? "Dossiers" : "Système"
+                        text: placeRow.index === 0 ? qsTr("Dossiers") : qsTr("Système")
                         color: Theme.mutedTextColor
                         font.pixelSize: Theme.fontSmall
                         font.weight: Font.DemiBold
@@ -646,9 +646,9 @@ NWindow {
                 textFormat: Text.PlainText
                 text: window.statusText !== "" ? window.statusText
                     : FileActions.transfers.length === 1 ? FileActions.transfers[0].label
-                    : FileActions.transfers.length > 1 ? qsTr("%1 transferts en cours").arg(FileActions.transfers.length)
-                    : FileActions.busy ? "Opération en cours…"
-                    : (window.fileFolder && window.directory.showHidden ? "Fichiers cachés visibles" : "")
+                    : FileActions.transfers.length > 1 ? qsTr("%n transfert(s) en cours", "", FileActions.transfers.length)
+                    : FileActions.busy ? qsTr("Opération en cours…")
+                    : (window.fileFolder && window.directory.showHidden ? qsTr("Fichiers cachés visibles") : "")
                 color: window.statusIsError && window.statusText !== ""
                     ? Theme.dangerColor : Theme.mutedTextColor
                 font.pixelSize: 12
@@ -671,7 +671,7 @@ NWindow {
                 visible: FileActions.transfers.length === 1
                 enabled: transfer?.cancellable ?? false
                 implicitHeight: 28
-                text: "Annuler"
+                text: qsTr("Annuler")
                 onClicked: FileActions.cancelTransfer(transfer.id)
             }
 
@@ -764,18 +764,18 @@ NWindow {
         onClosed: viewMenu.close()
 
         FileMenuItem {
-            text: "Ajouter une vue"
+            text: qsTr("Ajouter une vue")
             enabled: window.paneCount < 4
             onTriggered: window.setPaneCount(window.paneCount + 1)
         }
         FileMenuItem {
-            text: "Vue unique"
+            text: qsTr("Vue unique")
             enabled: window.paneCount > 1
             onTriggered: window.setPaneCount(1)
         }
         FileMenuSeparator {}
         FileMenuItem {
-            text: "Nouveau dossier"
+            text: qsTr("Nouveau dossier")
             enabled: window.fileFolder && !FileActions.busy
             onTriggered: window.newEntry(window.directory.folder, false)
         }
@@ -785,7 +785,7 @@ NWindow {
             onTriggered: networkDialog.open()
         }
         FileMenuItem {
-            text: "Ouvrir un dossier…"
+            text: qsTr("Ouvrir un dossier…")
             enabled: !!window.directory
             onTriggered: {
                 openFolderDialog.openFor("folder", window.localFolder
@@ -793,7 +793,7 @@ NWindow {
             }
         }
         FileMenuItem {
-            text: "Actualiser"
+            text: qsTr("Actualiser")
             onTriggered: {
                 for (let i = 0; i < window.paneCount; ++i)
                     panes.itemAt(i)?.directory.reload()
@@ -806,19 +806,19 @@ NWindow {
             onTriggered: FileActions.undo()
         }
         FileMenuItem {
-            text: "Coller"
+            text: qsTr("Coller")
             enabled: window.fileFolder && FileActions.canPaste && FileActions.canStartTransfer
             onTriggered: FileActions.paste(window.directory.folder)
         }
         FileMenuItem {
-            text: "Afficher les fichiers cachés"
+            text: qsTr("Afficher les fichiers cachés")
             checkable: true
             enabled: window.fileFolder
             checked: window.fileFolder && window.directory.showHidden
             onTriggered: window.directory.showHidden = checked
         }
         FileMenuItem {
-            text: "Afficher les miniatures"
+            text: qsTr("Afficher les miniatures")
             checkable: true
             enabled: !!window.current
             checked: !!window.current && window.current.showPreviews
@@ -826,7 +826,7 @@ NWindow {
         }
         ViewMenu {}
         FileMenuItem {
-            text: "Ouvrir dans Nashi Terminal"
+            text: qsTr("Ouvrir dans Nashi Terminal")
             enabled: window.localFolder
             onTriggered: FileActions.openTerminal(window.directory.folder)
         }
@@ -837,7 +837,7 @@ NWindow {
             onTriggered: FileActions.autoMount = checked
         }
         FileMenuItem {
-            text: "Vider la corbeille…"
+            text: qsTr("Vider la corbeille…")
             visible: !!window.directory && window.directory.inTrash
             enabled: !FileActions.busy
             onTriggered: emptyTrashDialog.open()
@@ -848,15 +848,15 @@ NWindow {
     component ViewMenu: NMenu {
         id: viewMenu
 
-        title: "Paramètres d’affichage"
+        title: qsTr("Paramètres d’affichage")
         popupType: Popup.Window
         enabled: !!window.current
 
         readonly property var sortModes: [
-            { label: "Nom", column: DirectoryModel.Name },
-            { label: "Taille", column: DirectoryModel.Size },
-            { label: "Date", column: DirectoryModel.Modified },
-            { label: "Type", column: DirectoryModel.Type }
+            { label: qsTr("Nom"), column: DirectoryModel.Name },
+            { label: qsTr("Taille"), column: DirectoryModel.Size },
+            { label: qsTr("Date"), column: DirectoryModel.Modified },
+            { label: qsTr("Type"), column: DirectoryModel.Type }
         ]
 
         Item {
@@ -871,7 +871,7 @@ NWindow {
 
                 Text {
                     Layout.fillWidth: true
-                    text: "Zoom"
+                    text: qsTr("Zoom")
                     color: Theme.textColor
                     font.pixelSize: WindowMetrics.MenuFontSize
                 }
@@ -883,7 +883,7 @@ NWindow {
                     implicitHeight: 30
                     radius: Theme.radiusMenuItem
                     enabled: !!window.current && window.current.zoom > 0.75
-                    Accessible.name: "Zoom arrière"
+                    Accessible.name: qsTr("Zoom arrière")
                     onClicked: window.zoomBy(-0.25)
                 }
                 Text {
@@ -902,26 +902,26 @@ NWindow {
                     implicitHeight: 30
                     radius: Theme.radiusMenuItem
                     enabled: !!window.current && window.current.zoom < 2
-                    Accessible.name: "Zoom avant"
+                    Accessible.name: qsTr("Zoom avant")
                     onClicked: window.zoomBy(0.25)
                 }
             }
         }
         FileMenuSeparator {}
         FileMenuItem {
-            text: "Icônes"
+            text: qsTr("Icônes")
             checkable: true
             checked: window.current?.viewMode === "icons"
             onTriggered: window.setViewMode("icons")
         }
         FileMenuItem {
-            text: "Compacte"
+            text: qsTr("Compacte")
             checkable: true
             checked: window.current?.viewMode === "compact"
             onTriggered: window.setViewMode("compact")
         }
         FileMenuItem {
-            text: "Détails"
+            text: qsTr("Détails")
             checkable: true
             checked: window.current?.viewMode === "details"
             onTriggered: window.setViewMode("details")
@@ -933,7 +933,7 @@ NWindow {
             delegate: FileMenuItem {
                 required property var modelData
 
-                text: "Trier par " + modelData.label.toLowerCase()
+                text: qsTr("Trier par %1").arg(modelData.label.toLowerCase())
                 checkable: true
                 checked: !!window.directory && window.directory.sortColumn === modelData.column
                 onTriggered: window.chooseSort(modelData.column, window.directory.sortDescending)
@@ -941,13 +941,13 @@ NWindow {
         }
         FileMenuSeparator {}
         FileMenuItem {
-            text: "Ordre croissant"
+            text: qsTr("Ordre croissant")
             checkable: true
             checked: !!window.directory && !window.directory.sortDescending
             onTriggered: window.chooseSort(window.directory.sortColumn, false)
         }
         FileMenuItem {
-            text: "Ordre décroissant"
+            text: qsTr("Ordre décroissant")
             checkable: true
             checked: !!window.directory && window.directory.sortDescending
             onTriggered: window.chooseSort(window.directory.sortColumn, true)
@@ -962,35 +962,35 @@ NWindow {
         property bool local
 
         FileMenuItem {
-            text: "Nouveau fichier…"
+            text: qsTr("Nouveau fichier…")
             visible: !backgroundMenu.inTrash
             enabled: !FileActions.busy
             onTriggered: window.newEntry(backgroundMenu.folder, true)
         }
         FileMenuItem {
-            text: "Nouveau dossier…"
+            text: qsTr("Nouveau dossier…")
             visible: !backgroundMenu.inTrash
             enabled: !FileActions.busy
             onTriggered: window.newEntry(backgroundMenu.folder, false)
         }
         FileMenuItem {
-            text: "Coller"
+            text: qsTr("Coller")
             visible: !backgroundMenu.inTrash
             enabled: FileActions.canPaste && FileActions.canStartTransfer
             onTriggered: FileActions.paste(backgroundMenu.folder)
         }
         FileMenuItem {
-            text: "Ouvrir dans Nashi Terminal"
+            text: qsTr("Ouvrir dans Nashi Terminal")
             visible: backgroundMenu.local
             onTriggered: FileActions.openTerminal(backgroundMenu.folder)
         }
         FileMenuItem {
-            text: "Propriétés…"
+            text: qsTr("Propriétés…")
             visible: backgroundMenu.local
             onTriggered: propertiesDialog.show([backgroundMenu.folder])
         }
         FileMenuItem {
-            text: "Vider la corbeille…"
+            text: qsTr("Vider la corbeille…")
             visible: backgroundMenu.inTrash
             enabled: !FileActions.busy
             onTriggered: emptyTrashDialog.open()
@@ -1010,7 +1010,7 @@ NWindow {
         readonly property bool atTrashRoot: inTrash && source.folder.toString() === FileActions.trashUrl.toString()
 
         FileMenuItem {
-            text: "Ouvrir"
+            text: qsTr("Ouvrir")
             enabled: itemMenu.targets.length === 1
             onTriggered: {
                 if (itemMenu.isDirectory)
@@ -1020,29 +1020,29 @@ NWindow {
             }
         }
         FileMenuItem {
-            text: "Ouvrir avec…"
+            text: qsTr("Ouvrir avec…")
             visible: !itemMenu.isDirectory && (itemMenu.local || itemMenu.inTrash)
             enabled: itemMenu.targets.length === 1
             onTriggered: openWithDialog.show(itemMenu.target, itemMenu.itemName)
         }
         FileMenuItem {
-            text: "Ouvrir dans Nashi Terminal"
+            text: qsTr("Ouvrir dans Nashi Terminal")
             visible: itemMenu.isDirectory && itemMenu.local
             enabled: itemMenu.targets.length === 1
             onTriggered: FileActions.openTerminal(itemMenu.target)
         }
         FileMenuItem {
-            text: "Copier"
+            text: qsTr("Copier")
             visible: !itemMenu.inTrash
             onTriggered: FileActions.copyToClipboard(itemMenu.targets, false)
         }
         FileMenuItem {
-            text: "Couper"
+            text: qsTr("Couper")
             visible: !itemMenu.inTrash
             onTriggered: FileActions.copyToClipboard(itemMenu.targets, true)
         }
         FileMenuItem {
-            text: "Renommer…"
+            text: qsTr("Renommer…")
             visible: !itemMenu.inTrash
             enabled: !FileActions.busy && itemMenu.targets.length === 1
             onTriggered: window.rename(itemMenu.target, itemMenu.itemName)
@@ -1061,13 +1061,13 @@ NWindow {
             onTriggered: FileActions.extractArchive(itemMenu.target)
         }
         FileMenuItem {
-            text: "Mettre à la corbeille…"
+            text: qsTr("Mettre à la corbeille…")
             visible: itemMenu.local
             enabled: !FileActions.busy
             onTriggered: window.trash(itemMenu.targets, itemMenu.itemName)
         }
         FileMenuItem {
-            text: "Restaurer"
+            text: qsTr("Restaurer")
             visible: itemMenu.atTrashRoot
             enabled: !FileActions.busy
             onTriggered: FileActions.restore(itemMenu.targets)
@@ -1079,7 +1079,7 @@ NWindow {
         }
         FileMenuSeparator { visible: itemMenu.local }
         FileMenuItem {
-            text: "Propriétés…"
+            text: qsTr("Propriétés…")
             visible: itemMenu.local
             onTriggered: propertiesDialog.show(itemMenu.targets)
         }
@@ -1088,7 +1088,7 @@ NWindow {
     NFileDialog {
         id: openFolderDialog
 
-        title: "Ouvrir un dossier"
+        title: qsTr("Ouvrir un dossier")
         onChosenUrls: urls => window.directory?.openFolder(urls[0])
     }
 
@@ -1197,7 +1197,7 @@ NWindow {
         anchors.centerIn: parent
         width: Math.min(parent.width - 28, 385)
         modal: true
-        title: operation === "rename" ? "Renommer" : operation === "file" ? "Nouveau fichier" : "Nouveau dossier"
+        title: operation === "rename" ? qsTr("Renommer") : operation === "file" ? qsTr("Nouveau fichier") : qsTr("Nouveau dossier")
         standardButtons: Dialog.Ok | Dialog.Cancel
         onOpened: {
             nameField.forceActiveFocus()
@@ -1214,7 +1214,7 @@ NWindow {
         contentItem: NTextField {
             id: nameField
 
-            placeholderText: "Nom"
+            placeholderText: qsTr("Nom")
             Accessible.name: placeholderText
             onAccepted: nameDialog.accept()
         }
@@ -1229,14 +1229,14 @@ NWindow {
         anchors.centerIn: parent
         width: Math.min(parent.width - 28, 385)
         modal: true
-        title: "Mettre à la corbeille"
+        title: qsTr("Mettre à la corbeille")
         standardButtons: Dialog.Ok | Dialog.Cancel
         onAccepted: FileActions.trash(targets)
         contentItem: Text {
             textFormat: Text.PlainText
             text: trashDialog.targets.length === 1
-                ? "Déplacer « " + trashDialog.itemName + " » vers la corbeille ?"
-                : "Déplacer " + trashDialog.targets.length + " éléments vers la corbeille ?"
+                ? qsTr("Déplacer « %1 » vers la corbeille ?").arg(trashDialog.itemName)
+                : qsTr("Déplacer %n élément(s) vers la corbeille ?", "", trashDialog.targets.length)
             color: Theme.textColor
             wrapMode: Text.WordWrap
         }
@@ -1267,7 +1267,7 @@ NWindow {
             textFormat: Text.PlainText
             text: deleteDialog.targets.length === 1
                 ? qsTr("Supprimer définitivement « %1 » ? Cette action est irréversible.").arg(deleteDialog.itemName)
-                : qsTr("Supprimer définitivement %1 éléments ? Cette action est irréversible.").arg(deleteDialog.targets.length)
+                : qsTr("Supprimer définitivement %n élément(s) ? Cette action est irréversible.", "", deleteDialog.targets.length)
             color: Theme.textColor
             wrapMode: Text.WordWrap
         }
@@ -1279,11 +1279,11 @@ NWindow {
         anchors.centerIn: parent
         width: Math.min(parent.width - 28, 385)
         modal: true
-        title: "Vider la corbeille"
+        title: qsTr("Vider la corbeille")
         standardButtons: Dialog.Ok | Dialog.Cancel
         onAccepted: FileActions.emptyTrash()
         contentItem: Text {
-            text: "Supprimer définitivement tous les éléments de la corbeille ?"
+            text: qsTr("Supprimer définitivement tous les éléments de la corbeille ?")
             color: Theme.textColor
             wrapMode: Text.WordWrap
         }

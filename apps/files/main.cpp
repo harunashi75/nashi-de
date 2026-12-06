@@ -1,5 +1,6 @@
 #include "fileactions.h"
 #include "filelocation.h"
+#include "translations.h"
 
 #include <QApplication>
 #include <QCommandLineParser>
@@ -26,12 +27,15 @@ int main(int argc, char *argv[])
     QIcon::setThemeName(QStringLiteral("Nashi"));
     QIcon::setFallbackThemeName(QStringLiteral("breeze"));
     QQuickStyle::setStyle(QStringLiteral("Basic"));
+    Nashi::loadTranslations(app, QStringLiteral("nashi-files"));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Gestionnaire de fichiers de Nashi"));
+    parser.setApplicationDescription(QCoreApplication::translate("main", "Gestionnaire de fichiers de Nashi"));
     parser.addHelpOption();
-    parser.addOption({QStringLiteral("automount"), QStringLiteral("Surveiller les volumes amovibles pour la session.")});
-    parser.addPositionalArgument(QStringLiteral("dossier"), QStringLiteral("Dossier ou adresse SMB/SFTP à ouvrir."), QStringLiteral("[dossier]"));
+    parser.addOption({QStringLiteral("automount"), QCoreApplication::translate("main", "Surveiller les volumes amovibles pour la session.")});
+    parser.addPositionalArgument(QCoreApplication::translate("main", "dossier"),
+        QCoreApplication::translate("main", "Dossier ou adresse SMB/SFTP à ouvrir."),
+        QCoreApplication::translate("main", "[dossier]"));
     parser.process(app);
 
     if (parser.isSet(QStringLiteral("automount"))) {
@@ -54,7 +58,7 @@ int main(int argc, char *argv[])
         else if (isFileLocation(url) && info.isDir() && info.isReadable() && info.isExecutable())
             location = QUrl::fromLocalFile(info.absoluteFilePath());
         else
-            error = QStringLiteral("Impossible d’ouvrir « %1 ».").arg(url.toDisplayString(QUrl::RemovePassword));
+            error = QCoreApplication::translate("main", "Impossible d’ouvrir « %1 ».").arg(url.toDisplayString(QUrl::RemovePassword));
     }
 
     QQmlApplicationEngine engine;

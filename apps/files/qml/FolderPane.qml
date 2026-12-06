@@ -208,7 +208,7 @@ Rectangle {
         radius: 6
         quiet: !sorted
         text: label + (sorted ? (directory.sortDescending ? " ↓" : " ↑") : "")
-        Accessible.name: label + (sorted ? (directory.sortDescending ? ", tri décroissant" : ", tri croissant") : "")
+        Accessible.name: sorted ? (directory.sortDescending ? qsTr("%1, tri décroissant") : qsTr("%1, tri croissant")).arg(label) : label
         onClicked: pane.sortBy(column)
 
         contentItem: Text {
@@ -289,8 +289,8 @@ Rectangle {
                 implicitWidth: 25
                 implicitHeight: 24
                 quiet: true
-                text: "×"
-                ToolTip.text: "Fermer cette vue"
+                text: qsTr("×")
+                ToolTip.text: qsTr("Fermer cette vue")
                 Accessible.name: ToolTip.text
                 onClicked: pane.closeRequested()
             }
@@ -311,21 +311,21 @@ Rectangle {
             SortHeader {
                 Layout.fillWidth: true
                 column: DirectoryModel.Name
-                label: "Nom"
+                label: qsTr("Nom")
             }
             SortHeader {
                 visible: pane.showSizeColumn
                 Layout.preferredWidth: pane.sizeColumnWidth
                 column: DirectoryModel.Size
-                label: "Taille"
+                label: qsTr("Taille")
                 alignment: Text.AlignRight
             }
             SortHeader {
                 visible: pane.showDateColumn
                 Layout.preferredWidth: pane.dateColumnWidth
                 column: DirectoryModel.Modified
-                label: "Date"
-                ToolTip.text: "Date de modification"
+                label: qsTr("Date")
+                ToolTip.text: qsTr("Date de modification")
             }
             FilesButton {
                 id: otherSort
@@ -335,8 +335,8 @@ Rectangle {
                 implicitHeight: pane.compact ? 23 : 26
                 radius: 6
                 quiet: true
-                text: "Tri ▾"
-                ToolTip.text: "Autres options de tri"
+                text: qsTr("Tri ▾")
+                ToolTip.text: qsTr("Autres options de tri")
                 Accessible.name: ToolTip.text
                 onClicked: sortMenu.open()
 
@@ -349,12 +349,12 @@ Rectangle {
                     NMenuItem {
                         visible: !pane.showSizeColumn
                         height: visible ? implicitHeight : 0
-                        text: "Taille" + (directory.sortColumn === DirectoryModel.Size
+                        text: qsTr("Taille") + (directory.sortColumn === DirectoryModel.Size
                             ? (directory.sortDescending ? " ↓" : " ↑") : "")
                         onTriggered: pane.sortBy(DirectoryModel.Size)
                     }
                     NMenuItem {
-                        text: "Date de modification" + (directory.sortColumn === DirectoryModel.Modified
+                        text: qsTr("Date de modification") + (directory.sortColumn === DirectoryModel.Modified
                             ? (directory.sortDescending ? " ↓" : " ↑") : "")
                         onTriggered: pane.sortBy(DirectoryModel.Modified)
                     }
@@ -758,10 +758,10 @@ Rectangle {
             Layout.fillWidth: true
             Layout.leftMargin: 5
             text: pane.selectedRows.size > 0
-                ? pane.selectedRows.size + (pane.selectedRows.size === 1 ? " élément sélectionné" : " éléments sélectionnés")
-                : grid.count > 0 ? (grid.count + (grid.count === 1 ? " élément" : " éléments"))
-                : directory.search.trim() !== "" ? "0 élément · Aucun résultat"
-                : directory.inTrash ? "0 élément · Corbeille vide" : "0 élément · Dossier vide"
+                ? qsTr("%n élément(s) sélectionné(s)", "", pane.selectedRows.size)
+                : grid.count > 0 ? qsTr("%n élément(s)", "", grid.count)
+                : directory.search.trim() !== "" ? qsTr("0 élément · Aucun résultat")
+                : directory.inTrash ? qsTr("0 élément · Corbeille vide") : qsTr("0 élément · Dossier vide")
             color: Theme.mutedTextColor
             font.pixelSize: 11
             elide: Text.ElideRight

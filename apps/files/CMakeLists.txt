@@ -37,6 +37,8 @@ target_compile_definitions(nashi-files PRIVATE
     NASHI_TERMINAL_BIN="${CMAKE_INSTALL_FULL_BINDIR}/nashi-terminal"
 )
 
+nashi_add_translations(nashi-files)
+
 configure_file(org.nashi.Files.desktop.in org.nashi.Files.desktop @ONLY)
 install(TARGETS nashi-files RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.nashi.Files.desktop" DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)

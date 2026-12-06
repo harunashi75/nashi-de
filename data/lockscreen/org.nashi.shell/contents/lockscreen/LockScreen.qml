@@ -30,6 +30,10 @@ Item {
     property bool shown: false
     property bool busy: false
 
+    // kscreenlocker ne charge pas les catalogues Nashi : français si
+    // l'interface est en français, anglais sinon (même règle que les apps)
+    readonly property bool french: (Qt.locale().uiLanguages[0] ?? "").startsWith("fr")
+
     // Fond Nashi (NWallpaper.qml, copié de kit/ à l'installation), ou
     // l'image choisie dans Réglages › Énergie › Verrouillage
     NWallpaper {
@@ -110,7 +114,7 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             font { family: root.fontFamily; pixelSize: 22 }
             color: root.muted
-            text: Qt.locale().toString(clock.now, "dddd d MMMM")
+            text: Qt.locale().toString(clock.now, root.french ? "dddd d MMMM" : "dddd, MMMM d")
         }
     }
 
@@ -190,7 +194,7 @@ Item {
                 height: 44
                 echoMode: TextInput.Password
                 enabled: !root.busy
-                placeholderText: "Mot de passe"
+                placeholderText: root.french ? "Mot de passe" : "Password"
                 placeholderTextColor: root.muted
                 color: root.ink
                 font { family: root.fontFamily; pixelSize: 16 }
@@ -225,7 +229,8 @@ Item {
                 opacity: root.busy ? 0.6 : 1
                 Text {
                     anchors.centerIn: parent
-                    text: root.busy ? "Vérification…" : "Déverrouiller"
+                    text: root.busy ? (root.french ? "Vérification…" : "Checking…")
+                                   : (root.french ? "Déverrouiller" : "Unlock")
                     color: "#21183d"
                     font { family: root.fontFamily; pixelSize: 16; weight: Font.Medium }
                 }
@@ -274,7 +279,7 @@ Item {
         function onFailed(kind) {
             if (kind !== 0)
                 return
-            root.handleMessage("Mot de passe incorrect")
+            root.handleMessage(root.french ? "Mot de passe incorrect" : "Wrong password")
             root.clearPassword()
             authenticator.startAuthenticating()
             notificationTimer.restart()

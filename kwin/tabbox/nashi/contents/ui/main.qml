@@ -11,6 +11,10 @@ import org.kde.kirigami as Kirigami
 KWin.TabBoxSwitcher {
     id: tabBox
 
+    // KWin ne charge pas les catalogues Nashi : français si l'interface
+    // est en français, anglais sinon (même règle que les apps)
+    readonly property bool french: (Qt.locale().uiLanguages[0] ?? "").startsWith("fr")
+
     SystemPalette {
         id: colors
         colorGroup: SystemPalette.Active
@@ -172,7 +176,7 @@ KWin.TabBoxSwitcher {
                 Text {
                     anchors.centerIn: parent
                     visible: grid.count === 0
-                    text: "Aucune fenêtre"
+                    text: tabBox.french ? "Aucune fenêtre" : "No windows"
                     color: colors.placeholderText
                     font.pixelSize: 14
                 }

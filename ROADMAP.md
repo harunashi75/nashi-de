@@ -328,8 +328,9 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
       - [x] Infrastructure, NashiKit, Calculatrice, Notes, Capture,
             Moniteur, Calendrier, Photos, Média, PDF, Éditeur,
             Archive, Disques, USB, Terminal, Fichiers, Réglages
-      - [ ] Shell (lanceur, dock, panneaux, écran de verrouillage)
-      - [ ] Fichiers `.desktop` (nom générique, commentaire, mots-clés)
+      - [x] Shell (lanceur, dock, panneaux, écran de verrouillage)
+      - [x] Fichiers `.desktop` (nom générique, commentaire, mots-clés)
+      - [ ] Langue de l'ISO live
 - [ ] Accessibilité : navigation au clavier et lecteur d'écran, surtout dans le shell
 - [ ] Découper les gros fichiers (`terminalwindow.cpp`, `apps/files/qml/Main.qml`)
 - [ ] Mesurer la mémoire et le démarrage, surtout le fond animé WebEngine

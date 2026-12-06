@@ -301,7 +301,6 @@ NWindow {
 
                     PathButton {
                         text: "↑"
-                        fontSize: 22
                         ToolTip.text: "Dossier parent"
                         enabled: !!window.directory && window.directory.canGoUp
                         onClicked: window.directory.goUp()

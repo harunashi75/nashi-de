@@ -132,6 +132,11 @@ add_library(nashi-logic STATIC
     # Assistant au premier lancement
     src/welcomestate.h
     src/welcomestate.cpp
+    # Réglages et nashi-install : claviers XKB, mots de passe chiffrés
+    src/services/xkbregistry.h
+    src/services/xkbregistry.cpp
+    src/services/passwordhash.h
+    src/services/passwordhash.cpp
 )
 
 target_include_directories(nashi-logic
@@ -145,6 +150,8 @@ target_link_libraries(nashi-logic
     PUBLIC
         Qt6::Core
         Qt6::DBus
+    PRIVATE
+        crypt
 )
 
 # TaskManager est exposé au QML (qmlsingletons.h) : ses métadonnées

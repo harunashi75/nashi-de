@@ -153,7 +153,6 @@ target_link_libraries(nashi-settings
         Qt6::Concurrent
         Cups::Cups
         KF6::CoreAddons
-        crypt
 )
 
 target_compile_features(nashi-settings PRIVATE cxx_std_20)

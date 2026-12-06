@@ -209,7 +209,7 @@ add_executable(tst_accountsettings tst_accountsettings.cpp
     ${PROJECT_SOURCE_DIR}/apps/settings/accountsettings.h
 )
 target_include_directories(tst_accountsettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
-target_link_libraries(tst_accountsettings PRIVATE Qt6::Test Qt6::DBus Qt6::Gui Qt6::Qml crypt)
+target_link_libraries(tst_accountsettings PRIVATE nashi-logic Qt6::Test Qt6::DBus Qt6::Gui Qt6::Qml)
 add_test(NAME accountsettings COMMAND dbus-run-session -- $<TARGET_FILE:tst_accountsettings>)
 
 add_executable(tst_autostartsettings tst_autostartsettings.cpp

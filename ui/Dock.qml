@@ -20,7 +20,7 @@ Rectangle {
     // Réordonnancement des épinglées : rien n'est enregistré avant le
     // relâchement, les voisines s'écartent seulement à l'écran
     readonly property int pinnedCount:
-        FavoritesManager.favorites.filter(id => id !== settings.desktopId).length
+        FavoritesManager.favorites.length
     readonly property real slot: Theme.dockButtonSize + 8
     property int dragFrom: -1
     property int dragTo: -1
@@ -29,10 +29,10 @@ Rectangle {
     // Épinglées, puis les applications ouvertes qui ne le sont pas.
     // Une chaîne : le Repeater n'est reconstruit que si la liste change.
     readonly property string appIds: {
-        const pinned = FavoritesManager.favorites.filter(id => id !== settings.desktopId)
+        const pinned = FavoritesManager.favorites
         const ids = Array.from(pinned)
         if (ThemeManager.dockShowRunning) {
-            const known = pinned.concat(settings.desktopId, ids).map(id => id.toLowerCase())
+            const known = pinned.concat(ids).map(id => id.toLowerCase())
             for (const window of TaskManager.windows) {
                 const names = [window.desktopFileName, window.resourceClass].filter(name => name !== "")
                 if (names.length === 0 || names.some(name => known.includes(name.toLowerCase())))
@@ -247,44 +247,6 @@ Rectangle {
                             modelData
                         )
                     }
-                }
-            }
-
-            // ========================================================
-            // Nashi Settings (dernier bouton du dock de la maquette)
-            // ========================================================
-
-            DockItem {
-                id: settings
-
-                readonly property string desktopId: "org.nashi.Settings"
-                readonly property var windows: {
-                    const tasks = TaskManager.windows
-                    return TaskManager.windowsForApp(desktopId)
-                }
-
-                iconSource: "qrc:/nashi/icons/org.nashi.Settings.svg"
-                isRunning: windows.length > 0
-                isActive: windows.some(window => window.active)
-                isMinimized: isRunning && windows.every(window => window.minimized)
-                windowCount: windows.length
-                tooltipText: "Nashi Settings"
-
-                accentColor: dockRoot.nashiAccent
-                borderColor: dockRoot.nashiBorder
-
-                onContextRequested: dockRoot.contextRequested(desktopId, tooltipText,
-                    dockRoot.itemCenter(settings))
-
-                onClicked: {
-                    if (windows.length === 0)
-                        AppLauncher.openSettings("")
-                    else if (windows.length > 1)
-                        dockRoot.windowPickerRequested(windows, tooltipText, "", desktopId)
-                    else if (isActive)
-                        TaskManager.minimizeWindow(windows[0].internalId)
-                    else
-                        TaskManager.restoreWindow(windows[0].internalId)
                 }
             }
         }

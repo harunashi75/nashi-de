@@ -1,11 +1,12 @@
 // Écran de verrouillage Nashi : remplace celui de plasma-desktop, que
 // KScreenLocker charge d'après PLASMA_DEFAULT_SHELL (voir startnashi).
 // N'importe que QtQuick et org.kde.kscreenlocker (module de KScreenLocker) :
-// ni Plasma ni NashiKit, que le greeter ne voit pas.
+// ni Plasma ni NashiKit, que le greeter ne voit pas. Le fond vient de
+// NWallpaper.qml, installé à côté de ce fichier.
 //
 // Propriétés lues par KScreenLocker : notification, viewVisible,
 // clearPassword() et notificationRepeated(). Contexte fourni par le
-// greeter : authenticator, wallpaper, kscreenlocker_userName/userImage.
+// greeter : authenticator, config, kscreenlocker_userName/userImage.
 
 import QtQuick
 import QtQuick.Controls
@@ -29,22 +30,20 @@ Item {
     property bool shown: false
     property bool busy: false
 
-    Rectangle {
-        id: backdrop
+    // Fond Nashi (NWallpaper.qml, copié de kit/ à l'installation), ou
+    // l'image choisie dans Réglages › Énergie › Verrouillage
+    NWallpaper {
         anchors.fill: parent
-        color: "#101018"
     }
 
-    // Fond choisi dans Réglages › Énergie › Verrouillage
-    Item {
-        id: wallpaperHost
+    Image {
+        id: chosenImage
         anchors.fill: parent
-        Component.onCompleted: {
-            if (typeof wallpaper !== "undefined" && wallpaper) {
-                wallpaper.parent = wallpaperHost
-                wallpaper.anchors.fill = wallpaperHost
-            }
-        }
+        source: (typeof config !== "undefined" && config && config.wallpaperImage)
+            ? "file://" + config.wallpaperImage : ""
+        fillMode: Image.PreserveAspectCrop
+        asynchronous: true
+        visible: status === Image.Ready
     }
 
     Rectangle {

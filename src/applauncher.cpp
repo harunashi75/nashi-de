@@ -182,16 +182,14 @@ void AppLauncher::openSettings(const QString &page)
 
 void AppLauncher::openWelcome()
 {
-    const QString desktopId = QStringLiteral("org.nashi.Settings");
-    const KService::Ptr service = KService::serviceByDesktopName(desktopId);
-    if (!service) {
-        qWarning() << "Nashi: Nashi Settings introuvable, pas d'assistant d'accueil";
+    // Application à part (org.nashi.Welcome), comme GNOME Tour
+    const QString desktopId = QStringLiteral("org.nashi.Welcome");
+    if (!KService::serviceByDesktopName(desktopId)) {
+        qWarning() << "Nashi: Nashi Welcome introuvable, pas d'assistant d'accueil";
         return;
     }
 
-    auto *job = new KIO::CommandLauncherJob(service->exec() + QStringLiteral(" --welcome"), this);
-    job->setDesktopName(desktopId);
-    job->start();
+    launch(desktopId);
 }
 
 void AppLauncher::openFile(const QString &path)

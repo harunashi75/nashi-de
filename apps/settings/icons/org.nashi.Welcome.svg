@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="tile" x1="6" y1="3" x2="54" y2="61" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#39324f"/>
+      <stop offset="1" stop-color="#20212b"/>
+    </linearGradient>
+    <linearGradient id="star" x1="16" y1="14" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#eee6ff"/>
+      <stop offset="1" stop-color="#b7a8ff"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="3" y="3" width="58" height="58" rx="18" fill="url(#tile)"
+        stroke="#b7a8ff" stroke-opacity=".5" stroke-width="1.5"/>
+  <path d="M32 11c1.4 10.6 4.4 16.8 9.6 20.4C47 35 51.6 36.6 53 37c-1.4.4-6 2-11.4 5.6
+           C36.4 46.200 33.400 52.400 32 53c-1.400-.6-4.400-6.800-9.600-10.400C17 39 12.400 37.400 11 37
+           c1.400-.4 6-2 11.400-5.600C27.600 27.800 30.600 21.600 32 11z"
+        fill="url(#star)" stroke="url(#star)" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

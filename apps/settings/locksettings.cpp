@@ -111,10 +111,14 @@ void LockSettings::setWallpaper(const QString &image)
     KConfigGroup greeter = file->group(u"Greeter"_s);
     KConfigGroup general = imageGroup(file);
     general.deleteEntry("PreviewImage");
+    // Écran de verrouillage Nashi : lit son fond ici (config.xml du paquet)
+    KConfigGroup nashi = greeter.group(u"LnF"_s).group(u"General"_s);
     if (path.isEmpty()) {
+        nashi.deleteEntry("wallpaperImage");
         general.deleteEntry("Image");
         greeter.deleteEntry("WallpaperPlugin");
     } else {
+        nashi.writeEntry("wallpaperImage", path);
         // L'écran de verrouillage tourne sous le même compte : il lit
         // l'image là où elle est
         greeter.writeEntry("WallpaperPlugin", ImagePlugin);

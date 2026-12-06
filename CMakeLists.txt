@@ -462,6 +462,10 @@ install(DIRECTORY kwin/tabbox/nashi
 install(DIRECTORY data/lockscreen/org.nashi.shell
     DESTINATION ${CMAKE_INSTALL_DATADIR}/plasma/shells
 )
+# Même fond que le bureau, dessiné en QML : à n'importe quelle résolution
+install(FILES kit/NWallpaper.qml
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/plasma/shells/org.nashi.shell/contents/lockscreen
+)
 
 # Schémas appliqués aux applications KDE par le changement de thème
 install(FILES

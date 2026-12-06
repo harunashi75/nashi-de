@@ -676,8 +676,6 @@ Rectangle {
 
         NMenuItem {
             text: appMenu.pinned ? "Retirer du dock" : "Épingler au dock"
-            // Nashi Settings a déjà son bouton fixe dans le dock
-            visible: launcherRoot.menuAppId !== "org.nashi.Settings"
             onTriggered: FavoritesManager.toggleFavorite(launcherRoot.menuAppId)
         }
     }

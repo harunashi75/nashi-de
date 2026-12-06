@@ -86,8 +86,6 @@ Rectangle {
         }
 
         MenuAction {
-            // Nashi Settings a son bouton fixe
-            visible: menu.app.id !== "org.nashi.Settings"
             text: FavoritesManager.favorites.includes(menu.app.id) ? "Retirer du dock" : "Épingler au dock"
             onClicked: {
                 const id = menu.app.id

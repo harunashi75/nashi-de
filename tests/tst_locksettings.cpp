@@ -110,6 +110,10 @@ private slots:
                                              .group(u"org.kde.image"_s).group(u"General"_s);
             QCOMPARE(general.readEntry("Image", QString()), u"file:///home/test/Images/lac.jpg"_s);
             QVERIFY(!general.hasKey("PreviewImage"));
+            // Lu par l'écran de verrouillage Nashi
+            QCOMPARE(config.group(u"Greeter"_s).group(u"LnF"_s).group(u"General"_s)
+                         .readEntry("wallpaperImage", QString()),
+                     u"/home/test/Images/lac.jpg"_s);
         }
         QCOMPARE(lock.options().value(u"wallpaper"_s).toString(), u"/home/test/Images/lac.jpg"_s);
 
@@ -117,6 +121,7 @@ private slots:
         {
             KConfig config(path, KConfig::SimpleConfig);
             QVERIFY(!config.group(u"Greeter"_s).hasKey("WallpaperPlugin"));
+            QVERIFY(!config.group(u"Greeter"_s).group(u"LnF"_s).group(u"General"_s).hasKey("wallpaperImage"));
         }
         QCOMPARE(lock.options().value(u"wallpaper"_s).toString(), QString());
     }

@@ -7,7 +7,7 @@ import QtQuick.Layouts
 import NashiKit
 import NashiSettings
 
-// Assistant au premier lancement (nashi-settings --welcome), ouvert par
+// Assistant au premier lancement (nashi-welcome), ouvert par
 // le shell à la première connexion. Chaque choix s'applique tout de
 // suite au bureau, comme dans Réglages. Fermer la fenêtre compte comme
 // « vu » : l'assistant ne revient pas.
@@ -15,7 +15,7 @@ NWindow {
     id: window
 
     title: "Bienvenue dans Nashi"
-    iconSource: "qrc:/nashi/icons/org.nashi.Settings.svg"
+    iconSource: "qrc:/nashi/icons/org.nashi.Welcome.svg"
     glyphSource: "qrc:/qt/qml/NashiKit/icons/app-settings.svg"
     width: 780
     height: 600

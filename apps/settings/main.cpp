@@ -20,15 +20,24 @@ int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
 
-    app.setApplicationName(QStringLiteral("nashi-settings"));
-    app.setApplicationDisplayName(QStringLiteral("Nashi Settings"));
+    // L'assistant du premier lancement est une application à part pour le
+    // bureau : son propre identifiant (org.nashi.Welcome), donc sa propre
+    // icône et son propre bouton dans le dock, comme GNOME Tour. Même
+    // binaire que Réglages, dont il réutilise les pages.
+    const bool welcome = app.arguments().contains(QStringLiteral("--welcome"));
+
+    app.setApplicationName(welcome ? QStringLiteral("nashi-welcome") : QStringLiteral("nashi-settings"));
+    app.setApplicationDisplayName(welcome ? QStringLiteral("Bienvenue dans Nashi")
+                                          : QStringLiteral("Nashi Settings"));
     app.setOrganizationName(QStringLiteral("Nashi"));
     app.setApplicationVersion(QStringLiteral(NASHI_VERSION));
 
-    // Relie la fenêtre à org.nashi.Settings.desktop (icône du dock,
-    // regroupement des fenêtres par le shell)
-    QGuiApplication::setDesktopFileName(QStringLiteral("org.nashi.Settings"));
-    QGuiApplication::setWindowIcon(QIcon(QStringLiteral(":/nashi/icons/org.nashi.Settings.svg")));
+    // Relie la fenêtre à son .desktop (icône du dock, regroupement des
+    // fenêtres par le shell)
+    QGuiApplication::setDesktopFileName(welcome ? QStringLiteral("org.nashi.Welcome")
+                                                : QStringLiteral("org.nashi.Settings"));
+    QGuiApplication::setWindowIcon(QIcon(welcome ? QStringLiteral(":/nashi/icons/org.nashi.Welcome.svg")
+                                                 : QStringLiteral(":/nashi/icons/org.nashi.Settings.svg")));
 
     // Style « Basic » : les apps Nashi dessinent tout elles-mêmes
     // (NashiKit), sans hériter de Breeze.

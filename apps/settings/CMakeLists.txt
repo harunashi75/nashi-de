@@ -132,7 +132,7 @@ qt_add_qml_module(nashi-settings
 qt_add_resources(nashi-settings "nashi_settings_icon"
     PREFIX "/nashi/icons"
     BASE "icons"
-    FILES icons/org.nashi.Settings.svg
+    FILES icons/org.nashi.Settings.svg icons/org.nashi.Welcome.svg
 )
 
 target_link_libraries(nashi-settings
@@ -172,14 +172,21 @@ configure_file(
     @ONLY
 )
 
+configure_file(
+    org.nashi.Welcome.desktop.in
+    ${CMAKE_CURRENT_BINARY_DIR}/org.nashi.Welcome.desktop
+    @ONLY
+)
+
 install(TARGETS nashi-settings
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
 
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.nashi.Settings.desktop
+          ${CMAKE_CURRENT_BINARY_DIR}/org.nashi.Welcome.desktop
     DESTINATION ${CMAKE_INSTALL_DATADIR}/applications
 )
 
-install(FILES icons/org.nashi.Settings.svg
+install(FILES icons/org.nashi.Settings.svg icons/org.nashi.Welcome.svg
     DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps
 )

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Nashi Welcome
+GenericName=Bienvenue
+Comment=Découvrir Nashi et choisir son apparence
+Exec=@NASHI_SETTINGS_BIN_PATH@ --welcome
+Icon=@CMAKE_INSTALL_FULL_DATADIR@/icons/hicolor/scalable/apps/org.nashi.Welcome.svg
+Categories=Utility;Qt;
+Keywords=bienvenue;accueil;découverte;premier;welcome;tour;
+StartupWMClass=nashi-welcome

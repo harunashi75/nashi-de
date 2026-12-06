@@ -70,6 +70,19 @@ void FavoritesManager::load()
     const auto key = QStringLiteral("launcher/favorites");
     if (settings.contains(key)) {
         m_favorites = settings.value(key).toStringList();
+
+        // Nashi Settings avait un bouton fixe dans le dock : il devient une
+        // application épinglée comme les autres, une seule fois. L'utilisateur
+        // qui le retire ensuite ne le revoit plus.
+        const auto migrated = QStringLiteral("launcher/settingsPinned");
+        if (!settings.value(migrated, false).toBool()) {
+            const QString id = QStringLiteral("org.nashi.Settings");
+            if (!m_favorites.contains(id) && KService::serviceByDesktopName(id)) {
+                m_favorites.append(id);
+                settings.setValue(key, m_favorites);
+            }
+            settings.setValue(migrated, true);
+        }
         return;
     }
 
@@ -86,6 +99,7 @@ void FavoritesManager::load()
         { "org.nashi.Editor", "org.kde.kate", "org.gnome.TextEditor" },
         { "org.nashi.Calendar", "org.kde.korganizer", "org.gnome.Calendar" },
         { "org.nashi.Store", "org.kde.discover", "org.gnome.Software" },
+        { "org.nashi.Settings" },
     };
 
     for (const auto &alternatives : suggested) {
@@ -97,6 +111,8 @@ void FavoritesManager::load()
             }
         }
     }
+
+    settings.setValue(QStringLiteral("launcher/settingsPinned"), true);
 }
 
 void FavoritesManager::save()

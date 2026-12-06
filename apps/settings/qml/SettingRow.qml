@@ -7,8 +7,8 @@ import NashiKit
 // gauche, contrôle à droite (interrupteur, bouton…).
 //
 //   SettingRow {
-//       title: "Sourdine"
-//       description: "Coupe le son."
+//       title: qsTr("Sourdine")
+//       description: qsTr("Coupe le son.")
 //       NSwitch { … }
 //   }
 Rectangle {

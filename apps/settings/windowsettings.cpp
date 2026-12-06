@@ -77,7 +77,7 @@ void WindowSettings::findSwitchers()
     // Celui de Nashi d'abord : les autres dépendent de Plasma
     if (found.contains(QStringLiteral("nashi")))
         m_switchers.append(QVariantMap { { QStringLiteral("id"), QStringLiteral("nashi") },
-            { QStringLiteral("label"), QStringLiteral("Nashi (vignettes)") } });
+            { QStringLiteral("label"), tr("Nashi (vignettes)") } });
     for (auto it = found.cbegin(); it != found.cend(); ++it) {
         if (it.key() != QLatin1String("nashi"))
             m_switchers.append(QVariantMap { { QStringLiteral("id"), it.key() }, { QStringLiteral("label"), it.value() } });

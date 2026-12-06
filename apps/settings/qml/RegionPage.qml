@@ -50,21 +50,21 @@ ColumnLayout {
     }
 
     PageHeader {
-        title: "Langue, région et heure"
-        subtitle: "Langue, formats, date, fuseau et synchronisation"
+        title: qsTr("Langue, région et heure")
+        subtitle: qsTr("Langue, formats, date, fuseau et synchronisation")
     }
     ErrorBanner { id: errorBanner }
 
-    SectionLabel { text: "Langue et formats" }
+    SectionLabel { text: qsTr("Langue et formats") }
 
     SettingsGroup {
         SettingRow {
-            title: "Langue système"
-            description: RegionSettings.localeAvailable ? "Le changement s’applique aux nouvelles sessions."
-                : "Service de langue système indisponible."
+            title: qsTr("Langue système")
+            description: RegionSettings.localeAvailable ? qsTr("Le changement s’applique aux nouvelles sessions.")
+                : qsTr("Service de langue système indisponible.")
 
             SettingCombo {
-                Accessible.name: "Langue système"
+                Accessible.name: qsTr("Langue système")
                 enabled: page.editLocale && RegionSettings.locales.length > 0
                 model: page.choices(RegionSettings.locales, RegionSettings.language)
                 selectedId: RegionSettings.language
@@ -74,14 +74,14 @@ ColumnLayout {
 
         SettingRow {
             divider: true
-            title: "Formats régionaux"
-            description: "Dates, nombres, monnaie et unités."
+            title: qsTr("Formats régionaux")
+            description: qsTr("Dates, nombres, monnaie et unités.")
 
             SettingCombo {
-                Accessible.name: "Formats régionaux"
+                Accessible.name: qsTr("Formats régionaux")
                 enabled: page.editLocale
-                model: [{ id: "", label: "Suivre la langue système" }]
-                    .concat(RegionSettings.region === "mixed" ? [{ id: "mixed", label: "Formats personnalisés" }] : [],
+                model: [{ id: "", label: qsTr("Suivre la langue système") }]
+                    .concat(RegionSettings.region === "mixed" ? [{ id: "mixed", label: qsTr("Formats personnalisés") }] : [],
                             page.choices(RegionSettings.locales, RegionSettings.region === "mixed" ? "" : RegionSettings.region))
                 selectedId: RegionSettings.region
                 onChosen: id => RegionSettings.setRegion(id)
@@ -89,19 +89,19 @@ ColumnLayout {
         }
     }
 
-    SectionLabel { text: "Date et heure" }
+    SectionLabel { text: qsTr("Date et heure") }
 
     SettingsGroup {
         SettingRow {
-            title: "Horloge"
+            title: qsTr("Horloge")
             description: RegionSettings.clockAvailable ? page.clock.date + " · " + page.clock.time
-                : "Service de réglage de l’heure indisponible."
+                : qsTr("Service de réglage de l’heure indisponible.")
         }
 
         SettingRow {
             divider: true
-            title: "Fuseau horaire"
-            description: "Recherchez une ville ou un fuseau."
+            title: qsTr("Fuseau horaire")
+            description: qsTr("Recherchez une ville ou un fuseau.")
 
             ColumnLayout {
                 spacing: 4
@@ -111,13 +111,13 @@ ColumnLayout {
                     Layout.preferredWidth: 240
                     inCard: true
                     enabled: page.editClock
-                    placeholderText: "Ex. Toronto"
-                    Accessible.name: "Rechercher un fuseau horaire"
+                    placeholderText: qsTr("Ex. Toronto")
+                    Accessible.name: qsTr("Rechercher un fuseau horaire")
                 }
 
                 SettingCombo {
                     Layout.preferredWidth: 240
-                    Accessible.name: "Fuseau horaire"
+                    Accessible.name: qsTr("Fuseau horaire")
                     enabled: page.editClock && count > 0
                     model: {
                         const query = zoneQuery.text.trim().toLowerCase()
@@ -126,7 +126,7 @@ ColumnLayout {
                         return page.choices(results, RegionSettings.timezone)
                     }
                     selectedId: RegionSettings.timezone
-                    placeholder: "Sélectionner un fuseau"
+                    placeholder: qsTr("Sélectionner un fuseau")
                     onChosen: id => RegionSettings.setTimezone(id)
                 }
             }
@@ -134,12 +134,12 @@ ColumnLayout {
 
         SettingRow {
             divider: true
-            title: "Heure automatique"
-            description: !RegionSettings.canNtp ? "Service de synchronisation indisponible."
-                : !RegionSettings.ntp ? "" : RegionSettings.synchronized ? "Synchronisée" : "Synchronisation en attente"
+            title: qsTr("Heure automatique")
+            description: !RegionSettings.canNtp ? qsTr("Service de synchronisation indisponible.")
+                : !RegionSettings.ntp ? "" : RegionSettings.synchronized ? qsTr("Synchronisée") : qsTr("Synchronisation en attente")
 
             NSwitch {
-                Accessible.name: "Heure automatique"
+                Accessible.name: qsTr("Heure automatique")
                 enabled: page.editClock && RegionSettings.canNtp
                 checked: RegionSettings.ntp
                 onToggled: enabled => RegionSettings.setNtp(enabled)
@@ -149,10 +149,10 @@ ColumnLayout {
         SettingRow {
             divider: true
             visible: RegionSettings.clockAvailable && !RegionSettings.ntp && !page.manual
-            title: "Réglage manuel"
+            title: qsTr("Réglage manuel")
 
             NButton {
-                text: "Modifier"
+                text: qsTr("Modifier")
                 enabled: page.editClock
                 onClicked: {
                     dateField.text = page.clock.date
@@ -165,18 +165,18 @@ ColumnLayout {
 
         SettingRow {
             visible: page.manual
-            title: "Date"
-            description: "AAAA-MM-JJ"
+            title: qsTr("Date")
+            description: qsTr("AAAA-MM-JJ")
             divider: true
-            NTextField { id: dateField; width: 240; Accessible.name: "Date" }
+            NTextField { id: dateField; width: 240; Accessible.name: qsTr("Date") }
         }
 
         SettingRow {
             visible: page.manual
-            title: "Heure locale"
-            description: "HH:MM:SS"
+            title: qsTr("Heure locale")
+            description: qsTr("HH:MM:SS")
             divider: true
-            NTextField { id: timeField; width: 240; Accessible.name: "Heure locale" }
+            NTextField { id: timeField; width: 240; Accessible.name: qsTr("Heure locale") }
         }
 
         ErrorBanner {
@@ -187,12 +187,12 @@ ColumnLayout {
         SettingRow {
             visible: page.manual
             divider: true
-            title: "Modification de l’horloge système"
+            title: qsTr("Modification de l’horloge système")
 
             RowLayout {
-                NButton { text: "Annuler"; onClicked: page.manual = false }
+                NButton { text: qsTr("Annuler"); onClicked: page.manual = false }
                 NButton {
-                    text: "Appliquer"
+                    text: qsTr("Appliquer")
                     primary: true
                     enabled: page.editClock
                     onClicked: RegionSettings.setClock(dateField.text.trim(), timeField.text.trim())

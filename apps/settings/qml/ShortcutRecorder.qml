@@ -11,7 +11,7 @@ Rectangle {
 
     property string sequence: ""
     property bool recording: false
-    property string placeholder: "Ajouter un raccourci"
+    property string placeholder: qsTr("Ajouter un raccourci")
     // Texte affiché tel quel quand plusieurs touches sont déjà réglées
     property string displayed: ""
 
@@ -32,7 +32,7 @@ Rectangle {
         anchors.centerIn: parent
 
         text: recorder.recording
-            ? "Appuyez sur les touches…"
+            ? qsTr("Appuyez sur les touches…")
             : recorder.displayed !== ""
                 ? recorder.displayed
                 : recorder.sequence === ""

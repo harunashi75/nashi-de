@@ -31,7 +31,7 @@ NDialog {
         close()
     }
 
-    title: "Mot de passe de " + (user.realName || user.userName || "")
+    title: qsTr("Mot de passe de %1").arg(user.realName || user.userName || "")
     modal: true
     anchors.centerIn: Overlay.overlay
     width: Math.min(440, parent ? parent.width - 40 : 440)
@@ -45,8 +45,8 @@ NDialog {
             Layout.fillWidth: true
             inCard: true
             echoMode: TextInput.Password
-            placeholderText: "Nouveau mot de passe"
-            Accessible.name: "Nouveau mot de passe"
+            placeholderText: qsTr("Nouveau mot de passe")
+            Accessible.name: qsTr("Nouveau mot de passe")
             onAccepted: confirm.forceActiveFocus()
         }
 
@@ -56,16 +56,16 @@ NDialog {
             Layout.fillWidth: true
             inCard: true
             echoMode: TextInput.Password
-            placeholderText: "Confirmer le mot de passe"
-            Accessible.name: "Confirmer le mot de passe"
+            placeholderText: qsTr("Confirmer le mot de passe")
+            Accessible.name: qsTr("Confirmer le mot de passe")
             onAccepted: dialog.save()
         }
 
         Text {
             Layout.fillWidth: true
 
-            text: !dialog.matches && confirm.text !== "" ? "Les deux mots de passe sont différents."
-                : "Le mot de passe d’un administrateur vous sera demandé."
+            text: !dialog.matches && confirm.text !== "" ? qsTr("Les deux mots de passe sont différents.")
+                : qsTr("Le mot de passe d’un administrateur vous sera demandé.")
             color: !dialog.matches && confirm.text !== "" ? Theme.dangerColor : Theme.mutedTextColor
             font.pixelSize: 12
             wrapMode: Text.WordWrap
@@ -82,12 +82,12 @@ NDialog {
             spacing: 8
 
             NButton {
-                text: "Annuler"
+                text: qsTr("Annuler")
                 onClicked: dialog.close()
             }
             NButton {
                 primary: true
-                text: "Changer"
+                text: qsTr("Changer")
                 enabled: dialog.valid
                 onClicked: dialog.save()
             }

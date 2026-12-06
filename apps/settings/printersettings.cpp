@@ -1,5 +1,6 @@
 #include "printersettings.h"
 
+#include <QCoreApplication>
 #include <QDateTime>
 #include <QFutureWatcher>
 #include <QLocale>
@@ -49,7 +50,7 @@ bool writeTestPage(const QString &path, const QString &printer)
     QPdfWriter pdf(path);
     pdf.setPageSize(QPageSize(QPageSize::A4));
     pdf.setResolution(150);
-    pdf.setTitle(u"Nashi — page de test"_s);
+    pdf.setTitle(QCoreApplication::translate("PrinterSettings", "Nashi — page de test"));
     pdf.setCreator(u"Nashi Settings"_s);
 
     QPainter painter;
@@ -63,13 +64,13 @@ bool writeTestPage(const QString &path, const QString &printer)
     title.setPixelSize(page.width() / 16);
     title.setBold(true);
     painter.setFont(title);
-    painter.drawText(area, Qt::AlignTop | Qt::AlignLeft, u"Page de test"_s);
+    painter.drawText(area, Qt::AlignTop | Qt::AlignLeft, QCoreApplication::translate("PrinterSettings", "Page de test"));
 
     QFont body = painter.font();
     body.setPixelSize(page.width() / 40);
     body.setBold(false);
     painter.setFont(body);
-    const QString details = u"Imprimante : %1\nImprimée le %2\nEnvoyée par Nashi Settings"_s.arg(
+    const QString details = QCoreApplication::translate("PrinterSettings", "Imprimante : %1\nImprimée le %2\nEnvoyée par Nashi Settings").arg(
         printer, QLocale().toString(QDateTime::currentDateTime(), QLocale::ShortFormat));
     area.setTop(area.top() + page.width() / 10);
     painter.drawText(area, Qt::AlignTop | Qt::AlignLeft | Qt::TextWordWrap, details);

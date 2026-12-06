@@ -65,7 +65,7 @@ void GlobalShortcuts::reload()
 {
     const QDBusReply<QList<QStringList>> reply = daemon(u"allMainComponents"_s);
     if (!reply.isValid()) {
-        emit failed(u"Le service des raccourcis globaux ne répond pas."_s);
+        emit failed(tr("Le service des raccourcis globaux ne répond pas."));
         return;
     }
 
@@ -161,14 +161,14 @@ void GlobalShortcuts::apply(const QString &action, const QList<QKeySequence> &ke
         const QDBusReply<QList<KGlobalShortcutInfo>> owners =
             daemon(u"globalShortcutsByKey"_s, { QVariant::fromValue(key), QVariant::fromValue(KGlobalAccel::Equal) });
         if (!owners.isValid()) {
-            emit failed(u"Impossible de vérifier si ces touches sont libres."_s);
+            emit failed(tr("Impossible de vérifier si ces touches sont libres."));
             return;
         }
         const QList<KGlobalShortcutInfo> list = owners.value();
         for (const KGlobalShortcutInfo &owner : list) {
             if (owner.componentUniqueName() == m_component && owner.uniqueName() == action)
                 continue;
-            emit failed(u"« %1 » est déjà utilisé par : %2 — %3."_s.arg(key.toString(QKeySequence::NativeText),
+            emit failed(tr("« %1 » est déjà utilisé par : %2 — %3.").arg(key.toString(QKeySequence::NativeText),
                 owner.friendlyName(), owner.componentFriendlyName()));
             return;
         }
@@ -177,7 +177,7 @@ void GlobalShortcuts::apply(const QString &action, const QList<QKeySequence> &ke
     const QStringList actionId { m_component, found->id, found->componentLabel, found->label };
     const QDBusMessage reply = daemon(u"setForeignShortcutKeys"_s, { actionId, QVariant::fromValue(keys) });
     if (reply.type() == QDBusMessage::ErrorMessage)
-        emit failed(u"Le raccourci n’a pas pu être enregistré."_s);
+        emit failed(tr("Le raccourci n’a pas pu être enregistré."));
     // Relu : l'affichage montre ce que le service a retenu
     loadActions();
 }

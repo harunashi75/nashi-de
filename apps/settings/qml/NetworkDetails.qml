@@ -43,23 +43,23 @@ ColumnLayout {
 
     NFileDialog {
         id: vpnFile
-        title: "Importer un profil VPN"
+        title: qsTr("Importer un profil VPN")
         patterns: ["*.ovpn", "*.conf"]
         onChosenUrls: urls => NetworkSettings.importVpn(urls[0])
     }
 
-    SectionLabel { text: "Connexion" }
+    SectionLabel { text: qsTr("Connexion") }
 
     SettingsGroup {
         SettingRow {
-            title: NetworkSettings.connections.length > 0 ? "Connexion active" : "Aucune connexion active"
+            title: NetworkSettings.connections.length > 0 ? qsTr("Connexion active") : qsTr("Aucune connexion active")
             description: section.details.device
                 ? section.details.type + " · " + section.details.device : ""
 
             SettingCombo {
                 visible: NetworkSettings.connections.length > 0
                 enabled: !NetworkSettings.busy
-                Accessible.name: "Connexion active"
+                Accessible.name: qsTr("Connexion active")
                 model: NetworkSettings.connections
                 selectedId: NetworkSettings.selected
                 onChosen: id => NetworkSettings.select(id)
@@ -68,11 +68,11 @@ ColumnLayout {
 
         Repeater {
             model: [
-                { key: "ipv4", title: "Adresse IPv4" },
-                { key: "ipv6", title: "Adresse IPv6" },
-                { key: "IP4.GATEWAY", title: "Passerelle IPv4" },
-                { key: "IP6.GATEWAY", title: "Passerelle IPv6" },
-                { key: "dns", title: "Serveurs DNS utilisés" }
+                { key: "ipv4", title: qsTr("Adresse IPv4") },
+                { key: "ipv6", title: qsTr("Adresse IPv6") },
+                { key: "IP4.GATEWAY", title: qsTr("Passerelle IPv4") },
+                { key: "IP6.GATEWAY", title: qsTr("Passerelle IPv6") },
+                { key: "dns", title: qsTr("Serveurs DNS utilisés") }
             ]
 
             SettingRow {
@@ -87,11 +87,11 @@ ColumnLayout {
         SettingRow {
             visible: !!section.details.id && section.details.dnsEditable && (section.ipv4Enabled || section.ipv6Enabled)
             divider: true
-            title: "DNS du profil"
-            description: "Les serveurs manuels peuvent compléter ou remplacer ceux du réseau."
+            title: qsTr("DNS du profil")
+            description: qsTr("Les serveurs manuels peuvent compléter ou remplacer ceux du réseau.")
 
             NButton {
-                text: section.editingDns ? "Annuler" : "Modifier"
+                text: section.editingDns ? qsTr("Annuler") : qsTr("Modifier")
                 enabled: !NetworkSettings.busy
                 onClicked: {
                     if (section.editingDns) {
@@ -110,12 +110,12 @@ ColumnLayout {
         SettingRow {
             visible: section.editingDns && section.ipv4Enabled
             divider: true
-            title: "Accepter les DNS IPv4 du réseau"
+            title: qsTr("Accepter les DNS IPv4 du réseau")
 
             NSwitch {
                 id: auto4
                 enabled: !NetworkSettings.busy
-                Accessible.name: "Accepter les DNS IPv4 du réseau"
+                Accessible.name: qsTr("Accepter les DNS IPv4 du réseau")
                 onToggled: value => checked = value
             }
         }
@@ -123,26 +123,26 @@ ColumnLayout {
         SettingRow {
             visible: section.editingDns && section.ipv4Enabled
             divider: true
-            title: "Serveurs DNS IPv4 manuels"
+            title: qsTr("Serveurs DNS IPv4 manuels")
 
             NTextField {
                 id: dns4
                 enabled: !NetworkSettings.busy
                 width: 240
-                placeholderText: "Ex. 1.1.1.1, 9.9.9.9"
-                Accessible.name: "Serveurs DNS IPv4 manuels"
+                placeholderText: qsTr("Ex. 1.1.1.1, 9.9.9.9")
+                Accessible.name: qsTr("Serveurs DNS IPv4 manuels")
             }
         }
 
         SettingRow {
             visible: section.editingDns && section.ipv6Enabled
             divider: true
-            title: "Accepter les DNS IPv6 du réseau"
+            title: qsTr("Accepter les DNS IPv6 du réseau")
 
             NSwitch {
                 id: auto6
                 enabled: !NetworkSettings.busy
-                Accessible.name: "Accepter les DNS IPv6 du réseau"
+                Accessible.name: qsTr("Accepter les DNS IPv6 du réseau")
                 onToggled: value => checked = value
             }
         }
@@ -150,14 +150,14 @@ ColumnLayout {
         SettingRow {
             visible: section.editingDns && section.ipv6Enabled
             divider: true
-            title: "Serveurs DNS IPv6 manuels"
+            title: qsTr("Serveurs DNS IPv6 manuels")
 
             NTextField {
                 id: dns6
                 enabled: !NetworkSettings.busy
                 width: 240
-                placeholderText: "Ex. 2606:4700:4700::1111"
-                Accessible.name: "Serveurs DNS IPv6 manuels"
+                placeholderText: qsTr("Ex. 2606:4700:4700::1111")
+                Accessible.name: qsTr("Serveurs DNS IPv6 manuels")
             }
         }
 
@@ -169,10 +169,10 @@ ColumnLayout {
         SettingRow {
             visible: section.editingDns
             divider: true
-            title: "Appliquer les DNS au profil"
+            title: qsTr("Appliquer les DNS au profil")
 
             NButton {
-                text: NetworkSettings.busy ? "Application…" : "Enregistrer"
+                text: NetworkSettings.busy ? qsTr("Application…") : qsTr("Enregistrer")
                 primary: true
                 enabled: !NetworkSettings.busy
                 onClicked: NetworkSettings.saveDns(section.editingId, auto4.checked, dns4.text, auto6.checked, dns6.text)
@@ -189,17 +189,17 @@ ColumnLayout {
         }
     }
 
-    SectionLabel { text: "VPN" }
+    SectionLabel { text: qsTr("VPN") }
     ErrorBanner { id: vpnError }
 
     SettingsGroup {
         SettingRow {
-            title: "Profils VPN"
-            description: !NetworkSettings.available ? "Configuration NetworkManager indisponible."
-                : NetworkSettings.vpns.length === 0 ? "Aucun profil VPN enregistré." : ""
+            title: qsTr("Profils VPN")
+            description: !NetworkSettings.available ? qsTr("Configuration NetworkManager indisponible.")
+                : NetworkSettings.vpns.length === 0 ? qsTr("Aucun profil VPN enregistré.") : ""
 
             NButton {
-                text: "Importer"
+                text: qsTr("Importer")
                 enabled: NetworkSettings.available && !NetworkSettings.busy
                 onClicked: vpnFile.openFor("open", "")
             }
@@ -213,11 +213,11 @@ ColumnLayout {
                 required property var modelData
                 divider: true
                 title: modelData.label
-                description: modelData.type + " · " + (modelData.transition ? "Transition en cours"
-                    : modelData.active ? "Connecté" : "Déconnecté")
+                description: modelData.type + " · " + (modelData.transition ? qsTr("Transition en cours")
+                    : modelData.active ? qsTr("Connecté") : qsTr("Déconnecté"))
 
                 NButton {
-                    text: vpn.modelData.active ? "Déconnecter" : "Connecter"
+                    text: vpn.modelData.active ? qsTr("Déconnecter") : "Connecter"
                     enabled: !NetworkSettings.busy && !vpn.modelData.transition
                     onClicked: NetworkSettings.changeVpn(vpn.modelData.id, !vpn.modelData.active)
                 }

@@ -13,20 +13,20 @@ ColumnLayout {
     spacing: 10
 
     PageHeader {
-        title: "Fenêtres"
-        subtitle: "Changement de fenêtre, mosaïque, effets et règles"
+        title: qsTr("Fenêtres")
+        subtitle: qsTr("Changement de fenêtre, mosaïque, effets et règles")
     }
 
-    SectionLabel { text: "Changer de fenêtre (Alt+Tab)" }
+    SectionLabel { text: qsTr("Changer de fenêtre (Alt+Tab)") }
 
     SettingsGroup {
         SettingRow {
-            title: "Présentation"
-            description: page.options.switcher === "nashi" ? "Vignettes des fenêtres, aux couleurs de Nashi."
-                : "Sélecteur de KDE : il dépend de Plasma."
+            title: qsTr("Présentation")
+            description: page.options.switcher === "nashi" ? qsTr("Vignettes des fenêtres, aux couleurs de Nashi.")
+                : qsTr("Sélecteur de KDE : il dépend de Plasma.")
 
             SettingCombo {
-                Accessible.name: "Présentation du sélecteur de fenêtres"
+                Accessible.name: qsTr("Présentation du sélecteur de fenêtres")
                 model: WindowSettings.switchers
                 selectedId: page.options.switcher ?? ""
                 placeholder: page.options.switcher ?? ""
@@ -36,11 +36,11 @@ ColumnLayout {
 
         SettingRow {
             divider: true
-            title: "Fenêtres de tous les espaces de travail"
-            description: "Sinon, seulement celles de l’espace courant."
+            title: qsTr("Fenêtres de tous les espaces de travail")
+            description: qsTr("Sinon, seulement celles de l’espace courant.")
 
             NSwitch {
-                Accessible.name: "Fenêtres de tous les espaces de travail"
+                Accessible.name: qsTr("Fenêtres de tous les espaces de travail")
                 checked: page.options.allDesktops === true
                 onToggled: value => WindowSettings.setOption("allDesktops", value)
             }
@@ -48,25 +48,25 @@ ColumnLayout {
 
         SettingRow {
             divider: true
-            title: "Une seule fenêtre par application"
+            title: qsTr("Une seule fenêtre par application")
 
             NSwitch {
-                Accessible.name: "Une seule fenêtre par application"
+                Accessible.name: qsTr("Une seule fenêtre par application")
                 checked: page.options.onePerApp === true
                 onToggled: value => WindowSettings.setOption("onePerApp", value)
             }
         }
     }
 
-    SectionLabel { text: "Mosaïque" }
+    SectionLabel { text: qsTr("Mosaïque") }
 
     SettingsGroup {
         SettingRow {
-            title: "Agrandir en glissant vers le haut"
-            description: "Déposer une fenêtre contre le haut de l’écran l’agrandit."
+            title: qsTr("Agrandir en glissant vers le haut")
+            description: qsTr("Déposer une fenêtre contre le haut de l’écran l’agrandit.")
 
             NSwitch {
-                Accessible.name: "Agrandir en glissant vers le haut"
+                Accessible.name: qsTr("Agrandir en glissant vers le haut")
                 checked: page.options.edgeMaximize === true
                 onToggled: value => WindowSettings.setOption("edgeMaximize", value)
             }
@@ -74,11 +74,11 @@ ColumnLayout {
 
         SettingRow {
             divider: true
-            title: "Ancrer sur les côtés et dans les coins"
-            description: "Déposer une fenêtre contre un bord lui donne la moitié ou le quart de l’écran."
+            title: qsTr("Ancrer sur les côtés et dans les coins")
+            description: qsTr("Déposer une fenêtre contre un bord lui donne la moitié ou le quart de l’écran.")
 
             NSwitch {
-                Accessible.name: "Ancrer sur les côtés et dans les coins"
+                Accessible.name: qsTr("Ancrer sur les côtés et dans les coins")
                 checked: page.options.edgeTiling === true
                 onToggled: value => WindowSettings.setOption("edgeTiling", value)
             }
@@ -86,21 +86,20 @@ ColumnLayout {
 
         SettingRow {
             divider: true
-            title: "Au clavier"
-            description: "Meta+← ou → : moitié de l’écran · Meta+↑ : agrandir\n"
-                + "Meta+T : dessiner sa propre mosaïque · Maj en glissant : placer dans une case"
+            title: qsTr("Au clavier")
+            description: qsTr("Meta+← ou → : moitié de l’écran · Meta+↑ : agrandir\nMeta+T : dessiner sa propre mosaïque · Maj en glissant : placer dans une case")
         }
     }
 
-    SectionLabel { text: "Effets" }
+    SectionLabel { text: qsTr("Effets") }
 
     SettingsGroup {
         SettingRow {
-            title: "Coin actif"
-            description: "La souris dans le coin en haut à gauche ouvre la vue d’ensemble."
+            title: qsTr("Coin actif")
+            description: qsTr("La souris dans le coin en haut à gauche ouvre la vue d’ensemble.")
 
             NSwitch {
-                Accessible.name: "Coin actif"
+                Accessible.name: qsTr("Coin actif")
                 checked: page.options.hotCorner === true
                 onToggled: value => WindowSettings.setOption("hotCorner", value)
             }
@@ -108,10 +107,10 @@ ColumnLayout {
 
         SettingRow {
             divider: true
-            title: "Flou derrière les surfaces transparentes"
+            title: qsTr("Flou derrière les surfaces transparentes")
 
             NSwitch {
-                Accessible.name: "Flou"
+                Accessible.name: qsTr("Flou")
                 checked: page.options.blur === true
                 onToggled: value => WindowSettings.setOption("blur", value)
             }
@@ -119,11 +118,11 @@ ColumnLayout {
 
         SettingRow {
             divider: true
-            title: "Secouer la souris pour la retrouver"
-            description: "Le pointeur grossit un instant."
+            title: qsTr("Secouer la souris pour la retrouver")
+            description: qsTr("Le pointeur grossit un instant.")
 
             NSwitch {
-                Accessible.name: "Secouer la souris pour la retrouver"
+                Accessible.name: qsTr("Secouer la souris pour la retrouver")
                 checked: page.options.shakecursor === true
                 onToggled: value => WindowSettings.setOption("shakecursor", value)
             }
@@ -131,11 +130,11 @@ ColumnLayout {
 
         SettingRow {
             divider: true
-            title: "Réduire en lampe magique"
-            description: "La fenêtre s’écoule vers le dock au lieu de rétrécir."
+            title: qsTr("Réduire en lampe magique")
+            description: qsTr("La fenêtre s’écoule vers le dock au lieu de rétrécir.")
 
             NSwitch {
-                Accessible.name: "Réduire en lampe magique"
+                Accessible.name: qsTr("Réduire en lampe magique")
                 checked: page.options.magiclamp === true
                 onToggled: value => WindowSettings.setOption("magiclamp", value)
             }
@@ -143,30 +142,30 @@ ColumnLayout {
 
         SettingRow {
             divider: true
-            title: "Fenêtres élastiques"
-            description: "Les fenêtres ondulent quand on les déplace."
+            title: qsTr("Fenêtres élastiques")
+            description: qsTr("Les fenêtres ondulent quand on les déplace.")
 
             NSwitch {
-                Accessible.name: "Fenêtres élastiques"
+                Accessible.name: qsTr("Fenêtres élastiques")
                 checked: page.options.wobbly === true
                 onToggled: value => WindowSettings.setOption("wobbly", value)
             }
         }
     }
 
-    SectionLabel { text: "Règles des applications" }
+    SectionLabel { text: qsTr("Règles des applications") }
 
     WindowRuleDialog { id: ruleDialog }
 
     SettingsGroup {
         SettingRow {
-            title: "Règles"
+            title: qsTr("Règles")
             description: WindowRules.rules.length === 0
-                ? "Par exemple : garder une app au premier plan, ou l’ouvrir sur un espace donné."
-                : WindowRules.rules.length + (WindowRules.rules.length === 1 ? " règle" : " règles")
+                ? qsTr("Par exemple : garder une app au premier plan, ou l’ouvrir sur un espace donné.")
+                : qsTr("%n règle(s)", "", WindowRules.rules.length)
 
             NButton {
-                text: "＋ Ajouter"
+                text: qsTr("＋ Ajouter")
                 onClicked: ruleDialog.edit({})
             }
         }
@@ -179,8 +178,8 @@ ColumnLayout {
 
                 required property var modelData
                 readonly property var labels: ({
-                    above: "premier plan", maximize: "agrandie", fullscreen: "plein écran",
-                    noborder: "sans barre de titre", skiptaskbar: "hors du dock"
+                    above: qsTr("premier plan"), maximize: qsTr("agrandie"), fullscreen: qsTr("plein écran"),
+                    noborder: qsTr("sans barre de titre"), skiptaskbar: qsTr("hors du dock")
                 })
 
                 divider: true
@@ -189,20 +188,20 @@ ColumnLayout {
                     const parts = Object.keys(labels).filter(key => modelData[key] === true).map(key => labels[key])
                     if (modelData.desktop !== "") {
                         const target = WindowRules.desktops.find(entry => entry.id === modelData.desktop)
-                        parts.push("sur " + (target ? target.label : "un autre espace"))
+                        parts.push(target ? qsTr("sur %1").arg(target.label) : qsTr("sur un autre espace"))
                     }
-                    return parts.length > 0 ? parts.join(" · ") : "Règle avancée (faite dans Plasma)"
+                    return parts.length > 0 ? parts.join(" · ") : qsTr("Règle avancée (faite dans Plasma)")
                 }
 
                 Row {
                     spacing: 8
 
                     NButton {
-                        text: "Modifier"
+                        text: qsTr("Modifier")
                         onClicked: ruleDialog.edit(ruleRow.modelData)
                     }
                     NButton {
-                        text: "Supprimer"
+                        text: qsTr("Supprimer")
                         onClicked: WindowRules.remove(ruleRow.modelData.id)
                     }
                 }

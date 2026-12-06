@@ -1,10 +1,13 @@
 [Desktop Entry]
 Type=Application
 Name=Nashi Welcome
-GenericName=Bienvenue
-Comment=Découvrir Nashi et choisir son apparence
+GenericName=Welcome
+GenericName[fr]=Bienvenue
+Comment=Discover Nashi and choose its look
+Comment[fr]=Découvrir Nashi et choisir son apparence
 Exec=@NASHI_SETTINGS_BIN_PATH@ --welcome
 Icon=org.nashi.Welcome
 Categories=Utility;Qt;
-Keywords=bienvenue;accueil;découverte;premier;welcome;tour;
+Keywords=tour;getting started;first run;introduction;
+Keywords[fr]=accueil;découverte;premier;welcome;tour;
 StartupWMClass=nashi-welcome

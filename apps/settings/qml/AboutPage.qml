@@ -11,8 +11,8 @@ ColumnLayout {
     spacing: 10
 
     PageHeader {
-        title: "À propos"
-        subtitle: "Version, informations système"
+        title: qsTr("À propos")
+        subtitle: qsTr("Version, informations système")
     }
 
     NCard {
@@ -31,7 +31,7 @@ ColumnLayout {
 
                 Text {
                     anchors.centerIn: parent
-                    text: "N"
+                    text: qsTr("N")
                     color: Theme.accentTextColor
                     font.pixelSize: 30
                     font.bold: true
@@ -50,8 +50,7 @@ ColumnLayout {
                 }
 
                 Text {
-                    text: "Version " + SystemInfo.nashiVersion
-                        + " · KWin + Qt " + SystemInfo.qtVersion
+                    text: qsTr("Version %1 · KWin + Qt %2").arg(SystemInfo.nashiVersion).arg(SystemInfo.qtVersion)
                     color: Theme.mutedTextColor
                     font.pixelSize: 13
                 }
@@ -60,7 +59,7 @@ ColumnLayout {
     }
 
     SectionLabel {
-        text: "Cet ordinateur"
+        text: qsTr("Cet ordinateur")
     }
 
     NCard {
@@ -70,12 +69,12 @@ ColumnLayout {
 
         Repeater {
             model: [
-                { label: "Système", value: SystemInfo.osName },
-                { label: "Noyau", value: SystemInfo.kernel },
-                { label: "Nom de la machine", value: SystemInfo.hostName },
-                { label: "Utilisateur", value: SystemInfo.userName },
-                { label: "Processeur", value: SystemInfo.cpuModel },
-                { label: "Mémoire", value: SystemInfo.memory }
+                { label: qsTr("Système"), value: SystemInfo.osName },
+                { label: qsTr("Noyau"), value: SystemInfo.kernel },
+                { label: qsTr("Nom de la machine"), value: SystemInfo.hostName },
+                { label: qsTr("Utilisateur"), value: SystemInfo.userName },
+                { label: qsTr("Processeur"), value: SystemInfo.cpuModel },
+                { label: qsTr("Mémoire"), value: SystemInfo.memory }
             ]
 
             delegate: Item {
@@ -125,15 +124,15 @@ ColumnLayout {
         }
     }
 
-    SectionLabel { text: "Premiers pas" }
+    SectionLabel { text: qsTr("Premiers pas") }
 
     SettingsGroup {
         SettingRow {
-            title: "Assistant d’accueil"
-            description: "Apparence, fond d’écran, clavier et raccourcis utiles."
+            title: qsTr("Assistant d’accueil")
+            description: qsTr("Apparence, fond d’écran, clavier et raccourcis utiles.")
 
             NButton {
-                text: "Ouvrir"
+                text: qsTr("Ouvrir")
                 onClicked: WelcomeSettings.openWelcome()
             }
         }

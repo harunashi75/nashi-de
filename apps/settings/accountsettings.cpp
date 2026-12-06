@@ -166,25 +166,26 @@ QString AccountSettings::errorText(const QString &action, const QString &dbusErr
 {
     if (dbusError.endsWith(u".PermissionDenied"_s) || dbusError.endsWith(u".AccessDenied"_s)
         || dbusError.endsWith(u".InteractiveAuthorizationRequired"_s))
-        return u"Autorisation refusée : il faut le mot de passe d’un administrateur."_s;
+        return tr("Autorisation refusée : il faut le mot de passe d’un administrateur.");
     if (dbusError.endsWith(u".UserExists"_s))
-        return u"Ce nom d’utilisateur est déjà pris."_s;
+        return tr("Ce nom d’utilisateur est déjà pris.");
     if (dbusError.endsWith(u".UserDoesNotExist"_s))
-        return u"Ce compte n’existe plus."_s;
+        return tr("Ce compte n’existe plus.");
     if (dbusError == u"org.freedesktop.DBus.Error.ServiceUnknown"_s
         || dbusError == u"org.freedesktop.DBus.Error.NoReply"_s)
-        return u"Le service des comptes (AccountsService) ne répond pas."_s;
+        return tr("Le service des comptes (AccountsService) ne répond pas.");
 
-    const QMap<QString, QString> what = {
-        { u"realName"_s, u"Impossible de changer le nom"_s },
-        { u"password"_s, u"Impossible de changer le mot de passe"_s },
-        { u"admin"_s, u"Impossible de changer le type de compte"_s },
-        { u"picture"_s, u"Impossible de changer la photo"_s },
-        { u"create"_s, u"Impossible de créer le compte"_s },
-        { u"delete"_s, u"Impossible de supprimer le compte"_s },
+    // Phrases entières, avec ou sans détail : « Impossible de … : détail »
+    const QMap<QString, std::pair<QString, QString>> what = {
+        { u"realName"_s, { tr("Impossible de changer le nom."), tr("Impossible de changer le nom : %1") } },
+        { u"password"_s, { tr("Impossible de changer le mot de passe."), tr("Impossible de changer le mot de passe : %1") } },
+        { u"admin"_s, { tr("Impossible de changer le type de compte."), tr("Impossible de changer le type de compte : %1") } },
+        { u"picture"_s, { tr("Impossible de changer la photo."), tr("Impossible de changer la photo : %1") } },
+        { u"create"_s, { tr("Impossible de créer le compte."), tr("Impossible de créer le compte : %1") } },
+        { u"delete"_s, { tr("Impossible de supprimer le compte."), tr("Impossible de supprimer le compte : %1") } },
     };
-    const QString start = what.value(action, u"Échec"_s);
-    return detail.isEmpty() ? start + u"."_s : start + u" : "_s + detail;
+    const auto message = what.value(action, { tr("Échec."), tr("Échec : %1") });
+    return detail.isEmpty() ? message.first : message.second.arg(detail);
 }
 
 void AccountSettings::setRealName(const QString &path, const QString &realName)
@@ -196,7 +197,7 @@ void AccountSettings::setPassword(const QString &path, const QString &password)
 {
     const QString hash = hashPassword(password);
     if (hash.isEmpty()) {
-        emit failed(u"Impossible de chiffrer le mot de passe."_s);
+        emit failed(tr("Impossible de chiffrer le mot de passe."));
         return;
     }
     call(path, UserInterface, u"SetPassword"_s, { hash, QString() }, u"password"_s);
@@ -211,7 +212,7 @@ void AccountSettings::setPicture(const QString &path, const QUrl &image)
 {
     QImage picture(image.isLocalFile() ? image.toLocalFile() : image.toString());
     if (picture.isNull()) {
-        emit failed(u"Impossible de lire cette image."_s);
+        emit failed(tr("Impossible de lire cette image."));
         return;
     }
 
@@ -226,7 +227,7 @@ void AccountSettings::setPicture(const QString &path, const QUrl &image)
     QDir().mkpath(dir);
     const QString file = dir + u"/account-picture-"_s + QString::number(qHash(path)) + u".png"_s;
     if (!picture.save(file, "PNG")) {
-        emit failed(u"Impossible de préparer la photo."_s);
+        emit failed(tr("Impossible de préparer la photo."));
         return;
     }
     call(path, UserInterface, u"SetIconFile"_s, { file }, u"picture"_s);
@@ -242,7 +243,7 @@ void AccountSettings::createUser(const QString &userName, const QString &realNam
     }
     const QString hash = hashPassword(password);
     if (hash.isEmpty()) {
-        emit failed(u"Impossible de chiffrer le mot de passe."_s);
+        emit failed(tr("Impossible de chiffrer le mot de passe."));
         return;
     }
 
@@ -261,7 +262,7 @@ void AccountSettings::deleteUser(const QString &path, bool removeFiles)
         if (user.value(u"path"_s).toString() != path)
             continue;
         if (user.value(u"current"_s).toBool()) {
-            emit failed(u"Le compte de la session ne peut pas être supprimé."_s);
+            emit failed(tr("Le compte de la session ne peut pas être supprimé."));
             return;
         }
         call(ManagerPath, ManagerInterface, u"DeleteUser"_s,
@@ -274,14 +275,14 @@ void AccountSettings::deleteUser(const QString &path, bool removeFiles)
 QString AccountSettings::checkUserName(const QString &userName)
 {
     if (userName.isEmpty())
-        return u"Choisissez un nom d’utilisateur."_s;
+        return tr("Choisissez un nom d’utilisateur.");
     if (userName.size() > 32)
-        return u"32 caractères au plus."_s;
+        return tr("32 caractères au plus.");
     if (!userName.at(0).isLower() || userName.at(0).unicode() > 'z')
-        return u"Commencez par une lettre minuscule."_s;
+        return tr("Commencez par une lettre minuscule.");
     static const QRegularExpression allowed(u"^[a-z][a-z0-9_-]*$"_s);
     if (!allowed.match(userName).hasMatch())
-        return u"Lettres minuscules sans accent, chiffres, « - » et « _ » seulement."_s;
+        return tr("Lettres minuscules sans accent, chiffres, « - » et « _ » seulement.");
     return {};
 }
 

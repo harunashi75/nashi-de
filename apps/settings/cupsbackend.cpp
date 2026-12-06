@@ -4,6 +4,7 @@
 #include <cups/cups.h>
 
 #include <QByteArray>
+#include <QCoreApplication>
 
 using namespace Qt::StringLiterals;
 
@@ -31,11 +32,11 @@ QString lastError()
         return {};
     if (status == IPP_STATUS_ERROR_NOT_AUTHORIZED || status == IPP_STATUS_ERROR_FORBIDDEN
         || status == IPP_STATUS_ERROR_NOT_AUTHENTICATED || status == IPP_STATUS_ERROR_CUPS_AUTHENTICATION_CANCELED)
-        return u"Autorisation refusée : votre compte doit faire partie du groupe d’administration de CUPS (wheel ou sys)."_s;
+        return QCoreApplication::translate("CupsBackend", "Autorisation refusée : votre compte doit faire partie du groupe d’administration de CUPS (wheel ou sys).");
     if (status == IPP_STATUS_ERROR_SERVICE_UNAVAILABLE)
-        return u"Le service d’impression CUPS ne répond pas."_s;
+        return QCoreApplication::translate("CupsBackend", "Le service d’impression CUPS ne répond pas.");
     const QString detail = QString::fromUtf8(cupsLastErrorString());
-    return detail.isEmpty() ? u"Erreur du service d’impression."_s : detail;
+    return detail.isEmpty() ? QCoreApplication::translate("CupsBackend", "Erreur du service d’impression.") : detail;
 }
 
 QByteArray printerUri(const QString &printer)
@@ -161,8 +162,8 @@ QString CupsBackend::setDefault(const QString &printer)
     const int written = found ? cupsSetDests2(CUPS_HTTP_DEFAULT, count, dests) : -1;
     cupsFreeDests(count, dests);
     if (!found)
-        return u"Imprimante introuvable."_s;
-    return written == 0 ? QString() : u"Impossible d’enregistrer l’imprimante par défaut."_s;
+        return QCoreApplication::translate("CupsBackend", "Imprimante introuvable.");
+    return written == 0 ? QString() : QCoreApplication::translate("CupsBackend", "Impossible d’enregistrer l’imprimante par défaut.");
 }
 
 QString CupsBackend::cancelJob(int id)
@@ -197,7 +198,7 @@ QString CupsBackend::printFile(const QString &printer, const QString &file, cons
     if (job > 0)
         return {};
     const QString error = lastError();
-    return error.isEmpty() ? u"Impossible d’envoyer la page de test."_s : error;
+    return error.isEmpty() ? QCoreApplication::translate("CupsBackend", "Impossible d’envoyer la page de test.") : error;
 }
 
 QList<PrinterBackend::Device> CupsBackend::discover(int timeoutSeconds)
@@ -238,5 +239,5 @@ QString CupsBackend::add(const QString &name, const QString &uri, const QString 
     const QString error = send(request);
     if (error.isEmpty())
         return {};
-    return u"Impossible d’ajouter cette imprimante sans pilote : "_s + error;
+    return QCoreApplication::translate("CupsBackend", "Impossible d’ajouter cette imprimante sans pilote : %1").arg(error);
 }

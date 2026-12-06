@@ -32,7 +32,7 @@ NDialog {
             close()
     }
 
-    title: "Ajouter une application"
+    title: qsTr("Ajouter une application")
     modal: true
     anchors.centerIn: Overlay.overlay
     width: Math.min(480, parent ? parent.width - 40 : 480)
@@ -45,8 +45,8 @@ NDialog {
 
             Layout.fillWidth: true
             inCard: true
-            placeholderText: "Rechercher une application…"
-            Accessible.name: "Rechercher une application"
+            placeholderText: qsTr("Rechercher une application…")
+            Accessible.name: qsTr("Rechercher une application")
             onAccepted: {
                 if (dialog.matches.length === 1) {
                     dialog.chosen = dialog.matches[0].id
@@ -125,12 +125,12 @@ NDialog {
             spacing: 8
 
             NButton {
-                text: "Annuler"
+                text: qsTr("Annuler")
                 onClicked: dialog.close()
             }
             NButton {
                 primary: true
-                text: "Ajouter"
+                text: qsTr("Ajouter")
                 enabled: dialog.chosen !== ""
                 onClicked: dialog.add()
             }

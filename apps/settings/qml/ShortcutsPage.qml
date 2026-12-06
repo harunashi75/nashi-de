@@ -19,8 +19,8 @@ ColumnLayout {
     Component.onCompleted: GlobalShortcuts.reload()
 
     PageHeader {
-        title: "Raccourcis"
-        subtitle: "Les raccourcis Nashi marchent partout, même quand une app a le clavier."
+        title: qsTr("Raccourcis")
+        subtitle: qsTr("Les raccourcis Nashi marchent partout, même quand une app a le clavier.")
     }
 
     ErrorBanner {
@@ -28,11 +28,11 @@ ColumnLayout {
     }
 
     SettingRow {
-        title: "Ouvrir le lanceur"
+        title: qsTr("Ouvrir le lanceur")
         description: {
             const keys = ShortcutHelper.systemLauncherKeys()
-            return (keys !== "" ? "Toujours avec " + keys + ". " : "")
-                + "Ajoutez un raccourci personnel si vous le souhaitez."
+            return keys !== "" ? qsTr("Toujours avec %1. Ajoutez un raccourci personnel si vous le souhaitez.").arg(keys)
+                : qsTr("Ajoutez un raccourci personnel si vous le souhaitez.")
         }
         iconName: "preferences-desktop-keyboard-shortcut-symbolic"
 
@@ -46,8 +46,8 @@ ColumnLayout {
                     const owner = ShortcutHelper.conflictFor(sequence)
 
                     if (owner !== "") {
-                        errorBanner.show("« " + ShortcutHelper.displayText(sequence)
-                            + " » est déjà utilisé par : " + owner + ".")
+                        errorBanner.show(qsTr("« %1 » est déjà utilisé par : %2.")
+                            .arg(ShortcutHelper.displayText(sequence)).arg(owner))
                         return
                     }
 
@@ -57,14 +57,14 @@ ColumnLayout {
 
             NButton {
                 visible: ShortcutHelper.launcherShortcut !== ""
-                text: "Retirer"
+                text: qsTr("Retirer")
                 onClicked: ShortcutHelper.resetLauncherShortcut()
             }
         }
     }
 
     SectionLabel {
-        text: "Touches multimédia"
+        text: qsTr("Touches multimédia")
     }
 
     NCard {
@@ -74,9 +74,9 @@ ColumnLayout {
 
         Repeater {
             model: [
-                { keys: "Volume +  /  Volume −", action: "Monter / baisser le son de 5 %" },
-                { keys: "Maj + Volume +  /  −", action: "Par pas de 1 %" },
-                { keys: "Muet", action: "Couper / rétablir le son" }
+                { keys: qsTr("Volume +  /  Volume −"), action: qsTr("Monter / baisser le son de 5 %") },
+                { keys: qsTr("Maj + Volume +  /  −"), action: qsTr("Par pas de 1 %") },
+                { keys: qsTr("Muet"), action: qsTr("Couper / rétablir le son") }
             ]
 
             delegate: Item {
@@ -133,16 +133,16 @@ ColumnLayout {
     }
 
     SectionLabel {
-        text: "Fenêtres, bureaux, captures…"
+        text: qsTr("Fenêtres, bureaux, captures…")
     }
 
     SettingsGroup {
         SettingRow {
-            title: "Catégorie"
-            description: "Cliquez sur des touches pour les changer."
+            title: qsTr("Catégorie")
+            description: qsTr("Cliquez sur des touches pour les changer.")
 
             SettingCombo {
-                Accessible.name: "Catégorie de raccourcis"
+                Accessible.name: qsTr("Catégorie de raccourcis")
                 model: GlobalShortcuts.components
                 selectedId: GlobalShortcuts.component
                 onChosen: id => GlobalShortcuts.component = id
@@ -151,15 +151,15 @@ ColumnLayout {
 
         SettingRow {
             divider: true
-            title: "Rechercher"
+            title: qsTr("Rechercher")
 
             NTextField {
                 id: filter
 
                 width: 240
                 inCard: true
-                placeholderText: "Nom de l’action…"
-                Accessible.name: "Rechercher un raccourci"
+                placeholderText: qsTr("Nom de l’action…")
+                Accessible.name: qsTr("Rechercher un raccourci")
                 selectByMouse: true
             }
         }
@@ -181,20 +181,20 @@ ColumnLayout {
 
                     ShortcutRecorder {
                         Accessible.name: shortcut.title
-                        placeholder: "Aucun"
+                        placeholder: qsTr("Aucun")
                         displayed: shortcut.modelData.keys
                         onRecorded: sequence => GlobalShortcuts.assign(shortcut.modelData.id, sequence)
                     }
 
                     NButton {
                         enabled: shortcut.modelData.keys !== ""
-                        text: "Retirer"
+                        text: qsTr("Retirer")
                         onClicked: GlobalShortcuts.assign(shortcut.modelData.id, "")
                     }
 
                     NButton {
                         enabled: shortcut.modelData.custom
-                        text: "Par défaut"
+                        text: qsTr("Par défaut")
                         onClicked: GlobalShortcuts.restoreDefault(shortcut.modelData.id)
                     }
                 }

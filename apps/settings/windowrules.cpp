@@ -101,7 +101,7 @@ void WindowRules::load()
             { QStringLiteral("id"), id },
             { QStringLiteral("description"), group.readEntry("Description", QString()) },
             { QStringLiteral("app"), app },
-            { QStringLiteral("appName"), app.isEmpty() ? QStringLiteral("Toutes les fenêtres") : applicationName(app) },
+            { QStringLiteral("appName"), app.isEmpty() ? tr("Toutes les fenêtres") : applicationName(app) },
         };
         for (const Behaviour &behaviour : behaviours()) {
             const char *key = behaviour.keys.first();
@@ -125,7 +125,7 @@ void WindowRules::load()
             continue;
         QString label = desktops.readEntry(QStringLiteral("Name_%1").arg(i), QString());
         if (label.isEmpty())
-            label = QStringLiteral("Espace %1").arg(i);
+            label = tr("Espace %1").arg(i);
         m_desktops.append(QVariantMap { { QStringLiteral("id"), id }, { QStringLiteral("label"), label } });
     }
     emit rulesChanged();

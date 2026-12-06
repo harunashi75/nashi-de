@@ -37,14 +37,14 @@ ColumnLayout {
         id: cancelJob
         anchors.centerIn: Overlay.overlay
         modal: true
-        title: "Annuler cette tâche d’impression ?"
+        title: qsTr("Annuler cette tâche d’impression ?")
         standardButtons: Dialog.Yes | Dialog.No
         onAccepted: PrinterSettings.cancelJob(page.jobToCancel)
     }
 
     PageHeader {
-        title: "Imprimantes"
-        subtitle: "Ajout, imprimante par défaut, file d’impression"
+        title: qsTr("Imprimantes")
+        subtitle: qsTr("Ajout, imprimante par défaut, file d’impression")
     }
 
     ErrorBanner { id: errorBanner }
@@ -63,9 +63,9 @@ ColumnLayout {
     SettingsGroup {
         SettingRow {
             visible: !PrinterSettings.available
-            title: PrinterSettings.ready ? "Service d’impression indisponible" : "Recherche des imprimantes…"
+            title: PrinterSettings.ready ? qsTr("Service d’impression indisponible") : qsTr("Recherche des imprimantes…")
             description: PrinterSettings.ready
-                ? "Installez CUPS (paquet cups) et démarrez-le : systemctl enable --now cups.socket" : ""
+                ? qsTr("Installez CUPS (paquet cups) et démarrez-le : systemctl enable --now cups.socket") : ""
             iconName: "printer-symbolic"
         }
 
@@ -79,12 +79,12 @@ ColumnLayout {
                 required property int index
 
                 divider: index > 0
-                title: modelData.label + (modelData.isDefault ? " · par défaut" : "")
+                title: modelData.label + (modelData.isDefault ? qsTr(" · par défaut") : "")
                 description: [modelData.status, modelData.location].filter(part => part !== "").join(" · ")
                 iconName: "printer-symbolic"
 
                 NButton {
-                    text: "Gérer"
+                    text: qsTr("Gérer")
                     onClicked: printerDialog.edit(printerRow.modelData.id)
                 }
             }
@@ -93,12 +93,12 @@ ColumnLayout {
         SettingRow {
             visible: PrinterSettings.available
             divider: PrinterSettings.printers.length > 0
-            title: PrinterSettings.printers.length > 0 ? "Ajouter une imprimante" : "Aucune imprimante"
-            description: "Sur le réseau ou branchée en USB, sans pilote à installer."
+            title: PrinterSettings.printers.length > 0 ? qsTr("Ajouter une imprimante") : qsTr("Aucune imprimante")
+            description: qsTr("Sur le réseau ou branchée en USB, sans pilote à installer.")
             iconName: PrinterSettings.printers.length > 0 ? "" : "printer-symbolic"
 
             NButton {
-                text: "Ajouter…"
+                text: qsTr("Ajouter…")
                 enabled: !PrinterSettings.busy
                 onClicked: addDialog.start()
             }
@@ -113,11 +113,11 @@ ColumnLayout {
         SectionLabel {
             Layout.fillWidth: true
             Layout.topMargin: 0
-            text: "File d’impression"
+            text: qsTr("File d’impression")
         }
 
         NButton {
-            text: "Actualiser"
+            text: qsTr("Actualiser")
             onClicked: PrinterSettings.refresh()
         }
     }
@@ -127,7 +127,7 @@ ColumnLayout {
 
         SettingRow {
             visible: PrinterSettings.jobs.length === 0
-            title: "Aucune tâche en attente"
+            title: qsTr("Aucune tâche en attente")
         }
 
         Repeater {
@@ -144,7 +144,7 @@ ColumnLayout {
                 description: [modelData.status, modelData.printer, modelData.owner, modelData.time].join(" · ")
 
                 NButton {
-                    text: "Annuler"
+                    text: qsTr("Annuler")
                     enabled: !PrinterSettings.busy
                     onClicked: {
                         page.jobToCancel = job.modelData.id

@@ -6,37 +6,37 @@ ColumnLayout {
     spacing: 10
 
     PageHeader {
-        title: "Bureau et dock"
-        subtitle: "Horloge, barre du haut, visibilité et position du dock"
+        title: qsTr("Bureau et dock")
+        subtitle: qsTr("Horloge, barre du haut, visibilité et position du dock")
     }
 
     SettingsGroup {
         SettingRow {
-            title: "Horloge du bureau"
-            description: "Afficher la date et l’heure sur le fond d’écran."
+            title: qsTr("Horloge du bureau")
+            description: qsTr("Afficher la date et l’heure sur le fond d’écran.")
 
             NSwitch {
-                Accessible.name: "Horloge du bureau"
+                Accessible.name: qsTr("Horloge du bureau")
                 checked: ThemeManager.desktopClock
                 onToggled: value => ThemeManager.desktopClock = value
             }
         }
 
         SettingRow {
-            title: "Moniteur système dans la barre du haut"
-            description: "Afficher l’usage du processeur et de la mémoire."
+            title: qsTr("Moniteur système dans la barre du haut")
+            description: qsTr("Afficher l’usage du processeur et de la mémoire.")
             divider: true
 
             NSwitch {
-                Accessible.name: "Moniteur système dans la barre du haut"
+                Accessible.name: qsTr("Moniteur système dans la barre du haut")
                 checked: ThemeManager.monitorTray
                 onToggled: value => ThemeManager.monitorTray = value
             }
         }
 
         SettingRow {
-            title: "Taille du dock"
-            description: "Dimensions des boutons du dock."
+            title: qsTr("Taille du dock")
+            description: qsTr("Dimensions des boutons du dock.")
             divider: true
 
             RowLayout {
@@ -47,13 +47,13 @@ ColumnLayout {
                     stepSize: 1
                     value: ThemeManager.dockSize
                     trackColor: Theme.panelColor
-                    Accessible.name: "Taille du dock"
+                    Accessible.name: qsTr("Taille du dock")
                     onMoved: ThemeManager.dockSize = Math.round(value)
                 }
 
                 Text {
                     Layout.preferredWidth: 36
-                    text: ThemeManager.dockSize + " px"
+                    text: qsTr("%1 px").arg(ThemeManager.dockSize)
                     color: Theme.textColor
                     font.pixelSize: 12
                     horizontalAlignment: Text.AlignRight
@@ -62,18 +62,18 @@ ColumnLayout {
         }
 
         SettingRow {
-            title: "Visibilité du dock"
-            description: "Masquage automatique : approchez le pointeur du bord."
+            title: qsTr("Visibilité du dock")
+            description: qsTr("Masquage automatique : approchez le pointeur du bord.")
             divider: true
 
             SettingCombo {
                 width: 220
-                Accessible.name: "Visibilité du dock"
+                Accessible.name: qsTr("Visibilité du dock")
                 model: [
-                    { id: "always", label: "Toujours visible" },
-                    { id: "autohide", label: "Masquage automatique" },
-                    { id: "dodge", label: "Éviter les fenêtres" },
-                    { id: "hidden", label: "Masqué" }
+                    { id: "always", label: qsTr("Toujours visible") },
+                    { id: "autohide", label: qsTr("Masquage automatique") },
+                    { id: "dodge", label: qsTr("Éviter les fenêtres") },
+                    { id: "hidden", label: qsTr("Masqué") }
                 ]
                 selectedId: ThemeManager.dockMode
                 onChosen: id => ThemeManager.dockMode = id
@@ -81,16 +81,16 @@ ColumnLayout {
         }
 
         SettingRow {
-            title: "Position à l’écran"
+            title: qsTr("Position à l’écran")
             divider: true
 
             SettingCombo {
                 width: 220
-                Accessible.name: "Position du dock"
+                Accessible.name: qsTr("Position du dock")
                 model: [
-                    { id: "bottom", label: "En bas" },
-                    { id: "left", label: "À gauche" },
-                    { id: "right", label: "À droite" }
+                    { id: "bottom", label: qsTr("En bas") },
+                    { id: "left", label: qsTr("À gauche") },
+                    { id: "right", label: qsTr("À droite") }
                 ]
                 selectedId: ThemeManager.dockPosition
                 onChosen: id => ThemeManager.dockPosition = id
@@ -98,24 +98,24 @@ ColumnLayout {
         }
 
         SettingRow {
-            title: "Mode panneau"
-            description: "Étendre le dock sur tout le bord de l’écran."
+            title: qsTr("Mode panneau")
+            description: qsTr("Étendre le dock sur tout le bord de l’écran.")
             divider: true
 
             NSwitch {
-                Accessible.name: "Mode panneau"
+                Accessible.name: qsTr("Mode panneau")
                 checked: ThemeManager.dockExtend
                 onToggled: value => ThemeManager.dockExtend = value
             }
         }
 
         SettingRow {
-            title: "Applications ouvertes"
-            description: "Afficher aussi les applications non épinglées."
+            title: qsTr("Applications ouvertes")
+            description: qsTr("Afficher aussi les applications non épinglées.")
             divider: true
 
             NSwitch {
-                Accessible.name: "Applications ouvertes"
+                Accessible.name: qsTr("Applications ouvertes")
                 checked: ThemeManager.dockShowRunning
                 onToggled: value => ThemeManager.dockShowRunning = value
             }

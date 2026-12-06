@@ -11,8 +11,8 @@ ColumnLayout {
     }
 
     PageHeader {
-        title: "Son"
-        subtitle: "Sorties, entrées, micro et volume"
+        title: qsTr("Son")
+        subtitle: qsTr("Sorties, entrées, micro et volume")
     }
 
     ErrorBanner { id: errorBanner }
@@ -20,7 +20,7 @@ ColumnLayout {
     SettingsGroup {
         visible: !AudioSettings.available
         SettingRow {
-            title: AudioSettings.ready ? "Service audio indisponible" : "Recherche des périphériques audio…"
+            title: AudioSettings.ready ? qsTr("Service audio indisponible") : qsTr("Recherche des périphériques audio…")
         }
     }
 

@@ -58,7 +58,7 @@ NDialog {
                     elide: Text.ElideRight
                 }
                 Text {
-                    text: dialog.user.admin ? "Administrateur" : "Utilisateur standard"
+                    text: dialog.user.admin ? qsTr("Administrateur") : qsTr("Utilisateur standard")
                     color: Theme.mutedTextColor
                     font.pixelSize: 12
                 }
@@ -75,14 +75,14 @@ NDialog {
 
                 Layout.fillWidth: true
                 inCard: true
-                placeholderText: "Nom complet"
-                Accessible.name: "Nom complet"
+                placeholderText: qsTr("Nom complet")
+                Accessible.name: qsTr("Nom complet")
                 onAccepted: rename.clicked()
             }
             NButton {
                 id: rename
 
-                text: "Renommer"
+                text: qsTr("Renommer")
                 enabled: realName.text.trim() !== (dialog.user.realName ?? "")
                 onClicked: AccountSettings.setRealName(dialog.path, realName.text)
             }
@@ -94,12 +94,12 @@ NDialog {
 
             Text {
                 Layout.fillWidth: true
-                text: "Administrateur"
+                text: qsTr(qsTr("Administrateur"))
                 color: Theme.textColor
                 font.pixelSize: 13
             }
             NSwitch {
-                Accessible.name: "Administrateur"
+                Accessible.name: qsTr(qsTr("Administrateur"))
                 enabled: !AccountSettings.busy
                 checked: dialog.user.admin === true
                 onToggled: value => AccountSettings.setAdmin(dialog.path, value)
@@ -112,12 +112,12 @@ NDialog {
 
             Text {
                 Layout.fillWidth: true
-                text: "Mot de passe"
+                text: qsTr("Mot de passe")
                 color: Theme.textColor
                 font.pixelSize: 13
             }
             NButton {
-                text: "Changer…"
+                text: qsTr("Changer…")
                 onClicked: {
                     dialog.close()
                     dialog.passwordRequested(dialog.user)
@@ -129,8 +129,7 @@ NDialog {
         Text {
             Layout.fillWidth: true
             visible: dialog.confirmDelete
-            text: "Supprimer le compte « " + (dialog.user.userName ?? "") + " » ? "
-                + "Cette personne ne pourra plus se connecter."
+            text: qsTr("Supprimer le compte « %1 » ? Cette personne ne pourra plus se connecter.").arg(dialog.user.userName ?? "")
             color: Theme.textColor
             font.pixelSize: 13
             wrapMode: Text.WordWrap
@@ -145,20 +144,20 @@ NDialog {
                 spacing: 2
 
                 Text {
-                    text: "Supprimer aussi ses fichiers"
+                    text: qsTr("Supprimer aussi ses fichiers")
                     color: Theme.textColor
                     font.pixelSize: 13
                 }
                 Text {
                     Layout.fillWidth: true
-                    text: "Son dossier personnel sera effacé définitivement."
+                    text: qsTr("Son dossier personnel sera effacé définitivement.")
                     color: Theme.mutedTextColor
                     font.pixelSize: 12
                     wrapMode: Text.WordWrap
                 }
             }
             NSwitch {
-                Accessible.name: "Supprimer aussi ses fichiers"
+                Accessible.name: qsTr("Supprimer aussi ses fichiers")
                 checked: dialog.removeFiles
                 onToggled: value => dialog.removeFiles = value
             }
@@ -173,7 +172,7 @@ NDialog {
             anchors.leftMargin: 20
             anchors.top: parent.top
             visible: !dialog.confirmDelete
-            text: "Supprimer le compte…"
+            text: qsTr("Supprimer le compte…")
             onClicked: dialog.confirmDelete = true
         }
 
@@ -185,13 +184,13 @@ NDialog {
 
             NButton {
                 visible: dialog.confirmDelete
-                text: "Annuler"
+                text: qsTr("Annuler")
                 onClicked: dialog.confirmDelete = false
             }
             NButton {
                 visible: dialog.confirmDelete
                 primary: true
-                text: "Supprimer"
+                text: qsTr("Supprimer")
                 onClicked: {
                     AccountSettings.deleteUser(dialog.path, dialog.removeFiles)
                     dialog.close()
@@ -199,7 +198,7 @@ NDialog {
             }
             NButton {
                 visible: !dialog.confirmDelete
-                text: "Fermer"
+                text: qsTr("Fermer")
                 onClicked: dialog.close()
             }
         }

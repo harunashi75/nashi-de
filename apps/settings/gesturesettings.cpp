@@ -19,10 +19,10 @@ struct Gesture {
 };
 
 const Gesture Gestures[] = {
-    { "swipeUp", "Trois doigts vers le haut", "launcher" },
-    { "swipeDown", "Trois doigts vers le bas", "desktop" },
-    { "pinchIn", "Pincer avec quatre doigts", "windows" },
-    { "pinchOut", "Écarter quatre doigts", "none" },
+    { "swipeUp", QT_TRANSLATE_NOOP("GestureSettings", "Trois doigts vers le haut"), "launcher" },
+    { "swipeDown", QT_TRANSLATE_NOOP("GestureSettings", "Trois doigts vers le bas"), "desktop" },
+    { "pinchIn", QT_TRANSLATE_NOOP("GestureSettings", "Pincer avec quatre doigts"), "windows" },
+    { "pinchOut", QT_TRANSLATE_NOOP("GestureSettings", "Écarter quatre doigts"), "none" },
 };
 
 struct Choice {
@@ -31,15 +31,15 @@ struct Choice {
 };
 
 const Choice Choices[] = {
-    { "none", "Rien" },
-    { "launcher", "Ouvrir le lanceur" },
-    { "overview", "Vue d'ensemble" },
-    { "windows", "Fenêtres du bureau" },
-    { "grid", "Tous les bureaux" },
-    { "desktop", "Afficher le bureau" },
-    { "minimize", "Réduire la fenêtre" },
-    { "maximize", "Agrandir la fenêtre" },
-    { "close", "Fermer la fenêtre" },
+    { "none", QT_TRANSLATE_NOOP("GestureSettings", "Rien") },
+    { "launcher", QT_TRANSLATE_NOOP("GestureSettings", "Ouvrir le lanceur") },
+    { "overview", QT_TRANSLATE_NOOP("GestureSettings", "Vue d'ensemble") },
+    { "windows", QT_TRANSLATE_NOOP("GestureSettings", "Fenêtres du bureau") },
+    { "grid", QT_TRANSLATE_NOOP("GestureSettings", "Tous les bureaux") },
+    { "desktop", QT_TRANSLATE_NOOP("GestureSettings", "Afficher le bureau") },
+    { "minimize", QT_TRANSLATE_NOOP("GestureSettings", "Réduire la fenêtre") },
+    { "maximize", QT_TRANSLATE_NOOP("GestureSettings", "Agrandir la fenêtre") },
+    { "close", QT_TRANSLATE_NOOP("GestureSettings", "Fermer la fenêtre") },
 };
 
 bool knownChoice(const QString &id)
@@ -82,7 +82,7 @@ QVariantList GestureSettings::gestures() const
     QVariantList list;
     for (const Gesture &gesture : Gestures)
         list.append(QVariantMap { { QStringLiteral("id"), QString::fromLatin1(gesture.id) },
-            { QStringLiteral("label"), QString::fromUtf8(gesture.label) } });
+            { QStringLiteral("label"), tr(gesture.label) } });
     return list;
 }
 
@@ -91,7 +91,7 @@ QVariantList GestureSettings::choices() const
     QVariantList list;
     for (const Choice &choice : Choices)
         list.append(QVariantMap { { QStringLiteral("id"), QString::fromLatin1(choice.id) },
-            { QStringLiteral("label"), QString::fromUtf8(choice.label) } });
+            { QStringLiteral("label"), tr(choice.label) } });
     return list;
 }
 

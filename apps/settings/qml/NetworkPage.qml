@@ -27,14 +27,14 @@ ColumnLayout {
     }
 
     PageHeader {
-        title: "Réseau"
+        title: qsTr("Réseau")
         subtitle: !NetworkControl.networkAvailable
-            ? (NetworkSettings.available ? "" : "Le service NetworkManager est indisponible.")
+            ? (NetworkSettings.available ? "" : qsTr("Le service NetworkManager est indisponible."))
             : NetworkControl.networkConnected
                 ? (NetworkControl.ssid !== ""
-                    ? "Connecté au Wi-Fi « " + NetworkControl.ssid + " »."
-                    : "Connecté par câble.")
-                : "Aucune connexion."
+                    ? qsTr("Connecté au Wi-Fi « %1 ».").arg(NetworkControl.ssid)
+                    : qsTr("Connecté par câble."))
+                : qsTr("Aucune connexion.")
     }
 
     ErrorBanner {
@@ -47,10 +47,10 @@ ColumnLayout {
         SettingRow {
             visible: NetworkControl.networkAvailable && NetworkControl.wifiAvailable
 
-            title: "Wi-Fi"
+            title: qsTr("Wi-Fi")
             description: NetworkControl.wifiEnabled
-                ? "Activé"
-                : "Désactivé : aucun réseau sans fil ne sera utilisé."
+                ? qsTr("Activé")
+                : qsTr("Désactivé : aucun réseau sans fil ne sera utilisé.")
             iconName: "network-wireless-symbolic"
 
             NSwitch {
@@ -63,8 +63,8 @@ ColumnLayout {
             divider: true
             visible: NetworkControl.networkAvailable && !NetworkControl.wifiAvailable
 
-            title: "Pas de carte Wi-Fi"
-            description: "Cet ordinateur n'a pas d'interface sans fil (ou elle est désactivée)."
+            title: qsTr("Pas de carte Wi-Fi")
+            description: qsTr("Cet ordinateur n'a pas d'interface sans fil (ou elle est désactivée).")
             iconName: "network-wireless-symbolic"
         }
 
@@ -72,8 +72,8 @@ ColumnLayout {
             divider: true
             visible: NetworkControl.networkConnected && NetworkControl.ssid === ""
 
-            title: "Connexion filaire"
-            description: "Connecté"
+            title: qsTr("Connexion filaire")
+            description: qsTr("Connecté")
             iconName: "network-wired-symbolic"
         }
     }
@@ -94,11 +94,11 @@ ColumnLayout {
             Layout.topMargin: 0
             Layout.fillWidth: true
 
-            text: "Réseaux à proximité"
+            text: qsTr("Réseaux à proximité")
         }
 
         NButton {
-            text: WifiNetworks.scanning ? "Recherche…" : "Actualiser"
+            text: WifiNetworks.scanning ? qsTr("Recherche…") : qsTr("Actualiser")
             iconName: "view-refresh-symbolic"
             opacity: WifiNetworks.scanning ? 0.6 : 1
 
@@ -119,8 +119,8 @@ ColumnLayout {
 
             visible: WifiNetworks.networks.length === 0
             text: WifiNetworks.scanning
-                ? "Recherche des réseaux…"
-                : "Aucun réseau trouvé."
+                ? qsTr("Recherche des réseaux…")
+                : qsTr("Aucun réseau trouvé.")
             color: Theme.mutedTextColor
             font.pixelSize: 13
         }
@@ -195,14 +195,14 @@ ColumnLayout {
 
                             Text {
                                 text: network.connecting
-                                    ? "Connexion…"
+                                    ? qsTr("Connexion…")
                                     : network.modelData.active
-                                        ? "Connecté"
+                                        ? qsTr("Connecté")
                                         : network.modelData.known
-                                            ? "Enregistré"
+                                            ? qsTr("Enregistré")
                                             : network.modelData.secured
-                                                ? "Protégé"
-                                                : "Ouvert"
+                                                ? qsTr("Protégé")
+                                                : qsTr("Ouvert")
                                 color: network.modelData.active || network.connecting
                                     ? Theme.accentColor
                                     : Theme.mutedTextColor
@@ -220,7 +220,7 @@ ColumnLayout {
                         NButton {
                             visible: network.modelData.known && !network.modelData.active
                                 && rowMouse.containsMouse
-                            text: "Oublier"
+                            text: qsTr("Oublier")
                             onClicked: WifiNetworks.forget(network.ssid)
                         }
 
@@ -228,7 +228,7 @@ ColumnLayout {
                             visible: !network.connecting
                             primary: !network.modelData.active
 
-                            text: network.modelData.active ? "Déconnecter" : "Se connecter"
+                            text: network.modelData.active ? qsTr("Déconnecter") : qsTr("Se connecter")
 
                             onClicked: {
                                 if (network.modelData.active) {
@@ -275,7 +275,7 @@ ColumnLayout {
 
                         Layout.fillWidth: true
 
-                        placeholderText: "Mot de passe de « " + network.ssid + " »"
+                        placeholderText: qsTr("Mot de passe de « %1 »").arg(network.ssid)
                         echoMode: TextInput.Password
 
                         onAccepted: parent.join()
@@ -283,7 +283,7 @@ ColumnLayout {
                     }
 
                     NButton {
-                        text: "Rejoindre"
+                        text: qsTr("Rejoindre")
                         primary: true
                         opacity: passwordField.text === "" ? 0.5 : 1
 

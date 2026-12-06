@@ -38,13 +38,13 @@ ColumnLayout {
     RowLayout {
         Layout.fillWidth: true
         PageHeader {
-            title: "Affichage"
-            subtitle: "Résolution, échelle, écrans, luminosité, veilleuse"
+            title: qsTr("Affichage")
+            subtitle: qsTr("Résolution, échelle, écrans, luminosité, veilleuse")
         }
 
         Button {
             visible: ScreenSettings.dirty
-            text: "Annuler"
+            text: qsTr("Annuler")
             enabled: page.editable && ScreenSettings.dirty
             palette.button: Theme.surfaceColor
             palette.buttonText: Theme.textColor
@@ -53,7 +53,7 @@ ColumnLayout {
 
         Button {
             visible: ScreenSettings.dirty || ScreenSettings.busy
-            text: ScreenSettings.busy ? "Application…" : "Appliquer"
+            text: ScreenSettings.busy ? qsTr("Application…") : qsTr("Appliquer")
             enabled: page.editable && ScreenSettings.dirty
             highlighted: true
             palette.highlight: Theme.accentColor
@@ -67,12 +67,12 @@ ColumnLayout {
     SettingsGroup {
         visible: page.outputs.length === 0
         SettingRow {
-            title: !ScreenSettings.ready ? "Recherche des écrans…"
-                : ScreenSettings.available ? "Aucun écran détecté" : "KScreen est indisponible"
+            title: !ScreenSettings.ready ? qsTr("Recherche des écrans…")
+                : ScreenSettings.available ? qsTr("Aucun écran détecté") : qsTr("KScreen est indisponible")
 
             NButton {
                 visible: ScreenSettings.ready
-                text: "Réessayer"
+                text: qsTr("Réessayer")
                 onClicked: ScreenSettings.refresh()
             }
         }
@@ -88,7 +88,7 @@ ColumnLayout {
 
     Text {
         visible: page.enabledCount > 1
-        text: "Glissez les écrans pour les disposer. Les flèches déplacent l’écran sélectionné."
+        text: qsTr("Glissez les écrans pour les disposer. Les flèches déplacent l’écran sélectionné.")
         color: Theme.mutedTextColor
         font.pixelSize: 12
         Layout.fillWidth: true
@@ -99,11 +99,11 @@ ColumnLayout {
         visible: page.outputs.length > 0
 
         SettingRow {
-            title: "Écran"
-            description: page.output.primary ? "Écran principal" : ""
+            title: qsTr("Écran")
+            description: page.output.primary ? qsTr("Écran principal") : ""
 
             SettingCombo {
-                Accessible.name: "Écran à régler"
+                Accessible.name: qsTr("Écran à régler")
                 model: page.outputs.map(output => ({ id: String(output.id), label: output.label }))
                 selectedId: page.output.id === undefined ? "" : String(page.output.id)
                 visible: page.outputs.length > 1
@@ -124,10 +124,10 @@ ColumnLayout {
         SettingRow {
             visible: page.outputs.length > 1
             divider: true
-            title: "Écran actif"
+            title: qsTr("Écran actif")
 
             NSwitch {
-                Accessible.name: "Écran actif"
+                Accessible.name: qsTr("Écran actif")
                 enabled: page.editable && (!page.output.enabled || (page.output.canDisable === true && page.enabledCount > 1))
                 checked: page.output.enabled ?? false
                 onToggled: enabled => ScreenSettings.setEnabled(page.output.id, enabled)
@@ -137,10 +137,10 @@ ColumnLayout {
         SettingRow {
             visible: page.output.enabled === true && page.enabledCount > 1 && !page.output.primary
             divider: true
-            title: "Écran principal"
+            title: qsTr("Écran principal")
 
             NButton {
-                text: "Définir comme principal"
+                text: qsTr("Définir comme principal")
                 enabled: page.editable
                 onClicked: ScreenSettings.setPrimary(page.output.id)
             }
@@ -149,10 +149,10 @@ ColumnLayout {
         SettingRow {
             visible: page.output.enabled === true
             divider: true
-            title: "Résolution et fréquence"
+            title: qsTr("Résolution et fréquence")
 
             SettingCombo {
-                Accessible.name: "Résolution et fréquence de rafraîchissement"
+                Accessible.name: qsTr("Résolution et fréquence de rafraîchissement")
                 model: page.output.modes ?? []
                 selectedId: page.output.mode ?? ""
                 enabled: page.editable && count > 1
@@ -163,10 +163,10 @@ ColumnLayout {
         SettingRow {
             visible: page.output.enabled === true
             divider: true
-            title: "Mise à l’échelle"
+            title: qsTr("Mise à l’échelle")
 
             SettingCombo {
-                Accessible.name: "Mise à l’échelle"
+                Accessible.name: qsTr("Mise à l’échelle")
                 model: page.scaleChoices
                 selectedId: String(Math.round((page.output.scale ?? 1) * 1000) / 10)
                 enabled: page.editable
@@ -177,38 +177,38 @@ ColumnLayout {
 
     SectionLabel {
         visible: page.enabledCount > 1
-        text: "Plusieurs écrans"
+        text: qsTr("Plusieurs écrans")
     }
 
     SettingsGroup {
         visible: page.enabledCount > 1
 
         SettingRow {
-            title: "Barre et dock sur tous les écrans"
+            title: qsTr("Barre et dock sur tous les écrans")
             description: ThemeManager.allScreens
-                ? "Chaque écran a sa barre et son dock ; les panneaux s'ouvrent sur l'écran utilisé"
-                : "Barre et dock sur l'écran principal seulement ; le fond d'écran reste sur tous les écrans"
+                ? qsTr("Chaque écran a sa barre et son dock ; les panneaux s'ouvrent sur l'écran utilisé")
+                : qsTr("Barre et dock sur l'écran principal seulement ; le fond d'écran reste sur tous les écrans")
 
             NSwitch {
-                Accessible.name: "Barre et dock sur tous les écrans"
+                Accessible.name: qsTr("Barre et dock sur tous les écrans")
                 checked: ThemeManager.allScreens
                 onToggled: value => ThemeManager.allScreens = value
             }
         }
     }
 
-    SectionLabel { text: "Luminosité" }
+    SectionLabel { text: qsTr("Luminosité") }
 
     SettingsGroup {
         SettingRow {
-            title: DisplayControl.brightnessAvailable ? "Luminosité" : "Luminosité non réglable"
+            title: DisplayControl.brightnessAvailable ? qsTr("Luminosité") : qsTr("Luminosité non réglable")
             description: DisplayControl.brightnessAvailable ? DisplayControl.brightness + " %"
-                : "Utilisez les commandes de l’écran."
+                : qsTr("Utilisez les commandes de l’écran.")
 
             NSlider {
                 width: 190
                 visible: DisplayControl.brightnessAvailable
-                Accessible.name: "Luminosité"
+                Accessible.name: qsTr("Luminosité")
                 from: 1
                 to: 100
                 stepSize: 1
@@ -218,7 +218,7 @@ ColumnLayout {
         }
     }
 
-    SectionLabel { text: "Veilleuse" }
+    SectionLabel { text: qsTr("Veilleuse") }
 
     SettingsGroup {
         id: nightLight
@@ -238,15 +238,15 @@ ColumnLayout {
         }
 
         SettingRow {
-            title: "Veilleuse"
-            description: !NightLightSettings.available ? "Indisponible : KWin ne la propose pas ici."
-                : !NightLightSettings.active ? "Des couleurs plus chaudes le soir, pour reposer les yeux."
-                : NightLightSettings.running ? "Active en ce moment · " + NightLightSettings.currentTemperature + " K"
-                : NightLightSettings.mode === "Times" ? "En attente jusqu’à " + NightLightSettings.eveningBegin
-                : "En attente du coucher du soleil"
+            title: qsTr("Veilleuse")
+            description: !NightLightSettings.available ? qsTr("Indisponible : KWin ne la propose pas ici.")
+                : !NightLightSettings.active ? qsTr("Des couleurs plus chaudes le soir, pour reposer les yeux.")
+                : NightLightSettings.running ? qsTr("Active en ce moment · %1 K").arg(NightLightSettings.currentTemperature)
+                : NightLightSettings.mode === "Times" ? qsTr("En attente jusqu’à %1").arg(NightLightSettings.eveningBegin)
+                : qsTr("En attente du coucher du soleil")
 
             NSwitch {
-                Accessible.name: "Veilleuse"
+                Accessible.name: qsTr("Veilleuse")
                 enabled: NightLightSettings.available
                 checked: NightLightSettings.active
                 onToggled: value => NightLightSettings.setActive(value)
@@ -256,14 +256,14 @@ ColumnLayout {
         SettingRow {
             visible: NightLightSettings.active
             divider: true
-            title: "Quand"
+            title: qsTr("Quand")
 
             SettingCombo {
-                Accessible.name: "Quand activer la veilleuse"
+                Accessible.name: qsTr("Quand activer la veilleuse")
                 model: [
-                    { id: "Automatic", label: "Du coucher au lever du soleil" },
-                    { id: "Times", label: "Horaires personnalisés" },
-                    { id: "Constant", label: "Toujours" }
+                    { id: "Automatic", label: qsTr("Du coucher au lever du soleil") },
+                    { id: "Times", label: qsTr("Horaires personnalisés") },
+                    { id: "Constant", label: qsTr("Toujours") }
                 ]
                 selectedId: NightLightSettings.mode
                 onChosen: id => NightLightSettings.setMode(id)
@@ -273,12 +273,12 @@ ColumnLayout {
         SettingRow {
             visible: NightLightSettings.active && NightLightSettings.mode === "Times"
             divider: true
-            title: "De"
-            description: "Début de la soirée"
+            title: qsTr("De")
+            description: qsTr("Début de la soirée")
 
             SettingCombo {
                 width: 110
-                Accessible.name: "Heure de début"
+                Accessible.name: qsTr("Heure de début")
                 model: nightLight.withTime(NightLightSettings.eveningBegin)
                 selectedId: NightLightSettings.eveningBegin
                 onChosen: id => NightLightSettings.setEveningBegin(id)
@@ -288,12 +288,12 @@ ColumnLayout {
         SettingRow {
             visible: NightLightSettings.active && NightLightSettings.mode === "Times"
             divider: true
-            title: "À"
-            description: "Retour aux couleurs normales"
+            title: qsTr("À")
+            description: qsTr("Retour aux couleurs normales")
 
             SettingCombo {
                 width: 110
-                Accessible.name: "Heure de fin"
+                Accessible.name: qsTr("Heure de fin")
                 model: nightLight.withTime(NightLightSettings.morningBegin)
                 selectedId: NightLightSettings.morningBegin
                 onChosen: id => NightLightSettings.setMorningBegin(id)
@@ -303,15 +303,15 @@ ColumnLayout {
         SettingRow {
             visible: NightLightSettings.active
             divider: true
-            title: "Température"
-            description: "Plus la valeur est basse, plus la lumière est chaude."
+            title: qsTr("Température")
+            description: qsTr("Plus la valeur est basse, plus la lumière est chaude.")
 
             SettingSlider {
                 // Valeur sous le doigt : « value » ne change qu'au relâchement
                 readonly property int shown: Math.round((from + visualPosition * (to - from)) / 100) * 100
 
                 width: 230
-                Accessible.name: "Température de la veilleuse"
+                Accessible.name: qsTr("Température de la veilleuse")
                 from: 1500
                 to: 6000
                 stepSize: 100

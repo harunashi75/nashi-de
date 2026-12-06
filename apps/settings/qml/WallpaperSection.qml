@@ -148,7 +148,7 @@ ColumnLayout {
     // ============================================================
 
     SectionLabel {
-        text: "Nashi Flow (animé)"
+        text: qsTr("Nashi Flow (animé)")
     }
 
     // Aperçus fixes : les teintes de ui/wallpaper/nashi-flow.html
@@ -158,9 +158,9 @@ ColumnLayout {
 
         Repeater {
             model: [
-                { value: "", label: "Selon le thème", light: !Theme.darkMode },
-                { value: "flow:dark", label: "Sombre", light: false },
-                { value: "flow:light", label: "Clair", light: true }
+                { value: "", label: qsTr("Selon le thème"), light: !Theme.darkMode },
+                { value: "flow:dark", label: qsTr("Sombre"), light: false },
+                { value: "flow:light", label: qsTr("Clair"), light: true }
             ]
 
             delegate: Tile {
@@ -187,7 +187,7 @@ ColumnLayout {
     }
 
     SectionLabel {
-        text: "Fonds prédéfinis"
+        text: qsTr("Fonds prédéfinis")
     }
 
     Flow {
@@ -196,10 +196,10 @@ ColumnLayout {
 
         Repeater {
             model: [
-                { color: "transparent", label: "Fond Nashi fixe" },
-                { color: "#235b62", label: "Océan" },
-                { color: "#784b58", label: "Crépuscule" },
-                { color: "#426953", label: "Forêt" }
+                { color: "transparent", label: qsTr("Fond Nashi fixe") },
+                { color: "#235b62", label: qsTr("Océan") },
+                { color: "#784b58", label: qsTr("Crépuscule") },
+                { color: "#426953", label: qsTr("Forêt") }
             ]
 
             delegate: Tile {
@@ -221,7 +221,7 @@ ColumnLayout {
     }
 
     SectionLabel {
-        text: "Couleurs"
+        text: qsTr("Couleurs")
     }
 
     Flow {
@@ -279,11 +279,11 @@ ColumnLayout {
             Layout.topMargin: 0
             Layout.fillWidth: true
 
-            text: "Images"
+            text: qsTr("Images")
         }
 
         NButton {
-            text: "Choisir une image…"
+            text: qsTr("Choisir une image…")
             iconName: "document-open-symbolic"
             onClicked: fileDialog.openFor("open", "")
         }
@@ -344,8 +344,7 @@ ColumnLayout {
         Layout.fillWidth: true
 
         visible: WallpaperLibrary.images.length === 0
-        text: "Aucune image trouvée. Placez vos fonds dans Images/Wallpapers, "
-            + "ou choisissez un fichier."
+        text: qsTr("Aucune image trouvée. Placez vos fonds dans Images/Wallpapers, ou choisissez un fichier.")
         color: Theme.mutedTextColor
         font.pixelSize: 12
         wrapMode: Text.WordWrap
@@ -354,7 +353,7 @@ ColumnLayout {
     NFileDialog {
         id: fileDialog
 
-        title: "Choisir un fond d'écran"
+        title: qsTr("Choisir un fond d'écran")
         patterns: ["*.png", "*.jpg", "*.jpeg", "*.webp", "*.avif", "*.jxl"]
 
         onChosenUrls: urls => ThemeManager.wallpaper = urls[0]

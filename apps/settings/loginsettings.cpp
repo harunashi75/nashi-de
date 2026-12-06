@@ -7,6 +7,7 @@
 #include <KDesktopFile>
 #include <KUser>
 
+#include <QCoreApplication>
 #include <QDBusUnixFileDescriptor>
 #include <QDir>
 #include <QFile>
@@ -54,7 +55,7 @@ void runWithKAuth(const QString &action, const QVariantMap &args, std::function<
             return;
         }
         const QString detail = job->errorString();
-        done(detail.isEmpty() ? u"autorisation refusée ou assistant indisponible"_s : detail);
+        done(detail.isEmpty() ? QCoreApplication::translate("LoginSettings", "autorisation refusée ou assistant indisponible") : detail);
     });
     job->start();
 }
@@ -252,7 +253,7 @@ void LoginSettings::run(const QString &action, const QVariantMap &args, std::fun
         if (error.isEmpty())
             success();
         else
-            emit failed(u"Écran de connexion : "_s + error + u'.');
+            emit failed(tr("Écran de connexion : %1.").arg(error));
         emit busyChanged();
     });
 }

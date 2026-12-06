@@ -45,12 +45,12 @@ NDialog {
 
             Text {
                 Layout.fillWidth: true
-                text: "Imprimante par défaut"
+                text: qsTr("Imprimante par défaut")
                 color: Theme.textColor
                 font.pixelSize: 13
             }
             NSwitch {
-                Accessible.name: "Imprimante par défaut"
+                Accessible.name: qsTr("Imprimante par défaut")
                 enabled: !PrinterSettings.busy && dialog.printer.isDefault !== true
                 checked: dialog.printer.isDefault === true
                 onToggled: value => { if (value) PrinterSettings.setDefault(dialog.name) }
@@ -66,20 +66,20 @@ NDialog {
                 spacing: 2
 
                 Text {
-                    text: "En pause"
+                    text: qsTr("En pause")
                     color: Theme.textColor
                     font.pixelSize: 13
                 }
                 Text {
                     Layout.fillWidth: true
-                    text: "Les documents attendent dans la file jusqu’à la reprise."
+                    text: qsTr("Les documents attendent dans la file jusqu’à la reprise.")
                     color: Theme.mutedTextColor
                     font.pixelSize: 12
                     wrapMode: Text.WordWrap
                 }
             }
             NSwitch {
-                Accessible.name: "En pause"
+                Accessible.name: qsTr("En pause")
                 enabled: !PrinterSettings.busy
                 checked: dialog.printer.paused === true
                 onToggled: value => PrinterSettings.setPaused(dialog.name, value)
@@ -92,12 +92,12 @@ NDialog {
 
             Text {
                 Layout.fillWidth: true
-                text: "Page de test"
+                text: qsTr("Page de test")
                 color: Theme.textColor
                 font.pixelSize: 13
             }
             NButton {
-                text: "Imprimer"
+                text: qsTr("Imprimer")
                 enabled: !PrinterSettings.busy && dialog.printer.paused !== true
                 onClicked: PrinterSettings.printTestPage(dialog.name)
             }
@@ -106,8 +106,7 @@ NDialog {
         Text {
             Layout.fillWidth: true
             visible: dialog.confirmRemove
-            text: "Supprimer « " + (dialog.printer.label ?? dialog.name) + " » ? "
-                + "Les documents en attente pour elle seront annulés."
+            text: qsTr("Supprimer « %1 » ? Les documents en attente pour elle seront annulés.").arg(dialog.printer.label ?? dialog.name)
             color: Theme.textColor
             font.pixelSize: 13
             wrapMode: Text.WordWrap
@@ -122,7 +121,7 @@ NDialog {
             anchors.leftMargin: 20
             anchors.top: parent.top
             visible: !dialog.confirmRemove
-            text: "Supprimer…"
+            text: qsTr("Supprimer…")
             onClicked: dialog.confirmRemove = true
         }
 
@@ -134,13 +133,13 @@ NDialog {
 
             NButton {
                 visible: dialog.confirmRemove
-                text: "Annuler"
+                text: qsTr("Annuler")
                 onClicked: dialog.confirmRemove = false
             }
             NButton {
                 visible: dialog.confirmRemove
                 primary: true
-                text: "Supprimer"
+                text: qsTr("Supprimer")
                 enabled: !PrinterSettings.busy
                 onClicked: {
                     PrinterSettings.remove(dialog.name)
@@ -149,7 +148,7 @@ NDialog {
             }
             NButton {
                 visible: !dialog.confirmRemove
-                text: "Fermer"
+                text: qsTr("Fermer")
                 onClicked: dialog.close()
             }
         }

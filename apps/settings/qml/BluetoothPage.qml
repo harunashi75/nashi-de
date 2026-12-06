@@ -122,10 +122,10 @@ ColumnLayout {
     }
 
     PageHeader {
-        title: "Bluetooth"
+        title: qsTr("Bluetooth")
         subtitle: !BluetoothControl.bluetoothAvailable
-            ? "Aucun adaptateur Bluetooth trouvé (ou le service bluetooth est arrêté)."
-            : "Écouteurs, souris, claviers et téléphones."
+            ? qsTr("Aucun adaptateur Bluetooth trouvé (ou le service bluetooth est arrêté).")
+            : qsTr("Écouteurs, souris, claviers et téléphones.")
     }
 
     ErrorBanner {
@@ -135,10 +135,10 @@ ColumnLayout {
     SettingRow {
         visible: BluetoothControl.bluetoothAvailable
 
-        title: "Bluetooth"
+        title: qsTr("Bluetooth")
         description: BluetoothControl.bluetoothEnabled
-            ? "Activé · visible sous le nom « " + BluetoothControl.bluetoothControllerName + " »"
-            : "Désactivé"
+            ? qsTr("Activé · visible sous le nom « %1 »").arg(BluetoothControl.bluetoothControllerName)
+            : qsTr("Désactivé")
         iconName: "preferences-system-bluetooth-symbolic"
 
         NSwitch {
@@ -197,12 +197,12 @@ ColumnLayout {
 
                 Text {
                     text: page.pairing === row.modelData.address
-                        ? "Appairage…"
+                        ? qsTr("Appairage…")
                         : row.modelData.connected
-                            ? "Connecté" + (row.modelData.battery >= 0
-                                ? " · batterie " + row.modelData.battery + " %"
-                                : "")
-                            : row.modelData.paired ? "Non connecté" : row.modelData.address
+                            ? (row.modelData.battery >= 0
+                                ? qsTr("Connecté · batterie %1 %").arg(row.modelData.battery)
+                                : qsTr("Connecté"))
+                            : row.modelData.paired ? qsTr("Non connecté") : row.modelData.address
                     color: row.modelData.connected || page.pairing === row.modelData.address
                         ? Theme.accentColor
                         : Theme.mutedTextColor
@@ -224,7 +224,7 @@ ColumnLayout {
 
     SectionLabel {
         visible: BluetoothControl.bluetoothEnabled
-        text: "Mes appareils"
+        text: qsTr("Mes appareils")
     }
 
     NCard {
@@ -238,7 +238,7 @@ ColumnLayout {
             Layout.margins: 12
 
             visible: page.pairedDevices.length === 0
-            text: "Aucun appareil appairé pour l'instant."
+            text: qsTr("Aucun appareil appairé pour l'instant.")
             color: Theme.mutedTextColor
             font.pixelSize: 13
         }
@@ -251,13 +251,13 @@ ColumnLayout {
 
                 NButton {
                     visible: !paired.modelData.connected
-                    text: "Oublier"
+                    text: qsTr("Oublier")
                     onClicked: BluetoothControl.removeDevice(paired.modelData.address)
                 }
 
                 NButton {
                     primary: !paired.modelData.connected
-                    text: paired.modelData.connected ? "Déconnecter" : "Connecter"
+                    text: paired.modelData.connected ? qsTr("Déconnecter") : "Connecter"
 
                     onClicked: paired.modelData.connected
                         ? BluetoothControl.disconnectBluetoothDevice(paired.modelData.address)
@@ -281,11 +281,11 @@ ColumnLayout {
             Layout.topMargin: 0
             Layout.fillWidth: true
 
-            text: "Appareils à proximité"
+            text: qsTr("Appareils à proximité")
         }
 
         NButton {
-            text: BluetoothControl.discovering ? "Arrêter la recherche" : "Rechercher"
+            text: BluetoothControl.discovering ? qsTr("Arrêter la recherche") : qsTr("Rechercher")
             iconName: BluetoothControl.discovering
                 ? "media-playback-pause-symbolic"
                 : "view-refresh-symbolic"
@@ -309,8 +309,8 @@ ColumnLayout {
 
             visible: page.nearbyDevices.length === 0
             text: BluetoothControl.discovering
-                ? "Recherche… Mettez l'appareil en mode appairage."
-                : "Lancez une recherche, puis mettez l'appareil en mode appairage."
+                ? qsTr("Recherche… Mettez l'appareil en mode appairage.")
+                : qsTr("Lancez une recherche, puis mettez l'appareil en mode appairage.")
             color: Theme.mutedTextColor
             font.pixelSize: 13
             wrapMode: Text.WordWrap

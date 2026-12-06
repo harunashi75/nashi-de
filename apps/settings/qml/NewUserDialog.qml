@@ -37,7 +37,7 @@ NDialog {
         close()
     }
 
-    title: "Nouveau compte"
+    title: qsTr("Nouveau compte")
     modal: true
     anchors.centerIn: Overlay.overlay
     width: Math.min(480, parent ? parent.width - 40 : 480)
@@ -50,8 +50,8 @@ NDialog {
 
             Layout.fillWidth: true
             inCard: true
-            placeholderText: "Nom complet"
-            Accessible.name: "Nom complet"
+            placeholderText: qsTr("Nom complet")
+            Accessible.name: qsTr("Nom complet")
             onTextEdited: {
                 if (!dialog.userNameEdited)
                     userName.text = AccountSettings.suggestUserName(text)
@@ -63,8 +63,8 @@ NDialog {
 
             Layout.fillWidth: true
             inCard: true
-            placeholderText: "Nom d’utilisateur"
-            Accessible.name: "Nom d’utilisateur"
+            placeholderText: qsTr("Nom d’utilisateur")
+            Accessible.name: qsTr("Nom d’utilisateur")
             onTextEdited: dialog.userNameEdited = true
         }
 
@@ -72,9 +72,9 @@ NDialog {
             Layout.fillWidth: true
 
             visible: userName.text !== ""
-            text: dialog.taken ? "Ce nom d’utilisateur est déjà pris."
+            text: dialog.taken ? qsTr("Ce nom d’utilisateur est déjà pris.")
                 : dialog.userNameProblem !== "" ? dialog.userNameProblem
-                : "Le dossier personnel sera /home/" + userName.text + "."
+                : qsTr("Le dossier personnel sera %1.").arg("/home/" + userName.text)
             color: dialog.taken || dialog.userNameProblem !== "" ? Theme.dangerColor : Theme.mutedTextColor
             font.pixelSize: 12
             wrapMode: Text.WordWrap
@@ -87,8 +87,8 @@ NDialog {
             Layout.topMargin: 4
             inCard: true
             echoMode: TextInput.Password
-            placeholderText: "Mot de passe"
-            Accessible.name: "Mot de passe"
+            placeholderText: qsTr("Mot de passe")
+            Accessible.name: qsTr("Mot de passe")
             onAccepted: confirm.forceActiveFocus()
         }
 
@@ -98,8 +98,8 @@ NDialog {
             Layout.fillWidth: true
             inCard: true
             echoMode: TextInput.Password
-            placeholderText: "Confirmer le mot de passe"
-            Accessible.name: "Confirmer le mot de passe"
+            placeholderText: qsTr("Confirmer le mot de passe")
+            Accessible.name: qsTr("Confirmer le mot de passe")
             onAccepted: dialog.save()
         }
 
@@ -107,7 +107,7 @@ NDialog {
             Layout.fillWidth: true
 
             visible: !dialog.matches && confirm.text !== ""
-            text: "Les deux mots de passe sont différents."
+            text: qsTr("Les deux mots de passe sont différents.")
             color: Theme.dangerColor
             font.pixelSize: 12
         }
@@ -121,13 +121,13 @@ NDialog {
                 spacing: 2
 
                 Text {
-                    text: "Administrateur"
+                    text: qsTr("Administrateur")
                     color: Theme.textColor
                     font.pixelSize: 13
                 }
                 Text {
                     Layout.fillWidth: true
-                    text: "Peut installer des logiciels et gérer les autres comptes."
+                    text: qsTr("Peut installer des logiciels et gérer les autres comptes.")
                     color: Theme.mutedTextColor
                     font.pixelSize: 12
                     wrapMode: Text.WordWrap
@@ -136,7 +136,7 @@ NDialog {
             NSwitch {
                 id: admin
 
-                Accessible.name: "Administrateur"
+                Accessible.name: qsTr("Administrateur")
                 onToggled: value => checked = value
             }
         }
@@ -152,12 +152,12 @@ NDialog {
             spacing: 8
 
             NButton {
-                text: "Annuler"
+                text: qsTr("Annuler")
                 onClicked: dialog.close()
             }
             NButton {
                 primary: true
-                text: "Créer"
+                text: qsTr("Créer")
                 enabled: dialog.valid
                 onClicked: dialog.save()
             }

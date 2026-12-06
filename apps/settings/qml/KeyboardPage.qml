@@ -19,25 +19,25 @@ ColumnLayout {
     }
 
     PageHeader {
-        title: "Clavier et souris"
-        subtitle: "Disposition, vitesse, pavé tactile, gestes"
+        title: qsTr("Clavier et souris")
+        subtitle: qsTr("Disposition, vitesse, pavé tactile, gestes")
     }
 
     ErrorBanner { id: errorBanner }
 
-    SectionLabel { text: "Clavier" }
+    SectionLabel { text: qsTr("Clavier") }
 
     SettingsGroup {
         SettingRow {
-            title: "Disposition principale"
-            description: InputSettings.layouts.length === 0 ? "Registre des dispositions XKB indisponible." : ""
+            title: qsTr("Disposition principale")
+            description: InputSettings.layouts.length === 0 ? qsTr("Registre des dispositions XKB indisponible.") : ""
 
             SettingCombo {
-                Accessible.name: "Disposition principale"
+                Accessible.name: qsTr("Disposition principale")
                 enabled: InputSettings.layouts.length > 0
                 model: InputSettings.layouts
                 selectedId: InputSettings.layout
-                placeholder: "Disposition système"
+                placeholder: qsTr("Disposition système")
                 onChosen: id => InputSettings.setLayout(id)
             }
         }
@@ -45,10 +45,10 @@ ColumnLayout {
         SettingRow {
             visible: InputSettings.variants.length > 1 && InputSettings.layout !== ""
             divider: true
-            title: "Variante"
+            title: qsTr("Variante")
 
             SettingCombo {
-                Accessible.name: "Variante du clavier"
+                Accessible.name: qsTr("Variante du clavier")
                 model: InputSettings.variants
                 selectedId: InputSettings.variant
                 onChosen: id => InputSettings.setVariant(id)
@@ -57,67 +57,67 @@ ColumnLayout {
 
         SettingRow {
             divider: true
-            title: "Essai de saisie"
+            title: qsTr("Essai de saisie")
 
             NTextField {
                 width: 240
                 inCard: true
-                placeholderText: "Tapez quelques caractères…"
-                Accessible.name: "Essai de la disposition du clavier"
+                placeholderText: qsTr("Tapez quelques caractères…")
+                Accessible.name: qsTr("Essai de la disposition du clavier")
                 selectByMouse: true
             }
         }
 
         SettingRow {
             divider: true
-            title: "Méthode de saisie"
+            title: qsTr("Méthode de saisie")
             description: InputMethodSettings.methods.length > 1
-                ? "Pour le japonais, le chinois… ou un clavier à l’écran. Les anciennes applications X11 suivent à la prochaine connexion."
-                : "Aucune installée (fcitx5, par exemple)."
+                ? qsTr("Pour le japonais, le chinois… ou un clavier à l’écran. Les anciennes applications X11 suivent à la prochaine connexion.")
+                : qsTr("Aucune installée (fcitx5, par exemple).")
 
             SettingCombo {
-                Accessible.name: "Méthode de saisie"
+                Accessible.name: qsTr("Méthode de saisie")
                 enabled: InputMethodSettings.methods.length > 1
                 model: InputMethodSettings.methods
                 selectedId: InputMethodSettings.current
-                placeholder: "Aucune"
+                placeholder: qsTr("Aucune")
                 onChosen: id => InputMethodSettings.setCurrent(id)
             }
         }
 
         SettingRow {
             divider: true
-            title: "Raccourcis"
-            description: "Lanceur, fenêtres et volume."
+            title: qsTr("Raccourcis")
+            description: qsTr("Lanceur, fenêtres et volume.")
 
             NButton {
-                text: "Ouvrir"
+                text: qsTr("Ouvrir")
                 onClicked: page.shortcutsRequested()
             }
         }
     }
 
-    SectionLabel { text: "Souris et pavé tactile" }
+    SectionLabel { text: qsTr("Souris et pavé tactile") }
 
     SettingsGroup {
         SettingRow {
             title: {
                 if (InputSettings.pointers.length > 0)
-                    return "Périphérique"
+                    return qsTr("Périphérique")
                 if (!InputSettings.pointersReady)
-                    return "Recherche des périphériques…"
+                    return qsTr("Recherche des périphériques…")
                 if (!InputSettings.pointersAvailable)
-                    return "Service de réglage du pointeur indisponible"
-                return "Aucun pointeur configurable"
+                    return qsTr("Service de réglage du pointeur indisponible")
+                return qsTr("Aucun pointeur configurable")
             }
             description: page.pointer.id
-                ? page.pointer.touchpad ? "Pavé tactile" : "Souris ou autre pointeur"
+                ? page.pointer.touchpad ? qsTr("Pavé tactile") : qsTr("Souris ou autre pointeur")
                 : ""
 
             SettingCombo {
                 visible: InputSettings.pointers.length > 0
                 enabled: !InputSettings.busy
-                Accessible.name: "Périphérique de pointage"
+                Accessible.name: qsTr("Périphérique de pointage")
                 model: InputSettings.pointers
                 selectedId: page.pointer.id ?? ""
                 onChosen: id => page.selectedPointer = id
@@ -127,14 +127,14 @@ ColumnLayout {
         SettingRow {
             visible: page.pointer.pointerAcceleration !== undefined
             divider: true
-            title: "Vitesse du pointeur"
+            title: qsTr("Vitesse du pointeur")
 
             SettingSlider {
                 id: speed
                 width: 230
                 valueText: Math.round((pressed ? valueAt(position) : savedValue) * 100) + " %"
                 enabled: !InputSettings.busy
-                Accessible.name: "Vitesse du pointeur"
+                Accessible.name: qsTr("Vitesse du pointeur")
                 from: -1
                 to: 1
                 stepSize: 0.05
@@ -145,10 +145,10 @@ ColumnLayout {
 
         Repeater {
             model: [
-                { key: "leftHanded", title: "Mode gaucher" },
-                { key: "naturalScroll", title: "Défilement naturel" },
-                { key: "tapToClick", title: "Toucher pour cliquer" },
-                { key: "disableWhileTyping", title: "Ignorer le pavé tactile pendant la frappe" }
+                { key: "leftHanded", title: qsTr("Mode gaucher") },
+                { key: "naturalScroll", title: qsTr("Défilement naturel") },
+                { key: "tapToClick", title: qsTr("Toucher pour cliquer") },
+                { key: "disableWhileTyping", title: qsTr("Ignorer le pavé tactile pendant la frappe") }
             ]
 
             SettingRow {
@@ -169,15 +169,15 @@ ColumnLayout {
         }
     }
 
-    SectionLabel { text: "Gestes du pavé tactile" }
+    SectionLabel { text: qsTr("Gestes du pavé tactile") }
 
     SettingsGroup {
         SettingRow {
-            title: "Gestes Nashi"
-            description: "Quatre doigts vers le haut ouvrent toujours la vue d'ensemble, vers la gauche ou la droite ils changent de bureau"
+            title: qsTr("Gestes Nashi")
+            description: qsTr("Quatre doigts vers le haut ouvrent toujours la vue d'ensemble, vers la gauche ou la droite ils changent de bureau")
 
             NSwitch {
-                Accessible.name: "Gestes Nashi"
+                Accessible.name: qsTr("Gestes Nashi")
                 checked: GestureSettings.enabled
                 onToggled: value => GestureSettings.enabled = value
             }

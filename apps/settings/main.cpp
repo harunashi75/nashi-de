@@ -12,6 +12,7 @@
 #include "controls/powercontrol.h"
 #include "controls/wifinetworks.h"
 #include "settingssingletons.h"
+#include "translations.h"
 
 // Thème et composants Nashi (kit/), embarqués dans le binaire
 Q_IMPORT_QML_PLUGIN(NashiKitPlugin)
@@ -42,6 +43,9 @@ int main(int argc, char *argv[])
     // Style « Basic » : les apps Nashi dessinent tout elles-mêmes
     // (NashiKit), sans hériter de Breeze.
     QQuickStyle::setStyle(QStringLiteral("Basic"));
+    Nashi::loadTranslations(app, QStringLiteral("nashi-settings"));
+    if (welcome)
+        app.setApplicationDisplayName(QCoreApplication::translate("main", "Bienvenue dans Nashi"));
 
     DisplayControl displayControl;
 
@@ -62,11 +66,11 @@ int main(int argc, char *argv[])
     QCommandLineParser parser;
     parser.addHelpOption();
     parser.addOption({ QStringLiteral("page"),
-                       QStringLiteral("Page affichée à l'ouverture."),
+                       QCoreApplication::translate("main", "Page affichée à l’ouverture."),
                        QStringLiteral("id") });
     // --welcome : assistant au premier lancement, ouvert par le shell
     parser.addOption({ QStringLiteral("welcome"),
-                       QStringLiteral("Assistant au premier lancement.") });
+                       QCoreApplication::translate("main", "Assistant au premier lancement.") });
     parser.process(app);
 
     QQmlApplicationEngine engine;

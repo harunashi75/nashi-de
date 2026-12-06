@@ -163,6 +163,8 @@ target_compile_definitions(nashi-settings
         NASHI_VERSION="${PROJECT_VERSION}"
 )
 
+nashi_add_translations(nashi-settings nashi-logic)
+
 # Entrée de menu : l'app apparaît dans la Library et la recherche
 set(NASHI_SETTINGS_BIN_PATH "${CMAKE_INSTALL_FULL_BINDIR}/nashi-settings")
 

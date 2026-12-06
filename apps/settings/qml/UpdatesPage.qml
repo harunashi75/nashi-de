@@ -24,39 +24,38 @@ ColumnLayout {
         anchors.centerIn: Overlay.overlay
         width: Math.min(420, page.width - 24)
         modal: true
-        title: "Installer les mises à jour ?"
+        title: qsTr("Installer les mises à jour ?")
         standardButtons: Dialog.Ok | Dialog.Cancel
         onAccepted: UpdateSettings.install()
 
         contentItem: Text {
             text: page.terminalUpdate
-                ? "Le programme de mise à jour de la distribution s’ouvrira dans un terminal."
-                : "PackageKit installera les mises à jour disponibles depuis les dépôts configurés."
+                ? qsTr("Le programme de mise à jour de la distribution s’ouvrira dans un terminal.")
+                : qsTr("PackageKit installera les mises à jour disponibles depuis les dépôts configurés.")
             color: Theme.textColor
             wrapMode: Text.WordWrap
         }
     }
 
     PageHeader {
-        title: "Mises à jour"
-        subtitle: "Dépôts et mises à jour système"
+        title: qsTr("Mises à jour")
+        subtitle: qsTr("Dépôts et mises à jour système")
     }
     ErrorBanner { id: errorBanner }
 
     SettingsGroup {
         SettingRow {
-            title: UpdateSettings.installing ? "Installation en cours…"
-                : UpdateSettings.busy ? "Recherche en cours…"
-                : UpdateSettings.backend === "" ? "Service de mises à jour indisponible"
-                : !UpdateSettings.checked ? "Mises à jour système"
-                : UpdateSettings.packages.length === 0 ? "Système à jour"
-                : UpdateSettings.packages.length + (UpdateSettings.packages.length === 1
-                    ? " mise à jour disponible" : " mises à jour disponibles")
+            title: UpdateSettings.installing ? qsTr("Installation en cours…")
+                : UpdateSettings.busy ? qsTr("Recherche en cours…")
+                : UpdateSettings.backend === "" ? qsTr("Service de mises à jour indisponible")
+                : !UpdateSettings.checked ? qsTr("Mises à jour système")
+                : UpdateSettings.packages.length === 0 ? qsTr("Système à jour")
+                : qsTr("%n mise(s) à jour disponible(s)", "", UpdateSettings.packages.length)
             description: UpdateSettings.status || (UpdateSettings.progress >= 0 && UpdateSettings.busy
                 ? UpdateSettings.progress + " %" : "")
 
             NButton {
-                text: "Rechercher"
+                text: qsTr("Rechercher")
                 enabled: !UpdateSettings.busy
                 onClicked: UpdateSettings.check()
             }
@@ -65,10 +64,10 @@ ColumnLayout {
         SettingRow {
             visible: UpdateSettings.canInstall
             divider: true
-            title: "Installer les mises à jour"
+            title: qsTr("Installer les mises à jour")
 
             NButton {
-                text: page.terminalUpdate ? "Ouvrir le programme" : "Installer"
+                text: page.terminalUpdate ? qsTr("Ouvrir le programme") : qsTr("Installer")
                 primary: true
                 onClicked: installConfirmation.open()
             }
@@ -88,7 +87,7 @@ ColumnLayout {
                 title: modelData.name
                 description: modelData.installed ? modelData.installed + " → " + modelData.version
                     : modelData.version + (modelData.arch ? " · " + modelData.arch : "")
-                        + (modelData.blocked ? " · Mise à jour bloquée" : "")
+                        + (modelData.blocked ? qsTr(" · Mise à jour bloquée") : "")
             }
         }
     }

@@ -17,8 +17,8 @@ ColumnLayout {
     spacing: 10
 
     PageHeader {
-        title: "Compte"
-        subtitle: "Votre profil et les autres comptes de l’ordinateur"
+        title: qsTr("Compte")
+        subtitle: qsTr("Votre profil et les autres comptes de l’ordinateur")
     }
 
     ErrorBanner { id: errorBanner }
@@ -32,8 +32,7 @@ ColumnLayout {
         Layout.fillWidth: true
 
         visible: !AccountSettings.available
-        text: "Le service des comptes (AccountsService) ne répond pas : "
-            + "seul le verrouillage est disponible."
+        text: qsTr("Le service des comptes (AccountsService) ne répond pas : seul le verrouillage est disponible.")
         color: Theme.mutedTextColor
         font.pixelSize: 12
         wrapMode: Text.WordWrap
@@ -86,7 +85,7 @@ ColumnLayout {
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     Accessible.role: Accessible.Button
-                    Accessible.name: "Changer la photo"
+                    Accessible.name: qsTr("Changer la photo")
                     onClicked: pictureDialog.openFor("open", "")
                 }
             }
@@ -108,7 +107,7 @@ ColumnLayout {
                     Layout.fillWidth: true
                     textFormat: Text.PlainText
                     text: (page.me.userName ?? "") + " · "
-                        + (page.me.admin ? "Administrateur" : "Utilisateur standard")
+                        + (page.me.admin ? qsTr("Administrateur") : qsTr("Utilisateur standard"))
                     color: Theme.mutedTextColor
                     font.pixelSize: 13
                     elide: Text.ElideRight
@@ -119,14 +118,14 @@ ColumnLayout {
 
     SectionLabel {
         visible: AccountSettings.available
-        text: "Votre compte"
+        text: qsTr("Votre compte")
     }
 
     SettingsGroup {
         SettingRow {
             visible: AccountSettings.available
-            title: "Nom complet"
-            description: "Affiché à la connexion et sur l’écran de verrouillage."
+            title: qsTr("Nom complet")
+            description: qsTr("Affiché à la connexion et sur l’écran de verrouillage.")
 
             NTextField {
                 id: realName
@@ -135,7 +134,7 @@ ColumnLayout {
                 inCard: true
                 text: page.me.realName ?? ""
                 placeholderText: page.me.userName ?? ""
-                Accessible.name: "Nom complet"
+                Accessible.name: qsTr("Nom complet")
                 onEditingFinished: {
                     if (text.trim() !== (page.me.realName ?? ""))
                         AccountSettings.setRealName(page.me.path, text)
@@ -146,22 +145,22 @@ ColumnLayout {
         SettingRow {
             visible: AccountSettings.available
             divider: true
-            title: "Mot de passe"
-            description: "Le mot de passe d’un administrateur sera demandé."
+            title: qsTr("Mot de passe")
+            description: qsTr("Le mot de passe d’un administrateur sera demandé.")
 
             NButton {
-                text: "Changer…"
+                text: qsTr("Changer…")
                 onClicked: passwordDialog.edit(page.me)
             }
         }
 
         SettingRow {
-            title: "Verrouiller la session"
-            description: "Revenir à l’écran de verrouillage."
+            title: qsTr("Verrouiller la session")
+            description: qsTr("Revenir à l’écran de verrouillage.")
             divider: AccountSettings.available
 
             NButton {
-                text: "Verrouiller"
+                text: qsTr("Verrouiller")
                 enabled: PowerControl.canLock
                 onClicked: PowerControl.lock()
             }
@@ -170,7 +169,7 @@ ColumnLayout {
 
     SectionLabel {
         visible: AccountSettings.available
-        text: "Autres comptes"
+        text: qsTr("Autres comptes")
     }
 
     SettingsGroup {
@@ -188,8 +187,8 @@ ColumnLayout {
                 divider: index > 0
                 title: modelData.realName || modelData.userName
                 description: modelData.userName + " · "
-                    + (modelData.admin ? "Administrateur" : "Utilisateur standard")
-                    + (modelData.locked ? " · désactivé" : "")
+                    + (modelData.admin ? qsTr("Administrateur") : qsTr("Utilisateur standard"))
+                    + (modelData.locked ? qsTr(" · désactivé") : "")
                 leading: Component {
                     Avatar {
                         user: userRow.modelData
@@ -198,7 +197,7 @@ ColumnLayout {
                 }
 
                 NButton {
-                    text: "Gérer"
+                    text: qsTr("Gérer")
                     onClicked: userDialog.edit(userRow.modelData)
                 }
             }
@@ -206,12 +205,12 @@ ColumnLayout {
 
         SettingRow {
             divider: page.others.length > 0
-            title: page.others.length > 0 ? "Ajouter un compte" : "Aucun autre compte"
-            description: "Chaque personne retrouve ses fichiers et ses réglages."
+            title: page.others.length > 0 ? qsTr("Ajouter un compte") : qsTr("Aucun autre compte")
+            description: qsTr("Chaque personne retrouve ses fichiers et ses réglages.")
             iconName: "list-add-user-symbolic"
 
             NButton {
-                text: "Ajouter…"
+                text: qsTr("Ajouter…")
                 enabled: !AccountSettings.busy
                 onClicked: newUserDialog.start()
             }
@@ -221,7 +220,7 @@ ColumnLayout {
     NFileDialog {
         id: pictureDialog
 
-        title: "Choisir une photo"
+        title: qsTr("Choisir une photo")
         patterns: ["*.png", "*.jpg", "*.jpeg", "*.webp", "*.avif", "*.jxl", "*.bmp"]
         onChosenUrls: urls => AccountSettings.setPicture(page.me.path, urls[0])
     }

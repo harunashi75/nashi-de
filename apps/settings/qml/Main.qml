@@ -57,11 +57,10 @@ NWindow {
         width: Math.min(420, window.width - 48)
         modal: true
         closePolicy: Popup.NoAutoClose
-        title: "Conserver cette disposition ?"
+        title: qsTr("Conserver cette disposition ?")
 
         contentItem: Text {
-            text: "Rétablissement de l’affichage précédent dans "
-                + (window.screenController?.secondsLeft ?? 0) + " s."
+            text: qsTr("Rétablissement de l’affichage précédent dans %1 s.").arg(window.screenController?.secondsLeft ?? 0)
             color: Theme.textColor
             font.pixelSize: 14
             wrapMode: Text.WordWrap
@@ -69,40 +68,40 @@ NWindow {
 
         standardButtons: Dialog.Ok | Dialog.Cancel
         Component.onCompleted: {
-            standardButton(Dialog.Ok).text = "Conserver"
-            standardButton(Dialog.Cancel).text = "Rétablir"
+            standardButton(Dialog.Ok).text = qsTr("Conserver")
+            standardButton(Dialog.Cancel).text = qsTr(qsTr("Rétablir"))
         }
 
         onAccepted: window.screenController?.confirm()
         onRejected: window.screenController?.revert()
     }
     readonly property var groups: [
-        { title: "Personnalisation", pages: [
-            { id: "appearance", icon: "appearance", title: "Apparence", summary: "Thème, couleurs, fond d’écran", view: appearancePage },
-            { id: "desktop", icon: "desktop", title: "Bureau et dock", summary: "Horloge, visibilité et position du dock", view: desktopPage },
-            { id: "windows", icon: "windows", title: "Fenêtres", summary: "Alt+Tab, mosaïque, effets, règles", view: windowsPage }
+        { title: qsTr("Personnalisation"), pages: [
+            { id: "appearance", icon: "appearance", title: qsTr("Apparence"), summary: qsTr("Thème, couleurs, fond d’écran"), view: appearancePage },
+            { id: "desktop", icon: "desktop", title: qsTr("Bureau et dock"), summary: qsTr("Horloge, visibilité et position du dock"), view: desktopPage },
+            { id: "windows", icon: "windows", title: qsTr("Fenêtres"), summary: qsTr("Alt+Tab, mosaïque, effets, règles"), view: windowsPage }
         ] },
-        { title: "Connectivité", pages: [
-            { id: "network", icon: "network", title: "Réseau", summary: "Wi-Fi, VPN, DNS et adresses IP", view: networkPage },
-            { id: "bluetooth", icon: "bluetooth", title: "Bluetooth", summary: "Appareils et connexion", view: bluetoothPage }
+        { title: qsTr("Connectivité"), pages: [
+            { id: "network", icon: "network", title: qsTr("Réseau"), summary: qsTr("Wi-Fi, VPN, DNS et adresses IP"), view: networkPage },
+            { id: "bluetooth", icon: "bluetooth", title: qsTr("Bluetooth"), summary: qsTr("Appareils et connexion"), view: bluetoothPage }
         ] },
-        { title: "Matériel", pages: [
-            { id: "display", icon: "display", title: "Affichage", summary: "Résolution, échelle, écrans, luminosité, veilleuse", view: displayPage },
-            { id: "sound", icon: "sound", title: "Son", summary: "Sorties, entrées, micro et volume", view: soundPage },
-            { id: "printers", icon: "printers", title: "Imprimantes", summary: "Imprimante par défaut, file d’impression", view: printersPage }
+        { title: qsTr("Matériel"), pages: [
+            { id: "display", icon: "display", title: qsTr("Affichage"), summary: qsTr("Résolution, échelle, écrans, luminosité, veilleuse"), view: displayPage },
+            { id: "sound", icon: "sound", title: qsTr("Son"), summary: qsTr("Sorties, entrées, micro et volume"), view: soundPage },
+            { id: "printers", icon: "printers", title: qsTr("Imprimantes"), summary: qsTr("Imprimante par défaut, file d’impression"), view: printersPage }
         ] },
-        { title: "Système", pages: [
-            { id: "region", icon: "region", title: "Langue, région et heure", summary: "Langue, formats, date, fuseau et synchronisation", view: regionPage },
-            { id: "notifications", icon: "notifications", title: "Notifications", summary: "Ne pas déranger, alertes", view: notificationsPage },
-            { id: "power", icon: "power", title: "Énergie", summary: "Veille, délais, capot, batterie et profils", view: powerPage },
-            { id: "keyboard", icon: "keyboard", title: "Clavier et souris", summary: "Disposition, vitesse, pavé tactile, gestes", view: keyboardPage },
-            { id: "shortcuts", icon: "keyboard", title: "Raccourcis", summary: "Lanceur, fenêtres, captures", view: shortcutsPage },
-            { id: "account", icon: "account", title: "Compte", summary: "Profil, mot de passe, autres comptes", view: accountPage },
-            { id: "accessibility", icon: "accessibility", title: "Accessibilité", summary: "Confort visuel et animations", view: accessibilityPage },
-            { id: "startup", icon: "power", title: "Démarrage", summary: "Applications au démarrage, écran de connexion", view: startupPage },
-            { id: "default-apps", icon: "default-apps", title: "Applications par défaut", summary: "Navigateur, courrier, documents et médias", view: defaultAppsPage },
-            { id: "updates", icon: "updates", title: "Mises à jour", summary: "Dépôts et mises à jour système", view: updatesPage },
-            { id: "about", icon: "about", title: "À propos", summary: "Version, informations système", view: aboutPage }
+        { title: qsTr("Système"), pages: [
+            { id: "region", icon: "region", title: qsTr("Langue, région et heure"), summary: qsTr("Langue, formats, date, fuseau et synchronisation"), view: regionPage },
+            { id: "notifications", icon: "notifications", title: qsTr("Notifications"), summary: qsTr("Ne pas déranger, alertes"), view: notificationsPage },
+            { id: "power", icon: "power", title: qsTr("Énergie"), summary: qsTr("Veille, délais, capot, batterie et profils"), view: powerPage },
+            { id: "keyboard", icon: "keyboard", title: qsTr("Clavier et souris"), summary: qsTr("Disposition, vitesse, pavé tactile, gestes"), view: keyboardPage },
+            { id: "shortcuts", icon: "keyboard", title: qsTr("Raccourcis"), summary: qsTr("Lanceur, fenêtres, captures"), view: shortcutsPage },
+            { id: "account", icon: "account", title: qsTr("Compte"), summary: qsTr("Profil, mot de passe, autres comptes"), view: accountPage },
+            { id: "accessibility", icon: "accessibility", title: qsTr("Accessibilité"), summary: qsTr("Confort visuel et animations"), view: accessibilityPage },
+            { id: "startup", icon: "power", title: qsTr("Démarrage"), summary: qsTr("Applications au démarrage, écran de connexion"), view: startupPage },
+            { id: "default-apps", icon: "default-apps", title: qsTr("Applications par défaut"), summary: qsTr("Navigateur, courrier, documents et médias"), view: defaultAppsPage },
+            { id: "updates", icon: "updates", title: qsTr("Mises à jour"), summary: qsTr("Dépôts et mises à jour système"), view: updatesPage },
+            { id: "about", icon: "about", title: qsTr("À propos"), summary: qsTr("Version, informations système"), view: aboutPage }
         ] }
     ]
 
@@ -155,7 +154,7 @@ NWindow {
                 visible: !!window.selectedPage && search.text === ""
                 implicitWidth: 42
                 implicitHeight: 42
-                Accessible.name: "Retour aux réglages"
+                Accessible.name: qsTr("Retour aux réglages")
                 icon.source: "qrc:/qt/qml/NashiKit/icons/settings-back.svg"
                 icon.color: Theme.textColor
                 icon.width: 21
@@ -174,7 +173,7 @@ NWindow {
 
                 Layout.fillWidth: true
                 implicitHeight: 42
-                placeholderText: "Rechercher un réglage…"
+                placeholderText: qsTr("Rechercher un réglage…")
                 Accessible.name: placeholderText
                 selectByMouse: true
 
@@ -233,11 +232,11 @@ NWindow {
         ColumnLayout {
             spacing: 0
 
-            PageHeader { title: "Réglages" }
+            PageHeader { title: qsTr("Réglages") }
 
             Text {
                 visible: window.results.length === 0
-                text: "Aucun réglage trouvé"
+                text: qsTr("Aucun réglage trouvé")
                 color: Theme.mutedTextColor
                 font.pixelSize: 14
             }

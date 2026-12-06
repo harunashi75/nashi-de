@@ -8,11 +8,11 @@ ColumnLayout {
     spacing: 10
 
     PageHeader {
-        title: "Apparence"
-        subtitle: "Personnalisez votre espace de travail."
+        title: qsTr("Apparence")
+        subtitle: qsTr("Personnalisez votre espace de travail.")
     }
 
-    SectionLabel { text: "Mode" }
+    SectionLabel { text: qsTr("Mode") }
 
     SettingsGroup {
         padding: 15
@@ -24,10 +24,10 @@ ColumnLayout {
 
     SettingRow {
         visible: ThemeManager.mode === "auto"
-        title: "Clair à partir de"
+        title: qsTr("Clair à partir de")
 
         SettingCombo {
-            Accessible.name: "Heure du thème clair"
+            Accessible.name: qsTr("Heure du thème clair")
             model: hours.list
             selectedId: String(ThemeManager.lightHour)
             onChosen: id => ThemeManager.lightHour = Number(id)
@@ -36,10 +36,10 @@ ColumnLayout {
 
     SettingRow {
         visible: ThemeManager.mode === "auto"
-        title: "Sombre à partir de"
+        title: qsTr("Sombre à partir de")
 
         SettingCombo {
-            Accessible.name: "Heure du thème sombre"
+            Accessible.name: qsTr("Heure du thème sombre")
             model: hours.list
             selectedId: String(ThemeManager.darkHour)
             onChosen: id => ThemeManager.darkHour = Number(id)
@@ -53,7 +53,7 @@ ColumnLayout {
             (_, hour) => ({ id: String(hour), label: String(hour).padStart(2, "0") + " h" }))
     }
 
-    SectionLabel { text: "Couleur d’accent" }
+    SectionLabel { text: qsTr("Couleur d’accent") }
 
     SettingsGroup {
         padding: 15
@@ -70,13 +70,11 @@ ColumnLayout {
     // ============================================================
 
     SettingRow {
-        title: "Couleurs Nashi dans les apps KDE"
-        description: "Dolphin, Konsole, Kate… prennent le schéma NashiLight "
-            + "ou NashiDark à chaque changement de thème ; ce bouton le "
-            + "réapplique."
+        title: qsTr("Couleurs Nashi dans les apps KDE")
+        description: qsTr("Dolphin, Konsole, Kate… prennent le schéma NashiLight ou NashiDark à chaque changement de thème ; ce bouton le réapplique.")
 
         NButton {
-            text: "Réappliquer"
+            text: qsTr("Réappliquer")
             onClicked: ThemeManager.applyNashiThemeToApps()
         }
     }

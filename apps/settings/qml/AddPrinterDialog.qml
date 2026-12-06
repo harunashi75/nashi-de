@@ -35,7 +35,7 @@ NDialog {
         info.text = device.label
     }
 
-    title: "Ajouter une imprimante"
+    title: qsTr("Ajouter une imprimante")
     modal: true
     anchors.centerIn: Overlay.overlay
     width: Math.min(540, parent ? parent.width - 40 : 540)
@@ -56,13 +56,13 @@ NDialog {
 
             Text {
                 Layout.fillWidth: true
-                text: PrinterSettings.discovering ? "Recherche des imprimantes…" : "Imprimantes trouvées"
+                text: PrinterSettings.discovering ? qsTr("Recherche des imprimantes…") : qsTr("Imprimantes trouvées")
                 color: Theme.mutedTextColor
                 font.pixelSize: 12
                 font.weight: Font.DemiBold
             }
             NButton {
-                text: "Chercher de nouveau"
+                text: qsTr("Chercher de nouveau")
                 enabled: !PrinterSettings.discovering
                 onClicked: PrinterSettings.discover()
             }
@@ -78,7 +78,7 @@ NDialog {
                 anchors.centerIn: parent
                 width: parent.width - 40
                 visible: !PrinterSettings.discovering && PrinterSettings.devices.length === 0
-                text: "Aucune imprimante trouvée. Vérifiez qu’elle est allumée, ou saisissez son adresse."
+                text: qsTr("Aucune imprimante trouvée. Vérifiez qu’elle est allumée, ou saisissez son adresse.")
                 color: Theme.mutedTextColor
                 font.pixelSize: 12
                 horizontalAlignment: Text.AlignHCenter
@@ -113,7 +113,7 @@ NDialog {
                         Text {
                             Layout.fillWidth: true
                             textFormat: Text.PlainText
-                            text: row.modelData.label + (row.modelData.added ? " · déjà ajoutée" : "")
+                            text: row.modelData.label + (row.modelData.added ? qsTr(" · déjà ajoutée") : "")
                             elide: Text.ElideRight
                             color: row.selected ? Theme.inkColor : Theme.textColor
                             opacity: row.modelData.added ? 0.6 : 1
@@ -122,7 +122,7 @@ NDialog {
                         Text {
                             Layout.fillWidth: true
                             textFormat: Text.PlainText
-                            text: (row.modelData.network ? "Réseau · " : "USB · ") + row.modelData.uri
+                            text: (row.modelData.network ? qsTr("Réseau · ") : qsTr("USB · ")) + row.modelData.uri
                             elide: Text.ElideMiddle
                             color: row.selected ? Theme.inkColor : Theme.mutedTextColor
                             font.pixelSize: 11
@@ -143,12 +143,12 @@ NDialog {
 
             Layout.fillWidth: true
             inCard: true
-            placeholderText: "Ou son adresse : 192.168.1.20, ipp://imprimante.local/ipp/print"
-            Accessible.name: "Adresse de l’imprimante"
+            placeholderText: qsTr("Ou son adresse : 192.168.1.20, ipp://imprimante.local/ipp/print")
+            Accessible.name: qsTr("Adresse de l’imprimante")
             onTextEdited: {
                 dialog.chosenUri = ""
-                if (queueName.text === "" || queueName.text.startsWith("Imprimante"))
-                    queueName.text = PrinterSettings.suggestName("Imprimante")
+                if (queueName.text === "" || queueName.text.startsWith(qsTr("Imprimante")))
+                    queueName.text = PrinterSettings.suggestName(qsTr("Imprimante"))
             }
         }
 
@@ -165,32 +165,31 @@ NDialog {
                 Layout.fillWidth: true
                 Layout.columnSpan: 2
                 inCard: true
-                placeholderText: "Nom affiché (Imprimante du salon…)"
-                Accessible.name: "Nom affiché"
+                placeholderText: qsTr("Nom affiché (Imprimante du salon…)")
+                Accessible.name: qsTr("Nom affiché")
             }
             NTextField {
                 id: queueName
 
                 Layout.fillWidth: true
                 inCard: true
-                placeholderText: "Nom de la file"
-                Accessible.name: "Nom de la file d’impression"
+                placeholderText: qsTr("Nom de la file")
+                Accessible.name: qsTr("Nom de la file d’impression")
             }
             NTextField {
                 id: location
 
                 Layout.fillWidth: true
                 inCard: true
-                placeholderText: "Emplacement (facultatif)"
-                Accessible.name: "Emplacement"
+                placeholderText: qsTr("Emplacement (facultatif)")
+                Accessible.name: qsTr("Emplacement")
             }
         }
 
         Text {
             Layout.fillWidth: true
             text: queueName.text !== "" && dialog.nameProblem !== "" ? dialog.nameProblem
-                : "Sans pilote : convient aux imprimantes compatibles IPP Everywhere ou AirPrint, "
-                    + "soit la plupart des modèles récents."
+                : qsTr("Sans pilote : convient aux imprimantes compatibles IPP Everywhere ou AirPrint, soit la plupart des modèles récents.")
             color: queueName.text !== "" && dialog.nameProblem !== "" ? Theme.dangerColor : Theme.mutedTextColor
             font.pixelSize: 12
             wrapMode: Text.WordWrap
@@ -207,12 +206,12 @@ NDialog {
             spacing: 8
 
             NButton {
-                text: "Annuler"
+                text: qsTr("Annuler")
                 onClicked: dialog.close()
             }
             NButton {
                 primary: true
-                text: PrinterSettings.busy ? "Ajout…" : "Ajouter"
+                text: PrinterSettings.busy ? qsTr("Ajout…") : qsTr("Ajouter")
                 enabled: dialog.valid && !PrinterSettings.busy
                 onClicked: PrinterSettings.add(queueName.text, dialog.uri, info.text, location.text)
             }

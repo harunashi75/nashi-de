@@ -10,9 +10,9 @@ RowLayout {
 
     Repeater {
         model: [
-            { value: "light", label: "Clair" },
-            { value: "dark", label: "Sombre" },
-            { value: "auto", label: "Automatique" }
+            { value: "light", label: qsTr("Clair") },
+            { value: "dark", label: qsTr("Sombre") },
+            { value: "auto", label: qsTr("Automatique") }
         ]
 
         delegate: Button {

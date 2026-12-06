@@ -130,7 +130,7 @@ QString ShortcutHelper::conflictFor(const QString &sequence) const
         // Touches standard du lanceur : elles l'ouvrent déjà
         if (owner.componentUniqueName() == QLatin1String(SystemLauncherComponent)
             && owner.uniqueName() == QLatin1String(SystemLauncherAction)) {
-            return QStringLiteral("l’ouverture standard du lanceur");
+            return tr("l’ouverture standard du lanceur");
         }
 
         return QStringLiteral("%1 — %2")

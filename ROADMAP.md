@@ -327,8 +327,7 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
       `cmake --build build --target update_translations`
       - [x] Infrastructure, NashiKit, Calculatrice, Notes, Capture,
             Moniteur, Calendrier, Photos, Média, PDF, Éditeur,
-            Archive, Disques, USB, Terminal, Fichiers
-      - [ ] Réglages
+            Archive, Disques, USB, Terminal, Fichiers, Réglages
       - [ ] Shell (lanceur, dock, panneaux, écran de verrouillage)
       - [ ] Fichiers `.desktop` (nom générique, commentaire, mots-clés)
 - [ ] Accessibilité : navigation au clavier et lecteur d'écran, surtout dans le shell

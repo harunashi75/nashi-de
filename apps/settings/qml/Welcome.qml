@@ -14,7 +14,7 @@ import NashiSettings
 NWindow {
     id: window
 
-    title: "Bienvenue dans Nashi"
+    title: qsTr("Bienvenue dans Nashi")
     iconSource: "qrc:/nashi/icons/org.nashi.Welcome.svg"
     glyphSource: "qrc:/qt/qml/NashiKit/icons/app-settings.svg"
     width: 780
@@ -113,7 +113,7 @@ NWindow {
                         anchors.left: parent.left
                         anchors.bottom: parent.bottom
                         anchors.margins: 22
-                        text: "Nashi"
+                        text: qsTr("Nashi")
                         color: "#ffffff"
                         font.pixelSize: 44
                         font.weight: Font.Bold
@@ -123,20 +123,19 @@ NWindow {
 
                 StepHeader {
                     Layout.topMargin: 10
-                    title: "Bienvenue dans Nashi"
-                    subtitle: "Votre bureau est prêt. Quelques choix rapides pour le faire vôtre : "
-                        + "chacun s'applique tout de suite et reste modifiable dans Réglages."
+                    title: qsTr("Bienvenue dans Nashi")
+                    subtitle: qsTr("Votre bureau est prêt. Quelques choix rapides pour le faire vôtre : chacun s'applique tout de suite et reste modifiable dans Réglages.")
                 }
             }
 
             // 2. Apparence
             StepPage {
                 StepHeader {
-                    title: "Apparence"
-                    subtitle: "Clair, sombre, ou selon l'heure ; puis la couleur des boutons et des sélections."
+                    title: qsTr("Apparence")
+                    subtitle: qsTr("Clair, sombre, ou selon l'heure ; puis la couleur des boutons et des sélections.")
                 }
 
-                SectionLabel { text: "Mode" }
+                SectionLabel { text: qsTr("Mode") }
 
                 SettingsGroup {
                     padding: 15
@@ -146,7 +145,7 @@ NWindow {
                     }
                 }
 
-                SectionLabel { text: "Couleur d’accent" }
+                SectionLabel { text: qsTr("Couleur d’accent") }
 
                 SettingsGroup {
                     padding: 15
@@ -158,8 +157,8 @@ NWindow {
             // 3. Fond d'écran
             StepPage {
                 StepHeader {
-                    title: "Fond d’écran"
-                    subtitle: "Nashi Flow, un dégradé, une couleur ou l'une de vos images."
+                    title: qsTr("Fond d’écran")
+                    subtitle: qsTr("Nashi Flow, un dégradé, une couleur ou l'une de vos images.")
                 }
 
                 WallpaperSection {
@@ -170,36 +169,36 @@ NWindow {
             // 4. Bureau et clavier
             StepPage {
                 StepHeader {
-                    title: "Bureau et clavier"
-                    subtitle: "Votre disposition de clavier et la place du dock."
+                    title: qsTr("Bureau et clavier")
+                    subtitle: qsTr("Votre disposition de clavier et la place du dock.")
                 }
 
                 SettingsGroup {
                     SettingRow {
-                        title: "Disposition du clavier"
-                        description: InputSettings.layouts.length === 0 ? "Registre des dispositions XKB indisponible." : ""
+                        title: qsTr("Disposition du clavier")
+                        description: InputSettings.layouts.length === 0 ? qsTr("Registre des dispositions XKB indisponible.") : ""
 
                         SettingCombo {
-                            Accessible.name: "Disposition du clavier"
+                            Accessible.name: qsTr("Disposition du clavier")
                             enabled: InputSettings.layouts.length > 0
                             model: InputSettings.layouts
                             selectedId: InputSettings.layout
-                            placeholder: "Disposition système"
+                            placeholder: qsTr("Disposition système")
                             onChosen: id => InputSettings.setLayout(id)
                         }
                     }
 
                     SettingRow {
                         divider: true
-                        title: "Position du dock"
+                        title: qsTr("Position du dock")
 
                         SettingCombo {
                             width: 220
-                            Accessible.name: "Position du dock"
+                            Accessible.name: qsTr("Position du dock")
                             model: [
-                                { id: "bottom", label: "En bas" },
-                                { id: "left", label: "À gauche" },
-                                { id: "right", label: "À droite" }
+                                { id: "bottom", label: qsTr("En bas") },
+                                { id: "left", label: qsTr("À gauche") },
+                                { id: "right", label: qsTr("À droite") }
                             ]
                             selectedId: ThemeManager.dockPosition
                             onChosen: id => ThemeManager.dockPosition = id
@@ -208,11 +207,11 @@ NWindow {
 
                     SettingRow {
                         divider: true
-                        title: "Horloge sur le bureau"
-                        description: "La grande horloge à droite du fond d’écran."
+                        title: qsTr("Horloge sur le bureau")
+                        description: qsTr("La grande horloge à droite du fond d’écran.")
 
                         NSwitch {
-                            Accessible.name: "Horloge sur le bureau"
+                            Accessible.name: qsTr("Horloge sur le bureau")
                             checked: ThemeManager.desktopClock
                             onToggled: value => ThemeManager.desktopClock = value
                         }
@@ -223,42 +222,41 @@ NWindow {
             // 5. C'est prêt
             StepPage {
                 StepHeader {
-                    title: "C’est prêt"
-                    subtitle: "Quelques gestes utiles pour commencer."
+                    title: qsTr("C’est prêt")
+                    subtitle: qsTr("Quelques gestes utiles pour commencer.")
                 }
 
                 SettingsGroup {
                     Tip {
-                        title: "Lanceur"
-                        description: "Applications, fichiers, calculs et actions du système."
-                        keys: "Méta"
+                        title: qsTr("Lanceur")
+                        description: qsTr("Applications, fichiers, calculs et actions du système.")
+                        keys: qsTr("Méta")
                     }
 
                     Tip {
                         divider: true
-                        title: "Changer de fenêtre"
-                        keys: "Alt + Tab"
+                        title: qsTr("Changer de fenêtre")
+                        keys: qsTr("Alt + Tab")
                     }
 
                     Tip {
                         divider: true
-                        title: "Historique du presse-papiers"
-                        keys: "Méta + V"
+                        title: qsTr("Historique du presse-papiers")
+                        keys: qsTr("Méta + V")
                     }
 
                     Tip {
                         divider: true
-                        title: "Pavé tactile"
-                        description: "Trois doigts vers le haut : lanceur ; vers le bas : bureau. "
-                            + "Quatre doigts vers le haut : vue d’ensemble."
-                        keys: "3 doigts"
+                        title: qsTr("Pavé tactile")
+                        description: qsTr("Trois doigts vers le haut : lanceur ; vers le bas : bureau. Quatre doigts vers le haut : vue d’ensemble.")
+                        keys: qsTr("3 doigts")
                     }
 
                     Tip {
                         divider: true
-                        title: "Menu du bureau"
-                        description: "Fichiers, terminal, capture d’écran, personnalisation."
-                        keys: "Clic droit"
+                        title: qsTr("Menu du bureau")
+                        description: qsTr("Fichiers, terminal, capture d’écran, personnalisation.")
+                        keys: qsTr("Clic droit")
                     }
                 }
             }
@@ -295,19 +293,19 @@ NWindow {
 
             NButton {
                 visible: window.step === 0
-                text: "Passer"
+                text: qsTr("Passer")
                 onClicked: window.close()
             }
 
             NButton {
                 visible: window.step > 0
-                text: "Retour"
+                text: qsTr("Retour")
                 onClicked: window.step -= 1
             }
 
             NButton {
                 visible: window.step === window.lastStep
-                text: "Ouvrir les Réglages"
+                text: qsTr("Ouvrir les Réglages")
                 onClicked: {
                     WelcomeSettings.openSettings()
                     window.close()
@@ -316,8 +314,8 @@ NWindow {
 
             NButton {
                 primary: true
-                text: window.step === 0 ? "Commencer"
-                    : window.step === window.lastStep ? "Terminer" : "Suivant"
+                text: window.step === 0 ? qsTr("Commencer")
+                    : window.step === window.lastStep ? qsTr("Terminer") : qsTr("Suivant")
                 onClicked: {
                     if (window.step === window.lastStep)
                         window.close()

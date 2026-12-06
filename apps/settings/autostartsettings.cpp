@@ -132,19 +132,19 @@ void AutostartSettings::reload()
 bool AutostartSettings::setEnabled(const QString &id, bool enabled)
 {
     if (id.isEmpty() || id.contains(u'/'))
-        return fail(u"Entrée de démarrage inconnue."_s);
+        return fail(tr("Entrée de démarrage inconnue."));
 
     const QString user = userDir() + u'/' + id;
     const QString system = systemFile(id);
     const bool hasUser = QFileInfo(user).isFile();
     if (!hasUser && system.isEmpty())
-        return fail(u"Entrée de démarrage inconnue."_s);
+        return fail(tr("Entrée de démarrage inconnue."));
 
     if (enabled && hasUser && !system.isEmpty()
         && KDesktopFile(user).desktopGroup().readEntry(DisabledCopyKey, false)) {
         // Notre copie ne faisait que masquer l'entrée du système
         if (!QFile::remove(user))
-            return fail(u"Impossible de réactiver cette application."_s);
+            return fail(tr("Impossible de réactiver cette application."));
         reload();
         return true;
     }
@@ -153,7 +153,7 @@ bool AutostartSettings::setEnabled(const QString &id, bool enabled)
         // Désactiver une entrée du système : copie personnelle masquée
         QDir().mkpath(userDir());
         if (!QFile::copy(system, user))
-            return fail(u"Impossible de désactiver cette application."_s);
+            return fail(tr("Impossible de désactiver cette application."));
         QFile(user).setPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ReadGroup | QFile::ReadOther);
     }
 
@@ -163,7 +163,7 @@ bool AutostartSettings::setEnabled(const QString &id, bool enabled)
     if (!hasUser)
         group.writeEntry(DisabledCopyKey, true);
     if (!file.sync())
-        return fail(u"Impossible d’enregistrer le réglage."_s);
+        return fail(tr("Impossible d’enregistrer le réglage."));
 
     reload();
     return true;
@@ -173,7 +173,7 @@ bool AutostartSettings::addApplication(const QString &id)
 {
     const KService::Ptr service = KService::serviceByStorageId(id);
     if (!service || !service->isApplication())
-        return fail(u"Application introuvable."_s);
+        return fail(tr("Application introuvable."));
 
     const QString storageId = service->storageId();
     const QString user = userDir() + u'/' + storageId;
@@ -182,7 +182,7 @@ bool AutostartSettings::addApplication(const QString &id)
 
     QDir().mkpath(userDir());
     if (!QFile::copy(service->entryPath(), user))
-        return fail(u"Impossible d’ajouter cette application."_s);
+        return fail(tr("Impossible d’ajouter cette application."));
     QFile(user).setPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ReadGroup | QFile::ReadOther);
 
     // Une application rangée hors des menus d'un bureau resterait muette
@@ -201,9 +201,9 @@ bool AutostartSettings::addScript(const QUrl &script)
 {
     const QFileInfo info(script.isLocalFile() ? script.toLocalFile() : script.toString());
     if (!info.isFile())
-        return fail(u"Fichier introuvable."_s);
+        return fail(tr("Fichier introuvable."));
     if (!info.isExecutable())
-        return fail(u"Ce fichier n’est pas exécutable : rendez-le exécutable (chmod +x), puis ajoutez-le de nouveau."_s);
+        return fail(tr("Ce fichier n’est pas exécutable : rendez-le exécutable (chmod +x), puis ajoutez-le de nouveau."));
 
     // Nom de fichier simple, unique dans le dossier
     QString base = info.completeBaseName().toLower();
@@ -224,7 +224,7 @@ bool AutostartSettings::addScript(const QUrl &script)
     group.writeEntry("Icon", u"application-x-shellscript"_s);
     group.writeEntry("Terminal", false);
     if (!file.sync())
-        return fail(u"Impossible d’ajouter ce script."_s);
+        return fail(tr("Impossible d’ajouter ce script."));
 
     reload();
     return true;
@@ -237,13 +237,13 @@ bool AutostartSettings::remove(const QString &id)
         if (map.value(u"id"_s).toString() != id)
             continue;
         if (!map.value(u"removable"_s).toBool())
-            return fail(u"Cette application vient du système : elle peut seulement être désactivée."_s);
+            return fail(tr("Cette application vient du système : elle peut seulement être désactivée."));
         if (!QFile::remove(userDir() + u'/' + id))
-            return fail(u"Impossible de retirer cette application."_s);
+            return fail(tr("Impossible de retirer cette application."));
         reload();
         return true;
     }
-    return fail(u"Entrée de démarrage inconnue."_s);
+    return fail(tr("Entrée de démarrage inconnue."));
 }
 
 QVariantList AutostartSettings::applications() const

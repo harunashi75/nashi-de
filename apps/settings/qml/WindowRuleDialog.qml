@@ -16,11 +16,11 @@ NDialog {
     property var rule: ({})
     property string app: ""
     readonly property var behaviours: [
-        { id: "above", title: "Toujours au premier plan" },
-        { id: "maximize", title: "Ouvrir agrandie" },
-        { id: "fullscreen", title: "Ouvrir en plein écran" },
-        { id: "noborder", title: "Sans barre de titre" },
-        { id: "skiptaskbar", title: "Ne pas montrer dans le dock" }
+        { id: "above", title: qsTr("Toujours au premier plan") },
+        { id: "maximize", title: qsTr("Ouvrir agrandie") },
+        { id: "fullscreen", title: qsTr("Ouvrir en plein écran") },
+        { id: "noborder", title: qsTr("Sans barre de titre") },
+        { id: "skiptaskbar", title: qsTr("Ne pas montrer dans le dock") }
     ]
     property var chosen: ({})
     property string desktop: ""
@@ -49,7 +49,7 @@ NDialog {
         chosen = next
     }
 
-    title: rule.id ? "Modifier la règle" : "Nouvelle règle"
+    title: rule.id ? qsTr("Modifier la règle") : qsTr("Nouvelle règle")
     modal: true
     anchors.centerIn: Overlay.overlay
     width: Math.min(560, parent ? parent.width - 40 : 560)
@@ -58,7 +58,7 @@ NDialog {
         spacing: 10
 
         Text {
-            text: "Application"
+            text: qsTr("Application")
             color: Theme.mutedTextColor
             font.pixelSize: 12
             font.weight: Font.DemiBold
@@ -69,8 +69,8 @@ NDialog {
 
             Layout.fillWidth: true
             inCard: true
-            placeholderText: dialog.app !== "" ? "Changer d’application…" : "Rechercher une application…"
-            Accessible.name: "Rechercher une application"
+            placeholderText: dialog.app !== "" ? qsTr("Changer d’application…") : qsTr("Rechercher une application…")
+            Accessible.name: qsTr("Rechercher une application")
         }
 
         Rectangle {
@@ -129,7 +129,7 @@ NDialog {
         }
 
         Text {
-            text: "Ses fenêtres"
+            text: qsTr("Ses fenêtres")
             color: Theme.mutedTextColor
             font.pixelSize: 12
             font.weight: Font.DemiBold
@@ -166,14 +166,14 @@ NDialog {
 
             Text {
                 Layout.fillWidth: true
-                text: "Ouvrir sur"
+                text: qsTr("Ouvrir sur")
                 color: Theme.textColor
                 font.pixelSize: 13
             }
             SettingCombo {
                 width: 200
-                Accessible.name: "Espace de travail"
-                model: [{ id: "", label: "L’espace courant" }].concat(WindowRules.desktops)
+                Accessible.name: qsTr("Espace de travail")
+                model: [{ id: "", label: qsTr("L’espace courant") }].concat(WindowRules.desktops)
                 selectedId: dialog.desktop
                 onChosen: id => dialog.desktop = id
             }
@@ -190,12 +190,12 @@ NDialog {
             spacing: 8
 
             NButton {
-                text: "Annuler"
+                text: qsTr("Annuler")
                 onClicked: dialog.close()
             }
             NButton {
                 primary: true
-                text: "Enregistrer"
+                text: qsTr("Enregistrer")
                 enabled: dialog.valid
                 onClicked: {
                     WindowRules.save(Object.assign({}, dialog.chosen, {

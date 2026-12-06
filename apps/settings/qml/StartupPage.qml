@@ -26,8 +26,8 @@ ColumnLayout {
     spacing: 10
 
     PageHeader {
-        title: "Démarrage"
-        subtitle: "Applications ouvertes à la connexion et écran de connexion"
+        title: qsTr("Démarrage")
+        subtitle: qsTr("Applications ouvertes à la connexion et écran de connexion")
     }
 
     ErrorBanner {
@@ -39,7 +39,7 @@ ColumnLayout {
         function onFailed(message) { errorBanner.show(message) }
     }
 
-    SectionLabel { text: "Applications au démarrage" }
+    SectionLabel { text: qsTr("Applications au démarrage") }
 
     SettingsGroup {
         Repeater {
@@ -81,12 +81,12 @@ ColumnLayout {
                         anchors.verticalCenter: parent.verticalCenter
                         visible: entryRow.modelData.removable
                         iconSource: "qrc:/qt/qml/NashiKit/icons/window-close.svg"
-                        Accessible.name: "Retirer " + entryRow.modelData.name
+                        Accessible.name: qsTr("Retirer %1").arg(entryRow.modelData.name)
                         onClicked: AutostartSettings.remove(entryRow.modelData.id)
                     }
                     NSwitch {
                         anchors.verticalCenter: parent.verticalCenter
-                        Accessible.name: "Ouvrir " + entryRow.modelData.name + " à la connexion"
+                        Accessible.name: qsTr("Ouvrir %1 à la connexion").arg(entryRow.modelData.name)
                         checked: entryRow.modelData.enabled
                         onToggled: value => AutostartSettings.setEnabled(entryRow.modelData.id, value)
                     }
@@ -96,19 +96,19 @@ ColumnLayout {
 
         SettingRow {
             divider: AutostartSettings.entries.length > 0
-            title: AutostartSettings.entries.length > 0 ? "Ajouter" : "Aucune application au démarrage"
-            description: "Une application installée, ou un script exécutable."
+            title: AutostartSettings.entries.length > 0 ? qsTr("Ajouter") : qsTr("Aucune application au démarrage")
+            description: qsTr("Une application installée, ou un script exécutable.")
             iconName: "system-run-symbolic"
 
             Row {
                 spacing: 8
 
                 NButton {
-                    text: "Application…"
+                    text: qsTr("Application…")
                     onClicked: appDialog.start()
                 }
                 NButton {
-                    text: "Script…"
+                    text: qsTr("Script…")
                     onClicked: scriptDialog.openFor("open", "")
                 }
             }
@@ -118,19 +118,19 @@ ColumnLayout {
     Text {
         Layout.fillWidth: true
 
-        text: "Les services du système (portefeuille, méthode de saisie…) démarrent toujours et ne sont pas listés."
+        text: qsTr("Les services du système (portefeuille, méthode de saisie…) démarrent toujours et ne sont pas listés.")
         color: Theme.mutedTextColor
         font.pixelSize: 12
         wrapMode: Text.WordWrap
     }
 
-    SectionLabel { text: "Écran de connexion" }
+    SectionLabel { text: qsTr("Écran de connexion") }
 
     Text {
         Layout.fillWidth: true
 
         visible: !LoginSettings.available
-        text: "Plasma Login Manager n’est pas installé : ces réglages ne s’appliquent qu’à lui."
+        text: qsTr("Plasma Login Manager n’est pas installé : ces réglages ne s’appliquent qu’à lui.")
         color: Theme.mutedTextColor
         font.pixelSize: 12
         wrapMode: Text.WordWrap
@@ -141,12 +141,12 @@ ColumnLayout {
         enabled: !LoginSettings.busy
 
         SettingRow {
-            title: "Connexion automatique"
-            description: "Ouvrir une session sans mot de passe au démarrage de l’ordinateur."
+            title: qsTr("Connexion automatique")
+            description: qsTr("Ouvrir une session sans mot de passe au démarrage de l’ordinateur.")
             iconName: "preferences-system-login-symbolic"
 
             NSwitch {
-                Accessible.name: "Connexion automatique"
+                Accessible.name: qsTr("Connexion automatique")
                 checked: page.login.autologinUser !== ""
                 onToggled: value => {
                     if (!value) {
@@ -163,10 +163,10 @@ ColumnLayout {
         SettingRow {
             visible: page.login.autologinUser !== ""
             divider: true
-            title: "Compte"
+            title: qsTr("Compte")
 
             SettingCombo {
-                Accessible.name: "Compte ouvert automatiquement"
+                Accessible.name: qsTr("Compte ouvert automatiquement")
                 model: page.users
                 selectedId: page.login.autologinUser
                 placeholder: page.login.autologinUser
@@ -177,10 +177,10 @@ ColumnLayout {
         SettingRow {
             visible: page.login.autologinUser !== ""
             divider: true
-            title: "Session"
+            title: qsTr("Session")
 
             SettingCombo {
-                Accessible.name: "Session ouverte automatiquement"
+                Accessible.name: qsTr("Session ouverte automatiquement")
                 model: page.sessions
                 selectedId: page.login.autologinSession
                 placeholder: page.login.autologinSession
@@ -191,11 +191,11 @@ ColumnLayout {
         SettingRow {
             visible: page.login.autologinUser !== ""
             divider: true
-            title: "Rouvrir la session après une déconnexion"
-            description: "Sinon, l’écran de connexion s’affiche."
+            title: qsTr("Rouvrir la session après une déconnexion")
+            description: qsTr("Sinon, l’écran de connexion s’affiche.")
 
             NSwitch {
-                Accessible.name: "Rouvrir la session après une déconnexion"
+                Accessible.name: qsTr("Rouvrir la session après une déconnexion")
                 checked: page.login.relogin === true
                 onToggled: value => LoginSettings.set("relogin", value)
             }
@@ -203,11 +203,11 @@ ColumnLayout {
 
         SettingRow {
             divider: true
-            title: "Compte proposé"
+            title: qsTr("Compte proposé")
 
             SettingCombo {
-                Accessible.name: "Compte proposé"
-                model: [{ id: "", label: "Le dernier utilisé" }].concat(page.users)
+                Accessible.name: qsTr("Compte proposé")
+                model: [{ id: "", label: qsTr("Le dernier utilisé") }].concat(page.users)
                 selectedId: page.login.preselectedUser
                 placeholder: page.login.preselectedUser
                 onChosen: id => LoginSettings.set("preselectedUser", id)
@@ -216,11 +216,11 @@ ColumnLayout {
 
         SettingRow {
             divider: true
-            title: "Session proposée"
+            title: qsTr("Session proposée")
 
             SettingCombo {
-                Accessible.name: "Session proposée"
-                model: [{ id: "", label: "La dernière utilisée" }].concat(page.sessions)
+                Accessible.name: qsTr("Session proposée")
+                model: [{ id: "", label: qsTr("La dernière utilisée") }].concat(page.sessions)
                 selectedId: page.login.preselectedSession
                 placeholder: page.login.preselectedSession
                 onChosen: id => LoginSettings.set("preselectedSession", id)
@@ -229,10 +229,10 @@ ColumnLayout {
 
         SettingRow {
             divider: true
-            title: "Afficher l’horloge"
+            title: qsTr("Afficher l’horloge")
 
             NSwitch {
-                Accessible.name: "Afficher l’horloge"
+                Accessible.name: qsTr("Afficher l’horloge")
                 checked: page.login.showClock === true
                 onToggled: value => LoginSettings.set("showClock", value)
             }
@@ -240,28 +240,27 @@ ColumnLayout {
 
         SettingRow {
             divider: true
-            title: "Fond d’écran"
-            description: page.login.otherWallpaper ? "Réglé dans KDE (couleur, image du jour…)."
-                : page.login.wallpaperUnknown ? "Image choisie ailleurs : elle sera remplacée par le fond par défaut "
-                    + "à l’enregistrement, sauf si vous la choisissez de nouveau."
+            title: qsTr("Fond d’écran")
+            description: page.login.otherWallpaper ? qsTr("Réglé dans KDE (couleur, image du jour…).")
+                : page.login.wallpaperUnknown ? qsTr("Image choisie ailleurs : elle sera remplacée par le fond par défaut à l’enregistrement, sauf si vous la choisissez de nouveau.")
                 : page.login.wallpaper !== "" ? page.login.wallpaper.split("/").pop()
-                : "Fond par défaut de KDE."
+                : qsTr("Fond par défaut de KDE.")
 
             Row {
                 spacing: 8
 
                 NButton {
                     visible: page.desktopWallpaper !== "" && page.desktopWallpaper !== page.login.wallpaper
-                    text: "Fond du bureau"
+                    text: qsTr("Fond du bureau")
                     onClicked: LoginSettings.set("wallpaper", page.desktopWallpaper)
                 }
                 NButton {
-                    text: "Image…"
+                    text: qsTr("Image…")
                     onClicked: loginWallpaperDialog.openFor("open", "")
                 }
                 NButton {
                     visible: page.login.wallpaper !== "" || page.login.otherWallpaper
-                    text: "Par défaut"
+                    text: qsTr("Par défaut")
                     onClicked: LoginSettings.set("wallpaper", "")
                 }
             }
@@ -269,11 +268,11 @@ ColumnLayout {
 
         SettingRow {
             divider: true
-            title: "Reprendre mes réglages"
-            description: "Disposition du clavier, écrans, polices et lumière nocturne de votre session."
+            title: qsTr("Reprendre mes réglages")
+            description: qsTr("Disposition du clavier, écrans, polices et lumière nocturne de votre session.")
 
             NButton {
-                text: "Copier"
+                text: qsTr("Copier")
                 onClicked: LoginSettings.syncUserSettings()
             }
         }
@@ -288,20 +287,20 @@ ColumnLayout {
 
         Text {
             Layout.fillWidth: true
-            text: LoginSettings.busy ? "Enregistrement…"
-                : "Le mot de passe d’un administrateur sera demandé pour enregistrer."
+            text: LoginSettings.busy ? qsTr("Enregistrement…")
+                : qsTr("Le mot de passe d’un administrateur sera demandé pour enregistrer.")
             color: Theme.mutedTextColor
             font.pixelSize: 12
             wrapMode: Text.WordWrap
         }
         NButton {
-            text: "Annuler"
+            text: qsTr("Annuler")
             enabled: !LoginSettings.busy
             onClicked: LoginSettings.revert()
         }
         NButton {
             primary: true
-            text: "Appliquer"
+            text: qsTr("Appliquer")
             enabled: !LoginSettings.busy
             onClicked: LoginSettings.apply()
         }
@@ -313,7 +312,7 @@ ColumnLayout {
         Layout.fillWidth: true
 
         visible: false
-        text: "Réglages copiés : ils seront utilisés à la prochaine ouverture de l’écran de connexion."
+        text: qsTr("Réglages copiés : ils seront utilisés à la prochaine ouverture de l’écran de connexion.")
         color: Theme.mutedTextColor
         font.pixelSize: 12
         wrapMode: Text.WordWrap
@@ -328,7 +327,7 @@ ColumnLayout {
     NFileDialog {
         id: loginWallpaperDialog
 
-        title: "Fond de l’écran de connexion"
+        title: qsTr("Fond de l’écran de connexion")
         patterns: ["*.png", "*.jpg", "*.jpeg", "*.webp", "*.avif", "*.jxl"]
         onChosenUrls: urls => LoginSettings.set("wallpaper", urls[0])
     }
@@ -338,7 +337,7 @@ ColumnLayout {
     NFileDialog {
         id: scriptDialog
 
-        title: "Choisir un script"
+        title: qsTr("Choisir un script")
         onChosenUrls: urls => AutostartSettings.addScript(urls[0])
     }
 }

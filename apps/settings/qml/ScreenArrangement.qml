@@ -56,7 +56,7 @@ Rectangle {
             activeFocusOnTab: true
 
             Accessible.role: Accessible.Button
-            Accessible.name: modelData.primary ? modelData.name + " (principal)" : modelData.name
+            Accessible.name: modelData.primary ? qsTr("%1 (principal)").arg(modelData.name) : modelData.name
             Accessible.onPressAction: arrangement.selected(outputId)
             Keys.onSpacePressed: arrangement.selected(outputId)
             Keys.onReturnPressed: arrangement.selected(outputId)

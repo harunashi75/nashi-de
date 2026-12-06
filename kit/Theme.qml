@@ -101,8 +101,8 @@ QtObject {
         return Qt.rgba(c.r, c.g, c.b, a)
     }
 
-    readonly property color accentSoftColor: withAlpha(accentColor, 0.22)
-    readonly property color accentSofterColor: withAlpha(accentColor, 0.10)
+    readonly property color accentSoftColor: withAlpha(accentColor, darkMode ? 0.22 : 0.50)
+    readonly property color accentSofterColor: withAlpha(accentColor, darkMode ? 0.10 : 0.24)
     readonly property color glowColor: withAlpha(accentColor, 0.30)
 
     // Accent utilisé comme couleur de texte ou d'icône : le pastel

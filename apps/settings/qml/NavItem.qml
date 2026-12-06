@@ -32,7 +32,7 @@ Button {
                 Layout.preferredWidth: 48
                 Layout.preferredHeight: 48
                 radius: 17
-                color: Qt.tint(Theme.panelColor, Theme.withAlpha(Theme.accentColor, 0.19))
+                color: Qt.tint(Theme.panelColor, Theme.withAlpha(Theme.accentColor, Theme.darkMode ? 0.19 : 0.50))
 
                 NIcon {
                     anchors.centerIn: parent

@@ -615,7 +615,7 @@ void NashiStyle::drawPrimitive(PrimitiveElement element, const QStyleOption *opt
                 const QColor fill = selected
                     ? (item->state & State_Active ? palette.color(QPalette::Highlight)
                                                   : alpha(palette.color(QPalette::Highlight), 0.55))
-                    : alpha(palette.color(QPalette::Highlight), 0.20);
+                    : alpha(palette.color(QPalette::Highlight), palette.color(QPalette::Window).lightness() > 128 ? 0.38 : 0.20);
                 fillRounded(painter, rect.adjusted(1, 1, -1, -1), 8, fill);
                 return;
             }
@@ -659,7 +659,10 @@ void NashiStyle::drawControl(ControlElement element, const QStyleOption *option,
             }
             QStyleOptionMenuItem copy(*item);
             if ((item->state & State_Selected) && enabled(option)) {
-                fillRounded(painter, option->rect, MenuItemRadius, buttonColor(palette, true, false));
+                // Thème clair : le survol neutre disparaît sur le fond du menu
+                const bool light = palette.color(QPalette::Window).lightness() > 128;
+                fillRounded(painter, option->rect, MenuItemRadius,
+                            light ? alpha(palette.color(QPalette::Highlight), 0.60) : buttonColor(palette, true, false));
                 copy.state &= ~State_Selected;
             }
             // Le fond reste celui du menu arrondi

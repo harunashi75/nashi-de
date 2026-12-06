@@ -243,7 +243,11 @@ et dans une vraie session Nashi.
       le journal sinon ; `NASHI_XEMBED_PROXY=0` pour s'en passer ou un
       chemin pour en choisir un autre ; seules les icônes XEmbed des vieilles
       applications X11 en dépendent, validé à l'usage)
-- [ ] Écran de connexion : garder celui de KDE ou choisir un autre gestionnaire
+- [x] Écran de connexion : garder celui de KDE ou choisir un autre gestionnaire
+      — décidé le 2026-12-05 : Nashi garde Plasma Login Manager pour le
+      moment. KDE l'a choisi pour remplacer SDDM, dont l'avenir est
+      incertain ; Réglages › Démarrage le configure déjà par son assistant
+      KAuth. À revoir si un autre gestionnaire devient nécessaire.
 - [ ] Icônes et style Breeze : garder en dépendance ou créer un thème
 - [ ] **[C]** Archives : Files lance Ark pour extraire et compresser ; le
       garder en dépendance ou le remplacer

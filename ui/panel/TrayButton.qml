@@ -52,14 +52,23 @@ Rectangle {
 
             NIcon {
                 anchors.centerIn: parent
-                visible: image.status !== Image.Ready
+                visible: image.status !== Image.Ready && !button.trayItem.mono
                 name: "application-x-executable-symbolic"
                 tint: Theme.textColor
                 size: 18
             }
 
+            NIcon {
+                anchors.centerIn: parent
+                visible: !!button.trayItem.mono
+                source: button.trayItem.icon
+                tint: Theme.textColor
+                size: 20
+            }
+
             Image {
                 id: image
+                visible: !button.trayItem.mono
                 anchors.fill: parent
                 source: button.trayItem.icon
                 fillMode: Image.PreserveAspectFit

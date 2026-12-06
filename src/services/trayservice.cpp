@@ -37,6 +37,31 @@ QUrl iconUrl(const QImage &image)
     return QUrl::fromEncoded("data:image/png;base64," + png.toBase64());
 }
 
+// Glyphe monochrome (gris/noir/blanc) : à teinter selon le thème clair/sombre
+bool isMonochrome(const QImage &source)
+{
+    if (source.isNull())
+        return false;
+    const auto image = source.convertToFormat(QImage::Format_ARGB32);
+    int opaque = 0;
+    for (int y = 0; y < image.height(); ++y) {
+        const auto *line = reinterpret_cast<const QRgb *>(image.constScanLine(y));
+        for (int x = 0; x < image.width(); ++x) {
+            if (qAlpha(line[x]) < 64)
+                continue;
+            ++opaque;
+            const int hi = qMax(qRed(line[x]), qMax(qGreen(line[x]), qBlue(line[x])));
+            const int lo = qMin(qRed(line[x]), qMin(qGreen(line[x]), qBlue(line[x])));
+            if (hi - lo > 32)
+                return false;
+            const int gray = qGray(line[x]);
+            if (gray > 110 && gray < 200)
+                return false;
+        }
+    }
+    return opaque > 0;
+}
+
 QImage readPixmap(const QVariant &value)
 {
     const auto argument = value.value<QDBusArgument>();
@@ -242,6 +267,7 @@ private:
         presentation = {
             {QStringLiteral("title"), title},
             {QStringLiteral("icon"), iconUrl(icon)},
+            {QStringLiteral("mono"), isMonochrome(icon)},
             {QStringLiteral("overlay"), iconUrl(readIcon(m_properties, QStringLiteral("Overlay")))},
             {QStringLiteral("passive"), status == QStringLiteral("Passive")},
             {QStringLiteral("attention"), status == QStringLiteral("NeedsAttention")}

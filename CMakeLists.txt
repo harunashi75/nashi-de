@@ -396,7 +396,7 @@ add_custom_command(
     OUTPUT ${NASHI_ICONS_STAMP}
     COMMAND Python3::Interpreter ${CMAKE_CURRENT_SOURCE_DIR}/data/themes/icons/generate.py
         ${CMAKE_CURRENT_BINARY_DIR}/icons
-    DEPENDS data/themes/icons/generate.py ${NASHI_GLYPHS}
+    DEPENDS data/themes/icons/generate.py data/themes/icons/outline.py ${NASHI_GLYPHS}
     VERBATIM
 )
 add_custom_target(nashi-icons ALL DEPENDS ${NASHI_ICONS_STAMP})

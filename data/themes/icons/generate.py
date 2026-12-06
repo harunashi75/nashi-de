@@ -13,6 +13,8 @@ import shutil
 import sys
 from pathlib import Path
 
+from outline import outlined
+
 MIME = Path("/usr/share/mime")
 BREEZE = Path("/usr/share/icons/breeze/mimetypes")
 
@@ -434,22 +436,13 @@ ACTIONS = [
 def drawn(elements):
     """Glyphe dessiné ici, qui suit la couleur de texte du thème comme les autres."""
     body = "".join(elements)
-    return ('<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">\n'
-            '  <style type="text/css" id="current-color-scheme">.ColorScheme-Text { color:#232629; }</style>\n'
-            '  <g class="ColorScheme-Text" fill="none" stroke="currentColor" stroke-width="1.8"'
-            f' stroke-linecap="round" stroke-linejoin="round">{body}</g>\n</svg>\n')
+    return outlined('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fff"'
+                    f' stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{body}</svg>')
 
 
 def symbolic(glyph):
-    """Reprend un glyphe en lui faisant suivre la couleur de texte du thème."""
-    source = (GLYPHS / f"{glyph}.svg").read_text(encoding="utf-8")
-    opening = source.index(">", source.index("<svg")) + 1
-    head, body = source[:opening], source[opening:source.rindex("</svg>")]
-    attributes = head[head.index("fill="):-1]
-    # KDE remplace la feuille « current-color-scheme » selon le thème clair ou sombre
-    return ('<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">\n'
-            '  <style type="text/css" id="current-color-scheme">.ColorScheme-Text { color:#232629; }</style>\n'
-            f'  <g class="ColorScheme-Text" {attributes}>{body}</g>\n</svg>\n').replace("#fff", "currentColor")
+    """Reprend un glyphe de NashiKit en aplats (GTK ignore les traits)."""
+    return outlined((GLYPHS / f"{glyph}.svg").read_text(encoding="utf-8"))
 
 
 def write_symbols(directory):

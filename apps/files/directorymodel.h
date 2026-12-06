@@ -34,7 +34,7 @@ class DirectoryModel : public QAbstractListModel
     Q_PROPERTY(bool sortDescending READ sortDescending NOTIFY sortChanged)
 
 public:
-    enum SortColumn { Name, Size, Modified };
+    enum SortColumn { Name, Size, Modified, Type };
     Q_ENUM(SortColumn)
 
     explicit DirectoryModel(QObject *parent = nullptr);

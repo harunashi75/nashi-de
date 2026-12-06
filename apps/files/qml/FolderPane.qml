@@ -13,7 +13,11 @@ Rectangle {
     property bool activePane: false
     property bool canClose: false
     property bool compact: false
-    property bool listMode: false
+    // « icons », « compact » ou « details »
+    property string viewMode: "icons"
+    property real zoom: 1
+    readonly property bool listMode: viewMode === "details"
+    readonly property bool rowMode: viewMode !== "icons"
     property bool showPreviews: true
     property alias directory: directory
     property var selectedRows: new Set()
@@ -101,7 +105,7 @@ Rectangle {
     // La géométrie est calculée : les entrées hors écran n’ont pas de delegate.
     function selectArea(area: rect, base: var, toggle: bool) {
         const columns = Math.max(1, Math.round(grid.width / grid.cellWidth))
-        const inset = listMode ? 1 : grid.tileMargin
+        const inset = rowMode ? 1 : grid.tileMargin
         const selection = new Set(base)
         for (let i = 0; i < grid.count; ++i) {
             const x = (i % columns) * grid.cellWidth
@@ -117,12 +121,23 @@ Rectangle {
         selectedRows = selection
     }
 
+    function setViewMode(mode: string) {
+        viewMode = mode
+        activateGrid()
+        if (grid.currentIndex >= 0)
+            grid.positionViewAtIndex(grid.currentIndex, GridView.Contain)
+    }
+
     function sortBy(column: int) {
+        setSort(column, directory.sortColumn === column && !directory.sortDescending)
+    }
+
+    function setSort(column: int, descending: bool) {
         activateGrid()
         const selection = selectedUrls
         const cursor = directory.urlAt(grid.currentIndex)
         const anchor = directory.urlAt(selectionAnchor)
-        directory.sortBy(column, directory.sortColumn === column && !directory.sortDescending)
+        directory.sortBy(column, descending)
         selectedRows = new Set(selection.map(url => directory.rowForUrl(url)).filter(row => row >= 0))
         selectionAnchor = directory.rowForUrl(anchor)
         grid.currentIndex = directory.rowForUrl(cursor)
@@ -261,46 +276,16 @@ Rectangle {
         anchors.fill: parent
         anchors.margins: pane.compact ? 8 : 14
         anchors.topMargin: pane.compact ? 8 : 12
-        spacing: pane.compact && pane.listMode ? 4 : 7
+        spacing: pane.compact && pane.rowMode ? 4 : 7
 
         RowLayout {
             Layout.fillWidth: true
+            visible: pane.canClose
             spacing: 6
 
-            Text {
-                Layout.fillWidth: true
-                Layout.leftMargin: 5
-                textFormat: Text.PlainText
-                text: directory.inTrash ? directory.title
-                    : directory.folder.toString() === FileActions.home.toString() ? "Accueil" : directory.path
-                color: pane.activePane ? Theme.textColor : Theme.mutedTextColor
-                elide: Text.ElideMiddle
-                font.weight: Font.Medium
-                font.pixelSize: 12
-                ToolTip.text: directory.path
-                ToolTip.visible: headingHover.hovered && truncated
-                ToolTip.delay: 500
-
-                HoverHandler { id: headingHover }
-            }
+            Item { Layout.fillWidth: true }
 
             FilesButton {
-                implicitWidth: 53
-                implicitHeight: 24
-                quiet: true
-                text: pane.listMode ? "Grille" : "Liste"
-                ToolTip.text: pane.listMode ? "Afficher en grille" : "Afficher en liste"
-                Accessible.name: ToolTip.text
-                onClicked: {
-                    pane.listMode = !pane.listMode
-                    pane.activateGrid()
-                    if (grid.currentIndex >= 0)
-                        grid.positionViewAtIndex(grid.currentIndex, GridView.Contain)
-                }
-            }
-
-            FilesButton {
-                visible: pane.canClose
                 implicitWidth: 25
                 implicitHeight: 24
                 quiet: true
@@ -383,10 +368,13 @@ Rectangle {
             Layout.fillWidth: true
             Layout.fillHeight: true
             // Mêmes tailles que Dolphin par défaut (64 px), réduites en vue compacte
-            readonly property int iconExtent: pane.compact ? 48 : 64
+            readonly property int iconExtent: Math.round((pane.compact ? 48 : 64) * pane.zoom)
+            readonly property int rowIconExtent: Math.round(22 * pane.zoom)
             readonly property int tileMargin: 4
-            cellWidth: pane.listMode ? width : width / Math.max(1, Math.floor(width / (pane.compact ? 92 : 120)))
-            cellHeight: pane.listMode ? (pane.compact ? 28 : 34) : iconExtent + 54
+            readonly property real columnTarget: pane.viewMode === "compact" ? Math.round((pane.compact ? 150 : 190) * pane.zoom)
+                : Math.round((pane.compact ? 92 : 120) * pane.zoom)
+            cellWidth: pane.listMode ? width : width / Math.max(1, Math.floor(width / columnTarget))
+            cellHeight: pane.rowMode ? Math.max(pane.compact ? 28 : 34, rowIconExtent + 10) : iconExtent + 54
             clip: true
             currentIndex: -1
             keyNavigationEnabled: false
@@ -579,21 +567,21 @@ Rectangle {
                     id: tile
 
                     anchors.fill: parent
-                    anchors.leftMargin: pane.listMode ? 2 : grid.tileMargin
+                    anchors.leftMargin: pane.rowMode ? 2 : grid.tileMargin
                     anchors.rightMargin: anchors.leftMargin
-                    anchors.topMargin: pane.listMode ? 1 : grid.tileMargin
+                    anchors.topMargin: pane.rowMode ? 1 : grid.tileMargin
                     anchors.bottomMargin: anchors.topMargin
-                    radius: pane.listMode ? 10 : Theme.radiusControl
+                    radius: pane.rowMode ? 10 : Theme.radiusControl
                     color: entry.selected || folderDrop.containsDrag ? Theme.accentSoftColor
                         : pointer.containsMouse ? Theme.surfaceHoverColor
-                        : pane.listMode ? "transparent" : Theme.panelColor
+                        : pane.rowMode ? "transparent" : Theme.panelColor
                     border.width: folderDrop.containsDrag ? 2
                         : entry.selected || entry.keyboardCurrent ? 1 : 0
                     border.color: Theme.accentColor
 
                     Loader {
                         anchors.fill: parent
-                        sourceComponent: pane.listMode ? detailsRow : card
+                        sourceComponent: pane.listMode ? detailsRow : pane.rowMode ? compactRow : card
                     }
 
                     Component {
@@ -631,6 +619,36 @@ Rectangle {
                     }
 
                     Component {
+                        id: compactRow
+
+                        Item {
+                            RowLayout {
+                                anchors.fill: parent
+                                anchors.leftMargin: 6
+                                anchors.rightMargin: 8
+                                spacing: 6
+
+                                EntryIcon {
+                                    Layout.preferredWidth: grid.rowIconExtent
+                                    Layout.preferredHeight: grid.rowIconExtent
+                                    iconName: entry.iconName
+                                    iconSize: grid.rowIconExtent - 2
+                                    preview: entry.filePreview
+                                }
+                                Text {
+                                    Layout.fillWidth: true
+                                    Layout.minimumWidth: 0
+                                    textFormat: Text.PlainText
+                                    text: entry.fileName
+                                    color: Theme.textColor
+                                    font.pixelSize: 12
+                                    elide: Text.ElideMiddle
+                                }
+                            }
+                        }
+                    }
+
+                    Component {
                         id: detailsRow
 
                         Item {
@@ -641,10 +659,10 @@ Rectangle {
                                 spacing: 6
 
                                 EntryIcon {
-                                    Layout.preferredWidth: 22
-                                    Layout.preferredHeight: 22
+                                    Layout.preferredWidth: grid.rowIconExtent
+                                    Layout.preferredHeight: grid.rowIconExtent
                                     iconName: entry.iconName
-                                    iconSize: entry.isDirectory ? 20 : 18
+                                    iconSize: grid.rowIconExtent - 2
                                     preview: entry.filePreview
                                 }
                                 DetailsText {

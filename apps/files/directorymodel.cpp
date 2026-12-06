@@ -4,6 +4,7 @@
 #include <KIO/Job>
 #include <KIO/PreviewJob>
 #include <QCollator>
+#include <QFileInfo>
 #include <QDir>
 #include <QLocale>
 #include <QMimeDatabase>
@@ -328,6 +329,11 @@ void DirectoryModel::refresh()
             return m_sortDescending ? first.bytes > second.bytes : first.bytes < second.bytes;
         if (m_sortColumn == Modified && first.modified != second.modified)
             return m_sortDescending ? first.modified > second.modified : first.modified < second.modified;
+        if (m_sortColumn == Type) {
+            const int typeOrder = names.compare(QFileInfo(first.name).suffix(), QFileInfo(second.name).suffix());
+            if (typeOrder != 0)
+                return m_sortDescending ? typeOrder > 0 : typeOrder < 0;
+        }
         const int nameOrder = names.compare(first.name, second.name);
         if (nameOrder != 0)
             return m_sortColumn == Name && m_sortDescending ? nameOrder > 0 : nameOrder < 0;

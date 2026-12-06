@@ -162,6 +162,19 @@ NWindow {
 
     Shortcut { sequence: "Ctrl+L"; onActivated: { address.forceActiveFocus(); address.selectAll() } }
     Shortcut { sequence: "Ctrl+F"; onActivated: { search.forceActiveFocus(); search.selectAll() } }
+    function setViewMode(mode) {
+        current?.setViewMode(mode)
+    }
+
+    // delta 0 : zoom par défaut
+    function zoomBy(delta) {
+        if (current)
+            current.zoom = delta === 0 ? 1 : Math.max(0.75, Math.min(2, current.zoom + delta))
+    }
+
+    Shortcut { sequences: [StandardKey.ZoomIn]; enabled: window.fileShortcutsEnabled; onActivated: window.zoomBy(0.25) }
+    Shortcut { sequences: [StandardKey.ZoomOut]; enabled: window.fileShortcutsEnabled; onActivated: window.zoomBy(-0.25) }
+    Shortcut { sequence: "Ctrl+0"; enabled: window.fileShortcutsEnabled; onActivated: window.zoomBy(0) }
     Shortcut { sequence: "Alt+Left"; onActivated: window.directory?.goBack() }
     Shortcut { sequence: "Alt+Right"; onActivated: window.directory?.goForward() }
     Shortcut { sequence: "Alt+Up"; onActivated: window.directory?.goUp() }
@@ -272,6 +285,7 @@ NWindow {
 
                     PathButton {
                         text: "‹"
+                        fontSize: 22
                         ToolTip.text: "Précédent"
                         enabled: !!window.directory && window.directory.canGoBack
                         onClicked: window.directory.goBack()
@@ -279,6 +293,7 @@ NWindow {
 
                     PathButton {
                         text: "›"
+                        fontSize: 22
                         ToolTip.text: "Suivant"
                         enabled: !!window.directory && window.directory.canGoForward
                         onClicked: window.directory.goForward()
@@ -286,6 +301,7 @@ NWindow {
 
                     PathButton {
                         text: "↑"
+                        fontSize: 22
                         ToolTip.text: "Dossier parent"
                         enabled: !!window.directory && window.directory.canGoUp
                         onClicked: window.directory.goUp()
@@ -611,16 +627,18 @@ NWindow {
         RowLayout {
             Layout.fillWidth: true
             Layout.leftMargin: window.sidebarWidth + 10
+            visible: statusLine.text !== "" || FileActions.transfers.length > 0
 
             Text {
+                id: statusLine
+
                 Layout.fillWidth: true
                 textFormat: Text.PlainText
                 text: window.statusText !== "" ? window.statusText
                     : FileActions.transfers.length === 1 ? FileActions.transfers[0].label
                     : FileActions.transfers.length > 1 ? qsTr("%1 transferts en cours").arg(FileActions.transfers.length)
                     : FileActions.busy ? "Opération en cours…"
-                    : (window.paneCount === 1 ? "1 vue" : window.paneCount + " vues")
-                        + (window.fileFolder && window.directory.showHidden ? " · fichiers cachés visibles" : "")
+                    : (window.fileFolder && window.directory.showHidden ? "Fichiers cachés visibles" : "")
                 color: window.statusIsError && window.statusText !== ""
                     ? Theme.dangerColor : Theme.mutedTextColor
                 font.pixelSize: 12
@@ -658,7 +676,7 @@ NWindow {
 
     component PathButton: FilesButton {
         quiet: true
-        implicitWidth: window.compact ? 24 : 30
+        implicitWidth: window.compact ? 28 : 34
         implicitHeight: 31
         Accessible.name: ToolTip.text
     }
@@ -774,6 +792,14 @@ NWindow {
             onTriggered: window.current.showPreviews = checked
         }
         FileMenuItem {
+            text: "Paramètres d’affichage…"
+            enabled: !!window.current
+            onTriggered: {
+                folderMenu.close()
+                viewMenu.popup(folderOptions, folderOptions.width - viewMenu.width, folderOptions.height + 8)
+            }
+        }
+        FileMenuItem {
             text: "Ouvrir dans Nashi Terminal"
             enabled: window.localFolder
             onTriggered: FileActions.openTerminal(window.directory.folder)
@@ -789,6 +815,112 @@ NWindow {
             visible: !!window.directory && window.directory.inTrash
             enabled: !FileActions.busy
             onTriggered: emptyTrashDialog.open()
+        }
+    }
+
+    // Paramètres d’affichage de la vue active
+    FileMenu {
+        id: viewMenu
+
+        readonly property var sortModes: [
+            { label: "Nom", column: DirectoryModel.Name },
+            { label: "Taille", column: DirectoryModel.Size },
+            { label: "Date de modification", column: DirectoryModel.Modified },
+            { label: "Type", column: DirectoryModel.Type }
+        ]
+
+        Item {
+            implicitWidth: parent ? parent.width : 200
+            implicitHeight: 40
+
+            RowLayout {
+                anchors.fill: parent
+                anchors.leftMargin: 12
+                anchors.rightMargin: 6
+                spacing: 4
+
+                Text {
+                    Layout.fillWidth: true
+                    text: "Zoom"
+                    color: Theme.textColor
+                    font.pixelSize: WindowMetrics.MenuFontSize
+                }
+                FilesButton {
+                    quiet: true
+                    text: "−"
+                    fontSize: 18
+                    implicitWidth: 30
+                    implicitHeight: 30
+                    radius: Theme.radiusMenuItem
+                    enabled: !!window.current && window.current.zoom > 0.75
+                    Accessible.name: "Zoom arrière"
+                    onClicked: window.zoomBy(-0.25)
+                }
+                Text {
+                    Layout.preferredWidth: 42
+                    horizontalAlignment: Text.AlignHCenter
+                    text: Math.round((window.current?.zoom ?? 1) * 100) + " %"
+                    color: Theme.textColor
+                    font.pixelSize: WindowMetrics.MenuFontSize
+                    TapHandler { onTapped: window.zoomBy(0) }
+                }
+                FilesButton {
+                    quiet: true
+                    text: "+"
+                    fontSize: 18
+                    implicitWidth: 30
+                    implicitHeight: 30
+                    radius: Theme.radiusMenuItem
+                    enabled: !!window.current && window.current.zoom < 2
+                    Accessible.name: "Zoom avant"
+                    onClicked: window.zoomBy(0.25)
+                }
+            }
+        }
+        FileMenuSeparator {}
+        FileMenuItem {
+            text: "Icônes"
+            checkable: true
+            checked: window.current?.viewMode === "icons"
+            onTriggered: window.setViewMode("icons")
+        }
+        FileMenuItem {
+            text: "Compacte"
+            checkable: true
+            checked: window.current?.viewMode === "compact"
+            onTriggered: window.setViewMode("compact")
+        }
+        FileMenuItem {
+            text: "Détails"
+            checkable: true
+            checked: window.current?.viewMode === "details"
+            onTriggered: window.setViewMode("details")
+        }
+        FileMenuSeparator {}
+        Repeater {
+            model: viewMenu.sortModes
+
+            delegate: FileMenuItem {
+                required property var modelData
+
+                text: "Trier par " + modelData.label.toLowerCase()
+                checkable: true
+                checked: !!window.directory && window.directory.sortColumn === modelData.column
+                onTriggered: window.current.setSort(modelData.column, window.directory.sortDescending)
+            }
+        }
+        FileMenuSeparator {}
+        FileMenuItem {
+            text: "Ordre croissant"
+            checkable: true
+            checked: !!window.directory && !window.directory.sortDescending
+            onTriggered: window.current.setSort(window.directory.sortColumn, false)
+        }
+        FileMenuItem {
+            text: "Ordre décroissant"
+            checkable: true
+            checked: !!window.directory && window.directory.sortDescending
+            onTriggered: window.current.setSort(window.directory.sortColumn, true)
         }
     }
 

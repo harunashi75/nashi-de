@@ -139,10 +139,20 @@ add_test(NAME notes COMMAND tst_notes)
 add_executable(tst_mediafolder tst_mediafolder.cpp
     ${PROJECT_SOURCE_DIR}/apps/media/mediafolder.cpp
     ${PROJECT_SOURCE_DIR}/apps/media/mediafolder.h
+    ${PROJECT_SOURCE_DIR}/apps/media/subtitlefile.cpp
+    ${PROJECT_SOURCE_DIR}/apps/media/subtitlefile.h
 )
 target_include_directories(tst_mediafolder PRIVATE ${PROJECT_SOURCE_DIR}/apps/media)
 target_link_libraries(tst_mediafolder PRIVATE Qt6::Test Qt6::Qml)
 add_test(NAME mediafolder COMMAND tst_mediafolder)
+
+add_executable(tst_subtitlefile tst_subtitlefile.cpp
+    ${PROJECT_SOURCE_DIR}/apps/media/subtitlefile.cpp
+    ${PROJECT_SOURCE_DIR}/apps/media/subtitlefile.h
+)
+target_include_directories(tst_subtitlefile PRIVATE ${PROJECT_SOURCE_DIR}/apps/media)
+target_link_libraries(tst_subtitlefile PRIVATE Qt6::Test Qt6::Qml)
+add_test(NAME subtitlefile COMMAND tst_subtitlefile)
 
 add_executable(tst_editor tst_editor.cpp)
 target_link_libraries(tst_editor PRIVATE nashi-editor-core Qt6::Test)

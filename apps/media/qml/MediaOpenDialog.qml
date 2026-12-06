@@ -11,6 +11,8 @@ import NashiMedia
 NDialog {
     id: dialog
 
+    // Choix d'un fichier de sous-titres plutôt que d'un média
+    property bool subtitles: false
     property url folder: StandardPaths.writableLocation(StandardPaths.MusicLocation)
     readonly property string path: folders.path(folder)
 
@@ -55,7 +57,7 @@ NDialog {
             activate(item.modelData.url, item.modelData.isDir)
     }
 
-    title: "Ouvrir un média"
+    title: subtitles ? "Ajouter des sous-titres" : "Ouvrir un média"
     modal: true
     focus: true
     onOpened: go(folder)
@@ -64,7 +66,7 @@ NDialog {
 
     // Relu à chaque ouverture, changement de dossier ou de filtre
     function refresh() {
-        list.model = folders.entries(folder, filter.text)
+        list.model = folders.entries(folder, filter.text, subtitles)
         list.currentIndex = 0
     }
 
@@ -205,6 +207,7 @@ NDialog {
                                 anchors.verticalCenter: parent.verticalCenter
                                 source: "qrc:/qt/qml/NashiKit/icons/"
                                     + (row.modelData.isDir ? "place-folder"
+                                        : row.modelData.isSubtitle ? "file-text"
                                         : row.modelData.isAudio ? "file-audio" : "file-video") + ".svg"
                                 tint: Theme.accentTextColor
                                 size: 18
@@ -231,7 +234,7 @@ NDialog {
                 Text {
                     anchors.centerIn: parent
                     visible: list.count === 0
-                    text: "Aucun dossier ni média ici"
+                    text: dialog.subtitles ? "Aucun dossier ni sous-titre ici" : "Aucun dossier ni média ici"
                     color: Theme.mutedTextColor
                     font.pixelSize: Theme.fontSmall
                 }
@@ -250,6 +253,7 @@ NDialog {
             spacing: 8
 
             NButton {
+                visible: !dialog.subtitles
                 text: "Ajouter ce dossier"
                 onClicked: {
                     dialog.close()

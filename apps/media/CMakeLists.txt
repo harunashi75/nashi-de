@@ -6,10 +6,12 @@ qt_add_qml_module(nashi-media
     SOURCES
         mediafolder.h mediafolder.cpp
         mpris.h mpris.cpp
+        subtitlefile.h subtitlefile.cpp
     QML_FILES
         qml/Main.qml
         qml/MediaButton.qml
         qml/MediaOpenDialog.qml
+        qml/MediaPanel.qml
 )
 
 qt_add_resources(nashi-media "nashi_media_icon"
@@ -24,6 +26,9 @@ qt_add_resources(nashi-media "nashi_media_glyphs"
     FILES
         icons/previous.svg icons/next.svg icons/play.svg icons/pause.svg
         icons/volume.svg icons/mute.svg icons/add.svg icons/fullscreen.svg
+        icons/exit-fullscreen.svg icons/playlist.svg icons/subtitles.svg icons/tracks.svg
+        icons/speed.svg icons/shuffle.svg icons/repeat.svg icons/repeat-one.svg
+        icons/close.svg icons/trash.svg icons/video.svg icons/up.svg icons/down.svg
 )
 
 # Multimedia : le module QML QtMultimedia est chargé à l'exécution

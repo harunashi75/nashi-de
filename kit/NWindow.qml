@@ -39,6 +39,9 @@ Window {
     readonly property bool compactWindow: width <= WindowMetrics.CompactWidth
     readonly property int contentMargin: compactWindow ? WindowMetrics.CompactContentMargin : WindowMetrics.ContentMargin
 
+    // Faux : pas de barre de titre (lecteur vidéo en plein écran)
+    property bool chrome: true
+
     function toggleMaximized() {
         if (maximized)
             showNormal()
@@ -112,7 +115,8 @@ Window {
                 right: parent.right
                 top: parent.top
             }
-            height: win.headerHeight
+            height: win.chrome ? win.headerHeight : 0
+            visible: win.chrome
 
             DragHandler {
                 target: null

@@ -9,6 +9,9 @@ AbstractButton {
     property string glyph: ""
     property string label: ""
     property bool highlighted: false
+    // Fonction active (sous-titres affichés, boucle…) : pictogramme à l'accent
+    property bool active: false
+    property int glyphSize: 20
 
     implicitWidth: highlighted ? 42 : 36
     implicitHeight: 36
@@ -24,10 +27,11 @@ AbstractButton {
 
     contentItem: Item {
         NIcon {
+            visible: button.glyph !== ""
             anchors.centerIn: parent
-            source: "qrc:/nashi/media/" + button.glyph + ".svg"
-            tint: "#ffffff"
-            size: 20
+            source: button.glyph !== "" ? "qrc:/nashi/media/" + button.glyph + ".svg" : ""
+            tint: button.active ? Theme.accentColor : "#ffffff"
+            size: button.glyphSize
         }
     }
 

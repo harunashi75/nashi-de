@@ -23,20 +23,118 @@ NWindow {
     readonly property url source: hasMedia ? playlist[current] : ""
     readonly property string fileName: hasMedia ? folders.name(source) : ""
     readonly property string trackTitle: hasMedia
-        ? player.metaData.stringValue(MediaMetaData.Title) || fileName : ""
+        ? player.metaData.stringValue(MediaMetaData.Title) || folders.baseName(source) : ""
     readonly property string artist: hasMedia
         ? player.metaData.stringValue(MediaMetaData.ContributingArtist) : ""
     readonly property bool playing: player.playbackState === MediaPlayer.PlayingState
     readonly property bool fullScreen: visibility === Window.FullScreen
-    readonly property bool compact: width < 560
+    readonly property bool compact: width < 600
     // Pendant une vidéo, les commandes s'effacent quand la souris se repose
     readonly property bool controlsShown: !playing || !player.hasVideo || !idle.expired
-        || controlsHover.hovered || menu.visible || seek.pressed
+        || controlsHover.hovered || menu.visible || seek.pressed || panelOpen
+
+    // Panneau latéral
+    property bool panelOpen: false
+    property string panelTab: "playlist"
+    readonly property bool typing: panelLoader.item ? panelLoader.item.typing : false
+
+    // Lecture
+    property bool shuffle: settings.shuffle
+    readonly property string repeatMode: settings.repeatMode
+    property var played: []
+    readonly property real speed: player.playbackRate
+    property string fitMode: "fit"
+    property int videoRotation: 0
+    property real loopA: -1
+    property real loopB: -1
+
+    // Pistes audio
+    readonly property var audioList: {
+        const tracks = player.audioTracks
+        const names = []
+        for (let i = 0; i < tracks.length; ++i)
+            names.push(trackLabel(tracks[i], i, "Piste audio"))
+        return names
+    }
+    readonly property int activeAudio: Math.max(0, player.activeAudioTrack)
+    readonly property var audioDevices: devices.audioOutputs.map(device => ({
+        id: device.description,
+        description: device.description + (device.isDefault ? " (par défaut)" : "")
+    }))
+    readonly property string audioDeviceId: {
+        if (settings.audioDevice !== "" && devices.audioOutputs.some(d => d.description === settings.audioDevice))
+            return settings.audioDevice
+        const found = devices.audioOutputs.find(d => d.isDefault)
+        return found ? found.description : ""
+    }
+
+    // Sous-titres : « off », « embedded » (dans le fichier) ou « external »
+    property string subtitleKind: "off"
+    property int subtitleIndex: 0
+    property var externalSubtitles: []
+    property int subtitleDelay: 0
+    property alias subtitleScale: settings.subtitleScale
+    readonly property var embeddedSubtitles: {
+        const tracks = player.subtitleTracks
+        const names = []
+        for (let i = 0; i < tracks.length; ++i)
+            names.push(trackLabel(tracks[i], i, "Sous-titres"))
+        return names
+    }
+    readonly property string subtitleText: subs.loaded && subtitleKind === "external"
+        ? subs.textAt(player.position - subtitleDelay) : ""
+
+    readonly property var mediaInfo: {
+        if (!hasMedia)
+            return []
+        const data = player.metaData
+        const rows = []
+        const add = (name, value) => { if (value) rows.push({ name: name, value: String(value) }) }
+        add("Fichier", fileName)
+        add("Titre", data.stringValue(MediaMetaData.Title))
+        add("Artiste", data.stringValue(MediaMetaData.ContributingArtist))
+        add("Album", data.stringValue(MediaMetaData.AlbumTitle))
+        add("Genre", data.stringValue(MediaMetaData.Genre))
+        add("Durée", player.duration > 0 ? format(player.duration) : "")
+        const size = data.value(MediaMetaData.Resolution)
+        add("Résolution", size && size.width > 0 ? size.width + " × " + size.height : "")
+        const rate = data.value(MediaMetaData.VideoFrameRate)
+        add("Images/s", rate > 0 ? Math.round(rate * 100) / 100 : "")
+        add("Format", data.stringValue(MediaMetaData.FileFormat))
+        add("Codec vidéo", player.hasVideo ? data.stringValue(MediaMetaData.VideoCodec) : "")
+        add("Codec audio", data.stringValue(MediaMetaData.AudioCodec))
+        const audioRate = data.value(MediaMetaData.AudioBitRate)
+        add("Débit audio", audioRate > 0 ? Math.round(audioRate / 1000) + " kb/s" : "")
+        return rows
+    }
+
+    function trackLabel(meta, index, fallback) {
+        const language = folders.languageName(meta.value(MediaMetaData.Language) || 0)
+        const title = meta.stringValue(MediaMetaData.Title)
+        const parts = []
+        if (language !== "")
+            parts.push(language.charAt(0).toUpperCase() + language.slice(1))
+        if (title !== "" && title.toLowerCase() !== language.toLowerCase())
+            parts.push(title)
+        return (index + 1) + ". " + (parts.length > 0 ? parts.join(" — ") : fallback)
+    }
+
+    function itemTitle(url) {
+        return folders.baseName(url)
+    }
 
     // Ajoute à la playlist et lit le premier fichier demandé
     function open(urls) {
         if (urls.length === 0)
             return
+        const subtitleFiles = urls.filter(url => folders.isSubtitle(url))
+        if (subtitleFiles.length > 0) {
+            for (const file of subtitleFiles)
+                addSubtitleFile(file)
+            urls = urls.filter(url => !folders.isSubtitle(url))
+            if (urls.length === 0)
+                return
+        }
         const found = Array.from(folders.expand(urls))
         if (found.length === 0) {
             notice = "Aucun fichier audio ou vidéo à ouvrir ici."
@@ -54,27 +152,144 @@ NWindow {
         playAt(known.indexOf(found[0].toString()))
     }
 
+    function openDialog() {
+        fileDialog.subtitles = false
+        fileDialog.open()
+    }
+
+    function openSubtitleDialog() {
+        fileDialog.subtitles = true
+        if (hasMedia && source.toString().startsWith("file:"))
+            fileDialog.folder = folders.parentFolder(source.toString() + "/x")
+        fileDialog.open()
+    }
+
     // La liste boucle aux deux bouts
     function playAt(index) {
         if (playlist.length === 0)
             return
         notice = ""
         current = (index + playlist.length) % playlist.length
+        if (shuffle && !played.includes(current))
+            played.push(current)
         player.stop()
         // Rouvrir le même fichier le relit depuis le début
         player.source = ""
         player.source = source
+        clearLoop()
+        subtitleDelay = 0
+        loadSubtitlesFor(source)
         player.play()
         wake()
     }
 
+    // Suivant ou précédent, au hasard si la lecture est aléatoire
+    function skip(step) {
+        if (playlist.length === 0)
+            return
+        if (shuffle && step > 0 && playlist.length > 1) {
+            const choices = []
+            for (let i = 0; i < playlist.length; ++i) {
+                if (i !== current)
+                    choices.push(i)
+            }
+            playAt(choices[Math.floor(Math.random() * choices.length)])
+        } else {
+            playAt(current + step)
+        }
+    }
+
+    // Fin d'un média : répétition, hasard ou suite de la liste
+    function advance() {
+        if (repeatMode === "one") {
+            playAt(current)
+        } else if (shuffle && playlist.length > 1) {
+            const left = []
+            for (let i = 0; i < playlist.length; ++i) {
+                if (!played.includes(i))
+                    left.push(i)
+            }
+            if (left.length === 0 && repeatMode === "all") {
+                played = [current]
+                skip(1)
+            } else if (left.length > 0) {
+                playAt(left[Math.floor(Math.random() * left.length)])
+            }
+        } else if (current < playlist.length - 1) {
+            playAt(current + 1)
+        } else if (repeatMode === "all") {
+            playAt(0)
+        }
+    }
+
+    function toggleShuffle() {
+        settings.shuffle = !settings.shuffle
+        played = hasMedia ? [current] : []
+        osd(settings.shuffle ? "Lecture aléatoire" : "Lecture dans l’ordre")
+    }
+
+    function cycleRepeat() {
+        settings.repeatMode = repeatMode === "off" ? "all" : repeatMode === "all" ? "one" : "off"
+        osd(repeatMode === "off" ? "Répétition désactivée"
+            : repeatMode === "all" ? "Répéter la playlist" : "Répéter le média")
+    }
+
+    function clearPlaylist() {
+        player.stop()
+        player.source = ""
+        subs.clear()
+        externalSubtitles = []
+        subtitleKind = "off"
+        current = -1
+        playlist = []
+        played = []
+        notice = ""
+    }
+
+    function removeItem(index) {
+        const list = playlist.slice()
+        list.splice(index, 1)
+        played = []
+        if (list.length === 0) {
+            clearPlaylist()
+        } else if (index === current) {
+            playlist = list
+            playAt(Math.min(index, list.length - 1))
+        } else {
+            playlist = list
+            if (index < current)
+                --current
+        }
+    }
+
+    function moveItem(from, to) {
+        if (to < 0 || to >= playlist.length)
+            return
+        const list = playlist.slice()
+        list.splice(to, 0, list.splice(from, 1)[0])
+        if (current === from)
+            current = to
+        else if (from < current && to >= current)
+            --current
+        else if (from > current && to <= current)
+            ++current
+        playlist = list
+        played = []
+    }
+
     function togglePlay() {
         if (!hasMedia)
-            fileDialog.open()
+            openDialog()
         else if (playing)
             player.pause()
         else
             player.play()
+        wake()
+    }
+
+    function stopPlayback() {
+        player.stop()
+        osd("Arrêt")
         wake()
     }
 
@@ -86,10 +301,154 @@ NWindow {
         wake()
     }
 
+    // Saut relatif avec indication à l'écran
+    function jump(milliseconds) {
+        seekTo(player.position + milliseconds)
+        osd(format(player.position) + " / " + format(player.duration))
+    }
+
     function setVolume(volume) {
         settings.muted = false
         settings.volume = Math.max(0, Math.min(1, volume))
+        osd("Volume " + Math.round(settings.volume * 100) + " %")
         wake()
+    }
+
+    function toggleMute() {
+        settings.muted = !settings.muted
+        osd(settings.muted ? "Son coupé" : "Son rétabli")
+    }
+
+    function setSpeed(rate) {
+        player.playbackRate = Math.max(0.25, Math.min(4, rate))
+        osd("Vitesse " + (Math.round(player.playbackRate * 100) / 100) + "×")
+    }
+
+    function stepSpeed(direction) {
+        const steps = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 3, 4]
+        let index = steps.findIndex(step => step >= player.playbackRate - 0.001)
+        if (index < 0)
+            index = steps.length - 1
+        setSpeed(steps[Math.max(0, Math.min(steps.length - 1, index + direction))])
+    }
+
+    function setFit(mode) {
+        fitMode = mode
+        osd(mode === "fit" ? "Image ajustée" : mode === "fill" ? "Image remplie" : "Image étirée")
+    }
+
+    function cycleFit() {
+        setFit(fitMode === "fit" ? "fill" : fitMode === "fill" ? "stretch" : "fit")
+    }
+
+    function setRotation(degrees) {
+        videoRotation = degrees
+        osd("Rotation " + degrees + "°")
+    }
+
+    // Répétition d'une portion : début, puis fin, puis effacée
+    function cycleLoop() {
+        if (loopA < 0) {
+            loopA = player.position
+            osd("Début de la portion : " + format(loopA))
+        } else if (loopB < 0) {
+            if (player.position <= loopA + 500) {
+                osd("La fin doit suivre le début")
+                return
+            }
+            loopB = player.position
+            osd("Portion répétée : " + format(loopA) + " → " + format(loopB))
+        } else {
+            clearLoop()
+            osd("Portion effacée")
+        }
+    }
+
+    function clearLoop() {
+        loopA = -1
+        loopB = -1
+    }
+
+    // ---- Pistes ----
+
+    function selectAudio(index) {
+        player.activeAudioTrack = index
+        osd("Audio : " + (audioList[index] ?? ""))
+    }
+
+    function cycleAudio() {
+        if (audioList.length < 2) {
+            osd("Une seule piste audio")
+            return
+        }
+        selectAudio((player.activeAudioTrack + 1) % audioList.length)
+    }
+
+    function selectAudioDevice(id) {
+        settings.audioDevice = id
+        osd("Sortie : " + id)
+    }
+
+    function selectSubtitle(kind, index) {
+        subtitleKind = kind
+        subtitleIndex = index
+        if (kind === "embedded") {
+            subs.clear()
+            player.activeSubtitleTrack = index
+            osd("Sous-titres : " + embeddedSubtitles[index])
+        } else if (kind === "external") {
+            player.activeSubtitleTrack = -1
+            if (!subs.load(externalSubtitles[index].url)) {
+                subtitleKind = "off"
+                osd("Sous-titres illisibles")
+                return
+            }
+            osd("Sous-titres : " + externalSubtitles[index].name)
+        } else {
+            player.activeSubtitleTrack = -1
+            subs.clear()
+            osd("Sous-titres désactivés")
+        }
+    }
+
+    function cycleSubtitles() {
+        const all = [{ kind: "off", index: 0 }]
+        for (let i = 0; i < embeddedSubtitles.length; ++i)
+            all.push({ kind: "embedded", index: i })
+        for (let i = 0; i < externalSubtitles.length; ++i)
+            all.push({ kind: "external", index: i })
+        const at = all.findIndex(entry => entry.kind === subtitleKind && entry.index === subtitleIndex)
+        const next = all[(at + 1) % all.length]
+        selectSubtitle(next.kind, next.index)
+    }
+
+    function shiftSubtitles(delta) {
+        subtitleDelay = delta === 0 ? 0 : subtitleDelay + delta
+        osd("Décalage des sous-titres : " + (subtitleDelay / 1000).toFixed(1) + " s")
+    }
+
+    function addSubtitleFile(file) {
+        const list = externalSubtitles.slice()
+        let index = list.findIndex(entry => entry.url.toString() === file.toString())
+        if (index < 0) {
+            list.push({ name: folders.name(file), url: file })
+            index = list.length - 1
+            externalSubtitles = list
+        }
+        selectSubtitle("external", index)
+    }
+
+    // Sous-titres rangés à côté du média : le premier est affiché
+    function loadSubtitlesFor(url) {
+        subs.clear()
+        player.activeSubtitleTrack = -1
+        subtitleKind = "off"
+        subtitleIndex = 0
+        externalSubtitles = Array.from(folders.subtitlesFor(url))
+        if (externalSubtitles.length > 0) {
+            const french = externalSubtitles.findIndex(entry => /(^|[^a-z])(fr|fre|fra|french|fran)/i.test(entry.name))
+            selectSubtitle("external", Math.max(0, french))
+        }
     }
 
     function toggleFullScreen() {
@@ -104,8 +463,27 @@ NWindow {
         idle.restart()
     }
 
+    // Message bref sur l'écran
+    function osd(text) {
+        message.text = text
+        messageTimer.restart()
+    }
+
+    function showPanel(tab) {
+        panelTab = tab
+        panelOpen = true
+        wake()
+    }
+
+    function togglePanel(tab) {
+        if (panelOpen && panelTab === tab)
+            panelOpen = false
+        else
+            showPanel(tab)
+    }
+
     function format(milliseconds) {
-        const total = Math.floor(milliseconds / 1000)
+        const total = Math.max(0, Math.floor(milliseconds / 1000))
         const hours = Math.floor(total / 3600)
         const minutes = Math.floor(total / 60) % 60
         const seconds = String(total % 60).padStart(2, "0")
@@ -132,8 +510,12 @@ NWindow {
     minimumWidth: 480
     minimumHeight: 360
     visible: true
+    // Plein écran : l'image seule, sans barre de titre
+    chrome: !fullScreen
 
     Component.onCompleted: open(initialMedia)
+
+    onFullScreenChanged: wake()
 
     Settings {
         id: settings
@@ -141,9 +523,17 @@ NWindow {
         category: "Media"
         property real volume: 1
         property bool muted: false
+        property string repeatMode: "off"
+        property bool shuffle: false
+        property real subtitleScale: 1
+        property string audioDevice: ""
     }
 
     MediaFolder { id: folders }
+
+    SubtitleFile { id: subs }
+
+    MediaDevices { id: devices }
 
     MediaPlayer {
         id: player
@@ -152,12 +542,19 @@ NWindow {
         audioOutput: AudioOutput {
             volume: settings.volume
             muted: settings.muted
+            device: devices.audioOutputs.find(d => d.description === window.audioDeviceId)
+                ?? devices.defaultAudioOutput
         }
-        onErrorOccurred: window.notice = "Impossible de lire ce fichier."
-        // Enchaîne la suite ; s'arrête après le dernier
+        onErrorOccurred: (error, errorString) => window.notice = "Impossible de lire ce fichier."
+            + (errorString !== "" ? "\n" + errorString : "")
         onMediaStatusChanged: {
-            if (mediaStatus === MediaPlayer.EndOfMedia && window.current < window.playlist.length - 1)
-                Qt.callLater(window.playAt, window.current + 1)
+            if (mediaStatus === MediaPlayer.EndOfMedia)
+                Qt.callLater(window.advance)
+        }
+        // Portion répétée
+        onPositionChanged: {
+            if (window.loopB >= 0 && position >= window.loopB)
+                position = window.loopA
         }
     }
 
@@ -182,8 +579,8 @@ NWindow {
         onPauseRequested: player.pause()
         onPlayPauseRequested: if (window.hasMedia) window.togglePlay()
         onStopRequested: player.stop()
-        onNextRequested: window.playAt(window.current + 1)
-        onPreviousRequested: window.playAt(window.current - 1)
+        onNextRequested: window.skip(1)
+        onPreviousRequested: window.skip(-1)
         onSeekRequested: position => window.seekTo(position)
         onVolumeRequested: volume => window.setVolume(volume)
         onOpenRequested: url => window.open([url])
@@ -203,34 +600,110 @@ NWindow {
         onTriggered: expired = true
     }
 
+    Timer {
+        id: messageTimer
+
+        interval: 1600
+        onTriggered: message.text = ""
+    }
+
     MediaOpenDialog {
         id: fileDialog
 
         anchors.centerIn: Overlay.overlay
         width: Math.min(640, window.width - 40)
         height: Math.min(500, window.height - 40)
-        onChosen: file => window.open([file])
+        onChosen: file => {
+            if (subtitles)
+                window.addSubtitleFile(file)
+            else
+                window.open([file])
+        }
     }
+
+    NDialog {
+        id: addressDialog
+
+        anchors.centerIn: Overlay.overlay
+        width: Math.min(520, window.width - 40)
+        title: "Ouvrir une adresse réseau"
+        modal: true
+        standardButtons: Dialog.Open | Dialog.Cancel
+        onOpened: {
+            address.text = ""
+            address.forceActiveFocus()
+        }
+        onAccepted: {
+            const text = address.text.trim()
+            if (text !== "")
+                window.open([text.startsWith("/") ? "file://" + text : text])
+        }
+
+        contentItem: NTextField {
+            id: address
+
+            placeholderText: "https://… ou rtsp://… (flux, radio, vidéo)"
+            Accessible.name: "Adresse du média"
+            onAccepted: addressDialog.accept()
+        }
+    }
+
+    readonly property bool dialogOpen: fileDialog.visible || addressDialog.visible
 
     component Key: Shortcut {
-        enabled: !fileDialog.visible && !menu.visible
+        enabled: !window.dialogOpen && !menu.visible && !window.typing
     }
 
-    Shortcut { sequences: [StandardKey.Open]; onActivated: fileDialog.open() }
+    Shortcut { sequences: [StandardKey.Open]; enabled: !window.dialogOpen; onActivated: window.openDialog() }
+    Shortcut { sequence: "Ctrl+U"; enabled: !window.dialogOpen; onActivated: addressDialog.open() }
     Shortcut { sequences: [StandardKey.Quit, StandardKey.Close]; onActivated: window.close() }
     Key { sequence: "Space"; onActivated: window.togglePlay() }
-    Key { sequence: "Left"; onActivated: window.seekTo(player.position - 5000) }
-    Key { sequence: "Right"; onActivated: window.seekTo(player.position + 5000) }
+    Key { sequence: "S"; onActivated: window.stopPlayback() }
+    Key { sequence: "Left"; onActivated: window.jump(-5000) }
+    Key { sequence: "Right"; onActivated: window.jump(5000) }
+    Key { sequence: "Shift+Left"; onActivated: window.jump(-1000) }
+    Key { sequence: "Shift+Right"; onActivated: window.jump(1000) }
+    Key { sequence: "Ctrl+Left"; onActivated: window.jump(-30000) }
+    Key { sequence: "Ctrl+Right"; onActivated: window.jump(30000) }
     Key { sequence: "Up"; onActivated: window.setVolume(settings.volume + 0.05) }
     Key { sequence: "Down"; onActivated: window.setVolume(settings.volume - 0.05) }
-    Key { sequence: "M"; onActivated: settings.muted = !settings.muted }
-    Key { sequence: "N"; onActivated: window.playAt(window.current + 1) }
-    Key { sequence: "P"; onActivated: window.playAt(window.current - 1) }
+    Key { sequence: "M"; onActivated: window.toggleMute() }
+    Key { sequence: "N"; onActivated: window.skip(1) }
+    Key { sequence: "P"; onActivated: window.skip(-1) }
+    Key { sequence: "]"; onActivated: window.stepSpeed(1) }
+    Key { sequence: "["; onActivated: window.stepSpeed(-1) }
+    Key { sequence: "="; onActivated: window.setSpeed(1) }
+    Key { sequence: "V"; onActivated: window.cycleSubtitles() }
+    Key { sequence: "B"; onActivated: window.cycleAudio() }
+    Key { sequence: "G"; onActivated: window.shiftSubtitles(-100) }
+    Key { sequence: "H"; onActivated: window.shiftSubtitles(100) }
+    Key { sequence: "A"; onActivated: window.cycleFit() }
+    Key { sequence: "L"; onActivated: window.cycleLoop() }
+    Key { sequence: "R"; onActivated: window.cycleRepeat() }
+    Key { sequence: "Ctrl+R"; onActivated: window.setRotation((window.videoRotation + 90) % 360) }
+    Key { sequence: "Ctrl+L"; onActivated: window.togglePanel("playlist") }
+    Key { sequence: "I"; onActivated: window.togglePanel("video") }
     Key { sequences: ["F", "F11"]; onActivated: window.toggleFullScreen() }
     Key {
         sequence: "Escape"
-        enabled: !fileDialog.visible && !menu.visible && window.fullScreen
-        onActivated: window.showNormal()
+        enabled: !window.dialogOpen && !menu.visible && (window.fullScreen || window.panelOpen)
+        onActivated: {
+            if (window.panelOpen)
+                window.panelOpen = false
+            else
+                window.showNormal()
+        }
+    }
+    // Chiffres : saut à 0 %, 10 % … 90 % de la durée
+    Instantiator {
+        model: 10
+
+        delegate: Key {
+            required property int index
+
+            sequence: String(index)
+            onActivated: window.seekTo(player.duration * index / 10)
+        }
     }
 
     headerItems: NWindowButton {
@@ -242,10 +715,11 @@ NWindow {
         onClicked: window.toggleMenu(menuButton)
     }
 
+    // Menu de l'app : ouvrir et accès aux réglages du lecteur
     Popup {
         id: menu
 
-        width: 280
+        width: 270
         margins: 8
         padding: 10
         focus: true
@@ -257,64 +731,95 @@ NWindow {
             border.color: Theme.withAlpha(Theme.textColor, 0.12)
         }
 
+        component Entry: NMenuItem {
+            Layout.fillWidth: true
+        }
+
         contentItem: ColumnLayout {
-            spacing: 6
+            spacing: 2
 
             NButton {
                 Layout.fillWidth: true
+                Layout.bottomMargin: 4
                 primary: true
                 text: "＋ Ouvrir un média"
                 onClicked: {
                     menu.close()
-                    fileDialog.open()
+                    window.openDialog()
                 }
             }
-            Text {
-                text: "Playlist"
-                color: Theme.textColor
-                font.pixelSize: Theme.fontBody
-                font.bold: true
-            }
-            Text {
-                visible: window.playlist.length === 0
-                text: "Vide pour l’instant"
-                color: Theme.mutedTextColor
-                font.pixelSize: Theme.fontSmall
-            }
-            ListView {
-                id: playlistView
-
-                Layout.fillWidth: true
-                Layout.preferredHeight: Math.min(contentHeight, window.height - 220)
-                visible: count > 0
-                clip: true
-                boundsBehavior: Flickable.StopAtBounds
-                model: window.playlist
-                ScrollBar.vertical: NScrollBar {}
-
-                delegate: NMenuItem {
-                    required property int index
-                    required property url modelData
-
-                    width: playlistView.width
-                    text: (index === window.current ? "▸ " : "") + folders.name(modelData)
-                    onClicked: {
-                        menu.close()
-                        window.playAt(index)
-                    }
-                }
-            }
-            NButton {
-                Layout.fillWidth: true
-                visible: window.playlist.length > 0
-                text: "Vider la playlist"
+            Entry {
+                text: "Ouvrir une adresse réseau…"
                 onClicked: {
                     menu.close()
-                    player.stop()
-                    player.source = ""
-                    window.current = -1
-                    window.playlist = []
-                    window.notice = ""
+                    addressDialog.open()
+                }
+            }
+            Entry {
+                text: "Ajouter des sous-titres…"
+                onClicked: {
+                    menu.close()
+                    window.openSubtitleDialog()
+                }
+            }
+            Rectangle {
+                Layout.fillWidth: true
+                Layout.topMargin: 4
+                Layout.bottomMargin: 4
+                implicitHeight: 1
+                color: Theme.borderColor
+            }
+            Entry {
+                text: "Playlist (" + window.playlist.length + ")"
+                onClicked: {
+                    menu.close()
+                    window.showPanel("playlist")
+                }
+            }
+            Entry {
+                text: "Piste audio"
+                onClicked: {
+                    menu.close()
+                    window.showPanel("audio")
+                }
+            }
+            Entry {
+                text: "Sous-titres"
+                onClicked: {
+                    menu.close()
+                    window.showPanel("subtitles")
+                }
+            }
+            Entry {
+                text: "Vitesse, image et informations"
+                onClicked: {
+                    menu.close()
+                    window.showPanel("video")
+                }
+            }
+            Rectangle {
+                Layout.fillWidth: true
+                Layout.topMargin: 4
+                Layout.bottomMargin: 4
+                implicitHeight: 1
+                color: Theme.borderColor
+            }
+            Entry {
+                text: "Lecture aléatoire"
+                checkable: true
+                checked: window.shuffle
+                onClicked: window.toggleShuffle()
+            }
+            Entry {
+                text: window.repeatMode === "off" ? "Répéter : non"
+                    : window.repeatMode === "all" ? "Répéter : la playlist" : "Répéter : le média"
+                onClicked: window.cycleRepeat()
+            }
+            Entry {
+                text: window.fullScreen ? "Quitter le plein écran" : "Plein écran"
+                onClicked: {
+                    menu.close()
+                    window.toggleFullScreen()
                 }
             }
         }
@@ -330,7 +835,7 @@ NWindow {
             topMargin: 0
         }
         radius: window.fullScreen ? 0 : 22
-        color: "#08090d"
+        color: window.fullScreen ? "#000000" : "#08090d"
         clip: true
 
         VideoOutput {
@@ -338,6 +843,9 @@ NWindow {
 
             anchors.fill: parent
             visible: window.hasMedia && player.hasVideo
+            orientation: window.videoRotation
+            fillMode: window.fitMode === "fill" ? VideoOutput.PreserveAspectCrop
+                : window.fitMode === "stretch" ? VideoOutput.Stretch : VideoOutput.PreserveAspectFit
         }
 
         HoverHandler {
@@ -347,8 +855,19 @@ NWindow {
 
         // Clic : lecture ou pause ; double-clic : plein écran
         TapHandler {
-            onSingleTapped: if (window.hasMedia) window.togglePlay()
+            onSingleTapped: {
+                if (window.panelOpen)
+                    window.panelOpen = false
+                else if (window.hasMedia)
+                    window.togglePlay()
+            }
             onDoubleTapped: window.toggleFullScreen()
+        }
+
+        // Molette : volume
+        WheelHandler {
+            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+            onWheel: event => window.setVolume(settings.volume + (event.angleDelta.y > 0 ? 0.05 : -0.05))
         }
 
         // Accueil, et écran des morceaux sans image
@@ -416,7 +935,112 @@ NWindow {
                 visible: !window.hasMedia
                 primary: true
                 text: "＋ Ouvrir un média"
-                onClicked: fileDialog.open()
+                onClicked: window.openDialog()
+            }
+        }
+
+        // Sous-titres des fichiers externes (ceux des fichiers vidéo sont
+        // dessinés par VideoOutput) et paroles
+        Text {
+            visible: text !== ""
+            anchors {
+                horizontalCenter: parent.horizontalCenter
+                bottom: parent.bottom
+                bottomMargin: window.controlsShown ? controls.height + 40 : 36
+            }
+            width: Math.min(parent.width - 48, implicitWidth)
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.Wrap
+            textFormat: Text.StyledText
+            text: window.subtitleText
+            color: "#ffffff"
+            style: Text.Outline
+            styleColor: "#000000"
+            font.pixelSize: Math.max(16, Math.round(stage.height / 24 * settings.subtitleScale))
+            font.bold: true
+
+            Behavior on anchors.bottomMargin {
+                NumberAnimation { duration: Theme.motionFast }
+            }
+        }
+
+        // Retour d'une action (volume, vitesse, piste…)
+        Rectangle {
+            anchors {
+                left: parent.left
+                top: parent.top
+                margins: 18
+            }
+            visible: message.text !== ""
+            width: message.implicitWidth + 28
+            height: message.implicitHeight + 16
+            radius: height / 2
+            color: "#d929292d"
+            border.color: "#16ffffff"
+
+            Text {
+                id: message
+
+                anchors.centerIn: parent
+                color: "#ffffff"
+                font.pixelSize: Theme.fontBody
+            }
+        }
+
+        // ========================================================
+        // Plein écran : titre et sortie en haut
+        // ========================================================
+
+        Rectangle {
+            id: topBar
+
+            visible: window.fullScreen
+            anchors {
+                left: parent.left
+                right: parent.right
+                top: parent.top
+            }
+            height: 90
+            opacity: window.controlsShown ? 1 : 0
+            gradient: Gradient {
+                GradientStop { position: 0; color: "#bb000000" }
+                GradientStop { position: 1; color: "transparent" }
+            }
+
+            Behavior on opacity {
+                NumberAnimation { duration: Theme.motionFast }
+            }
+
+            TapHandler { gesturePolicy: TapHandler.ReleaseWithinBounds }
+
+            Text {
+                anchors {
+                    left: parent.left
+                    right: exitFullScreen.left
+                    top: parent.top
+                    margins: 24
+                    rightMargin: 12
+                }
+                textFormat: Text.PlainText
+                elide: Text.ElideRight
+                text: window.hasMedia ? window.trackTitle : "Nashi Media"
+                color: "#ffffff"
+                font.pixelSize: Theme.fontTitle - 2
+                font.bold: true
+            }
+
+            MediaButton {
+                id: exitFullScreen
+
+                anchors {
+                    right: parent.right
+                    top: parent.top
+                    margins: 18
+                }
+                enabled: topBar.opacity > 0
+                glyph: "exit-fullscreen"
+                label: "Quitter le plein écran (Échap)"
+                onClicked: window.showNormal()
             }
         }
 
@@ -454,6 +1078,32 @@ NWindow {
 
                 anchors.centerIn: parent
                 spacing: 2
+            }
+        }
+
+        // Panneau latéral, au-dessus des commandes
+        Loader {
+            id: panelLoader
+
+            anchors {
+                right: parent.right
+                top: parent.top
+                bottom: controls.top
+                topMargin: window.fullScreen ? 70 : 14
+                rightMargin: 14
+                bottomMargin: 14
+            }
+            width: Math.min(380, stage.width - 28)
+            active: window.panelOpen || opacity > 0
+            opacity: window.panelOpen && window.controlsShown ? 1 : 0
+            visible: opacity > 0
+
+            Behavior on opacity {
+                NumberAnimation { duration: Theme.motionFast }
+            }
+
+            sourceComponent: MediaPanel {
+                host: window
             }
         }
 
@@ -510,6 +1160,18 @@ NWindow {
                         radius: parent.radius
                         color: Theme.accentColor
                     }
+
+                    // Portion répétée
+                    Rectangle {
+                        visible: window.loopA >= 0 && player.duration > 0
+                        x: window.loopA / Math.max(1, player.duration) * parent.width
+                        width: (window.loopB >= 0 ? window.loopB : window.loopA + 400)
+                            / Math.max(1, player.duration) * parent.width - x
+                        height: parent.height
+                        radius: 2
+                        color: "#ffffff"
+                        opacity: 0.8
+                    }
                 }
 
                 handle: Rectangle {
@@ -557,7 +1219,7 @@ NWindow {
                         glyph: "previous"
                         label: "Précédent (P)"
                         enabled: window.playlist.length > 1
-                        onClicked: window.playAt(window.current - 1)
+                        onClicked: window.skip(-1)
                     }
                     MediaButton {
                         glyph: window.playing ? "pause" : "play"
@@ -569,7 +1231,7 @@ NWindow {
                         glyph: "next"
                         label: "Suivant (N)"
                         enabled: window.playlist.length > 1
-                        onClicked: window.playAt(window.current + 1)
+                        onClicked: window.skip(1)
                     }
                 }
 
@@ -577,7 +1239,7 @@ NWindow {
                     MediaButton {
                         glyph: settings.muted || settings.volume === 0 ? "mute" : "volume"
                         label: settings.muted ? "Réactiver le son (M)" : "Couper le son (M)"
-                        onClicked: settings.muted = !settings.muted
+                        onClicked: window.toggleMute()
                     }
                     Slider {
                         id: volume
@@ -646,7 +1308,7 @@ NWindow {
                     Layout.minimumWidth: 0
                     textFormat: Text.PlainText
                     elide: Text.ElideRight
-                    opacity: window.compact ? 0 : 1
+                    opacity: window.compact || window.fullScreen ? 0 : 1
                     text: window.hasMedia ? window.trackTitle : "Aucun média"
                     color: "#dddddd"
                     font.pixelSize: Theme.fontSmall
@@ -654,12 +1316,54 @@ NWindow {
 
                 Pill {
                     MediaButton {
-                        glyph: "add"
-                        label: "Ouvrir un média (Ctrl+O)"
-                        onClicked: fileDialog.open()
+                        visible: window.speed !== 1
+                        implicitWidth: speedLabel.implicitWidth + 16
+                        label: "Vitesse " + window.speed + "× — rétablir (=)"
+                        onClicked: window.setSpeed(1)
+
+                        Text {
+                            id: speedLabel
+
+                            anchors.centerIn: parent
+                            text: window.speed + "×"
+                            color: Theme.accentColor
+                            font.pixelSize: Theme.fontSmall
+                            font.bold: true
+                        }
                     }
                     MediaButton {
-                        glyph: "fullscreen"
+                        glyph: "subtitles"
+                        active: window.subtitleKind !== "off"
+                        label: "Sous-titres (V)"
+                        onClicked: window.togglePanel("subtitles")
+                    }
+                    MediaButton {
+                        glyph: "tracks"
+                        active: window.audioList.length > 1
+                        label: "Pistes audio (B)"
+                        onClicked: window.togglePanel("audio")
+                    }
+                    MediaButton {
+                        glyph: "speed"
+                        visible: !window.compact
+                        active: window.loopA >= 0
+                        label: "Vitesse, image, informations (I)"
+                        onClicked: window.togglePanel("video")
+                    }
+                    MediaButton {
+                        glyph: "playlist"
+                        active: window.panelOpen && window.panelTab === "playlist"
+                        label: "Playlist (Ctrl+L)"
+                        onClicked: window.togglePanel("playlist")
+                    }
+                    MediaButton {
+                        glyph: "add"
+                        visible: !window.compact
+                        label: "Ouvrir un média (Ctrl+O)"
+                        onClicked: window.openDialog()
+                    }
+                    MediaButton {
+                        glyph: window.fullScreen ? "exit-fullscreen" : "fullscreen"
                         label: window.fullScreen ? "Quitter le plein écran (F)" : "Plein écran (F)"
                         onClicked: window.toggleFullScreen()
                     }

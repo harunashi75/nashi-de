@@ -357,6 +357,7 @@ ColumnLayout {
         standardButtons: Dialog.Cancel | Dialog.Ok
 
         contentItem: Text {
+            width: confirm.availableWidth
             text: page.pending === "kill"
                 ? "Le processus sera tué immédiatement, sans pouvoir enregistrer. Les données non enregistrées seront perdues."
                 : "Les données non enregistrées de ce processus peuvent être perdues."

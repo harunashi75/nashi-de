@@ -617,7 +617,7 @@ void ResourceMonitor::refreshGpus(QVariantList *out)
         const double gttTotal = readText(device + QStringLiteral("mem_info_gtt_total")).toDouble();
         const double gttUsed = readText(device + QStringLiteral("mem_info_gtt_used")).toDouble();
 
-        double temperature = 0, power = 0, powerCap = 0, fan = 0;
+        double temperature = 0, power = 0, powerCap = 0, fan = 0, hwmonCore = 0, hwmonMemory = 0;
         const QString hwmon = device + QStringLiteral("hwmon/");
         const QStringList sensors = QDir(hwmon).entryList(QDir::Dirs | QDir::NoDotAndDotDot);
         if (!sensors.isEmpty()) {
@@ -626,6 +626,15 @@ void ResourceMonitor::refreshGpus(QVariantList *out)
             power = readText(sensor + QStringLiteral("power1_average")).toDouble() / 1e6;
             powerCap = readText(sensor + QStringLiteral("power1_cap")).toDouble() / 1e6;
             fan = readText(sensor + QStringLiteral("fan1_input")).toDouble();
+            // Fréquences instantanées (Hz), même entre deux paliers DPM
+            for (int i = 1; i <= 4; ++i) {
+                const QString label = readText(sensor + QStringLiteral("freq") + QString::number(i) + QStringLiteral("_label"));
+                const double mhz = readText(sensor + QStringLiteral("freq") + QString::number(i) + QStringLiteral("_input")).toDouble() / 1e6;
+                if (label == u"sclk")
+                    hwmonCore = mhz;
+                else if (label == u"mclk")
+                    hwmonMemory = mhz;
+            }
         }
 
         // Fréquence active : la ligne marquée « * » de pp_dpm_sclk / mclk
@@ -664,8 +673,8 @@ void ResourceMonitor::refreshGpus(QVariantList *out)
         map[QStringLiteral("power")] = power;
         map[QStringLiteral("powerCap")] = powerCap;
         map[QStringLiteral("fan")] = fan;
-        map[QStringLiteral("coreClock")] = activeClock(QStringLiteral("pp_dpm_sclk"));
-        map[QStringLiteral("memoryClock")] = activeClock(QStringLiteral("pp_dpm_mclk"));
+        map[QStringLiteral("coreClock")] = hwmonCore > 0 ? hwmonCore : activeClock(QStringLiteral("pp_dpm_sclk"));
+        map[QStringLiteral("memoryClock")] = hwmonMemory > 0 ? hwmonMemory : activeClock(QStringLiteral("pp_dpm_mclk"));
         gpus.append(map);
     }
 

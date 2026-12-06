@@ -15,7 +15,24 @@ RowLayout {
         ?? monitor.resources[0] ?? null
     readonly property string span: Math.round(monitor.historyLength * monitor.interval / 1000) + " secondes"
 
+    // Les identifiants ne changent que si une ressource apparaît ou
+    // disparaît : la liste n'est pas recréée à chaque lecture
+    property var ids: []
+
+    function syncIds() {
+        const next = monitor.resources.map(r => r.id)
+        if (next.join("|") !== ids.join("|"))
+            ids = next
+    }
+
     spacing: 14
+
+    Connections {
+        target: page.monitor
+        function onUpdated() { page.syncIds() }
+    }
+
+    Component.onCompleted: syncIds()
 
     ListView {
         Layout.preferredWidth: 244
@@ -23,16 +40,16 @@ RowLayout {
         clip: true
         spacing: 3
         boundsBehavior: Flickable.StopAtBounds
-        model: page.monitor.resources
+        model: page.ids
         ScrollBar.vertical: NScrollBar {}
 
         delegate: ResourceTile {
-            required property var modelData
+            required property string modelData
 
             width: ListView.view.width - 10
-            resource: modelData
-            selected: modelData.id === page.resource?.id
-            onClicked: page.selectedId = modelData.id
+            resource: page.monitor.resources.find(r => r.id === modelData) ?? ({})
+            selected: modelData === page.resource?.id
+            onClicked: page.selectedId = modelData
         }
     }
 

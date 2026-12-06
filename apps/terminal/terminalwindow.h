@@ -21,7 +21,7 @@ class TerminalWindow final : public QMainWindow
     Q_OBJECT
 
 public:
-    explicit TerminalWindow(const QString &directory, const QString &argumentError);
+    explicit TerminalWindow(const QString &directory, const QString &argumentError, const QString &command = {});
     ~TerminalWindow() override;
 
 protected:
@@ -36,7 +36,7 @@ private:
     void buildSearchBar(QWidget *parent, QVBoxLayout *layout);
     void buildOutputPanel(QWidget *parent);
     void buildFooter(QWidget *parent);
-    void addTab(const QString &directory);
+    void addTab(const QString &directory, const QString &command = {});
     void newTab();
     void switchTab(TerminalPage *page);
     void removeTab(TerminalPage *page);

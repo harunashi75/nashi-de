@@ -21,6 +21,11 @@ int main(int argc, char *argv[])
     const QCommandLineOption workdir(QStringLiteral("workdir"),
         QStringLiteral("Dossier de démarrage de la session."), QStringLiteral("dossier"));
     parser.addOption(workdir);
+    // Commande tapée dans le shell à l'ouverture (mises à jour de Réglages) ;
+    // le shell reste ouvert ensuite, pour lire le résultat
+    const QCommandLineOption command({ QStringLiteral("e"), QStringLiteral("command") },
+        QStringLiteral("Commande lancée dans le shell à l’ouverture."), QStringLiteral("commande"));
+    parser.addOption(command);
     parser.process(app);
 
     QString directory = QDir::homePath();
@@ -34,7 +39,7 @@ int main(int argc, char *argv[])
         }
     }
 
-    TerminalWindow window(directory, error);
+    TerminalWindow window(directory, error, parser.value(command));
     window.show();
     return app.exec();
 }

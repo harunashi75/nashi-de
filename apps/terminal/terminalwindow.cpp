@@ -124,7 +124,7 @@ public:
     QElapsedTimer lastNotification;
 };
 
-TerminalWindow::TerminalWindow(const QString &directory, const QString &argumentError)
+TerminalWindow::TerminalWindow(const QString &directory, const QString &argumentError, const QString &command)
 {
     setWindowTitle(QStringLiteral("Nashi Terminal"));
     setWindowFlags(Qt::Window | Qt::FramelessWindowHint);
@@ -200,7 +200,7 @@ TerminalWindow::TerminalWindow(const QString &directory, const QString &argument
     connect(&m_theme, &ThemeManager::darkChanged, this, &TerminalWindow::applyTheme);
     connect(&m_theme, &ThemeManager::paletteChanged, this, &TerminalWindow::applyTheme);
     applyTheme();
-    addTab(directory);
+    addTab(directory, command);
     m_poll->start();
     qApp->installEventFilter(this);
 }
@@ -551,7 +551,7 @@ void TerminalWindow::toggleMaximized()
         showMaximized();
 }
 
-void TerminalWindow::addTab(const QString &directory)
+void TerminalWindow::addTab(const QString &directory, const QString &command)
 {
     auto *page = new TerminalPage(m_stack);
     page->session = new PtySession(page);
@@ -600,6 +600,9 @@ void TerminalWindow::addTab(const QString &directory)
         m_shellFailed = false;
         m_message->hide();
     }
+    // Tapée comme au clavier : le shell la lit dès qu'il est prêt
+    if (!command.trimmed().isEmpty())
+        page->session->write(command.trimmed().toUtf8() + '\n');
     page->title = QStringLiteral("Terminal %1").arg(m_nextTab++);
     {
         const QSignalBlocker blocker(m_tabs);

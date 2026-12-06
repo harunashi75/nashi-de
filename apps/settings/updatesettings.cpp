@@ -2,6 +2,9 @@
 
 #include "settingscommand.h"
 
+#include <KShell>
+
+#include <QCoreApplication>
 #include <QDBusArgument>
 #include <QDBusConnection>
 #include <QDBusMessage>
@@ -23,6 +26,15 @@ const auto path = u"/org/freedesktop/PackageKit"_s;
 const auto transactionInterface = service + u".Transaction"_s;
 const auto propertiesInterface = u"org.freedesktop.DBus.Properties"_s;
 
+// Nashi Terminal : à côté de Réglages une fois installé (même dossier
+// bin), ou dans le dossier de build voisin quand Réglages y est lancé
+QString nashiTerminal()
+{
+    const QString here = QCoreApplication::applicationDirPath();
+    const QString found = QStandardPaths::findExecutable(u"nashi-terminal"_s, { here, here + u"/../terminal"_s });
+    return found.isEmpty() ? QStandardPaths::findExecutable(u"nashi-terminal"_s) : found;
+}
+
 QDBusPendingCall call(const QString &object, const QString &interface, const QString &method,
                       const QVariantList &args = {}, int timeout = 5000)
 {
@@ -36,7 +48,7 @@ QDBusPendingCall call(const QString &object, const QString &interface, const QSt
 UpdateSettings::UpdateSettings(QObject *parent)
     : QObject(parent)
     , m_archCheck(QStandardPaths::findExecutable(u"checkupdates"_s))
-    , m_terminal(QStandardPaths::findExecutable(u"konsole"_s))
+    , m_terminal(nashiTerminal())
     , m_pacman(QStandardPaths::findExecutable(u"pacman"_s))
     , m_sudo(QStandardPaths::findExecutable(u"sudo"_s))
     , m_eosUpdate(QStandardPaths::findExecutable(u"eos-update"_s))
@@ -142,12 +154,10 @@ void UpdateSettings::install()
         return;
 
     if (!m_archCheck.isEmpty()) {
-        QStringList arguments{u"--hold"_s, u"-e"_s};
-        if (!m_eosUpdate.isEmpty())
-            arguments.append(m_eosUpdate);
-        else
-            arguments.append({m_sudo, m_pacman, u"-Syu"_s});
-        if (!QProcess::startDetached(m_terminal, arguments))
+        // Tapée dans le shell de Nashi Terminal, qui reste ouvert ensuite
+        const QStringList command = !m_eosUpdate.isEmpty() ? QStringList{m_eosUpdate}
+                                                           : QStringList{m_sudo, m_pacman, u"-Syu"_s};
+        if (!QProcess::startDetached(m_terminal, {u"--command"_s, KShell::joinArgs(command)}))
             emit failed(tr("Impossible d’ouvrir le programme de mise à jour dans le terminal."));
         return;
     }

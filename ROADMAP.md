@@ -220,7 +220,9 @@ et dans une vraie session Nashi.
       pilote trouvé ou par adresse, pause, page de test Nashi, suppression,
       file d'impression ; `tst_printersettings` sur un faux CUPS. Pas encore
       essayé avec un vrai serveur CUPS : aucun sur la machine de test)
-- [ ] **[C]** Mises à jour : Nashi Terminal à la place de Konsole
+- [x] **[C]** Mises à jour : Nashi Terminal à la place de Konsole
+      — fait le 2026-12-05 (option `--command` de Nashi Terminal, shell
+      gardé ouvert ; commande vérifiée hors écran, validé à l'usage)
 - [ ] **[C]** Couleurs : écrire le schéma avec KConfig à la place de
       `plasma-apply-colorscheme`
 - [ ] **[C]** Menu : fournir `nashi-applications.menu` à la place de

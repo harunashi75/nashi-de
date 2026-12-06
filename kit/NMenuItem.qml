@@ -29,6 +29,15 @@ MenuItem {
         font.pixelSize: Theme.fontBody
     }
 
+    arrow: Text {
+        x: item.width - width - item.rightPadding
+        anchors.verticalCenter: parent.verticalCenter
+        visible: item.subMenu
+        text: "›"
+        color: Theme.textColor
+        font.pixelSize: Theme.fontBody + 4
+    }
+
     background: Rectangle {
         radius: WindowMetrics.MenuItemRadius
         color: item.highlighted || item.hovered ? Theme.surfaceColor : "transparent"

@@ -758,16 +758,7 @@ NWindow {
         id: folderMenu
 
         // Un appui sur le bouton ne ferme pas : son clic s'en charge
-        // Sous-menu ouvert : ses clics ne doivent pas fermer ce menu
-        closePolicy: viewMenu.visible ? Popup.CloseOnEscape : Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
-
-        // Survol d'une autre entrée : le sous-menu se referme
-        onCurrentIndexChanged: {
-            if (currentIndex >= 0 && currentItem !== viewSettingsItem && viewMenu.visible) {
-                viewMenu.keepParent = true
-                viewMenu.close()
-            }
-        }
+        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
         onClosed: viewMenu.close()
 
         FileMenuItem {
@@ -831,23 +822,7 @@ NWindow {
             checked: !!window.current && window.current.showPreviews
             onTriggered: window.current.showPreviews = checked
         }
-        FileMenuItem {
-            id: viewSettingsItem
-
-            text: "‹  Paramètres d’affichage"
-            enabled: !!window.current
-            // Sous-menu au survol, à côté du menu (comme Dolphin)
-            onHoveredChanged: if (hovered) openViewMenu()
-            onTriggered: openViewMenu()
-
-            function openViewMenu() {
-                if (viewMenu.visible)
-                    return
-                const origin = mapToItem(window.contentItem, 0, 0)
-                const left = origin.x - viewMenu.width + 6
-                viewMenu.popup(window.contentItem, left >= 0 ? left : origin.x + width - 6, origin.y - 6)
-            }
-        }
+        ViewMenu {}
         FileMenuItem {
             text: "Ouvrir dans Nashi Terminal"
             enabled: window.localFolder
@@ -868,22 +843,16 @@ NWindow {
     }
 
     // Paramètres d’affichage de la vue active
-    FileMenu {
+    component ViewMenu: NMenu {
         id: viewMenu
 
-        property bool keepParent: false
-
-        // Fermé sans passer par une entrée (clic ailleurs) : le menu parent aussi
-        onClosed: {
-            if (!keepParent)
-                folderMenu.close()
-            keepParent = false
-        }
+        title: "Paramètres d’affichage"
+        enabled: !!window.current
 
         readonly property var sortModes: [
             { label: "Nom", column: DirectoryModel.Name },
             { label: "Taille", column: DirectoryModel.Size },
-            { label: "Date de modification", column: DirectoryModel.Modified },
+            { label: "Date", column: DirectoryModel.Modified },
             { label: "Type", column: DirectoryModel.Type }
         ]
 

@@ -1,0 +1,67 @@
+# Maintainer: harunashi75
+# Construction locale : depuis ce dossier, `makepkg -sf` (source = le dépôt
+# git local, branche courante). Pour une version publiée, remplacer `source`
+# par l'URL GitHub et un tag.
+pkgname=nashi-de-git
+_pkgname=nashi-de
+pkgver=0.1.0.r164.g915d8be
+pkgrel=1
+pkgdesc='Nashi DE: desktop shell, session and applications for Wayland (KWin based)'
+arch=(x86_64)
+url='https://github.com/harunashi75/nashi-de'
+license=(GPL-3.0-or-later)
+depends=(
+  qt6-base qt6-declarative qt6-svg
+  kconfig kcoreaddons kservice kio kglobalaccel kguiaddons kauth solid
+  libkscreen layer-shell-qt
+  kwin kscreenlocker polkit-kde-agent
+  cups libarchive libvterm libpulse
+  networkmanager udisks2 xorg-xwayland pipewire
+)
+makedepends=(git cmake python)
+optdepends=(
+  'qt6-webengine: animated wallpaper and nashi-pdf'
+  'qt6-multimedia: nashi-media'
+  'qt6-multimedia-ffmpeg: nashi-media playback'
+  'powerdevil: brightness and power profiles (pulls plasma-workspace)'
+  'xdg-desktop-portal-gtk: file chooser for third-party apps'
+  'xdg-desktop-portal-kde: screen sharing (pulls plasma-workspace)'
+  'bluez: Bluetooth'
+  'accountsservice: account page in Settings'
+  'kio-extras: SMB and SFTP in Files'
+  'kwallet-pam: unlock KWallet at login'
+  'pacman-contrib: update list in Settings'
+  'ttf-ubuntu-font-family: default fonts'
+  'dosfstools: format FAT'
+  'exfatprogs: format exFAT'
+  'ntfs-3g: format NTFS'
+)
+provides=(nashi-de)
+conflicts=(nashi-de)
+source=("${_pkgname}::git+file://$(realpath "${startdir}/../..")")
+sha256sums=(SKIP)
+
+pkgver() {
+  cd "$srcdir/$_pkgname"
+  local d
+  d=$(git describe --long --tags 2>/dev/null | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g')
+  if [ -n "$d" ]; then echo "$d"; else
+    printf '0.1.0.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+  fi
+}
+
+build() {
+  cd "$srcdir/$_pkgname"
+  cmake -S . -B build \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DCMAKE_INSTALL_LIBEXECDIR=lib \
+    -DNASHI_BUILD_TESTS=OFF
+  cmake --build build
+}
+
+package() {
+  cd "$srcdir/$_pkgname"
+  DESTDIR="$pkgdir" cmake --install build
+}

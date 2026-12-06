@@ -144,7 +144,7 @@ Window {
                                 quiet: true
                                 text: index + 1
                                 selected: index === WorkspaceControl.currentIndex
-                                Accessible.name: "Espace " + text
+                                Accessible.name: qsTr("Espace %1").arg(text)
                                 Accessible.checkable: true
                                 Accessible.checked: selected
 
@@ -168,7 +168,7 @@ Window {
 
             IconButton {
                 iconKey: "overview"
-                label: "Vue d’ensemble"
+                label: qsTr("Vue d’ensemble")
                 onClicked: topWindow.openPanel("overview")
             }
         }
@@ -182,9 +182,9 @@ Window {
             implicitWidth: implicitContentWidth + (topWindow.compact ? 10 : 22)
             quiet: true
             text: (bar.width >= 780
-                ? topWindow.now.toLocaleDateString(Qt.locale("fr_FR"), "ddd d MMM") + "  ·  "
+                ? topWindow.now.toLocaleDateString(Qt.locale(), qsTr("ddd d MMM")) + "  ·  "
                 : "") + Qt.formatTime(topWindow.now, "HH:mm")
-            Accessible.name: "Calendrier · " + text
+            Accessible.name: qsTr("Calendrier · %1").arg(text)
 
             onClicked: topWindow.openPanel("calendar")
         }
@@ -214,15 +214,15 @@ Window {
                 readonly property real usb: SystemStats.usbDisks.reduce(
                     (most, disk) => Math.max(most, disk.activity), -1)
                 readonly property string summary: [
-                    "Processeur " + Math.round(SystemStats.cpu) + " %",
-                    "Mémoire " + Math.round(SystemStats.memory) + " %"
-                ].concat(SystemStats.gpuAvailable ? ["GPU " + Math.round(SystemStats.gpu) + " %"] : [])
+                    qsTr("Processeur %1 %").arg(Math.round(SystemStats.cpu)),
+                    qsTr("Mémoire %1 %").arg(Math.round(SystemStats.memory))
+                ].concat(SystemStats.gpuAvailable ? [qsTr("GPU %1 %").arg(Math.round(SystemStats.gpu))] : [])
                     .concat(SystemStats.usbDisks.map(disk =>
-                        disk.name + " : " + Math.round(disk.activity) + " %")).join("\n")
+                        qsTr("%1 : %2 %").arg(disk.name).arg(Math.round(disk.activity)))).join("\n")
 
                 visible: ThemeManager.monitorTray
                 implicitWidth: topWindow.compact ? 29 : monitorRow.implicitWidth + 20
-                Accessible.name: "Moniteur système · " + summary
+                Accessible.name: qsTr("Moniteur système · %1").arg(summary)
                 onClicked: AppLauncher.launch("org.nashi.Monitor")
 
                 PanelToolTip {
@@ -266,7 +266,7 @@ Window {
                             anchors.verticalCenter: parent.verticalCenter
                             visible: monitor.usb >= 0 && !topWindow.compact
                             width: 66
-                            text: "USB " + Math.round(monitor.usb) + " %"
+                            text: qsTr("USB %1 %").arg(Math.round(monitor.usb))
                             color: Theme.textColor
                             font.pixelSize: 12
                             font.features: ({ tnum: 1 })
@@ -279,20 +279,20 @@ Window {
             IconButton {
                 visible: topWindow.trayOverflow.length > 0
                 icon.name: "go-down-symbolic"
-                label: "Afficher les icônes d’applications"
+                label: qsTr("Afficher les icônes d’applications")
                 onClicked: topWindow.showTrayOverflow()
             }
 
             IconButton {
                 visible: ClipboardHistory.available
                 iconKey: "clipboard"
-                label: "Historique du presse-papiers"
+                label: qsTr("Historique du presse-papiers")
                 onClicked: topWindow.openPanel("clipboard")
             }
 
             IconButton {
                 iconKey: "bell"
-                label: "Notifications"
+                label: qsTr("Notifications")
                 onClicked: topWindow.openNotifications()
 
                 Rectangle {
@@ -322,7 +322,7 @@ Window {
                 id: status
 
                 implicitWidth: controls.implicitWidth + (topWindow.compact ? 12 : 26)
-                Accessible.name: "Réglages rapides"
+                Accessible.name: qsTr("Réglages rapides")
                 onClicked: topWindow.openPanel("quick")
 
                 contentItem: Item {
@@ -373,7 +373,7 @@ Window {
 
             IconButton {
                 iconKey: "power"
-                label: "Session"
+                label: qsTr("Session")
                 onClicked: topWindow.openPanel("session")
             }
         }

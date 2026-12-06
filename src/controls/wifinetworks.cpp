@@ -431,7 +431,7 @@ void WifiNetworks::connectTo(const QString &ssid, const QString &password)
         {
             if (watcher.isError()) {
                 setConnectingSsid({});
-                emit errorOccurred(QStringLiteral("Connexion impossible : %1")
+                emit errorOccurred(tr("Connexion impossible : %1")
                                        .arg(watcher.error().message()));
             }
         });
@@ -449,7 +449,7 @@ void WifiNetworks::connectTo(const QString &ssid, const QString &password)
     }
 
     if (network.value(QStringLiteral("enterprise")).toBool()) {
-        emit errorOccurred(QStringLiteral(
+        emit errorOccurred(tr(
             "Les réseaux d'entreprise (802.1X) ne sont pas encore pris en charge."));
         return;
     }
@@ -465,7 +465,7 @@ void WifiNetworks::connectTo(const QString &ssid, const QString &password)
 
     if (network.value(QStringLiteral("secured")).toBool()) {
         if (password.isEmpty()) {
-            emit errorOccurred(QStringLiteral("Ce réseau demande un mot de passe."));
+            emit errorOccurred(tr("Ce réseau demande un mot de passe."));
             return;
         }
 
@@ -494,7 +494,7 @@ void WifiNetworks::connectTo(const QString &ssid, const QString &password)
 
         if (reply.isError()) {
             setConnectingSsid({});
-            emit errorOccurred(QStringLiteral("Connexion impossible : %1")
+            emit errorOccurred(tr("Connexion impossible : %1")
                                    .arg(reply.error().message()));
             return;
         }
@@ -520,9 +520,9 @@ void WifiNetworks::onDeviceStateChanged(uint newState, uint oldState, uint reaso
 
         if (!m_connectingSsid.isEmpty()) {
             emit errorOccurred(badSecret
-                ? QStringLiteral("Connexion à « %1 » impossible : mot de passe incorrect ?")
+                ? tr("Connexion à « %1 » impossible : mot de passe incorrect ?")
                       .arg(m_connectingSsid)
-                : QStringLiteral("Connexion à « %1 » impossible.").arg(m_connectingSsid));
+                : tr("Connexion à « %1 » impossible.").arg(m_connectingSsid));
         }
 
         // Connexion toute neuve qui échoue : on ne la garde pas
@@ -549,7 +549,7 @@ void WifiNetworks::disconnectWifi()
          [this](const QDBusPendingCallWatcher &watcher)
     {
         if (watcher.isError()) {
-            emit errorOccurred(QStringLiteral("Déconnexion impossible : %1")
+            emit errorOccurred(tr("Déconnexion impossible : %1")
                                    .arg(watcher.error().message()));
         }
     });
@@ -561,7 +561,7 @@ void WifiNetworks::deleteConnection(const QString &path)
          [this](const QDBusPendingCallWatcher &watcher)
     {
         if (watcher.isError()) {
-            emit errorOccurred(QStringLiteral("Impossible d'oublier ce réseau : %1")
+            emit errorOccurred(tr("Impossible d'oublier ce réseau : %1")
                                    .arg(watcher.error().message()));
         }
 

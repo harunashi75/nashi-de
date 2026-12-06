@@ -29,34 +29,34 @@ Rectangle {
 
     // Actions système et pages des Réglages, trouvées par mots-clés
     readonly property var systemActions: [
-        { id: "lock", title: "Verrouiller l’écran", subtitle: "Session", glyph: "action-lock", keywords: "verrouiller lock ecran", available: PowerControl.canLock },
-        { id: "sleep", title: "Mettre en veille", subtitle: "Session", glyph: "action-suspend", keywords: "veille suspendre sleep suspend", available: PowerControl.canSuspend },
-        { id: "hibernate", title: "Hiberner", subtitle: "Session", glyph: "action-suspend", keywords: "hiberner hibernation hibernate", available: PowerControl.canHibernate },
-        { id: "logout", title: "Se déconnecter", subtitle: "Session", glyph: "action-logout", keywords: "deconnecter deconnexion quitter session logout", available: true, confirm: true },
-        { id: "reboot", title: "Redémarrer", subtitle: "Session", glyph: "action-restart", keywords: "redemarrer reboot restart", available: PowerControl.canReboot, confirm: true },
-        { id: "off", title: "Éteindre", subtitle: "Session", glyph: "shell-power", keywords: "eteindre arreter shutdown poweroff", available: PowerControl.canPowerOff, confirm: true },
-        { id: "theme", title: Theme.darkMode ? "Passer en mode clair" : "Passer en mode sombre", subtitle: "Apparence", glyph: Theme.darkMode ? "shell-sun" : "shell-moon", keywords: "theme mode sombre clair dark light apparence", available: true },
-        { id: "dnd", title: ThemeManager.doNotDisturb ? "Réactiver les notifications" : "Ne pas déranger", subtitle: "Notifications", glyph: "shell-bell-off", keywords: "ne pas deranger notifications silence dnd", available: true },
-        { id: "desktop", title: "Afficher le bureau", subtitle: "Fenêtres", glyph: "settings-desktop", keywords: "afficher bureau desktop masquer fenetres", available: true },
-        { id: "overview", title: "Vue d’ensemble", subtitle: "Fenêtres et espaces de travail", glyph: "shell-overview", keywords: "vue ensemble overview espaces travail bureaux fenetres", available: true },
-        { id: "settings:appearance", title: "Apparence", subtitle: "Réglages", glyph: "settings-appearance", keywords: "apparence theme couleurs accent fond ecran wallpaper", available: true },
-        { id: "settings:desktop", title: "Bureau et dock", subtitle: "Réglages", glyph: "settings-desktop", keywords: "bureau dock horloge", available: true },
-        { id: "settings:windows", title: "Fenêtres", subtitle: "Réglages", glyph: "settings-windows", keywords: "fenetres alt tab mosaique effets coin actif", available: true },
-        { id: "settings:network", title: "Réseau", subtitle: "Réglages", glyph: "settings-network", keywords: "reseau wifi internet vpn ethernet", available: true },
-        { id: "settings:bluetooth", title: "Bluetooth", subtitle: "Réglages", glyph: "settings-bluetooth", keywords: "bluetooth appareils casque", available: true },
-        { id: "settings:display", title: "Affichage", subtitle: "Réglages", glyph: "settings-display", keywords: "affichage ecran ecrans resolution echelle luminosite veilleuse", available: true },
-        { id: "settings:sound", title: "Son", subtitle: "Réglages", glyph: "settings-sound", keywords: "son audio volume micro haut parleurs", available: true },
-        { id: "settings:printers", title: "Imprimantes", subtitle: "Réglages", glyph: "settings-printers", keywords: "imprimantes impression printer", available: true },
-        { id: "settings:region", title: "Langue, région et heure", subtitle: "Réglages", glyph: "settings-region", keywords: "langue region heure date fuseau formats", available: true },
-        { id: "settings:notifications", title: "Notifications", subtitle: "Réglages", glyph: "settings-notifications", keywords: "notifications alertes", available: true },
-        { id: "settings:power", title: "Énergie", subtitle: "Réglages", glyph: "settings-power", keywords: "energie batterie veille alimentation capot", available: true },
-        { id: "settings:keyboard", title: "Clavier et souris", subtitle: "Réglages", glyph: "settings-keyboard", keywords: "clavier souris pave tactile touchpad disposition", available: true },
-        { id: "settings:shortcuts", title: "Raccourcis", subtitle: "Réglages", glyph: "settings-keyboard", keywords: "raccourcis clavier shortcuts", available: true },
-        { id: "settings:account", title: "Compte", subtitle: "Réglages", glyph: "settings-account", keywords: "compte utilisateur mot passe", available: true },
-        { id: "settings:accessibility", title: "Accessibilité", subtitle: "Réglages", glyph: "settings-accessibility", keywords: "accessibilite animations transparence", available: true },
-        { id: "settings:default-apps", title: "Applications par défaut", subtitle: "Réglages", glyph: "settings-default-apps", keywords: "applications defaut navigateur courrier", available: true },
-        { id: "settings:updates", title: "Mises à jour", subtitle: "Réglages", glyph: "settings-updates", keywords: "mises jour updates paquets", available: true },
-        { id: "settings:about", title: "À propos", subtitle: "Réglages", glyph: "settings-about", keywords: "propos version systeme", available: true }
+        { id: "lock", title: qsTr("Verrouiller l’écran"), subtitle: qsTr("Session"), glyph: "action-lock", keywords: "verrouiller lock ecran", available: PowerControl.canLock },
+        { id: "sleep", title: qsTr("Mettre en veille"), subtitle: qsTr("Session"), glyph: "action-suspend", keywords: "veille suspendre sleep suspend", available: PowerControl.canSuspend },
+        { id: "hibernate", title: qsTr("Hiberner"), subtitle: qsTr("Session"), glyph: "action-suspend", keywords: "hiberner hibernation hibernate", available: PowerControl.canHibernate },
+        { id: "logout", title: qsTr("Se déconnecter"), subtitle: qsTr("Session"), glyph: "action-logout", keywords: "deconnecter deconnexion quitter session logout", available: true, confirm: true },
+        { id: "reboot", title: qsTr("Redémarrer"), subtitle: qsTr("Session"), glyph: "action-restart", keywords: "redemarrer reboot restart", available: PowerControl.canReboot, confirm: true },
+        { id: "off", title: qsTr("Éteindre"), subtitle: qsTr("Session"), glyph: "shell-power", keywords: "eteindre arreter shutdown poweroff", available: PowerControl.canPowerOff, confirm: true },
+        { id: "theme", title: Theme.darkMode ? qsTr("Passer en mode clair") : qsTr("Passer en mode sombre"), subtitle: qsTr("Apparence"), glyph: Theme.darkMode ? "shell-sun" : "shell-moon", keywords: "theme mode sombre clair dark light apparence", available: true },
+        { id: "dnd", title: ThemeManager.doNotDisturb ? qsTr("Réactiver les notifications") : qsTr("Ne pas déranger"), subtitle: qsTr("Notifications"), glyph: "shell-bell-off", keywords: "ne pas deranger notifications silence dnd", available: true },
+        { id: "desktop", title: qsTr("Afficher le bureau"), subtitle: qsTr("Fenêtres"), glyph: "settings-desktop", keywords: "afficher bureau desktop masquer fenetres", available: true },
+        { id: "overview", title: qsTr("Vue d’ensemble"), subtitle: qsTr("Fenêtres et espaces de travail"), glyph: "shell-overview", keywords: "vue ensemble overview espaces travail bureaux fenetres", available: true },
+        { id: "settings:appearance", title: qsTr("Apparence"), subtitle: qsTr("Réglages"), glyph: "settings-appearance", keywords: "apparence theme couleurs accent fond ecran wallpaper", available: true },
+        { id: "settings:desktop", title: qsTr("Bureau et dock"), subtitle: qsTr("Réglages"), glyph: "settings-desktop", keywords: "bureau dock horloge", available: true },
+        { id: "settings:windows", title: qsTr("Fenêtres"), subtitle: qsTr("Réglages"), glyph: "settings-windows", keywords: "fenetres alt tab mosaique effets coin actif", available: true },
+        { id: "settings:network", title: qsTr("Réseau"), subtitle: qsTr("Réglages"), glyph: "settings-network", keywords: "reseau wifi internet vpn ethernet", available: true },
+        { id: "settings:bluetooth", title: qsTr("Bluetooth"), subtitle: qsTr("Réglages"), glyph: "settings-bluetooth", keywords: "bluetooth appareils casque", available: true },
+        { id: "settings:display", title: qsTr("Affichage"), subtitle: qsTr("Réglages"), glyph: "settings-display", keywords: "affichage ecran ecrans resolution echelle luminosite veilleuse", available: true },
+        { id: "settings:sound", title: qsTr("Son"), subtitle: qsTr("Réglages"), glyph: "settings-sound", keywords: "son audio volume micro haut parleurs", available: true },
+        { id: "settings:printers", title: qsTr("Imprimantes"), subtitle: qsTr("Réglages"), glyph: "settings-printers", keywords: "imprimantes impression printer", available: true },
+        { id: "settings:region", title: qsTr("Langue, région et heure"), subtitle: qsTr("Réglages"), glyph: "settings-region", keywords: "langue region heure date fuseau formats", available: true },
+        { id: "settings:notifications", title: qsTr("Notifications"), subtitle: qsTr("Réglages"), glyph: "settings-notifications", keywords: "notifications alertes", available: true },
+        { id: "settings:power", title: qsTr("Énergie"), subtitle: qsTr("Réglages"), glyph: "settings-power", keywords: "energie batterie veille alimentation capot", available: true },
+        { id: "settings:keyboard", title: qsTr("Clavier et souris"), subtitle: qsTr("Réglages"), glyph: "settings-keyboard", keywords: "clavier souris pave tactile touchpad disposition", available: true },
+        { id: "settings:shortcuts", title: qsTr("Raccourcis"), subtitle: qsTr("Réglages"), glyph: "settings-keyboard", keywords: "raccourcis clavier shortcuts", available: true },
+        { id: "settings:account", title: qsTr("Compte"), subtitle: qsTr("Réglages"), glyph: "settings-account", keywords: "compte utilisateur mot passe", available: true },
+        { id: "settings:accessibility", title: qsTr("Accessibilité"), subtitle: qsTr("Réglages"), glyph: "settings-accessibility", keywords: "accessibilite animations transparence", available: true },
+        { id: "settings:default-apps", title: qsTr("Applications par défaut"), subtitle: qsTr("Réglages"), glyph: "settings-default-apps", keywords: "applications defaut navigateur courrier", available: true },
+        { id: "settings:updates", title: qsTr("Mises à jour"), subtitle: qsTr("Réglages"), glyph: "settings-updates", keywords: "mises jour updates paquets", available: true },
+        { id: "settings:about", title: qsTr("À propos"), subtitle: qsTr("Réglages"), glyph: "settings-about", keywords: "propos version systeme", available: true }
     ]
 
     // Minuscules sans accents : « éteindre » trouve « Eteindre »
@@ -304,7 +304,7 @@ Rectangle {
             implicitHeight: 50
             leftPadding: 46
             font.pixelSize: 14
-            placeholderText: "Rechercher une app, un fichier, un calcul…"
+            placeholderText: qsTr("Rechercher une app, un fichier, un calcul…")
             selectByMouse: true
 
             NIcon {
@@ -349,7 +349,7 @@ Rectangle {
             Text {
                 Layout.fillWidth: true
 
-                text: launcherRoot.searching ? "Résultats" : "Applications"
+                text: launcherRoot.searching ? qsTr("Résultats") : "Applications"
                 color: Theme.textColor
                 font.pixelSize: 17
                 font.weight: Font.Bold
@@ -366,7 +366,7 @@ Rectangle {
                     id: countLabel
 
                     anchors.centerIn: parent
-                    text: launcherRoot.sections.reduce((n, s) => n + s.apps.length, 0) + " apps"
+                    text: qsTr("%n app(s)", "", launcherRoot.sections.reduce((n, s) => n + s.apps.length, 0))
                     color: Theme.accentTextColor
                     font.pixelSize: 11
                     font.weight: Font.DemiBold
@@ -391,7 +391,7 @@ Rectangle {
                     implicitHeight: 28
                     implicitWidth: Math.min(140, implicitContentWidth + 28)
                     text: modelData.name
-                    Accessible.description: "Application récente"
+                    Accessible.description: qsTr("Application récente")
 
                     contentItem: Text {
                         text: modelData.name
@@ -553,7 +553,7 @@ Rectangle {
                                 elide: Text.ElideRight
                             }
                             Text {
-                                text: launcherRoot.copied ? "Copié dans le presse-papiers" : "Entrée pour copier le résultat"
+                                text: launcherRoot.copied ? qsTr("Copié dans le presse-papiers") : qsTr("Entrée pour copier le résultat")
                                 color: Theme.mutedTextColor
                                 font.pixelSize: 11
                             }
@@ -570,7 +570,7 @@ Rectangle {
                     }
 
                     SectionTitle {
-                        text: "Applications"
+                        text: qsTr("Applications")
                         visible: appResults.count > 0
                     }
 
@@ -595,7 +595,7 @@ Rectangle {
                     }
 
                     SectionTitle {
-                        text: "Actions"
+                        text: qsTr("Actions")
                         visible: launcherRoot.actionResults.length > 0
                     }
 
@@ -608,7 +608,7 @@ Rectangle {
                             width: resultColumn.width - 10
                             glyph: modelData.glyph
                             title: launcherRoot.pendingAction === modelData.id
-                                ? modelData.title + " : cliquer de nouveau pour confirmer"
+                                ? qsTr("%1 : cliquer de nouveau pour confirmer").arg(modelData.title)
                                 : modelData.title
                             subtitle: modelData.subtitle
                             onActivated: launcherRoot.runAction(modelData)
@@ -616,7 +616,7 @@ Rectangle {
                     }
 
                     SectionTitle {
-                        text: "Fichiers"
+                        text: qsTr("Fichiers")
                         visible: LauncherSearch.files.length > 0 || LauncherSearch.searchingFiles
                     }
 
@@ -640,7 +640,7 @@ Rectangle {
                     Text {
                         visible: LauncherSearch.searchingFiles && LauncherSearch.files.length === 0
                         leftPadding: 4
-                        text: "Recherche dans vos fichiers…"
+                        text: qsTr("Recherche dans vos fichiers…")
                         color: Theme.mutedTextColor
                         font.pixelSize: 12
                     }
@@ -656,7 +656,7 @@ Rectangle {
                         && LauncherSearch.files.length === 0 && !LauncherSearch.searchingFiles
                     : launcherRoot.sections.length === 0
 
-                text: launcherRoot.searching ? "Aucun résultat" : "Aucune application"
+                text: launcherRoot.searching ? qsTr("Aucun résultat") : qsTr("Aucune application")
 
                 color: Theme.mutedTextColor
                 font.pixelSize: 14
@@ -702,7 +702,7 @@ Rectangle {
                     }
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: "Session locale"
+                        text: qsTr("Session locale")
                         color: Theme.textColor
                         font.pixelSize: 13
                     }
@@ -712,7 +712,7 @@ Rectangle {
             Item { Layout.fillWidth: true }
 
             PanelButton {
-                text: "Réglages"
+                text: qsTr("Réglages")
 
                 onClicked: {
                     launcherRoot.closeRequested()
@@ -728,7 +728,7 @@ Rectangle {
         property bool pinned: false
 
         NMenuItem {
-            text: "Ouvrir"
+            text: qsTr("Ouvrir")
             onTriggered: {
                 AppLauncher.launch(launcherRoot.menuAppId)
                 launcherRoot.closeRequested()
@@ -736,7 +736,7 @@ Rectangle {
         }
 
         NMenuItem {
-            text: appMenu.pinned ? "Retirer du dock" : "Épingler au dock"
+            text: appMenu.pinned ? qsTr("Retirer du dock") : qsTr("Épingler au dock")
             onTriggered: FavoritesManager.toggleFavorite(launcherRoot.menuAppId)
         }
     }

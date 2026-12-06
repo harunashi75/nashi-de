@@ -29,6 +29,7 @@
 #include "taskmanager.h"
 #include "appfiltermodel.h"
 #include "favoritesmanager.h"
+#include "translations.h"
 #include "managers/notificationmanager.h"
 #include "services/notificationservice.h"
 #include "services/shortcutmanager.h"
@@ -95,6 +96,7 @@ int main(int argc, char *argv[])
     app.setApplicationName("Nashi");
     app.setApplicationDisplayName("Nashi Desktop");
     app.setOrganizationName("Nashi");
+    Nashi::loadTranslations(app, QStringLiteral("nashi-desktop"));
 
     migrateLegacyConfig();
 

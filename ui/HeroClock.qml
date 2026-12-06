@@ -44,7 +44,7 @@ Column {
     }
 
     HeroText {
-        text: root.now.toLocaleDateString(Qt.locale("fr_FR"), "dddd d MMMM")
+        text: root.now.toLocaleDateString(Qt.locale(), qsTr("dddd d MMMM"))
 
         font.pixelSize: 17
         bottomPadding: 10

@@ -15,19 +15,19 @@ QString displayCategory(const QStringList &categories)
     struct Rule { const char *key; const char *label; };
 
     static const Rule rules[] = {
-        { "Game", "Jeux" },
-        { "Development", "Développement" },
-        { "Graphics", "Création" },
-        { "AudioVideo", "Multimédia" },
-        { "Audio", "Multimédia" },
-        { "Video", "Multimédia" },
-        { "Network", "Internet" },
-        { "Office", "Bureautique" },
-        { "Education", "Éducation" },
-        { "Science", "Science" },
-        { "Settings", "Système" },
-        { "System", "Système" },
-        { "Utility", "Utilitaires" },
+        { "Game", QT_TRANSLATE_NOOP("AppListModel", "Jeux") },
+        { "Development", QT_TRANSLATE_NOOP("AppListModel", "Développement") },
+        { "Graphics", QT_TRANSLATE_NOOP("AppListModel", "Création") },
+        { "AudioVideo", QT_TRANSLATE_NOOP("AppListModel", "Multimédia") },
+        { "Audio", QT_TRANSLATE_NOOP("AppListModel", "Multimédia") },
+        { "Video", QT_TRANSLATE_NOOP("AppListModel", "Multimédia") },
+        { "Network", QT_TRANSLATE_NOOP("AppListModel", "Internet") },
+        { "Office", QT_TRANSLATE_NOOP("AppListModel", "Bureautique") },
+        { "Education", QT_TRANSLATE_NOOP("AppListModel", "Éducation") },
+        { "Science", QT_TRANSLATE_NOOP("AppListModel", "Science") },
+        { "Settings", QT_TRANSLATE_NOOP("AppListModel", "Système") },
+        { "System", QT_TRANSLATE_NOOP("AppListModel", "Système") },
+        { "Utility", QT_TRANSLATE_NOOP("AppListModel", "Utilitaires") },
     };
 
     for (const Rule &rule : rules) {
@@ -35,7 +35,7 @@ QString displayCategory(const QStringList &categories)
             return QString::fromUtf8(rule.label);
     }
 
-    return QStringLiteral("Autres");
+    return QStringLiteral(QT_TRANSLATE_NOOP("AppListModel", "Autres"));
 }
 }
 
@@ -77,8 +77,9 @@ QVariant AppListModel::data(
     case DesktopIdRole:
         return item.desktopId;
 
+    // Clé interne en français, traduite à l'affichage
     case CategoryRole:
-        return item.category;
+        return tr(item.category.toUtf8().constData());
 
     case LaunchCountRole:
         return item.launchCount;
@@ -263,8 +264,12 @@ QVariantList AppListModel::recentApplications() const
 QVariantList AppListModel::sections() const
 {
     static const char *const order[] = {
-        "Internet", "Bureautique", "Création", "Multimédia", "Développement",
-        "Jeux", "Éducation", "Science", "Utilitaires", "Système", "Autres",
+        QT_TRANSLATE_NOOP("AppListModel", "Internet"), QT_TRANSLATE_NOOP("AppListModel", "Bureautique"),
+        QT_TRANSLATE_NOOP("AppListModel", "Création"), QT_TRANSLATE_NOOP("AppListModel", "Multimédia"),
+        QT_TRANSLATE_NOOP("AppListModel", "Développement"), QT_TRANSLATE_NOOP("AppListModel", "Jeux"),
+        QT_TRANSLATE_NOOP("AppListModel", "Éducation"), QT_TRANSLATE_NOOP("AppListModel", "Science"),
+        QT_TRANSLATE_NOOP("AppListModel", "Utilitaires"), QT_TRANSLATE_NOOP("AppListModel", "Système"),
+        QT_TRANSLATE_NOOP("AppListModel", "Autres"),
     };
 
     QVariantList result;
@@ -282,7 +287,7 @@ QVariantList AppListModel::sections() const
             }
         }
         if (!apps.isEmpty())
-            result.append(QVariantMap { { "name", name }, { "apps", apps } });
+            result.append(QVariantMap { { "name", tr(label) }, { "apps", apps } });
     }
 
     return result;

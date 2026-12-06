@@ -103,7 +103,7 @@ Rectangle {
         Text {
             width: parent.width
 
-            text: card.window.title !== "" ? card.window.title : "Window"
+            text: card.window.title !== "" ? card.window.title : qsTr("Fenêtre")
 
             color: Theme.textColor
 
@@ -144,8 +144,8 @@ Rectangle {
 
                 Text {
                     text: card.window.minimized
-                        ? "Minimized"
-                        : card.window.active ? "Active" : "Open"
+                        ? qsTr("Réduite")
+                        : card.window.active ? qsTr("Active") : qsTr("Ouverte")
 
                     color: card.window.active ? Theme.accentTextColor : Theme.mutedTextColor
 

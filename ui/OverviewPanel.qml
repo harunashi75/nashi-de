@@ -20,11 +20,11 @@ Rectangle {
 
     function workspaceText(window) {
         if (window.desktops.length === 0)
-            return desktopIds.length > 1 ? "Tous les espaces" : "Espace 1"
+            return desktopIds.length > 1 ? qsTr("Tous les espaces") : qsTr("Espace 1")
 
         return window.desktops.map(desktop => desktopIds.indexOf(desktop) + 1)
             .filter(position => position > 0)
-            .map(position => "Espace " + position).join(", ")
+            .map(position => qsTr("Espace %1").arg(position)).join(", ")
     }
 
     radius: 28
@@ -50,7 +50,7 @@ Rectangle {
 
                 Text {
                     Layout.fillWidth: true
-                    text: "Espaces de travail"
+                    text: qsTr("Espaces de travail")
                     color: Theme.textColor
                     font.pixelSize: overview.width < 650 ? 22 : 28
                     font.bold: true
@@ -60,12 +60,12 @@ Rectangle {
                     text: "+"
                     // KWin s'arrête à 20 bureaux ; sans lui, la liste est vide
                     enabled: overview.desktopIds.length > 0 && overview.desktopIds.length < 20
-                    Accessible.name: "Ajouter un espace de travail"
+                    Accessible.name: qsTr("Ajouter un espace de travail")
                     onClicked: WorkspaceControl.add()
                 }
 
                 ShellButton {
-                    text: "Fermer"
+                    text: qsTr("Fermer")
                     onClicked: overview.closeRequested()
                 }
             }
@@ -98,7 +98,7 @@ Rectangle {
                         width: spaces.tileWidth
                         height: 170
                         padding: 12
-                        text: "Espace " + (index + 1)
+                        text: qsTr("Espace %1").arg(index + 1)
                         Accessible.checkable: true
                         Accessible.checked: current
 
@@ -147,7 +147,7 @@ Rectangle {
                             }
 
                             Text {
-                                text: space.windows.length + (space.windows.length > 1 ? " fenêtres" : " fenêtre")
+                                text: qsTr("%n fenêtre(s)", "", space.windows.length)
                                 color: Theme.mutedTextColor
                                 font.pixelSize: 12
                             }
@@ -163,8 +163,8 @@ Rectangle {
                             implicitWidth: 28
                             implicitHeight: 28
                             visible: overview.desktopIds.length > 1
-                            text: "×"
-                            Accessible.name: "Retirer " + space.text
+                            text: qsTr("×")
+                            Accessible.name: qsTr("Retirer %1").arg(space.text)
                             onClicked: WorkspaceControl.remove(space.index)
                         }
 
@@ -178,7 +178,7 @@ Rectangle {
 
             Text {
                 visible: overview.windows.length === 0
-                text: "Aucune fenêtre ouverte"
+                text: qsTr("Aucune fenêtre ouverte")
                 color: Theme.mutedTextColor
                 font.pixelSize: 14
             }
@@ -254,7 +254,7 @@ Rectangle {
                                         Text {
                                             Layout.fillWidth: true
                                             text: [overview.workspaceText(task.modelData),
-                                                   task.modelData.minimized ? "Réduite" : ""].filter(Boolean).join(" · ")
+                                                   task.modelData.minimized ? qsTr("Réduite") : ""].filter(Boolean).join(" · ")
                                             color: Theme.mutedTextColor
                                             font.pixelSize: 11
                                             elide: Text.ElideRight
@@ -271,8 +271,8 @@ Rectangle {
 
                             ShellButton {
                                 implicitWidth: 32
-                                text: "×"
-                                Accessible.name: "Fermer " + task.label
+                                text: qsTr("×")
+                                Accessible.name: qsTr("Fermer %1").arg(task.label)
                                 onClicked: TaskManager.closeWindow(task.modelData.internalId)
                             }
                         }

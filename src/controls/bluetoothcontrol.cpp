@@ -397,12 +397,9 @@ void BluetoothControl::callDevice(
         onSuccess,
         [this, method](const QString &error)
         {
-            const QString action =
-                method == QLatin1String("Connect") ? QStringLiteral("La connexion")
-                : QStringLiteral("La déconnexion");
-
             emit errorOccurred(
-                QStringLiteral("%1 a échoué : %2").arg(action, error)
+                (method == QLatin1String("Connect") ? tr("La connexion a échoué : %1")
+                                                    : tr("La déconnexion a échoué : %1")).arg(error)
             );
         }
     );

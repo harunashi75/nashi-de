@@ -284,6 +284,9 @@ target_link_libraries(nashi-desktop
         KF6::Screen
 )
 
+# Catalogue du shell : interface, contrôles système et statistiques
+nashi_add_translations(nashi-desktop nashi-logic nashi-monitor-logic)
+
 # ============================================================
 # Chemins et installation
 #

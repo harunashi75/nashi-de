@@ -41,14 +41,14 @@ Rectangle {
             Text {
                 Layout.fillWidth: true
 
-                text: "Réglages rapides"
+                text: qsTr("Réglages rapides")
                 color: Theme.textColor
                 font.pixelSize: 20
                 font.weight: Font.Bold
             }
 
             PanelButton {
-                Accessible.name: "Réglages"
+                Accessible.name: qsTr("Réglages")
                 iconName: "preferences-system-symbolic"
                 implicitWidth: 44
 
@@ -77,7 +77,7 @@ Rectangle {
                 readonly property bool wifi:
                     NetworkControl && NetworkControl.wifiAvailable
 
-                text: wifi ? "Wi-Fi" : "Réseau"
+                text: wifi ? "Wi-Fi" : qsTr("Réseau")
                 iconName: wifi
                     ? "network-wireless-symbolic"
                     : "network-wired-symbolic"
@@ -85,15 +85,15 @@ Rectangle {
                 detail: {
                     if (!NetworkControl || !NetworkControl.networkConnected)
                         return wifi && !NetworkControl.wifiEnabled
-                            ? "Désactivé"
-                            : "Hors ligne"
+                            ? qsTr("Désactivé")
+                            : qsTr("Hors ligne")
 
                     if (NetworkControl.networkType === "Wired")
-                        return "Filaire"
+                        return qsTr("Filaire")
 
                     return NetworkControl.ssid !== ""
                         ? NetworkControl.ssid
-                        : "Connecté"
+                        : qsTr("Connecté")
                 }
 
                 active: wifi
@@ -114,11 +114,11 @@ Rectangle {
                 readonly property bool available:
                     BluetoothControl && BluetoothControl.bluetoothAvailable
 
-                text: "Bluetooth"
+                text: qsTr("Bluetooth")
                 iconName: "preferences-system-bluetooth-symbolic"
                 detail: !available
-                    ? "Indisponible"
-                    : BluetoothControl.bluetoothEnabled ? "Activé" : "Désactivé"
+                    ? qsTr("Indisponible")
+                    : BluetoothControl.bluetoothEnabled ? qsTr("Activé") : qsTr("Désactivé")
 
                 enabled: available
                 active: available && BluetoothControl.bluetoothEnabled
@@ -130,11 +130,11 @@ Rectangle {
             PanelButton {
                 Layout.fillWidth: true
 
-                text: "Apparence"
+                text: qsTr("Apparence")
                 iconName: Theme.darkMode ? "weather-clear-night-symbolic" : ""
                 iconSource: Theme.darkMode ? "" : "qrc:/qt/qml/NashiKit/icons/shell-sun.svg"
                 iconSize: 20
-                detail: Theme.darkMode ? "Sombre" : "Clair"
+                detail: Theme.darkMode ? qsTr("Sombre") : qsTr("Clair")
 
                 active: !Theme.darkMode
 
@@ -149,10 +149,10 @@ Rectangle {
             PanelButton {
                 Layout.fillWidth: true
 
-                text: "Ne pas déranger"
-                Accessible.description: "Notifications silencieuses"
+                text: qsTr("Ne pas déranger")
+                Accessible.description: qsTr("Notifications silencieuses")
                 iconName: "notifications-disabled-symbolic"
-                detail: ThemeManager.doNotDisturb ? "Activé" : "Désactivé"
+                detail: ThemeManager.doNotDisturb ? qsTr("Activé") : qsTr("Désactivé")
 
                 active: ThemeManager.doNotDisturb
 
@@ -188,7 +188,7 @@ Rectangle {
                 SliderRow {
                     visible: DisplayControl && DisplayControl.brightnessAvailable
 
-                    label: "Luminosité"
+                    label: qsTr("Luminosité")
                     iconName: "display-brightness-symbolic"
 
                     from: 5
@@ -198,7 +198,7 @@ Rectangle {
                 }
 
                 SliderRow {
-                    label: "Volume"
+                    label: qsTr("Volume")
                     iconName: AudioControl && AudioControl.muted
                         ? "audio-volume-muted-symbolic"
                         : "audio-volume-high-symbolic"
@@ -276,8 +276,8 @@ Rectangle {
             Layout.fillWidth: true
 
             text: visible
-                ? "Batterie · " + PowerControl.batteryPercent + " %"
-                    + (PowerControl.batteryCharging ? " · en charge" : "")
+                ? (PowerControl.batteryCharging ? qsTr("Batterie · %1 % · en charge") : qsTr("Batterie · %1 %"))
+                    .arg(PowerControl.batteryPercent)
                 : ""
 
             color: Theme.mutedTextColor

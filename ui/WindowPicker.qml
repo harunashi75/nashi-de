@@ -243,7 +243,7 @@ Item {
                         text:
                             root.appName !== ""
                                 ? root.appName
-                                : "Application"
+                                : qsTr("Application")
 
                         color:
                             Theme.textColor
@@ -253,13 +253,7 @@ Item {
                     }
 
                     Text {
-                        text:
-                            root.windowModel.length
-                            + (
-                                root.windowModel.length === 1
-                                    ? " window"
-                                    : " windows"
-                            )
+                        text: qsTr("%n fenêtre(s)", "", root.windowModel.length)
 
                         color:
                             Theme.mutedTextColor
@@ -343,7 +337,7 @@ Item {
                         Text.AlignRight
 
                     text:
-                        "Esc  Close"
+                        qsTr("Échap  Fermer")
 
                     color:
                         Theme.subtleTextColor

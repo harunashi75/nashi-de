@@ -58,14 +58,14 @@ Rectangle {
             Text {
                 Layout.fillWidth: true
 
-                text: "Notifications"
+                text: qsTr("Notifications")
                 color: Theme.textColor
                 font.pixelSize: 20
                 font.weight: Font.Bold
             }
 
             PanelButton {
-                text: "Effacer"
+                text: qsTr("Effacer")
                 enabled: root.count > 0
 
                 onClicked: NotificationManager.clearAll()
@@ -75,7 +75,7 @@ Rectangle {
         Text {
             visible: root.count === 0
 
-            text: "Aucune notification"
+            text: qsTr("Aucune notification")
             color: Theme.mutedTextColor
             font.pixelSize: 14
         }

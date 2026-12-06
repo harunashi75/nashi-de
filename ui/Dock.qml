@@ -98,7 +98,7 @@ Rectangle {
 
             DockItem {
                 brand: true
-                tooltipText: "Nashi DE — Lanceur"
+                tooltipText: qsTr("Nashi DE — Lanceur")
 
                 accentColor: dockRoot.nashiAccent
                 borderColor: dockRoot.nashiBorder

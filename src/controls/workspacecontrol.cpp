@@ -133,7 +133,7 @@ void WorkspaceControl::add()
 
     // La liste se met à jour avec le signal countChanged de KWin
     message << uint(m_desktopIds.size())
-            << QStringLiteral("Espace %1").arg(m_desktopIds.size() + 1);
+            << tr("Espace %1").arg(m_desktopIds.size() + 1);
 
     QDBusConnection::sessionBus().asyncCall(message);
 }

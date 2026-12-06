@@ -35,16 +35,16 @@ Rectangle {
 
             Text {
                 Layout.fillWidth: true
-                text: "Presse-papiers"
+                text: qsTr("Presse-papiers")
                 color: Theme.textColor
                 font.pixelSize: 19
                 font.bold: true
             }
 
             ShellButton {
-                text: "Effacer"
+                text: qsTr("Effacer")
                 enabled: ClipboardHistory.entries.length > 0
-                Accessible.name: "Effacer l’historique"
+                Accessible.name: qsTr("Effacer l’historique")
                 onClicked: ClipboardHistory.clear()
             }
         }
@@ -52,7 +52,7 @@ Rectangle {
         Text {
             Layout.fillWidth: true
             visible: ClipboardHistory.entries.length === 0
-            text: ClipboardHistory.paused ? "Historique en pause" : "Aucun texte copié"
+            text: ClipboardHistory.paused ? qsTr("Historique en pause") : qsTr("Aucun texte copié")
             color: Theme.mutedTextColor
             font.pixelSize: 13
         }
@@ -84,7 +84,7 @@ Rectangle {
                     Layout.minimumWidth: 0
                     implicitHeight: 38
                     text: item.modelData.preview
-                    Accessible.description: "Recopier dans le presse-papiers"
+                    Accessible.description: qsTr("Recopier dans le presse-papiers")
 
                     contentItem: Text {
                         text: restoreButton.text
@@ -104,10 +104,10 @@ Rectangle {
                 }
 
                 ShellButton {
-                    text: "×"
+                    text: qsTr("×")
                     quiet: true
                     implicitWidth: 34
-                    Accessible.name: "Retirer cette entrée"
+                    Accessible.name: qsTr("Retirer cette entrée")
                     onClicked: ClipboardHistory.remove(item.modelData.id)
                 }
             }
@@ -118,14 +118,14 @@ Rectangle {
 
             Text {
                 Layout.fillWidth: true
-                text: "Historique de cette session"
+                text: qsTr("Historique de cette session")
                 color: Theme.mutedTextColor
                 font.pixelSize: 11
                 wrapMode: Text.WordWrap
             }
 
             ShellButton {
-                text: ClipboardHistory.paused ? "Reprendre" : "Mettre en pause"
+                text: ClipboardHistory.paused ? qsTr("Reprendre") : qsTr("Mettre en pause")
                 quiet: true
                 onClicked: ClipboardHistory.paused = !ClipboardHistory.paused
             }

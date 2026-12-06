@@ -14,7 +14,7 @@ Rectangle {
         .find(id => AppListModel.appByDesktopId(id).name !== undefined) || ""
     property date today: new Date()
     property date month: new Date(today.getFullYear(), today.getMonth(), 1)
-    readonly property var locale: Qt.locale("fr_FR")
+    readonly property var locale: Qt.locale()
     readonly property int firstDay: (month.getDay() + 6) % 7
     readonly property int monthLength: new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate()
     readonly property bool currentMonth: today.getMonth() === month.getMonth()
@@ -45,14 +45,14 @@ Rectangle {
 
             ShellButton {
                 text: "‹"
-                Accessible.name: "Mois précédent"
+                Accessible.name: qsTr("Mois précédent")
                 onClicked: calendar.shiftMonth(-1)
             }
 
             Text {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
-                text: calendar.month.toLocaleDateString(calendar.locale, "MMMM yyyy")
+                text: calendar.month.toLocaleDateString(calendar.locale, qsTr("MMMM yyyy"))
                 color: Theme.textColor
                 font.pixelSize: 15
                 font.weight: Font.DemiBold
@@ -60,7 +60,7 @@ Rectangle {
 
             ShellButton {
                 text: "›"
-                Accessible.name: "Mois suivant"
+                Accessible.name: qsTr("Mois suivant")
                 onClicked: calendar.shiftMonth(1)
             }
         }
@@ -73,7 +73,8 @@ Rectangle {
             uniformCellWidths: true
 
             Repeater {
-                model: ["L", "M", "M", "J", "V", "S", "D"]
+                // Lundi d'abord, initiales de la langue du système
+                model: [1, 2, 3, 4, 5, 6, 0].map(day => calendar.locale.dayName(day, Locale.NarrowFormat))
                 delegate: Text {
                     required property string modelData
                     Layout.fillWidth: true
@@ -112,7 +113,7 @@ Rectangle {
             Layout.fillWidth: true
 
             ShellButton {
-                text: "Aujourd’hui"
+                text: qsTr("Aujourd’hui")
                 onClicked: {
                     calendar.today = new Date()
                     calendar.month = new Date(calendar.today.getFullYear(), calendar.today.getMonth(), 1)
@@ -123,7 +124,7 @@ Rectangle {
 
             ShellButton {
                 visible: calendar.calendarApp !== ""
-                text: "Calendrier"
+                text: qsTr("Calendrier")
                 onClicked: {
                     AppLauncher.launch(calendar.calendarApp)
                     calendar.closeRequested()

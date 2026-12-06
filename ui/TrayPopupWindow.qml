@@ -108,14 +108,14 @@ Window {
                         NButton {
                             visible: popup.page === "menu" && TrayService.menuHasParent
                             text: "‹"
-                            Accessible.name: "Retour"
+                            Accessible.name: qsTr("Retour")
                             onClicked: TrayService.menuBack()
                         }
 
                         Text {
                             Layout.fillWidth: true
                             Layout.margins: 5
-                            text: popup.page === "menu" ? TrayService.menuTitle : "Icônes d’applications"
+                            text: popup.page === "menu" ? TrayService.menuTitle : qsTr("Icônes d’applications")
                             textFormat: Text.PlainText
                             color: Theme.textColor
                             font.pixelSize: 13

@@ -38,44 +38,44 @@ Window {
     // Entrées de la maquette (#contextmenu) : texte, icône, action
     readonly property var entries: [
         {
-            text: "Ouvrir les fichiers",
+            text: qsTr("Ouvrir les fichiers"),
             icon: "system-file-manager-symbolic",
             run: function() { AppLauncher.launchFirstAvailable(["org.nashi.Files", "org.kde.dolphin", "org.gnome.Nautilus"]) }
         },
         {
-            text: "Ouvrir le terminal",
+            text: qsTr("Ouvrir le terminal"),
             icon: "utilities-terminal-symbolic",
             run: function() { AppLauncher.launchFirstAvailable(["org.nashi.Terminal", "org.kde.konsole", "org.gnome.Console"]) }
         },
         {
-            text: "Capture d’écran",
+            text: qsTr("Capture d’écran"),
             iconSource: "qrc:/qt/qml/NashiKit/icons/app-shot.svg",
             run: function() { AppLauncher.launch("org.nashi.Shot") }
         },
         { separator: true },
         {
-            text: "Actualiser le bureau",
+            text: qsTr("Actualiser le bureau"),
             icon: "view-refresh-symbolic",
             run: function() { menuWindow.refreshRequested() }
         },
         {
-            text: "Afficher le bureau",
+            text: qsTr("Afficher le bureau"),
             icon: "user-desktop-symbolic",
             run: function() { AppLauncher.showDesktop() }
         },
         { separator: true },
         {
-            text: "Personnaliser",
+            text: qsTr("Personnaliser"),
             iconSource: "qrc:/qt/qml/NashiKit/icons/settings-appearance.svg",
             run: function() { AppLauncher.openSettings("appearance") }
         },
         {
-            text: "Réglages d’affichage",
+            text: qsTr("Réglages d’affichage"),
             icon: "video-display-symbolic",
             run: function() { AppLauncher.openSettings("display") }
         },
         {
-            text: "Réglages",
+            text: qsTr("Réglages"),
             icon: "preferences-system-symbolic",
             run: function() { AppLauncher.openSettings("") }
         }

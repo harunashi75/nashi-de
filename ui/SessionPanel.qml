@@ -29,7 +29,7 @@ Rectangle {
         spacing: 8
 
         Text {
-            text: "Session"
+            text: qsTr("Session")
             color: Theme.textColor
             font.pixelSize: 20
             font.bold: true
@@ -48,7 +48,7 @@ Rectangle {
 
             Text {
                 Layout.fillWidth: true
-                text: PowerControl.sessionEnding ? "Fermeture des applications…" : "Session locale"
+                text: PowerControl.sessionEnding ? qsTr("Fermeture des applications…") : qsTr("Session locale")
                 color: Theme.mutedTextColor
                 font.pixelSize: 13
             }
@@ -56,14 +56,14 @@ Rectangle {
 
         Repeater {
             model: [
-                { id: "lock", label: "Verrouiller", icon: "system-lock-screen-symbolic", enabled: PowerControl.canLock },
-                { id: "sleep", label: "Mettre en veille", icon: "system-suspend-symbolic", enabled: PowerControl.canSuspend },
+                { id: "lock", label: qsTr("Verrouiller"), icon: "system-lock-screen-symbolic", enabled: PowerControl.canLock },
+                { id: "sleep", label: qsTr("Mettre en veille"), icon: "system-suspend-symbolic", enabled: PowerControl.canSuspend },
                 ...(PowerControl.canHibernate ? [
-                    { id: "hibernate", label: "Hiberner", icon: "system-suspend-hibernate-symbolic", enabled: true }
+                    { id: "hibernate", label: qsTr("Hiberner"), icon: "system-suspend-hibernate-symbolic", enabled: true }
                 ] : []),
-                { id: "logout", label: "Fermer la session", icon: "system-log-out-symbolic", enabled: true },
-                { id: "reboot", label: "Redémarrer", icon: "system-reboot-symbolic", enabled: PowerControl.canReboot },
-                { id: "off", label: "Éteindre", icon: "system-shutdown-symbolic", enabled: PowerControl.canPowerOff }
+                { id: "logout", label: qsTr("Fermer la session"), icon: "system-log-out-symbolic", enabled: true },
+                { id: "reboot", label: qsTr("Redémarrer"), icon: "system-reboot-symbolic", enabled: PowerControl.canReboot },
+                { id: "off", label: qsTr("Éteindre"), icon: "system-shutdown-symbolic", enabled: PowerControl.canPowerOff }
             ]
 
             delegate: ShellButton {
@@ -72,7 +72,7 @@ Rectangle {
                 required property var modelData
                 Layout.fillWidth: true
                 enabled: modelData.enabled && !PowerControl.sessionEnding
-                text: panel.pendingAction === modelData.id ? "Confirmer · " + modelData.label : modelData.label
+                text: panel.pendingAction === modelData.id ? qsTr("Confirmer · %1").arg(modelData.label) : modelData.label
                 selected: panel.pendingAction === modelData.id
 
                 contentItem: RowLayout {

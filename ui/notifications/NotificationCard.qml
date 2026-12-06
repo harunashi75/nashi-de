@@ -32,10 +32,10 @@ Rectangle {
         const minutes = Math.floor((Date.now() - timestamp) / 60000)
 
         if (minutes < 1)
-            return "À l'instant"
+            return qsTr("À l'instant")
 
         if (minutes < 60)
-            return "Il y a " + minutes + " min"
+            return qsTr("Il y a %1 min").arg(minutes)
 
         return Qt.formatTime(new Date(timestamp), "HH:mm")
     }
@@ -121,7 +121,7 @@ Rectangle {
 
         Text {
             anchors.centerIn: parent
-            text: "×"
+            text: qsTr("×")
             color: Theme.mutedTextColor
             font.pixelSize: 16
         }

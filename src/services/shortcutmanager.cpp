@@ -48,7 +48,7 @@ ShortcutManager::ShortcutManager(bool clipboardHistoryAvailable, QObject *parent
     registerLauncherAction();
 
     if (clipboardHistoryAvailable) {
-        auto *action = new QAction(QStringLiteral("Afficher l’historique du presse-papiers"), this);
+        auto *action = new QAction(tr("Afficher l’historique du presse-papiers"), this);
         action->setObjectName(QStringLiteral("clipboard-history"));
         action->setProperty("componentName", QStringLiteral("nashi-desktop"));
         action->setProperty("componentDisplayName", QStringLiteral("Nashi"));
@@ -191,7 +191,7 @@ void ShortcutManager::registerSystemLauncherAction()
 void ShortcutManager::registerLauncherAction()
 {
     m_launcherAction = new QAction(
-        QStringLiteral("Ouvrir le lanceur"),
+        tr("Ouvrir le lanceur"),
         this
     );
 

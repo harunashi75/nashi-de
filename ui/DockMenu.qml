@@ -41,7 +41,7 @@ Rectangle {
         }
 
         MenuAction {
-            text: menu.targetWindow ? "Afficher" : "Ouvrir"
+            text: menu.targetWindow ? qsTr("Afficher") : qsTr("Ouvrir")
             onClicked: {
                 const window = menu.targetWindow
                 const desktopId = menu.app.id
@@ -58,7 +58,7 @@ Rectangle {
         MenuAction {
             visible: !!menu.targetWindow && menu.windows.length > 0
             enabled: !!menu.targetWindow && !menu.targetWindow.minimized
-            text: "Réduire"
+            text: qsTr("Réduire")
             onClicked: {
                 const id = menu.targetWindow.internalId
                 menu.closeRequested()
@@ -75,7 +75,7 @@ Rectangle {
 
                 visible: !!menu.targetWindow && (menu.targetWindow.desktops.length !== 1
                     || menu.targetWindow.desktops[0] !== modelData)
-                text: "Déplacer vers l’espace " + (index + 1)
+                text: qsTr("Déplacer vers l’espace %1").arg(index + 1)
                 onClicked: {
                     const id = menu.targetWindow.internalId
                     const desktop = modelData
@@ -86,7 +86,7 @@ Rectangle {
         }
 
         MenuAction {
-            text: FavoritesManager.favorites.includes(menu.app.id) ? "Retirer du dock" : "Épingler au dock"
+            text: FavoritesManager.favorites.includes(menu.app.id) ? qsTr("Retirer du dock") : qsTr("Épingler au dock")
             onClicked: {
                 const id = menu.app.id
                 menu.closeRequested()
@@ -96,7 +96,7 @@ Rectangle {
 
         MenuAction {
             visible: menu.windows.length > 0
-            text: "Fermer"
+            text: qsTr("Fermer")
             onClicked: {
                 const id = menu.targetWindow.internalId
                 menu.closeRequested()

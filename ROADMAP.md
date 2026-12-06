@@ -296,7 +296,7 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
 - [x] Installer et utiliser Nashi dans une machine virtuelle **sans**
       `plasma-desktop`
       — fait le 2026-12-06 sur un portable réel (et non une machine
-      virtuelle) : Arch minimale sans bureau, `tools/vm/install-arch.sh`
+      virtuelle) : Arch minimale sans bureau, `tools/test/install-arch.sh`
       (mode complet : `plasma-workspace` présent, tiré par PowerDevil, le
       portail KDE et Plasma Login Manager ; `plasma-desktop` absent),
       installation et compilation sans erreur, session fonctionnelle,
@@ -311,7 +311,7 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
 - [x] Dépôt pacman `[nashi]` pour nashi-de et ses applications, comme
       EndeavourOS (`packaging/build-iso.sh --repo-only`)
 - [ ] ISO live Nashi OS (profil archiso `packaging/iso`, `packaging/build-iso.sh`) :
-      démarrage sur clé et en machine virtuelle à vérifier
+      démarrage sur clé, sur le portable de test, à vérifier
 - [ ] Héberger le dépôt `[nashi]` (GitHub Releases ou site statique), signer
       les paquets, et l'ajouter au `pacman.conf` du système live pour les
       mises à jour

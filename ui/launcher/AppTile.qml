@@ -36,6 +36,8 @@ Item {
     }
 
     Rectangle {
+        id: card
+
         anchors.fill: parent
         anchors.rightMargin: 10
         anchors.bottomMargin: 10
@@ -44,12 +46,18 @@ Item {
 
         // Tuile de la maquette (.tile) : surface unie, liseré
         // d'accent au survol.
-        color: mouse.containsMouse ? Theme.surfaceColor : "transparent"
+        // Même teinte, seule l'opacité change : une transition depuis
+        // « transparent » passerait par du gris
+        color: Theme.withAlpha(Theme.surfaceColor, mouse.containsMouse ? 1 : 0)
 
         border.width: 1
-        border.color: mouse.containsMouse
-            ? Theme.withAlpha(Theme.accentColor, 0.55)
-            : "transparent"
+        border.color: Theme.withAlpha(Theme.accentColor, mouse.containsMouse ? 0.55 : 0)
+
+        Behavior on border.color {
+            ColorAnimation {
+                duration: 140 * Theme.motionScale
+            }
+        }
 
 
         Behavior on color {
@@ -137,10 +145,11 @@ Item {
         }
     }
 
+    // Zone de clic = la tuile visible, sans la marge entre tuiles
     MouseArea {
         id: mouse
 
-        anchors.fill: parent
+        anchors.fill: card
 
         hoverEnabled: true
 

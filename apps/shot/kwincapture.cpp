@@ -20,7 +20,7 @@ void KWinCapture::capture(Mode mode, ShotDocument *document, bool pointer)
 
     int pipe[2];
     if (pipe2(pipe, O_CLOEXEC) != 0) {
-        emit failed(QStringLiteral("Impossible de préparer la capture."));
+        emit failed(tr("Impossible de préparer la capture."));
         return;
     }
 
@@ -61,9 +61,9 @@ void KWinCapture::capture(Mode mode, ShotDocument *document, bool pointer)
                 if (name.endsWith(QLatin1String(".Cancelled")))
                     emit cancelled();
                 else if (name.endsWith(QLatin1String(".NoAuthorized")))
-                    emit failed(QStringLiteral("KWin refuse la capture : installez Nashi Shot puis rouvrez la session."));
+                    emit failed(tr("KWin refuse la capture : installez Nashi Shot puis rouvrez la session."));
                 else
-                    emit failed(QStringLiteral("Capture impossible : %1").arg(reply.error().message()));
+                    emit failed(tr("Capture impossible : %1").arg(reply.error().message()));
                 return;
             }
 
@@ -75,7 +75,7 @@ void KWinCapture::capture(Mode mode, ShotDocument *document, bool pointer)
             connect(reader, &QThread::finished, this, [this, reader, image, target] {
                 setBusy(false);
                 if (image->isNull() || !target) {
-                    emit failed(QStringLiteral("KWin n’a pas transmis l’image."));
+                    emit failed(tr("KWin n’a pas transmis l’image."));
                 } else {
                     target->setImage(*image);
                     emit captured();

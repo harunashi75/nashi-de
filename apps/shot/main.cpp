@@ -1,3 +1,5 @@
+#include "translations.h"
+
 #include <QCommandLineParser>
 #include <QDir>
 #include <QGuiApplication>
@@ -18,21 +20,22 @@ int main(int argc, char *argv[])
     app.setDesktopFileName(QStringLiteral("org.nashi.Shot"));
     app.setWindowIcon(QIcon(QStringLiteral(":/nashi/icons/org.nashi.Shot.svg")));
     QQuickStyle::setStyle(QStringLiteral("Basic"));
+    Nashi::loadTranslations(app, QStringLiteral("nashi-shot"));
 
     // Mêmes lettres que Spectacle
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Capture d'écran Nashi"));
+    parser.setApplicationDescription(QCoreApplication::translate("main", "Capture d'écran Nashi"));
     parser.addHelpOption();
-    const QCommandLineOption full({ "f", "fullscreen" }, "Capturer tous les écrans.");
-    const QCommandLineOption monitor({ "m", "current" }, "Capturer l'écran actuel.");
-    const QCommandLineOption active({ "a", "activewindow" }, "Capturer la fenêtre active.");
-    const QCommandLineOption pick({ "u", "window" }, "Capturer une fenêtre désignée d'un clic.");
-    const QCommandLineOption region({ "r", "region" }, "Capturer une zone.");
-    const QCommandLineOption background({ "b", "background" }, "Enregistrer sans ouvrir la fenêtre.");
-    const QCommandLineOption copy({ "c", "clipboard" }, "Avec -b : copier au lieu d'enregistrer.");
-    const QCommandLineOption quiet({ "n", "nonotify" }, "Avec -b : sans notification.");
-    const QCommandLineOption output({ "o", "output" }, "Avec -b : fichier de sortie.", "fichier");
-    const QCommandLineOption delay({ "d", "delay" }, "Délai avant la capture, en millisecondes.", "ms");
+    const QCommandLineOption full({ "f", "fullscreen" }, QCoreApplication::translate("main", "Capturer tous les écrans."));
+    const QCommandLineOption monitor({ "m", "current" }, QCoreApplication::translate("main", "Capturer l'écran actuel."));
+    const QCommandLineOption active({ "a", "activewindow" }, QCoreApplication::translate("main", "Capturer la fenêtre active."));
+    const QCommandLineOption pick({ "u", "window" }, QCoreApplication::translate("main", "Capturer une fenêtre désignée d'un clic."));
+    const QCommandLineOption region({ "r", "region" }, QCoreApplication::translate("main", "Capturer une zone."));
+    const QCommandLineOption background({ "b", "background" }, QCoreApplication::translate("main", "Enregistrer sans ouvrir la fenêtre."));
+    const QCommandLineOption copy({ "c", "clipboard" }, QCoreApplication::translate("main", "Avec -b : copier au lieu d'enregistrer."));
+    const QCommandLineOption quiet({ "n", "nonotify" }, QCoreApplication::translate("main", "Avec -b : sans notification."));
+    const QCommandLineOption output({ "o", "output" }, QCoreApplication::translate("main", "Avec -b : fichier de sortie."), QCoreApplication::translate("main", "fichier"));
+    const QCommandLineOption delay({ "d", "delay" }, QCoreApplication::translate("main", "Délai avant la capture, en millisecondes."), "ms");
     parser.addOptions({ full, monitor, active, pick, region, background, copy, quiet, output, delay });
     parser.process(app);
 

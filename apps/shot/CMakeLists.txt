@@ -24,6 +24,8 @@ target_link_libraries(nashi-shot PRIVATE
     nashi-kitplugin Qt6::Quick Qt6::QuickControls2 Qt6::DBus KF6::GuiAddons
 )
 
+nashi_add_translations(nashi-shot)
+
 configure_file(org.nashi.Shot.desktop.in org.nashi.Shot.desktop @ONLY)
 install(TARGETS nashi-shot RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.nashi.Shot.desktop" DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)

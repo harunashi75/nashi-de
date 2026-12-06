@@ -25,7 +25,7 @@ NWindow {
     property int pendingMode: 0
     property bool waiting: false
     property bool cropping: false
-    property string status: "Prêt"
+    property string status: qsTr("Prêt")
     property bool statusIsError: false
     readonly property bool working: waiting || camera.busy
 
@@ -63,13 +63,13 @@ NWindow {
         if (backgroundCopy) {
             shot.copyAndHold()
             if (backgroundNotify)
-                shot.notify("Capture copiée", sizeText())
+                shot.notify(qsTr("Capture copiée"), sizeText())
             return // reste actif tant que l'image est dans le presse-papiers
         }
         let path = backgroundOutput
         const done = path === "" ? (path = shot.save()) !== "" : shot.saveAs(path)
         if (backgroundNotify)
-            shot.notify(done ? "Capture enregistrée" : "Enregistrement impossible", path)
+            shot.notify(done ? qsTr("Capture enregistrée") : qsTr("Enregistrement impossible"), path)
         Qt.exit(done ? 0 : 1)
     }
 
@@ -93,7 +93,7 @@ NWindow {
         if (shot.empty)
             return
         cropping = true
-        report("Glissez sur la zone à conserver (Échap pour annuler)")
+        report(qsTr("Glissez sur la zone à conserver (Échap pour annuler)"))
     }
 
     function stopCrop() {
@@ -106,16 +106,16 @@ NWindow {
             return
         const path = shot.save()
         if (path === "")
-            report("Enregistrement impossible.", true)
+            report(qsTr("Enregistrement impossible."), true)
         else
-            report("Enregistrée : " + path)
+            report(qsTr("Enregistrée : %1").arg(path))
     }
 
     function copy() {
         if (shot.empty)
             return
         shot.copy()
-        report("Image copiée")
+        report(qsTr("Image copiée"))
     }
 
     function undo() {
@@ -186,11 +186,11 @@ NWindow {
             }
             window.waiting = false
             window.restore()
-            window.report("Capture annulée")
+            window.report(qsTr("Capture annulée"))
         }
         onFailed: message => {
             if (window.background) {
-                shot.notify("Capture impossible", message)
+                shot.notify(qsTr("Capture impossible"), message)
                 Qt.exit(1)
                 return
             }
@@ -225,9 +225,9 @@ NWindow {
         transientParent: null
         flags: Qt.Window | Qt.FramelessWindowHint
         color: "black"
-        title: "Choisir une zone — Nashi Shot"
+        title: qsTr("Choisir une zone — Nashi Shot")
         // Ne jamais refuser la fermeture : cela empêcherait de quitter
-        onClosing: if (window.waiting && visible) window.endSelection("Sélection annulée : écran entier conservé", true)
+        onClosing: if (window.waiting && visible) window.endSelection(qsTr("Sélection annulée : écran entier conservé"), true)
 
         ShotView {
             id: frozen
@@ -263,7 +263,7 @@ NWindow {
                 id: hint
 
                 anchors.centerIn: parent
-                text: "Glissez pour choisir la zone · Entrée : tout l’écran · Échap : annuler"
+                text: qsTr("Glissez pour choisir la zone · Entrée : tout l’écran · Échap : annuler")
                 color: "#eeeeee"
                 font.pixelSize: Theme.fontBody
             }
@@ -271,7 +271,7 @@ NWindow {
 
         Shortcut {
             sequence: "Escape"
-            onActivated: window.endSelection("Sélection annulée : écran entier conservé", true)
+            onActivated: window.endSelection(qsTr("Sélection annulée : écran entier conservé"), true)
         }
         Shortcut {
             sequences: ["Return", "Enter"]
@@ -288,7 +288,7 @@ NWindow {
     NDialog {
         id: saveDialog
 
-        title: "Enregistrer sous"
+        title: qsTr("Enregistrer sous")
         width: Math.min(520, window.width - 40)
         anchors.centerIn: Overlay.overlay
         standardButtons: Dialog.Save | Dialog.Cancel
@@ -296,16 +296,16 @@ NWindow {
         onAboutToShow: pathField.text = shot.suggestedPath()
         onAccepted: {
             if (shot.saveAs(pathField.text))
-                window.report("Enregistrée : " + pathField.text)
+                window.report(qsTr("Enregistrée : %1").arg(pathField.text))
             else
-                window.report("Enregistrement impossible.", true)
+                window.report(qsTr("Enregistrement impossible."), true)
         }
 
         NTextField {
             id: pathField
 
             width: parent.width
-            Accessible.name: "Chemin du fichier"
+            Accessible.name: qsTr("Chemin du fichier")
             onAccepted: saveDialog.accept()
         }
     }
@@ -315,7 +315,7 @@ NWindow {
 
         iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
         flat: true
-        Accessible.name: "Menu de Nashi Shot"
+        Accessible.name: qsTr("Menu de Nashi Shot")
         onClicked: window.toggleMenu(menuButton)
     }
 
@@ -339,19 +339,19 @@ NWindow {
 
             NMenuItem {
                 Layout.fillWidth: true
-                text: "Nouvelle capture"
+                text: qsTr("Nouvelle capture")
                 onClicked: window.capture()
             }
             NMenuItem {
                 Layout.fillWidth: true
                 enabled: !shot.empty
-                text: "Enregistrer PNG"
+                text: qsTr("Enregistrer PNG")
                 onClicked: { menu.close(); window.save() }
             }
             NMenuItem {
                 Layout.fillWidth: true
                 enabled: !shot.empty
-                text: "Enregistrer sous…"
+                text: qsTr("Enregistrer sous…")
                 onClicked: { menu.close(); window.askSaveAs() }
             }
         }
@@ -372,7 +372,7 @@ NWindow {
 
             NButton {
                 primary: true
-                text: "Nouvelle capture"
+                text: qsTr("Nouvelle capture")
                 enabled: !window.working
                 onClicked: window.capture()
             }
@@ -380,15 +380,15 @@ NWindow {
                 id: modeBox
 
                 Layout.preferredWidth: 160
-                model: ["Tous les écrans", "Écran actuel", "Fenêtre active", "Fenêtre (clic)", "Zone"]
-                Accessible.name: "Que capturer"
+                model: [qsTr("Tous les écrans"), qsTr("Écran actuel"), qsTr("Fenêtre active"), qsTr("Fenêtre (clic)"), qsTr("Zone")]
+                Accessible.name: qsTr("Que capturer")
             }
             NComboBox {
                 id: delayBox
 
                 Layout.preferredWidth: 140
-                model: ["Sans délai", "3 secondes", "5 secondes", "10 secondes"]
-                Accessible.name: "Délai"
+                model: [qsTr("Sans délai"), qsTr("%n seconde(s)", "", 3), qsTr("%n seconde(s)", "", 5), qsTr("%n seconde(s)", "", 10)]
+                Accessible.name: qsTr("Délai")
             }
             NButton {
                 id: pointerSwitch
@@ -399,12 +399,12 @@ NWindow {
                 onClicked: checked = !checked
                 Accessible.checkable: true
                 Accessible.checked: checked
-                text: "Pointeur"
-                Accessible.name: "Inclure le pointeur"
+                text: qsTr("Pointeur")
+                Accessible.name: qsTr("Inclure le pointeur")
             }
             Item { Layout.fillWidth: true }
             NButton {
-                text: "Enregistrer PNG"
+                text: qsTr("Enregistrer PNG")
                 enabled: !shot.empty
                 onClicked: window.save()
             }
@@ -459,7 +459,7 @@ NWindow {
                     width: parent.width
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.Wrap
-                    text: "Capturez votre écran."
+                    text: qsTr("Capturez votre écran.")
                     color: "#eeeeee"
                     font.pixelSize: Theme.fontTitle
                     font.bold: true
@@ -468,7 +468,7 @@ NWindow {
                     width: parent.width
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.Wrap
-                    text: "Choisissez l’écran entier, une fenêtre ou une zone."
+                    text: qsTr("Choisissez l’écran entier, une fenêtre ou une zone.")
                     color: "#eeeeee"
                     font.pixelSize: Theme.fontBody
                 }
@@ -488,18 +488,18 @@ NWindow {
                 font.pixelSize: Theme.fontSmall
             }
             NButton {
-                text: "Recadrer"
+                text: qsTr("Recadrer")
                 primary: window.cropping
                 enabled: !shot.empty
                 onClicked: window.cropping ? window.stopCrop() : window.startCrop()
             }
             NButton {
-                text: "Annuler"
+                text: qsTr("Annuler")
                 enabled: shot.canUndo
                 onClicked: window.undo()
             }
             NButton {
-                text: "Copier"
+                text: qsTr("Copier")
                 enabled: !shot.empty
                 onClicked: window.copy()
             }

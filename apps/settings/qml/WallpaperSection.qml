@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Dialogs
 import QtQuick.Effects
 import QtQuick.Layouts
 
@@ -286,7 +285,7 @@ ColumnLayout {
         NButton {
             text: "Choisir une image…"
             iconName: "document-open-symbolic"
-            onClicked: fileDialog.open()
+            onClicked: fileDialog.openFor("open", "")
         }
     }
 
@@ -352,12 +351,12 @@ ColumnLayout {
         wrapMode: Text.WordWrap
     }
 
-    FileDialog {
+    NFileDialog {
         id: fileDialog
 
         title: "Choisir un fond d'écran"
-        nameFilters: [ "Images (*.png *.jpg *.jpeg *.webp *.avif *.jxl)" ]
+        patterns: ["*.png", "*.jpg", "*.jpeg", "*.webp", "*.avif", "*.jxl"]
 
-        onAccepted: ThemeManager.wallpaper = selectedFile
+        onChosenUrls: urls => ThemeManager.wallpaper = urls[0]
     }
 }

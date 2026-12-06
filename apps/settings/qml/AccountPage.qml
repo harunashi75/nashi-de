@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Dialogs
 import QtQuick.Layouts
 
 import NashiKit
@@ -88,7 +87,7 @@ ColumnLayout {
                     cursorShape: Qt.PointingHandCursor
                     Accessible.role: Accessible.Button
                     Accessible.name: "Changer la photo"
-                    onClicked: pictureDialog.open()
+                    onClicked: pictureDialog.openFor("open", "")
                 }
             }
 
@@ -219,12 +218,12 @@ ColumnLayout {
         }
     }
 
-    FileDialog {
+    NFileDialog {
         id: pictureDialog
 
         title: "Choisir une photo"
-        nameFilters: [ "Images (*.png *.jpg *.jpeg *.webp *.avif *.jxl *.bmp)" ]
-        onAccepted: AccountSettings.setPicture(page.me.path, selectedFile)
+        patterns: ["*.png", "*.jpg", "*.jpeg", "*.webp", "*.avif", "*.jxl", "*.bmp"]
+        onChosenUrls: urls => AccountSettings.setPicture(page.me.path, urls[0])
     }
 
     PasswordDialog { id: passwordDialog }

@@ -3,6 +3,7 @@
 #include <QObject>
 #include <QString>
 #include <QStringList>
+#include <QUrl>
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
 
@@ -29,5 +30,8 @@ public:
                                      const QStringList &patterns = {}) const;
     Q_INVOKABLE QString parentFolder(const QString &path) const;
     Q_INVOKABLE bool isDir(const QString &path) const;
+    Q_INVOKABLE bool exists(const QString &path) const;
+    Q_INVOKABLE QString join(const QString &folder, const QString &name) const;
+    Q_INVOKABLE QUrl fileUrl(const QString &path) const;
     Q_INVOKABLE QString displayPath(const QString &path) const;
 };

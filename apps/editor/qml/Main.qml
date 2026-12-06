@@ -385,17 +385,14 @@ NWindow {
         }
     }
 
-    EditorFileDialog {
+    NFileDialog {
         id: fileDialog
 
-        backend: backend
-        anchors.centerIn: Overlay.overlay
-        width: Math.min(720, window.width - 40)
-        height: Math.min(540, window.height - 40)
         showHidden: settings.showHidden
         onShowHiddenChanged: settings.showHidden = showHidden
 
-        onChosen: path => {
+        onChosen: paths => {
+            const path = paths[0]
             if (mode === "open") {
                 window.openPath(path, false)
             } else if (mode === "folder") {

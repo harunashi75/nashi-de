@@ -16,7 +16,6 @@ qt_add_qml_module(nashi-editor
     QML_FILES
         qml/Main.qml
         qml/EditorView.qml
-        qml/EditorFileDialog.qml
         qml/ProjectPanel.qml
 )
 

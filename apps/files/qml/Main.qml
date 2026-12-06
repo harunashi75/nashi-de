@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import QtQuick.Dialogs as NativeDialogs
 import NashiKit
 import NashiFiles
 
@@ -738,8 +737,8 @@ NWindow {
             text: "Ouvrir un dossier…"
             enabled: !!window.directory
             onTriggered: {
-                openFolderDialog.currentFolder = window.localFolder ? window.directory.folder : FileActions.home
-                openFolderDialog.open()
+                openFolderDialog.openFor("folder", window.localFolder
+                    ? decodeURIComponent(window.directory.folder.toString().replace("file://", "")) : FileActions.home)
             }
         }
         FileMenuItem {
@@ -924,11 +923,11 @@ NWindow {
         }
     }
 
-    NativeDialogs.FolderDialog {
+    NFileDialog {
         id: openFolderDialog
 
         title: "Ouvrir un dossier"
-        onAccepted: window.directory?.openFolder(selectedFolder)
+        onChosenUrls: urls => window.directory?.openFolder(urls[0])
     }
 
     NDialog {

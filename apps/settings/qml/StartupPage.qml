@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Dialogs
 import QtQuick.Layouts
 
 import NashiKit
@@ -110,7 +109,7 @@ ColumnLayout {
                 }
                 NButton {
                     text: "Script…"
-                    onClicked: scriptDialog.open()
+                    onClicked: scriptDialog.openFor("open", "")
                 }
             }
         }
@@ -258,7 +257,7 @@ ColumnLayout {
                 }
                 NButton {
                     text: "Image…"
-                    onClicked: loginWallpaperDialog.open()
+                    onClicked: loginWallpaperDialog.openFor("open", "")
                 }
                 NButton {
                     visible: page.login.wallpaper !== "" || page.login.otherWallpaper
@@ -326,20 +325,20 @@ ColumnLayout {
         function onSynced() { syncDone.visible = true }
     }
 
-    FileDialog {
+    NFileDialog {
         id: loginWallpaperDialog
 
         title: "Fond de l’écran de connexion"
-        nameFilters: [ "Images (*.png *.jpg *.jpeg *.webp *.avif *.jxl)" ]
-        onAccepted: LoginSettings.set("wallpaper", selectedFile)
+        patterns: ["*.png", "*.jpg", "*.jpeg", "*.webp", "*.avif", "*.jxl"]
+        onChosenUrls: urls => LoginSettings.set("wallpaper", urls[0])
     }
 
     AutostartAppDialog { id: appDialog }
 
-    FileDialog {
+    NFileDialog {
         id: scriptDialog
 
         title: "Choisir un script"
-        onAccepted: AutostartSettings.addScript(selectedFile)
+        onChosenUrls: urls => AutostartSettings.addScript(urls[0])
     }
 }

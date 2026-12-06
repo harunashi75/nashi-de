@@ -76,6 +76,21 @@ bool FileBrowser::isDir(const QString &path) const
     return QFileInfo(path).isDir();
 }
 
+bool FileBrowser::exists(const QString &path) const
+{
+    return QFileInfo::exists(path);
+}
+
+QString FileBrowser::join(const QString &folder, const QString &name) const
+{
+    return QDir(folder).absoluteFilePath(name);
+}
+
+QUrl FileBrowser::fileUrl(const QString &path) const
+{
+    return QUrl::fromLocalFile(path);
+}
+
 QString FileBrowser::displayPath(const QString &path) const
 {
     const QString home = QDir::homePath();

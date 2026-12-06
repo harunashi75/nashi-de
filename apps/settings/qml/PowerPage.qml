@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Dialogs
 import QtQuick.Layouts
 
 import NashiKit
@@ -310,7 +309,7 @@ ColumnLayout {
                 }
                 NButton {
                     text: "Image…"
-                    onClicked: lockWallpaperDialog.open()
+                    onClicked: lockWallpaperDialog.openFor("open", "")
                 }
                 NButton {
                     visible: page.lock.wallpaper !== "" || page.lock.otherWallpaper === true
@@ -333,11 +332,11 @@ ColumnLayout {
         }
     }
 
-    FileDialog {
+    NFileDialog {
         id: lockWallpaperDialog
 
         title: "Fond de l’écran de verrouillage"
-        nameFilters: [ "Images (*.png *.jpg *.jpeg *.webp *.avif *.jxl)" ]
-        onAccepted: LockSettings.setWallpaper(selectedFile)
+        patterns: ["*.png", "*.jpg", "*.jpeg", "*.webp", "*.avif", "*.jxl"]
+        onChosenUrls: urls => LockSettings.setWallpaper(urls[0])
     }
 }

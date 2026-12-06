@@ -299,3 +299,4 @@ Retours dans Plasma, problèmes rencontrés, décisions.
 | 2026-12-03 | Création de la feuille de route |
 | 2026-12-05 | Relecture de la phase 1 : code propre et testé ; boîte de conflit de KDE remplacée par une boîte Nashi, dépendance à Ark ajoutée en phase 3 |
 | 2026-12-05 | Lanceur sur Meta et Alt+F1 en reprenant l'action `plasmashell`, comme les touches de volume avec `kmix` : pas de conflit avec Plasma sur le même compte |
+| 2026-12-05 | Sélecteur de fichiers Nashi (`NFileDialog`, NashiKit) partout : Files, Réglages (6 sélecteurs), Editor (qui perd le sien) et Archive ; plus aucun dialogue de fichiers du système |

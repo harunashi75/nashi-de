@@ -5,19 +5,25 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 // Sélecteur de fichiers Nashi, à la place des fenêtres du système : un
-// fichier, plusieurs fichiers ou un dossier.
+// fichier, plusieurs fichiers, un dossier, ou un nom pour enregistrer.
 //
 //   NFileDialog {
 //       id: dialog
-//       anchors.centerIn: Overlay.overlay
-//       onChosen: paths => …          // chemins absolus
+//       title: "Choisir une photo"
+//       patterns: ["*.png", "*.jpg"]
+//       onChosenUrls: urls => …       // ou onChosen: paths => … (chemins)
 //   }
-//   dialog.openFor("openMany", startFolder)
+//   dialog.openFor("open", startFolder)
+//   dialog.openFor("save", startFolder, "nom.txt")
+//
+// Centré sur la fenêtre par défaut.
 NDialog {
     id: dialog
 
-    // "open" (un fichier), "openMany" (plusieurs) ou "folder"
+    // "open" (un fichier), "openMany" (plusieurs), "folder" ou "save"
     property string mode: "open"
+    // Nom déjà présent : demande une confirmation avant d'écraser
+    property bool confirmOverwrite: false
     property string folder: FileBrowser.homePath
     property bool showHidden: false
     // Motifs (« *.zip ») qui limitent les fichiers montrés, avec l'interrupteur
@@ -29,13 +35,23 @@ NDialog {
 
     readonly property bool choosingFolder: mode === "folder"
     readonly property bool several: mode === "openMany"
+    readonly property bool saving: mode === "save"
 
     signal chosen(var paths)
+    // Les mêmes choix en URL de fichier, pour les API qui en attendent
+    signal chosenUrls(var urls)
 
-    function openFor(kind, startFolder) {
+    parent: Overlay.overlay
+    anchors.centerIn: Overlay.overlay
+    width: Math.min(720, (Overlay.overlay ? Overlay.overlay.width : 760) - 40)
+    height: Math.min(520, (Overlay.overlay ? Overlay.overlay.height : 560) - 40)
+
+    function openFor(kind, startFolder, name) {
         mode = kind
         folder = startFolder && FileBrowser.isDir(startFolder) ? startFolder : FileBrowser.homePath
         picked = []
+        nameField.text = name ?? ""
+        confirmOverwrite = false
         open()
     }
 
@@ -57,12 +73,13 @@ NDialog {
         if (choosingFolder)
             entries = entries.filter(entry => entry.isDir)
         list.model = entries
-        list.currentIndex = choosingFolder ? -1 : 0
+        list.currentIndex = choosingFolder || saving ? -1 : 0
     }
 
     function finish(paths) {
         close()
         chosen(paths)
+        chosenUrls(paths.map(path => FileBrowser.fileUrl(path)))
     }
 
     function toggle(path) {
@@ -73,13 +90,31 @@ NDialog {
     function activate(entry) {
         if (entry.isDir && !choosingFolder) {
             go(entry.path)
+        } else if (saving) {
+            nameField.text = entry.name
+            accept()
         } else {
             finish([entry.path])
         }
     }
 
     function accept() {
-        if (choosingFolder) {
+        if (saving) {
+            const name = nameField.text.trim()
+            if (name === "")
+                return
+            const path = FileBrowser.join(folder, name)
+            if (FileBrowser.isDir(path)) {
+                go(path)
+                nameField.text = ""
+                return
+            }
+            if (FileBrowser.exists(path) && !confirmOverwrite) {
+                confirmOverwrite = true
+                return
+            }
+            finish([path])
+        } else if (choosingFolder) {
             const item = list.currentItem
             finish([item && list.currentIndex >= 0 ? item.modelData.path : folder])
         } else if (several && picked.length > 0) {
@@ -89,12 +124,20 @@ NDialog {
         }
     }
 
-    title: choosingFolder ? "Choisir un dossier" : several ? "Choisir des fichiers" : "Choisir un fichier"
+    title: saving ? "Enregistrer sous" : choosingFolder ? "Choisir un dossier"
+        : several ? "Choisir des fichiers" : "Choisir un fichier"
     modal: true
     focus: true
     onOpened: {
         refresh()
-        list.forceActiveFocus()
+        if (saving) {
+            nameField.forceActiveFocus()
+            // Sélectionne le nom sans l'extension
+            const dot = nameField.text.lastIndexOf(".")
+            nameField.select(0, dot > 0 ? dot : nameField.text.length)
+        } else {
+            list.forceActiveFocus()
+        }
     }
     onShowHiddenChanged: if (visible) refresh()
     onShowAllChanged: if (visible) refresh()
@@ -237,7 +280,10 @@ NDialog {
                                 list.currentIndex = index
                                 if (modelData.isDir && !dialog.choosingFolder)
                                     dialog.go(modelData.path)
-                                else if (dialog.several && !modelData.isDir)
+                                else if (dialog.saving) {
+                                    nameField.text = modelData.name
+                                    dialog.confirmOverwrite = false
+                                } else if (dialog.several && !modelData.isDir)
                                     dialog.toggle(modelData.path)
                             }
                             onDoubleClicked: if (!dialog.several || modelData.isDir) dialog.activate(modelData)
@@ -288,6 +334,37 @@ NDialog {
                     }
                 }
             }
+        }
+
+        RowLayout {
+            Layout.fillWidth: true
+            visible: dialog.saving
+            spacing: 8
+
+            Text {
+                text: "Nom"
+                color: Theme.textColor
+                font.pixelSize: 13
+            }
+            NTextField {
+                id: nameField
+
+                Layout.fillWidth: true
+                inCard: true
+                Accessible.name: "Nom du fichier"
+                onTextChanged: dialog.confirmOverwrite = false
+                onAccepted: dialog.accept()
+            }
+        }
+
+        Text {
+            Layout.fillWidth: true
+            visible: dialog.confirmOverwrite
+            textFormat: Text.PlainText
+            text: "« " + nameField.text.trim() + " » existe déjà. Enregistrer de nouveau pour le remplacer."
+            color: Theme.dangerColor
+            font.pixelSize: Theme.fontSmall
+            wrapMode: Text.Wrap
         }
     }
 
@@ -349,10 +426,12 @@ NDialog {
             }
             NButton {
                 primary: true
-                text: dialog.choosingFolder ? "Choisir"
+                text: dialog.saving ? (dialog.confirmOverwrite ? "Remplacer" : "Enregistrer")
+                    : dialog.choosingFolder ? "Choisir"
                     : dialog.several ? (dialog.picked.length > 0 ? "Ajouter (" + dialog.picked.length + ")" : "Ajouter")
                     : "Ouvrir"
-                enabled: dialog.choosingFolder || (dialog.several ? dialog.picked.length > 0 : list.count > 0)
+                enabled: dialog.saving ? nameField.text.trim() !== ""
+                    : dialog.choosingFolder || (dialog.several ? dialog.picked.length > 0 : list.count > 0)
                 onClicked: dialog.accept()
             }
         }

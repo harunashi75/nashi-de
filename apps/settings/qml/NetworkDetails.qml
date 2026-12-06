@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Dialogs
 import QtQuick.Layouts
 
 import NashiKit
@@ -42,11 +41,11 @@ ColumnLayout {
         }
     }
 
-    FileDialog {
+    NFileDialog {
         id: vpnFile
         title: "Importer un profil VPN"
-        nameFilters: ["Profils VPN (*.ovpn *.conf)"]
-        onAccepted: NetworkSettings.importVpn(selectedFile)
+        patterns: ["*.ovpn", "*.conf"]
+        onChosenUrls: urls => NetworkSettings.importVpn(urls[0])
     }
 
     SectionLabel { text: "Connexion" }
@@ -202,7 +201,7 @@ ColumnLayout {
             NButton {
                 text: "Importer"
                 enabled: NetworkSettings.available && !NetworkSettings.busy
-                onClicked: vpnFile.open()
+                onClicked: vpnFile.openFor("open", "")
             }
         }
 

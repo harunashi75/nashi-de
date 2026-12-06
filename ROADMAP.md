@@ -310,12 +310,13 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
       construit depuis le dépôt local)
 - [x] Dépôt pacman `[nashi]` pour nashi-de et ses applications, comme
       EndeavourOS (`packaging/build-iso.sh --repo-only`)
-- [ ] ISO live Nashi OS (profil archiso `packaging/iso`, `packaging/build-iso.sh`) :
-      démarrage sur clé, sur le portable de test, à vérifier
+- [x] ISO live Nashi OS (profil archiso `packaging/iso`, `packaging/build-iso.sh`) :
+      démarre sur clé, sur le portable de test (2026-12-06)
 - [ ] Héberger le dépôt `[nashi]` (GitHub Releases ou site statique), signer
       les paquets, et l'ajouter au `pacman.conf` du système live pour les
       mises à jour
-- [ ] Installateur (Calamares ou script) pour installer Nashi OS sur disque
+- [ ] **nashi-install** : installateur de Nashi OS sur disque, app Nashi
+      (pas Calamares). Première étape : choix de la langue
 - [ ] Intégration continue : compilation et tests à chaque envoi
 - [ ] **[C]** Corriger `Binding loop` sur un dialogue de Files
       (`apps/files/qml/Main.qml`)
@@ -330,7 +331,8 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
             Archive, Disques, USB, Terminal, Fichiers, Réglages
       - [x] Shell (lanceur, dock, panneaux, écran de verrouillage)
       - [x] Fichiers `.desktop` (nom générique, commentaire, mots-clés)
-      - [ ] Langue de l'ISO live
+      - [x] Langue de l'ISO live : anglais par défaut (`C.UTF-8`), la
+            langue se choisit dans nashi-install
 - [ ] Accessibilité : navigation au clavier et lecteur d'écran, surtout dans le shell
 - [ ] Découper les gros fichiers (`terminalwindow.cpp`, `apps/files/qml/Main.qml`)
 - [ ] Mesurer la mémoire et le démarrage, surtout le fond animé WebEngine

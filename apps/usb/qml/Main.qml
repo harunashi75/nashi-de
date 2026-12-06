@@ -22,11 +22,11 @@ NWindow {
         if (seconds < 60)
             return seconds + " s"
         const minutes = Math.floor(seconds / 60)
-        return minutes < 60 ? minutes + " min " + (seconds % 60) + " s"
-            : Math.floor(minutes / 60) + " h " + (minutes % 60) + " min"
+        return minutes < 60 ? qsTr("%1 min %2 s").arg(minutes).arg(seconds % 60)
+            : qsTr("%1 h %2 min").arg(Math.floor(minutes / 60)).arg(minutes % 60)
     }
 
-    title: "Clé USB"
+    title: qsTr("Clé USB")
     iconSource: "qrc:/nashi/icons/org.nashi.Usb.svg"
     glyphSource: "qrc:/qt/qml/NashiKit/icons/app-usb.svg"
     width: 640
@@ -38,7 +38,7 @@ NWindow {
     NFileDialog {
         id: imageDialog
 
-        title: "Choisir une image"
+        title: qsTr("Choisir une image")
         width: Math.min(720, window.width - 40)
         height: Math.min(520, window.height - 40)
         patterns: ["*.iso", "*.img", "*.raw", "*.bin"]
@@ -68,7 +68,7 @@ NWindow {
 
         iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
         flat: true
-        Accessible.name: "Menu de Clé USB"
+        Accessible.name: qsTr("Menu de Clé USB")
         onClicked: appMenu.visible ? appMenu.close() : appMenu.popup(menuButton, width - appMenu.width, height + 8)
     }
 
@@ -78,11 +78,11 @@ NWindow {
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
 
         NMenuItem {
-            text: "Choisir une image…"
+            text: qsTr("Choisir une image…")
             enabled: !window.session.running
             onTriggered: { window.page = "write"; imageDialog.openFor("open", "") }
         }
-        NMenuItem { text: "Actualiser"; onTriggered: window.client.refresh() }
+        NMenuItem { text: qsTr("Actualiser"); onTriggered: window.client.refresh() }
     }
 
     Flickable {
@@ -108,8 +108,8 @@ NWindow {
                 implicitWidth: 320
                 enabled: !window.session.running
                 options: [
-                    { value: "write", text: "Écrire une image" },
-                    { value: "format", text: "Formater" }
+                    { value: "write", text: qsTr("Écrire une image") },
+                    { value: "format", text: qsTr("Formater") }
                 ]
                 current: window.page
                 onActivated: value => {
@@ -166,14 +166,14 @@ NWindow {
 
                         Text {
                             Layout.fillWidth: true
-                            text: Math.round(window.session.progress * 100) + " %"
+                            text: qsTr("%1 %").arg(Math.round(window.session.progress * 100))
                                 + (window.session.speed > 0 ? " · " + window.client.formatSize(window.session.speed) + "/s" : "")
-                                + (window.session.remaining >= 0 ? " · " + window.duration(window.session.remaining) + " restantes" : "")
+                                + (window.session.remaining >= 0 ? " · " + qsTr("%1 restantes").arg(window.duration(window.session.remaining)) : "")
                             color: Theme.mutedTextColor
                             font.pixelSize: Theme.fontSmall
                         }
                         NButton {
-                            text: "Annuler"
+                            text: qsTr("Annuler")
                             onClicked: window.session.cancel()
                         }
                     }
@@ -184,11 +184,11 @@ NWindow {
                         Item { Layout.fillWidth: true }
                         NButton {
                             visible: window.session.state === "done" && window.targetInfo.ejectable === true
-                            text: "Éjecter la clé"
+                            text: qsTr("Éjecter la clé")
                             onClicked: window.session.eject()
                         }
                         NButton {
-                            text: "OK"
+                            text: qsTr("OK")
                             onClicked: window.session.reset()
                         }
                     }
@@ -207,9 +207,10 @@ NWindow {
                 onChooseImage: imageDialog.openFor("open", "")
                 onWriteRequested: {
                     const verify = writePage.verify
-                    confirm.ask("Écrire l'image sur la clé ?", "Toutes les données de « " + window.targetInfo.name + " » ("
-                        + window.client.formatSize(window.targetInfo.size) + ", " + window.targetInfo.device
-                        + ") seront effacées et remplacées par " + window.session.image.name + ".", [])
+                    confirm.ask(qsTr("Écrire l'image sur la clé ?"),
+                        qsTr("Toutes les données de « %1 » (%2, %3) seront effacées et remplacées par %4.")
+                            .arg(window.targetInfo.name).arg(window.client.formatSize(window.targetInfo.size))
+                            .arg(window.targetInfo.device).arg(window.session.image.name), [])
                     confirm.pending = () => window.session.write(window.target, verify)
                 }
             }
@@ -224,9 +225,10 @@ NWindow {
                 target: window.target
                 onTargetPicked: path => window.target = path
                 onFormatRequested: {
-                    confirm.ask("Formater la clé ?", "Toutes les données de « " + window.targetInfo.name + " » ("
-                        + window.client.formatSize(window.targetInfo.size) + ", " + window.targetInfo.device
-                        + ") seront effacées.", [])
+                    confirm.ask(qsTr("Formater la clé ?"),
+                        qsTr("Toutes les données de « %1 » (%2, %3) seront effacées.")
+                            .arg(window.targetInfo.name).arg(window.client.formatSize(window.targetInfo.size))
+                            .arg(window.targetInfo.device), [])
                     const fs = formatPage.filesystem
                     const table = formatPage.table
                     const label = formatPage.label

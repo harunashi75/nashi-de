@@ -21,10 +21,10 @@ ColumnLayout {
     signal formatRequested()
 
     readonly property var filesystems: [
-        { value: "vfat", text: "FAT32 (tous les appareils, fichiers jusqu'à 4 Go)" },
-        { value: "exfat", text: "exFAT (tous systèmes, gros fichiers)" },
-        { value: "ntfs", text: "NTFS (Windows)" },
-        { value: "ext4", text: "ext4 (Linux)" }
+        { value: "vfat", text: qsTr("FAT32 (tous les appareils, fichiers jusqu'à 4 Go)") },
+        { value: "exfat", text: qsTr("exFAT (tous systèmes, gros fichiers)") },
+        { value: "ntfs", text: qsTr("NTFS (Windows)") },
+        { value: "ext4", text: qsTr("ext4 (Linux)") }
     ].filter(item => client.canFormat(item.value))
 
     spacing: 12
@@ -33,7 +33,7 @@ ColumnLayout {
         Layout.fillWidth: true
 
         Text {
-            text: "Clé USB"
+            text: qsTr("Clé USB")
             color: Theme.mutedTextColor
             font.pixelSize: 13
             font.weight: Font.DemiBold
@@ -51,7 +51,7 @@ ColumnLayout {
     NCard {
         Layout.fillWidth: true
 
-        Text { text: "Système de fichiers"; color: Theme.mutedTextColor; font.pixelSize: Theme.fontSmall }
+        Text { text: qsTr("Système de fichiers"); color: Theme.mutedTextColor; font.pixelSize: Theme.fontSmall }
         NComboBox {
             id: fsBox
 
@@ -60,10 +60,10 @@ ColumnLayout {
             model: page.filesystems
             textRole: "text"
             valueRole: "value"
-            Accessible.name: "Système de fichiers"
+            Accessible.name: qsTr("Système de fichiers")
         }
 
-        Text { text: "Nom de la clé"; color: Theme.mutedTextColor; font.pixelSize: Theme.fontSmall }
+        Text { text: qsTr("Nom de la clé"); color: Theme.mutedTextColor; font.pixelSize: Theme.fontSmall }
         NTextField {
             id: nameField
 
@@ -71,11 +71,11 @@ ColumnLayout {
             inCard: true
             enabled: !page.session.running
             maximumLength: fsBox.currentValue === "vfat" ? 11 : 32
-            placeholderText: "Sans nom"
-            Accessible.name: "Nom de la clé"
+            placeholderText: qsTr("Sans nom")
+            Accessible.name: qsTr("Nom de la clé")
         }
 
-        Text { text: "Table de partitions"; color: Theme.mutedTextColor; font.pixelSize: Theme.fontSmall }
+        Text { text: qsTr("Table de partitions"); color: Theme.mutedTextColor; font.pixelSize: Theme.fontSmall }
         NSegmented {
             id: tableChoice
 
@@ -83,8 +83,8 @@ ColumnLayout {
             enabled: !page.session.running
             current: "dos"
             options: [
-                { value: "dos", text: "MBR (le plus compatible)" },
-                { value: "gpt", text: "GPT" }
+                { value: "dos", text: qsTr("MBR (le plus compatible)") },
+                { value: "gpt", text: qsTr("GPT") }
             ]
             onActivated: value => current = value
         }
@@ -94,7 +94,7 @@ ColumnLayout {
         Layout.alignment: Qt.AlignRight
         primary: true
         enabled: page.ready
-        text: "Formater la clé…"
+        text: qsTr("Formater la clé…")
         onClicked: page.formatRequested()
     }
 }

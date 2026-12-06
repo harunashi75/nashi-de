@@ -38,6 +38,9 @@ target_link_libraries(nashi-usb PRIVATE
     Qt6::Quick Qt6::QuickControls2 Qt6::Concurrent
 )
 
+# nashi-disks-core : messages du client UDisks partagé avec Disques
+nashi_add_translations(nashi-usb nashi-usb-core nashi-disks-core)
+
 configure_file(org.nashi.Usb.desktop.in org.nashi.Usb.desktop @ONLY)
 install(TARGETS nashi-usb RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.nashi.Usb.desktop" DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)

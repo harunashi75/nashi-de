@@ -18,7 +18,7 @@ ColumnLayout {
 
     readonly property var entries: session.targets.map(target => ({
         path: target.path,
-        text: (target.name || "Clé USB") + " — " + client.formatSize(target.size) + " (" + target.device + ")"
+        text: (target.name || qsTr("Clé USB")) + " — " + client.formatSize(target.size) + " (" + target.device + ")"
     }))
 
     function sync() {
@@ -48,12 +48,12 @@ ColumnLayout {
             enabled: !picker.locked && picker.entries.length > 0
             model: picker.entries
             textRole: "text"
-            displayText: picker.entries.length === 0 ? "Aucune clé USB branchée" : currentText
-            Accessible.name: "Clé USB"
+            displayText: picker.entries.length === 0 ? qsTr("Aucune clé USB branchée") : currentText
+            Accessible.name: qsTr("Clé USB")
             onActivated: index => picker.picked(picker.entries[index].path)
         }
         NButton {
-            text: "Actualiser"
+            text: qsTr("Actualiser")
             enabled: !picker.locked
             onClicked: picker.client.refresh()
         }
@@ -62,7 +62,7 @@ ColumnLayout {
     Text {
         Layout.fillWidth: true
         visible: picker.entries.length === 0
-        text: "Branchez une clé USB : elle apparaît ici toute seule."
+        text: qsTr("Branchez une clé USB : elle apparaît ici toute seule.")
         color: Theme.mutedTextColor
         font.pixelSize: Theme.fontSmall
         wrapMode: Text.Wrap

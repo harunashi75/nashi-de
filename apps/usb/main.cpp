@@ -1,3 +1,4 @@
+#include "translations.h"
 #include "udisksclient.h"
 #include "usbsession.h"
 
@@ -16,16 +17,17 @@ int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("nashi-usb"));
-    app.setApplicationDisplayName(QStringLiteral("Clé USB"));
     app.setOrganizationName(QStringLiteral("Nashi"));
     app.setDesktopFileName(QStringLiteral("org.nashi.Usb"));
     app.setWindowIcon(QIcon(QStringLiteral(":/nashi/icons/org.nashi.Usb.svg")));
     QQuickStyle::setStyle(QStringLiteral("Basic"));
+    Nashi::loadTranslations(app, QStringLiteral("nashi-usb"));
+    app.setApplicationDisplayName(QCoreApplication::translate("main", "Clé USB"));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Écrit une image ISO sur une clé USB, ou formate une clé"));
+    parser.setApplicationDescription(QCoreApplication::translate("main", "Écrit une image ISO sur une clé USB, ou formate une clé"));
     parser.addHelpOption();
-    parser.addPositionalArgument(QStringLiteral("image"), QStringLiteral("Image à écrire."),
+    parser.addPositionalArgument(QStringLiteral("image"), QCoreApplication::translate("main", "Image à écrire."),
                                  QStringLiteral("[image]"));
     parser.process(app);
 

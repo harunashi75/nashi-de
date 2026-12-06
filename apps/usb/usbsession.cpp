@@ -185,17 +185,17 @@ void UsbSession::openDevice(const QString &block, const QString &mode, int flags
         QDBusPendingReply<QDBusUnixFileDescriptor> reply = *call;
         if (reply.isError() || !reply.value().isValid()) {
             const QString error = reply.isError() && reply.error().name().endsWith(QLatin1String("NotAuthorizedDismissed"))
-                ? QStringLiteral("Action annulée.")
+                ? tr("Action annulée.")
                 : reply.isError() && reply.error().name().endsWith(QLatin1String("DeviceBusy"))
-                    ? QStringLiteral("La clé est utilisée par un autre programme.")
-                    : QStringLiteral("La clé ne peut pas être ouverte : ") + reply.error().message();
+                    ? tr("La clé est utilisée par un autre programme.")
+                    : tr("La clé ne peut pas être ouverte : %1").arg(reply.error().message());
             setState(QStringLiteral("failed"), error);
             return;
         }
         // Une copie qui survit à la réponse : le thread de travail la ferme
         const int fd = ::fcntl(reply.value().fileDescriptor(), F_DUPFD_CLOEXEC, 0);
         if (fd < 0) {
-            setState(QStringLiteral("failed"), QStringLiteral("La clé ne peut pas être ouverte."));
+            setState(QStringLiteral("failed"), tr("La clé ne peut pas être ouverte."));
             return;
         }
         then(fd);
@@ -210,7 +210,7 @@ void UsbSession::write(const QString &drive, bool verify)
     const QVariantMap entry = m_client->drive(drive);
     const QString block = entry.value(QStringLiteral("blockPath")).toString();
     if (block.isEmpty() || !fits(drive)) {
-        setState(QStringLiteral("failed"), QStringLiteral("L'image est plus grande que la clé."));
+        setState(QStringLiteral("failed"), tr("L'image est plus grande que la clé."));
         return;
     }
     m_targetPath = drive;
@@ -220,7 +220,7 @@ void UsbSession::write(const QString &drive, bool verify)
     m_speed = 0;
     m_remaining = -1;
     emit progressChanged();
-    setState(QStringLiteral("preparing"), QStringLiteral("Démontage de la clé…"));
+    setState(QStringLiteral("preparing"), tr("Démontage de la clé…"));
     m_client->unmountAll(drive, [this, block] { startWriting(block); });
 }
 
@@ -235,7 +235,7 @@ void UsbSession::startWriting(const QString &block)
         m_lastDone = 0;
         m_lastTime = QDateTime::currentMSecsSinceEpoch();
         m_speed = 0;
-        setState(QStringLiteral("writing"), QStringLiteral("Écriture de l'image…"));
+        setState(QStringLiteral("writing"), tr("Écriture de l'image…"));
         m_timer.start();
         m_watcher.disconnect(this);
         connect(&m_watcher, &QFutureWatcher<ImageIo::Result>::finished, this, [this, block] {
@@ -259,7 +259,7 @@ void UsbSession::startVerifying(const QString &block)
         m_lastDone = 0;
         m_lastTime = QDateTime::currentMSecsSinceEpoch();
         m_speed = 0;
-        setState(QStringLiteral("verifying"), QStringLiteral("Vérification des données écrites…"));
+        setState(QStringLiteral("verifying"), tr("Vérification des données écrites…"));
         m_timer.start();
         m_watcher.disconnect(this);
         connect(&m_watcher, &QFutureWatcher<ImageIo::Result>::finished, this, [this, block] {
@@ -279,8 +279,8 @@ void UsbSession::finishStep(const ImageIo::Result &result, bool wasWriting, cons
     m_timer.stop();
     if (result.cancelled) {
         setState(QStringLiteral("failed"), wasWriting
-            ? QStringLiteral("Écriture annulée : la clé est à moitié écrite, elle doit être reformatée.")
-            : QStringLiteral("Vérification annulée."));
+            ? tr("Écriture annulée : la clé est à moitié écrite, elle doit être reformatée.")
+            : tr("Vérification annulée."));
         return;
     }
     if (!result.ok) {
@@ -294,8 +294,8 @@ void UsbSession::finishStep(const ImageIo::Result &result, bool wasWriting, cons
     m_progress = 1;
     emit progressChanged();
     setState(QStringLiteral("done"), m_verify
-        ? QStringLiteral("Image écrite et vérifiée. Vous pouvez retirer la clé.")
-        : QStringLiteral("Image écrite. Vous pouvez retirer la clé."));
+        ? tr("Image écrite et vérifiée. Vous pouvez retirer la clé.")
+        : tr("Image écrite. Vous pouvez retirer la clé."));
     m_client->refresh();
 }
 
@@ -306,6 +306,6 @@ void UsbSession::format(const QString &drive, const QString &table, const QStrin
         return;
     m_targetPath = drive;
     m_formatting = true;
-    setState(QStringLiteral("preparing"), QStringLiteral("Formatage…"));
+    setState(QStringLiteral("preparing"), tr("Formatage…"));
     m_client->formatWholeDrive(drive, table, filesystem, label);
 }

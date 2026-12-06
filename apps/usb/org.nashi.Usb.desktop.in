@@ -1,10 +1,14 @@
 [Desktop Entry]
 Type=Application
-Name=Clé USB
-GenericName=Créateur de clé USB
-Comment=Écrire une image ISO sur une clé USB ou formater une clé
+Name=USB Key
+Name[fr]=Clé USB
+GenericName=USB Key Maker
+GenericName[fr]=Créateur de clé USB
+Comment=Write an ISO image to a USB key or format a key
+Comment[fr]=Écrire une image ISO sur une clé USB ou formater une clé
 Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-usb %f
 Icon=org.nashi.Usb
 Categories=System;Filesystem;Utility;Qt;
-Keywords=usb;clé;iso;image;bootable;amorçable;flash;mint-stick;
+Keywords=usb;key;stick;iso;image;bootable;flash;
+Keywords[fr]=usb;clé;iso;image;bootable;amorçable;flash;mint-stick;
 StartupWMClass=nashi-usb

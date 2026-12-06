@@ -1,5 +1,6 @@
 #include "imageio.h"
 
+#include <QCoreApplication>
 #include <QFileInfo>
 #include <QStringList>
 
@@ -49,7 +50,7 @@ struct Descriptor
 
 QString errnoText(const QString &what)
 {
-    return what + QStringLiteral(" : ") + QString::fromLocal8Bit(strerror(errno));
+    return QCoreApplication::translate("ImageIo", "%1 : %2").arg(what, QString::fromLocal8Bit(strerror(errno)));
 }
 
 // Lit jusqu'à `size` octets ; moins seulement en fin de fichier
@@ -107,17 +108,17 @@ QVariantMap inspect(const QString &path)
     info.insert(QStringLiteral("warning"), QString());
 
     if (!file.isFile() || !file.isReadable()) {
-        info.insert(QStringLiteral("warning"), QStringLiteral("Ce fichier ne peut pas être lu."));
+        info.insert(QStringLiteral("warning"), QCoreApplication::translate("ImageIo", "Ce fichier ne peut pas être lu."));
         return info;
     }
     if (file.size() < 512) {
-        info.insert(QStringLiteral("warning"), QStringLiteral("Ce fichier est trop petit pour être une image disque."));
+        info.insert(QStringLiteral("warning"), QCoreApplication::translate("ImageIo", "Ce fichier est trop petit pour être une image disque."));
         return info;
     }
 
     Descriptor source(::open(file.absoluteFilePath().toLocal8Bit().constData(), O_RDONLY | O_CLOEXEC));
     if (source.fd < 0) {
-        info.insert(QStringLiteral("warning"), QStringLiteral("Ce fichier ne peut pas être lu."));
+        info.insert(QStringLiteral("warning"), QCoreApplication::translate("ImageIo", "Ce fichier ne peut pas être lu."));
         return info;
     }
     char head[0x8800] = {};
@@ -132,7 +133,7 @@ QVariantMap inspect(const QString &path)
     for (const QByteArray &magic : packed) {
         if (bytes.startsWith(magic)) {
             info.insert(QStringLiteral("warning"),
-                QStringLiteral("Cette image est compressée : décompressez-la avant de l'écrire."));
+                QCoreApplication::translate("ImageIo", "Cette image est compressée : décompressez-la avant de l'écrire."));
             return info;
         }
     }
@@ -146,12 +147,11 @@ QVariantMap inspect(const QString &path)
         info.insert(QStringLiteral("label"), trimmedText(bytes.mid(0x8028, 32)));
         if (!bootSector) {
             info.insert(QStringLiteral("warning"),
-                QStringLiteral("Cette ISO n'est pas hybride : copiée telle quelle, la clé risque de ne pas démarrer "
-                               "(c'est le cas des ISO de Windows)."));
+                QCoreApplication::translate("ImageIo", "Cette ISO n'est pas hybride : copiée telle quelle, la clé risque de ne pas démarrer (c'est le cas des ISO de Windows)."));
         }
     } else if (!bootSector) {
         info.insert(QStringLiteral("warning"),
-            QStringLiteral("Aucun secteur de démarrage trouvé : vérifiez que c'est bien une image disque."));
+            QCoreApplication::translate("ImageIo", "Aucun secteur de démarrage trouvé : vérifiez que c'est bien une image disque."));
     }
     return info;
 }
@@ -161,12 +161,12 @@ Result write(const QString &source, int fd, const std::atomic_bool &cancel, cons
     Result result;
     Descriptor input(::open(source.toLocal8Bit().constData(), O_RDONLY | O_CLOEXEC));
     if (input.fd < 0) {
-        result.error = errnoText(QStringLiteral("Lecture de l'image impossible"));
+        result.error = errnoText(QCoreApplication::translate("ImageIo", "Lecture de l'image impossible"));
         return result;
     }
     Buffer buffer(ChunkSize);
     if (!buffer.data) {
-        result.error = QStringLiteral("Mémoire insuffisante.");
+        result.error = QCoreApplication::translate("ImageIo", "Mémoire insuffisante.");
         return result;
     }
 
@@ -180,15 +180,15 @@ Result write(const QString &source, int fd, const std::atomic_bool &cancel, cons
         }
         const ssize_t count = readFully(input.fd, buffer.bytes(), ChunkSize);
         if (count < 0) {
-            result.error = errnoText(QStringLiteral("Lecture de l'image impossible"));
+            result.error = errnoText(QCoreApplication::translate("ImageIo", "Lecture de l'image impossible"));
             return result;
         }
         if (count == 0)
             break;
         if (!writeFully(fd, buffer.bytes(), size_t(count))) {
             result.error = errno == ENOSPC
-                ? QStringLiteral("La clé est trop petite pour cette image.")
-                : errnoText(QStringLiteral("Écriture impossible"));
+                ? QCoreApplication::translate("ImageIo", "La clé est trop petite pour cette image.")
+                : errnoText(QCoreApplication::translate("ImageIo", "Écriture impossible"));
             return result;
         }
         written += count;
@@ -196,7 +196,7 @@ Result write(const QString &source, int fd, const std::atomic_bool &cancel, cons
         // Sans cela, le cache avalerait tout et la barre sauterait à 100 %
         if (sinceSync >= SyncEvery) {
             if (::fdatasync(fd) != 0 && errno != EINVAL) {
-                result.error = errnoText(QStringLiteral("Écriture impossible"));
+                result.error = errnoText(QCoreApplication::translate("ImageIo", "Écriture impossible"));
                 return result;
             }
             sinceSync = 0;
@@ -206,7 +206,7 @@ Result write(const QString &source, int fd, const std::atomic_bool &cancel, cons
     }
 
     if (::fdatasync(fd) != 0 && errno != EINVAL) {
-        result.error = errnoText(QStringLiteral("Écriture impossible"));
+        result.error = errnoText(QCoreApplication::translate("ImageIo", "Écriture impossible"));
         return result;
     }
     result.ok = true;
@@ -219,17 +219,17 @@ Result verify(const QString &source, int fd, const std::atomic_bool &cancel, con
     Result result;
     Descriptor input(::open(source.toLocal8Bit().constData(), O_RDONLY | O_CLOEXEC));
     if (input.fd < 0) {
-        result.error = errnoText(QStringLiteral("Lecture de l'image impossible"));
+        result.error = errnoText(QCoreApplication::translate("ImageIo", "Lecture de l'image impossible"));
         return result;
     }
     if (::lseek(fd, 0, SEEK_SET) < 0 && errno != ESPIPE) {
-        result.error = errnoText(QStringLiteral("Relecture impossible"));
+        result.error = errnoText(QCoreApplication::translate("ImageIo", "Relecture impossible"));
         return result;
     }
     Buffer expected(ChunkSize);
     Buffer actual(ChunkSize);
     if (!expected.data || !actual.data) {
-        result.error = QStringLiteral("Mémoire insuffisante.");
+        result.error = QCoreApplication::translate("ImageIo", "Mémoire insuffisante.");
         return result;
     }
 
@@ -242,7 +242,7 @@ Result verify(const QString &source, int fd, const std::atomic_bool &cancel, con
         }
         const ssize_t count = readFully(input.fd, expected.bytes(), ChunkSize);
         if (count < 0) {
-            result.error = errnoText(QStringLiteral("Lecture de l'image impossible"));
+            result.error = errnoText(QCoreApplication::translate("ImageIo", "Lecture de l'image impossible"));
             return result;
         }
         if (count == 0)
@@ -252,12 +252,11 @@ Result verify(const QString &source, int fd, const std::atomic_bool &cancel, con
         const size_t span = (size_t(count) + 4095) & ~size_t(4095);
         const ssize_t got = readFully(fd, actual.bytes(), span);
         if (got < 0) {
-            result.error = errnoText(QStringLiteral("Relecture impossible"));
+            result.error = errnoText(QCoreApplication::translate("ImageIo", "Relecture impossible"));
             return result;
         }
         if (got < count || memcmp(expected.bytes(), actual.bytes(), size_t(count)) != 0) {
-            result.error = QStringLiteral("La clé ne contient pas les mêmes données que l'image : "
-                                          "l'écriture a échoué (clé défectueuse ?).");
+            result.error = QCoreApplication::translate("ImageIo", "La clé ne contient pas les mêmes données que l'image : l'écriture a échoué (clé défectueuse ?).");
             result.bytes = checked;
             return result;
         }

@@ -27,7 +27,7 @@ ColumnLayout {
         Layout.fillWidth: true
 
         Text {
-            text: "1. Image"
+            text: qsTr("1. Image")
             color: Theme.mutedTextColor
             font.pixelSize: 13
             font.weight: Font.DemiBold
@@ -57,7 +57,7 @@ ColumnLayout {
                 Text {
                     Layout.fillWidth: true
                     textFormat: Text.PlainText
-                    text: page.session.hasImage ? page.image.name : "Aucune image choisie"
+                    text: page.session.hasImage ? page.image.name : qsTr("Aucune image choisie")
                     color: Theme.textColor
                     font.pixelSize: 14
                     font.weight: Font.DemiBold
@@ -67,16 +67,16 @@ ColumnLayout {
                     Layout.fillWidth: true
                     textFormat: Text.PlainText
                     text: page.session.hasImage
-                        ? [page.image.kind === "iso" ? "ISO" : "Image disque", page.image.label,
+                        ? [page.image.kind === "iso" ? "ISO" : qsTr("Image disque"), page.image.label,
                            page.client.formatSize(page.image.size)].filter(x => x).join(" · ")
-                        : "Une ISO de distribution Linux, ou une image disque (.img)."
+                        : qsTr("Une ISO de distribution Linux, ou une image disque (.img).")
                     color: Theme.mutedTextColor
                     font.pixelSize: Theme.fontSmall
                     elide: Text.ElideRight
                 }
             }
             NButton {
-                text: page.session.hasImage ? "Changer…" : "Choisir une image…"
+                text: page.session.hasImage ? qsTr("Changer…") : qsTr("Choisir une image…")
                 primary: !page.session.hasImage
                 enabled: !page.session.running
                 onClicked: page.chooseImage()
@@ -98,7 +98,7 @@ ColumnLayout {
         Layout.fillWidth: true
 
         Text {
-            text: "2. Clé USB"
+            text: qsTr("2. Clé USB")
             color: Theme.mutedTextColor
             font.pixelSize: 13
             font.weight: Font.DemiBold
@@ -114,7 +114,7 @@ ColumnLayout {
         Text {
             Layout.fillWidth: true
             visible: page.session.hasImage && page.target !== "" && !page.fits
-            text: "Cette clé est plus petite que l'image."
+            text: qsTr("Cette clé est plus petite que l'image.")
             color: Theme.dangerColor
             font.pixelSize: Theme.fontSmall
         }
@@ -131,10 +131,10 @@ ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 2
 
-                Text { text: "Vérifier après l'écriture"; color: Theme.textColor; font.pixelSize: 13 }
+                Text { text: qsTr("Vérifier après l'écriture"); color: Theme.textColor; font.pixelSize: 13 }
                 Text {
                     Layout.fillWidth: true
-                    text: "Relit la clé et la compare à l'image : plus long, mais une clé défectueuse est repérée."
+                    text: qsTr("Relit la clé et la compare à l'image : plus long, mais une clé défectueuse est repérée.")
                     color: Theme.mutedTextColor
                     font.pixelSize: Theme.fontCaption
                     wrapMode: Text.Wrap
@@ -143,7 +143,7 @@ ColumnLayout {
             NSwitch {
                 checked: page.verify
                 enabled: !page.session.running
-                Accessible.name: "Vérifier après l'écriture"
+                Accessible.name: qsTr("Vérifier après l'écriture")
                 onToggled: value => page.verify = value
             }
         }
@@ -153,7 +153,7 @@ ColumnLayout {
         Layout.alignment: Qt.AlignRight
         primary: true
         enabled: page.ready
-        text: "Écrire sur la clé…"
+        text: qsTr("Écrire sur la clé…")
         onClicked: page.writeRequested()
     }
 }

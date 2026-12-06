@@ -52,6 +52,7 @@ private:
     void showSettings();
     void applyViewSettings(TerminalPage *page);
     void zoom(int step);
+    void addZoomRow();
     void toggleMenu();
     void showContextMenu(const QPoint &globalPosition);
     void clearMenu();
@@ -99,6 +100,12 @@ private:
     QString m_shell;
     int m_fontSize = 13;
     int m_zoom = 0;
+    QString m_fontFamily;
+    int m_lineSpacing = 2;
+    int m_cursorStyle = 0;
+    bool m_cursorBlink = false;
+    bool m_copyOnSelect = false;
+    bool m_middlePaste = true;
     int m_historyLimit = 10000;
     bool m_notifications = true;
     bool m_shellFailed = false;

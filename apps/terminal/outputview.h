@@ -9,6 +9,7 @@
 #include <vterm.h>
 
 class QInputEvent;
+class QTimer;
 
 class OutputView final : public QAbstractScrollArea
 {
@@ -22,6 +23,13 @@ public:
     void feed(const QByteArray &bytes);
     void clearHistory();
     void setFontSize(int pixels);
+    void setFontFamily(const QString &family);
+    void setLineSpacing(int pixels);
+    // 0 = suit le programme, 1 = bloc, 2 = souligné, 3 = barre
+    void setCursorStyle(int style);
+    void setCursorBlink(bool blink);
+    void setCopyOnSelect(bool enabled) { m_copyOnSelect = enabled; }
+    void setMiddleClickPaste(bool enabled) { m_middlePaste = enabled; }
     void setHistoryLimit(int lines);
     bool findText(const QString &text, bool backwards, bool restart = false);
     void clearSearch();
@@ -40,6 +48,7 @@ signals:
     void sizeChanged(int columns, int rows);
     void alternateScreenChanged();
     void bell();
+    void zoomRequested(int step);
     void linkActivated(const QUrl &url);
     void contextMenuRequested(const QPoint &globalPosition);
 
@@ -64,6 +73,8 @@ private:
     QString rowText(int row, QList<int> &columns) const;
     QUrl linkAt(const QPoint &cell) const;
     void scrollToBottom();
+    void updateMetrics();
+    int effectiveCursorShape() const;
     QColor color(VTermColor value) const;
     VTermScreenCell cellAt(int row, int column) const;
     QPoint cellPosition(const QPointF &point) const;
@@ -84,6 +95,15 @@ private:
     int m_mouseMode = VTERM_PROP_MOUSE_NONE;
     int m_mouseButton = 0;
     int m_cursorShape = VTERM_PROP_CURSORSHAPE_BLOCK;
+    QString m_fontFamily;
+    int m_fontSize = 13;
+    int m_lineSpacing = 2;
+    int m_cursorStyle = 0;
+    bool m_cursorBlink = false;
+    bool m_blinkOn = true;
+    bool m_copyOnSelect = false;
+    bool m_middlePaste = true;
+    QTimer *m_blinkTimer = nullptr;
     bool m_alternate = false;
     bool m_alternateChanged = false;
     bool m_cursorVisible = true;

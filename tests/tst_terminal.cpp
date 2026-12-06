@@ -331,7 +331,7 @@ void TerminalTest::savesSettings()
         auto *buttons = dialog->findChild<QDialogButtonBox *>();
         const auto spinBoxes = dialog->findChildren<QSpinBox *>();
         const auto checkBoxes = dialog->findChildren<QCheckBox *>();
-        if (!path || !buttons || spinBoxes.size() != 2 || checkBoxes.size() != 1) {
+        if (!path || !buttons || spinBoxes.size() != 3 || checkBoxes.size() != 4) {
             dialog->reject();
             return;
         }
@@ -340,8 +340,8 @@ void TerminalTest::savesSettings()
         rejectedInvalidPath = dialog->isVisible();
         path->setText(bash);
         spinBoxes[0]->setValue(19);
-        spinBoxes[1]->setValue(1234);
-        checkBoxes[0]->setChecked(false);
+        spinBoxes[2]->setValue(1234);
+        checkBoxes[3]->setChecked(false);
         buttons->button(QDialogButtonBox::Save)->click();
     });
     settings->click();

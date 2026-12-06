@@ -9,6 +9,7 @@
 #include <QPainter>
 #include <QRegularExpression>
 #include <QScrollBar>
+#include <QTimer>
 
 #include <algorithm>
 #include <iterator>
@@ -275,15 +276,77 @@ void OutputView::resizeEvent(QResizeEvent *event)
 
 void OutputView::setFontSize(int pixels)
 {
+    m_fontSize = pixels;
+    updateMetrics();
+}
+
+void OutputView::setFontFamily(const QString &family)
+{
+    if (m_fontFamily == family)
+        return;
+    m_fontFamily = family;
+    updateMetrics();
+}
+
+void OutputView::setLineSpacing(int pixels)
+{
+    pixels = qBound(0, pixels, 12);
+    if (m_lineSpacing == pixels)
+        return;
+    m_lineSpacing = pixels;
+    updateMetrics();
+}
+
+void OutputView::updateMetrics()
+{
     QFont fixed = QFontDatabase::systemFont(QFontDatabase::FixedFont);
-    fixed.setPixelSize(pixels);
+    if (!m_fontFamily.isEmpty())
+        fixed.setFamily(m_fontFamily);
+    fixed.setPixelSize(m_fontSize);
     setFont(fixed);
     const QFontMetrics metrics(fixed);
     m_cellWidth = qMax(1, metrics.horizontalAdvance(QLatin1Char('M')));
-    m_cellHeight = metrics.height() + 2;
-    m_baseline = metrics.ascent() + 1;
+    m_cellHeight = metrics.height() + m_lineSpacing;
+    m_baseline = metrics.ascent() + 1 + m_lineSpacing / 2;
     resizeGrid();
     viewport()->update();
+}
+
+void OutputView::setCursorStyle(int style)
+{
+    m_cursorStyle = qBound(0, style, 3);
+    viewport()->update();
+}
+
+void OutputView::setCursorBlink(bool blink)
+{
+    m_cursorBlink = blink;
+    m_blinkOn = true;
+    if (blink && !m_blinkTimer) {
+        m_blinkTimer = new QTimer(this);
+        m_blinkTimer->setInterval(530);
+        connect(m_blinkTimer, &QTimer::timeout, this, [this] {
+            m_blinkOn = !m_blinkOn;
+            viewport()->update();
+        });
+    }
+    if (m_blinkTimer) {
+        if (blink && hasFocus())
+            m_blinkTimer->start();
+        else
+            m_blinkTimer->stop();
+    }
+    viewport()->update();
+}
+
+int OutputView::effectiveCursorShape() const
+{
+    switch (m_cursorStyle) {
+    case 1: return VTERM_PROP_CURSORSHAPE_BLOCK;
+    case 2: return VTERM_PROP_CURSORSHAPE_UNDERLINE;
+    case 3: return VTERM_PROP_CURSORSHAPE_BAR_LEFT;
+    default: return m_cursorShape;
+    }
 }
 
 void OutputView::resizeGrid()
@@ -392,7 +455,8 @@ void OutputView::paintEvent(QPaintEvent *event)
     painter.fillRect(event->rect(), m_background);
     VTermPos cursor {};
     vterm_state_get_cursorpos(m_state, &cursor);
-    const bool showCursor = m_cursorVisible && m_scrollRow == historySize();
+    const bool showCursor = m_cursorVisible && m_scrollRow == historySize() && (m_blinkOn || !hasFocus());
+    const int cursorShape = effectiveCursorShape();
 
     for (int row = 0; row < m_rows; ++row) {
         const int y = Padding + row * m_cellHeight;
@@ -412,7 +476,7 @@ void OutputView::paintEvent(QPaintEvent *event)
             const bool atCursor = showCursor && cursor.row == row && cursor.col == col;
             if (m_searchMatch.contains(col, m_scrollRow + row)
                 || selected(m_scrollRow + row, col) || (span == 2 && selected(m_scrollRow + row, col + 1))
-                || (atCursor && hasFocus() && m_cursorShape == VTERM_PROP_CURSORSHAPE_BLOCK)) {
+                || (atCursor && hasFocus() && cursorShape == VTERM_PROP_CURSORSHAPE_BLOCK)) {
                 fg = m_background;
                 bg = m_accent;
             }
@@ -438,9 +502,9 @@ void OutputView::paintEvent(QPaintEvent *event)
                 if (!hasFocus()) {
                     painter.setPen(m_accent);
                     painter.drawRect(rect.adjusted(0, 0, -1, -1));
-                } else if (m_cursorShape == VTERM_PROP_CURSORSHAPE_UNDERLINE) {
+                } else if (cursorShape == VTERM_PROP_CURSORSHAPE_UNDERLINE) {
                     painter.fillRect(rect.left(), rect.bottom() - 1, rect.width(), 2, m_accent);
-                } else if (m_cursorShape == VTERM_PROP_CURSORSHAPE_BAR_LEFT) {
+                } else if (cursorShape == VTERM_PROP_CURSORSHAPE_BAR_LEFT) {
                     painter.fillRect(rect.left(), rect.top(), 2, rect.height(), m_accent);
                 }
             }
@@ -465,6 +529,7 @@ void OutputView::keyPressEvent(QKeyEvent *event)
 
 void OutputView::sendKey(QKeyEvent *event)
 {
+    m_blinkOn = true;
     const int key = event->key();
     const auto keys = event->modifiers();
     if (keys == (Qt::ControlModifier | Qt::ShiftModifier)) {
@@ -539,6 +604,9 @@ void OutputView::focusInEvent(QFocusEvent *event)
 {
     QAbstractScrollArea::focusInEvent(event);
     vterm_state_focus_in(m_state);
+    m_blinkOn = true;
+    if (m_cursorBlink && m_blinkTimer)
+        m_blinkTimer->start();
     viewport()->update();
 }
 
@@ -546,6 +614,9 @@ void OutputView::focusOutEvent(QFocusEvent *event)
 {
     QAbstractScrollArea::focusOutEvent(event);
     vterm_state_focus_out(m_state);
+    if (m_blinkTimer)
+        m_blinkTimer->stop();
+    m_blinkOn = true;
     viewport()->update();
 }
 
@@ -763,6 +834,9 @@ void OutputView::mousePressEvent(QMouseEvent *event)
         const auto mods = modifiers(event->modifiers());
         vterm_mouse_move(m_terminal, pos.y(), pos.x(), mods);
         vterm_mouse_button(m_terminal, m_mouseButton, true, mods);
+    } else if (event->button() == Qt::MiddleButton) {
+        if (m_middlePaste)
+            paste();
     } else if (event->button() == Qt::RightButton) {
         // Si un programme capte la souris, Maj+clic droit ouvre le menu.
         emit contextMenuRequested(event->globalPosition().toPoint());
@@ -798,12 +872,22 @@ void OutputView::mouseReleaseEvent(QMouseEvent *event)
         vterm_mouse_button(m_terminal, m_mouseButton, false, mods);
         m_mouseButton = 0;
     }
-    if (event->button() == Qt::LeftButton)
+    if (event->button() == Qt::LeftButton) {
+        if (m_selecting && m_copyOnSelect && hasSelection())
+            copySelection();
         m_selecting = false;
+    }
 }
 
 void OutputView::wheelEvent(QWheelEvent *event)
 {
+    if (event->modifiers() == Qt::ControlModifier) {
+        const int step = event->angleDelta().y() > 0 ? 1 : event->angleDelta().y() < 0 ? -1 : 0;
+        if (step)
+            emit zoomRequested(step);
+        event->accept();
+        return;
+    }
     m_wheelDelta += event->angleDelta().y();
     const int steps = m_wheelDelta / 120;
     m_wheelDelta %= 120;

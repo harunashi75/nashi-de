@@ -757,6 +757,8 @@ NWindow {
     FileMenu {
         id: folderMenu
 
+        // Fenêtre à part (comme son sous-menu) : peut sortir de la fenêtre de l'app
+        popupType: Popup.Window
         // Un appui sur le bouton ne ferme pas : son clic s'en charge
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
         onClosed: viewMenu.close()
@@ -847,7 +849,6 @@ NWindow {
         id: viewMenu
 
         title: "Paramètres d’affichage"
-        // Fenêtre à part : peut dépasser de la fenêtre, donc s'ouvre à droite quand l'écran a la place
         popupType: Popup.Window
         enabled: !!window.current
 

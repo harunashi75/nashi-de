@@ -135,6 +135,10 @@ libéré au premier démarrage, car c'est la touche de fcitx5 pour basculer
 la saisie et KWin l'interceptait. Le réglage est la clé `launcher` du
 groupe `[shortcuts]` de `~/.config/Nashi/NashiDesktop.conf`.
 
+Les raccourcis des fenêtres, des bureaux, des captures et des autres
+applications se changent dans **Nashi Settings → Raccourcis**, par catégorie.
+Des touches déjà prises sont refusées : les retirer d’abord de l’autre action.
+
 ## Applications tierces
 
 - **Portails** : Nashi installe deux fichiers, qui font deux choses
@@ -167,8 +171,8 @@ groupe `[shortcuts]` de `~/.config/Nashi/NashiDesktop.conf`.
   Nashi lance `pam_kwallet_init` en premier parmi les applications au
   démarrage. Pour vérifier :
   `qdbus6 org.kde.kwalletd6 /modules/kwalletd6 org.kde.KWallet.isOpen kdewallet`.
-- **Saisie japonaise** : choisir fcitx5 dans Réglages système → Clavier →
-  Clavier virtuel. KWin le lance, et les applications Wayland l'utilisent
+- **Saisie japonaise** : choisir fcitx5 dans Nashi Settings → Clavier et
+  souris → Méthode de saisie. KWin le lance, et les applications Wayland l'utilisent
   directement. Pour les applications XWayland, la session exporte
   `XMODIFIERS=@im=fcitx` (ou `@im=ibus`) quand KWin lance l'une de ces
   méthodes. Le message `kwin_virtualkeyboard: Input method is trying to

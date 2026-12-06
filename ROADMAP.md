@@ -267,12 +267,19 @@ et dans une vraie session Nashi.
       — décidé le 2026-12-05 : partage assumé. Séparer demanderait un
       `XDG_CONFIG_HOME` propre à Nashi, que subiraient aussi les applications
       tierces. Documenté dans `session/README.md`.
-- [ ] **[C]** Raccourcis : Réglages ouvre encore le module de KDE
+- [x] **[C]** Raccourcis : Réglages ouvre encore le module de KDE
       (`systemsettings://kcm_keys`, `apps/settings/qml/ShortcutsPage.qml`) ;
       le remplacer par une page Nashi
-- [ ] **[C]** Clavier virtuel (fcitx5) : `session/README.md` renvoie aux
+      — fait le 2026-12-05 (Réglages › Raccourcis : liste par catégorie,
+      modification, retrait, valeur par défaut, refus des touches prises ;
+      `tst_globalshortcuts` sur un faux service, liste réelle vue hors écran ;
+      modification à essayer dans la session)
+- [x] **[C]** Clavier virtuel (fcitx5) : `session/README.md` renvoie aux
       Réglages système de KDE pour le choisir ; proposer ce choix dans
       Nashi Settings
+      — fait le 2026-12-05 (Réglages › Clavier et souris › Méthode de saisie,
+      `kwinrc` ; `tst_inputmethodsettings` ; changement à essayer dans la
+      session)
 
 ### Composants conservés
 

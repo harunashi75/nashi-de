@@ -70,6 +70,23 @@ ColumnLayout {
 
         SettingRow {
             divider: true
+            title: "Méthode de saisie"
+            description: InputMethodSettings.methods.length > 1
+                ? "Pour le japonais, le chinois… ou un clavier à l’écran. Les anciennes applications X11 suivent à la prochaine connexion."
+                : "Aucune installée (fcitx5, par exemple)."
+
+            SettingCombo {
+                Accessible.name: "Méthode de saisie"
+                enabled: InputMethodSettings.methods.length > 1
+                model: InputMethodSettings.methods
+                selectedId: InputMethodSettings.current
+                placeholder: "Aucune"
+                onChosen: id => InputMethodSettings.setCurrent(id)
+            }
+        }
+
+        SettingRow {
+            divider: true
             title: "Raccourcis"
             description: "Lanceur, fenêtres et volume."
 

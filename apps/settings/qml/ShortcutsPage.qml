@@ -6,14 +6,17 @@ import QtQuick.Layouts
 import NashiKit
 import NashiSettings
 
-// Raccourcis : celui du lanceur (modifiable, appliqué aussitôt par
-// le shell) et les touches multimédia gérées par Nashi.
+// Raccourcis : celui du lanceur (appliqué aussitôt par le shell), les
+// touches multimédia, puis ceux de KWin et des applications.
 ColumnLayout {
     id: page
 
     spacing: 10
 
     property string conflict: ""
+
+    // À chaque ouverture : la liste a pu changer, et une erreur s'affiche
+    Component.onCompleted: GlobalShortcuts.reload()
 
     PageHeader {
         title: "Raccourcis"
@@ -129,17 +132,78 @@ ColumnLayout {
         }
     }
 
-    SettingRow {
-        Layout.topMargin: 6
+    SectionLabel {
+        text: "Fenêtres, bureaux, captures…"
+    }
 
-        title: "Autres raccourcis"
-        description: "Fenêtres, bureaux virtuels, captures… restent réglables "
-            + "dans les paramètres KDE en attendant leur page Nashi."
-        iconName: "input-keyboard-symbolic"
+    SettingsGroup {
+        SettingRow {
+            title: "Catégorie"
+            description: "Cliquez sur des touches pour les changer."
 
-        NButton {
-            text: "Ouvrir"
-            onClicked: Qt.openUrlExternally("systemsettings://kcm_keys")
+            SettingCombo {
+                Accessible.name: "Catégorie de raccourcis"
+                model: GlobalShortcuts.components
+                selectedId: GlobalShortcuts.component
+                onChosen: id => GlobalShortcuts.component = id
+            }
         }
+
+        SettingRow {
+            divider: true
+            title: "Rechercher"
+
+            NTextField {
+                id: filter
+
+                width: 240
+                inCard: true
+                placeholderText: "Nom de l’action…"
+                Accessible.name: "Rechercher un raccourci"
+                selectByMouse: true
+            }
+        }
+
+        Repeater {
+            model: GlobalShortcuts.actions.filter(
+                action => action.label.toLowerCase().includes(filter.text.toLowerCase()))
+
+            SettingRow {
+                id: shortcut
+
+                required property var modelData
+
+                divider: true
+                title: modelData.label
+
+                Row {
+                    spacing: 8
+
+                    ShortcutRecorder {
+                        Accessible.name: shortcut.title
+                        placeholder: "Aucun"
+                        displayed: shortcut.modelData.keys
+                        onRecorded: sequence => GlobalShortcuts.assign(shortcut.modelData.id, sequence)
+                    }
+
+                    NButton {
+                        enabled: shortcut.modelData.keys !== ""
+                        text: "Retirer"
+                        onClicked: GlobalShortcuts.assign(shortcut.modelData.id, "")
+                    }
+
+                    NButton {
+                        enabled: shortcut.modelData.custom
+                        text: "Par défaut"
+                        onClicked: GlobalShortcuts.restoreDefault(shortcut.modelData.id)
+                    }
+                }
+            }
+        }
+    }
+
+    Connections {
+        target: GlobalShortcuts
+        function onFailed(message) { errorBanner.show(message) }
     }
 }

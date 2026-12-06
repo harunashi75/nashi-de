@@ -261,3 +261,22 @@ set_tests_properties(nashistyle PROPERTIES ENVIRONMENT
 add_executable(tst_archive tst_archive.cpp)
 target_link_libraries(tst_archive PRIVATE nashi-archive-core Qt6::Test)
 add_test(NAME archive COMMAND tst_archive)
+
+# Faux kglobalaccel sur un bus de session privé : jamais les raccourcis réels
+add_executable(tst_globalshortcuts tst_globalshortcuts.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/globalshortcuts.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/globalshortcuts.h
+)
+target_include_directories(tst_globalshortcuts PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
+target_link_libraries(tst_globalshortcuts PRIVATE Qt6::Test Qt6::DBus Qt6::Gui Qt6::Qml KF6::GlobalAccel)
+add_test(NAME globalshortcuts COMMAND dbus-run-session -- $<TARGET_FILE:tst_globalshortcuts>)
+set_tests_properties(globalshortcuts PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)
+
+add_executable(tst_inputmethodsettings tst_inputmethodsettings.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/inputmethodsettings.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/inputmethodsettings.h
+)
+target_include_directories(tst_inputmethodsettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
+target_link_libraries(tst_inputmethodsettings PRIVATE Qt6::Test Qt6::Qml KF6::ConfigCore)
+add_test(NAME inputmethodsettings COMMAND tst_inputmethodsettings)
+

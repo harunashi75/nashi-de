@@ -58,6 +58,10 @@ qt_add_executable(nashi-settings
 
     shortcuthelper.h
     shortcuthelper.cpp
+    globalshortcuts.h
+    globalshortcuts.cpp
+    inputmethodsettings.h
+    inputmethodsettings.cpp
 
     loginsettings.h
     loginsettings.cpp

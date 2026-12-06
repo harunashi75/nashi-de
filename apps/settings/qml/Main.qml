@@ -96,7 +96,7 @@ NWindow {
             { id: "notifications", icon: "notifications", title: "Notifications", summary: "Ne pas déranger, alertes", view: notificationsPage },
             { id: "power", icon: "power", title: "Énergie", summary: "Veille, délais, capot, batterie et profils", view: powerPage },
             { id: "keyboard", icon: "keyboard", title: "Clavier et souris", summary: "Disposition, vitesse, pavé tactile, gestes", view: keyboardPage },
-            { id: "shortcuts", icon: "keyboard", title: "Raccourcis", summary: "Lanceur, fenêtres, volume", view: shortcutsPage },
+            { id: "shortcuts", icon: "keyboard", title: "Raccourcis", summary: "Lanceur, fenêtres, captures", view: shortcutsPage },
             { id: "account", icon: "account", title: "Compte", summary: "Profil, mot de passe, autres comptes", view: accountPage },
             { id: "accessibility", icon: "accessibility", title: "Accessibilité", summary: "Confort visuel et animations", view: accessibilityPage },
             { id: "startup", icon: "power", title: "Démarrage", summary: "Applications au démarrage, écran de connexion", view: startupPage },

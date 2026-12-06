@@ -11,6 +11,9 @@ Rectangle {
 
     property string sequence: ""
     property bool recording: false
+    property string placeholder: "Ajouter un raccourci"
+    // Texte affiché tel quel quand plusieurs touches sont déjà réglées
+    property string displayed: ""
 
     signal recorded(string sequence)
 
@@ -30,9 +33,11 @@ Rectangle {
 
         text: recorder.recording
             ? "Appuyez sur les touches…"
-            : recorder.sequence === ""
-                ? "Ajouter un raccourci"
-                : ShortcutHelper.displayText(recorder.sequence)
+            : recorder.displayed !== ""
+                ? recorder.displayed
+                : recorder.sequence === ""
+                    ? recorder.placeholder
+                    : ShortcutHelper.displayText(recorder.sequence)
         color: recorder.recording ? Theme.accentTextColor : Theme.textColor
         font.pixelSize: 13
         font.weight: Font.DemiBold

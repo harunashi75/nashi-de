@@ -847,6 +847,8 @@ NWindow {
         id: viewMenu
 
         title: "Paramètres d’affichage"
+        // Fenêtre à part : peut dépasser de la fenêtre, donc s'ouvre à droite quand l'écran a la place
+        popupType: Popup.Window
         enabled: !!window.current
 
         readonly property var sortModes: [

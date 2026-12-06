@@ -29,8 +29,8 @@ Flickable {
     readonly property var volume: volumeIndex >= 0 ? volumes[volumeIndex] : null
 
     readonly property var kindNames: ({
-        "ssd": "SSD", "hdd": "Disque dur", "disk": "Disque", "usb": "Clé ou disque USB", "sd": "Carte mémoire",
-        "optical": "Lecteur optique", "loop": "Image disque"
+        "ssd": "SSD", "hdd": qsTr("Disque dur"), "disk": qsTr("Disque"), "usb": qsTr("Clé ou disque USB"),
+        "sd": qsTr("Carte mémoire"), "optical": qsTr("Lecteur optique"), "loop": qsTr("Image disque")
     })
 
     function keyOf(volume) {
@@ -38,18 +38,18 @@ Flickable {
     }
 
     function tableName(type) {
-        return type === "gpt" ? "GPT" : type === "dos" ? "MBR (DOS)" : type === "" ? "Aucune" : type
+        return type === "gpt" ? "GPT" : type === "dos" ? "MBR (DOS)" : type === "" ? qsTr("Aucune") : type
     }
 
     function healthText() {
         const smart = drive.smart
         if (!smart || !smart.available)
             return ""
-        const parts = [smart.failing ? "Défaillant" : "En bonne santé"]
+        const parts = [smart.failing ? qsTr("Défaillant") : qsTr("En bonne santé")]
         if (smart.temperature > 0)
             parts.push(smart.temperature + " °C")
         if (smart.hours > 0)
-            parts.push(smart.hours + " h d’utilisation")
+            parts.push(qsTr("%n h d’utilisation", "", smart.hours))
         return parts.join(" · ")
     }
 
@@ -75,22 +75,22 @@ Flickable {
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
 
         NMenuItem {
-            text: "Éjecter"
+            text: qsTr("Éjecter")
             enabled: view.drive.ejectable && !view.client.busy
             onTriggered: view.driveAction("eject")
         }
         NMenuItem {
-            text: view.drive.kind === "usb" || view.drive.kind === "sd" ? "Retirer en toute sécurité" : "Éteindre le disque"
+            text: view.drive.kind === "usb" || view.drive.kind === "sd" ? qsTr("Retirer en toute sécurité") : qsTr("Éteindre le disque")
             enabled: view.drive.canPowerOff && !view.client.busy && !view.drive.system
             onTriggered: view.driveAction("powerOff")
         }
         NMenuItem {
-            text: "Effacer et créer une table de partitions…"
+            text: qsTr("Effacer et créer une table de partitions…")
             enabled: view.drive.mediaAvailable && !view.drive.system && !view.client.busy
             onTriggered: view.driveAction("createTable")
         }
         NMenuItem {
-            text: "Actualiser"
+            text: qsTr("Actualiser")
             onTriggered: view.client.refresh()
         }
     }
@@ -132,7 +132,7 @@ Flickable {
 
                 iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
                 flat: true
-                Accessible.name: "Actions du disque"
+                Accessible.name: qsTr("Actions du disque")
                 onClicked: driveMenu.visible ? driveMenu.close()
                     : driveMenu.popup(menuButton, width - driveMenu.width, height + 8)
             }
@@ -150,13 +150,13 @@ Flickable {
 
                 Repeater {
                     model: [
-                        { name: "Capacité", value: view.client.formatSize(view.drive.size) },
-                        { name: "Partitions", value: view.tableName(view.drive.tableType) },
-                        { name: "Interface", value: view.drive.bus ? view.drive.bus.toUpperCase() : "" },
-                        { name: "Modèle", value: view.drive.model },
-                        { name: "Numéro de série", value: view.drive.serial },
-                        { name: "Version", value: view.drive.revision },
-                        { name: "Santé (SMART)", value: view.healthText() }
+                        { name: qsTr("Capacité"), value: view.client.formatSize(view.drive.size) },
+                        { name: qsTr("Partitions"), value: view.tableName(view.drive.tableType) },
+                        { name: qsTr("Interface"), value: view.drive.bus ? view.drive.bus.toUpperCase() : "" },
+                        { name: qsTr("Modèle"), value: view.drive.model },
+                        { name: qsTr("Numéro de série"), value: view.drive.serial },
+                        { name: qsTr("Version"), value: view.drive.revision },
+                        { name: qsTr("Santé (SMART)"), value: view.healthText(), health: true }
                     ].filter(item => item.value !== "")
 
                     ColumnLayout {
@@ -177,7 +177,7 @@ Flickable {
                             Layout.fillWidth: true
                             textFormat: Text.PlainText
                             text: cell.modelData.value
-                            color: cell.modelData.name === "Santé (SMART)" && view.drive.smart.failing
+                            color: cell.modelData.health === true && view.drive.smart.failing
                                 ? Theme.dangerColor : Theme.textColor
                             font.pixelSize: 13
                             wrapMode: Text.Wrap
@@ -192,7 +192,7 @@ Flickable {
         Text {
             Layout.fillWidth: true
             visible: !view.drive.mediaAvailable
-            text: "Aucun support dans ce lecteur."
+            text: qsTr("Aucun support dans ce lecteur.")
             color: Theme.mutedTextColor
             font.pixelSize: 13
         }
@@ -204,7 +204,7 @@ Flickable {
 
             Text {
                 Layout.fillWidth: true
-                text: "Ce disque n’a ni table de partitions ni système de fichiers."
+                text: qsTr("Ce disque n’a ni table de partitions ni système de fichiers.")
                 color: Theme.textColor
                 font.pixelSize: 13
                 wrapMode: Text.Wrap
@@ -212,14 +212,14 @@ Flickable {
             NButton {
                 primary: true
                 enabled: !view.client.busy
-                text: "Créer une table de partitions…"
+                text: qsTr("Créer une table de partitions…")
                 onClicked: view.driveAction("createTable")
             }
         }
 
         Text {
             visible: view.volumes.length > 0
-            text: "Volumes"
+            text: qsTr("Volumes")
             color: Theme.mutedTextColor
             font.pixelSize: 13
             font.weight: Font.DemiBold

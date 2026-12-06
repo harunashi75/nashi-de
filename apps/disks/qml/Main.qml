@@ -20,18 +20,18 @@ NWindow {
     // Systèmes de fichiers proposés, selon ce qu'UDisks sait créer ici
     readonly property var filesystems: {
         const all = [
-            { value: "ext4", text: "ext4 (Linux)" },
-            { value: "vfat", text: "FAT32 (clés, cartes, tous systèmes)" },
-            { value: "exfat", text: "exFAT (gros fichiers, tous systèmes)" },
-            { value: "ntfs", text: "NTFS (Windows)" },
-            { value: "btrfs", text: "Btrfs" },
-            { value: "xfs", text: "XFS" },
-            { value: "f2fs", text: "F2FS" },
-            { value: "swap", text: "Espace d’échange (swap)" }
+            { value: "ext4", text: qsTr("ext4 (Linux)") },
+            { value: "vfat", text: qsTr("FAT32 (clés, cartes, tous systèmes)") },
+            { value: "exfat", text: qsTr("exFAT (gros fichiers, tous systèmes)") },
+            { value: "ntfs", text: qsTr("NTFS (Windows)") },
+            { value: "btrfs", text: qsTr("Btrfs") },
+            { value: "xfs", text: qsTr("XFS") },
+            { value: "f2fs", text: qsTr("F2FS") },
+            { value: "swap", text: qsTr("Espace d’échange (swap)") }
         ]
         const known = client.supportedFilesystems
         const offered = all.filter(item => known.indexOf(item.value) >= 0)
-        offered.push({ value: "empty", text: "Aucun (non formaté)" })
+        offered.push({ value: "empty", text: qsTr("Aucun (non formaté)") })
         return offered
     }
 
@@ -45,7 +45,7 @@ NWindow {
         selected = drives.length > 0 ? drives[0].path : ""
     }
 
-    title: "Disques"
+    title: qsTr("Disques")
     iconSource: "qrc:/nashi/icons/org.nashi.Disks.svg"
     glyphSource: "qrc:/qt/qml/NashiKit/icons/app-disks.svg"
     width: 980
@@ -95,13 +95,13 @@ NWindow {
             client.check(path)
             break
         case "repair":
-            confirm.ask("Réparer " + volume.device,
-                "Le volume sera démonté, puis réparé. Une réparation peut supprimer des fichiers corrompus.",
+            confirm.ask(qsTr("Réparer %1").arg(volume.device),
+                qsTr("Le volume sera démonté, puis réparé. Une réparation peut supprimer des fichiers corrompus."),
                 [])
             confirm.pending = () => client.repair(path)
             break
         case "rename":
-            rename.ask("Renommer le volume", "Nouveau nom de " + volume.device, volume.label,
+            rename.ask(qsTr("Renommer le volume"), qsTr("Nouveau nom de %1").arg(volume.device), volume.label,
                 volume.fsType === "vfat" ? 11 : volume.fsType === "ntfs" ? 32 : 16)
             rename.target = path
             break
@@ -110,9 +110,9 @@ NWindow {
             format.ask(volume.device, volume.label)
             break
         case "delete":
-            confirm.ask("Supprimer " + volume.device,
-                "La partition (" + client.formatSize(volume.size) + ") sera supprimée avec toutes ses données. "
-                + "Cette action est irréversible.", [])
+            confirm.ask(qsTr("Supprimer %1").arg(volume.device),
+                qsTr("La partition (%1) sera supprimée avec toutes ses données. Cette action est irréversible.")
+                    .arg(client.formatSize(volume.size)), [])
             confirm.pending = () => client.deletePartition(path)
             break
         case "create":
@@ -129,10 +129,10 @@ NWindow {
         } else if (action === "powerOff") {
             client.powerOff(path)
         } else if (action === "createTable") {
-            confirm.ask("Effacer " + drive.name,
-                "Toutes les partitions et leurs données (" + client.formatSize(drive.size) + ") seront effacées. "
-                + "Cette action est irréversible.",
-                [{ value: "gpt", text: "GPT (recommandé)" }, { value: "dos", text: "MBR (anciens PC)" }])
+            confirm.ask(qsTr("Effacer %1").arg(drive.name),
+                qsTr("Toutes les partitions et leurs données (%1) seront effacées. Cette action est irréversible.")
+                    .arg(client.formatSize(drive.size)),
+                [{ value: "gpt", text: qsTr("GPT (recommandé)") }, { value: "dos", text: qsTr("MBR (anciens PC)") }])
             confirm.pending = choice => client.createTable(path, choice)
         }
     }
@@ -142,7 +142,7 @@ NWindow {
 
         iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
         flat: true
-        Accessible.name: "Menu de Disques"
+        Accessible.name: qsTr("Menu de Disques")
         onClicked: appMenu.visible ? appMenu.close() : appMenu.popup(menuButton, width - appMenu.width, height + 8)
     }
 
@@ -151,7 +151,7 @@ NWindow {
 
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
 
-        NMenuItem { text: "Actualiser"; onTriggered: window.client.refresh() }
+        NMenuItem { text: qsTr("Actualiser"); onTriggered: window.client.refresh() }
     }
 
     ConfirmDialog {
@@ -222,7 +222,7 @@ NWindow {
                     wrapMode: Text.Wrap
                 }
                 NButton {
-                    text: "OK"
+                    text: qsTr("OK")
                     onClicked: window.dismissMessages()
                 }
             }
@@ -307,7 +307,7 @@ NWindow {
                 visible: !window.hasDrive
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
-                text: "Choisissez un disque."
+                text: qsTr("Choisissez un disque.")
                 color: Theme.mutedTextColor
                 font.pixelSize: 14
             }

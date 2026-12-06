@@ -16,7 +16,7 @@ NDialog {
 
     function ask(device, suggestedLabel) {
         deviceName = device
-        title = "Formater " + device
+        title = qsTr("Formater %1").arg(device)
         nameField.text = suggestedLabel
         erase.checked = false
         fsBox.currentIndex = 0
@@ -34,14 +34,14 @@ NDialog {
 
         Text {
             Layout.fillWidth: true
-            text: "Toutes les données de ce volume seront effacées."
+            text: qsTr("Toutes les données de ce volume seront effacées.")
             color: Theme.dangerColor
             font.pixelSize: 13
             font.weight: Font.DemiBold
             wrapMode: Text.Wrap
         }
 
-        Text { text: "Système de fichiers"; color: Theme.mutedTextColor; font.pixelSize: Theme.fontSmall }
+        Text { text: qsTr("Système de fichiers"); color: Theme.mutedTextColor; font.pixelSize: Theme.fontSmall }
         NComboBox {
             id: fsBox
 
@@ -49,18 +49,18 @@ NDialog {
             model: dialog.filesystems
             textRole: "text"
             valueRole: "value"
-            Accessible.name: "Système de fichiers"
+            Accessible.name: qsTr("Système de fichiers")
         }
 
-        Text { text: "Nom"; color: Theme.mutedTextColor; font.pixelSize: Theme.fontSmall }
+        Text { text: qsTr("Nom"); color: Theme.mutedTextColor; font.pixelSize: Theme.fontSmall }
         NTextField {
             id: nameField
 
             Layout.fillWidth: true
             inCard: true
             maximumLength: 32
-            placeholderText: "Sans nom"
-            Accessible.name: "Nom du volume"
+            placeholderText: qsTr("Sans nom")
+            Accessible.name: qsTr("Nom du volume")
         }
 
         RowLayout {
@@ -71,10 +71,10 @@ NDialog {
                 Layout.fillWidth: true
                 spacing: 2
 
-                Text { text: "Écraser les données"; color: Theme.textColor; font.pixelSize: 13 }
+                Text { text: qsTr("Écraser les données"); color: Theme.textColor; font.pixelSize: 13 }
                 Text {
                     Layout.fillWidth: true
-                    text: "Remplit le volume de zéros : plus lent, mais rien ne peut être récupéré."
+                    text: qsTr("Remplit le volume de zéros : plus lent, mais rien ne peut être récupéré.")
                     color: Theme.mutedTextColor
                     font.pixelSize: Theme.fontCaption
                     wrapMode: Text.Wrap
@@ -83,7 +83,7 @@ NDialog {
             NSwitch {
                 id: erase
 
-                Accessible.name: "Écraser les données"
+                Accessible.name: qsTr("Écraser les données")
                 onToggled: value => checked = value
             }
         }

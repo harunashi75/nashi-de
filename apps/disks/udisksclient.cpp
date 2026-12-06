@@ -1,5 +1,6 @@
 #include "udisksclient.h"
 
+#include <QCoreApplication>
 #include <QDBusArgument>
 #include <QDBusConnection>
 #include <QDBusMetaType>
@@ -43,25 +44,26 @@ bool has(const UDisksInterfaces &interfaces, const char *name)
 
 QString partitionTypeName(const QString &type, const QString &tableType)
 {
-    static const QMap<QString, QString> gpt = {
-        { QStringLiteral("c12a7328-f81f-11d2-ba4b-00a0c93ec93b"), QStringLiteral("Système EFI") },
-        { QStringLiteral("ebd0a0a2-b9e5-4433-87c0-68b6b72699c7"), QStringLiteral("Données") },
+    // Pas « static » : les noms suivent la langue chargée
+    const QMap<QString, QString> gpt = {
+        { QStringLiteral("c12a7328-f81f-11d2-ba4b-00a0c93ec93b"), QCoreApplication::translate("UDisksClient", "Système EFI") },
+        { QStringLiteral("ebd0a0a2-b9e5-4433-87c0-68b6b72699c7"), QCoreApplication::translate("UDisksClient", "Données") },
         { QStringLiteral("0fc63daf-8483-4772-8e79-3d69d8477de4"), QStringLiteral("Linux") },
-        { QStringLiteral("0657fd6d-a4ab-43c4-84e5-0933c84b4f4f"), QStringLiteral("Swap Linux") },
+        { QStringLiteral("0657fd6d-a4ab-43c4-84e5-0933c84b4f4f"), QCoreApplication::translate("UDisksClient", "Swap Linux") },
         { QStringLiteral("e6d6d379-f507-44c2-a23c-238f2a3df928"), QStringLiteral("Linux LVM") },
         { QStringLiteral("933ac7e1-2eb4-4f13-b844-0e14e2aef915"), QStringLiteral("Linux /home") },
-        { QStringLiteral("4f68bce3-e8cd-4db1-96e7-fbcaf984b709"), QStringLiteral("Linux x86-64 /") },
-        { QStringLiteral("de94bba4-06d1-4d40-a16a-bfd50179d6ac"), QStringLiteral("Récupération Windows") },
-        { QStringLiteral("e3c9e316-0b5c-4db8-817d-f92df00215ae"), QStringLiteral("Réservée Microsoft") },
-        { QStringLiteral("21686148-6449-6e6f-744e-656564454649"), QStringLiteral("Démarrage BIOS") },
+        { QStringLiteral("4f68bce3-e8cd-4db1-96e7-fbcaf984b709"), QCoreApplication::translate("UDisksClient", "Linux x86-64 /") },
+        { QStringLiteral("de94bba4-06d1-4d40-a16a-bfd50179d6ac"), QCoreApplication::translate("UDisksClient", "Récupération Windows") },
+        { QStringLiteral("e3c9e316-0b5c-4db8-817d-f92df00215ae"), QCoreApplication::translate("UDisksClient", "Réservée Microsoft") },
+        { QStringLiteral("21686148-6449-6e6f-744e-656564454649"), QCoreApplication::translate("UDisksClient", "Démarrage BIOS") },
     };
-    static const QMap<QString, QString> dos = {
-        { QStringLiteral("0x82"), QStringLiteral("Swap Linux") },
+    const QMap<QString, QString> dos = {
+        { QStringLiteral("0x82"), QCoreApplication::translate("UDisksClient", "Swap Linux") },
         { QStringLiteral("0x83"), QStringLiteral("Linux") },
         { QStringLiteral("0x0b"), QStringLiteral("FAT32") },
         { QStringLiteral("0x0c"), QStringLiteral("FAT32") },
-        { QStringLiteral("0x07"), QStringLiteral("NTFS / exFAT") },
-        { QStringLiteral("0xef"), QStringLiteral("Système EFI") },
+        { QStringLiteral("0x07"), QCoreApplication::translate("UDisksClient", "NTFS / exFAT") },
+        { QStringLiteral("0xef"), QCoreApplication::translate("UDisksClient", "Système EFI") },
         { QStringLiteral("0x8e"), QStringLiteral("Linux LVM") },
     };
     const QString key = type.toLower();
@@ -344,7 +346,7 @@ QVariantList UDisksClient::buildDrives(const UDisksObjects &objects, const Usage
                         + driveProps.value(QStringLiteral("Model")).toString().trimmed()).trimmed();
         if (loop) {
             const QString backing = byteString(props(group.whole, "org.freedesktop.UDisks2.Loop").value(QStringLiteral("BackingFile")));
-            name = backing.isEmpty() ? QStringLiteral("Image disque") : QFileInfo(backing).fileName();
+            name = backing.isEmpty() ? QCoreApplication::translate("UDisksClient", "Image disque") : QFileInfo(backing).fileName();
             entry.insert(QStringLiteral("model"), backing);
         }
         entry.insert(QStringLiteral("name"), name);
@@ -505,25 +507,25 @@ void UDisksClient::setBusy(bool busy, const QString &text)
 
 QString UDisksClient::translateError(const QString &name, const QString &message)
 {
-    static const QMap<QString, QString> known = {
+    const QMap<QString, QString> known = {
         { QStringLiteral("org.freedesktop.UDisks2.Error.DeviceBusy"),
-          QStringLiteral("L’appareil est utilisé : fermez les fichiers ouverts dessus, puis réessayez.") },
+          QCoreApplication::translate("UDisksClient", "L’appareil est utilisé : fermez les fichiers ouverts dessus, puis réessayez.") },
         { QStringLiteral("org.freedesktop.UDisks2.Error.NotAuthorized"),
-          QStringLiteral("Action non autorisée.") },
+          QCoreApplication::translate("UDisksClient", "Action non autorisée.") },
         { QStringLiteral("org.freedesktop.UDisks2.Error.NotAuthorizedCanObtain"),
-          QStringLiteral("Action non autorisée.") },
+          QCoreApplication::translate("UDisksClient", "Action non autorisée.") },
         { QStringLiteral("org.freedesktop.UDisks2.Error.NotAuthorizedDismissed"),
-          QStringLiteral("Action annulée.") },
+          QCoreApplication::translate("UDisksClient", "Action annulée.") },
         { QStringLiteral("org.freedesktop.UDisks2.Error.AlreadyMounted"),
-          QStringLiteral("Le volume est déjà monté.") },
+          QCoreApplication::translate("UDisksClient", "Le volume est déjà monté.") },
         { QStringLiteral("org.freedesktop.UDisks2.Error.NotMounted"),
-          QStringLiteral("Le volume n’est pas monté.") },
+          QCoreApplication::translate("UDisksClient", "Le volume n’est pas monté.") },
         { QStringLiteral("org.freedesktop.UDisks2.Error.NotSupported"),
-          QStringLiteral("Cette opération n’est pas prise en charge pour cet appareil.") },
+          QCoreApplication::translate("UDisksClient", "Cette opération n’est pas prise en charge pour cet appareil.") },
         { QStringLiteral("org.freedesktop.UDisks2.Error.Cancelled"),
-          QStringLiteral("Opération annulée.") },
+          QCoreApplication::translate("UDisksClient", "Opération annulée.") },
         { QStringLiteral("org.freedesktop.DBus.Error.ServiceUnknown"),
-          QStringLiteral("UDisks n’est pas disponible : installez udisks2.") },
+          QCoreApplication::translate("UDisksClient", "UDisks n’est pas disponible : installez udisks2.") },
     };
     const QString text = known.value(name);
     if (!text.isEmpty())
@@ -590,7 +592,7 @@ void UDisksClient::unmountEach(QStringList blocks, const std::function<void()> &
     }
     const QString block = blocks.takeFirst();
     call(block, QString::fromLatin1(IFilesystem), QStringLiteral("Unmount"),
-         { QVariantMap{} }, QStringLiteral("Démontage…"),
+         { QVariantMap{} }, QCoreApplication::translate("UDisksClient", "Démontage…"),
          [this, blocks, then](const QDBusMessage &) { unmountEach(blocks, then); });
 }
 
@@ -602,23 +604,23 @@ void UDisksClient::unmountAll(const QString &drive, const std::function<void()> 
 void UDisksClient::mount(const QString &block)
 {
     call(block, QString::fromLatin1(IFilesystem), QStringLiteral("Mount"), { QVariantMap{} },
-         QStringLiteral("Montage…"), [this](const QDBusMessage &reply) {
+         QCoreApplication::translate("UDisksClient", "Montage…"), [this](const QDBusMessage &reply) {
              const QString where = reply.arguments().value(0).toString();
-             emit done(where.isEmpty() ? QStringLiteral("Volume monté.") : QStringLiteral("Volume monté sur ") + where + QLatin1Char('.'));
+             emit done(where.isEmpty() ? QCoreApplication::translate("UDisksClient", "Volume monté.") : QCoreApplication::translate("UDisksClient", "Volume monté sur %1.").arg(where));
          });
 }
 
 void UDisksClient::unmount(const QString &block)
 {
     simpleCall(block, QString::fromLatin1(IFilesystem), QStringLiteral("Unmount"), { QVariantMap{} },
-               QStringLiteral("Démontage…"), QStringLiteral("Volume démonté."));
+               QCoreApplication::translate("UDisksClient", "Démontage…"), QCoreApplication::translate("UDisksClient", "Volume démonté."));
 }
 
 void UDisksClient::eject(const QString &drive)
 {
     unmountEach(mountedBlocksOf(drive), [this, drive] {
         simpleCall(drive, QString::fromLatin1(IDrive), QStringLiteral("Eject"), { QVariantMap{} },
-                   QStringLiteral("Éjection…"), QStringLiteral("Vous pouvez retirer le support."));
+                   QCoreApplication::translate("UDisksClient", "Éjection…"), QCoreApplication::translate("UDisksClient", "Vous pouvez retirer le support."));
     });
 }
 
@@ -626,7 +628,7 @@ void UDisksClient::powerOff(const QString &drive)
 {
     unmountEach(mountedBlocksOf(drive), [this, drive] {
         simpleCall(drive, QString::fromLatin1(IDrive), QStringLiteral("PowerOff"), { QVariantMap{} },
-                   QStringLiteral("Arrêt du disque…"), QStringLiteral("Vous pouvez débrancher le disque."));
+                   QCoreApplication::translate("UDisksClient", "Arrêt du disque…"), QCoreApplication::translate("UDisksClient", "Vous pouvez débrancher le disque."));
     });
 }
 
@@ -641,21 +643,21 @@ void UDisksClient::format(const QString &block, const QString &filesystem, const
     options.insert(QStringLiteral("update-partition-type"), true);
     unmountEach(mountedBlocksOf(block), [this, block, filesystem, options] {
         simpleCall(block, QString::fromLatin1(IBlock), QStringLiteral("Format"), { filesystem, options },
-                   QStringLiteral("Formatage…"), QStringLiteral("Volume formaté."));
+                   QCoreApplication::translate("UDisksClient", "Formatage…"), QCoreApplication::translate("UDisksClient", "Volume formaté."));
     });
 }
 
 void UDisksClient::setLabel(const QString &block, const QString &label)
 {
     simpleCall(block, QString::fromLatin1(IFilesystem), QStringLiteral("SetLabel"), { label, QVariantMap{} },
-               QStringLiteral("Changement du nom…"), QStringLiteral("Nom modifié."));
+               QCoreApplication::translate("UDisksClient", "Changement du nom…"), QCoreApplication::translate("UDisksClient", "Nom modifié."));
 }
 
 void UDisksClient::deletePartition(const QString &block)
 {
     unmountEach(mountedBlocksOf(block), [this, block] {
         simpleCall(block, QString::fromLatin1(IPartition), QStringLiteral("Delete"), { QVariantMap{} },
-                   QStringLiteral("Suppression…"), QStringLiteral("Partition supprimée."));
+                   QCoreApplication::translate("UDisksClient", "Suppression…"), QCoreApplication::translate("UDisksClient", "Partition supprimée."));
     });
 }
 
@@ -669,7 +671,7 @@ void UDisksClient::createPartition(const QString &block, qulonglong offset, qulo
     simpleCall(block, QString::fromLatin1(ITable), QStringLiteral("CreatePartitionAndFormat"),
                { QVariant::fromValue(offset), QVariant::fromValue(size), QString(), label, QVariantMap{},
                  filesystem.isEmpty() ? QStringLiteral("empty") : filesystem, formatOptions },
-               QStringLiteral("Création de la partition…"), QStringLiteral("Partition créée."));
+               QCoreApplication::translate("UDisksClient", "Création de la partition…"), QCoreApplication::translate("UDisksClient", "Partition créée."));
 }
 
 void UDisksClient::createTable(const QString &drive, const QString &table)
@@ -680,7 +682,7 @@ void UDisksClient::createTable(const QString &drive, const QString &table)
         return;
     unmountEach(mountedBlocksOf(drive), [this, block, table] {
         simpleCall(block, QString::fromLatin1(IBlock), QStringLiteral("Format"), { table, QVariantMap{} },
-                   QStringLiteral("Effacement du disque…"), QStringLiteral("Disque effacé : table de partitions vide créée."));
+                   QCoreApplication::translate("UDisksClient", "Effacement du disque…"), QCoreApplication::translate("UDisksClient", "Disque effacé : table de partitions vide créée."));
     });
 }
 
@@ -702,12 +704,12 @@ void UDisksClient::formatWholeDrive(const QString &drive, const QString &table, 
 
     unmountEach(mountedBlocksOf(drive), [this, block, table, filesystem, label, length, formatOptions] {
         call(block, QString::fromLatin1(IBlock), QStringLiteral("Format"), { table, QVariantMap{} },
-             QStringLiteral("Effacement de la clé…"),
+             QCoreApplication::translate("UDisksClient", "Effacement de la clé…"),
              [this, block, filesystem, label, length, formatOptions](const QDBusMessage &) {
                  simpleCall(block, QString::fromLatin1(ITable), QStringLiteral("CreatePartitionAndFormat"),
                             { QVariant::fromValue(Mebi), QVariant::fromValue(length), QString(), label,
                               QVariantMap{}, filesystem, formatOptions },
-                            QStringLiteral("Formatage…"), QStringLiteral("Clé formatée."));
+                            QCoreApplication::translate("UDisksClient", "Formatage…"), QCoreApplication::translate("UDisksClient", "Clé formatée."));
              });
     });
 }
@@ -715,10 +717,10 @@ void UDisksClient::formatWholeDrive(const QString &drive, const QString &table, 
 void UDisksClient::check(const QString &block)
 {
     call(block, QString::fromLatin1(IFilesystem), QStringLiteral("Check"), { QVariantMap{} },
-         QStringLiteral("Vérification…"), [this](const QDBusMessage &reply) {
+         QCoreApplication::translate("UDisksClient", "Vérification…"), [this](const QDBusMessage &reply) {
              emit done(reply.arguments().value(0).toBool()
-                 ? QStringLiteral("Le système de fichiers est en bon état.")
-                 : QStringLiteral("Le système de fichiers est endommagé : utilisez Réparer."));
+                 ? QCoreApplication::translate("UDisksClient", "Le système de fichiers est en bon état.")
+                 : QCoreApplication::translate("UDisksClient", "Le système de fichiers est endommagé : utilisez Réparer."));
          });
 }
 
@@ -726,10 +728,10 @@ void UDisksClient::repair(const QString &block)
 {
     unmountEach(mountedBlocksOf(block), [this, block] {
         call(block, QString::fromLatin1(IFilesystem), QStringLiteral("Repair"), { QVariantMap{} },
-             QStringLiteral("Réparation…"), [this](const QDBusMessage &reply) {
+             QCoreApplication::translate("UDisksClient", "Réparation…"), [this](const QDBusMessage &reply) {
                  emit done(reply.arguments().value(0).toBool()
-                     ? QStringLiteral("Système de fichiers réparé.")
-                     : QStringLiteral("La réparation n’a pas pu aboutir."));
+                     ? QCoreApplication::translate("UDisksClient", "Système de fichiers réparé.")
+                     : QCoreApplication::translate("UDisksClient", "La réparation n’a pas pu aboutir."));
              });
     });
 }

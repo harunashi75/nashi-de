@@ -31,7 +31,7 @@ NDialog {
         open()
     }
 
-    title: "Créer une partition"
+    title: qsTr("Créer une partition")
     anchors.centerIn: Overlay.overlay
     width: Math.min(460, (parent?.width ?? 460) - 40)
     modal: true
@@ -44,11 +44,11 @@ NDialog {
         RowLayout {
             Layout.fillWidth: true
 
-            Text { text: "Taille"; color: Theme.mutedTextColor; font.pixelSize: Theme.fontSmall }
+            Text { text: qsTr("Taille"); color: Theme.mutedTextColor; font.pixelSize: Theme.fontSmall }
             Item { Layout.fillWidth: true }
             Text {
-                text: dialog.client.formatSize(Math.round(slider.value) * dialog.mebi)
-                    + " sur " + dialog.client.formatSize(dialog.maxMebi * dialog.mebi)
+                text: qsTr("%1 sur %2").arg(dialog.client.formatSize(Math.round(slider.value) * dialog.mebi))
+                    .arg(dialog.client.formatSize(dialog.maxMebi * dialog.mebi))
                 color: Theme.textColor
                 font.pixelSize: 13
             }
@@ -60,10 +60,10 @@ NDialog {
             from: 1
             to: dialog.maxMebi
             stepSize: 1
-            Accessible.name: "Taille de la partition"
+            Accessible.name: qsTr("Taille de la partition")
         }
 
-        Text { text: "Système de fichiers"; color: Theme.mutedTextColor; font.pixelSize: Theme.fontSmall }
+        Text { text: qsTr("Système de fichiers"); color: Theme.mutedTextColor; font.pixelSize: Theme.fontSmall }
         NComboBox {
             id: fsBox
 
@@ -71,18 +71,18 @@ NDialog {
             model: dialog.filesystems
             textRole: "text"
             valueRole: "value"
-            Accessible.name: "Système de fichiers"
+            Accessible.name: qsTr("Système de fichiers")
         }
 
-        Text { text: "Nom"; color: Theme.mutedTextColor; font.pixelSize: Theme.fontSmall }
+        Text { text: qsTr("Nom"); color: Theme.mutedTextColor; font.pixelSize: Theme.fontSmall }
         NTextField {
             id: nameField
 
             Layout.fillWidth: true
             inCard: true
             maximumLength: 32
-            placeholderText: "Sans nom"
-            Accessible.name: "Nom de la partition"
+            placeholderText: qsTr("Sans nom")
+            Accessible.name: qsTr("Nom de la partition")
         }
     }
 }

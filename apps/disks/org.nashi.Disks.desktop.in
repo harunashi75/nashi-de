@@ -1,10 +1,14 @@
 [Desktop Entry]
 Type=Application
-Name=Disques
-GenericName=Gestionnaire de disques
-Comment=Voir, monter, formater et partitionner les disques
+Name=Disks
+Name[fr]=Disques
+GenericName=Disk Manager
+GenericName[fr]=Gestionnaire de disques
+Comment=View, mount, format and partition disks
+Comment[fr]=Voir, monter, formater et partitionner les disques
 Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-disks
 Icon=org.nashi.Disks
 Categories=System;Filesystem;Qt;
-Keywords=disque;partition;formater;monter;usb;ssd;disks;format;
+Keywords=disk;partition;format;mount;usb;ssd;
+Keywords[fr]=disque;partition;formater;monter;usb;ssd;disks;format;
 StartupWMClass=nashi-disks

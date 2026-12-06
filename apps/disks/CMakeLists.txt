@@ -35,6 +35,8 @@ target_link_libraries(nashi-disks PRIVATE
     nashi-disks-core nashi-kitplugin Qt6::Quick Qt6::QuickControls2
 )
 
+nashi_add_translations(nashi-disks nashi-disks-core)
+
 configure_file(org.nashi.Disks.desktop.in org.nashi.Disks.desktop @ONLY)
 install(TARGETS nashi-disks RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.nashi.Disks.desktop" DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)

@@ -1,3 +1,4 @@
+#include "translations.h"
 #include "udisksclient.h"
 
 #include <QGuiApplication>
@@ -13,11 +14,12 @@ int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("nashi-disks"));
-    app.setApplicationDisplayName(QStringLiteral("Disques"));
     app.setOrganizationName(QStringLiteral("Nashi"));
     app.setDesktopFileName(QStringLiteral("org.nashi.Disks"));
     app.setWindowIcon(QIcon(QStringLiteral(":/nashi/icons/org.nashi.Disks.svg")));
     QQuickStyle::setStyle(QStringLiteral("Basic"));
+    Nashi::loadTranslations(app, QStringLiteral("nashi-disks"));
+    app.setApplicationDisplayName(QCoreApplication::translate("main", "Disques"));
 
     UDisksClient client;
 

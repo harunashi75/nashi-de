@@ -110,7 +110,7 @@ Rectangle {
         visible: view.count === 0
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.Wrap
-        text: list.client.available ? "Aucun disque." : "UDisks ne répond pas.\nInstallez udisks2 et lancez son service."
+        text: list.client.available ? qsTr("Aucun disque.") : qsTr("UDisks ne répond pas.\nInstallez udisks2 et lancez son service.")
         color: Theme.mutedTextColor
         font.pixelSize: 13
     }

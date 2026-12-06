@@ -66,7 +66,7 @@ Item {
                 clip: true
                 activeFocusOnTab: true
                 Accessible.role: Accessible.Button
-                Accessible.name: (modelData.free ? "Espace libre" : (modelData.label || modelData.name || modelData.device))
+                Accessible.name: (modelData.free ? qsTr("Espace libre") : (modelData.label || modelData.name || modelData.device))
                     + ", " + bar.client.formatSize(modelData.size)
                 Keys.onReturnPressed: bar.chosen(index)
                 Keys.onSpacePressed: bar.chosen(index)

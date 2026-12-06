@@ -22,6 +22,8 @@ qt_add_qml_module(nashi-kit
         thememanager.cpp
         colorscheme.h
         colorscheme.cpp
+        filebrowser.h
+        filebrowser.cpp
         windowmetrics.h
 
     RESOURCES
@@ -129,6 +131,7 @@ qt_add_qml_module(nashi-kit
         NMenuItem.qml
         NComboBox.qml
         NDialog.qml
+        NFileDialog.qml
         NWallpaper.qml
 )
 

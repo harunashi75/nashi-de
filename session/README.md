@@ -207,7 +207,7 @@ L’option est désactivée par défaut. Une fois activée dans la session Nashi
 elle s’applique aux supports branchés ensuite, même lorsque Files est fermé.
 
 Le menu contextuel local propose **Compresser…** et **Extraire…** avec
-**Ark**. Pour accéder à un partage, utiliser **Se connecter à un serveur…**
+**Nashi Archive** (voir ci-dessous). Pour accéder à un partage, utiliser **Se connecter à un serveur…**
 ou saisir `smb://serveur/partage` ou `sftp://utilisateur@serveur/dossier`
 dans la barre d’adresse (**Ctrl+L**). Ces protocoles nécessitent les workers
 SMB et SFTP de KIO, fournis par `kio-extras` sur Arch.
@@ -245,6 +245,26 @@ L’icône **Presse-papiers** de la barre du haut ouvre jusqu’à 25 textes
 récents de la session Nashi. Le raccourci est **Meta+V** s’il est libre. Sélectionner une
 entrée la replace dans le presse-papiers. Le panneau permet aussi de
 retirer une entrée, de vider tout l’historique ou de suspendre la capture.
+
+## Archives
+
+Nashi Archive (`nashi-archive`) ouvre, extrait et crée des archives par
+libarchive, sans Ark : zip, tar (gz, bz2, xz, zst), 7z, iso, cpio et rar en
+lecture. Il se lance depuis Files (**Extraire…**, **Compresser…**) ou en
+ligne de commande :
+
+- `nashi-archive archive.zip` affiche le contenu, dossier par dossier ;
+  **Extraire ici** crée un dossier au nom de l'archive (sauf si elle n'en
+  contient qu'un), **Extraire vers…** extrait la sélection où l'on veut ;
+- `nashi-archive --extract-here archive.zip` extrait dès l'ouverture ;
+- `nashi-archive --compress fichiers…` prépare une nouvelle archive : nom,
+  format (zip, tar.gz, tar.xz, tar.zst, 7z) et dossier. Glisser des fichiers
+  dans la fenêtre fait la même chose.
+
+Les archives zip ou 7z protégées demandent leur mot de passe. L'extraction
+n'écrase jamais un fichier existant, refuse les chemins absolus, les `..` et
+les liens qui sortent du dossier (`tst_archive`), et une archive en cours
+d'écriture porte l'extension `.part` jusqu'à sa fin.
 
 ## Moniteur système
 

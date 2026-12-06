@@ -115,7 +115,7 @@ private:
     void updateCutClipboard(const QList<QUrl> &sources, quint64 revision);
     void recordTransfer(KIO::CopyJob *job);
     void setJobDelegate(KJob *job) const;
-    void runArk(const QStringList &arguments, const QString &directory);
+    void runArchive(const QStringList &arguments, const QString &directory);
     static bool validName(const QString &name);
     void rememberApplication(const QUrl &url, const QString &application);
 

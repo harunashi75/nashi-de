@@ -969,9 +969,8 @@ void FileActions::extractArchive(const QUrl &url)
 {
     if (!isArchive(url))
         return;
-    const QString folder = QFileInfo(url.toLocalFile()).absolutePath();
-    runArk({QStringLiteral("--batch"), QStringLiteral("--dialog"), QStringLiteral("--autosubfolder"),
-            QStringLiteral("--destination"), folder, QStringLiteral("--"), url.toString(QUrl::FullyEncoded)}, folder);
+    runArchive({QStringLiteral("--extract-here"), QStringLiteral("--"), url.toLocalFile()},
+               QFileInfo(url.toLocalFile()).absolutePath());
 }
 
 void FileActions::compress(const QList<QUrl> &urls)
@@ -979,18 +978,22 @@ void FileActions::compress(const QList<QUrl> &urls)
     const auto sources = fileSources(urls, true);
     if (sources.isEmpty())
         return;
-    QStringList arguments {QStringLiteral("--add"), QStringLiteral("--dialog"),
-                           QStringLiteral("--changetofirstpath"), QStringLiteral("--")};
+    QStringList arguments {QStringLiteral("--compress"), QStringLiteral("--")};
     for (const auto &url : sources)
-        arguments.append(url.toString(QUrl::FullyEncoded));
-    runArk(arguments, QFileInfo(sources.first().toLocalFile()).absolutePath());
+        arguments.append(url.toLocalFile());
+    runArchive(arguments, QFileInfo(sources.first().toLocalFile()).absolutePath());
 }
 
-void FileActions::runArk(const QStringList &arguments, const QString &directory)
+void FileActions::runArchive(const QStringList &arguments, const QString &directory)
 {
-    const QString ark = QStandardPaths::findExecutable(QStringLiteral("ark"));
-    if (ark.isEmpty() || !QProcess::startDetached(ark, arguments, directory))
-        emit failed(tr("Impossible d’ouvrir Ark. Installez le gestionnaire d’archives Ark."));
+    // Nashi Archive : à côté de Files (installé ou dossier de compilation), sinon dans le PATH
+    const QDir here(QCoreApplication::applicationDirPath());
+    QString program = QStandardPaths::findExecutable(QStringLiteral("nashi-archive"),
+                                                     {here.absolutePath(), here.filePath(QStringLiteral("../archive"))});
+    if (program.isEmpty())
+        program = QStandardPaths::findExecutable(QStringLiteral("nashi-archive"));
+    if (program.isEmpty() || !QProcess::startDetached(program, arguments, directory))
+        emit failed(tr("Impossible d’ouvrir Nashi Archive."));
 }
 
 void FileActions::track(KJob *job, const QString &message)

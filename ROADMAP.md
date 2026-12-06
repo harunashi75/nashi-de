@@ -255,8 +255,13 @@ et dans une vraie session Nashi.
       courantes et hérite de Breeze, Adwaita puis hicolor
       (`tst_nashistyle`). Breeze reste une dépendance indirecte : KWin
       dépend de `breeze`, kiconthemes de `breeze-icons`.
-- [ ] **[C]** Archives : Files lance Ark pour extraire et compresser ; le
+- [x] **[C]** Archives : Files lance Ark pour extraire et compresser ; le
       garder en dépendance ou le remplacer
+      — fait le 2026-12-05 : Nashi Archive (`apps/archive`, libarchive) à
+      partir de la maquette « Archive » ; Files le lance pour extraire et
+      compresser ; zip, tar.*, 7z, rar (lecture), mot de passe, progression
+      et annulation ; extraction sans écrasement ni sortie du dossier
+      (`tst_archive`). Ark n'est plus nécessaire.
 - [ ] **[C]** Configuration partagée avec Plasma (énergie, écrans, verrouillage) :
       la séparer ou assumer le partage
 

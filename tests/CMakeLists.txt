@@ -257,3 +257,7 @@ add_dependencies(tst_nashistyle nashistyle)
 add_test(NAME nashistyle COMMAND tst_nashistyle)
 set_tests_properties(nashistyle PROPERTIES ENVIRONMENT
     "QT_QPA_PLATFORM=offscreen;QT_PLUGIN_PATH=${PROJECT_BINARY_DIR}/plugins")
+
+add_executable(tst_archive tst_archive.cpp)
+target_link_libraries(tst_archive PRIVATE nashi-archive-core Qt6::Test)
+add_test(NAME archive COMMAND tst_archive)

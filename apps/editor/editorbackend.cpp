@@ -41,12 +41,12 @@ QVariantList EditorBackend::places() const
     const auto location = [](QStandardPaths::StandardLocation type) {
         return QStandardPaths::writableLocation(type);
     };
-    add(QStringLiteral("Accueil"), QStringLiteral("home"), QDir::homePath());
-    add(QStringLiteral("Bureau"), QStringLiteral("desktop"), location(QStandardPaths::DesktopLocation));
-    add(QStringLiteral("Documents"), QStringLiteral("documents"), location(QStandardPaths::DocumentsLocation));
-    add(QStringLiteral("Téléchargements"), QStringLiteral("download"), location(QStandardPaths::DownloadLocation));
+    add(tr("Accueil"), QStringLiteral("home"), QDir::homePath());
+    add(tr("Bureau"), QStringLiteral("desktop"), location(QStandardPaths::DesktopLocation));
+    add(tr("Documents"), QStringLiteral("documents"), location(QStandardPaths::DocumentsLocation));
+    add(tr("Téléchargements"), QStringLiteral("download"), location(QStandardPaths::DownloadLocation));
     // Racine : donne aussi accès aux clés USB (/run/media)
-    add(QStringLiteral("Ordinateur"), QStringLiteral("drive"), QStringLiteral("/"));
+    add(tr("Ordinateur"), QStringLiteral("drive"), QStringLiteral("/"));
     return result;
 }
 

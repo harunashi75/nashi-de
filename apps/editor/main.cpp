@@ -1,3 +1,5 @@
+#include "translations.h"
+
 #include <QCommandLineParser>
 #include <QDir>
 #include <QGuiApplication>
@@ -19,13 +21,14 @@ int main(int argc, char *argv[])
     app.setDesktopFileName(QStringLiteral("org.nashi.Editor"));
     app.setWindowIcon(QIcon(QStringLiteral(":/nashi/icons/org.nashi.Editor.svg")));
     QQuickStyle::setStyle(QStringLiteral("Basic"));
+    Nashi::loadTranslations(app, QStringLiteral("nashi-editor"));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Éditeur de texte et de code de Nashi"));
+    parser.setApplicationDescription(QCoreApplication::translate("main", "Éditeur de texte et de code de Nashi"));
     parser.addHelpOption();
     parser.addPositionalArgument(QStringLiteral("chemins"),
-        QStringLiteral("Fichiers à ouvrir, ou un dossier à afficher comme projet."),
-        QStringLiteral("[chemins…]"));
+        QCoreApplication::translate("main", "Fichiers à ouvrir, ou un dossier à afficher comme projet."),
+        QCoreApplication::translate("main", "[chemins…]"));
     parser.process(app);
 
     // Chemins absolus ; les URL file:// des gestionnaires de fichiers aussi

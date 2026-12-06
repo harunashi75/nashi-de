@@ -155,7 +155,7 @@ Rectangle {
             Text {
                 Layout.fillWidth: true
                 textFormat: Text.PlainText
-                text: panel.root === "" ? "EXPLORATEUR" : panel.backend.fileName(panel.root).toUpperCase() || "/"
+                text: panel.root === "" ? qsTr("EXPLORATEUR") : panel.backend.fileName(panel.root).toUpperCase() || "/"
                 elide: Text.ElideRight
                 color: Theme.mutedTextColor
                 font.pixelSize: Theme.fontSmall
@@ -177,9 +177,9 @@ Rectangle {
                 font.pixelSize: 14
                 implicitWidth: 28
                 implicitHeight: 28
-                Accessible.name: "Relire le dossier"
+                Accessible.name: qsTr("Relire le dossier")
                 ToolTip.visible: hovered
-                ToolTip.text: "Relire le dossier"
+                ToolTip.text: qsTr("Relire le dossier")
                 onClicked: panel.refresh()
                 contentItem: Text { text: parent.text; color: Theme.mutedTextColor; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; font: parent.font }
                 background: Rectangle { radius: 10; color: parent.hovered ? Theme.surfaceHoverColor : "transparent" }
@@ -187,13 +187,13 @@ Rectangle {
             ToolButton {
                 visible: panel.root !== ""
                 opacity: parent.actions
-                text: "×"
+                text: qsTr("×")
                 font.pixelSize: 15
                 implicitWidth: 28
                 implicitHeight: 28
-                Accessible.name: "Fermer le dossier"
+                Accessible.name: qsTr("Fermer le dossier")
                 ToolTip.visible: hovered
-                ToolTip.text: "Fermer le dossier"
+                ToolTip.text: qsTr("Fermer le dossier")
                 onClicked: panel.closeFolder()
                 contentItem: Text { text: parent.text; color: Theme.mutedTextColor; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; font: parent.font }
                 background: Rectangle { radius: 10; color: parent.hovered ? Theme.surfaceHoverColor : "transparent" }
@@ -203,7 +203,7 @@ Rectangle {
         Entry {
             Layout.fillWidth: true
             visible: panel.root === ""
-            label: "＋ Ouvrir un dossier"
+            label: qsTr("＋ Ouvrir un dossier")
             glyph: "place-folder"
             onClicked: panel.chooseFolder()
         }
@@ -212,7 +212,7 @@ Rectangle {
             Layout.leftMargin: 4
             Layout.topMargin: 6
             visible: panel.root === ""
-            text: "FICHIERS OUVERTS"
+            text: qsTr("FICHIERS OUVERTS")
             color: Theme.subtleTextColor
             font.pixelSize: Theme.fontCaption
             font.weight: Font.DemiBold
@@ -273,7 +273,7 @@ Rectangle {
                 anchors.horizontalCenter: parent.horizontalCenter
                 y: 12
                 visible: tree.count === 0
-                text: "Dossier vide"
+                text: qsTr("Dossier vide")
                 color: Theme.mutedTextColor
                 font.pixelSize: Theme.fontSmall
             }

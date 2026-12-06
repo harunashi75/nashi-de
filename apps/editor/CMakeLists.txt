@@ -30,6 +30,8 @@ target_link_libraries(nashi-editor PRIVATE
     nashi-editor-core nashi-kitplugin Qt6::Quick Qt6::QuickControls2
 )
 
+nashi_add_translations(nashi-editor nashi-editor-core)
+
 configure_file(org.nashi.Editor.desktop.in org.nashi.Editor.desktop @ONLY)
 install(TARGETS nashi-editor RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.nashi.Editor.desktop" DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)

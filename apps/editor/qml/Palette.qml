@@ -133,11 +133,11 @@ Popup {
             Layout.fillWidth: true
             implicitHeight: 38
             inCard: true
-            placeholderText: palette.mode === "commands" ? "Commande…"
-                : palette.mode === "languages" ? "Langage du fichier…"
-                : palette.mode === "search" ? "Rechercher dans le projet…"
-                : "Aller au fichier…   (> commandes · : ligne)"
-            Accessible.name: "Palette"
+            placeholderText: palette.mode === "commands" ? qsTr("Commande…")
+                : palette.mode === "languages" ? qsTr("Langage du fichier…")
+                : palette.mode === "search" ? qsTr("Rechercher dans le projet…")
+                : qsTr("Aller au fichier…   (> commandes · : ligne)")
+            Accessible.name: qsTr("Palette")
             onTextChanged: {
                 if (palette.mode === "files" && text.startsWith(">")) {
                     palette.mode = "commands"
@@ -226,14 +226,14 @@ Popup {
         Text {
             Layout.leftMargin: 8
             visible: list.count === 0 && !(palette.mode === "files" && field.text.startsWith(":"))
-            text: palette.mode === "search" && field.text === "" ? "Tape pour chercher dans tous les fichiers du dossier." : "Aucun résultat"
+            text: palette.mode === "search" && field.text === "" ? qsTr("Tape pour chercher dans tous les fichiers du dossier.") : qsTr("Aucun résultat")
             color: Theme.mutedTextColor
             font.pixelSize: Theme.fontSmall
         }
         Text {
             Layout.leftMargin: 8
             visible: palette.mode === "files" && field.text.startsWith(":")
-            text: "Entrée pour aller à la ligne " + (parseInt(field.text.slice(1)) || "…")
+            text: qsTr("Entrée pour aller à la ligne %1").arg(parseInt(field.text.slice(1)) || "…")
             color: Theme.mutedTextColor
             font.pixelSize: Theme.fontSmall
         }

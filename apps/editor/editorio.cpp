@@ -2,6 +2,7 @@
 
 #include <algorithm>
 
+#include <QCoreApplication>
 #include <QDateTime>
 #include <QFile>
 #include <QFileInfo>
@@ -42,21 +43,21 @@ TextFile read(const QString &path)
     TextFile file;
     const QFileInfo info(path);
     if (!info.exists()) {
-        file.error = QStringLiteral("Ce fichier n'existe pas.");
+        file.error = QCoreApplication::translate("EditorIO", "Ce fichier n'existe pas.");
         return file;
     }
     if (info.isDir()) {
-        file.error = QStringLiteral("C'est un dossier.");
+        file.error = QCoreApplication::translate("EditorIO", "C'est un dossier.");
         return file;
     }
     if (info.size() > MaxFileSize) {
-        file.error = QStringLiteral("Ce fichier est trop gros pour l'éditeur (plus de 32 Mo).");
+        file.error = QCoreApplication::translate("EditorIO", "Ce fichier est trop gros pour l'éditeur (plus de 32 Mo).");
         return file;
     }
 
     QFile input(path);
     if (!input.open(QIODevice::ReadOnly)) {
-        file.error = QStringLiteral("Lecture impossible : %1").arg(input.errorString());
+        file.error = QCoreApplication::translate("EditorIO", "Lecture impossible : %1").arg(input.errorString());
         return file;
     }
     const QByteArray data = input.readAll();
@@ -75,7 +76,7 @@ TextFile read(const QString &path)
     } else {
         // Un octet nul au début : fichier binaire, pas du texte
         if (view.first(qMin<qsizetype>(view.size(), 8192)).contains('\0')) {
-            file.error = QStringLiteral("Ce fichier n'est pas du texte.");
+            file.error = QCoreApplication::translate("EditorIO", "Ce fichier n'est pas du texte.");
             return file;
         }
         bool ok = false;
@@ -128,11 +129,11 @@ WriteResult write(const QString &path, const QString &text, const QString &encod
     // Dossier en lecture seule mais fichier modifiable : écriture directe
     output.setDirectWriteFallback(true);
     if (!output.open(QIODevice::WriteOnly)) {
-        result.error = QStringLiteral("Enregistrement impossible : %1").arg(output.errorString());
+        result.error = QCoreApplication::translate("EditorIO", "Enregistrement impossible : %1").arg(output.errorString());
         return result;
     }
     if (output.write(data) != data.size() || !output.commit()) {
-        result.error = QStringLiteral("Enregistrement impossible : %1").arg(output.errorString());
+        result.error = QCoreApplication::translate("EditorIO", "Enregistrement impossible : %1").arg(output.errorString());
         return result;
     }
     result.modified = modifiedTime(path);

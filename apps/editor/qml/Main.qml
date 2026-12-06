@@ -51,7 +51,7 @@ NWindow {
 
     function newDocument() {
         ++untitledCount
-        createView({ untitledName: untitledCount === 1 ? "sans-titre.txt" : "sans-titre-" + untitledCount + ".txt" })
+        createView({ untitledName: qsTr("sans-titre") + (untitledCount === 1 ? "" : "-" + untitledCount) + ".txt" })
         select(views.length - 1)
         saveSession()
     }
@@ -232,13 +232,18 @@ NWindow {
         if (!view || findField.text === "")
             return
         const count = backend.replaceAll(view.editor.textDocument, findField.text, replaceField.text, caseButton.checked)
-        show(count === 0 ? "Aucune occurrence." : count === 1 ? "1 occurrence remplacée." : count + " occurrences remplacées.")
+        show(count === 0 ? qsTr("Aucune occurrence.") : qsTr("%n occurrence(s) remplacée(s).", "", count))
+    }
+
+    // « Texte » est aussi l'identifiant interne du langage sans coloration
+    function languageLabel(name) {
+        return name === "Texte" ? qsTr("Texte") : name
     }
 
     function openPalette(mode) {
         if (mode === "search") {
             if (settings.projectFolder === "") {
-                show("Ouvre d'abord un dossier pour chercher dans le projet.")
+                show(qsTr("Ouvre d'abord un dossier pour chercher dans le projet."))
                 return
             }
             const selected = view ? view.editor.selectedText : ""
@@ -253,7 +258,7 @@ NWindow {
                     continue
                 seen.add(v.path)
                 items.push({ label: v.name, detail: backend.displayPath(backend.parentFolder(v.path)),
-                    hint: "ouvert", run: () => window.openPath(v.path, false) })
+                    hint: qsTr("ouvert"), run: () => window.openPath(v.path, false) })
             }
             for (const f of backend.projectFiles(settings.projectFolder, settings.showHidden, 4000)) {
                 if (seen.has(f.path))
@@ -263,33 +268,33 @@ NWindow {
             palette.fileItems = items
         } else if (mode === "languages") {
             palette.languageItems = backend.languages.map(name => ({
-                label: name, detail: "", hint: view && view.language === name ? "actuel" : "",
+                label: window.languageLabel(name), detail: "", hint: view && view.language === name ? qsTr("actuel") : "",
                 run: () => { if (window.view) window.view.language = name }
             }))
         } else {
             const has = view !== null
             const cmd = (label, hint, run, needsView) => ({ label: label, detail: "", hint: hint, run: run, skip: needsView && !has })
             palette.commandItems = [
-                cmd("Nouveau fichier", "Ctrl+N", () => window.newDocument()),
-                cmd("Ouvrir un fichier…", "Ctrl+O", () => window.askOpen()),
-                cmd("Ouvrir un dossier…", "", () => fileDialog.openFor("folder", settings.projectFolder)),
-                cmd("Enregistrer", "Ctrl+S", () => window.save(window.view), true),
-                cmd("Enregistrer sous…", "Ctrl+Maj+S", () => window.saveAs(window.view), true),
-                cmd("Fermer l'onglet", "Ctrl+W", () => window.closeTab(window.current), true),
-                cmd("Rechercher", "Ctrl+F", () => window.toggleSearch(false), true),
-                cmd("Rechercher dans le projet", "Ctrl+Maj+F", () => Qt.callLater(() => window.openPalette("search"))),
-                cmd("Remplacer", "Ctrl+H", () => window.toggleSearch(true), true),
-                cmd("Aller à la ligne…", "Ctrl+G", () => lineDialog.open(), true),
-                cmd("Commenter / décommenter", "Ctrl+/", () => window.view.toggleComment(), true),
-                cmd("Changer le langage…", "", () => Qt.callLater(() => window.openPalette("languages")), true),
-                cmd("Afficher / masquer l'explorateur", "Ctrl+B", () => settings.projectVisible = !settings.projectVisible),
-                cmd("Retour à la ligne automatique", "Alt+Z", () => settings.wordWrap = !settings.wordWrap),
-                cmd("Minicarte", "", () => settings.minimap = !settings.minimap),
-                cmd("Afficher / masquer les fichiers cachés", "", () => settings.showHidden = !settings.showHidden),
-                cmd("Fermer le dossier", "", () => settings.projectFolder = ""),
-                cmd("Zoom avant", "Ctrl++", () => window.zoom(1)),
-                cmd("Zoom arrière", "Ctrl+-", () => window.zoom(-1)),
-                cmd("Zoom par défaut", "Ctrl+0", () => window.zoom(0)),
+                cmd(qsTr("Nouveau fichier"), "Ctrl+N", () => window.newDocument()),
+                cmd(qsTr("Ouvrir un fichier…"), "Ctrl+O", () => window.askOpen()),
+                cmd(qsTr("Ouvrir un dossier…"), "", () => fileDialog.openFor("folder", settings.projectFolder)),
+                cmd(qsTr("Enregistrer"), "Ctrl+S", () => window.save(window.view), true),
+                cmd(qsTr("Enregistrer sous…"), qsTr("Ctrl+Maj+S"), () => window.saveAs(window.view), true),
+                cmd(qsTr("Fermer l'onglet"), "Ctrl+W", () => window.closeTab(window.current), true),
+                cmd(qsTr("Rechercher"), "Ctrl+F", () => window.toggleSearch(false), true),
+                cmd(qsTr("Rechercher dans le projet"), qsTr("Ctrl+Maj+F"), () => Qt.callLater(() => window.openPalette("search"))),
+                cmd(qsTr("Remplacer"), "Ctrl+H", () => window.toggleSearch(true), true),
+                cmd(qsTr("Aller à la ligne…"), "Ctrl+G", () => lineDialog.open(), true),
+                cmd(qsTr("Commenter / décommenter"), "Ctrl+/", () => window.view.toggleComment(), true),
+                cmd(qsTr("Changer le langage…"), "", () => Qt.callLater(() => window.openPalette("languages")), true),
+                cmd(qsTr("Afficher / masquer l'explorateur"), "Ctrl+B", () => settings.projectVisible = !settings.projectVisible),
+                cmd(qsTr("Retour à la ligne automatique"), "Alt+Z", () => settings.wordWrap = !settings.wordWrap),
+                cmd(qsTr("Minicarte"), "", () => settings.minimap = !settings.minimap),
+                cmd(qsTr("Afficher / masquer les fichiers cachés"), "", () => settings.showHidden = !settings.showHidden),
+                cmd(qsTr("Fermer le dossier"), "", () => settings.projectFolder = ""),
+                cmd(qsTr("Zoom avant"), "Ctrl++", () => window.zoom(1)),
+                cmd(qsTr("Zoom arrière"), "Ctrl+-", () => window.zoom(-1)),
+                cmd(qsTr("Zoom par défaut"), "Ctrl+0", () => window.zoom(0)),
             ].filter(item => !item.skip)
         }
         palette.openIn(mode)
@@ -415,7 +420,7 @@ NWindow {
 
         iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
         flat: true
-        Accessible.name: "Menu de Nashi Editor"
+        Accessible.name: qsTr("Menu de Nashi Editor")
         onClicked: appMenu.visible ? appMenu.close() : appMenu.popup(menuButton, width - appMenu.width, height + 8)
     }
 
@@ -425,25 +430,25 @@ NWindow {
 
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
 
-        NMenuItem { text: "Nouveau fichier"; onTriggered: window.newDocument() }
-        NMenuItem { text: "Ouvrir un fichier…"; onTriggered: window.askOpen() }
-        NMenuItem { text: "Ouvrir un dossier…"; onTriggered: fileDialog.openFor("folder", settings.projectFolder) }
-        NMenuItem { text: "Enregistrer"; enabled: window.view !== null; onTriggered: window.save(window.view) }
-        NMenuItem { text: "Palette de commandes…"; onTriggered: window.openPalette("commands") }
+        NMenuItem { text: qsTr("Nouveau fichier"); onTriggered: window.newDocument() }
+        NMenuItem { text: qsTr("Ouvrir un fichier…"); onTriggered: window.askOpen() }
+        NMenuItem { text: qsTr("Ouvrir un dossier…"); onTriggered: fileDialog.openFor("folder", settings.projectFolder) }
+        NMenuItem { text: qsTr("Enregistrer"); enabled: window.view !== null; onTriggered: window.save(window.view) }
+        NMenuItem { text: qsTr("Palette de commandes…"); onTriggered: window.openPalette("commands") }
         NMenuItem {
-            text: "Retour à la ligne"
+            text: qsTr("Retour à la ligne")
             checkable: true
             checked: settings.wordWrap
             onTriggered: settings.wordWrap = !settings.wordWrap
         }
         NMenuItem {
-            text: "Minicarte"
+            text: qsTr("Minicarte")
             checkable: true
             checked: settings.minimap
             onTriggered: settings.minimap = !settings.minimap
         }
         NMenuItem {
-            text: "Fichiers cachés"
+            text: qsTr("Fichiers cachés")
             checkable: true
             checked: settings.showHidden
             onTriggered: settings.showHidden = !settings.showHidden
@@ -499,12 +504,12 @@ NWindow {
         anchors.centerIn: Overlay.overlay
         width: Math.min(460, window.width - 40)
         modal: true
-        title: "Enregistrer les modifications ?"
+        title: qsTr("Enregistrer les modifications ?")
 
         contentItem: Text {
             textFormat: Text.PlainText
             text: window.afterDecision
-                ? "« " + window.afterDecision.view.name + " » a des modifications qui ne sont pas enregistrées."
+                ? qsTr("« %1 » a des modifications qui ne sont pas enregistrées.").arg(window.afterDecision.view.name)
                 : ""
             color: Theme.mutedTextColor
             font.pixelSize: 13
@@ -521,14 +526,14 @@ NWindow {
                 spacing: 8
 
                 NButton {
-                    text: "Annuler"
+                    text: qsTr("Annuler")
                     onClicked: {
                         window.afterDecision = null
                         saveDialog.close()
                     }
                 }
                 NButton {
-                    text: "Ne pas enregistrer"
+                    text: qsTr("Ne pas enregistrer")
                     onClicked: {
                         const pending = window.afterDecision
                         window.afterDecision = null
@@ -538,7 +543,7 @@ NWindow {
                 }
                 NButton {
                     primary: true
-                    text: "Enregistrer"
+                    text: qsTr("Enregistrer")
                     onClicked: {
                         const pending = window.afterDecision
                         window.afterDecision = null
@@ -556,7 +561,7 @@ NWindow {
         anchors.centerIn: Overlay.overlay
         width: Math.min(360, window.width - 40)
         modal: true
-        title: "Aller à la ligne"
+        title: qsTr("Aller à la ligne")
         standardButtons: Dialog.Ok | Dialog.Cancel
         onOpened: {
             lineField.text = window.view ? String(window.view.position.line) : ""
@@ -576,7 +581,7 @@ NWindow {
             inputMethodHints: Qt.ImhDigitsOnly
             validator: IntValidator { bottom: 1 }
             placeholderText: window.view ? "1 à " + backend.blockCount(window.view.editor.textDocument) : ""
-            Accessible.name: "Numéro de ligne"
+            Accessible.name: qsTr("Numéro de ligne")
             onAccepted: lineDialog.accept()
         }
     }
@@ -767,7 +772,7 @@ NWindow {
                                         hoverEnabled: true
                                         onClicked: window.closeTab(tab.index)
                                     }
-                                    Accessible.name: "Fermer " + tab.modelData.name
+                                    Accessible.name: qsTr("Fermer %1").arg(tab.modelData.name)
                                     Accessible.role: Accessible.Button
                                 }
                             }
@@ -792,15 +797,15 @@ NWindow {
                             Text {
                                 Layout.fillWidth: true
                                 text: window.view && window.view.conflict === "deleted"
-                                    ? "Ce fichier a été supprimé ou déplacé. Enregistrer le recréera."
-                                    : "Ce fichier a été modifié par une autre application."
+                                    ? qsTr("Ce fichier a été supprimé ou déplacé. Enregistrer le recréera.")
+                                    : qsTr("Ce fichier a été modifié par une autre application.")
                                 color: Theme.textColor
                                 font.pixelSize: Theme.fontSmall
                                 elide: Text.ElideRight
                             }
                             Tool {
                                 visible: window.view !== null && window.view.conflict === "changed"
-                                text: "Recharger"
+                                text: qsTr("Recharger")
                                 onClicked: {
                                     const error = window.view.reload()
                                     if (error !== "")
@@ -808,7 +813,7 @@ NWindow {
                                 }
                             }
                             Tool {
-                                text: window.view && window.view.conflict === "changed" ? "Garder ma version" : "OK"
+                                text: window.view && window.view.conflict === "changed" ? qsTr("Garder ma version") : qsTr("OK")
                                 onClicked: window.view.keepMine()
                             }
                         }
@@ -852,7 +857,7 @@ NWindow {
 
                             Mini {
                                 text: window.replaceMode ? "⌄" : "›"
-                                Accessible.name: "Afficher le remplacement"
+                                Accessible.name: qsTr("Afficher le remplacement")
                                 onClicked: window.replaceMode = !window.replaceMode
                             }
                             NTextField {
@@ -862,8 +867,8 @@ NWindow {
                                 Layout.minimumWidth: 90
                                 implicitHeight: 30
                                 inCard: true
-                                placeholderText: "Rechercher"
-                                Accessible.name: "Rechercher"
+                                placeholderText: qsTr("Rechercher")
+                                Accessible.name: qsTr("Rechercher")
                                 onAccepted: window.findNext(false)
                                 onTextChanged: if (text !== "" && searchBar.visible) window.findNext(false, true)
                                 Keys.onEscapePressed: window.toggleSearch(false)
@@ -879,14 +884,14 @@ NWindow {
                             Mini {
                                 id: caseButton
 
-                                text: "Aa"
+                                text: qsTr("Aa")
                                 checkable: true
                                 on: checked
-                                Accessible.name: "Respecter la casse"
+                                Accessible.name: qsTr("Respecter la casse")
                             }
-                            Mini { text: "↑"; Accessible.name: "Précédent"; onClicked: window.findNext(true) }
-                            Mini { text: "↓"; Accessible.name: "Suivant"; onClicked: window.findNext(false) }
-                            Mini { text: "×"; Accessible.name: "Fermer la recherche"; onClicked: window.toggleSearch(false) }
+                            Mini { text: "↑"; Accessible.name: qsTr("Précédent"); onClicked: window.findNext(true) }
+                            Mini { text: "↓"; Accessible.name: qsTr("Suivant"); onClicked: window.findNext(false) }
+                            Mini { text: qsTr("×"); Accessible.name: qsTr("Fermer la recherche"); onClicked: window.toggleSearch(false) }
                         }
 
                         RowLayout {
@@ -902,13 +907,13 @@ NWindow {
                                 Layout.minimumWidth: 90
                                 implicitHeight: 30
                                 inCard: true
-                                placeholderText: "Remplacer par"
-                                Accessible.name: "Remplacer par"
+                                placeholderText: qsTr("Remplacer par")
+                                Accessible.name: qsTr("Remplacer par")
                                 onAccepted: window.replaceOne()
                                 Keys.onEscapePressed: window.toggleSearch(false)
                             }
-                            Mini { implicitWidth: 64; text: "Remplacer"; onClicked: window.replaceOne() }
-                            Mini { implicitWidth: 40; text: "Tout"; Accessible.name: "Tout remplacer"; onClicked: window.replaceAll() }
+                            Mini { implicitWidth: 64; text: qsTr("Remplacer"); onClicked: window.replaceOne() }
+                            Mini { implicitWidth: 40; text: qsTr("Tout"); Accessible.name: qsTr("Tout remplacer"); onClicked: window.replaceAll() }
                         }
                     }
                 }
@@ -956,17 +961,17 @@ NWindow {
 
             Status {
                 clickable: window.view !== null
-                text: window.view ? "Ln " + window.view.position.line + ", Col " + window.view.position.column : ""
+                text: window.view ? qsTr("Ln %1, Col %2").arg(window.view.position.line).arg(window.view.position.column) : ""
                 onClicked: lineDialog.open()
             }
             Item { Layout.fillWidth: true }
             Status {
-                text: !window.view ? "" : (window.view.large ? "sans coloration · " : "")
+                text: !window.view ? "" : (window.view.large ? qsTr("sans coloration") + " · " : "")
                     + window.view.encoding + " · " + (window.view.crlf ? "CRLF" : "LF")
             }
             Status {
                 clickable: window.view !== null
-                text: window.view ? window.view.language : ""
+                text: window.view ? window.languageLabel(window.view.language) : ""
                 onClicked: window.openPalette("languages")
             }
         }

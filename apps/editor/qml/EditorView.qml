@@ -14,7 +14,7 @@ Rectangle {
     required property EditorBackend backend
     // Vide tant que le document n'a jamais été enregistré
     property string path: ""
-    property string untitledName: "sans-titre.txt"
+    property string untitledName: qsTr("sans-titre") + ".txt"
     property string language: "Texte"
     property string encoding: "UTF-8"
     property bool crlf: false
@@ -299,7 +299,7 @@ Rectangle {
             font.family: view.backend.fixedFamily
             font.pixelSize: view.fontSize
             tabStopDistance: numberMetrics.advanceWidth * 4
-            Accessible.name: "Texte de " + view.name
+            Accessible.name: qsTr("Texte de %1").arg(view.name)
             Keys.onPressed: event => view.handleKey(event)
 
             // Ligne courante, sous le texte

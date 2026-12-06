@@ -17,10 +17,10 @@ Rectangle {
     readonly property bool typing: filter.activeFocus
 
     readonly property var tabs: [
-        { id: "playlist", text: "Playlist" },
-        { id: "audio", text: "Audio" },
-        { id: "subtitles", text: "Sous-titres" },
-        { id: "video", text: "Vidéo" }
+        { id: "playlist", text: qsTr("Playlist") },
+        { id: "audio", text: qsTr("Audio") },
+        { id: "subtitles", text: qsTr("Sous-titres") },
+        { id: "video", text: qsTr("Vidéo") }
     ]
     readonly property color softText: "#bcbcc8"
 
@@ -152,7 +152,7 @@ Rectangle {
             MediaButton {
                 glyph: "close"
                 glyphSize: 16
-                label: "Fermer le panneau (Échap)"
+                label: qsTr("Fermer le panneau (Échap)")
                 onClicked: panel.host.panelOpen = false
             }
         }
@@ -174,27 +174,27 @@ Rectangle {
                     spacing: 6
 
                     Chip {
-                        text: "＋ Ajouter"
+                        text: qsTr("＋ Ajouter")
                         onClicked: panel.host.openDialog()
                     }
                     Item { Layout.fillWidth: true }
                     MediaButton {
                         glyph: "shuffle"
                         active: panel.host.shuffle
-                        label: panel.host.shuffle ? "Lecture aléatoire : oui (S)" : "Lecture aléatoire : non (S)"
+                        label: panel.host.shuffle ? qsTr("Lecture aléatoire : oui (S)") : qsTr("Lecture aléatoire : non (S)")
                         onClicked: panel.host.toggleShuffle()
                     }
                     MediaButton {
                         glyph: panel.host.repeatMode === "one" ? "repeat-one" : "repeat"
                         active: panel.host.repeatMode !== "off"
-                        label: panel.host.repeatMode === "off" ? "Répéter : non (R)"
-                            : panel.host.repeatMode === "all" ? "Répéter la playlist (R)" : "Répéter le média (R)"
+                        label: panel.host.repeatMode === "off" ? qsTr("Répéter : non (R)")
+                            : panel.host.repeatMode === "all" ? qsTr("Répéter la playlist (R)") : qsTr("Répéter le média (R)")
                         onClicked: panel.host.cycleRepeat()
                     }
                     MediaButton {
                         glyph: "trash"
                         enabled: panel.host.playlist.length > 0
-                        label: "Vider la playlist"
+                        label: qsTr("Vider la playlist")
                         onClicked: panel.host.clearPlaylist()
                     }
                 }
@@ -204,9 +204,9 @@ Rectangle {
 
                     Layout.fillWidth: true
                     implicitHeight: 36
-                    placeholderText: "Filtrer la playlist"
+                    placeholderText: qsTr("Filtrer la playlist")
                     visible: panel.host.playlist.length > 6 || text !== ""
-                    Accessible.name: "Filtrer la playlist"
+                    Accessible.name: qsTr("Filtrer la playlist")
                     Keys.onEscapePressed: {
                         text = ""
                         focus = false
@@ -285,7 +285,7 @@ Rectangle {
                                     implicitWidth: 28
                                     implicitHeight: 28
                                     enabled: row.modelData.index > 0 && filter.text === ""
-                                    label: "Monter"
+                                    label: qsTr("Monter")
                                     onClicked: panel.host.moveItem(row.modelData.index, row.modelData.index - 1)
                                 }
                                 MediaButton {
@@ -294,7 +294,7 @@ Rectangle {
                                     implicitWidth: 28
                                     implicitHeight: 28
                                     enabled: row.modelData.index < panel.host.playlist.length - 1 && filter.text === ""
-                                    label: "Descendre"
+                                    label: qsTr("Descendre")
                                     onClicked: panel.host.moveItem(row.modelData.index, row.modelData.index + 1)
                                 }
                                 MediaButton {
@@ -302,7 +302,7 @@ Rectangle {
                                     glyphSize: 16
                                     implicitWidth: 28
                                     implicitHeight: 28
-                                    label: "Retirer de la playlist"
+                                    label: qsTr("Retirer de la playlist")
                                     onClicked: panel.host.removeItem(row.modelData.index)
                                 }
                             }
@@ -316,8 +316,8 @@ Rectangle {
                         wrapMode: Text.Wrap
                         visible: list.count === 0
                         text: panel.host.playlist.length === 0
-                            ? "La playlist est vide.\nGlissez des fichiers ici ou ajoutez-en."
-                            : "Aucun résultat"
+                            ? qsTr("La playlist est vide.\nGlissez des fichiers ici ou ajoutez-en.")
+                            : qsTr("Aucun résultat")
                         color: panel.softText
                         font.pixelSize: Theme.fontSmall
                     }
@@ -326,7 +326,7 @@ Rectangle {
                 Text {
                     Layout.fillWidth: true
                     visible: panel.host.playlist.length > 0
-                    text: panel.host.playlist.length + (panel.host.playlist.length > 1 ? " éléments" : " élément")
+                    text: qsTr("%n élément(s)", "", panel.host.playlist.length)
                     color: panel.softText
                     font.pixelSize: Theme.fontSmall
                 }
@@ -348,10 +348,10 @@ Rectangle {
                     width: parent.width
                     spacing: 2
 
-                    Section { text: "Piste audio (B)" }
+                    Section { text: qsTr("Piste audio (B)") }
                     Hint {
                         visible: panel.host.audioList.length === 0
-                        text: panel.host.hasMedia ? "Ce média n’a qu’une seule piste audio." : "Aucun média."
+                        text: panel.host.hasMedia ? qsTr("Ce média n’a qu’une seule piste audio.") : qsTr("Aucun média.")
                     }
                     Repeater {
                         model: panel.host.audioList
@@ -366,7 +366,7 @@ Rectangle {
                         }
                     }
 
-                    Section { text: "Sortie audio" }
+                    Section { text: qsTr("Sortie audio") }
                     Repeater {
                         model: panel.host.audioDevices
 
@@ -397,9 +397,9 @@ Rectangle {
                     width: parent.width
                     spacing: 2
 
-                    Section { text: "Sous-titres (V)" }
+                    Section { text: qsTr("Sous-titres (V)") }
                     Choice {
-                        text: "Désactivés"
+                        text: qsTr("Désactivés")
                         on: panel.host.subtitleKind === "off"
                         onClicked: panel.host.selectSubtitle("off", 0)
                     }
@@ -429,11 +429,11 @@ Rectangle {
                     }
                     Chip {
                         Layout.topMargin: 6
-                        text: "＋ Ajouter un fichier…"
+                        text: qsTr("＋ Ajouter un fichier…")
                         onClicked: panel.host.openSubtitleDialog()
                     }
 
-                    Section { text: "Fichiers externes : synchronisation (G / H)" }
+                    Section { text: qsTr("Fichiers externes : synchronisation (G / H)") }
                     RowLayout {
                         Layout.fillWidth: true
                         spacing: 6
@@ -441,7 +441,7 @@ Rectangle {
                         MediaButton {
                             glyph: "previous"
                             glyphSize: 16
-                            label: "Plus tôt de 100 ms (G)"
+                            label: qsTr("Plus tôt de 100 ms (G)")
                             onClicked: panel.host.shiftSubtitles(-100)
                         }
                         Text {
@@ -455,7 +455,7 @@ Rectangle {
                         MediaButton {
                             glyph: "next"
                             glyphSize: 16
-                            label: "Plus tard de 100 ms (H)"
+                            label: qsTr("Plus tard de 100 ms (H)")
                             onClicked: panel.host.shiftSubtitles(100)
                         }
                         Chip {
@@ -464,7 +464,7 @@ Rectangle {
                         }
                     }
 
-                    Section { text: "Taille du texte" }
+                    Section { text: qsTr("Taille du texte") }
                     Row {
                         spacing: 6
 
@@ -499,7 +499,7 @@ Rectangle {
                     width: parent.width
                     spacing: 6
 
-                    Section { text: "Vitesse de lecture ([ et ])" }
+                    Section { text: qsTr("Vitesse de lecture ([ et ])") }
                     Flow {
                         Layout.fillWidth: true
                         spacing: 6
@@ -517,16 +517,16 @@ Rectangle {
                         }
                     }
 
-                    Section { text: "Affichage de l’image (A)" }
+                    Section { text: qsTr("Affichage de l’image (A)") }
                     Flow {
                         Layout.fillWidth: true
                         spacing: 6
 
                         Repeater {
                             model: [
-                                { id: "fit", text: "Ajusté" },
-                                { id: "fill", text: "Remplir" },
-                                { id: "stretch", text: "Étiré" }
+                                { id: "fit", text: qsTr("Ajusté") },
+                                { id: "fill", text: qsTr("Remplir") },
+                                { id: "stretch", text: qsTr("Étiré") }
                             ]
 
                             delegate: Chip {
@@ -539,7 +539,7 @@ Rectangle {
                         }
                     }
 
-                    Section { text: "Rotation (Ctrl+R)" }
+                    Section { text: qsTr("Rotation (Ctrl+R)") }
                     Flow {
                         Layout.fillWidth: true
                         spacing: 6
@@ -557,30 +557,30 @@ Rectangle {
                         }
                     }
 
-                    Section { text: "Répéter une portion (L)" }
+                    Section { text: qsTr("Répéter une portion (L)") }
                     Flow {
                         Layout.fillWidth: true
                         spacing: 6
 
                         Chip {
-                            text: panel.host.loopA >= 0 ? "Début : " + panel.host.format(panel.host.loopA) : "Début ici"
+                            text: panel.host.loopA >= 0 ? qsTr("Début : %1").arg(panel.host.format(panel.host.loopA)) : qsTr("Début ici")
                             on: panel.host.loopA >= 0
                             onClicked: panel.host.cycleLoop()
                         }
                         Chip {
-                            text: panel.host.loopB >= 0 ? "Fin : " + panel.host.format(panel.host.loopB) : "Fin ici"
+                            text: panel.host.loopB >= 0 ? qsTr("Fin : %1").arg(panel.host.format(panel.host.loopB)) : qsTr("Fin ici")
                             on: panel.host.loopB >= 0
                             enabled: panel.host.loopA >= 0
                             onClicked: panel.host.cycleLoop()
                         }
                         Chip {
-                            text: "Effacer"
+                            text: qsTr("Effacer")
                             enabled: panel.host.loopA >= 0
                             onClicked: panel.host.clearLoop()
                         }
                     }
 
-                    Section { text: "Informations" }
+                    Section { text: qsTr("Informations") }
                     Repeater {
                         model: panel.host.mediaInfo
 
@@ -611,7 +611,7 @@ Rectangle {
                     }
                     Hint {
                         visible: panel.host.mediaInfo.length === 0
-                        text: "Aucun média."
+                        text: qsTr("Aucun média.")
                     }
                 }
             }

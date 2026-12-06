@@ -20,14 +20,14 @@ NDialog {
     signal chosen(url file)
 
     readonly property var places: [
-        { name: "Accueil", glyph: "home", url: StandardPaths.writableLocation(StandardPaths.HomeLocation) },
-        { name: "Bureau", glyph: "desktop", url: StandardPaths.writableLocation(StandardPaths.DesktopLocation) },
-        { name: "Musique", glyph: "music", url: StandardPaths.writableLocation(StandardPaths.MusicLocation) },
-        { name: "Vidéos", glyph: "videos", url: StandardPaths.writableLocation(StandardPaths.MoviesLocation) },
-        { name: "Documents", glyph: "documents", url: StandardPaths.writableLocation(StandardPaths.DocumentsLocation) },
-        { name: "Téléchargements", glyph: "download", url: StandardPaths.writableLocation(StandardPaths.DownloadLocation) },
+        { name: qsTr("Accueil"), glyph: "home", url: StandardPaths.writableLocation(StandardPaths.HomeLocation) },
+        { name: qsTr("Bureau"), glyph: "desktop", url: StandardPaths.writableLocation(StandardPaths.DesktopLocation) },
+        { name: qsTr("Musique"), glyph: "music", url: StandardPaths.writableLocation(StandardPaths.MusicLocation) },
+        { name: qsTr("Vidéos"), glyph: "videos", url: StandardPaths.writableLocation(StandardPaths.MoviesLocation) },
+        { name: qsTr("Documents"), glyph: "documents", url: StandardPaths.writableLocation(StandardPaths.DocumentsLocation) },
+        { name: qsTr("Téléchargements"), glyph: "download", url: StandardPaths.writableLocation(StandardPaths.DownloadLocation) },
         // Racine : donne aussi accès aux clés USB (/run/media)
-        { name: "Ordinateur", glyph: "drive", url: "file:///" }
+        { name: qsTr("Ordinateur"), glyph: "drive", url: "file:///" }
     ]
 
     function go(url) {
@@ -57,7 +57,7 @@ NDialog {
             activate(item.modelData.url, item.modelData.isDir)
     }
 
-    title: subtitles ? "Ajouter des sous-titres" : "Ouvrir un média"
+    title: subtitles ? qsTr("Ajouter des sous-titres") : qsTr("Ouvrir un média")
     modal: true
     focus: true
     onOpened: go(folder)
@@ -133,7 +133,7 @@ NDialog {
                 NButton {
                     text: "↑"
                     enabled: dialog.path !== "/"
-                    Accessible.name: "Dossier parent"
+                    Accessible.name: qsTr("Dossier parent")
                     onClicked: dialog.goUp()
                 }
 
@@ -150,8 +150,8 @@ NDialog {
                     id: filter
 
                     Layout.preferredWidth: 150
-                    placeholderText: "Filtrer"
-                    Accessible.name: "Filtrer par nom"
+                    placeholderText: qsTr("Filtrer")
+                    Accessible.name: qsTr("Filtrer par nom")
                     onTextChanged: dialog.refresh()
                     onAccepted: dialog.activateCurrent()
                     Keys.onDownPressed: list.forceActiveFocus()
@@ -234,7 +234,7 @@ NDialog {
                 Text {
                     anchors.centerIn: parent
                     visible: list.count === 0
-                    text: dialog.subtitles ? "Aucun dossier ni sous-titre ici" : "Aucun dossier ni média ici"
+                    text: dialog.subtitles ? qsTr("Aucun dossier ni sous-titre ici") : qsTr("Aucun dossier ni média ici")
                     color: Theme.mutedTextColor
                     font.pixelSize: Theme.fontSmall
                 }
@@ -254,19 +254,19 @@ NDialog {
 
             NButton {
                 visible: !dialog.subtitles
-                text: "Ajouter ce dossier"
+                text: qsTr("Ajouter ce dossier")
                 onClicked: {
                     dialog.close()
                     dialog.chosen(dialog.folder)
                 }
             }
             NButton {
-                text: "Annuler"
+                text: qsTr("Annuler")
                 onClicked: dialog.close()
             }
             NButton {
                 primary: true
-                text: "Ouvrir"
+                text: qsTr("Ouvrir")
                 enabled: list.count > 0
                 onClicked: dialog.activateCurrent()
             }

@@ -36,6 +36,8 @@ target_link_libraries(nashi-media PRIVATE
     nashi-kitplugin Qt6::Quick Qt6::QuickControls2 Qt6::DBus Qt6::Multimedia
 )
 
+nashi_add_translations(nashi-media)
+
 configure_file(org.nashi.Media.desktop.in org.nashi.Media.desktop @ONLY)
 install(TARGETS nashi-media RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.nashi.Media.desktop" DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)

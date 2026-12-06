@@ -53,7 +53,7 @@ NWindow {
         const tracks = player.audioTracks
         const names = []
         for (let i = 0; i < tracks.length; ++i)
-            names.push(trackLabel(tracks[i], i, "Piste audio"))
+            names.push(trackLabel(tracks[i], i, qsTr("Piste audio")))
         return names
     }
     // Piste choisie ici : le lecteur ne signale pas toujours le changement
@@ -61,7 +61,7 @@ NWindow {
     readonly property int activeAudio: chosenAudio >= 0 ? chosenAudio : Math.max(0, player.activeAudioTrack)
     readonly property var audioDevices: devices.audioOutputs.map(device => ({
         id: device.description,
-        description: device.description + (device.isDefault ? " (par défaut)" : "")
+        description: device.description + (device.isDefault ? " " + qsTr("(par défaut)") : "")
     }))
     readonly property string audioDeviceId: {
         if (settings.audioDevice !== "" && devices.audioOutputs.some(d => d.description === settings.audioDevice))
@@ -80,7 +80,7 @@ NWindow {
         const tracks = player.subtitleTracks
         const names = []
         for (let i = 0; i < tracks.length; ++i)
-            names.push(trackLabel(tracks[i], i, "Sous-titres"))
+            names.push(trackLabel(tracks[i], i, qsTr("Sous-titres")))
         return names
     }
     readonly property string subtitleText: subs.loaded && subtitleKind === "external"
@@ -92,21 +92,21 @@ NWindow {
         const data = player.metaData
         const rows = []
         const add = (name, value) => { if (value) rows.push({ name: name, value: String(value) }) }
-        add("Fichier", fileName)
-        add("Titre", data.stringValue(MediaMetaData.Title))
-        add("Artiste", data.stringValue(MediaMetaData.ContributingArtist))
-        add("Album", data.stringValue(MediaMetaData.AlbumTitle))
-        add("Genre", data.stringValue(MediaMetaData.Genre))
-        add("Durée", player.duration > 0 ? format(player.duration) : "")
+        add(qsTr("Fichier"), fileName)
+        add(qsTr("Titre"), data.stringValue(MediaMetaData.Title))
+        add(qsTr("Artiste"), data.stringValue(MediaMetaData.ContributingArtist))
+        add(qsTr("Album"), data.stringValue(MediaMetaData.AlbumTitle))
+        add(qsTr("Genre"), data.stringValue(MediaMetaData.Genre))
+        add(qsTr("Durée"), player.duration > 0 ? format(player.duration) : "")
         const size = data.value(MediaMetaData.Resolution)
-        add("Résolution", size && size.width > 0 ? size.width + " × " + size.height : "")
+        add(qsTr("Résolution"), size && size.width > 0 ? size.width + " × " + size.height : "")
         const rate = data.value(MediaMetaData.VideoFrameRate)
-        add("Images/s", rate > 0 ? Math.round(rate * 100) / 100 : "")
-        add("Format", data.stringValue(MediaMetaData.FileFormat))
-        add("Codec vidéo", player.hasVideo ? data.stringValue(MediaMetaData.VideoCodec) : "")
-        add("Codec audio", data.stringValue(MediaMetaData.AudioCodec))
+        add(qsTr("Images/s"), rate > 0 ? Math.round(rate * 100) / 100 : "")
+        add(qsTr("Format"), data.stringValue(MediaMetaData.FileFormat))
+        add(qsTr("Codec vidéo"), player.hasVideo ? data.stringValue(MediaMetaData.VideoCodec) : "")
+        add(qsTr("Codec audio"), data.stringValue(MediaMetaData.AudioCodec))
         const audioRate = data.value(MediaMetaData.AudioBitRate)
-        add("Débit audio", audioRate > 0 ? Math.round(audioRate / 1000) + " kb/s" : "")
+        add(qsTr("Débit audio"), audioRate > 0 ? qsTr("%1 kb/s").arg(Math.round(audioRate / 1000)) : "")
         return rows
     }
 
@@ -139,7 +139,7 @@ NWindow {
         }
         const found = Array.from(folders.expand(urls))
         if (found.length === 0) {
-            notice = "Aucun fichier audio ou vidéo à ouvrir ici."
+            notice = qsTr("Aucun fichier audio ou vidéo à ouvrir ici.")
             return
         }
         const list = playlist.slice()
@@ -228,13 +228,13 @@ NWindow {
     function toggleShuffle() {
         settings.shuffle = !settings.shuffle
         played = hasMedia ? [current] : []
-        osd(settings.shuffle ? "Lecture aléatoire" : "Lecture dans l’ordre")
+        osd(settings.shuffle ? qsTr("Lecture aléatoire") : qsTr("Lecture dans l’ordre"))
     }
 
     function cycleRepeat() {
         settings.repeatMode = repeatMode === "off" ? "all" : repeatMode === "all" ? "one" : "off"
-        osd(repeatMode === "off" ? "Répétition désactivée"
-            : repeatMode === "all" ? "Répéter la playlist" : "Répéter le média")
+        osd(repeatMode === "off" ? qsTr("Répétition désactivée")
+            : repeatMode === "all" ? qsTr("Répéter la playlist") : qsTr("Répéter le média"))
     }
 
     function clearPlaylist() {
@@ -292,7 +292,7 @@ NWindow {
 
     function stopPlayback() {
         player.stop()
-        osd("Arrêt")
+        osd(qsTr("Arrêt"))
         wake()
     }
 
@@ -313,18 +313,18 @@ NWindow {
     function setVolume(volume) {
         settings.muted = false
         settings.volume = Math.max(0, Math.min(1, volume))
-        osd("Volume " + Math.round(settings.volume * 100) + " %")
+        osd(qsTr("Volume %1 %").arg(Math.round(settings.volume * 100)))
         wake()
     }
 
     function toggleMute() {
         settings.muted = !settings.muted
-        osd(settings.muted ? "Son coupé" : "Son rétabli")
+        osd(settings.muted ? qsTr("Son coupé") : qsTr("Son rétabli"))
     }
 
     function setSpeed(rate) {
         player.playbackRate = Math.max(0.25, Math.min(4, rate))
-        osd("Vitesse " + (Math.round(player.playbackRate * 100) / 100) + "×")
+        osd(qsTr("Vitesse %1×").arg(Math.round(player.playbackRate * 100) / 100))
     }
 
     function stepSpeed(direction) {
@@ -337,7 +337,7 @@ NWindow {
 
     function setFit(mode) {
         fitMode = mode
-        osd(mode === "fit" ? "Image ajustée" : mode === "fill" ? "Image remplie" : "Image étirée")
+        osd(mode === "fit" ? qsTr("Image ajustée") : mode === "fill" ? qsTr("Image remplie") : qsTr("Image étirée"))
     }
 
     function cycleFit() {
@@ -346,24 +346,24 @@ NWindow {
 
     function setRotation(degrees) {
         videoRotation = degrees
-        osd("Rotation " + degrees + "°")
+        osd(qsTr("Rotation %1°").arg(degrees))
     }
 
     // Répétition d'une portion : début, puis fin, puis effacée
     function cycleLoop() {
         if (loopA < 0) {
             loopA = player.position
-            osd("Début de la portion : " + format(loopA))
+            osd(qsTr("Début de la portion : %1").arg(format(loopA)))
         } else if (loopB < 0) {
             if (player.position <= loopA + 500) {
-                osd("La fin doit suivre le début")
+                osd(qsTr("La fin doit suivre le début"))
                 return
             }
             loopB = player.position
-            osd("Portion répétée : " + format(loopA) + " → " + format(loopB))
+            osd(qsTr("Portion répétée : %1 → %2").arg(format(loopA)).arg(format(loopB)))
         } else {
             clearLoop()
-            osd("Portion effacée")
+            osd(qsTr("Portion effacée"))
         }
     }
 
@@ -377,12 +377,12 @@ NWindow {
     function selectAudio(index) {
         chosenAudio = index
         player.activeAudioTrack = index
-        osd("Audio : " + (audioList[index] ?? ""))
+        osd(qsTr("Audio : %1").arg(audioList[index] ?? ""))
     }
 
     function cycleAudio() {
         if (audioList.length < 2) {
-            osd("Une seule piste audio")
+            osd(qsTr("Une seule piste audio"))
             return
         }
         selectAudio((activeAudio + 1) % audioList.length)
@@ -390,7 +390,7 @@ NWindow {
 
     function selectAudioDevice(id) {
         settings.audioDevice = id
-        osd("Sortie : " + id)
+        osd(qsTr("Sortie : %1").arg(id))
     }
 
     function selectSubtitle(kind, index) {
@@ -399,19 +399,19 @@ NWindow {
         if (kind === "embedded") {
             subs.clear()
             player.activeSubtitleTrack = index
-            osd("Sous-titres : " + embeddedSubtitles[index])
+            osd(qsTr("Sous-titres : %1").arg(embeddedSubtitles[index]))
         } else if (kind === "external") {
             player.activeSubtitleTrack = -1
             if (!subs.load(externalSubtitles[index].url)) {
                 subtitleKind = "off"
-                osd("Sous-titres illisibles")
+                osd(qsTr("Sous-titres illisibles"))
                 return
             }
-            osd("Sous-titres : " + externalSubtitles[index].name)
+            osd(qsTr("Sous-titres : %1").arg(externalSubtitles[index].name))
         } else {
             player.activeSubtitleTrack = -1
             subs.clear()
-            osd("Sous-titres désactivés")
+            osd(qsTr("Sous-titres désactivés"))
         }
     }
 
@@ -428,7 +428,7 @@ NWindow {
 
     function shiftSubtitles(delta) {
         subtitleDelay = delta === 0 ? 0 : subtitleDelay + delta
-        osd("Décalage des sous-titres : " + (subtitleDelay / 1000).toFixed(1) + " s")
+        osd(qsTr("Décalage des sous-titres : %1 s").arg((subtitleDelay / 1000).toFixed(1)))
     }
 
     function addSubtitleFile(file) {
@@ -549,7 +549,7 @@ NWindow {
             device: devices.audioOutputs.find(d => d.description === window.audioDeviceId)
                 ?? devices.defaultAudioOutput
         }
-        onErrorOccurred: (error, errorString) => window.notice = "Impossible de lire ce fichier."
+        onErrorOccurred: (error, errorString) => window.notice = qsTr("Impossible de lire ce fichier.")
             + (errorString !== "" ? "\n" + errorString : "")
         onMediaStatusChanged: {
             if (mediaStatus === MediaPlayer.EndOfMedia)
@@ -630,7 +630,7 @@ NWindow {
 
         anchors.centerIn: Overlay.overlay
         width: Math.min(520, window.width - 40)
-        title: "Ouvrir une adresse réseau"
+        title: qsTr("Ouvrir une adresse réseau")
         modal: true
         standardButtons: Dialog.Open | Dialog.Cancel
         onOpened: {
@@ -646,8 +646,8 @@ NWindow {
         contentItem: NTextField {
             id: address
 
-            placeholderText: "https://… ou rtsp://… (flux, radio, vidéo)"
-            Accessible.name: "Adresse du média"
+            placeholderText: qsTr("https://… ou rtsp://… (flux, radio, vidéo)")
+            Accessible.name: qsTr("Adresse du média")
             onAccepted: addressDialog.accept()
         }
     }
@@ -715,7 +715,7 @@ NWindow {
 
         iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
         flat: true
-        Accessible.name: "Menu de Nashi Media"
+        Accessible.name: qsTr("Menu de Nashi Media")
         onClicked: window.toggleMenu(menuButton)
     }
 
@@ -746,21 +746,21 @@ NWindow {
                 Layout.fillWidth: true
                 Layout.bottomMargin: 4
                 primary: true
-                text: "＋ Ouvrir un média"
+                text: qsTr("＋ Ouvrir un média")
                 onClicked: {
                     menu.close()
                     window.openDialog()
                 }
             }
             Entry {
-                text: "Ouvrir une adresse réseau…"
+                text: qsTr("Ouvrir une adresse réseau…")
                 onClicked: {
                     menu.close()
                     addressDialog.open()
                 }
             }
             Entry {
-                text: "Ajouter des sous-titres…"
+                text: qsTr("Ajouter des sous-titres…")
                 onClicked: {
                     menu.close()
                     window.openSubtitleDialog()
@@ -774,28 +774,28 @@ NWindow {
                 color: Theme.borderColor
             }
             Entry {
-                text: "Playlist (" + window.playlist.length + ")"
+                text: qsTr("Playlist (%1)").arg(window.playlist.length)
                 onClicked: {
                     menu.close()
                     window.showPanel("playlist")
                 }
             }
             Entry {
-                text: "Piste audio"
+                text: qsTr("Piste audio")
                 onClicked: {
                     menu.close()
                     window.showPanel("audio")
                 }
             }
             Entry {
-                text: "Sous-titres"
+                text: qsTr("Sous-titres")
                 onClicked: {
                     menu.close()
                     window.showPanel("subtitles")
                 }
             }
             Entry {
-                text: "Vitesse, image et informations"
+                text: qsTr("Vitesse, image et informations")
                 onClicked: {
                     menu.close()
                     window.showPanel("video")
@@ -809,18 +809,18 @@ NWindow {
                 color: Theme.borderColor
             }
             Entry {
-                text: "Lecture aléatoire"
+                text: qsTr("Lecture aléatoire")
                 checkable: true
                 checked: window.shuffle
                 onClicked: window.toggleShuffle()
             }
             Entry {
-                text: window.repeatMode === "off" ? "Répéter : non"
-                    : window.repeatMode === "all" ? "Répéter : la playlist" : "Répéter : le média"
+                text: window.repeatMode === "off" ? qsTr("Répéter : non")
+                    : window.repeatMode === "all" ? qsTr("Répéter : la playlist") : qsTr("Répéter : le média")
                 onClicked: window.cycleRepeat()
             }
             Entry {
-                text: window.fullScreen ? "Quitter le plein écran" : "Plein écran"
+                text: window.fullScreen ? qsTr("Quitter le plein écran") : qsTr("Plein écran")
                 onClicked: {
                     menu.close()
                     window.toggleFullScreen()
@@ -929,8 +929,8 @@ NWindow {
                 wrapMode: Text.Wrap
                 textFormat: Text.PlainText
                 text: window.notice !== "" ? window.notice
-                    : window.hasMedia ? window.artist || "Lecture audio"
-                    : "Ouvrez une vidéo ou un fichier audio."
+                    : window.hasMedia ? window.artist || qsTr("Lecture audio")
+                    : qsTr("Ouvrez une vidéo ou un fichier audio.")
                 color: "#bcbcc8"
                 font.pixelSize: Theme.fontBody
             }
@@ -938,7 +938,7 @@ NWindow {
                 anchors.horizontalCenter: parent.horizontalCenter
                 visible: !window.hasMedia
                 primary: true
-                text: "＋ Ouvrir un média"
+                text: qsTr("＋ Ouvrir un média")
                 onClicked: window.openDialog()
             }
         }
@@ -1043,7 +1043,7 @@ NWindow {
                 }
                 enabled: topBar.opacity > 0
                 glyph: "exit-fullscreen"
-                label: "Quitter le plein écran (Échap)"
+                label: qsTr("Quitter le plein écran (Échap)")
                 onClicked: window.showNormal()
             }
         }
@@ -1143,7 +1143,7 @@ NWindow {
                 opacity: enabled ? 1 : 0.45
                 from: 0
                 to: Math.max(1, player.duration)
-                Accessible.name: "Position de lecture"
+                Accessible.name: qsTr("Position de lecture")
                 onMoved: window.seekTo(value)
 
                 Binding on value {
@@ -1221,19 +1221,19 @@ NWindow {
                 Pill {
                     MediaButton {
                         glyph: "previous"
-                        label: "Précédent (P)"
+                        label: qsTr("Précédent (P)")
                         enabled: window.playlist.length > 1
                         onClicked: window.skip(-1)
                     }
                     MediaButton {
                         glyph: window.playing ? "pause" : "play"
-                        label: window.playing ? "Pause (Espace)" : "Lecture (Espace)"
+                        label: window.playing ? qsTr("Pause (Espace)") : qsTr("Lecture (Espace)")
                         highlighted: true
                         onClicked: window.togglePlay()
                     }
                     MediaButton {
                         glyph: "next"
-                        label: "Suivant (N)"
+                        label: qsTr("Suivant (N)")
                         enabled: window.playlist.length > 1
                         onClicked: window.skip(1)
                     }
@@ -1242,7 +1242,7 @@ NWindow {
                 Pill {
                     MediaButton {
                         glyph: settings.muted || settings.volume === 0 ? "mute" : "volume"
-                        label: settings.muted ? "Réactiver le son (M)" : "Couper le son (M)"
+                        label: settings.muted ? qsTr("Réactiver le son (M)") : qsTr("Couper le son (M)")
                         onClicked: window.toggleMute()
                     }
                     Slider {
@@ -1255,7 +1255,7 @@ NWindow {
                         padding: 0
                         rightInset: 0
                         focusPolicy: Qt.TabFocus
-                        Accessible.name: "Volume"
+                        Accessible.name: qsTr("Volume")
                         onMoved: window.setVolume(value)
 
                         Binding on value {
@@ -1313,7 +1313,7 @@ NWindow {
                     textFormat: Text.PlainText
                     elide: Text.ElideRight
                     opacity: window.compact || window.fullScreen ? 0 : 1
-                    text: window.hasMedia ? window.trackTitle : "Aucun média"
+                    text: window.hasMedia ? window.trackTitle : qsTr("Aucun média")
                     color: "#dddddd"
                     font.pixelSize: Theme.fontSmall
                 }
@@ -1322,7 +1322,7 @@ NWindow {
                     MediaButton {
                         visible: window.speed !== 1
                         implicitWidth: speedLabel.implicitWidth + 16
-                        label: "Vitesse " + window.speed + "× — rétablir (=)"
+                        label: qsTr("Vitesse %1× — rétablir (=)").arg(window.speed)
                         onClicked: window.setSpeed(1)
 
                         Text {
@@ -1338,37 +1338,37 @@ NWindow {
                     MediaButton {
                         glyph: "subtitles"
                         active: window.subtitleKind !== "off"
-                        label: "Sous-titres (V)"
+                        label: qsTr("Sous-titres (V)")
                         onClicked: window.togglePanel("subtitles")
                     }
                     MediaButton {
                         glyph: "tracks"
                         active: window.audioList.length > 1
-                        label: "Pistes audio (B)"
+                        label: qsTr("Pistes audio (B)")
                         onClicked: window.togglePanel("audio")
                     }
                     MediaButton {
                         glyph: "speed"
                         visible: !window.compact
                         active: window.loopA >= 0
-                        label: "Vitesse, image, informations (I)"
+                        label: qsTr("Vitesse, image, informations (I)")
                         onClicked: window.togglePanel("video")
                     }
                     MediaButton {
                         glyph: "playlist"
                         active: window.panelOpen && window.panelTab === "playlist"
-                        label: "Playlist (Ctrl+L)"
+                        label: qsTr("Playlist (Ctrl+L)")
                         onClicked: window.togglePanel("playlist")
                     }
                     MediaButton {
                         glyph: "add"
                         visible: !window.compact
-                        label: "Ouvrir un média (Ctrl+O)"
+                        label: qsTr("Ouvrir un média (Ctrl+O)")
                         onClicked: window.openDialog()
                     }
                     MediaButton {
                         glyph: window.fullScreen ? "exit-fullscreen" : "fullscreen"
-                        label: window.fullScreen ? "Quitter le plein écran (F)" : "Plein écran (F)"
+                        label: window.fullScreen ? qsTr("Quitter le plein écran (F)") : qsTr("Plein écran (F)")
                         onClicked: window.toggleFullScreen()
                     }
                 }

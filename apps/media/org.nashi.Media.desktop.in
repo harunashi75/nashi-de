@@ -1,11 +1,14 @@
 [Desktop Entry]
 Type=Application
 Name=Nashi Media
-GenericName=Lecteur multimédia
-Comment=Regarder des vidéos et écouter de la musique
+GenericName=Media Player
+GenericName[fr]=Lecteur multimédia
+Comment=Watch videos and listen to music
+Comment[fr]=Regarder des vidéos et écouter de la musique
 Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-media %F
 Icon=org.nashi.Media
 Categories=AudioVideo;Audio;Video;Player;Qt;
-Keywords=vidéo;audio;musique;film;lecteur;
+Keywords=video;audio;music;movie;player;
+Keywords[fr]=vidéo;audio;musique;film;lecteur;
 MimeType=video/mp4;video/x-matroska;video/webm;video/quicktime;video/x-msvideo;video/mpeg;video/ogg;audio/mpeg;audio/flac;audio/ogg;audio/x-vorbis+ogg;audio/x-opus+ogg;audio/mp4;audio/aac;audio/x-wav;
 StartupWMClass=nashi-media

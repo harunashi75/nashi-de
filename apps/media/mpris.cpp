@@ -203,7 +203,7 @@ void Mpris::setKeepAwake(bool awake)
     }
 
     auto request = screenSaver(QStringLiteral("Inhibit"));
-    request << QStringLiteral("Nashi Media") << QStringLiteral("Lecture d'une vidéo");
+    request << QStringLiteral("Nashi Media") << Mpris::tr("Lecture d'une vidéo");
     auto *watcher = new QDBusPendingCallWatcher(bus.asyncCall(request), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher] {
         watcher->deleteLater();

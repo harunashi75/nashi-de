@@ -1,3 +1,5 @@
+#include "translations.h"
+
 #include <QCommandLineParser>
 #include <QDir>
 #include <QGuiApplication>
@@ -19,12 +21,13 @@ int main(int argc, char *argv[])
     app.setDesktopFileName(QStringLiteral("org.nashi.Media"));
     app.setWindowIcon(QIcon(QStringLiteral(":/nashi/icons/org.nashi.Media.svg")));
     QQuickStyle::setStyle(QStringLiteral("Basic"));
+    Nashi::loadTranslations(app, QStringLiteral("nashi-media"));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Lecteur audio et vidéo de Nashi"));
+    parser.setApplicationDescription(QCoreApplication::translate("main", "Lecteur audio et vidéo de Nashi"));
     parser.addHelpOption();
     parser.addPositionalArgument(QStringLiteral("media"),
-        QStringLiteral("Fichiers ou dossiers à lire."), QStringLiteral("[médias…]"));
+        QCoreApplication::translate("main", "Fichiers ou dossiers à lire."), QCoreApplication::translate("main", "[médias…]"));
     parser.process(app);
 
     QList<QUrl> media;

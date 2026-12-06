@@ -23,6 +23,8 @@ Rectangle {
     // "" ou "changed" / "deleted" : le fichier a bougé sur le disque
     property string conflict: ""
     property int fontSize: 13
+    property bool wrap: false
+    property bool showMinimap: false
 
     readonly property string name: path !== "" ? backend.fileName(path) : untitledName
     readonly property bool dirty: edit.textDocument.modified
@@ -167,7 +169,7 @@ Rectangle {
     Item {
         id: gutter
 
-        readonly property int digits: Math.max(2, String(edit.lineCount).length)
+        readonly property int digits: Math.max(2, String(edit.length >= 0 ? view.backend.blockCount(edit.textDocument) : 0).length)
 
         width: digits * numberMetrics.advanceWidth + 26
         anchors.top: parent.top
@@ -202,11 +204,76 @@ Rectangle {
         }
     }
 
+
+    // Minicarte : le document vu de loin, on y saisit la zone visible
+    Item {
+        id: minimap
+
+        readonly property var lines: visible && edit.length >= 0 && edit.length >= 0
+            ? view.backend.minimap(edit.textDocument, 4000) : []
+        readonly property real rowHeight: Math.min(2, height / Math.max(1, lines.length / 2))
+        readonly property real mapHeight: lines.length / 2 * rowHeight
+
+        visible: view.showMinimap
+        width: visible ? 84 : 0
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        onLinesChanged: canvas.requestPaint()
+        onHeightChanged: canvas.requestPaint()
+
+        Canvas {
+            id: canvas
+
+            anchors.fill: parent
+            anchors.leftMargin: 6
+            renderTarget: Canvas.FramebufferObject
+            onPaint: {
+                const ctx = getContext("2d")
+                ctx.reset()
+                ctx.fillStyle = Theme.withAlpha(Theme.textColor, 0.38)
+                const data = minimap.lines
+                const h = Math.max(1, minimap.rowHeight * 0.65)
+                for (let i = 0; i < data.length; i += 2) {
+                    if (data[i + 1] > 0)
+                        ctx.fillRect(Math.min(40, data[i]) * 0.6, (i / 2) * minimap.rowHeight, Math.max(1, data[i + 1] * 0.6), h)
+                }
+            }
+            Connections {
+                target: Theme
+                function onDarkModeChanged() { canvas.requestPaint() }
+            }
+        }
+
+        // Zone visible
+        Rectangle {
+            visible: flick.contentHeight > flick.height
+            y: flick.contentHeight > 0 ? flick.contentY / flick.contentHeight * minimap.mapHeight : 0
+            width: parent.width
+            height: Math.max(8, flick.height / Math.max(1, flick.contentHeight) * minimap.mapHeight)
+            color: Theme.withAlpha(Theme.textColor, mapMouse.containsMouse || mapMouse.pressed ? 0.14 : 0.08)
+        }
+
+        MouseArea {
+            id: mapMouse
+
+            function jump(y) {
+                const target = y / Math.max(1, minimap.mapHeight) * flick.contentHeight - flick.height / 2
+                flick.contentY = Math.max(0, Math.min(target, flick.contentHeight - flick.height))
+            }
+
+            anchors.fill: parent
+            hoverEnabled: true
+            onPressed: mouse => jump(mouse.y)
+            onPositionChanged: mouse => { if (pressed) jump(mouse.y) }
+        }
+    }
+
     Flickable {
         id: flick
 
         anchors.left: gutter.right
-        anchors.right: parent.right
+        anchors.right: minimap.visible ? minimap.left : parent.right
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         clip: true
@@ -223,7 +290,7 @@ Rectangle {
             rightPadding: 16
             background: null
             textFormat: TextEdit.PlainText
-            wrapMode: TextEdit.NoWrap
+            wrapMode: view.wrap ? TextEdit.WrapAtWordBoundaryOrAnywhere : TextEdit.NoWrap
             selectByMouse: true
             persistentSelection: true
             color: Theme.textColor

@@ -7,6 +7,7 @@
 #include <QDir>
 #include <QRegularExpression>
 #include <QSet>
+#include <QFile>
 #include <QFileInfo>
 #include <QFontDatabase>
 #include <QStandardPaths>
@@ -188,6 +189,67 @@ QVariantList EditorBackend::projectFiles(const QString &folder, bool showHidden,
         }
     }
     return result;
+}
+
+QVariantList EditorBackend::searchProject(const QString &folder, const QString &query,
+    bool caseSensitive, bool showHidden, int limit) const
+{
+    QVariantList result;
+    if (folder.isEmpty() || query.isEmpty())
+        return result;
+    const Qt::CaseSensitivity sensitivity = caseSensitive ? Qt::CaseSensitive : Qt::CaseInsensitive;
+    const QVariantList files = projectFiles(folder, showHidden, 5000);
+    for (const QVariant &entry : files) {
+        const QVariantMap file = entry.toMap();
+        QFile handle(file.value(QStringLiteral("path")).toString());
+        if (handle.size() > 1024 * 1024 || !handle.open(QIODevice::ReadOnly))
+            continue;
+        // Binaire : un octet nul dans le début
+        if (handle.peek(4096).contains('\0'))
+            continue;
+        int number = 0;
+        while (!handle.atEnd()) {
+            const QString line = QString::fromUtf8(handle.readLine());
+            ++number;
+            if (!line.contains(query, sensitivity))
+                continue;
+            result.append(QVariantMap {
+                { QStringLiteral("path"), file.value(QStringLiteral("path")) },
+                { QStringLiteral("rel"), file.value(QStringLiteral("rel")) },
+                { QStringLiteral("line"), number },
+                { QStringLiteral("text"), line.trimmed().left(200) },
+            });
+            if (result.size() >= limit)
+                return result;
+        }
+    }
+    return result;
+}
+
+QVariantList EditorBackend::minimap(QQuickTextDocument *document, int maxLines) const
+{
+    QVariantList result;
+    if (!document)
+        return result;
+    int count = 0;
+    for (QTextBlock block = document->textDocument()->begin(); block.isValid() && count < maxLines;
+         block = block.next(), ++count) {
+        const QString line = block.text();
+        int indent = 0;
+        qsizetype at = 0;
+        while (at < line.size() && line.at(at).isSpace()) {
+            indent += line.at(at) == QLatin1Char('\t') ? 4 : 1;
+            ++at;
+        }
+        result.append(indent);
+        result.append(int(qMin<qsizetype>(120, line.size() - at)));
+    }
+    return result;
+}
+
+int EditorBackend::blockCount(QQuickTextDocument *document) const
+{
+    return document ? document->textDocument()->blockCount() : 0;
 }
 
 QString EditorBackend::parentFolder(const QString &path) const

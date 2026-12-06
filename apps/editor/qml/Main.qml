@@ -236,6 +236,15 @@ NWindow {
     }
 
     function openPalette(mode) {
+        if (mode === "search") {
+            if (settings.projectFolder === "") {
+                show("Ouvre d'abord un dossier pour chercher dans le projet.")
+                return
+            }
+            const selected = view ? view.editor.selectedText : ""
+            palette.openIn("search", selected !== "" && !/[\n\u2029]/.test(selected) ? selected : "")
+            return
+        }
         if (mode === "files") {
             const seen = new Set()
             const items = []
@@ -268,11 +277,14 @@ NWindow {
                 cmd("Enregistrer sous…", "Ctrl+Maj+S", () => window.saveAs(window.view), true),
                 cmd("Fermer l'onglet", "Ctrl+W", () => window.closeTab(window.current), true),
                 cmd("Rechercher", "Ctrl+F", () => window.toggleSearch(false), true),
+                cmd("Rechercher dans le projet", "Ctrl+Maj+F", () => Qt.callLater(() => window.openPalette("search"))),
                 cmd("Remplacer", "Ctrl+H", () => window.toggleSearch(true), true),
                 cmd("Aller à la ligne…", "Ctrl+G", () => lineDialog.open(), true),
                 cmd("Commenter / décommenter", "Ctrl+/", () => window.view.toggleComment(), true),
                 cmd("Changer le langage…", "", () => Qt.callLater(() => window.openPalette("languages")), true),
                 cmd("Afficher / masquer l'explorateur", "Ctrl+B", () => settings.projectVisible = !settings.projectVisible),
+                cmd("Retour à la ligne automatique", "Alt+Z", () => settings.wordWrap = !settings.wordWrap),
+                cmd("Minicarte", "", () => settings.minimap = !settings.minimap),
                 cmd("Afficher / masquer les fichiers cachés", "", () => settings.showHidden = !settings.showHidden),
                 cmd("Fermer le dossier", "", () => settings.projectFolder = ""),
                 cmd("Zoom avant", "Ctrl++", () => window.zoom(1)),
@@ -349,6 +361,8 @@ NWindow {
         property string projectFolder: ""
         property bool projectVisible: true
         property bool showHidden: false
+        property bool wordWrap: false
+        property bool minimap: false
         property int fontSize: 13
         // Onglets à rouvrir : chemins en JSON
         property string openFiles: "[]"
@@ -364,7 +378,10 @@ NWindow {
     Component {
         id: viewComponent
 
-        EditorView {}
+        EditorView {
+            wrap: settings.wordWrap
+            showMinimap: settings.minimap
+        }
     }
 
     Shortcut { sequences: [StandardKey.New]; enabled: window.shortcutsEnabled; onActivated: window.newDocument() }
@@ -379,6 +396,8 @@ NWindow {
     Shortcut { sequence: "Ctrl+G"; enabled: window.shortcutsEnabled; onActivated: lineDialog.open() }
     Shortcut { sequence: "Ctrl+P"; enabled: window.shortcutsEnabled; onActivated: window.openPalette("files") }
     Shortcut { sequences: ["Ctrl+Shift+P", "F1"]; enabled: window.shortcutsEnabled; onActivated: window.openPalette("commands") }
+    Shortcut { sequence: "Ctrl+Shift+F"; enabled: window.shortcutsEnabled; onActivated: window.openPalette("search") }
+    Shortcut { sequence: "Alt+Z"; enabled: window.shortcutsEnabled; onActivated: settings.wordWrap = !settings.wordWrap }
     Shortcut { sequence: "Ctrl+B"; enabled: window.shortcutsEnabled; onActivated: settings.projectVisible = !settings.projectVisible }
     Shortcut { sequences: ["Ctrl+Tab", "Ctrl+PgDown"]; enabled: window.shortcutsEnabled; onActivated: window.select((window.current + 1) % window.views.length) }
     Shortcut { sequences: ["Ctrl+Shift+Tab", "Ctrl+PgUp"]; enabled: window.shortcutsEnabled; onActivated: window.select((window.current + window.views.length - 1) % window.views.length) }
@@ -412,6 +431,18 @@ NWindow {
         NMenuItem { text: "Enregistrer"; enabled: window.view !== null; onTriggered: window.save(window.view) }
         NMenuItem { text: "Palette de commandes…"; onTriggered: window.openPalette("commands") }
         NMenuItem {
+            text: "Retour à la ligne"
+            checkable: true
+            checked: settings.wordWrap
+            onTriggered: settings.wordWrap = !settings.wordWrap
+        }
+        NMenuItem {
+            text: "Minicarte"
+            checkable: true
+            checked: settings.minimap
+            onTriggered: settings.minimap = !settings.minimap
+        }
+        NMenuItem {
             text: "Fichiers cachés"
             checkable: true
             checked: settings.showHidden
@@ -423,6 +454,13 @@ NWindow {
         id: palette
 
         onLineRequested: line => { if (window.view) window.view.goToLine(line) }
+        onSearchRequested: query => {
+            const found = backend.searchProject(settings.projectFolder, query, false, settings.showHidden, 200)
+            palette.searchItems = found.map(hit => ({
+                label: hit.text, detail: hit.rel + ":" + hit.line, hint: "",
+                run: () => { if (window.openPath(hit.path, false)) window.view.goToLine(hit.line) }
+            }))
+        }
     }
 
     NFileDialog {
@@ -537,7 +575,7 @@ NWindow {
             inCard: true
             inputMethodHints: Qt.ImhDigitsOnly
             validator: IntValidator { bottom: 1 }
-            placeholderText: window.view ? "1 à " + window.view.editor.lineCount : ""
+            placeholderText: window.view ? "1 à " + backend.blockCount(window.view.editor.textDocument) : ""
             Accessible.name: "Numéro de ligne"
             onAccepted: lineDialog.accept()
         }

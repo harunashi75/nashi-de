@@ -41,6 +41,14 @@ public:
     // Tous les fichiers du dossier (récursif, sans .git ni node_modules…),
     // au plus « limit » : { name, path, rel }
     Q_INVOKABLE QVariantList projectFiles(const QString &folder, bool showHidden, int limit) const;
+    // Cherche « query » dans les fichiers texte du dossier :
+    // { path, rel, line, text }, au plus « limit » résultats
+    Q_INVOKABLE QVariantList searchProject(const QString &folder, const QString &query,
+        bool caseSensitive, bool showHidden, int limit) const;
+    // Pour la minicarte : [retrait, longueur, …] pour chaque ligne
+    Q_INVOKABLE QVariantList minimap(QQuickTextDocument *document, int maxLines) const;
+    // Lignes du document (sans compter le retour à la ligne automatique)
+    Q_INVOKABLE int blockCount(QQuickTextDocument *document) const;
     Q_INVOKABLE QString parentFolder(const QString &path) const;
     Q_INVOKABLE QString fileName(const QString &path) const;
     Q_INVOKABLE QString join(const QString &folder, const QString &name) const;

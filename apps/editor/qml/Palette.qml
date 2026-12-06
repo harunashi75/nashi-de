@@ -16,16 +16,22 @@ Popup {
     property var fileItems: []
     property var commandItems: []
     property var languageItems: []
+    property var searchItems: []
     readonly property var items: mode === "commands" ? commandItems
-        : mode === "languages" ? languageItems : fileItems
+        : mode === "languages" ? languageItems : mode === "search" ? searchItems : fileItems
     property var results: []
 
     signal lineRequested(int line)
+    signal searchRequested(string query)
 
-    function openIn(newMode) {
+    function openIn(newMode, text) {
         mode = newMode
-        field.text = ""
+        searchItems = []
+        field.text = text ?? ""
         open()
+        if (newMode === "search" && field.text !== "")
+            searchRequested(field.text)
+        field.selectAll()
     }
 
     // Correspondance floue : les lettres dans l'ordre, les débuts de mot
@@ -50,6 +56,10 @@ Popup {
         const query = field.text.trim().toLowerCase()
         if (palette.mode === "files" && query.startsWith(":")) {
             palette.results = []
+            return
+        }
+        if (palette.mode === "search") {
+            palette.results = palette.items
             return
         }
         if (query === "") {
@@ -82,7 +92,17 @@ Popup {
         Qt.callLater(item.run)
     }
 
-    onItemsChanged: refilter()
+    Timer {
+        id: searchDelay
+
+        interval: 250
+        onTriggered: palette.searchRequested(field.text)
+    }
+
+    onItemsChanged: {
+        refilter()
+        list.currentIndex = 0
+    }
     onModeChanged: refilter()
     parent: Overlay.overlay
     x: Math.round((parent.width - width) / 2)
@@ -115,12 +135,17 @@ Popup {
             inCard: true
             placeholderText: palette.mode === "commands" ? "Commande…"
                 : palette.mode === "languages" ? "Langage du fichier…"
+                : palette.mode === "search" ? "Rechercher dans le projet…"
                 : "Aller au fichier…   (> commandes · : ligne)"
             Accessible.name: "Palette"
             onTextChanged: {
                 if (palette.mode === "files" && text.startsWith(">")) {
                     palette.mode = "commands"
                     text = text.slice(1)
+                    return
+                }
+                if (palette.mode === "search") {
+                    searchDelay.restart()
                     return
                 }
                 palette.refilter()
@@ -173,6 +198,7 @@ Popup {
                     spacing: 10
 
                     Text {
+                        Layout.maximumWidth: row.width * 0.62
                         textFormat: Text.PlainText
                         text: row.modelData.label
                         color: Theme.textColor
@@ -200,7 +226,7 @@ Popup {
         Text {
             Layout.leftMargin: 8
             visible: list.count === 0 && !(palette.mode === "files" && field.text.startsWith(":"))
-            text: "Aucun résultat"
+            text: palette.mode === "search" && field.text === "" ? "Tape pour chercher dans tous les fichiers du dossier." : "Aucun résultat"
             color: Theme.mutedTextColor
             font.pixelSize: Theme.fontSmall
         }

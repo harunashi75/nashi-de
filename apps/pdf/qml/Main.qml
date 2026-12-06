@@ -284,7 +284,7 @@ NWindow {
         anchors.centerIn: Overlay.overlay
         width: 360
         modal: true
-        title: "Document protégé"
+        title: qsTr("Document protégé")
         standardButtons: Dialog.Ok | Dialog.Cancel
         onOpened: passwordField.forceActiveFocus()
         // Changer le mot de passe fait relire le document par Qt
@@ -296,7 +296,7 @@ NWindow {
             Text {
                 Layout.fillWidth: true
                 wrapMode: Text.Wrap
-                text: window.passwordRefused ? "Mot de passe incorrect." : "Saisissez le mot de passe du document."
+                text: window.passwordRefused ? qsTr("Mot de passe incorrect.") : qsTr("Saisissez le mot de passe du document.")
                 color: window.passwordRefused ? Theme.dangerColor : Theme.mutedTextColor
                 font.pixelSize: Theme.fontSmall
             }
@@ -306,7 +306,7 @@ NWindow {
 
                 Layout.fillWidth: true
                 echoMode: TextInput.Password
-                Accessible.name: "Mot de passe"
+                Accessible.name: qsTr("Mot de passe")
                 onAccepted: passwordDialog.accept()
             }
         }
@@ -339,7 +339,7 @@ NWindow {
 
         iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
         flat: true
-        Accessible.name: "Menu de Nashi PDF"
+        Accessible.name: qsTr("Menu de Nashi PDF")
         onClicked: window.toggleMenu(menuButton)
     }
 
@@ -370,14 +370,14 @@ NWindow {
             NButton {
                 Layout.fillWidth: true
                 primary: true
-                text: "＋ Ouvrir un PDF"
+                text: qsTr("＋ Ouvrir un PDF")
                 onClicked: { menu.close(); fileDialog.open() }
             }
 
             Text {
                 Layout.topMargin: 6
                 leftPadding: 8
-                text: "DOCUMENT"
+                text: qsTr("DOCUMENT")
                 color: Theme.mutedTextColor
                 font.pixelSize: Theme.fontCaption
             }
@@ -389,15 +389,15 @@ NWindow {
                 textFormat: Text.PlainText
                 wrapMode: Text.WrapAnywhere
                 text: window.loaded
-                    ? window.fileName + "\n" + window.pdf.pageCount + (window.pdf.pageCount > 1 ? " pages" : " page")
-                    : "Aucun fichier"
+                    ? window.fileName + "\n" + qsTr("%n page(s)", "", window.pdf.pageCount)
+                    : qsTr("Aucun fichier")
                 color: Theme.textColor
                 font.pixelSize: Theme.fontSmall
             }
 
             MenuEntry {
                 enabled: window.loaded
-                text: "Ajuster à la largeur"
+                text: qsTr("Ajuster à la largeur")
                 checkable: true
                 checked: window.fitMode === "width"
                 onClicked: {
@@ -408,7 +408,7 @@ NWindow {
             }
             MenuEntry {
                 enabled: window.loaded
-                text: "Page entière"
+                text: qsTr("Page entière")
                 checkable: true
                 checked: window.fitMode === "page"
                 onClicked: {
@@ -419,17 +419,17 @@ NWindow {
             }
             MenuEntry {
                 enabled: window.loaded
-                text: "Taille réelle"
+                text: qsTr("Taille réelle")
                 onClicked: window.actualZoom()
             }
             MenuEntry {
                 enabled: window.loaded
-                text: "Pivoter d’un quart de tour"
+                text: qsTr("Pivoter d’un quart de tour")
                 onClicked: window.rotate()
             }
             MenuEntry {
                 enabled: window.loaded
-                text: "Sélection de texte"
+                text: qsTr("Sélection de texte")
                 checkable: true
                 checked: window.textSelection
                 onClicked: {
@@ -439,7 +439,7 @@ NWindow {
             }
             MenuEntry {
                 enabled: window.loaded && !!window.view && window.view.selectedText !== ""
-                text: "Copier la sélection"
+                text: qsTr("Copier la sélection")
                 onClicked: window.copySelection()
             }
         }
@@ -463,7 +463,7 @@ NWindow {
             NButton {
                 text: "☰"
                 primary: window.sidebarOpen
-                Accessible.name: "Panneau des pages (F9)"
+                Accessible.name: qsTr("Panneau des pages (F9)")
                 onClicked: window.sidebarOpen = !window.sidebarOpen
             }
 
@@ -478,7 +478,7 @@ NWindow {
                 horizontalAlignment: TextInput.AlignHCenter
                 inputMethodHints: Qt.ImhDigitsOnly
                 validator: IntValidator { bottom: 1; top: Math.max(1, window.pdf.pageCount) }
-                Accessible.name: "Page courante"
+                Accessible.name: qsTr("Page courante")
                 Component.onCompleted: reset()
                 onAccepted: window.goToPage(Number(text) - 1)
                 onEditingFinished: { reset(); focus = false }
@@ -497,8 +497,8 @@ NWindow {
 
                 Layout.fillWidth: true
                 Layout.maximumWidth: 220
-                placeholderText: "Rechercher"
-                Accessible.name: "Rechercher dans le document"
+                placeholderText: qsTr("Rechercher")
+                Accessible.name: qsTr("Rechercher dans le document")
                 onAccepted: window.findNext(false)
                 Keys.onEscapePressed: { text = ""; focus = false }
             }
@@ -514,44 +514,44 @@ NWindow {
             NButton {
                 visible: searchField.text !== ""
                 text: "↑"
-                Accessible.name: "Résultat précédent"
+                Accessible.name: qsTr("Résultat précédent")
                 onClicked: window.findNext(true)
             }
             NButton {
                 visible: searchField.text !== ""
                 text: "↓"
-                Accessible.name: "Résultat suivant"
+                Accessible.name: qsTr("Résultat suivant")
                 onClicked: window.findNext(false)
             }
 
             Item { Layout.fillWidth: true }
 
             NButton {
-                text: "Sélection"
+                text: qsTr("Sélection")
                 primary: window.textSelection
-                Accessible.name: "Sélection de texte"
+                Accessible.name: qsTr("Sélection de texte")
                 onClicked: window.textSelection = !window.textSelection
             }
 
             NButton {
                 text: "−"
-                Accessible.name: "Réduire le zoom"
+                Accessible.name: qsTr("Réduire le zoom")
                 onClicked: window.zoom(1 / 1.2)
             }
             Text {
                 Layout.preferredWidth: 42
                 horizontalAlignment: Text.AlignHCenter
-                text: window.view ? Math.round(window.view.renderScale / window.actualSize * 100) + " %" : ""
+                text: window.view ? qsTr("%1 %").arg(Math.round(window.view.renderScale / window.actualSize * 100)) : ""
                 color: Theme.textColor
                 font.pixelSize: Theme.fontSmall
             }
             NButton {
                 text: "+"
-                Accessible.name: "Agrandir le zoom"
+                Accessible.name: qsTr("Agrandir le zoom")
                 onClicked: window.zoom(1.2)
             }
             NButton {
-                text: "Imprimer"
+                text: qsTr("Imprimer")
                 onClicked: printDialog.open()
             }
         }
@@ -657,7 +657,7 @@ NWindow {
             spacing: 16
 
             Text {
-                text: "Lecteur PDF"
+                text: qsTr("Lecteur PDF")
                 color: Theme.textColor
                 font.pixelSize: Theme.fontTitle
                 font.bold: true
@@ -687,9 +687,9 @@ NWindow {
                     Text {
                         width: parent.width
                         wrapMode: Text.Wrap
-                        text: window.locked && !window.loaded ? "Ce document est protégé."
-                            : window.failed ? "Impossible d’ouvrir ce document."
-                            : "Vos documents, en toute simplicité."
+                        text: window.locked && !window.loaded ? qsTr("Ce document est protégé.")
+                            : window.failed ? qsTr("Impossible d’ouvrir ce document.")
+                            : qsTr("Vos documents, en toute simplicité.")
                         color: "white"
                         font.pixelSize: 19
                         font.bold: true
@@ -699,12 +699,12 @@ NWindow {
                         wrapMode: Text.Wrap
                         textFormat: Text.PlainText
                         text: window.failed ? window.fileName
-                            : "Ouvrez un PDF local pour commencer, ou déposez-le ici."
+                            : qsTr("Ouvrez un PDF local pour commencer, ou déposez-le ici.")
                         color: "#dddddd"
                         font.pixelSize: Theme.fontBody
                     }
                     NButton {
-                        text: "Choisir un fichier"
+                        text: qsTr("Choisir un fichier")
                         onClicked: fileDialog.open()
                     }
                 }

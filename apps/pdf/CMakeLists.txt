@@ -24,6 +24,8 @@ target_link_libraries(nashi-pdf PRIVATE
     nashi-kitplugin Qt6::Quick Qt6::QuickControls2 Qt6::Pdf
 )
 
+nashi_add_translations(nashi-pdf)
+
 configure_file(org.nashi.PDF.desktop.in org.nashi.PDF.desktop @ONLY)
 install(TARGETS nashi-pdf RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.nashi.PDF.desktop" DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)

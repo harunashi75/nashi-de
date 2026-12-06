@@ -73,7 +73,7 @@ Rectangle {
 
                 width: thumbnails.width
                 padding: 8
-                Accessible.name: "Page " + (index + 1)
+                Accessible.name: qsTr("Page %1").arg(index + 1)
                 onClicked: sidebar.pageRequested(index)
 
                 contentItem: Column {
@@ -180,7 +180,7 @@ Rectangle {
             visible: sidebar.tab === 1 && outline.rows === 0
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.Wrap
-            text: "Ce document n’a pas de sommaire."
+            text: qsTr("Ce document n’a pas de sommaire.")
             color: Theme.mutedTextColor
             font.pixelSize: Theme.fontSmall
         }

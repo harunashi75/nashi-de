@@ -17,7 +17,7 @@ NDialog {
 
     signal reported(bool success, string message)
 
-    title: "Imprimer"
+    title: qsTr("Imprimer")
     modal: true
     focus: true
     onAboutToShow: {
@@ -40,14 +40,14 @@ NDialog {
             Layout.fillWidth: true
             visible: dialog.locked || printer.printers.length === 0
             wrapMode: Text.Wrap
-            text: dialog.locked ? "Les documents protégés par mot de passe ne peuvent pas être imprimés."
-                : "Aucune imprimante. Ajoutez-en une dans Réglages → Imprimantes."
+            text: dialog.locked ? qsTr("Les documents protégés par mot de passe ne peuvent pas être imprimés.")
+                : qsTr("Aucune imprimante. Ajoutez-en une dans Réglages → Imprimantes.")
             color: Theme.dangerColor
             font.pixelSize: Theme.fontSmall
         }
 
         Text {
-            text: "Imprimante"
+            text: qsTr("Imprimante")
             color: Theme.mutedTextColor
             font.pixelSize: Theme.fontSmall
         }
@@ -56,11 +56,11 @@ NDialog {
 
             Layout.fillWidth: true
             model: printer.printers
-            Accessible.name: "Imprimante"
+            Accessible.name: qsTr("Imprimante")
         }
 
         Text {
-            text: "Copies"
+            text: qsTr("Copies")
             color: Theme.mutedTextColor
             font.pixelSize: Theme.fontSmall
         }
@@ -69,11 +69,11 @@ NDialog {
 
             Layout.preferredWidth: 90
             validator: IntValidator { bottom: 1; top: 99 }
-            Accessible.name: "Nombre de copies"
+            Accessible.name: qsTr("Nombre de copies")
         }
 
         Text {
-            text: "Pages (vide : toutes)"
+            text: qsTr("Pages (vide : toutes)")
             color: Theme.mutedTextColor
             font.pixelSize: Theme.fontSmall
         }
@@ -82,7 +82,7 @@ NDialog {
 
             Layout.fillWidth: true
             placeholderText: "1-3,5"
-            Accessible.name: "Pages à imprimer"
+            Accessible.name: qsTr("Pages à imprimer")
         }
     }
 
@@ -97,12 +97,12 @@ NDialog {
             spacing: 8
 
             NButton {
-                text: "Annuler"
+                text: qsTr("Annuler")
                 onClicked: dialog.close()
             }
             NButton {
                 primary: true
-                text: "Imprimer"
+                text: qsTr("Imprimer")
                 enabled: dialog.ready
                 onClicked: {
                     printer.print(printerBox.currentText, dialog.file,

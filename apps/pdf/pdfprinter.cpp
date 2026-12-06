@@ -38,7 +38,7 @@ bool PdfPrinter::validRange(const QString &range)
 void PdfPrinter::print(const QString &printer, const QUrl &file, int copies, const QString &range)
 {
     if (!m_printers.contains(printer) || !file.isLocalFile() || !validRange(range)) {
-        emit finished(false, QStringLiteral("Impression impossible."));
+        emit finished(false, tr("Impression impossible."));
         return;
     }
     QStringList arguments { QStringLiteral("-d"), printer,
@@ -51,7 +51,7 @@ void PdfPrinter::print(const QString &printer, const QUrl &file, int copies, con
     auto *process = new QProcess(this);
     connect(process, &QProcess::finished, this, [this, process](int code, QProcess::ExitStatus status) {
         const bool success = status == QProcess::NormalExit && code == 0;
-        emit finished(success, success ? QStringLiteral("Document envoyé à l’imprimante.")
+        emit finished(success, success ? tr("Document envoyé à l’imprimante.")
             : QString::fromUtf8(process->readAllStandardError()).trimmed());
         process->deleteLater();
     });
@@ -59,7 +59,7 @@ void PdfPrinter::print(const QString &printer, const QUrl &file, int copies, con
         // Les autres erreurs sont suivies de finished()
         if (error != QProcess::FailedToStart)
             return;
-        emit finished(false, QStringLiteral("La commande « lp » de CUPS est introuvable."));
+        emit finished(false, tr("La commande « lp » de CUPS est introuvable."));
         process->deleteLater();
     });
     process->start(QStringLiteral("lp"), arguments);

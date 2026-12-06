@@ -17,12 +17,12 @@ NDialog {
     signal fileChosen(url file)
 
     readonly property var places: [
-        { name: "Accueil", glyph: "home", url: StandardPaths.writableLocation(StandardPaths.HomeLocation) },
-        { name: "Bureau", glyph: "desktop", url: StandardPaths.writableLocation(StandardPaths.DesktopLocation) },
-        { name: "Documents", glyph: "documents", url: StandardPaths.writableLocation(StandardPaths.DocumentsLocation) },
-        { name: "Téléchargements", glyph: "download", url: StandardPaths.writableLocation(StandardPaths.DownloadLocation) },
+        { name: qsTr("Accueil"), glyph: "home", url: StandardPaths.writableLocation(StandardPaths.HomeLocation) },
+        { name: qsTr("Bureau"), glyph: "desktop", url: StandardPaths.writableLocation(StandardPaths.DesktopLocation) },
+        { name: qsTr("Documents"), glyph: "documents", url: StandardPaths.writableLocation(StandardPaths.DocumentsLocation) },
+        { name: qsTr("Téléchargements"), glyph: "download", url: StandardPaths.writableLocation(StandardPaths.DownloadLocation) },
         // Racine : donne aussi accès aux clés USB (/run/media)
-        { name: "Ordinateur", glyph: "drive", url: "file:///" }
+        { name: qsTr("Ordinateur"), glyph: "drive", url: "file:///" }
     ]
 
     function go(url) {
@@ -52,7 +52,7 @@ NDialog {
             activate(item.modelData.url, item.modelData.isDir)
     }
 
-    title: "Ouvrir un PDF"
+    title: qsTr("Ouvrir un PDF")
     modal: true
     focus: true
     onOpened: go(folder)
@@ -128,7 +128,7 @@ NDialog {
                 NButton {
                     text: "↑"
                     enabled: dialog.path !== "/"
-                    Accessible.name: "Dossier parent"
+                    Accessible.name: qsTr("Dossier parent")
                     onClicked: dialog.goUp()
                 }
 
@@ -145,8 +145,8 @@ NDialog {
                     id: filter
 
                     Layout.preferredWidth: 150
-                    placeholderText: "Filtrer"
-                    Accessible.name: "Filtrer par nom"
+                    placeholderText: qsTr("Filtrer")
+                    Accessible.name: qsTr("Filtrer par nom")
                     onTextChanged: dialog.refresh()
                     onAccepted: dialog.activateCurrent()
                     Keys.onDownPressed: list.forceActiveFocus()
@@ -227,7 +227,7 @@ NDialog {
                 Text {
                     anchors.centerIn: parent
                     visible: list.count === 0
-                    text: "Aucun dossier ni PDF ici"
+                    text: qsTr("Aucun dossier ni PDF ici")
                     color: Theme.mutedTextColor
                     font.pixelSize: Theme.fontSmall
                 }
@@ -246,12 +246,12 @@ NDialog {
             spacing: 8
 
             NButton {
-                text: "Annuler"
+                text: qsTr("Annuler")
                 onClicked: dialog.close()
             }
             NButton {
                 primary: true
-                text: "Ouvrir"
+                text: qsTr("Ouvrir")
                 enabled: list.count > 0
                 onClicked: dialog.activateCurrent()
             }

@@ -1,3 +1,5 @@
+#include "translations.h"
+
 #include <QCommandLineParser>
 #include <QDir>
 #include <QGuiApplication>
@@ -19,11 +21,13 @@ int main(int argc, char *argv[])
     app.setDesktopFileName(QStringLiteral("org.nashi.PDF"));
     app.setWindowIcon(QIcon(QStringLiteral(":/nashi/icons/org.nashi.PDF.svg")));
     QQuickStyle::setStyle(QStringLiteral("Basic"));
+    Nashi::loadTranslations(app, QStringLiteral("nashi-pdf"));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Lecteur PDF de Nashi"));
+    parser.setApplicationDescription(QCoreApplication::translate("main", "Lecteur PDF de Nashi"));
     parser.addHelpOption();
-    parser.addPositionalArgument(QStringLiteral("fichier"), QStringLiteral("Document PDF à ouvrir."), QStringLiteral("[fichier]"));
+    parser.addPositionalArgument(QCoreApplication::translate("main", "fichier"), QCoreApplication::translate("main", "Document PDF à ouvrir."),
+        QCoreApplication::translate("main", "[fichier]"));
     parser.process(app);
 
     QUrl document;

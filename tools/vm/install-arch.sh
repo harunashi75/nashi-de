@@ -6,17 +6,23 @@
 #   tools/vm/install-arch.sh minimal    sans plasma-workspace non plus (SDDM,
 #                                       portail GTK, pas de PowerDevil)
 #
+# Ajouter --metal sur une vraie machine (pas de VirtualBox).
 # À lancer depuis le dossier des sources, avec un compte qui peut utiliser sudo.
 # Après le redémarrage : choisir « Nashi DE » à l'écran de connexion, puis
 # lancer tools/vm/check-session.sh dans Nashi Terminal.
 
 set -eu
 
-MODE="${1:-complet}"
-case "$MODE" in
-    complet|minimal) ;;
-    *) echo "usage : $0 [complet|minimal]" >&2; exit 2 ;;
-esac
+# --metal : vraie machine, sans les outils VirtualBox
+METAL=0
+MODE=complet
+for arg in "$@"; do
+    case "$arg" in
+        --metal) METAL=1 ;;
+        complet|minimal) MODE="$arg" ;;
+        *) echo "usage : $0 [complet|minimal] [--metal]" >&2; exit 2 ;;
+    esac
+done
 
 SRC="$(cd "$(dirname "$0")/../.." && pwd)"
 [ -f "$SRC/CMakeLists.txt" ] || { echo "sources introuvables dans $SRC" >&2; exit 1; }
@@ -32,7 +38,12 @@ libarchive libvterm pacman-contrib kwallet-pam ttf-ubuntu-font-family \
 xdg-desktop-portal"
 
 # Machine virtuelle VirtualBox : presse-papiers, taille d'écran, horloge
-GUEST="virtualbox-guest-utils mesa"
+GUEST="mesa"
+SERVICES="NetworkManager cups bluetooth"
+if [ "$METAL" = 0 ]; then
+    GUEST="virtualbox-guest-utils mesa"
+    SERVICES="$SERVICES vboxservice"
+fi
 
 if [ "$MODE" = complet ]; then
     EXTRA="powerdevil xdg-desktop-portal-kde plasma-login-manager"
@@ -58,7 +69,8 @@ echo "== Installation"
 sudo cmake --install "$SRC/build-vm"
 
 echo "== Services"
-sudo systemctl enable NetworkManager vboxservice cups bluetooth "$DM"
+# shellcheck disable=SC2086
+sudo systemctl enable $SERVICES "$DM"
 
 echo "== Plasma absent ?"
 ok=1

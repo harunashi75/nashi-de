@@ -16,8 +16,7 @@ Puis, à l'écran de connexion, choisir **Nashi DE** dans le sélecteur de sessi
 
 Nashi Settings utilise **libkscreen** de Plasma 6 pour la configuration
 des écrans. Pour l’énergie et le verrouillage, installer aussi PowerDevil
-et KScreenLocker de Plasma 6. Le module de verrouillage automatique est
-accessible via `kcmshell6`.
+et KScreenLocker de Plasma 6.
 
 La session utilise les polices **Ubuntu** et **Ubuntu Mono** par défaut
 (Ubuntu Font Licence 1.0). Sur Arch, installer le paquet
@@ -54,8 +53,22 @@ Et au lancement, par variables d'environnement : `NASHI_SESSION_RUN`
 et `NASHI_KWIN_SCRIPT` (lu par le shell).
 
 Les schémas de couleurs installés sont appliqués aux applications KDE
-quand on change de thème dans Nashi. Les réglages d’énergie, d’affichage sous KWin et de verrouillage sont
-partagés avec Plasma pour le même compte.
+quand on change de thème dans Nashi.
+
+### Réglages partagés avec Plasma
+
+Nashi utilise les mêmes composants que Plasma et, par choix, les mêmes
+fichiers de configuration. Sur un même compte, un réglage changé dans l'une
+des deux sessions vaut donc pour l'autre :
+
+- énergie (`powerdevilrc`) et verrouillage (`kscreenlockerrc`) ;
+- disposition et réglage des écrans ;
+- fenêtres, veilleuse et règles (`kwinrc`, `knighttimerc`, `kwinrulesrc`) ;
+- couleurs des applications (`kdeglobals`).
+
+Les valeurs par défaut propres à Nashi passent par `XDG_CONFIG_DIRS` : un
+réglage déjà présent dans `~/.config` reste prioritaire. Pour isoler les
+deux bureaux, utiliser un compte différent pour chacun.
 
 ### Développer sans réinstaller à chaque build
 
@@ -284,9 +297,9 @@ profil PowerDevil, sur secteur, sur batterie ou quand la batterie est
 faible. Les modes de puissance sont proposés lorsque le service les expose.
 
 Le verrouillage de KWin s’utilise depuis le menu **Session** de la barre
-du haut ou la page **Énergie**. Le module **Verrouillage automatique** permet de régler le
-délai d'inactivité et le verrouillage avant la veille, activé par défaut
-par KScreenLocker. Nashi demande aussi à logind de verrouiller sa session
+du haut ou la page **Énergie**. Sa section **Verrouillage** règle le délai
+d’inactivité, le verrouillage à la veille (activé par défaut par
+KScreenLocker), le délai avant de demander le mot de passe et le fond. Nashi demande aussi à logind de verrouiller sa session
 à la fermeture du capot, même si le profil PowerDevil laisse la machine
 allumée.
 
@@ -306,18 +319,23 @@ prochain lancement dans une nouvelle session.
 
 **Réseau** utilise `nmcli` pour les informations de connexion, les DNS des
 profils actifs et les VPN NetworkManager. L’import OpenVPN requiert le
-module NetworkManager correspondant. Les imprimantes utilisent les
-outils CUPS et leur gestionnaire pour l’ajout de matériel.
+module NetworkManager correspondant.
+
+**Imprimantes** passe par libcups : ajout d’une imprimante trouvée ou saisie
+par son adresse, imprimante par défaut, pause, page de test, suppression et
+file d’impression. Le service CUPS doit être démarré, et la gestion des
+imprimantes demande un compte du groupe d’administration de CUPS (`wheel`
+ou `sys`).
 
 **Mises à jour** utilise PackageKit ou, quand il est installé,
 `checkupdates` sur Arch. Sur Arch, Réglages ouvre la mise à jour complète
-dans Konsole avec l’outil de la distribution ou Pacman.
+dans Nashi Terminal avec l’outil de la distribution ou Pacman.
 
 ## Applications au démarrage
 
-Dans **Nashi Settings → Démarrage → Applications au démarrage**, le
-bouton **Gérer** ouvre le module KDE qui ajoute, désactive ou retire les
-applications et les scripts à lancer à la prochaine connexion.
+Dans **Nashi Settings → Démarrage**, chaque application lancée à la
+connexion a son interrupteur. On peut aussi y ajouter une application ou un
+script, ou le retirer. Les changements valent à la prochaine connexion.
 
 Nashi lit les fichiers `.desktop` dans `${XDG_CONFIG_HOME:-~/.config}/autostart`
 et dans les dossiers `autostart` des répertoires de `XDG_CONFIG_DIRS`
@@ -331,8 +349,10 @@ lancement des applications pour un essai de session.
 ## Écrans de connexion et de verrouillage
 
 Nashi ne fournit pas d'écran propre : la session utilise ceux de KDE
-(Plasma Login Manager et KScreenLocker). Le fond d'écran de chacun se
-choisit dans leurs réglages (`kcm_plasmalogin`, `kcm_screenlocker`).
+(Plasma Login Manager et KScreenLocker). Ils se règlent dans Nashi
+Settings : l'écran de connexion (connexion automatique, compte et session
+proposés, horloge, fond) dans **Démarrage**, le verrouillage et son fond
+dans **Énergie**.
 
 Le menu **Session** propose le verrouillage, la veille et l’hibernation
 selon les capacités annoncées par le système. KScreenLocker applique les

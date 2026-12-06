@@ -262,8 +262,11 @@ et dans une vraie session Nashi.
       compresser ; zip, tar.*, 7z, rar (lecture), mot de passe, progression
       et annulation ; extraction sans écrasement ni sortie du dossier
       (`tst_archive`). Ark n'est plus nécessaire.
-- [ ] **[C]** Configuration partagée avec Plasma (énergie, écrans, verrouillage) :
+- [x] **[C]** Configuration partagée avec Plasma (énergie, écrans, verrouillage) :
       la séparer ou assumer le partage
+      — décidé le 2026-12-05 : partage assumé. Séparer demanderait un
+      `XDG_CONFIG_HOME` propre à Nashi, que subiraient aussi les applications
+      tierces. Documenté dans `session/README.md`.
 
 ### Composants conservés
 
@@ -300,3 +303,4 @@ Retours dans Plasma, problèmes rencontrés, décisions.
 | 2026-12-05 | Relecture de la phase 1 : code propre et testé ; boîte de conflit de KDE remplacée par une boîte Nashi, dépendance à Ark ajoutée en phase 3 |
 | 2026-12-05 | Lanceur sur Meta et Alt+F1 en reprenant l'action `plasmashell`, comme les touches de volume avec `kmix` : pas de conflit avec Plasma sur le même compte |
 | 2026-12-05 | Sélecteur de fichiers Nashi (`NFileDialog`, NashiKit) partout : Files, Réglages (6 sélecteurs), Editor (qui perd le sien) et Archive ; plus aucun dialogue de fichiers du système |
+| 2026-12-05 | Configuration partagée avec Plasma assumée ; Nashi DE reste installable sur une Arch ordinaire, Nashi OS viendra par-dessus |

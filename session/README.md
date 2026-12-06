@@ -335,6 +335,10 @@ système.
 La zone de notification de la barre du haut affiche les icônes
 StatusNotifierItem. Le clic gauche active l'application, le clic droit
 ouvre son menu et la flèche donne accès aux icônes en surplus ou passives.
-Les applications X11 qui publient des icônes XEmbed utilisent XWayland
-et le pont `xembedsniproxy` de Plasma lorsque ces deux composants sont
-installés.
+Les applications X11 qui publient encore des icônes XEmbed (anciennes
+applications GTK2, Wine…) passent par XWayland et le pont `xembedsniproxy`.
+Ce pont est facultatif : il vient de plasma-workspace, et sans lui ces
+icônes n'apparaissent simplement pas ; le journal le signale une fois au
+démarrage. Les applications actuelles (Qt, GTK3/4, Electron, Steam…)
+publient des StatusNotifierItem et n'en ont pas besoin.
+`NASHI_XEMBED_PROXY` donne un autre chemin, ou `0` pour ne pas le lancer.

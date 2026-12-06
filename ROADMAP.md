@@ -238,7 +238,11 @@ et dans une vraie session Nashi.
       avant `kde-portals.conf` ; la surcharge systemd `nashi-portal-kde.conf`
       reste nécessaire pour le partage d'écran ; ScreenCast
       `AvailableSourceTypes` = 7, validé à l'usage)
-- [ ] Rendre `xembedsniproxy` facultatif
+- [x] Rendre `xembedsniproxy` facultatif
+      — fait le 2026-12-05 (lancé seulement s'il est installé, message dans
+      le journal sinon ; `NASHI_XEMBED_PROXY=0` pour s'en passer ou un
+      chemin pour en choisir un autre ; seules les icônes XEmbed des vieilles
+      applications X11 en dépendent, validé à l'usage)
 - [ ] Écran de connexion : garder celui de KDE ou choisir un autre gestionnaire
 - [ ] Icônes et style Breeze : garder en dépendance ou créer un thème
 - [ ] **[C]** Archives : Files lance Ark pour extraire et compresser ; le

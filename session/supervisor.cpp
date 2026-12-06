@@ -42,6 +42,24 @@ void startHelper(QProcess &process, const QString &program, const QStringList &a
     process.start(program, arguments);
 }
 
+// Pont XEmbed → StatusNotifierItem de Plasma, pour les icônes des vieilles
+// applications X11. Facultatif : NASHI_XEMBED_PROXY donne son chemin, ou
+// « 0 » pour s'en passer ; sinon il est cherché aux endroits habituels.
+QString xembedProxyBinary()
+{
+    const QString chosen = qEnvironmentVariable("NASHI_XEMBED_PROXY");
+    if (chosen == QLatin1String("0"))
+        return {};
+    if (!chosen.isEmpty())
+        return chosen;
+    QString proxy = QStandardPaths::findExecutable(QStringLiteral("xembedsniproxy"));
+    if (proxy.isEmpty() && QFileInfo(QStringLiteral("/usr/libexec/xembedsniproxy")).isExecutable())
+        proxy = QStringLiteral("/usr/libexec/xembedsniproxy");
+    if (proxy.isEmpty())
+        qInfo("nashi-session: xembedsniproxy absent, les icônes XEmbed des applications X11 ne seront pas affichées");
+    return proxy;
+}
+
 QString filesBinary(const QString &shell)
 {
     const QString shellDir = QFileInfo(shell).canonicalPath();
@@ -98,12 +116,8 @@ int main(int argc, char *argv[])
             auto *bus = QDBusConnection::sessionBus().interface();
             if (bus && !bus->isServiceRegistered(QStringLiteral("org.kde.Solid.PowerManagement")).value())
                 startHelper(powerDevil, qEnvironmentVariable("NASHI_POWERDEVIL"));
-            if (!qEnvironmentVariableIsEmpty("DISPLAY")) {
-                QString proxy = QStandardPaths::findExecutable(QStringLiteral("xembedsniproxy"));
-                if (proxy.isEmpty() && QFileInfo(QStringLiteral("/usr/libexec/xembedsniproxy")).isExecutable())
-                    proxy = QStringLiteral("/usr/libexec/xembedsniproxy");
-                startHelper(xembedProxy, proxy);
-            }
+            if (!qEnvironmentVariableIsEmpty("DISPLAY"))
+                startHelper(xembedProxy, xembedProxyBinary());
             const auto files = filesBinary(shell.program());
             if (QFileInfo(files).isExecutable())
                 startHelper(filesAutomount, files, {QStringLiteral("--platform"), QStringLiteral("offscreen"), QStringLiteral("--automount")});

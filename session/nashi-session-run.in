@@ -6,7 +6,7 @@
 # Variables d'échappement (utiles pour tester sans toucher à la vraie
 # session) : NASHI_SKIP_ENV_IMPORT=1, NASHI_SKIP_HELPERS=1.
 # Chemins remplaçables : NASHI_BIN (le shell), NASHI_POLKIT_AGENT,
-# NASHI_POWERDEVIL.
+# NASHI_POWERDEVIL, NASHI_XEMBED_PROXY (« 0 » : sans pont XEmbed).
 
 NASHI_BIN="${NASHI_BIN:-@NASHI_BIN_PATH@}"
 

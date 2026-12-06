@@ -332,15 +332,43 @@ NWindow {
                             onCountChanged: Qt.callLater(positionViewAtEnd)
                             onWidthChanged: Qt.callLater(positionViewAtEnd)
 
-                            delegate: FilesButton {
+                            delegate: Row {
+                                id: crumb
+
                                 required property var modelData
                                 required property int index
 
-                                quiet: true
                                 height: crumbBar.height
-                                radius: Theme.radiusMenuItem
-                                text: index > 0 ? "› " + modelData.name : modelData.name
-                                onClicked: window.directory.openPath(modelData.path)
+
+                                FilesButton {
+                                    quiet: true
+                                    height: crumb.height
+                                    implicitWidth: Math.max(24, implicitContentWidth + 12)
+                                    radius: Theme.radiusMenuItem
+                                    text: crumb.modelData.name
+                                    selected: false
+                                    onClicked: window.directory.openPath(crumb.modelData.path)
+                                }
+
+                                // Comme Dolphin : la flèche ouvre la liste des sous-dossiers
+                                FilesButton {
+                                    id: crumbArrow
+
+                                    quiet: true
+                                    height: crumb.height
+                                    implicitWidth: 18
+                                    radius: Theme.radiusMenuItem
+                                    text: "›"
+                                    fontSize: 16
+                                    Accessible.name: "Sous-dossiers de " + crumb.modelData.name
+                                    onClicked: {
+                                        crumbMenu.parentPath = crumb.modelData.path
+                                        crumbMenu.nextPath = crumb.index + 1 < window.crumbs.length
+                                            ? window.crumbs[crumb.index + 1].path : ""
+                                        crumbMenu.folders = window.directory.subfolders(crumb.modelData.path)
+                                        crumbMenu.popup(crumbArrow, 0, crumbArrow.height + 4)
+                                    }
+                                }
                             }
 
                             // Clic dans le vide : saisir un chemin
@@ -694,6 +722,34 @@ NWindow {
         contentItem: Rectangle {
             implicitHeight: 1
             color: Theme.borderColor
+        }
+    }
+
+    FileMenu {
+        id: crumbMenu
+
+        property string parentPath
+        property string nextPath
+        property var folders: []
+
+        height: Math.min(implicitHeight, 360)
+
+        FileMenuItem {
+            visible: crumbMenu.folders.length === 0
+            enabled: false
+            text: "Aucun sous-dossier"
+        }
+        Repeater {
+            model: crumbMenu.folders
+
+            delegate: FileMenuItem {
+                required property var modelData
+
+                text: modelData.name
+                checkable: true
+                checked: modelData.path === crumbMenu.nextPath
+                onTriggered: window.directory.openPath(modelData.path)
+            }
         }
     }
 

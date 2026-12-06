@@ -238,13 +238,30 @@ Rectangle {
     }
 
     width: 560
-    implicitHeight: column.implicitHeight + 40
+    implicitHeight: column.implicitHeight + 44
 
-    radius: 28
+    radius: 32
     color: Theme.panelColor
 
     border.color: Theme.borderColor
     border.width: 1
+
+    // Halo d'accent en haut du panneau : la signature Nashi
+    Rectangle {
+        anchors {
+            left: parent.left
+            right: parent.right
+            top: parent.top
+            margins: 1
+        }
+        height: 170
+        radius: launcherRoot.radius - 1
+
+        gradient: Gradient {
+            GradientStop { position: 0; color: Theme.withAlpha(Theme.accentColor, Theme.darkMode ? 0.16 : 0.30) }
+            GradientStop { position: 1; color: Theme.withAlpha(Theme.accentColor, 0) }
+        }
+    }
 
     // Remet la recherche à zéro et donne le focus au champ
     function prepare() {
@@ -271,7 +288,7 @@ Rectangle {
             left: parent.left
             right: parent.right
             top: parent.top
-            margins: 20
+            margins: 22
         }
 
         spacing: 0
@@ -284,9 +301,19 @@ Rectangle {
             id: searchInput
 
             Layout.fillWidth: true
-            implicitHeight: 44
+            implicitHeight: 50
+            leftPadding: 46
+            font.pixelSize: 14
             placeholderText: "Rechercher une app, un fichier, un calcul…"
             selectByMouse: true
+
+            NIcon {
+                anchors.verticalCenter: parent.verticalCenter
+                x: 16
+                source: "qrc:/qt/qml/NashiKit/icons/action-search.svg"
+                tint: searchInput.activeFocus ? Theme.accentTextColor : Theme.mutedTextColor
+                size: 18
+            }
 
             onTextChanged: {
                 AppFilterModel.searchText = text
@@ -308,8 +335,16 @@ Rectangle {
         RowLayout {
             id: heading
             Layout.fillWidth: true
-            Layout.topMargin: 10
-            Layout.bottomMargin: 10
+            Layout.topMargin: 18
+            Layout.bottomMargin: 12
+            spacing: 8
+
+            Rectangle {
+                width: 8
+                height: 8
+                radius: 4
+                color: Theme.accentColor
+            }
 
             Text {
                 Layout.fillWidth: true
@@ -320,10 +355,22 @@ Rectangle {
                 font.weight: Font.Bold
             }
 
-            Text {
-                text: "Nashi DE"
-                color: Theme.mutedTextColor
-                font.pixelSize: 12
+            Rectangle {
+                visible: !launcherRoot.searching
+                implicitWidth: countLabel.implicitWidth + 20
+                implicitHeight: 22
+                radius: 11
+                color: Theme.accentSoftColor
+
+                Text {
+                    id: countLabel
+
+                    anchors.centerIn: parent
+                    text: launcherRoot.sections.reduce((n, s) => n + s.apps.length, 0) + " apps"
+                    color: Theme.accentTextColor
+                    font.pixelSize: 11
+                    font.weight: Font.DemiBold
+                }
             }
         }
 
@@ -342,7 +389,7 @@ Rectangle {
                     required property var modelData
 
                     implicitHeight: 28
-                    implicitWidth: Math.min(126, implicitContentWidth + 18)
+                    implicitWidth: Math.min(140, implicitContentWidth + 28)
                     text: modelData.name
                     Accessible.description: "Application récente"
 
@@ -351,9 +398,18 @@ Rectangle {
                         color: Theme.textColor
                         font.pixelSize: 11
                         elide: Text.ElideRight
-                        leftPadding: 8
+                        leftPadding: 18
                         rightPadding: 8
                         verticalAlignment: Text.AlignVCenter
+
+                        Rectangle {
+                            anchors.verticalCenter: parent.verticalCenter
+                            x: 6
+                            width: 6
+                            height: 6
+                            radius: 3
+                            color: Theme.accentColor
+                        }
                     }
 
                     onClicked: {
@@ -611,44 +667,49 @@ Rectangle {
         // Session et Paramètres (maquette : .row)
         // ========================================================
 
+        Rectangle {
+            Layout.fillWidth: true
+            Layout.topMargin: 12
+            implicitHeight: 1
+            color: Theme.hairlineColor
+        }
+
         RowLayout {
             id: footer
             Layout.fillWidth: true
-            Layout.topMargin: 10
+            Layout.topMargin: 12
+            spacing: 10
 
-            Row {
-                Layout.fillWidth: true
-                spacing: 10
+            // Session locale : pastille d'état et nom
+            Rectangle {
+                implicitWidth: sessionRow.implicitWidth + 28
+                implicitHeight: 36
+                radius: 18
+                color: Theme.accentSofterColor
 
-                // ◉
-                Rectangle {
-                    anchors.verticalCenter: parent.verticalCenter
+                Row {
+                    id: sessionRow
 
-                    width: 16
-                    height: 16
-                    radius: 8
-
-                    color: "transparent"
-                    border.color: Theme.accentColor
-                    border.width: 2
+                    anchors.centerIn: parent
+                    spacing: 8
 
                     Rectangle {
-                        anchors.centerIn: parent
-                        width: 7
-                        height: 7
-                        radius: 3.5
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: 8
+                        height: 8
+                        radius: 4
                         color: Theme.accentColor
                     }
-                }
-
-                Text {
-                    anchors.verticalCenter: parent.verticalCenter
-
-                    text: "Session locale"
-                    color: Theme.textColor
-                    font.pixelSize: 14
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: "Session locale"
+                        color: Theme.textColor
+                        font.pixelSize: 13
+                    }
                 }
             }
+
+            Item { Layout.fillWidth: true }
 
             PanelButton {
                 text: "Réglages"

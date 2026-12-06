@@ -44,11 +44,11 @@ Item {
 
         // Tuile de la maquette (.tile) : surface unie, liseré
         // d'accent au survol.
-        color: Theme.surfaceColor
+        color: mouse.containsMouse ? Theme.surfaceColor : "transparent"
 
         border.width: 1
         border.color: mouse.containsMouse
-            ? Theme.accentColor
+            ? Theme.withAlpha(Theme.accentColor, 0.55)
             : "transparent"
 
 
@@ -66,10 +66,20 @@ Item {
 
             Rectangle {
                 Layout.alignment: Qt.AlignHCenter
-                Layout.preferredWidth: 48
-                Layout.preferredHeight: 48
-                radius: 17
-                color: Qt.tint(Theme.panelColor, Theme.withAlpha(Theme.accentColor, 0.13))
+                Layout.preferredWidth: 54
+                Layout.preferredHeight: 54
+                radius: 19
+                scale: mouse.containsMouse ? 1.08 : 1
+
+                Behavior on scale {
+                    NumberAnimation { duration: Theme.motionFast; easing.type: Easing.OutCubic }
+                }
+
+                // Pastille douce : l'accent, plus marqué en haut
+                gradient: Gradient {
+                    GradientStop { position: 0; color: Theme.withAlpha(Theme.accentColor, Theme.darkMode ? 0.26 : 0.48) }
+                    GradientStop { position: 1; color: Theme.withAlpha(Theme.accentColor, Theme.darkMode ? 0.10 : 0.20) }
+                }
 
                 // Icône : nom de thème ou chemin absolu, en couleurs
                 NIcon {

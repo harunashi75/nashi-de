@@ -288,7 +288,11 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
 
 ### Validation
 
-- [ ] Lister les dépendances obligatoires et facultatives
+- [x] Lister les dépendances obligatoires et facultatives
+      — fait le 2026-12-06 (`DEPENDANCES.md` : compilation et exécution,
+      paquets Arch, fonction perdue sans chacune). Rien ne demande
+      `plasma-desktop` ; `plasma-workspace` n'arrive que par `powerdevil`,
+      `xdg-desktop-portal-kde` et `plasma-login-manager`, tous facultatifs
 - [ ] Installer et utiliser Nashi dans une machine virtuelle **sans**
       `plasma-desktop`
 

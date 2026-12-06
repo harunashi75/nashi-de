@@ -1,0 +1,114 @@
+# Dépendances de Nashi DE
+
+Liste établie le 2026-12-06 à partir des `CMakeLists.txt`, des scripts de
+session (`session/`), des programmes lancés et des services D-Bus appelés
+par le code. Noms des paquets Arch ; versions vérifiées sur Plasma 6.8.3 et
+KDE Frameworks 6.32.
+
+- **Obligatoire** : sans elle, Nashi ne compile pas ou la session ne démarre pas.
+- **Facultative** : sans elle, la session démarre ; seule la fonction
+  indiquée manque ou se replie.
+
+## Compilation
+
+### Obligatoires
+
+| Paquet | Utilisé pour |
+|---|---|
+| `cmake`, `pkgconf`, compilateur C++20 | construction ; C++20 pour les en-têtes de libkscreen |
+| `python` | génération du thème d'icônes Nashi (`data/themes/icons/generate.py`) |
+| `qt6-base` (≥ 6.5) | Core, Gui, Widgets, DBus, Concurrent, Network |
+| `qt6-declarative` | Quick, QuickControls2, Qml |
+| `kconfig`, `kcoreaddons`, `kservice`, `kio`, `kglobalaccel`, `kguiaddons`, `kauth`, `solid` | KDE Frameworks |
+| `libkscreen` | écrans (shell et Réglages › Affichage) |
+| `layer-shell-qt` | dock, panneaux et lanceur ; module QML chargé au lancement, cherché par CMake pour qu'un oubli bloque la compilation |
+| `libcups` (paquet `cups` sur Arch) | Réglages › Imprimantes |
+| `libarchive` | Nashi Archive |
+| `libvterm` (≥ 0.3) | Nashi Terminal |
+
+### Facultatives
+
+| Paquet | Sans lui |
+|---|---|
+| `qt6-webengine` (Qt WebEngine Quick) | fond animé remplacé par un fond fixe |
+| `qt6-webengine` (Qt PDF) | `nashi-pdf` n'est pas compilé |
+| `qt6-multimedia` | `nashi-media` n'est pas compilé |
+| `kcolorscheme` | seulement pour les tests (`tst_colorscheme`) |
+
+Les tests (`NASHI_BUILD_TESTS`, activé par défaut) demandent aussi le module
+Qt Test, fourni par `qt6-base`.
+
+## Exécution
+
+### Obligatoires
+
+| Paquet | Rôle |
+|---|---|
+| `kwin` | compositeur ; lance `kwin_wayland`, KScreenLocker et `kglobalacceld`. Tire `kscreenlocker`, `breeze`, `aurorae`, `kirigami` (sélecteur Alt+Tab) et `libplasma` |
+| `kscreenlocker` | verrouillage (tiré par KWin) |
+| `kglobalacceld` | raccourcis globaux (tiré par KWin) |
+| `layer-shell-qt` | panneaux, dock et lanceur du shell (`import org.kde.layershell`), voir Compilation |
+| `qt6-wayland` | `QT_QPA_PLATFORM=wayland` (fourni par `qt6-base` sur Arch) |
+| `qt6-svg` | icônes SVG du thème Nashi et des applications |
+| `systemd` (logind, `locale1`, `timedate1`) | session, veille, extinction, Réglages › Langue |
+| `dbus` | bus de session et système |
+| `polkit` et `polkit-kde-agent` | fenêtre de mot de passe : montage des disques, comptes, connexion, fuseau horaire. Sans agent, ces actions échouent |
+| `kservice` et `kconfig` | `kbuildsycoca6` (Files, après un changement d'application par défaut) et `kreadconfig6` (méthode de saisie) |
+| `breeze-icons` | icônes absentes du thème Nashi (tiré par kiconthemes) |
+| `libpulse` (`pactl`) avec PipeWire ou PulseAudio | volume, micro, touches multimédia |
+
+### Facultatives
+
+| Paquet | Sans lui |
+|---|---|
+| `xorg-xwayland` | pas d'applications X11 ; `startnashi` lance KWin sans `--xwayland` |
+| `powerdevil` | pas de luminosité, de profils d'énergie, d'atténuation ni d'action du capot. **Tire `plasma-workspace`** |
+| `xdg-desktop-portal` et `xdg-desktop-portal-kde` | pas de sélecteur de fichiers pour Firefox et les Flatpak, pas de partage d'écran. **`xdg-desktop-portal-kde` tire `plasma-workspace`** ; `xdg-desktop-portal-gtk` sert de repli |
+| `pipewire` | pas de partage d'écran |
+| `plasma-workspace` | pas de `xembedsniproxy` (icônes XEmbed des vieilles applications X11) ni de `plasma-integration` (`QT_QPA_PLATFORMTHEME=kde` : couleurs et dialogues KDE dans les applications tierces) |
+| `qqc2-desktop-style` | `QT_QUICK_CONTROLS_STYLE=org.kde.desktop` sans effet pour les applications Kirigami tierces (tiré par `plasma-integration`) |
+| `plasma-login-manager` | un autre gestionnaire de connexion convient ; Réglages › Démarrage › Écran de connexion ne fonctionne qu'avec lui (assistant KAuth `org.kde.kcontrol.kcmplasmalogin`). **Tire `plasma-workspace`** |
+| `networkmanager` (`nmcli`) | pas de réseau ni de Wi-Fi dans le shell et Réglages ; VPN : modules `networkmanager-openvpn`, etc. |
+| `bluez` | pas de Bluetooth |
+| `udisks2` | pas de clés USB ni de disques amovibles dans Files |
+| `accountsservice` | Réglages › Compte vide |
+| `cups` (service démarré) | pas d'imprimantes ; `lp` et `lpstat` pour imprimer depuis `nashi-pdf` |
+| `packagekit` ou `pacman-contrib` (`checkupdates`) | Réglages › Mises à jour sans liste |
+| `kio-extras` | pas de partages SMB ni SFTP dans Files (corbeille et fichiers locaux viennent de `kio`) |
+| `kwallet-pam` | KWallet n'est pas déverrouillé à la connexion |
+| `fcitx5` ou `ibus` | pas de méthode de saisie |
+| `iio-sensor-proxy` | pas de rotation automatique (tiré par KWin) |
+| `qt6-multimedia-ffmpeg` | `nashi-media` ne lit rien |
+| `ttf-ubuntu-font-family` | police de remplacement à la place d'Ubuntu et Ubuntu Mono |
+
+Le curseur Bibata Modern Classic, les décorations Aurorae, les schémas de
+couleurs, le style Qt et le thème d'icônes Nashi sont installés par Nashi.
+
+## Ce qui tire Plasma
+
+- `plasma-desktop` : **aucune** dépendance de Nashi ne le demande.
+- `plasma-workspace` n'est demandé ni par Nashi, ni par KWin, ni par
+  KScreenLocker. Il arrive par trois paquets facultatifs : `powerdevil`,
+  `xdg-desktop-portal-kde` et `plasma-login-manager`.
+- `libplasma` et `plasma-activities` arrivent par KWin, KScreenLocker et
+  PowerDevil : ce sont des bibliothèques, pas le bureau.
+
+Une installation sans `plasma-desktop` est donc possible avec toutes les
+fonctions. Une installation sans `plasma-workspace` est possible aussi, en
+perdant l'énergie, le partage d'écran par le portail KDE et la page Écran de
+connexion.
+
+## Paquets d'une installation complète
+
+    sudo pacman -S --needed cmake pkgconf python qt6-base qt6-declarative \
+        qt6-svg qt6-webengine qt6-multimedia qt6-multimedia-ffmpeg \
+        kconfig kcoreaddons kservice kio kio-extras kglobalaccel kguiaddons \
+        kauth solid kcolorscheme libkscreen layer-shell-qt \
+        kwin kscreenlocker polkit-kde-agent powerdevil \
+        xdg-desktop-portal-kde xorg-xwayland pipewire libpulse \
+        networkmanager bluez udisks2 accountsservice cups libarchive \
+        libvterm pacman-contrib kwallet-pam ttf-ubuntu-font-family
+
+Sans Plasma : retirer `powerdevil` et `xdg-desktop-portal-kde`, ajouter
+`xdg-desktop-portal-gtk`, et utiliser un autre gestionnaire de connexion
+que `plasma-login-manager`.

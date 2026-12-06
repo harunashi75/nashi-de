@@ -34,6 +34,11 @@ find_package(KF6GuiAddons REQUIRED)
 find_package(KF6Screen REQUIRED)
 find_package(KF6Auth REQUIRED)
 
+# Dock, panneaux et lanceur : module QML org.kde.layershell, chargé
+# seulement au lancement. Cherché ici pour qu'un oubli bloque la
+# compilation plutôt que le démarrage du shell.
+find_package(LayerShellQt REQUIRED)
+
 # Imprimantes : libcups, que Qt utilise déjà pour imprimer
 find_package(Cups REQUIRED)
 

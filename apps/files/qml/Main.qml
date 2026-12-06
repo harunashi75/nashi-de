@@ -162,7 +162,13 @@ NWindow {
 
     Shortcut { sequence: "Ctrl+L"; onActivated: { address.forceActiveFocus(); address.selectAll() } }
     Shortcut { sequence: "Ctrl+F"; onActivated: { search.forceActiveFocus(); search.selectAll() } }
+    function chooseSort(column, descending) {
+        folderMenu.close()
+        current?.setSort(column, descending)
+    }
+
     function setViewMode(mode) {
+        folderMenu.close()
         current?.setViewMode(mode)
     }
 
@@ -752,7 +758,17 @@ NWindow {
         id: folderMenu
 
         // Un appui sur le bouton ne ferme pas : son clic s'en charge
-        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
+        // Sous-menu ouvert : ses clics ne doivent pas fermer ce menu
+        closePolicy: viewMenu.visible ? Popup.CloseOnEscape : Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
+
+        // Survol d'une autre entrée : le sous-menu se referme
+        onCurrentIndexChanged: {
+            if (currentIndex >= 0 && currentItem !== viewSettingsItem && viewMenu.visible) {
+                viewMenu.keepParent = true
+                viewMenu.close()
+            }
+        }
+        onClosed: viewMenu.close()
 
         FileMenuItem {
             text: "Ajouter une vue"
@@ -816,11 +832,20 @@ NWindow {
             onTriggered: window.current.showPreviews = checked
         }
         FileMenuItem {
-            text: "Paramètres d’affichage…"
+            id: viewSettingsItem
+
+            text: "‹  Paramètres d’affichage"
             enabled: !!window.current
-            onTriggered: {
-                folderMenu.close()
-                viewMenu.popup(folderOptions, folderOptions.width - viewMenu.width, folderOptions.height + 8)
+            // Sous-menu au survol, à côté du menu (comme Dolphin)
+            onHoveredChanged: if (hovered) openViewMenu()
+            onTriggered: openViewMenu()
+
+            function openViewMenu() {
+                if (viewMenu.visible)
+                    return
+                const origin = mapToItem(window.contentItem, 0, 0)
+                const left = origin.x - viewMenu.width + 6
+                viewMenu.popup(window.contentItem, left >= 0 ? left : origin.x + width - 6, origin.y - 6)
             }
         }
         FileMenuItem {
@@ -845,6 +870,15 @@ NWindow {
     // Paramètres d’affichage de la vue active
     FileMenu {
         id: viewMenu
+
+        property bool keepParent: false
+
+        // Fermé sans passer par une entrée (clic ailleurs) : le menu parent aussi
+        onClosed: {
+            if (!keepParent)
+                folderMenu.close()
+            keepParent = false
+        }
 
         readonly property var sortModes: [
             { label: "Nom", column: DirectoryModel.Name },
@@ -930,7 +964,7 @@ NWindow {
                 text: "Trier par " + modelData.label.toLowerCase()
                 checkable: true
                 checked: !!window.directory && window.directory.sortColumn === modelData.column
-                onTriggered: window.current.setSort(modelData.column, window.directory.sortDescending)
+                onTriggered: window.chooseSort(modelData.column, window.directory.sortDescending)
             }
         }
         FileMenuSeparator {}
@@ -938,13 +972,13 @@ NWindow {
             text: "Ordre croissant"
             checkable: true
             checked: !!window.directory && !window.directory.sortDescending
-            onTriggered: window.current.setSort(window.directory.sortColumn, false)
+            onTriggered: window.chooseSort(window.directory.sortColumn, false)
         }
         FileMenuItem {
             text: "Ordre décroissant"
             checkable: true
             checked: !!window.directory && window.directory.sortDescending
-            onTriggered: window.current.setSort(window.directory.sortColumn, true)
+            onTriggered: window.chooseSort(window.directory.sortColumn, true)
         }
     }
 

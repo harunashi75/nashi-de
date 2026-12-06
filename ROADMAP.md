@@ -306,7 +306,16 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
 ## Phase 4 : qualité et diffusion
 
 - [ ] README à la racine : captures, dépendances, installation
-- [ ] PKGBUILD pour Arch
+- [x] PKGBUILD pour Arch (`packaging/arch`, paquet `nashi-de-git`
+      construit depuis le dépôt local)
+- [x] Dépôt pacman `[nashi]` pour nashi-de et ses applications, comme
+      EndeavourOS (`packaging/build-iso.sh --repo-only`)
+- [ ] ISO live Nashi OS (profil archiso `packaging/iso`, `packaging/build-iso.sh`) :
+      démarrage sur clé et en machine virtuelle à vérifier
+- [ ] Héberger le dépôt `[nashi]` (GitHub Releases ou site statique), signer
+      les paquets, et l'ajouter au `pacman.conf` du système live pour les
+      mises à jour
+- [ ] Installateur (Calamares ou script) pour installer Nashi OS sur disque
 - [ ] Intégration continue : compilation et tests à chaque envoi
 - [ ] **[C]** Corriger `Binding loop` sur un dialogue de Files
       (`apps/files/qml/Main.qml`)

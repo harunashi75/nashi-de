@@ -1,4 +1,5 @@
 #include "terminalwindow.h"
+#include "translations.h"
 
 #include <QApplication>
 #include <QCommandLineParser>
@@ -14,17 +15,20 @@ int main(int argc, char *argv[])
     app.setOrganizationName(QStringLiteral("Nashi"));
     app.setDesktopFileName(QStringLiteral("org.nashi.Terminal"));
     app.setWindowIcon(QIcon(QStringLiteral(":/nashi/icons/org.nashi.Terminal.svg")));
+    Nashi::loadTranslations(app, QStringLiteral("nashi-terminal"));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Terminal de Nashi"));
+    parser.setApplicationDescription(QCoreApplication::translate("main", "Terminal de Nashi"));
     parser.addHelpOption();
     const QCommandLineOption workdir(QStringLiteral("workdir"),
-        QStringLiteral("Dossier de démarrage de la session."), QStringLiteral("dossier"));
+        QCoreApplication::translate("main", "Dossier de démarrage de la session."),
+        QCoreApplication::translate("main", "dossier"));
     parser.addOption(workdir);
     // Commande tapée dans le shell à l'ouverture (mises à jour de Réglages) ;
     // le shell reste ouvert ensuite, pour lire le résultat
     const QCommandLineOption command({ QStringLiteral("e"), QStringLiteral("command") },
-        QStringLiteral("Commande lancée dans le shell à l’ouverture."), QStringLiteral("commande"));
+        QCoreApplication::translate("main", "Commande lancée dans le shell à l’ouverture."),
+        QCoreApplication::translate("main", "commande"));
     parser.addOption(command);
     parser.process(app);
 
@@ -35,7 +39,7 @@ int main(int argc, char *argv[])
         if (requested.isDir() && requested.isExecutable()) {
             directory = requested.absoluteFilePath();
         } else {
-            error = QStringLiteral("Impossible d’ouvrir le dossier « %1 ».").arg(parser.value(workdir));
+            error = QCoreApplication::translate("main", "Impossible d’ouvrir le dossier « %1 ».").arg(parser.value(workdir));
         }
     }
 

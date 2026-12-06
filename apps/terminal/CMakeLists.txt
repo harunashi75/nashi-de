@@ -21,6 +21,7 @@ target_link_libraries(nashi-terminal-ui
 
 qt_add_executable(nashi-terminal main.cpp)
 target_link_libraries(nashi-terminal PRIVATE nashi-terminal-ui)
+nashi_add_translations(nashi-terminal nashi-terminal-ui)
 
 configure_file(org.nashi.Terminal.desktop.in org.nashi.Terminal.desktop @ONLY)
 install(TARGETS nashi-terminal RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})

@@ -2,9 +2,12 @@
 Type=Application
 Name=Nashi Terminal
 GenericName=Terminal
-Comment=Ouvrir une session de terminal
+GenericName[fr]=Terminal
+Comment=Open a terminal session
+Comment[fr]=Ouvrir une session de terminal
 Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-terminal
 Icon=org.nashi.Terminal
 Categories=System;TerminalEmulator;Qt;
-Keywords=console;shell;commande;
+Keywords=console;shell;command;prompt;
+Keywords[fr]=console;shell;commande;invite;
 StartupWMClass=nashi-terminal

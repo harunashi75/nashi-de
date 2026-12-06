@@ -56,7 +56,9 @@ NWindow {
             names.push(trackLabel(tracks[i], i, "Piste audio"))
         return names
     }
-    readonly property int activeAudio: Math.max(0, player.activeAudioTrack)
+    // Piste choisie ici : le lecteur ne signale pas toujours le changement
+    property int chosenAudio: -1
+    readonly property int activeAudio: chosenAudio >= 0 ? chosenAudio : Math.max(0, player.activeAudioTrack)
     readonly property var audioDevices: devices.audioOutputs.map(device => ({
         id: device.description,
         description: device.description + (device.isDefault ? " (par défaut)" : "")
@@ -172,6 +174,7 @@ NWindow {
         current = (index + playlist.length) % playlist.length
         if (shuffle && !played.includes(current))
             played.push(current)
+        chosenAudio = -1
         player.stop()
         // Rouvrir le même fichier le relit depuis le début
         player.source = ""
@@ -372,6 +375,7 @@ NWindow {
     // ---- Pistes ----
 
     function selectAudio(index) {
+        chosenAudio = index
         player.activeAudioTrack = index
         osd("Audio : " + (audioList[index] ?? ""))
     }
@@ -381,7 +385,7 @@ NWindow {
             osd("Une seule piste audio")
             return
         }
-        selectAudio((player.activeAudioTrack + 1) % audioList.length)
+        selectAudio((activeAudio + 1) % audioList.length)
     }
 
     function selectAudioDevice(id) {

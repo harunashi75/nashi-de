@@ -38,6 +38,14 @@ f2fs-tools
 # Nashi DE (dépôt [nashi])
 nashi-de-git
 
+# Installateur (dépôt [nashi]) et ses outils : partitions, copie du
+# live, chroot
+nashi-install-git
+gptfdisk
+parted
+squashfs-tools
+arch-install-scripts
+
 # Installation complète de DEPENDANCES.md
 qt6-webengine
 qt6-multimedia

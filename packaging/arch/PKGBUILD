@@ -2,7 +2,8 @@
 # Construction locale : depuis ce dossier, `makepkg -sf` (source = le dépôt
 # git local, branche courante). Pour une version publiée, remplacer `source`
 # par l'URL GitHub et un tag.
-pkgname=nashi-de-git
+pkgbase=nashi-de-git
+pkgname=(nashi-de-git nashi-install-git)
 _pkgname=nashi-de
 pkgver=0.1.0.r164.g915d8be
 pkgrel=1
@@ -63,7 +64,20 @@ build() {
   cmake --build build
 }
 
-package() {
+package_nashi-de-git() {
   cd "$srcdir/$_pkgname"
-  DESTDIR="$pkgdir" cmake --install build
+  DESTDIR="$pkgdir" cmake --install build --component Unspecified
+}
+
+# L'installateur : sur la clé live seulement, il se retire lui-même du
+# système qu'il installe
+package_nashi-install-git() {
+  pkgdesc='Nashi OS installer (live medium only)'
+  depends=(nashi-de-git polkit util-linux gptfdisk parted dosfstools e2fsprogs
+           squashfs-tools arch-install-scripts mkinitcpio systemd)
+  optdepends=()
+  provides=(nashi-install)
+  conflicts=(nashi-install)
+  cd "$srcdir/$_pkgname"
+  DESTDIR="$pkgdir" cmake --install build --component nashi-install
 }

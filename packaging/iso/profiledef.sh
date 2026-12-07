@@ -25,4 +25,7 @@ file_permissions=(
   ["/etc/sudoers.d"]="0:0:750"
   ["/etc/sudoers.d/10-nashi-live"]="0:0:440"
   ["/home/nashi"]="1000:1000:700"
+  ["/home/nashi/.config"]="1000:1000:755"
+  ["/home/nashi/.config/Nashi"]="1000:1000:755"
+  ["/home/nashi/.config/Nashi/NashiDesktop.conf"]="1000:1000:644"
 )

@@ -1,0 +1,10 @@
+// Clé live : l'utilisateur nashi (sans mot de passe) lance l'installateur
+// sans authentification. nashi-install-run retire cette règle du système
+// installé.
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.policykit.exec"
+        && action.lookup("program") == "/usr/lib/nashi-install-run"
+        && subject.user == "nashi" && subject.local && subject.active) {
+        return polkit.Result.YES;
+    }
+});

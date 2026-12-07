@@ -248,6 +248,8 @@ remove_live_parts() {
         etc/sddm.conf.d/10-nashi-live.conf
         etc/sudoers.d/10-nashi-live
         etc/sysusers.d/nashi-live.conf
+        etc/polkit-1/rules.d/49-nashi-live.rules
+        etc/xdg/autostart/org.nashi.Install.desktop
         etc/mkinitcpio.conf.d/archiso.conf
         etc/ssh/sshd_config.d/10-archiso.conf
         etc/systemd/journald.conf.d/volatile-storage.conf
@@ -282,6 +284,11 @@ remove_live_parts() {
     # Crochets de démarrage depuis l'ISO, inutiles une fois installé
     if (( dry_run )) || arch-chroot "$TARGET" pacman -Q mkinitcpio-archiso >/dev/null 2>&1; then
         in_target pacman -Rdd --noconfirm mkinitcpio-archiso
+    fi
+
+    # L'installateur lui-même : il ne sert plus une fois le système en place
+    if (( dry_run )) || arch-chroot "$TARGET" pacman -Q nashi-install-git >/dev/null 2>&1; then
+        in_target pacman -R --noconfirm nashi-install-git
     fi
 }
 

@@ -87,7 +87,9 @@ void FavoritesManager::load()
     }
 
     // La première session épingle les applications disponibles pour la suite.
+    // L'installateur n'existe que sur la clé live : il y passe en premier.
     const QList<QStringList> suggested = {
+        { "org.nashi.Install" },
         { "org.nashi.Files", "org.kde.dolphin", "org.gnome.Nautilus" },
         { "org.nashi.Browser", "firefox", "org.kde.falkon", "chromium" },
         { "org.nashi.Terminal", "org.kde.konsole", "org.gnome.Console" },

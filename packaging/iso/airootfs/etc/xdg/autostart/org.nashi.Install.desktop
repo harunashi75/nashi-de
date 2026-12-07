@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Install Nashi OS
+Name[fr]=Installer Nashi OS
+Exec=nashi-install
+TryExec=nashi-install
+Icon=org.nashi.Install
+OnlyShowIn=Nashi;
+NoDisplay=true

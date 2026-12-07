@@ -35,7 +35,11 @@ target_compile_definitions(nashi-install PRIVATE
 nashi_add_translations(nashi-install nashi-install-logic)
 
 configure_file(org.nashi.Install.desktop.in org.nashi.Install.desktop @ONLY)
-install(TARGETS nashi-install RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
-install(PROGRAMS nashi-install-run DESTINATION ${CMAKE_INSTALL_LIBEXECDIR})
-install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.nashi.Install.desktop" DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
-install(FILES org.nashi.Install.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
+# Paquet à part (nashi-install-git) : seulement sur la clé live, retiré
+# du système installé
+install(TARGETS nashi-install RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR} COMPONENT nashi-install)
+install(PROGRAMS nashi-install-run DESTINATION ${CMAKE_INSTALL_LIBEXECDIR} COMPONENT nashi-install)
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.nashi.Install.desktop"
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/applications COMPONENT nashi-install)
+install(FILES org.nashi.Install.svg
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps COMPONENT nashi-install)

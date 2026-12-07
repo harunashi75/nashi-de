@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Construit Nashi OS live :
-#   1. le paquet nashi-de-git (PKGBUILD de packaging/arch), depuis le
-#      dernier commit du dépôt : ce qui n'est pas commité n'y est pas ;
+#   1. les paquets nashi-de-git et nashi-install-git (PKGBUILD de
+#      packaging/arch), depuis le dernier commit du dépôt : ce qui
+#      n'est pas commité n'y est pas ;
 #   2. le dépôt pacman [nashi] dans packaging/out/repo/x86_64 ;
 #   3. l'ISO avec mkarchiso (demande sudo) dans packaging/out/iso.
 #
@@ -39,7 +40,7 @@ fi
 echo "==> Dépôt [nashi]"
 # -R retire du dossier les anciennes versions remplacées. Pas de -n : il
 # ignorerait un paquet reconstruit et laisserait une somme de contrôle périmée.
-repo-add -R "$repo/nashi.db.tar.gz" "$repo"/nashi-de-git-*.pkg.tar.zst
+repo-add -R "$repo/nashi.db.tar.gz" "$repo"/nashi-de-git-*.pkg.tar.zst "$repo"/nashi-install-git-*.pkg.tar.zst
 
 [ "${1:-}" = "--repo-only" ] && exit 0
 

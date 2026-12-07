@@ -94,7 +94,7 @@ et dans une vraie session Nashi.
       — agent ajouté et testé le 2026-12-04 avec BlueZ simulé
       (confirmation, saisie d’un PIN, annulation). Périphérique réel à vérifier.
 - [x] **[T]** Wi-Fi, sur une machine qui a une carte
-      — aucune interface Wi-Fi sur la machine de test le 2026-12-04.
+      — testé sur le portable réel (2026-12-07) : liste des réseaux affichée, connexion réussie, tout fonctionne.
 - [ ] **[T]** Imprimante réelle
       — aucun service CUPS local ni imprimante de test accessible le 2026-12-04.
 

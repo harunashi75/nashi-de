@@ -20,6 +20,11 @@ Window {
 
     readonly property bool compact: width < 650
     readonly property string icons: "qrc:/qt/qml/NashiKit/icons/shell-"
+
+    // Un appareil Bluetooth est connecté (écouteurs, souris…)
+    readonly property var bluetoothConnectedDevices: BluetoothControl.bluetoothEnabled
+        ? BluetoothControl.bluetoothDevices.filter(device => device.connected) : []
+    readonly property bool bluetoothConnected: bluetoothConnectedDevices.length > 0
     readonly property int trayLimit: Math.max(0, Math.min(6, Math.floor((width - 680 - (ThemeManager.monitorTray ? 120 : 0)
         - (ThemeManager.monitorTray && SystemStats.usbDisks.length > 0 ? 72 : 0)) / 40)))
     readonly property var activeTrayItems: TrayService.items.filter(item => !item.passive)
@@ -341,6 +346,18 @@ Window {
                                 ? "network-wired-symbolic" : ""
                             source: topWindow.icons + (NetworkControl.networkConnected ? "wifi.svg" : "offline.svg")
                             tint: Theme.textColor
+                            size: 20
+                        }
+
+                        // Désactivé, activé, ou au moins un appareil connecté
+                        NIcon {
+                            anchors.verticalCenter: parent.verticalCenter
+                            visible: BluetoothControl.bluetoothAvailable
+                            source: topWindow.icons + (!BluetoothControl.bluetoothEnabled
+                                ? "bluetooth-off.svg"
+                                : topWindow.bluetoothConnected ? "bluetooth-connected.svg" : "bluetooth.svg")
+                            tint: topWindow.bluetoothConnected ? Theme.accentTextColor : Theme.textColor
+                            opacity: BluetoothControl.bluetoothEnabled ? 1 : 0.6
                             size: 20
                         }
 

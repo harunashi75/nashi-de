@@ -15,7 +15,7 @@ Rectangle {
     property date today: new Date()
     property date month: new Date(today.getFullYear(), today.getMonth(), 1)
     readonly property var locale: Qt.locale()
-    readonly property int firstDay: (month.getDay() + 6) % 7
+    readonly property int firstDay: month.getDay()
     readonly property int monthLength: new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate()
     readonly property bool currentMonth: today.getMonth() === month.getMonth()
         && today.getFullYear() === month.getFullYear()
@@ -73,8 +73,8 @@ Rectangle {
             uniformCellWidths: true
 
             Repeater {
-                // Lundi d'abord, initiales de la langue du système
-                model: [1, 2, 3, 4, 5, 6, 0].map(day => calendar.locale.dayName(day, Locale.NarrowFormat))
+                // Dimanche d'abord, initiales de la langue du système
+                model: [0, 1, 2, 3, 4, 5, 6].map(day => calendar.locale.dayName(day, Locale.NarrowFormat))
                 delegate: Text {
                     required property string modelData
                     Layout.fillWidth: true

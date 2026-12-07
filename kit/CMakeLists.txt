@@ -65,6 +65,9 @@ qt_add_qml_module(nashi-kit
         icons/shell-wifi-good.svg
         icons/shell-wifi-ok.svg
         icons/shell-wifi-weak.svg
+        icons/shell-bluetooth.svg
+        icons/shell-bluetooth-connected.svg
+        icons/shell-bluetooth-off.svg
         icons/shell-volume-low.svg
         icons/shell-volume-medium.svg
         icons/shell-battery-charging.svg

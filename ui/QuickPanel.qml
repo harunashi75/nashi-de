@@ -164,12 +164,16 @@ Rectangle {
 
                 readonly property bool available:
                     BluetoothControl && BluetoothControl.bluetoothAvailable
+                readonly property var connectedDevices: available
+                    ? BluetoothControl.bluetoothDevices.filter(device => device.connected) : []
 
                 text: qsTr("Bluetooth")
                 iconName: "preferences-system-bluetooth-symbolic"
                 detail: !available
                     ? qsTr("Indisponible")
-                    : BluetoothControl.bluetoothEnabled ? qsTr("Activé") : qsTr("Désactivé")
+                    : !BluetoothControl.bluetoothEnabled ? qsTr("Désactivé")
+                    : connectedDevices.length > 0 ? connectedDevices[0].name
+                    : qsTr("Activé")
 
                 enabled: available
                 active: available && BluetoothControl.bluetoothEnabled

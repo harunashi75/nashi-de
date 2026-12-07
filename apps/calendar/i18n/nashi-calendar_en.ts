@@ -162,120 +162,120 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="99"/>
+        <location filename="../qml/Main.qml" line="100"/>
         <source>Menu de Nashi Calendar</source>
         <translation>Nashi Calendar menu</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="109"/>
+        <location filename="../qml/Main.qml" line="110"/>
         <source>+ Nouvel événement</source>
         <translation>+ New event</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="110"/>
-        <location filename="../qml/Main.qml" line="165"/>
+        <location filename="../qml/Main.qml" line="111"/>
+        <location filename="../qml/Main.qml" line="166"/>
         <source>Aujourd’hui</source>
         <translation>Today</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="111"/>
+        <location filename="../qml/Main.qml" line="112"/>
         <source>Vue mensuelle</source>
         <translation>Month view</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="112"/>
+        <location filename="../qml/Main.qml" line="113"/>
         <source>Vue hebdomadaire</source>
         <translation>Week view</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="113"/>
-        <location filename="../qml/Main.qml" line="174"/>
+        <location filename="../qml/Main.qml" line="114"/>
+        <location filename="../qml/Main.qml" line="175"/>
         <source>Agenda</source>
         <translation>Agenda</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="157"/>
+        <location filename="../qml/Main.qml" line="158"/>
         <source>d MMM</source>
         <translation>MMM d</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="158"/>
+        <location filename="../qml/Main.qml" line="159"/>
         <source>d MMM yyyy</source>
         <translation>MMM d, yyyy</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="159"/>
+        <location filename="../qml/Main.qml" line="160"/>
         <source>MMMM yyyy</source>
         <translation>MMMM yyyy</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="164"/>
+        <location filename="../qml/Main.qml" line="165"/>
         <source>Précédent</source>
         <translation>Previous</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="166"/>
+        <location filename="../qml/Main.qml" line="167"/>
         <source>Suivant</source>
         <translation>Next</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="172"/>
+        <location filename="../qml/Main.qml" line="173"/>
         <source>Mois</source>
         <translation>Month</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="173"/>
+        <location filename="../qml/Main.qml" line="174"/>
         <source>Semaine</source>
         <translation>Week</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="179"/>
+        <location filename="../qml/Main.qml" line="180"/>
         <source>+ Événement</source>
         <translation>+ Event</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="213"/>
+        <location filename="../qml/Main.qml" line="214"/>
         <source>Lun</source>
         <translation>Mon</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="213"/>
+        <location filename="../qml/Main.qml" line="214"/>
         <source>Mar</source>
         <translation>Tue</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="213"/>
+        <location filename="../qml/Main.qml" line="214"/>
         <source>Mer</source>
         <translation>Wed</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="213"/>
+        <location filename="../qml/Main.qml" line="214"/>
         <source>Jeu</source>
         <translation>Thu</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="213"/>
+        <location filename="../qml/Main.qml" line="214"/>
         <source>Ven</source>
         <translation>Fri</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="213"/>
+        <location filename="../qml/Main.qml" line="214"/>
         <source>Sam</source>
         <translation>Sat</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="213"/>
+        <location filename="../qml/Main.qml" line="214"/>
         <source>Dim</source>
         <translation>Sun</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="263"/>
+        <location filename="../qml/Main.qml" line="264"/>
         <source>dddd d MMMM yyyy</source>
         <translation>dddd, MMMM d, yyyy</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="264"/>
-        <location filename="../qml/Main.qml" line="447"/>
+        <location filename="../qml/Main.qml" line="265"/>
+        <location filename="../qml/Main.qml" line="448"/>
         <source>%n événement(s)</source>
         <translation>
             <numerusform>%n event</numerusform>
@@ -283,23 +283,23 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="391"/>
-        <location filename="../qml/Main.qml" line="436"/>
+        <location filename="../qml/Main.qml" line="392"/>
+        <location filename="../qml/Main.qml" line="437"/>
         <source>dddd d MMMM</source>
         <translation>dddd, MMMM d</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="413"/>
+        <location filename="../qml/Main.qml" line="414"/>
         <source>Aucun événement ce mois-ci.</source>
         <translation>No events this month.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="448"/>
+        <location filename="../qml/Main.qml" line="449"/>
         <source>Aucun événement prévu</source>
         <translation>No events planned</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="453"/>
+        <location filename="../qml/Main.qml" line="454"/>
         <source>+ Ajouter</source>
         <translation>+ Add</translation>
     </message>

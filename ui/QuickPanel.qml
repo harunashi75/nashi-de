@@ -8,6 +8,9 @@ Rectangle {
 
     signal closeRequested()
 
+    // Liste des réseaux Wi-Fi dépliée
+    property bool wifiOpen: false
+
     implicitHeight: column.implicitHeight + 40
 
     radius: 28
@@ -106,6 +109,54 @@ Rectangle {
                     else
                         AppLauncher.openSettings("network")
                 }
+
+                // Flèche : déplie la liste des réseaux, comme GNOME
+                Rectangle {
+                    visible: parent.wifi && NetworkControl.wifiEnabled
+
+                    anchors.right: parent.right
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.rightMargin: 8
+
+                    width: 30
+                    height: 30
+                    radius: 15
+
+                    color: arrowMouse.containsMouse
+                        ? Theme.withAlpha(Theme.inkColor, 0.18) : "transparent"
+                    border.width: activeFocus ? 2 : 0
+                    border.color: Theme.textColor
+
+                    activeFocusOnTab: true
+                    Accessible.role: Accessible.Button
+                    Accessible.name: qsTr("Choisir un réseau Wi-Fi")
+                    Accessible.onPressAction: root.wifiOpen = !root.wifiOpen
+                    Keys.onReturnPressed: root.wifiOpen = !root.wifiOpen
+                    Keys.onSpacePressed: root.wifiOpen = !root.wifiOpen
+
+                    Text {
+                        anchors.centerIn: parent
+
+                        text: "›"
+                        color: Theme.inkColor
+                        font.pixelSize: 20
+                        rotation: root.wifiOpen ? 90 : 0
+
+                        Behavior on rotation {
+                            NumberAnimation { duration: Theme.motionFast }
+                        }
+                    }
+
+                    MouseArea {
+                        id: arrowMouse
+
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+
+                        onClicked: root.wifiOpen = !root.wifiOpen
+                    }
+                }
             }
 
             PanelButton {
@@ -126,17 +177,17 @@ Rectangle {
                 onClicked: BluetoothControl.toggleBluetooth()
             }
 
-            // Comme la maquette : allumée en mode clair
+            // Allumée en mode sombre, éteinte en mode clair
             PanelButton {
                 Layout.fillWidth: true
 
-                text: qsTr("Apparence")
+                text: qsTr("Mode sombre")
                 iconName: Theme.darkMode ? "weather-clear-night-symbolic" : ""
                 iconSource: Theme.darkMode ? "" : "qrc:/qt/qml/NashiKit/icons/shell-sun.svg"
                 iconSize: 20
-                detail: Theme.darkMode ? qsTr("Sombre") : qsTr("Clair")
+                detail: Theme.darkMode ? qsTr("Activé") : qsTr("Désactivé")
 
-                active: !Theme.darkMode
+                active: Theme.darkMode
 
                 onClicked: {
                     if (Theme.darkMode)
@@ -158,6 +209,16 @@ Rectangle {
 
                 onClicked: ThemeManager.doNotDisturb = !ThemeManager.doNotDisturb
             }
+        }
+
+        Loader {
+            Layout.fillWidth: true
+            Layout.topMargin: 10
+
+            active: root.wifiOpen && NetworkControl.wifiEnabled
+            visible: active
+
+            sourceComponent: WifiList {}
         }
 
         // ========================================================

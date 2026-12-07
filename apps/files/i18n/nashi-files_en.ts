@@ -143,7 +143,7 @@
         <translation>The folder “%1” is no longer accessible.</translation>
     </message>
     <message>
-        <location filename="../directorymodel.cpp" line="480"/>
+        <location filename="../directorymodel.cpp" line="478"/>
         <source>1 octet</source>
         <translation>1 byte</translation>
     </message>
@@ -151,152 +151,152 @@
 <context>
     <name>FileActions</name>
     <message>
-        <location filename="../fileactions.cpp" line="210"/>
+        <location filename="../fileactions.cpp" line="211"/>
         <source>Impossible d’enregistrer le montage automatique.</source>
         <translation>Couldn&apos;t save the automount setting.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="269"/>
+        <location filename="../fileactions.cpp" line="270"/>
         <source>Accueil</source>
         <translation>Home</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="270"/>
+        <location filename="../fileactions.cpp" line="271"/>
         <source>Documents</source>
         <translation>Documents</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="271"/>
+        <location filename="../fileactions.cpp" line="272"/>
         <source>Images</source>
         <translation>Pictures</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="272"/>
+        <location filename="../fileactions.cpp" line="273"/>
         <source>Musique</source>
         <translation>Music</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="273"/>
+        <location filename="../fileactions.cpp" line="274"/>
         <source>Téléchargements</source>
         <translation>Downloads</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="274"/>
+        <location filename="../fileactions.cpp" line="275"/>
         <source>Bureau</source>
         <translation>Desktop</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="275"/>
+        <location filename="../fileactions.cpp" line="276"/>
         <source>Vidéos</source>
         <translation>Videos</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="276"/>
+        <location filename="../fileactions.cpp" line="277"/>
         <source>Système de fichiers</source>
         <translation>File system</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="277"/>
+        <location filename="../fileactions.cpp" line="278"/>
         <source>Corbeille</source>
         <translation>Trash</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="312"/>
+        <location filename="../fileactions.cpp" line="313"/>
         <source>Volume amovible</source>
         <translation>Removable volume</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="364"/>
+        <location filename="../fileactions.cpp" line="365"/>
         <source>Attendez la fin des opérations de fichiers avant de retirer le support.</source>
         <translation>Wait for file operations to finish before removing the media.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="372"/>
+        <location filename="../fileactions.cpp" line="373"/>
         <source>Ce volume n’est plus disponible.</source>
         <translation>This volume is no longer available.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="412"/>
+        <location filename="../fileactions.cpp" line="413"/>
         <source>Impossible de monter « %1 » (%2).</source>
         <translation>Couldn&apos;t mount “%1” (%2).</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="413"/>
+        <location filename="../fileactions.cpp" line="414"/>
         <source>Impossible de démonter « %1 » (%2).</source>
         <translation>Couldn&apos;t unmount “%1” (%2).</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="418"/>
+        <location filename="../fileactions.cpp" line="419"/>
         <source>Le point de montage de « %1 » est introuvable.</source>
         <translation>The mount point of “%1” couldn&apos;t be found.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="423"/>
+        <location filename="../fileactions.cpp" line="424"/>
         <source>« %1 » a été démonté.</source>
         <translation>“%1” was unmounted.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="436"/>
+        <location filename="../fileactions.cpp" line="437"/>
         <source>Impossible d’éjecter le disque de « %1 » (%2).</source>
         <translation>Couldn&apos;t eject the drive of “%1” (%2).</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="441"/>
+        <location filename="../fileactions.cpp" line="442"/>
         <source>Vous pouvez retirer le disque de « %1 » en toute sécurité.</source>
         <translation>The drive of “%1” can now be safely removed.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="563"/>
+        <location filename="../fileactions.cpp" line="564"/>
         <source>Cette application n’est plus disponible.</source>
         <translation>This application is no longer available.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="596"/>
+        <location filename="../fileactions.cpp" line="597"/>
         <source>Impossible d’enregistrer l’application par défaut.</source>
         <translation>Couldn&apos;t save the default application.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="613"/>
+        <location filename="../fileactions.cpp" line="614"/>
         <source>Impossible d’ouvrir Nashi Terminal.</source>
         <translation>Couldn&apos;t open Nashi Terminal.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="627"/>
+        <location filename="../fileactions.cpp" line="628"/>
         <source>Ce nom de dossier est invalide.</source>
         <translation>This folder name is invalid.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="633"/>
+        <location filename="../fileactions.cpp" line="634"/>
         <source>Dossier créé.</source>
         <translation>Folder created.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="641"/>
+        <location filename="../fileactions.cpp" line="642"/>
         <source>Ce nom de fichier est invalide.</source>
         <translation>This file name is invalid.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="648"/>
+        <location filename="../fileactions.cpp" line="649"/>
         <source>Fichier créé.</source>
         <translation>File created.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="656"/>
+        <location filename="../fileactions.cpp" line="657"/>
         <source>Ce nom est invalide.</source>
         <translation>This name is invalid.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="664"/>
+        <location filename="../fileactions.cpp" line="665"/>
         <source>Élément renommé.</source>
         <translation>Item renamed.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="676"/>
+        <location filename="../fileactions.cpp" line="677"/>
         <source>Élément mis à la corbeille.</source>
         <translation>Item moved to the trash.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../fileactions.cpp" line="677"/>
+        <location filename="../fileactions.cpp" line="678"/>
         <source>%n élément(s) mis à la corbeille.</source>
         <translation>
             <numerusform>%n item moved to the trash.</numerusform>
@@ -304,42 +304,42 @@
         </translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="692"/>
+        <location filename="../fileactions.cpp" line="693"/>
         <source>Élément supprimé définitivement.</source>
         <translation>Item permanently deleted.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="693"/>
+        <location filename="../fileactions.cpp" line="694"/>
         <source>Éléments supprimés définitivement.</source>
         <translation>Items permanently deleted.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="710"/>
+        <location filename="../fileactions.cpp" line="711"/>
         <source>Élément restauré.</source>
         <translation>Item restored.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="710"/>
+        <location filename="../fileactions.cpp" line="711"/>
         <source>Éléments restaurés.</source>
         <translation>Items restored.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="719"/>
+        <location filename="../fileactions.cpp" line="720"/>
         <source>Corbeille vidée.</source>
         <translation>Trash emptied.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="732"/>
+        <location filename="../fileactions.cpp" line="733"/>
         <source>Élément coupé.</source>
         <translation>Item cut.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="732"/>
+        <location filename="../fileactions.cpp" line="733"/>
         <source>Élément copié.</source>
         <translation>Item copied.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../fileactions.cpp" line="734"/>
+        <location filename="../fileactions.cpp" line="735"/>
         <source>%n élément(s) coupé(s).</source>
         <translation>
             <numerusform>%n item cut.</numerusform>
@@ -347,7 +347,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../fileactions.cpp" line="735"/>
+        <location filename="../fileactions.cpp" line="736"/>
         <source>%n élément(s) copié(s).</source>
         <translation>
             <numerusform>%n item copied.</numerusform>
@@ -355,57 +355,57 @@
         </translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="746"/>
+        <location filename="../fileactions.cpp" line="747"/>
         <source>Seuls les fichiers locaux et les partages SMB ou SFTP sont pris en charge.</source>
         <translation>Only local files and SMB or SFTP shares are supported.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="858"/>
+        <location filename="../fileactions.cpp" line="859"/>
         <source>Un transfert utilise déjà ce dossier ou ces éléments.</source>
         <translation>A transfer is already using this folder or these items.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="862"/>
+        <location filename="../fileactions.cpp" line="863"/>
         <source>Le dossier de destination n’est plus accessible.</source>
         <translation>The destination folder is no longer accessible.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="870"/>
+        <location filename="../fileactions.cpp" line="871"/>
         <source>Un dossier ne peut pas être transféré dans lui-même.</source>
         <translation>A folder can&apos;t be transferred into itself.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="876"/>
+        <location filename="../fileactions.cpp" line="877"/>
         <source>Déplacement vers %1</source>
         <translation>Moving to %1</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="876"/>
+        <location filename="../fileactions.cpp" line="877"/>
         <source>Copie vers %1</source>
         <translation>Copying to %1</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="891"/>
+        <location filename="../fileactions.cpp" line="892"/>
         <source>La destination n’est pas un dossier.</source>
         <translation>The destination is not a folder.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="917"/>
+        <location filename="../fileactions.cpp" line="918"/>
         <source>Déplacement terminé.</source>
         <translation>Move finished.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="917"/>
+        <location filename="../fileactions.cpp" line="918"/>
         <source>Copie terminée.</source>
         <translation>Copy finished.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="996"/>
+        <location filename="../fileactions.cpp" line="997"/>
         <source>Impossible d’ouvrir Nashi Archive.</source>
         <translation>Couldn&apos;t open Nashi Archive.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="1015"/>
+        <location filename="../fileactions.cpp" line="1016"/>
         <source>Opération annulée.</source>
         <translation>Operation canceled.</translation>
     </message>
@@ -550,59 +550,59 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="249"/>
+        <location filename="../qml/Main.qml" line="258"/>
         <source>Menu de Nashi Files</source>
         <translation>Nashi Files menu</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="271"/>
+        <location filename="../qml/Main.qml" line="280"/>
         <source>Rechercher…</source>
         <translation>Search…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="272"/>
+        <location filename="../qml/Main.qml" line="281"/>
         <source>Rechercher dans le dossier actif</source>
         <translation>Search the current folder</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="296"/>
+        <location filename="../qml/Main.qml" line="305"/>
         <source>Précédent</source>
         <translation>Back</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="305"/>
+        <location filename="../qml/Main.qml" line="314"/>
         <source>Suivant</source>
         <translation>Forward</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="318"/>
+        <location filename="../qml/Main.qml" line="327"/>
         <source>Chemin du dossier actif</source>
         <translation>Current folder path</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="350"/>
+        <location filename="../qml/Main.qml" line="359"/>
         <source>Dossiers du chemin</source>
         <translation>Path folders</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="351"/>
+        <location filename="../qml/Main.qml" line="360"/>
         <source>Dossiers parents</source>
         <translation>Parent folders</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="383"/>
-        <location filename="../qml/Main.qml" line="778"/>
-        <location filename="../qml/Main.qml" line="1200"/>
+        <location filename="../qml/Main.qml" line="392"/>
+        <location filename="../qml/Main.qml" line="821"/>
+        <location filename="../qml/Main.qml" line="1243"/>
         <source>Nouveau dossier</source>
         <translation>New folder</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="418"/>
+        <location filename="../qml/Main.qml" line="427"/>
         <source>Une vue</source>
         <translation>One view</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="418"/>
+        <location filename="../qml/Main.qml" line="427"/>
         <source>%n vue(s)</source>
         <translation>
             <numerusform>%n view</numerusform>
@@ -610,27 +610,27 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="497"/>
+        <location filename="../qml/Main.qml" line="506"/>
         <source>Dossiers</source>
         <translation>Folders</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="497"/>
+        <location filename="../qml/Main.qml" line="506"/>
         <source>Système</source>
         <translation>System</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="520"/>
+        <location filename="../qml/Main.qml" line="529"/>
         <source>Monter %1</source>
         <translation>Mount %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="566"/>
+        <location filename="../qml/Main.qml" line="587"/>
         <source>Actions pour %1</source>
         <translation>Actions for %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="649"/>
+        <location filename="../qml/Main.qml" line="667"/>
         <source>%n transfert(s) en cours</source>
         <translation>
             <numerusform>%n transfer in progress</numerusform>
@@ -638,294 +638,305 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="650"/>
+        <location filename="../qml/Main.qml" line="668"/>
         <source>Opération en cours…</source>
         <translation>Operation in progress…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="651"/>
+        <location filename="../qml/Main.qml" line="669"/>
         <source>Fichiers cachés visibles</source>
         <translation>Hidden files shown</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="674"/>
-        <location filename="../qml/Main.qml" line="1170"/>
+        <location filename="../qml/Main.qml" line="692"/>
+        <location filename="../qml/Main.qml" line="1213"/>
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="681"/>
+        <location filename="../qml/Main.qml" line="699"/>
         <source>Transferts</source>
         <translation>Transfers</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="739"/>
+        <location filename="../qml/Main.qml" line="782"/>
         <source>Monter</source>
         <translation>Mount</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="744"/>
+        <location filename="../qml/Main.qml" line="787"/>
         <source>Démonter</source>
         <translation>Unmount</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="750"/>
         <source>Éjecter le disque</source>
-        <translation>Eject drive</translation>
+        <translation type="vanished">Eject drive</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="767"/>
+        <location filename="../qml/Main.qml" line="810"/>
         <source>Ajouter une vue</source>
         <translation>Add a view</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="772"/>
+        <location filename="../qml/Main.qml" line="815"/>
         <source>Vue unique</source>
         <translation>Single view</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="783"/>
+        <location filename="../qml/Main.qml" line="826"/>
         <source>Se connecter à un serveur…</source>
         <translation>Connect to server…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="788"/>
+        <location filename="../qml/Main.qml" line="831"/>
         <source>Ouvrir un dossier…</source>
         <translation>Open folder…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="796"/>
+        <location filename="../qml/Main.qml" line="839"/>
         <source>Actualiser</source>
         <translation>Refresh</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="804"/>
+        <location filename="../qml/Main.qml" line="847"/>
         <source>Annuler la dernière opération</source>
         <translation>Undo last operation</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="809"/>
-        <location filename="../qml/Main.qml" line="977"/>
+        <location filename="../qml/Main.qml" line="852"/>
+        <location filename="../qml/Main.qml" line="1020"/>
         <source>Coller</source>
         <translation>Paste</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="814"/>
+        <location filename="../qml/Main.qml" line="857"/>
         <source>Afficher les fichiers cachés</source>
         <translation>Show hidden files</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="821"/>
+        <location filename="../qml/Main.qml" line="864"/>
         <source>Afficher les miniatures</source>
         <translation>Show thumbnails</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="829"/>
-        <location filename="../qml/Main.qml" line="983"/>
-        <location filename="../qml/Main.qml" line="1029"/>
+        <location filename="../qml/Main.qml" line="872"/>
+        <location filename="../qml/Main.qml" line="1026"/>
+        <location filename="../qml/Main.qml" line="1072"/>
         <source>Ouvrir dans Nashi Terminal</source>
         <translation>Open in Nashi Terminal</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="834"/>
+        <location filename="../qml/Main.qml" line="877"/>
         <source>Monter les supports au branchement</source>
         <translation>Mount media when plugged in</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="840"/>
-        <location filename="../qml/Main.qml" line="993"/>
+        <location filename="../qml/Main.qml" line="775"/>
+        <location filename="../qml/Main.qml" line="883"/>
+        <location filename="../qml/Main.qml" line="1036"/>
         <source>Vider la corbeille…</source>
         <translation>Empty trash…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="851"/>
+        <location filename="../qml/Main.qml" line="894"/>
         <source>Paramètres d’affichage</source>
         <translation>View settings</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="856"/>
-        <location filename="../qml/Main.qml" line="1217"/>
+        <location filename="../qml/Main.qml" line="899"/>
+        <location filename="../qml/Main.qml" line="1260"/>
         <source>Nom</source>
         <translation>Name</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="857"/>
+        <location filename="../qml/Main.qml" line="900"/>
         <source>Taille</source>
         <translation>Size</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="858"/>
+        <location filename="../qml/Main.qml" line="901"/>
         <source>Date</source>
         <translation>Date</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="859"/>
+        <location filename="../qml/Main.qml" line="902"/>
         <source>Type</source>
         <translation>Type</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="874"/>
+        <location filename="../qml/Main.qml" line="917"/>
         <source>Zoom</source>
         <translation>Zoom</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="886"/>
+        <location filename="../qml/Main.qml" line="929"/>
         <source>Zoom arrière</source>
         <translation>Zoom out</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="905"/>
+        <location filename="../qml/Main.qml" line="948"/>
         <source>Zoom avant</source>
         <translation>Zoom in</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="912"/>
+        <location filename="../qml/Main.qml" line="955"/>
         <source>Icônes</source>
         <translation>Icons</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="918"/>
+        <location filename="../qml/Main.qml" line="961"/>
         <source>Compacte</source>
         <translation>Compact</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="924"/>
+        <location filename="../qml/Main.qml" line="967"/>
         <source>Détails</source>
         <translation>Details</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="936"/>
+        <location filename="../qml/Main.qml" line="979"/>
         <source>Trier par %1</source>
         <translation>Sort by %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="944"/>
+        <location filename="../qml/Main.qml" line="987"/>
         <source>Ordre croissant</source>
         <translation>Ascending</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="950"/>
+        <location filename="../qml/Main.qml" line="993"/>
         <source>Ordre décroissant</source>
         <translation>Descending</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="965"/>
+        <location filename="../qml/Main.qml" line="1008"/>
         <source>Nouveau fichier…</source>
         <translation>New file…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="971"/>
+        <location filename="../qml/Main.qml" line="1014"/>
         <source>Nouveau dossier…</source>
         <translation>New folder…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="988"/>
-        <location filename="../qml/Main.qml" line="1082"/>
+        <location filename="../qml/Main.qml" line="1031"/>
+        <location filename="../qml/Main.qml" line="1125"/>
         <source>Propriétés…</source>
         <translation>Properties…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1013"/>
+        <location filename="../qml/Main.qml" line="760"/>
+        <location filename="../qml/Main.qml" line="1056"/>
         <source>Ouvrir</source>
         <translation>Open</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1023"/>
+        <location filename="../qml/Main.qml" line="765"/>
+        <source>Ouvrir dans une nouvelle vue</source>
+        <translation>Open in new view</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="793"/>
+        <source>Retirer en toute sécurité</source>
+        <translation>Safely remove</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="1066"/>
         <source>Ouvrir avec…</source>
         <translation>Open with…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1035"/>
+        <location filename="../qml/Main.qml" line="1078"/>
         <source>Copier</source>
         <translation>Copy</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1040"/>
+        <location filename="../qml/Main.qml" line="1083"/>
         <source>Couper</source>
         <translation>Cut</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1045"/>
+        <location filename="../qml/Main.qml" line="1088"/>
         <source>Renommer…</source>
         <translation>Rename…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1052"/>
+        <location filename="../qml/Main.qml" line="1095"/>
         <source>Compresser…</source>
         <translation>Compress…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1058"/>
+        <location filename="../qml/Main.qml" line="1101"/>
         <source>Extraire…</source>
         <translation>Extract…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1064"/>
+        <location filename="../qml/Main.qml" line="1107"/>
         <source>Mettre à la corbeille…</source>
         <translation>Move to trash…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1070"/>
+        <location filename="../qml/Main.qml" line="1113"/>
         <source>Restaurer</source>
         <translation>Restore</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1076"/>
+        <location filename="../qml/Main.qml" line="1119"/>
         <source>Supprimer définitivement…</source>
         <translation>Delete permanently…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1091"/>
+        <location filename="../qml/Main.qml" line="1134"/>
         <source>Ouvrir un dossier</source>
         <translation>Open folder</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1101"/>
+        <location filename="../qml/Main.qml" line="1144"/>
         <source>Se connecter à un serveur</source>
         <translation>Connect to server</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1110"/>
+        <location filename="../qml/Main.qml" line="1153"/>
         <source>Saisissez une adresse qui commence par smb:// ou sftp://.</source>
         <translation>Enter an address starting with smb:// or sftp://.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1116"/>
+        <location filename="../qml/Main.qml" line="1159"/>
         <source>Adresse SMB ou SFTP</source>
         <translation>SMB or SFTP address</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1127"/>
+        <location filename="../qml/Main.qml" line="1170"/>
         <source>Transferts en cours</source>
         <translation>Transfers in progress</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1172"/>
+        <location filename="../qml/Main.qml" line="1215"/>
         <source>Annuler %1</source>
         <translation>Cancel %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1200"/>
+        <location filename="../qml/Main.qml" line="1243"/>
         <source>Renommer</source>
         <translation>Rename</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1200"/>
+        <location filename="../qml/Main.qml" line="1243"/>
         <source>Nouveau fichier</source>
         <translation>New file</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1232"/>
+        <location filename="../qml/Main.qml" line="1275"/>
         <source>Mettre à la corbeille</source>
         <translation>Move to trash</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1238"/>
+        <location filename="../qml/Main.qml" line="1281"/>
         <source>Déplacer « %1 » vers la corbeille ?</source>
         <translation>Move “%1” to the trash?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="1239"/>
+        <location filename="../qml/Main.qml" line="1282"/>
         <source>Déplacer %n élément(s) vers la corbeille ?</source>
         <translation>
             <numerusform>Move %n item to the trash?</numerusform>
@@ -933,22 +944,22 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1254"/>
+        <location filename="../qml/Main.qml" line="1297"/>
         <source>Supprimer définitivement</source>
         <translation>Delete permanently</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1257"/>
+        <location filename="../qml/Main.qml" line="1300"/>
         <source>Supprimer</source>
         <translation>Delete</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1269"/>
+        <location filename="../qml/Main.qml" line="1312"/>
         <source>Supprimer définitivement « %1 » ? Cette action est irréversible.</source>
         <translation>Permanently delete “%1”? This can&apos;t be undone.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="1270"/>
+        <location filename="../qml/Main.qml" line="1313"/>
         <source>Supprimer définitivement %n élément(s) ? Cette action est irréversible.</source>
         <translation>
             <numerusform>Permanently delete %n item? This can&apos;t be undone.</numerusform>
@@ -956,12 +967,12 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1282"/>
+        <location filename="../qml/Main.qml" line="1325"/>
         <source>Vider la corbeille</source>
         <translation>Empty trash</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1286"/>
+        <location filename="../qml/Main.qml" line="1329"/>
         <source>Supprimer définitivement tous les éléments de la corbeille ?</source>
         <translation>Permanently delete all items in the trash?</translation>
     </message>

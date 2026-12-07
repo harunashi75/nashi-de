@@ -127,6 +127,7 @@ int main(int argc, char *argv[])
     AppSearchModel appSearchModel;
     AudioControl audioControl(&app);
     NetworkControl networkControl(&app);
+    WifiNetworks wifiNetworks(&app);
     BluetoothControl bluetoothControl(&app);
     DisplayControl displayControl(&app);
     MediaControl mediaControl(&app);
@@ -228,6 +229,7 @@ int main(int argc, char *argv[])
     AppSearchModelSingleton::setInstance(&appSearchModel);
     AudioControlSingleton::setInstance(&audioControl);
     NetworkControlSingleton::setInstance(&networkControl);
+    WifiNetworksSingleton::setInstance(&wifiNetworks);
     BluetoothControlSingleton::setInstance(&bluetoothControl);
     DisplayControlSingleton::setInstance(&displayControl);
     MediaControlSingleton::setInstance(&mediaControl);

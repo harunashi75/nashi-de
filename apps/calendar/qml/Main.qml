@@ -19,9 +19,9 @@ NWindow {
     property string view: "month"
 
     readonly property date monthStart: new Date(chosen.getFullYear(), chosen.getMonth(), 1, 12)
-    readonly property date gridStart: monday(view === "week" ? chosen : monthStart)
+    readonly property date gridStart: sunday(view === "week" ? chosen : monthStart)
     readonly property int cellCount: view === "week" ? 7
-        : Math.ceil(((monthStart.getDay() + 6) % 7
+        : Math.ceil((monthStart.getDay()
             + new Date(chosen.getFullYear(), chosen.getMonth() + 1, 0).getDate()) / 7) * 7
     readonly property var chosenEvents: eventsOn(chosen, store.revision)
     readonly property var agendaDates: store.revision >= 0
@@ -30,7 +30,8 @@ NWindow {
 
     function noon(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12) }
     function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12) }
-    function monday(d) { return addDays(d, -(d.getDay() + 6) % 7) }
+    // Semaine du dimanche au samedi
+    function sunday(d) { return addDays(d, -d.getDay()) }
     function key(d) { return Qt.formatDate(d, "yyyy-MM-dd") }
     function fromKey(k) {
         const p = k.split("-")
@@ -210,7 +211,7 @@ NWindow {
                     uniformCellWidths: true
 
                     Repeater {
-                        model: [qsTr("Lun"), qsTr("Mar"), qsTr("Mer"), qsTr("Jeu"), qsTr("Ven"), qsTr("Sam"), qsTr("Dim")]
+                        model: [qsTr("Dim"), qsTr("Lun"), qsTr("Mar"), qsTr("Mer"), qsTr("Jeu"), qsTr("Ven"), qsTr("Sam")]
                         delegate: Text {
                             required property string modelData
                             Layout.fillWidth: true

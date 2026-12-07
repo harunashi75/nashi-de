@@ -76,6 +76,15 @@ NWindow {
         dismissStatus.restart()
     }
 
+    function showPlaceMenu(place, x, y) {
+        volumeMenu.url = place.url
+        volumeMenu.isTrash = place.url.toString() === FileActions.trashUrl.toString()
+        volumeMenu.udi = place.udi || ""
+        volumeMenu.mounted = !place.udi || place.mounted
+        volumeMenu.canEject = !!place.udi && place.ejectMethod !== ""
+        volumeMenu.popup(window.contentItem, x, y)
+    }
+
     function mountDevice(udi) {
         mountPane = current
         mountFrom = current ? current.directory.folder : initialFolder
@@ -554,6 +563,18 @@ NWindow {
                                     font.pixelSize: window.compact ? 12 : 13
                                 }
                             }
+
+                            // Clic droit : menu de l'emplacement (corbeille,
+                            // disque…), comme Nautilus et Dolphin
+                            MouseArea {
+                                anchors.fill: parent
+                                acceptedButtons: Qt.RightButton
+
+                                onClicked: mouse => {
+                                    const point = mapToItem(window.contentItem, mouse.x, mouse.y)
+                                    window.showPlaceMenu(placeRow.modelData, point.x, point.y)
+                                }
+                            }
                         }
 
                         FilesButton {
@@ -566,11 +587,8 @@ NWindow {
                             ToolTip.text: qsTr("Actions pour %1").arg(placeRow.modelData.name)
                             Accessible.name: ToolTip.text
                             onClicked: {
-                                volumeMenu.udi = placeRow.modelData.udi
-                                volumeMenu.mounted = placeRow.modelData.mounted
-                                volumeMenu.canEject = placeRow.modelData.ejectMethod !== ""
                                 const point = mapToItem(window.contentItem, 0, height)
-                                volumeMenu.popup(window.contentItem, point.x, point.y)
+                                window.showPlaceMenu(placeRow.modelData, point.x, point.y)
                             }
                         }
                     }
@@ -731,23 +749,48 @@ NWindow {
     FileMenu {
         id: volumeMenu
 
+        property url url
+        property bool isTrash
         property string udi
         property bool mounted
         property bool canEject
+        readonly property bool device: udi !== ""
 
         FileMenuItem {
+            text: qsTr("Ouvrir")
+            visible: volumeMenu.mounted
+            onTriggered: window.directory?.openFolder(volumeMenu.url)
+        }
+        FileMenuItem {
+            text: qsTr("Ouvrir dans une nouvelle vue")
+            visible: volumeMenu.mounted
+            enabled: window.paneCount < 4
+            onTriggered: {
+                paneRows.append({ startFolder: volumeMenu.url.toString() })
+                window.activeIndex = window.paneCount - 1
+                Qt.callLater(window.syncCurrentPane)
+            }
+        }
+        FileMenuItem {
+            text: qsTr("Vider la corbeille…")
+            visible: volumeMenu.isTrash
+            enabled: !FileActions.busy
+            onTriggered: emptyTrashDialog.open()
+        }
+        FileMenuSeparator { visible: volumeMenu.device }
+        FileMenuItem {
             text: qsTr("Monter")
-            visible: !volumeMenu.mounted
+            visible: volumeMenu.device && !volumeMenu.mounted
             onTriggered: window.mountDevice(volumeMenu.udi)
         }
         FileMenuItem {
             text: qsTr("Démonter")
-            visible: volumeMenu.mounted
+            visible: volumeMenu.device && volumeMenu.mounted
             enabled: !FileActions.busy
             onTriggered: FileActions.manageDevice(volumeMenu.udi, FileActions.UnmountDevice)
         }
         FileMenuItem {
-            text: qsTr("Éjecter le disque")
+            text: qsTr("Retirer en toute sécurité")
             visible: volumeMenu.canEject
             enabled: !FileActions.busy
             onTriggered: FileActions.manageDevice(volumeMenu.udi, FileActions.EjectDevice)

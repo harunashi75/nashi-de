@@ -24,6 +24,7 @@
 #include "controls/mediacontrol.h"
 #include "controls/networkcontrol.h"
 #include "controls/powercontrol.h"
+#include "controls/wifinetworks.h"
 #include "controls/workspacecontrol.h"
 #include "favoritesmanager.h"
 #include "launchersearch.h"
@@ -111,6 +112,14 @@ struct AudioControlSingleton : QmlSingleton<AudioControl>
     QML_FOREIGN(AudioControl)
     QML_SINGLETON
     QML_NAMED_ELEMENT(AudioControl)
+};
+
+struct WifiNetworksSingleton : QmlSingleton<WifiNetworks>
+{
+    Q_GADGET
+    QML_FOREIGN(WifiNetworks)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(WifiNetworks)
 };
 
 struct NetworkControlSingleton : QmlSingleton<NetworkControl>

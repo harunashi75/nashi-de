@@ -1,4 +1,5 @@
 #include "appfiltermodel.h"
+#include "collation.h"
 #include "appscanner.h"
 #include <QDateTime>
 
@@ -112,10 +113,7 @@ bool AppFilterModel::lessThan(
         if (leftPrefix != rightPrefix)
             return leftPrefix;
 
-        return QString::localeAwareCompare(
-            leftName,
-            rightName
-        ) < 0;
+        return Nashi::compareNames(leftName, rightName) < 0;
     }
 
     const int leftCount =
@@ -149,8 +147,5 @@ bool AppFilterModel::lessThan(
         return leftLastUsed > rightLastUsed;
 
     // Et finalement ordre alphabétique.
-    return QString::localeAwareCompare(
-        leftName,
-        rightName
-    ) < 0;
+    return Nashi::compareNames(leftName, rightName) < 0;
 }

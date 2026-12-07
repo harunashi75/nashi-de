@@ -70,6 +70,8 @@ function(nashi_add_translations target)
 endfunction()
 
 # Thème et composants partagés avec les apps (import NashiKit)
+# Outils du kit (collation.h) visibles de toutes les cibles
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/kit)
 add_subdirectory(kit)
 
 # Style Qt des applications tierces

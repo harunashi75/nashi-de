@@ -1,6 +1,6 @@
 #include "archivesession.h"
 
-#include <QCollator>
+#include "collation.h"
 #include <QCoreApplication>
 #include <QDir>
 #include <QDirIterator>
@@ -198,9 +198,7 @@ void ArchiveSession::rebuildRows()
         }
     }
     QList<Row> sorted = rows.values();
-    QCollator collator;
-    collator.setNumericMode(true);
-    collator.setCaseSensitivity(Qt::CaseInsensitive);
+    QCollator collator = Nashi::collator();
     std::sort(sorted.begin(), sorted.end(), [&collator](const Row &a, const Row &b) {
         return a.isDir != b.isDir ? a.isDir : collator.compare(a.name, b.name) < 0;
     });

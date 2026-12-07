@@ -3,7 +3,7 @@
 
 #include <KIO/Job>
 #include <KIO/PreviewJob>
-#include <QCollator>
+#include "collation.h"
 #include <QFileInfo>
 #include <QDir>
 #include <QLocale>
@@ -319,9 +319,7 @@ void DirectoryModel::refresh()
         }
     }
 
-    QCollator names;
-    names.setCaseSensitivity(Qt::CaseInsensitive);
-    names.setNumericMode(true);
+    QCollator names = Nashi::collator();
     std::sort(entries.begin(), entries.end(), [&](const Entry &first, const Entry &second) {
         if (first.directory != second.directory)
             return first.directory;

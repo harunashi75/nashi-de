@@ -7,7 +7,7 @@
 #include <KDesktopFile>
 #include <KService>
 
-#include <QCollator>
+#include "collation.h"
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -119,8 +119,7 @@ void AutostartSettings::reload()
         }
     }
 
-    QCollator collator;
-    collator.setCaseSensitivity(Qt::CaseInsensitive);
+    QCollator collator = Nashi::collator();
     std::sort(entries.begin(), entries.end(), [&collator](const QVariant &a, const QVariant &b) {
         return collator.compare(a.toMap().value(u"name"_s).toString(), b.toMap().value(u"name"_s).toString()) < 0;
     });
@@ -252,8 +251,7 @@ QVariantList AutostartSettings::applications() const
         return m_applications;
 
     QList<KService::Ptr> services = KService::allServices();
-    QCollator collator;
-    collator.setCaseSensitivity(Qt::CaseInsensitive);
+    QCollator collator = Nashi::collator();
     std::sort(services.begin(), services.end(), [&collator](const KService::Ptr &a, const KService::Ptr &b) {
         return collator.compare(a->name(), b->name()) < 0;
     });

@@ -1,6 +1,6 @@
 #include "xkbregistry.h"
 
-#include <QCollator>
+#include "collation.h"
 #include <QDir>
 #include <QFile>
 #include <QXmlStreamReader>
@@ -37,7 +37,7 @@ QVariantMap choice(const QString &id, const QString &label)
 
 void sortChoices(QVariantList &choices)
 {
-    const QCollator collator;
+    const QCollator collator = Nashi::collator();
     std::stable_sort(choices.begin(), choices.end(), [&collator](const QVariant &a, const QVariant &b)
     {
         return collator.compare(a.toMap().value(u"label"_s).toString(),

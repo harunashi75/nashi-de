@@ -1,4 +1,5 @@
 #include "accountsettings.h"
+#include "collation.h"
 
 #include "services/passwordhash.h"
 
@@ -88,7 +89,7 @@ void AccountSettings::reload()
         return real.isEmpty() ? map.value(u"userName"_s).toString() : real;
     };
     std::sort(others.begin(), others.end(), [&](const QVariant &a, const QVariant &b) {
-        return shownName(a).localeAwareCompare(shownName(b)) < 0;
+        return Nashi::compareNames(shownName(a), shownName(b)) < 0;
     });
 
     m_users = current + others;

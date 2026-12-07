@@ -1,4 +1,5 @@
 #include "fileactions.h"
+#include "collation.h"
 #include "filelocation.h"
 
 #include <KApplicationTrader>
@@ -547,7 +548,7 @@ QVariantList FileActions::applicationsFor(const QUrl &url) const
 
     auto others = KService::allServices();
     std::sort(others.begin(), others.end(), [](const KService::Ptr &a, const KService::Ptr &b) {
-        return QString::localeAwareCompare(a->name(), b->name()) < 0;
+        return Nashi::compareNames(a->name(), b->name()) < 0;
     });
     for (const auto &service : std::as_const(others))
         add(service, false);

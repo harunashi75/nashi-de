@@ -1,6 +1,6 @@
 #include "photofolder.h"
 
-#include <QCollator>
+#include "collation.h"
 #include <QDir>
 #include <QImageReader>
 #include <QVariantMap>
@@ -26,9 +26,7 @@ QFileInfoList sorted(const QString &folder)
         return {};
 
     QFileInfoList found = QDir(folder).entryInfoList(QDir::AllDirs | QDir::Files | QDir::NoDotAndDotDot);
-    QCollator collator;
-    collator.setNumericMode(true);
-    collator.setCaseSensitivity(Qt::CaseInsensitive);
+    QCollator collator = Nashi::collator();
     std::sort(found.begin(), found.end(), [&collator](const QFileInfo &a, const QFileInfo &b) {
         if (a.isDir() != b.isDir())
             return a.isDir();

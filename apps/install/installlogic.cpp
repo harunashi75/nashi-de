@@ -1,6 +1,6 @@
 #include "installlogic.h"
 
-#include <QCollator>
+#include "collation.h"
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -49,8 +49,7 @@ bool flag(const QJsonValue &value)
 
 void sortByLabel(QVariantList &choices)
 {
-    QCollator collator;
-    collator.setCaseSensitivity(Qt::CaseInsensitive);
+    QCollator collator = Nashi::collator();
     std::stable_sort(choices.begin(), choices.end(), [&collator](const QVariant &a, const QVariant &b) {
         return collator.compare(a.toMap().value(u"label"_s).toString(),
                                 b.toMap().value(u"label"_s).toString()) < 0;

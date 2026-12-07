@@ -4,7 +4,7 @@
 #include <KService>
 #include <KSharedConfig>
 
-#include <QCollator>
+#include "collation.h"
 #include <QDBusConnection>
 #include <QDBusMessage>
 #include <QDBusPendingCall>
@@ -58,8 +58,7 @@ QVariantList WindowRules::applications() const
     if (!m_applications.isEmpty())
         return m_applications;
     QList<KService::Ptr> services = KService::allServices();
-    QCollator collator;
-    collator.setCaseSensitivity(Qt::CaseInsensitive);
+    QCollator collator = Nashi::collator();
     std::sort(services.begin(), services.end(), [&collator](const KService::Ptr &a, const KService::Ptr &b) {
         return collator.compare(a->name(), b->name()) < 0;
     });

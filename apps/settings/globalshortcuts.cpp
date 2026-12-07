@@ -1,4 +1,5 @@
 #include "globalshortcuts.h"
+#include "collation.h"
 
 #include <KGlobalAccel>
 #include <KGlobalShortcutInfo>
@@ -118,7 +119,7 @@ void GlobalShortcuts::loadActions()
         }
     }
     std::sort(m_actions.begin(), m_actions.end(), [](const Action &a, const Action &b) {
-        return a.label.localeAwareCompare(b.label) < 0;
+        return Nashi::compareNames(a.label, b.label) < 0;
     });
     emit actionsChanged();
 }

@@ -1,6 +1,6 @@
 #include "controllogic.h"
 
-#include <QCollator>
+#include "collation.h"
 #include <QDBusObjectPath>
 #include <QDir>
 #include <QFile>
@@ -290,9 +290,7 @@ QVariantList devices(const Objects &objects, const QString &adapter)
 
     // Ordre stable : la liste ne saute pas quand un appareil se
     // connecte pendant qu'on clique dessus.
-    QCollator collator;
-    collator.setCaseSensitivity(Qt::CaseInsensitive);
-    collator.setNumericMode(true);
+    QCollator collator = Nashi::collator();
 
     std::stable_sort(
         result.begin(),

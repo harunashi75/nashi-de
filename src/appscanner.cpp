@@ -1,4 +1,5 @@
 #include "appscanner.h"
+#include "collation.h"
 
 #include <KApplicationTrader>
 #include <KService>
@@ -178,10 +179,7 @@ void AppListModel::loadApplications()
         m_apps.end(),
         [](const AppItem &a, const AppItem &b)
         {
-            return QString::localeAwareCompare(
-                a.name,
-                b.name
-            ) < 0;
+            return Nashi::compareNames(a.name, b.name) < 0;
         }
     );
 

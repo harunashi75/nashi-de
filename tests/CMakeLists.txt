@@ -304,3 +304,7 @@ add_test(NAME disks COMMAND tst_disks)
 add_executable(tst_install tst_install.cpp)
 target_link_libraries(tst_install PRIVATE nashi-install-logic Qt6::Test)
 add_test(NAME install COMMAND tst_install)
+
+add_executable(tst_collation tst_collation.cpp)
+target_link_libraries(tst_collation PRIVATE Qt6::Test Qt6::Core)
+add_test(NAME collation COMMAND tst_collation)

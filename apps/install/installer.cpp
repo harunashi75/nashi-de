@@ -169,10 +169,13 @@ void Installer::refreshDisks()
     QString liveSource = QString::fromLocal8Bit(findmnt.readAllStandardOutput()).trimmed();
     if (liveSource.isEmpty())
         liveSource = liveDeviceFromCommandLine();
+    // /dev/mapper/ventoy → /dev/dm-0, comme le KNAME de lsblk
+    if (!liveSource.isEmpty() && QFileInfo::exists(liveSource))
+        liveSource = QFileInfo(liveSource).canonicalFilePath();
 
     QProcess lsblk;
     lsblk.start(u"lsblk"_s, { u"-J"_s, u"-b"_s,
-        u"-o"_s, u"NAME,PATH,TYPE,SIZE,MODEL,TRAN,RM,MOUNTPOINTS"_s });
+        u"-o"_s, u"NAME,KNAME,PATH,TYPE,SIZE,MODEL,TRAN,RM,MOUNTPOINTS"_s });
     lsblk.waitForFinished(5000);
     m_disks = InstallLogic::parseDisks(lsblk.readAllStandardOutput(), liveSource);
 

@@ -189,10 +189,13 @@ check_system() {
     local medium
     medium=$(live_device)
     if [[ -n $medium ]]; then
-        local parent
-        parent=$(lsblk -no PKNAME "$medium" 2>/dev/null | head -n1)
-        [[ "/dev/${parent:-}" != "$disk" && $medium != "$disk" ]] \
-            || fail livedisk "$disk contient le système live"
+        # Noms noyau du disque et de tout ce qui est posé dessus
+        # (partitions, /dev/mapper/ventoy = dm-0 avec Ventoy)
+        local kname
+        kname=$(basename "$(readlink -f "$medium")")
+        if lsblk -nro KNAME "$disk" | grep -qxF "$kname"; then
+            fail livedisk "$disk contient le système live"
+        fi
     fi
 
     # Rien du disque ne doit être en service (montage, swap)

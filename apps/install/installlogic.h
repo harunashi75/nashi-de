@@ -14,10 +14,11 @@ namespace InstallLogic {
 // Taille minimale du disque, comme dans nashi-install-run
 inline constexpr qint64 MinimumDiskBytes = 20LL * 1024 * 1024 * 1024;
 
-// Disques entiers d'après `lsblk -J -b -o NAME,PATH,TYPE,SIZE,MODEL,
-// TRAN,RM,MOUNTPOINTS`. Chaque disque : path, model, size (octets),
+// Disques entiers d'après `lsblk -J -b -o NAME,KNAME,PATH,TYPE,SIZE,
+// MODEL,TRAN,RM,MOUNTPOINTS`. Chaque disque : path, model, size (octets),
 // transport, removable, inUse (une partition est montée), live (porte le
-// système live : `liveSource` est la partition montée du live),
+// système live : `liveSource` est le périphérique du live, chemin
+// canonique comme /dev/sdb1 ou /dev/dm-0),
 // tooSmall, usable.
 QVariantList parseDisks(const QByteArray &lsblkJson, const QString &liveSource);
 

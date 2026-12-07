@@ -55,6 +55,22 @@ private slots:
         QVERIFY(!small.value(u"usable"_s).toBool());
 
         QVERIFY(InstallLogic::parseDisks("not json", {}).isEmpty());
+
+        // Ventoy : l'ISO est un fichier de la partition exFAT, exposé par
+        // /dev/mapper/ventoy (dm-0), démonté après copytoram
+        const QByteArray ventoy = R"({"blockdevices": [
+            {"name":"sdb","kname":"sdb","path":"/dev/sdb","type":"disk","size":64023257088,
+             "model":"Ultra","tran":"usb","rm":true,"mountpoints":[null],
+             "children":[
+                {"name":"sdb1","kname":"sdb1","path":"/dev/sdb1","type":"part","size":63989669888,"mountpoints":[null]},
+                {"name":"sdb2","kname":"sdb2","path":"/dev/sdb2","type":"part","size":33554432,"mountpoints":[null]},
+                {"name":"ventoy","kname":"dm-0","path":"/dev/mapper/ventoy","type":"dm","size":1500000000,"mountpoints":[null]}
+             ]}
+        ]})";
+        const QVariantMap key2 = InstallLogic::parseDisks(ventoy, u"/dev/dm-0"_s).at(0).toMap();
+        QVERIFY(key2.value(u"live"_s).toBool());
+        QVERIFY(!key2.value(u"inUse"_s).toBool());
+        QVERIFY(!key2.value(u"usable"_s).toBool());
     }
 
     void liveUuid()

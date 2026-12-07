@@ -72,8 +72,13 @@ QVariantList parseDisks(const QByteArray &lsblkJson, const QString &liveSource)
             continue;
 
         const qint64 size = sizeOf(device);
+        // La clé live peut être une partition, le disque entier ou, avec
+        // Ventoy, un périphérique virtuel (/dev/mapper/ventoy = /dev/dm-0)
+        // posé sur la clé : comparer le chemin et le nom noyau
         const bool live = !liveSource.isEmpty() && anyChild(device, [&](const QJsonObject &entry) {
-            return entry.value(u"path"_s).toString() == liveSource;
+            const QString kname = entry.value(u"kname"_s).toString();
+            return entry.value(u"path"_s).toString() == liveSource
+                || (!kname.isEmpty() && u"/dev/"_s + kname == liveSource);
         });
         const bool inUse = anyChild(device, mounted);
         const bool tooSmall = size < MinimumDiskBytes;

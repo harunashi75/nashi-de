@@ -28,6 +28,12 @@ std::optional<bool> parseMute(const QByteArray &output);
 // Vrai si une sortie de « pactl subscribe » peut changer le volume
 // de la sortie par défaut (sink ou serveur).
 bool isVolumeEvent(const QByteArray &output);
+
+// Sortie de « pactl --format=json list sinks » -> liste de
+// { name, description, kind, active } (QVariantMap), `kind` valant
+// headphones, speaker, hdmi, bluetooth ou other. `active` : la sortie
+// par défaut. Les entrées sans nom sont ignorées.
+QVariantList parseSinks(const QByteArray &json, const QString &defaultSink);
 }
 
 namespace NetworkLogic

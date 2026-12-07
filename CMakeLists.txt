@@ -237,6 +237,7 @@ qt_add_qml_module(nashi-desktop
         ui/QuickPanel.qml
         ui/panel/PanelButton.qml
         ui/panel/WifiList.qml
+        ui/panel/OutputList.qml
         ui/WindowPicker.qml
         ui/picker/WindowCard.qml
         ui/picker/WindowCardButton.qml

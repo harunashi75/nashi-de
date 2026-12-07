@@ -776,67 +776,67 @@
 <context>
     <name>QuickPanel</name>
     <message>
-        <location filename="../ui/QuickPanel.qml" line="47"/>
+        <location filename="../ui/QuickPanel.qml" line="50"/>
         <source>Réglages rapides</source>
         <translation>Quick settings</translation>
     </message>
     <message>
-        <location filename="../ui/QuickPanel.qml" line="54"/>
+        <location filename="../ui/QuickPanel.qml" line="57"/>
         <source>Réglages</source>
         <translation>Settings</translation>
     </message>
     <message>
-        <location filename="../ui/QuickPanel.qml" line="83"/>
+        <location filename="../ui/QuickPanel.qml" line="86"/>
         <source>Réseau</source>
         <translation>Network</translation>
     </message>
     <message>
-        <location filename="../ui/QuickPanel.qml" line="91"/>
-        <location filename="../ui/QuickPanel.qml" line="172"/>
-        <location filename="../ui/QuickPanel.qml" line="188"/>
-        <location filename="../ui/QuickPanel.qml" line="206"/>
+        <location filename="../ui/QuickPanel.qml" line="94"/>
+        <location filename="../ui/QuickPanel.qml" line="177"/>
+        <location filename="../ui/QuickPanel.qml" line="195"/>
+        <location filename="../ui/QuickPanel.qml" line="213"/>
         <source>Désactivé</source>
         <translation>Off</translation>
     </message>
     <message>
-        <location filename="../ui/QuickPanel.qml" line="92"/>
+        <location filename="../ui/QuickPanel.qml" line="95"/>
         <source>Hors ligne</source>
         <translation>Offline</translation>
     </message>
     <message>
-        <location filename="../ui/QuickPanel.qml" line="95"/>
+        <location filename="../ui/QuickPanel.qml" line="98"/>
         <source>Filaire</source>
         <translation>Wired</translation>
     </message>
     <message>
-        <location filename="../ui/QuickPanel.qml" line="99"/>
+        <location filename="../ui/QuickPanel.qml" line="102"/>
         <source>Connecté</source>
         <translation>Connected</translation>
     </message>
     <message>
-        <location filename="../ui/QuickPanel.qml" line="132"/>
+        <location filename="../ui/QuickPanel.qml" line="135"/>
         <source>Choisir un réseau Wi-Fi</source>
         <translation>Choose a Wi-Fi network</translation>
     </message>
     <message>
-        <location filename="../ui/QuickPanel.qml" line="168"/>
+        <location filename="../ui/QuickPanel.qml" line="173"/>
         <source>Bluetooth</source>
         <translation>Bluetooth</translation>
     </message>
     <message>
-        <location filename="../ui/QuickPanel.qml" line="171"/>
+        <location filename="../ui/QuickPanel.qml" line="176"/>
         <source>Indisponible</source>
         <translation>Unavailable</translation>
     </message>
     <message>
-        <location filename="../ui/QuickPanel.qml" line="172"/>
-        <location filename="../ui/QuickPanel.qml" line="188"/>
-        <location filename="../ui/QuickPanel.qml" line="206"/>
+        <location filename="../ui/QuickPanel.qml" line="179"/>
+        <location filename="../ui/QuickPanel.qml" line="195"/>
+        <location filename="../ui/QuickPanel.qml" line="213"/>
         <source>Activé</source>
         <translation>On</translation>
     </message>
     <message>
-        <location filename="../ui/QuickPanel.qml" line="184"/>
+        <location filename="../ui/QuickPanel.qml" line="191"/>
         <source>Mode sombre</source>
         <translation>Dark mode</translation>
     </message>
@@ -853,52 +853,57 @@
         <translation type="vanished">Light</translation>
     </message>
     <message>
-        <location filename="../ui/QuickPanel.qml" line="203"/>
+        <location filename="../ui/QuickPanel.qml" line="210"/>
         <source>Ne pas déranger</source>
         <translation>Do not disturb</translation>
     </message>
     <message>
-        <location filename="../ui/QuickPanel.qml" line="204"/>
+        <location filename="../ui/QuickPanel.qml" line="211"/>
         <source>Notifications silencieuses</source>
         <translation>Silent notifications</translation>
     </message>
     <message>
-        <location filename="../ui/QuickPanel.qml" line="252"/>
+        <location filename="../ui/QuickPanel.qml" line="259"/>
         <source>Luminosité</source>
         <translation>Brightness</translation>
     </message>
     <message>
-        <location filename="../ui/QuickPanel.qml" line="262"/>
+        <location filename="../ui/QuickPanel.qml" line="269"/>
         <source>Volume</source>
         <translation>Volume</translation>
     </message>
     <message>
-        <location filename="../ui/QuickPanel.qml" line="314"/>
+        <location filename="../ui/QuickPanel.qml" line="272"/>
+        <source>Choisir la sortie audio</source>
+        <translation>Choose the audio output</translation>
+    </message>
+    <message>
+        <location filename="../ui/QuickPanel.qml" line="334"/>
         <source>Piste précédente</source>
         <translation>Previous track</translation>
     </message>
     <message>
-        <location filename="../ui/QuickPanel.qml" line="320"/>
+        <location filename="../ui/QuickPanel.qml" line="340"/>
         <source>Mettre en pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../ui/QuickPanel.qml" line="320"/>
+        <location filename="../ui/QuickPanel.qml" line="340"/>
         <source>Lire</source>
         <translation>Play</translation>
     </message>
     <message>
-        <location filename="../ui/QuickPanel.qml" line="326"/>
+        <location filename="../ui/QuickPanel.qml" line="346"/>
         <source>Piste suivante</source>
         <translation>Next track</translation>
     </message>
     <message>
-        <location filename="../ui/QuickPanel.qml" line="340"/>
+        <location filename="../ui/QuickPanel.qml" line="360"/>
         <source>Batterie · %1 % · en charge</source>
         <translation>Battery · %1% · charging</translation>
     </message>
     <message>
-        <location filename="../ui/QuickPanel.qml" line="340"/>
+        <location filename="../ui/QuickPanel.qml" line="360"/>
         <source>Batterie · %1 %</source>
         <translation>Battery · %1%</translation>
     </message>
@@ -1055,77 +1060,77 @@
 <context>
     <name>TopWindow</name>
     <message>
-        <location filename="../ui/TopWindow.qml" line="147"/>
+        <location filename="../ui/TopWindow.qml" line="152"/>
         <source>Espace %1</source>
         <translation>Workspace %1</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="171"/>
+        <location filename="../ui/TopWindow.qml" line="176"/>
         <source>Vue d’ensemble</source>
         <translation>Overview</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="185"/>
+        <location filename="../ui/TopWindow.qml" line="190"/>
         <source>ddd d MMM</source>
         <translation>ddd, MMM d</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="187"/>
+        <location filename="../ui/TopWindow.qml" line="192"/>
         <source>Calendrier · %1</source>
         <translation>Calendar · %1</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="217"/>
+        <location filename="../ui/TopWindow.qml" line="222"/>
         <source>Processeur %1 %</source>
         <translation>Processor %1%</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="218"/>
+        <location filename="../ui/TopWindow.qml" line="223"/>
         <source>Mémoire %1 %</source>
         <translation>Memory %1%</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="219"/>
+        <location filename="../ui/TopWindow.qml" line="224"/>
         <source>GPU %1 %</source>
         <translation>GPU %1%</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="221"/>
+        <location filename="../ui/TopWindow.qml" line="226"/>
         <source>%1 : %2 %</source>
         <translation>%1: %2%</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="225"/>
+        <location filename="../ui/TopWindow.qml" line="230"/>
         <source>Moniteur système · %1</source>
         <translation>System monitor · %1</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="269"/>
+        <location filename="../ui/TopWindow.qml" line="274"/>
         <source>USB %1 %</source>
         <translation>USB %1%</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="282"/>
+        <location filename="../ui/TopWindow.qml" line="287"/>
         <source>Afficher les icônes d’applications</source>
         <translation>Show application icons</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="289"/>
+        <location filename="../ui/TopWindow.qml" line="294"/>
         <source>Historique du presse-papiers</source>
         <translation>Clipboard history</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="295"/>
+        <location filename="../ui/TopWindow.qml" line="300"/>
         <source>Notifications</source>
         <translation>Notifications</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="325"/>
+        <location filename="../ui/TopWindow.qml" line="330"/>
         <source>Réglages rapides</source>
         <translation>Quick settings</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="376"/>
+        <location filename="../ui/TopWindow.qml" line="393"/>
         <source>Session</source>
         <translation>Session</translation>
     </message>

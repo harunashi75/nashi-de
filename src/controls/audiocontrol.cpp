@@ -23,6 +23,7 @@ AudioControl::AudioControl(QObject *parent)
             scheduleRefresh();
     });
     refreshAudioState();
+    refreshOutputs();
 }
 
 int AudioControl::volume() const
@@ -35,6 +36,80 @@ bool AudioControl::muted() const
     return m_muted;
 }
 
+QVariantList AudioControl::outputs() const
+{
+    return m_outputs;
+}
+
+void AudioControl::refreshOutputs()
+{
+    if (m_outputsBusy)
+        return;
+
+    m_outputsBusy = true;
+
+    Pactl::run(this, { QStringLiteral("get-default-sink") },
+               [this](bool ok, const QByteArray &defaultOutput)
+    {
+        const QString defaultSink = QString::fromUtf8(defaultOutput).trimmed();
+
+        if (!ok) {
+            m_outputsBusy = false;
+            return;
+        }
+
+        Pactl::run(this, { QStringLiteral("--format=json"), QStringLiteral("list"), QStringLiteral("sinks") },
+                   [this, defaultSink](bool listed, const QByteArray &json)
+        {
+            m_outputsBusy = false;
+
+            if (!listed)
+                return;
+
+            const QVariantList sinks = Pactl::parseSinks(json, defaultSink);
+
+            if (sinks == m_outputs)
+                return;
+
+            m_outputs = sinks;
+            emit outputsChanged();
+        });
+    });
+}
+
+void AudioControl::setOutput(const QString &name)
+{
+    if (name.isEmpty())
+        return;
+
+    Pactl::run(this, { QStringLiteral("set-default-sink"), name },
+               [this, name](bool ok, const QByteArray &)
+    {
+        if (!ok)
+            return;
+
+        // Les flux en cours passent sur la nouvelle sortie, comme GNOME
+        Pactl::run(this, { QStringLiteral("list"), QStringLiteral("short"), QStringLiteral("sink-inputs") },
+                   [this, name](bool listed, const QByteArray &output)
+        {
+            if (listed) {
+                const QList<QByteArray> lines = output.split('\n');
+
+                for (const QByteArray &line : lines) {
+                    const QByteArray id = line.split('\t').value(0).trimmed();
+
+                    if (!id.isEmpty() && id.at(0) >= '0' && id.at(0) <= '9')
+                        Pactl::run(this, { QStringLiteral("move-sink-input"), QString::fromLatin1(id), name },
+                                   [](bool, const QByteArray &) {});
+                }
+            }
+
+            refreshOutputs();
+            scheduleRefresh();
+        });
+    });
+}
+
 void AudioControl::scheduleRefresh()
 {
     m_refreshTimer.start();
@@ -42,6 +117,8 @@ void AudioControl::scheduleRefresh()
 
 void AudioControl::refreshAudioState()
 {
+    refreshOutputs();
+
     Pactl::run(
         this,
         { QStringLiteral("get-sink-volume"), QStringLiteral("@DEFAULT_SINK@") },

@@ -4,6 +4,9 @@
 #include <QDBusObjectPath>
 #include <QDir>
 #include <QFile>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QRegularExpression>
 
 #include <algorithm>
@@ -75,6 +78,51 @@ bool isVolumeEvent(const QByteArray &output)
     }
 
     return false;
+}
+
+QVariantList parseSinks(const QByteArray &json, const QString &defaultSink)
+{
+    QVariantList result;
+    const QJsonArray sinks = QJsonDocument::fromJson(json).array();
+
+    for (const QJsonValue &value : sinks) {
+        const QJsonObject sink = value.toObject();
+        const QString name = sink.value(QStringLiteral("name")).toString();
+
+        if (name.isEmpty())
+            continue;
+
+        const QJsonObject properties = sink.value(QStringLiteral("properties")).toObject();
+        const QString form = properties.value(QStringLiteral("device.form_factor")).toString();
+        const QString icon = properties.value(QStringLiteral("device.icon_name")).toString();
+
+        QString kind = QStringLiteral("other");
+
+        if (form == QLatin1String("headphone") || form == QLatin1String("headset")
+            || form == QLatin1String("hands-free") || icon.contains(QLatin1String("headset"))
+            || icon.contains(QLatin1String("headphone")))
+            kind = QStringLiteral("headphones");
+        else if (name.contains(QLatin1String("hdmi")) || form == QLatin1String("hdmi"))
+            kind = QStringLiteral("hdmi");
+        else if (name.startsWith(QLatin1String("bluez_")))
+            kind = QStringLiteral("bluetooth");
+        else if (form == QLatin1String("speaker") || form == QLatin1String("internal"))
+            kind = QStringLiteral("speaker");
+
+        QString description = sink.value(QStringLiteral("description")).toString();
+
+        if (description.isEmpty())
+            description = name;
+
+        result.append(QVariantMap {
+            { QStringLiteral("name"), name },
+            { QStringLiteral("description"), description },
+            { QStringLiteral("kind"), kind },
+            { QStringLiteral("active"), name == defaultSink },
+        });
+    }
+
+    return result;
 }
 }
 

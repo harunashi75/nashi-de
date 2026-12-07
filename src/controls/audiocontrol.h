@@ -26,6 +26,13 @@ class AudioControl : public QObject
         NOTIFY mutedChanged
     )
 
+    // Sorties audio : { name, description, kind, active }
+    Q_PROPERTY(
+        QVariantList outputs
+        READ outputs
+        NOTIFY outputsChanged
+    )
+
 public:
     explicit AudioControl(QObject *parent = nullptr);
 
@@ -37,9 +44,15 @@ public:
     Q_INVOKABLE void toggleMute();
     void toggleMicrophone();
 
+    QVariantList outputs() const;
+
+    // Sortie par défaut ; les flux déjà en cours la suivent
+    Q_INVOKABLE void setOutput(const QString &name);
+
 signals:
     void volumeChanged();
     void mutedChanged();
+    void outputsChanged();
     void microphoneToggled(bool muted);
 
 private:
@@ -58,6 +71,10 @@ private:
 
     PactlMonitor m_audioMonitor;
 
+    QVariantList m_outputs;
+    bool m_outputsBusy = false;
+
+    void refreshOutputs();
     void sendVolume();
     void scheduleRefresh();
     void refreshAudioState();

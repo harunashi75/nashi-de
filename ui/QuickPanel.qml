@@ -11,6 +11,9 @@ Rectangle {
     // Liste des réseaux Wi-Fi dépliée
     property bool wifiOpen: false
 
+    // Liste des sorties audio dépliée
+    property bool outputsOpen: false
+
     implicitHeight: column.implicitHeight + 40
 
     radius: 28
@@ -264,6 +267,10 @@ Rectangle {
 
                 SliderRow {
                     label: qsTr("Volume")
+                    expandable: AudioControl && AudioControl.outputs.length > 1
+                    expanded: root.outputsOpen
+                    expandLabel: qsTr("Choisir la sortie audio")
+                    onExpandRequested: root.outputsOpen = !root.outputsOpen
                     iconName: AudioControl && AudioControl.muted
                         ? "audio-volume-muted-symbolic"
                         : "audio-volume-high-symbolic"
@@ -276,6 +283,15 @@ Rectangle {
 
                         AudioControl.setVolume(v)
                     }
+                }
+
+                Loader {
+                    Layout.fillWidth: true
+
+                    active: root.outputsOpen && AudioControl.outputs.length > 1
+                    visible: active
+
+                    sourceComponent: OutputList {}
                 }
             }
         }
@@ -372,26 +388,75 @@ Rectangle {
         property real from: 0
         property real value: 0
 
+        // Flèche à droite du libellé : déplie une liste (sorties audio)
+        property bool expandable: false
+        property bool expanded: false
+        property string expandLabel: ""
+
         signal moved(int value)
+        signal expandRequested()
 
         Layout.fillWidth: true
         spacing: 2
 
-        Row {
+        RowLayout {
+            Layout.fillWidth: true
             spacing: 8
 
             NIcon {
-                anchors.verticalCenter: parent.verticalCenter
                 name: sliderRow.iconName
                 tint: Theme.textColor
                 size: 18
             }
 
             Text {
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.fillWidth: true
                 text: sliderRow.label
                 color: Theme.textColor
                 font.pixelSize: 14
+            }
+
+            Rectangle {
+                visible: sliderRow.expandable
+
+                implicitWidth: 28
+                implicitHeight: 28
+                radius: 14
+
+                color: expandMouse.containsMouse || activeFocus
+                    ? Theme.surfaceHoverColor : "transparent"
+                border.width: activeFocus ? 2 : 0
+                border.color: Theme.accentTextColor
+
+                activeFocusOnTab: true
+                Accessible.role: Accessible.Button
+                Accessible.name: sliderRow.expandLabel
+                Accessible.onPressAction: sliderRow.expandRequested()
+                Keys.onReturnPressed: sliderRow.expandRequested()
+                Keys.onSpacePressed: sliderRow.expandRequested()
+
+                Text {
+                    anchors.centerIn: parent
+
+                    text: "›"
+                    color: Theme.textColor
+                    font.pixelSize: 20
+                    rotation: sliderRow.expanded ? 90 : 0
+
+                    Behavior on rotation {
+                        NumberAnimation { duration: Theme.motionFast }
+                    }
+                }
+
+                MouseArea {
+                    id: expandMouse
+
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+
+                    onClicked: sliderRow.expandRequested()
+                }
             }
         }
 

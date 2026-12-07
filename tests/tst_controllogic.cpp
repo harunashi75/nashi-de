@@ -229,6 +229,30 @@ private slots:
         QCOMPARE(Pactl::isVolumeEvent(fixture(file)), relevant);
     }
 
+    void pactlSinks()
+    {
+        const QVariantList sinks = Pactl::parseSinks(
+            fixture(QStringLiteral("sinks.json")),
+            QStringLiteral("bluez_output.AA_BB_CC_DD_EE_FF.1"));
+
+        // L'entrée sans nom est ignorée
+        QCOMPARE(sinks.size(), 4);
+        QCOMPARE(sinks.at(0).toMap().value("kind").toString(), QStringLiteral("hdmi"));
+        QCOMPARE(sinks.at(1).toMap().value("kind").toString(), QStringLiteral("speaker"));
+        QCOMPARE(sinks.at(2).toMap().value("kind").toString(), QStringLiteral("headphones"));
+        QCOMPARE(sinks.at(3).toMap().value("kind").toString(), QStringLiteral("bluetooth"));
+        QCOMPARE(sinks.at(2).toMap().value("description").toString(), QStringLiteral("WH-1000XM4"));
+
+        int active = 0;
+        for (const QVariant &sink : sinks)
+            active += sink.toMap().value("active").toBool();
+        QCOMPARE(active, 1);
+        QVERIFY(sinks.at(2).toMap().value("active").toBool());
+
+        QVERIFY(Pactl::parseSinks({}, {}).isEmpty());
+        QVERIFY(Pactl::parseSinks("pas du json", {}).isEmpty());
+    }
+
     // ------------------------------------------------- NetworkManager
 
     void networkRealMachine()

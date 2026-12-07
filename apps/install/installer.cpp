@@ -41,6 +41,17 @@ QString localeName(const QString &locale)
     return locale.section(u'.', 0, 0);
 }
 
+// Clé live démontée (copytoram) : le menu de démarrage donne son UUID au
+// noyau, archisosearchuuid=…
+QString liveDeviceFromCommandLine()
+{
+    const QString uuid = InstallLogic::liveSearchUuid(QString::fromLocal8Bit(readFile(u"/proc/cmdline"_s)));
+    if (uuid.isEmpty())
+        return {};
+    const QFileInfo link(u"/dev/disk/by-uuid/"_s + uuid);
+    return link.exists() ? link.canonicalFilePath() : QString();
+}
+
 QVariantList loadTimezones()
 {
     static const QStringList areas = { u"Africa"_s, u"America"_s, u"Antarctica"_s, u"Arctic"_s,
@@ -155,7 +166,9 @@ void Installer::refreshDisks()
     QProcess findmnt;
     findmnt.start(u"findmnt"_s, { u"-no"_s, u"SOURCE"_s, LiveMedium });
     findmnt.waitForFinished(3000);
-    const QString liveSource = QString::fromLocal8Bit(findmnt.readAllStandardOutput()).trimmed();
+    QString liveSource = QString::fromLocal8Bit(findmnt.readAllStandardOutput()).trimmed();
+    if (liveSource.isEmpty())
+        liveSource = liveDeviceFromCommandLine();
 
     QProcess lsblk;
     lsblk.start(u"lsblk"_s, { u"-J"_s, u"-b"_s,

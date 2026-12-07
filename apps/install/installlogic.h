@@ -36,6 +36,10 @@ QString suggestUsername(const QString &fullName);
 // « haru » → « haru-pc »
 QString suggestHostname(const QString &username);
 
+// UUID de la clé live dans la ligne de commande du noyau
+// (archisosearchuuid=…), vide s'il n'y en a pas
+QString liveSearchUuid(const QString &commandLine);
+
 // Comptes du fichier passwd (première colonne)
 QSet<QString> passwdNames(const QByteArray &passwd);
 

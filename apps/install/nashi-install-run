@@ -31,14 +31,26 @@
 #
 # Pour essayer hors du live (sur un fichier image monté en boucle, par
 # exemple) : NASHI_INSTALL_SOURCE (airootfs.sfs), NASHI_INSTALL_KERNEL
-# (vmlinuz-linux) et NASHI_INSTALL_ALLOW_NONLIVE=1.
+# (vmlinuz) et NASHI_INSTALL_ALLOW_NONLIVE=1.
 
 set -Eeuo pipefail
 umask 022
 
-readonly LIVE_MEDIUM=/run/archiso/bootmnt
-readonly SOURCE=${NASHI_INSTALL_SOURCE:-$LIVE_MEDIUM/arch/x86_64/airootfs.sfs}
-readonly KERNEL=${NASHI_INSTALL_KERNEL:-$LIVE_MEDIUM/arch/boot/x86_64/vmlinuz-linux}
+# Le live monte la clé sur bootmnt. S'il y a assez de mémoire, il copie
+# l'image en mémoire (copytoram, choisi tout seul) et démonte la clé.
+readonly LIVE_RUN=/run/archiso
+readonly LIVE_MEDIUM=$LIVE_RUN/bootmnt
+readonly LIVE_RAM=$LIVE_RUN/copytoram
+if [[ -n ${NASHI_INSTALL_SOURCE:-} ]]; then
+    readonly SOURCE=$NASHI_INSTALL_SOURCE
+elif [[ -f $LIVE_RAM/airootfs.sfs ]]; then
+    readonly SOURCE=$LIVE_RAM/airootfs.sfs
+else
+    readonly SOURCE=$LIVE_MEDIUM/arch/x86_64/airootfs.sfs
+fi
+# Le noyau du paquet linux, dans le système live lui-même (la copie de la
+# clé n'est plus là après copytoram)
+readonly KERNEL=${NASHI_INSTALL_KERNEL:-/usr/lib/modules/$(uname -r)/vmlinuz}
 readonly TARGET=/mnt/nashi-install
 readonly MIN_DISK_BYTES=$((20 * 1024 * 1024 * 1024))
 
@@ -134,13 +146,28 @@ check() {
 # Vérifications : rien n'est effacé avant qu'elles passent toutes
 # ---------------------------------------------------------------------
 
+# Périphérique de la clé live : monté sur bootmnt, sinon (copytoram)
+# celui qui porte l'UUID donné au noyau par le menu de démarrage
+live_device() {
+    local device
+    device=$(findmnt -no SOURCE "$LIVE_MEDIUM" 2>/dev/null || true)
+    if [[ -z $device ]]; then
+        local uuid
+        uuid=$(sed -n 's/.*archisosearchuuid=\([^ ]*\).*/\1/p' /proc/cmdline)
+        if [[ -n $uuid && -e /dev/disk/by-uuid/$uuid ]]; then
+            device=$(readlink -f "/dev/disk/by-uuid/$uuid")
+        fi
+    fi
+    printf '%s' "$device"
+}
+
 check_system() {
     current_step=check
     event "step check"
 
     (( EUID == 0 || dry_run )) || fail permission "nashi-install-run doit tourner en root"
     if [[ ${NASHI_INSTALL_ALLOW_NONLIVE:-0} != 1 ]]; then
-        [[ -d $LIVE_MEDIUM ]] || fail notlive "pas de système live ($LIVE_MEDIUM absent)"
+        [[ -d $LIVE_MEDIUM || -d $LIVE_RAM ]] || fail notlive "pas de système live ($LIVE_RUN absent)"
     fi
     [[ -d /sys/firmware/efi ]] || fail notuefi "l'ordinateur n'a pas démarré en UEFI"
     [[ -r $SOURCE ]] || fail source "image du système introuvable : $SOURCE"
@@ -159,15 +186,13 @@ check_system() {
     (( size >= MIN_DISK_BYTES )) || fail small "$disk est trop petit (20 Go au moins)"
 
     # Le disque du live ne peut pas être effacé pendant qu'on s'en sert
-    if [[ -d $LIVE_MEDIUM ]]; then
-        local medium
-        medium=$(findmnt -no SOURCE "$LIVE_MEDIUM" || true)
-        if [[ -n $medium ]]; then
-            local parent
-            parent=$(lsblk -no PKNAME "$medium" 2>/dev/null | head -n1)
-            [[ "/dev/${parent:-}" != "$disk" && $medium != "$disk" ]] \
-                || fail livedisk "$disk contient le système live"
-        fi
+    local medium
+    medium=$(live_device)
+    if [[ -n $medium ]]; then
+        local parent
+        parent=$(lsblk -no PKNAME "$medium" 2>/dev/null | head -n1)
+        [[ "/dev/${parent:-}" != "$disk" && $medium != "$disk" ]] \
+            || fail livedisk "$disk contient le système live"
     fi
 
     # Rien du disque ne doit être en service (montage, swap)

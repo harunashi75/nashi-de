@@ -57,6 +57,17 @@ private slots:
         QVERIFY(InstallLogic::parseDisks("not json", {}).isEmpty());
     }
 
+    void liveUuid()
+    {
+        QCOMPARE(InstallLogic::liveSearchUuid(
+                     u"BOOT_IMAGE=/arch/boot/x86_64/vmlinuz-linux archisobasedir=arch archisosearchuuid=2026-12-06-14-02-11-00 quiet\n"_s),
+                 u"2026-12-06-14-02-11-00"_s);
+        QCOMPARE(InstallLogic::liveSearchUuid(u"archisosearchuuid=ABCD-1234"_s), u"ABCD-1234"_s);
+        QCOMPARE(InstallLogic::liveSearchUuid(u"root=UUID=1234 rw"_s), QString());
+        // Pas de chemin glissé dans /dev/disk/by-uuid/
+        QCOMPARE(InstallLogic::liveSearchUuid(u"archisosearchuuid=../../sda"_s), QString());
+    }
+
     void locales()
     {
         const QByteArray supported = "fr_CA.UTF-8 UTF-8\n"

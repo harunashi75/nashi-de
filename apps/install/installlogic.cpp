@@ -174,6 +174,12 @@ QString suggestHostname(const QString &username)
     return base.isEmpty() ? u"nashi-pc"_s : base + u"-pc"_s;
 }
 
+QString liveSearchUuid(const QString &commandLine)
+{
+    static const QRegularExpression pattern(u"(?:^|\\s)archisosearchuuid=([0-9A-Za-z-]+)(?:\\s|$)"_s);
+    return pattern.match(commandLine).captured(1);
+}
+
 QSet<QString> passwdNames(const QByteArray &passwd)
 {
     QSet<QString> names;

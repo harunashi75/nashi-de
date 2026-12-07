@@ -114,6 +114,9 @@ QVariantList parseSupportedLocales(const QByteArray &supported)
 
         const QString name = id.chopped(6);   // sans « .UTF-8 »
         const QLocale locale(name);
+        // « C » et « POSIX » ne sont pas des langues à proposer
+        if (locale.language() == QLocale::C && (name == u"C"_s || name == u"POSIX"_s))
+            continue;
         QString label = locale.nativeLanguageName();
         if (label.isEmpty() || locale.language() == QLocale::C)
             label = name;

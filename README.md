@@ -1,0 +1,119 @@
+# Nashi OS
+
+[![CI](https://github.com/harunashi75/nashi-de/actions/workflows/ci.yml/badge.svg)](https://github.com/harunashi75/nashi-de/actions/workflows/ci.yml)
+
+A desktop environment and a small suite of apps for Linux, built on Qt 6,
+KDE Frameworks 6 and KWin. It runs on Wayland **without the Plasma desktop**,
+and comes with a live ISO and an installer for Arch Linux.
+
+Nashi is a personal project: one person, one test laptop. It works and it is
+used every day, but expect rough edges. Open an issue if you hit one.
+
+![The Nashi desktop](docs/screenshots/desktop.png)
+
+## What is in it
+
+**Nashi DE**, the desktop: a top bar, a dock, an app launcher with search and
+calculator, quick panels (calendar, workspaces, clipboard history, session),
+notifications, a lock screen, an Alt+Tab switcher and touchpad gestures. KWin
+scripts bridge the shell to the compositor.
+
+**Apps**, all written for Nashi (no KDE or GNOME app is wrapped):
+
+| App | What it does |
+|---|---|
+| Files | Browse files, trash, USB keys, SMB and SFTP shares |
+| Terminal | Tabs, built on libvterm |
+| Settings | Appearance, displays, network, Bluetooth, sound, printers, accounts, updates |
+| Calendar, Calculator, Notes | Everyday tools |
+| Photos, PDF, Media | Viewers and player |
+| Editor | A code editor with a project panel |
+| Archive | Open, extract and create archives |
+| Disks, USB | Mount, format and partition disks; write an ISO to a key |
+| Monitor | Processor, memory and processes |
+| Shot | Screenshots of the screen, a window or an area |
+| Install | Installs Nashi OS on a disk, from the live key |
+
+Nashi is translated to English and French; the language follows the system.
+
+<p>
+  <img src="docs/screenshots/launcher.png" width="49%" alt="Launcher">
+  <img src="docs/screenshots/calendar.png" width="49%" alt="Calendar">
+</p>
+<p>
+  <img src="docs/screenshots/files.png" width="49%" alt="Files">
+  <img src="docs/screenshots/terminal.png" width="49%" alt="Terminal">
+</p>
+<p>
+  <img src="docs/screenshots/settings.png" width="49%" alt="Settings">
+  <img src="docs/screenshots/installer.png" width="49%" alt="Installer">
+</p>
+
+## Try it
+
+### Live ISO and installer
+
+There is no download yet. Build the ISO on an Arch Linux machine with
+[`archiso`](https://wiki.archlinux.org/title/Archiso) installed:
+
+    packaging/build-iso.sh
+
+It builds the `nashi-de-git` and `nashi-install-git` packages, a local
+pacman repository `[nashi]`, then the ISO in `packaging/out/iso`. It asks for
+`sudo` for the last step.
+
+Write the ISO to a USB key, boot the computer from it in **UEFI** mode, and
+use the Install app that opens on its own. In its current form the installer:
+
+- erases a **whole disk** (no dual boot yet) and uses ext4 with systemd-boot;
+- copies the live system, so it works offline;
+- asks for the language, keyboard, time zone, disk and your account.
+
+Everything the installer does is previewed in the final summary before
+anything is written. Secure Boot must be off.
+
+### On an existing Arch system
+
+    packaging/build-iso.sh --repo-only
+
+builds the `[nashi]` repository without the ISO. Install `nashi-de-git` from
+it, then pick **Nashi DE** in the session list of your login screen.
+
+### From source
+
+The full list of dependencies, required and optional, is in
+[DEPENDANCES.md](DEPENDANCES.md) (in French). On Arch:
+
+    cmake -S . -B build
+    cmake --build build -j
+    sudo cmake --install build
+
+Then choose **Nashi DE** at the login screen. [session/README.md](session/README.md)
+lists what gets installed and where.
+
+Run the tests with `ctest --test-dir build`. They run without a display.
+
+## Layout
+
+| Folder | Content |
+|---|---|
+| `src/`, `ui/` | The desktop shell (C++ and QML) |
+| `kit/` | NashiKit: the shared QML controls, theme and translation loader |
+| `apps/` | One folder per app |
+| `kwin/`, `session/` | KWin script, session start and supervisor |
+| `style/`, `data/` | Qt style, icon theme, colors, lock screen |
+| `packaging/` | PKGBUILD, the live ISO profile and the build script |
+| `tests/` | Qt Test suites |
+| `i18n/` and `apps/*/i18n/` | Translation catalogs |
+
+## Status and plans
+
+[ROADMAP.md](ROADMAP.md) (in French) is the working list: what is done, what
+was tested on real hardware, and what is next. Next up: hosting a signed
+package repository, accessibility, and measuring startup and memory.
+
+## License
+
+GPL-3.0-or-later. See [LICENSE](LICENSE). The default fonts are Ubuntu and
+Ubuntu Mono (Ubuntu Font Licence 1.0), and the cursors are Bibata Modern
+Classic.

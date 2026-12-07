@@ -91,6 +91,7 @@ private slots:
                                      "en_US.UTF-8 UTF-8\n"
                                      "fr_CA.UTF-8 UTF-8\n"
                                      "de_DE@euro ISO-8859-15\n"
+                                     "C.UTF-8 UTF-8\n"
                                      "\n";
         const QVariantList locales = InstallLogic::parseSupportedLocales(supported);
         QCOMPARE(locales.size(), 2);

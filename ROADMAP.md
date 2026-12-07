@@ -305,7 +305,7 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
 
 ## Phase 4 : qualité et diffusion
 
-- [ ] README à la racine : captures, dépendances, installation
+- [x] README à la racine : captures, dépendances, installation
 - [x] PKGBUILD pour Arch (`packaging/arch`, paquet `nashi-de-git`
       construit depuis le dépôt local)
 - [x] Dépôt pacman `[nashi]` pour nashi-de et ses applications, comme

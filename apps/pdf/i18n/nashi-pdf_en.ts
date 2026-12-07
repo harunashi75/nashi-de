@@ -30,8 +30,8 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="373"/>
-        <source>＋ Ouvrir un PDF</source>
-        <translation>＋ Open a PDF</translation>
+        <source>+ Ouvrir un PDF</source>
+        <translation>+ Open a PDF</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="380"/>

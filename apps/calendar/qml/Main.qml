@@ -106,7 +106,7 @@ NWindow {
         // Un appui sur le bouton ne ferme pas : son clic s'en charge
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
 
-        NMenuItem { text: qsTr("＋ Nouvel événement"); onTriggered: window.newEvent() }
+        NMenuItem { text: qsTr("+ Nouvel événement"); onTriggered: window.newEvent() }
         NMenuItem { text: qsTr("Aujourd’hui"); onTriggered: window.goToday() }
         NMenuItem { text: qsTr("Vue mensuelle"); checkable: true; checked: window.view === "month"; onTriggered: window.view = "month" }
         NMenuItem { text: qsTr("Vue hebdomadaire"); checkable: true; checked: window.view === "week"; onTriggered: window.view = "week" }
@@ -176,7 +176,7 @@ NWindow {
                 current: window.view
                 onActivated: value => window.view = value
             }
-            NButton { id: addButton; text: qsTr("＋ Événement"); primary: true; onClicked: window.newEvent() }
+            NButton { id: addButton; text: qsTr("+ Événement"); primary: true; onClicked: window.newEvent() }
         }
 
         Text {
@@ -450,7 +450,7 @@ NWindow {
 
                     NButton {
                         visible: !window.compactWindow
-                        text: qsTr("＋ Ajouter")
+                        text: qsTr("+ Ajouter")
                         primary: true
                         onClicked: window.newEvent()
                     }

@@ -245,8 +245,8 @@
     <message>
         <location filename="../qml/Main.qml" line="749"/>
         <location filename="../qml/Main.qml" line="941"/>
-        <source>＋ Ouvrir un média</source>
-        <translation>＋ Open media</translation>
+        <source>+ Ouvrir un média</source>
+        <translation>+ Open media</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="756"/>
@@ -511,8 +511,8 @@
     </message>
     <message>
         <location filename="../qml/MediaPanel.qml" line="177"/>
-        <source>＋ Ajouter</source>
-        <translation>＋ Add</translation>
+        <source>+ Ajouter</source>
+        <translation>+ Add</translation>
     </message>
     <message>
         <location filename="../qml/MediaPanel.qml" line="184"/>
@@ -618,8 +618,8 @@ Drop files here or add some.</translation>
     </message>
     <message>
         <location filename="../qml/MediaPanel.qml" line="432"/>
-        <source>＋ Ajouter un fichier…</source>
-        <translation>＋ Add a file…</translation>
+        <source>+ Ajouter un fichier…</source>
+        <translation>+ Add a file…</translation>
     </message>
     <message>
         <location filename="../qml/MediaPanel.qml" line="436"/>

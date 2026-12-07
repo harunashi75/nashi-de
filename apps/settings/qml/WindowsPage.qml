@@ -165,7 +165,7 @@ ColumnLayout {
                 : qsTr("%n règle(s)", "", WindowRules.rules.length)
 
             NButton {
-                text: qsTr("＋ Ajouter")
+                text: qsTr("+ Ajouter")
                 onClicked: ruleDialog.edit({})
             }
         }

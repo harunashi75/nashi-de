@@ -163,7 +163,7 @@ NWindow {
         // Un appui sur le bouton ne ferme pas : son clic s'en charge
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
 
-        NMenuItem { text: "＋ " + qsTr("Nouvelle note"); onTriggered: window.create() }
+        NMenuItem { text: "+ " + qsTr("Nouvelle note"); onTriggered: window.create() }
         NMenuItem { text: qsTr("Toutes les notes"); onTriggered: window.home() }
         NMenuItem { text: qsTr("Exporter la note (.txt)"); enabled: window.editing; onTriggered: window.askExport() }
     }
@@ -245,7 +245,7 @@ NWindow {
                     placeholderText: qsTr("Rechercher une note…")
                     Accessible.name: qsTr("Rechercher une note")
                 }
-                NButton { text: "＋ " + qsTr("Nouvelle note"); primary: true; onClicked: window.create() }
+                NButton { text: "+ " + qsTr("Nouvelle note"); primary: true; onClicked: window.create() }
             }
 
             RowLayout {

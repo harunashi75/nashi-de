@@ -209,7 +209,7 @@ NWindow {
 
             NButton {
                 primary: true
-                text: qsTr("＋ Ouvrir")
+                text: qsTr("+ Ouvrir")
                 onClicked: fileDialog.open()
             }
             Text {
@@ -395,7 +395,7 @@ NWindow {
                 font.pixelSize: Theme.fontSmall
             }
             NButton {
-                text: "＋"
+                text: "+"
                 enabled: window.ready
                 Accessible.name: qsTr("Agrandir le zoom")
                 onClicked: window.zoomTo(window.shownScale * 1.25)

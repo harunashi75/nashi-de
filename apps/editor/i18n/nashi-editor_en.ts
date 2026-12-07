@@ -446,8 +446,8 @@
     </message>
     <message>
         <location filename="../qml/ProjectPanel.qml" line="206"/>
-        <source>＋ Ouvrir un dossier</source>
-        <translation>＋ Open a folder</translation>
+        <source>+ Ouvrir un dossier</source>
+        <translation>+ Open a folder</translation>
     </message>
     <message>
         <location filename="../qml/ProjectPanel.qml" line="215"/>

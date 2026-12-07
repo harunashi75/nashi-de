@@ -4495,8 +4495,8 @@ Meta+T: draw your own tiling · Shift while dragging: drop into a tile</translat
     </message>
     <message>
         <location filename="../qml/WindowsPage.qml" line="168"/>
-        <source>＋ Ajouter</source>
-        <translation>＋ Add</translation>
+        <source>+ Ajouter</source>
+        <translation>+ Add</translation>
     </message>
     <message>
         <location filename="../qml/WindowsPage.qml" line="181"/>

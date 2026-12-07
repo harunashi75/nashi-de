@@ -25,8 +25,8 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="212"/>
-        <source>＋ Ouvrir</source>
-        <translation>＋ Open</translation>
+        <source>+ Ouvrir</source>
+        <translation>+ Open</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="226"/>

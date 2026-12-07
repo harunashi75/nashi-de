@@ -203,7 +203,7 @@ Rectangle {
         Entry {
             Layout.fillWidth: true
             visible: panel.root === ""
-            label: qsTr("＋ Ouvrir un dossier")
+            label: qsTr("+ Ouvrir un dossier")
             glyph: "place-folder"
             onClicked: panel.chooseFolder()
         }

@@ -174,7 +174,7 @@ Rectangle {
                     spacing: 6
 
                     Chip {
-                        text: qsTr("＋ Ajouter")
+                        text: qsTr("+ Ajouter")
                         onClicked: panel.host.openDialog()
                     }
                     Item { Layout.fillWidth: true }
@@ -429,7 +429,7 @@ Rectangle {
                     }
                     Chip {
                         Layout.topMargin: 6
-                        text: qsTr("＋ Ajouter un fichier…")
+                        text: qsTr("+ Ajouter un fichier…")
                         onClicked: panel.host.openSubtitleDialog()
                     }
 

@@ -168,8 +168,8 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="109"/>
-        <source>＋ Nouvel événement</source>
-        <translation>＋ New event</translation>
+        <source>+ Nouvel événement</source>
+        <translation>+ New event</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="110"/>
@@ -230,8 +230,8 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="179"/>
-        <source>＋ Événement</source>
-        <translation>＋ Event</translation>
+        <source>+ Événement</source>
+        <translation>+ Event</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="213"/>
@@ -300,8 +300,8 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="453"/>
-        <source>＋ Ajouter</source>
-        <translation>＋ Add</translation>
+        <source>+ Ajouter</source>
+        <translation>+ Add</translation>
     </message>
 </context>
 </TS>

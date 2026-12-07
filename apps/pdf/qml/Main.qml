@@ -370,7 +370,7 @@ NWindow {
             NButton {
                 Layout.fillWidth: true
                 primary: true
-                text: qsTr("＋ Ouvrir un PDF")
+                text: qsTr("+ Ouvrir un PDF")
                 onClicked: { menu.close(); fileDialog.open() }
             }
 

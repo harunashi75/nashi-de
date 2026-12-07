@@ -746,7 +746,7 @@ NWindow {
                 Layout.fillWidth: true
                 Layout.bottomMargin: 4
                 primary: true
-                text: qsTr("＋ Ouvrir un média")
+                text: qsTr("+ Ouvrir un média")
                 onClicked: {
                     menu.close()
                     window.openDialog()
@@ -938,7 +938,7 @@ NWindow {
                 anchors.horizontalCenter: parent.horizontalCenter
                 visible: !window.hasMedia
                 primary: true
-                text: qsTr("＋ Ouvrir un média")
+                text: qsTr("+ Ouvrir un média")
                 onClicked: window.openDialog()
             }
         }

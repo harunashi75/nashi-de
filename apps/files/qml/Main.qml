@@ -379,7 +379,7 @@ NWindow {
                     }
 
                     PathButton {
-                        text: "＋"
+                        text: "+"
                         ToolTip.text: qsTr("Nouveau dossier")
                         enabled: window.fileFolder && !FileActions.busy
                         onClicked: window.newEntry(window.directory.folder, false)

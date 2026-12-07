@@ -17,14 +17,26 @@ Rectangle {
 
     height: 202
 
+    // Tab : la carte, puis ses deux boutons. Entrée : afficher la fenêtre
+    activeFocusOnTab: true
+    Accessible.role: Accessible.Button
+    Accessible.name: card.window.title !== "" ? card.window.title : qsTr("Fenêtre")
+    Accessible.description: card.window.minimized
+        ? qsTr("Réduite") : card.window.active ? qsTr("Active") : qsTr("Ouverte")
+    Accessible.onPressAction: card.selected(card.window.internalId)
+    Keys.onReturnPressed: card.selected(card.window.internalId)
+    Keys.onEnterPressed: card.selected(card.window.internalId)
+    Keys.onSpacePressed: card.selected(card.window.internalId)
+
     radius: 15
 
     color: cardMouse.containsMouse
         ? Qt.rgba(Theme.accentColor.r, Theme.accentColor.g, Theme.accentColor.b, 0.12)
         : Theme.cardColor
 
-    border.width: card.window.active ? 2 : 1
-    border.color: card.window.active ? Theme.accentColor : Theme.hairlineColor
+    border.width: card.window.active || card.activeFocus ? 2 : 1
+    border.color: card.window.active || card.activeFocus
+        ? Theme.accentColor : Theme.hairlineColor
 
     scale: cardMouse.containsMouse ? 1.025 : 1.0
 
@@ -163,6 +175,7 @@ Rectangle {
 
                 // Réduire / restaurer
                 WindowCardButton {
+                    label: card.window.minimized ? qsTr("Restaurer") : qsTr("Réduire")
                     glyph: card.window.minimized ? "➕" : "➖"
                     glyphColor: card.window.minimized ? Theme.accentColor : Theme.mutedTextColor
                     glyphSize: card.window.minimized ? 15 : 11
@@ -179,6 +192,7 @@ Rectangle {
                 WindowCardButton {
                     id: closeButton
 
+                    label: qsTr("Fermer")
                     glyph: "✖️"
                     glyphColor: closeButton.hovered ? "#ff6666" : Theme.mutedTextColor
                     glyphSize: 13

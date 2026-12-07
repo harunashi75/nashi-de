@@ -31,6 +31,17 @@ Rectangle {
 
     signal clicked()
 
+    // Nom lu par le lecteur d'écran (le glyphe est un emoji)
+    property string label: ""
+
+    activeFocusOnTab: true
+    Accessible.role: Accessible.Button
+    Accessible.name: label
+    Accessible.onPressAction: button.clicked()
+    Keys.onReturnPressed: button.clicked()
+    Keys.onEnterPressed: button.clicked()
+    Keys.onSpacePressed: button.clicked()
+
     width: 28
     height: 28
 
@@ -38,8 +49,9 @@ Rectangle {
 
     color: hovered ? hoverColor : Qt.rgba(0.5, 0.5, 0.5, 0.08)
 
-    border.color: hovered ? hoverBorderColor : Theme.hairlineColor
-    border.width: 1
+    border.color: activeFocus ? Theme.accentColor
+        : hovered ? hoverBorderColor : Theme.hairlineColor
+    border.width: activeFocus ? 2 : 1
 
     Text {
         anchors.centerIn: parent

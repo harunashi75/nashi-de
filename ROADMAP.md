@@ -343,8 +343,9 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
       - [x] Lanceur : tuiles focalisables (Tab, Entrée, Espace, touche
             Menu ou Maj+F10), défilement qui suit le focus
       - [x] Notifications : cartes nommées, bouton × atteignable au clavier
-      - [ ] Reste : sélecteur de fenêtres, menu du bureau, cartes de
-            fenêtres ; essai réel avec Orca (non fait)
+      - [x] Sélecteur de fenêtres (cartes et boutons au clavier, noms
+            lisibles) et menu du bureau (rôles de menu)
+      - [ ] Reste : essai réel avec Orca (non fait)
 - [ ] Découper les gros fichiers (`terminalwindow.cpp`, `apps/files/qml/Main.qml`)
 - [ ] Mesurer la mémoire et le démarrage, surtout le fond animé WebEngine
 - [ ] Numéros de version et journal des changements

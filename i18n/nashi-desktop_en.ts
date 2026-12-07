@@ -4,73 +4,81 @@
 <context>
     <name>AppListModel</name>
     <message>
-        <location filename="../src/appscanner.cpp" line="18"/>
-        <location filename="../src/appscanner.cpp" line="269"/>
+        <location filename="../src/appscanner.cpp" line="19"/>
+        <location filename="../src/appscanner.cpp" line="267"/>
         <source>Jeux</source>
         <translation>Games</translation>
     </message>
     <message>
-        <location filename="../src/appscanner.cpp" line="19"/>
-        <location filename="../src/appscanner.cpp" line="269"/>
+        <location filename="../src/appscanner.cpp" line="20"/>
+        <location filename="../src/appscanner.cpp" line="267"/>
         <source>Développement</source>
         <translation>Development</translation>
     </message>
     <message>
-        <location filename="../src/appscanner.cpp" line="20"/>
-        <location filename="../src/appscanner.cpp" line="268"/>
+        <location filename="../src/appscanner.cpp" line="21"/>
+        <location filename="../src/appscanner.cpp" line="266"/>
         <source>Création</source>
         <translation>Graphics</translation>
     </message>
     <message>
-        <location filename="../src/appscanner.cpp" line="21"/>
         <location filename="../src/appscanner.cpp" line="22"/>
         <location filename="../src/appscanner.cpp" line="23"/>
-        <location filename="../src/appscanner.cpp" line="268"/>
+        <location filename="../src/appscanner.cpp" line="24"/>
+        <location filename="../src/appscanner.cpp" line="266"/>
         <source>Multimédia</source>
         <translation>Multimedia</translation>
     </message>
     <message>
-        <location filename="../src/appscanner.cpp" line="24"/>
-        <location filename="../src/appscanner.cpp" line="267"/>
+        <location filename="../src/appscanner.cpp" line="25"/>
+        <location filename="../src/appscanner.cpp" line="265"/>
         <source>Internet</source>
         <translation>Internet</translation>
     </message>
     <message>
-        <location filename="../src/appscanner.cpp" line="25"/>
-        <location filename="../src/appscanner.cpp" line="267"/>
+        <location filename="../src/appscanner.cpp" line="26"/>
+        <location filename="../src/appscanner.cpp" line="265"/>
         <source>Bureautique</source>
         <translation>Office</translation>
     </message>
     <message>
-        <location filename="../src/appscanner.cpp" line="26"/>
-        <location filename="../src/appscanner.cpp" line="270"/>
+        <location filename="../src/appscanner.cpp" line="27"/>
+        <location filename="../src/appscanner.cpp" line="268"/>
         <source>Éducation</source>
         <translation>Education</translation>
     </message>
     <message>
-        <location filename="../src/appscanner.cpp" line="27"/>
-        <location filename="../src/appscanner.cpp" line="270"/>
+        <location filename="../src/appscanner.cpp" line="28"/>
+        <location filename="../src/appscanner.cpp" line="268"/>
         <source>Science</source>
         <translation>Science</translation>
     </message>
     <message>
-        <location filename="../src/appscanner.cpp" line="28"/>
         <location filename="../src/appscanner.cpp" line="29"/>
-        <location filename="../src/appscanner.cpp" line="271"/>
+        <location filename="../src/appscanner.cpp" line="30"/>
+        <location filename="../src/appscanner.cpp" line="269"/>
         <source>Système</source>
         <translation>System</translation>
     </message>
     <message>
-        <location filename="../src/appscanner.cpp" line="30"/>
-        <location filename="../src/appscanner.cpp" line="271"/>
+        <location filename="../src/appscanner.cpp" line="31"/>
+        <location filename="../src/appscanner.cpp" line="269"/>
         <source>Utilitaires</source>
         <translation>Utilities</translation>
     </message>
     <message>
-        <location filename="../src/appscanner.cpp" line="38"/>
-        <location filename="../src/appscanner.cpp" line="272"/>
+        <location filename="../src/appscanner.cpp" line="39"/>
+        <location filename="../src/appscanner.cpp" line="270"/>
         <source>Autres</source>
         <translation>Other</translation>
+    </message>
+</context>
+<context>
+    <name>AppTile</name>
+    <message>
+        <location filename="../ui/launcher/AppTile.qml" line="36"/>
+        <source>Épinglée au dock</source>
+        <translation>Pinned to the dock</translation>
     </message>
 </context>
 <context>
@@ -610,17 +618,22 @@
 <context>
     <name>NotificationCard</name>
     <message>
-        <location filename="../ui/notifications/NotificationCard.qml" line="35"/>
+        <location filename="../ui/notifications/NotificationCard.qml" line="40"/>
         <source>À l&apos;instant</source>
         <translation>Just now</translation>
     </message>
     <message>
-        <location filename="../ui/notifications/NotificationCard.qml" line="38"/>
+        <location filename="../ui/notifications/NotificationCard.qml" line="43"/>
         <source>Il y a %1 min</source>
         <translation>%1 min ago</translation>
     </message>
     <message>
-        <location filename="../ui/notifications/NotificationCard.qml" line="124"/>
+        <location filename="../ui/notifications/NotificationCard.qml" line="127"/>
+        <source>Retirer la notification</source>
+        <translation>Remove notification</translation>
+    </message>
+    <message>
+        <location filename="../ui/notifications/NotificationCard.qml" line="138"/>
         <source>×</source>
         <translation>×</translation>
     </message>
@@ -1163,24 +1176,43 @@
 <context>
     <name>WindowCard</name>
     <message>
-        <location filename="../ui/picker/WindowCard.qml" line="106"/>
+        <location filename="../ui/picker/WindowCard.qml" line="23"/>
+        <location filename="../ui/picker/WindowCard.qml" line="118"/>
         <source>Fenêtre</source>
         <translation>Window</translation>
     </message>
     <message>
-        <location filename="../ui/picker/WindowCard.qml" line="147"/>
+        <location filename="../ui/picker/WindowCard.qml" line="25"/>
+        <location filename="../ui/picker/WindowCard.qml" line="159"/>
         <source>Réduite</source>
         <translation>Minimized</translation>
     </message>
     <message>
-        <location filename="../ui/picker/WindowCard.qml" line="148"/>
+        <location filename="../ui/picker/WindowCard.qml" line="25"/>
+        <location filename="../ui/picker/WindowCard.qml" line="160"/>
         <source>Active</source>
         <translation>Active</translation>
     </message>
     <message>
-        <location filename="../ui/picker/WindowCard.qml" line="148"/>
+        <location filename="../ui/picker/WindowCard.qml" line="25"/>
+        <location filename="../ui/picker/WindowCard.qml" line="160"/>
         <source>Ouverte</source>
         <translation>Open</translation>
+    </message>
+    <message>
+        <location filename="../ui/picker/WindowCard.qml" line="178"/>
+        <source>Restaurer</source>
+        <translation>Restore</translation>
+    </message>
+    <message>
+        <location filename="../ui/picker/WindowCard.qml" line="178"/>
+        <source>Réduire</source>
+        <translation>Minimize</translation>
+    </message>
+    <message>
+        <location filename="../ui/picker/WindowCard.qml" line="195"/>
+        <source>Fermer</source>
+        <translation>Close</translation>
     </message>
 </context>
 <context>

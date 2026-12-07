@@ -203,6 +203,15 @@ Window {
                     width: column.width
                     height: modelData.separator ? 9 : WindowMetrics.MenuItemHeight
 
+                    Accessible.role: modelData.separator
+                        ? Accessible.Separator : Accessible.MenuItem
+                    Accessible.name: modelData.text || ""
+                    Accessible.focused: menuWindow.current === index
+                    Accessible.onPressAction: {
+                        menuWindow.close()
+                        modelData.run()
+                    }
+
                     Rectangle {
                         visible: entry.modelData.separator === true
 

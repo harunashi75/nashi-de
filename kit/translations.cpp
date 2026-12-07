@@ -39,3 +39,14 @@ void Nashi::loadTranslations(QCoreApplication &app, const QString &catalog)
     load(app, u"nashi-kit"_s, u":/i18n"_s);
     load(app, catalog, u":/i18n"_s);
 }
+
+void Nashi::reloadTranslations(QCoreApplication &app, const QString &catalog)
+{
+    // loadTranslations() donne l'application pour parent à ses traducteurs
+    const auto translators = app.findChildren<QTranslator *>(Qt::FindDirectChildrenOnly);
+    for (QTranslator *translator : translators) {
+        QCoreApplication::removeTranslator(translator);
+        delete translator;
+    }
+    loadTranslations(app, catalog);
+}

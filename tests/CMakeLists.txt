@@ -300,3 +300,7 @@ add_executable(tst_disks tst_disks.cpp
 target_include_directories(tst_disks PRIVATE ${PROJECT_SOURCE_DIR}/apps/usb)
 target_link_libraries(tst_disks PRIVATE nashi-disks-core nashi-usb-core Qt6::Test Qt6::Concurrent)
 add_test(NAME disks COMMAND tst_disks)
+
+add_executable(tst_install tst_install.cpp)
+target_link_libraries(tst_install PRIVATE nashi-install-logic Qt6::Test)
+add_test(NAME install COMMAND tst_install)

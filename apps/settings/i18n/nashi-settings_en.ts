@@ -1489,27 +1489,27 @@
 <context>
     <name>InputSettings</name>
     <message>
-        <location filename="../inputsettings.cpp" line="205"/>
+        <location filename="../inputsettings.cpp" line="124"/>
         <source>Par défaut</source>
         <translation>Default</translation>
     </message>
     <message>
-        <location filename="../inputsettings.cpp" line="267"/>
+        <location filename="../inputsettings.cpp" line="186"/>
         <source>La configuration du clavier est verrouillée.</source>
         <translation>The keyboard configuration is locked.</translation>
     </message>
     <message>
-        <location filename="../inputsettings.cpp" line="279"/>
+        <location filename="../inputsettings.cpp" line="198"/>
         <source>Impossible d’enregistrer la disposition du clavier.</source>
         <translation>Couldn&apos;t save the keyboard layout.</translation>
     </message>
     <message>
-        <location filename="../inputsettings.cpp" line="383"/>
+        <location filename="../inputsettings.cpp" line="302"/>
         <source>KWin n’a pas pu appliquer le réglage du pointeur.</source>
         <translation>KWin couldn&apos;t apply the pointer setting.</translation>
     </message>
     <message>
-        <location filename="../inputsettings.cpp" line="395"/>
+        <location filename="../inputsettings.cpp" line="314"/>
         <source>KWin n’a pas confirmé le réglage du pointeur.</source>
         <translation>KWin didn&apos;t confirm the pointer setting.</translation>
     </message>

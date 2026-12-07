@@ -17,4 +17,10 @@ namespace Nashi {
 // le QML.
 void loadTranslations(QCoreApplication &app, const QString &catalog);
 
+// Retire les traductions chargées par loadTranslations() et recharge
+// celles de la langue par défaut (QLocale::setDefault) : pour changer de
+// langue sans relancer (nashi-install). Le QML se met à jour par
+// QQmlEngine::retranslate().
+void reloadTranslations(QCoreApplication &app, const QString &catalog);
+
 }

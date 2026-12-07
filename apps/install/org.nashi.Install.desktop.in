@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Install Nashi OS
+Name[fr]=Installer Nashi OS
+GenericName=System Installer
+GenericName[fr]=Installateur du système
+Comment=Install Nashi OS on this computer
+Comment[fr]=Installer Nashi OS sur cet ordinateur
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-install
+Icon=org.nashi.Install
+Categories=System;Qt;
+Keywords=installer;setup;disk;
+Keywords[fr]=installateur;installation;disque;
+StartupWMClass=nashi-install

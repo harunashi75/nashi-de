@@ -27,6 +27,45 @@ Item {
 
     property bool favorite: FavoritesManager.isFavorite(tile.desktopId)
 
+    // Clavier et lecteur d'écran : Tab pour y arriver, Entrée ou Espace
+    // pour lancer, touche Menu ou Maj+F10 pour le menu
+    activeFocusOnTab: true
+    Accessible.role: Accessible.Button
+    Accessible.name: tile.appName
+    Accessible.description: tile.favorite
+        ? qsTr("Épinglée au dock") : ""
+    Accessible.onPressAction: tile.launch()
+
+    Keys.onReturnPressed: tile.launch()
+    Keys.onEnterPressed: tile.launch()
+    Keys.onSpacePressed: tile.launch()
+    Keys.onMenuPressed: tile.menuRequested(card.width / 2, card.height / 2)
+    Keys.onPressed: (event) => {
+        if (event.key === Qt.Key_F10 && (event.modifiers & Qt.ShiftModifier)) {
+            tile.menuRequested(card.width / 2, card.height / 2)
+            event.accepted = true
+        }
+    }
+
+    // Garde la tuile focalisée visible dans la liste qui défile
+    onActiveFocusChanged: {
+        if (!activeFocus)
+            return
+
+        let flick = tile.parent
+        while (flick && flick.contentY === undefined)
+            flick = flick.parent
+
+        if (!flick)
+            return
+
+        const top = tile.mapToItem(flick.contentItem, 0, 0).y
+        if (top < flick.contentY)
+            flick.contentY = top
+        else if (top + tile.height > flick.contentY + flick.height)
+            flick.contentY = top + tile.height - flick.height
+    }
+
     Connections {
         target: FavoritesManager
 
@@ -48,10 +87,12 @@ Item {
         // d'accent au survol.
         // Même teinte, seule l'opacité change : une transition depuis
         // « transparent » passerait par du gris
-        color: Theme.withAlpha(Theme.surfaceColor, mouse.containsMouse ? 1 : 0)
+        color: Theme.withAlpha(Theme.surfaceColor, mouse.containsMouse || tile.activeFocus ? 1 : 0)
 
-        border.width: 1
-        border.color: Theme.withAlpha(Theme.accentColor, mouse.containsMouse ? 0.55 : 0)
+        border.width: tile.activeFocus ? 2 : 1
+        border.color: tile.activeFocus
+            ? Theme.accentColor
+            : Theme.withAlpha(Theme.accentColor, mouse.containsMouse ? 0.55 : 0)
 
         Behavior on border.color {
             ColorAnimation {

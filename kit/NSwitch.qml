@@ -13,7 +13,20 @@ Control {
     opacity: enabled ? 1 : Theme.disabledOpacity
 
     property bool checked: false
+    // Sans nom explicite, celui de la ligne de réglage qui le porte
+    // (SettingRow : `title` et `control`)
+    readonly property string rowTitle: {
+        let item = control.parent
+        while (item) {
+            if (item.title !== undefined && item.control !== undefined)
+                return item.title
+            item = item.parent
+        }
+        return ""
+    }
+
     Accessible.role: Accessible.CheckBox
+    Accessible.name: rowTitle
     Accessible.checkable: true
     Accessible.checked: checked
     Accessible.onToggleAction: toggled(!checked)

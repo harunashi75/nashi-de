@@ -33,9 +33,26 @@ Rectangle {
     implicitWidth: 330
     implicitHeight: 42
 
+    // Un seul arrêt de Tab pour tout le groupe ; flèches pour changer
+    activeFocusOnTab: true
+    Accessible.role: Accessible.Grouping
+
+    function step(delta) {
+        if (options.length === 0)
+            return
+        const next = (Math.max(currentIndex, 0) + delta + options.length)
+            % options.length
+        activated(options[next].value)
+    }
+
+    Keys.onLeftPressed: step(-1)
+    Keys.onRightPressed: step(1)
+
     radius: height / 2
 
     color: Theme.surfaceColor
+    border.width: activeFocus ? 2 : 0
+    border.color: Theme.accentTextColor
 
     // Pastille du choix courant
     Rectangle {
@@ -77,6 +94,12 @@ Rectangle {
 
                 width: control.segmentWidth
                 height: control.height - 8
+
+                Accessible.role: Accessible.RadioButton
+                Accessible.name: modelData.text
+                Accessible.checkable: true
+                Accessible.checked: selected
+                Accessible.onPressAction: control.activated(modelData.value)
 
                 Row {
                     anchors.centerIn: parent

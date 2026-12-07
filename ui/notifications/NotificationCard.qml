@@ -19,6 +19,11 @@ Rectangle {
 
     height: content.implicitHeight + 24
 
+    Accessible.role: Accessible.StaticText
+    Accessible.name: (notification.summary !== ""
+        ? notification.summary : notification.appName)
+    Accessible.description: notification.body
+
     radius: 16
     color: Theme.surfaceColor
 
@@ -113,7 +118,16 @@ Rectangle {
         height: 22
         radius: 11
 
-        visible: hover.containsMouse || removeMouse.containsMouse
+        visible: hover.containsMouse || removeMouse.containsMouse || activeFocus
+
+        activeFocusOnTab: true
+        border.width: activeFocus ? 2 : 0
+        border.color: Theme.accentColor
+        Accessible.role: Accessible.Button
+        Accessible.name: qsTr("Retirer la notification")
+        Accessible.onPressAction: NotificationManager.removeNotification(card.notification.id)
+        Keys.onReturnPressed: NotificationManager.removeNotification(card.notification.id)
+        Keys.onSpacePressed: NotificationManager.removeNotification(card.notification.id)
 
         color: removeMouse.containsMouse
             ? Theme.surfaceHoverColor

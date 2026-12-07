@@ -338,6 +338,13 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
       - [x] Langue de l'ISO live : anglais par défaut (`C.UTF-8`), la
             langue se choisit dans nashi-install
 - [ ] Accessibilité : navigation au clavier et lecteur d'écran, surtout dans le shell
+      - [x] NashiKit : `NSegmented` au clavier (Tab, flèches) et lisible
+            (rôles radio), nom des `NSwitch` repris de leur `SettingRow`
+      - [x] Lanceur : tuiles focalisables (Tab, Entrée, Espace, touche
+            Menu ou Maj+F10), défilement qui suit le focus
+      - [x] Notifications : cartes nommées, bouton × atteignable au clavier
+      - [ ] Reste : sélecteur de fenêtres, menu du bureau, cartes de
+            fenêtres ; essai réel avec Orca (non fait)
 - [ ] Découper les gros fichiers (`terminalwindow.cpp`, `apps/files/qml/Main.qml`)
 - [ ] Mesurer la mémoire et le démarrage, surtout le fond animé WebEngine
 - [ ] Numéros de version et journal des changements

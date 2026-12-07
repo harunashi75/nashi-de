@@ -19,7 +19,7 @@ depends=(
   cups libarchive libvterm libpulse
   networkmanager udisks2 xorg-xwayland pipewire
 )
-makedepends=(git cmake python)
+makedepends=(git cmake python qt6-tools)
 optdepends=(
   'qt6-webengine: animated wallpaper and nashi-pdf'
   'qt6-multimedia: nashi-media'

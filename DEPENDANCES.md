@@ -19,6 +19,7 @@ KDE Frameworks 6.32.
 | `python` | génération du thème d'icônes Nashi (`data/themes/icons/generate.py`) |
 | `qt6-base` (≥ 6.5) | Core, Gui, Widgets, DBus, Concurrent, Network |
 | `qt6-declarative` | Quick, QuickControls2, Qml |
+| `qt6-tools` | LinguistTools : compilation des traductions (`lrelease`, `lupdate`) |
 | `kconfig`, `kcoreaddons`, `kservice`, `kio`, `kglobalaccel`, `kguiaddons`, `kauth`, `solid` | KDE Frameworks |
 | `libkscreen` | écrans (shell et Réglages › Affichage) |
 | `layer-shell-qt` | dock, panneaux et lanceur ; module QML chargé au lancement, cherché par CMake pour qu'un oubli bloque la compilation |
@@ -101,7 +102,7 @@ connexion.
 
 ## Paquets d'une installation complète
 
-    sudo pacman -S --needed cmake pkgconf python qt6-base qt6-declarative \
+    sudo pacman -S --needed cmake pkgconf python qt6-base qt6-declarative qt6-tools \
         qt6-svg qt6-webengine qt6-multimedia qt6-multimedia-ffmpeg \
         kconfig kcoreaddons kservice kio kio-extras kglobalaccel kguiaddons \
         kauth solid kcolorscheme libkscreen layer-shell-qt \

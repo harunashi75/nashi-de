@@ -1,0 +1,62 @@
+# Intégration continue : compilation et tests à chaque envoi.
+# Nashi dépend de KDE Frameworks 6 et de Qt 6 récents : on compile dans
+# un conteneur Arch à jour, comme sur le système visé.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Dépendances
+        run: |
+          pacman -Syu --noconfirm --needed \
+            base-devel git cmake ninja python \
+            qt6-base qt6-declarative qt6-svg qt6-webengine \
+            qt6-multimedia qt6-multimedia-ffmpeg \
+            kconfig kcoreaddons kservice kio kglobalaccel kguiaddons \
+            kauth kcolorscheme solid libkscreen layer-shell-qt \
+            cups libarchive libvterm libpulse \
+            dbus polkit mesa
+
+      - uses: actions/checkout@v4
+
+      - name: Configuration
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
+
+      - name: Compilation
+        run: cmake --build build
+
+      - name: Tests
+        run: |
+          # Pas d'écran ni de session : les tests tournent hors écran,
+          # dans un bus de session privé quand ils en ont besoin
+          export QT_QPA_PLATFORM=offscreen XDG_RUNTIME_DIR=$(mktemp -d)
+          chmod 700 "$XDG_RUNTIME_DIR"
+          ctest --test-dir build --output-on-failure --timeout 120
+
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Syntaxe des scripts shell
+        run: |
+          for file in apps/install/nashi-install-run packaging/build-iso.sh \
+                      packaging/iso/airootfs/usr/local/bin/*; do
+            bash -n "$file"
+          done
+
+      - name: PKGBUILD
+        run: bash -n packaging/arch/PKGBUILD

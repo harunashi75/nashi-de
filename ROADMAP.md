@@ -317,7 +317,9 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
       mises à jour
 - [ ] **nashi-install** : installateur de Nashi OS sur disque, app Nashi
       (pas Calamares). Première étape : choix de la langue
-- [ ] Intégration continue : compilation et tests à chaque envoi
+- [x] Intégration continue : compilation et tests à chaque envoi
+      (`.github/workflows/ci.yml`, conteneur Arch ; premier passage à
+      vérifier sur GitHub après le premier envoi)
 - [x] **[C]** `Binding loop` sur un dialogue de Files : ne se reproduit plus
       (les dix dialogues ouverts hors écran, vides puis avec données :
       aucun avertissement)

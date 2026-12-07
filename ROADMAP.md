@@ -318,10 +318,12 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
 - [ ] **nashi-install** : installateur de Nashi OS sur disque, app Nashi
       (pas Calamares). Première étape : choix de la langue
 - [ ] Intégration continue : compilation et tests à chaque envoi
-- [ ] **[C]** Corriger `Binding loop` sur un dialogue de Files
-      (`apps/files/qml/Main.qml`)
-- [ ] **[C]** Corriger `Invalid QML element name "WindowMetrics"`
-- [ ] **[C]** Traductions : au minimum anglais et français. Texte source en
+- [x] **[C]** `Binding loop` sur un dialogue de Files : ne se reproduit plus
+      (les dix dialogues ouverts hors écran, vides puis avec données :
+      aucun avertissement)
+- [x] **[C]** `Invalid QML element name "WindowMetrics"` : `WindowMetrics`
+      est un espace de noms Qt (`Q_NAMESPACE`), plus un gadget
+- [x] **[C]** Traductions : au minimum anglais et français. Texte source en
       français, catalogue anglais par cible (`i18n/<cible>_en.ts`, embarqué),
       chargé par `Nashi::loadTranslations()` (`kit/translations.h`) selon la
       langue du système, anglais en repli. Mise à jour des `.ts` :

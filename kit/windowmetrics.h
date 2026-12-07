@@ -3,13 +3,13 @@
 #include <QObject>
 #include <QtQml/qqmlregistration.h>
 
-struct WindowMetrics
+// Espace de noms Qt (et non un gadget : QML veut un nom de type valeur en
+// minuscule) : WindowMetrics::X en C++, WindowMetrics.X en QML.
+namespace WindowMetrics
 {
-    Q_GADGET
+    Q_NAMESPACE
     QML_ELEMENT
-    QML_UNCREATABLE("Dimensions partagées des fenêtres Nashi")
 
-public:
     enum Metric {
         CompactWidth = 650,
         ContentMargin = 22,
@@ -42,5 +42,5 @@ public:
         MenuSpacing = 0,
         MenuFontSize = 13,
     };
-    Q_ENUM(Metric)
-};
+    Q_ENUM_NS(Metric)
+}

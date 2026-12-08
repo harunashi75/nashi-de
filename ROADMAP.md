@@ -21,8 +21,8 @@ Le code de la phase 1 est fait ; il reste des essais sur du vrai matériel
 et dans une vraie session Nashi.
 
 1. Essais matériels de la phase 1 : clé USB réelle (montage, montage
-   automatique, éjection), veille et réveil, écran branché à chaud, touches
-   de luminosité, appairage Bluetooth, Wi-Fi et imprimante quand une machine
+   automatique, éjection), veille et réveil, écran branché à chaud,
+   appairage Bluetooth, Wi-Fi et imprimante quand une machine
    en a.
 2. Une semaine d'usage réel, en notant chaque retour dans le journal.
 3. Phase 2 : mosaïque à la souris dans la session.
@@ -63,9 +63,10 @@ et dans une vraie session Nashi.
       gardent leur PID après un `SIGKILL` du shell, démarrage XDG exécuté une fois)
 - [x] **[T]** Verrouillage manuel — vérifié le 2026-12-03
       (activation de KScreenLocker dans KWin virtuel)
-- [ ] **[T]** Verrouillage automatique et avant la veille
+- [x] **[T]** Verrouillage automatique et avant la veille
       — inactivité et verrouillage sur le signal de veille vérifiés le
-      2026-12-03 avec KWin virtuel et logind simulé. Veille réelle à vérifier.
+      2026-12-03 avec KWin virtuel et logind simulé. Validé à l'usage sur le
+      portable le 2026-12-07.
 - [ ] **[T]** Veille, réveil, hibernation
       — appels veille et hibernation et signal de reprise vérifiés le
       2026-12-03 avec logind simulé. Cycle matériel à vérifier.
@@ -82,9 +83,9 @@ et dans une vraie session Nashi.
       — vérifié le 2026-12-04 (trois PNG avec Spectacle dans KWin virtuel).
 - [x] **[T]** Nashi Shot : captures et raccourcis après installation
       — fonctionnement confirmé à l’usage le 2026-12-04.
-- [ ] **[T]** Touches de luminosité et indicateur à l'écran
+- [x] **[T]** Touches de luminosité et indicateur à l'écran
       — indicateur testé le 2026-12-04 sur un signal PowerDevil simulé.
-      Touches et réglage réel à vérifier avec un écran compatible.
+      Touches validées à l'usage sur le portable le 2026-12-07.
 - [x] **[+]** Touches multimédia et lecteur dans le panneau rapide (MPRIS)
       — fait le 2026-12-04 (deux lecteurs de test, raccourcis dans KWin virtuel).
 - [x] **[+]** Coupure du micro au clavier, avec indicateur
@@ -318,12 +319,12 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
 - [ ] **[T]** L'installateur ajoute `[nashi]` et initialise le trousseau de
       pacman : à vérifier par une installation depuis une ISO reconstruite
 - [ ] Signer les paquets du dépôt `[nashi]`
-- [ ] **Écran de démarrage et d'arrêt** (thème Plymouth `data/plymouth`)
+- [x] **Écran de démarrage et d'arrêt** (thème Plymouth `data/plymouth`)
       - [x] Thème, `nashi-boot-splash enable|disable`, ISO et installateur
             — fait le 2026-12-07 (outil essayé sur une copie des fichiers,
             thème jamais vu tourner)
-      - [ ] **[T]** Essai sur le portable : démarrage, extinction,
-            redémarrage
+      - [x] **[T]** Essai sur le portable — validé le 2026-12-07 (a33a738,
+            « tout fonctionne du premier coup »)
 - [ ] **Nashi Lock** d'après la maquette 1.3.5
       - [x] Mise en page, accessibilité, alimentation et Wi-Fi (module
             `org.nashi.lock`) — fait le 2026-12-07 (`tst_lockscreen`, vu hors

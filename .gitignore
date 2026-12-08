@@ -7,3 +7,6 @@ packaging/arch/src/
 packaging/arch/pkg/
 packaging/arch/*.pkg.tar.*
 packaging/out/
+
+# Maquettes de conception : gardées sur la machine, jamais publiées
+design/

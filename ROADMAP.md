@@ -12,7 +12,7 @@ qui s'installe et fonctionne **sans le bureau Plasma**.
   test, par exemple : `— fait le 2026-12-05 (abc1234)`.
 - Un test qui échoue reste décoché, avec une note sur ce qui a été observé.
 
-Liste établie le 2026-12-03 (commit `9f69b1c`), à partir d'une lecture partielle
+Liste établie le 2026-12-03 (commit `3f30c99`), à partir d'une lecture partielle
 du code, de la compilation, des tests (8 suites réussies) et des journaux.
 
 ## Par où commencer
@@ -112,7 +112,7 @@ et dans une vraie session Nashi.
       backend n'y change rien) : il n'expose ces interfaces que si
       `XDG_CURRENT_DESKTOP` vaut exactement `KDE`, alors que la session
       utilise `Nashi:KDE` (vérifié sur un bus privé avec le même binaire).
-      Correction : surcharge systemd `nashi-portal-kde.conf` (5cb5f9e).
+      Correction : surcharge systemd `nashi-portal-kde.conf` (79470a0).
       Confirmé à l'usage le 2026-12-05 : partage d'écran réussi avec Discord.
       OBS pas encore essayé.
 - [x] **[T]** Sélecteur de fichiers dans Firefox et les Flatpak

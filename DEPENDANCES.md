@@ -70,6 +70,7 @@ Qt Test, fourni par `qt6-base`.
 | `qqc2-desktop-style` | `QT_QUICK_CONTROLS_STYLE=org.kde.desktop` sans effet pour les applications Kirigami tierces (tiré par `plasma-integration`) |
 | `plasma-login-manager` | un autre gestionnaire de connexion convient ; Réglages › Démarrage › Écran de connexion ne fonctionne qu'avec lui (assistant KAuth `org.kde.kcontrol.kcmplasmalogin`). **Tire `plasma-workspace`** |
 | `greetd` (tiré par le paquet `nashi-greeter-git`) | pas de Nashi Login Manager ; un autre gestionnaire de connexion convient |
+| `plymouth` | pas d'écran de démarrage et d'arrêt Nashi (`nashi-boot-splash enable`) |
 | `networkmanager` (`nmcli`) | pas de réseau ni de Wi-Fi dans le shell et Réglages ; VPN : modules `networkmanager-openvpn`, etc. |
 | `bluez` | pas de Bluetooth |
 | `udisks2` | pas de clés USB ni de disques amovibles dans Files ; **Nashi Disques** et **Nashi USB** ne montrent aucun disque |

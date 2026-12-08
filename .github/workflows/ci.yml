@@ -59,6 +59,7 @@ jobs:
       - name: Syntaxe des scripts shell
         run: |
           for file in apps/install/nashi-install-run packaging/build-iso.sh \
+                      data/plymouth/nashi-boot-splash \
                       packaging/iso/airootfs/usr/local/bin/*; do
             bash -n "$file"
           done

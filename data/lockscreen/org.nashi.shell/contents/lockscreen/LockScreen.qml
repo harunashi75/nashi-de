@@ -13,7 +13,7 @@
 // greeter : authenticator, config, kscreenlocker_userName/userImage.
 
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 
 Item {
     id: root
@@ -251,6 +251,7 @@ Item {
                     color: "#4f4a6e"
                     clip: true
                     NIcon {
+                        objectName: "avatarIcon"
                         anchors.centerIn: parent
                         visible: !avatarImage.visible
                         name: "user-identity-symbolic"

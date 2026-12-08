@@ -514,6 +514,13 @@ install(FILES ${NASHI_LOCK_ICONS}
 )
 add_subdirectory(data/lockscreen/module)
 
+# Écran de démarrage et d'arrêt (Plymouth) : inactif tant que
+# « nashi-boot-splash enable » n'a pas été lancé
+install(DIRECTORY data/plymouth/nashi
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/plymouth/themes
+)
+install(PROGRAMS data/plymouth/nashi-boot-splash DESTINATION ${CMAKE_INSTALL_BINDIR})
+
 # Schémas appliqués aux applications KDE par le changement de thème
 install(FILES
         data/color-schemes/NashiDark.colors

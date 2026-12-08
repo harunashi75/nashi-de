@@ -440,6 +440,11 @@ options root=UUID=$uuid rw quiet"
 linux   /vmlinuz-linux
 initrd  /initramfs-linux-fallback.img
 options root=UUID=$uuid rw"
+
+    # Écran de démarrage Nashi, si l'image contient Plymouth
+    if (( dry_run )) || [[ -x $TARGET/usr/bin/plymouthd ]]; then
+        in_target nashi-boot-splash enable
+    fi
 }
 
 # Écrit un fichier de la cible (dossiers créés au besoin)

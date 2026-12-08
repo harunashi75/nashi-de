@@ -318,6 +318,12 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
 - [ ] **[T]** L'installateur ajoute `[nashi]` et initialise le trousseau de
       pacman : à vérifier par une installation depuis une ISO reconstruite
 - [ ] Signer les paquets du dépôt `[nashi]`
+- [ ] **Écran de démarrage et d'arrêt** (thème Plymouth `data/plymouth`)
+      - [x] Thème, `nashi-boot-splash enable|disable`, ISO et installateur
+            — fait le 2026-12-07 (outil essayé sur une copie des fichiers,
+            thème jamais vu tourner)
+      - [ ] **[T]** Essai sur le portable : démarrage, extinction,
+            redémarrage
 - [ ] **Nashi Lock** d'après la maquette 1.3.5
       - [x] Mise en page, accessibilité, alimentation et Wi-Fi (module
             `org.nashi.lock`) — fait le 2026-12-07 (`tst_lockscreen`, vu hors

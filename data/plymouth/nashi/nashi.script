@@ -1,0 +1,65 @@
+# Écran de démarrage et d'arrêt de Nashi : le fond, la marque et trois
+# points animés. Aucun texte, donc aucune police ni traduction à embarquer
+# dans l'initramfs.
+
+width = Window.GetWidth();
+height = Window.GetHeight();
+
+# Fond : couvrir l'écran sans déformer
+background.image = Image("background.png");
+scale = Math.Max(width / background.image.GetWidth(), height / background.image.GetHeight());
+background.scaled = background.image.Scale(background.image.GetWidth() * scale,
+                                           background.image.GetHeight() * scale);
+background.sprite = Sprite(background.scaled);
+background.sprite.SetPosition(width / 2 - background.scaled.GetWidth() / 2,
+                              height / 2 - background.scaled.GetHeight() / 2, -10);
+
+logo.image = Image("logo.png");
+logo.sprite = Sprite(logo.image);
+logo.sprite.SetPosition(width / 2 - logo.image.GetWidth() / 2,
+                        height * 0.42 - logo.image.GetHeight() / 2, 1);
+
+dot.image = Image("dot.png");
+for (i = 0; i < 3; i++) {
+    dots[i] = Sprite(dot.image);
+    dots[i].SetPosition(width / 2 + (i - 1) * 30 - dot.image.GetWidth() / 2, height * 0.66, 1);
+}
+
+# Environ 50 appels par seconde : une vague de 1,2 s d'un point à l'autre
+frame = 0;
+fun refresh() {
+    frame++;
+    for (i = 0; i < 3; i++)
+        dots[i].SetOpacity(0.25 + 0.75 * Math.Max(0, Math.Cos((frame / 60 - i / 4) * 6.2832)));
+}
+Plymouth.SetRefreshFunction(refresh);
+
+# Disque chiffré : un point blanc par caractère saisi
+bullet.image = Image("bullet.png");
+
+fun hide_bullets() {
+    for (i = 0; bullets[i]; i++)
+        bullets[i].SetOpacity(0);
+}
+
+fun show_password(prompt, count) {
+    hide_bullets();
+    for (i = 0; i < count; i++) {
+        if (!bullets[i])
+            bullets[i] = Sprite(bullet.image);
+        bullets[i].SetPosition(width / 2 + (i - count / 2) * 20, height * 0.74, 2);
+        bullets[i].SetOpacity(1);
+    }
+    question.sprite = Sprite(Image.Text(prompt, 1, 1, 1));
+    question.sprite.SetPosition(width / 2 - question.sprite.GetImage().GetWidth() / 2,
+                                height * 0.70, 2);
+}
+
+fun show_normal() {
+    hide_bullets();
+    if (question.sprite)
+        question.sprite.SetOpacity(0);
+}
+
+Plymouth.SetDisplayPasswordFunction(show_password);
+Plymouth.SetDisplayNormalFunction(show_normal);

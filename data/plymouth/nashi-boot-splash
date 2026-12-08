@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Active ou retire l'écran de démarrage et d'arrêt Nashi (Plymouth).
+#
+#   sudo nashi-boot-splash enable
+#   sudo nashi-boot-splash disable
+#
+# Trois choses, toutes réversibles : le thème de Plymouth, le crochet
+# « plymouth » de l'initramfs (fichier à part dans mkinitcpio.conf.d) et le
+# paramètre « splash » de l'entrée de démarrage Nashi. L'entrée de secours
+# n'est pas touchée.
+#
+# NASHI_ROOT : pour les tests, travaille sous ce dossier sans rien
+# reconstruire.
+set -euo pipefail
+
+root=${NASHI_ROOT:-}
+config="$root/etc/plymouth/plymouthd.conf"
+hook="$root/etc/mkinitcpio.conf.d/zz-nashi-splash.conf"
+entry="$root/boot/loader/entries/nashi.conf"
+
+die() {
+    echo "nashi-boot-splash: $*" >&2
+    exit 1
+}
+
+case ${1:-} in
+    enable | disable) ;;
+    *) die "usage : nashi-boot-splash enable|disable" ;;
+esac
+[[ -n $root || $EUID == 0 ]] || die "à lancer avec sudo"
+[[ -f $entry ]] || die "$entry introuvable : ajouter « splash » à la main aux options de démarrage"
+
+if [[ $1 == enable ]]; then
+    [[ -n $root ]] || command -v plymouthd >/dev/null || die "installer d'abord : pacman -S plymouth"
+
+    mkdir -p "$(dirname "$config")" "$(dirname "$hook")"
+    printf '[Daemon]\nTheme=nashi\n' > "$config"
+    cat > "$hook" <<'HOOK'
+# Écrit par nashi-boot-splash : « plymouth » juste après udev ou systemd
+if [[ " ${HOOKS[*]} " != *" plymouth "* ]]; then
+    nashi_hooks=()
+    for nashi_hook in "${HOOKS[@]}"; do
+        nashi_hooks+=("$nashi_hook")
+        [[ $nashi_hook == udev || $nashi_hook == systemd ]] && nashi_hooks+=(plymouth)
+    done
+    HOOKS=("${nashi_hooks[@]}")
+    unset nashi_hooks nashi_hook
+fi
+HOOK
+    grep -qE '^options .*\bsplash\b' "$entry" || sed -i '/^options /s/$/ splash/' "$entry"
+else
+    rm -f "$hook"
+    sed -i '/^options /s/ splash\b//' "$entry"
+    if [[ -f $config ]] && grep -qx 'Theme=nashi' "$config"; then
+        rm -f "$config"
+    fi
+fi
+
+[[ -n $root ]] || mkinitcpio -P
+echo "Écran de démarrage Nashi : $1 — visible au prochain redémarrage."

@@ -70,6 +70,7 @@ vulkan-radeon
 vulkan-intel
 noto-fonts
 noto-fonts-emoji
+plymouth
 sddm
 
 # Navigateur : Nashi n'en a pas

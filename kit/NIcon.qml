@@ -1,5 +1,7 @@
 import QtQuick
-import QtQuick.Controls
+// Style de base imposé : celui de la session (org.kde.desktop), que
+// suivrait l'écran de verrouillage, ne dessine pas ces icônes
+import QtQuick.Controls.Basic
 
 // Icône teintée aux couleurs Nashi. Les noms symboliques connus sont
 // dessinés par les glyphes au trait de la maquette, pas par Breeze.

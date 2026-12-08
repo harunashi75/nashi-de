@@ -334,4 +334,6 @@ target_compile_definitions(tst_lockscreen PRIVATE
 )
 add_dependencies(tst_lockscreen nashilock)
 add_test(NAME lockscreen COMMAND tst_lockscreen)
-set_tests_properties(lockscreen PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LANGUAGE=fr;LC_ALL=C.UTF-8")
+# Le style que la session impose, et que KScreenLocker hérite
+set_tests_properties(lockscreen PROPERTIES ENVIRONMENT
+    "QT_QPA_PLATFORM=offscreen;LANGUAGE=fr;LC_ALL=C.UTF-8;QT_QUICK_CONTROLS_STYLE=org.kde.desktop")

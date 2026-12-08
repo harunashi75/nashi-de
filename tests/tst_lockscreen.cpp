@@ -89,6 +89,20 @@ private slots:
         QVERIFY(!password->isVisible());
         grab(view, u"lock-repos"_s);
 
+        // L'icône de l'avatar est réellement dessinée, pas une case vide
+        auto *icon = root->findChild<QQuickItem *>(u"avatarIcon"_s);
+        QVERIFY(icon);
+        QTRY_VERIFY([&] {
+            const QImage screen = view.grabWindow();
+            const QRect area = icon->mapRectToScene(icon->boundingRect()).toRect();
+            const QRgb background = screen.pixel(area.topLeft());
+            for (int y = area.top(); y <= area.bottom(); ++y)
+                for (int x = area.left(); x <= area.right(); ++x)
+                    if (qAbs(qBlue(screen.pixel(x, y)) - qBlue(background)) > 60)
+                        return true;
+            return false;
+        }());
+
         // Taper directement : le premier caractère n'est pas perdu
         for (const char key : QByteArray("abc"))
             QTest::keyClick(&view, key);

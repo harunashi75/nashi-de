@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Nashi OS
+Description=Écran de démarrage et d'arrêt de Nashi OS
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/nashi
+ScriptFile=/usr/share/plymouth/themes/nashi/nashi.script

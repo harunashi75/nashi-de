@@ -1,5 +1,8 @@
 # Clé live : session « nashi » ouverte au démarrage, sans mot de passe.
 # Retiré par nashi-install du système installé.
+[general]
+service = "nashi-greeter"
+
 [terminal]
 vt = 1
 

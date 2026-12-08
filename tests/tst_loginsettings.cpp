@@ -86,10 +86,23 @@ private slots:
         QVERIFY(toml.contains("[initial_session]\ncommand = \"env XDG_SESSION_TYPE=wayland "
                               "XDG_SESSION_DESKTOP=nashi XDG_CURRENT_DESKTOP=Nashi:KDE /bin/sh\"\n"
                               "user = \"haru\""));
+        QVERIFY(toml.startsWith("# ") && toml.contains("[general]\nservice = \"nashi-greeter\"\n"));
 
         login.set(u"autologinUser"_s, QString());
         login.apply();
         QVERIFY(!QFile::exists(paths.directory + u"/nashi.toml"_s));
+    }
+
+    // Sans « service », greetd prend son propre PAM : KWallet resterait fermé
+    void everyConfigurationUsesNashiPam()
+    {
+        for (const auto *file : { "apps/greeter/greetd.toml.in", "apps/install/nashi-install-run",
+                                  "packaging/iso/airootfs/etc/greetd/nashi.toml" }) {
+            const QByteArray text = content(QStringLiteral(NASHI_SOURCE_DIR "/") + QLatin1StringView(file));
+            QVERIFY2(text.contains("nashi-greeter\"") || text.contains("nashi-greeter\\\""), file);
+            QVERIFY2(text.contains("[general]\nservice = "), file);
+        }
+        QVERIFY(QFile::exists(QStringLiteral(NASHI_SOURCE_DIR "/apps/greeter/nashi-greeter.pam")));
     }
 
     void greeterChoicesAndWallpaper()

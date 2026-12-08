@@ -17,17 +17,16 @@ du code, de la compilation, des tests (8 suites réussies) et des journaux.
 
 ## Par où commencer
 
-Le code de la phase 1 est fait ; il reste des essais sur du vrai matériel
-et dans une vraie session Nashi.
+Mise à jour le 2026-12-08.
 
-1. Essais matériels de la phase 1 : clé USB réelle (montage, montage
-   automatique, éjection), veille et réveil, écran branché à chaud,
-   appairage Bluetooth, Wi-Fi et imprimante quand une machine
-   en a.
-2. Une semaine d'usage réel, en notant chaque retour dans le journal.
-3. Phase 2 : mosaïque à la souris dans la session.
-4. Phase 3 : lister les dépendances (Ark compris), puis essai en machine
-   virtuelle sans `plasma-desktop`.
+1. ISO reconstruite sur le portable : session live, installation avec et sans
+   connexion automatique, déconnexion, ajout de `[nashi]`.
+2. Réglages › Démarrage avec le vrai `pkexec`.
+3. KWallet à la connexion avec Nashi Login Manager (écrit, à essayer).
+4. Une semaine d'usage réel, en notant chaque retour dans le journal.
+5. Essais matériels restants : veille et réveil, écran branché à chaud,
+   Bluetooth, imprimante, Disques et USB sur un vrai support.
+6. Signer les paquets avant de proposer Nashi à d'autres personnes.
 
 ## Phase 1 : utilisable tous les jours
 
@@ -122,7 +121,10 @@ et dans une vraie session Nashi.
       Session Nashi le 2026-12-05 : `GTK_USE_PORTAL=1` présent, portail KDE
       actif. Firefox confirmé à l'usage le 2026-12-05 : Ctrl+O ouvre la boîte
       KDE. Flatpak non installé ici, à essayer le jour où il l'est.
-- [x] **[T]** Trousseau KWallet déverrouillé à la connexion
+- [ ] **[T]** Trousseau KWallet déverrouillé à la connexion
+      — décoché le 2026-12-08 : l'essai ci-dessous datait de Plasma Login
+      Manager. Service PAM `nashi-greeter` écrit le 2026-12-08, à essayer sur
+      le portable.
       — le 2026-12-05, `pam_kwallet5` est dans le PAM de plasmalogin et
       `pam_kwallet_init` passe par l'autostart Nashi, désormais lancé en
       premier (phase 0). Vérifié le 2026-12-05 dans la session Nashi :
@@ -246,7 +248,8 @@ et dans une vraie session Nashi.
       applications X11 en dépendent, validé à l'usage)
 - [x] Écran de connexion : garder celui de KDE ou choisir un autre gestionnaire
       — décidé le 2026-12-05 : Nashi garde Plasma Login Manager pour le
-      moment. KDE l'a choisi pour remplacer SDDM, dont l'avenir est
+      moment (**remplacé le 2026-12-07** par Nashi Login Manager sur greetd,
+      voir phase 4). KDE l'a choisi pour remplacer SDDM, dont l'avenir est
       incertain ; Réglages › Démarrage le configure déjà par son assistant
       KAuth. À revoir si un autre gestionnaire devient nécessaire.
 - [x] Icônes et style Breeze : garder en dépendance ou créer un thème
@@ -354,10 +357,11 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
             la session
       - [ ] **[T]** Sur le portable : changer la connexion automatique, le
             fond et l'horloge depuis Réglages, puis redémarrer
-      - [ ] Boutons réseau et accessibilité de la maquette, ouverture de
-            KWallet à la connexion
-- [ ] **nashi-install** : installateur de Nashi OS sur disque, app Nashi
-      (pas Calamares). Première étape : choix de la langue
+      - [ ] Boutons réseau et accessibilité de la maquette
+- [x] **nashi-install** : installateur de Nashi OS sur disque, app Nashi
+      (pas Calamares) — écrit le 2026-12-06 (39d43d4, 9556a14, aff6c94 ;
+      `tst_install`)
+- [ ] **[T]** Installation complète sur le portable avec l'ISO actuelle
 - [x] Intégration continue : compilation et tests à chaque envoi
       (`.github/workflows/ci.yml`, conteneur Arch ; premier passage à
       vérifier sur GitHub après le premier envoi)
@@ -387,7 +391,8 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
       - [x] Sélecteur de fenêtres (cartes et boutons au clavier, noms
             lisibles) et menu du bureau (rôles de menu)
       - [ ] Reste : essai réel avec Orca (non fait)
-- [ ] Découper les gros fichiers (`terminalwindow.cpp`, `apps/files/qml/Main.qml`)
+- [ ] Découper les gros fichiers (`terminalwindow.cpp`, `apps/files/qml/Main.qml`,
+      `apps/media/qml/Main.qml`)
 - [ ] Mesurer la mémoire et le démarrage, surtout le fond animé WebEngine
 - [ ] Numéros de version et journal des changements
 

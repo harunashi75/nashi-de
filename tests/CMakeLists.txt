@@ -228,6 +228,7 @@ add_executable(tst_loginsettings tst_loginsettings.cpp
 )
 target_include_directories(tst_loginsettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
 target_link_libraries(tst_loginsettings PRIVATE nashi-greeter-logic Qt6::Test Qt6::Qml)
+target_compile_definitions(tst_loginsettings PRIVATE NASHI_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
 add_test(NAME loginsettings COMMAND tst_loginsettings)
 
 add_executable(tst_locksettings tst_locksettings.cpp

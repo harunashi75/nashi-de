@@ -15,8 +15,9 @@ used every day, but expect rough edges. Open an issue if you hit one.
 
 **Nashi DE**, the desktop: a top bar, a dock, an app launcher with search and
 calculator, quick panels (calendar, workspaces, clipboard history, session),
-notifications, a lock screen, an Alt+Tab switcher and touchpad gestures. KWin
-scripts bridge the shell to the compositor.
+notifications, a lock screen, a login screen (on top of `greetd`), a boot
+splash, an Alt+Tab switcher and touchpad gestures. KWin scripts bridge the
+shell to the compositor.
 
 **Apps**, all written for Nashi (no KDE or GNOME app is wrapped):
 
@@ -58,8 +59,8 @@ There is no download yet. Build the ISO on an Arch Linux machine with
 
     packaging/build-iso.sh
 
-It builds the `nashi-de-git` and `nashi-install-git` packages, a local
-pacman repository `[nashi]`, then the ISO in `packaging/out/iso`. It asks for
+It builds the `nashi-de-git`, `nashi-install-git` and `nashi-greeter-git`
+packages, a local pacman repository `[nashi]`, then the ISO in `packaging/out/iso`. It asks for
 `sudo` for the last step.
 
 Write the ISO to a USB key, boot the computer from it in **UEFI** mode, and
@@ -82,6 +83,14 @@ Add the `[nashi]` repository at the end of `/etc/pacman.conf`:
 
 Then run `sudo pacman -Syu nashi-de-git` and pick **Nashi DE** in the session
 list of your login screen. Later updates come with `sudo pacman -Syu`.
+
+To also use the Nashi login screen in place of your current one:
+
+    sudo pacman -S nashi-greeter-git
+    sudo systemctl enable --force nashi-login
+
+KWallet is unlocked at login when `kwallet-pam` is installed and the wallet
+has the same password as the account (not with automatic login).
 
 The packages are built and published by GitHub Actions on every push to
 `main`. They are not signed yet: pacman relies on HTTPS and on this GitHub
@@ -108,8 +117,8 @@ Run the tests with `ctest --test-dir build`. They run without a display.
 | `src/`, `ui/` | The desktop shell (C++ and QML) |
 | `kit/` | NashiKit: the shared QML controls, theme and translation loader |
 | `apps/` | One folder per app |
-| `kwin/`, `session/` | KWin script, session start and supervisor |
-| `style/`, `data/` | Qt style, icon theme, colors, lock screen |
+| `kwin/`, `session/` | KWin scripts, session start and supervisor |
+| `style/`, `data/` | Qt style, icon theme, colors, lock screen, boot splash |
 | `packaging/` | PKGBUILD, the live ISO profile and the build script |
 | `tests/` | Qt Test suites |
 | `i18n/` and `apps/*/i18n/` | Translation catalogs |
@@ -117,8 +126,9 @@ Run the tests with `ctest --test-dir build`. They run without a display.
 ## Status and plans
 
 [ROADMAP.md](ROADMAP.md) (in French) is the working list: what is done, what
-was tested on real hardware, and what is next. Next up: hosting a signed
-package repository, accessibility, and measuring startup and memory.
+was tested on real hardware, and what is next. Next up: testing the new ISO
+on real hardware, signing the packages, accessibility, and measuring startup
+and memory.
 
 ## License
 

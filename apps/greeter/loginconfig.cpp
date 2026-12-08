@@ -214,6 +214,7 @@ QString apply(const QByteArray &request, const Paths &paths)
         + GreeterLogic::shellQuoted(GreeterLogic::sessionEnvironment(*autologinSession))
         + GreeterLogic::shellQuoted(autologinSession->command);
     const QString toml = u"# Écrit par Nashi Settings (connexion automatique)\n"
+                         "[general]\nservice = \"nashi-greeter\"\n\n"
                          "[terminal]\nvt = 1\n\n"
                          "[default_session]\ncommand = %1\nuser = \"greeter\"\n\n"
                          "[initial_session]\ncommand = %2\nuser = %3\n"_s

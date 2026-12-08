@@ -50,5 +50,9 @@ install(FILES "${CMAKE_CURRENT_BINARY_DIR}/nashi-login.service"
 install(TARGETS nashi-login-config RUNTIME DESTINATION ${CMAKE_INSTALL_LIBEXECDIR} COMPONENT nashi-greeter)
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.nashi.login.policy"
     DESTINATION ${CMAKE_INSTALL_DATADIR}/polkit-1/actions COMPONENT nashi-greeter)
+# PAM ne lit rien sous /usr/local : dossier fixe quel que soit le préfixe
+set(NASHI_PAM_DIR "/usr/lib/pam.d" CACHE PATH "Dossier des services PAM fournis par les paquets")
+install(FILES nashi-greeter.pam
+    DESTINATION ${NASHI_PAM_DIR} RENAME nashi-greeter COMPONENT nashi-greeter)
 install(FILES nashi-greeter.tmpfiles
     DESTINATION lib/tmpfiles.d RENAME nashi-greeter.conf COMPONENT nashi-greeter)

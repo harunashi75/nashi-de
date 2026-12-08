@@ -418,7 +418,10 @@ Use=true"
     if [[ ${config[AUTOLOGIN]} == 1 ]]; then
         # initial_session : une fois par démarrage ; après une
         # déconnexion, l'écran de connexion revient
-        write "$TARGET/etc/greetd/nashi.toml" "[terminal]
+        write "$TARGET/etc/greetd/nashi.toml" "[general]
+service = \"nashi-greeter\"
+
+[terminal]
 vt = 1
 
 [default_session]

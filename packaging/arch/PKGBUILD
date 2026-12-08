@@ -90,7 +90,7 @@ package_nashi-install-git() {
 package_nashi-greeter-git() {
   pkgdesc='Nashi Login Manager (greetd greeter)'
   depends=(nashi-de-git greetd kwin qt6-declarative dbus polkit)
-  optdepends=()
+  optdepends=('kwallet-pam: unlock KWallet at login')
   provides=(nashi-greeter greetd-greeter)
   conflicts=(nashi-greeter)
   cd "$srcdir/$_pkgname"

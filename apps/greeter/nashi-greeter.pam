@@ -1,0 +1,16 @@
+#%PAM-1.0
+# PAM de Nashi Login Manager, désigné par « service » dans la configuration
+# de greetd. Celui du paquet greetd (Arch), plus le déverrouillage de
+# KWallet comme dans Plasma Login Manager. Pour le changer, le copier dans
+# /etc/pam.d/nashi-greeter.
+
+auth       required     pam_securetty.so
+auth       requisite    pam_nologin.so
+auth       include      system-local-login
+# « - » : ignoré sans erreur si kwallet-pam n'est pas installé
+-auth      optional     pam_kwallet5.so
+
+account    include      system-local-login
+
+session    include      system-local-login
+-session   optional     pam_kwallet5.so auto_start

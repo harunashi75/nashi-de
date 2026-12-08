@@ -166,10 +166,14 @@ Des touches déjà prises sont refusées : les retirer d’abord de l’autre ac
 - **Sélecteur de fichiers** : la session exporte `GTK_USE_PORTAL=1`.
   Firefox et les applications GTK ouvrent ainsi le sélecteur de KDE, comme
   les Flatpak. Une valeur déjà définie est conservée.
-- **Portefeuille KWallet** : le module PAM `pam_kwallet5` de l'écran de
-  connexion le déverrouille quand son mot de passe est celui de la session.
-  Nashi lance `pam_kwallet_init` en premier parmi les applications au
-  démarrage. Pour vérifier :
+- **Portefeuille KWallet** : il se déverrouille à la connexion si le PAM de
+  l'écran de connexion charge `pam_kwallet5` et si son mot de passe est celui
+  du compte. Nashi Login Manager le fait par son service PAM `nashi-greeter`
+  (`/usr/lib/pam.d`, paquet `kwallet-pam` requis). Avec la connexion
+  automatique, aucun mot de passe n'est saisi : KWallet le demande à la
+  première utilisation. Nashi lance
+  `pam_kwallet_init` en premier parmi les applications au démarrage. Pour
+  vérifier :
   `qdbus6 org.kde.kwalletd6 /modules/kwalletd6 org.kde.KWallet.isOpen kdewallet`.
 - **Saisie japonaise** : choisir fcitx5 dans Nashi Settings → Clavier et
   souris → Méthode de saisie. KWin le lance, et les applications Wayland l'utilisent
@@ -391,12 +395,26 @@ par défaut celui de `plasma-desktop` et, sans lui, affiche son écran de
 secours (fond bleu), vu sur du matériel réel sans `plasma-desktop`. Il suit
 la maquette « Nashi Lock » ; ses boutons réseau et alimentation viennent du
 module QML `org.nashi.lock` (`data/lockscreen/module`), sans lequel le
-déverrouillage fonctionne quand même (`tst_lockscreen`). L'écran
-de connexion reste celui de KDE (Plasma Login Manager). Son fond est celui du
-bureau Nashi (`NWallpaper.qml`), ou l'image choisie dans **Énergie**. Ils se règlent dans
-Nashi Settings : l'écran de connexion (connexion automatique, compte et session
-proposés, horloge, fond) dans **Démarrage**, le verrouillage et son fond
-dans **Énergie**.
+déverrouillage fonctionne quand même (`tst_lockscreen`). Son fond est celui
+du bureau Nashi (`NWallpaper.qml`), ou l'image choisie dans **Nashi Settings →
+Énergie**, où se règle aussi le verrouillage.
+
+L'écran de connexion est **Nashi Login Manager** (`apps/greeter`, paquet
+`nashi-greeter-git`), au-dessus de `greetd`, qui vérifie le mot de passe et
+ouvre la session. L'ISO et l'installateur l'activent. Sur une Arch déjà
+installée :
+
+    sudo pacman -S nashi-greeter-git
+    sudo systemctl enable --force nashi-login
+
+puis redémarrer. `--force` remplace le gestionnaire de connexion déjà activé.
+En cas de problème, ouvrir un autre terminal (**Ctrl+Alt+F3**) et réactiver
+l'ancien avec `sudo systemctl enable --force <service>`.
+
+La connexion automatique, le compte et la session proposés, l'horloge et le
+fond se règlent dans **Nashi Settings → Démarrage**. Ils sont écrits dans
+`/etc/greetd` par `nashi-login-config`, après le mot de passe demandé par
+polkit. Changer d'utilisateur sans fermer la session n'est pas possible.
 
 Le menu **Session** propose le verrouillage, la veille et l’hibernation
 selon les capacités annoncées par le système. KScreenLocker applique les

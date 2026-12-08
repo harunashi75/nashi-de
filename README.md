@@ -74,10 +74,18 @@ anything is written. Secure Boot must be off.
 
 ### On an existing Arch system
 
-    packaging/build-iso.sh --repo-only
+Add the `[nashi]` repository at the end of `/etc/pacman.conf`:
 
-builds the `[nashi]` repository without the ISO. Install `nashi-de-git` from
-it, then pick **Nashi DE** in the session list of your login screen.
+    [nashi]
+    SigLevel = Optional TrustAll
+    Server = https://github.com/harunashi75/nashi-de/releases/download/repo
+
+Then run `sudo pacman -Syu nashi-de-git` and pick **Nashi DE** in the session
+list of your login screen. Later updates come with `sudo pacman -Syu`.
+
+The packages are built and published by GitHub Actions on every push to
+`main`. They are not signed yet: pacman relies on HTTPS and on this GitHub
+account.
 
 ### From source
 

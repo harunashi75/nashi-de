@@ -320,10 +320,25 @@ remove_live_parts() {
     fi
 }
 
+# Mises à jour : le trousseau de pacman (celui du live reste en mémoire)
+# et le dépôt [nashi], que publie .github/workflows/ci.yml
+configure_pacman() {
+    in_target pacman-key --init
+    in_target pacman-key --populate archlinux
+    if (( dry_run )); then
+        log "(essai) ajouter [nashi] à $TARGET/etc/pacman.conf"
+    elif ! grep -q '^\[nashi\]' "$TARGET/etc/pacman.conf"; then
+        printf '\n[nashi]\nSigLevel = Optional TrustAll\nServer = %s\n' \
+            https://github.com/harunashi75/nashi-de/releases/download/repo \
+            >> "$TARGET/etc/pacman.conf"
+    fi
+}
+
 configure_system() {
     current_step=system
     event "step system"
     remove_live_parts
+    configure_pacman
 
     local hostname=${config[HOSTNAME]} locale=${config[LOCALE]}
     local layout=${config[KEYMAP_LAYOUT]} variant=${config[KEYMAP_VARIANT]:-}

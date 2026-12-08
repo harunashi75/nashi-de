@@ -7,10 +7,15 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Chaque lundi : recompiler contre le Qt et les KDE Frameworks du moment
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Jamais sur main : une publication interrompue laisserait le dépôt bancal
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -60,3 +65,53 @@ jobs:
 
       - name: PKGBUILD
         run: bash -n packaging/arch/PKGBUILD
+
+  # Dépôt pacman [nashi] : les paquets sont les fichiers de la version
+  # GitHub « repo », que pacman télécharge directement
+  publish:
+    needs: [build, scripts]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+
+    steps:
+      - name: Outils
+        run: pacman -Syu --noconfirm --needed base-devel git github-cli
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Paquets
+        run: |
+          # Une recompilation du même commit doit rester une mise à jour
+          sed -i "s/^pkgrel=.*/pkgrel=$GITHUB_RUN_NUMBER/" packaging/arch/PKGBUILD
+          # makepkg refuse root
+          useradd -m builder
+          echo 'builder ALL=(ALL) NOPASSWD: /usr/bin/pacman' > /etc/sudoers.d/builder
+          chown -R builder .
+          sudo -u builder packaging/build-iso.sh --repo-only
+
+      - name: Publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cd packaging/out/repo/x86_64
+          gh release view repo >/dev/null 2>&1 || gh release create repo \
+            --latest=false --title 'Dépôt pacman [nashi]' \
+            --notes 'Paquets publiés automatiquement. Voir le README.'
+          # nashi.db est un lien vers l'archive : publier son contenu
+          mkdir upload
+          cp ./*.pkg.tar.zst upload/
+          cp -L nashi.db nashi.files upload/
+          # Les paquets d'abord, la base ensuite, les anciens en dernier
+          gh release upload repo upload/*.pkg.tar.zst --clobber
+          gh release upload repo upload/nashi.db upload/nashi.files --clobber
+          gh release view repo --json assets --jq '.assets[].name' |
+            while read -r name; do
+              [ -e "upload/$name" ] || gh release delete-asset repo "$name" --yes
+            done

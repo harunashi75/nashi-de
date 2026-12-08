@@ -221,13 +221,13 @@ target_include_directories(tst_autostartsettings PRIVATE ${PROJECT_SOURCE_DIR}/a
 target_link_libraries(tst_autostartsettings PRIVATE Qt6::Test Qt6::Qml KF6::ConfigCore KF6::Service)
 add_test(NAME autostartsettings COMMAND tst_autostartsettings)
 
-# Assistant KAuth de Plasma Login Manager simulé
+# Écran de connexion : nashi-login-config appelé sans pkexec
 add_executable(tst_loginsettings tst_loginsettings.cpp
     ${PROJECT_SOURCE_DIR}/apps/settings/loginsettings.cpp
     ${PROJECT_SOURCE_DIR}/apps/settings/loginsettings.h
 )
 target_include_directories(tst_loginsettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
-target_link_libraries(tst_loginsettings PRIVATE Qt6::Test Qt6::DBus Qt6::Gui Qt6::Qml KF6::ConfigCore KF6::CoreAddons KF6::AuthCore)
+target_link_libraries(tst_loginsettings PRIVATE nashi-greeter-logic Qt6::Test Qt6::Qml)
 add_test(NAME loginsettings COMMAND tst_loginsettings)
 
 add_executable(tst_locksettings tst_locksettings.cpp

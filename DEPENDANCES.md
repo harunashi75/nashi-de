@@ -20,7 +20,7 @@ KDE Frameworks 6.32.
 | `qt6-base` (≥ 6.5) | Core, Gui, Widgets, DBus, Concurrent, Network |
 | `qt6-declarative` | Quick, QuickControls2, Qml |
 | `qt6-tools` | LinguistTools : compilation des traductions (`lrelease`, `lupdate`) |
-| `kconfig`, `kcoreaddons`, `kservice`, `kio`, `kglobalaccel`, `kguiaddons`, `kauth`, `solid` | KDE Frameworks |
+| `kconfig`, `kcoreaddons`, `kservice`, `kio`, `kglobalaccel`, `kguiaddons`, `solid` | KDE Frameworks |
 | `libkscreen` | écrans (shell et Réglages › Affichage) |
 | `layer-shell-qt` | dock, panneaux et lanceur ; module QML chargé au lancement, cherché par CMake pour qu'un oubli bloque la compilation |
 | `libcups` (paquet `cups` sur Arch) | Réglages › Imprimantes |
@@ -68,8 +68,7 @@ Qt Test, fourni par `qt6-base`.
 | `pipewire` | pas de partage d'écran |
 | `plasma-workspace` | pas de `xembedsniproxy` (icônes XEmbed des vieilles applications X11) ni de `plasma-integration` (`QT_QPA_PLATFORMTHEME=kde` : couleurs et dialogues KDE dans les applications tierces) |
 | `qqc2-desktop-style` | `QT_QUICK_CONTROLS_STYLE=org.kde.desktop` sans effet pour les applications Kirigami tierces (tiré par `plasma-integration`) |
-| `plasma-login-manager` | un autre gestionnaire de connexion convient ; Réglages › Démarrage › Écran de connexion ne fonctionne qu'avec lui (assistant KAuth `org.kde.kcontrol.kcmplasmalogin`). **Tire `plasma-workspace`** |
-| `greetd` (tiré par le paquet `nashi-greeter-git`) | pas de Nashi Login Manager ; un autre gestionnaire de connexion convient |
+| `greetd` (tiré par le paquet `nashi-greeter-git`) | pas de Nashi Login Manager ; un autre gestionnaire de connexion convient, mais Réglages › Démarrage › Écran de connexion ne règle que celui de Nashi |
 | `plymouth` | pas d'écran de démarrage et d'arrêt Nashi (`nashi-boot-splash enable`) |
 | `networkmanager` (`nmcli`) | pas de réseau ni de Wi-Fi dans le shell et Réglages ; VPN : modules `networkmanager-openvpn`, etc. |
 | `bluez` | pas de Bluetooth |
@@ -92,27 +91,25 @@ couleurs, le style Qt et le thème d'icônes Nashi sont installés par Nashi.
 
 - `plasma-desktop` : **aucune** dépendance de Nashi ne le demande.
 - `plasma-workspace` n'est demandé ni par Nashi, ni par KWin, ni par
-  KScreenLocker. Il arrive par trois paquets facultatifs : `powerdevil`,
-  `xdg-desktop-portal-kde` et `plasma-login-manager`.
+  KScreenLocker. Il arrive par deux paquets facultatifs : `powerdevil` et
+  `xdg-desktop-portal-kde`.
 - `libplasma` et `plasma-activities` arrivent par KWin, KScreenLocker et
   PowerDevil : ce sont des bibliothèques, pas le bureau.
 
 Une installation sans `plasma-desktop` est donc possible avec toutes les
 fonctions. Une installation sans `plasma-workspace` est possible aussi, en
-perdant l'énergie, le partage d'écran par le portail KDE et la page Écran de
-connexion.
+perdant l'énergie et le partage d'écran par le portail KDE.
 
 ## Paquets d'une installation complète
 
     sudo pacman -S --needed cmake pkgconf python qt6-base qt6-declarative qt6-tools \
         qt6-svg qt6-webengine qt6-multimedia qt6-multimedia-ffmpeg \
         kconfig kcoreaddons kservice kio kio-extras kglobalaccel kguiaddons \
-        kauth solid kcolorscheme libkscreen layer-shell-qt \
+        solid kcolorscheme libkscreen layer-shell-qt \
         kwin kscreenlocker polkit-kde-agent powerdevil \
         xdg-desktop-portal-kde xorg-xwayland pipewire libpulse \
         networkmanager bluez udisks2 accountsservice cups libarchive \
         libvterm pacman-contrib kwallet-pam ttf-ubuntu-font-family
 
 Sans Plasma : retirer `powerdevil` et `xdg-desktop-portal-kde`, ajouter
-`xdg-desktop-portal-gtk`, et utiliser un autre gestionnaire de connexion
-que `plasma-login-manager`.
+`xdg-desktop-portal-gtk`.

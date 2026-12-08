@@ -15,7 +15,7 @@ license=(GPL-3.0-or-later)
 options=(!debug)
 depends=(
   qt6-base qt6-declarative qt6-svg
-  kconfig kcoreaddons kservice kio kglobalaccel kguiaddons kauth solid
+  kconfig kcoreaddons kservice kio kglobalaccel kguiaddons solid
   libkscreen layer-shell-qt
   kwin kscreenlocker polkit-kde-agent
   cups libarchive libvterm libpulse
@@ -89,7 +89,7 @@ package_nashi-install-git() {
 # service nashi-login n'est pas activé.
 package_nashi-greeter-git() {
   pkgdesc='Nashi Login Manager (greetd greeter)'
-  depends=(nashi-de-git greetd kwin qt6-declarative dbus)
+  depends=(nashi-de-git greetd kwin qt6-declarative dbus polkit)
   optdepends=()
   provides=(nashi-greeter greetd-greeter)
   conflicts=(nashi-greeter)

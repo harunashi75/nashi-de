@@ -31,7 +31,7 @@ jobs:
             qt6-base qt6-declarative qt6-tools qt6-svg qt6-webengine \
             qt6-multimedia qt6-multimedia-ffmpeg \
             kconfig kcoreaddons kservice kio kglobalaccel kguiaddons \
-            kauth kcolorscheme solid libkscreen layer-shell-qt \
+            kcolorscheme solid libkscreen layer-shell-qt \
             cups libarchive libvterm libpulse \
             dbus polkit mesa
 

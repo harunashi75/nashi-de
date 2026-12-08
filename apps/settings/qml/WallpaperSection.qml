@@ -196,7 +196,7 @@ ColumnLayout {
 
         Repeater {
             model: [
-                { color: "transparent", label: qsTr("Fond Nashi fixe") },
+                { color: "transparent", label: "Nashi" },
                 { color: "#235b62", label: qsTr("Océan") },
                 { color: "#784b58", label: qsTr("Crépuscule") },
                 { color: "#426953", label: qsTr("Forêt") }

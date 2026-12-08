@@ -18,6 +18,8 @@ Greeter::Greeter(const Options &options, QObject *parent)
     if (passwd.open(QIODevice::ReadOnly))
         m_users = GreeterLogic::parseUsers(passwd.readAll());
     m_sessions = GreeterLogic::readSessions(options.sessionDirectories);
+    if (!options.configDirectory.isEmpty())
+        m_settings = LoginConfig::read({ options.configDirectory, options.passwdPath, options.sessionDirectories, {} });
 
     if (options.socketPath.isEmpty())
         return;
@@ -57,7 +59,8 @@ QStringList Greeter::sessionNames() const
 
 int Greeter::lastUser() const
 {
-    const QString login = QSettings(m_options.statePath, QSettings::IniFormat).value(u"user"_s).toString();
+    const QString login = !m_settings.preselectedUser.isEmpty() ? m_settings.preselectedUser
+        : QSettings(m_options.statePath, QSettings::IniFormat).value(u"user"_s).toString();
     const auto found = std::find_if(m_users.begin(), m_users.end(),
         [&](const auto &user) { return user.login == login; });
     return found == m_users.end() ? 0 : int(found - m_users.begin());
@@ -65,10 +68,16 @@ int Greeter::lastUser() const
 
 int Greeter::lastSession() const
 {
-    const QString id = QSettings(m_options.statePath, QSettings::IniFormat).value(u"session"_s).toString();
+    const QString id = !m_settings.preselectedSession.isEmpty() ? m_settings.preselectedSession
+        : QSettings(m_options.statePath, QSettings::IniFormat).value(u"session"_s).toString();
     const auto found = std::find_if(m_sessions.begin(), m_sessions.end(),
         [&](const auto &session) { return session.id == id; });
     return found == m_sessions.end() ? 0 : int(found - m_sessions.begin());
+}
+
+QUrl Greeter::wallpaper() const
+{
+    return m_settings.wallpaper.isEmpty() ? QUrl() : QUrl::fromLocalFile(m_settings.wallpaper);
 }
 
 void Greeter::login(int user, int session, const QString &password)

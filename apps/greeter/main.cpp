@@ -32,6 +32,7 @@ int main(int argc, char *argv[])
         u"/etc/passwd"_s,
         { u"/usr/local/share/wayland-sessions"_s, u"/usr/share/wayland-sessions"_s },
         demo ? u"/dev/null"_s : u"/var/cache/nashi-greeter/state.ini"_s,
+        LoginConfig::systemPaths().directory,
     };
     // Sans greetd, ne jamais retomber en silence sur le faux mot de passe
     if (!demo && options.socketPath.isEmpty()) {

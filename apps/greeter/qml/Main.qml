@@ -41,6 +41,13 @@ Window {
     NWallpaper {
         anchors.fill: parent
     }
+    // Illisible : le fond Nashi reste visible dessous
+    Image {
+        anchors.fill: parent
+        source: window.greeter.wallpaper
+        fillMode: Image.PreserveAspectCrop
+        asynchronous: true
+    }
 
     // Marque
     Row {
@@ -121,12 +128,14 @@ Window {
 
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
+            visible: window.greeter.showClock
             text: Qt.formatTime(clock.now, "HH:mm")
             color: window.ink
             font { pixelSize: window.compact ? 52 : 72; weight: Font.Light }
         }
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
+            visible: window.greeter.showClock
             readonly property string day: Qt.locale().toString(clock.now, qsTr("dddd d MMMM"))
             text: day.charAt(0).toUpperCase() + day.slice(1)
             color: "#f0edf8"

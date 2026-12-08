@@ -347,7 +347,13 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
             `tst_greeter`, fichiers produits relus ; ISO pas reconstruite)
       - [ ] **[T]** ISO reconstruite sur le portable : session live,
             installation avec et sans connexion automatique, déconnexion
-      - [ ] Réglages › Démarrage adapté (il ne règle que Plasma Login Manager)
+      - [x] Réglages › Démarrage sur greetd (`nashi-login-config` avec
+            `pkexec`), Plasma Login Manager abandonné — fait le 2026-12-08
+            (`tst_loginsettings`, jamais essayé avec le vrai `pkexec`).
+            Retirés : réouverture après déconnexion, copie des réglages de
+            la session
+      - [ ] **[T]** Sur le portable : changer la connexion automatique, le
+            fond et l'horloge depuis Réglages, puis redémarrer
       - [ ] Boutons réseau et accessibilité de la maquette, ouverture de
             KWallet à la connexion
 - [ ] **nashi-install** : installateur de Nashi OS sur disque, app Nashi

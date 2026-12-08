@@ -246,133 +246,133 @@
 <context>
     <name>AccountSettings</name>
     <message>
-        <location filename="../accountsettings.cpp" line="169"/>
+        <location filename="../accountsettings.cpp" line="170"/>
         <source>Autorisation refusée : il faut le mot de passe d’un administrateur.</source>
         <translation>Permission denied: an administrator password is required.</translation>
     </message>
     <message>
-        <location filename="../accountsettings.cpp" line="171"/>
+        <location filename="../accountsettings.cpp" line="172"/>
         <source>Ce nom d’utilisateur est déjà pris.</source>
         <translation>This username is already taken.</translation>
     </message>
     <message>
-        <location filename="../accountsettings.cpp" line="173"/>
+        <location filename="../accountsettings.cpp" line="174"/>
         <source>Ce compte n’existe plus.</source>
         <translation>This account no longer exists.</translation>
     </message>
     <message>
-        <location filename="../accountsettings.cpp" line="176"/>
+        <location filename="../accountsettings.cpp" line="177"/>
         <source>Le service des comptes (AccountsService) ne répond pas.</source>
         <translation>The accounts service (AccountsService) is not responding.</translation>
     </message>
     <message>
-        <location filename="../accountsettings.cpp" line="180"/>
+        <location filename="../accountsettings.cpp" line="181"/>
         <source>Impossible de changer le nom.</source>
         <translation>Couldn&apos;t change the name.</translation>
     </message>
     <message>
-        <location filename="../accountsettings.cpp" line="180"/>
+        <location filename="../accountsettings.cpp" line="181"/>
         <source>Impossible de changer le nom : %1</source>
         <translation>Couldn&apos;t change the name: %1</translation>
     </message>
     <message>
-        <location filename="../accountsettings.cpp" line="181"/>
+        <location filename="../accountsettings.cpp" line="182"/>
         <source>Impossible de changer le mot de passe.</source>
         <translation>Couldn&apos;t change the password.</translation>
     </message>
     <message>
-        <location filename="../accountsettings.cpp" line="181"/>
+        <location filename="../accountsettings.cpp" line="182"/>
         <source>Impossible de changer le mot de passe : %1</source>
         <translation>Couldn&apos;t change the password: %1</translation>
     </message>
     <message>
-        <location filename="../accountsettings.cpp" line="182"/>
+        <location filename="../accountsettings.cpp" line="183"/>
         <source>Impossible de changer le type de compte.</source>
         <translation>Couldn&apos;t change the account type.</translation>
     </message>
     <message>
-        <location filename="../accountsettings.cpp" line="182"/>
+        <location filename="../accountsettings.cpp" line="183"/>
         <source>Impossible de changer le type de compte : %1</source>
         <translation>Couldn&apos;t change the account type: %1</translation>
     </message>
     <message>
-        <location filename="../accountsettings.cpp" line="183"/>
+        <location filename="../accountsettings.cpp" line="184"/>
         <source>Impossible de changer la photo.</source>
         <translation>Couldn&apos;t change the picture.</translation>
     </message>
     <message>
-        <location filename="../accountsettings.cpp" line="183"/>
+        <location filename="../accountsettings.cpp" line="184"/>
         <source>Impossible de changer la photo : %1</source>
         <translation>Couldn&apos;t change the picture: %1</translation>
     </message>
     <message>
-        <location filename="../accountsettings.cpp" line="184"/>
+        <location filename="../accountsettings.cpp" line="185"/>
         <source>Impossible de créer le compte.</source>
         <translation>Couldn&apos;t create the account.</translation>
     </message>
     <message>
-        <location filename="../accountsettings.cpp" line="184"/>
+        <location filename="../accountsettings.cpp" line="185"/>
         <source>Impossible de créer le compte : %1</source>
         <translation>Couldn&apos;t create the account: %1</translation>
     </message>
     <message>
-        <location filename="../accountsettings.cpp" line="185"/>
+        <location filename="../accountsettings.cpp" line="186"/>
         <source>Impossible de supprimer le compte.</source>
         <translation>Couldn&apos;t delete the account.</translation>
     </message>
     <message>
-        <location filename="../accountsettings.cpp" line="185"/>
+        <location filename="../accountsettings.cpp" line="186"/>
         <source>Impossible de supprimer le compte : %1</source>
         <translation>Couldn&apos;t delete the account: %1</translation>
     </message>
     <message>
-        <location filename="../accountsettings.cpp" line="187"/>
+        <location filename="../accountsettings.cpp" line="188"/>
         <source>Échec.</source>
         <translation>Failed.</translation>
     </message>
     <message>
-        <location filename="../accountsettings.cpp" line="187"/>
+        <location filename="../accountsettings.cpp" line="188"/>
         <source>Échec : %1</source>
         <translation>Failed: %1</translation>
     </message>
     <message>
-        <location filename="../accountsettings.cpp" line="200"/>
-        <location filename="../accountsettings.cpp" line="246"/>
+        <location filename="../accountsettings.cpp" line="201"/>
+        <location filename="../accountsettings.cpp" line="247"/>
         <source>Impossible de chiffrer le mot de passe.</source>
         <translation>Couldn&apos;t encrypt the password.</translation>
     </message>
     <message>
-        <location filename="../accountsettings.cpp" line="215"/>
+        <location filename="../accountsettings.cpp" line="216"/>
         <source>Impossible de lire cette image.</source>
         <translation>Couldn&apos;t read this image.</translation>
     </message>
     <message>
-        <location filename="../accountsettings.cpp" line="230"/>
+        <location filename="../accountsettings.cpp" line="231"/>
         <source>Impossible de préparer la photo.</source>
         <translation>Couldn&apos;t prepare the picture.</translation>
     </message>
     <message>
-        <location filename="../accountsettings.cpp" line="265"/>
+        <location filename="../accountsettings.cpp" line="266"/>
         <source>Le compte de la session ne peut pas être supprimé.</source>
         <translation>The account of the current session can&apos;t be deleted.</translation>
     </message>
     <message>
-        <location filename="../accountsettings.cpp" line="278"/>
+        <location filename="../accountsettings.cpp" line="279"/>
         <source>Choisissez un nom d’utilisateur.</source>
         <translation>Choose a username.</translation>
     </message>
     <message>
-        <location filename="../accountsettings.cpp" line="280"/>
+        <location filename="../accountsettings.cpp" line="281"/>
         <source>32 caractères au plus.</source>
         <translation>32 characters at most.</translation>
     </message>
     <message>
-        <location filename="../accountsettings.cpp" line="282"/>
+        <location filename="../accountsettings.cpp" line="283"/>
         <source>Commencez par une lettre minuscule.</source>
         <translation>Start with a lowercase letter.</translation>
     </message>
     <message>
-        <location filename="../accountsettings.cpp" line="285"/>
+        <location filename="../accountsettings.cpp" line="286"/>
         <source>Lettres minuscules sans accent, chiffres, « - » et « _ » seulement.</source>
         <translation>Only unaccented lowercase letters, digits, “-” and “_”.</translation>
     </message>
@@ -656,59 +656,59 @@
 <context>
     <name>AutostartSettings</name>
     <message>
-        <location filename="../autostartsettings.cpp" line="135"/>
-        <location filename="../autostartsettings.cpp" line="141"/>
-        <location filename="../autostartsettings.cpp" line="246"/>
+        <location filename="../autostartsettings.cpp" line="134"/>
+        <location filename="../autostartsettings.cpp" line="140"/>
+        <location filename="../autostartsettings.cpp" line="245"/>
         <source>Entrée de démarrage inconnue.</source>
         <translation>Unknown startup entry.</translation>
     </message>
     <message>
-        <location filename="../autostartsettings.cpp" line="147"/>
+        <location filename="../autostartsettings.cpp" line="146"/>
         <source>Impossible de réactiver cette application.</source>
         <translation>Couldn&apos;t re-enable this application.</translation>
     </message>
     <message>
-        <location filename="../autostartsettings.cpp" line="156"/>
+        <location filename="../autostartsettings.cpp" line="155"/>
         <source>Impossible de désactiver cette application.</source>
         <translation>Couldn&apos;t disable this application.</translation>
     </message>
     <message>
-        <location filename="../autostartsettings.cpp" line="166"/>
+        <location filename="../autostartsettings.cpp" line="165"/>
         <source>Impossible d’enregistrer le réglage.</source>
         <translation>Couldn&apos;t save the setting.</translation>
     </message>
     <message>
-        <location filename="../autostartsettings.cpp" line="176"/>
+        <location filename="../autostartsettings.cpp" line="175"/>
         <source>Application introuvable.</source>
         <translation>Application not found.</translation>
     </message>
     <message>
-        <location filename="../autostartsettings.cpp" line="185"/>
+        <location filename="../autostartsettings.cpp" line="184"/>
         <source>Impossible d’ajouter cette application.</source>
         <translation>Couldn&apos;t add this application.</translation>
     </message>
     <message>
-        <location filename="../autostartsettings.cpp" line="204"/>
+        <location filename="../autostartsettings.cpp" line="203"/>
         <source>Fichier introuvable.</source>
         <translation>File not found.</translation>
     </message>
     <message>
-        <location filename="../autostartsettings.cpp" line="206"/>
+        <location filename="../autostartsettings.cpp" line="205"/>
         <source>Ce fichier n’est pas exécutable : rendez-le exécutable (chmod +x), puis ajoutez-le de nouveau.</source>
         <translation>This file isn&apos;t executable: make it executable (chmod +x), then add it again.</translation>
     </message>
     <message>
-        <location filename="../autostartsettings.cpp" line="227"/>
+        <location filename="../autostartsettings.cpp" line="226"/>
         <source>Impossible d’ajouter ce script.</source>
         <translation>Couldn&apos;t add this script.</translation>
     </message>
     <message>
-        <location filename="../autostartsettings.cpp" line="240"/>
+        <location filename="../autostartsettings.cpp" line="239"/>
         <source>Cette application vient du système : elle peut seulement être désactivée.</source>
         <translation>This application comes from the system: it can only be disabled.</translation>
     </message>
     <message>
-        <location filename="../autostartsettings.cpp" line="242"/>
+        <location filename="../autostartsettings.cpp" line="241"/>
         <source>Impossible de retirer cette application.</source>
         <translation>Couldn&apos;t remove this application.</translation>
     </message>
@@ -1466,22 +1466,22 @@
 <context>
     <name>GlobalShortcuts</name>
     <message>
-        <location filename="../globalshortcuts.cpp" line="68"/>
+        <location filename="../globalshortcuts.cpp" line="69"/>
         <source>Le service des raccourcis globaux ne répond pas.</source>
         <translation>The global shortcuts service is not responding.</translation>
     </message>
     <message>
-        <location filename="../globalshortcuts.cpp" line="164"/>
+        <location filename="../globalshortcuts.cpp" line="165"/>
         <source>Impossible de vérifier si ces touches sont libres.</source>
         <translation>Couldn&apos;t check whether these keys are free.</translation>
     </message>
     <message>
-        <location filename="../globalshortcuts.cpp" line="171"/>
+        <location filename="../globalshortcuts.cpp" line="172"/>
         <source>« %1 » est déjà utilisé par : %2 — %3.</source>
         <translation>“%1” is already used by: %2 — %3.</translation>
     </message>
     <message>
-        <location filename="../globalshortcuts.cpp" line="180"/>
+        <location filename="../globalshortcuts.cpp" line="181"/>
         <source>Le raccourci n’a pas pu être enregistré.</source>
         <translation>The shortcut couldn&apos;t be saved.</translation>
     </message>
@@ -1694,12 +1694,13 @@
 <context>
     <name>LoginSettings</name>
     <message>
-        <location filename="../loginsettings.cpp" line="58"/>
+        <location filename="../loginsettings.cpp" line="34"/>
         <source>autorisation refusée ou assistant indisponible</source>
         <translation>permission denied or helper unavailable</translation>
     </message>
     <message>
-        <location filename="../loginsettings.cpp" line="256"/>
+        <location filename="../loginsettings.cpp" line="125"/>
+        <location filename="../loginsettings.cpp" line="141"/>
         <source>Écran de connexion : %1.</source>
         <translation>Login screen: %1.</translation>
     </message>
@@ -3486,7 +3487,7 @@ Sent by Nashi Settings</translation>
     <message>
         <location filename="../qml/StartupPage.qml" line="107"/>
         <source>Application…</source>
-        <translation>Applying…</translation>
+        <translation>Application…</translation>
     </message>
     <message>
         <location filename="../qml/StartupPage.qml" line="111"/>
@@ -3505,8 +3506,17 @@ Sent by Nashi Settings</translation>
     </message>
     <message>
         <location filename="../qml/StartupPage.qml" line="133"/>
+        <source>L’écran de connexion Nashi n’est pas installé (paquet nashi-greeter-git).</source>
+        <translation>The Nashi login screen is not installed (nashi-greeter-git package).</translation>
+    </message>
+    <message>
+        <location filename="../qml/StartupPage.qml" line="231"/>
+        <source>Fond Nashi.</source>
+        <translation>Nashi background.</translation>
+    </message>
+    <message>
         <source>Plasma Login Manager n’est pas installé : ces réglages ne s’appliquent qu’à lui.</source>
-        <translation>Plasma Login Manager is not installed: these settings only apply to it.</translation>
+        <translation type="vanished">Plasma Login Manager is not installed: these settings only apply to it.</translation>
     </message>
     <message>
         <location filename="../qml/StartupPage.qml" line="144"/>
@@ -3540,126 +3550,116 @@ Sent by Nashi Settings</translation>
         <translation>Session opened automatically</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="194"/>
-        <location filename="../qml/StartupPage.qml" line="198"/>
         <source>Rouvrir la session après une déconnexion</source>
-        <translation>Log back in after logging out</translation>
+        <translation type="vanished">Log back in after logging out</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="195"/>
         <source>Sinon, l’écran de connexion s’affiche.</source>
-        <translation>Otherwise, the login screen is shown.</translation>
+        <translation type="vanished">Otherwise, the login screen is shown.</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="206"/>
-        <location filename="../qml/StartupPage.qml" line="209"/>
+        <location filename="../qml/StartupPage.qml" line="193"/>
+        <location filename="../qml/StartupPage.qml" line="196"/>
         <source>Compte proposé</source>
         <translation>Suggested account</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="210"/>
+        <location filename="../qml/StartupPage.qml" line="197"/>
         <source>Le dernier utilisé</source>
+        <translation>Last used</translation>
+    </message>
+    <message>
+        <location filename="../qml/StartupPage.qml" line="206"/>
+        <location filename="../qml/StartupPage.qml" line="209"/>
+        <source>Session proposée</source>
+        <translation>Suggested session</translation>
+    </message>
+    <message>
+        <location filename="../qml/StartupPage.qml" line="210"/>
+        <source>La dernière utilisée</source>
         <translation>Last used</translation>
     </message>
     <message>
         <location filename="../qml/StartupPage.qml" line="219"/>
         <location filename="../qml/StartupPage.qml" line="222"/>
-        <source>Session proposée</source>
-        <translation>Suggested session</translation>
-    </message>
-    <message>
-        <location filename="../qml/StartupPage.qml" line="223"/>
-        <source>La dernière utilisée</source>
-        <translation>Last used</translation>
-    </message>
-    <message>
-        <location filename="../qml/StartupPage.qml" line="232"/>
-        <location filename="../qml/StartupPage.qml" line="235"/>
         <source>Afficher l’horloge</source>
         <translation>Show the clock</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="243"/>
+        <location filename="../qml/StartupPage.qml" line="230"/>
         <source>Fond d’écran</source>
         <translation>Wallpaper</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="244"/>
         <source>Réglé dans KDE (couleur, image du jour…).</source>
-        <translation>Set in KDE (color, picture of the day…).</translation>
+        <translation type="vanished">Set in KDE (color, picture of the day…).</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="245"/>
         <source>Image choisie ailleurs : elle sera remplacée par le fond par défaut à l’enregistrement, sauf si vous la choisissez de nouveau.</source>
-        <translation>Image chosen elsewhere: it will be replaced by the default background when you save, unless you choose it again.</translation>
+        <translation type="vanished">Image chosen elsewhere: it will be replaced by the default background when you save, unless you choose it again.</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="247"/>
         <source>Fond par défaut de KDE.</source>
-        <translation>KDE default background.</translation>
+        <translation type="vanished">KDE default background.</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="254"/>
+        <location filename="../qml/StartupPage.qml" line="238"/>
         <source>Fond du bureau</source>
         <translation>Desktop wallpaper</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="258"/>
+        <location filename="../qml/StartupPage.qml" line="242"/>
         <source>Image…</source>
         <translation>Image…</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="263"/>
+        <location filename="../qml/StartupPage.qml" line="247"/>
         <source>Par défaut</source>
         <translation>Default</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="271"/>
         <source>Reprendre mes réglages</source>
-        <translation>Use my settings</translation>
+        <translation type="vanished">Use my settings</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="272"/>
         <source>Disposition du clavier, écrans, polices et lumière nocturne de votre session.</source>
-        <translation>Keyboard layout, screens, fonts and night light from your session.</translation>
+        <translation type="vanished">Keyboard layout, screens, fonts and night light from your session.</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="275"/>
         <source>Copier</source>
-        <translation>Copy</translation>
+        <translation type="vanished">Copy</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="290"/>
+        <location filename="../qml/StartupPage.qml" line="263"/>
         <source>Enregistrement…</source>
         <translation>Saving…</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="291"/>
+        <location filename="../qml/StartupPage.qml" line="264"/>
         <source>Le mot de passe d’un administrateur sera demandé pour enregistrer.</source>
         <translation>An administrator password will be required to save.</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="297"/>
+        <location filename="../qml/StartupPage.qml" line="270"/>
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="303"/>
+        <location filename="../qml/StartupPage.qml" line="276"/>
         <source>Appliquer</source>
         <translation>Apply</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="315"/>
         <source>Réglages copiés : ils seront utilisés à la prochaine ouverture de l’écran de connexion.</source>
-        <translation>Settings copied: they will be used the next time the login screen opens.</translation>
+        <translation type="vanished">Settings copied: they will be used the next time the login screen opens.</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="330"/>
+        <location filename="../qml/StartupPage.qml" line="290"/>
         <source>Fond de l’écran de connexion</source>
         <translation>Login screen background</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="340"/>
+        <location filename="../qml/StartupPage.qml" line="300"/>
         <source>Choisir un script</source>
         <translation>Choose a script</translation>
     </message>
@@ -3911,11 +3911,6 @@ Sent by Nashi Settings</translation>
         <location filename="../qml/WallpaperSection.qml" line="190"/>
         <source>Fonds prédéfinis</source>
         <translation>Built-in backgrounds</translation>
-    </message>
-    <message>
-        <location filename="../qml/WallpaperSection.qml" line="199"/>
-        <source>Fond Nashi fixe</source>
-        <translation>Static Nashi background</translation>
     </message>
     <message>
         <location filename="../qml/WallpaperSection.qml" line="200"/>
@@ -4300,12 +4295,12 @@ Sent by Nashi Settings</translation>
 <context>
     <name>WindowRules</name>
     <message>
-        <location filename="../windowrules.cpp" line="104"/>
+        <location filename="../windowrules.cpp" line="103"/>
         <source>Toutes les fenêtres</source>
         <translation>All windows</translation>
     </message>
     <message>
-        <location filename="../windowrules.cpp" line="128"/>
+        <location filename="../windowrules.cpp" line="127"/>
         <source>Espace %1</source>
         <translation>Workspace %1</translation>
     </message>

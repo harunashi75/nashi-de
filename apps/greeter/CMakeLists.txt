@@ -6,9 +6,11 @@
 add_library(nashi-greeter-logic STATIC
     greeterlogic.h greeterlogic.cpp
     greetdclient.h greetdclient.cpp
+    loginconfig.h loginconfig.cpp
 )
 target_include_directories(nashi-greeter-logic PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(nashi-greeter-logic PUBLIC Qt6::Core Qt6::Network)
+target_compile_definitions(nashi-greeter-logic PUBLIC NASHI_LIBEXECDIR="${CMAKE_INSTALL_FULL_LIBEXECDIR}")
 
 qt_add_executable(nashi-greeter main.cpp)
 
@@ -29,9 +31,14 @@ target_link_libraries(nashi-greeter PRIVATE
 
 nashi_add_translations(nashi-greeter nashi-greeter-logic)
 
+# Écriture des réglages en root, pour Nashi Settings (pkexec)
+add_executable(nashi-login-config login-config-main.cpp)
+target_link_libraries(nashi-login-config PRIVATE nashi-greeter-logic)
+
 configure_file(nashi-greeter-session.in nashi-greeter-session @ONLY)
 configure_file(greetd.toml.in greetd.toml @ONLY)
 configure_file(nashi-login.service.in nashi-login.service @ONLY)
+configure_file(org.nashi.login.policy.in org.nashi.login.policy @ONLY)
 
 install(TARGETS nashi-greeter RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR} COMPONENT nashi-greeter)
 install(PROGRAMS "${CMAKE_CURRENT_BINARY_DIR}/nashi-greeter-session"
@@ -40,5 +47,8 @@ install(FILES "${CMAKE_CURRENT_BINARY_DIR}/greetd.toml"
     DESTINATION ${CMAKE_INSTALL_DATADIR}/nashi-greeter COMPONENT nashi-greeter)
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/nashi-login.service"
     DESTINATION lib/systemd/system COMPONENT nashi-greeter)
+install(TARGETS nashi-login-config RUNTIME DESTINATION ${CMAKE_INSTALL_LIBEXECDIR} COMPONENT nashi-greeter)
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.nashi.login.policy"
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/polkit-1/actions COMPONENT nashi-greeter)
 install(FILES nashi-greeter.tmpfiles
     DESTINATION lib/tmpfiles.d RENAME nashi-greeter.conf COMPONENT nashi-greeter)

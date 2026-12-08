@@ -3,8 +3,8 @@
 # de la phase 3 (voir DEPENDANCES.md), sur le portable de test.
 #
 #   tools/test/install-arch.sh          sans plasma-desktop (toutes les fonctions)
-#   tools/test/install-arch.sh minimal  sans plasma-workspace non plus (SDDM,
-#                                       portail GTK, pas de PowerDevil)
+#   tools/test/install-arch.sh minimal  sans plasma-workspace non plus
+#                                       (portail GTK, pas de PowerDevil)
 #
 # À lancer depuis le dossier des sources, avec un compte qui peut utiliser sudo.
 # Après le redémarrage : choisir « Nashi DE » à l'écran de connexion, puis
@@ -27,20 +27,18 @@ SRC="$(cd "$(dirname "$0")/../.." && pwd)"
 COMMON="cmake pkgconf python git base-devel qt6-base qt6-declarative \
 qt6-svg qt6-webengine qt6-multimedia qt6-multimedia-ffmpeg \
 kconfig kcoreaddons kservice kio kio-extras kglobalaccel kguiaddons \
-kauth solid kcolorscheme libkscreen layer-shell-qt \
+solid kcolorscheme libkscreen layer-shell-qt \
 kwin kscreenlocker polkit-kde-agent xorg-xwayland pipewire pipewire-pulse \
 wireplumber libpulse networkmanager bluez udisks2 accountsservice cups \
 libarchive libvterm pacman-contrib kwallet-pam ttf-ubuntu-font-family \
-xdg-desktop-portal"
+xdg-desktop-portal greetd"
 
 SERVICES="NetworkManager cups bluetooth"
 
 if [ "$MODE" = complet ]; then
-    EXTRA="powerdevil xdg-desktop-portal-kde plasma-login-manager"
-    DM=plasmalogin
+    EXTRA="powerdevil xdg-desktop-portal-kde"
 else
-    EXTRA="xdg-desktop-portal-gtk sddm"
-    DM=sddm
+    EXTRA="xdg-desktop-portal-gtk"
 fi
 
 echo "== Paquets ($MODE)"
@@ -58,19 +56,12 @@ QT_QPA_PLATFORM=offscreen ctest --test-dir "$SRC/build-test" --output-on-failure
 echo "== Installation"
 sudo cmake --install "$SRC/build-test"
 
-if [ "$MODE" = complet ]; then
-    # plasma-workspace fournit l'entrée « Plasma (Wayland) » alors que
-    # plasma-desktop manque : choisie par erreur, elle reste sur son écran
-    # de chargement. Nashi est donc la session proposée d'office.
-    echo "== Session proposée par Plasma Login Manager : Nashi"
-    sudo install -d /etc/plasmalogin.conf.d
-    printf '[Greeter]\nPreselectedSession=nashi.desktop\n' \
-        | sudo tee /etc/plasmalogin.conf.d/nashi.conf >/dev/null
-fi
-
 echo "== Services"
 # shellcheck disable=SC2086
-sudo systemctl enable $SERVICES "$DM"
+sudo systemctl enable $SERVICES
+# Nashi Login Manager, à la place d'un gestionnaire déjà activé
+sudo systemd-tmpfiles --create
+sudo systemctl enable --force nashi-login
 
 echo "== Plasma absent ?"
 ok=1

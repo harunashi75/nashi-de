@@ -149,7 +149,7 @@ target_link_libraries(nashi-settings
         KF6::ConfigCore
         KF6::Service
         KF6::Screen
-        KF6::AuthCore
+        nashi-greeter-logic
         Qt6::Concurrent
         Cups::Cups
         KF6::CoreAddons

@@ -20,6 +20,7 @@ Button {
         "network-wireless-signal-ok-symbolic": "shell-wifi-ok",
         "network-wireless-signal-weak-symbolic": "shell-wifi-weak",
         "network-wired-symbolic": "shell-wired",
+        "network-offline-symbolic": "shell-offline",
         "preferences-system-bluetooth-symbolic": "settings-bluetooth",
         "weather-clear-night-symbolic": "shell-moon",
         "notifications-disabled-symbolic": "shell-bell-off",

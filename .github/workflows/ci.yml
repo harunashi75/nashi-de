@@ -62,6 +62,7 @@ jobs:
                       packaging/iso/airootfs/usr/local/bin/*; do
             bash -n "$file"
           done
+          sh -n apps/greeter/nashi-greeter-session.in
 
       - name: PKGBUILD
         run: bash -n packaging/arch/PKGBUILD

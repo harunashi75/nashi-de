@@ -388,7 +388,10 @@ lancement des applications pour un essai de session.
 Nashi fournit son écran de verrouillage (`data/lockscreen/org.nashi.shell`,
 choisi par `PLASMA_DEFAULT_SHELL` dans `startnashi`) : KScreenLocker charge
 par défaut celui de `plasma-desktop` et, sans lui, affiche son écran de
-secours (fond bleu), vu sur du matériel réel sans `plasma-desktop`. L'écran
+secours (fond bleu), vu sur du matériel réel sans `plasma-desktop`. Il suit
+la maquette « Nashi Lock » ; ses boutons réseau et alimentation viennent du
+module QML `org.nashi.lock` (`data/lockscreen/module`), sans lequel le
+déverrouillage fonctionne quand même (`tst_lockscreen`). L'écran
 de connexion reste celui de KDE (Plasma Login Manager). Son fond est celui du
 bureau Nashi (`NWallpaper.qml`), ou l'image choisie dans **Énergie**. Ils se règlent dans
 Nashi Settings : l'écran de connexion (connexion automatique, compte et session

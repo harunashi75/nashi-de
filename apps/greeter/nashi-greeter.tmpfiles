@@ -1,0 +1,2 @@
+# Dossier de l'écran de connexion : dernier compte choisi, caches de KWin
+d /var/cache/nashi-greeter 0750 greeter greeter -

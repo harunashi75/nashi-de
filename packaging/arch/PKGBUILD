@@ -3,7 +3,7 @@
 # git local, branche courante). Pour une version publiée, remplacer `source`
 # par l'URL GitHub et un tag.
 pkgbase=nashi-de-git
-pkgname=(nashi-de-git nashi-install-git)
+pkgname=(nashi-de-git nashi-install-git nashi-greeter-git)
 _pkgname=nashi-de
 pkgver=0.1.0.r164.g915d8be
 pkgrel=1
@@ -82,4 +82,16 @@ package_nashi-install-git() {
   conflicts=(nashi-install)
   cd "$srcdir/$_pkgname"
   DESTDIR="$pkgdir" cmake --install build --component nashi-install
+}
+
+# L'écran de connexion : à part, il amène greetd. Inactif tant que le
+# service nashi-login n'est pas activé.
+package_nashi-greeter-git() {
+  pkgdesc='Nashi Login Manager (greetd greeter)'
+  depends=(nashi-de-git greetd kwin qt6-declarative dbus)
+  optdepends=()
+  provides=(nashi-greeter greetd-greeter)
+  conflicts=(nashi-greeter)
+  cd "$srcdir/$_pkgname"
+  DESTDIR="$pkgdir" cmake --install build --component nashi-greeter
 }

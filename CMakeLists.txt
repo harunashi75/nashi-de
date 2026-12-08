@@ -499,9 +499,20 @@ install(DIRECTORY data/lockscreen/org.nashi.shell
     DESTINATION ${CMAKE_INSTALL_DATADIR}/plasma/shells
 )
 # Même fond que le bureau, dessiné en QML : à n'importe quelle résolution
-install(FILES kit/NWallpaper.qml
+install(FILES kit/NWallpaper.qml kit/NIcon.qml
     DESTINATION ${CMAKE_INSTALL_DATADIR}/plasma/shells/org.nashi.shell/contents/lockscreen
 )
+set(NASHI_LOCK_ICONS
+    kit/icons/settings-account.svg
+    kit/icons/settings-accessibility.svg
+    kit/icons/shell-wifi.svg
+    kit/icons/shell-offline.svg
+    kit/icons/shell-power.svg
+)
+install(FILES ${NASHI_LOCK_ICONS}
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/plasma/shells/org.nashi.shell/contents/lockscreen/icons
+)
+add_subdirectory(data/lockscreen/module)
 
 # Schémas appliqués aux applications KDE par le changement de thème
 install(FILES
@@ -531,6 +542,7 @@ add_subdirectory(apps/editor)
 add_subdirectory(apps/disks)
 add_subdirectory(apps/usb)
 add_subdirectory(apps/install)
+add_subdirectory(apps/greeter)
 
 # Lecteur PDF : seulement si le module Qt PDF est installé
 find_package(Qt6 OPTIONAL_COMPONENTS Pdf)

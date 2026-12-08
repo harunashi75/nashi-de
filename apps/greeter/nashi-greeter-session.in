@@ -1,0 +1,19 @@
+#!/bin/sh
+# Lancé par greetd sous le compte « greeter » : KWin affiche
+# nashi-greeter, et s'arrête avec lui.
+
+# Langue du système (greetd ne la transmet pas toujours)
+if [ -r /etc/locale.conf ]; then
+    set -a
+    . /etc/locale.conf
+    set +a
+fi
+
+# Réglages et caches de KWin, à part du dossier du compte
+export XDG_CONFIG_HOME=/var/cache/nashi-greeter/config
+export XDG_CACHE_HOME=/var/cache/nashi-greeter/cache
+
+# --locale1 : clavier du système, pour taper le mot de passe
+exec dbus-run-session -- kwin_wayland --no-lockscreen --no-global-shortcuts \
+    --no-kactivities --locale1 \
+    --exit-with-session @CMAKE_INSTALL_FULL_BINDIR@/nashi-greeter

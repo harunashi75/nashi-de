@@ -308,3 +308,30 @@ add_test(NAME install COMMAND tst_install)
 add_executable(tst_collation tst_collation.cpp)
 target_link_libraries(tst_collation PRIVATE Qt6::Test Qt6::Core)
 add_test(NAME collation COMMAND tst_collation)
+
+add_executable(tst_greeter tst_greeter.cpp)
+target_link_libraries(tst_greeter PRIVATE nashi-greeter-logic Qt6::Test)
+add_test(NAME greeter COMMAND tst_greeter)
+
+# Écran de verrouillage : mêmes fichiers côte à côte qu'une fois installé
+set(lock_dir "${CMAKE_CURRENT_BINARY_DIR}/lockscreen")
+file(GLOB lock_files CONFIGURE_DEPENDS
+    "${PROJECT_SOURCE_DIR}/data/lockscreen/org.nashi.shell/contents/lockscreen/*.qml")
+foreach(file ${lock_files} "${PROJECT_SOURCE_DIR}/kit/NWallpaper.qml" "${PROJECT_SOURCE_DIR}/kit/NIcon.qml")
+    get_filename_component(name ${file} NAME)
+    configure_file(${file} ${lock_dir}/${name} COPYONLY)
+endforeach()
+foreach(file ${NASHI_LOCK_ICONS})
+    get_filename_component(name ${file} NAME)
+    configure_file(${PROJECT_SOURCE_DIR}/${file} ${lock_dir}/icons/${name} COPYONLY)
+endforeach()
+
+add_executable(tst_lockscreen tst_lockscreen.cpp)
+target_link_libraries(tst_lockscreen PRIVATE Qt6::Quick Qt6::Test)
+target_compile_definitions(tst_lockscreen PRIVATE
+    NASHI_LOCK_DIR="${lock_dir}"
+    NASHI_QML_DIR="${CMAKE_BINARY_DIR}/qml"
+)
+add_dependencies(tst_lockscreen nashilock)
+add_test(NAME lockscreen COMMAND tst_lockscreen)
+set_tests_properties(lockscreen PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LANGUAGE=fr;LC_ALL=C.UTF-8")

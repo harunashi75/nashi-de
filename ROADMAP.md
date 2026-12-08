@@ -312,9 +312,31 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
       EndeavourOS (`packaging/build-iso.sh --repo-only`)
 - [x] ISO live Nashi OS (profil archiso `packaging/iso`, `packaging/build-iso.sh`) :
       démarre sur clé, sur le portable de test (2026-12-06)
-- [ ] Héberger le dépôt `[nashi]` (GitHub Releases ou site statique), signer
-      les paquets, et l'ajouter au `pacman.conf` du système live pour les
-      mises à jour
+- [x] Héberger le dépôt `[nashi]` (GitHub Releases), publié à chaque envoi
+      — fait le 2026-12-07 (171fe2b ; mise à jour par `pacman -Syu` appliquée
+      sur le portable de test, dépôt ajouté à la main)
+- [ ] **[T]** L'installateur ajoute `[nashi]` et initialise le trousseau de
+      pacman : à vérifier par une installation depuis une ISO reconstruite
+- [ ] Signer les paquets du dépôt `[nashi]`
+- [ ] **Nashi Lock** d'après la maquette 1.3.5
+      - [x] Mise en page, accessibilité, alimentation et Wi-Fi (module
+            `org.nashi.lock`) — fait le 2026-12-07 (`tst_lockscreen`, vu hors
+            écran)
+      - [ ] **[T]** Essai dans la session : verrouiller, déverrouiller,
+            veille, boutons du haut (Wi-Fi sur le portable)
+      - [ ] « Changer d'utilisateur » : greetd ne sait pas ouvrir une
+            seconde session, à revoir avec Nashi Login Manager
+- [ ] **Nashi Login Manager** (`apps/greeter`, paquet `nashi-greeter-git`,
+      au-dessus de `greetd`, décidé le 2026-12-07 à la place de Plasma Login
+      Manager, qui amène `plasma-workspace`, et de SDDM)
+      - [x] Écran d'après la maquette, comptes, sessions, alimentation
+            — fait le 2026-12-07 (`tst_greeter` avec un faux greetd, vu hors
+            écran en français et en anglais)
+      - [ ] **[T]** Essai sur le portable : `systemctl enable nashi-login`
+      - [ ] ISO et installateur sur greetd, connexion automatique comprise
+      - [ ] Réglages › Démarrage adapté (il ne règle que Plasma Login Manager)
+      - [ ] Boutons réseau et accessibilité de la maquette, ouverture de
+            KWallet à la connexion
 - [ ] **nashi-install** : installateur de Nashi OS sur disque, app Nashi
       (pas Calamares). Première étape : choix de la langue
 - [x] Intégration continue : compilation et tests à chaque envoi

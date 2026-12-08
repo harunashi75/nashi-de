@@ -1,0 +1,8 @@
+# Configuration de greetd pour Nashi (service nashi-login).
+# Fournie par le paquet : /etc/greetd/config.toml n'est pas touché.
+[terminal]
+vt = 1
+
+[default_session]
+command = "@CMAKE_INSTALL_FULL_LIBEXECDIR@/nashi-greeter-session"
+user = "greeter"

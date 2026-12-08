@@ -1,8 +1,12 @@
 // Écran de verrouillage Nashi : remplace celui de plasma-desktop, que
 // KScreenLocker charge d'après PLASMA_DEFAULT_SHELL (voir startnashi).
 // N'importe que QtQuick et org.kde.kscreenlocker (module de KScreenLocker) :
-// ni Plasma ni NashiKit, que le greeter ne voit pas. Le fond vient de
-// NWallpaper.qml, installé à côté de ce fichier.
+// ni Plasma ni NashiKit, que le greeter ne voit pas. NWallpaper.qml,
+// NIcon.qml et les icônes sont installés à côté de ce fichier.
+//
+// Mise en page de la maquette « Nashi Lock » : marque et boutons en haut,
+// heure et carte au centre. La carte montre d'abord « Déverrouiller », puis
+// le mot de passe.
 //
 // Propriétés lues par KScreenLocker : notification, viewVisible,
 // clearPassword() et notificationRepeated(). Contexte fourni par le
@@ -27,8 +31,13 @@ Item {
     readonly property color accent: "#b7a8ff"
     readonly property string fontFamily: "Ubuntu"
 
+    // false : seulement le bouton « Déverrouiller »
     property bool shown: false
     property bool busy: false
+    property bool contrast: false
+    property bool largeText: false
+    readonly property real textScale: largeText ? 1.2 : 1
+    readonly property bool compact: height < 720
 
     // kscreenlocker ne charge pas les catalogues Nashi : français si
     // l'interface est en français, anglais sinon (même règle que les apps)
@@ -49,38 +58,45 @@ Item {
         asynchronous: true
         visible: status === Image.Ready
     }
-
     Rectangle {
         anchors.fill: parent
+        visible: chosenImage.visible || root.contrast
         color: "#000000"
-        opacity: root.shown ? 0.55 : 0.25
-        Behavior on opacity { NumberAnimation { duration: 250 } }
+        opacity: root.contrast ? 0.6 : 0.25
     }
 
     MouseArea {
         anchors.fill: parent
-        hoverEnabled: true
-        cursorShape: root.shown ? Qt.ArrowCursor : Qt.BlankCursor
-        onPressed: root.reveal()
-        onPositionChanged: root.reveal()
+        onPressed: {
+            menu.visible = false
+            if (root.shown)
+                password.forceActiveFocus()
+        }
     }
 
     function reveal() {
         if (!shown) {
             shown = true
             authenticator.startAuthenticating()
-            password.forceActiveFocus()
         }
+        password.forceActiveFocus()
         hideTimer.restart()
     }
 
     Timer {
         id: hideTimer
         interval: 30000
-        onTriggered: if (password.text.length === 0 && !root.busy) root.shown = false
+        onTriggered: if (password.text.length === 0 && !root.busy) root.rest()
     }
 
-    Timer { // garde l'authentification active tant que l'interface est visible
+    function rest() {
+        shown = false
+        password.revealed = false
+        password.text = ""
+        wakeButton.forceActiveFocus()
+    }
+
+    Timer { // garde l'authentification active tant que le champ est visible
         interval: 1000
         repeat: true
         running: root.shown && !authenticator.unlocked
@@ -89,32 +105,339 @@ Item {
 
     Keys.onPressed: event => {
         if (event.key === Qt.Key_Escape) {
-            root.shown = false
-        } else {
+            if (menu.visible)
+                menu.visible = false
+            else
+                root.rest()
+        } else if (!root.shown && event.text.length > 0) {
+            // Taper directement son mot de passe : le premier caractère compte
             root.reveal()
+            if (event.text >= " " && event.text !== "\u007f")
+                password.insert(password.length, event.text)
+            event.accepted = true
         }
     }
     focus: true
 
-    // Heure et date
+    // Marque
+    Row {
+        x: 32
+        y: 32
+        spacing: 10
+
+        Rectangle {
+            width: 40
+            height: 40
+            radius: 15
+            color: "#24ffffff"
+            Text {
+                anchors.centerIn: parent
+                text: "N"
+                color: "#ffffff"
+                font { family: root.fontFamily; pixelSize: 24; weight: Font.Bold }
+            }
+        }
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            text: "Nashi OS"
+            color: "#ffffff"
+            font { family: root.fontFamily; pixelSize: 18; weight: Font.DemiBold }
+        }
+    }
+
+    // Réseau et alimentation : seulement si le module a pu être chargé
+    Loader {
+        id: system
+        source: "LockSystemLoader.qml"
+    }
+
+    function openMenu(kind) {
+        if (menu.visible && menu.kind === kind) {
+            menu.visible = false
+            return
+        }
+        if (kind === "network")
+            system.item.refreshWifi()
+        menu.kind = kind
+        menu.visible = true
+    }
+
+    Row {
+        id: tools
+        anchors { top: parent.top; right: parent.right; margins: 32 }
+        spacing: 8
+
+        LockButton {
+            visible: system.item !== null && system.item.wifiAvailable
+            width: 42
+            height: 42
+            iconOnly: true
+            iconName: system.item && system.item.wifiEnabled
+                ? "network-wireless-symbolic" : "network-offline-symbolic"
+            label: root.french ? "Réseau" : "Network"
+            onClicked: root.openMenu("network")
+        }
+        LockButton {
+            width: 42
+            height: 42
+            iconOnly: true
+            iconName: "preferences-desktop-accessibility-symbolic"
+            label: root.french ? "Accessibilité" : "Accessibility"
+            onClicked: root.openMenu("access")
+        }
+        LockButton {
+            visible: system.item !== null
+            width: 42
+            height: 42
+            iconOnly: true
+            iconName: "system-shutdown-symbolic"
+            label: root.french ? "Alimentation" : "Power"
+            onClicked: root.openMenu("power")
+        }
+    }
+
+    // Heure, date et carte
     Column {
-        anchors.horizontalCenter: parent.horizontalCenter
-        y: root.shown ? parent.height * 0.12 : parent.height * 0.34
-        spacing: 6
-        Behavior on y { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } }
+        anchors.centerIn: parent
+        spacing: root.compact ? 6 : 10
 
         Text {
-            id: clockText
             anchors.horizontalCenter: parent.horizontalCenter
-            font { family: root.fontFamily; pixelSize: 96; weight: Font.Light }
-            color: root.ink
-            text: Qt.formatTime(clock.now, "hh:mm")
+            font { family: root.fontFamily; pixelSize: root.compact ? 52 : 72; weight: Font.Light }
+            color: "#ffffff"
+            text: Qt.formatTime(clock.now, "HH:mm")
         }
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
-            font { family: root.fontFamily; pixelSize: 22 }
-            color: root.muted
-            text: Qt.locale().toString(clock.now, root.french ? "dddd d MMMM" : "dddd, MMMM d")
+            readonly property string day:
+                Qt.locale().toString(clock.now, root.french ? "dddd d MMMM" : "dddd, MMMM d")
+            font { family: root.fontFamily; pixelSize: 18 }
+            color: "#f0edf8"
+            text: day.charAt(0).toUpperCase() + day.slice(1)
+            bottomPadding: root.compact ? 4 : 12
+        }
+
+        Rectangle {
+            id: card
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: 350
+            height: cardColumn.implicitHeight + 2 * cardColumn.y
+            radius: 30
+            color: root.contrast ? "#111111" : "#9c20212b"
+            border.color: root.contrast ? "#ffffff" : "#25ffffff"
+            transform: Translate { id: nudge }
+
+            SequentialAnimation {
+                id: shake
+                PropertyAnimation { target: nudge; property: "x"; to: -14; duration: 50 }
+                PropertyAnimation { target: nudge; property: "x"; to: 14; duration: 80 }
+                PropertyAnimation { target: nudge; property: "x"; to: -8; duration: 70 }
+                PropertyAnimation { target: nudge; property: "x"; to: 0; duration: 50 }
+            }
+
+            Column {
+                id: cardColumn
+                x: 24
+                y: root.compact ? 16 : 24
+                width: parent.width - 48
+                spacing: 10
+
+                Rectangle {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    visible: !root.compact
+                    width: 68
+                    height: 68
+                    radius: 25
+                    color: "#4f4a6e"
+                    clip: true
+                    NIcon {
+                        anchors.centerIn: parent
+                        visible: !avatarImage.visible
+                        name: "user-identity-symbolic"
+                        tint: root.accent
+                        size: 36
+                    }
+                    Image {
+                        id: avatarImage
+                        anchors.fill: parent
+                        source: kscreenlocker_userImage ? "file://" + kscreenlocker_userImage : ""
+                        fillMode: Image.PreserveAspectCrop
+                        visible: status === Image.Ready
+                    }
+                }
+                Text {
+                    width: parent.width
+                    horizontalAlignment: Text.AlignHCenter
+                    text: root.french ? "Session verrouillée" : "Session locked"
+                    color: "#ffffff"
+                    font { family: root.fontFamily; pixelSize: 23 * root.textScale; weight: Font.DemiBold }
+                }
+                Text {
+                    width: parent.width
+                    horizontalAlignment: Text.AlignHCenter
+                    wrapMode: Text.WordWrap
+                    textFormat: Text.PlainText
+                    text: kscreenlocker_userName + (root.french
+                        ? " · Votre session est conservée." : " · Your session is kept.")
+                    color: "#d2cfdf"
+                    font { family: root.fontFamily; pixelSize: 13 * root.textScale }
+                }
+
+                LockButton {
+                    id: wakeButton
+                    objectName: "wakeButton"
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    visible: !root.shown
+                    label: root.french ? "Déverrouiller →" : "Unlock →"
+                    onClicked: root.reveal()
+                }
+
+                TextField {
+                    id: password
+                    objectName: "password"
+
+                    property bool revealed: false
+
+                    visible: root.shown
+                    width: parent.width
+                    height: 44
+                    echoMode: revealed ? TextInput.Normal : TextInput.Password
+                    inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText
+                    enabled: !root.busy
+                    placeholderText: root.french ? "Mot de passe" : "Password"
+                    placeholderTextColor: "#b8b4c7"
+                    color: "#ffffff"
+                    selectionColor: root.accent
+                    selectedTextColor: "#21183d"
+                    font { family: root.fontFamily; pixelSize: 14 * root.textScale }
+                    leftPadding: 12
+                    rightPadding: 48
+                    background: Rectangle {
+                        radius: 17
+                        color: "#383747"
+                        border.width: password.activeFocus ? 2 : 1
+                        border.color: password.activeFocus ? root.accent : "#15ffffff"
+                    }
+                    onAccepted: root.submit()
+                    onTextChanged: hideTimer.restart()
+
+                    LockButton {
+                        anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
+                        width: 36
+                        height: 36
+                        color: password.revealed ? "#40b7a8ff" : "transparent"
+                        iconOnly: true
+                        glyph: "◉"
+                        label: root.french ? "Afficher ou masquer le mot de passe"
+                                           : "Show or hide the password"
+                        onClicked: password.revealed = !password.revealed
+                    }
+                }
+
+                LockButton {
+                    objectName: "unlockButton"
+                    visible: root.shown
+                    width: parent.width
+                    primary: true
+                    enabled: !root.busy
+                    label: root.busy ? (root.french ? "Vérification…" : "Checking…")
+                                     : (root.french ? "Déverrouiller →" : "Unlock →")
+                    onClicked: root.submit()
+                }
+
+                Text {
+                    objectName: "notice"
+                    width: parent.width
+                    horizontalAlignment: Text.AlignHCenter
+                    wrapMode: Text.WordWrap
+                    textFormat: Text.PlainText
+                    visible: text.length > 0
+                    text: root.notification
+                    color: "#ffb8c5"
+                    font { family: root.fontFamily; pixelSize: 13 * root.textScale }
+                }
+            }
+        }
+    }
+
+    Text {
+        anchors { right: parent.right; bottom: parent.bottom; margins: 32 }
+        text: "Nashi Lock"
+        color: "#e0dbea"
+        font { family: root.fontFamily; pixelSize: 12 }
+    }
+
+    // Panneau des boutons du haut
+    Rectangle {
+        id: menu
+
+        property string kind: ""
+        readonly property var entries: {
+            const fr = root.french
+            if (kind === "network" && system.item)
+                return [{ id: "wifi", text: system.item.wifiEnabled
+                    ? (fr ? "Wi-Fi activé · Désactiver" : "Wi-Fi on · Turn off")
+                    : (fr ? "Wi-Fi désactivé · Activer" : "Wi-Fi off · Turn on") }]
+            if (kind === "access")
+                return [
+                    { id: "contrast", text: fr ? "Contraste renforcé" : "High contrast" },
+                    { id: "large", text: fr ? "Texte agrandi" : "Larger text" }
+                ]
+            if (kind === "power" && system.item) {
+                const list = []
+                if (system.item.canSuspend)
+                    list.push({ id: "suspend", text: fr ? "Mettre en veille" : "Suspend" })
+                if (system.item.canReboot)
+                    list.push({ id: "reboot", text: fr ? "Redémarrer" : "Restart" })
+                if (system.item.canPowerOff)
+                    list.push({ id: "poweroff", text: fr ? "Éteindre" : "Shut down" })
+                return list
+            }
+            return []
+        }
+
+        function run(id) {
+            if (id === "wifi")
+                system.item.wifiEnabled = !system.item.wifiEnabled
+            else if (id === "contrast")
+                root.contrast = !root.contrast
+            else if (id === "large")
+                root.largeText = !root.largeText
+            else {
+                visible = false
+                if (id === "suspend")
+                    system.item.suspend()
+                else if (id === "reboot")
+                    system.item.reboot()
+                else if (id === "poweroff")
+                    system.item.powerOff()
+            }
+        }
+
+        visible: false
+        anchors { top: tools.bottom; right: tools.right; topMargin: 8 }
+        width: 270
+        height: menuColumn.implicitHeight + 24
+        radius: 22
+        color: "#252535"
+        border.color: "#22ffffff"
+
+        Column {
+            id: menuColumn
+            x: 12
+            y: 12
+            width: parent.width - 24
+            spacing: 6
+
+            Repeater {
+                model: menu.entries
+                LockButton {
+                    required property var modelData
+                    width: menuColumn.width
+                    label: modelData.text
+                    onClicked: menu.run(modelData.id)
+                }
+            }
         }
     }
 
@@ -127,121 +450,6 @@ Item {
         repeat: true
         running: true
         onTriggered: clock.now = new Date()
-    }
-
-    // Carte du mot de passe
-    Rectangle {
-        id: card
-        visible: opacity > 0
-        opacity: root.shown ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: 200 } }
-        anchors.horizontalCenter: parent.horizontalCenter
-        y: parent.height * 0.5
-        width: 340
-        height: cardColumn.implicitHeight + 48
-        radius: 22
-        color: "#cc1c1d26"
-        border.color: "#33ffffff"
-        border.width: 1
-
-        SequentialAnimation {
-            id: shake
-            PropertyAnimation { target: card; property: "anchors.horizontalCenterOffset"; to: -14; duration: 50 }
-            PropertyAnimation { target: card; property: "anchors.horizontalCenterOffset"; to: 14; duration: 80 }
-            PropertyAnimation { target: card; property: "anchors.horizontalCenterOffset"; to: -8; duration: 70 }
-            PropertyAnimation { target: card; property: "anchors.horizontalCenterOffset"; to: 0; duration: 50 }
-        }
-
-        Column {
-            id: cardColumn
-            anchors { left: parent.left; right: parent.right; top: parent.top; margins: 24 }
-            spacing: 14
-
-            Rectangle {
-                id: avatar
-                anchors.horizontalCenter: parent.horizontalCenter
-                width: 84; height: 84; radius: 42
-                color: "#2a2b38"
-                clip: true
-                Image {
-                    id: avatarImage
-                    anchors.fill: parent
-                    source: kscreenlocker_userImage ? "file://" + kscreenlocker_userImage : ""
-                    fillMode: Image.PreserveAspectCrop
-                    visible: status === Image.Ready
-                }
-                Text {
-                    anchors.centerIn: parent
-                    visible: !avatarImage.visible
-                    text: (kscreenlocker_userName || "?").charAt(0).toUpperCase()
-                    color: root.accent
-                    font { family: root.fontFamily; pixelSize: 38; weight: Font.Medium }
-                }
-            }
-
-            Text {
-                width: parent.width
-                horizontalAlignment: Text.AlignHCenter
-                text: kscreenlocker_userName
-                color: root.ink
-                elide: Text.ElideRight
-                font { family: root.fontFamily; pixelSize: 20; weight: Font.Medium }
-            }
-
-            TextField {
-                id: password
-                width: parent.width
-                height: 44
-                echoMode: TextInput.Password
-                enabled: !root.busy
-                placeholderText: root.french ? "Mot de passe" : "Password"
-                placeholderTextColor: root.muted
-                color: root.ink
-                font { family: root.fontFamily; pixelSize: 16 }
-                horizontalAlignment: TextInput.AlignHCenter
-                leftPadding: 14; rightPadding: 14
-                background: Rectangle {
-                    radius: 14
-                    color: "#26ffffff"
-                    border.width: password.activeFocus ? 2 : 1
-                    border.color: password.activeFocus ? root.accent : "#33ffffff"
-                }
-                onAccepted: root.submit()
-                onTextChanged: hideTimer.restart()
-            }
-
-            Text {
-                width: parent.width
-                horizontalAlignment: Text.AlignHCenter
-                wrapMode: Text.WordWrap
-                visible: text.length > 0
-                text: root.notification
-                color: "#ffb5c7"
-                font { family: root.fontFamily; pixelSize: 14 }
-            }
-
-            Rectangle {
-                id: unlockButton
-                width: parent.width
-                height: 44
-                radius: 14
-                color: unlockArea.pressed ? Qt.darker(root.accent, 1.2) : root.accent
-                opacity: root.busy ? 0.6 : 1
-                Text {
-                    anchors.centerIn: parent
-                    text: root.busy ? (root.french ? "Vérification…" : "Checking…")
-                                   : (root.french ? "Déverrouiller" : "Unlock")
-                    color: "#21183d"
-                    font { family: root.fontFamily; pixelSize: 16; weight: Font.Medium }
-                }
-                MouseArea {
-                    id: unlockArea
-                    anchors.fill: parent
-                    enabled: !root.busy
-                    onClicked: root.submit()
-                }
-            }
-        }
     }
 
     function submit() {
@@ -271,7 +479,8 @@ Item {
     onClearPassword: {
         password.text = ""
         busy = false
-        password.forceActiveFocus()
+        if (shown)
+            password.forceActiveFocus()
     }
 
     Connections {
@@ -295,6 +504,6 @@ Item {
 
     Component.onCompleted: {
         authenticator.startAuthenticating()
-        password.forceActiveFocus()
+        wakeButton.forceActiveFocus()
     }
 }

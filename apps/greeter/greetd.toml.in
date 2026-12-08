@@ -1,5 +1,6 @@
 # Configuration de greetd pour Nashi (service nashi-login).
 # Fournie par le paquet : /etc/greetd/config.toml n'est pas touché.
+# Pour la changer, la copier dans /etc/greetd/nashi.toml.
 [terminal]
 vt = 1
 

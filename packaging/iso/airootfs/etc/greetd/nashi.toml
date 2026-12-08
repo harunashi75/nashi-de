@@ -1,0 +1,12 @@
+# Clé live : session « nashi » ouverte au démarrage, sans mot de passe.
+# Retiré par nashi-install du système installé.
+[terminal]
+vt = 1
+
+[default_session]
+command = "/usr/lib/nashi-greeter-session"
+user = "greeter"
+
+[initial_session]
+command = "/usr/bin/startnashi"
+user = "nashi"

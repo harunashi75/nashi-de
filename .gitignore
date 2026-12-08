@@ -10,3 +10,6 @@ packaging/out/
 
 # Maquettes de conception : gardées sur la machine, jamais publiées
 design/
+
+# Cache de Python (générateur du thème d'icônes)
+__pycache__/

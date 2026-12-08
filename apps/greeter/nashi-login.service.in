@@ -7,7 +7,9 @@ StartLimitBurst=5
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/greetd --config @CMAKE_INSTALL_FULL_DATADIR@/nashi-greeter/greetd.toml
+# /etc/greetd/nashi.toml, s'il existe, remplace la configuration du paquet
+# (connexion automatique : écrit par nashi-install et par la clé live)
+ExecStart=/bin/sh -c 'c=/etc/greetd/nashi.toml; [ -f $$c ] || c=@CMAKE_INSTALL_FULL_DATADIR@/nashi-greeter/greetd.toml; exec /usr/bin/greetd --config $$c'
 IgnoreSIGPIPE=no
 SendSIGHUP=yes
 TimeoutStopSec=30s

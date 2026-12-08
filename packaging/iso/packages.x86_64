@@ -71,7 +71,8 @@ vulkan-intel
 noto-fonts
 noto-fonts-emoji
 plymouth
-sddm
+# Écran de connexion (dépôt [nashi]), il amène greetd
+nashi-greeter-git
 
 # Navigateur : Nashi n'en a pas
 firefox

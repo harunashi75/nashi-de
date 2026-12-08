@@ -329,8 +329,9 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
       - [x] Mise en page, accessibilité, alimentation et Wi-Fi (module
             `org.nashi.lock`) — fait le 2026-12-07 (`tst_lockscreen`, vu hors
             écran)
-      - [ ] **[T]** Essai dans la session : verrouiller, déverrouiller,
-            veille, boutons du haut (Wi-Fi sur le portable)
+      - [x] **[T]** Essai dans la session : verrouiller, déverrouiller,
+            veille, boutons du haut (Wi-Fi sur le portable) — validé le
+            2026-12-08
       - [ ] « Changer d'utilisateur » : greetd ne sait pas ouvrir une
             seconde session, à revoir avec Nashi Login Manager
 - [ ] **Nashi Login Manager** (`apps/greeter`, paquet `nashi-greeter-git`,
@@ -339,8 +340,13 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
       - [x] Écran d'après la maquette, comptes, sessions, alimentation
             — fait le 2026-12-07 (`tst_greeter` avec un faux greetd, vu hors
             écran en français et en anglais)
-      - [ ] **[T]** Essai sur le portable : `systemctl enable nashi-login`
-      - [ ] ISO et installateur sur greetd, connexion automatique comprise
+      - [x] **[T]** Essai sur le portable : `systemctl enable nashi-login`
+            — validé le 2026-12-08
+      - [x] ISO et installateur sur greetd, connexion automatique comprise
+            (`/etc/greetd/nashi.toml`) — fait le 2026-12-08 (`tst_install`,
+            `tst_greeter`, fichiers produits relus ; ISO pas reconstruite)
+      - [ ] **[T]** ISO reconstruite sur le portable : session live,
+            installation avec et sans connexion automatique, déconnexion
       - [ ] Réglages › Démarrage adapté (il ne règle que Plasma Login Manager)
       - [ ] Boutons réseau et accessibilité de la maquette, ouverture de
             KWallet à la connexion

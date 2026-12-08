@@ -273,7 +273,8 @@ remove_live_parts() {
     # qu'au live : utilisateur nashi, connexion automatique, journal en
     # mémoire, services du live, démarrage depuis l'ISO
     local -a live_files=(
-        etc/sddm.conf.d/10-nashi-live.conf
+        etc/greetd/nashi.toml
+        var/cache/nashi-greeter/state.ini
         etc/sudoers.d/10-nashi-live
         etc/sysusers.d/nashi-live.conf
         etc/polkit-1/rules.d/49-nashi-live.rules
@@ -383,7 +384,8 @@ EndSection"
 XKBLAYOUT=$layout
 XKBVARIANT=$variant"
 
-    # Services : réseau, Bluetooth, impression ; SDDM l'est déjà
+    # Services : réseau, Bluetooth, impression ; l'écran de
+    # connexion (nashi-login) l'est déjà dans l'image
     in_target systemctl enable NetworkManager.service bluetooth.service cups.service systemd-timesyncd.service
 }
 
@@ -414,9 +416,18 @@ Use=true"
     in_target chown -R "$user:$user" "/home/$user/.config"
 
     if [[ ${config[AUTOLOGIN]} == 1 ]]; then
-        write "$TARGET/etc/sddm.conf.d/10-autologin.conf" "[Autologin]
-User=$user
-Session=nashi"
+        # initial_session : une fois par démarrage ; après une
+        # déconnexion, l'écran de connexion revient
+        write "$TARGET/etc/greetd/nashi.toml" "[terminal]
+vt = 1
+
+[default_session]
+command = \"/usr/lib/nashi-greeter-session\"
+user = \"greeter\"
+
+[initial_session]
+command = \"/usr/bin/startnashi\"
+user = \"$user\""
     fi
 }
 

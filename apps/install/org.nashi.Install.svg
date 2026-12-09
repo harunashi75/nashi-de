@@ -2,15 +2,15 @@
   <defs>
     <linearGradient id="tile" x1="6" y1="3" x2="54" y2="61" gradientUnits="userSpaceOnUse">
       <stop stop-color="#39324f"/>
-      <stop offset="1" stop-color="#20212b"/>
+      <stop offset="1" stop-color="#110f19"/>
     </linearGradient>
   </defs>
 
   <rect x="3" y="3" width="58" height="58" rx="18" fill="url(#tile)"
-        stroke="#b7a8ff" stroke-opacity=".5" stroke-width="1.5"/>
+        stroke="#c5b5ff" stroke-opacity=".5" stroke-width="1.5"/>
   <!-- Disque, et une flèche qui y descend -->
-  <rect x="14" y="38" width="36" height="14" rx="4" fill="#e9e9f0"/>
-  <circle cx="42" cy="45" r="2.5" fill="#b7a8ff"/>
-  <path d="M32 12v18m0 0-7-7m7 7 7-7" fill="none" stroke="#b7a8ff" stroke-width="4"
+  <rect x="14" y="38" width="36" height="14" rx="4" fill="#f3f0ff"/>
+  <circle cx="42" cy="45" r="2.5" fill="#c5b5ff"/>
+  <path d="M32 12v18m0 0-7-7m7 7 7-7" fill="none" stroke="#c5b5ff" stroke-width="4"
         stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

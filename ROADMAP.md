@@ -345,6 +345,9 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
             écran)
       - [ ] **[T]** Essai sur le portable : connexion, verrouillage, veille
       - [ ] Résumé « Pendant ton absence » (seule la durée est affichée)
+      - [x] Palette Vision pour le bureau, les applications, les barres de
+            titre et les icônes — fait le 2026-12-08 (capturé hors écran en
+            clair et en sombre ; à voir dans la session)
 - [ ] **Nashi Login Manager** (`apps/greeter`, paquet `nashi-greeter-git`,
       au-dessus de `greetd`, décidé le 2026-12-07 à la place de Plasma Login
       Manager, qui amène `plasma-workspace`, et de SDDM)

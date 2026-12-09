@@ -74,10 +74,10 @@ QtObject {
     // ------------------------------------------------------------
 
     readonly property var accents: ({
-        lilac: "#b7a8ff",
-        mint: "#9bd8c3",
+        lilac: "#c5b5ff",
+        mint: "#a8e6c4",
         rose: "#ffb5c7",
-        sky: "#a8d2ff",
+        sky: "#a9d4ff",
         sun: "#f6d08b"
     })
 
@@ -111,20 +111,20 @@ QtObject {
         darkMode ? accentColor : Qt.darker(accentColor, 2.0)
 
     // Encre posée sur l'accent (texte, icônes, coches)
-    readonly property color inkColor: "#21183d"
+    readonly property color inkColor: "#1a1530"
 
     // ------------------------------------------------------------
     // Texte
     // ------------------------------------------------------------
 
     readonly property color textColor:
-        darkMode ? "#e9e9f0" : "#25243a"
+        darkMode ? "#f3f0ff" : "#1a1530"
 
     readonly property color mutedTextColor:
-        darkMode ? "#a6a8b9" : "#68677a"
+        darkMode ? "#b7b2cc" : "#625e78"
 
     readonly property color subtleTextColor:
-        darkMode ? "#7d7f91" : "#9796a8"
+        darkMode ? "#8a86a0" : "#8a86a0"
 
     // ------------------------------------------------------------
     // Surfaces
@@ -134,13 +134,13 @@ QtObject {
     // ------------------------------------------------------------
 
     readonly property color basePanelColor:
-        darkMode ? "#20212b" : "#f9f8ff"
+        darkMode ? "#110f19" : "#f8f7ff"
 
     readonly property color surfaceColor:
-        darkMode ? "#2c2e3b" : "#eae8f4"
+        darkMode ? "#1e1b2c" : "#ece8fb"
 
     readonly property color surfaceHoverColor:
-        darkMode ? "#363848" : "#dfdcee"
+        darkMode ? "#2a2638" : "#e0daf6"
 
     // Légère transparence seulement, jamais de verre dépoli
     readonly property color glassColor:

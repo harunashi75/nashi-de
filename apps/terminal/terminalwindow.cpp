@@ -100,13 +100,13 @@ protected:
     {
         QPainter painter(this);
         painter.setRenderHint(QPainter::Antialiasing);
-        painter.setPen(hasFocus() ? QPen(isChecked() ? QColor(QStringLiteral("#21183d")) : m_accent, 2)
+        painter.setPen(hasFocus() ? QPen(isChecked() ? QColor(QStringLiteral("#1a1530")) : m_accent, 2)
                                   : QPen(Qt::NoPen));
         painter.setBrush(isChecked() ? m_accent : m_off);
         const QRectF track(1, 1, 44, 25);
         painter.drawRoundedRect(track, 12.5, 12.5);
         painter.setPen(Qt::NoPen);
-        painter.setBrush(isChecked() ? QColor(QStringLiteral("#21183d")) : m_knob);
+        painter.setBrush(isChecked() ? QColor(QStringLiteral("#1a1530")) : m_knob);
         painter.drawEllipse(QRectF(isChecked() ? 22 : 3, 3, 21, 21));
     }
 
@@ -546,7 +546,7 @@ void TerminalWindow::updateMaximizeButton()
     const auto label = maximized ? tr("Restaurer") : tr("Agrandir");
     const auto icon = maximized ? QStringLiteral(":/qt/qml/NashiKit/icons/window-restore.svg")
                                 : QStringLiteral(":/qt/qml/NashiKit/icons/window-maximize.svg");
-    const QColor color(m_theme.dark() ? QStringLiteral("#e9e9f0") : QStringLiteral("#25243a"));
+    const QColor color(m_theme.dark() ? QStringLiteral("#f3f0ff") : QStringLiteral("#1a1530"));
     m_maximize->setIcon(QIcon(tintedGlyph(icon, color, WindowMetrics::TitleGlyphSize, devicePixelRatioF())));
     m_maximize->setToolTip(label);
     m_maximize->setAccessibleName(label);
@@ -1058,8 +1058,8 @@ void TerminalWindow::showSettings()
         label->setWordWrap(true);
         row->addWidget(label, 1);
         auto *sw = new Switch(QColor(accentName()),
-            QColor(dark ? QStringLiteral("#20212b") : QStringLiteral("#f9f8ff")),
-            QColor(dark ? QStringLiteral("#a6a8b9") : QStringLiteral("#68677a")), &dialog);
+            QColor(dark ? QStringLiteral("#110f19") : QStringLiteral("#f8f7ff")),
+            QColor(dark ? QStringLiteral("#b7b2cc") : QStringLiteral("#625e78")), &dialog);
         sw->setAccessibleName(text);
         sw->setChecked(value);
         row->addWidget(sw);
@@ -1295,12 +1295,12 @@ void TerminalWindow::zoom(int step)
 QString TerminalWindow::accentName() const
 {
     return QHash<QString, QString> {
-        { QStringLiteral("lilac"), QStringLiteral("#b7a8ff") },
-        { QStringLiteral("mint"), QStringLiteral("#9bd8c3") },
+        { QStringLiteral("lilac"), QStringLiteral("#c5b5ff") },
+        { QStringLiteral("mint"), QStringLiteral("#a8e6c4") },
         { QStringLiteral("rose"), QStringLiteral("#ffb5c7") },
-        { QStringLiteral("sky"), QStringLiteral("#a8d2ff") },
+        { QStringLiteral("sky"), QStringLiteral("#a9d4ff") },
         { QStringLiteral("sun"), QStringLiteral("#f6d08b") },
-    }.value(m_theme.palette(), QStringLiteral("#b7a8ff"));
+    }.value(m_theme.palette(), QStringLiteral("#c5b5ff"));
 }
 
 void TerminalWindow::applyOutputColors(TerminalPage *page)
@@ -1313,11 +1313,11 @@ void TerminalWindow::applyOutputColors(TerminalPage *page)
 void TerminalWindow::applyTheme()
 {
     const bool dark = m_theme.dark();
-    const QString panel = dark ? QStringLiteral("#20212b") : QStringLiteral("#f9f8ff");
-    const QString surface = dark ? QStringLiteral("#2c2e3b") : QStringLiteral("#eae8f4");
-    const QString text = dark ? QStringLiteral("#e9e9f0") : QStringLiteral("#25243a");
-    const QString muted = dark ? QStringLiteral("#a6a8b9") : QStringLiteral("#68677a");
-    const QString hover = dark ? QStringLiteral("#363848") : QStringLiteral("#dfdcee");
+    const QString panel = dark ? QStringLiteral("#110f19") : QStringLiteral("#f8f7ff");
+    const QString surface = dark ? QStringLiteral("#1e1b2c") : QStringLiteral("#ece8fb");
+    const QString text = dark ? QStringLiteral("#f3f0ff") : QStringLiteral("#1a1530");
+    const QString muted = dark ? QStringLiteral("#b7b2cc") : QStringLiteral("#625e78");
+    const QString hover = dark ? QStringLiteral("#2a2638") : QStringLiteral("#e0daf6");
     const QString border = dark ? QStringLiteral("#434454") : QStringLiteral("#ded9ec");
     const QString accent = accentName();
     const QColor accentColor(accent);
@@ -1330,7 +1330,7 @@ void TerminalWindow::applyTheme()
         QLabel#title { font-size: 14px; font-weight: 700; }
         QTabBar::tab { background: %2; color: %4; border: 1px solid transparent;
                        border-radius: @control; padding: 8px 14px; margin-right: 6px; min-height: 18px; }
-        QTabBar::tab:selected { background: %5; color: #21183d; }
+        QTabBar::tab:selected { background: %5; color: #1a1530; }
         QTabBar::tab:hover:!selected { background: %6; }
         QLineEdit#terminalSearch { background: %2; color: %3; border: 1px solid %7;
                                    border-radius: @control; padding: 6px 10px; min-height: 20px; }
@@ -1347,7 +1347,7 @@ void TerminalWindow::applyTheme()
         QToolButton { background: %2; color: %3; border: 1px solid transparent; border-radius: 14px; font-size: 16px; }
         QToolButton:hover, QToolButton:pressed { background: %6; }
         QToolButton:focus { border-color: %5; }
-        QToolButton:checked { background: %5; color: #21183d; }
+        QToolButton:checked { background: %5; color: #1a1530; }
         QToolButton[titleButton="true"] { background: @veil10; border-radius: 12px; padding: 0; }
         QToolButton[titleButton="true"]:hover { background: @veil15; }
         QToolButton[titleButton="true"]:pressed { background: @veil30; }
@@ -1357,9 +1357,9 @@ void TerminalWindow::applyTheme()
         QTabBar QToolButton#closeTab { background: transparent; color: %4; border: 0; border-radius: 6px;
                                margin: 0 7px; font-size: 14px; }
         QToolButton#closeTab:hover, QToolButton#closeTab:pressed { background: %6; }
-        QTabBar QToolButton#closeTab[onSelected="true"] { color: #21183d; }
+        QTabBar QToolButton#closeTab[onSelected="true"] { color: #1a1530; }
         QTabBar QToolButton#closeTab[onSelected="true"]:hover,
-        QTabBar QToolButton#closeTab[onSelected="true"]:pressed { background: rgba(33, 24, 61, 40); }
+        QTabBar QToolButton#closeTab[onSelected="true"]:pressed { background: rgba(26, 21, 48, 40); }
         QFrame#terminalMenuPanel { background: %1; border: 1px solid %7; border-radius: @menu; }
         QScrollArea#menuScroll, QWidget#menuContent { background: %1; border: 0; }
         QFrame#menuSeparator { background: %7; border: 0; }
@@ -1385,7 +1385,7 @@ void TerminalWindow::applyTheme()
         QFrame#card { background: %2; border: 0; border-radius: @control; }
         QDialog QLineEdit, QDialog QSpinBox { background: %1; color: %3; border: 1px solid transparent;
             border-radius: @item; padding: 5px 10px; font-size: 12px; min-height: 18px;
-            selection-background-color: %5; selection-color: #21183d; }
+            selection-background-color: %5; selection-color: #1a1530; }
         QDialog QSpinBox { padding: 0 6px; }
         QDialog QLineEdit:focus, QDialog QSpinBox:focus { border-color: %5; }
         QDialog QToolButton { background: %1; border-radius: @item; }
@@ -1394,9 +1394,9 @@ void TerminalWindow::applyTheme()
             padding: 7px 16px; font-size: 13px; font-weight: 600; min-height: 16px; }
         QDialog QPushButton:hover { background: %6; }
         QDialog QPushButton:focus { border-color: %5; }
-        QDialog QPushButton#primary { background: %5; color: #21183d; }
+        QDialog QPushButton#primary { background: %5; color: #1a1530; }
         QDialog QPushButton#primary:focus { border-color: %3; }
-        QDialog QPushButton#destructive { background: #ff7b8e; color: #21183d; }
+        QDialog QPushButton#destructive { background: #ff7b8e; color: #1a1530; }
         QMessageBox QLabel { font-size: 13px; padding: 6px; }
         QToolTip { background: %6; color: %3; border: 1px solid %7; border-radius: @item;
                    padding: 0 5px; font-size: 12px; }

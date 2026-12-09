@@ -133,7 +133,7 @@ Rectangle {
                                         width: parent.width * 0.52
                                         height: parent.height * 0.62
                                         radius: 5
-                                        color: modelData.active ? Theme.accentColor : "#cce9e9f0"
+                                        color: modelData.active ? Theme.accentColor : "#ccf3f0ff"
                                         opacity: modelData.minimized ? 0.42 : 0.90
                                     }
                                 }

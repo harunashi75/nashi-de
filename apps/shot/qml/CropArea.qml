@@ -105,7 +105,7 @@ MouseArea {
         width: size.implicitWidth + 20
         height: size.implicitHeight + 10
         radius: height / 2
-        color: "#dd20212b"
+        color: "#dd110f19"
 
         Text {
             id: size

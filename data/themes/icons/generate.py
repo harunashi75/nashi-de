@@ -65,7 +65,7 @@ def folder(emblem=None, opened=False):
     parts = [gradient(TOP, BOTTOM),
              solid("M6 15a5 5 0 0 1 5-5h13l6 6h23a5 5 0 0 1 5 5v28H6z", BACK)]
     if opened:
-        parts.append(solid("M11 20h42v14H11z", "#f9f8ff"))
+        parts.append(solid("M11 20h42v14H11z", "#f8f7ff"))
         parts.append(solid("M13 27h46a3 3 0 0 1 2.9 3.800L56 51a5 5 0 0 1-4.800 3.500H11A5 5 0 0 1 6 49.500z",
                            "url(#g)"))
     else:
@@ -79,7 +79,7 @@ def folder(emblem=None, opened=False):
 def trash(full=False):
     parts = [gradient(TOP, BOTTOM)]
     if full:
-        parts.append(solid("M18 18l6-10 12 4 8-4 3 11z", "#f9f8ff"))
+        parts.append(solid("M18 18l6-10 12 4 8-4 3 11z", "#f8f7ff"))
     parts += [
         solid("M13 20h38l-3.500 33a5 5 0 0 1-5 4.500h-21a5 5 0 0 1-5-4.500z", "url(#g)"),
         solid("M11 15h42a2 2 0 0 1 2 2v4H9v-4a2 2 0 0 1 2-2z", BACK),
@@ -114,7 +114,7 @@ PLACES = {
 
 def page(color, symbol):
     return svg(
-        gradient("#ffffff", "#eae8f4"),
+        gradient("#ffffff", "#ece8fb"),
         '<path d="M15 4h25l15 15v36a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5z"'
         ' fill="url(#g)" stroke="#8d89a8" stroke-width="1.5"/>',
         solid("M40 4l15 15H44a4 4 0 0 1-4-4z", color),
@@ -123,7 +123,7 @@ def page(color, symbol):
     )
 
 
-INK = "#21183d"
+INK = "#1a1530"
 
 # famille : (couleur, symbole centré en (32.5, 40.5))
 FILES = {
@@ -131,7 +131,7 @@ FILES = {
     "text": ("#d6bb91", line("M24 34h17 M24 40h17 M24 46h11", INK)),
     "script": ("#9fdcb4", line("M28 34l-6 6.500 6 6.500 M37 34l6 6.500-6 6.500", INK)),
     "html": ("#f4ae8c", line("M26 34l-5 6.500 5 6.500 M39 34l5 6.500-5 6.500 M35 33l-5 15", INK, 2.5)),
-    "document": ("#a8d2ff", line("M24 33h17 M24 38h17 M24 43h17 M24 48h11", INK, 2.5)),
+    "document": ("#a9d4ff", line("M24 33h17 M24 38h17 M24 43h17 M24 48h11", INK, 2.5)),
     "spreadsheet": ("#8fd8a0", line("M23 33h19v15H23z M23 38h19 M23 43h19 M30 33v15", INK, 2)),
     "presentation": ("#ffc27a", line("M22 33h21v12H22z M32.500 45v4 M28 49h9 M28 41v-2 M32.500 41v-5 M37 41v-3",
                                      INK, 2.5)),
@@ -140,7 +140,7 @@ FILES = {
     "image": ("#8fdede", line("M23 48l7-10 5 6 3-3 5 7z", INK, 2.5) + f'<circle cx="38" cy="34" r="3" fill="{INK}"/>'),
     "audio": ("#f3a9d6", line("M29 45V34l11-2v11", INK) + solid(
         "M25.500 45a3.500 3 0 1 0 7 0a3.500 3 0 1 0-7 0M36.500 43a3.500 3 0 1 0 7 0a3.500 3 0 1 0-7 0", INK)),
-    "video": ("#b7a8ff", solid("M27 32.500l14 8-14 8z", INK)),
+    "video": ("#c5b5ff", solid("M27 32.500l14 8-14 8z", INK)),
     "archive": ("#e6c77e", line("M32.500 28v14", INK, 2) + line("M29 30h3 M33 33h3 M29 36h3 M33 39h3", INK, 2.5)
                 + line("M29 43h7v6h-7z", INK, 2.5)),
     "executable": ("#a9b4ff", line("M23 34h19v14H23z M27 38l4 3-4 3 M33 45h5", INK, 2.5)),

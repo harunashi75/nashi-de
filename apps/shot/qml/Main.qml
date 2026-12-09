@@ -257,7 +257,7 @@ NWindow {
             width: hint.implicitWidth + 32
             height: hint.implicitHeight + 18
             radius: height / 2
-            color: "#dd20212b"
+            color: "#dd110f19"
 
             Text {
                 id: hint

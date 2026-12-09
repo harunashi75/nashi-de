@@ -51,7 +51,7 @@ ComboBox {
             textFormat: Text.PlainText
             text: option.modelData
             font { family: "Ubuntu"; pixelSize: 14 }
-            color: combo.currentIndex === option.index ? "#21183d" : "#ffffff"
+            color: combo.currentIndex === option.index ? "#1a1530" : "#ffffff"
             verticalAlignment: Text.AlignVCenter
             elide: Text.ElideRight
         }

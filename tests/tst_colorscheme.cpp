@@ -58,7 +58,7 @@ private slots:
         const KConfigGroup general = written.group(u"General"_s);
         QCOMPARE(general.readEntry("ColorScheme", QString()), u"NashiDark"_s);
         // Même empreinte que plasma-apply-colorscheme pour ce fichier
-        QCOMPARE(general.readEntry("ColorSchemeHash", QString()), u"75261a4c2b8807917310b52a7bd0245f262e4a66"_s);
+        QCOMPARE(general.readEntry("ColorSchemeHash", QString()), u"487ddf347163e3463b91bace1c625420d1d4c51a"_s);
         QCOMPARE(general.readEntry("font", QString()), u"Inter,10"_s);
         QCOMPARE(written.group(u"Icons"_s).readEntry("Theme", QString()), u"breeze"_s);
     }

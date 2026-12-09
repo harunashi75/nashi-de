@@ -46,7 +46,7 @@ RowLayout {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 65
                     radius: 12
-                    color: modeButton.previewDark ? "#20212b" : "#eae8f4"
+                    color: modeButton.previewDark ? "#110f19" : "#ece8fb"
 
                     Column {
                         anchors.fill: parent

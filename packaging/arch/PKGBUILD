@@ -21,10 +21,10 @@ depends=(
   cups libarchive libvterm libpulse
   networkmanager udisks2 xorg-xwayland pipewire
 )
-makedepends=(git cmake python qt6-tools)
+makedepends=(git cmake python qt6-tools qt6-shadertools)
 optdepends=(
   'plymouth: boot and shutdown screen (nashi-boot-splash enable)'
-  'qt6-webengine: animated wallpaper and nashi-pdf'
+  'qt6-webengine: nashi-pdf'
   'qt6-multimedia: nashi-media'
   'qt6-multimedia-ffmpeg: nashi-media playback'
   'powerdevil: brightness and power profiles (pulls plasma-workspace)'

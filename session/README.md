@@ -396,7 +396,7 @@ secours (fond bleu), vu sur du matériel réel sans `plasma-desktop`. Il suit
 la maquette « Nashi Lock » ; ses boutons réseau et alimentation viennent du
 module QML `org.nashi.lock` (`data/lockscreen/module`), sans lequel le
 déverrouillage fonctionne quand même (`tst_lockscreen`). Son fond est celui
-du bureau Nashi (`NWallpaper.qml`), ou l'image choisie dans **Nashi Settings →
+de nuit, comme la connexion (`NNight.qml`), ou l'image choisie dans **Nashi Settings →
 Énergie**, où se règle aussi le verrouillage.
 
 L'écran de connexion est **Nashi Login Manager** (`apps/greeter`, paquet

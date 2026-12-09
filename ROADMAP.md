@@ -401,7 +401,10 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
       - [ ] Reste : essai réel avec Orca (non fait)
 - [ ] Découper les gros fichiers (`terminalwindow.cpp`, `apps/files/qml/Main.qml`,
       `apps/media/qml/Main.qml`)
-- [ ] Mesurer la mémoire et le démarrage, surtout le fond animé WebEngine
+- [x] Nashi Flow « nuit », en shader QML à la place de la page web — fait le
+      2026-12-08 (fenêtre 1600×900 : 300 → 76 Mo, processeur 23,9 → 3,1 %
+      d'un cœur ; à voir dans la session)
+- [ ] Mesurer la mémoire et le démarrage du bureau complet
 - [ ] Numéros de version et journal des changements
 
 ## Journal

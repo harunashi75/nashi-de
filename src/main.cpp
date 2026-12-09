@@ -10,9 +10,6 @@
 #include <QScreen>
 #include <QSettings>
 #include <QTimer>
-#ifdef NASHI_HAS_WEBENGINE
-#include <QtWebEngineQuick/qtwebenginequickglobal.h>
-#endif
 #include <QStandardPaths>
 
 #include "applauncher.h"
@@ -77,10 +74,6 @@ static void migrateLegacyConfig()
 
 int main(int argc, char *argv[])
 {
-#ifdef NASHI_HAS_WEBENGINE
-    // Fond animé : doit précéder la création de l'application
-    QtWebEngineQuick::initialize();
-#endif
 
     QGuiApplication app(argc, argv);
     app.setQuitOnLastWindowClosed(false);

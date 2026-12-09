@@ -1,171 +1,146 @@
 import QtQuick
 import QtQuick.Shapes
 
-// Fond par défaut de Nashi DE 1.3 (maquette : #wall) : un dégradé
-// nuit / prune, deux halos radiaux et une grande vague inclinée. Il
-// est le même en clair et en sombre. Utilisé par le bureau et par
-// les aperçus de Réglages (à n'importe quelle taille).
+// Fond fixe Nashi : Nashi Flow arrêté sur une image (mêmes rubans et même
+// aura que ui/wallpaper/flow.frag), dessiné en QML. Utilisé par le
+// bureau, sous Flow ou à sa place, et par les aperçus de Réglages (à
+// n'importe quelle taille).
 //
-// Les préréglages Océan, Crépuscule et Forêt ont leur propre halo.
-// Une autre teinte conserve le dégradé personnalisé.
+// Les préréglages Océan, Crépuscule et Forêt ont leurs propres teintes. Une
+// autre couleur donne les siennes. « light » : la version claire de Flow.
 Item {
     id: wallpaper
 
     property color presetColor: "transparent"
-    readonly property bool hasPreset: presetColor.a > 0
-    readonly property var presets: ({
-        "#235b62": { start: "#183a51", end: "#142438", halo: "#70c8cc" },
-        "#784b58": { start: "#51364e", end: "#28233e", halo: "#e5a6bc" },
-        "#426953": { start: "#263e42", end: "#172b32", halo: "#a4c9a2" }
-    })
-    readonly property var preset: presets[presetColor.toString()]
+    property bool light: false
 
+    readonly property var presets: ({
+        "#235b62": { top: "#050b0f", bottom: "#08161b", aura: "#70c8cc",
+                     ribbons: ["#2f7880", "#3b98a6", "#70c8cc", "#4a8fb0"] },
+        "#784b58": { top: "#0d070b", bottom: "#170d14", aura: "#e5a6bc",
+                     ribbons: ["#945c70", "#c0708f", "#e5a6bc", "#a870a0"] },
+        "#426953": { top: "#060b08", bottom: "#0b1510", aura: "#a4c9a2",
+                     ribbons: ["#4f8064", "#6aa67a", "#a4c9a2", "#5f9a86"] }
+    })
+    readonly property var colors: {
+        if (presetColor.a > 0) {
+            const bright = Qt.lighter(presetColor, 1.7)
+            return presets[presetColor.toString()] ?? {
+                top: Qt.darker(presetColor, 7), bottom: Qt.darker(presetColor, 4), aura: bright,
+                ribbons: [presetColor, Qt.lighter(presetColor, 1.3), bright, presetColor]
+            }
+        }
+        if (light)
+            return { top: "#f8f7ff", bottom: "#ece8fb", aura: "#8c74ff",
+                     ribbons: ["#b7a8ff", "#a08cf0", "#c5b5f5", "#8c74ff"] }
+        return { top: "#08070d", bottom: "#0d0b16", aura: "#c5b5ff",
+                 ribbons: ["#6e58c8", "#8c74ff", "#c5b5ff", "#9678e1"] }
+    }
+
+    function tint(color, alpha) {
+        const value = Qt.color(color)
+        return Qt.rgba(value.r, value.g, value.b, alpha)
+    }
+
+    implicitWidth: 1280
+    implicitHeight: 720
     clip: true
 
     Rectangle {
         anchors.fill: parent
-        color: "#151727"
-    }
-
-    // linear-gradient(145deg, #202b50, #514269 60%, #171e39)
-    Shape {
-        id: baseGradient
-
-        anchors.fill: parent
-
-        // Direction CSS 145° : vers le bas et la droite
-        readonly property real dirX: Math.sin(145 * Math.PI / 180)
-        readonly property real dirY: -Math.cos(145 * Math.PI / 180)
-        readonly property real halfLength:
-            (Math.abs(width * dirX) + Math.abs(height * dirY)) / 2
-
-        ShapePath {
-            strokeWidth: -1
-            strokeColor: "transparent"
-
-            fillGradient: LinearGradient {
-                x1: baseGradient.width / 2 - baseGradient.dirX * baseGradient.halfLength
-                y1: baseGradient.height / 2 - baseGradient.dirY * baseGradient.halfLength
-                x2: baseGradient.width / 2 + baseGradient.dirX * baseGradient.halfLength
-                y2: baseGradient.height / 2 + baseGradient.dirY * baseGradient.halfLength
-
-                GradientStop {
-                    position: 0
-                    color: wallpaper.preset ? wallpaper.preset.start
-                        : wallpaper.hasPreset ? wallpaper.presetColor : "#202b50"
-                }
-                GradientStop {
-                    position: wallpaper.preset ? 0.5 : 0.6
-                    color: wallpaper.preset ? wallpaper.presetColor
-                        : wallpaper.hasPreset
-                        ? Qt.tint(wallpaper.presetColor, "#99171e39")
-                        : "#514269"
-                }
-                GradientStop { position: 1; color: wallpaper.preset ? wallpaper.preset.end : "#171e39" }
-            }
-
-            startX: 0
-            startY: 0
-
-            PathLine { x: baseGradient.width; y: 0 }
-            PathLine { x: baseGradient.width; y: baseGradient.height }
-            PathLine { x: 0; y: baseGradient.height }
-            PathLine { x: 0; y: 0 }
+        gradient: Gradient {
+            GradientStop { position: 0; color: wallpaper.colors.top }
+            GradientStop { position: 1; color: wallpaper.colors.bottom }
         }
     }
 
-    // Halo radial qui s'éteint en transparence
-    component Wash: Shape {
-        id: wash
+    // Un ruban : une crête floue puis une traîne qui s'efface vers le bas
+    component Ribbon: Shape {
+        id: ribbon
 
-        property real cx: 0.5
-        property real cy: 0.5
-        property real reach: 0.5
-        property color tint: "#ffffff"
+        required property int index
+        readonly property color hue: wallpaper.colors.ribbons[index]
+        readonly property real base: height * (0.50 + index * 0.125)
+        // Épaisseurs prévues pour 1600 de large
+        readonly property real unit: width / 1600
+        readonly property var crest: {
+            const phase = index * 1.15
+            const points = []
+            for (let j = 0; j <= 80; ++j) {
+                const x = -40 + (width + 80) * j / 80
+                const turn = x / Math.max(1, width) * Math.PI
+                points.push(Qt.point(x, base + height * (0.095 * Math.sin(turn * 2 + phase)
+                    + 0.04 * Math.sin(turn * 3.2 - phase * 0.7 + index * 0.4))))
+            }
+            return points
+        }
 
         anchors.fill: parent
+        preferredRendererType: Shape.CurveRenderer
 
         ShapePath {
             strokeWidth: -1
-            strokeColor: "transparent"
+            fillGradient: LinearGradient {
+                x1: 0
+                x2: 0
+                y1: ribbon.base - ribbon.height * 0.13
+                y2: ribbon.base + ribbon.height * 0.30
+                GradientStop { position: 0; color: wallpaper.tint(ribbon.hue, 0.17) }
+                GradientStop { position: 0.45; color: wallpaper.tint(ribbon.hue, 0.07) }
+                GradientStop { position: 1; color: wallpaper.tint(ribbon.hue, 0) }
+            }
+            PathPolyline {
+                path: ribbon.crest.concat([Qt.point(ribbon.width + 40, ribbon.height + 40),
+                    Qt.point(-40, ribbon.height + 40), ribbon.crest[0]])
+            }
+        }
+        ShapePath {
+            fillColor: "transparent"
+            strokeColor: wallpaper.tint(ribbon.hue, 0.04)
+            strokeWidth: 20 * ribbon.unit
+            PathPolyline { path: ribbon.crest }
+        }
+        ShapePath {
+            fillColor: "transparent"
+            strokeColor: wallpaper.tint(ribbon.hue, 0.28)
+            strokeWidth: Math.max(0.8, 1.5 * ribbon.unit)
+            PathPolyline { path: ribbon.crest }
+        }
+    }
 
+    Ribbon { index: 0 }
+    Ribbon { index: 1 }
+    Ribbon { index: 2 }
+    Ribbon { index: 3 }
+
+    // Aura en bas : un disque dégradé, étiré en largeur
+    Shape {
+        id: aura
+
+        readonly property real reach: wallpaper.height * 0.333
+
+        x: wallpaper.width / 2 - reach
+        y: wallpaper.height * 1.06 - reach
+        width: 2 * reach
+        height: 2 * reach
+        transform: Scale {
+            origin.x: aura.reach
+            xScale: Math.min(1100, wallpaper.width * 1.2) * 0.52 / Math.max(1, aura.reach)
+        }
+
+        ShapePath {
+            strokeWidth: -1
             fillGradient: RadialGradient {
-                centerX: wash.width * wash.cx
-                centerY: wash.height * wash.cy
+                centerX: aura.reach
+                centerY: aura.reach
                 focalX: centerX
                 focalY: centerY
-                centerRadius: Math.max(wash.width, wash.height) * wash.reach
-
-                GradientStop {
-                    position: 0
-                    color: wash.tint
-                }
-
-                GradientStop {
-                    position: 1
-                    color: Qt.rgba(wash.tint.r, wash.tint.g, wash.tint.b, 0)
-                }
+                centerRadius: Math.max(1, aura.reach)
+                GradientStop { position: 0; color: wallpaper.tint(wallpaper.colors.aura, 0.31) }
+                GradientStop { position: 0.55; color: wallpaper.tint(wallpaper.colors.aura, 0.08) }
+                GradientStop { position: 1; color: wallpaper.tint(wallpaper.colors.aura, 0) }
             }
-
-            startX: 0
-            startY: 0
-
-            PathLine { x: wash.width; y: 0 }
-            PathLine { x: wash.width; y: wash.height }
-            PathLine { x: 0; y: wash.height }
-            PathLine { x: 0; y: 0 }
+            PathRectangle { width: aura.width; height: aura.height }
         }
     }
-
-    // Lilas, en haut à droite
-    Wash {
-        visible: !wallpaper.hasPreset || !!wallpaper.preset
-        cx: 0.75
-        cy: 0.15
-        reach: wallpaper.preset ? 0.48 : 0.45
-        tint: wallpaper.preset ? wallpaper.preset.halo : "#b9a2d9"
-    }
-
-    // Bleu, en bas à gauche
-    Wash {
-        visible: !wallpaper.hasPreset
-        cx: 0.2
-        cy: 0.8
-        reach: 0.5
-        tint: "#556caa"
-    }
-
-    // La vague : grande ellipse inclinée, lumineuse sur son bord
-    Rectangle {
-        // inset: 20% -15% -45% 20%
-        x: parent.width * 0.20
-        y: parent.height * 0.20
-        width: parent.width * 0.95
-        height: parent.height * 1.25
-
-        radius: Math.min(width, height) * 0.48
-        rotation: -25
-
-        gradient: Gradient {
-            GradientStop { position: 0; color: "#66a9a0d9" }
-            GradientStop { position: 1; color: "#77171e47" }
-        }
-
-        // Lueur (box-shadow 0 0 100px #a5a4e655), proportionnelle
-        // pour rester juste dans les aperçus
-        Rectangle {
-            readonly property real glow: wallpaper.width * 0.016
-
-            anchors.fill: parent
-            anchors.margins: -glow
-
-            z: -1
-            radius: parent.radius + glow
-
-            color: "transparent"
-            border.width: 2 * glow
-            border.color: "#0ca5a4e6"
-        }
-    }
-
 }

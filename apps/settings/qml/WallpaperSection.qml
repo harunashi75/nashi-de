@@ -151,7 +151,7 @@ ColumnLayout {
         text: qsTr("Nashi Flow (animé)")
     }
 
-    // Aperçus fixes : les teintes de ui/wallpaper/nashi-flow.html
+    // Aperçus fixes, avec le fond qui sert aussi de secours
     Flow {
         Layout.fillWidth: true
         spacing: 14
@@ -172,15 +172,9 @@ ColumnLayout {
                 selected: page.current === modelData.value
                 onPicked: ThemeManager.wallpaper = modelData.value
 
-                Rectangle {
+                NWallpaper {
                     anchors.fill: parent
-
-                    gradient: Gradient {
-                        GradientStop { position: 0; color: flow.modelData.light ? "#f9f8ff" : "#151326" }
-                        GradientStop { position: 0.35; color: flow.modelData.light ? "#c5b5f5" : "#514080" }
-                        GradientStop { position: 0.65; color: flow.modelData.light ? "#e8e0fa" : "#8069b7" }
-                        GradientStop { position: 1; color: flow.modelData.light ? "#b7a8ff" : "#281d45" }
-                    }
+                    light: flow.modelData.light
                 }
             }
         }

@@ -1,57 +1,42 @@
 import QtQuick
-import QtWebEngine
 import NashiUI
 import NashiKit
 
-// Nashi Flow : fond animé en HTML (nashi-flow.html, repris de la
-// maquette design/). Chargé par DesktopBackground via un Loader : sans
-// QtWebEngine, le fond fixe NWallpaper reste affiché.
-WebEngineView {
-    id: view
+// Nashi Flow : le fond animé, un shader (flow.frag) sans moteur web.
+// Chargé par DesktopBackground via un Loader, par-dessus le fond fixe
+// NWallpaper, qui reste visible en rendu logiciel.
+ShaderEffect {
+    id: flow
 
     // Bureau caché par une fenêtre : l'animation s'arrête
     property bool covered: false
 
     readonly property bool animate:
         !covered && !Theme.reduceMotion && !Theme.calmInterface
-    readonly property string flowTheme: Theme.flowLight ? "light" : "dark"
-    property bool ready: false
 
-    function sync() {
-        if (!ready)
-            return
+    // Lues par le shader
+    readonly property bool light: Theme.flowLight
+    readonly property real itemWidth: width
+    readonly property real itemHeight: height
+    property real time: 0
 
-        runJavaScript("NashiWallpaper.setTheme('" + flowTheme + "');"
-            + "NashiWallpaper.setFPS(30);"
-            + "NashiWallpaper." + (animate ? "resume" : "pause") + "();")
-    }
+    property real lastTick: 0
 
-    onAnimateChanged: sync()
-    onFlowThemeChanged: sync()
+    fragmentShader: Qt.resolvedUrl("flow.frag.qsb")
+    blending: false
 
-    url: Qt.resolvedUrl("nashi-flow.html")
-    backgroundColor: Theme.flowLight ? "#dedbea" : "#21183d"
-
-    // Un fond d'écran : ni clavier, ni souris, ni menu
-    enabled: false
-
-    onLoadingChanged: info => {
-        if (info.status === WebEngineView.LoadSucceededStatus) {
-            ready = true
-            sync()
-        }
-    }
-
-    // Moteur de rendu mort (pilote, mémoire) : on le relance
-    onRenderProcessTerminated: {
-        ready = false
-        restart.start()
-    }
-
+    // 30 images par seconde suffisent à un mouvement aussi lent
     Timer {
-        id: restart
-
-        interval: 2000
-        onTriggered: view.reload()
+        interval: 33
+        repeat: true
+        running: flow.animate && flow.visible
+        onRunningChanged: flow.lastTick = 0
+        onTriggered: {
+            const now = Date.now()
+            const elapsed = flow.lastTick > 0 ? Math.min(100, now - flow.lastTick) : 33
+            flow.lastTick = now
+            // Toutes les ondes retombent sur elles-mêmes après 400 π
+            flow.time = (flow.time + elapsed * 0.000405) % (400 * Math.PI)
+        }
     }
 }

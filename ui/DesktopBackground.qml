@@ -2,7 +2,7 @@ import QtQuick
 import NashiUI
 import NashiKit
 
-// Fond du bureau. Par défaut : Nashi Flow, le fond animé en HTML.
+// Fond du bureau. Par défaut : Nashi Flow, le fond animé (shader).
 // Sinon le fond fixe NWallpaper ("nashi") ou l'un de ses dégradés
 // ("gradient:#rrggbb"), la couleur unie ("color:#rrggbb") ou l'image
 // choisie dans Réglages, posée par-dessus en fondu.
@@ -43,6 +43,8 @@ Item {
         presetColor: desktopAtmosphere.gradientWallpaper
             ? Theme.wallpaper.substring(9)
             : "transparent"
+        // En rendu logiciel, le secours suit le thème de Flow
+        light: Theme.flowWallpaper && Theme.flowLight
     }
 
     // Nashi Flow, par-dessus le fond fixe qui sert de secours

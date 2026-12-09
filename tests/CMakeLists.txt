@@ -342,3 +342,13 @@ add_test(NAME lockscreen COMMAND tst_lockscreen)
 # Le style que la session impose, et que KScreenLocker hérite
 set_tests_properties(lockscreen PROPERTIES ENVIRONMENT
     "QT_QPA_PLATFORM=offscreen;LANGUAGE=fr;LC_ALL=C.UTF-8;QT_QUICK_CONTROLS_STYLE=org.kde.desktop")
+
+add_executable(tst_homeinfo tst_homeinfo.cpp
+    ${PROJECT_SOURCE_DIR}/src/homeinfo.cpp
+    ${PROJECT_SOURCE_DIR}/src/homeinfo.h
+    ${PROJECT_SOURCE_DIR}/apps/calendar/eventstore.cpp
+    ${PROJECT_SOURCE_DIR}/apps/calendar/eventstore.h
+)
+target_include_directories(tst_homeinfo PRIVATE ${PROJECT_SOURCE_DIR}/src ${PROJECT_SOURCE_DIR}/apps/calendar)
+target_link_libraries(tst_homeinfo PRIVATE Qt6::Core Qt6::Gui Qt6::Test)
+add_test(NAME homeinfo COMMAND tst_homeinfo)

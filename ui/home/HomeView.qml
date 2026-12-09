@@ -1,0 +1,180 @@
+import QtQuick
+import NashiUI
+import NashiKit
+
+// Accueil du bureau (maquette Nashi Vision) : à gauche la grande heure, le
+// salut et une phrase de contexte ; à droite les cartes « En ce moment ».
+// Tout vient des services du bureau, par des règles simples.
+Item {
+    id: home
+
+    signal appsRequested()
+    signal notificationsRequested()
+
+    property date now: new Date()
+
+    readonly property bool wide: width >= 900
+    readonly property bool compact: width < 650 || height < 720
+    readonly property real margin: Math.max(20, Math.min(64, width * 0.045))
+    // Un dock sur le côté ne doit pas couvrir l'accueil
+    readonly property real leftMargin:
+        margin + (ThemeManager.dockPosition === "left" ? Theme.dockHeight : 0)
+    readonly property real rightMargin:
+        margin + (ThemeManager.dockPosition === "right" ? Theme.dockHeight : 0)
+
+    // Écrit directement sur le fond d'écran
+    readonly property color ink: Theme.flowLight ? "#1a1530" : "#f3f0ff"
+    readonly property color softInk: Theme.flowLight ? "#4d4766" : "#b7b2cc"
+
+    readonly property var event: HomeInfo.nextEvent
+    readonly property int unread: NotificationManager.unreadCount
+    readonly property var player: MediaControl.player
+    // La fenêtre active, sinon la dernière de la liste
+    readonly property var lastWindow: {
+        const windows = TaskManager.windows
+        return windows.find(window => window.active) ?? windows[windows.length - 1] ?? null
+    }
+
+    readonly property string salute: {
+        const hour = now.getHours()
+        if (hour < 5 || hour >= 18)
+            return qsTr("Bonsoir %1.")
+        return hour < 12 ? qsTr("Bonjour %1.") : qsTr("Bon après-midi %1.")
+    }
+
+    readonly property string context: {
+        const lines = []
+        if (PowerControl.batteryAvailable && !PowerControl.batteryCharging
+                && PowerControl.batteryPercent <= 20)
+            lines.push(qsTr("Batterie à %1 %, pense à brancher.").arg(PowerControl.batteryPercent))
+        if (event.title && event.days === 0)
+            lines.push(event.time ? qsTr("« %1 » est prévu à %2.").arg(event.title).arg(event.time)
+                                  : qsTr("« %1 » est prévu aujourd’hui.").arg(event.title))
+        if (unread > 0)
+            lines.push(qsTr("%n notification(s) à lire.", "", unread))
+        return lines.length > 0 ? lines.slice(0, 2).join(" ") : qsTr("Rien d’urgent pour le moment.")
+    }
+
+    function eventWhen() {
+        if (event.days === 0)
+            return event.time ? qsTr("Prévu à %1").arg(event.time) : qsTr("Toute la journée")
+        const day = new Date(event.date + "T12:00:00").toLocaleDateString(Qt.locale(), qsTr("dddd d MMMM"))
+        return event.time ? day + " · " + event.time : day
+    }
+
+    function eventIn() {
+        if (event.days === 1)
+            return qsTr("Demain")
+        if (event.days > 1)
+            return qsTr("Dans %n jour(s)", "", event.days)
+        if (event.minutes < 0)
+            return qsTr("Aujourd’hui")
+        if (event.minutes === 0)
+            return qsTr("Maintenant")
+        const hours = Math.floor(event.minutes / 60)
+        return hours > 0
+            ? qsTr("Dans %1 h %2").arg(hours).arg(String(event.minutes % 60).padStart(2, "0"))
+            : qsTr("Dans %1 min").arg(event.minutes)
+    }
+
+    Timer {
+        interval: 1000
+        running: home.visible
+        repeat: true
+        onTriggered: {
+            const current = new Date()
+            if (current.getMinutes() !== home.now.getMinutes()
+                    || current.getDate() !== home.now.getDate())
+                home.now = current
+        }
+    }
+
+    Column {
+        id: hero
+
+        x: home.leftMargin
+        anchors.verticalCenter: parent.verticalCenter
+        width: Math.min(620, home.wide ? parent.width - cards.width - home.leftMargin - home.rightMargin - 48
+                                       : parent.width - home.leftMargin - home.rightMargin)
+        spacing: home.compact ? 8 : 18
+
+        Text {
+            text: Qt.formatTime(home.now, "HH:mm")
+            color: home.ink
+            font {
+                family: "Ubuntu"
+                weight: Font.Light
+                letterSpacing: -4
+                pixelSize: home.compact ? 80 : Math.max(96, Math.min(168, home.width * 0.11))
+            }
+        }
+        Text {
+            width: parent.width
+            wrapMode: Text.WordWrap
+            textFormat: Text.PlainText
+            text: home.salute.arg(HomeInfo.firstName)
+            color: home.ink
+            font { family: "Ubuntu"; weight: Font.Light; pixelSize: home.compact ? 24 : 34 }
+        }
+        Text {
+            width: parent.width
+            wrapMode: Text.WordWrap
+            textFormat: Text.PlainText
+            lineHeight: 1.35
+            text: home.context
+            color: home.softInk
+            font { family: "Ubuntu"; pixelSize: home.compact ? 15 : 19 }
+        }
+    }
+
+    Column {
+        id: cards
+
+        visible: home.wide
+        anchors { right: parent.right; rightMargin: home.rightMargin; verticalCenter: parent.verticalCenter }
+        width: Math.min(460, parent.width * 0.38)
+        spacing: 12
+
+        Text {
+            text: qsTr("EN CE MOMENT")
+            color: home.softInk
+            font { family: "Ubuntu"; pixelSize: 12; letterSpacing: 2.4 }
+        }
+
+        HomeCard {
+            visible: home.lastWindow !== null
+            title: qsTr("Reprendre")
+            detail: home.lastWindow ? home.lastWindow.title : ""
+            action: qsTr("Ouvrir")
+            onClicked: TaskManager.restoreWindow(home.lastWindow.internalId)
+        }
+        HomeCard {
+            visible: !!home.player.name
+            title: home.player.title || home.player.name || ""
+            detail: home.player.artist || home.player.name || ""
+            action: home.player.playing ? qsTr("Pause") : qsTr("Lire")
+            onClicked: MediaControl.playPause()
+        }
+        HomeCard {
+            visible: !!home.event.title
+            title: home.event.title ?? ""
+            detail: visible ? home.eventWhen() : ""
+            action: visible ? home.eventIn() : ""
+            actionColor: Theme.darkMode ? "#ffc9a8" : "#9a4d24"
+            onClicked: AppLauncher.launch("org.nashi.Calendar")
+        }
+        HomeCard {
+            visible: home.unread > 0
+            title: qsTr("%n notification(s)", "", home.unread)
+            detail: qsTr("Dans le centre de notifications")
+            action: qsTr("Voir")
+            onClicked: home.notificationsRequested()
+        }
+        HomeCard {
+            title: qsTr("Toutes les apps")
+            detail: qsTr("Ou tape simplement ce que tu cherches")
+            action: qsTr("Ouvrir")
+            onClicked: home.appsRequested()
+        }
+    }
+}

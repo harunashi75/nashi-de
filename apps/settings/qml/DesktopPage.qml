@@ -7,16 +7,16 @@ ColumnLayout {
 
     PageHeader {
         title: qsTr("Bureau et dock")
-        subtitle: qsTr("Horloge, barre du haut, visibilité et position du dock")
+        subtitle: qsTr("Accueil, barre du haut, visibilité et position du dock")
     }
 
     SettingsGroup {
         SettingRow {
-            title: qsTr("Horloge du bureau")
-            description: qsTr("Afficher la date et l’heure sur le fond d’écran.")
+            title: qsTr("Accueil du bureau")
+            description: qsTr("L’heure, le salut et « En ce moment » sur le fond d’écran.")
 
             NSwitch {
-                Accessible.name: qsTr("Horloge du bureau")
+                Accessible.name: qsTr("Accueil du bureau")
                 checked: ThemeManager.desktopClock
                 onToggled: value => ThemeManager.desktopClock = value
             }

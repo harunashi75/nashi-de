@@ -207,11 +207,11 @@ NWindow {
 
                     SettingRow {
                         divider: true
-                        title: qsTr("Horloge sur le bureau")
-                        description: qsTr("La grande horloge à droite du fond d’écran.")
+                        title: qsTr("Accueil sur le bureau")
+                        description: qsTr("L’heure, le salut et « En ce moment » sur le fond d’écran.")
 
                         NSwitch {
-                            Accessible.name: qsTr("Horloge sur le bureau")
+                            Accessible.name: qsTr("Accueil sur le bureau")
                             checked: ThemeManager.desktopClock
                             onToggled: value => ThemeManager.desktopClock = value
                         }

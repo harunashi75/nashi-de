@@ -1031,19 +1031,19 @@
     </message>
     <message>
         <location filename="../qml/DesktopPage.qml" line="10"/>
-        <source>Horloge, barre du haut, visibilité et position du dock</source>
-        <translation>Clock, top bar, dock visibility and position</translation>
+        <source>Accueil, barre du haut, visibilité et position du dock</source>
+        <translation>Home screen, top bar, dock visibility and position</translation>
     </message>
     <message>
         <location filename="../qml/DesktopPage.qml" line="15"/>
         <location filename="../qml/DesktopPage.qml" line="19"/>
-        <source>Horloge du bureau</source>
-        <translation>Desktop clock</translation>
+        <source>Accueil du bureau</source>
+        <translation>Desktop home</translation>
     </message>
     <message>
         <location filename="../qml/DesktopPage.qml" line="16"/>
-        <source>Afficher la date et l’heure sur le fond d’écran.</source>
-        <translation>Show the date and time on the wallpaper.</translation>
+        <source>L’heure, le salut et « En ce moment » sur le fond d’écran.</source>
+        <translation>The time, a greeting and “Right now” on the wallpaper.</translation>
     </message>
     <message>
         <location filename="../qml/DesktopPage.qml" line="26"/>
@@ -3515,10 +3515,6 @@ Sent by Nashi Settings</translation>
         <translation>Nashi background.</translation>
     </message>
     <message>
-        <source>Plasma Login Manager n’est pas installé : ces réglages ne s’appliquent qu’à lui.</source>
-        <translation type="vanished">Plasma Login Manager is not installed: these settings only apply to it.</translation>
-    </message>
-    <message>
         <location filename="../qml/StartupPage.qml" line="144"/>
         <location filename="../qml/StartupPage.qml" line="149"/>
         <source>Connexion automatique</source>
@@ -3548,14 +3544,6 @@ Sent by Nashi Settings</translation>
         <location filename="../qml/StartupPage.qml" line="183"/>
         <source>Session ouverte automatiquement</source>
         <translation>Session opened automatically</translation>
-    </message>
-    <message>
-        <source>Rouvrir la session après une déconnexion</source>
-        <translation type="vanished">Log back in after logging out</translation>
-    </message>
-    <message>
-        <source>Sinon, l’écran de connexion s’affiche.</source>
-        <translation type="vanished">Otherwise, the login screen is shown.</translation>
     </message>
     <message>
         <location filename="../qml/StartupPage.qml" line="193"/>
@@ -3591,18 +3579,6 @@ Sent by Nashi Settings</translation>
         <translation>Wallpaper</translation>
     </message>
     <message>
-        <source>Réglé dans KDE (couleur, image du jour…).</source>
-        <translation type="vanished">Set in KDE (color, picture of the day…).</translation>
-    </message>
-    <message>
-        <source>Image choisie ailleurs : elle sera remplacée par le fond par défaut à l’enregistrement, sauf si vous la choisissez de nouveau.</source>
-        <translation type="vanished">Image chosen elsewhere: it will be replaced by the default background when you save, unless you choose it again.</translation>
-    </message>
-    <message>
-        <source>Fond par défaut de KDE.</source>
-        <translation type="vanished">KDE default background.</translation>
-    </message>
-    <message>
         <location filename="../qml/StartupPage.qml" line="238"/>
         <source>Fond du bureau</source>
         <translation>Desktop wallpaper</translation>
@@ -3616,18 +3592,6 @@ Sent by Nashi Settings</translation>
         <location filename="../qml/StartupPage.qml" line="247"/>
         <source>Par défaut</source>
         <translation>Default</translation>
-    </message>
-    <message>
-        <source>Reprendre mes réglages</source>
-        <translation type="vanished">Use my settings</translation>
-    </message>
-    <message>
-        <source>Disposition du clavier, écrans, polices et lumière nocturne de votre session.</source>
-        <translation type="vanished">Keyboard layout, screens, fonts and night light from your session.</translation>
-    </message>
-    <message>
-        <source>Copier</source>
-        <translation type="vanished">Copy</translation>
     </message>
     <message>
         <location filename="../qml/StartupPage.qml" line="263"/>
@@ -3648,10 +3612,6 @@ Sent by Nashi Settings</translation>
         <location filename="../qml/StartupPage.qml" line="276"/>
         <source>Appliquer</source>
         <translation>Apply</translation>
-    </message>
-    <message>
-        <source>Réglages copiés : ils seront utilisés à la prochaine ouverture de l’écran de connexion.</source>
-        <translation type="vanished">Settings copied: they will be used the next time the login screen opens.</translation>
     </message>
     <message>
         <location filename="../qml/StartupPage.qml" line="290"/>
@@ -3908,47 +3868,47 @@ Sent by Nashi Settings</translation>
         <translation>Light</translation>
     </message>
     <message>
-        <location filename="../qml/WallpaperSection.qml" line="190"/>
+        <location filename="../qml/WallpaperSection.qml" line="184"/>
         <source>Fonds prédéfinis</source>
         <translation>Built-in backgrounds</translation>
     </message>
     <message>
-        <location filename="../qml/WallpaperSection.qml" line="200"/>
+        <location filename="../qml/WallpaperSection.qml" line="194"/>
         <source>Océan</source>
         <translation>Ocean</translation>
     </message>
     <message>
-        <location filename="../qml/WallpaperSection.qml" line="201"/>
+        <location filename="../qml/WallpaperSection.qml" line="195"/>
         <source>Crépuscule</source>
         <translation>Dusk</translation>
     </message>
     <message>
-        <location filename="../qml/WallpaperSection.qml" line="202"/>
+        <location filename="../qml/WallpaperSection.qml" line="196"/>
         <source>Forêt</source>
         <translation>Forest</translation>
     </message>
     <message>
-        <location filename="../qml/WallpaperSection.qml" line="224"/>
+        <location filename="../qml/WallpaperSection.qml" line="218"/>
         <source>Couleurs</source>
         <translation>Colors</translation>
     </message>
     <message>
-        <location filename="../qml/WallpaperSection.qml" line="282"/>
+        <location filename="../qml/WallpaperSection.qml" line="276"/>
         <source>Images</source>
         <translation>Images</translation>
     </message>
     <message>
-        <location filename="../qml/WallpaperSection.qml" line="286"/>
+        <location filename="../qml/WallpaperSection.qml" line="280"/>
         <source>Choisir une image…</source>
         <translation>Choose an image…</translation>
     </message>
     <message>
-        <location filename="../qml/WallpaperSection.qml" line="347"/>
+        <location filename="../qml/WallpaperSection.qml" line="341"/>
         <source>Aucune image trouvée. Placez vos fonds dans Images/Wallpapers, ou choisissez un fichier.</source>
         <translation>No images found. Put your wallpapers in Pictures/Wallpapers, or choose a file.</translation>
     </message>
     <message>
-        <location filename="../qml/WallpaperSection.qml" line="356"/>
+        <location filename="../qml/WallpaperSection.qml" line="350"/>
         <source>Choisir un fond d&apos;écran</source>
         <translation>Choose a wallpaper</translation>
     </message>
@@ -4051,13 +4011,13 @@ Sent by Nashi Settings</translation>
     <message>
         <location filename="../qml/Welcome.qml" line="210"/>
         <location filename="../qml/Welcome.qml" line="214"/>
-        <source>Horloge sur le bureau</source>
-        <translation>Clock on the desktop</translation>
+        <source>Accueil sur le bureau</source>
+        <translation>Home on the desktop</translation>
     </message>
     <message>
         <location filename="../qml/Welcome.qml" line="211"/>
-        <source>La grande horloge à droite du fond d’écran.</source>
-        <translation>The large clock on the right of the wallpaper.</translation>
+        <source>L’heure, le salut et « En ce moment » sur le fond d’écran.</source>
+        <translation>The time, a greeting and “Right now” on the wallpaper.</translation>
     </message>
     <message>
         <location filename="../qml/Welcome.qml" line="225"/>

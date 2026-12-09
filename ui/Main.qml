@@ -110,16 +110,14 @@ Window {
     // Widgets du bureau (couche Background, sous les fenêtres)
     // ============================================================
 
-    // Grande horloge à droite (maquette : .hero). Masquée par
-    // « Interface calme » (Réglages > Accessibilité).
-    HeroClock {
+    // Accueil (maquette Nashi Vision). Masqué par « Interface calme »
+    // (Réglages > Accessibilité).
+    HomeView {
         visible: ThemeManager.desktopClock && !Theme.calmInterface
-        compact: rootWindow.width < 650
+        anchors.fill: parent
 
-        anchors.right: parent.right
-        anchors.rightMargin: parent.width * 0.06
-        anchors.top: parent.top
-        anchors.topMargin: parent.height * 0.19
+        onAppsRequested: rootWindow.toggleLauncher(rootWindow.primaryScreen)
+        onNotificationsRequested: rootWindow.openNotificationsPanel(rootWindow.primaryScreen)
     }
 
     // ============================================================
@@ -369,6 +367,8 @@ Window {
         topOffset: topBar.barBottom + 14
 
         bottomOffset: mainDock.reservedZone + 8
+
+        onNotificationsRequested: rootWindow.openNotificationsPanel(rootWindow.panelScreen)
     }
 
     // Dock : ◉ (lanceur), apps épinglées, Paramètres

@@ -348,6 +348,11 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
             écran)
       - [ ] **[T]** Essai sur le portable : connexion, verrouillage, veille
       - [ ] Résumé « Pendant ton absence » (seule la durée est affichée)
+      - [x] Pulse à la place des réglages rapides, accueil du bureau (heure,
+            salut, « En ce moment ») — fait le 2026-12-08 (`tst_homeinfo`,
+            vus hors écran)
+      - [ ] **[T]** Pulse et accueil dans la session : boutons, curseurs,
+            Wi-Fi, cartes, petit écran du portable
       - [x] Palette Vision pour le bureau, les applications, les barres de
             titre et les icônes — fait le 2026-12-08 (capturé hors écran en
             clair et en sombre ; à voir dans la session)

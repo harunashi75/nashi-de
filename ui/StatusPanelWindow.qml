@@ -16,6 +16,9 @@ Window {
     readonly property int dockSideOffset: Theme.desktopSideInset + Theme.dockHeight + 8
     property var dockApp: ({ id: "", name: "", center: 0 })
 
+    // Depuis Pulse
+    signal notificationsRequested()
+
     function openDockMenu(app) {
         dockApp = app
         page = "dock"
@@ -63,21 +66,24 @@ Window {
         }
 
         Loader {
-            x: statusWindow.page === "overview" ? sideInset
+            x: statusWindow.page === "quick" ? 0
+                : statusWindow.page === "overview" ? sideInset
                 : statusWindow.page === "calendar" ? (parent.width - width) / 2
                 : statusWindow.page === "dock"
                     ? (ThemeManager.dockPosition === "left" ? statusWindow.dockSideOffset
                         : ThemeManager.dockPosition === "right" ? parent.width - width - statusWindow.dockSideOffset
                         : Math.max(sideInset, Math.min(parent.width - width - sideInset, statusWindow.dockApp.center - width / 2)))
                     : parent.width - width - sideInset
-            y: statusWindow.page === "dock"
+            y: statusWindow.page === "quick" ? 0 : statusWindow.page === "dock"
                 ? Math.max(statusWindow.topOffset, ThemeManager.dockPosition === "bottom"
                     ? parent.height - statusWindow.bottomOffset - height
                     : Math.min(parent.height - height - 8, statusWindow.dockApp.center - height / 2))
                 : statusWindow.topOffset
-            width: statusWindow.page === "overview" ? parent.width - 2 * sideInset
+            width: statusWindow.page === "quick" ? parent.width
+                : statusWindow.page === "overview" ? parent.width - 2 * sideInset
                 : Math.min(preferredWidth, parent.width - 2 * sideInset)
-            height: statusWindow.page === "overview"
+            height: statusWindow.page === "quick" ? parent.height
+                : statusWindow.page === "overview"
                 ? Math.max(0, parent.height - y - statusWindow.bottomOffset)
                 : implicitHeight
 
@@ -103,7 +109,10 @@ Window {
 
     Component {
         id: quick
-        QuickPanel { onCloseRequested: statusWindow.close() }
+        PulsePanel {
+            onCloseRequested: statusWindow.close()
+            onNotificationsRequested: statusWindow.notificationsRequested()
+        }
     }
     Component {
         id: clipboard

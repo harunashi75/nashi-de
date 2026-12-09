@@ -158,6 +158,11 @@ target_link_libraries(nashi-logic
 qt_extract_metatypes(nashi-logic)
 
 qt_add_executable(nashi-desktop
+    # Accueil du bureau : prénom et prochain événement
+    src/homeinfo.h
+    src/homeinfo.cpp
+    apps/calendar/eventstore.h
+    apps/calendar/eventstore.cpp
     src/main.cpp
 
     src/applauncher.h
@@ -216,7 +221,8 @@ qt_add_qml_module(nashi-desktop
         ui/DockMenu.qml
         ui/Launcher.qml
         ui/launcher/AppTile.qml
-        ui/HeroClock.qml
+        ui/home/HomeView.qml
+        ui/home/HomeCard.qml
         ui/LauncherWindow.qml
         ui/StatusPanelWindow.qml
         ui/CalendarPanel.qml
@@ -231,7 +237,7 @@ qt_add_qml_module(nashi-desktop
         ui/TrayPopupWindow.qml
         ui/panel/TrayButton.qml
         ui/PanelToolTip.qml
-        ui/QuickPanel.qml
+        ui/PulsePanel.qml
         ui/panel/PanelButton.qml
         ui/panel/WifiList.qml
         ui/panel/OutputList.qml
@@ -262,6 +268,8 @@ target_include_directories(nashi-desktop
         ${CMAKE_CURRENT_SOURCE_DIR}/src
         ${CMAKE_CURRENT_SOURCE_DIR}/session
 )
+
+target_include_directories(nashi-desktop PRIVATE ${PROJECT_SOURCE_DIR}/apps/calendar)
 
 # Les en-têtes de libkscreen (ScreenOrder) demandent C++20
 target_compile_features(nashi-desktop PRIVATE cxx_std_20)

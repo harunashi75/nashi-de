@@ -13,6 +13,7 @@
 #include <QStandardPaths>
 
 #include "applauncher.h"
+#include "homeinfo.h"
 #include "welcomestate.h"
 #include "services/screenorder.h"
 #include "services/decorationtheme.h"
@@ -135,6 +136,9 @@ int main(int argc, char *argv[])
     TaskManager taskManager;
     // Activé par la barre du haut si son indicateur est affiché
     SystemStats systemStats;
+    // Le même fichier que Nashi Calendar (organisation et nom de l'application)
+    HomeInfo homeInfo(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)
+        + QStringLiteral("/Nashi/nashi-calendar/events.json"));
 
     // Charge le script KWin et lui expose org.nashi.Desktop, réservé à
     // KWin. Fenêtres : KWin -> pont -> TaskManager ; commandes :
@@ -235,6 +239,7 @@ int main(int argc, char *argv[])
     TrayServiceSingleton::setInstance(&trayService);
     ShortcutsSingleton::setInstance(&shortcutManager);
     SystemStatsSingleton::setInstance(&systemStats);
+    HomeInfoSingleton::setInstance(&homeInfo);
 
     engine.loadFromModule("NashiUI", "Main");
 

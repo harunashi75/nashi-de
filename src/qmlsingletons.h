@@ -13,6 +13,7 @@
 // sa propre instance de toute classe constructible par défaut, au lieu
 // d'utiliser celle de main().
 
+#include "homeinfo.h"
 #include "qmlsingleton.h"
 
 #include "appfiltermodel.h"
@@ -163,6 +164,14 @@ struct WorkspaceControlSingleton : QmlSingleton<WorkspaceControl>
 };
 
 // Shell
+
+struct HomeInfoSingleton : QmlSingleton<HomeInfo>
+{
+    Q_GADGET
+    QML_FOREIGN(HomeInfo)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(HomeInfo)
+};
 
 struct SystemStatsSingleton : QmlSingleton<SystemStats>
 {

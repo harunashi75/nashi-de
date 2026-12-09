@@ -1,6 +1,7 @@
-# Écran de démarrage et d'arrêt de Nashi : le fond, la marque et trois
-# points animés. Aucun texte, donc aucune police ni traduction à embarquer
-# dans l'initramfs.
+# Écran de démarrage et d'arrêt de Nashi : le fond de nuit de la connexion,
+# la marque dans son halo qui respire et trois points animés. Le texte est en
+# image, donc aucune police ni traduction à embarquer dans l'initramfs.
+# Images : ../generate.py
 
 width = Window.GetWidth();
 height = Window.GetHeight();
@@ -14,10 +15,18 @@ background.sprite = Sprite(background.scaled);
 background.sprite.SetPosition(width / 2 - background.scaled.GetWidth() / 2,
                               height / 2 - background.scaled.GetHeight() / 2, -10);
 
-logo.image = Image("logo.png");
-logo.sprite = Sprite(logo.image);
-logo.sprite.SetPosition(width / 2 - logo.image.GetWidth() / 2,
-                        height * 0.42 - logo.image.GetHeight() / 2, 1);
+# Image centrée à la hauteur donnée
+fun centered(name, y, z) {
+    image = Image(name);
+    sprite = Sprite(image);
+    sprite.SetPosition(width / 2 - image.GetWidth() / 2, y - image.GetHeight() / 2, z);
+    return sprite;
+}
+
+# Là où la connexion place l'avatar, puis son salut
+halo = centered("halo.png", height * 0.33, 0);
+logo = centered("logo.png", height * 0.33, 1);
+name = centered("name.png", height * 0.49, 1);
 
 dot.image = Image("dot.png");
 for (i = 0; i < 3; i++) {
@@ -25,16 +34,18 @@ for (i = 0; i < 3; i++) {
     dots[i].SetPosition(width / 2 + (i - 1) * 30 - dot.image.GetWidth() / 2, height * 0.66, 1);
 }
 
-# Environ 50 appels par seconde : une vague de 1,2 s d'un point à l'autre
+# Environ 50 appels par seconde : une vague de 1,2 s d'un point à l'autre,
+# et le halo respire en 3,2 s
 frame = 0;
 fun refresh() {
     frame++;
+    halo.SetOpacity(0.85 - 0.15 * Math.Cos(frame / 160 * 6.2832));
     for (i = 0; i < 3; i++)
         dots[i].SetOpacity(0.25 + 0.75 * Math.Max(0, Math.Cos((frame / 60 - i / 4) * 6.2832)));
 }
 Plymouth.SetRefreshFunction(refresh);
 
-# Disque chiffré : un point blanc par caractère saisi
+# Disque chiffré : un point clair par caractère saisi
 bullet.image = Image("bullet.png");
 
 fun hide_bullets() {
@@ -50,7 +61,7 @@ fun show_password(prompt, count) {
         bullets[i].SetPosition(width / 2 + (i - count / 2) * 20, height * 0.74, 2);
         bullets[i].SetOpacity(1);
     }
-    question.sprite = Sprite(Image.Text(prompt, 1, 1, 1));
+    question.sprite = Sprite(Image.Text(prompt, 0.72, 0.70, 0.80));
     question.sprite.SetPosition(width / 2 - question.sprite.GetImage().GetWidth() / 2,
                                 height * 0.70, 2);
 }

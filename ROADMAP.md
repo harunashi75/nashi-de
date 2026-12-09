@@ -328,6 +328,9 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
             thème jamais vu tourner)
       - [x] **[T]** Essai sur le portable — validé le 2026-12-07 (a33a738,
             « tout fonctionne du premier coup »)
+      - [x] Style de nuit, comme la connexion (`data/plymouth/generate.py`)
+            — fait le 2026-12-08 (images vues, animation jamais vue tourner)
+      - [ ] **[T]** Nouveau style sur le portable
 - [ ] **Nashi Lock** d'après la maquette 1.3.5
       - [x] Mise en page, accessibilité, alimentation et Wi-Fi (module
             `org.nashi.lock`) — fait le 2026-12-07 (`tst_lockscreen`, vu hors

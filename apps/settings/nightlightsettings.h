@@ -48,6 +48,11 @@ public:
     QString morningBegin() const { return m_morningBegin; }
 
     Q_INVOKABLE void setActive(bool active);
+    // Relit les fichiers, qu'une autre application a pu modifier
+    Q_INVOKABLE void refresh() { load(); }
+    // Bouton de Pulse : tout de suite, en continu ; l'éteindre rend à la
+    // veilleuse son horaire d'avant
+    Q_INVOKABLE void setNow(bool on);
     Q_INVOKABLE void setMode(const QString &mode);
     Q_INVOKABLE void setTemperature(int kelvin);
     Q_INVOKABLE void setEveningBegin(const QString &time);

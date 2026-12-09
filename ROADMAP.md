@@ -353,6 +353,18 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
             vus hors écran)
       - [ ] **[T]** Pulse et accueil dans la session : boutons, curseurs,
             Wi-Fi, cartes, petit écran du portable
+      - [x] Barre « Demande » : sur l'accueil et dans le lanceur, réponses au
+            clavier, « volume 30 », « luminosité 60 », « accent menthe » —
+            fait le 2026-12-08 (`tst_intents`, vue hors écran)
+      - [x] Carte et ligne de téléchargement, « Lumière nuit » dans Pulse,
+            Alt+P — fait le 2026-12-08 (`tst_homeinfo`)
+      - [ ] **[T]** Barre, Alt+P, lumière nuit et vrai téléchargement dans la
+            session
+      - [x] Barre « Demande » par défaut, ou le dock au choix (Réglages ›
+            Bureau, Meta+Maj+D) — fait le 2026-12-08 (vu sous un KWin
+            virtuel)
+      - [ ] **[T]** Bascule barre/dock et ouverture de la barre sans effet
+      - [ ] Espaces
       - [x] Palette Vision pour le bureau, les applications, les barres de
             titre et les icônes — fait le 2026-12-08 (capturé hors écran en
             clair et en sombre ; à voir dans la session)

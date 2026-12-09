@@ -293,6 +293,9 @@ const QStringList dockModes {
     QStringLiteral("always"), QStringLiteral("autohide"),
     QStringLiteral("dodge"), QStringLiteral("hidden")
 };
+const QStringList bottomStyles {
+    QStringLiteral("bar"), QStringLiteral("dock")
+};
 const QStringList dockPositions {
     QStringLiteral("bottom"), QStringLiteral("left"), QStringLiteral("right")
 };
@@ -318,6 +321,21 @@ void ThemeManager::setDesktopClock(bool visible)
     m_desktopClock = visible;
     writePreference(QStringLiteral("desktop/clock"), visible);
     emit desktopClockChanged();
+}
+
+QString ThemeManager::bottomStyle() const
+{
+    return m_bottomStyle;
+}
+
+void ThemeManager::setBottomStyle(const QString &value)
+{
+    if (m_bottomStyle == value || !bottomStyles.contains(value))
+        return;
+
+    m_bottomStyle = value;
+    writePreference(QStringLiteral("desktop/bottom"), value);
+    emit bottomStyleChanged();
 }
 
 void ThemeManager::setAllScreens(bool all)
@@ -465,6 +483,7 @@ void ThemeManager::reloadFromDisk()
     const bool oldTransparency = m_reduceTransparency;
     const bool oldMotion = m_reduceMotion;
     const bool oldDesktopClock = m_desktopClock;
+    const QString oldBottomStyle = m_bottomStyle;
     const bool oldAllScreens = m_allScreens;
     const int oldDockSize = m_dockSize;
     const auto old_dockMode = m_dockMode;
@@ -494,6 +513,9 @@ void ThemeManager::reloadFromDisk()
 
     if (m_desktopClock != oldDesktopClock)
         emit desktopClockChanged();
+
+    if (m_bottomStyle != oldBottomStyle)
+        emit bottomStyleChanged();
 
     if (m_allScreens != oldAllScreens)
         emit allScreensChanged();
@@ -583,6 +605,7 @@ void ThemeManager::loadSettings()
         settings.value(QStringLiteral("accessibility/reduceMotion"), false).toBool();
 
     m_desktopClock = settings.value(QStringLiteral("desktop/clock"), true).toBool();
+    m_bottomStyle = knownValue(settings.value(QStringLiteral("desktop/bottom")).toString(), bottomStyles);
     m_allScreens = settings.value(QStringLiteral("desktop/allScreens"), true).toBool();
     m_dockSize = qBound(36, settings.value(QStringLiteral("desktop/dockSize"), 48).toInt(), 64);
     m_dockMode = knownValue(settings.value(QStringLiteral("dock/mode")).toString(), dockModes);

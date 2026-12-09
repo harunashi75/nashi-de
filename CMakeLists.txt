@@ -158,6 +158,9 @@ target_link_libraries(nashi-logic
 qt_extract_metatypes(nashi-logic)
 
 qt_add_executable(nashi-desktop
+    # Veilleuse de KWin, pour Pulse (même classe que Réglages)
+    apps/settings/nightlightsettings.h
+    apps/settings/nightlightsettings.cpp
     # Accueil du bureau : prénom et prochain événement
     src/homeinfo.h
     src/homeinfo.cpp
@@ -223,6 +226,7 @@ qt_add_qml_module(nashi-desktop
         ui/launcher/AppTile.qml
         ui/home/HomeView.qml
         ui/home/HomeCard.qml
+        ui/launcher/intents.js
         ui/LauncherWindow.qml
         ui/StatusPanelWindow.qml
         ui/CalendarPanel.qml
@@ -269,7 +273,8 @@ target_include_directories(nashi-desktop
         ${CMAKE_CURRENT_SOURCE_DIR}/session
 )
 
-target_include_directories(nashi-desktop PRIVATE ${PROJECT_SOURCE_DIR}/apps/calendar)
+target_include_directories(nashi-desktop PRIVATE
+    ${PROJECT_SOURCE_DIR}/apps/calendar ${PROJECT_SOURCE_DIR}/apps/settings)
 
 # Les en-têtes de libkscreen (ScreenOrder) demandent C++20
 target_compile_features(nashi-desktop PRIVATE cxx_std_20)

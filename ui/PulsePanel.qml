@@ -152,15 +152,13 @@ Rectangle {
                         onClicked: ThemeManager.doNotDisturb = !ThemeManager.doNotDisturb
                     }
                     RoundToggle {
-                        text: qsTr("Sombre")
-                        iconName: "weather-clear-night-symbolic"
-                        active: Theme.darkMode
-                        onClicked: {
-                            if (Theme.darkMode)
-                                ThemeManager.setLightMode()
-                            else
-                                ThemeManager.setDarkMode()
-                        }
+                        text: qsTr("Lumière nuit")
+                        iconName: "display-brightness-symbolic"
+                        enabled: NightLightSettings.available
+                        active: NightLightSettings.running
+                            || (NightLightSettings.active && NightLightSettings.mode === "Constant")
+                        onClicked: NightLightSettings.setNow(!active)
+                        Component.onCompleted: NightLightSettings.refresh()
                     }
                 }
 
@@ -186,9 +184,20 @@ Rectangle {
                         onChosen: level => DisplayControl.setBrightness(level)
                     }
 
-                    Row {
+                    Flow {
+                        Layout.fillWidth: true
                         spacing: 10
 
+                        PanelButton {
+                            text: qsTr("Mode sombre")
+                            active: Theme.darkMode
+                            onClicked: {
+                                if (Theme.darkMode)
+                                    ThemeManager.setLightMode()
+                                else
+                                    ThemeManager.setDarkMode()
+                            }
+                        }
                         PanelButton {
                             visible: root.wifi && NetworkControl.wifiEnabled
                             text: qsTr("Choisir un réseau")
@@ -248,8 +257,47 @@ Rectangle {
                     Label {
                         text: qsTr("EN FOND")
                     }
+                    Repeater {
+                        model: HomeInfo.downloads
+
+                        Rectangle {
+                            id: download
+
+                            required property var modelData
+
+                            Layout.fillWidth: true
+                            implicitHeight: 64
+                            radius: 22
+                            color: Theme.surfaceColor
+
+                            Column {
+                                anchors {
+                                    left: parent.left
+                                    right: parent.right
+                                    margins: 22
+                                    verticalCenter: parent.verticalCenter
+                                }
+                                spacing: 2
+
+                                Text {
+                                    width: parent.width
+                                    textFormat: Text.PlainText
+                                    elide: Text.ElideMiddle
+                                    text: download.modelData.name
+                                    color: Theme.textColor
+                                    font { family: "Ubuntu"; pixelSize: 16 }
+                                }
+                                Text {
+                                    text: qsTr("Téléchargement · %1 reçus")
+                                        .arg(Qt.locale().formattedDataSize(download.modelData.bytes))
+                                    color: Theme.mutedTextColor
+                                    font { family: "Ubuntu"; pixelSize: 13 }
+                                }
+                            }
+                        }
+                    }
                     Text {
-                        visible: !root.player.name
+                        visible: !root.player.name && HomeInfo.downloads.length === 0
                         text: qsTr("Rien ne tourne en fond.")
                         color: Theme.mutedTextColor
                         font { family: "Ubuntu"; pixelSize: 15 }

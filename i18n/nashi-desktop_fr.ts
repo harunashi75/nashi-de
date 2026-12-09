@@ -4,7 +4,7 @@
 <context>
     <name>HomeView</name>
     <message numerus="yes">
-        <location filename="../ui/home/HomeView.qml" line="54"/>
+        <location filename="../ui/home/HomeView.qml" line="62"/>
         <source>%n notification(s) à lire.</source>
         <translation>
             <numerusform>%n notification à lire.</numerusform>
@@ -12,7 +12,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/home/HomeView.qml" line="69"/>
+        <location filename="../ui/home/HomeView.qml" line="77"/>
         <source>Dans %n jour(s)</source>
         <translation>
             <numerusform>Dans %n jour</numerusform>
@@ -20,22 +20,11 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/home/HomeView.qml" line="168"/>
+        <location filename="../ui/home/HomeView.qml" line="192"/>
         <source>%n notification(s)</source>
         <translation>
             <numerusform>%n notification</numerusform>
             <numerusform>%n notifications</numerusform>
-        </translation>
-    </message>
-</context>
-<context>
-    <name>Launcher</name>
-    <message numerus="yes">
-        <location filename="../ui/Launcher.qml" line="369"/>
-        <source>%n app(s)</source>
-        <translation>
-            <numerusform>%n app</numerusform>
-            <numerusform>%n apps</numerusform>
         </translation>
     </message>
 </context>
@@ -53,7 +42,7 @@
 <context>
     <name>PulsePanel</name>
     <message numerus="yes">
-        <location filename="../ui/PulsePanel.qml" line="323"/>
+        <location filename="../ui/PulsePanel.qml" line="371"/>
         <source>%n notification(s) à lire.</source>
         <translation>
             <numerusform>%n notification à lire.</numerusform>

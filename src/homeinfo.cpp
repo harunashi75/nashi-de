@@ -2,20 +2,76 @@
 
 #include "eventstore.h"
 
+#include <QDir>
+#include <QRegularExpression>
+
 #include <pwd.h>
 #include <unistd.h>
 
 using namespace Qt::StringLiterals;
 
-HomeInfo::HomeInfo(const QString &eventsPath, QObject *parent)
+HomeInfo::HomeInfo(const QString &eventsPath, const QString &downloadsFolder, QObject *parent)
     : QObject(parent)
     , m_events(new EventStore(eventsPath, this))
+    , m_downloadsFolder(downloadsFolder)
 {
+    // Le dossier signale les nouveaux fichiers ; leur taille se relit tant
+    // qu'il en reste un partiel
+    m_downloadTimer.setInterval(3000);
+    const auto scan = [this] { scanDownloads(QDateTime::currentDateTime()); };
+    connect(&m_downloadTimer, &QTimer::timeout, this, scan);
+    connect(&m_folderWatcher, &QFileSystemWatcher::directoryChanged, this, scan);
+    if (QDir(downloadsFolder).exists())
+        m_folderWatcher.addPath(downloadsFolder);
+    scan();
+
     // L'agenda change dans une autre application ; « dans 12 min » avance
     m_timer.setInterval(60000);
     connect(&m_timer, &QTimer::timeout, this, [this] { refresh(QDateTime::currentDateTime()); });
     m_timer.start();
     refresh(QDateTime::currentDateTime());
+}
+
+QString HomeInfo::downloadName(const QString &fileName)
+{
+    if (fileName.endsWith(u".crdownload"_s)) {
+        const QString name = fileName.chopped(11);
+        return name.startsWith(u"Unconfirmed "_s) ? tr("Téléchargement") : name;
+    }
+    if (!fileName.endsWith(u".part"_s))
+        return {};
+    // Firefox ajoute huit caractères avant l'extension : « iso.Ab3dEf9h.iso »
+    static const QRegularExpression random(u"^(.+)\\.[A-Za-z0-9_+-]{8}(\\.[^.]+)$"_s);
+    QString name = fileName.chopped(5);
+    const auto match = random.match(name);
+    if (match.hasMatch())
+        name = match.captured(1) + match.captured(2);
+    return name;
+}
+
+void HomeInfo::scanDownloads(const QDateTime &now)
+{
+    const QFileInfoList files = QDir(m_downloadsFolder).entryInfoList(
+        { u"*.part"_s, u"*.crdownload"_s }, QDir::Files, QDir::Time);
+
+    QVariantList downloads;
+    for (const QFileInfo &file : files) {
+        // Immobile : en pause ou abandonné
+        if (file.lastModified().secsTo(now) > 30)
+            continue;
+        downloads.append(QVariantMap { { u"name"_s, downloadName(file.fileName()) },
+                                       { u"bytes"_s, file.size() } });
+    }
+
+    if (files.isEmpty())
+        m_downloadTimer.stop();
+    else if (!m_downloadTimer.isActive())
+        m_downloadTimer.start();
+
+    if (downloads != m_downloads) {
+        m_downloads = downloads;
+        emit downloadsChanged();
+    }
 }
 
 QString HomeInfo::firstNameFrom(const QString &fullName, const QString &login)

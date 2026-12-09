@@ -109,6 +109,7 @@ private slots:
         QVERIFY(shell.desktopClock());
         QVERIFY(shell.allScreens());
         QCOMPARE(shell.dockSize(), 48);
+        QCOMPARE(shell.bottomStyle(), QStringLiteral("bar"));
         QVERIFY(!shell.doNotDisturb());
         QVERIFY(shell.notificationBanners());
 
@@ -125,6 +126,11 @@ private slots:
         shell.setDoNotDisturb(true);
         QTRY_VERIFY(settingsApp.doNotDisturb());
         QCOMPARE(settingsApp.dockSize(), 64);
+
+        settingsApp.setBottomStyle(QStringLiteral("n’importe quoi"));
+        QCOMPARE(settingsApp.bottomStyle(), QStringLiteral("bar"));
+        settingsApp.setBottomStyle(QStringLiteral("dock"));
+        QTRY_COMPARE(shell.bottomStyle(), QStringLiteral("dock"));
     }
 
     void rejectsUnknownPalette()

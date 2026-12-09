@@ -11,6 +11,7 @@ import NashiKit
 //  - "autohide" : caché, revient quand le pointeur touche le bord ;
 //  - "dodge"    : visible tant qu'aucune fenêtre ne le recouvre ;
 //  - "hidden"   : pas de dock.
+// Avec la barre « Demande » (ThemeManager.bottomStyle), pas de dock non plus.
 // La surface garde toujours la même taille (la redimensionner laissait
 // des images fantômes) : seule la zone qui reçoit le pointeur change.
 // Caché, elle se réduit à un liseré pour laisser passer les clics.
@@ -37,7 +38,8 @@ Window {
     // Géométrie
     // ------------------------------------------------------------
 
-    readonly property string mode: ThemeManager.dockMode
+    readonly property string mode: ThemeManager.bottomStyle === "dock"
+        ? ThemeManager.dockMode : "hidden"
     readonly property string position: ThemeManager.dockPosition
     readonly property bool vertical: position !== "bottom"
 

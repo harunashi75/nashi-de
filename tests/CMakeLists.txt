@@ -352,3 +352,8 @@ add_executable(tst_homeinfo tst_homeinfo.cpp
 target_include_directories(tst_homeinfo PRIVATE ${PROJECT_SOURCE_DIR}/src ${PROJECT_SOURCE_DIR}/apps/calendar)
 target_link_libraries(tst_homeinfo PRIVATE Qt6::Core Qt6::Gui Qt6::Test)
 add_test(NAME homeinfo COMMAND tst_homeinfo)
+
+add_executable(tst_intents tst_intents.cpp)
+target_link_libraries(tst_intents PRIVATE Qt6::Qml Qt6::Test)
+target_compile_definitions(tst_intents PRIVATE NASHI_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
+add_test(NAME intents COMMAND tst_intents)

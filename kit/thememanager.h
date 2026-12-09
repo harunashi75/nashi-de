@@ -78,6 +78,8 @@ class ThemeManager : public QObject
     )
 
     Q_PROPERTY(bool desktopClock READ desktopClock WRITE setDesktopClock NOTIFY desktopClockChanged)
+    // Bas de l'écran : "bar" (barre « Demande ») ou "dock"
+    Q_PROPERTY(QString bottomStyle READ bottomStyle WRITE setBottomStyle NOTIFY bottomStyleChanged)
     // Barre et dock aussi sur les écrans secondaires
     Q_PROPERTY(bool allScreens READ allScreens WRITE setAllScreens NOTIFY allScreensChanged)
     Q_PROPERTY(int dockSize READ dockSize WRITE setDockSize NOTIFY dockSizeChanged)
@@ -122,6 +124,8 @@ public:
 
     bool desktopClock() const;
     void setDesktopClock(bool visible);
+    QString bottomStyle() const;
+    void setBottomStyle(const QString &value);
     bool allScreens() const { return m_allScreens; }
     void setAllScreens(bool all);
     int dockSize() const;
@@ -161,6 +165,7 @@ signals:
     void reduceTransparencyChanged();
     void reduceMotionChanged();
     void desktopClockChanged();
+    void bottomStyleChanged();
     void allScreensChanged();
     void dockSizeChanged();
     void dockModeChanged();
@@ -185,6 +190,7 @@ private:
     bool m_reduceTransparency = false;
     bool m_reduceMotion = false;
     bool m_desktopClock = true;
+    QString m_bottomStyle = QStringLiteral("bar");
     bool m_allScreens = true;
     int m_dockSize = 48;
     QString m_dockMode = QStringLiteral("always");

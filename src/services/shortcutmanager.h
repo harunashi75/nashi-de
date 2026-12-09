@@ -39,6 +39,8 @@ public:
 signals:
     void launcherRequested();
     void clipboardRequested();
+    void pulseRequested();
+    void bottomStyleToggleRequested();
     void launcherShortcutChanged();
 
     // Pas en pourcentage : positif pour monter, négatif pour baisser

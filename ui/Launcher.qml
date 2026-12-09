@@ -5,13 +5,13 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import NashiUI
 import NashiKit
+import "launcher/intents.js" as Intents
 
-// Lanceur (maquette Nashi DE 1.3 : #launcher), ouvert par le bouton ◉
-// du dock : recherche, « Applications », la grille des apps, puis
-// « Session locale » et le bouton Paramètres.
-// Les applications sont rangées par catégorie ; une recherche donne une
-// seule grille. Clic : lancer ; clic droit : menu (ouvrir, épingler).
-Rectangle {
+// Lanceur, d'après la barre « Demande » de la maquette Nashi Vision : la
+// barre en pilule en bas, les réponses au-dessus. Sans rien taper, toutes
+// les applications par catégorie ; en tapant, une liste que l'on parcourt
+// aux flèches. Clic droit sur une application : ouvrir, épingler.
+Item {
     id: launcherRoot
 
     signal closeRequested()
@@ -26,6 +26,17 @@ Rectangle {
     // Action à confirmer d'un second clic (déconnexion, extinction…)
     property string pendingAction: ""
     property bool copied: false
+    // Demande avec une valeur (« volume 30 »), ou null
+    readonly property var intent: searching ? Intents.parse(query) : null
+
+    // Réponse choisie au clavier, dans l'ordre affiché : demande, calcul,
+    // applications, actions, fichiers
+    property int selected: 0
+    readonly property int intentCount: intent ? 1 : 0
+    readonly property int topCount: intentCount + (calculation !== "" ? 1 : 0)
+    readonly property int appCount: searching ? appResults.count : 0
+    readonly property int resultCount:
+        topCount + appCount + actionResults.length + LauncherSearch.files.length
 
     // Actions système et pages des Réglages, trouvées par mots-clés
     readonly property var systemActions: [
@@ -38,6 +49,8 @@ Rectangle {
         { id: "theme", title: Theme.darkMode ? qsTr("Passer en mode clair") : qsTr("Passer en mode sombre"), subtitle: qsTr("Apparence"), glyph: Theme.darkMode ? "shell-sun" : "shell-moon", keywords: "theme mode sombre clair dark light apparence", available: true },
         { id: "dnd", title: ThemeManager.doNotDisturb ? qsTr("Réactiver les notifications") : qsTr("Ne pas déranger"), subtitle: qsTr("Notifications"), glyph: "shell-bell-off", keywords: "ne pas deranger notifications silence dnd", available: true },
         { id: "desktop", title: qsTr("Afficher le bureau"), subtitle: qsTr("Fenêtres"), glyph: "settings-desktop", keywords: "afficher bureau desktop masquer fenetres", available: true },
+        { id: "pulse", title: qsTr("Ouvrir Pulse"), subtitle: qsTr("Réglages rapides"), glyph: "shell-settings", keywords: "pulse reglages rapides wifi bluetooth volume", available: true },
+        { id: "nightlight", title: qsTr("Lumière nuit"), subtitle: qsTr("Affichage"), glyph: "shell-moon", keywords: "lumiere nuit veilleuse night light", available: NightLightSettings.available },
         { id: "overview", title: qsTr("Vue d’ensemble"), subtitle: qsTr("Fenêtres et espaces de travail"), glyph: "shell-overview", keywords: "vue ensemble overview espaces travail bureaux fenetres", available: true },
         { id: "settings:appearance", title: qsTr("Apparence"), subtitle: qsTr("Réglages"), glyph: "settings-appearance", keywords: "apparence theme couleurs accent fond ecran wallpaper", available: true },
         { id: "settings:desktop", title: qsTr("Bureau et dock"), subtitle: qsTr("Réglages"), glyph: "settings-desktop", keywords: "bureau dock horloge", available: true },
@@ -107,6 +120,32 @@ Rectangle {
             AppLauncher.showDesktop()
         else if (id === "overview")
             AppLauncher.toggleOverview()
+        else if (id === "pulse")
+            pulseRequested()
+        else if (id === "nightlight")
+            NightLightSettings.setNow(!NightLightSettings.active)
+    }
+
+    function intentTitle() {
+        if (!intent)
+            return ""
+        if (intent.kind === "volume")
+            return qsTr("Mettre le volume à %1 %").arg(intent.value)
+        if (intent.kind === "brightness")
+            return qsTr("Mettre la luminosité à %1 %").arg(intent.value)
+        return qsTr("Changer l’accent : %1").arg(Theme.accentNames[intent.value])
+    }
+
+    function runIntent() {
+        if (intent.kind === "volume") {
+            AudioControl.setMuted(false)
+            AudioControl.setVolume(intent.value)
+        } else if (intent.kind === "brightness") {
+            DisplayControl.setBrightness(intent.value)
+        } else {
+            ThemeManager.palette = intent.value
+        }
+        closeRequested()
     }
 
     function copyCalculation() {
@@ -115,26 +154,47 @@ Rectangle {
         copied = true
     }
 
-    function activateFirst() {
-        if (!searching)
+    function activate(index) {
+        if (!searching || index < 0)
             return
-        if (calculation !== "") {
+        if (index < intentCount) {
+            runIntent()
+            return
+        }
+        if (index < topCount) {
             copyCalculation()
             return
         }
-        const tile = appResults.itemAt(0)
-        if (tile) {
-            tile.launch()
+        let at = index - topCount
+        if (at < appCount) {
+            appResults.itemAt(at).launch()
             return
         }
-        if (actionResults.length > 0) {
-            runAction(actionResults[0])
+        at -= appCount
+        if (at < actionResults.length) {
+            runAction(actionResults[at])
             return
         }
-        if (LauncherSearch.files.length > 0) {
-            AppLauncher.openFile(LauncherSearch.files[0].path)
+        at -= actionResults.length
+        if (at < LauncherSearch.files.length) {
+            AppLauncher.openFile(LauncherSearch.files[at].path)
             closeRequested()
         }
+    }
+
+    function move(step) {
+        if (resultCount > 0)
+            selected = (selected + step + resultCount) % resultCount
+        pendingAction = ""
+    }
+
+    // Garde la réponse choisie visible
+    function reveal(item) {
+        const top = item.mapToItem(results.contentItem, 0, 0).y
+        if (top < results.contentY)
+            results.contentY = top
+        else if (top + item.height > results.contentY + results.height)
+            results.contentY = top + item.height - results.height
     }
 
     // Les fichiers sont cherchés après une courte pause dans la frappe
@@ -153,55 +213,67 @@ Rectangle {
         bottomPadding: 2
     }
 
+    // Une réponse : icône, titre, détail à droite
     component ResultRow: Rectangle {
         id: row
 
         property string glyph
+        property string iconName
         property string title
         property string subtitle
+        property bool current: false
 
         signal activated()
+        signal menuRequested(real x, real y)
 
-        height: 46
-        radius: Theme.radiusMenuItem
-        color: rowMouse.containsMouse ? Theme.surfaceColor : "transparent"
+        height: 52
+        radius: 16
+        color: current ? Theme.surfaceHoverColor
+            : rowMouse.containsMouse ? Theme.surfaceColor : "transparent"
         Accessible.role: Accessible.Button
         Accessible.name: title
+        Accessible.focused: current
+        Accessible.onPressAction: row.activated()
+
+        onCurrentChanged: if (current) launcherRoot.reveal(row)
 
         NIcon {
             id: rowIcon
 
+            readonly property bool path: row.iconName.startsWith("/")
+
             anchors.verticalCenter: parent.verticalCenter
-            x: 12
-            source: "qrc:/qt/qml/NashiKit/icons/" + row.glyph + ".svg"
-            tint: Theme.accentTextColor
-            size: 18
+            x: 16
+            name: row.iconName !== "" && !path ? row.iconName : ""
+            source: row.iconName === "" ? "qrc:/qt/qml/NashiKit/icons/" + row.glyph + ".svg"
+                : path ? "file://" + row.iconName : ""
+            tint: row.iconName === "" || glyph !== "" ? Theme.accentTextColor : "transparent"
+            size: row.iconName === "" ? 20 : 28
+            width: 28
         }
-
-        Column {
-            anchors.verticalCenter: parent.verticalCenter
-            anchors.left: rowIcon.right
-            anchors.right: parent.right
-            anchors.leftMargin: 12
-            anchors.rightMargin: 12
-
-            Text {
-                width: parent.width
-                textFormat: Text.PlainText
-                text: row.title
-                color: Theme.textColor
-                font.pixelSize: 13
-                elide: Text.ElideRight
+        Text {
+            anchors {
+                left: rowIcon.right
+                right: detail.left
+                leftMargin: 14
+                rightMargin: 12
+                verticalCenter: parent.verticalCenter
             }
-            Text {
-                width: parent.width
-                visible: text !== ""
-                textFormat: Text.PlainText
-                text: row.subtitle
-                color: Theme.mutedTextColor
-                font.pixelSize: 11
-                elide: Text.ElideMiddle
-            }
+            textFormat: Text.PlainText
+            elide: Text.ElideRight
+            text: row.title
+            color: Theme.textColor
+            font { family: "Ubuntu"; pixelSize: 16 }
+        }
+        Text {
+            id: detail
+            anchors { right: parent.right; rightMargin: 16; verticalCenter: parent.verticalCenter }
+            width: Math.min(implicitWidth, row.width * 0.4)
+            textFormat: Text.PlainText
+            elide: Text.ElideMiddle
+            text: row.subtitle
+            color: Theme.mutedTextColor
+            font { family: "Ubuntu"; pixelSize: 13 }
         }
 
         MouseArea {
@@ -209,8 +281,14 @@ Rectangle {
 
             anchors.fill: parent
             hoverEnabled: true
+            acceptedButtons: Qt.LeftButton | Qt.RightButton
             cursorShape: Qt.PointingHandCursor
-            onClicked: row.activated()
+            onClicked: event => {
+                if (event.button === Qt.RightButton)
+                    row.menuRequested(event.x, event.y)
+                else
+                    row.activated()
+            }
         }
     }
 
@@ -237,139 +315,181 @@ Rectangle {
         }
     }
 
-    width: 560
-    implicitHeight: column.implicitHeight + 44
+    width: 760
+    implicitHeight: panel.height + 14 + bar.height
 
-    radius: 32
-    color: Theme.panelColor
+    signal pulseRequested()
 
-    border.color: Theme.borderColor
-    border.width: 1
-
-    // Halo d'accent en haut du panneau : la signature Nashi
-    Rectangle {
-        anchors {
-            left: parent.left
-            right: parent.right
-            top: parent.top
-            margins: 1
-        }
-        height: 170
-        radius: launcherRoot.radius - 1
-
-        gradient: Gradient {
-            GradientStop { position: 0; color: Theme.withAlpha(Theme.accentColor, Theme.darkMode ? 0.16 : 0.30) }
-            GradientStop { position: 1; color: Theme.withAlpha(Theme.accentColor, 0) }
+    // La barre reste en place ; le panneau des réponses monte au-dessus
+    property bool opened: true
+    property real shown: opened ? 1 : 0
+    Behavior on shown {
+        NumberAnimation {
+            duration: Theme.motionFast
+            easing.type: Easing.OutCubic
         }
     }
 
-    // Remet la recherche à zéro et donne le focus au champ
-    function prepare() {
+    // Remet la recherche à zéro, ou la remplit, et donne le focus au champ
+    function prepare(text) {
         appMenu.close()
+        NightLightSettings.refresh()
         recentApps = AppListModel.recentApplications()
         sections = AppListModel.sections()
         browser.contentY = 0
         searchInput.text = ""
-        AppFilterModel.searchText = ""
-        LauncherSearch.searchFiles("")
+        searchInput.text = text ?? ""
+        AppFilterModel.searchText = searchInput.text
+        LauncherSearch.searchFiles(searchInput.text.trim())
+        selected = 0
         results.contentY = 0
         searchInput.forceActiveFocus()
     }
 
-    // Les clics dans le panneau ne le ferment pas
-    MouseArea {
-        anchors.fill: parent
-    }
+    // ============================================================
+    // La barre
+    // ============================================================
 
-    ColumnLayout {
-        id: column
+    Rectangle {
+        id: bar
 
-        anchors {
-            left: parent.left
-            right: parent.right
-            top: parent.top
-            margins: 22
+        anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
+        height: 64
+        radius: 32
+        color: Theme.basePanelColor
+        border.color: Theme.withAlpha(Theme.accentColor, searchInput.activeFocus ? 0.55 : 0.2)
+
+        MouseArea {
+            anchors.fill: parent
+            onClicked: searchInput.forceActiveFocus()
         }
 
-        spacing: 0
+        Rectangle {
+            id: dot
+            anchors.verticalCenter: parent.verticalCenter
+            x: 26
+            width: 8
+            height: 8
+            radius: 4
+            color: Theme.accentColor
+        }
 
-        // ========================================================
-        // Recherche
-        // ========================================================
-
-        NTextField {
+        TextInput {
             id: searchInput
 
-            Layout.fillWidth: true
-            implicitHeight: 50
-            leftPadding: 46
-            font.pixelSize: 14
-            placeholderText: qsTr("Rechercher une app, un fichier, un calcul…")
+            anchors {
+                left: dot.right
+                right: clearButton.left
+                leftMargin: 14
+                rightMargin: 10
+                verticalCenter: parent.verticalCenter
+            }
+            clip: true
             selectByMouse: true
+            color: Theme.textColor
+            selectionColor: Theme.accentColor
+            selectedTextColor: Theme.inkColor
+            font { family: "Ubuntu"; pixelSize: 19; weight: Font.Light }
+            Accessible.role: Accessible.EditableText
+            Accessible.name: qsTr("Que veux-tu faire ?")
 
-            NIcon {
-                anchors.verticalCenter: parent.verticalCenter
-                x: 16
-                source: "qrc:/qt/qml/NashiKit/icons/action-search.svg"
-                tint: searchInput.activeFocus ? Theme.accentTextColor : Theme.mutedTextColor
-                size: 18
+            Text {
+                anchors.fill: parent
+                visible: searchInput.text === ""
+                elide: Text.ElideRight
+                text: qsTr("Demande. Nashi s’occupe du reste.")
+                color: Theme.subtleTextColor
+                font: searchInput.font
             }
 
             onTextChanged: {
                 AppFilterModel.searchText = text
                 launcherRoot.pendingAction = ""
                 launcherRoot.copied = false
+                launcherRoot.selected = 0
+                results.contentY = 0
                 fileTimer.restart()
             }
 
-            // Entrée : le premier résultat (calcul, app, action, fichier)
-            Keys.onReturnPressed: launcherRoot.activateFirst()
-            Keys.onEnterPressed: launcherRoot.activateFirst()
+            Keys.onUpPressed: launcherRoot.move(-1)
+            Keys.onDownPressed: launcherRoot.move(1)
+            Keys.onReturnPressed: launcherRoot.activate(launcherRoot.selected)
+            Keys.onEnterPressed: launcherRoot.activate(launcherRoot.selected)
             Keys.onEscapePressed: launcherRoot.closeRequested()
         }
 
-        // ========================================================
-        // « Applications »
-        // ========================================================
+        PanelButton {
+            id: clearButton
+
+            anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
+            visible: searchInput.text !== ""
+            width: visible ? 44 : 0
+            height: 44
+            text: "✕"
+            Accessible.name: qsTr("Effacer")
+            onClicked: {
+                searchInput.text = ""
+                searchInput.forceActiveFocus()
+            }
+        }
+    }
+
+    // ============================================================
+    // Les réponses
+    // ============================================================
+
+    Rectangle {
+        id: panel
+
+        anchors { left: parent.left; right: parent.right; bottom: bar.top; bottomMargin: 14 }
+        height: column.implicitHeight + 32
+        opacity: launcherRoot.shown
+        transform: Translate { y: (1 - launcherRoot.shown) * 12 }
+        radius: 28
+        color: Theme.basePanelColor
+        border.color: Theme.borderColor
+
+        // Les clics dans le panneau ne le ferment pas
+        MouseArea {
+            anchors.fill: parent
+        }
+    }
+
+    ColumnLayout {
+        id: column
+
+        anchors {
+            left: panel.left
+            right: panel.right
+            top: panel.top
+            margins: 16
+        }
+
+        spacing: 0
+        opacity: launcherRoot.shown
+        transform: Translate { y: (1 - launcherRoot.shown) * 12 }
 
         RowLayout {
             id: heading
             Layout.fillWidth: true
-            Layout.topMargin: 18
-            Layout.bottomMargin: 12
-            spacing: 8
-
-            Rectangle {
-                width: 8
-                height: 8
-                radius: 4
-                color: Theme.accentColor
-            }
+            Layout.leftMargin: 6
+            Layout.bottomMargin: 10
+            spacing: 10
 
             Text {
                 Layout.fillWidth: true
-
-                text: launcherRoot.searching ? qsTr("Résultats") : "Applications"
-                color: Theme.textColor
-                font.pixelSize: 17
-                font.weight: Font.Bold
+                text: launcherRoot.searching ? qsTr("RÉPONSES")
+                    : qsTr("TOUTES LES APPS") + " · "
+                        + launcherRoot.sections.reduce((n, section) => n + section.apps.length, 0)
+                color: Theme.subtleTextColor
+                font { family: "Ubuntu"; pixelSize: 12; letterSpacing: 2.4 }
             }
-
-            Rectangle {
-                visible: !launcherRoot.searching
-                implicitWidth: countLabel.implicitWidth + 20
-                implicitHeight: 22
-                radius: 11
-                color: Theme.accentSoftColor
-
-                Text {
-                    id: countLabel
-
-                    anchors.centerIn: parent
-                    text: qsTr("%n app(s)", "", launcherRoot.sections.reduce((n, s) => n + s.apps.length, 0))
-                    color: Theme.accentTextColor
-                    font.pixelSize: 11
-                    font.weight: Font.DemiBold
+            PanelButton {
+                implicitHeight: 32
+                text: qsTr("Réglages")
+                onClicked: {
+                    launcherRoot.closeRequested()
+                    AppLauncher.openSettings("")
                 }
             }
         }
@@ -431,12 +551,13 @@ Rectangle {
             readonly property real cellWidth: width / columns
             readonly property int cellHeight: 100
             readonly property real availableHeight: Math.max(38, launcherRoot.maximumHeight
-                - searchInput.height - heading.height - footer.height
+                - bar.height - heading.height - keys.height
                 - (recent.visible ? recent.height + 10 : 0) - 70)
 
             Layout.fillWidth: true
-            // Hauteur stable pendant la recherche, quatre rangées et demie au plus
-            Layout.preferredHeight: Math.min(450, availableHeight)
+            // En recherche, le panneau suit ses réponses (maquette)
+            Layout.preferredHeight: Math.min(450, availableHeight, launcherRoot.searching
+                ? Math.max(52, resultColumn.implicitHeight) : 450)
 
             // Toutes les applications, par catégorie
             Flickable {
@@ -523,80 +644,57 @@ Rectangle {
                 Column {
                     id: resultColumn
 
-                    width: results.width
-                    spacing: 6
+                    width: results.width - 10
+                    spacing: 2
+
+                    ResultRow {
+                        visible: launcherRoot.intent !== null
+                        width: parent.width
+                        glyph: "action-run"
+                        title: launcherRoot.intentTitle()
+                        subtitle: qsTr("Demande")
+                        current: visible && launcherRoot.selected === 0
+                        onActivated: launcherRoot.runIntent()
+                    }
 
                     // Calcul (« 12*3 », « sqrt(2) »…) : clic ou Entrée pour copier
-                    Rectangle {
-                        width: parent.width - 10
-                        height: 64
+                    ResultRow {
                         visible: launcherRoot.calculation !== ""
-                        radius: Theme.radiusMedium
-                        color: calcMouse.containsMouse ? Theme.surfaceHoverColor : Theme.surfaceColor
-                        border.width: 1
-                        border.color: Theme.accentColor
-
-                        Column {
-                            anchors.verticalCenter: parent.verticalCenter
-                            anchors.left: parent.left
-                            anchors.right: parent.right
-                            anchors.leftMargin: 18
-                            anchors.rightMargin: 18
-                            spacing: 2
-
-                            Text {
-                                width: parent.width
-                                text: "= " + launcherRoot.calculation
-                                color: Theme.textColor
-                                font.pixelSize: 22
-                                font.weight: Font.DemiBold
-                                elide: Text.ElideRight
-                            }
-                            Text {
-                                text: launcherRoot.copied ? qsTr("Copié dans le presse-papiers") : qsTr("Entrée pour copier le résultat")
-                                color: Theme.mutedTextColor
-                                font.pixelSize: 11
-                            }
-                        }
-
-                        MouseArea {
-                            id: calcMouse
-
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: launcherRoot.copyCalculation()
-                        }
+                        width: parent.width
+                        glyph: "app-calculator"
+                        title: "= " + launcherRoot.calculation
+                        subtitle: launcherRoot.copied ? qsTr("Copié dans le presse-papiers")
+                                                      : qsTr("Entrée pour copier le résultat")
+                        current: visible && launcherRoot.selected === launcherRoot.intentCount
+                        onActivated: launcherRoot.copyCalculation()
                     }
 
-                    SectionTitle {
-                        text: qsTr("Applications")
-                        visible: appResults.count > 0
-                    }
+                    Repeater {
+                        id: appResults
 
-                    Grid {
-                        columns: apps.columns
+                        model: AppFilterModel
 
-                        Repeater {
-                            id: appResults
+                        delegate: ResultRow {
+                            id: appRow
 
-                            model: AppFilterModel
+                            required property string desktopId
+                            required property string appName
+                            required property string appIcon
+                            required property int index
 
-                            delegate: AppTile {
-                                id: resultTile
-
-                                width: apps.cellWidth
-                                height: apps.cellHeight
-
-                                onLaunched: launcherRoot.closeRequested()
-                                onMenuRequested: (x, y) => launcherRoot.showMenu(resultTile, desktopId, x, y)
+                            function launch() {
+                                AppLauncher.launch(desktopId)
+                                launcherRoot.closeRequested()
                             }
-                        }
-                    }
 
-                    SectionTitle {
-                        text: qsTr("Actions")
-                        visible: launcherRoot.actionResults.length > 0
+                            width: resultColumn.width
+                            iconName: appIcon
+                            title: appName
+                            subtitle: qsTr("Application")
+                            current: launcherRoot.selected === launcherRoot.topCount + index
+                            onActivated: launch()
+                            onMenuRequested: (x, y) => launcherRoot.showMenu(appRow, desktopId, x, y)
+                        }
                     }
 
                     Repeater {
@@ -604,20 +702,18 @@ Rectangle {
 
                         delegate: ResultRow {
                             required property var modelData
+                            required property int index
 
-                            width: resultColumn.width - 10
+                            width: resultColumn.width
                             glyph: modelData.glyph
                             title: launcherRoot.pendingAction === modelData.id
-                                ? qsTr("%1 : cliquer de nouveau pour confirmer").arg(modelData.title)
+                                ? qsTr("%1 : valider de nouveau pour confirmer").arg(modelData.title)
                                 : modelData.title
                             subtitle: modelData.subtitle
+                            current: launcherRoot.selected
+                                === launcherRoot.topCount + launcherRoot.appCount + index
                             onActivated: launcherRoot.runAction(modelData)
                         }
-                    }
-
-                    SectionTitle {
-                        text: qsTr("Fichiers")
-                        visible: LauncherSearch.files.length > 0 || LauncherSearch.searchingFiles
                     }
 
                     Repeater {
@@ -625,11 +721,14 @@ Rectangle {
 
                         delegate: ResultRow {
                             required property var modelData
+                            required property int index
 
-                            width: resultColumn.width - 10
+                            width: resultColumn.width
                             glyph: modelData.isDir ? "place-folder" : "file-text"
                             title: modelData.name
                             subtitle: modelData.folder
+                            current: launcherRoot.selected === launcherRoot.topCount
+                                + launcherRoot.appCount + launcherRoot.actionResults.length + index
                             onActivated: {
                                 AppLauncher.openFile(modelData.path)
                                 launcherRoot.closeRequested()
@@ -639,8 +738,9 @@ Rectangle {
 
                     Text {
                         visible: LauncherSearch.searchingFiles && LauncherSearch.files.length === 0
-                        leftPadding: 4
-                        text: qsTr("Recherche dans vos fichiers…")
+                        leftPadding: 16
+                        topPadding: 6
+                        text: qsTr("Recherche dans tes fichiers…")
                         color: Theme.mutedTextColor
                         font.pixelSize: 12
                     }
@@ -651,9 +751,7 @@ Rectangle {
                 anchors.centerIn: parent
 
                 visible: launcherRoot.searching
-                    ? appResults.count === 0 && launcherRoot.calculation === ""
-                        && launcherRoot.actionResults.length === 0
-                        && LauncherSearch.files.length === 0 && !LauncherSearch.searchingFiles
+                    ? launcherRoot.resultCount === 0 && !LauncherSearch.searchingFiles
                     : launcherRoot.sections.length === 0
 
                 text: launcherRoot.searching ? qsTr("Aucun résultat") : qsTr("Aucune application")
@@ -663,62 +761,15 @@ Rectangle {
             }
         }
 
-        // ========================================================
-        // Session et Paramètres (maquette : .row)
-        // ========================================================
+        Text {
+            id: keys
 
-        Rectangle {
-            Layout.fillWidth: true
-            Layout.topMargin: 12
-            implicitHeight: 1
-            color: Theme.hairlineColor
-        }
-
-        RowLayout {
-            id: footer
-            Layout.fillWidth: true
-            Layout.topMargin: 12
-            spacing: 10
-
-            // Session locale : pastille d'état et nom
-            Rectangle {
-                implicitWidth: sessionRow.implicitWidth + 28
-                implicitHeight: 36
-                radius: 18
-                color: Theme.accentSofterColor
-
-                Row {
-                    id: sessionRow
-
-                    anchors.centerIn: parent
-                    spacing: 8
-
-                    Rectangle {
-                        anchors.verticalCenter: parent.verticalCenter
-                        width: 8
-                        height: 8
-                        radius: 4
-                        color: Theme.accentColor
-                    }
-                    Text {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: qsTr("Session locale")
-                        color: Theme.textColor
-                        font.pixelSize: 13
-                    }
-                }
-            }
-
-            Item { Layout.fillWidth: true }
-
-            PanelButton {
-                text: qsTr("Réglages")
-
-                onClicked: {
-                    launcherRoot.closeRequested()
-                    AppLauncher.openSettings("")
-                }
-            }
+            Layout.topMargin: 10
+            Layout.leftMargin: 6
+            text: launcherRoot.searching ? qsTr("↑ ↓ choisir · Entrée exécuter · Échap fermer")
+                                         : qsTr("Écris ce que tu cherches · Échap fermer")
+            color: Theme.subtleTextColor
+            font { family: "Ubuntu"; pixelSize: 12 }
         }
     }
 

@@ -1031,122 +1031,143 @@
     </message>
     <message>
         <location filename="../qml/DesktopPage.qml" line="10"/>
-        <source>Accueil, barre du haut, visibilité et position du dock</source>
-        <translation>Home screen, top bar, dock visibility and position</translation>
+        <source>Accueil, barre du haut, barre « Demande » ou dock</source>
+        <translation>Home screen, top bar, Ask bar or dock</translation>
     </message>
     <message>
         <location filename="../qml/DesktopPage.qml" line="15"/>
-        <location filename="../qml/DesktopPage.qml" line="19"/>
+        <location filename="../qml/DesktopPage.qml" line="20"/>
+        <source>En bas de l’écran</source>
+        <translation>Bottom of the screen</translation>
+    </message>
+    <message>
+        <location filename="../qml/DesktopPage.qml" line="16"/>
+        <source>Meta+Maj+D pour passer de l’un à l’autre.</source>
+        <translation>Meta+Shift+D switches between them.</translation>
+    </message>
+    <message>
+        <location filename="../qml/DesktopPage.qml" line="22"/>
+        <source>Barre « Demande »</source>
+        <translation>Ask bar</translation>
+    </message>
+    <message>
+        <location filename="../qml/DesktopPage.qml" line="23"/>
+        <source>Dock</source>
+        <translation>Dock</translation>
+    </message>
+    <message>
+        <location filename="../qml/DesktopPage.qml" line="32"/>
+        <location filename="../qml/DesktopPage.qml" line="36"/>
         <source>Accueil du bureau</source>
         <translation>Desktop home</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="16"/>
+        <location filename="../qml/DesktopPage.qml" line="33"/>
         <source>L’heure, le salut et « En ce moment » sur le fond d’écran.</source>
         <translation>The time, a greeting and “Right now” on the wallpaper.</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="26"/>
-        <location filename="../qml/DesktopPage.qml" line="31"/>
+        <location filename="../qml/DesktopPage.qml" line="43"/>
+        <location filename="../qml/DesktopPage.qml" line="48"/>
         <source>Moniteur système dans la barre du haut</source>
         <translation>System monitor in the top bar</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="27"/>
+        <location filename="../qml/DesktopPage.qml" line="44"/>
         <source>Afficher l’usage du processeur et de la mémoire.</source>
         <translation>Show processor and memory usage.</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="38"/>
-        <location filename="../qml/DesktopPage.qml" line="50"/>
+        <location filename="../qml/DesktopPage.qml" line="56"/>
+        <location filename="../qml/DesktopPage.qml" line="68"/>
         <source>Taille du dock</source>
         <translation>Dock size</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="39"/>
+        <location filename="../qml/DesktopPage.qml" line="57"/>
         <source>Dimensions des boutons du dock.</source>
         <translation>Size of the dock buttons.</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="56"/>
+        <location filename="../qml/DesktopPage.qml" line="74"/>
         <source>%1 px</source>
         <translation>%1 px</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="65"/>
-        <location filename="../qml/DesktopPage.qml" line="71"/>
+        <location filename="../qml/DesktopPage.qml" line="84"/>
+        <location filename="../qml/DesktopPage.qml" line="90"/>
         <source>Visibilité du dock</source>
         <translation>Dock visibility</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="66"/>
+        <location filename="../qml/DesktopPage.qml" line="85"/>
         <source>Masquage automatique : approchez le pointeur du bord.</source>
         <translation>Auto-hide: move the pointer to the edge.</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="73"/>
+        <location filename="../qml/DesktopPage.qml" line="92"/>
         <source>Toujours visible</source>
         <translation>Always visible</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="74"/>
+        <location filename="../qml/DesktopPage.qml" line="93"/>
         <source>Masquage automatique</source>
         <translation>Auto-hide</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="75"/>
+        <location filename="../qml/DesktopPage.qml" line="94"/>
         <source>Éviter les fenêtres</source>
         <translation>Dodge windows</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="76"/>
+        <location filename="../qml/DesktopPage.qml" line="95"/>
         <source>Masqué</source>
         <translation>Hidden</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="84"/>
+        <location filename="../qml/DesktopPage.qml" line="104"/>
         <source>Position à l’écran</source>
         <translation>Position on screen</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="89"/>
+        <location filename="../qml/DesktopPage.qml" line="109"/>
         <source>Position du dock</source>
         <translation>Dock position</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="91"/>
+        <location filename="../qml/DesktopPage.qml" line="111"/>
         <source>En bas</source>
         <translation>Bottom</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="92"/>
+        <location filename="../qml/DesktopPage.qml" line="112"/>
         <source>À gauche</source>
         <translation>Left</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="93"/>
+        <location filename="../qml/DesktopPage.qml" line="113"/>
         <source>À droite</source>
         <translation>Right</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="101"/>
-        <location filename="../qml/DesktopPage.qml" line="106"/>
+        <location filename="../qml/DesktopPage.qml" line="122"/>
+        <location filename="../qml/DesktopPage.qml" line="127"/>
         <source>Mode panneau</source>
         <translation>Panel mode</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="102"/>
+        <location filename="../qml/DesktopPage.qml" line="123"/>
         <source>Étendre le dock sur tout le bord de l’écran.</source>
         <translation>Stretch the dock along the whole screen edge.</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="113"/>
-        <location filename="../qml/DesktopPage.qml" line="118"/>
+        <location filename="../qml/DesktopPage.qml" line="135"/>
+        <location filename="../qml/DesktopPage.qml" line="140"/>
         <source>Applications ouvertes</source>
         <translation>Open applications</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="114"/>
+        <location filename="../qml/DesktopPage.qml" line="136"/>
         <source>Afficher aussi les applications non épinglées.</source>
         <translation>Also show applications that aren&apos;t pinned.</translation>
     </message>
@@ -1749,8 +1770,8 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="81"/>
-        <source>Horloge, visibilité et position du dock</source>
-        <translation>Clock, dock visibility and position</translation>
+        <source>Accueil, barre « Demande » ou dock</source>
+        <translation>Home screen, Ask bar or dock</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="82"/>
@@ -3968,8 +3989,8 @@ Sent by Nashi Settings</translation>
     </message>
     <message>
         <location filename="../qml/Welcome.qml" line="173"/>
-        <source>Votre disposition de clavier et la place du dock.</source>
-        <translation>Your keyboard layout and where the dock goes.</translation>
+        <source>Votre disposition de clavier, et la barre « Demande » ou un dock.</source>
+        <translation>Your keyboard layout, and the Ask bar or a dock.</translation>
     </message>
     <message>
         <location filename="../qml/Welcome.qml" line="178"/>
@@ -3989,138 +4010,159 @@ Sent by Nashi Settings</translation>
     </message>
     <message>
         <location filename="../qml/Welcome.qml" line="193"/>
-        <location filename="../qml/Welcome.qml" line="197"/>
+        <location filename="../qml/Welcome.qml" line="198"/>
+        <source>En bas de l’écran</source>
+        <translation>Bottom of the screen</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="194"/>
+        <source>Meta+Maj+D pour passer de l’un à l’autre.</source>
+        <translation>Meta+Shift+D switches between them.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="200"/>
+        <source>Barre « Demande »</source>
+        <translation>Ask bar</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="201"/>
+        <source>Dock</source>
+        <translation>Dock</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="211"/>
+        <location filename="../qml/Welcome.qml" line="215"/>
         <source>Position du dock</source>
         <translation>Dock position</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="199"/>
+        <location filename="../qml/Welcome.qml" line="217"/>
         <source>En bas</source>
         <translation>Bottom</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="200"/>
+        <location filename="../qml/Welcome.qml" line="218"/>
         <source>À gauche</source>
         <translation>Left</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="201"/>
+        <location filename="../qml/Welcome.qml" line="219"/>
         <source>À droite</source>
         <translation>Right</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="210"/>
-        <location filename="../qml/Welcome.qml" line="214"/>
+        <location filename="../qml/Welcome.qml" line="228"/>
+        <location filename="../qml/Welcome.qml" line="232"/>
         <source>Accueil sur le bureau</source>
         <translation>Home on the desktop</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="211"/>
+        <location filename="../qml/Welcome.qml" line="229"/>
         <source>L’heure, le salut et « En ce moment » sur le fond d’écran.</source>
         <translation>The time, a greeting and “Right now” on the wallpaper.</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="225"/>
+        <location filename="../qml/Welcome.qml" line="243"/>
         <source>C’est prêt</source>
         <translation>All set</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="226"/>
+        <location filename="../qml/Welcome.qml" line="244"/>
         <source>Quelques gestes utiles pour commencer.</source>
         <translation>A few useful moves to get started.</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="231"/>
+        <location filename="../qml/Welcome.qml" line="249"/>
         <source>Lanceur</source>
         <translation>Launcher</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="232"/>
+        <location filename="../qml/Welcome.qml" line="250"/>
         <source>Applications, fichiers, calculs et actions du système.</source>
         <translation>Apps, files, calculations and system actions.</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="233"/>
+        <location filename="../qml/Welcome.qml" line="251"/>
         <source>Méta</source>
         <translation>Meta</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="238"/>
+        <location filename="../qml/Welcome.qml" line="256"/>
         <source>Changer de fenêtre</source>
         <translation>Switch windows</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="239"/>
+        <location filename="../qml/Welcome.qml" line="257"/>
         <source>Alt + Tab</source>
         <translation>Alt + Tab</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="244"/>
+        <location filename="../qml/Welcome.qml" line="262"/>
         <source>Historique du presse-papiers</source>
         <translation>Clipboard history</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="245"/>
+        <location filename="../qml/Welcome.qml" line="263"/>
         <source>Méta + V</source>
         <translation>Meta + V</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="250"/>
+        <location filename="../qml/Welcome.qml" line="268"/>
         <source>Pavé tactile</source>
         <translation>Touchpad</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="251"/>
+        <location filename="../qml/Welcome.qml" line="269"/>
         <source>Trois doigts vers le haut : lanceur ; vers le bas : bureau. Quatre doigts vers le haut : vue d’ensemble.</source>
         <translation>Three fingers up: launcher; down: desktop. Four fingers up: overview.</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="252"/>
+        <location filename="../qml/Welcome.qml" line="270"/>
         <source>3 doigts</source>
         <translation>3 fingers</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="257"/>
+        <location filename="../qml/Welcome.qml" line="275"/>
         <source>Menu du bureau</source>
         <translation>Desktop menu</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="258"/>
+        <location filename="../qml/Welcome.qml" line="276"/>
         <source>Fichiers, terminal, capture d’écran, personnalisation.</source>
         <translation>Files, terminal, screenshot, personalization.</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="259"/>
+        <location filename="../qml/Welcome.qml" line="277"/>
         <source>Clic droit</source>
         <translation>Right click</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="296"/>
+        <location filename="../qml/Welcome.qml" line="314"/>
         <source>Passer</source>
         <translation>Skip</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="302"/>
+        <location filename="../qml/Welcome.qml" line="320"/>
         <source>Retour</source>
         <translation>Back</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="308"/>
+        <location filename="../qml/Welcome.qml" line="326"/>
         <source>Ouvrir les Réglages</source>
         <translation>Open Settings</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="317"/>
+        <location filename="../qml/Welcome.qml" line="335"/>
         <source>Commencer</source>
         <translation>Get started</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="318"/>
+        <location filename="../qml/Welcome.qml" line="336"/>
         <source>Terminer</source>
         <translation>Finish</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="318"/>
+        <location filename="../qml/Welcome.qml" line="336"/>
         <source>Suivant</source>
         <translation>Next</translation>
     </message>

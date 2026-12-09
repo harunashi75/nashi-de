@@ -47,6 +47,23 @@ ShortcutManager::ShortcutManager(bool clipboardHistoryAvailable, QObject *parent
 
     registerLauncherAction();
 
+    auto *pulse = new QAction(tr("Ouvrir Pulse"), this);
+    pulse->setObjectName(QStringLiteral("toggle-pulse"));
+    pulse->setProperty("componentName", QStringLiteral("nashi-desktop"));
+    pulse->setProperty("componentDisplayName", QStringLiteral("Nashi"));
+    pulse->setAutoRepeat(false);
+    connect(pulse, &QAction::triggered, this, &ShortcutManager::pulseRequested);
+    KGlobalAccel::self()->setGlobalShortcut(pulse, QKeySequence(Qt::AltModifier | Qt::Key_P));
+
+    auto *bottom = new QAction(tr("Basculer entre la barre « Demande » et le dock"), this);
+    bottom->setObjectName(QStringLiteral("toggle-bottom-style"));
+    bottom->setProperty("componentName", QStringLiteral("nashi-desktop"));
+    bottom->setProperty("componentDisplayName", QStringLiteral("Nashi"));
+    bottom->setAutoRepeat(false);
+    connect(bottom, &QAction::triggered, this, &ShortcutManager::bottomStyleToggleRequested);
+    KGlobalAccel::self()->setGlobalShortcut(bottom,
+        QKeySequence(Qt::MetaModifier | Qt::ShiftModifier | Qt::Key_D));
+
     if (clipboardHistoryAvailable) {
         auto *action = new QAction(tr("Afficher l’historique du presse-papiers"), this);
         action->setObjectName(QStringLiteral("clipboard-history"));

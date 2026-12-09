@@ -354,39 +354,47 @@
     </message>
 </context>
 <context>
+    <name>HomeInfo</name>
+    <message>
+        <location filename="../src/homeinfo.cpp" line="39"/>
+        <source>Téléchargement</source>
+        <translation>Download</translation>
+    </message>
+</context>
+<context>
     <name>HomeView</name>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="41"/>
+        <location filename="../ui/home/HomeView.qml" line="49"/>
         <source>Bonsoir %1.</source>
         <translation>Good evening, %1.</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="42"/>
+        <location filename="../ui/home/HomeView.qml" line="50"/>
         <source>Bonjour %1.</source>
         <translation>Good morning, %1.</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="42"/>
+        <location filename="../ui/home/HomeView.qml" line="50"/>
         <source>Bon après-midi %1.</source>
         <translation>Good afternoon, %1.</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="49"/>
+        <location filename="../ui/home/HomeView.qml" line="57"/>
         <source>Batterie à %1 %, pense à brancher.</source>
         <translation>Battery at %1%, plug in soon.</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="51"/>
+        <location filename="../ui/home/HomeView.qml" line="59"/>
         <source>« %1 » est prévu à %2.</source>
         <translation>“%1” is planned at %2.</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="52"/>
+        <location filename="../ui/home/HomeView.qml" line="60"/>
         <source>« %1 » est prévu aujourd’hui.</source>
         <translation>“%1” is planned today.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/home/HomeView.qml" line="54"/>
+        <location filename="../ui/home/HomeView.qml" line="62"/>
         <source>%n notification(s) à lire.</source>
         <translation>
             <numerusform>%n unread notification.</numerusform>
@@ -394,32 +402,32 @@
         </translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="55"/>
+        <location filename="../ui/home/HomeView.qml" line="63"/>
         <source>Rien d’urgent pour le moment.</source>
         <translation>Nothing urgent for now.</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="60"/>
+        <location filename="../ui/home/HomeView.qml" line="68"/>
         <source>Prévu à %1</source>
         <translation>At %1</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="60"/>
+        <location filename="../ui/home/HomeView.qml" line="68"/>
         <source>Toute la journée</source>
         <translation>All day</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="61"/>
+        <location filename="../ui/home/HomeView.qml" line="69"/>
         <source>dddd d MMMM</source>
         <translation>dddd, MMMM d</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="67"/>
+        <location filename="../ui/home/HomeView.qml" line="75"/>
         <source>Demain</source>
         <translation>Tomorrow</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/home/HomeView.qml" line="69"/>
+        <location filename="../ui/home/HomeView.qml" line="77"/>
         <source>Dans %n jour(s)</source>
         <translation>
             <numerusform>In %n day</numerusform>
@@ -427,53 +435,63 @@
         </translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="71"/>
+        <location filename="../ui/home/HomeView.qml" line="79"/>
         <source>Aujourd’hui</source>
         <translation>Today</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="73"/>
+        <location filename="../ui/home/HomeView.qml" line="81"/>
         <source>Maintenant</source>
         <translation>Now</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="76"/>
+        <location filename="../ui/home/HomeView.qml" line="84"/>
         <source>Dans %1 h %2</source>
         <translation>In %1 h %2</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="77"/>
+        <location filename="../ui/home/HomeView.qml" line="85"/>
         <source>Dans %1 min</source>
         <translation>In %1 min</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="139"/>
+        <location filename="../ui/home/HomeView.qml" line="153"/>
         <source>EN CE MOMENT</source>
         <translation>RIGHT NOW</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="146"/>
+        <location filename="../ui/home/HomeView.qml" line="160"/>
         <source>Reprendre</source>
         <translation>Resume</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="148"/>
-        <location filename="../ui/home/HomeView.qml" line="176"/>
+        <location filename="../ui/home/HomeView.qml" line="162"/>
+        <location filename="../ui/home/HomeView.qml" line="200"/>
         <source>Ouvrir</source>
         <translation>Open</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="155"/>
+        <location filename="../ui/home/HomeView.qml" line="169"/>
         <source>Pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="155"/>
+        <location filename="../ui/home/HomeView.qml" line="169"/>
         <source>Lire</source>
         <translation>Play</translation>
     </message>
+    <message>
+        <location filename="../ui/home/HomeView.qml" line="177"/>
+        <source>Téléchargement · %1 reçus</source>
+        <translation>Downloading · %1 received</translation>
+    </message>
+    <message>
+        <location filename="../ui/home/HomeView.qml" line="179"/>
+        <source>Dossier</source>
+        <translation>Folder</translation>
+    </message>
     <message numerus="yes">
-        <location filename="../ui/home/HomeView.qml" line="168"/>
+        <location filename="../ui/home/HomeView.qml" line="192"/>
         <source>%n notification(s)</source>
         <translation>
             <numerusform>%n notification</numerusform>
@@ -481,304 +499,372 @@
         </translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="169"/>
+        <location filename="../ui/home/HomeView.qml" line="193"/>
         <source>Dans le centre de notifications</source>
         <translation>In the notification center</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="170"/>
+        <location filename="../ui/home/HomeView.qml" line="194"/>
         <source>Voir</source>
         <translation>View</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="174"/>
+        <location filename="../ui/home/HomeView.qml" line="198"/>
         <source>Toutes les apps</source>
         <translation>All apps</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="175"/>
+        <location filename="../ui/home/HomeView.qml" line="199"/>
         <source>Ou tape simplement ce que tu cherches</source>
         <translation>Or just type what you’re looking for</translation>
+    </message>
+    <message>
+        <location filename="../ui/home/HomeView.qml" line="222"/>
+        <source>photos</source>
+        <translation>photos</translation>
+    </message>
+    <message>
+        <location filename="../ui/home/HomeView.qml" line="222"/>
+        <source>volume 30</source>
+        <translation>volume 30</translation>
+    </message>
+    <message>
+        <location filename="../ui/home/HomeView.qml" line="223"/>
+        <source>lumière nuit</source>
+        <translation>night light</translation>
+    </message>
+    <message>
+        <location filename="../ui/home/HomeView.qml" line="224"/>
+        <source>verrouiller</source>
+        <translation>lock</translation>
+    </message>
+    <message>
+        <location filename="../ui/home/HomeView.qml" line="247"/>
+        <source>Que veux-tu faire ?</source>
+        <translation>What do you want to do?</translation>
+    </message>
+    <message>
+        <location filename="../ui/home/HomeView.qml" line="262"/>
+        <source>Demande. Nashi s’occupe du reste.</source>
+        <translation>Ask. Nashi takes care of the rest.</translation>
     </message>
 </context>
 <context>
     <name>Launcher</name>
     <message>
-        <location filename="../ui/Launcher.qml" line="32"/>
+        <location filename="../ui/Launcher.qml" line="43"/>
         <source>Verrouiller l’écran</source>
         <translation>Lock screen</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="32"/>
-        <location filename="../ui/Launcher.qml" line="33"/>
-        <location filename="../ui/Launcher.qml" line="34"/>
-        <location filename="../ui/Launcher.qml" line="35"/>
-        <location filename="../ui/Launcher.qml" line="36"/>
-        <location filename="../ui/Launcher.qml" line="37"/>
+        <location filename="../ui/Launcher.qml" line="43"/>
+        <location filename="../ui/Launcher.qml" line="44"/>
+        <location filename="../ui/Launcher.qml" line="45"/>
+        <location filename="../ui/Launcher.qml" line="46"/>
+        <location filename="../ui/Launcher.qml" line="47"/>
+        <location filename="../ui/Launcher.qml" line="48"/>
         <source>Session</source>
         <translation>Session</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="33"/>
+        <location filename="../ui/Launcher.qml" line="44"/>
         <source>Mettre en veille</source>
         <translation>Sleep</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="34"/>
+        <location filename="../ui/Launcher.qml" line="45"/>
         <source>Hiberner</source>
         <translation>Hibernate</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="35"/>
+        <location filename="../ui/Launcher.qml" line="46"/>
         <source>Se déconnecter</source>
         <translation>Log out</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="36"/>
+        <location filename="../ui/Launcher.qml" line="47"/>
         <source>Redémarrer</source>
         <translation>Restart</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="37"/>
+        <location filename="../ui/Launcher.qml" line="48"/>
         <source>Éteindre</source>
         <translation>Shut down</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="38"/>
+        <location filename="../ui/Launcher.qml" line="49"/>
         <source>Passer en mode clair</source>
         <translation>Switch to light mode</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="38"/>
+        <location filename="../ui/Launcher.qml" line="49"/>
         <source>Passer en mode sombre</source>
         <translation>Switch to dark mode</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="38"/>
-        <location filename="../ui/Launcher.qml" line="42"/>
+        <location filename="../ui/Launcher.qml" line="49"/>
+        <location filename="../ui/Launcher.qml" line="55"/>
         <source>Apparence</source>
         <translation>Appearance</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="39"/>
+        <location filename="../ui/Launcher.qml" line="50"/>
         <source>Réactiver les notifications</source>
         <translation>Turn notifications back on</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="39"/>
+        <location filename="../ui/Launcher.qml" line="50"/>
         <source>Ne pas déranger</source>
         <translation>Do not disturb</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="39"/>
-        <location filename="../ui/Launcher.qml" line="51"/>
+        <location filename="../ui/Launcher.qml" line="50"/>
+        <location filename="../ui/Launcher.qml" line="64"/>
         <source>Notifications</source>
         <translation>Notifications</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="40"/>
+        <location filename="../ui/Launcher.qml" line="51"/>
         <source>Afficher le bureau</source>
         <translation>Show desktop</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="40"/>
-        <location filename="../ui/Launcher.qml" line="44"/>
+        <location filename="../ui/Launcher.qml" line="51"/>
+        <location filename="../ui/Launcher.qml" line="57"/>
         <source>Fenêtres</source>
         <translation>Windows</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="41"/>
+        <location filename="../ui/Launcher.qml" line="52"/>
+        <source>Ouvrir Pulse</source>
+        <translation>Open Pulse</translation>
+    </message>
+    <message>
+        <location filename="../ui/Launcher.qml" line="52"/>
+        <source>Réglages rapides</source>
+        <translation>Quick settings</translation>
+    </message>
+    <message>
+        <location filename="../ui/Launcher.qml" line="53"/>
+        <source>Lumière nuit</source>
+        <translation>Night light</translation>
+    </message>
+    <message>
+        <location filename="../ui/Launcher.qml" line="54"/>
         <source>Vue d’ensemble</source>
         <translation>Overview</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="41"/>
+        <location filename="../ui/Launcher.qml" line="54"/>
         <source>Fenêtres et espaces de travail</source>
         <translation>Windows and workspaces</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="42"/>
-        <location filename="../ui/Launcher.qml" line="43"/>
-        <location filename="../ui/Launcher.qml" line="44"/>
-        <location filename="../ui/Launcher.qml" line="45"/>
-        <location filename="../ui/Launcher.qml" line="46"/>
-        <location filename="../ui/Launcher.qml" line="47"/>
-        <location filename="../ui/Launcher.qml" line="48"/>
-        <location filename="../ui/Launcher.qml" line="49"/>
-        <location filename="../ui/Launcher.qml" line="50"/>
-        <location filename="../ui/Launcher.qml" line="51"/>
-        <location filename="../ui/Launcher.qml" line="52"/>
-        <location filename="../ui/Launcher.qml" line="53"/>
-        <location filename="../ui/Launcher.qml" line="54"/>
         <location filename="../ui/Launcher.qml" line="55"/>
         <location filename="../ui/Launcher.qml" line="56"/>
         <location filename="../ui/Launcher.qml" line="57"/>
         <location filename="../ui/Launcher.qml" line="58"/>
         <location filename="../ui/Launcher.qml" line="59"/>
-        <location filename="../ui/Launcher.qml" line="715"/>
+        <location filename="../ui/Launcher.qml" line="60"/>
+        <location filename="../ui/Launcher.qml" line="61"/>
+        <location filename="../ui/Launcher.qml" line="62"/>
+        <location filename="../ui/Launcher.qml" line="63"/>
+        <location filename="../ui/Launcher.qml" line="64"/>
+        <location filename="../ui/Launcher.qml" line="65"/>
+        <location filename="../ui/Launcher.qml" line="66"/>
+        <location filename="../ui/Launcher.qml" line="67"/>
+        <location filename="../ui/Launcher.qml" line="68"/>
+        <location filename="../ui/Launcher.qml" line="69"/>
+        <location filename="../ui/Launcher.qml" line="70"/>
+        <location filename="../ui/Launcher.qml" line="71"/>
+        <location filename="../ui/Launcher.qml" line="72"/>
+        <location filename="../ui/Launcher.qml" line="489"/>
         <source>Réglages</source>
         <translation>Settings</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="43"/>
+        <location filename="../ui/Launcher.qml" line="56"/>
         <source>Bureau et dock</source>
         <translation>Desktop and dock</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="45"/>
+        <location filename="../ui/Launcher.qml" line="58"/>
         <source>Réseau</source>
         <translation>Network</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="46"/>
+        <location filename="../ui/Launcher.qml" line="59"/>
         <source>Bluetooth</source>
         <translation>Bluetooth</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="47"/>
+        <location filename="../ui/Launcher.qml" line="133"/>
+        <source>Mettre le volume à %1 %</source>
+        <translation>Set the volume to %1%</translation>
+    </message>
+    <message>
+        <location filename="../ui/Launcher.qml" line="135"/>
+        <source>Mettre la luminosité à %1 %</source>
+        <translation>Set the brightness to %1%</translation>
+    </message>
+    <message>
+        <location filename="../ui/Launcher.qml" line="136"/>
+        <source>Changer l’accent : %1</source>
+        <translation>Change the accent: %1</translation>
+    </message>
+    <message>
+        <location filename="../ui/Launcher.qml" line="394"/>
+        <source>Que veux-tu faire ?</source>
+        <translation>What do you want to do?</translation>
+    </message>
+    <message>
+        <location filename="../ui/Launcher.qml" line="400"/>
+        <source>Demande. Nashi s’occupe du reste.</source>
+        <translation>Ask. Nashi takes care of the rest.</translation>
+    </message>
+    <message>
+        <location filename="../ui/Launcher.qml" line="429"/>
+        <source>Effacer</source>
+        <translation>Clear</translation>
+    </message>
+    <message>
+        <location filename="../ui/Launcher.qml" line="481"/>
+        <source>RÉPONSES</source>
+        <translation>ANSWERS</translation>
+    </message>
+    <message>
+        <location filename="../ui/Launcher.qml" line="482"/>
+        <source>TOUTES LES APPS</source>
+        <translation>ALL APPS</translation>
+    </message>
+    <message>
+        <location filename="../ui/Launcher.qml" line="693"/>
+        <source>Application</source>
+        <translation>Application</translation>
+    </message>
+    <message>
+        <location filename="../ui/Launcher.qml" line="710"/>
+        <source>%1 : valider de nouveau pour confirmer</source>
+        <translation>%1: validate again to confirm</translation>
+    </message>
+    <message>
+        <location filename="../ui/Launcher.qml" line="743"/>
+        <source>Recherche dans tes fichiers…</source>
+        <translation>Searching your files…</translation>
+    </message>
+    <message>
+        <location filename="../ui/Launcher.qml" line="769"/>
+        <source>↑ ↓ choisir · Entrée exécuter · Échap fermer</source>
+        <translation>↑ ↓ choose · Enter run · Esc close</translation>
+    </message>
+    <message>
+        <location filename="../ui/Launcher.qml" line="770"/>
+        <source>Écris ce que tu cherches · Échap fermer</source>
+        <translation>Type what you’re looking for · Esc close</translation>
+    </message>
+    <message>
+        <location filename="../ui/Launcher.qml" line="53"/>
+        <location filename="../ui/Launcher.qml" line="60"/>
         <source>Affichage</source>
         <translation>Display</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="48"/>
+        <location filename="../ui/Launcher.qml" line="61"/>
         <source>Son</source>
         <translation>Sound</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="49"/>
+        <location filename="../ui/Launcher.qml" line="62"/>
         <source>Imprimantes</source>
         <translation>Printers</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="50"/>
+        <location filename="../ui/Launcher.qml" line="63"/>
         <source>Langue, région et heure</source>
         <translation>Language, region and time</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="52"/>
+        <location filename="../ui/Launcher.qml" line="65"/>
         <source>Énergie</source>
         <translation>Power</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="53"/>
+        <location filename="../ui/Launcher.qml" line="66"/>
         <source>Clavier et souris</source>
         <translation>Keyboard and mouse</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="54"/>
+        <location filename="../ui/Launcher.qml" line="67"/>
         <source>Raccourcis</source>
         <translation>Shortcuts</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="55"/>
+        <location filename="../ui/Launcher.qml" line="68"/>
         <source>Compte</source>
         <translation>Account</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="56"/>
+        <location filename="../ui/Launcher.qml" line="69"/>
         <source>Accessibilité</source>
         <translation>Accessibility</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="57"/>
+        <location filename="../ui/Launcher.qml" line="70"/>
         <source>Applications par défaut</source>
         <translation>Default applications</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="58"/>
+        <location filename="../ui/Launcher.qml" line="71"/>
         <source>Mises à jour</source>
         <translation>Updates</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="59"/>
+        <location filename="../ui/Launcher.qml" line="72"/>
         <source>À propos</source>
         <translation>About</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="307"/>
-        <source>Rechercher une app, un fichier, un calcul…</source>
-        <translation>Search for an app, a file, a calculation…</translation>
-    </message>
-    <message>
-        <location filename="../ui/Launcher.qml" line="352"/>
-        <source>Résultats</source>
-        <translation>Results</translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../ui/Launcher.qml" line="369"/>
-        <source>%n app(s)</source>
-        <translation>
-            <numerusform>%n app</numerusform>
-            <numerusform>%n apps</numerusform>
-        </translation>
-    </message>
-    <message>
-        <location filename="../ui/Launcher.qml" line="394"/>
+        <location filename="../ui/Launcher.qml" line="514"/>
         <source>Application récente</source>
         <translation>Recent app</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="556"/>
+        <location filename="../ui/Launcher.qml" line="655"/>
+        <source>Demande</source>
+        <translation>Request</translation>
+    </message>
+    <message>
+        <location filename="../ui/Launcher.qml" line="666"/>
         <source>Copié dans le presse-papiers</source>
         <translation>Copied to the clipboard</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="556"/>
+        <location filename="../ui/Launcher.qml" line="667"/>
         <source>Entrée pour copier le résultat</source>
         <translation>Enter to copy the result</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="573"/>
-        <source>Applications</source>
-        <translation>Applications</translation>
-    </message>
-    <message>
-        <location filename="../ui/Launcher.qml" line="598"/>
-        <source>Actions</source>
-        <translation>Actions</translation>
-    </message>
-    <message>
-        <location filename="../ui/Launcher.qml" line="611"/>
-        <source>%1 : cliquer de nouveau pour confirmer</source>
-        <translation>%1: click again to confirm</translation>
-    </message>
-    <message>
-        <location filename="../ui/Launcher.qml" line="619"/>
-        <source>Fichiers</source>
-        <translation>Files</translation>
-    </message>
-    <message>
-        <location filename="../ui/Launcher.qml" line="643"/>
-        <source>Recherche dans vos fichiers…</source>
-        <translation>Searching your files…</translation>
-    </message>
-    <message>
-        <location filename="../ui/Launcher.qml" line="659"/>
+        <location filename="../ui/Launcher.qml" line="757"/>
         <source>Aucun résultat</source>
         <translation>No results</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="659"/>
+        <location filename="../ui/Launcher.qml" line="757"/>
         <source>Aucune application</source>
         <translation>No applications</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="705"/>
-        <source>Session locale</source>
-        <translation>Local session</translation>
-    </message>
-    <message>
-        <location filename="../ui/Launcher.qml" line="731"/>
+        <location filename="../ui/Launcher.qml" line="782"/>
         <source>Ouvrir</source>
         <translation>Open</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="739"/>
+        <location filename="../ui/Launcher.qml" line="790"/>
         <source>Retirer du dock</source>
         <translation>Unpin from dock</translation>
     </message>
     <message>
-        <location filename="../ui/Launcher.qml" line="739"/>
+        <location filename="../ui/Launcher.qml" line="790"/>
         <source>Épingler au dock</source>
         <translation>Pin to dock</translation>
     </message>
@@ -1012,76 +1098,86 @@
     </message>
     <message>
         <location filename="../ui/PulsePanel.qml" line="155"/>
-        <source>Sombre</source>
-        <translation>Dark</translation>
+        <source>Lumière nuit</source>
+        <translation>Night light</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="173"/>
+        <location filename="../ui/PulsePanel.qml" line="171"/>
         <source>Son coupé</source>
         <translation>Muted</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="173"/>
+        <location filename="../ui/PulsePanel.qml" line="171"/>
         <source>Volume</source>
         <translation>Volume</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="183"/>
+        <location filename="../ui/PulsePanel.qml" line="181"/>
         <source>Luminosité</source>
         <translation>Brightness</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="194"/>
+        <location filename="../ui/PulsePanel.qml" line="192"/>
+        <source>Mode sombre</source>
+        <translation>Dark mode</translation>
+    </message>
+    <message>
+        <location filename="../ui/PulsePanel.qml" line="203"/>
         <source>Choisir un réseau</source>
         <translation>Choose a network</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="200"/>
+        <location filename="../ui/PulsePanel.qml" line="209"/>
         <source>Sortie audio</source>
         <translation>Audio output</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="238"/>
+        <location filename="../ui/PulsePanel.qml" line="247"/>
         <source>dddd d MMMM</source>
         <translation>dddd, MMMM d</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="249"/>
+        <location filename="../ui/PulsePanel.qml" line="258"/>
         <source>EN FOND</source>
         <translation>IN THE BACKGROUND</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="253"/>
+        <location filename="../ui/PulsePanel.qml" line="291"/>
+        <source>Téléchargement · %1 reçus</source>
+        <translation>Downloading · %1 received</translation>
+    </message>
+    <message>
+        <location filename="../ui/PulsePanel.qml" line="301"/>
         <source>Rien ne tourne en fond.</source>
         <translation>Nothing is running in the background.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="291"/>
+        <location filename="../ui/PulsePanel.qml" line="339"/>
         <source>Piste précédente</source>
         <translation>Previous track</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="297"/>
+        <location filename="../ui/PulsePanel.qml" line="345"/>
         <source>Mettre en pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="297"/>
+        <location filename="../ui/PulsePanel.qml" line="345"/>
         <source>Lire</source>
         <translation>Play</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="304"/>
+        <location filename="../ui/PulsePanel.qml" line="352"/>
         <source>Piste suivante</source>
         <translation>Next track</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="318"/>
+        <location filename="../ui/PulsePanel.qml" line="366"/>
         <source>RÉSUMÉ</source>
         <translation>SUMMARY</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/PulsePanel.qml" line="323"/>
+        <location filename="../ui/PulsePanel.qml" line="371"/>
         <source>%n notification(s) à lire.</source>
         <translation>
             <numerusform>%n unread notification.</numerusform>
@@ -1089,37 +1185,37 @@
         </translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="324"/>
+        <location filename="../ui/PulsePanel.qml" line="372"/>
         <source>Aucune notification à lire.</source>
         <translation>No unread notifications.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="334"/>
+        <location filename="../ui/PulsePanel.qml" line="382"/>
         <source>Voir</source>
         <translation>View</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="340"/>
+        <location filename="../ui/PulsePanel.qml" line="388"/>
         <source>Marquer comme lues</source>
         <translation>Mark as read</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="347"/>
+        <location filename="../ui/PulsePanel.qml" line="395"/>
         <source>Échap pour revenir</source>
         <translation>Esc to go back</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="363"/>
+        <location filename="../ui/PulsePanel.qml" line="411"/>
         <source>Réglages</source>
         <translation>Settings</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="373"/>
+        <location filename="../ui/PulsePanel.qml" line="421"/>
         <source>Fermer Pulse</source>
         <translation>Close Pulse</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="478"/>
+        <location filename="../ui/PulsePanel.qml" line="526"/>
         <source>%1 %</source>
         <translation>%1%</translation>
     </message>
@@ -1127,7 +1223,7 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/main.cpp" line="176"/>
+        <location filename="../src/main.cpp" line="177"/>
         <source>Action de session interrompue</source>
         <translation>Session action interrupted</translation>
     </message>
@@ -1221,62 +1317,72 @@
 <context>
     <name>ShortcutManager</name>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="51"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="50"/>
+        <source>Ouvrir Pulse</source>
+        <translation>Open Pulse</translation>
+    </message>
+    <message>
+        <location filename="../src/services/shortcutmanager.cpp" line="58"/>
+        <source>Basculer entre la barre « Demande » et le dock</source>
+        <translation>Switch between the Ask bar and the dock</translation>
+    </message>
+    <message>
+        <location filename="../src/services/shortcutmanager.cpp" line="68"/>
         <source>Afficher l’historique du presse-papiers</source>
         <translation>Show clipboard history</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="73"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="90"/>
         <source>Capturer l’écran</source>
         <translation>Capture the screen</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="74"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="91"/>
         <source>Capturer une zone</source>
         <translation>Capture an area</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="78"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="95"/>
         <source>Capturer la fenêtre active</source>
         <translation>Capture the active window</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="80"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="97"/>
         <source>Enregistrer l’écran sans ouvrir de fenêtre</source>
         <translation>Save the screen without opening a window</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="120"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="137"/>
         <source>Couper ou réactiver le micro</source>
         <translation>Mute or unmute the microphone</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="121"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="138"/>
         <source>Lire ou mettre en pause</source>
         <translation>Play or pause</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="122"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="139"/>
         <source>Piste suivante</source>
         <translation>Next track</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="123"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="140"/>
         <source>Piste précédente</source>
         <translation>Previous track</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="124"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="141"/>
         <source>Arrêter la lecture</source>
         <translation>Stop playback</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="131"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="148"/>
         <source>Multimédia</source>
         <translation>Multimedia</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="194"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="211"/>
         <source>Ouvrir le lanceur</source>
         <translation>Open the launcher</translation>
     </message>

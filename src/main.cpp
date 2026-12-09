@@ -138,7 +138,8 @@ int main(int argc, char *argv[])
     SystemStats systemStats;
     // Le même fichier que Nashi Calendar (organisation et nom de l'application)
     HomeInfo homeInfo(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)
-        + QStringLiteral("/Nashi/nashi-calendar/events.json"));
+        + QStringLiteral("/Nashi/nashi-calendar/events.json"),
+        QStandardPaths::writableLocation(QStandardPaths::DownloadLocation));
 
     // Charge le script KWin et lui expose org.nashi.Desktop, réservé à
     // KWin. Fenêtres : KWin -> pont -> TaskManager ; commandes :

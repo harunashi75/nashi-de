@@ -1,4 +1,4 @@
-// Prénom du compte et prochain événement de l'accueil.
+// Prénom, prochain événement et téléchargements de l'accueil.
 
 #include "eventstore.h"
 #include "homeinfo.h"
@@ -19,6 +19,30 @@ private slots:
         QCOMPARE(HomeInfo::firstNameFrom(QString(), u"haru"_s), u"Haru"_s);
     }
 
+    void followsDownloads()
+    {
+        QCOMPARE(HomeInfo::downloadName(u"nashi.Ab3dEf9h.iso.part"_s), u"nashi.iso"_s);
+        QCOMPARE(HomeInfo::downloadName(u"film.mkv.part"_s), u"film.mkv"_s);
+        QCOMPARE(HomeInfo::downloadName(u"photo.jpg.crdownload"_s), u"photo.jpg"_s);
+        QVERIFY(HomeInfo::downloadName(u"rapport.pdf"_s).isEmpty());
+
+        QTemporaryDir dir;
+        HomeInfo info(dir.filePath(u"events.json"_s), dir.path());
+        QVERIFY(info.downloads().isEmpty());
+
+        QFile file(dir.filePath(u"arch.iso.part"_s));
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        file.write("1234");
+        file.close();
+        info.scanDownloads(QDateTime::currentDateTime());
+        QCOMPARE(info.downloads().size(), 1);
+        QCOMPARE(info.downloads().first().toMap().value(u"bytes"_s).toInt(), 4);
+
+        // Plus rien n'arrive : il n'est plus « en cours »
+        info.scanDownloads(QDateTime::currentDateTime().addSecs(60));
+        QVERIFY(info.downloads().isEmpty());
+    }
+
     void findsTheNextEvent()
     {
         QTemporaryDir dir;
@@ -28,7 +52,7 @@ private slots:
             QVERIFY(store.save({ { u"title"_s, title }, { u"date"_s, date }, { u"time"_s, time } }));
         };
 
-        HomeInfo info(path);
+        HomeInfo info(path, dir.path());
         const QDateTime now(QDate(2026, 12, 8), QTime(14, 0));
         info.refresh(now);
         QVERIFY(info.nextEvent().isEmpty());

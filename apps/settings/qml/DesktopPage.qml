@@ -7,11 +7,28 @@ ColumnLayout {
 
     PageHeader {
         title: qsTr("Bureau et dock")
-        subtitle: qsTr("Accueil, barre du haut, visibilité et position du dock")
+        subtitle: qsTr("Accueil, barre du haut, barre « Demande » ou dock")
     }
 
     SettingsGroup {
         SettingRow {
+            title: qsTr("En bas de l’écran")
+            description: qsTr("Meta+Maj+D pour passer de l’un à l’autre.")
+
+            SettingCombo {
+                width: 220
+                Accessible.name: qsTr("En bas de l’écran")
+                model: [
+                    { id: "bar", label: qsTr("Barre « Demande »") },
+                    { id: "dock", label: qsTr("Dock") }
+                ]
+                selectedId: ThemeManager.bottomStyle
+                onChosen: id => ThemeManager.bottomStyle = id
+            }
+        }
+
+        SettingRow {
+            divider: true
             title: qsTr("Accueil du bureau")
             description: qsTr("L’heure, le salut et « En ce moment » sur le fond d’écran.")
 
@@ -35,6 +52,7 @@ ColumnLayout {
         }
 
         SettingRow {
+            visible: ThemeManager.bottomStyle === "dock"
             title: qsTr("Taille du dock")
             description: qsTr("Dimensions des boutons du dock.")
             divider: true
@@ -62,6 +80,7 @@ ColumnLayout {
         }
 
         SettingRow {
+            visible: ThemeManager.bottomStyle === "dock"
             title: qsTr("Visibilité du dock")
             description: qsTr("Masquage automatique : approchez le pointeur du bord.")
             divider: true
@@ -81,6 +100,7 @@ ColumnLayout {
         }
 
         SettingRow {
+            visible: ThemeManager.bottomStyle === "dock"
             title: qsTr("Position à l’écran")
             divider: true
 
@@ -98,6 +118,7 @@ ColumnLayout {
         }
 
         SettingRow {
+            visible: ThemeManager.bottomStyle === "dock"
             title: qsTr("Mode panneau")
             description: qsTr("Étendre le dock sur tout le bord de l’écran.")
             divider: true
@@ -110,6 +131,7 @@ ColumnLayout {
         }
 
         SettingRow {
+            visible: ThemeManager.bottomStyle === "dock"
             title: qsTr("Applications ouvertes")
             description: qsTr("Afficher aussi les applications non épinglées.")
             divider: true

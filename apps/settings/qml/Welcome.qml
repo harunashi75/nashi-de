@@ -170,7 +170,7 @@ NWindow {
             StepPage {
                 StepHeader {
                     title: qsTr("Bureau et clavier")
-                    subtitle: qsTr("Votre disposition de clavier et la place du dock.")
+                    subtitle: qsTr("Votre disposition de clavier, et la barre « Demande » ou un dock.")
                 }
 
                 SettingsGroup {
@@ -189,6 +189,24 @@ NWindow {
                     }
 
                     SettingRow {
+                        divider: true
+                        title: qsTr("En bas de l’écran")
+                        description: qsTr("Meta+Maj+D pour passer de l’un à l’autre.")
+
+                        SettingCombo {
+                            width: 220
+                            Accessible.name: qsTr("En bas de l’écran")
+                            model: [
+                                { id: "bar", label: qsTr("Barre « Demande »") },
+                                { id: "dock", label: qsTr("Dock") }
+                            ]
+                            selectedId: ThemeManager.bottomStyle
+                            onChosen: id => ThemeManager.bottomStyle = id
+                        }
+                    }
+
+                    SettingRow {
+                        visible: ThemeManager.bottomStyle === "dock"
                         divider: true
                         title: qsTr("Position du dock")
 

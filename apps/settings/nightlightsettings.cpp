@@ -2,6 +2,7 @@
 
 #include <KConfigGroup>
 #include <KSharedConfig>
+#include <QSettings>
 
 #include <QDBusConnection>
 #include <QDBusMessage>
@@ -81,6 +82,26 @@ void NightLightSettings::setActive(bool active)
         return;
     writeKWin("Active", active ? QStringLiteral("true") : QStringLiteral("false"));
     load();
+}
+
+void NightLightSettings::setNow(bool on)
+{
+    QSettings preferences(QStringLiteral("Nashi"), QStringLiteral("NashiDesktop"));
+    const QString key = QStringLiteral("nightlight/modeBeforeNow");
+    if (on) {
+        if (m_mode != QLatin1String("Constant")) {
+            preferences.setValue(key, m_mode);
+            setMode(QStringLiteral("Constant"));
+        }
+        setActive(true);
+    } else {
+        setActive(false);
+        const QString before = preferences.value(key).toString();
+        if (!before.isEmpty()) {
+            setMode(before);
+            preferences.remove(key);
+        }
+    }
 }
 
 void NightLightSettings::setMode(const QString &mode)

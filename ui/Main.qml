@@ -110,19 +110,27 @@ Window {
     // Widgets du bureau (couche Background, sous les fenêtres)
     // ============================================================
 
-    // Accueil (maquette Nashi Vision). Masqué par « Interface calme »
-    // (Réglages > Accessibilité).
+    // Accueil (maquette Nashi Vision). L'heure et les cartes sont masquées
+    // par « Interface calme » (Réglages > Accessibilité), pas la barre.
     HomeView {
-        visible: ThemeManager.desktopClock && !Theme.calmInterface
         anchors.fill: parent
+        showContent: ThemeManager.desktopClock && !Theme.calmInterface
+        showBar: ThemeManager.bottomStyle === "bar"
 
-        onAppsRequested: rootWindow.toggleLauncher(rootWindow.primaryScreen)
+        bottomOffset: rootWindow.askOffset
+
+        onAskRequested: text => rootWindow.openLauncher(text, rootWindow.primaryScreen)
         onNotificationsRequested: rootWindow.openNotificationsPanel(rootWindow.primaryScreen)
     }
 
     // ============================================================
     // Nashi Shell : surfaces layer-shell séparées
     // ============================================================
+
+    // Barre « Demande » (accueil et lanceur) : en bas de l'écran, ou
+    // au-dessus du dock quand il reste affiché
+    readonly property int askOffset:
+        mainDock.mode === "autohide" || mainDock.mode === "hidden" ? 28 : mainDock.reservedZone + 8
 
     // Ferme les panneaux passagers (avant d'en ouvrir un autre)
     function closeTransientSurfaces() {
@@ -159,6 +167,15 @@ Window {
         statusPanel.close()
         popups.closeAll()
         launcherWindow.toggle()
+    }
+
+    // Depuis la barre de l'accueil, avec une suggestion déjà écrite
+    function openLauncher(text, screen) {
+        useScreen(screen ?? primaryScreen)
+        trayPopup.closeTray()
+        statusPanel.close()
+        popups.closeAll()
+        launcherWindow.open(text)
     }
 
     function toggleTrayOverflow(screen) {
@@ -288,7 +305,9 @@ Window {
         screen: rootWindow.panelScreen
         LayerShell.Window.screen: rootWindow.layerScreen(rootWindow.panelScreen)
 
-        bottomOffset: mainDock.reservedZone + 8
+        bottomOffset: rootWindow.askOffset
+
+        onPulseRequested: rootWindow.toggleStatusPanel("quick", rootWindow.panelScreen)
     }
 
     // Raccourci global (KWin) : ouvre / ferme le lanceur
@@ -297,6 +316,15 @@ Window {
 
         function onClipboardRequested() {
             rootWindow.toggleStatusPanel("clipboard", rootWindow.activeScreen())
+        }
+
+        function onBottomStyleToggleRequested() {
+            rootWindow.closeTransientSurfaces()
+            ThemeManager.bottomStyle = ThemeManager.bottomStyle === "bar" ? "dock" : "bar"
+        }
+
+        function onPulseRequested() {
+            rootWindow.toggleStatusPanel("quick", rootWindow.activeScreen())
         }
 
         function onLauncherRequested() {
@@ -337,7 +365,9 @@ Window {
         screen: rootWindow.primaryScreen
         LayerShell.Window.screen: rootWindow.layerScreen(rootWindow.primaryScreen)
 
-        bottomOffset: mainDock.reservedZone
+        // Au-dessus de la barre de l'accueil quand il n'y a pas de dock
+        bottomOffset: ThemeManager.bottomStyle === "bar"
+            ? rootWindow.askOffset + 72 : mainDock.reservedZone
     }
 
     // Menu du clic droit sur le bureau

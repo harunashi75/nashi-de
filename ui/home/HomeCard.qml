@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Window
 import NashiUI
 import NashiKit
 
@@ -14,7 +15,7 @@ Rectangle {
     signal clicked()
 
     width: parent ? parent.width : 400
-    height: 76
+    height: Window.height < 900 ? 64 : 76
     radius: 22
     color: mouse.containsMouse ? Theme.surfaceColor : Theme.glass(Theme.withAlpha(Theme.basePanelColor, 0.9))
     border.width: activeFocus ? 2 : 1

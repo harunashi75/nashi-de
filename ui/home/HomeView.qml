@@ -8,19 +8,27 @@ import NashiKit
 Item {
     id: home
 
-    signal appsRequested()
+    // La barre « Demande » : ouvre le lanceur avec ce texte
+    signal askRequested(string text)
     signal notificationsRequested()
 
     property date now: new Date()
+    // Distance au bas de l'écran, la même que la barre du lanceur
+    property int bottomOffset: 90
+    // Heure, salut et cartes ; barre « Demande »
+    property bool showContent: true
+    property bool showBar: true
 
     readonly property bool wide: width >= 900
     readonly property bool compact: width < 650 || height < 720
+    // Le bloc central laisse la place à la barre et à ses suggestions
+    readonly property real centerShift: showBar ? -48 : 0
     readonly property real margin: Math.max(20, Math.min(64, width * 0.045))
     // Un dock sur le côté ne doit pas couvrir l'accueil
     readonly property real leftMargin:
-        margin + (ThemeManager.dockPosition === "left" ? Theme.dockHeight : 0)
+        margin + (ThemeManager.bottomStyle === "dock" && ThemeManager.dockPosition === "left" ? Theme.dockHeight : 0)
     readonly property real rightMargin:
-        margin + (ThemeManager.dockPosition === "right" ? Theme.dockHeight : 0)
+        margin + (ThemeManager.bottomStyle === "dock" && ThemeManager.dockPosition === "right" ? Theme.dockHeight : 0)
 
     // Écrit directement sur le fond d'écran
     readonly property color ink: Theme.flowLight ? "#1a1530" : "#f3f0ff"
@@ -94,6 +102,7 @@ Item {
 
         x: home.leftMargin
         anchors.verticalCenter: parent.verticalCenter
+        anchors.verticalCenterOffset: home.centerShift
         width: Math.min(620, home.wide ? parent.width - cards.width - home.leftMargin - home.rightMargin - 48
                                        : parent.width - home.leftMargin - home.rightMargin)
         spacing: home.compact ? 8 : 18
@@ -131,9 +140,14 @@ Item {
         id: cards
 
         visible: home.wide
-        anchors { right: parent.right; rightMargin: home.rightMargin; verticalCenter: parent.verticalCenter }
+        anchors {
+            right: parent.right
+            rightMargin: home.rightMargin
+            verticalCenter: parent.verticalCenter
+            verticalCenterOffset: home.centerShift
+        }
         width: Math.min(460, parent.width * 0.38)
-        spacing: 12
+        spacing: home.height < 900 ? 8 : 12
 
         Text {
             text: qsTr("EN CE MOMENT")
@@ -156,6 +170,16 @@ Item {
             onClicked: MediaControl.playPause()
         }
         HomeCard {
+            readonly property var download: HomeInfo.downloads[0]
+
+            visible: download !== undefined
+            title: download ? download.name : ""
+            detail: download ? qsTr("Téléchargement · %1 reçus")
+                .arg(Qt.locale().formattedDataSize(download.bytes)) : ""
+            action: qsTr("Dossier")
+            onClicked: AppLauncher.openFile(HomeInfo.downloadsFolder)
+        }
+        HomeCard {
             visible: !!home.event.title
             title: home.event.title ?? ""
             detail: visible ? home.eventWhen() : ""
@@ -174,7 +198,76 @@ Item {
             title: qsTr("Toutes les apps")
             detail: qsTr("Ou tape simplement ce que tu cherches")
             action: qsTr("Ouvrir")
-            onClicked: home.appsRequested()
+            onClicked: home.askRequested("")
+        }
+    }
+
+    // Suggestions et barre « Demande »
+    Column {
+        anchors {
+            horizontalCenter: parent.horizontalCenter
+            bottom: parent.bottom
+            bottomMargin: home.bottomOffset
+        }
+        width: Math.min(760, home.width - 32)
+        spacing: 14
+        visible: home.showBar
+
+        Row {
+            anchors.horizontalCenter: parent.horizontalCenter
+            visible: home.showContent && home.width >= 650
+            spacing: 8
+
+            Repeater {
+                model: [qsTr("photos"), qsTr("volume 30"),
+                    NightLightSettings.available ? qsTr("lumière nuit") : "",
+                    qsTr("verrouiller"), "12*8"].filter(chip => chip !== "")
+
+                PanelButton {
+                    required property string modelData
+
+                    implicitHeight: 36
+                    text: modelData
+                    onClicked: home.askRequested(modelData)
+                }
+            }
+        }
+
+        Rectangle {
+            width: parent.width
+            height: 64
+            radius: 32
+            // La même que celle du lanceur, qui vient se poser dessus
+            color: Theme.basePanelColor
+            border.width: activeFocus ? 2 : 1
+            border.color: Theme.withAlpha(Theme.accentColor, activeFocus ? 1 : 0.25)
+
+            activeFocusOnTab: true
+            Accessible.role: Accessible.Button
+            Accessible.name: qsTr("Que veux-tu faire ?")
+            Accessible.onPressAction: home.askRequested("")
+            Keys.onReturnPressed: home.askRequested("")
+
+            Rectangle {
+                id: dot
+                anchors.verticalCenter: parent.verticalCenter
+                x: 26
+                width: 8
+                height: 8
+                radius: 4
+                color: Theme.accentColor
+            }
+            Text {
+                anchors { left: dot.right; leftMargin: 14; verticalCenter: parent.verticalCenter }
+                text: qsTr("Demande. Nashi s’occupe du reste.")
+                color: Theme.subtleTextColor
+                font { family: "Ubuntu"; pixelSize: 19; weight: Font.Light }
+            }
+            MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.IBeamCursor
+                onClicked: home.askRequested("")
+            }
         }
     }
 }

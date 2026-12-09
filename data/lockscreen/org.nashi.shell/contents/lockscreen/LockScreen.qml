@@ -54,6 +54,38 @@ Item {
         return minutesAway > 0 ? "Locked for " + span + "." : ""
     }
 
+    // Ce qui est arrivé depuis le verrouillage, d'après le journal du
+    // shell : notifications (nombre, applications) et fichiers téléchargés
+    property var activity: ({ notifications: 0, apps: [], downloads: [] })
+    function refreshActivity() {
+        if (system.item)
+            activity = system.item.activitySince(lockedAt.getTime())
+    }
+    readonly property string absence: {
+        const fr = french
+        const parts = []
+        const downloads = activity.downloads ?? []
+        if (downloads.length === 1)
+            parts.push(fr ? downloads[0] + " est téléchargé" : downloads[0] + " finished downloading")
+        else if (downloads.length > 1)
+            parts.push(fr ? downloads.length + " fichiers téléchargés" : downloads.length + " files downloaded")
+        const count = activity.notifications ?? 0
+        if (count > 0) {
+            const apps = (activity.apps ?? []).slice(0, 2).join(", ")
+            parts.push(count + (count === 1 ? " notification" : " notifications") + (apps !== "" ? " (" + apps + ")" : ""))
+        }
+        if (parts.length === 0)
+            return minutesAway >= 5 ? (fr ? "Pendant ton absence : rien de nouveau." : "While you were away: nothing new.") : ""
+        return (fr ? "Pendant ton absence : " : "While you were away: ") + parts.join(", ") + "."
+    }
+    Timer {
+        interval: 5000
+        repeat: true
+        running: true
+        triggeredOnStart: true
+        onTriggered: root.refreshActivity()
+    }
+
     // Fond Nashi, ou l'image choisie dans Réglages › Énergie › Verrouillage
     NNight {
         anchors.fill: parent
@@ -228,6 +260,18 @@ Item {
                 + (root.away ? " " + root.away : "")
             color: root.soft
             font { family: root.fontFamily; pixelSize: 19 * root.textScale }
+        }
+        Text {
+            objectName: "absence"
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: Math.min(implicitWidth, root.width - 2 * root.margin)
+            visible: root.absence !== ""
+            horizontalAlignment: Text.AlignHCenter
+            elide: Text.ElideRight
+            textFormat: Text.PlainText
+            text: root.absence
+            color: root.dim
+            font { family: root.fontFamily; pixelSize: 16 * root.textScale }
         }
         NPasswordBar {
             id: password

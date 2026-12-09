@@ -6,6 +6,7 @@ qt_add_qml_module(nashi-pdf
     SOURCES
         pdffolder.h pdffolder.cpp
         pdfprinter.h pdfprinter.cpp
+        pdfremote.h pdfremote.cpp
     QML_FILES
         qml/Main.qml
         qml/PdfSidebar.qml
@@ -21,7 +22,7 @@ qt_add_resources(nashi-pdf "nashi_pdf_icon"
 
 # Qt6::Pdf fournit le rendu ; le module QML QtQuick.Pdf est chargé à l'exécution
 target_link_libraries(nashi-pdf PRIVATE
-    nashi-kitplugin Qt6::Quick Qt6::QuickControls2 Qt6::Pdf
+    nashi-kitplugin Qt6::Quick Qt6::QuickControls2 Qt6::Pdf Qt6::DBus
 )
 
 nashi_add_translations(nashi-pdf)

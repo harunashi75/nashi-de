@@ -38,7 +38,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             visible: button.iconName !== ""
             name: button.iconName
-            tint: button.iconOnly ? "#b7b2cc" : "#f3f0ff"
+            tint: button.selected ? "#1a1530" : button.iconOnly ? "#b7b2cc" : "#f3f0ff"
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter

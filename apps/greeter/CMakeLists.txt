@@ -19,14 +19,19 @@ qt_add_qml_module(nashi-greeter
     VERSION 1.0
     SOURCES
         greeter.h greeter.cpp
+        # Wi-Fi par NetworkManager, le même que le verrouillage
+        ${PROJECT_SOURCE_DIR}/data/lockscreen/module/locksystem.h
+        ${PROJECT_SOURCE_DIR}/data/lockscreen/module/locksystem.cpp
     QML_FILES
         qml/Main.qml
         qml/GreeterButton.qml
         qml/GreeterCombo.qml
 )
 
+target_include_directories(nashi-greeter PRIVATE
+    ${PROJECT_SOURCE_DIR}/data/lockscreen/module ${PROJECT_SOURCE_DIR}/src)
 target_link_libraries(nashi-greeter PRIVATE
-    nashi-greeter-logic nashi-kitplugin Qt6::Quick Qt6::QuickControls2
+    nashi-greeter-logic nashi-kitplugin Qt6::Quick Qt6::QuickControls2 Qt6::DBus
 )
 
 nashi_add_translations(nashi-greeter nashi-greeter-logic)

@@ -347,7 +347,13 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
             police Ubuntu — fait le 2026-12-08 (`tst_lockscreen`, vus hors
             écran)
       - [ ] **[T]** Essai sur le portable : connexion, verrouillage, veille
-      - [ ] Résumé « Pendant ton absence » (seule la durée est affichée)
+      - [x] Résumé « Pendant ton absence » : notifications (avec les
+            applications) et fichiers téléchargés depuis le verrouillage,
+            d'après un journal que le shell tient dans `$XDG_RUNTIME_DIR`
+            (`activityfile.h`) — fait le 2026-12-09 (`tst_activity`,
+            `tst_lockscreen`, vu hors écran)
+      - [ ] **[T]** Résumé « Pendant ton absence » dans la session : verrouiller,
+            recevoir une notification, déverrouiller
       - [x] Pulse à la place des réglages rapides, accueil du bureau (heure,
             salut, « En ce moment ») — fait le 2026-12-08 (`tst_homeinfo`,
             vus hors écran)
@@ -374,6 +380,22 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
       - [x] Palette Vision pour le bureau, les applications, les barres de
             titre et les icônes — fait le 2026-12-08 (capturé hors écran en
             clair et en sombre ; à voir dans la session)
+      - [x] Barre « Demande » : heure et date, agenda du jour, « cpu » ou
+            « lent » (processus le plus gourmand, à terminer sur
+            confirmation), « wifi » (liste et interrupteur), « calme »,
+            Bluetooth, « pause », « page 3 » et « cherche X dans le pdf »
+            (Nashi PDF ouvert, par D-Bus), « extrais X », « capture »,
+            « cinéma » et « sous-titres » (Nashi Media, par D-Bus) — fait le
+            2026-12-09 (`tst_intents`, `tst_busyprocess`, `tst_homeinfo`,
+            vu sous un shell hors écran ; PDF et Media essayés par D-Bus)
+      - [ ] **[T]** Barre « Demande » dans la session : chaque demande ci-dessus,
+            avec un vrai PDF, une vraie vidéo et le Wi-Fi du portable
+      - [x] Pulse : autonomie de la batterie, téléchargements en fond,
+            « Aucune alerte », mises à jour en attente dans le résumé
+            (`checkupdates`, vérifié trois minutes après le démarrage puis
+            toutes les six heures) — fait le 2026-12-09 (`tst_controllogic`,
+            `tst_updatewatcher`, vu hors écran)
+      - [ ] **[T]** Pulse sur le portable : autonomie, mises à jour en attente
 - [ ] **Nashi Login Manager** (`apps/greeter`, paquet `nashi-greeter-git`,
       au-dessus de `greetd`, décidé le 2026-12-07 à la place de Plasma Login
       Manager, qui amène `plasma-workspace`, et de SDDM)
@@ -394,7 +416,11 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
             la session
       - [ ] **[T]** Sur le portable : changer la connexion automatique, le
             fond et l'horloge depuis Réglages, puis redémarrer
-      - [ ] Boutons réseau et accessibilité de la maquette
+      - [x] Boutons réseau (Wi-Fi) et accessibilité (contraste, texte
+            agrandi) de l'écran de connexion, comme au verrouillage — fait
+            le 2026-12-09 (vu hors écran ; Wi-Fi jamais essayé, pas de carte
+            ici ni de polkit pour le compte `greeter`)
+      - [ ] **[T]** Sur le portable : Wi-Fi depuis l'écran de connexion
 - [x] **nashi-install** : installateur de Nashi OS sur disque, app Nashi
       (pas Calamares) — écrit le 2026-12-06 (39d43d4, 9556a14, aff6c94 ;
       `tst_install`)

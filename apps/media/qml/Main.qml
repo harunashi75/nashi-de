@@ -593,6 +593,8 @@ NWindow {
             window.requestActivate()
         }
         onQuitRequested: window.close()
+        onFullscreenToggleRequested: window.toggleFullScreen()
+        onSubtitlesCycleRequested: window.cycleSubtitles()
     }
 
     Timer {

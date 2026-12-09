@@ -4,6 +4,7 @@
 #include "sessionprotocol.h"
 
 #include <QCoreApplication>
+#include <cmath>
 #include <QDBusConnection>
 #include <QDBusMessage>
 #include <QDBusPendingCall>
@@ -108,6 +109,16 @@ bool PowerControl::powerManagementAvailable() const { return m_powerManagementAv
 bool PowerControl::sessionEnding() const { return m_sessionEnding; }
 void PowerControl::setManagedSession(bool managed) { m_managedSession = managed; }
 
+int PowerControl::minutesRemaining(double now, double full, double rate, bool charging)
+{
+    rate = std::abs(rate);
+    if (rate <= 0 || now < 0 || full <= 0)
+        return -1;
+    const double hours = charging ? qMax(0.0, full - now) / rate : now / rate;
+    // Au-delà d'une journée, le rythme du moment ne dit plus rien
+    return hours > 24 ? -1 : int(std::lround(hours * 60));
+}
+
 void PowerControl::updateBattery()
 {
     const QDir powerSupply(QStringLiteral("/sys/class/power_supply"));
@@ -115,6 +126,7 @@ void PowerControl::updateBattery()
     bool available = false;
     int percent = -1;
     bool charging = false;
+    int minutes = -1;
 
     const QStringList devices =
         powerSupply.entryList(QDir::Dirs | QDir::NoDotAndDotDot);
@@ -142,6 +154,20 @@ void PowerControl::updateBattery()
             status.compare(QStringLiteral("Charging"), Qt::CaseInsensitive) == 0
             || status.compare(QStringLiteral("Full"), Qt::CaseInsensitive) == 0;
 
+        // Énergie et puissance, ou charge et courant : le quotient est le même
+        const bool full = status.compare(QStringLiteral("Full"), Qt::CaseInsensitive) == 0;
+        for (const auto &names : { std::pair{ "energy", "power" }, std::pair{ "charge", "current" } }) {
+            bool nowOk = false, fullOk = false, rateOk = false;
+            const double now = readFile(base + QStringLiteral("/%1_now").arg(QLatin1String(names.first))).toDouble(&nowOk);
+            const double top = readFile(base + QStringLiteral("/%1_full").arg(QLatin1String(names.first))).toDouble(&fullOk);
+            const double rate = readFile(base + QStringLiteral("/%1_now").arg(QLatin1String(names.second))).toDouble(&rateOk);
+            if (nowOk && fullOk && rateOk) {
+                if (!full)
+                    minutes = minutesRemaining(now, top, rate, charging);
+                break;
+            }
+        }
+
         break;
     }
 
@@ -149,6 +175,7 @@ void PowerControl::updateBattery()
         m_batteryAvailable == available
         && m_batteryPercent == percent
         && m_batteryCharging == charging
+        && m_batteryMinutes == minutes
     ) {
         return;
     }
@@ -156,6 +183,7 @@ void PowerControl::updateBattery()
     m_batteryAvailable = available;
     m_batteryPercent = percent;
     m_batteryCharging = charging;
+    m_batteryMinutes = minutes;
 
     emit batteryChanged();
 }

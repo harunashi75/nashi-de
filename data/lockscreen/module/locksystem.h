@@ -3,10 +3,11 @@
 
 #include <QDBusConnection>
 #include <QObject>
+#include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
 
-// Alimentation (logind) et Wi-Fi (NetworkManager) pour l'écran de
-// verrouillage, que KScreenLocker charge sans accès au reste de Nashi.
+// Alimentation (logind), Wi-Fi (NetworkManager) et journal d'activité du
+// shell pour l'écran de verrouillage, que KScreenLocker charge sans accès au reste de Nashi.
 // Module QML org.nashi.lock.
 class LockSystem : public QObject
 {
@@ -34,6 +35,10 @@ public:
     Q_INVOKABLE void reboot();
     Q_INVOKABLE void powerOff();
     Q_INVOKABLE void refreshWifi();
+    // Ce que le shell a noté depuis `sinceMs` (millisecondes depuis
+    // l'époque) : { notifications, apps, downloads } ; tout à zéro si le
+    // journal est absent
+    Q_INVOKABLE QVariantMap activitySince(double sinceMs) const;
 
 signals:
     void powerChanged();

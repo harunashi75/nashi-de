@@ -3,11 +3,15 @@
 // même sans le module org.nashi.lock. Aucune action système n'est lancée.
 // NASHI_GRAB_DIR=<dossier> enregistre des images de l'écran.
 
+#include "services/activityfile.h"
+
+#include <QDateTime>
 #include <QQmlContext>
 #include <QQmlEngine>
 #include <QQuickItem>
 #include <QQuickView>
 #include <QSignalSpy>
+#include <QTemporaryDir>
 #include <QTest>
 
 #include <memory>
@@ -132,6 +136,46 @@ private slots:
         QSignalSpy quit(view.engine(), &QQmlEngine::quit);
         emit authenticator.succeeded();
         QCOMPARE(quit.size(), 1);
+    }
+
+    // « Pendant ton absence » : ce que le shell a noté depuis le verrouillage
+    void tellsWhatHappenedWhileAway()
+    {
+        QTemporaryDir runtime;
+        qputenv("XDG_RUNTIME_DIR", runtime.path().toUtf8());
+        const QString journal = Nashi::Activity::defaultPath();
+        QVERIFY(!journal.isEmpty());
+
+        FakeAuthenticator authenticator;
+        QQuickView view;
+        view.engine()->addImportPath(QStringLiteral(NASHI_QML_DIR));
+        view.rootContext()->setContextProperty(u"authenticator"_s, &authenticator);
+        view.rootContext()->setContextProperty(u"kscreenlocker_userName"_s, u"Haru"_s);
+        view.rootContext()->setContextProperty(u"kscreenlocker_userImage"_s, QString());
+        view.setResizeMode(QQuickView::SizeRootObjectToView);
+        view.resize(1366, 768);
+        view.setSource(QUrl::fromLocalFile(QStringLiteral(NASHI_LOCK_DIR "/LockScreen.qml")));
+        QCOMPARE(view.status(), QQuickView::Ready);
+        view.show();
+        QVERIFY(QTest::qWaitForWindowActive(&view));
+
+        QQuickItem *root = view.rootObject();
+        auto *absence = root->findChild<QQuickItem *>(u"absence"_s);
+        QVERIFY(absence);
+        // Rien de nouveau, et le verrouillage est tout frais : pas de ligne
+        QVERIFY(!absence->isVisible());
+
+        const qint64 now = QDateTime::currentMSecsSinceEpoch();
+        // Avant le verrouillage : ne compte pas
+        Nashi::Activity::record(journal, u"notification"_s, u"Vieux"_s, now - 600000);
+        Nashi::Activity::record(journal, u"notification"_s, u"Discord"_s, now + 10);
+        Nashi::Activity::record(journal, u"notification"_s, u"Discord"_s, now + 20);
+        Nashi::Activity::record(journal, u"download"_s, u"arch.iso"_s, now + 30);
+        QVERIFY(QMetaObject::invokeMethod(root, "refreshActivity"));
+        QVERIFY(absence->isVisible());
+        QCOMPARE(absence->property("text").toString(),
+                 u"Pendant ton absence : arch.iso est téléchargé, 2 notifications (Discord)."_s);
+        grab(view, u"lock-absence"_s);
     }
 };
 

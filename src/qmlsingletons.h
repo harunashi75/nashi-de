@@ -19,7 +19,9 @@
 #include "appfiltermodel.h"
 #include "applauncher.h"
 #include "appscanner.h"
+#include "controls/appremote.h"
 #include "controls/audiocontrol.h"
+#include "controls/busyprocess.h"
 #include "controls/bluetoothcontrol.h"
 #include "controls/displaycontrol.h"
 #include "controls/mediacontrol.h"
@@ -32,6 +34,7 @@
 #include "managers/clipboardhistory.h"
 #include "managers/notificationmanager.h"
 #include "services/screenorder.h"
+#include "services/updatewatcher.h"
 #include "services/shortcutmanager.h"
 #include "services/trayservice.h"
 #include "systemstats.h"
@@ -171,6 +174,30 @@ struct HomeInfoSingleton : QmlSingleton<HomeInfo>
     QML_FOREIGN(HomeInfo)
     QML_SINGLETON
     QML_NAMED_ELEMENT(HomeInfo)
+};
+
+struct AppRemoteSingleton : QmlSingleton<AppRemote>
+{
+    Q_GADGET
+    QML_FOREIGN(AppRemote)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(AppRemote)
+};
+
+struct BusyProcessSingleton : QmlSingleton<BusyProcess>
+{
+    Q_GADGET
+    QML_FOREIGN(BusyProcess)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(BusyProcess)
+};
+
+struct UpdateWatcherSingleton : QmlSingleton<UpdateWatcher>
+{
+    Q_GADGET
+    QML_FOREIGN(UpdateWatcher)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(UpdateWatcher)
 };
 
 struct SystemStatsSingleton : QmlSingleton<SystemStats>

@@ -29,6 +29,7 @@
 #include "favoritesmanager.h"
 #include "translations.h"
 #include "managers/notificationmanager.h"
+#include "services/activityfile.h"
 #include "services/notificationservice.h"
 #include "services/shortcutmanager.h"
 #include "services/kwinbridge.h"
@@ -146,6 +147,12 @@ int main(int argc, char *argv[])
     // TaskManager -> pont -> KWin.
     KWinBridge kwinBridge;
 
+    AppRemote appRemote;
+    BusyProcess busyProcess;
+    UpdateWatcher updateWatcher;
+    if (nashiSession)
+        updateWatcher.start();
+
     QObject::connect(
         &kwinBridge,
         &KWinBridge::windowsReceived,
@@ -172,6 +179,19 @@ int main(int argc, char *argv[])
     );
     FavoritesManager favoritesManager;
     NotificationManager notificationManager;
+
+    // « Pendant ton absence » : l'écran de verrouillage lit ce journal
+    const QString activityPath = Nashi::Activity::defaultPath();
+    QObject::connect(&notificationManager, &NotificationManager::notificationAdded, &app,
+        [activityPath](const QVariantMap &notification) {
+            Nashi::Activity::record(activityPath, QStringLiteral("notification"),
+                notification.value(QStringLiteral("appName")).toString(),
+                QDateTime::currentMSecsSinceEpoch());
+        });
+    QObject::connect(&homeInfo, &HomeInfo::downloadFinished, &app, [activityPath](const QString &name) {
+        Nashi::Activity::record(activityPath, QStringLiteral("download"), name,
+            QDateTime::currentMSecsSinceEpoch());
+    });
     QObject::connect(&powerControl, &PowerControl::actionFailed, &notificationManager,
         [&notificationManager](const QString &message) {
             notificationManager.addNotification(QStringLiteral("Nashi"), QObject::tr("Action de session interrompue"),
@@ -241,6 +261,9 @@ int main(int argc, char *argv[])
     ShortcutsSingleton::setInstance(&shortcutManager);
     SystemStatsSingleton::setInstance(&systemStats);
     HomeInfoSingleton::setInstance(&homeInfo);
+    AppRemoteSingleton::setInstance(&appRemote);
+    BusyProcessSingleton::setInstance(&busyProcess);
+    UpdateWatcherSingleton::setInstance(&updateWatcher);
 
     engine.loadFromModule("NashiUI", "Main");
 

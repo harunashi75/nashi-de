@@ -148,6 +148,41 @@ NWindow {
         view.renderScale = actualSize
     }
 
+    // Recherche demandée de l'extérieur (barre « Demande ») : la première
+    // occurrence est affichée une fois la recherche faite
+    function searchFor(text) {
+        searchField.text = text
+        firstResult.restart()
+    }
+
+    Timer {
+        id: firstResult
+        interval: 400
+        onTriggered: {
+            if (!window.view || window.view.searchModel.count === 0)
+                return
+            const result = window.view.searchModel.resultAtIndex(0)
+            if (result)
+                window.view.goToLocation(result.page, result.location, window.view.renderScale)
+            else
+                window.findNext(false)
+        }
+    }
+
+    PdfRemote {
+        fileName: window.loaded ? window.fileName : ""
+        pageCount: window.loaded ? window.pdf.pageCount : 0
+        currentPage: window.loaded && window.view ? window.view.currentPage + 1 : 0
+        onGoToPageRequested: page => {
+            window.goToPage(page - 1)
+            window.requestActivate()
+        }
+        onSearchRequested: text => {
+            window.searchFor(text)
+            window.requestActivate()
+        }
+    }
+
     function goToPage(page) {
         if (view && loaded)
             // Avec le zoom actuel : goToPage reprendrait celui, périmé,

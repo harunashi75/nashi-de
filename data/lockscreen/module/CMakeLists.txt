@@ -9,7 +9,7 @@ qt_add_qml_module(nashilock
     SOURCES
         locksystem.h locksystem.cpp
 )
-target_include_directories(nashilock PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_include_directories(nashilock PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} ${PROJECT_SOURCE_DIR}/src)
 target_link_libraries(nashilock PRIVATE Qt6::Qml Qt6::DBus)
 
 set(destination ${CMAKE_INSTALL_LIBDIR}/qt6/qml/org/nashi/lock)

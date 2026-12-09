@@ -26,7 +26,30 @@ private slots:
         QTest::newRow("espace") << u"Nouvel espace Lecture"_s << u"newspace:Lecture"_s;
         QTest::newRow("espace sans nom") << u"nouvel espace"_s << u"newspace:"_s;
         QTest::newRow("espace anglais") << u"new space Music"_s << u"newspace:Music"_s;
-        QTest::newRow("autre") << u"page 3"_s << QString();
+        QTest::newRow("page") << u"page 3"_s << u"pdfpage:3"_s;
+        QTest::newRow("page collée") << u"Page12"_s << u"pdfpage:12"_s;
+        QTest::newRow("recherche PDF") << u"cherche « Budget » dans le rapport"_s << u"pdfsearch:Budget"_s;
+        QTest::newRow("recherche PDF simple") << u"cherche Écarts dans le pdf"_s << u"pdfsearch:Écarts"_s;
+        QTest::newRow("recherche PDF anglais") << u"search Totals in the pdf"_s << u"pdfsearch:Totals"_s;
+        QTest::newRow("recherche sans document") << u"cherche budget"_s << QString();
+        QTest::newRow("extraire") << u"extrais icones"_s << u"extract:icones"_s;
+        QTest::newRow("extraire seul") << u"extrais"_s << QString();
+        QTest::newRow("capture") << u"capture"_s << u"capture:screen"_s;
+        QTest::newRow("capture de zone") << u"capture zone"_s << u"capture:region"_s;
+        QTest::newRow("capture de fenêtre") << u"Capturer fenêtre"_s << u"capture:window"_s;
+        QTest::newRow("cinéma") << u"cinéma"_s << u"cinema:"_s;
+        QTest::newRow("plein écran") << u"plein écran"_s << u"cinema:"_s;
+        QTest::newRow("sous-titres") << u"sous-titres"_s << u"subtitles:"_s;
+        QTest::newRow("pause") << u"pause"_s << u"playpause:"_s;
+        QTest::newRow("reprends la musique") << u"reprends la musique"_s << u"playpause:"_s;
+        QTest::newRow("heure") << u"quelle heure"_s << u"time:"_s;
+        QTest::newRow("date") << u"date"_s << u"time:"_s;
+        QTest::newRow("début de mot") << u"datebook"_s << QString();
+        QTest::newRow("agenda") << u"aujourd’hui"_s << u"agenda:"_s;
+        QTest::newRow("système") << u"cpu"_s << u"system:"_s;
+        QTest::newRow("ordinateur lent") << u"lent"_s << u"system:"_s;
+        QTest::newRow("réseau") << u"wifi"_s << u"wifi:"_s;
+        QTest::newRow("autre") << u"photos"_s << QString();
     }
 
     void parses()

@@ -26,6 +26,13 @@ public:
     // Ouvre un fichier ou un dossier avec l'application par défaut
     Q_INVOKABLE void openFile(const QString &path);
 
+    // Capture d'écran par Nashi Capture, une fois la barre refermée :
+    // « screen » (tout l'écran, enregistré), « region » ou « window »
+    Q_INVOKABLE void capture(const QString &mode);
+
+    // Extrait une archive à côté d'elle (nashi-archive --extract-here)
+    Q_INVOKABLE void extractArchive(const QString &path);
+
     // Copie un texte (résultat d'un calcul) dans le presse-papiers
     Q_INVOKABLE void copyText(const QString &text);
 

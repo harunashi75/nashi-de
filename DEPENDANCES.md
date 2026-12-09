@@ -76,7 +76,7 @@ Qt Test, fourni par `qt6-base`.
 | `dosfstools`, `exfatprogs`, `ntfs-3g`, `xfsprogs`, `btrfs-progs`, `f2fs-tools` | Nashi Disques et Nashi USB ne proposent pas de formater dans le système de fichiers correspondant (ext4 vient de `e2fsprogs`, déjà présent) ; la liste vient d'UDisks, qui n'offre que ce qu'il sait créer |
 | `accountsservice` | Réglages › Compte vide |
 | `cups` (service démarré) | pas d'imprimantes ; `lp` et `lpstat` pour imprimer depuis `nashi-pdf` |
-| `packagekit` ou `pacman-contrib` (`checkupdates`) | Réglages › Mises à jour sans liste |
+| `packagekit` ou `pacman-contrib` (`checkupdates`) | Réglages › Mises à jour sans liste ; Pulse n'annonce pas les mises à jour en attente (`checkupdates` seulement) |
 | `kio-extras` | pas de partages SMB ni SFTP dans Files (corbeille et fichiers locaux viennent de `kio`) |
 | `kwallet-pam` | KWallet n'est pas déverrouillé à la connexion |
 | `fcitx5` ou `ibus` | pas de méthode de saisie |

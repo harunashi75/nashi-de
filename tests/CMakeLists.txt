@@ -337,6 +337,7 @@ target_compile_definitions(tst_lockscreen PRIVATE
     NASHI_LOCK_DIR="${lock_dir}"
     NASHI_QML_DIR="${CMAKE_BINARY_DIR}/qml"
 )
+target_include_directories(tst_lockscreen PRIVATE ${PROJECT_SOURCE_DIR}/src)
 add_dependencies(tst_lockscreen nashilock)
 add_test(NAME lockscreen COMMAND tst_lockscreen)
 # Le style que la session impose, et que KScreenLocker hérite
@@ -352,6 +353,25 @@ add_executable(tst_homeinfo tst_homeinfo.cpp
 target_include_directories(tst_homeinfo PRIVATE ${PROJECT_SOURCE_DIR}/src ${PROJECT_SOURCE_DIR}/apps/calendar)
 target_link_libraries(tst_homeinfo PRIVATE Qt6::Core Qt6::Gui Qt6::Test)
 add_test(NAME homeinfo COMMAND tst_homeinfo)
+
+add_executable(tst_activity tst_activity.cpp)
+target_include_directories(tst_activity PRIVATE ${PROJECT_SOURCE_DIR}/src)
+target_link_libraries(tst_activity PRIVATE Qt6::Core Qt6::Test)
+add_test(NAME activity COMMAND tst_activity)
+
+add_executable(tst_updatewatcher tst_updatewatcher.cpp
+    ${PROJECT_SOURCE_DIR}/src/services/updatewatcher.cpp
+    ${PROJECT_SOURCE_DIR}/src/services/updatewatcher.h)
+target_include_directories(tst_updatewatcher PRIVATE ${PROJECT_SOURCE_DIR}/src)
+target_link_libraries(tst_updatewatcher PRIVATE Qt6::Core Qt6::Test)
+add_test(NAME updatewatcher COMMAND tst_updatewatcher)
+
+add_executable(tst_busyprocess tst_busyprocess.cpp
+    ${PROJECT_SOURCE_DIR}/src/controls/busyprocess.cpp
+    ${PROJECT_SOURCE_DIR}/src/controls/busyprocess.h)
+target_include_directories(tst_busyprocess PRIVATE ${PROJECT_SOURCE_DIR}/src)
+target_link_libraries(tst_busyprocess PRIVATE nashi-monitor-logic Qt6::Test)
+add_test(NAME busyprocess COMMAND tst_busyprocess)
 
 add_executable(tst_intents tst_intents.cpp)
 target_link_libraries(tst_intents PRIVATE Qt6::Qml Qt6::Test)

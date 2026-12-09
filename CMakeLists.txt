@@ -164,6 +164,14 @@ qt_add_executable(nashi-desktop
     # Accueil du bureau : prénom et prochain événement
     src/homeinfo.h
     src/homeinfo.cpp
+    # Mises à jour en attente, processus gourmand, journal d'activité
+    src/services/updatewatcher.h
+    src/services/updatewatcher.cpp
+    src/services/activityfile.h
+    src/controls/busyprocess.h
+    src/controls/busyprocess.cpp
+    src/controls/appremote.h
+    src/controls/appremote.cpp
     apps/calendar/eventstore.h
     apps/calendar/eventstore.cpp
     src/main.cpp

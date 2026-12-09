@@ -3,6 +3,8 @@
 #include "eventstore.h"
 
 #include <QDir>
+#include <QFileInfo>
+#include <algorithm>
 #include <QRegularExpression>
 
 #include <pwd.h>
@@ -69,8 +71,17 @@ void HomeInfo::scanDownloads(const QDateTime &now)
         m_downloadTimer.start();
 
     if (downloads != m_downloads) {
+        // Fini : le fichier partiel n'est plus listé et l'autre existe
+        const QVariantList before = m_downloads;
         m_downloads = downloads;
         emit downloadsChanged();
+        for (const QVariant &old : before) {
+            const QString name = old.toMap().value(u"name"_s).toString();
+            const bool stillRunning = std::any_of(downloads.cbegin(), downloads.cend(),
+                [&name](const QVariant &item) { return item.toMap().value(u"name"_s).toString() == name; });
+            if (!stillRunning && QFileInfo::exists(QDir(m_downloadsFolder).filePath(name)))
+                emit downloadFinished(name);
+        }
     }
 }
 
@@ -120,8 +131,26 @@ void HomeInfo::refresh(const QDateTime &now)
         }
     }
 
-    if (next != m_nextEvent) {
+    // Le reste de la journée : toute la journée d'abord, puis par heure
+    QVariantList today;
+    for (const QVariant &value : m_events->eventsOn(now.date().toString(Qt::ISODate))) {
+        const QVariantMap event = value.toMap();
+        const QString time = event.value(u"time"_s).toString();
+        if (!time.isEmpty() && QDateTime(now.date(), QTime::fromString(time, u"HH:mm"_s)) < now.addSecs(-59))
+            continue;
+        today.append(QVariantMap { { u"title"_s, event.value(u"title"_s) }, { u"time"_s, time } });
+    }
+    std::stable_sort(today.begin(), today.end(), [](const QVariant &a, const QVariant &b) {
+        const QString left = a.toMap().value(u"time"_s).toString();
+        const QString right = b.toMap().value(u"time"_s).toString();
+        if (left.isEmpty() != right.isEmpty())
+            return left.isEmpty();
+        return left < right;
+    });
+
+    if (next != m_nextEvent || today != m_todayEvents) {
         m_nextEvent = next;
+        m_todayEvents = today;
         emit nextEventChanged();
     }
 }

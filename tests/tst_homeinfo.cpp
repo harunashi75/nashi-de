@@ -3,6 +3,7 @@
 #include "eventstore.h"
 #include "homeinfo.h"
 
+#include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -41,6 +42,57 @@ private slots:
         // Plus rien n'arrive : il n'est plus « en cours »
         info.scanDownloads(QDateTime::currentDateTime().addSecs(60));
         QVERIFY(info.downloads().isEmpty());
+    }
+
+    void announcesFinishedDownloads()
+    {
+        QTemporaryDir dir;
+        HomeInfo info(dir.filePath(u"events.json"_s), dir.path());
+        QSignalSpy finished(&info, &HomeInfo::downloadFinished);
+
+        QFile part(dir.filePath(u"arch.iso.part"_s));
+        QVERIFY(part.open(QIODevice::WriteOnly));
+        part.write("1234");
+        part.close();
+        info.scanDownloads(QDateTime::currentDateTime());
+        QCOMPARE(finished.count(), 0);
+
+        // Le fichier partiel devient le fichier fini
+        QVERIFY(part.rename(dir.filePath(u"arch.iso"_s)));
+        info.scanDownloads(QDateTime::currentDateTime());
+        QCOMPARE(finished.count(), 1);
+        QCOMPARE(finished.first().first().toString(), u"arch.iso"_s);
+
+        // Abandonné, sans fichier fini : pas d'annonce
+        QFile dropped(dir.filePath(u"autre.zip.part"_s));
+        QVERIFY(dropped.open(QIODevice::WriteOnly));
+        dropped.write("12");
+        dropped.close();
+        info.scanDownloads(QDateTime::currentDateTime());
+        info.scanDownloads(QDateTime::currentDateTime().addSecs(60));
+        QCOMPARE(finished.count(), 1);
+    }
+
+    void listsTheRestOfToday()
+    {
+        QTemporaryDir dir;
+        const QString path = dir.filePath(u"events.json"_s);
+        EventStore store(path);
+        const auto add = [&store](const QString &title, const QString &date, const QString &time) {
+            QVERIFY(store.save({ { u"title"_s, title }, { u"date"_s, date }, { u"time"_s, time } }));
+        };
+        add(u"Passé"_s, u"2026-12-08"_s, u"09:00"_s);
+        add(u"Tard"_s, u"2026-12-08"_s, u"18:30"_s);
+        add(u"Essai"_s, u"2026-12-08"_s, u"16:10"_s);
+        add(u"Journée"_s, u"2026-12-08"_s, QString());
+        add(u"Demain"_s, u"2026-12-09"_s, u"10:00"_s);
+
+        HomeInfo info(path, dir.path());
+        info.refresh(QDateTime(QDate(2026, 12, 8), QTime(14, 0)));
+        QStringList titles;
+        for (const QVariant &event : info.todayEvents())
+            titles << event.toMap().value(u"title"_s).toString();
+        QCOMPARE(titles, (QStringList { u"Journée"_s, u"Essai"_s, u"Tard"_s }));
     }
 
     void findsTheNextEvent()

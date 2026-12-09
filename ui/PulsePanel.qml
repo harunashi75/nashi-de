@@ -27,26 +27,47 @@ Rectangle {
     readonly property bool lowBattery: PowerControl.batteryAvailable
         && !PowerControl.batteryCharging && PowerControl.batteryPercent <= 20
     readonly property bool online: NetworkControl && NetworkControl.networkConnected
+    // Mises à jour en attente (checkupdates), 0 si inconnu
+    readonly property int updates: Math.max(0, UpdateWatcher.count)
+    readonly property int downloads: HomeInfo.downloads.length
+
+    // « 6 h 40 », « 45 min »
+    function duration(minutes) {
+        const hours = Math.floor(minutes / 60)
+        return hours > 0 ? qsTr("%1 h %2").arg(hours).arg(String(minutes % 60).padStart(2, "0"))
+                         : qsTr("%1 min").arg(minutes)
+    }
 
     readonly property string headline: lowBattery ? qsTr("Pense à brancher.")
         : ThemeManager.doNotDisturb ? qsTr("Mode calme.")
         : !online ? qsTr("Hors ligne.")
-        : unread > 0 ? qsTr("Tout va bien.") : qsTr("Rien ne t’attend.")
+        : unread > 0 || updates > 0 ? qsTr("Tout va bien.") : qsTr("Rien ne t’attend.")
 
     readonly property string state: {
         const lines = []
-        if (PowerControl.batteryAvailable)
-            lines.push((PowerControl.batteryCharging ? qsTr("Batterie à %1 %, en charge.")
-                                                     : qsTr("Batterie à %1 %."))
-                .arg(PowerControl.batteryPercent))
+        if (PowerControl.batteryAvailable) {
+            const minutes = PowerControl.batteryMinutes
+            if (PowerControl.batteryCharging)
+                lines.push(minutes > 0 ? qsTr("Batterie à %1 %, pleine dans %2.")
+                                             .arg(PowerControl.batteryPercent).arg(duration(minutes))
+                                       : qsTr("Batterie à %1 %, en charge.").arg(PowerControl.batteryPercent))
+            else
+                lines.push(minutes > 0 ? qsTr("Batterie à %1 %, pour %2.")
+                                             .arg(PowerControl.batteryPercent).arg(duration(minutes))
+                                       : qsTr("Batterie à %1 %.").arg(PowerControl.batteryPercent))
+        }
         if (!online)
             lines.push(qsTr("Aucune connexion au réseau."))
         else if (NetworkControl.networkType === "Wired")
             lines.push(qsTr("Connecté par câble."))
         else if (NetworkControl.ssid !== "")
             lines.push(qsTr("Connecté à %1.").arg(NetworkControl.ssid))
+        if (downloads > 0)
+            lines.push(qsTr("%n téléchargement(s) tourne(nt) en fond.", "", downloads))
         if (ThemeManager.doNotDisturb)
             lines.push(qsTr("Les notifications attendent ton retour."))
+        else if (unread === 0)
+            lines.push(qsTr("Aucune alerte."))
         return lines.join(" ")
     }
 
@@ -368,8 +389,14 @@ Rectangle {
                     Text {
                         Layout.fillWidth: true
                         wrapMode: Text.WordWrap
-                        text: root.unread > 0 ? qsTr("%n notification(s) à lire.", "", root.unread)
-                                              : qsTr("Aucune notification à lire.")
+                        text: {
+                            const parts = []
+                            parts.push(root.unread > 0 ? qsTr("%n notification(s) à lire.", "", root.unread)
+                                                       : qsTr("Aucune notification à lire."))
+                            if (root.updates > 0)
+                                parts.push(qsTr("%n mise(s) à jour attend(ent) ton accord.", "", root.updates))
+                            return parts.join(" ")
+                        }
                         color: Theme.textColor
                         font { family: "Ubuntu"; pixelSize: 17 }
                     }
@@ -387,6 +414,15 @@ Rectangle {
                             visible: root.unread > 0
                             text: qsTr("Marquer comme lues")
                             onClicked: NotificationManager.markAllAsRead()
+                        }
+                        PanelButton {
+                            visible: root.updates > 0
+                            text: qsTr("Voir les mises à jour")
+                            active: true
+                            onClicked: {
+                                root.closeRequested()
+                                AppLauncher.openSettings("updates")
+                            }
                         }
                     }
                 }

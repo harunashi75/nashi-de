@@ -16,6 +16,10 @@ public:
     Q_INVOKABLE void playPause();
     Q_INVOKABLE void next();
     Q_INVOKABLE void previous();
+    // Plein écran et sous-titres suivants, seulement pour Nashi Media (son
+    // interface org.nashi.Media) ; sans effet pour les autres lecteurs
+    Q_INVOKABLE void toggleCinema();
+    Q_INVOKABLE void cycleSubtitles();
     void stop();
 
 signals:
@@ -29,6 +33,7 @@ private:
     void refresh();
     void selectPlayer(const QMap<QString, QVariantMap> &players);
     void call(const QString &method, const QString &capability);
+    void callNashi(const QString &method);
 
     QVariantMap m_player;
     QString m_service;

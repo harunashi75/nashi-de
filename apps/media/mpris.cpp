@@ -106,12 +106,30 @@ private:
     Mpris *m_player;
 };
 
+// Ce que MPRIS ne sait pas faire : plein écran et sous-titres
+class NashiAdaptor : public QDBusAbstractAdaptor
+{
+    Q_OBJECT
+    Q_CLASSINFO("D-Bus Interface", "org.nashi.Media")
+
+public:
+    explicit NashiAdaptor(Mpris *player) : QDBusAbstractAdaptor(player), m_player(player) {}
+
+public slots:
+    void ToggleFullscreen() { emit m_player->fullscreenToggleRequested(); }
+    void CycleSubtitles() { emit m_player->subtitlesCycleRequested(); }
+
+private:
+    Mpris *m_player;
+};
+
 }
 
 Mpris::Mpris(QObject *parent) : QObject(parent)
 {
     new RootAdaptor(this);
     new PlayerAdaptor(this);
+    new NashiAdaptor(this);
 
     auto bus = QDBusConnection::sessionBus();
     bus.registerObject(Path, this, QDBusConnection::ExportAdaptors);

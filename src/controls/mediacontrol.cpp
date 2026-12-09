@@ -123,6 +123,17 @@ void MediaControl::call(const QString &method, const QString &capability)
         QDBusConnection::sessionBus().asyncCall(QDBusMessage::createMethodCall(m_service, Path, Player, method));
 }
 
+void MediaControl::callNashi(const QString &method)
+{
+    if (m_player.value(QStringLiteral("name")).toString() != QStringLiteral("nashi_media"))
+        return;
+    QDBusConnection::sessionBus().asyncCall(QDBusMessage::createMethodCall(m_service, Path,
+        QStringLiteral("org.nashi.Media"), method));
+}
+
+void MediaControl::toggleCinema() { callNashi(QStringLiteral("ToggleFullscreen")); }
+void MediaControl::cycleSubtitles() { callNashi(QStringLiteral("CycleSubtitles")); }
+
 void MediaControl::playPause() { call(QStringLiteral("PlayPause"), QStringLiteral("canPlayPause")); }
 void MediaControl::next() { call(QStringLiteral("Next"), QStringLiteral("canNext")); }
 void MediaControl::previous() { call(QStringLiteral("Previous"), QStringLiteral("canPrevious")); }

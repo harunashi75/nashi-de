@@ -6,6 +6,7 @@
 // /sys/class/backlight dans un dossier temporaire.
 
 #include "controls/controllogic.h"
+#include "controls/powercontrol.h"
 
 #include <QDBusObjectPath>
 #include <QFile>
@@ -634,6 +635,18 @@ private slots:
         QFETCH(bool, allowed);
 
         QCOMPARE(LogindLogic::allows(answer), allowed);
+    }
+
+    void batteryTimeRemaining()
+    {
+        // 30 Wh restants à 7,5 W : 4 h
+        QCOMPARE(PowerControl::minutesRemaining(30000000, 50000000, 7500000, false), 240);
+        // En charge : il manque 20 Wh à 40 W, 30 min
+        QCOMPARE(PowerControl::minutesRemaining(30000000, 50000000, 40000000, true), 30);
+        // Pas de rythme, ou une journée et plus : rien à dire
+        QCOMPARE(PowerControl::minutesRemaining(30000000, 50000000, 0, false), -1);
+        QCOMPARE(PowerControl::minutesRemaining(30000000, 50000000, 500000, false), -1);
+        QCOMPARE(PowerControl::minutesRemaining(30000000, 0, 7500000, false), -1);
     }
 };
 

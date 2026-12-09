@@ -16,7 +16,10 @@
 #include <KService>
 
 #include <QDebug>
+#include <QProcess>
 #include <QSettings>
+#include <QStandardPaths>
+#include <QTimer>
 
 AppLauncher::AppLauncher(QObject *parent)
     : QObject(parent)
@@ -178,6 +181,32 @@ void AppLauncher::openSettings(const QString &page)
     job->start();
 
     recordLaunch(desktopId);
+}
+
+void AppLauncher::capture(const QString &mode)
+{
+    const QString program = QStandardPaths::findExecutable(QStringLiteral("nashi-shot"));
+    if (program.isEmpty()) {
+        qWarning() << "Nashi: nashi-shot introuvable";
+        return;
+    }
+    // Enregistré sans fenêtre pour tout l'écran ; zone et fenêtre
+    // demandent un choix, donc l'application s'ouvre
+    QStringList arguments = mode == QStringLiteral("region") ? QStringList { QStringLiteral("-r") }
+        : mode == QStringLiteral("window") ? QStringList { QStringLiteral("-u") }
+        : QStringList { QStringLiteral("-b"), QStringLiteral("-f") };
+    // Laisse la barre se refermer : elle ne doit pas être dans l'image
+    QTimer::singleShot(450, this, [program, arguments] { QProcess::startDetached(program, arguments); });
+}
+
+void AppLauncher::extractArchive(const QString &path)
+{
+    const QString program = QStandardPaths::findExecutable(QStringLiteral("nashi-archive"));
+    if (program.isEmpty() || path.isEmpty()) {
+        qWarning() << "Nashi: nashi-archive introuvable";
+        return;
+    }
+    QProcess::startDetached(program, { QStringLiteral("--extract-here"), path });
 }
 
 void AppLauncher::openWelcome()

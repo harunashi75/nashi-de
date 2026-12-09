@@ -31,7 +31,7 @@
 <context>
     <name>Launcher</name>
     <message numerus="yes">
-        <location filename="../ui/Launcher.qml" line="747"/>
+        <location filename="../ui/Launcher.qml" line="906"/>
         <source>%n fenêtre(s)</source>
         <translation>
             <numerusform>%n fenêtre</numerusform>
@@ -53,11 +53,27 @@
 <context>
     <name>PulsePanel</name>
     <message numerus="yes">
-        <location filename="../ui/PulsePanel.qml" line="371"/>
+        <location filename="../ui/PulsePanel.qml" line="66"/>
+        <source>%n téléchargement(s) tourne(nt) en fond.</source>
+        <translation>
+            <numerusform>Un téléchargement tourne en fond.</numerusform>
+            <numerusform>%n téléchargements tournent en fond.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../ui/PulsePanel.qml" line="394"/>
         <source>%n notification(s) à lire.</source>
         <translation>
             <numerusform>%n notification à lire.</numerusform>
             <numerusform>%n notifications à lire.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../ui/PulsePanel.qml" line="397"/>
+        <source>%n mise(s) à jour attend(ent) ton accord.</source>
+        <translation>
+            <numerusform>Une mise à jour attend ton accord.</numerusform>
+            <numerusform>%n mises à jour attendent ton accord.</numerusform>
         </translation>
     </message>
 </context>

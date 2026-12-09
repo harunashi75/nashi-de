@@ -24,6 +24,9 @@ class HomeInfo : public QObject
     // totale n'est pas connue, donc pas de pourcentage.
     Q_PROPERTY(QVariantList downloads READ downloads NOTIFY downloadsChanged)
     Q_PROPERTY(QString downloadsFolder READ downloadsFolder CONSTANT)
+    // Ce qui reste de la journée, dans l'ordre : title et time (HH:mm,
+    // vide : toute la journée)
+    Q_PROPERTY(QVariantList todayEvents READ todayEvents NOTIFY nextEventChanged)
 
 public:
     HomeInfo(const QString &eventsPath, const QString &downloadsFolder, QObject *parent = nullptr);
@@ -32,6 +35,7 @@ public:
     QVariantMap nextEvent() const { return m_nextEvent; }
 
     QVariantList downloads() const { return m_downloads; }
+    QVariantList todayEvents() const { return m_todayEvents; }
     QString downloadsFolder() const { return m_downloadsFolder; }
 
     void refresh(const QDateTime &now);
@@ -47,6 +51,8 @@ public:
 signals:
     void nextEventChanged();
     void downloadsChanged();
+    // Un fichier partiel a disparu et le fichier fini est là
+    void downloadFinished(const QString &name);
 
 private:
     EventStore *m_events;
@@ -56,4 +62,5 @@ private:
     QFileSystemWatcher m_folderWatcher;
     QTimer m_downloadTimer;
     QVariantList m_downloads;
+    QVariantList m_todayEvents;
 };

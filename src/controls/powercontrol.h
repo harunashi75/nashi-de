@@ -17,6 +17,9 @@ class PowerControl : public QObject
     Q_PROPERTY(bool batteryAvailable READ batteryAvailable NOTIFY batteryChanged)
     Q_PROPERTY(int batteryPercent READ batteryPercent NOTIFY batteryChanged)
     Q_PROPERTY(bool batteryCharging READ batteryCharging NOTIFY batteryChanged)
+    // Minutes avant la décharge (ou la charge complète) au rythme actuel ;
+    // -1 si la batterie ne le dit pas
+    Q_PROPERTY(int batteryMinutes READ batteryMinutes NOTIFY batteryChanged)
 
     Q_PROPERTY(bool canLock READ canLock NOTIFY capabilitiesChanged)
     Q_PROPERTY(bool canSuspend READ canSuspend NOTIFY capabilitiesChanged)
@@ -35,6 +38,12 @@ public:
     bool batteryAvailable() const;
     int batteryPercent() const;
     bool batteryCharging() const;
+    int batteryMinutes() const { return m_batteryMinutes; }
+
+    // Temps restant d'après l'énergie (ou la charge) restante, celle de
+    // la batterie pleine et la puissance (ou le courant) du moment, dans
+    // la même unité ; -1 si le rythme est nul ou inconnu
+    static int minutesRemaining(double now, double full, double rate, bool charging);
 
     bool canLock() const;
     bool canSuspend() const;
@@ -78,6 +87,7 @@ private:
     bool m_batteryAvailable = false;
     int m_batteryPercent = -1;
     bool m_batteryCharging = false;
+    int m_batteryMinutes = -1;
 
     bool m_canLock = false;
     bool m_canSuspend = false;

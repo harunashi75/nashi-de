@@ -26,19 +26,25 @@ Item {
     // Action à confirmer d'un second clic (déconnexion, extinction…)
     property string pendingAction: ""
     property bool copied: false
-    // Demande avec une valeur (« volume 30 »), ou null
+    // Demande comprise (« volume 30 », « cpu », « page 3 »…), ou null
     readonly property var intent: searching ? Intents.parse(query) : null
+    // Ses réponses, une ligne chacune : glyph, title, subtitle, run(), confirm
+    readonly property var intentRows: intent ? buildIntentRows() : []
+    // « extrais icones » cherche « icones » dans les fichiers
+    readonly property string fileQuery: intent && intent.kind === "extract" ? intent.value : query
+    // Pour « extrais », les archives sont dans les réponses, pas dans la liste
+    readonly property var fileResults: intent && intent.kind === "extract" ? [] : LauncherSearch.files
 
     // Réponse choisie au clavier, dans l'ordre affiché : demande, calcul,
     // applications, actions, fichiers
     property int selected: 0
-    readonly property int intentCount: intent ? 1 : 0
+    readonly property int intentCount: intentRows.length
     readonly property int topCount: intentCount + (calculation !== "" ? 1 : 0)
     readonly property int appCount: searching ? appResults.count : 0
     readonly property var spaceResults: searching ? matchSpaces(query) : []
     readonly property int spaceCount: spaceResults.length
     readonly property int resultCount: topCount + appCount + spaceCount
-        + actionResults.length + LauncherSearch.files.length
+        + actionResults.length + fileResults.length
 
     // Actions système et pages des Réglages, trouvées par mots-clés
     readonly property var systemActions: [
@@ -49,7 +55,8 @@ Item {
         { id: "reboot", title: qsTr("Redémarrer"), subtitle: qsTr("Session"), glyph: "action-restart", keywords: "redemarrer reboot restart", available: PowerControl.canReboot, confirm: true },
         { id: "off", title: qsTr("Éteindre"), subtitle: qsTr("Session"), glyph: "shell-power", keywords: "eteindre arreter shutdown poweroff", available: PowerControl.canPowerOff, confirm: true },
         { id: "theme", title: Theme.darkMode ? qsTr("Passer en mode clair") : qsTr("Passer en mode sombre"), subtitle: qsTr("Apparence"), glyph: Theme.darkMode ? "shell-sun" : "shell-moon", keywords: "theme mode sombre clair dark light apparence", available: true },
-        { id: "dnd", title: ThemeManager.doNotDisturb ? qsTr("Réactiver les notifications") : qsTr("Ne pas déranger"), subtitle: qsTr("Notifications"), glyph: "shell-bell-off", keywords: "ne pas deranger notifications silence dnd", available: true },
+        { id: "dnd", title: ThemeManager.doNotDisturb ? qsTr("Désactiver le mode calme") : qsTr("Activer le mode calme"), subtitle: qsTr("Notifications"), glyph: "shell-bell-off", keywords: "calme ne pas deranger notifications silence dnd calm", available: true },
+        { id: "bluetooth", title: BluetoothControl.bluetoothEnabled ? qsTr("Désactiver le Bluetooth") : qsTr("Activer le Bluetooth"), subtitle: qsTr("Réglages rapides"), glyph: BluetoothControl.bluetoothEnabled ? "shell-bluetooth" : "shell-bluetooth-off", keywords: "bluetooth casque appareils", available: BluetoothControl.bluetoothAvailable },
         { id: "desktop", title: qsTr("Afficher le bureau"), subtitle: qsTr("Fenêtres"), glyph: "settings-desktop", keywords: "afficher bureau desktop masquer fenetres", available: true },
         { id: "pulse", title: qsTr("Ouvrir Pulse"), subtitle: qsTr("Réglages rapides"), glyph: "shell-settings", keywords: "pulse reglages rapides wifi bluetooth volume", available: true },
         { id: "nightlight", title: qsTr("Lumière nuit"), subtitle: qsTr("Affichage"), glyph: "shell-moon", keywords: "lumiere nuit veilleuse night light", available: NightLightSettings.available },
@@ -138,6 +145,8 @@ Item {
             Theme.darkMode ? ThemeManager.setLightMode() : ThemeManager.setDarkMode()
         else if (id === "dnd")
             ThemeManager.doNotDisturb = !ThemeManager.doNotDisturb
+        else if (id === "bluetooth")
+            BluetoothControl.toggleBluetooth()
         else if (id === "desktop")
             AppLauncher.showDesktop()
         else if (id === "overview")
@@ -148,31 +157,173 @@ Item {
             NightLightSettings.setNow(!NightLightSettings.active)
     }
 
-    function intentTitle() {
-        if (!intent)
-            return ""
-        if (intent.kind === "newspace")
-            return intent.value !== "" ? qsTr("Créer l’espace « %1 »").arg(intent.value)
-                                       : qsTr("Créer un espace")
-        if (intent.kind === "volume")
-            return qsTr("Mettre le volume à %1 %").arg(intent.value)
-        if (intent.kind === "brightness")
-            return qsTr("Mettre la luminosité à %1 %").arg(intent.value)
-        return qsTr("Changer l’accent : %1").arg(Theme.accentNames[intent.value])
+    function row(glyph, title, subtitle, run, confirm) {
+        return { glyph: glyph, title: title, subtitle: subtitle, run: run, confirm: confirm === true }
     }
 
-    function runIntent() {
-        if (intent.kind === "newspace") {
-            WorkspaceControl.create(intent.value)
-        } else if (intent.kind === "volume") {
-            AudioControl.setMuted(false)
-            AudioControl.setVolume(intent.value)
-        } else if (intent.kind === "brightness") {
-            DisplayControl.setBrightness(intent.value)
-        } else {
-            ThemeManager.palette = intent.value
+    // Archives parmi les fichiers trouvés (« extrais icones »)
+    function isArchive(name) {
+        return /\.(zip|tar|tar\.(gz|xz|bz2|zst)|tgz|txz|tbz2|7z|rar|gz|xz|bz2|zst)$/i.test(name)
+    }
+
+    // Les réponses de la demande comprise : une ligne pour une valeur à
+    // régler, plusieurs pour un agenda ou une liste de réseaux
+    function buildIntentRows() {
+        const demand = qsTr("Demande")
+        const done = () => closeRequested()
+        const value = intent.value
+        switch (intent.kind) {
+        case "newspace":
+            return [row("action-run", value !== "" ? qsTr("Créer l’espace « %1 »").arg(value)
+                                                  : qsTr("Créer un espace"), demand,
+                        () => { WorkspaceControl.create(value); done() })]
+        case "volume":
+            return [row("action-run", qsTr("Mettre le volume à %1 %").arg(value), demand, () => {
+                AudioControl.setMuted(false)
+                AudioControl.setVolume(value)
+                done()
+            })]
+        case "brightness":
+            return [row("action-run", qsTr("Mettre la luminosité à %1 %").arg(value), demand,
+                        () => { DisplayControl.setBrightness(value); done() })]
+        case "accent":
+            return [row("action-run", qsTr("Changer l’accent : %1").arg(Theme.accentNames[value]), demand,
+                        () => { ThemeManager.palette = value; done() })]
+        case "time": {
+            const now = new Date()
+            return [row("app-calendar", qsTr("Il est %1").arg(Qt.formatTime(now, "HH:mm")),
+                        now.toLocaleDateString(Qt.locale(), qsTr("dddd d MMMM")), done)]
         }
-        closeRequested()
+        case "agenda": {
+            const open = () => { AppLauncher.launch("org.nashi.Calendar"); done() }
+            const events = HomeInfo.todayEvents.slice(0, 5)
+            if (events.length === 0)
+                return [row("app-calendar", qsTr("Rien de prévu aujourd’hui"), qsTr("Agenda"), open)]
+            return events.map(event => row("app-calendar", event.title,
+                event.time !== "" ? qsTr("Aujourd’hui · %1").arg(event.time)
+                                  : qsTr("Aujourd’hui · toute la journée"), open))
+        }
+        case "system": {
+            if (BusyProcess.name === "")
+                return [row("app-monitor", qsTr("Mesure en cours…"), qsTr("Système"), done)]
+            const rows = [row("app-monitor",
+                qsTr("%1 utilise le plus : %2 %").arg(BusyProcess.name).arg(Math.round(BusyProcess.cpu)),
+                qsTr("Ouvrir le Moniteur"), () => { AppLauncher.launch("org.nashi.Monitor"); done() })]
+            if (BusyProcess.canTerminate)
+                rows.push(row("action-warning", qsTr("Terminer %1").arg(BusyProcess.name), qsTr("Système"),
+                              () => { BusyProcess.terminate(); done() }, true))
+            return rows
+        }
+        case "wifi": {
+            if (!NetworkControl.wifiAvailable)
+                return [row("shell-offline", qsTr("Pas de Wi-Fi sur cet ordinateur"), qsTr("Réseau"), done)]
+            const rows = [row(NetworkControl.wifiEnabled ? "shell-wifi" : "shell-offline",
+                NetworkControl.wifiEnabled ? qsTr("Désactiver le Wi-Fi") : qsTr("Activer le Wi-Fi"),
+                qsTr("Réseau"), () => { NetworkControl.toggleWifi(); done() })]
+            if (NetworkControl.wifiEnabled) {
+                WifiNetworks.networks.slice(0, 5).forEach(network => rows.push(row(
+                    "shell-wifi", network.ssid,
+                    network.active ? qsTr("Connecté")
+                        : network.known || !network.secured ? qsTr("Se connecter")
+                        : qsTr("Mot de passe requis"),
+                    () => {
+                        if (network.active) {
+                            done()
+                        } else if (network.known || !network.secured) {
+                            WifiNetworks.connectTo(network.ssid)
+                            done()
+                        } else {
+                            // Le mot de passe se tape dans Pulse
+                            pulseRequested()
+                        }
+                    })))
+            }
+            return rows
+        }
+        case "playpause": {
+            const player = MediaControl.player
+            if (!player.name)
+                return [row("app-media", qsTr("Aucun lecteur en cours"), qsTr("Lecture"), done)]
+            return [row("app-media", player.playing ? qsTr("Mettre en pause") : qsTr("Reprendre la lecture"),
+                        player.title || player.name, () => { MediaControl.playPause(); done() })]
+        }
+        case "cinema":
+        case "subtitles": {
+            const player = MediaControl.player
+            const cinema = intent.kind === "cinema"
+            if (player.name !== "nashi_media")
+                return [row("app-media", qsTr("Aucune vidéo ouverte dans Nashi Media"), qsTr("Vidéo"), done)]
+            return [row("app-media", cinema ? qsTr("Regarder en plein écran") : qsTr("Changer les sous-titres"),
+                        player.title || qsTr("Vidéo"), () => {
+                if (cinema)
+                    MediaControl.toggleCinema()
+                else
+                    MediaControl.cycleSubtitles()
+                done()
+            })]
+        }
+        case "pdfpage":
+        case "pdfsearch": {
+            if (AppRemote.pdfName === "")
+                return [row("app-pdf", qsTr("Aucun PDF ouvert"), qsTr("PDF"), done)]
+            if (intent.kind === "pdfpage") {
+                const page = AppRemote.pdfPages > 0 ? Math.max(1, Math.min(AppRemote.pdfPages, value)) : value
+                return [row("app-pdf", qsTr("Aller à la page %1 de %2").arg(page).arg(AppRemote.pdfName),
+                            qsTr("PDF"), () => { AppRemote.pdfGoToPage(page); done() })]
+            }
+            return [row("app-pdf", qsTr("Chercher « %1 » dans %2").arg(value).arg(AppRemote.pdfName),
+                        qsTr("PDF"), () => { AppRemote.pdfSearch(value); done() })]
+        }
+        case "capture": {
+            const choices = [
+                { mode: "screen", title: qsTr("Capturer l’écran maintenant") },
+                { mode: "region", title: qsTr("Capturer une zone") },
+                { mode: "window", title: qsTr("Capturer une fenêtre") }
+            ]
+            choices.sort((a, b) => (b.mode === value) - (a.mode === value))
+            return choices.map(choice => row("app-shot", choice.title, qsTr("Capture"),
+                () => { done(); AppLauncher.capture(choice.mode) }))
+        }
+        case "extract": {
+            const archives = LauncherSearch.files.filter(file => !file.isDir && isArchive(file.name)).slice(0, 4)
+            if (archives.length === 0)
+                return [row("file-archive", LauncherSearch.searchingFiles
+                                ? qsTr("Recherche de l’archive…")
+                                : qsTr("Aucune archive nommée « %1 »").arg(value), qsTr("Archive"), done)]
+            return archives.map(file => row("file-archive", qsTr("Extraire %1 ici").arg(file.name),
+                file.folder, () => { AppLauncher.extractArchive(file.path); done() }))
+        }
+        }
+        return []
+    }
+
+    function runIntentRow(index) {
+        const chosen = intentRows[index]
+        if (!chosen)
+            return
+        if (chosen.confirm && pendingAction !== "intent:" + index) {
+            pendingAction = "intent:" + index
+            return
+        }
+        pendingAction = ""
+        chosen.run()
+    }
+
+    // Ce que la demande doit aller chercher avant de répondre
+    onIntentChanged: {
+        if (!intent)
+            return
+        if (intent.kind === "pdfpage" || intent.kind === "pdfsearch")
+            AppRemote.refreshPdf()
+        else if (intent.kind === "wifi")
+            WifiNetworks.scan()
+    }
+
+    // Mesure du processeur seulement pendant la réponse « cpu »
+    Binding {
+        target: BusyProcess
+        property: "active"
+        value: launcherRoot.visible && launcherRoot.intent !== null && launcherRoot.intent.kind === "system"
     }
 
     function copyCalculation() {
@@ -185,7 +336,7 @@ Item {
         if (!searching || index < 0)
             return
         if (index < intentCount) {
-            runIntent()
+            runIntentRow(index)
             return
         }
         if (index < topCount) {
@@ -209,8 +360,8 @@ Item {
             return
         }
         at -= actionResults.length
-        if (at < LauncherSearch.files.length) {
-            AppLauncher.openFile(LauncherSearch.files[at].path)
+        if (at < fileResults.length) {
+            AppLauncher.openFile(fileResults[at].path)
             closeRequested()
         }
     }
@@ -234,7 +385,7 @@ Item {
     Timer {
         id: fileTimer
         interval: 180
-        onTriggered: LauncherSearch.searchFiles(launcherRoot.query)
+        onTriggered: LauncherSearch.searchFiles(launcherRoot.fileQuery)
     }
 
     component SectionTitle: Text {
@@ -373,7 +524,7 @@ Item {
         searchInput.text = ""
         searchInput.text = text ?? ""
         AppFilterModel.searchText = searchInput.text
-        LauncherSearch.searchFiles(searchInput.text.trim())
+        LauncherSearch.searchFiles(launcherRoot.fileQuery)
         selected = 0
         results.contentY = 0
         searchInput.forceActiveFocus()
@@ -682,14 +833,22 @@ Item {
                     width: results.width - 10
                     spacing: 2
 
-                    ResultRow {
-                        visible: launcherRoot.intent !== null
-                        width: parent.width
-                        glyph: "action-run"
-                        title: launcherRoot.intentTitle()
-                        subtitle: qsTr("Demande")
-                        current: visible && launcherRoot.selected === 0
-                        onActivated: launcherRoot.runIntent()
+                    Repeater {
+                        model: launcherRoot.intentRows
+
+                        delegate: ResultRow {
+                            required property var modelData
+                            required property int index
+
+                            width: resultColumn.width
+                            glyph: modelData.glyph
+                            title: launcherRoot.pendingAction === "intent:" + index
+                                ? qsTr("%1 : valider de nouveau pour confirmer").arg(modelData.title)
+                                : modelData.title
+                            subtitle: modelData.subtitle
+                            current: launcherRoot.selected === index
+                            onActivated: launcherRoot.runIntentRow(index)
+                        }
                     }
 
                     // Calcul (« 12*3 », « sqrt(2) »…) : clic ou Entrée pour copier
@@ -775,7 +934,7 @@ Item {
                     }
 
                     Repeater {
-                        model: LauncherSearch.files
+                        model: launcherRoot.fileResults
 
                         delegate: ResultRow {
                             required property var modelData
@@ -796,7 +955,8 @@ Item {
                     }
 
                     Text {
-                        visible: LauncherSearch.searchingFiles && LauncherSearch.files.length === 0
+                        visible: LauncherSearch.searchingFiles && launcherRoot.fileResults.length === 0
+                            && launcherRoot.intent === null
                         leftPadding: 16
                         topPadding: 6
                         text: qsTr("Recherche dans tes fichiers…")

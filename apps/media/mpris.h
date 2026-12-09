@@ -75,6 +75,9 @@ signals:
     void openRequested(const QUrl &url);
     void raiseRequested();
     void quitRequested();
+    // Interface org.nashi.Media, pour la barre « Demande » du shell
+    void fullscreenToggleRequested();
+    void subtitlesCycleRequested();
 
 private:
     void changed(const QStringList &names);

@@ -1,5 +1,7 @@
 #include "locksystem.h"
 
+#include "services/activityfile.h"
+
 #include <QDBusMessage>
 #include <QDBusPendingCallWatcher>
 #include <QDBusPendingReply>
@@ -96,6 +98,11 @@ void LockSystem::refreshWifi()
         m_wifiEnabled = reply.arguments().value(0).value<QDBusVariant>().variant().toBool();
         emit wifiChanged();
     });
+}
+
+QVariantMap LockSystem::activitySince(double sinceMs) const
+{
+    return Nashi::Activity::summary(Nashi::Activity::read(Nashi::Activity::defaultPath()), qint64(sinceMs));
 }
 
 void LockSystem::setWifiEnabled(bool enabled)

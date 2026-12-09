@@ -323,6 +323,10 @@ Window {
             ThemeManager.bottomStyle = ThemeManager.bottomStyle === "bar" ? "dock" : "bar"
         }
 
+        function onSpaceRequested(index) {
+            WorkspaceControl.activate(index)
+        }
+
         function onPulseRequested() {
             rootWindow.toggleStatusPanel("quick", rootWindow.activeScreen())
         }

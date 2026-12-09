@@ -41,6 +41,7 @@ signals:
     void clipboardRequested();
     void pulseRequested();
     void bottomStyleToggleRequested();
+    void spaceRequested(int index);
     void launcherShortcutChanged();
 
     // Pas en pourcentage : positif pour monter, négatif pour baisser
@@ -62,6 +63,7 @@ private:
     void registerVolumeActions();
     void registerLauncherAction();
     void registerMediaActions();
+    void registerSpaceActions();
     void registerScreenshotActions();
     void registerSystemLauncherAction();
 

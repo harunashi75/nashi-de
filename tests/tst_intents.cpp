@@ -23,6 +23,9 @@ private slots:
         QTest::newRow("accent") << u"accent menthe"_s << u"accent:mint"_s;
         QTest::newRow("accent inconnu") << u"accent taupe"_s << QString();
         QTest::newRow("mot seul") << u"volume"_s << QString();
+        QTest::newRow("espace") << u"Nouvel espace Lecture"_s << u"newspace:Lecture"_s;
+        QTest::newRow("espace sans nom") << u"nouvel espace"_s << u"newspace:"_s;
+        QTest::newRow("espace anglais") << u"new space Music"_s << u"newspace:Music"_s;
         QTest::newRow("autre") << u"page 3"_s << QString();
     }
 

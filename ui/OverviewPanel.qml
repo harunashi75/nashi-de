@@ -20,11 +20,11 @@ Rectangle {
 
     function workspaceText(window) {
         if (window.desktops.length === 0)
-            return desktopIds.length > 1 ? qsTr("Tous les espaces") : qsTr("Espace 1")
+            return desktopIds.length > 1 ? qsTr("Tous les espaces") : WorkspaceControl.names[0] ?? qsTr("Espace 1")
 
         return window.desktops.map(desktop => desktopIds.indexOf(desktop) + 1)
             .filter(position => position > 0)
-            .map(position => qsTr("Espace %1").arg(position)).join(", ")
+            .map(position => WorkspaceControl.names[position - 1] ?? qsTr("Espace %1").arg(position)).join(", ")
     }
 
     radius: 28
@@ -98,7 +98,8 @@ Rectangle {
                         width: spaces.tileWidth
                         height: 170
                         padding: 12
-                        text: qsTr("Espace %1").arg(index + 1)
+                        property bool editing: false
+                        text: WorkspaceControl.names[index] ?? qsTr("Espace %1").arg(index + 1)
                         Accessible.checkable: true
                         Accessible.checked: current
 
@@ -140,10 +141,43 @@ Rectangle {
                             }
 
                             Text {
+                                visible: !space.editing
+                                Layout.fillWidth: true
                                 text: space.text
+                                elide: Text.ElideRight
                                 color: Theme.textColor
                                 font.pixelSize: 14
                                 font.weight: Font.DemiBold
+                            }
+
+                            // Renommer : Entrée valide, Échap annule
+                            TextInput {
+                                id: nameInput
+
+                                visible: space.editing
+                                Layout.fillWidth: true
+                                maximumLength: 24
+                                selectByMouse: true
+                                color: Theme.textColor
+                                selectionColor: Theme.accentColor
+                                selectedTextColor: Theme.inkColor
+                                font.pixelSize: 14
+                                font.weight: Font.DemiBold
+                                Accessible.name: qsTr("Nom de l’espace")
+
+                                function commit() {
+                                    if (!space.editing)
+                                        return
+                                    space.editing = false
+                                    WorkspaceControl.rename(space.index, text)
+                                }
+
+                                onAccepted: commit()
+                                Keys.onEscapePressed: event => {
+                                    space.editing = false
+                                    event.accepted = true
+                                }
+                                onActiveFocusChanged: if (!activeFocus) commit()
                             }
 
                             Text {
@@ -155,6 +189,24 @@ Rectangle {
 
                         // Le dernier espace ne peut pas être retiré ; ses
                         // fenêtres passent sur un voisin (KWin s'en charge)
+                        ShellButton {
+                            z: 1
+                            anchors.top: parent.top
+                            anchors.right: parent.right
+                            anchors.rightMargin: overview.desktopIds.length > 1 ? 52 : 18
+                            anchors.topMargin: 18
+                            implicitWidth: 28
+                            implicitHeight: 28
+                            text: "✎"
+                            Accessible.name: qsTr("Renommer %1").arg(space.text)
+                            onClicked: {
+                                nameInput.text = space.text
+                                space.editing = true
+                                nameInput.forceActiveFocus()
+                                nameInput.selectAll()
+                            }
+                        }
+
                         ShellButton {
                             z: 1
                             anchors.top: parent.top

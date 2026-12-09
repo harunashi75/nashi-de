@@ -17,8 +17,13 @@ function simplify(text) {
 }
 
 // { kind: "volume" | "brightness", value: 0-100 }, { kind: "accent",
-// value: nom de palette }, ou null
+// value: nom de palette }, { kind: "newspace", value: nom (peut être vide) },
+// ou null
 function parse(text) {
+    // Le nom garde ses majuscules et ses accents
+    const space = text.trim().match(/^(?:nouvel espace|nouveau espace|new space)(?:\s+(.+))?$/i)
+    if (space)
+        return { kind: "newspace", value: (space[1] ?? "").trim().slice(0, 24) }
     const words = simplify(text).replace(/\s*%$/, "")
     let match = words.match(/^(?:volume|son|sound)\s+(?:a\s+|to\s+)?(\d{1,3})$/)
     if (match)

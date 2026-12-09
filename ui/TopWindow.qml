@@ -149,7 +149,7 @@ Window {
                                 quiet: true
                                 text: index + 1
                                 selected: index === WorkspaceControl.currentIndex
-                                Accessible.name: qsTr("Espace %1").arg(text)
+                                Accessible.name: WorkspaceControl.names[index] ?? qsTr("Espace %1").arg(text)
                                 Accessible.checkable: true
                                 Accessible.checked: selected
 

@@ -43,6 +43,7 @@ ShortcutManager::ShortcutManager(bool clipboardHistoryAvailable, QObject *parent
         registerMediaActions();
         registerScreenshotActions();
         registerSystemLauncherAction();
+        registerSpaceActions();
     }
 
     registerLauncherAction();
@@ -71,6 +72,25 @@ ShortcutManager::ShortcutManager(bool clipboardHistoryAvailable, QObject *parent
         action->setProperty("componentDisplayName", QStringLiteral("Nashi"));
         connect(action, &QAction::triggered, this, &ShortcutManager::clipboardRequested);
         KGlobalAccel::self()->setGlobalShortcut(action, QKeySequence(Qt::MetaModifier | Qt::Key_V));
+    }
+}
+
+// Meta+1 à Meta+9 : aller à l'espace 1 à 9. Alt+chiffre, pris par les
+// navigateurs et les terminaux pour leurs onglets, resterait à eux.
+// Sous Plasma, Meta+chiffre sert déjà au gestionnaire de tâches.
+void ShortcutManager::registerSpaceActions()
+{
+    static const Qt::Key digits[] = {Qt::Key_1, Qt::Key_2, Qt::Key_3, Qt::Key_4, Qt::Key_5,
+        Qt::Key_6, Qt::Key_7, Qt::Key_8, Qt::Key_9};
+
+    for (int index = 0; index < 9; ++index) {
+        auto *action = new QAction(tr("Aller à l’espace %1").arg(index + 1), this);
+        action->setObjectName(QStringLiteral("go-to-space-%1").arg(index + 1));
+        action->setProperty("componentName", QStringLiteral("nashi-desktop"));
+        action->setProperty("componentDisplayName", QStringLiteral("Nashi"));
+        action->setAutoRepeat(false);
+        connect(action, &QAction::triggered, this, [this, index] { emit spaceRequested(index); });
+        KGlobalAccel::self()->setGlobalShortcut(action, QKeySequence(Qt::MetaModifier | digits[index]));
     }
 }
 

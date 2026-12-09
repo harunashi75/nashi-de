@@ -357,3 +357,18 @@ add_executable(tst_intents tst_intents.cpp)
 target_link_libraries(tst_intents PRIVATE Qt6::Qml Qt6::Test)
 target_compile_definitions(tst_intents PRIVATE NASHI_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
 add_test(NAME intents COMMAND tst_intents)
+
+# Ces tests lisent et écrivent les mêmes fichiers de configuration (le mode
+# test de Qt partage ~/.qttest : kwinrc, NashiDesktop.conf…) : sous « ctest
+# -j », ils s'écrasaient les uns les autres et échouaient au hasard.
+set_property(TEST autostartsettings nightlight colorscheme inputmethodsettings nashistyle
+    terminal thememanager gesturesettings accountsettings windowsettings locksettings
+    windowrules welcomestate PROPERTY RESOURCE_LOCK nashi-test-config)
+
+add_executable(tst_workspacenames tst_workspacenames.cpp
+    ${PROJECT_SOURCE_DIR}/src/controls/workspacecontrol.cpp
+    ${PROJECT_SOURCE_DIR}/src/controls/workspacecontrol.h
+)
+target_include_directories(tst_workspacenames PRIVATE ${PROJECT_SOURCE_DIR}/src)
+target_link_libraries(tst_workspacenames PRIVATE Qt6::Test Qt6::DBus)
+add_test(NAME workspacenames COMMAND tst_workspacenames)

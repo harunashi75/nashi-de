@@ -364,7 +364,13 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
             Bureau, Meta+Maj+D) — fait le 2026-12-08 (vu sous un KWin
             virtuel)
       - [ ] **[T]** Bascule barre/dock et ouverture de la barre sans effet
-      - [ ] Espaces
+      - [x] Espaces : noms (renommer dans la vue d'ensemble), « nouvel
+            espace Lecture » et recherche d'un espace dans la barre
+            « Demande », nom dans son invite, Meta+1 à Meta+9 — fait le
+            2026-12-08 (`tst_workspacenames`, `tst_intents`, vus sous un
+            KWin virtuel)
+      - [ ] **[T]** Espaces dans la session : Meta+1-9, renommage, fenêtres
+            qui suivent l'espace
       - [x] Palette Vision pour le bureau, les applications, les barres de
             titre et les icônes — fait le 2026-12-08 (capturé hors écran en
             clair et en sombre ; à voir dans la session)

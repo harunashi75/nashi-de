@@ -29,9 +29,20 @@
     </message>
 </context>
 <context>
+    <name>Launcher</name>
+    <message numerus="yes">
+        <location filename="../ui/Launcher.qml" line="747"/>
+        <source>%n fenêtre(s)</source>
+        <translation>
+            <numerusform>%n fenêtre</numerusform>
+            <numerusform>%n fenêtres</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>OverviewPanel</name>
     <message numerus="yes">
-        <location filename="../ui/OverviewPanel.qml" line="150"/>
+        <location filename="../ui/OverviewPanel.qml" line="184"/>
         <source>%n fenêtre(s)</source>
         <translation>
             <numerusform>%n fenêtre</numerusform>

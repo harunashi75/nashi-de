@@ -259,7 +259,9 @@ Item {
             }
             Text {
                 anchors { left: dot.right; leftMargin: 14; verticalCenter: parent.verticalCenter }
-                text: qsTr("Demande. Nashi s’occupe du reste.")
+                text: WorkspaceControl.count > 1
+                    ? qsTr("%1 · demande quelque chose").arg(WorkspaceControl.currentName)
+                    : qsTr("Demande. Nashi s’occupe du reste.")
                 color: Theme.subtleTextColor
                 font { family: "Ubuntu"; pixelSize: 19; weight: Font.Light }
             }

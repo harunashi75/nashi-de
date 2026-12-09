@@ -35,8 +35,10 @@ Item {
     readonly property int intentCount: intent ? 1 : 0
     readonly property int topCount: intentCount + (calculation !== "" ? 1 : 0)
     readonly property int appCount: searching ? appResults.count : 0
-    readonly property int resultCount:
-        topCount + appCount + actionResults.length + LauncherSearch.files.length
+    readonly property var spaceResults: searching ? matchSpaces(query) : []
+    readonly property int spaceCount: spaceResults.length
+    readonly property int resultCount: topCount + appCount + spaceCount
+        + actionResults.length + LauncherSearch.files.length
 
     // Actions système et pages des Réglages, trouvées par mots-clés
     readonly property var systemActions: [
@@ -90,6 +92,26 @@ Item {
         }).slice(0, 5)
     }
 
+    // Espaces dont le nom commence par un mot tapé, ou tous avec « espace »
+    function matchSpaces(text) {
+        const words = simplify(text).split(/\s+/).filter(word => word.length > 0)
+        if (words.length === 0 || WorkspaceControl.count < 2)
+            return []
+        const all = ["espace", "espaces", "space", "spaces", "bureau"].includes(words[0]) && words.length === 1
+        const found = []
+        WorkspaceControl.names.forEach((name, index) => {
+            const parts = simplify(name).split(/[\s’'-]+/)
+            if (all || words.every(word => parts.some(part => part.startsWith(word))))
+                found.push({ index: index, name: name, desktop: WorkspaceControl.desktopIds[index] })
+        })
+        return found.slice(0, 5)
+    }
+
+    function windowsIn(desktop) {
+        return TaskManager.windows.filter(window =>
+            !window.desktops.length || window.desktops.includes(desktop)).length
+    }
+
     function runAction(action) {
         if (action.confirm && pendingAction !== action.id) {
             pendingAction = action.id
@@ -129,6 +151,9 @@ Item {
     function intentTitle() {
         if (!intent)
             return ""
+        if (intent.kind === "newspace")
+            return intent.value !== "" ? qsTr("Créer l’espace « %1 »").arg(intent.value)
+                                       : qsTr("Créer un espace")
         if (intent.kind === "volume")
             return qsTr("Mettre le volume à %1 %").arg(intent.value)
         if (intent.kind === "brightness")
@@ -137,7 +162,9 @@ Item {
     }
 
     function runIntent() {
-        if (intent.kind === "volume") {
+        if (intent.kind === "newspace") {
+            WorkspaceControl.create(intent.value)
+        } else if (intent.kind === "volume") {
             AudioControl.setMuted(false)
             AudioControl.setVolume(intent.value)
         } else if (intent.kind === "brightness") {
@@ -171,6 +198,12 @@ Item {
             return
         }
         at -= appCount
+        if (at < spaceCount) {
+            WorkspaceControl.activate(spaceResults[at].index)
+            closeRequested()
+            return
+        }
+        at -= spaceCount
         if (at < actionResults.length) {
             runAction(actionResults[at])
             return
@@ -397,7 +430,9 @@ Item {
                 anchors.fill: parent
                 visible: searchInput.text === ""
                 elide: Text.ElideRight
-                text: qsTr("Demande. Nashi s’occupe du reste.")
+                text: WorkspaceControl.count > 1
+                    ? qsTr("%1 · demande quelque chose").arg(WorkspaceControl.currentName)
+                    : qsTr("Demande. Nashi s’occupe du reste.")
                 color: Theme.subtleTextColor
                 font: searchInput.font
             }
@@ -698,6 +733,28 @@ Item {
                     }
 
                     Repeater {
+                        model: launcherRoot.spaceResults
+
+                        delegate: ResultRow {
+                            required property var modelData
+                            required property int index
+
+                            width: resultColumn.width
+                            glyph: "shell-overview"
+                            title: modelData.name
+                            subtitle: (modelData.index === WorkspaceControl.currentIndex
+                                ? qsTr("Espace actuel") : qsTr("Espace"))
+                                + " · " + qsTr("%n fenêtre(s)", "", launcherRoot.windowsIn(modelData.desktop))
+                            current: launcherRoot.selected
+                                === launcherRoot.topCount + launcherRoot.appCount + index
+                            onActivated: {
+                                WorkspaceControl.activate(modelData.index)
+                                launcherRoot.closeRequested()
+                            }
+                        }
+                    }
+
+                    Repeater {
                         model: launcherRoot.actionResults
 
                         delegate: ResultRow {
@@ -711,7 +768,8 @@ Item {
                                 : modelData.title
                             subtitle: modelData.subtitle
                             current: launcherRoot.selected
-                                === launcherRoot.topCount + launcherRoot.appCount + index
+                                === launcherRoot.topCount + launcherRoot.appCount
+                                + launcherRoot.spaceCount + index
                             onActivated: launcherRoot.runAction(modelData)
                         }
                     }
@@ -728,7 +786,8 @@ Item {
                             title: modelData.name
                             subtitle: modelData.folder
                             current: launcherRoot.selected === launcherRoot.topCount
-                                + launcherRoot.appCount + launcherRoot.actionResults.length + index
+                                + launcherRoot.appCount + launcherRoot.spaceCount
+                                + launcherRoot.actionResults.length + index
                             onActivated: {
                                 AppLauncher.openFile(modelData.path)
                                 launcherRoot.closeRequested()

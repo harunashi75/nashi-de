@@ -4549,7 +4549,10 @@ Meta+T: draw your own tiling · Shift while dragging: drop into a tile</translat
 <context>
     <name>WorkspaceControl</name>
     <message>
-        <location filename="../../../src/controls/workspacecontrol.cpp" line="136"/>
+        <location filename="../../../src/controls/workspacecontrol.cpp" line="113"/>
+        <location filename="../../../src/controls/workspacecontrol.cpp" line="161"/>
+        <location filename="../../../src/controls/workspacecontrol.cpp" line="170"/>
+        <location filename="../../../src/controls/workspacecontrol.cpp" line="188"/>
         <source>Espace %1</source>
         <translation>Workspace %1</translation>
     </message>

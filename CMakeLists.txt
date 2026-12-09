@@ -497,12 +497,17 @@ install(DIRECTORY kwin/tabbox/nashi
 install(DIRECTORY data/lockscreen/org.nashi.shell
     DESTINATION ${CMAKE_INSTALL_DATADIR}/plasma/shells
 )
-# Même fond que le bureau, dessiné en QML : à n'importe quelle résolution
-install(FILES kit/NWallpaper.qml kit/NIcon.qml
+# Briques du kit communes avec l'écran de connexion, copiées à côté de lui
+set(NASHI_LOCK_QML
+    kit/NIcon.qml
+    kit/NNight.qml
+    kit/NHalo.qml
+    kit/NPasswordBar.qml
+)
+install(FILES ${NASHI_LOCK_QML}
     DESTINATION ${CMAKE_INSTALL_DATADIR}/plasma/shells/org.nashi.shell/contents/lockscreen
 )
 set(NASHI_LOCK_ICONS
-    kit/icons/settings-account.svg
     kit/icons/settings-accessibility.svg
     kit/icons/shell-wifi.svg
     kit/icons/shell-offline.svg

@@ -139,6 +139,9 @@ qt_add_qml_module(nashi-kit
         NDialog.qml
         NFileDialog.qml
         NWallpaper.qml
+        NNight.qml
+        NHalo.qml
+        NPasswordBar.qml
 )
 
 # Chargement des traductions, pour les main.cpp (kit/translations.h)

@@ -1,26 +1,25 @@
 import QtQuick
 import NashiKit
 
-// Bouton de l'écran de connexion : couleurs fixes de la maquette
+// Bouton de l'écran de connexion : couleurs fixes de Nashi Vision
 Rectangle {
     id: button
 
     property string label: ""
-    property string text: ""
     property string iconName: ""
     property bool iconOnly: false
-    property bool primary: false
+    property bool selected: false
 
     signal clicked()
 
-    implicitWidth: 44
+    implicitWidth: content.implicitWidth + 36
     implicitHeight: 40
-    radius: 17
-    color: primary ? (mouse.containsMouse ? "#c6baff" : "#b7a8ff")
-        : (mouse.containsMouse ? "#40ffffff" : "#25ffffff")
+    radius: height / 2
+    color: selected ? "#c5b5ff" : mouse.containsMouse ? "#2e2a3f"
+        : iconOnly ? "transparent" : "#23202f"
     opacity: enabled ? 1 : 0.6
     border.width: activeFocus ? 2 : 0
-    border.color: primary ? "#ffffff" : "#b7a8ff"
+    border.color: selected ? "#ffffff" : "#c5b5ff"
 
     activeFocusOnTab: true
     Accessible.role: Accessible.Button
@@ -31,6 +30,7 @@ Rectangle {
     Keys.onEnterPressed: clicked()
 
     Row {
+        id: content
         anchors.centerIn: parent
         spacing: 8
 
@@ -38,14 +38,15 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             visible: button.iconName !== ""
             name: button.iconName
-            tint: "#ffffff"
+            tint: button.iconOnly ? "#b7b2cc" : "#f3f0ff"
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            visible: text !== ""
-            text: button.iconOnly ? button.text : button.label
-            color: button.primary ? "#21183d" : "#ffffff"
-            font { pixelSize: 14; weight: button.primary ? Font.DemiBold : Font.Normal }
+            visible: !button.iconOnly
+            textFormat: Text.PlainText
+            text: button.label
+            color: button.selected ? "#1a1530" : "#f3f0ff"
+            font { family: "Ubuntu"; pixelSize: 14 }
         }
     }
 

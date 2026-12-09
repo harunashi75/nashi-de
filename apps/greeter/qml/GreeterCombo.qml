@@ -3,21 +3,21 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 
-// Liste déroulante de l'écran de connexion : couleurs fixes de la maquette
+// Liste déroulante de l'écran de connexion : couleurs fixes de Nashi Vision
 ComboBox {
     id: combo
 
     implicitHeight: 41
-    leftPadding: 12
+    leftPadding: 18
     rightPadding: 34
-    font.pixelSize: 14
+    font { family: "Ubuntu"; pixelSize: 14 }
     opacity: enabled ? 1 : 0.6
 
     background: Rectangle {
-        radius: 15
-        color: "#383747"
+        radius: height / 2
+        color: "#14121e"
         border.width: combo.visualFocus ? 2 : 1
-        border.color: combo.visualFocus ? "#b7a8ff" : "#15ffffff"
+        border.color: combo.visualFocus ? "#c5b5ff" : "#2a2638"
     }
 
     contentItem: Text {
@@ -50,15 +50,15 @@ ComboBox {
         contentItem: Text {
             textFormat: Text.PlainText
             text: option.modelData
-            font.pixelSize: 14
+            font { family: "Ubuntu"; pixelSize: 14 }
             color: combo.currentIndex === option.index ? "#21183d" : "#ffffff"
             verticalAlignment: Text.AlignVCenter
             elide: Text.ElideRight
         }
         background: Rectangle {
             radius: 10
-            color: combo.currentIndex === option.index ? "#b7a8ff"
-                : option.highlighted ? "#383747" : "transparent"
+            color: combo.currentIndex === option.index ? "#c5b5ff"
+                : option.highlighted ? "#23202f" : "transparent"
         }
     }
 
@@ -77,8 +77,8 @@ ComboBox {
         }
         background: Rectangle {
             radius: 18
-            color: "#252535"
-            border.color: "#22ffffff"
+            color: "#14121e"
+            border.color: "#2a2638"
         }
     }
 }

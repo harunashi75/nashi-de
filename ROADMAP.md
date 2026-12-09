@@ -337,6 +337,14 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
             2026-12-08
       - [ ] « Changer d'utilisateur » : greetd ne sait pas ouvrir une
             seconde session, à revoir avec Nashi Login Manager
+- [ ] **Connexion et verrouillage au style Nashi Vision** (début de la
+      migration de Vision dans Nashi DE, sans seconde session)
+      - [x] Fond de nuit, avatar à halo, salut et barre de mot de passe,
+            communs aux deux écrans (`NNight`, `NHalo`, `NPasswordBar`),
+            police Ubuntu — fait le 2026-12-08 (`tst_lockscreen`, vus hors
+            écran)
+      - [ ] **[T]** Essai sur le portable : connexion, verrouillage, veille
+      - [ ] Résumé « Pendant ton absence » (seule la durée est affichée)
 - [ ] **Nashi Login Manager** (`apps/greeter`, paquet `nashi-greeter-git`,
       au-dessus de `greetd`, décidé le 2026-12-07 à la place de Plasma Login
       Manager, qui amène `plasma-workspace`, et de SDDM)

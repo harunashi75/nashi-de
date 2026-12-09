@@ -1,26 +1,23 @@
 import QtQuick
 
-// Bouton de l'écran de verrouillage : couleurs fixes de la maquette.
+// Bouton de l'écran de verrouillage : couleurs fixes de Nashi Vision.
 // NIcon.qml et ses icônes sont copiés de kit/ à l'installation.
 Rectangle {
     id: button
 
     property string label: ""
-    property string glyph: ""
     property string iconName: ""
     property bool iconOnly: false
-    property bool primary: false
 
     signal clicked()
 
     implicitWidth: content.implicitWidth + 56
     implicitHeight: 44
-    radius: iconOnly ? height / 2 : 17
-    color: primary ? (mouse.containsMouse ? "#c6baff" : "#b7a8ff")
-        : (mouse.containsMouse ? "#40ffffff" : "#25ffffff")
+    radius: height / 2
+    color: mouse.containsMouse ? "#2e2a3f" : iconOnly ? "transparent" : "#23202f"
     opacity: enabled ? 1 : 0.6
     border.width: activeFocus ? 2 : 0
-    border.color: primary ? "#ffffff" : "#b7a8ff"
+    border.color: "#c5b5ff"
 
     activeFocusOnTab: true
     Accessible.role: Accessible.Button
@@ -39,14 +36,14 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             visible: button.iconName !== ""
             name: button.iconName
-            tint: "#ffffff"
+            tint: button.iconOnly ? "#b7b2cc" : "#f3f0ff"
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            visible: text !== ""
-            text: button.iconOnly ? button.glyph : button.label
-            color: button.primary ? "#21183d" : "#ffffff"
-            font { pixelSize: 14; weight: button.primary ? Font.DemiBold : Font.Normal }
+            visible: !button.iconOnly
+            text: button.label
+            color: "#f3f0ff"
+            font { family: "Ubuntu"; pixelSize: 14 }
         }
     }
 

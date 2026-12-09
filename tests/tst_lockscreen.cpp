@@ -79,22 +79,21 @@ private slots:
         QVERIFY(QTest::qWaitForWindowActive(&view));
 
         QQuickItem *root = view.rootObject();
-        auto *wake = root->findChild<QQuickItem *>(u"wakeButton"_s);
         auto *password = root->findChild<QQuickItem *>(u"password"_s);
         auto *notice = root->findChild<QQuickItem *>(u"notice"_s);
-        QVERIFY(wake && password && notice);
+        auto *access = root->findChild<QQuickItem *>(u"accessButton"_s);
+        QVERIFY(password && notice && access);
 
-        // Au repos : le bouton, pas le champ
-        QVERIFY(wake->isVisible());
-        QVERIFY(!password->isVisible());
+        // Le champ est là d'emblée et a le clavier
+        QVERIFY(password->isVisible());
+        QVERIFY(password->hasActiveFocus());
         grab(view, u"lock-repos"_s);
 
-        // L'icône de l'avatar est réellement dessinée, pas une case vide
-        auto *icon = root->findChild<QQuickItem *>(u"avatarIcon"_s);
-        QVERIFY(icon);
+        // Les icônes sont réellement dessinées, pas des cases vides
         QTRY_VERIFY([&] {
             const QImage screen = view.grabWindow();
-            const QRect area = icon->mapRectToScene(icon->boundingRect()).toRect();
+            const QRect area = access->mapRectToScene(access->boundingRect()).toRect()
+                                   .adjusted(8, 8, -8, -8);
             const QRgb background = screen.pixel(area.topLeft());
             for (int y = area.top(); y <= area.bottom(); ++y)
                 for (int x = area.left(); x <= area.right(); ++x)
@@ -103,10 +102,8 @@ private slots:
             return false;
         }());
 
-        // Taper directement : le premier caractère n'est pas perdu
         for (const char key : QByteArray("abc"))
             QTest::keyClick(&view, key);
-        QVERIFY(password->isVisible());
         QCOMPARE(password->property("text").toString(), u"abc"_s);
         QTest::keyClick(&view, Qt::Key_Return);
         QCOMPARE(authenticator.responses, QStringList { u"abc"_s });
@@ -117,11 +114,15 @@ private slots:
         QVERIFY(!notice->property("text").toString().isEmpty());
         grab(view, u"lock-refus"_s);
 
-        // Échap revient au repos ; Entrée sur le bouton réveille
+        // Échap efface la saisie ; taper depuis un bouton la reprend
+        QTest::keyClick(&view, 'x');
         QTest::keyClick(&view, Qt::Key_Escape);
-        QVERIFY(!password->isVisible());
-        QTest::keyClick(&view, Qt::Key_Return);
-        QVERIFY(password->isVisible());
+        QCOMPARE(password->property("text").toString(), QString());
+        access->forceActiveFocus();
+        QTest::keyClick(&view, 'z');
+        QVERIFY(password->hasActiveFocus());
+        QCOMPARE(password->property("text").toString(), u"z"_s);
+        QTest::keyClick(&view, Qt::Key_Escape);
 
         for (const char key : QByteArray("juste"))
             QTest::keyClick(&view, key);

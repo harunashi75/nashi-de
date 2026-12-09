@@ -41,6 +41,7 @@ signals:
     void clipboardRequested();
     void pulseRequested();
     void bottomStyleToggleRequested();
+    void topStyleToggleRequested();
     void spaceRequested(int index);
     void launcherShortcutChanged();
 

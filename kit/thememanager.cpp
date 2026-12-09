@@ -296,6 +296,9 @@ const QStringList dockModes {
 const QStringList bottomStyles {
     QStringLiteral("bar"), QStringLiteral("dock")
 };
+const QStringList topStyles {
+    QStringLiteral("vision"), QStringLiteral("classic")
+};
 const QStringList dockPositions {
     QStringLiteral("bottom"), QStringLiteral("left"), QStringLiteral("right")
 };
@@ -336,6 +339,21 @@ void ThemeManager::setBottomStyle(const QString &value)
     m_bottomStyle = value;
     writePreference(QStringLiteral("desktop/bottom"), value);
     emit bottomStyleChanged();
+}
+
+QString ThemeManager::topStyle() const
+{
+    return m_topStyle;
+}
+
+void ThemeManager::setTopStyle(const QString &value)
+{
+    if (m_topStyle == value || !topStyles.contains(value))
+        return;
+
+    m_topStyle = value;
+    writePreference(QStringLiteral("desktop/top"), value);
+    emit topStyleChanged();
 }
 
 void ThemeManager::setAllScreens(bool all)
@@ -484,6 +502,7 @@ void ThemeManager::reloadFromDisk()
     const bool oldMotion = m_reduceMotion;
     const bool oldDesktopClock = m_desktopClock;
     const QString oldBottomStyle = m_bottomStyle;
+    const QString oldTopStyle = m_topStyle;
     const bool oldAllScreens = m_allScreens;
     const int oldDockSize = m_dockSize;
     const auto old_dockMode = m_dockMode;
@@ -516,6 +535,9 @@ void ThemeManager::reloadFromDisk()
 
     if (m_bottomStyle != oldBottomStyle)
         emit bottomStyleChanged();
+
+    if (m_topStyle != oldTopStyle)
+        emit topStyleChanged();
 
     if (m_allScreens != oldAllScreens)
         emit allScreensChanged();
@@ -606,6 +628,7 @@ void ThemeManager::loadSettings()
 
     m_desktopClock = settings.value(QStringLiteral("desktop/clock"), true).toBool();
     m_bottomStyle = knownValue(settings.value(QStringLiteral("desktop/bottom")).toString(), bottomStyles);
+    m_topStyle = knownValue(settings.value(QStringLiteral("desktop/top")).toString(), topStyles);
     m_allScreens = settings.value(QStringLiteral("desktop/allScreens"), true).toBool();
     m_dockSize = qBound(36, settings.value(QStringLiteral("desktop/dockSize"), 48).toInt(), 64);
     m_dockMode = knownValue(settings.value(QStringLiteral("dock/mode")).toString(), dockModes);

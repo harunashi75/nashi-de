@@ -131,6 +131,12 @@ private slots:
         QCOMPARE(settingsApp.bottomStyle(), QStringLiteral("bar"));
         settingsApp.setBottomStyle(QStringLiteral("dock"));
         QTRY_COMPARE(shell.bottomStyle(), QStringLiteral("dock"));
+
+        QCOMPARE(shell.topStyle(), QStringLiteral("vision"));
+        settingsApp.setTopStyle(QStringLiteral("n’importe quoi"));
+        QCOMPARE(settingsApp.topStyle(), QStringLiteral("vision"));
+        settingsApp.setTopStyle(QStringLiteral("classic"));
+        QTRY_COMPARE(shell.topStyle(), QStringLiteral("classic"));
     }
 
     void rejectsUnknownPalette()

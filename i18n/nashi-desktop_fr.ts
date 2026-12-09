@@ -53,7 +53,7 @@
 <context>
     <name>PulsePanel</name>
     <message numerus="yes">
-        <location filename="../ui/PulsePanel.qml" line="66"/>
+        <location filename="../ui/PulsePanel.qml" line="67"/>
         <source>%n téléchargement(s) tourne(nt) en fond.</source>
         <translation>
             <numerusform>Un téléchargement tourne en fond.</numerusform>
@@ -61,7 +61,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/PulsePanel.qml" line="394"/>
+        <location filename="../ui/PulsePanel.qml" line="395"/>
         <source>%n notification(s) à lire.</source>
         <translation>
             <numerusform>%n notification à lire.</numerusform>
@@ -69,7 +69,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/PulsePanel.qml" line="397"/>
+        <location filename="../ui/PulsePanel.qml" line="398"/>
         <source>%n mise(s) à jour attend(ent) ton accord.</source>
         <translation>
             <numerusform>Une mise à jour attend ton accord.</numerusform>

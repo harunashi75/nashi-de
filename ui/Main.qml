@@ -323,6 +323,11 @@ Window {
             ThemeManager.bottomStyle = ThemeManager.bottomStyle === "bar" ? "dock" : "bar"
         }
 
+        function onTopStyleToggleRequested() {
+            rootWindow.closeTransientSurfaces()
+            ThemeManager.topStyle = ThemeManager.topStyle === "vision" ? "classic" : "vision"
+        }
+
         function onSpaceRequested(index) {
             WorkspaceControl.activate(index)
         }
@@ -403,6 +408,7 @@ Window {
         bottomOffset: mainDock.reservedZone + 8
 
         onNotificationsRequested: rootWindow.openNotificationsPanel(rootWindow.panelScreen)
+        onSessionRequested: rootWindow.toggleStatusPanel("session", rootWindow.panelScreen)
     }
 
     // Dock : ◉ (lanceur), apps épinglées, Paramètres

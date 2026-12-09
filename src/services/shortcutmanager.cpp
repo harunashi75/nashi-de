@@ -65,6 +65,15 @@ ShortcutManager::ShortcutManager(bool clipboardHistoryAvailable, QObject *parent
     KGlobalAccel::self()->setGlobalShortcut(bottom,
         QKeySequence(Qt::MetaModifier | Qt::ShiftModifier | Qt::Key_D));
 
+    auto *top = new QAction(tr("Basculer entre le panneau Vision et la barre classique du haut"), this);
+    top->setObjectName(QStringLiteral("toggle-top-style"));
+    top->setProperty("componentName", QStringLiteral("nashi-desktop"));
+    top->setProperty("componentDisplayName", QStringLiteral("Nashi"));
+    top->setAutoRepeat(false);
+    connect(top, &QAction::triggered, this, &ShortcutManager::topStyleToggleRequested);
+    KGlobalAccel::self()->setGlobalShortcut(top,
+        QKeySequence(Qt::MetaModifier | Qt::ShiftModifier | Qt::Key_T));
+
     if (clipboardHistoryAvailable) {
         auto *action = new QAction(tr("Afficher l’historique du presse-papiers"), this);
         action->setObjectName(QStringLiteral("clipboard-history"));

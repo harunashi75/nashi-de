@@ -19,6 +19,9 @@ Window {
     signal showTrayOverflow()
 
     readonly property bool compact: width < 650
+    // Panneau Nashi Vision : la marque à gauche, l'état à droite, sans pilule
+    readonly property bool vision: ThemeManager.topStyle === "vision"
+    readonly property real visionPad: Math.max(20, Math.min(64, width * 0.045))
     readonly property string icons: "qrc:/qt/qml/NashiKit/icons/shell-"
 
     // Un appareil Bluetooth est connecté (écouteurs, souris…)
@@ -30,7 +33,7 @@ Window {
     readonly property var activeTrayItems: TrayService.items.filter(item => !item.passive)
     readonly property var trayOverflow: activeTrayItems.slice(trayLimit)
         .concat(TrayService.items.filter(item => item.passive))
-    readonly property int sideGap: compact ? 8 : Theme.desktopSideInset
+    readonly property int sideGap: vision ? 0 : compact ? 8 : Theme.desktopSideInset
     readonly property int barBottom: Theme.desktopTopInset + Theme.topBarHeight
     readonly property int reservedZone: barBottom + 6
     property date now: new Date()
@@ -78,13 +81,37 @@ Window {
         anchors.rightMargin: topWindow.sideGap
         height: Theme.topBarHeight
         radius: Theme.topBarRadius
-        color: Theme.panelColor
-        border.color: Theme.borderColor
+        color: topWindow.vision ? "transparent" : Theme.panelColor
+        border.color: topWindow.vision ? "transparent" : Theme.borderColor
         border.width: 1
+
+        // Marque (maquette Nashi Vision)
+        Row {
+            visible: topWindow.vision
+            anchors.left: parent.left
+            anchors.leftMargin: topWindow.visionPad
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 10
+
+            Rectangle {
+                anchors.verticalCenter: parent.verticalCenter
+                width: 6
+                height: 6
+                radius: 3
+                color: Theme.accentColor
+            }
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                text: "NASHI"
+                color: Theme.mutedTextColor
+                font { family: "Ubuntu"; pixelSize: 13; letterSpacing: 4 }
+            }
+        }
 
         Row {
             id: workspaceRow
 
+            visible: !topWindow.vision
             anchors.left: parent.left
             anchors.leftMargin: topWindow.compact ? 5 : 10
             anchors.verticalCenter: parent.verticalCenter
@@ -181,6 +208,7 @@ Window {
         ShellButton {
             id: clock
 
+            visible: !topWindow.vision
             anchors.verticalCenter: parent.verticalCenter
             x: Math.min(Math.max((bar.width - width) / 2, workspaceRow.x + workspaceRow.width + 4),
                         statusButtons.x - width - 4)
@@ -197,7 +225,7 @@ Window {
         Row {
             id: statusButtons
             anchors.right: parent.right
-            anchors.rightMargin: topWindow.compact ? 5 : 10
+            anchors.rightMargin: topWindow.vision ? topWindow.visionPad - 14 : topWindow.compact ? 5 : 10
             anchors.verticalCenter: parent.verticalCenter
             spacing: topWindow.compact ? 3 : 7
 
@@ -289,13 +317,14 @@ Window {
             }
 
             IconButton {
-                visible: ClipboardHistory.available
+                visible: ClipboardHistory.available && !topWindow.vision
                 iconKey: "clipboard"
                 label: qsTr("Historique du presse-papiers")
                 onClicked: topWindow.openPanel("clipboard")
             }
 
             IconButton {
+                visible: !topWindow.vision
                 iconKey: "bell"
                 label: qsTr("Notifications")
                 onClicked: topWindow.openNotifications()
@@ -323,9 +352,58 @@ Window {
                 }
             }
 
+            // Panneau Vision : réseau, volume et date en une ligne, qui ouvre Pulse
+            ShellButton {
+                id: visionStatus
+
+                readonly property int unread: NotificationManager.unreadCount
+                readonly property string network: !NetworkControl.networkConnected ? qsTr("Hors ligne")
+                    : NetworkControl.networkType === "Wired" ? qsTr("Câble")
+                    : NetworkControl.ssid !== "" ? NetworkControl.ssid : qsTr("Connecté")
+                readonly property string sound: AudioControl.muted ? qsTr("Son coupé")
+                    : qsTr("Volume %1 %").arg(AudioControl.volume)
+                readonly property string summary: (topWindow.compact ? [] : [network, sound])
+                    .concat([topWindow.now.toLocaleDateString(Qt.locale(), qsTr("dddd d MMMM")),
+                             Qt.formatTime(topWindow.now, "HH:mm")]).join("  ·  ")
+
+                visible: topWindow.vision
+                quiet: true
+                implicitWidth: statusText.implicitWidth + (unread > 0 ? 22 : 0) + 28
+                Accessible.name: qsTr("Pulse · %1").arg(summary)
+                onClicked: topWindow.openPanel("quick")
+
+                contentItem: Item {
+                    implicitHeight: statusText.implicitHeight
+
+                    Row {
+                        anchors.centerIn: parent
+                        spacing: 10
+
+                        Rectangle {
+                            anchors.verticalCenter: parent.verticalCenter
+                            visible: visionStatus.unread > 0
+                            width: 8
+                            height: 8
+                            radius: 4
+                            color: Theme.accentColor
+                        }
+                        Text {
+                            id: statusText
+
+                            anchors.verticalCenter: parent.verticalCenter
+                            textFormat: Text.PlainText
+                            text: visionStatus.summary
+                            color: visionStatus.hovered ? Theme.textColor : Theme.mutedTextColor
+                            font { family: "Ubuntu"; pixelSize: 13; features: ({ tnum: 1 }) }
+                        }
+                    }
+                }
+            }
+
             ShellButton {
                 id: status
 
+                visible: !topWindow.vision
                 implicitWidth: controls.implicitWidth + (topWindow.compact ? 12 : 26)
                 Accessible.name: qsTr("Réglages rapides")
                 onClicked: topWindow.openPanel("quick")
@@ -389,6 +467,7 @@ Window {
             }
 
             IconButton {
+                visible: !topWindow.vision
                 iconKey: "power"
                 label: qsTr("Session")
                 onClicked: topWindow.openPanel("session")

@@ -12,6 +12,7 @@ Rectangle {
 
     signal closeRequested()
     signal notificationsRequested()
+    signal sessionRequested()
 
     // Listes dépliées
     property bool wifiOpen: false
@@ -440,6 +441,15 @@ Rectangle {
         anchors { top: parent.top; right: parent.right; margins: 24 }
         spacing: 8
 
+        // Le panneau Vision n'a pas de bouton de session : il est ici
+        PanelButton {
+            visible: ThemeManager.topStyle === "vision"
+            width: 48
+            height: 48
+            iconName: "system-shutdown-symbolic"
+            Accessible.name: qsTr("Session")
+            onClicked: root.sessionRequested()
+        }
         PanelButton {
             width: 48
             height: 48

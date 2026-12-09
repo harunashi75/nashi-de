@@ -396,6 +396,13 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
             toutes les six heures) — fait le 2026-12-09 (`tst_controllogic`,
             `tst_updatewatcher`, vu hors écran)
       - [ ] **[T]** Pulse sur le portable : autonomie, mises à jour en attente
+      - [x] Panneau du haut de Vision (marque, puis réseau · volume · date ·
+            heure en une ligne qui ouvre Pulse), au choix avec la barre
+            classique (Réglages › Bureau, Meta+Maj+T) ; le bouton de session
+            passe dans Pulse — fait le 2026-12-09 (`tst_thememanager`, vu hors
+            écran dans les deux styles)
+      - [ ] **[T]** Bascule panneau Vision/barre classique dans la session,
+            avec des icônes de zone de notification et des fenêtres ouvertes
 - [ ] **Nashi Login Manager** (`apps/greeter`, paquet `nashi-greeter-git`,
       au-dessus de `greetd`, décidé le 2026-12-07 à la place de Plasma Login
       Manager, qui amène `plasma-workspace`, et de SDDM)

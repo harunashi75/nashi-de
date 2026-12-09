@@ -18,6 +18,7 @@ Window {
 
     // Depuis Pulse
     signal notificationsRequested()
+    signal sessionRequested()
 
     function openDockMenu(app) {
         dockApp = app
@@ -112,6 +113,7 @@ Window {
         PulsePanel {
             onCloseRequested: statusWindow.close()
             onNotificationsRequested: statusWindow.notificationsRequested()
+            onSessionRequested: statusWindow.sessionRequested()
         }
     }
     Component {

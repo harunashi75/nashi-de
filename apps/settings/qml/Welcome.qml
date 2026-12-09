@@ -190,6 +190,23 @@ NWindow {
 
                     SettingRow {
                         divider: true
+                        title: qsTr("En haut de l’écran")
+                        description: qsTr("Meta+Maj+T pour passer de l’un à l’autre.")
+
+                        SettingCombo {
+                            width: 220
+                            Accessible.name: qsTr("En haut de l’écran")
+                            model: [
+                                { id: "vision", label: qsTr("Panneau Vision") },
+                                { id: "classic", label: qsTr("Barre classique") }
+                            ]
+                            selectedId: ThemeManager.topStyle
+                            onChosen: id => ThemeManager.topStyle = id
+                        }
+                    }
+
+                    SettingRow {
+                        divider: true
                         title: qsTr("En bas de l’écran")
                         description: qsTr("Meta+Maj+D pour passer de l’un à l’autre.")
 

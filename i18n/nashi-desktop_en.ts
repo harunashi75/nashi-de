@@ -1281,77 +1281,77 @@
 <context>
     <name>PulsePanel</name>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="37"/>
+        <location filename="../ui/PulsePanel.qml" line="38"/>
         <source>%1 h %2</source>
         <translation>%1 h %2</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="38"/>
+        <location filename="../ui/PulsePanel.qml" line="39"/>
         <source>%1 min</source>
         <translation>%1 min</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="41"/>
+        <location filename="../ui/PulsePanel.qml" line="42"/>
         <source>Pense à brancher.</source>
         <translation>Plug in soon.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="42"/>
+        <location filename="../ui/PulsePanel.qml" line="43"/>
         <source>Mode calme.</source>
         <translation>Quiet mode.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="43"/>
+        <location filename="../ui/PulsePanel.qml" line="44"/>
         <source>Hors ligne.</source>
         <translation>Offline.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="44"/>
+        <location filename="../ui/PulsePanel.qml" line="45"/>
         <source>Tout va bien.</source>
         <translation>All good.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="44"/>
+        <location filename="../ui/PulsePanel.qml" line="45"/>
         <source>Rien ne t’attend.</source>
         <translation>Nothing is waiting.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="51"/>
+        <location filename="../ui/PulsePanel.qml" line="52"/>
         <source>Batterie à %1 %, pleine dans %2.</source>
         <translation>Battery at %1%, full in %2.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="53"/>
+        <location filename="../ui/PulsePanel.qml" line="54"/>
         <source>Batterie à %1 %, en charge.</source>
         <translation>Battery at %1%, charging.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="55"/>
+        <location filename="../ui/PulsePanel.qml" line="56"/>
         <source>Batterie à %1 %, pour %2.</source>
         <translation>Battery at %1%, %2 left.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="57"/>
+        <location filename="../ui/PulsePanel.qml" line="58"/>
         <source>Batterie à %1 %.</source>
         <translation>Battery at %1%.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="60"/>
+        <location filename="../ui/PulsePanel.qml" line="61"/>
         <source>Aucune connexion au réseau.</source>
         <translation>No network connection.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="62"/>
+        <location filename="../ui/PulsePanel.qml" line="63"/>
         <source>Connecté par câble.</source>
         <translation>Connected by cable.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="64"/>
+        <location filename="../ui/PulsePanel.qml" line="65"/>
         <source>Connecté à %1.</source>
         <translation>Connected to %1.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/PulsePanel.qml" line="66"/>
+        <location filename="../ui/PulsePanel.qml" line="67"/>
         <source>%n téléchargement(s) tourne(nt) en fond.</source>
         <translation>
             <numerusform>A download is running in the background.</numerusform>
@@ -1359,117 +1359,117 @@
         </translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="68"/>
+        <location filename="../ui/PulsePanel.qml" line="69"/>
         <source>Les notifications attendent ton retour.</source>
         <translation>Notifications will wait for you.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="70"/>
+        <location filename="../ui/PulsePanel.qml" line="71"/>
         <source>Aucune alerte.</source>
         <translation>No alerts.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="115"/>
+        <location filename="../ui/PulsePanel.qml" line="116"/>
         <source>PULSE</source>
         <translation>PULSE</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="144"/>
+        <location filename="../ui/PulsePanel.qml" line="145"/>
         <source>Réseau</source>
         <translation>Network</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="169"/>
+        <location filename="../ui/PulsePanel.qml" line="170"/>
         <source>Calme</source>
         <translation>Quiet</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="170"/>
+        <location filename="../ui/PulsePanel.qml" line="171"/>
         <source>Notifications silencieuses</source>
         <translation>Silent notifications</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="176"/>
+        <location filename="../ui/PulsePanel.qml" line="177"/>
         <source>Lumière nuit</source>
         <translation>Night light</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="192"/>
+        <location filename="../ui/PulsePanel.qml" line="193"/>
         <source>Son coupé</source>
         <translation>Muted</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="192"/>
+        <location filename="../ui/PulsePanel.qml" line="193"/>
         <source>Volume</source>
         <translation>Volume</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="202"/>
+        <location filename="../ui/PulsePanel.qml" line="203"/>
         <source>Luminosité</source>
         <translation>Brightness</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="213"/>
+        <location filename="../ui/PulsePanel.qml" line="214"/>
         <source>Mode sombre</source>
         <translation>Dark mode</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="224"/>
+        <location filename="../ui/PulsePanel.qml" line="225"/>
         <source>Choisir un réseau</source>
         <translation>Choose a network</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="230"/>
+        <location filename="../ui/PulsePanel.qml" line="231"/>
         <source>Sortie audio</source>
         <translation>Audio output</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="268"/>
+        <location filename="../ui/PulsePanel.qml" line="269"/>
         <source>dddd d MMMM</source>
         <translation>dddd, MMMM d</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="279"/>
+        <location filename="../ui/PulsePanel.qml" line="280"/>
         <source>EN FOND</source>
         <translation>IN THE BACKGROUND</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="312"/>
+        <location filename="../ui/PulsePanel.qml" line="313"/>
         <source>Téléchargement · %1 reçus</source>
         <translation>Downloading · %1 received</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="322"/>
+        <location filename="../ui/PulsePanel.qml" line="323"/>
         <source>Rien ne tourne en fond.</source>
         <translation>Nothing is running in the background.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="360"/>
+        <location filename="../ui/PulsePanel.qml" line="361"/>
         <source>Piste précédente</source>
         <translation>Previous track</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="366"/>
+        <location filename="../ui/PulsePanel.qml" line="367"/>
         <source>Mettre en pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="366"/>
+        <location filename="../ui/PulsePanel.qml" line="367"/>
         <source>Lire</source>
         <translation>Play</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="373"/>
+        <location filename="../ui/PulsePanel.qml" line="374"/>
         <source>Piste suivante</source>
         <translation>Next track</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="387"/>
+        <location filename="../ui/PulsePanel.qml" line="388"/>
         <source>RÉSUMÉ</source>
         <translation>SUMMARY</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/PulsePanel.qml" line="394"/>
+        <location filename="../ui/PulsePanel.qml" line="395"/>
         <source>%n notification(s) à lire.</source>
         <translation>
             <numerusform>%n unread notification.</numerusform>
@@ -1477,12 +1477,12 @@
         </translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="395"/>
+        <location filename="../ui/PulsePanel.qml" line="396"/>
         <source>Aucune notification à lire.</source>
         <translation>No unread notifications.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/PulsePanel.qml" line="397"/>
+        <location filename="../ui/PulsePanel.qml" line="398"/>
         <source>%n mise(s) à jour attend(ent) ton accord.</source>
         <translation>
             <numerusform>An update is waiting for your approval.</numerusform>
@@ -1490,37 +1490,42 @@
         </translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="409"/>
+        <location filename="../ui/PulsePanel.qml" line="410"/>
         <source>Voir</source>
         <translation>View</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="415"/>
+        <location filename="../ui/PulsePanel.qml" line="416"/>
         <source>Marquer comme lues</source>
         <translation>Mark as read</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="420"/>
+        <location filename="../ui/PulsePanel.qml" line="421"/>
         <source>Voir les mises à jour</source>
         <translation>View updates</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="431"/>
+        <location filename="../ui/PulsePanel.qml" line="432"/>
         <source>Échap pour revenir</source>
         <translation>Esc to go back</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="447"/>
+        <location filename="../ui/PulsePanel.qml" line="450"/>
+        <source>Session</source>
+        <translation>Session</translation>
+    </message>
+    <message>
+        <location filename="../ui/PulsePanel.qml" line="457"/>
         <source>Réglages</source>
         <translation>Settings</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="457"/>
+        <location filename="../ui/PulsePanel.qml" line="467"/>
         <source>Fermer Pulse</source>
         <translation>Close Pulse</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="562"/>
+        <location filename="../ui/PulsePanel.qml" line="572"/>
         <source>%1 %</source>
         <translation>%1%</translation>
     </message>
@@ -1528,7 +1533,7 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/main.cpp" line="201"/>
+        <location filename="../src/main.cpp" line="197"/>
         <source>Action de session interrompue</source>
         <translation>Session action interrupted</translation>
     </message>
@@ -1632,67 +1637,72 @@
         <translation>Switch between the Ask bar and the dock</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="69"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="68"/>
+        <source>Basculer entre le panneau Vision et la barre classique du haut</source>
+        <translation>Switch between the Vision panel and the classic top bar</translation>
+    </message>
+    <message>
+        <location filename="../src/services/shortcutmanager.cpp" line="78"/>
         <source>Afficher l’historique du presse-papiers</source>
         <translation>Show clipboard history</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="87"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="96"/>
         <source>Aller à l’espace %1</source>
         <translation>Go to space %1</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="110"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="119"/>
         <source>Capturer l’écran</source>
         <translation>Capture the screen</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="111"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="120"/>
         <source>Capturer une zone</source>
         <translation>Capture an area</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="115"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="124"/>
         <source>Capturer la fenêtre active</source>
         <translation>Capture the active window</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="117"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="126"/>
         <source>Enregistrer l’écran sans ouvrir de fenêtre</source>
         <translation>Save the screen without opening a window</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="157"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="166"/>
         <source>Couper ou réactiver le micro</source>
         <translation>Mute or unmute the microphone</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="158"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="167"/>
         <source>Lire ou mettre en pause</source>
         <translation>Play or pause</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="159"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="168"/>
         <source>Piste suivante</source>
         <translation>Next track</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="160"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="169"/>
         <source>Piste précédente</source>
         <translation>Previous track</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="161"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="170"/>
         <source>Arrêter la lecture</source>
         <translation>Stop playback</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="168"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="177"/>
         <source>Multimédia</source>
         <translation>Multimedia</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="231"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="240"/>
         <source>Ouvrir le lanceur</source>
         <translation>Open the launcher</translation>
     </message>
@@ -1700,77 +1710,112 @@
 <context>
     <name>TopWindow</name>
     <message>
-        <location filename="../ui/TopWindow.qml" line="152"/>
+        <location filename="../ui/TopWindow.qml" line="179"/>
         <source>Espace %1</source>
         <translation>Workspace %1</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="176"/>
+        <location filename="../ui/TopWindow.qml" line="203"/>
         <source>Vue d’ensemble</source>
         <translation>Overview</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="190"/>
+        <location filename="../ui/TopWindow.qml" line="218"/>
         <source>ddd d MMM</source>
         <translation>ddd, MMM d</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="192"/>
+        <location filename="../ui/TopWindow.qml" line="220"/>
         <source>Calendrier · %1</source>
         <translation>Calendar · %1</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="222"/>
+        <location filename="../ui/TopWindow.qml" line="250"/>
         <source>Processeur %1 %</source>
         <translation>Processor %1%</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="223"/>
+        <location filename="../ui/TopWindow.qml" line="251"/>
         <source>Mémoire %1 %</source>
         <translation>Memory %1%</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="224"/>
+        <location filename="../ui/TopWindow.qml" line="252"/>
         <source>GPU %1 %</source>
         <translation>GPU %1%</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="226"/>
+        <location filename="../ui/TopWindow.qml" line="254"/>
         <source>%1 : %2 %</source>
         <translation>%1: %2%</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="230"/>
+        <location filename="../ui/TopWindow.qml" line="258"/>
         <source>Moniteur système · %1</source>
         <translation>System monitor · %1</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="274"/>
+        <location filename="../ui/TopWindow.qml" line="302"/>
         <source>USB %1 %</source>
         <translation>USB %1%</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="287"/>
+        <location filename="../ui/TopWindow.qml" line="315"/>
         <source>Afficher les icônes d’applications</source>
         <translation>Show application icons</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="294"/>
+        <location filename="../ui/TopWindow.qml" line="322"/>
         <source>Historique du presse-papiers</source>
         <translation>Clipboard history</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="300"/>
+        <location filename="../ui/TopWindow.qml" line="329"/>
         <source>Notifications</source>
         <translation>Notifications</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="330"/>
+        <location filename="../ui/TopWindow.qml" line="360"/>
+        <source>Hors ligne</source>
+        <translation>Offline</translation>
+    </message>
+    <message>
+        <location filename="../ui/TopWindow.qml" line="361"/>
+        <source>Câble</source>
+        <translation>Wired</translation>
+    </message>
+    <message>
+        <location filename="../ui/TopWindow.qml" line="362"/>
+        <source>Connecté</source>
+        <translation>Connected</translation>
+    </message>
+    <message>
+        <location filename="../ui/TopWindow.qml" line="363"/>
+        <source>Son coupé</source>
+        <translation>Muted</translation>
+    </message>
+    <message>
+        <location filename="../ui/TopWindow.qml" line="364"/>
+        <source>Volume %1 %</source>
+        <translation>Volume %1%</translation>
+    </message>
+    <message>
+        <location filename="../ui/TopWindow.qml" line="366"/>
+        <source>dddd d MMMM</source>
+        <translation>dddd, MMMM d</translation>
+    </message>
+    <message>
+        <location filename="../ui/TopWindow.qml" line="372"/>
+        <source>Pulse · %1</source>
+        <translation>Pulse · %1</translation>
+    </message>
+    <message>
+        <location filename="../ui/TopWindow.qml" line="408"/>
         <source>Réglages rapides</source>
         <translation>Quick settings</translation>
     </message>
     <message>
-        <location filename="../ui/TopWindow.qml" line="393"/>
+        <location filename="../ui/TopWindow.qml" line="472"/>
         <source>Session</source>
         <translation>Session</translation>
     </message>

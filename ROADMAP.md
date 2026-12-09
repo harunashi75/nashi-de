@@ -403,6 +403,15 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
             écran dans les deux styles)
       - [ ] **[T]** Bascule panneau Vision/barre classique dans la session,
             avec des icônes de zone de notification et des fenêtres ouvertes
+      - [x] Barre « Demande » séparée du lanceur : seule la barre reste à
+            l'écran tant qu'on n'a rien demandé, « apps » ouvre toutes les
+            applications ; avec le dock, le lanceur montre les applications
+            d'emblée. Dans Pulse : « Sombre » en gros bouton rond, icônes de
+            zone de notification (le panneau Vision n'en a plus), choix de
+            session en gros boutons (plus le menu de la barre classique) —
+            fait le 2026-12-09 (vus hors écran)
+      - [ ] **[T]** Icônes de zone de notification dans Pulse (clic, clic droit)
+            et choix de session dans la session
 - [ ] **Nashi Login Manager** (`apps/greeter`, paquet `nashi-greeter-git`,
       au-dessus de `greetd`, décidé le 2026-12-07 à la place de Plasma Login
       Manager, qui amène `plasma-workspace`, et de SDDM)

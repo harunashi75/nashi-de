@@ -198,7 +198,7 @@ Item {
             title: qsTr("Toutes les apps")
             detail: qsTr("Ou tape simplement ce que tu cherches")
             action: qsTr("Ouvrir")
-            onClicked: home.askRequested("")
+            onClicked: home.askRequested(qsTr("apps"))
         }
     }
 

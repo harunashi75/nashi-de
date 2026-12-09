@@ -408,7 +408,6 @@ Window {
         bottomOffset: mainDock.reservedZone + 8
 
         onNotificationsRequested: rootWindow.openNotificationsPanel(rootWindow.panelScreen)
-        onSessionRequested: rootWindow.toggleStatusPanel("session", rootWindow.panelScreen)
     }
 
     // Dock : ◉ (lanceur), apps épinglées, Paramètres

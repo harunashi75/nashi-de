@@ -19,6 +19,14 @@ Item {
     property var recentApps: []
     property var sections: []
     readonly property bool searching: searchInput.text.trim() !== ""
+    // Avec la barre « Demande », la barre seule reste à l'écran tant qu'on
+    // n'a rien demandé ; toutes les applications s'ouvrent en écrivant
+    // « apps », comme dans la maquette. Avec le dock, le lanceur montre
+    // les applications d'emblée.
+    readonly property bool barMode: ThemeManager.bottomStyle === "bar"
+    readonly property bool appsQuery: /^(apps|applications|toutes les apps|tout|menu|lanceur|launcher|all apps)$/.test(simplify(searchInput.text.trim()))
+    readonly property bool showAllApps: barMode ? appsQuery : !searching
+    readonly property bool panelShown: !barMode || searching
 
     readonly property string query: searchInput.text.trim()
     readonly property string calculation: searching ? LauncherSearch.calculate(query) : ""
@@ -333,7 +341,7 @@ Item {
     }
 
     function activate(index) {
-        if (!searching || index < 0)
+        if (!searching || showAllApps || index < 0)
             return
         if (index < intentCount) {
             runIntentRow(index)
@@ -500,7 +508,7 @@ Item {
     }
 
     width: 760
-    implicitHeight: panel.height + 14 + bar.height
+    implicitHeight: (panelShown ? panel.height + 14 : 0) + bar.height
 
     signal pulseRequested()
 
@@ -581,7 +589,8 @@ Item {
                 anchors.fill: parent
                 visible: searchInput.text === ""
                 elide: Text.ElideRight
-                text: WorkspaceControl.count > 1
+                text: !launcherRoot.barMode ? qsTr("Rechercher une application ou un fichier")
+                    : WorkspaceControl.count > 1
                     ? qsTr("%1 · demande quelque chose").arg(WorkspaceControl.currentName)
                     : qsTr("Demande. Nashi s’occupe du reste.")
                 color: Theme.subtleTextColor
@@ -629,6 +638,7 @@ Item {
 
         anchors { left: parent.left; right: parent.right; bottom: bar.top; bottomMargin: 14 }
         height: column.implicitHeight + 32
+        visible: launcherRoot.panelShown
         opacity: launcherRoot.shown
         transform: Translate { y: (1 - launcherRoot.shown) * 12 }
         radius: 28
@@ -652,6 +662,7 @@ Item {
         }
 
         spacing: 0
+        visible: launcherRoot.panelShown
         opacity: launcherRoot.shown
         transform: Translate { y: (1 - launcherRoot.shown) * 12 }
 
@@ -664,7 +675,7 @@ Item {
 
             Text {
                 Layout.fillWidth: true
-                text: launcherRoot.searching ? qsTr("RÉPONSES")
+                text: !launcherRoot.showAllApps ? qsTr("RÉPONSES")
                     : qsTr("TOUTES LES APPS") + " · "
                         + launcherRoot.sections.reduce((n, section) => n + section.apps.length, 0)
                 color: Theme.subtleTextColor
@@ -685,7 +696,7 @@ Item {
 
             Layout.fillWidth: true
             Layout.bottomMargin: visible ? 10 : 0
-            visible: !launcherRoot.searching && launcherRoot.recentApps.length > 0
+            visible: launcherRoot.showAllApps && launcherRoot.recentApps.length > 0
             spacing: 6
 
             Repeater {
@@ -742,15 +753,15 @@ Item {
 
             Layout.fillWidth: true
             // En recherche, le panneau suit ses réponses (maquette)
-            Layout.preferredHeight: Math.min(450, availableHeight, launcherRoot.searching
-                ? Math.max(52, resultColumn.implicitHeight) : 450)
+            Layout.preferredHeight: Math.min(450, availableHeight, launcherRoot.showAllApps
+                ? 450 : Math.max(52, resultColumn.implicitHeight))
 
             // Toutes les applications, par catégorie
             Flickable {
                 id: browser
 
                 anchors.fill: parent
-                visible: !launcherRoot.searching
+                visible: launcherRoot.showAllApps
                 contentWidth: width
                 contentHeight: sectionColumn.implicitHeight
                 clip: true
@@ -817,7 +828,7 @@ Item {
                 id: results
 
                 anchors.fill: parent
-                visible: launcherRoot.searching
+                visible: launcherRoot.searching && !launcherRoot.showAllApps
                 contentWidth: width
                 contentHeight: resultColumn.implicitHeight
                 clip: true
@@ -969,11 +980,11 @@ Item {
             Text {
                 anchors.centerIn: parent
 
-                visible: launcherRoot.searching
+                visible: !launcherRoot.showAllApps
                     ? launcherRoot.resultCount === 0 && !LauncherSearch.searchingFiles
                     : launcherRoot.sections.length === 0
 
-                text: launcherRoot.searching ? qsTr("Aucun résultat") : qsTr("Aucune application")
+                text: !launcherRoot.showAllApps ? qsTr("Aucun résultat") : qsTr("Aucune application")
 
                 color: Theme.mutedTextColor
                 font.pixelSize: 14
@@ -985,8 +996,8 @@ Item {
 
             Layout.topMargin: 10
             Layout.leftMargin: 6
-            text: launcherRoot.searching ? qsTr("↑ ↓ choisir · Entrée exécuter · Échap fermer")
-                                         : qsTr("Écris ce que tu cherches · Échap fermer")
+            text: !launcherRoot.showAllApps ? qsTr("↑ ↓ choisir · Entrée exécuter · Échap fermer")
+                                            : qsTr("Écris ce que tu cherches · Échap fermer")
             color: Theme.subtleTextColor
             font { family: "Ubuntu"; pixelSize: 12 }
         }

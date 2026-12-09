@@ -12,7 +12,9 @@ Rectangle {
 
     signal closeRequested()
     signal notificationsRequested()
-    signal sessionRequested()
+    // Choix de session (verrouiller, quitter, éteindre…) par-dessus Pulse
+    property bool sessionOpen: false
+    property string pendingSession: ""
 
     // Listes dépliées
     property bool wifiOpen: false
@@ -174,6 +176,18 @@ Rectangle {
                         onClicked: ThemeManager.doNotDisturb = !ThemeManager.doNotDisturb
                     }
                     RoundToggle {
+                        text: qsTr("Sombre")
+                        Accessible.description: qsTr("Mode sombre")
+                        iconName: "weather-clear-night-symbolic"
+                        active: Theme.darkMode
+                        onClicked: {
+                            if (Theme.darkMode)
+                                ThemeManager.setLightMode()
+                            else
+                                ThemeManager.setDarkMode()
+                        }
+                    }
+                    RoundToggle {
                         text: qsTr("Lumière nuit")
                         iconName: "display-brightness-symbolic"
                         enabled: NightLightSettings.available
@@ -210,16 +224,6 @@ Rectangle {
                         Layout.fillWidth: true
                         spacing: 10
 
-                        PanelButton {
-                            text: qsTr("Mode sombre")
-                            active: Theme.darkMode
-                            onClicked: {
-                                if (Theme.darkMode)
-                                    ThemeManager.setLightMode()
-                                else
-                                    ThemeManager.setDarkMode()
-                            }
-                        }
                         PanelButton {
                             visible: root.wifi && NetworkControl.wifiEnabled
                             text: qsTr("Choisir un réseau")
@@ -269,6 +273,44 @@ Rectangle {
                         text: root.now.toLocaleDateString(Qt.locale(), qsTr("dddd d MMMM"))
                         color: Theme.mutedTextColor
                         font { family: "Ubuntu"; pixelSize: 17 }
+                    }
+                }
+
+                // Icônes de zone de notification : le panneau Vision n'a pas de
+                // place pour elles dans la barre
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    visible: TrayService.items.length > 0
+                    spacing: 12
+
+                    Label {
+                        text: qsTr("APPLICATIONS ACTIVES")
+                    }
+                    Flow {
+                        Layout.fillWidth: true
+                        spacing: 10
+
+                        Repeater {
+                            model: TrayService.items
+
+                            delegate: Rectangle {
+                                required property var modelData
+
+                                width: 52
+                                height: 52
+                                radius: 26
+                                color: Theme.surfaceColor
+                                opacity: modelData.passive ? 0.6 : 1
+
+                                TrayButton {
+                                    anchors.centerIn: parent
+                                    width: 40
+                                    height: 40
+                                    trayItem: parent.modelData
+                                    onSelected: root.closeRequested()
+                                }
+                            }
+                        }
                     }
                 }
 
@@ -437,6 +479,91 @@ Rectangle {
         }
     }
 
+    // Session : de grands boutons ronds, comme le reste de Pulse. Les
+    // actions qui coupent la session demandent un second clic.
+    Rectangle {
+        id: sessionSheet
+
+        readonly property var actions: [
+            { id: "lock", text: qsTr("Verrouiller"), icon: "system-lock-screen-symbolic", enabled: PowerControl.canLock },
+            { id: "sleep", text: qsTr("Veille"), icon: "system-suspend-symbolic", enabled: PowerControl.canSuspend },
+            { id: "logout", text: qsTr("Quitter"), icon: "system-log-out-symbolic", enabled: true, confirm: true },
+            { id: "reboot", text: qsTr("Redémarrer"), icon: "system-reboot-symbolic", enabled: PowerControl.canReboot, confirm: true },
+            { id: "off", text: qsTr("Éteindre"), icon: "system-shutdown-symbolic", enabled: PowerControl.canPowerOff, confirm: true }
+        ]
+
+        function run(action) {
+            if (action.confirm && root.pendingSession !== action.id) {
+                root.pendingSession = action.id
+                return
+            }
+            root.closeRequested()
+            if (action.id === "lock")
+                PowerControl.lock()
+            else if (action.id === "sleep")
+                PowerControl.suspend()
+            else if (action.id === "logout")
+                PowerControl.logout()
+            else if (action.id === "reboot")
+                PowerControl.reboot()
+            else
+                PowerControl.powerOff()
+        }
+
+        anchors.fill: parent
+        visible: root.sessionOpen
+        // Opaque : Pulse lui-même est translucide
+        color: Qt.color(Theme.darkMode ? "#0a0911" : "#f8f7ff")
+
+        MouseArea {
+            anchors.fill: parent
+        }
+
+        Column {
+            anchors.centerIn: parent
+            width: Math.min(parent.width - 2 * root.margin, 760)
+            spacing: 28
+
+            Label {
+                text: qsTr("SESSION")
+            }
+            Text {
+                width: parent.width
+                wrapMode: Text.WordWrap
+                text: PowerControl.sessionEnding ? qsTr("Fermeture des applications…")
+                    : root.pendingSession !== "" ? qsTr("Valide de nouveau pour confirmer.")
+                    : qsTr("Que veux-tu faire ?")
+                color: Theme.textColor
+                font { family: "Ubuntu"; weight: Font.Light; pixelSize: root.height < 720 ? 44 : 64 }
+            }
+            Flow {
+                width: parent.width
+                spacing: 16
+
+                Repeater {
+                    model: sessionSheet.actions
+
+                    delegate: RoundToggle {
+                        required property var modelData
+
+                        text: root.pendingSession === modelData.id ? qsTr("Confirmer") : modelData.text
+                        iconName: modelData.icon
+                        enabled: modelData.enabled && !PowerControl.sessionEnding
+                        active: root.pendingSession === modelData.id
+                        onClicked: sessionSheet.run(modelData)
+                    }
+                }
+            }
+            PanelButton {
+                text: qsTr("Retour")
+                onClicked: {
+                    root.pendingSession = ""
+                    root.sessionOpen = false
+                }
+            }
+        }
+    }
+
     Row {
         anchors { top: parent.top; right: parent.right; margins: 24 }
         spacing: 8
@@ -448,7 +575,10 @@ Rectangle {
             height: 48
             iconName: "system-shutdown-symbolic"
             Accessible.name: qsTr("Session")
-            onClicked: root.sessionRequested()
+            onClicked: {
+                root.pendingSession = ""
+                root.sessionOpen = true
+            }
         }
         PanelButton {
             width: 48

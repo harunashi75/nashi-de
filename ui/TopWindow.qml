@@ -230,7 +230,8 @@ Window {
             spacing: topWindow.compact ? 3 : 7
 
             Repeater {
-                model: topWindow.activeTrayItems.slice(0, topWindow.trayLimit)
+                // Panneau Vision : les icônes sont dans Pulse
+                model: topWindow.vision ? [] : topWindow.activeTrayItems.slice(0, topWindow.trayLimit)
 
                 delegate: TrayButton {
                     required property var modelData
@@ -310,7 +311,7 @@ Window {
             }
 
             IconButton {
-                visible: topWindow.trayOverflow.length > 0
+                visible: topWindow.trayOverflow.length > 0 && !topWindow.vision
                 icon.name: "go-down-symbolic"
                 label: qsTr("Afficher les icônes d’applications")
                 onClicked: topWindow.showTrayOverflow()

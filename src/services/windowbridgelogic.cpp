@@ -26,6 +26,14 @@ bool isWindowId(const QString &id)
 std::optional<Command> makeCommand(
     const QString &action, const QString &window, const QString &desktop)
 {
+    // Le clavier de la barre « Demande » : pas de fenêtre désignée, et
+    // `desktop` porte le nom de l'écran
+    if (action == QLatin1String("ask") || action == QLatin1String("askDone")) {
+        if (!window.isEmpty())
+            return std::nullopt;
+        return Command { action, window, desktop };
+    }
+
     if (!isKnownAction(action) || !isWindowId(window))
         return std::nullopt;
 

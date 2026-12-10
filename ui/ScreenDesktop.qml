@@ -27,7 +27,7 @@ Window {
     color: "transparent"
     flags: Qt.Window | Qt.FramelessWindowHint
 
-    LayerShell.Window.scope: "nashi-background"
+    LayerShell.Window.scope: "desktop"
     LayerShell.Window.layer: LayerShell.Window.LayerBackground
     LayerShell.Window.anchors:
         LayerShell.Window.AnchorTop
@@ -36,7 +36,7 @@ Window {
         | LayerShell.Window.AnchorRight
     LayerShell.Window.exclusionZone: -1
     LayerShell.Window.keyboardInteractivity:
-        LayerShell.Window.KeyboardInteractivityNone
+        LayerShell.Window.KeyboardInteractivityOnDemand
 
     DesktopBackground {
         anchors.fill: parent
@@ -48,6 +48,20 @@ Window {
         anchors.fill: parent
         acceptedButtons: Qt.RightButton
         onPressed: mouse => screenWindow.desktop.openDesktopMenu(mouse.x, mouse.y, screenWindow.screenInfo)
+    }
+
+    // Écrire sur ce bureau ouvre aussi la barre « Demande »
+    Item {
+        focus: true
+        Keys.onPressed: event => {
+            const shortcut = event.modifiers
+                & (Qt.ControlModifier | Qt.MetaModifier | Qt.AltModifier)
+            if (ThemeManager.bottomStyle !== "bar" || shortcut
+                    || event.text <= " " || event.text === "\u007f")
+                return
+            screenWindow.desktop.typeAhead(event.text, screenWindow.screenInfo)
+            event.accepted = true
+        }
     }
 
     Loader {

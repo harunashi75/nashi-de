@@ -57,7 +57,58 @@ function closeWindow(internalId) {
     window.closeWindow()
 }
 
+// La barre « Demande » : le seul « dock » du shell Nashi
+function askBar(screenName) {
+    const bars = workspace.stackingOrder.filter(window => window.dock
+        && !window.deleted
+        && String(window.resourceClass).toLowerCase().includes("nashi"))
+
+    return bars.find(window => window.output && window.output.name === screenName)
+        || bars[0] || null
+}
+
+// Fenêtre à qui rendre le clavier quand la demande est finie
+let beforeAsk = null
+
+function focusAsk(screenName) {
+    const bar = askBar(screenName)
+
+    if (!bar)
+        return
+
+    workspace.activeWindow = bar
+}
+
+function releaseAsk() {
+    const previous = beforeAsk
+
+    if (previous && !previous.deleted && !previous.minimized
+            && (previous.onAllDesktops
+                || Array.from(previous.desktops).includes(workspace.currentDesktop)))
+        workspace.activeWindow = previous
+}
+
+// Plus aucune fenêtre active (ou clic sur le fond) : la barre prend le
+// clavier, pour écrire sans cliquer
+function focusAskWhenIdle(window) {
+    if (window && !window.desktopWindow)
+        return
+
+    const screen = workspace.activeScreen
+    focusAsk(screen ? screen.name : "")
+}
+
 function runCommand(command) {
+    if (command && command.action === "ask") {
+        focusAsk(command.desktop || "")
+        return
+    }
+
+    if (command && command.action === "askDone") {
+        releaseAsk()
+        return
+    }
+
     if (
         !command
         || typeof command.action !== "string"
@@ -134,7 +185,8 @@ function pollCommands() {
 }
 
 function isUsableWindow(window) {
-    if (!window)
+    // « deleted » : fermée, mais encore là le temps de son animation
+    if (!window || window.deleted)
         return false
 
     if (!window.normalWindow)
@@ -253,6 +305,10 @@ function watchWindow(window) {
 workspace.windowAdded.connect(function(window) {
     watchWindow(window)
     syncWindows()
+
+    // La barre apparaît (démarrage du shell) sur un bureau vide
+    if (window.dock)
+        focusAskWhenIdle(workspace.activeWindow)
 })
 
 workspace.windowRemoved.connect(function(window) {
@@ -262,7 +318,11 @@ workspace.windowRemoved.connect(function(window) {
 })
 
 workspace.windowActivated.connect(function(window) {
+    if (window && window.normalWindow)
+        beforeAsk = window
+
     syncWindows()
+    focusAskWhenIdle(window)
 })
 
 const existingWindows = workspace.stackingOrder
@@ -272,4 +332,8 @@ for (const window of existingWindows) {
 }
 
 syncWindows()
+if (workspace.activeWindow && workspace.activeWindow.normalWindow)
+    beforeAsk = workspace.activeWindow
+
+focusAskWhenIdle(workspace.activeWindow)
 pollCommands()

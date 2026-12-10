@@ -52,6 +52,12 @@ Window {
     color: "transparent"
     flags: Qt.Window | Qt.FramelessWindowHint
 
+    // Rien n'a le clavier : le cadre le prend, pour entendre la frappe
+    onActiveChanged: {
+        if (active && (!activeFocusItem || activeFocusItem === contentItem))
+            frame.forceActiveFocus()
+    }
+
     minimumWidth: 480
     minimumHeight: 320
 
@@ -102,6 +108,16 @@ Window {
 
         radius: win.cornerRadius
         color: Theme.windowColor
+
+        // Tout caractère que personne n'a pris va à la barre « Demande »
+        Keys.onPressed: event => {
+            const shortcut = event.modifiers & (Qt.ControlModifier | Qt.MetaModifier | Qt.AltModifier)
+            if (shortcut || event.text <= " " || event.text === "\u007f"
+                    || win.visibility === Window.FullScreen)
+                return
+            ShellAsk.ask(event.text)
+            event.accepted = true
+        }
 
         // ========================================================
         // Barre de titre

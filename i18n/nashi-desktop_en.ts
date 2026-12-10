@@ -254,7 +254,7 @@
         <location filename="../ui/AskBar.qml" line="90"/>
         <location filename="../ui/AskBar.qml" line="91"/>
         <location filename="../ui/AskBar.qml" line="92"/>
-        <location filename="../ui/AskBar.qml" line="737"/>
+        <location filename="../ui/AskBar.qml" line="741"/>
         <source>Réglages</source>
         <translation>Settings</translation>
     </message>
@@ -642,73 +642,73 @@
         <translation>Extract %1 here</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="635"/>
+        <location filename="../ui/AskBar.qml" line="639"/>
         <source>Que veux-tu faire ?</source>
         <translation>What do you want to do?</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="642"/>
+        <location filename="../ui/AskBar.qml" line="646"/>
         <source>%1 · demande quelque chose</source>
         <translation>%1 · ask for anything</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="643"/>
+        <location filename="../ui/AskBar.qml" line="647"/>
         <source>Demande. Nashi s’occupe du reste.</source>
         <translation>Ask. Nashi takes care of the rest.</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="675"/>
+        <location filename="../ui/AskBar.qml" line="679"/>
         <source>Effacer</source>
         <translation>Clear</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="729"/>
+        <location filename="../ui/AskBar.qml" line="733"/>
         <source>RÉPONSES</source>
         <translation>ANSWERS</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="730"/>
+        <location filename="../ui/AskBar.qml" line="734"/>
         <source>TOUTES LES APPS</source>
         <translation>ALL APPS</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="762"/>
+        <location filename="../ui/AskBar.qml" line="766"/>
         <source>Application récente</source>
         <translation>Recent app</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="910"/>
-        <location filename="../ui/AskBar.qml" line="1005"/>
+        <location filename="../ui/AskBar.qml" line="914"/>
+        <location filename="../ui/AskBar.qml" line="1009"/>
         <source>%1 : valider de nouveau pour confirmer</source>
         <translation>%1: validate again to confirm</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="939"/>
+        <location filename="../ui/AskBar.qml" line="943"/>
         <source>Copié dans le presse-papiers</source>
         <translation>Copied to the clipboard</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="940"/>
+        <location filename="../ui/AskBar.qml" line="944"/>
         <source>Entrée pour copier le résultat</source>
         <translation>Enter to copy the result</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="966"/>
+        <location filename="../ui/AskBar.qml" line="970"/>
         <source>Application</source>
         <translation>Application</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="984"/>
+        <location filename="../ui/AskBar.qml" line="988"/>
         <source>Espace actuel</source>
         <translation>Current space</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="984"/>
+        <location filename="../ui/AskBar.qml" line="988"/>
         <source>Espace</source>
         <translation>Space</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/AskBar.qml" line="985"/>
+        <location filename="../ui/AskBar.qml" line="989"/>
         <source>%n fenêtre(s)</source>
         <translation>
             <numerusform>%n window</numerusform>
@@ -716,44 +716,62 @@
         </translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1041"/>
+        <location filename="../ui/AskBar.qml" line="1045"/>
         <source>Recherche dans tes fichiers…</source>
         <translation>Searching your files…</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1055"/>
+        <location filename="../ui/AskBar.qml" line="1059"/>
         <source>Aucun résultat</source>
         <translation>No results</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1055"/>
+        <location filename="../ui/AskBar.qml" line="1059"/>
         <source>Aucune application</source>
         <translation>No applications</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1067"/>
+        <location filename="../ui/AskBar.qml" line="1071"/>
         <source>↑ ↓ choisir · Entrée exécuter · Échap fermer</source>
         <translation>↑ ↓ choose · Enter run · Esc close</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1068"/>
+        <location filename="../ui/AskBar.qml" line="1072"/>
         <source>Écris ce que tu cherches · Échap fermer</source>
         <translation>Type what you’re looking for · Esc close</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1080"/>
+        <location filename="../ui/AskBar.qml" line="1084"/>
         <source>Ouvrir</source>
         <translation>Open</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1088"/>
+        <location filename="../ui/AskBar.qml" line="1092"/>
         <source>Retirer du dock</source>
         <translation>Unpin from dock</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1088"/>
+        <location filename="../ui/AskBar.qml" line="1092"/>
         <source>Épingler au dock</source>
         <translation>Pin to dock</translation>
+    </message>
+</context>
+<context>
+    <name>AskStrip</name>
+    <message>
+        <location filename="../ui/AskStrip.qml" line="58"/>
+        <source>Que veux-tu faire ?</source>
+        <translation>What do you want to do?</translation>
+    </message>
+    <message>
+        <location filename="../ui/AskStrip.qml" line="80"/>
+        <source>%1 · demande quelque chose</source>
+        <translation>%1 · ask for anything</translation>
+    </message>
+    <message>
+        <location filename="../ui/AskStrip.qml" line="81"/>
+        <source>Demande. Nashi s’occupe du reste.</source>
+        <translation>Ask. Nashi takes care of the rest.</translation>
     </message>
 </context>
 <context>
@@ -1039,37 +1057,37 @@
 <context>
     <name>HomeView</name>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="49"/>
+        <location filename="../ui/home/HomeView.qml" line="65"/>
         <source>Bonsoir %1.</source>
         <translation>Good evening, %1.</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="50"/>
+        <location filename="../ui/home/HomeView.qml" line="66"/>
         <source>Bonjour %1.</source>
         <translation>Good morning, %1.</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="50"/>
+        <location filename="../ui/home/HomeView.qml" line="66"/>
         <source>Bon après-midi %1.</source>
         <translation>Good afternoon, %1.</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="57"/>
+        <location filename="../ui/home/HomeView.qml" line="73"/>
         <source>Batterie à %1 %, pense à brancher.</source>
         <translation>Battery at %1%, plug in soon.</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="59"/>
+        <location filename="../ui/home/HomeView.qml" line="75"/>
         <source>« %1 » est prévu à %2.</source>
         <translation>“%1” is planned at %2.</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="60"/>
+        <location filename="../ui/home/HomeView.qml" line="76"/>
         <source>« %1 » est prévu aujourd’hui.</source>
         <translation>“%1” is planned today.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/home/HomeView.qml" line="62"/>
+        <location filename="../ui/home/HomeView.qml" line="78"/>
         <source>%n notification(s) à lire.</source>
         <translation>
             <numerusform>%n unread notification.</numerusform>
@@ -1077,32 +1095,32 @@
         </translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="63"/>
+        <location filename="../ui/home/HomeView.qml" line="79"/>
         <source>Rien d’urgent pour le moment.</source>
         <translation>Nothing urgent for now.</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="68"/>
+        <location filename="../ui/home/HomeView.qml" line="84"/>
         <source>Prévu à %1</source>
         <translation>At %1</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="68"/>
+        <location filename="../ui/home/HomeView.qml" line="84"/>
         <source>Toute la journée</source>
         <translation>All day</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="69"/>
+        <location filename="../ui/home/HomeView.qml" line="85"/>
         <source>dddd d MMMM</source>
         <translation>dddd, MMMM d</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="75"/>
+        <location filename="../ui/home/HomeView.qml" line="91"/>
         <source>Demain</source>
         <translation>Tomorrow</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/home/HomeView.qml" line="77"/>
+        <location filename="../ui/home/HomeView.qml" line="93"/>
         <source>Dans %n jour(s)</source>
         <translation>
             <numerusform>In %n day</numerusform>
@@ -1110,63 +1128,63 @@
         </translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="79"/>
+        <location filename="../ui/home/HomeView.qml" line="95"/>
         <source>Aujourd’hui</source>
         <translation>Today</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="81"/>
+        <location filename="../ui/home/HomeView.qml" line="97"/>
         <source>Maintenant</source>
         <translation>Now</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="84"/>
+        <location filename="../ui/home/HomeView.qml" line="100"/>
         <source>Dans %1 h %2</source>
         <translation>In %1 h %2</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="85"/>
+        <location filename="../ui/home/HomeView.qml" line="101"/>
         <source>Dans %1 min</source>
         <translation>In %1 min</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="153"/>
+        <location filename="../ui/home/HomeView.qml" line="169"/>
         <source>EN CE MOMENT</source>
         <translation>RIGHT NOW</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="160"/>
+        <location filename="../ui/home/HomeView.qml" line="176"/>
         <source>Reprendre</source>
         <translation>Resume</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="162"/>
-        <location filename="../ui/home/HomeView.qml" line="200"/>
+        <location filename="../ui/home/HomeView.qml" line="178"/>
+        <location filename="../ui/home/HomeView.qml" line="216"/>
         <source>Ouvrir</source>
         <translation>Open</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="169"/>
+        <location filename="../ui/home/HomeView.qml" line="185"/>
         <source>Pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="169"/>
+        <location filename="../ui/home/HomeView.qml" line="185"/>
         <source>Lire</source>
         <translation>Play</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="177"/>
+        <location filename="../ui/home/HomeView.qml" line="193"/>
         <source>Téléchargement · %1 reçus</source>
         <translation>Downloading · %1 received</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="179"/>
+        <location filename="../ui/home/HomeView.qml" line="195"/>
         <source>Dossier</source>
         <translation>Folder</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/home/HomeView.qml" line="192"/>
+        <location filename="../ui/home/HomeView.qml" line="208"/>
         <source>%n notification(s)</source>
         <translation>
             <numerusform>%n notification</numerusform>
@@ -1174,62 +1192,62 @@
         </translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="193"/>
+        <location filename="../ui/home/HomeView.qml" line="209"/>
         <source>Dans le centre de notifications</source>
         <translation>In the notification center</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="194"/>
+        <location filename="../ui/home/HomeView.qml" line="210"/>
         <source>Voir</source>
         <translation>View</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="198"/>
+        <location filename="../ui/home/HomeView.qml" line="214"/>
         <source>Toutes les apps</source>
         <translation>All apps</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="199"/>
+        <location filename="../ui/home/HomeView.qml" line="215"/>
         <source>Ou tape simplement ce que tu cherches</source>
         <translation>Or just type what you’re looking for</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="201"/>
+        <location filename="../ui/home/HomeView.qml" line="217"/>
         <source>apps</source>
         <translation>apps</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="222"/>
+        <location filename="../ui/home/HomeView.qml" line="238"/>
         <source>photos</source>
         <translation>photos</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="222"/>
+        <location filename="../ui/home/HomeView.qml" line="238"/>
         <source>volume 30</source>
         <translation>volume 30</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="223"/>
+        <location filename="../ui/home/HomeView.qml" line="239"/>
         <source>lumière nuit</source>
         <translation>night light</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="224"/>
+        <location filename="../ui/home/HomeView.qml" line="240"/>
         <source>verrouiller</source>
         <translation>lock</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="247"/>
+        <location filename="../ui/home/HomeView.qml" line="263"/>
         <source>Que veux-tu faire ?</source>
         <translation>What do you want to do?</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="263"/>
+        <location filename="../ui/home/HomeView.qml" line="279"/>
         <source>%1 · demande quelque chose</source>
         <translation>%1 · ask for anything</translation>
     </message>
     <message>
-        <location filename="../ui/home/HomeView.qml" line="264"/>
+        <location filename="../ui/home/HomeView.qml" line="280"/>
         <source>Demande. Nashi s’occupe du reste.</source>
         <translation>Ask. Nashi takes care of the rest.</translation>
     </message>

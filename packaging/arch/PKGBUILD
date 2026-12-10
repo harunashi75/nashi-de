@@ -19,9 +19,9 @@ depends=(
   libkscreen layer-shell-qt
   kwin kscreenlocker polkit-kde-agent
   cups libarchive libvterm libpulse
-  networkmanager udisks2 xorg-xwayland pipewire
+  networkmanager udisks2 xorg-xwayland pipewire libtorrent-rasterbar
 )
-makedepends=(git cmake python qt6-tools qt6-shadertools)
+makedepends=(git cmake python qt6-tools qt6-shadertools boost)
 optdepends=(
   'plymouth: boot and shutdown screen (nashi-boot-splash enable)'
   'qt6-webengine: nashi-pdf'

@@ -4,7 +4,7 @@
 <context>
     <name>AskBar</name>
     <message numerus="yes">
-        <location filename="../ui/AskBar.qml" line="954"/>
+        <location filename="../ui/AskBar.qml" line="989"/>
         <source>%n fenêtre(s)</source>
         <translation>
             <numerusform>%n fenêtre</numerusform>
@@ -15,7 +15,7 @@
 <context>
     <name>HomeView</name>
     <message numerus="yes">
-        <location filename="../ui/home/HomeView.qml" line="62"/>
+        <location filename="../ui/home/HomeView.qml" line="78"/>
         <source>%n notification(s) à lire.</source>
         <translation>
             <numerusform>%n notification à lire.</numerusform>
@@ -23,7 +23,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/home/HomeView.qml" line="77"/>
+        <location filename="../ui/home/HomeView.qml" line="93"/>
         <source>Dans %n jour(s)</source>
         <translation>
             <numerusform>Dans %n jour</numerusform>
@@ -31,7 +31,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/home/HomeView.qml" line="192"/>
+        <location filename="../ui/home/HomeView.qml" line="208"/>
         <source>%n notification(s)</source>
         <translation>
             <numerusform>%n notification</numerusform>
@@ -79,7 +79,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/PulsePanel.qml" line="437"/>
+        <location filename="../ui/PulsePanel.qml" line="487"/>
         <source>%n notification(s) à lire.</source>
         <translation>
             <numerusform>%n notification à lire.</numerusform>
@@ -87,7 +87,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/PulsePanel.qml" line="440"/>
+        <location filename="../ui/PulsePanel.qml" line="490"/>
         <source>%n mise(s) à jour attend(ent) ton accord.</source>
         <translation>
             <numerusform>Une mise à jour attend ton accord.</numerusform>

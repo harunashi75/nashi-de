@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Torrent
+GenericName=BitTorrent Client
+GenericName[fr]=Client BitTorrent
+Comment=Download torrents and magnet links
+Comment[fr]=Télécharger des torrents et des liens magnet
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-torrent %U
+Icon=org.nashi.Torrent
+Categories=Network;FileTransfer;P2P;Qt;
+MimeType=application/x-bittorrent;x-scheme-handler/magnet;
+Keywords=torrent;magnet;download;bittorrent;
+Keywords[fr]=torrent;magnet;téléchargement;télécharger;
+StartupWMClass=nashi-torrent

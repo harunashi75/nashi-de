@@ -14,6 +14,19 @@ Item {
     id: launcherRoot
 
     signal closeRequested()
+    // La barre a été touchée : la fenêtre doit lui donner le clavier
+    signal activationRequested()
+    // Des fenêtres occupent l'écran et rien n'est demandé (maquette :
+    // body.inspace) : barre étroite et basse
+    property bool compact: false
+    // Suggestions au-dessus de la barre, sur l'accueil seulement
+    property bool chipsAllowed: true
+    readonly property bool chipsShown: chipsAllowed && !compact && !searching
+    readonly property bool menuOpen: appMenu.visible
+    readonly property alias barItem: bar
+    // Les durées de la maquette, nulles si les animations sont coupées
+    readonly property bool animated: Theme.motionNormal > 0
+    readonly property var maquetteCurve: [0.2, 0.8, 0.2, 1, 1, 1]
     property int maximumHeight: 560
     property var recentApps: []
     property var sections: []
@@ -557,21 +570,44 @@ Item {
     }
 
     width: 760
-    implicitHeight: (panelShown ? panel.height + 14 : 0) + bar.height
+    implicitHeight: bar.height + (panelShown ? panel.height + 14 : 0)
+        + (chipsShown ? 36 + 14 : 0)
 
     signal pulseRequested()
 
-    // La barre reste en place ; le panneau des réponses monte au-dessus
-    property bool opened: true
-    property real shown: opened ? 1 : 0
-    Behavior on shown {
-        NumberAnimation {
-            duration: Theme.motionFast
-            easing.type: Easing.OutCubic
-        }
+    // La barre reste en place ; le panneau des réponses monte au-dessus.
+    // Il disparaît d'un coup, comme dans la maquette.
+    property real shown: 0
+    onPanelShownChanged: {
+        rise.stop()
+        if (panelShown && animated)
+            rise.start()
+        else
+            shown = panelShown ? 1 : 0
+    }
+    NumberAnimation {
+        id: rise
+        target: launcherRoot
+        property: "shown"
+        from: 0
+        to: 1
+        duration: 350
+        easing.type: Easing.BezierSpline
+        easing.bezierCurve: launcherRoot.maquetteCurve
+    }
+
+    // Plus rien de demandé
+    function reset() {
+        appMenu.close()
+        searchInput.text = ""
+        pendingAction = ""
     }
 
     // Remet la recherche à zéro, ou la remplit, et donne le focus au champ
+    function type(text) {
+        searchInput.insert(searchInput.length, text)
+    }
+
     function prepare(text) {
         appMenu.close()
         AiriRemote.clear()
@@ -591,18 +627,75 @@ Item {
     // La barre
     // ============================================================
 
+    // Suggestions
+    Row {
+        anchors { horizontalCenter: parent.horizontalCenter; bottom: bar.top; bottomMargin: 14 }
+        spacing: 8
+        visible: opacity > 0
+        opacity: launcherRoot.chipsShown ? 1 : 0
+        Behavior on opacity {
+            NumberAnimation { duration: Theme.motionFast }
+        }
+
+        Repeater {
+            model: [qsTr("photos"), qsTr("volume 30"),
+                NightLightSettings.available ? qsTr("lumière nuit") : "",
+                qsTr("verrouiller"), "12*8"].filter(chip => chip !== "")
+
+            PanelButton {
+                required property string modelData
+
+                implicitHeight: 36
+                text: modelData
+                enabled: launcherRoot.chipsShown
+                onClicked: {
+                    launcherRoot.activationRequested()
+                    launcherRoot.prepare(modelData)
+                }
+            }
+        }
+    }
+
     Rectangle {
         id: bar
 
-        anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
-        height: 64
-        radius: 32
+        anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom }
+        width: launcherRoot.compact ? Math.min(460, parent.width) : parent.width
+        height: launcherRoot.compact ? 52 : 64
+        radius: height / 2
         color: Theme.basePanelColor
-        border.color: Theme.withAlpha(Theme.accentColor, searchInput.activeFocus ? 0.55 : 0.2)
+        border.color: Theme.withAlpha(Theme.accentColor,
+            searchInput.activeFocus ? 0.55 : barHover.hovered ? 0.45 : 0.2)
 
-        MouseArea {
-            anchors.fill: parent
-            onClicked: searchInput.forceActiveFocus()
+        // Maquette : transition de largeur .4s, de hauteur .3s
+        Behavior on width {
+            enabled: launcherRoot.animated
+            NumberAnimation {
+                duration: 400
+                easing.type: Easing.BezierSpline
+                easing.bezierCurve: launcherRoot.maquetteCurve
+            }
+        }
+        Behavior on height {
+            enabled: launcherRoot.animated
+            NumberAnimation { duration: 300; easing.type: Easing.InOutQuad }
+        }
+        Behavior on border.color {
+            ColorAnimation { duration: Theme.motionNormal }
+        }
+
+        HoverHandler {
+            id: barHover
+            cursorShape: Qt.IBeamCursor
+        }
+        // Vu aussi quand le clic tombe sur le champ
+        TapHandler {
+            onPressedChanged: {
+                if (pressed) {
+                    launcherRoot.activationRequested()
+                    searchInput.forceActiveFocus()
+                }
+            }
         }
 
         Rectangle {
@@ -626,6 +719,8 @@ Item {
                 verticalCenter: parent.verticalCenter
             }
             clip: true
+            // La barre a le focus d'emblée : taper suffit
+            focus: true
             selectByMouse: true
             color: Theme.textColor
             selectionColor: Theme.accentColor
@@ -691,7 +786,7 @@ Item {
         height: column.implicitHeight + 32
         visible: launcherRoot.panelShown
         opacity: launcherRoot.shown
-        transform: Translate { y: (1 - launcherRoot.shown) * 12 }
+        transform: Translate { y: (1 - launcherRoot.shown) * 14 }
         radius: 28
         color: Theme.basePanelColor
         border.color: Theme.borderColor
@@ -715,7 +810,7 @@ Item {
         spacing: 0
         visible: launcherRoot.panelShown
         opacity: launcherRoot.shown
-        transform: Translate { y: (1 - launcherRoot.shown) * 12 }
+        transform: Translate { y: (1 - launcherRoot.shown) * 14 }
 
         RowLayout {
             id: heading

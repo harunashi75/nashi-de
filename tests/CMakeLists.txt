@@ -396,3 +396,10 @@ add_executable(tst_airi tst_airi.cpp)
 target_link_libraries(tst_airi PRIVATE nashi-airi-logic Qt6::Test)
 add_test(NAME airi COMMAND tst_airi)
 set_tests_properties(airi PROPERTIES ENVIRONMENT "LC_ALL=C.UTF-8")
+
+# Torrents : vrais .torrent et transfert entre deux sessions locales
+if(TARGET nashi-torrent-core)
+    add_executable(tst_torrent tst_torrent.cpp)
+    target_link_libraries(tst_torrent PRIVATE nashi-torrent-core Qt6::Test)
+    add_test(NAME torrent COMMAND tst_torrent)
+endif()

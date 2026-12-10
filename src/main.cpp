@@ -176,6 +176,11 @@ int main(int argc, char *argv[])
         }
     );
 
+    QObject::connect(&taskManager, &TaskManager::askFocusRequested, &kwinBridge,
+        [&kwinBridge](const QString &action, const QString &screen) {
+            kwinBridge.sendCommand(action, QString(), screen);
+        });
+
     QObject::connect(
         &taskManager,
         &TaskManager::windowMoveRequested,

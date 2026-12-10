@@ -47,6 +47,11 @@ public:
 
     Q_INVOKABLE void moveWindow(const QString &internalId, const QString &desktop);
 
+    // Donne le clavier à la barre « Demande » de cet écran, puis le rend à
+    // la fenêtre qui l'avait
+    Q_INVOKABLE void focusAsk(const QString &screen);
+    Q_INVOKABLE void releaseAsk();
+
     Q_INVOKABLE bool isAppRunning(
         const QString &desktopId
     ) const;
@@ -70,12 +75,18 @@ public slots:
     // demande de les fermer (comme un clic sur la croix)
     Q_SCRIPTABLE int Count(const QString &desktopId) const;
     Q_SCRIPTABLE int Close(const QString &desktopId);
+    // Une application Nashi confie à la barre « Demande » ce qui a été tapé
+    // hors d'un champ de saisie
+    Q_SCRIPTABLE void Ask(const QString &text) { emit askTyped(text); }
 
 signals:
     void windowsChanged();
     void windowMoveRequested(const QString &internalId, const QString &desktop);
 
     // action : "minimize", "restore" ou "close"
+    void askTyped(const QString &text);
+    void askFocusRequested(const QString &action, const QString &screen);
+
     void windowCommandRequested(
         const QString &action,
         const QString &internalId

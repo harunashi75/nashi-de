@@ -8,16 +8,32 @@ import NashiKit
 Item {
     id: home
 
-    // La barre « Demande » : ouvre le lanceur avec ce texte
+    // Écrit ce texte dans la barre « Demande » (AskWindow.qml)
     signal askRequested(string text)
+    // Frappe sur le bureau, sans avoir cliqué sur la barre
+    signal askTyped(string text)
     signal notificationsRequested()
 
     property date now: new Date()
     // Distance au bas de l'écran, la même que la barre du lanceur
     property int bottomOffset: 90
-    // Heure, salut et cartes ; barre « Demande »
+    // Heure, salut et cartes ; « showBar » : la barre « Demande » est en bas
     property bool showContent: true
     property bool showBar: true
+    // Écrire sur le bureau écrit dans la barre (pas avec le dock)
+    property bool typeToAsk: true
+
+    // Comme la maquette : tout caractère tapé va à la barre. L'espace reste
+    // aux boutons qui ont le focus.
+    focus: true
+    Keys.onPressed: event => {
+        const shortcut = event.modifiers & (Qt.ControlModifier | Qt.MetaModifier | Qt.AltModifier)
+        // AltGr (@, #, [ …) n'est pas un raccourci
+        if (!typeToAsk || shortcut || event.text <= " " || event.text === "\u007f")
+            return
+        home.askTyped(event.text)
+        event.accepted = true
+    }
 
     readonly property bool wide: width >= 900
     readonly property bool compact: width < 650 || height < 720
@@ -199,77 +215,6 @@ Item {
             detail: qsTr("Ou tape simplement ce que tu cherches")
             action: qsTr("Ouvrir")
             onClicked: home.askRequested(qsTr("apps"))
-        }
-    }
-
-    // Suggestions et barre « Demande »
-    Column {
-        anchors {
-            horizontalCenter: parent.horizontalCenter
-            bottom: parent.bottom
-            bottomMargin: home.bottomOffset
-        }
-        width: Math.min(760, home.width - 32)
-        spacing: 14
-        visible: home.showBar
-
-        Row {
-            anchors.horizontalCenter: parent.horizontalCenter
-            visible: home.showContent && home.width >= 650
-            spacing: 8
-
-            Repeater {
-                model: [qsTr("photos"), qsTr("volume 30"),
-                    NightLightSettings.available ? qsTr("lumière nuit") : "",
-                    qsTr("verrouiller"), "12*8"].filter(chip => chip !== "")
-
-                PanelButton {
-                    required property string modelData
-
-                    implicitHeight: 36
-                    text: modelData
-                    onClicked: home.askRequested(modelData)
-                }
-            }
-        }
-
-        Rectangle {
-            width: parent.width
-            height: 64
-            radius: 32
-            // La même que celle du lanceur, qui vient se poser dessus
-            color: Theme.basePanelColor
-            border.width: activeFocus ? 2 : 1
-            border.color: Theme.withAlpha(Theme.accentColor, activeFocus ? 1 : 0.25)
-
-            activeFocusOnTab: true
-            Accessible.role: Accessible.Button
-            Accessible.name: qsTr("Que veux-tu faire ?")
-            Accessible.onPressAction: home.askRequested("")
-            Keys.onReturnPressed: home.askRequested("")
-
-            Rectangle {
-                id: dot
-                anchors.verticalCenter: parent.verticalCenter
-                x: 26
-                width: 8
-                height: 8
-                radius: 4
-                color: Theme.accentColor
-            }
-            Text {
-                anchors { left: dot.right; leftMargin: 14; verticalCenter: parent.verticalCenter }
-                text: WorkspaceControl.count > 1
-                    ? qsTr("%1 · demande quelque chose").arg(WorkspaceControl.currentName)
-                    : qsTr("Demande. Nashi s’occupe du reste.")
-                color: Theme.subtleTextColor
-                font { family: "Ubuntu"; pixelSize: 19; weight: Font.Light }
-            }
-            MouseArea {
-                anchors.fill: parent
-                cursorShape: Qt.IBeamCursor
-                onClicked: home.askRequested("")
-            }
         }
     }
 }

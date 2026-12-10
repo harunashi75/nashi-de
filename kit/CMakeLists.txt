@@ -22,6 +22,7 @@ qt_add_qml_module(nashi-kit
         thememanager.cpp
         colorscheme.h
         colorscheme.cpp
+        shellask.h
         filebrowser.h
         filebrowser.cpp
         windowmetrics.h
@@ -101,6 +102,7 @@ qt_add_qml_module(nashi-kit
         icons/app-monitor.svg
         icons/app-disks.svg
         icons/app-usb.svg
+        icons/app-torrent.svg
         icons/app-notes.svg
         icons/app-pdf.svg
         icons/app-photos.svg

@@ -320,6 +320,22 @@ ne passe pas pour de l'espace libre.
 La copie, la relecture et l'analyse des images sont testées sur de simples
 fichiers (`tst_disks`), jamais sur un vrai disque.
 
+## Torrent
+
+**Torrent** (`nashi-torrent [liens magnet ou fichiers .torrent]`) télécharge
+avec libtorrent, d'après la maquette 1.3.5 : filtres Tous, En cours, En
+pause, Terminés, pause, reprise et retrait (avec ou sans les fichiers).
+
+- les fichiers vont dans le dossier Téléchargements, ou celui choisi par le
+  menu ; la liste et l'avancement sont repris au lancement suivant ;
+- un transfert terminé s'arrête, sauf « Partager après le téléchargement » ;
+- un lien ou un fichier ouvert depuis une autre application est confirmé
+  avant l'ajout ; une seule fenêtre à la fois ;
+- fermer la fenêtre arrête les transferts jusqu'au lancement suivant.
+
+Elle n'est compilée que si `libtorrent-rasterbar` et `boost` sont installés.
+`tst_torrent` fait un vrai transfert entre deux sessions locales.
+
 ## Moniteur système
 
 **Moniteur système** affiche l’usage du processeur, du GPU (pilotes qui

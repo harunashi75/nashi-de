@@ -230,6 +230,7 @@ qt_add_qml_module(nashi-desktop
         ui/DesktopBackground.qml
         ui/Dock.qml
         ui/DockWindow.qml
+        ui/AskWindow.qml
         ui/PickerWindow.qml
         ui/PopupsWindow.qml
         ui/DockItem.qml
@@ -578,6 +579,18 @@ add_subdirectory(apps/usb)
 add_subdirectory(apps/install)
 add_subdirectory(apps/greeter)
 add_subdirectory(apps/airi)
+
+# Torrents : seulement si libtorrent est installé, avec les en-têtes de
+# Boost que les siens incluent
+find_package(Boost CONFIG QUIET)
+if(Boost_FOUND)
+    find_package(LibtorrentRasterbar CONFIG QUIET)
+endif()
+if(LibtorrentRasterbar_FOUND)
+    add_subdirectory(apps/torrent)
+else()
+    message(STATUS "libtorrent ou Boost absent : nashi-torrent ne sera pas compilé")
+endif()
 
 # Lecteur PDF : seulement si le module Qt PDF est installé
 find_package(Qt6 OPTIONAL_COMPONENTS Pdf)

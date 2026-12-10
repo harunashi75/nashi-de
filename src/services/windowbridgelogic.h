@@ -14,6 +14,8 @@
 // Nashi -> KWin, réponse de pollCommands() : commandes à exécuter
 //   [{ "action": "minimize" | "restore" | "close" | "move",
 //      "window": "{uuid}", "desktop": "id" (move seulement) }]
+//   « ask » donne le clavier à la barre « Demande » de l'écran nommé dans
+//   "desktop", « askDone » le rend ; "window" est vide.
 
 #include <QByteArray>
 #include <QList>

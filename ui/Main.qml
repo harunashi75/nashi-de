@@ -81,7 +81,9 @@ Window {
     // Fond d'écran : surface layer-shell plein écran sur la couche
     // "Background" (sous toutes les fenêtres). L'exclusion zone à -1
     // lui fait ignorer les zones réservées par le panneau et le dock.
-    LayerShell.Window.scope: "nashi-background"
+    // « desktop » : KWin lui donne le clavier quand aucune fenêtre n'est
+    // active, pour écrire directement dans la barre « Demande »
+    LayerShell.Window.scope: "desktop"
     LayerShell.Window.layer: LayerShell.Window.LayerBackground
     LayerShell.Window.anchors:
         LayerShell.Window.AnchorTop
@@ -90,7 +92,7 @@ Window {
         | LayerShell.Window.AnchorRight
     LayerShell.Window.exclusionZone: -1
     LayerShell.Window.keyboardInteractivity:
-        LayerShell.Window.KeyboardInteractivityNone
+        LayerShell.Window.KeyboardInteractivityOnDemand
 
     // Fond du bureau (couleurs : Theme, voir Theme.qml)
     DesktopBackground {
@@ -116,10 +118,12 @@ Window {
         anchors.fill: parent
         showContent: ThemeManager.desktopClock && !Theme.calmInterface
         showBar: ThemeManager.bottomStyle === "bar"
+        typeToAsk: ThemeManager.bottomStyle === "bar"
 
         bottomOffset: rootWindow.askOffset
 
         onAskRequested: text => rootWindow.openLauncher(text, rootWindow.primaryScreen)
+        onAskTyped: text => rootWindow.typeAhead(text, rootWindow.primaryScreen)
         onNotificationsRequested: rootWindow.openNotificationsPanel(rootWindow.primaryScreen)
     }
 
@@ -139,6 +143,7 @@ Window {
         statusPanel.close()
         popups.closeAll()
         launcherWindow.close()
+        closeAskBars()
     }
 
     // Déclencheurs de la barre du haut : un seul panneau à la fois.
@@ -150,6 +155,7 @@ Window {
         popups.closeAll()
         popups.dismissToast()
         launcherWindow.close()
+        closeAskBars()
         statusPanel.toggle(page)
     }
 
@@ -158,6 +164,7 @@ Window {
         trayPopup.closeTray()
         statusPanel.close()
         launcherWindow.close()
+        closeAskBars()
         popups.toggleNotifications()
     }
 
@@ -166,7 +173,17 @@ Window {
         trayPopup.closeTray()
         statusPanel.close()
         popups.closeAll()
-        launcherWindow.toggle()
+        if (ThemeManager.bottomStyle === "bar")
+            askBarFor(panelScreen)?.toggle()
+        else
+            launcherWindow.toggle()
+    }
+
+    // Frappe arrivée sur le fond d'écran (le clavier est d'ordinaire
+    // directement dans la barre)
+    function typeAhead(text, screen) {
+        useScreen(screen ?? primaryScreen)
+        askBarFor(panelScreen)?.type(text)
     }
 
     // Depuis la barre de l'accueil, avec une suggestion déjà écrite
@@ -175,7 +192,10 @@ Window {
         trayPopup.closeTray()
         statusPanel.close()
         popups.closeAll()
-        launcherWindow.open(text)
+        if (ThemeManager.bottomStyle === "bar")
+            askBarFor(panelScreen)?.open(text)
+        else
+            launcherWindow.open()
     }
 
     function toggleTrayOverflow(screen) {
@@ -298,6 +318,51 @@ Window {
         }
     }
 
+    // La barre « Demande », sur chaque écran qui a la barre du haut
+    Instantiator {
+        id: askBars
+
+        model: ThemeManager.bottomStyle !== "bar" ? []
+            : ThemeManager.allScreens
+                ? [rootWindow.primaryScreen].concat(rootWindow.secondaryScreens())
+                : [rootWindow.primaryScreen]
+
+        delegate: AskWindow {
+            required property var modelData
+
+            screenInfo: modelData
+            transientParent: null
+            screen: modelData
+            LayerShell.Window.screen: rootWindow.layerScreen(modelData)
+            bottomOffset: rootWindow.askOffset
+
+            onPulseRequested: rootWindow.toggleStatusPanel("quick", modelData)
+        }
+    }
+
+    Connections {
+        target: TaskManager
+
+        function onAskTyped(text) {
+            if (ThemeManager.bottomStyle === "bar")
+                rootWindow.typeAhead(text, rootWindow.activeScreen())
+        }
+    }
+
+    // La barre de cet écran, sinon celle de l'écran principal
+    function askBarFor(screen) {
+        for (let i = 0; i < askBars.count; ++i) {
+            if (askBars.objectAt(i).screenInfo === screen)
+                return askBars.objectAt(i)
+        }
+        return askBars.objectAt(0)
+    }
+
+    function closeAskBars() {
+        for (let i = 0; i < askBars.count; ++i)
+            askBars.objectAt(i).close()
+    }
+
     // Lanceur : au-dessus du dock (maquette : bottom 90px)
     LauncherWindow {
         id: launcherWindow
@@ -306,8 +371,6 @@ Window {
         LayerShell.Window.screen: rootWindow.layerScreen(rootWindow.panelScreen)
 
         bottomOffset: rootWindow.askOffset
-
-        onPulseRequested: rootWindow.toggleStatusPanel("quick", rootWindow.panelScreen)
     }
 
     // Raccourci global (KWin) : ouvre / ferme le lanceur

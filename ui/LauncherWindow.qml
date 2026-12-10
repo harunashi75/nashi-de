@@ -5,12 +5,11 @@ import org.kde.layershell 1.0 as LayerShell
 import NashiUI
 import NashiKit
 
-// Lanceur : calque plein écran sur la couche "Overlay", affiché
-// seulement quand il est ouvert. Avec le dock, le panneau du lanceur est
-// centré au-dessus de lui ; sinon c'est la barre « Demande », là où
-// l'accueil montre la sienne. Il prend le clavier en exclusivité
-// (la saisie marche sans cliquer d'abord) et un clic en dehors le
-// ferme.
+// Lanceur du dock : calque plein écran sur la couche "Overlay", affiché
+// seulement quand il est ouvert, son panneau centré au-dessus du dock. Il
+// prend le clavier en exclusivité (la saisie marche sans cliquer d'abord)
+// et un clic en dehors le ferme. Avec la barre « Demande », voir
+// AskWindow.qml.
 Window {
     id: launcherWindow
 
@@ -19,8 +18,6 @@ Window {
 
     property bool opened: false
 
-    readonly property bool barMode: ThemeManager.bottomStyle === "bar"
-
     function toggle() {
         if (opened)
             close()
@@ -28,15 +25,10 @@ Window {
             open()
     }
 
-    function open(text) {
+    function open() {
         opened = true
-        if (barMode)
-            askBar.prepare(text)
-        else
-            launcher.prepare()
+        launcher.prepare()
     }
-
-    signal pulseRequested()
 
     function close() {
         opened = false
@@ -48,9 +40,7 @@ Window {
     flags: Qt.Window | Qt.FramelessWindowHint
     transientParent: null
 
-    // « dock » : sinon KWin le prend pour une fenêtre ordinaire et anime son
-    // ouverture, barre comprise, alors que celle de l'accueil est déjà là
-    LayerShell.Window.scope: barMode ? "dock" : "nashi-launcher"
+    LayerShell.Window.scope: "nashi-launcher"
     LayerShell.Window.layer: LayerShell.Window.LayerOverlay
     LayerShell.Window.anchors:
         LayerShell.Window.AnchorTop
@@ -71,7 +61,6 @@ Window {
     Launcher {
         id: launcher
 
-        visible: !launcherWindow.barMode
         width: Math.min(560, parent.width * 0.94)
         height: implicitHeight
         maximumHeight: parent.height - launcherWindow.bottomOffset - Theme.desktopContentTop
@@ -98,23 +87,5 @@ Window {
         }
 
         onCloseRequested: launcherWindow.close()
-    }
-
-    AskBar {
-        id: askBar
-
-        visible: launcherWindow.barMode
-        width: Math.min(760, parent.width - 32)
-        height: implicitHeight
-        maximumHeight: parent.height - launcherWindow.bottomOffset - Theme.desktopContentTop
-
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.bottom: parent.bottom
-        anchors.bottomMargin: launcherWindow.bottomOffset
-
-        opened: launcherWindow.opened
-
-        onCloseRequested: launcherWindow.close()
-        onPulseRequested: launcherWindow.pulseRequested()
     }
 }

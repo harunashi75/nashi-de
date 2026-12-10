@@ -24,7 +24,7 @@ Mise à jour le 2026-12-08.
 2. Réglages › Démarrage avec le vrai `pkexec`.
 3. KWallet à la connexion avec Nashi Login Manager (écrit, à essayer).
 4. Une semaine d'usage réel, en notant chaque retour dans le journal.
-5. Essais matériels restants : veille et réveil, écran branché à chaud,
+5. Essais matériels restants : hibernation, écran branché à chaud,
    Bluetooth, imprimante, Disques et USB sur un vrai support.
 6. Signer les paquets avant de proposer Nashi à d'autres personnes.
 
@@ -66,9 +66,14 @@ Mise à jour le 2026-12-08.
       — inactivité et verrouillage sur le signal de veille vérifiés le
       2026-12-03 avec KWin virtuel et logind simulé. Validé à l'usage sur le
       portable le 2026-12-07.
-- [ ] **[T]** Veille, réveil, hibernation
+- [x] **[T]** Veille, réveil, hibernation
       — appels veille et hibernation et signal de reprise vérifiés le
-      2026-12-03 avec logind simulé. Cycle matériel à vérifier.
+      2026-12-03 avec logind simulé. Validé le 2026-12-10 : une nuit en
+      session, deux cycles de veille et réveil. Un défaut trouvé :
+      l'écran de verrouillage ne réagissait plus au mot de passe (Entrée
+      avant la demande de PAM) ; corrigé le jour même (`tst_lockscreen`),
+      à revérifier à l'usage. L'hibernation n'a pas été essayée sur le
+      matériel.
 - [ ] **[T]** Extinction avec des applications ouvertes
       — fermeture Wayland avant l’appel à logind et abandon sur refus de KWin
       vérifiés le 2026-12-03. Extinction réelle et XWayland à vérifier.
@@ -516,6 +521,20 @@ locale et sans modèle de langage obligatoire.
 - [ ] **[·]** Phase 4 : voix locale
 - [ ] **[·]** Phase 6 : `llama.cpp` en extension facultative
 
+## Retours du 2026-12-10
+
+- [x] **[+]** Barre « Demande » comme dans la maquette Vision : une seule
+      barre, qui a le clavier sur le bureau vide, se resserre et réserve sa
+      place quand une fenêtre est ouverte ; les applications Nashi lui
+      renvoient ce qui est tapé hors d'un champ — refaite le 2026-12-10 après
+      un premier essai non concluant (vraies frappes dans un KWin virtuel)
+- [x] **[+]** Nashi Torrent d'après la maquette 1.3.5 — fait le 2026-12-10
+      (`tst_torrent`, vu hors écran)
+- [x] **[T]** Dans la session : barre « Demande » et Torrent — validé à
+      l'usage le 2026-12-10
+- [ ] **[·]** Icônes grisées dans les applications du lanceur : à identifier
+      avec une capture
+
 ---
 
 ## Journal
@@ -525,6 +544,7 @@ Retours dans Plasma, problèmes rencontrés, décisions.
 | Date | Note |
 |---|---|
 | 2026-12-03 | Création de la feuille de route |
+| 2026-12-10 | Une fenêtre fermée restait connue du shell le temps de son animation (pont KWin) : corrigé |
 | 2026-12-05 | Relecture de la phase 1 : code propre et testé ; boîte de conflit de KDE remplacée par une boîte Nashi, dépendance à Ark ajoutée en phase 3 |
 | 2026-12-05 | Lanceur sur Meta et Alt+F1 en reprenant l'action `plasmashell`, comme les touches de volume avec `kmix` : pas de conflit avec Plasma sur le même compte |
 | 2026-12-05 | Sélecteur de fichiers Nashi (`NFileDialog`, NashiKit) partout : Files, Réglages (6 sélecteurs), Editor (qui perd le sien) et Archive ; plus aucun dialogue de fichiers du système |

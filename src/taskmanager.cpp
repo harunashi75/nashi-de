@@ -97,6 +97,16 @@ int TaskManager::Close(const QString &desktopId)
     return windows.size();
 }
 
+void TaskManager::focusAsk(const QString &screen)
+{
+    emit askFocusRequested(QStringLiteral("ask"), screen);
+}
+
+void TaskManager::releaseAsk()
+{
+    emit askFocusRequested(QStringLiteral("askDone"), QString());
+}
+
 void TaskManager::moveWindow(const QString &internalId, const QString &desktop)
 {
     if (!internalId.isEmpty() && !desktop.isEmpty())

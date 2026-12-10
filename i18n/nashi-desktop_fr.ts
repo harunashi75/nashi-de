@@ -4,7 +4,7 @@
 <context>
     <name>AskBar</name>
     <message numerus="yes">
-        <location filename="../ui/AskBar.qml" line="912"/>
+        <location filename="../ui/AskBar.qml" line="954"/>
         <source>%n fenêtre(s)</source>
         <translation>
             <numerusform>%n fenêtre</numerusform>
@@ -49,7 +49,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/Launcher.qml" line="369"/>
+        <location filename="../ui/Launcher.qml" line="374"/>
         <source>%n app(s)</source>
         <translation>
             <numerusform>%n app</numerusform>

@@ -140,8 +140,9 @@ ActionResult SystemActions::run(const Intent &intent)
             : value == "videos"_L1 ? QStandardPaths::MoviesLocation
             : value == "desktop"_L1 ? QStandardPaths::DesktopLocation : QStandardPaths::HomeLocation;
         const QString path = QStandardPaths::writableLocation(location);
-        return { QDesktopServices::openUrl(QUrl::fromLocalFile(path))
-            ? tr("J’ouvre %1.").arg(homeRelative(path)) : tr("Impossible d’ouvrir %1.").arg(homeRelative(path)) };
+        if (!QDesktopServices::openUrl(QUrl::fromLocalFile(path)))
+            return { tr("Impossible d’ouvrir %1.").arg(homeRelative(path)) };
+        return { tr("J’ouvre %1.").arg(homeRelative(path)), {}, true };
     }
     if (kind == "app.open"_L1)
         return openApplication(value);
@@ -155,8 +156,9 @@ ActionResult SystemActions::run(const Intent &intent)
         const QStringList arguments = value == "region"_L1 ? QStringList { u"-r"_s }
             : value == "window"_L1 ? QStringList { u"-u"_s } : QStringList { u"-b"_s, u"-f"_s };
         const QString shot = QStandardPaths::findExecutable(u"nashi-shot"_s);
-        return { !shot.isEmpty() && QProcess::startDetached(shot, arguments)
-            ? tr("Capture lancée.") : tr("Nashi Capture est introuvable.") };
+        if (shot.isEmpty() || !QProcess::startDetached(shot, arguments))
+            return { tr("Nashi Capture est introuvable.") };
+        return { tr("Capture lancée."), {}, true };
     }
     if (kind == "time"_L1) {
         const QDateTime now = QDateTime::currentDateTime();
@@ -172,7 +174,7 @@ ActionResult SystemActions::launch(const QString &desktopId)
     if (!service)
         return { tr("Je ne trouve plus cette application.") };
     (new KIO::ApplicationLauncherJob(service))->start();
-    return { tr("J’ouvre %1.").arg(service->name()) };
+    return { tr("J’ouvre %1.").arg(service->name()), {}, true };
 }
 
 // Le nom exact, puis l'application Nashi, puis tout ce qui contient le

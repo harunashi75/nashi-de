@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.nashi.Airi
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-airi --service
+SystemdService=nashi-airi.service

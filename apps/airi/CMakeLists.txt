@@ -10,7 +10,7 @@ qt_add_resources(nashi-intents "nashi_intents"
 )
 
 # Données et commandes d'Airi, partagées avec les tests
-add_library(nashi-airi-logic STATIC airistore.h airistore.cpp actions.h assistant.h assistant.cpp)
+add_library(nashi-airi-logic STATIC airistore.h airistore.cpp actions.h assistant.h assistant.cpp airiservice.h airiservice.cpp)
 target_include_directories(nashi-airi-logic PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_features(nashi-airi-logic PUBLIC cxx_std_20)
 target_link_libraries(nashi-airi-logic PUBLIC Qt6::Core nashi-intents)
@@ -31,13 +31,18 @@ qt_add_resources(nashi-airi "nashi_airi_icon"
 )
 
 target_link_libraries(nashi-airi PRIVATE
-    nashi-airi-logic nashi-logic nashi-kit nashi-kitplugin Qt6::Quick Qt6::QuickControls2
+    nashi-airi-logic nashi-logic nashi-kit nashi-kitplugin Qt6::Quick Qt6::QuickControls2 Qt6::DBus
     KF6::ConfigCore KF6::Service KF6::KIOGui
 )
 
 nashi_add_translations(nashi-airi nashi-airi-logic)
 
 configure_file(org.nashi.Airi.desktop.in org.nashi.Airi.desktop @ONLY)
+# Démarrage à la demande, par D-Bus et systemd --user
+configure_file(org.nashi.Airi.service.in org.nashi.Airi.service @ONLY)
+configure_file(nashi-airi.service.in nashi-airi.service @ONLY)
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.nashi.Airi.service" DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/services)
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/nashi-airi.service" DESTINATION lib/systemd/user)
 install(TARGETS nashi-airi RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.nashi.Airi.desktop" DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 install(FILES org.nashi.Airi.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)

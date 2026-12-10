@@ -29,6 +29,9 @@ public:
     // value } ou null
     Q_INVOKABLE QVariant parse(const QString &text) const;
 
+    // La phrase est une demande qu'Airi comprend
+    Q_INVOKABLE bool understands(const QString &text) const { return !analyze(text).isEmpty(); }
+
     // Pour Airi : toutes les demandes de la phrase, dans l'ordre. Vide
     // si elle n'est pas comprise en entier
     QList<Intent> analyze(const QString &text) const;

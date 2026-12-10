@@ -20,6 +20,7 @@
 #include "appfiltermodel.h"
 #include "applauncher.h"
 #include "appscanner.h"
+#include "controls/airiremote.h"
 #include "controls/appremote.h"
 #include "controls/audiocontrol.h"
 #include "controls/busyprocess.h"
@@ -183,6 +184,14 @@ struct HomeInfoSingleton : QmlSingleton<HomeInfo>
     QML_FOREIGN(HomeInfo)
     QML_SINGLETON
     QML_NAMED_ELEMENT(HomeInfo)
+};
+
+struct AiriRemoteSingleton : QmlSingleton<AiriRemote>
+{
+    Q_GADGET
+    QML_FOREIGN(AiriRemote)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(AiriRemote)
 };
 
 struct AppRemoteSingleton : QmlSingleton<AppRemote>

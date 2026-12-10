@@ -591,6 +591,15 @@ Rectangle {
             }
         }
         PanelButton {
+            width: 72
+            height: 48
+            text: "Airi"
+            onClicked: {
+                root.closeRequested()
+                AppLauncher.launch("org.nashi.Airi")
+            }
+        }
+        PanelButton {
             width: 48
             height: 48
             text: "✕"

@@ -34,6 +34,9 @@ public:
     // Identifiant vide : nouvelle conversation. Rend l'identifiant, ou
     // une chaîne vide si rien n'a été enregistré (voir error)
     Q_INVOKABLE QString send(const QString &id, const QString &text);
+    // Demande venue d'ailleurs (barre « Demande »), dans une même
+    // conversation : { reply, awaiting, opened }
+    QVariantMap ask(const QString &text);
     Q_INVOKABLE bool rename(const QString &id, const QString &title);
     Q_INVOKABLE bool remove(const QString &id);
 
@@ -69,6 +72,9 @@ private:
     IntentEngine m_engine;
     Actions *m_actions = nullptr;
     Pending m_pending;
+    // Conversation des demandes venues d'ailleurs
+    QString m_askSession;
+    bool m_opened = false;
     // Dernière demande, pour « encore » et « mets plutôt 40 »
     std::pair<QString, Intent> m_last;
     QString m_error;

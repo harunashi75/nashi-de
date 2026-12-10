@@ -149,6 +149,7 @@ int main(int argc, char *argv[])
     KWinBridge kwinBridge;
 
     AppRemote appRemote;
+    AiriRemote airiRemote;
     BusyProcess busyProcess;
     UpdateWatcher updateWatcher;
     if (nashiSession)
@@ -264,6 +265,7 @@ int main(int argc, char *argv[])
     SystemStatsSingleton::setInstance(&systemStats);
     HomeInfoSingleton::setInstance(&homeInfo);
     AppRemoteSingleton::setInstance(&appRemote);
+    AiriRemoteSingleton::setInstance(&airiRemote);
     BusyProcessSingleton::setInstance(&busyProcess);
     UpdateWatcherSingleton::setInstance(&updateWatcher);
 

@@ -9,6 +9,8 @@ struct ActionResult {
     QString message;
     // Plusieurs applications possibles : (identifiant, nom)
     QList<std::pair<QString, QString>> choices = {};
+    // Une fenêtre vient d'être ouverte
+    bool opened = false;
 };
 
 // Ce qu'Airi sait faire sur le système. Seules les actions écrites ici

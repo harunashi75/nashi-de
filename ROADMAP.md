@@ -498,7 +498,12 @@ locale et sans modèle de langage obligatoire.
       les réponses)
 - [ ] **[·]** Fermer des applications, rappels, « prépare mon espace de
       travail » : attendent le service D-Bus
-- [ ] **[·]** Phase 3 : service D-Bus et systemd, Pulse, Réglages, paquet
+- [x] **[·]** Phase 3 : service D-Bus `org.nashi.Airi` (démarré à la demande,
+      systemd --user), demandes depuis la barre « Demande », bouton dans
+      Pulse ; livrée avec le paquet `nashi-de` — 2026-12-09
+- [ ] **[T]** Dans la session : démarrage à la demande après installation,
+      « oui » et choix depuis la barre, bouton de Pulse
+- [ ] **[·]** Page Airi dans Réglages, quand elle aura des réglages
 - [ ] **[·]** Phase 4 : voix locale
 - [ ] **[·]** Phase 6 : `llama.cpp` en extension facultative
 

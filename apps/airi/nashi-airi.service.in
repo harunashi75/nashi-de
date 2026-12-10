@@ -1,0 +1,7 @@
+[Unit]
+Description=Airi, assistante de Nashi
+
+[Service]
+Type=dbus
+BusName=org.nashi.Airi
+ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/nashi-airi --service

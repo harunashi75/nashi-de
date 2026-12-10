@@ -1,3 +1,4 @@
+#include "airiservice.h"
 #include "assistant.h"
 
 #include <QDir>
@@ -128,6 +129,25 @@ private slots:
         // Rien n'est fait pour une phrase non comprise ou une commande shell
         airi.send(id, u"sudo rm -rf /"_s);
         QVERIFY(actions.done.isEmpty());
+    }
+
+    // Les demandes de la barre : une même conversation, et ce qu'Airi attend
+    void askedFromElsewhere()
+    {
+        QTemporaryDir dir;
+        FakeActions actions;
+        Assistant airi(dir.path(), &actions);
+        AiriService service(&airi);
+
+        QCOMPARE(service.Ask(u"active le bluetooth"_s).value(u"reply"_s).toString(), u"fait"_s);
+        QVERIFY(service.Ask(u"éteins l’ordinateur"_s).value(u"awaiting"_s).toBool());
+        QVERIFY(!service.Ask(u"oui"_s).value(u"awaiting"_s).toBool());
+        QCOMPARE(actions.done.last(), u"session.poweroff:"_s);
+        QCOMPARE(airi.sessions().size(), 1);
+
+        QVERIFY(airi.remove(airi.sessions().first().toMap().value(u"id"_s).toString()));
+        QCOMPARE(service.Ask(u"active le bluetooth"_s).value(u"reply"_s).toString(), u"fait"_s);
+        QCOMPARE(airi.sessions().size(), 1);
     }
 
     void unreadableFileIsKept()

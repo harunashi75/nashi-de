@@ -172,6 +172,8 @@ qt_add_executable(nashi-desktop
     src/controls/busyprocess.cpp
     src/controls/appremote.h
     src/controls/appremote.cpp
+    src/controls/airiremote.h
+    src/controls/airiremote.cpp
     apps/calendar/eventstore.h
     apps/calendar/eventstore.cpp
     src/main.cpp

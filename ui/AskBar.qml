@@ -35,7 +35,13 @@ Item {
     // Demande comprise (« volume 30 », « cpu », « page 3 »…), ou null
     readonly property var intent: searching ? IntentEngine.parse(query) : null
     // Ses réponses, une ligne chacune : glyph, title, subtitle, run(), confirm
-    readonly property var intentRows: intent ? buildIntentRows() : []
+    // Ce que la barre ne sait pas faire elle-même mais qu'Airi comprend,
+    // ou la réponse à une question d'Airi
+    readonly property bool forAiri: searching && intent === null && actionResults.length === 0
+        && calculation === "" && (AiriRemote.awaiting || IntentEngine.understands(query))
+    readonly property var intentRows: intent ? buildIntentRows()
+        : forAiri ? [row("action-run", qsTr("Demander à Airi : %1").arg(query), "Airi",
+                         () => AiriRemote.ask(query))] : []
     // « extrais icones » cherche « icones » dans les fichiers
     readonly property string fileQuery: intent && intent.kind === "extract" ? intent.value : query
     // Pour « extrais », les archives sont dans les réponses, pas dans la liste
@@ -325,6 +331,20 @@ Item {
             WifiNetworks.scan()
     }
 
+    Connections {
+        target: AiriRemote
+
+        // Une question : le prochain texte tapé remplace la demande
+        function onChanged() {
+            if (AiriRemote.awaiting)
+                searchInput.selectAll()
+        }
+
+        function onOpened() {
+            launcherRoot.closeRequested()
+        }
+    }
+
     // Mesure du processeur seulement pendant la réponse « cpu »
     Binding {
         target: BusyProcess
@@ -523,6 +543,7 @@ Item {
     // Remet la recherche à zéro, ou la remplit, et donne le focus au champ
     function prepare(text) {
         appMenu.close()
+        AiriRemote.clear()
         NightLightSettings.refresh()
         recentApps = AppListModel.recentApplications()
         sections = AppListModel.sections()
@@ -861,6 +882,21 @@ Item {
                             current: launcherRoot.selected === index
                             onActivated: launcherRoot.runIntentRow(index)
                         }
+                    }
+
+                    Text {
+                        width: resultColumn.width
+                        visible: AiriRemote.reply !== ""
+                            && (AiriRemote.asked === launcherRoot.query || AiriRemote.awaiting)
+                        leftPadding: 16
+                        rightPadding: 16
+                        topPadding: 8
+                        bottomPadding: 8
+                        textFormat: Text.PlainText
+                        wrapMode: Text.Wrap
+                        text: AiriRemote.reply
+                        color: Theme.textColor
+                        font { family: "Ubuntu"; pixelSize: 15 }
                     }
 
                     // Calcul (« 12*3 », « sqrt(2) »…) : clic ou Entrée pour copier

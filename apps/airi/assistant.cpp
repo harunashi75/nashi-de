@@ -91,6 +91,7 @@ QString Assistant::perform(const QString &session, const Intent &intent)
     if (!m_actions)
         return tr("Je ne peux pas agir sur le système ici.");
     const ActionResult result = m_actions->run(intent);
+    m_opened = m_opened || result.opened;
     QStringList lines { result.message };
     if (!result.choices.isEmpty()) {
         m_pending = { session, {}, result.choices };
@@ -345,6 +346,25 @@ QString Assistant::send(const QString &id, const QString &text)
     if (!finish(m_store.saveSession(session)))
         return {};
     return session.value("id"_L1).toString();
+}
+
+QVariantMap Assistant::ask(const QString &text)
+{
+    m_opened = false;
+    // Conversation supprimée entre-temps : on en commence une autre
+    QJsonObject session;
+    if (!m_askSession.isEmpty() && !m_store.readSession(m_askSession, &session))
+        m_askSession.clear();
+
+    const QString id = send(m_askSession, text);
+    if (id.isEmpty())
+        return { { u"reply"_s, m_error }, { u"awaiting"_s, false }, { u"opened"_s, false } };
+    m_askSession = id;
+    return {
+        { u"reply"_s, messages(id).last().toMap().value(u"content"_s) },
+        { u"awaiting"_s, m_pending.session == id },
+        { u"opened"_s, m_opened },
+    };
 }
 
 bool Assistant::rename(const QString &id, const QString &title)

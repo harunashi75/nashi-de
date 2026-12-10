@@ -19,6 +19,9 @@ Item {
     property var recentApps: []
     property var sections: []
     readonly property bool searching: searchInput.text.trim() !== ""
+    // Résultats d'applications branchés seulement pendant une recherche :
+    // vider le champ ne recrée pas toute la liste (lag à la réouverture)
+    property bool listApps: false
     // La barre seule reste à l'écran tant qu'on n'a rien demandé ; toutes
     // les applications s'ouvrent en écrivant « apps », comme dans la maquette
     readonly property bool showAllApps: /^(apps|applications|toutes les apps|tout|menu|lanceur|launcher|all apps)$/.test(simplify(searchInput.text.trim()))
@@ -527,7 +530,6 @@ Item {
         browser.contentY = 0
         searchInput.text = ""
         searchInput.text = text ?? ""
-        AppFilterModel.searchText = searchInput.text
         LauncherSearch.searchFiles(launcherRoot.fileQuery)
         selected = 0
         results.contentY = 0
@@ -593,7 +595,10 @@ Item {
             }
 
             onTextChanged: {
-                AppFilterModel.searchText = text
+                const typed = text.trim() !== ""
+                if (typed)
+                    AppFilterModel.searchText = text
+                launcherRoot.listApps = typed
                 launcherRoot.pendingAction = ""
                 launcherRoot.copied = false
                 launcherRoot.selected = 0
@@ -874,7 +879,7 @@ Item {
                     Repeater {
                         id: appResults
 
-                        model: AppFilterModel
+                        model: launcherRoot.listApps ? AppFilterModel : null
 
                         delegate: ResultRow {
                             id: appRow

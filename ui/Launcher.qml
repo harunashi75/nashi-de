@@ -19,6 +19,9 @@ Rectangle {
     property var recentApps: []
     property var sections: []
     readonly property bool searching: searchInput.text.trim() !== ""
+    // Résultats d'applications branchés seulement pendant une recherche :
+    // vider le champ ne recrée pas toute la liste (lag à la réouverture)
+    property bool listApps: false
 
     readonly property string query: searchInput.text.trim()
     readonly property string calculation: searching ? LauncherSearch.calculate(query) : ""
@@ -270,7 +273,6 @@ Rectangle {
         sections = AppListModel.sections()
         browser.contentY = 0
         searchInput.text = ""
-        AppFilterModel.searchText = ""
         LauncherSearch.searchFiles("")
         results.contentY = 0
         searchInput.forceActiveFocus()
@@ -316,7 +318,10 @@ Rectangle {
             }
 
             onTextChanged: {
-                AppFilterModel.searchText = text
+                const typed = text.trim() !== ""
+                if (typed)
+                    AppFilterModel.searchText = text
+                launcherRoot.listApps = typed
                 launcherRoot.pendingAction = ""
                 launcherRoot.copied = false
                 fileTimer.restart()
@@ -580,7 +585,7 @@ Rectangle {
                         Repeater {
                             id: appResults
 
-                            model: AppFilterModel
+                            model: launcherRoot.listApps ? AppFilterModel : null
 
                             delegate: AppTile {
                                 id: resultTile

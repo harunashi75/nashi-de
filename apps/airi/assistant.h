@@ -1,0 +1,61 @@
+#pragma once
+
+#include "airistore.h"
+
+#include <QObject>
+#include <QVariantList>
+#include <QVariantMap>
+
+// Ce que l'interface demande à Airi : conversations, commandes,
+// mémoire, import et export. Sans modèle de langage : les réponses
+// viennent de phrases écrites d'avance.
+class Assistant : public QObject
+{
+    Q_OBJECT
+    // Change à chaque écriture : les listes QML se relisent
+    Q_PROPERTY(int revision READ revision NOTIFY changed)
+    Q_PROPERTY(QString error READ error NOTIFY changed)
+    Q_PROPERTY(QString name READ name NOTIFY changed)
+
+public:
+    static constexpr int MaxMessageLength = 8000;
+    static constexpr int MaxSavedMessages = 1000;
+
+    explicit Assistant(const QString &directory, QObject *parent = nullptr);
+
+    int revision() const { return m_revision; }
+    QString error() const { return m_error; }
+    QString name();
+
+    Q_INVOKABLE QVariantList sessions(const QString &query = {});
+    Q_INVOKABLE QVariantList messages(const QString &id);
+    // Identifiant vide : nouvelle conversation. Rend l'identifiant, ou
+    // une chaîne vide si rien n'a été enregistré (voir error)
+    Q_INVOKABLE QString send(const QString &id, const QString &text);
+    Q_INVOKABLE bool rename(const QString &id, const QString &title);
+    Q_INVOKABLE bool remove(const QString &id);
+
+    Q_INVOKABLE QStringList facts();
+    Q_INVOKABLE bool addFact(const QString &fact);
+    Q_INVOKABLE bool removeFact(int index);
+
+    Q_INVOKABLE bool exportTo(const QString &path);
+    // Fichier d'export ou ancien dossier. { error } en cas d'échec
+    Q_INVOKABLE QVariantMap previewImport(const QString &path);
+    Q_INVOKABLE QVariantMap importFrom(const QString &path, bool includeProfile);
+
+signals:
+    void changed();
+
+private:
+    bool finish(bool ok);
+    bool load(const QString &path, QJsonObject *bundle);
+    QString userName();
+    QString reply(const QString &text);
+    // Faux et message dans *error si la commande est refusée
+    bool command(QJsonObject &session, const QString &text, QString *answer, QString *error);
+
+    AiriStore m_store;
+    QString m_error;
+    int m_revision = 0;
+};

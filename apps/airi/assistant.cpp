@@ -1,0 +1,348 @@
+#include "assistant.h"
+
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QJsonDocument>
+#include <QSaveFile>
+
+using namespace Qt::StringLiterals;
+
+namespace {
+
+// Titres donnés par défaut, y compris par Airi Mini
+bool isDefaultTitle(const QString &title)
+{
+    return title == "Nouvelle conversation"_L1 || title == "New conversation"_L1
+        || title == AiriStore::newSession().value("title"_L1).toString();
+}
+
+// « retiens ceci : … » vaut « /retiens … ». Vide : message ordinaire
+QString asCommand(const QString &text)
+{
+    const qsizetype colon = text.indexOf(u':');
+    if (colon > 0) {
+        const QString head = text.left(colon).trimmed().toCaseFolded();
+        const QString rest = text.mid(colon + 1).trimmed();
+        if (head == "retiens ceci"_L1 || head == "remember this"_L1)
+            return u"/retiens "_s + rest;
+        if (head == "oublie ceci"_L1 || head == "forget this"_L1)
+            return u"/oublie "_s + rest;
+    }
+    return text.startsWith(u'/') ? text : QString();
+}
+
+}
+
+Assistant::Assistant(const QString &directory, QObject *parent)
+    : QObject(parent)
+    , m_store(directory)
+{
+}
+
+bool Assistant::finish(bool ok)
+{
+    m_error = ok ? QString() : m_store.error();
+    ++m_revision;
+    emit changed();
+    return ok;
+}
+
+QString Assistant::name()
+{
+    QJsonObject identity;
+    m_store.readProfile(u"identity"_s, &identity);
+    const QString name = identity.value("name"_L1).toString().trimmed();
+    return name.isEmpty() ? u"Airi"_s : name;
+}
+
+// Profil « nom »/« name », sinon la première façon de l'appeler
+QString Assistant::userName()
+{
+    QJsonObject profile;
+    m_store.readProfile(u"user_profile"_s, &profile);
+    for (const auto key : { "nom"_L1, "name"_L1 }) {
+        const QString name = profile.value(key).toString().trimmed();
+        if (!name.isEmpty())
+            return name;
+    }
+    QJsonObject identity;
+    m_store.readProfile(u"identity"_s, &identity);
+    return identity.value("communication"_L1).toObject()
+        .value("address_user_as"_L1).toArray().first().toString();
+}
+
+QVariantList Assistant::sessions(const QString &query)
+{
+    return m_store.sessions(query).toVariantList();
+}
+
+QVariantList Assistant::messages(const QString &id)
+{
+    QJsonObject session;
+    if (id.isEmpty() || !m_store.readSession(id, &session))
+        return {};
+    return session.value("messages"_L1).toArray().toVariantList();
+}
+
+QString Assistant::reply(const QString &text)
+{
+    const QString greeting = text.toCaseFolded().remove(u'!').remove(u'.').remove(u',').simplified();
+    static const QStringList greetings { u"bonjour"_s, u"salut"_s, u"coucou"_s, u"bonsoir"_s, u"hello"_s, u"hi"_s };
+    const QString user = userName();
+    if (greetings.contains(greeting.section(u' ', 0, 0))) {
+        return user.isEmpty() ? tr("Coucou ! Tape /aide pour voir ce que je sais faire.")
+                              : tr("Coucou %1 ! Tape /aide pour voir ce que je sais faire.").arg(user);
+    }
+    return tr("Je ne comprends pas encore les phrases libres. Pour l’instant, je réponds aux commandes : tape /aide.");
+}
+
+bool Assistant::command(QJsonObject &session, const QString &text, QString *answer, QString *error)
+{
+    const QString word = text.section(u' ', 0, 0).toCaseFolded();
+    const QString argument = text.section(u' ', 1).trimmed();
+    const auto is = [&word](QLatin1StringView french, QLatin1StringView english) {
+        return word == french || word == english;
+    };
+    const auto refuse = [error](const QString &message) {
+        *error = message;
+        return false;
+    };
+
+    if (is("/aide"_L1, "/help"_L1)) {
+        *answer = tr("Commandes disponibles :\n"
+                     "/retiens texte : enregistrer un souvenir\n"
+                     "/souvenirs [page] : consulter les souvenirs, dix par page\n"
+                     "/oublie numéro : supprimer un souvenir (ou son texte exact)\n"
+                     "/activite texte : définir l’activité de cette conversation\n"
+                     "/humeur texte : définir le ton de cette conversation\n"
+                     "/familiarite 0.5 : régler la familiarité, entre 0 et 1\n"
+                     "/sujet texte : ajouter un sujet récurrent\n"
+                     "/moment texte : enregistrer un moment important\n"
+                     "/aide : afficher cette aide");
+        return true;
+    }
+
+    if (is("/souvenirs"_L1, "/memories"_L1)) {
+        bool number = true;
+        const int page = argument.isEmpty() ? 1 : argument.toInt(&number);
+        if (!number || page < 1)
+            return refuse(tr("Indique un numéro de page positif, par exemple /souvenirs 2."));
+        QStringList facts;
+        if (!m_store.facts(&facts))
+            return refuse(m_store.error());
+        if (facts.isEmpty()) {
+            *answer = tr("Aucun souvenir enregistré.");
+            return true;
+        }
+        const int pages = (facts.size() + 9) / 10;
+        if (page > pages)
+            return refuse(tr("Page inexistante. Choisis une page de 1 à %1.").arg(pages));
+        QStringList lines { tr("Souvenirs enregistrés (page %1/%2) :").arg(page).arg(pages) };
+        for (int i = (page - 1) * 10; i < qMin<qsizetype>(page * 10, facts.size()); ++i)
+            lines.append(u"%1. %2"_s.arg(QString::number(i + 1), facts.at(i)));
+        *answer = lines.join(u'\n');
+        return true;
+    }
+
+    if (is("/retiens"_L1, "/remember"_L1)) {
+        if (!m_store.addFact(argument))
+            return refuse(m_store.error());
+        *answer = tr("Souvenir enregistré : %1").arg(argument);
+        return true;
+    }
+
+    if (is("/oublie"_L1, "/forget"_L1)) {
+        if (argument.isEmpty())
+            return refuse(tr("Indique le numéro du souvenir (voir /souvenirs) ou son texte exact."));
+        QStringList facts;
+        if (!m_store.facts(&facts))
+            return refuse(m_store.error());
+        bool number = false;
+        int index = argument.toInt(&number) - 1;
+        if (!number)
+            index = facts.indexOf(argument);
+        if (index < 0 || index >= facts.size())
+            return refuse(tr("Ce souvenir n’existe pas."));
+        if (!m_store.removeFactAt(index))
+            return refuse(m_store.error());
+        *answer = tr("Souvenir supprimé : %1").arg(facts.at(index));
+        return true;
+    }
+
+    const bool activity = is("/activite"_L1, "/activity"_L1);
+    if (activity || is("/humeur"_L1, "/mood"_L1)) {
+        const int limit = activity ? 500 : 100;
+        if (argument.size() > limit)
+            return refuse(tr("Valeur limitée à %1 caractères.").arg(limit));
+        session.insert(activity ? u"activity"_s : u"mood"_s, argument);
+        *answer = activity ? tr("Activité mise à jour.") : tr("Ton de conversation mis à jour.");
+        return true;
+    }
+
+    const bool familiarity = is("/familiarite"_L1, "/familiarity"_L1);
+    const bool topic = is("/sujet"_L1, "/topic"_L1);
+    if (familiarity || topic || word == "/moment"_L1) {
+        QJsonObject relationship;
+        if (!m_store.readProfile(u"relationship"_s, &relationship))
+            return refuse(m_store.error());
+        if (familiarity) {
+            bool number = false;
+            const double value = QString(argument).replace(u',', u'.').toDouble(&number);
+            if (!number || !(value >= 0 && value <= 1))
+                return refuse(tr("Indique un nombre entre 0 et 1."));
+            relationship.insert(u"familiarity"_s, value);
+        } else {
+            if (argument.isEmpty() || argument.size() > 500)
+                return refuse(tr("Indique un texte de 1 à 500 caractères."));
+            const QString key = topic ? u"recurring_topics"_s : u"important_moments"_s;
+            QJsonArray values = relationship.value(key).toArray();
+            if (!values.contains(argument)) {
+                if (values.size() >= 50)
+                    return refuse(tr("Limite de 50 éléments atteinte."));
+                values.append(argument);
+            }
+            relationship.insert(key, values);
+        }
+        if (!m_store.writeProfile(u"relationship"_s, relationship))
+            return refuse(m_store.error());
+        *answer = tr("Relation mise à jour selon ta demande.");
+        return true;
+    }
+
+    return refuse(tr("Commande inconnue. Tape /aide pour voir les commandes."));
+}
+
+QString Assistant::send(const QString &id, const QString &text)
+{
+    const QString message = text.trimmed();
+    if (message.isEmpty() || message.size() > MaxMessageLength) {
+        m_error = tr("Le message doit contenir entre 1 et %1 caractères.").arg(MaxMessageLength);
+        emit changed();
+        return {};
+    }
+
+    QJsonObject session = AiriStore::newSession();
+    if (!id.isEmpty() && !m_store.readSession(id, &session)) {
+        finish(false);
+        return {};
+    }
+
+    const QString typed = asCommand(message);
+    QString answer;
+    if (typed.isEmpty()) {
+        answer = reply(message);
+        if (isDefaultTitle(session.value("title"_L1).toString()))
+            session.insert(u"title"_s, message.simplified().left(60));
+    } else {
+        QString refused;
+        if (!command(session, typed, &answer, &refused)) {
+            m_error = refused;
+            emit changed();
+            return {};
+        }
+    }
+
+    const QString kind = typed.isEmpty() ? u"chat"_s : u"command"_s;
+    QJsonArray messages = session.value("messages"_L1).toArray();
+    for (const auto &[role, content] : { std::pair { u"user"_s, message }, std::pair { u"assistant"_s, answer } }) {
+        messages.append(QJsonObject { { u"role"_s, role }, { u"content"_s, content },
+            { u"kind"_s, kind }, { u"interrupted"_s, false } });
+    }
+    int dropped = 0;
+    while (messages.size() > MaxSavedMessages) {
+        messages.removeFirst();
+        ++dropped;
+    }
+    session.insert(u"messages"_s, messages);
+    session.insert(u"summary_upto"_s, qMax(0, session.value("summary_upto"_L1).toInt() - dropped));
+
+    if (!finish(m_store.saveSession(session)))
+        return {};
+    return session.value("id"_L1).toString();
+}
+
+bool Assistant::rename(const QString &id, const QString &title)
+{
+    const QString clean = title.simplified();
+    if (clean.isEmpty() || clean.size() > 120) {
+        m_error = tr("Le titre doit contenir entre 1 et 120 caractères.");
+        emit changed();
+        return false;
+    }
+    QJsonObject session;
+    if (!m_store.readSession(id, &session))
+        return finish(false);
+    session.insert(u"title"_s, clean);
+    return finish(m_store.saveSession(session));
+}
+
+bool Assistant::remove(const QString &id)
+{
+    return finish(m_store.deleteSession(id));
+}
+
+QStringList Assistant::facts()
+{
+    QStringList list;
+    m_store.facts(&list);
+    return list;
+}
+
+bool Assistant::addFact(const QString &fact)
+{
+    return finish(m_store.addFact(fact));
+}
+
+bool Assistant::removeFact(int index)
+{
+    return finish(m_store.removeFactAt(index));
+}
+
+bool Assistant::exportTo(const QString &path)
+{
+    QJsonObject bundle;
+    if (!m_store.exportBundle(&bundle))
+        return finish(false);
+    QSaveFile file(path);
+    if (file.open(QIODevice::WriteOnly)) {
+        // Données personnelles : lisibles par leur seul propriétaire
+        file.setPermissions(QFile::ReadOwner | QFile::WriteOwner);
+        file.write(QJsonDocument(bundle).toJson());
+        if (file.commit()) {
+            finish(true);
+            return true;
+        }
+    }
+    m_error = tr("Sauvegarde impossible : %1").arg(path);
+    emit changed();
+    return false;
+}
+
+bool Assistant::load(const QString &path, QJsonObject *bundle)
+{
+    if (QFileInfo(path).isDir())
+        return m_store.bundleFromFolder(path, bundle);
+    QFile file(path);
+    if (file.open(QIODevice::ReadOnly))
+        *bundle = QJsonDocument::fromJson(file.readAll()).object();
+    return true;
+}
+
+QVariantMap Assistant::previewImport(const QString &path)
+{
+    QJsonObject bundle;
+    QJsonObject preview;
+    if (!load(path, &bundle) || !m_store.previewImport(bundle, &preview))
+        return { { u"error"_s, m_store.error() } };
+    return preview.toVariantMap();
+}
+
+QVariantMap Assistant::importFrom(const QString &path, bool includeProfile)
+{
+    QJsonObject bundle;
+    QJsonObject report;
+    const bool ok = load(path, &bundle) && m_store.importBundle(bundle, includeProfile, &report);
+    finish(ok);
+    return ok ? report.toVariantMap() : QVariantMap { { u"error"_s, m_store.error() } };
+}

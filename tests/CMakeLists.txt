@@ -392,3 +392,8 @@ add_executable(tst_workspacenames tst_workspacenames.cpp
 target_include_directories(tst_workspacenames PRIVATE ${PROJECT_SOURCE_DIR}/src)
 target_link_libraries(tst_workspacenames PRIVATE Qt6::Test Qt6::DBus)
 add_test(NAME workspacenames COMMAND tst_workspacenames)
+
+add_executable(tst_airi tst_airi.cpp)
+target_link_libraries(tst_airi PRIVATE nashi-airi-logic Qt6::Test)
+add_test(NAME airi COMMAND tst_airi)
+set_tests_properties(airi PROPERTIES ENVIRONMENT "LC_ALL=C.UTF-8")

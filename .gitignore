@@ -13,3 +13,6 @@ design/
 
 # Cache de Python (générateur du thème d'icônes)
 __pycache__/
+
+# Ancienne Airi Mini : référence locale avec des données personnelles
+airi-native/

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Airi
+GenericName=Assistant
+GenericName[fr]=Assistante
+Comment=Your local assistant
+Comment[fr]=Ton assistante locale
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-airi
+Icon=org.nashi.Airi
+Categories=Utility;Qt;
+Keywords=airi;assistant;memory;
+Keywords[fr]=airi;assistante;mémoire;
+StartupWMClass=nashi-airi

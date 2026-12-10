@@ -480,6 +480,23 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
 - [ ] Mesurer la mémoire et le démarrage du bureau complet
 - [ ] Numéros de version et journal des changements
 
+## Airi : assistante native
+
+Migration d'Airi Mini (Python, Electron, GGUF) en C++/Qt 6 (`apps/airi`),
+locale et sans modèle de langage obligatoire.
+
+- [x] **[+]** Phase 1, fondations : application `nashi-airi` sur NashiKit,
+      conversations, mémoire, commandes, import et export compatibles avec
+      Airi Mini — 2026-12-09
+- [ ] **[T]** Reprise de ses vraies données et usage dans la session
+- [ ] **[+]** Phase 2 : moteur d'intentions et d'actions en C++, partagé avec
+      la barre « Demande » (remplace `intents.js`), personnalité en phrases
+- [ ] **[·]** Phase 3 : service D-Bus et systemd, Pulse, Réglages, paquet
+- [ ] **[·]** Phase 4 : voix locale
+- [ ] **[·]** Phase 6 : `llama.cpp` en extension facultative
+
+---
+
 ## Journal
 
 Retours dans Plasma, problèmes rencontrés, décisions.

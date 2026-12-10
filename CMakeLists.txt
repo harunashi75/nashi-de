@@ -572,6 +572,7 @@ add_subdirectory(apps/disks)
 add_subdirectory(apps/usb)
 add_subdirectory(apps/install)
 add_subdirectory(apps/greeter)
+add_subdirectory(apps/airi)
 
 # Lecteur PDF : seulement si le module Qt PDF est installé
 find_package(Qt6 OPTIONAL_COMPONENTS Pdf)

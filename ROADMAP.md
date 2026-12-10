@@ -403,6 +403,8 @@ les réécrire coûterait très cher. Certains peuvent tirer des paquets Plasma.
             écran dans les deux styles)
       - [ ] **[T]** Bascule panneau Vision/barre classique dans la session,
             avec des icônes de zone de notification et des fenêtres ouvertes
+      - [x] Le dock garde son lanceur d'origine (`Launcher.qml`), la barre
+            « Demande » est à part (`AskBar.qml`) — 2026-12-09
       - [x] Barre « Demande » séparée du lanceur : seule la barre reste à
             l'écran tant qu'on n'a rien demandé, « apps » ouvre toutes les
             applications ; avec le dock, le lanceur montre les applications

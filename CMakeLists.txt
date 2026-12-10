@@ -231,6 +231,7 @@ qt_add_qml_module(nashi-desktop
         ui/DockItem.qml
         ui/DockMenu.qml
         ui/Launcher.qml
+        ui/AskBar.qml
         ui/launcher/AppTile.qml
         ui/home/HomeView.qml
         ui/home/HomeCard.qml

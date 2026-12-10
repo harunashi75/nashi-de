@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fr" sourcelanguage="fr">
 <context>
+    <name>AskBar</name>
+    <message numerus="yes">
+        <location filename="../ui/AskBar.qml" line="912"/>
+        <source>%n fenêtre(s)</source>
+        <translation>
+            <numerusform>%n fenêtre</numerusform>
+            <numerusform>%n fenêtres</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>HomeView</name>
     <message numerus="yes">
         <location filename="../ui/home/HomeView.qml" line="62"/>
@@ -31,11 +42,18 @@
 <context>
     <name>Launcher</name>
     <message numerus="yes">
-        <location filename="../ui/Launcher.qml" line="917"/>
         <source>%n fenêtre(s)</source>
-        <translation>
+        <translation type="vanished">
             <numerusform>%n fenêtre</numerusform>
             <numerusform>%n fenêtres</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../ui/Launcher.qml" line="369"/>
+        <source>%n app(s)</source>
+        <translation>
+            <numerusform>%n app</numerusform>
+            <numerusform>%n apps</numerusform>
         </translation>
     </message>
 </context>

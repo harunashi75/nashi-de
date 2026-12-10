@@ -13,11 +13,18 @@ used every day, but expect rough edges. Open an issue if you hit one.
 
 ## What is in it
 
-**Nashi DE**, the desktop: a top bar, a dock, an app launcher with search and
-calculator, quick panels (calendar, workspaces, clipboard history, session),
-notifications, a lock screen, a login screen (on top of `greetd`), a boot
-splash, an Alt+Tab switcher and touchpad gestures. KWin scripts bridge the
-shell to the compositor.
+**Nashi DE**, the desktop:
+
+- an **ask bar** to open apps, search files, calculate or just ask ("volume 30",
+  "page 3", "remind me…"), or a classic dock and launcher if you prefer;
+- a slim top panel (or a classic top bar) and **Pulse**, one panel for sliders,
+  switches, battery, updates, tray icons and the session;
+- named workspaces, notifications, clipboard history, an Alt+Tab switcher and
+  touchpad gestures;
+- a lock screen with a "while you were away" summary, a login screen (on top of
+  `greetd`) and a boot splash.
+
+KWin scripts bridge the shell to the compositor.
 
 **Apps**, all written for Nashi (no KDE or GNOME app is wrapped):
 
@@ -32,6 +39,8 @@ shell to the compositor.
 | Archive | Open, extract and create archives |
 | Disks, USB | Mount, format and partition disks; write an ISO to a key |
 | Monitor | Processor, memory and processes |
+| Torrent | Download magnet links and torrent files |
+| Airi | A local assistant behind the ask bar, in English and French; no language model, nothing sent online |
 | Shot | Screenshots of the screen, a window or an area |
 | Install | Installs Nashi OS on a disk, from the live key |
 
@@ -125,8 +134,8 @@ Run the tests with `ctest --test-dir build`. They run without a display.
 
 ## Status and plans
 
-[ROADMAP.md](ROADMAP.md) (in French) is the working list: what is done, what
-was tested on real hardware, and what is next. Next up: testing the new ISO
+[ROADMAP.md](ROADMAP.md) (in French) is the working list: what is left to do
+and to test on real hardware, then what is done. Next up: testing the new ISO
 on real hardware, signing the packages, accessibility, and measuring startup
 and memory.
 

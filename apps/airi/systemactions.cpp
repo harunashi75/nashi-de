@@ -26,6 +26,11 @@ QString homeRelative(const QString &path)
     return path.startsWith(home) ? u'~' + path.mid(home.size()) : path;
 }
 
+ActionResult failure(const QString &message)
+{
+    return { message, {}, false, true };
+}
+
 }
 
 ActionResult SystemActions::run(const Intent &intent)
@@ -47,7 +52,7 @@ ActionResult SystemActions::run(const Intent &intent)
     }
     if (kind.startsWith("brightness"_L1)) {
         if (!m_display.brightnessAvailable())
-            return { tr("Je ne peux pas régler la luminosité de cet écran.") };
+            return failure(tr("Je ne peux pas régler la luminosité de cet écran."));
         const int level = qBound(5, kind == "brightness"_L1 ? value.toInt()
             : m_display.brightness() + (kind == "brightness.up"_L1 ? Step : -Step), 100);
         m_display.setBrightness(level);
@@ -55,7 +60,7 @@ ActionResult SystemActions::run(const Intent &intent)
     }
     if (kind == "wifi.on"_L1 || kind == "wifi.off"_L1 || kind == "wifi"_L1) {
         if (!m_network.wifiAvailable())
-            return { tr("Il n’y a pas de Wi-Fi sur cet ordinateur.") };
+            return failure(tr("Il n’y a pas de Wi-Fi sur cet ordinateur."));
         if (kind == "wifi"_L1)
             return { m_network.wifiEnabled() ? tr("Le Wi-Fi est activé.") : tr("Le Wi-Fi est désactivé.") };
         const bool on = kind == "wifi.on"_L1;
@@ -64,7 +69,7 @@ ActionResult SystemActions::run(const Intent &intent)
     }
     if (kind.startsWith("bluetooth."_L1)) {
         if (!m_bluetooth.bluetoothAvailable())
-            return { tr("Il n’y a pas de Bluetooth disponible.") };
+            return failure(tr("Il n’y a pas de Bluetooth disponible."));
         const bool on = kind == "bluetooth.on"_L1;
         m_bluetooth.setBluetoothEnabled(on);
         return { on ? tr("Bluetooth activé.") : tr("Bluetooth désactivé.") };
@@ -88,7 +93,7 @@ ActionResult SystemActions::run(const Intent &intent)
     }
     if (kind == "playpause"_L1 || kind.startsWith("media."_L1)) {
         if (m_media.player().value(u"name"_s).toString().isEmpty())
-            return { tr("Aucun lecteur en cours.") };
+            return failure(tr("Aucun lecteur en cours."));
         if (kind == "playpause"_L1)
             m_media.playPause();
         else if (kind == "media.next"_L1)
@@ -102,7 +107,7 @@ ActionResult SystemActions::run(const Intent &intent)
             : kind == "session.suspend"_L1 ? m_power.canSuspend()
             : kind == "session.reboot"_L1 ? m_power.canReboot() : m_power.canPowerOff();
         if (!possible)
-            return { tr("Le système ne me permet pas de le faire.") };
+            return failure(tr("Le système ne me permet pas de le faire."));
         if (kind == "session.lock"_L1) {
             m_power.lock();
             return { tr("Session verrouillée.") };
@@ -130,7 +135,7 @@ ActionResult SystemActions::run(const Intent &intent)
                 return { tr("Direction « %1 ».").arg(names.at(i)) };
             }
         }
-        return { tr("Je ne trouve pas d’espace « %1 ».").arg(value) };
+        return failure(tr("Je ne trouve pas d’espace « %1 ».").arg(value));
     }
     if (kind == "folder.open"_L1) {
         const auto location = value == "downloads"_L1 ? QStandardPaths::DownloadLocation
@@ -141,7 +146,7 @@ ActionResult SystemActions::run(const Intent &intent)
             : value == "desktop"_L1 ? QStandardPaths::DesktopLocation : QStandardPaths::HomeLocation;
         const QString path = QStandardPaths::writableLocation(location);
         if (!QDesktopServices::openUrl(QUrl::fromLocalFile(path)))
-            return { tr("Impossible d’ouvrir %1.").arg(homeRelative(path)) };
+            return failure(tr("Impossible d’ouvrir %1.").arg(homeRelative(path)));
         return { tr("J’ouvre %1.").arg(homeRelative(path)), {}, true };
     }
     if (kind == "app.open"_L1)
@@ -149,7 +154,7 @@ ActionResult SystemActions::run(const Intent &intent)
     if (kind == "app.id"_L1)
         return launch(value);
     if (kind == "app.close"_L1)
-        return { tr("Je ne sais pas encore fermer les applications.") };
+        return failure(tr("Je ne sais pas encore fermer les applications."));
     if (kind == "files.find"_L1)
         return findFiles(value);
     if (kind == "capture"_L1) {
@@ -157,7 +162,7 @@ ActionResult SystemActions::run(const Intent &intent)
             : value == "window"_L1 ? QStringList { u"-u"_s } : QStringList { u"-b"_s, u"-f"_s };
         const QString shot = QStandardPaths::findExecutable(u"nashi-shot"_s);
         if (shot.isEmpty() || !QProcess::startDetached(shot, arguments))
-            return { tr("Nashi Capture est introuvable.") };
+            return failure(tr("Nashi Capture est introuvable."));
         return { tr("Capture lancée."), {}, true };
     }
     if (kind == "time"_L1) {
@@ -165,14 +170,14 @@ ActionResult SystemActions::run(const Intent &intent)
         return { tr("Il est %1, nous sommes %2.").arg(QLocale().toString(now.time(), u"HH:mm"_s),
             QLocale().toString(now.date(), u"dddd d MMMM"_s)) };
     }
-    return { tr("Pour ça, passe par la barre « Demande » : je ne sais pas encore le faire ici.") };
+    return failure(tr("Pour ça, passe par la barre « Demande » : je ne sais pas encore le faire ici."));
 }
 
 ActionResult SystemActions::launch(const QString &desktopId)
 {
     const KService::Ptr service = KService::serviceByDesktopName(desktopId);
     if (!service)
-        return { tr("Je ne trouve plus cette application.") };
+        return failure(tr("Je ne trouve plus cette application."));
     (new KIO::ApplicationLauncherJob(service))->start();
     return { tr("J’ouvre %1.").arg(service->name()), {}, true };
 }
@@ -211,7 +216,7 @@ ActionResult SystemActions::openApplication(const QString &name)
             result.choices.append({ service->desktopEntryName(), service->name() });
         return result;
     }
-    return { tr("Je ne trouve pas d’application « %1 ».").arg(name) };
+    return failure(tr("Je ne trouve pas d’application « %1 ».").arg(name));
 }
 
 ActionResult SystemActions::findFiles(const QString &query)
@@ -220,7 +225,7 @@ ActionResult SystemActions::findFiles(const QString &query)
         + u"/recently-used.xbel"_s;
     const QStringList paths = LauncherSearch::findFiles(QDir::homePath(), recent, query, 8);
     if (paths.isEmpty())
-        return { tr("Aucun fichier trouvé pour « %1 ».").arg(query) };
+        return failure(tr("Aucun fichier trouvé pour « %1 ».").arg(query));
     QStringList lines { tr("Voici ce que j’ai trouvé :") };
     for (const QString &path : paths)
         lines.append(homeRelative(path));

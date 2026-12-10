@@ -86,11 +86,29 @@ QVariantList Assistant::messages(const QString &id)
     return session.value("messages"_L1).toArray().toVariantList();
 }
 
-QString Assistant::perform(const QString &session, const Intent &intent)
+Voice::Character Assistant::character()
+{
+    // Absents ou illisibles : Airi reste sobre
+    QJsonObject personality;
+    QJsonObject mood;
+    QJsonObject relationship;
+    m_store.readProfile(u"personality"_s, &personality);
+    m_store.readProfile(u"mood"_s, &mood);
+    m_store.readProfile(u"relationship"_s, &relationship);
+    Voice::Character result = Voice::character(personality, mood, relationship);
+    result.sessionMood = m_sessionMood;
+    result.user = userName();
+    result.name = name();
+    return result;
+}
+
+QString Assistant::perform(const QString &session, const Intent &intent, bool *failed)
 {
     if (!m_actions)
         return tr("Je ne peux pas agir sur le système ici.");
     const ActionResult result = m_actions->run(intent);
+    if (failed)
+        *failed = result.failed;
     m_opened = m_opened || result.opened;
     QStringList lines { result.message };
     if (!result.choices.isEmpty()) {
@@ -104,7 +122,7 @@ QString Assistant::perform(const QString &session, const Intent &intent)
 QString Assistant::reply(const QString &session, const QString &text)
 {
     const QString folded = IntentEngine::fold(text).remove(u'!').remove(u'.').remove(u',').simplified();
-    const QString user = userName();
+    const Voice::Character self = character();
 
     // Réponse à une question d'Airi. Toute autre phrase l'abandonne
     const Pending pending = m_pending.session == session ? m_pending : Pending();
@@ -119,7 +137,7 @@ QString Assistant::reply(const QString &session, const QString &text)
             return answers.join(u'\n');
         }
         if (no.contains(folded))
-            return tr("D’accord, je ne fais rien.");
+            return m_voice.say(u"cancelled"_s, self);
     }
     if (!pending.choices.isEmpty()) {
         bool number = false;
@@ -137,18 +155,25 @@ QString Assistant::reply(const QString &session, const QString &text)
         if (greetings.contains(folded.section(u' ', 0, 0)))
             intents = { { u"greet"_s, {} } };
         else
-            return tr("Je n’ai pas compris. Essaie « ouvre le terminal » ou « mets le volume à 30 », ou tape /aide.");
+            return m_voice.say(u"unknown"_s, self) + u' '
+                + tr("Essaie « ouvre le terminal » ou « mets le volume à 30 », ou tape /aide.");
     }
 
     QStringList answers;
+    bool flourished = false;
     for (Intent intent : std::as_const(intents)) {
-        if (intent.kind == "greet"_L1) {
-            answers.append(user.isEmpty() ? tr("Coucou ! Qu’est-ce que je peux faire pour toi ?")
-                : tr("Coucou %1 ! Qu’est-ce que je peux faire pour toi ?").arg(user));
+        // La conversation : une phrase, rien à faire sur le système
+        if (intent.kind == "greet"_L1 || intent.kind == "thanks"_L1) {
+            answers.append(m_voice.say(intent.kind, self));
             continue;
         }
-        if (intent.kind == "thanks"_L1) {
-            answers.append(tr("Avec plaisir !"));
+        if (intent.kind == "talk.help"_L1) {
+            answers.append(tr("Je peux ouvrir tes applications et tes dossiers, régler le son, la luminosité "
+                              "ou le thème, chercher des fichiers et retenir ce que tu me confies. Tape /aide pour les commandes."));
+            continue;
+        }
+        if (intent.kind.startsWith("talk."_L1)) {
+            answers.append(m_voice.say(intent.kind.mid(5), self));
             continue;
         }
 
@@ -176,7 +201,16 @@ QString Assistant::reply(const QString &session, const QString &text)
                 : tr("Tu veux bien toucher à la session ? (oui / non)"));
             continue;
         }
-        answers.append(perform(session, intent));
+        bool failed = false;
+        const QString answer = perform(session, intent, &failed);
+        // Au plus une petite phrase par réponse
+        if (!flourished) {
+            const QString extra = m_voice.flourish(failed, self);
+            flourished = !extra.isEmpty();
+            answers.append(flourished ? extra + u' ' + answer : answer);
+        } else {
+            answers.append(answer);
+        }
     }
     return answers.join(u'\n');
 }
@@ -317,6 +351,7 @@ QString Assistant::send(const QString &id, const QString &text)
     const QString typed = asCommand(message);
     QString answer;
     if (typed.isEmpty()) {
+        m_sessionMood = session.value("mood"_L1).toString();
         answer = reply(session.value("id"_L1).toString(), message);
         if (isDefaultTitle(session.value("title"_L1).toString()))
             session.insert(u"title"_s, message.simplified().left(60));

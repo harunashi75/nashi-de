@@ -10,10 +10,15 @@ qt_add_resources(nashi-intents "nashi_intents"
 )
 
 # Données et commandes d'Airi, partagées avec les tests
-add_library(nashi-airi-logic STATIC airistore.h airistore.cpp actions.h assistant.h assistant.cpp airiservice.h airiservice.cpp)
+add_library(nashi-airi-logic STATIC airistore.h airistore.cpp actions.h assistant.h assistant.cpp airiservice.h airiservice.cpp voice.h voice.cpp)
 target_include_directories(nashi-airi-logic PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_features(nashi-airi-logic PUBLIC cxx_std_20)
 target_link_libraries(nashi-airi-logic PUBLIC Qt6::Core nashi-intents)
+qt_add_resources(nashi-airi-logic "nashi_voice"
+    PREFIX "/nashi/voice"
+    BASE voice
+    FILES voice/fr.json voice/en.json
+)
 
 qt_add_executable(nashi-airi main.cpp systemactions.h systemactions.cpp)
 

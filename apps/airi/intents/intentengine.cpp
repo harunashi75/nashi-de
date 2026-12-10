@@ -117,6 +117,7 @@ void IntentEngine::load(const QString &path)
         rule.map = object.value("map"_L1).toString();
         rule.raw = object.value("raw"_L1).toBool();
         rule.fallback = object.value("fallback"_L1).toBool();
+        rule.urgent = object.value("urgent"_L1).toBool();
         rule.minimum = object.value("min"_L1).toInt(-1);
         rule.maximum = object.value("max"_L1).toInt(-1);
         if (!rule.pattern.isValid()) {
@@ -244,6 +245,11 @@ QString IntentEngine::correct(const QString &text) const
 
 QList<Intent> IntentEngine::analyze(const QString &text) const
 {
+    const QString whole = fold(text.simplified().normalized(QString::NormalizationForm_C));
+    for (const Rule &rule : m_rules) {
+        if (rule.urgent && rule.pattern.match(whole).hasMatch())
+            return { { rule.kind, {}, false } };
+    }
     if (text.size() > MaxLength)
         return {};
     const QString clean = strip(text.simplified().normalized(QString::NormalizationForm_C));

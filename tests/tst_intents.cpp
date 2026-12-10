@@ -101,6 +101,11 @@ private slots:
         QTest::newRow("éteindre le son") << u"éteins le son"_s << u"mute.on:"_s;
         QTest::newRow("éteindre le pc") << u"éteins l’ordinateur"_s << u"session.poweroff:"_s;
         QTest::newRow("contexte") << u"mets plutôt 40"_s << u"again.value:40"_s;
+        QTest::newRow("saluer et demander") << u"Bonjour, comment ça va ?"_s << u"greet: talk.how:"_s;
+        QTest::newRow("fatigue") << u"je suis très fatiguée"_s << u"talk.tired:"_s;
+        QTest::newRow("détresse") << u"franchement j'ai envie de mourir, voilà"_s << u"talk.crisis:"_s;
+        QTest::newRow("détresse, anglais") << u"I want to die"_s << u"talk.crisis:"_s;
+        QTest::newRow("recherche, pas détresse") << u"cherche suicide squad"_s << u"files.find:suicide squad"_s;
         QTest::newRow("pas compris") << u"que penses-tu de la pluie"_s << QString();
         QTest::newRow("commande shell") << u"rm -rf ~"_s << QString();
         QTest::newRow("trop long") << QString(u"ouvre "_s + QString(300, u'a')) << QString();

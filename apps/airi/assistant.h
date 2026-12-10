@@ -2,6 +2,7 @@
 
 #include "actions.h"
 #include "airistore.h"
+#include "voice.h"
 
 #include <QObject>
 #include <QVariantList>
@@ -57,7 +58,9 @@ private:
     bool load(const QString &path, QJsonObject *bundle);
     QString userName();
     QString reply(const QString &session, const QString &text);
-    QString perform(const QString &session, const Intent &intent);
+    // *failed : l'action n'a pas abouti
+    QString perform(const QString &session, const Intent &intent, bool *failed = nullptr);
+    Voice::Character character();
     // Faux et message dans *error si la commande est refusée
     bool command(QJsonObject &session, const QString &text, QString *answer, QString *error);
 
@@ -70,6 +73,9 @@ private:
 
     AiriStore m_store;
     IntentEngine m_engine;
+    Voice m_voice;
+    // « /humeur » de la conversation en cours
+    QString m_sessionMood;
     Actions *m_actions = nullptr;
     Pending m_pending;
     // Conversation des demandes venues d'ailleurs

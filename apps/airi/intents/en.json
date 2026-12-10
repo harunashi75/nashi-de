@@ -250,6 +250,55 @@
   {
    "kind": "thanks",
    "pattern": "thanks(?: airi)?|thank you"
+  },
+  {
+   "kind": "talk.crisis",
+   "pattern": ".*\\b(?:i want to die|want to kill myself|going to kill myself|end my life|hurt myself)\\b.*",
+   "urgent": true
+  },
+  {
+   "kind": "talk.how",
+   "pattern": "how are you(?: doing)?|how's it going|and you"
+  },
+  {
+   "kind": "talk.who",
+   "pattern": "who are you|what(?:'s| is) your name"
+  },
+  {
+   "kind": "talk.help",
+   "pattern": "what can you do|help(?: me)?"
+  },
+  {
+   "kind": "talk.tired",
+   "pattern": "(?:i am|i'm|im|i feel) (?:(?:very|so|really|a bit) )?(?:tired|exhausted)"
+  },
+  {
+   "kind": "talk.sad",
+   "pattern": "(?:i am|i'm|im|i feel) (?:(?:very|so|really|a bit) )?(?:sad|stressed|down|lonely|bad)"
+  },
+  {
+   "kind": "talk.happy",
+   "pattern": "(?:i am|i'm|im|i feel) (?:(?:very|so|really) )?(?:happy|glad|proud)|i did it"
+  },
+  {
+   "kind": "talk.night",
+   "pattern": "good night(?: airi)?"
+  },
+  {
+   "kind": "talk.bye",
+   "pattern": "bye|goodbye|see you(?: later)?"
+  },
+  {
+   "kind": "talk.joke",
+   "pattern": "(?:tell me )?a joke|make me laugh"
+  },
+  {
+   "kind": "talk.compliment",
+   "pattern": "(?:you are|you're) (?:(?:so|really) )?(?:great|awesome|the best|cute)|well done"
+  },
+  {
+   "kind": "talk.love",
+   "pattern": "i (?:love|adore) you(?: so much)?"
   }
  ]
 }

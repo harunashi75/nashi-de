@@ -494,8 +494,10 @@ locale et sans modèle de langage obligatoire.
       barre « Demande », et actions système avec confirmation — 2026-12-09
 - [ ] **[T]** Essai des actions dans la session : son, luminosité, Bluetooth,
       Wi-Fi, espaces, verrouillage, veille, extinction
-- [ ] **[+]** Personnalité en phrases (`personality.json` n'influence pas encore
-      les réponses)
+- [x] **[+]** Personnalité en phrases (`apps/airi/voice`), choisies selon
+      `personality`, `mood`, `relationship` et l'heure ; conversation courte
+      et réponse sobre en cas de détresse — 2026-12-09
+- [ ] **[T]** Relire ses phrases à l'usage et les ajuster
 - [ ] **[·]** Fermer des applications, rappels, « prépare mon espace de
       travail » : attendent le service D-Bus
 - [x] **[·]** Phase 3 : service D-Bus `org.nashi.Airi` (démarré à la demande,

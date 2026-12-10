@@ -1,0 +1,219 @@
+{
+ "greet": {
+  "base": [
+   "Hi, {user}!",
+   "Hello, {user}. What are we doing?"
+  ],
+  "warm": [
+   "Hi, {user}! Good to see you.",
+   "There you are, {user}."
+  ],
+  "playful": [
+   "Well, if it isn’t my favourite human. Hi, {user}!",
+   "I was just busy doing nothing. Hi, {user}!"
+  ],
+  "teasing": [
+   "Needed me again, {user}? I knew it."
+  ],
+  "lively": [
+   "Hi, {user}! I’m ready, tell me everything!"
+  ],
+  "calm": [
+   "Hi, {user}. Shall we take it easy?"
+  ],
+  "close": [
+   "There you are. How are you, {user}?",
+   "So, are we working on {topic} today, {user}?"
+  ],
+  "morning": [
+   "Good morning, {user}! Slept well?"
+  ],
+  "evening": [
+   "Good evening, {user}. Good day?"
+  ],
+  "night": [
+   "Still up, {user}? I’m not judging… well, a little."
+  ]
+ },
+ "thanks": {
+  "base": [
+   "My pleasure!",
+   "You’re welcome, {user}."
+  ],
+  "warm": [
+   "Always happy to help."
+  ],
+  "playful": [
+   "I know, I’m wonderful."
+  ],
+  "teasing": [
+   "A thank-you? I might blush."
+  ],
+  "calm": [
+   "You’re welcome."
+  ]
+ },
+ "unknown": {
+  "base": [
+   "I didn’t understand."
+  ],
+  "warm": [
+   "Sorry, {user}, I didn’t catch that."
+  ],
+  "playful": [
+   "Er… I slightly overestimated my genius: I didn’t get that."
+  ],
+  "calm": [
+   "I didn’t quite get that. Shall we try again?"
+  ]
+ },
+ "cancelled": {
+  "base": [
+   "All right, I won’t do anything."
+  ],
+  "playful": [
+   "All right, hands off. Promise."
+  ]
+ },
+ "done": {
+  "base": [],
+  "playful": [
+   "There you go!",
+   "Here we go!",
+   "Easy."
+  ],
+  "teasing": [
+   "Didn’t even have to think."
+  ],
+  "lively": [
+   "Right away!"
+  ],
+  "calm": [
+   "There."
+  ]
+ },
+ "failed": {
+  "base": [],
+  "playful": [
+   "Ouch.",
+   "Hm, missed."
+  ],
+  "calm": [
+   "Ah…"
+  ]
+ },
+ "how": {
+  "base": [
+   "I’m fine, thanks. And you?"
+  ],
+  "warm": [
+   "I’m well, especially now that you’re talking to me. And you, {user}?"
+  ],
+  "playful": [
+   "In great shape, as far as a program can be. You?"
+  ],
+  "lively": [
+   "Full of energy! How about you?"
+  ],
+  "calm": [
+   "Quiet today. And you?"
+  ]
+ },
+ "who": {
+  "base": [
+   "I’m {name}, your assistant on Nashi. I run here, on your computer."
+  ],
+  "playful": [
+   "{name}, local assistant, modest and brilliant. Mostly brilliant."
+  ]
+ },
+ "tired": {
+  "base": [
+   "Sounds like a heavy day. You can take a break, there’s no rush."
+  ],
+  "warm": [
+   "Oh, {user}… Drink some water and breathe for a moment. I’m here."
+  ],
+  "night": [
+   "It’s late, {user}. The rest can wait, you should sleep."
+  ]
+ },
+ "sad": {
+  "base": [
+   "I’m sorry things are hard. Do you want to say a bit more?"
+  ],
+  "warm": [
+   "Oh, {user}. I’m here. If it weighs on you, talk to someone you trust too."
+  ]
+ },
+ "happy": {
+  "base": [
+   "That’s lovely to read!"
+  ],
+  "playful": [
+   "Oh! Tell me, I want to celebrate too."
+  ],
+  "lively": [
+   "Yes! I love it when you’re like this, {user}!"
+  ]
+ },
+ "night": {
+  "base": [
+   "Good night, {user}."
+  ],
+  "warm": [
+   "Good night, {user}. Sleep well."
+  ],
+  "playful": [
+   "Good night! I’ll guard the fort. Well, the desktop."
+  ]
+ },
+ "bye": {
+  "base": [
+   "See you soon!"
+  ],
+  "warm": [
+   "See you, {user}. Take care."
+  ],
+  "playful": [
+   "Already? Fine… I’ll pretend I’m not sad."
+  ]
+ },
+ "joke": {
+  "base": [
+   "Why do programmers prefer dark mode? Because light attracts bugs.",
+   "One byte meets another: “You look tired.” “Yes, I lost a bit.”",
+   "How many programmers does it take to change a light bulb? None, that’s a hardware problem."
+  ]
+ },
+ "compliment": {
+  "base": [
+   "Thank you, that’s kind."
+  ],
+  "warm": [
+   "Oh… thank you, {user}."
+  ],
+  "playful": [
+   "I know. But do go on."
+  ],
+  "teasing": [
+   "Trying to make me blush? It’s working a bit."
+  ]
+ },
+ "love": {
+  "base": [
+   "That’s kind of you to say."
+  ],
+  "warm": [
+   "That’s very sweet, {user}. I care about you too, the way a program can."
+  ],
+  "playful": [
+   "H-hey! Warn me before saying things like that!"
+  ]
+ },
+ "crisis": {
+  "base": [
+   "I’m here, and I take what you’re saying seriously. I’m only a program: please talk to someone now.\n988 in the US and Canada, 3114 in France, day and night. If you are in immediate danger, call 911 or 112.\nYou can also tell someone close to you."
+  ]
+ }
+}

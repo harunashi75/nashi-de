@@ -150,6 +150,58 @@ private slots:
         QCOMPARE(airi.sessions().size(), 1);
     }
 
+    void personality()
+    {
+        const QJsonObject lively = QJsonDocument::fromJson(
+            R"({"traits": {"warmth": 0.9, "playfulness": 0.8, "teasing": 0.7}, "humor": {"enabled": true}})").object();
+        const QTime noon(12, 0);
+        for (const QString &language : { u"fr"_s, u"en"_s }) {
+            Voice voice(language);
+            Voice::Character plain;
+            Voice::Character airi = Voice::character(lively, {}, {});
+
+            // Chaque situation a une phrase, sobre ou non, sans trou
+            for (const QString &situation : { u"greet"_s, u"thanks"_s, u"unknown"_s, u"cancelled"_s, u"how"_s,
+                     u"who"_s, u"tired"_s, u"sad"_s, u"happy"_s, u"night"_s, u"bye"_s, u"joke"_s,
+                     u"compliment"_s, u"love"_s, u"crisis"_s }) {
+                for (const Voice::Character &character : { plain, airi }) {
+                    const QStringList phrases = voice.phrases(situation, character, noon);
+                    QVERIFY2(!phrases.isEmpty(), qPrintable(language + u' ' + situation));
+                    for (const QString &phrase : phrases)
+                        QVERIFY2(!phrase.contains(u'{'), qPrintable(phrase));
+                }
+            }
+            // Le caractère élargit le répertoire ; une détresse ne change pas de ton
+            QVERIFY(voice.phrases(u"greet"_s, airi, noon).size() > voice.phrases(u"greet"_s, plain, noon).size());
+            QCOMPARE(voice.phrases(u"crisis"_s, airi, noon), voice.phrases(u"crisis"_s, plain, noon));
+            QVERIFY(voice.phrases(u"crisis"_s, airi, noon).first().contains(u"3114"_s));
+            // Jamais deux fois de suite la même
+            QString last;
+            for (int i = 0; i < 30; ++i) {
+                const QString phrase = voice.say(u"greet"_s, airi, noon);
+                QVERIFY(phrase != last);
+                last = phrase;
+            }
+            // Sans humour, les actions restent sobres
+            QVERIFY(voice.flourish(false, plain).isEmpty());
+            airi.sessionMood = u"calme"_s;
+            QVERIFY(!Voice::registers(airi, noon).contains(u"playful"_s));
+        }
+    }
+
+    void talkingDoesNothing()
+    {
+        QTemporaryDir dir;
+        FakeActions actions;
+        Assistant airi(dir.path(), &actions);
+        const QString id = airi.send({}, u"bonjour, comment ça va ?"_s);
+        QCOMPARE(airi.messages(id).last().toMap().value(u"content"_s).toString().count(u'\n'), 1);
+        airi.send(id, u"je suis très fatiguée"_s);
+        airi.send(id, u"i want to die"_s);
+        QVERIFY(airi.messages(id).last().toMap().value(u"content"_s).toString().contains(u"988"_s));
+        QVERIFY(actions.done.isEmpty());
+    }
+
     void unreadableFileIsKept()
     {
         QTemporaryDir dir;

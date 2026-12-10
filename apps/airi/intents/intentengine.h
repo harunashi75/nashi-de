@@ -50,6 +50,8 @@ private:
         bool raw = false;
         // Motif attrape-tout : essayé après tous les autres
         bool fallback = false;
+        // Cherché dans la phrase entière, avant tout autre traitement
+        bool urgent = false;
         int minimum = -1;
         int maximum = -1;
     };

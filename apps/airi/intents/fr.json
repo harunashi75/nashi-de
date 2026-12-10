@@ -274,6 +274,55 @@
   {
    "kind": "thanks",
    "pattern": "merci(?: beaucoup)?(?: +airi)?"
+  },
+  {
+   "kind": "talk.crisis",
+   "pattern": ".*\\b(?:je veux mourir|envie de mourir|envie de me (?:suicider|tuer)|envie d'en finir|je vais me (?:suicider|tuer)|je veux (?:me suicider|me tuer|me faire du mal|en finir)|me suicider)\\b.*",
+   "urgent": true
+  },
+  {
+   "kind": "talk.how",
+   "pattern": "(?:(?:comment )?(?:ca va|vas[- ]tu|tu vas)(?: bien)?|comment (?:tu )?va(?:s[- ]tu)?|et toi)"
+  },
+  {
+   "kind": "talk.who",
+   "pattern": "qui es[- ]tu|tu es qui|c'est quoi ton nom|comment tu t'appelles"
+  },
+  {
+   "kind": "talk.help",
+   "pattern": "(?:qu'est[- ]ce que )?tu sais faire(?: quoi)?|que (?:sais|peux)[- ]tu faire|(?:tu )?(?:sais )?faire quoi|aide[- ]moi|aide"
+  },
+  {
+   "kind": "talk.tired",
+   "pattern": "(?:je suis|j'suis|je me sens) (?:(?:tres|trop|vraiment|un peu|super) )?(?:fatiguee?|crevee?|epuisee?|claquee?)"
+  },
+  {
+   "kind": "talk.sad",
+   "pattern": "(?:je suis|j'suis|je me sens) (?:(?:tres|trop|vraiment|un peu|super) )?(?:triste|stressee?|decue?|mal|deprimee?|seule?)|ca (?:ne )?va pas"
+  },
+  {
+   "kind": "talk.happy",
+   "pattern": "(?:je suis|j'suis|je me sens) (?:(?:tres|trop|vraiment|un peu|super) )?(?:contente?|heureu(?:x|se)|ravie?|fiere?)|j'ai reussi"
+  },
+  {
+   "kind": "talk.night",
+   "pattern": "bonne nuit(?: airi)?"
+  },
+  {
+   "kind": "talk.bye",
+   "pattern": "au revoir|a plus(?: tard)?|a bientot|a demain|bye"
+  },
+  {
+   "kind": "talk.joke",
+   "pattern": "(?:raconte|dis)(?:[- ]moi)? (?:une )?(?:blague|betise)|une blague|fais[- ]moi rire"
+  },
+  {
+   "kind": "talk.compliment",
+   "pattern": "(?:tu es|t'es) (?:(?:tres|trop|vraiment|un peu|super) )?(?:geniale?|super|forte?|la meilleure|mignonne|adorable)|bien joue|bravo"
+  },
+  {
+   "kind": "talk.love",
+   "pattern": "je (?:t'aime|t'adore)(?: beaucoup| fort)?"
   }
  ]
 }

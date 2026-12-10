@@ -526,6 +526,8 @@ set(NASHI_LOCK_QML
     kit/NIcon.qml
     kit/NNight.qml
     kit/NHalo.qml
+    kit/NLogo.qml
+    kit/nashi-logo.svg
     kit/NPasswordBar.qml
 )
 install(FILES ${NASHI_LOCK_QML}

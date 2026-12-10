@@ -151,13 +151,21 @@ Item {
     }
 
     // Marque
-    Text {
+    Row {
         x: root.margin
         height: 64
-        verticalAlignment: Text.AlignVCenter
-        text: "NASHI"
-        color: root.dim
-        font { family: root.fontFamily; pixelSize: 13; letterSpacing: 4 }
+        spacing: 12
+
+        NLogo {
+            anchors.verticalCenter: parent.verticalCenter
+            size: 32
+        }
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            text: "NASHI"
+            color: root.dim
+            font { family: root.fontFamily; pixelSize: 13; letterSpacing: 4 }
+        }
     }
 
     // Réseau et alimentation : seulement si le module a pu être chargé

@@ -23,19 +23,8 @@ ColumnLayout {
             Layout.fillWidth: true
             spacing: 14
 
-            Rectangle {
-                Layout.preferredWidth: 60
-                Layout.preferredHeight: 60
-                radius: 16
-                color: Qt.tint(Theme.panelColor, Theme.withAlpha(Theme.accentColor, 0.19))
-
-                Text {
-                    anchors.centerIn: parent
-                    text: qsTr("N")
-                    color: Theme.accentTextColor
-                    font.pixelSize: 30
-                    font.bold: true
-                }
+            NLogo {
+                size: 60
             }
 
             ColumnLayout {

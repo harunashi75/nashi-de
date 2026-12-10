@@ -1,0 +1,24 @@
+<!-- Logo de Nashi OS : le fruit d'un seul trait et le point de la barre « Demande » -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="disc" x1="14" y1="6" x2="50" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2a2440"/>
+      <stop offset="1" stop-color="#0c0b13"/>
+    </linearGradient>
+    <linearGradient id="line" x1="18" y1="14" x2="46" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e9e2ff"/>
+      <stop offset=".5" stop-color="#c5b5ff"/>
+      <stop offset="1" stop-color="#8c74ff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="32" cy="37" r="17" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8c74ff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#8c74ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="31" fill="url(#disc)"/>
+  <circle cx="32" cy="32" r="30.6" fill="none" stroke="#c5b5ff" stroke-opacity=".28" stroke-width=".8"/>
+  <circle cx="32" cy="37" r="17" fill="url(#glow)"/>
+  <path d="M36.500 22.200C43.800 21.500 49 28 49 36C49 45.700 41.500 52 32 52C22.500 52 15 45.700 15 36C15 27 21.500 20.500 29.500 22.500C31 23 32 24 32 25.500C32 19.500 33 16 35.500 13" fill="none" stroke="url(#line)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M37.500 16.500C38.500 11.800 43 10 47.500 11C46.500 15.700 42 17.800 37.500 16.500Z" fill="#a8e6c4"/>
+  <circle cx="32" cy="38" r="5" fill="url(#line)"/>
+</svg>

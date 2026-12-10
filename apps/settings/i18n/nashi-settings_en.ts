@@ -14,11 +14,6 @@
         <translation>Version, system information</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="34"/>
-        <source>N</source>
-        <translation>N</translation>
-    </message>
-    <message>
         <location filename="../qml/AboutPage.qml" line="53"/>
         <source>Version %1 · KWin + Qt %2</source>
         <translation>Version %1 · KWin + Qt %2</translation>

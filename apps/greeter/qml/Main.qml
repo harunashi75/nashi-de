@@ -70,13 +70,21 @@ Window {
     }
 
     // Marque
-    Text {
+    Row {
         x: window.margin
         height: 64
-        verticalAlignment: Text.AlignVCenter
-        text: "NASHI"
-        color: window.dim
-        font { family: window.fontFamily; pixelSize: 13; letterSpacing: 4 }
+        spacing: 12
+
+        NLogo {
+            anchors.verticalCenter: parent.verticalCenter
+            size: 32
+        }
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            text: "NASHI"
+            color: window.dim
+            font { family: window.fontFamily; pixelSize: 13; letterSpacing: 4 }
+        }
     }
 
     // Wi-Fi (NetworkManager) ; les boutons du haut sont ceux du verrouillage

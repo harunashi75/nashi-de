@@ -37,10 +37,9 @@ render("halo.png", 292, 292,
        radial(146, 146, 146, [(0, "#c5b5ff", 0.33), (0.5, "#c5b5ff", 0.2), (1, "#c5b5ff", 0)])
        + '<circle cx="146" cy="146" r="146" fill="url(#g)"/>')
 
-render("logo.png", 134, 134,
-       '<circle cx="67" cy="67" r="65.5" fill="#14121e" stroke="#c5b5ff" stroke-opacity="0.53"/>'
-       '<text x="67" y="86" text-anchor="middle" font-family="Ubuntu" font-weight="300" '
-       'font-size="53" fill="#c5b5ff">N</text>')
+# Le logo vient du kit : une seule source pour tout le système
+subprocess.run(["rsvg-convert", "--width=134", "--height=134", f"--output={THEME / 'logo.png'}",
+                str(THEME.parents[2] / "kit" / "nashi-logo.svg")], check=True)
 
 render("name.png", 240, 48,
        '<text x="126" y="34" text-anchor="middle" font-family="Ubuntu" font-weight="300" '

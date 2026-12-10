@@ -11,6 +11,8 @@ qt_add_executable(nashi-settings
     systeminfo.cpp
 
     settingssingletons.h
+    airisettings.h
+    airisettings.cpp
 
     settingscommand.h
     settingscommand.cpp
@@ -88,6 +90,7 @@ qt_add_qml_module(nashi-settings
         qml/SettingsGroup.qml
         qml/DesktopPage.qml
         qml/NotificationsPage.qml
+        qml/AiriPage.qml
         qml/KeyboardPage.qml
         qml/AccountPage.qml
         qml/PageHeader.qml
@@ -138,6 +141,7 @@ qt_add_resources(nashi-settings "nashi_settings_icon"
 target_link_libraries(nashi-settings
     PRIVATE
         nashi-logic
+        nashi-airi-logic
         nashi-kitplugin
         Qt6::Core
         Qt6::Gui

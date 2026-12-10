@@ -174,6 +174,8 @@ qt_add_executable(nashi-desktop
     src/controls/appremote.cpp
     src/controls/airiremote.h
     src/controls/airiremote.cpp
+    src/controls/reminderlist.h
+    src/controls/reminderlist.cpp
     apps/calendar/eventstore.h
     apps/calendar/eventstore.cpp
     src/main.cpp
@@ -296,6 +298,7 @@ target_link_libraries(nashi-desktop
     PRIVATE
         nashi-logic
         nashi-intents
+        nashi-reminders
         nashi-monitor-logic
         nashi-kit
         nashi-kitplugin

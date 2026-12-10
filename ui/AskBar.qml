@@ -28,7 +28,8 @@ Item {
 
     readonly property string query: searchInput.text.trim()
     readonly property string calculation: searching ? LauncherSearch.calculate(query) : ""
-    readonly property var actionResults: searching ? matchActions(query) : []
+    // Ce qu'Airi comprend remplace les actions trouvées par mots-clés
+    readonly property var actionResults: searching && !forAiri ? matchActions(query) : []
     // Action à confirmer d'un second clic (déconnexion, extinction…)
     property string pendingAction: ""
     property bool copied: false
@@ -37,11 +38,9 @@ Item {
     // Ses réponses, une ligne chacune : glyph, title, subtitle, run(), confirm
     // Ce que la barre ne sait pas faire elle-même mais qu'Airi comprend,
     // ou la réponse à une question d'Airi
-    readonly property bool forAiri: searching && intent === null && actionResults.length === 0
-        && calculation === "" && (AiriRemote.awaiting || IntentEngine.understands(query))
+    readonly property bool forAiri: searching && intent === null && calculation === "" && (AiriRemote.awaiting || IntentEngine.understands(query))
     readonly property var intentRows: intent ? buildIntentRows()
-        : forAiri ? [row("action-run", qsTr("Demander à Airi : %1").arg(query), "Airi",
-                         () => AiriRemote.ask(query))] : []
+        : forAiri ? [row("action-run", airiTitle(query), "Airi", () => AiriRemote.ask(query))] : []
     // « extrais icones » cherche « icones » dans les fichiers
     readonly property string fileQuery: intent && intent.kind === "extract" ? intent.value : query
     // Pour « extrais », les archives sont dans les réponses, pas dans la liste
@@ -92,6 +91,38 @@ Item {
         { id: "settings:updates", title: qsTr("Mises à jour"), subtitle: qsTr("Réglages"), glyph: "settings-updates", keywords: "mises jour updates paquets", available: true },
         { id: "settings:about", title: qsTr("À propos"), subtitle: qsTr("Réglages"), glyph: "settings-about", keywords: "propos version systeme", available: true }
     ]
+
+    // Ce qu'Entrée va faire, dit avec les mots de la barre
+    function airiTitle(text) {
+        const titles = IntentEngine.requests(text).map(request => describe(request.kind, request.value))
+        return titles.length > 0 && titles.every(title => title !== "") ? titles.join(" · ") : text
+    }
+
+    // Vide : la phrase tapée est plus claire (conversation, commande)
+    function describe(kind, value) {
+        const titles = {
+            "app.open": qsTr("Ouvrir %1"), "app.close": qsTr("Fermer %1"), "file.open": qsTr("Ouvrir le fichier %1"),
+            "files.find": qsTr("Chercher « %1 »"), "volume": qsTr("Volume à %1 %"),
+            "brightness": qsTr("Luminosité à %1 %"), "space.goto": qsTr("Aller à l’espace %1")
+        }
+        if (titles[kind] !== undefined)
+            return titles[kind].arg(value)
+        const fixed = {
+            "folder.open": qsTr("Ouvrir le dossier"), "volume.up": qsTr("Monter le volume"),
+            "volume.down": qsTr("Baisser le volume"), "mute.on": qsTr("Couper le son"),
+            "mute.off": qsTr("Remettre le son"), "brightness.up": qsTr("Augmenter la luminosité"),
+            "brightness.down": qsTr("Baisser la luminosité"), "wifi.on": qsTr("Activer le Wi-Fi"),
+            "wifi.off": qsTr("Désactiver le Wi-Fi"), "bluetooth.on": qsTr("Activer le Bluetooth"),
+            "bluetooth.off": qsTr("Désactiver le Bluetooth"), "theme.dark": qsTr("Passer en mode sombre"),
+            "theme.light": qsTr("Passer en mode clair"), "dnd.on": qsTr("Activer le mode calme"),
+            "dnd.off": qsTr("Désactiver le mode calme"), "session.lock": qsTr("Verrouiller l’écran"),
+            "session.suspend": qsTr("Mettre en veille"), "session.reboot": qsTr("Redémarrer"),
+            "session.poweroff": qsTr("Éteindre"), "workspace.prepare": qsTr("Préparer mon espace de travail"),
+            "reminder": qsTr("Créer un rappel"), "reminder.list": qsTr("Voir mes rappels"),
+            "reminder.cancel": qsTr("Annuler le rappel")
+        }
+        return fixed[kind] ?? ""
+    }
 
     // Minuscules sans accents : « éteindre » trouve « Eteindre »
     function simplify(text) {

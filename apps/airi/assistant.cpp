@@ -1,9 +1,12 @@
 #include "assistant.h"
 
+#include "reminders.h"
+
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
 #include <QJsonDocument>
+#include <QLocale>
 #include <QSaveFile>
 
 using namespace Qt::StringLiterals;
@@ -15,6 +18,11 @@ bool isDefaultTitle(const QString &title)
 {
     return title == "Nouvelle conversation"_L1 || title == "New conversation"_L1
         || title == AiriStore::newSession().value("title"_L1).toString();
+}
+
+QString moment(const QDateTime &when)
+{
+    return QLocale().toString(when.toLocalTime(), u"dddd d MMMM, HH:mm"_s);
 }
 
 // « retiens ceci : … » vaut « /retiens … ». Vide : message ordinaire
@@ -36,6 +44,7 @@ QString asCommand(const QString &text)
 
 Assistant::Assistant(const QString &directory, Actions *actions, QObject *parent)
     : QObject(parent)
+    , m_directory(directory)
     , m_store(directory)
     , m_actions(actions)
 {
@@ -112,7 +121,7 @@ QString Assistant::perform(const QString &session, const Intent &intent, bool *f
     m_opened = m_opened || result.opened;
     QStringList lines { result.message };
     if (!result.choices.isEmpty()) {
-        m_pending = { session, {}, result.choices };
+        m_pending = { session, {}, result.choices, result.choiceKind };
         for (int i = 0; i < result.choices.size(); ++i)
             lines.append(u"%1. %2"_s.arg(QString::number(i + 1), result.choices.at(i).second));
     }
@@ -145,7 +154,7 @@ QString Assistant::reply(const QString &session, const QString &text)
         for (int i = 0; i < pending.choices.size(); ++i) {
             const auto &[id, name] = pending.choices.at(i);
             if (number ? i == index : IntentEngine::fold(name) == folded)
-                return perform(session, { u"app.id"_s, id });
+                return perform(session, { pending.choiceKind, id });
         }
     }
 
@@ -169,7 +178,7 @@ QString Assistant::reply(const QString &session, const QString &text)
         }
         if (intent.kind == "talk.help"_L1) {
             answers.append(tr("Je peux ouvrir tes applications et tes dossiers, régler le son, la luminosité "
-                              "ou le thème, chercher des fichiers et retenir ce que tu me confies. Tape /aide pour les commandes."));
+                              "ou le thème, chercher des fichiers, te faire des rappels et retenir ce que tu me confies. Tape /aide pour les commandes."));
             continue;
         }
         if (intent.kind.startsWith("talk."_L1)) {
@@ -191,7 +200,25 @@ QString Assistant::reply(const QString &session, const QString &text)
         }
         m_last = { session, intent };
 
-        // Redémarrer ou éteindre ne part jamais sans accord
+        if (intent.kind.startsWith("reminder"_L1)) {
+            answers.append(remind(intent));
+            continue;
+        }
+        // « prépare mon espace de travail » : les applications choisies
+        if (intent.kind == "workspace.prepare"_L1) {
+            for (const QString &app : m_store.workspaceApps())
+                answers.append(perform(session, { u"app.open"_s, app }));
+            continue;
+        }
+
+        // Redémarrer ou éteindre ne part jamais sans accord, ni fermer
+        // une application sur une demande mal tapée
+        if (intent.corrected && intent.kind == "app.close"_L1) {
+            m_pending.session = session;
+            m_pending.confirm.append(intent);
+            answers.append(tr("Fermer « %1 » ? (oui / non)").arg(intent.value));
+            continue;
+        }
         if (intent.kind == "session.reboot"_L1 || intent.kind == "session.poweroff"_L1
             || (intent.corrected && intent.kind.startsWith("session."_L1))) {
             m_pending.session = session;
@@ -213,6 +240,36 @@ QString Assistant::reply(const QString &session, const QString &text)
         }
     }
     return answers.join(u'\n');
+}
+
+QString Assistant::remind(const Intent &intent)
+{
+    Reminders reminders(m_directory);
+    if (intent.kind == "reminder.list"_L1) {
+        QList<Reminders::Reminder> list;
+        if (!reminders.list(&list))
+            return reminders.error();
+        if (list.isEmpty())
+            return tr("Aucun rappel en attente.");
+        QStringList lines { tr("Tes rappels :") };
+        for (int i = 0; i < list.size(); ++i)
+            lines.append(u"%1. %2 : %3"_s.arg(QString::number(i + 1), moment(list.at(i).when), list.at(i).text));
+        return lines.join(u'\n');
+    }
+    if (intent.kind == "reminder.cancel"_L1) {
+        Reminders::Reminder removed;
+        if (!reminders.removeAt(intent.value.toInt() - 1, &removed))
+            return reminders.error();
+        return tr("Rappel annulé : %1").arg(removed.text);
+    }
+    const Reminders::Reminder reminder = Reminders::parse(intent.value, QDateTime::currentDateTime());
+    if (!reminder.when.isValid())
+        return tr("Dis-moi quand : « rappelle-moi dans 10 minutes de… » ou « rappelle-moi à 18h de… ».");
+    if (reminder.text.isEmpty())
+        return tr("Te rappeler quoi ?");
+    if (!reminders.add(reminder))
+        return reminders.error();
+    return tr("C’est noté pour %1 : %2").arg(moment(reminder.when), reminder.text);
 }
 
 bool Assistant::command(QJsonObject &session, const QString &text, QString *answer, QString *error)
@@ -237,6 +294,8 @@ bool Assistant::command(QJsonObject &session, const QString &text, QString *answ
                      "/familiarite 0.5 : régler la familiarité, entre 0 et 1\n"
                      "/sujet texte : ajouter un sujet récurrent\n"
                      "/moment texte : enregistrer un moment important\n"
+                     "/rappels : voir les rappels en attente\n"
+                     "/travail applications : choisir celles de l’espace de travail\n"
                      "/aide : afficher cette aide")
             + u"\n\n"_s + tr("Tu peux aussi me le demander : « ouvre le terminal », « mets le volume à 30 », "
                               "« passe en mode sombre », « trouve mes PDF », « ouvre mes téléchargements »…");
@@ -287,6 +346,24 @@ bool Assistant::command(QJsonObject &session, const QString &text, QString *answ
         if (!m_store.removeFactAt(index))
             return refuse(m_store.error());
         *answer = tr("Souvenir supprimé : %1").arg(facts.at(index));
+        return true;
+    }
+
+    if (is("/rappels"_L1, "/reminders"_L1)) {
+        *answer = remind({ u"reminder.list"_s, {} });
+        return true;
+    }
+
+    if (is("/travail"_L1, "/work"_L1)) {
+        const QStringList apps = argument.split(u',', Qt::SkipEmptyParts);
+        if (apps.isEmpty()) {
+            *answer = tr("Ton espace de travail : %1. Pour le changer : /travail editor, terminal")
+                .arg(m_store.workspaceApps().join(u", "_s));
+            return true;
+        }
+        if (!m_store.setWorkspaceApps(apps))
+            return refuse(m_store.error());
+        *answer = tr("Espace de travail enregistré : %1").arg(m_store.workspaceApps().join(u", "_s));
         return true;
     }
 

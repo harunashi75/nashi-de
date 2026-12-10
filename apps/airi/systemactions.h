@@ -25,6 +25,10 @@ private:
     ActionResult openApplication(const QString &name);
     ActionResult launch(const QString &desktopId);
     ActionResult findFiles(const QString &query);
+    ActionResult openFile(const QString &name);
+    ActionResult openPath(const QString &path);
+    ActionResult closeApplication(const QString &name);
+    ActionResult closeDesktopId(const QString &desktopId);
 
     AudioControl m_audio;
     BluetoothControl m_bluetooth;

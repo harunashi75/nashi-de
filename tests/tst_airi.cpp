@@ -1,5 +1,6 @@
 #include "airiservice.h"
 #include "assistant.h"
+#include "reminders.h"
 
 #include <QDir>
 #include <QFile>
@@ -187,6 +188,112 @@ private slots:
             airi.sessionMood = u"calme"_s;
             QVERIFY(!Voice::registers(airi, noon).contains(u"playful"_s));
         }
+    }
+
+    void newRequests()
+    {
+        IntentEngine engine;
+        const auto first = [&engine](const char *text) {
+            const QList<Intent> found = engine.analyze(QString::fromUtf8(text));
+            return found.size() == 1 ? found.first().kind + u'=' + found.first().value : QString::number(found.size());
+        };
+        QCOMPARE(first("find my PDFs"), u"files.find=PDF"_s);
+        QCOMPARE(first("trouve mes photos"), u"files.find=photos"_s);
+        QCOMPARE(first("ouvre le fichier notes.txt"), u"file.open=notes.txt"_s);
+        QCOMPARE(first("open budget.ods"), u"file.open=budget.ods"_s);
+        QCOMPARE(first("ouvre le terminal"), u"app.open=terminal"_s);
+        QCOMPARE(first("Prépare mon espace de travail."), u"workspace.prepare="_s);
+        QCOMPARE(first("set up my workspace"), u"workspace.prepare="_s);
+        QCOMPARE(first("ferme le terminal"), u"app.close=terminal"_s);
+        QCOMPARE(first("close the editor"), u"app.close=editor"_s);
+        QCOMPARE(first("peux-tu me rappeler de sortir et de fermer à 18h"),
+            u"reminder=de sortir et de fermer à 18h"_s);
+        QCOMPARE(first("remind me to call in 5 minutes"), u"reminder=to call in 5 minutes"_s);
+        QCOMPARE(first("mes rappels"), u"reminder.list="_s);
+        QCOMPARE(first("annule le rappel 2"), u"reminder.cancel=2"_s);
+    }
+
+    void reminderMoments()
+    {
+        const QDateTime now(QDate(2026, 12, 9), QTime(17, 0));
+        const auto check = [&now](const char *request, const QString &text, const QDateTime &when) {
+            const Reminders::Reminder found = Reminders::parse(QString::fromUtf8(request), now);
+            QCOMPARE(found.text, text);
+            QCOMPARE(found.when, when);
+        };
+        const QDate today = now.date();
+        const QDate tomorrow = today.addDays(1);
+        check("de sortir le pain dans 10 minutes", u"sortir le pain"_s, now.addSecs(600));
+        check("dans une heure d'appeler Léa", u"appeler Léa"_s, now.addSecs(3600));
+        check("d'appeler à 18h30", u"appeler"_s, QDateTime(today, QTime(18, 30)));
+        check("à 9h de payer 2 factures", u"payer 2 factures"_s, QDateTime(tomorrow, QTime(9, 0)));
+        check("demain à midi d'arroser", u"arroser"_s, QDateTime(tomorrow, QTime(12, 0)));
+        check("to call at 6pm", u"call"_s, QDateTime(today, QTime(18, 0)));
+        check("to stretch in half an hour", u"stretch"_s, now.addSecs(1800));
+        check("de sortir", u"sortir"_s, QDateTime());
+        check("à 99h de rien", u"rien"_s, QDateTime());
+    }
+
+    void remindersAndWorkspace()
+    {
+        QTemporaryDir dir;
+        FakeActions actions;
+        Assistant airi(dir.path(), &actions);
+        Reminders reminders(dir.path());
+
+        const QString id = airi.send({}, u"rappelle-moi dans 10 minutes de boire"_s);
+        QList<Reminders::Reminder> list;
+        QVERIFY(reminders.list(&list));
+        QCOMPARE(list.size(), 1);
+        QVERIFY(reminders.takeDue(QDateTime::currentDateTime()).isEmpty());
+        QCOMPARE(reminders.takeDue(QDateTime::currentDateTime().addSecs(700)).size(), 1);
+        QVERIFY(reminders.list(&list));
+        QVERIFY(list.isEmpty());
+        airi.send(id, u"rappelle-moi à 8h de partir"_s);
+        airi.send(id, u"annule le rappel 1"_s);
+        QVERIFY(reminders.list(&list));
+        QVERIFY(list.isEmpty());
+
+        airi.send(id, u"prépare mon espace de travail"_s);
+        QCOMPARE(actions.done, QStringList({ u"app.open:editor"_s, u"app.open:terminal"_s }));
+        actions.done.clear();
+        airi.send(id, u"/travail files, notes"_s);
+        airi.send(id, u"prépare mon espace de travail"_s);
+        QCOMPARE(actions.done, QStringList({ u"app.open:files"_s, u"app.open:notes"_s }));
+        actions.done.clear();
+
+        // Mal tapé : on confirme avant de fermer
+        airi.send(id, u"fereme le terminal"_s);
+        QVERIFY(actions.done.isEmpty());
+        airi.send(id, u"oui"_s);
+        QCOMPARE(actions.done, QStringList { u"app.close:terminal"_s });
+    }
+
+    // Ce que la barre « Demande » confie à Airi
+    void fromTheAskBar()
+    {
+        const IntentEngine engine;
+        QVERIFY(engine.understands(u"retiens ceci : code en C++"_s));
+        QVERIFY(engine.understands(u"/rappels"_s));
+        QVERIFY(engine.understands(u"bonjour"_s));
+        // Un chemin ou un mot quelconque reste une recherche
+        QVERIFY(!engine.understands(u"/home/haru"_s));
+        QVERIFY(!engine.understands(u"rapport annuel"_s));
+        const QVariantList requests = engine.requests(u"ferme le terminal"_s);
+        QCOMPARE(requests.size(), 1);
+        QCOMPARE(requests.first().toMap().value(u"kind"_s).toString(), u"app.close"_s);
+
+        // Retirer un rappel précis, pas son voisin
+        QTemporaryDir dir;
+        Reminders reminders(dir.path());
+        const QDateTime soon = QDateTime::currentDateTime().addSecs(600);
+        QVERIFY(reminders.add({ soon, u"un"_s }));
+        QVERIFY(reminders.add({ soon, u"deux"_s }));
+        QVERIFY(reminders.remove({ QDateTime::fromSecsSinceEpoch(soon.toSecsSinceEpoch()), u"deux"_s }));
+        QList<Reminders::Reminder> left;
+        QVERIFY(reminders.list(&left));
+        QCOMPARE(left.size(), 1);
+        QCOMPARE(left.first().text, u"un"_s);
     }
 
     void talkingDoesNothing()

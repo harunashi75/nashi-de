@@ -487,6 +487,107 @@
     </message>
 </context>
 <context>
+    <name>AiriPage</name>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="14"/>
+        <source>Airi</source>
+        <translation>Airi</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="15"/>
+        <source>Demande-lui dans la barre : elle agit sur ton ordinateur, sans connexion.</source>
+        <translation>Ask in the bar: Airi acts on your computer, offline.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="30"/>
+        <source>Espace de travail</source>
+        <translation>Workspace</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="31"/>
+        <source>Applications ouvertes par « prépare mon espace de travail », séparées par des virgules.</source>
+        <translation>Apps opened by “set up my workspace”, separated by commas.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="37"/>
+        <source>Applications de l’espace de travail</source>
+        <translation>Workspace apps</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="46"/>
+        <source>Historique</source>
+        <translation>History</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="47"/>
+        <source>Relire, renommer ou supprimer tes conversations, importer et exporter tes données.</source>
+        <translation>Read, rename or delete your conversations, import and export your data.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="51"/>
+        <source>Ouvrir</source>
+        <translation>Open</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="57"/>
+        <source>Rappels</source>
+        <translation>Reminders</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="62"/>
+        <source>Aucun rappel en attente</source>
+        <translation>No pending reminders</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="63"/>
+        <source>Essaie « rappelle-moi dans 10 minutes de boire ».</source>
+        <translation>Try “remind me to drink in 10 minutes”.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="80"/>
+        <source>Annuler</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="87"/>
+        <source>Souvenirs</source>
+        <translation>Memories</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="91"/>
+        <source>Ajouter un souvenir</source>
+        <translation>Add a memory</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="100"/>
+        <source>Ce qu’Airi doit retenir…</source>
+        <translation>What Airi should remember…</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="101"/>
+        <source>Nouveau souvenir</source>
+        <translation>New memory</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="108"/>
+        <source>Retenir</source>
+        <translation>Remember</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="126"/>
+        <source>Oublier</source>
+        <translation>Forget</translation>
+    </message>
+</context>
+<context>
+    <name>AiriSettings</name>
+    <message>
+        <location filename="../airisettings.cpp" line="74"/>
+        <source>Airi est introuvable.</source>
+        <translation>Airi could not be found.</translation>
+    </message>
+</context>
+<context>
     <name>AppearancePage</name>
     <message>
         <location filename="../qml/AppearancePage.qml" line="11"/>
@@ -1885,121 +1986,131 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="95"/>
+        <source>Airi</source>
+        <translation>Airi</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="95"/>
+        <source>Souvenirs, rappels, espace de travail</source>
+        <translation>Memories, reminders, workspace</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="96"/>
         <source>Notifications</source>
         <translation>Notifications</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="95"/>
+        <location filename="../qml/Main.qml" line="96"/>
         <source>Ne pas déranger, alertes</source>
         <translation>Do not disturb, alerts</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="96"/>
+        <location filename="../qml/Main.qml" line="97"/>
         <source>Énergie</source>
         <translation>Power</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="96"/>
+        <location filename="../qml/Main.qml" line="97"/>
         <source>Veille, délais, capot, batterie et profils</source>
         <translation>Sleep, delays, lid, battery and profiles</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="97"/>
+        <location filename="../qml/Main.qml" line="98"/>
         <source>Clavier et souris</source>
         <translation>Keyboard and mouse</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="97"/>
+        <location filename="../qml/Main.qml" line="98"/>
         <source>Disposition, vitesse, pavé tactile, gestes</source>
         <translation>Layout, speed, touchpad, gestures</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="98"/>
+        <location filename="../qml/Main.qml" line="99"/>
         <source>Raccourcis</source>
         <translation>Shortcuts</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="98"/>
+        <location filename="../qml/Main.qml" line="99"/>
         <source>Lanceur, fenêtres, captures</source>
         <translation>Launcher, windows, screenshots</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="99"/>
+        <location filename="../qml/Main.qml" line="100"/>
         <source>Compte</source>
         <translation>Account</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="99"/>
+        <location filename="../qml/Main.qml" line="100"/>
         <source>Profil, mot de passe, autres comptes</source>
         <translation>Profile, password, other accounts</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="100"/>
+        <location filename="../qml/Main.qml" line="101"/>
         <source>Accessibilité</source>
         <translation>Accessibility</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="100"/>
+        <location filename="../qml/Main.qml" line="101"/>
         <source>Confort visuel et animations</source>
         <translation>Visual comfort and animations</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="101"/>
+        <location filename="../qml/Main.qml" line="102"/>
         <source>Démarrage</source>
         <translation>Startup</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="101"/>
+        <location filename="../qml/Main.qml" line="102"/>
         <source>Applications au démarrage, écran de connexion</source>
         <translation>Startup apps, login screen</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="102"/>
+        <location filename="../qml/Main.qml" line="103"/>
         <source>Applications par défaut</source>
         <translation>Default applications</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="102"/>
+        <location filename="../qml/Main.qml" line="103"/>
         <source>Navigateur, courrier, documents et médias</source>
         <translation>Browser, email, documents and media</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="103"/>
+        <location filename="../qml/Main.qml" line="104"/>
         <source>Mises à jour</source>
         <translation>Updates</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="103"/>
+        <location filename="../qml/Main.qml" line="104"/>
         <source>Dépôts et mises à jour système</source>
         <translation>Repositories and system updates</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="104"/>
+        <location filename="../qml/Main.qml" line="105"/>
         <source>À propos</source>
         <translation>About</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="104"/>
+        <location filename="../qml/Main.qml" line="105"/>
         <source>Version, informations système</source>
         <translation>Version, system information</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="157"/>
+        <location filename="../qml/Main.qml" line="158"/>
         <source>Retour aux réglages</source>
         <translation>Back to settings</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="176"/>
+        <location filename="../qml/Main.qml" line="177"/>
         <source>Rechercher un réglage…</source>
         <translation>Search settings…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="235"/>
+        <location filename="../qml/Main.qml" line="236"/>
         <source>Réglages</source>
         <translation>Settings</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="239"/>
+        <location filename="../qml/Main.qml" line="240"/>
         <source>Aucun réglage trouvé</source>
         <translation>No settings found</translation>
     </message>
@@ -4606,17 +4717,17 @@ Meta+T: draw your own tiling · Shift while dragging: drop into a tile</translat
 <context>
     <name>main</name>
     <message>
-        <location filename="../main.cpp" line="48"/>
+        <location filename="../main.cpp" line="49"/>
         <source>Bienvenue dans Nashi</source>
         <translation>Welcome to Nashi</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="69"/>
+        <location filename="../main.cpp" line="75"/>
         <source>Page affichée à l’ouverture.</source>
         <translation>Page shown at startup.</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="73"/>
+        <location filename="../main.cpp" line="79"/>
         <source>Assistant au premier lancement.</source>
         <translation>First-run assistant.</translation>
     </message>

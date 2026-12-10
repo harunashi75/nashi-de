@@ -12,6 +12,8 @@
 class TaskManager : public QObject
 {
     Q_OBJECT
+    // Pour Airi, sur org.nashi.Desktop /Windows
+    Q_CLASSINFO("D-Bus Interface", "org.nashi.Windows")
 
     Q_PROPERTY(
         QVariantList windows
@@ -63,6 +65,11 @@ public:
 
 public slots:
     void setWindows(const QVariantList &windows);
+
+    // Exportés sur D-Bus : fenêtres ouvertes d'une application, et
+    // demande de les fermer (comme un clic sur la croix)
+    Q_SCRIPTABLE int Count(const QString &desktopId) const;
+    Q_SCRIPTABLE int Close(const QString &desktopId);
 
 signals:
     void windowsChanged();

@@ -11,3 +11,4 @@ Categories=Utility;Qt;
 Keywords=airi;assistant;memory;
 Keywords[fr]=airi;assistante;mémoire;
 StartupWMClass=nashi-airi
+NoDisplay=true

@@ -10,6 +10,13 @@
   "the": "le|la|les|mon|ma|mes|un|une|du|de la"
  },
  "vocabulary": [
+  "ferme",
+  "quitte",
+  "rappelle",
+  "rappels",
+  "prepare",
+  "travail",
+  "fichier",
   "volume",
   "luminosite",
   "bluetooth",
@@ -74,6 +81,23 @@
   }
  },
  "rules": [
+  {
+     "kind": "reminder",
+     "pattern": "(?:rappelle[- ]moi|(?:me )?rappeler(?:[- ]moi)?|fais[- ]moi penser) +(?P<value>.+)",
+     "raw": true
+  },
+  {
+     "kind": "reminder.list",
+     "pattern": "(?:(?:montre|liste|affiche)[- ](?:moi )?)?(?:mes|les) rappels"
+  },
+  {
+     "kind": "reminder.cancel",
+     "pattern": "(?:annule|supprime|retire) +(?:le )?rappel +(?P<value>\\d{1,3})"
+  },
+  {
+     "kind": "workspace.prepare",
+     "pattern": "(?:prepare|preparer|ouvre|installe) +(?:mon|l'|un )? ?(?:espace|environnement) de travail"
+  },
   {
    "kind": "newspace",
    "pattern": "(?:nouvel|nouveau) espace(?: +(?P<value>.+))?",
@@ -240,6 +264,16 @@
    "kind": "folder.open",
    "pattern": "{open} +(?:mes |le dossier |mon )(?P<value>telechargements|documents|images|photos|musique|videos|dossier personnel|bureau)",
    "map": "folders"
+  },
+  {
+     "kind": "file.open",
+     "pattern": "{open} +(?:{the} +)?fichier +(?P<value>.+)",
+     "raw": true
+  },
+  {
+     "kind": "file.open",
+     "pattern": "{open} +(?:{the} +)?(?P<value>[^ ]+\\.[a-z0-9]{1,4})",
+     "raw": true
   },
   {
    "kind": "app.close",

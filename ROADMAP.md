@@ -498,14 +498,21 @@ locale et sans modèle de langage obligatoire.
       `personality`, `mood`, `relationship` et l'heure ; conversation courte
       et réponse sobre en cas de détresse — 2026-12-09
 - [ ] **[T]** Relire ses phrases à l'usage et les ajuster
-- [ ] **[·]** Fermer des applications, rappels, « prépare mon espace de
-      travail » : attendent le service D-Bus
+- [x] **[·]** Fermer des applications (par le bureau), rappels (notés par
+      Airi, affichés par le bureau), « prépare mon espace de travail » et
+      ouverture d'un fichier précis — 2026-12-09
+- [ ] **[T]** Dans la session : fermeture d'applications, notification d'un
+      rappel, espace de travail, ouverture d'un fichier
 - [x] **[·]** Phase 3 : service D-Bus `org.nashi.Airi` (démarré à la demande,
       systemd --user), demandes depuis la barre « Demande », bouton dans
       Pulse ; livrée avec le paquet `nashi-de` — 2026-12-09
 - [ ] **[T]** Dans la session : démarrage à la demande après installation,
       « oui » et choix depuis la barre, bouton de Pulse
-- [ ] **[·]** Page Airi dans Réglages, quand elle aura des réglages
+- [x] **[·]** La barre « Demande » agit directement (actions annoncées,
+      commandes et souvenirs compris), page Airi dans Réglages, rappels dans
+      Pulse ; la fenêtre d'Airi, hors du menu, sert d'historique — 2026-12-09
+- [ ] **[T]** Dans la session : demandes depuis la barre, page Réglages,
+      rappels de Pulse
 - [ ] **[·]** Phase 4 : voix locale
 - [ ] **[·]** Phase 6 : `llama.cpp` en extension facultative
 

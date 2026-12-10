@@ -3,6 +3,7 @@
 #include <QIcon>
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
+#include <QStandardPaths>
 
 #include <QtQml/qqmlextensionplugin.h>
 
@@ -46,6 +47,11 @@ int main(int argc, char *argv[])
     Nashi::loadTranslations(app, QStringLiteral("nashi-settings"));
     if (welcome)
         app.setApplicationDisplayName(QCoreApplication::translate("main", "Bienvenue dans Nashi"));
+
+    // Les mêmes fichiers qu'Airi
+    AiriSettings airiSettings(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)
+        + QStringLiteral("/Nashi/nashi-airi"));
+    AiriSettingsSingleton::setInstance(&airiSettings);
 
     DisplayControl displayControl;
 

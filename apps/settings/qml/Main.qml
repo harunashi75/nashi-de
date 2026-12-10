@@ -92,6 +92,7 @@ NWindow {
         ] },
         { title: qsTr("Système"), pages: [
             { id: "region", icon: "region", title: qsTr("Langue, région et heure"), summary: qsTr("Langue, formats, date, fuseau et synchronisation"), view: regionPage },
+            { id: "airi", icon: "airi", title: qsTr("Airi"), summary: qsTr("Souvenirs, rappels, espace de travail"), view: airiPage },
             { id: "notifications", icon: "notifications", title: qsTr("Notifications"), summary: qsTr("Ne pas déranger, alertes"), view: notificationsPage },
             { id: "power", icon: "power", title: qsTr("Énergie"), summary: qsTr("Veille, délais, capot, batterie et profils"), view: powerPage },
             { id: "keyboard", icon: "keyboard", title: qsTr("Clavier et souris"), summary: qsTr("Disposition, vitesse, pavé tactile, gestes"), view: keyboardPage },
@@ -311,6 +312,7 @@ NWindow {
     Component { id: desktopPage; DesktopPage {} }
     Component { id: windowsPage; WindowsPage {} }
     Component { id: notificationsPage; NotificationsPage {} }
+    Component { id: airiPage; AiriPage {} }
     Component {
         id: keyboardPage
         KeyboardPage { onShortcutsRequested: window.navigate("shortcuts") }

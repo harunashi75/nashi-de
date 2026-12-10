@@ -81,6 +81,9 @@ Rectangle {
         anchors.fill: parent
     }
 
+    Component.onCompleted: ReminderList.refresh()
+    onVisibleChanged: if (visible) ReminderList.refresh()
+
     Timer {
         interval: 1000
         running: true
@@ -417,6 +420,53 @@ Rectangle {
                                 iconName: "media-skip-forward-symbolic"
                                 enabled: !!root.player.canNext
                                 onClicked: MediaControl.next()
+                            }
+                        }
+                    }
+                }
+
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    visible: ReminderList.upcoming.length > 0
+                    spacing: 12
+
+                    Label {
+                        visible: ReminderList.upcoming.length > 0
+                        text: qsTr("RAPPELS")
+                    }
+                    Repeater {
+                        model: ReminderList.upcoming.slice(0, 3)
+
+                        delegate: RowLayout {
+                            id: reminderRow
+
+                            required property var modelData
+
+                            Layout.fillWidth: true
+                            spacing: 10
+
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: 2
+
+                                Text {
+                                    Layout.fillWidth: true
+                                    textFormat: Text.PlainText
+                                    elide: Text.ElideRight
+                                    text: reminderRow.modelData.text
+                                    color: Theme.textColor
+                                    font { family: "Ubuntu"; pixelSize: 16 }
+                                }
+                                Text {
+                                    text: reminderRow.modelData.time
+                                    color: Theme.mutedTextColor
+                                    font { family: "Ubuntu"; pixelSize: 13 }
+                                }
+                            }
+                            PanelButton {
+                                text: "✕"
+                                Accessible.name: qsTr("Annuler le rappel")
+                                onClicked: ReminderList.cancel(reminderRow.modelData.text, reminderRow.modelData.stamp)
                             }
                         }
                     }

@@ -30,6 +30,7 @@ qt_add_qml_module(nashi-kit
         icons/settings-back.svg
         icons/action-search.svg
         icons/settings-appearance.svg
+        icons/settings-airi.svg
         icons/settings-accessibility.svg
         icons/settings-desktop.svg
         icons/settings-network.svg

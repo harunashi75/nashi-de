@@ -29,6 +29,10 @@ public:
 
     // Fichier de profil (« identity », « relationship »…) ; absent : objet vide
     bool readProfile(const QString &name, QJsonObject *object);
+    // Applications de « prépare mon espace de travail »
+    QStringList workspaceApps();
+    bool setWorkspaceApps(const QStringList &apps);
+
     bool writeProfile(const QString &name, const QJsonObject &object);
 
     // Conversations, la plus récente d'abord : id, title, updated_at

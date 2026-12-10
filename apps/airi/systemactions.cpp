@@ -6,9 +6,13 @@
 #include <KIO/ApplicationLauncherJob>
 #include <KService>
 
+#include <QDBusConnection>
+#include <QDBusMessage>
+#include <QDBusReply>
 #include <QDateTime>
 #include <QDesktopServices>
 #include <QDir>
+#include <QFileInfo>
 #include <QLocale>
 #include <QProcess>
 #include <QStandardPaths>
@@ -29,6 +33,48 @@ QString homeRelative(const QString &path)
 ActionResult failure(const QString &message)
 {
     return { message, {}, false, true };
+}
+
+// Le nom exact, puis l'application Nashi, puis tout ce qui contient le
+// mot, puis une faute de frappe près : le premier groupe non vide
+KService::List matching(const QString &name)
+{
+    const QString wanted = IntentEngine::fold(name);
+    const KService::List services = KApplicationTrader::query([](const KService::Ptr &service) {
+        // Airi est hors du menu, mais « ouvre Airi » montre son historique
+        return service && service->isApplication()
+            && (!service->noDisplay() || service->desktopEntryName() == "org.nashi.Airi"_L1);
+    });
+
+    KService::List exact, nashi, containing, close;
+    for (const KService::Ptr &service : services) {
+        const QString label = IntentEngine::fold(service->name());
+        const QString id = IntentEngine::fold(service->desktopEntryName());
+        if (label == wanted || id == wanted)
+            exact.append(service);
+        if (id == "org.nashi."_L1 + wanted || label == "nashi "_L1 + wanted)
+            nashi.append(service);
+        if (wanted.size() >= 3 && (label.contains(wanted)
+                || IntentEngine::fold(service->genericName()).contains(wanted)))
+            containing.append(service);
+        if (wanted.size() >= 4 && IntentEngine::oneTypoApart(label, wanted))
+            close.append(service);
+    }
+
+    for (const KService::List &found : { exact, nashi, containing, close }) {
+        if (!found.isEmpty())
+            return found;
+    }
+    return {};
+}
+
+// Les fenêtres sont connues du bureau seul : org.nashi.Desktop /Windows
+QDBusReply<int> askDesktop(const QString &method, const QString &desktopId)
+{
+    auto message = QDBusMessage::createMethodCall(u"org.nashi.Desktop"_s, u"/Windows"_s,
+        u"org.nashi.Windows"_s, method);
+    message << desktopId;
+    return QDBusConnection::sessionBus().call(message, QDBus::Block, 3000);
 }
 
 }
@@ -154,7 +200,13 @@ ActionResult SystemActions::run(const Intent &intent)
     if (kind == "app.id"_L1)
         return launch(value);
     if (kind == "app.close"_L1)
-        return failure(tr("Je ne sais pas encore fermer les applications."));
+        return closeApplication(value);
+    if (kind == "app.close.id"_L1)
+        return closeDesktopId(value);
+    if (kind == "file.open"_L1)
+        return openFile(value);
+    if (kind == "file.path"_L1)
+        return openPath(value);
     if (kind == "files.find"_L1)
         return findFiles(value);
     if (kind == "capture"_L1) {
@@ -182,41 +234,87 @@ ActionResult SystemActions::launch(const QString &desktopId)
     return { tr("J’ouvre %1.").arg(service->name()), {}, true };
 }
 
-// Le nom exact, puis l'application Nashi, puis tout ce qui contient le
-// mot, puis une faute de frappe près
 ActionResult SystemActions::openApplication(const QString &name)
 {
-    const QString wanted = IntentEngine::fold(name);
-    const KService::List services = KApplicationTrader::query([](const KService::Ptr &service) {
-        return service && service->isApplication() && !service->noDisplay();
-    });
+    const KService::List found = matching(name);
+    if (found.isEmpty())
+        return failure(tr("Je ne trouve pas d’application « %1 ».").arg(name));
+    if (found.size() == 1)
+        return launch(found.first()->desktopEntryName());
+    ActionResult result { tr("Plusieurs applications correspondent. Laquelle ?") };
+    for (const KService::Ptr &service : found.mid(0, 6))
+        result.choices.append({ service->desktopEntryName(), service->name() });
+    return result;
+}
 
-    KService::List exact, nashi, containing, close;
-    for (const KService::Ptr &service : services) {
-        const QString label = IntentEngine::fold(service->name());
-        const QString id = IntentEngine::fold(service->desktopEntryName());
-        if (label == wanted || id == wanted)
-            exact.append(service);
-        if (id == "org.nashi."_L1 + wanted || label == "nashi "_L1 + wanted)
-            nashi.append(service);
-        if (wanted.size() >= 3 && (label.contains(wanted)
-                || IntentEngine::fold(service->genericName()).contains(wanted)))
-            containing.append(service);
-        if (wanted.size() >= 4 && IntentEngine::oneTypoApart(label, wanted))
-            close.append(service);
+// Seules les applications ouvertes comptent. Fermer revient à cliquer
+// sur la croix : l'application peut proposer d'enregistrer
+ActionResult SystemActions::closeApplication(const QString &name)
+{
+    KService::List running;
+    for (const KService::Ptr &service : matching(name)) {
+        const QDBusReply<int> windows = askDesktop(u"Count"_s, service->desktopEntryName());
+        if (!windows.isValid())
+            return failure(tr("Le bureau Nashi ne répond pas : je ne vois pas les fenêtres."));
+        if (windows.value() > 0)
+            running.append(service);
     }
+    if (running.isEmpty())
+        return failure(tr("Je ne vois pas « %1 » parmi les applications ouvertes.").arg(name));
+    if (running.size() == 1)
+        return closeDesktopId(running.first()->desktopEntryName());
+    ActionResult result { tr("Plusieurs applications correspondent. Laquelle ?") };
+    result.choiceKind = u"app.close.id"_s;
+    for (const KService::Ptr &service : running.mid(0, 6))
+        result.choices.append({ service->desktopEntryName(), service->name() });
+    return result;
+}
 
-    for (const KService::List &found : { exact, nashi, containing, close }) {
-        if (found.isEmpty())
+ActionResult SystemActions::closeDesktopId(const QString &desktopId)
+{
+    const QDBusReply<int> closed = askDesktop(u"Close"_s, desktopId);
+    if (!closed.isValid() || closed.value() == 0)
+        return failure(tr("Je n’ai pas pu la fermer."));
+    const KService::Ptr service = KService::serviceByDesktopName(desktopId);
+    return { tr("Je ferme %1.").arg(service ? service->name() : desktopId) };
+}
+
+ActionResult SystemActions::openFile(const QString &name)
+{
+    const QString recent = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)
+        + u"/recently-used.xbel"_s;
+    QStringList files, exact;
+    for (const QString &path : LauncherSearch::findFiles(QDir::homePath(), recent, name, 20)) {
+        const QFileInfo info(path);
+        if (!info.isFile())
             continue;
-        if (found.size() == 1)
-            return launch(found.first()->desktopEntryName());
-        ActionResult result { tr("Plusieurs applications correspondent. Laquelle ?") };
-        for (const KService::Ptr &service : found.mid(0, 6))
-            result.choices.append({ service->desktopEntryName(), service->name() });
-        return result;
+        files.append(path);
+        if (info.fileName().compare(name, Qt::CaseInsensitive) == 0)
+            exact.append(path);
     }
-    return failure(tr("Je ne trouve pas d’application « %1 ».").arg(name));
+    const QStringList found = exact.isEmpty() ? files : exact;
+    if (found.isEmpty())
+        return failure(tr("Aucun fichier trouvé pour « %1 ».").arg(name));
+    if (found.size() == 1)
+        return openPath(found.first());
+    ActionResult result { tr("Plusieurs fichiers correspondent. Lequel ?") };
+    result.choiceKind = u"file.path"_s;
+    for (const QString &path : found.mid(0, 6))
+        result.choices.append({ path, homeRelative(path) });
+    return result;
+}
+
+// Un programme ne se lance pas depuis une phrase : on montre son dossier
+ActionResult SystemActions::openPath(const QString &path)
+{
+    const QFileInfo info(path);
+    static const QStringList programs { u"desktop"_s, u"sh"_s, u"appimage"_s, u"run"_s, u"exe"_s, u"jar"_s };
+    const bool program = info.isExecutable() || programs.contains(info.suffix().toLower());
+    if (!QDesktopServices::openUrl(QUrl::fromLocalFile(program ? info.absolutePath() : path)))
+        return failure(tr("Impossible d’ouvrir %1.").arg(homeRelative(path)));
+    if (program)
+        return { tr("%1 est un programme : je t’ouvre seulement son dossier.").arg(info.fileName()), {}, true };
+    return { tr("J’ouvre %1.").arg(homeRelative(path)), {}, true };
 }
 
 ActionResult SystemActions::findFiles(const QString &query)

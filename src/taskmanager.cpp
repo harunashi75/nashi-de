@@ -84,6 +84,19 @@ QVariantList TaskManager::windowsForApp(
     return result;
 }
 
+int TaskManager::Count(const QString &desktopId) const
+{
+    return windowsForApp(desktopId).size();
+}
+
+int TaskManager::Close(const QString &desktopId)
+{
+    const QVariantList windows = windowsForApp(desktopId);
+    for (const QVariant &entry : windows)
+        closeWindow(entry.toMap().value(QStringLiteral("internalId")).toString());
+    return windows.size();
+}
+
 void TaskManager::moveWindow(const QString &internalId, const QString &desktop)
 {
     if (!internalId.isEmpty() && !desktop.isEmpty())

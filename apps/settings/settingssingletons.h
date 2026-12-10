@@ -6,6 +6,7 @@
 
 #include "qmlsingleton.h"
 
+#include "airisettings.h"
 #include "controls/bluetoothcontrol.h"
 #include "controls/displaycontrol.h"
 #include "controls/networkcontrol.h"
@@ -13,6 +14,14 @@
 #include "controls/wifinetworks.h"
 
 #include <QtQml/qqmlregistration.h>
+
+struct AiriSettingsSingleton : QmlSingleton<AiriSettings>
+{
+    Q_GADGET
+    QML_FOREIGN(AiriSettings)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(AiriSettings)
+};
 
 struct DisplayControlSingleton : QmlSingleton<DisplayControl>
 {

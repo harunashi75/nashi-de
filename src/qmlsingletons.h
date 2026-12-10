@@ -21,6 +21,7 @@
 #include "applauncher.h"
 #include "appscanner.h"
 #include "controls/airiremote.h"
+#include "controls/reminderlist.h"
 #include "controls/appremote.h"
 #include "controls/audiocontrol.h"
 #include "controls/busyprocess.h"
@@ -192,6 +193,14 @@ struct AiriRemoteSingleton : QmlSingleton<AiriRemote>
     QML_FOREIGN(AiriRemote)
     QML_SINGLETON
     QML_NAMED_ELEMENT(AiriRemote)
+};
+
+struct ReminderListSingleton : QmlSingleton<ReminderList>
+{
+    Q_GADGET
+    QML_FOREIGN(ReminderList)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(ReminderList)
 };
 
 struct AppRemoteSingleton : QmlSingleton<AppRemote>

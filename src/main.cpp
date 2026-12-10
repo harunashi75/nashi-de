@@ -3,6 +3,7 @@
 #include <QQuickStyle>
 #include <QIcon>
 #include <QProcess>
+#include <QDBusConnection>
 #include <QDir>
 #include <csignal>
 #include <QFile>
@@ -12,6 +13,7 @@
 #include <QTimer>
 #include <QStandardPaths>
 
+#include "controls/reminderlist.h"
 #include "applauncher.h"
 #include "homeinfo.h"
 #include "welcomestate.h"
@@ -148,6 +150,9 @@ int main(int argc, char *argv[])
     // TaskManager -> pont -> KWin.
     KWinBridge kwinBridge;
 
+    QDBusConnection::sessionBus().registerObject(QStringLiteral("/Windows"), &taskManager,
+        QDBusConnection::ExportScriptableSlots);
+
     AppRemote appRemote;
     AiriRemote airiRemote;
     BusyProcess busyProcess;
@@ -203,6 +208,16 @@ int main(int argc, char *argv[])
         &notificationManager,
         &app
     );
+
+    // Les rappels notés par Airi
+    ReminderList reminderList(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)
+        + QStringLiteral("/Nashi/nashi-airi"));
+    QObject::connect(&reminderList, &ReminderList::due, &app, [&notificationManager](const QString &text) {
+        notificationManager.addNotification(QStringLiteral("Airi"), QObject::tr("Rappel"),
+            text, QStringLiteral("org.nashi.Airi"));
+    });
+    if (nashiSession)
+        reminderList.start();
 
     // Serveur de notifications (org.freedesktop.Notifications). Si un
     // autre (Plasma, dunst…) possède déjà le nom, l'enregistrement échoue
@@ -266,6 +281,7 @@ int main(int argc, char *argv[])
     HomeInfoSingleton::setInstance(&homeInfo);
     AppRemoteSingleton::setInstance(&appRemote);
     AiriRemoteSingleton::setInstance(&airiRemote);
+    ReminderListSingleton::setInstance(&reminderList);
     BusyProcessSingleton::setInstance(&busyProcess);
     UpdateWatcherSingleton::setInstance(&updateWatcher);
 

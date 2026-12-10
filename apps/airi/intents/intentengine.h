@@ -29,8 +29,15 @@ public:
     // value } ou null
     Q_INVOKABLE QVariant parse(const QString &text) const;
 
-    // La phrase est une demande qu'Airi comprend
-    Q_INVOKABLE bool understands(const QString &text) const { return !analyze(text).isEmpty(); }
+    // La phrase est une demande ou une commande qu'Airi comprend
+    Q_INVOKABLE bool understands(const QString &text) const
+    {
+        return isCommand(text) || !analyze(text).isEmpty();
+    }
+    // Les demandes de la phrase, { kind, value }, pour les annoncer
+    Q_INVOKABLE QVariantList requests(const QString &text) const;
+    // « /retiens … », « retiens ceci : … » : voir Assistant
+    static bool isCommand(const QString &text);
 
     // Pour Airi : toutes les demandes de la phrase, dans l'ordre. Vide
     // si elle n'est pas comprise en entier

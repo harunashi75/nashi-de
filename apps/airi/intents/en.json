@@ -5,6 +5,10 @@
   "enfind": "find|look for|search for"
  },
  "vocabulary": [
+  "close",
+  "quit",
+  "remind",
+  "reminders",
   "volume",
   "brightness",
   "bluetooth",
@@ -58,6 +62,23 @@
   }
  },
  "rules": [
+  {
+     "kind": "reminder",
+     "pattern": "remind me +(?P<value>.+)",
+     "raw": true
+  },
+  {
+     "kind": "reminder.list",
+     "pattern": "(?:(?:show|list) +)?(?:my )?reminders"
+  },
+  {
+     "kind": "reminder.cancel",
+     "pattern": "(?:cancel|delete|remove) +reminder +(?P<value>\\d{1,3})"
+  },
+  {
+     "kind": "workspace.prepare",
+     "pattern": "(?:prepare|set up|open) +(?:my )?(?:work ?space|work environment)"
+  },
   {
    "kind": "newspace",
    "pattern": "new space(?: +(?P<value>.+))?",
@@ -220,6 +241,16 @@
    "kind": "folder.open",
    "pattern": "{enopen} +(?:my |the )(?P<value>downloads|documents|pictures|music|videos|home folder|desktop)(?: folder)?",
    "map": "folders"
+  },
+  {
+     "kind": "file.open",
+     "pattern": "{enopen} +(?:(?:the|my) +)?file +(?P<value>.+)",
+     "raw": true
+  },
+  {
+     "kind": "file.open",
+     "pattern": "{enopen} +(?:(?:the|my) +)?(?P<value>[^ ]+\\.[a-z0-9]{1,4})",
+     "raw": true
   },
   {
    "kind": "app.close",

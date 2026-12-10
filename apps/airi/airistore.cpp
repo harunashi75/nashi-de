@@ -196,6 +196,28 @@ bool AiriStore::writeProfile(const QString &name, const QJsonObject &object)
     return writeFile(profilePath(name), object);
 }
 
+QStringList AiriStore::workspaceApps()
+{
+    QJsonObject workspace;
+    readProfile(u"workspace"_s, &workspace);
+    QStringList apps;
+    for (const QJsonValue &app : workspace.value("apps"_L1).toArray())
+        apps.append(app.toString());
+    return apps.isEmpty() ? QStringList { u"editor"_s, u"terminal"_s } : apps;
+}
+
+bool AiriStore::setWorkspaceApps(const QStringList &apps)
+{
+    QStringList clean;
+    for (const QString &app : apps) {
+        if (!app.trimmed().isEmpty())
+            clean.append(app.trimmed());
+    }
+    if (clean.size() > 8)
+        return fail(tr("Huit applications au plus."));
+    return writeProfile(u"workspace"_s, { { u"apps"_s, QJsonArray::fromStringList(clean) } });
+}
+
 // ----------------------------------------------------------------
 // Conversations
 // ----------------------------------------------------------------

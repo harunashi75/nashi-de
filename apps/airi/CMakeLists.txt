@@ -9,11 +9,16 @@ qt_add_resources(nashi-intents "nashi_intents"
     FILES intents/fr.json intents/en.json
 )
 
+# Rappels, notés par Airi et affichés par le bureau
+add_library(nashi-reminders STATIC reminders.h reminders.cpp)
+target_include_directories(nashi-reminders PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(nashi-reminders PUBLIC Qt6::Core nashi-intents)
+
 # Données et commandes d'Airi, partagées avec les tests
 add_library(nashi-airi-logic STATIC airistore.h airistore.cpp actions.h assistant.h assistant.cpp airiservice.h airiservice.cpp voice.h voice.cpp)
 target_include_directories(nashi-airi-logic PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_features(nashi-airi-logic PUBLIC cxx_std_20)
-target_link_libraries(nashi-airi-logic PUBLIC Qt6::Core nashi-intents)
+target_link_libraries(nashi-airi-logic PUBLIC Qt6::Core nashi-intents nashi-reminders)
 qt_add_resources(nashi-airi-logic "nashi_voice"
     PREFIX "/nashi/voice"
     BASE voice
@@ -40,7 +45,7 @@ target_link_libraries(nashi-airi PRIVATE
     KF6::ConfigCore KF6::Service KF6::KIOGui
 )
 
-nashi_add_translations(nashi-airi nashi-airi-logic)
+nashi_add_translations(nashi-airi nashi-airi-logic nashi-reminders)
 
 configure_file(org.nashi.Airi.desktop.in org.nashi.Airi.desktop @ONLY)
 # Démarrage à la demande, par D-Bus et systemd --user

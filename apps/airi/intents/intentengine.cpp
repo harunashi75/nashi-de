@@ -177,6 +177,13 @@ bool IntentEngine::match(const QString &text, Intent *intent) const
                 value = QString::number(qMax(rule.minimum, value.toInt()));
             if (rule.maximum >= 0)
                 value = QString::number(qMin(rule.maximum, value.toInt()));
+            // « trouve mes PDFs » : les fichiers s'appellent .pdf
+            if (rule.kind == "files.find"_L1) {
+                static const QRegularExpression plural(u"^(pdf|png|jpe?g|gif|mp3|mp4|txt|zip|iso|csv|odt|docx?)s$"_s,
+                    QRegularExpression::CaseInsensitiveOption);
+                if (plural.match(value).hasMatch())
+                    value.chop(1);
+            }
             *intent = { rule.kind, value, false };
             return true;
         }
@@ -199,7 +206,11 @@ QList<Intent> IntentEngine::understand(const QString &text) const
     }
     parts.append(text.mid(start));
 
-    if (parts.size() > 1) {
+    // Un rappel garde toute sa phrase : « … de sortir et de fermer »
+    Intent first;
+    const bool reminder = match(strip(parts.first()), &first) && first.kind == "reminder"_L1;
+
+    if (parts.size() > 1 && !reminder) {
         QList<Intent> intents;
         for (const QString &part : std::as_const(parts)) {
             const QString clean = strip(part);
@@ -263,6 +274,25 @@ QList<Intent> IntentEngine::analyze(const QString &text) const
         }
     }
     return intents;
+}
+
+bool IntentEngine::isCommand(const QString &text)
+{
+    // Les mots connus seulement : « /home/… » reste une recherche
+    static const QRegularExpression command(
+        u"^(?:/(?:aide|help|retiens|remember|souvenirs|memories|oublie|forget|activite|activity|humeur|mood"
+        "|familiarite|familiarity|sujet|topic|moment|rappels|reminders|travail|work)(?: |$)"
+        "|(?:retiens ceci|remember this|oublie ceci|forget this) ?:)"_s,
+        QRegularExpression::CaseInsensitiveOption);
+    return command.match(text.trimmed()).hasMatch();
+}
+
+QVariantList IntentEngine::requests(const QString &text) const
+{
+    QVariantList result;
+    for (const Intent &intent : analyze(text))
+        result.append(QVariantMap { { u"kind"_s, intent.kind }, { u"value"_s, intent.value } });
+    return result;
 }
 
 QVariant IntentEngine::parse(const QString &text) const

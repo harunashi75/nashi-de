@@ -61,6 +61,8 @@ private:
     // *failed : l'action n'a pas abouti
     QString perform(const QString &session, const Intent &intent, bool *failed = nullptr);
     Voice::Character character();
+    // Noter, lister ou annuler un rappel
+    QString remind(const Intent &intent);
     // Faux et message dans *error si la commande est refusée
     bool command(QJsonObject &session, const QString &text, QString *answer, QString *error);
 
@@ -69,8 +71,10 @@ private:
         QString session;
         QList<Intent> confirm;
         QList<std::pair<QString, QString>> choices;
+        QString choiceKind;
     };
 
+    QString m_directory;
     AiriStore m_store;
     IntentEngine m_engine;
     Voice m_voice;

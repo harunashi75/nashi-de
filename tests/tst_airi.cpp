@@ -9,6 +9,21 @@
 
 using namespace Qt::StringLiterals;
 
+// Note les demandes au lieu d'agir
+class FakeActions : public Actions
+{
+public:
+    QStringList done;
+
+    ActionResult run(const Intent &intent) override
+    {
+        done.append(intent.kind + u':' + intent.value);
+        if (intent.kind == "app.open"_L1 && intent.value == "office"_L1)
+            return { u"Laquelle ?"_s, { { u"writer"_s, u"Writer"_s }, { u"calc"_s, u"Calc"_s } } };
+        return { u"fait"_s };
+    }
+};
+
 class TestAiri : public QObject
 {
     Q_OBJECT
@@ -74,6 +89,45 @@ private slots:
         // Supprimée avec sa copie de secours
         QVERIFY(airi.remove(id));
         QVERIFY(QDir(dir.path() + u"/sessions"_s).isEmpty());
+    }
+
+    void requests()
+    {
+        QTemporaryDir dir;
+        FakeActions actions;
+        Assistant airi(dir.path(), &actions);
+
+        const QString id = airi.send({}, u"mets le volume à 30 et passe en mode sombre"_s);
+        QCOMPARE(actions.done, QStringList({ u"volume:30"_s, u"theme.dark:"_s }));
+        airi.send(id, u"baisse le son"_s);
+        airi.send(id, u"mets plutôt 40"_s);
+        airi.send(id, u"encore"_s);
+        QCOMPARE(actions.done.mid(2), QStringList({ u"volume.down:"_s, u"volume:40"_s, u"volume:40"_s }));
+        actions.done.clear();
+
+        // Éteindre attend un « oui » ; autre chose l'abandonne
+        airi.send(id, u"éteins l’ordinateur"_s);
+        QVERIFY(actions.done.isEmpty());
+        airi.send(id, u"non"_s);
+        airi.send(id, u"oui"_s);
+        QVERIFY(actions.done.isEmpty());
+        airi.send(id, u"redémarre"_s);
+        airi.send(id, u"oui"_s);
+        QCOMPARE(actions.done, QStringList { u"session.reboot:"_s });
+        actions.done.clear();
+        // Un « oui » ne vaut que dans la conversation qui a demandé
+        airi.send(id, u"éteins l’ordinateur"_s);
+        airi.send({}, u"oui"_s);
+        QVERIFY(actions.done.isEmpty());
+
+        airi.send(id, u"ouvre office"_s);
+        airi.send(id, u"2"_s);
+        QCOMPARE(actions.done, QStringList({ u"app.open:office"_s, u"app.id:calc"_s }));
+        actions.done.clear();
+
+        // Rien n'est fait pour une phrase non comprise ou une commande shell
+        airi.send(id, u"sudo rm -rf /"_s);
+        QVERIFY(actions.done.isEmpty());
     }
 
     void unreadableFileIsKept()

@@ -425,7 +425,7 @@ NWindow {
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.Wrap
                     textFormat: Text.PlainText
-                    text: qsTr("%1 est là. Tape /aide pour commencer.").arg(window.assistant.name)
+                    text: qsTr("%1 est là. Demande-lui quelque chose, ou tape /aide.").arg(window.assistant.name)
                     color: Theme.mutedTextColor
                     font.pixelSize: 15
                 }

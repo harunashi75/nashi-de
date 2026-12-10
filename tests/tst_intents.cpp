@@ -1,7 +1,7 @@
-// Demandes avec une valeur de la barre « Demande » (ui/launcher/intents.js).
+// Moteur d'intentions d'Airi et de la barre « Demande ».
 
-#include <QFile>
-#include <QJSEngine>
+#include "intentengine.h"
+
 #include <QTest>
 
 using namespace Qt::StringLiterals;
@@ -10,7 +10,19 @@ class TestIntents : public QObject
 {
     Q_OBJECT
 
+    IntentEngine m_engine;
+
+    // « kind:value kind:value », « ~ » devant une demande corrigée
+    QString analyze(const QString &text) const
+    {
+        QStringList result;
+        for (const Intent &intent : m_engine.analyze(text))
+            result.append((intent.corrected ? u"~"_s : QString()) + intent.kind + u':' + intent.value);
+        return result.join(u' ');
+    }
+
 private slots:
+    // Ce que la barre « Demande » reconnaît pendant la frappe
     void parses_data()
     {
         QTest::addColumn<QString>("text");
@@ -50,6 +62,10 @@ private slots:
         QTest::newRow("ordinateur lent") << u"lent"_s << u"system:"_s;
         QTest::newRow("réseau") << u"wifi"_s << u"wifi:"_s;
         QTest::newRow("autre") << u"photos"_s << QString();
+        QTest::newRow("politesse") << u"Peux-tu mettre le volume à 30 % ?"_s << u"volume:30"_s;
+        // Le reste se trouve par la recherche de la barre
+        QTest::newRow("application") << u"ouvre le terminal"_s << QString();
+        QTest::newRow("faute") << u"volme 30"_s << QString();
     }
 
     void parses()
@@ -57,17 +73,45 @@ private slots:
         QFETCH(QString, text);
         QFETCH(QString, expected);
 
-        QFile file(QStringLiteral(NASHI_SOURCE_DIR "/ui/launcher/intents.js"));
-        QVERIFY(file.open(QIODevice::ReadOnly));
-        QString source = QString::fromUtf8(file.readAll());
-        source.remove(u".pragma library"_s);
-
-        QJSEngine engine;
-        QVERIFY(!engine.evaluate(source).isError());
-        const QJSValue intent = engine.globalObject().property(u"parse"_s).call({ text });
-        const QString result = intent.isNull() ? QString()
-            : intent.property(u"kind"_s).toString() + u':' + intent.property(u"value"_s).toString();
+        const QVariantMap intent = m_engine.parse(text).toMap();
+        const QString result = intent.isEmpty() ? QString()
+            : intent.value(u"kind"_s).toString() + u':' + intent.value(u"value"_s).toString();
         QCOMPARE(result, expected);
+    }
+
+    void analyzes_data()
+    {
+        QTest::addColumn<QString>("text");
+        QTest::addColumn<QString>("expected");
+
+        QTest::newRow("ouvrir") << u"Peux-tu ouvrir le terminal ?"_s << u"app.open:terminal"_s;
+        QTest::newRow("autre formulation") << u"Airi, lance l'application Terminal stp"_s << u"app.open:Terminal"_s;
+        QTest::newRow("volume") << u"Mets le volume à 30 %."_s << u"volume:30"_s;
+        QTest::newRow("bluetooth") << u"Active le Bluetooth."_s << u"bluetooth.on:"_s;
+        QTest::newRow("sombre") << u"Passe en mode sombre."_s << u"theme.dark:"_s;
+        QTest::newRow("clair, anglais") << u"switch to light mode"_s << u"theme.light:"_s;
+        QTest::newRow("dossier") << u"Ouvre mes téléchargements."_s << u"folder.open:downloads"_s;
+        QTest::newRow("application Photos") << u"ouvre Photos"_s << u"app.open:Photos"_s;
+        QTest::newRow("fichiers") << u"Trouve mes PDF."_s << u"files.find:PDF"_s;
+        QTest::newRow("deux applications") << u"Ouvre Editor et Terminal."_s << u"app.open:Editor app.open:Terminal"_s;
+        QTest::newRow("deux actions") << u"mets le volume à 20 et passe en mode sombre"_s << u"volume:20 theme.dark:"_s;
+        QTest::newRow("et dans la recherche") << u"cherche Pierre et Paul"_s << u"files.find:Pierre et Paul"_s;
+        QTest::newRow("faute") << u"ouvr le terminal"_s << u"~app.open:terminal"_s;
+        QTest::newRow("lettres inversées") << u"monte le voluem"_s << u"~volume.up:"_s;
+        QTest::newRow("éteindre le son") << u"éteins le son"_s << u"mute.on:"_s;
+        QTest::newRow("éteindre le pc") << u"éteins l’ordinateur"_s << u"session.poweroff:"_s;
+        QTest::newRow("contexte") << u"mets plutôt 40"_s << u"again.value:40"_s;
+        QTest::newRow("pas compris") << u"que penses-tu de la pluie"_s << QString();
+        QTest::newRow("commande shell") << u"rm -rf ~"_s << QString();
+        QTest::newRow("trop long") << QString(u"ouvre "_s + QString(300, u'a')) << QString();
+    }
+
+    void analyzes()
+    {
+        QFETCH(QString, text);
+        QFETCH(QString, expected);
+
+        QCOMPARE(analyze(text), expected);
     }
 };
 

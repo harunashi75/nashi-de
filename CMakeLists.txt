@@ -235,7 +235,6 @@ qt_add_qml_module(nashi-desktop
         ui/launcher/AppTile.qml
         ui/home/HomeView.qml
         ui/home/HomeCard.qml
-        ui/launcher/intents.js
         ui/LauncherWindow.qml
         ui/StatusPanelWindow.qml
         ui/CalendarPanel.qml
@@ -294,6 +293,7 @@ target_include_directories(nashi-desktop PRIVATE ${PROJECT_SOURCE_DIR}/kit)
 target_link_libraries(nashi-desktop
     PRIVATE
         nashi-logic
+        nashi-intents
         nashi-monitor-logic
         nashi-kit
         nashi-kitplugin

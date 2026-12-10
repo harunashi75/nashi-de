@@ -1,5 +1,6 @@
 #pragma once
 
+#include "actions.h"
 #include "airistore.h"
 
 #include <QObject>
@@ -21,7 +22,8 @@ public:
     static constexpr int MaxMessageLength = 8000;
     static constexpr int MaxSavedMessages = 1000;
 
-    explicit Assistant(const QString &directory, QObject *parent = nullptr);
+    // Sans « actions », Airi comprend mais n'agit pas
+    explicit Assistant(const QString &directory, Actions *actions = nullptr, QObject *parent = nullptr);
 
     int revision() const { return m_revision; }
     QString error() const { return m_error; }
@@ -51,11 +53,24 @@ private:
     bool finish(bool ok);
     bool load(const QString &path, QJsonObject *bundle);
     QString userName();
-    QString reply(const QString &text);
+    QString reply(const QString &session, const QString &text);
+    QString perform(const QString &session, const Intent &intent);
     // Faux et message dans *error si la commande est refusée
     bool command(QJsonObject &session, const QString &text, QString *answer, QString *error);
 
+    // Question posée dans une conversation : confirmer, ou choisir
+    struct Pending {
+        QString session;
+        QList<Intent> confirm;
+        QList<std::pair<QString, QString>> choices;
+    };
+
     AiriStore m_store;
+    IntentEngine m_engine;
+    Actions *m_actions = nullptr;
+    Pending m_pending;
+    // Dernière demande, pour « encore » et « mets plutôt 40 »
+    std::pair<QString, Intent> m_last;
     QString m_error;
     int m_revision = 0;
 };

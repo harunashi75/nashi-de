@@ -14,6 +14,7 @@
 // d'utiliser celle de main().
 
 #include "homeinfo.h"
+#include "intentengine.h"
 #include "qmlsingleton.h"
 
 #include "appfiltermodel.h"
@@ -41,6 +42,14 @@
 #include "taskmanager.h"
 
 #include <QtQml/qqmlregistration.h>
+
+struct IntentEngineSingleton : QmlSingleton<IntentEngine>
+{
+    Q_GADGET
+    QML_FOREIGN(IntentEngine)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(IntentEngine)
+};
 
 struct MediaControlSingleton : QmlSingleton<MediaControl>
 {

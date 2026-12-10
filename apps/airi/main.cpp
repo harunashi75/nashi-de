@@ -1,4 +1,5 @@
 #include "assistant.h"
+#include "systemactions.h"
 #include "translations.h"
 
 #include <QDir>
@@ -34,7 +35,8 @@ int main(int argc, char *argv[])
         return EXIT_FAILURE;
     }
 
-    Assistant assistant(directory);
+    SystemActions actions;
+    Assistant assistant(directory, &actions);
 
     QQmlApplicationEngine engine;
     engine.setInitialProperties({ { QStringLiteral("assistant"), QVariant::fromValue(&assistant) } });

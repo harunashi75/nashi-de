@@ -1,0 +1,21 @@
+#pragma once
+
+#include "intentengine.h"
+
+#include <QList>
+#include <QString>
+
+struct ActionResult {
+    QString message;
+    // Plusieurs applications possibles : (identifiant, nom)
+    QList<std::pair<QString, QString>> choices = {};
+};
+
+// Ce qu'Airi sait faire sur le système. Seules les actions écrites ici
+// existent : rien de ce qui est tapé n'est exécuté comme une commande.
+class Actions
+{
+public:
+    virtual ~Actions() = default;
+    virtual ActionResult run(const Intent &intent) = 0;
+};

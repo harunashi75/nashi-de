@@ -1,0 +1,255 @@
+{
+ "words": {
+  "enopen": "open|launch|start|run",
+  "enset": "set|turn|put|switch",
+  "enfind": "find|look for|search for"
+ },
+ "vocabulary": [
+  "volume",
+  "brightness",
+  "bluetooth",
+  "theme",
+  "terminal",
+  "downloads",
+  "lock",
+  "reboot",
+  "restart",
+  "shutdown",
+  "suspend",
+  "screen",
+  "computer",
+  "accent",
+  "music",
+  "next",
+  "previous",
+  "workspace",
+  "mute",
+  "capture",
+  "hello",
+  "thanks",
+  "again"
+ ],
+ "fillers": [
+  "^(?:can|could|would) you +",
+  "^(?:please|i want to|i would like to|i'd like to)\\b[ ,]*",
+  "[ ,]+(?:please|thanks|thank you)$"
+ ],
+ "connectors": [
+  "and then",
+  "and",
+  "then"
+ ],
+ "maps": {
+  "accents": {
+   "lilac": "lilac",
+   "mint": "mint",
+   "rose": "rose",
+   "sky": "sky",
+   "sun": "sun"
+  },
+  "folders": {
+   "downloads": "downloads",
+   "documents": "documents",
+   "pictures": "pictures",
+   "music": "music",
+   "videos": "videos",
+   "home folder": "home",
+   "desktop": "desktop"
+  }
+ },
+ "rules": [
+  {
+   "kind": "newspace",
+   "pattern": "new space(?: +(?P<value>.+))?",
+   "raw": true
+  },
+  {
+   "kind": "pdfsearch",
+   "pattern": "search(?: for)? +(?:[«\\\"“] *)?(?P<value>.+?)(?: *[»\\\"”])? +in +(?:(?:the|my|this) )?(?:report|pdf|document)s?",
+   "raw": true
+  },
+  {
+   "kind": "extract",
+   "pattern": "extract +(?P<value>.+)"
+  },
+  {
+   "kind": "capture",
+   "pattern": "(?:screenshot|screen ?shot|capture)(?: +(?:a |the )?region| +area)",
+   "value": "region"
+  },
+  {
+   "kind": "capture",
+   "pattern": "(?:screenshot|screen ?shot|capture)(?: +(?:a |the )?window)",
+   "value": "window"
+  },
+  {
+   "kind": "capture",
+   "pattern": "(?:screenshot|screen ?shot|capture|take a screenshot)(?: +(?:the )?screen)?",
+   "value": "screen"
+  },
+  {
+   "kind": "cinema",
+   "pattern": "full ?screen"
+  },
+  {
+   "kind": "subtitles",
+   "pattern": "subtitles?"
+  },
+  {
+   "kind": "playpause",
+   "pattern": "play|resume|play (?:the )?music|pause (?:the )?music"
+  },
+  {
+   "kind": "media.next",
+   "pattern": "next(?: (?:track|song))?"
+  },
+  {
+   "kind": "media.previous",
+   "pattern": "previous(?: (?:track|song))?"
+  },
+  {
+   "kind": "time",
+   "pattern": "(?:time|what time|what day)\\b.*"
+  },
+  {
+   "kind": "agenda",
+   "pattern": "today|schedule"
+  },
+  {
+   "kind": "system",
+   "pattern": "memory|process|slow"
+  },
+  {
+   "kind": "wifi",
+   "pattern": "network"
+  },
+  {
+   "kind": "volume",
+   "pattern": "(?:{enset} +)?(?:the +)?(?:volume|sound) +(?:(?:to|at) +)?(?P<value>\\d{1,3}) ?%?",
+   "max": 100
+  },
+  {
+   "kind": "volume.up",
+   "pattern": "(?:{enset} +)?(?:the +)?volume up|louder|turn up the volume"
+  },
+  {
+   "kind": "volume.down",
+   "pattern": "(?:{enset} +)?(?:the +)?volume down|quieter|turn down the volume"
+  },
+  {
+   "kind": "mute.on",
+   "pattern": "mute(?: the sound)?"
+  },
+  {
+   "kind": "mute.off",
+   "pattern": "unmute(?: the sound)?"
+  },
+  {
+   "kind": "brightness",
+   "pattern": "(?:{enset} +)?(?:the +)?brightness +(?:(?:to|at) +)?(?P<value>\\d{1,3}) ?%?",
+   "min": 5,
+   "max": 100
+  },
+  {
+   "kind": "brightness.up",
+   "pattern": "(?:{enset} +)?(?:the +)?brightness up|brighter"
+  },
+  {
+   "kind": "brightness.down",
+   "pattern": "(?:{enset} +)?(?:the +)?brightness down|dimmer"
+  },
+  {
+   "kind": "wifi.on",
+   "pattern": "(?:enable|turn on) +(?:the +)?wi-?fi"
+  },
+  {
+   "kind": "wifi.off",
+   "pattern": "(?:disable|turn off) +(?:the +)?wi-?fi"
+  },
+  {
+   "kind": "bluetooth.on",
+   "pattern": "(?:enable|turn on) +(?:the +)?bluetooth"
+  },
+  {
+   "kind": "bluetooth.off",
+   "pattern": "(?:disable|turn off) +(?:the +)?bluetooth"
+  },
+  {
+   "kind": "theme.dark",
+   "pattern": "(?:(?:{enset}|enable) +)?(?:to +)?dark (?:mode|theme)"
+  },
+  {
+   "kind": "theme.light",
+   "pattern": "(?:(?:{enset}|enable) +)?(?:to +)?light (?:mode|theme)"
+  },
+  {
+   "kind": "dnd.on",
+   "pattern": "(?:(?:{enset} on|enable) +)?do not disturb"
+  },
+  {
+   "kind": "dnd.off",
+   "pattern": "(?:turn off|disable) +do not disturb"
+  },
+  {
+   "kind": "accent",
+   "pattern": "accent +(?P<value>[a-z]+)",
+   "map": "accents"
+  },
+  {
+   "kind": "session.lock",
+   "pattern": "lock(?: +(?:the |my )?(?:screen|session|computer))?"
+  },
+  {
+   "kind": "session.suspend",
+   "pattern": "suspend|sleep"
+  },
+  {
+   "kind": "session.reboot",
+   "pattern": "(?:reboot|restart)(?: +(?:the |my )?computer)?"
+  },
+  {
+   "kind": "session.poweroff",
+   "pattern": "(?:shut ?down|power off)(?: +(?:the |my )?computer)?"
+  },
+  {
+   "kind": "space.goto",
+   "pattern": "(?:go to|switch to) +(?:the +)?(?:work)?space +(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "folder.open",
+   "pattern": "{enopen} +(?:my |the )(?P<value>downloads|documents|pictures|music|videos|home folder|desktop)(?: folder)?",
+   "map": "folders"
+  },
+  {
+   "kind": "app.close",
+   "pattern": "(?:close|quit) +(?:the +)?(?P<value>.+)",
+   "raw": true,
+   "fallback": true
+  },
+  {
+   "kind": "files.find",
+   "pattern": "{enfind} +(?:(?:my|the) +)?(?:files? +)?(?P<value>.+)",
+   "raw": true,
+   "fallback": true
+  },
+  {
+   "kind": "app.open",
+   "pattern": "{enopen} +(?:(?:the|my) +)?(?:app +)?(?P<value>.+)",
+   "raw": true,
+   "fallback": true
+  },
+  {
+   "kind": "again",
+   "pattern": "again|once more"
+  },
+  {
+   "kind": "greet",
+   "pattern": "(?:hello|hi|hey)(?: +airi)?"
+  },
+  {
+   "kind": "thanks",
+   "pattern": "thanks(?: airi)?|thank you"
+  }
+ ]
+}

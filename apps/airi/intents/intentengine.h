@@ -1,0 +1,65 @@
+#pragma once
+
+#include <QList>
+#include <QObject>
+#include <QRegularExpression>
+#include <QStringList>
+#include <QVariant>
+
+// Une demande comprise : « volume.set » 30, « app.open » terminal…
+struct Intent {
+    QString kind;
+    QString value;
+    // Reconnue seulement après correction d'une faute de frappe
+    bool corrected = false;
+};
+
+// Moteur d'intentions d'Airi et de la barre « Demande », sans modèle de
+// langage : normalisation, expressions régulières et synonymes lus
+// dans les dictionnaires (fr.json, en.json), tolérance aux fautes.
+class IntentEngine : public QObject
+{
+    Q_OBJECT
+
+public:
+    explicit IntentEngine(QObject *parent = nullptr);
+
+    // Pour la barre « Demande », pendant la frappe : une seule demande
+    // parmi celles qu'elle sait afficher, sans correction. { kind,
+    // value } ou null
+    Q_INVOKABLE QVariant parse(const QString &text) const;
+
+    // Pour Airi : toutes les demandes de la phrase, dans l'ordre. Vide
+    // si elle n'est pas comprise en entier
+    QList<Intent> analyze(const QString &text) const;
+
+    // Minuscules sans accents, de même longueur que le texte d'entrée
+    static QString fold(const QString &text);
+    // Distance d'une lettre (ajoutée, oubliée, changée ou inversée)
+    static bool oneTypoApart(const QString &a, const QString &b);
+
+private:
+    struct Rule {
+        QString kind;
+        QRegularExpression pattern;
+        QString value;
+        QString map;
+        bool raw = false;
+        // Motif attrape-tout : essayé après tous les autres
+        bool fallback = false;
+        int minimum = -1;
+        int maximum = -1;
+    };
+
+    void load(const QString &path);
+    bool match(const QString &text, Intent *intent) const;
+    QList<Intent> understand(const QString &text) const;
+    QString strip(const QString &text) const;
+    QString correct(const QString &text) const;
+
+    QList<Rule> m_rules;
+    QList<QRegularExpression> m_fillers;
+    QStringList m_connectors;
+    QStringList m_vocabulary;
+    QHash<QString, QHash<QString, QString>> m_maps;
+};

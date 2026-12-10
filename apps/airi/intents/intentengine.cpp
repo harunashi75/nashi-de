@@ -1,0 +1,271 @@
+#include "intentengine.h"
+
+#include <QDebug>
+#include <QFile>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QSet>
+
+using namespace Qt::StringLiterals;
+
+namespace {
+
+// Les demandes que la barre sait afficher (AskBar.qml)
+const QSet<QString> BarKinds {
+    u"volume"_s, u"brightness"_s, u"accent"_s, u"newspace"_s, u"pdfpage"_s, u"pdfsearch"_s,
+    u"extract"_s, u"capture"_s, u"playpause"_s, u"cinema"_s, u"subtitles"_s, u"time"_s,
+    u"agenda"_s, u"system"_s, u"wifi"_s
+};
+
+// Une phrase plus longue n'est pas une commande
+constexpr int MaxLength = 200;
+
+}
+
+// Les ressources d'une bibliothèque statique s'inscrivent à la main,
+// hors de tout espace de noms
+static void initResources()
+{
+    Q_INIT_RESOURCE(nashi_intents);
+}
+
+IntentEngine::IntentEngine(QObject *parent)
+    : QObject(parent)
+{
+    initResources();
+    load(u":/nashi/intents/fr.json"_s);
+    load(u":/nashi/intents/en.json"_s);
+}
+
+QString IntentEngine::fold(const QString &text)
+{
+    QString result;
+    result.reserve(text.size());
+    for (const QChar character : text) {
+        if (character == u'’') {
+            result.append(u'\'');
+            continue;
+        }
+        const QString decomposed = QString(character).normalized(QString::NormalizationForm_D);
+        result.append(decomposed.isEmpty() ? character : decomposed.at(0).toLower());
+    }
+    return result;
+}
+
+bool IntentEngine::oneTypoApart(const QString &a, const QString &b)
+{
+    if (a == b || qAbs(a.size() - b.size()) > 1)
+        return false;
+    qsizetype start = 0;
+    while (start < qMin(a.size(), b.size()) && a.at(start) == b.at(start))
+        ++start;
+    if (a.size() != b.size()) {
+        const QString &longer = a.size() > b.size() ? a : b;
+        const QString &shorter = a.size() > b.size() ? b : a;
+        return longer.mid(start + 1) == shorter.mid(start);
+    }
+    if (a.mid(start + 1) == b.mid(start + 1))
+        return true;
+    // Deux lettres inversées
+    return start + 1 < a.size() && a.at(start) == b.at(start + 1) && a.at(start + 1) == b.at(start)
+        && a.mid(start + 2) == b.mid(start + 2);
+}
+
+void IntentEngine::load(const QString &path)
+{
+    QFile file(path);
+    QJsonParseError error;
+    const QJsonObject dictionary = file.open(QIODevice::ReadOnly)
+        ? QJsonDocument::fromJson(file.readAll(), &error).object() : QJsonObject();
+    if (dictionary.isEmpty()) {
+        qWarning() << "Airi : dictionnaire illisible" << path << error.errorString();
+        return;
+    }
+
+    // {open} dans un motif : tous les synonymes du mot
+    const QJsonObject words = dictionary.value("words"_L1).toObject();
+    for (auto word = words.begin(); word != words.end(); ++word)
+        m_vocabulary += word.value().toString().split(u'|');
+    for (const QJsonValue &word : dictionary.value("vocabulary"_L1).toArray())
+        m_vocabulary += word.toString();
+    const auto expand = [&words](QString pattern) {
+        for (auto word = words.begin(); word != words.end(); ++word)
+            pattern.replace(u'{' + word.key() + u'}', u"(?:"_s + word.value().toString() + u')');
+        return pattern;
+    };
+
+    for (const QJsonValue &filler : dictionary.value("fillers"_L1).toArray())
+        m_fillers.append(QRegularExpression(filler.toString()));
+    for (const QJsonValue &connector : dictionary.value("connectors"_L1).toArray())
+        m_connectors.append(connector.toString());
+
+    const QJsonObject maps = dictionary.value("maps"_L1).toObject();
+    for (auto map = maps.begin(); map != maps.end(); ++map) {
+        const QJsonObject entries = map.value().toObject();
+        for (auto entry = entries.begin(); entry != entries.end(); ++entry)
+            m_maps[map.key()].insert(entry.key(), entry.value().toString());
+    }
+
+    for (const QJsonValue &value : dictionary.value("rules"_L1).toArray()) {
+        const QJsonObject object = value.toObject();
+        Rule rule;
+        rule.kind = object.value("kind"_L1).toString();
+        rule.pattern = QRegularExpression(u"^(?:"_s + expand(object.value("pattern"_L1).toString()) + u")$"_s,
+            QRegularExpression::UseUnicodePropertiesOption);
+        rule.value = object.value("value"_L1).toString();
+        rule.map = object.value("map"_L1).toString();
+        rule.raw = object.value("raw"_L1).toBool();
+        rule.fallback = object.value("fallback"_L1).toBool();
+        rule.minimum = object.value("min"_L1).toInt(-1);
+        rule.maximum = object.value("max"_L1).toInt(-1);
+        if (!rule.pattern.isValid()) {
+            qWarning() << "Airi : motif invalide" << rule.kind << rule.pattern.errorString();
+            continue;
+        }
+        m_rules.append(rule);
+    }
+}
+
+// Politesses et ponctuation finale, sans toucher au reste
+QString IntentEngine::strip(const QString &text) const
+{
+    QString result = text.trimmed();
+    for (bool changed = true; changed;) {
+        changed = false;
+        while (!result.isEmpty() && u".?! ,;"_s.contains(result.back())) {
+            result.chop(1);
+            changed = true;
+        }
+        const QString folded = fold(result);
+        for (const QRegularExpression &filler : m_fillers) {
+            const QRegularExpressionMatch found = filler.match(folded);
+            if (found.hasMatch() && found.capturedLength() > 0 && found.capturedLength() < result.size()) {
+                result = result.remove(found.capturedStart(), found.capturedLength()).trimmed();
+                changed = true;
+                break;
+            }
+        }
+    }
+    return result;
+}
+
+bool IntentEngine::match(const QString &text, Intent *intent) const
+{
+    const QString folded = fold(text);
+    for (const bool fallback : { false, true }) {
+        for (const Rule &rule : m_rules) {
+            if (rule.fallback != fallback)
+                continue;
+            const QRegularExpressionMatch found = rule.pattern.match(folded);
+            if (!found.hasMatch())
+                continue;
+            QString value = rule.value;
+            const int group = rule.pattern.namedCaptureGroups().indexOf(u"value"_s);
+            if (group >= 0 && found.capturedStart(group) >= 0) {
+                // Les positions sont les mêmes dans le texte d'origine
+                value = (rule.raw ? text : folded)
+                    .mid(found.capturedStart(group), found.capturedLength(group)).trimmed();
+            }
+            if (!rule.map.isEmpty()) {
+                value = m_maps.value(rule.map).value(fold(value));
+                if (value.isEmpty())
+                    continue;
+            }
+            if (rule.minimum >= 0)
+                value = QString::number(qMax(rule.minimum, value.toInt()));
+            if (rule.maximum >= 0)
+                value = QString::number(qMin(rule.maximum, value.toInt()));
+            *intent = { rule.kind, value, false };
+            return true;
+        }
+    }
+    return false;
+}
+
+// « ouvre Editor et Terminal » : deux demandes. Le découpage n'est
+// retenu que si chaque morceau est compris
+QList<Intent> IntentEngine::understand(const QString &text) const
+{
+    const QRegularExpression separator(u"(?:\\s+(?:"_s + m_connectors.join(u'|') + u")\\s+|\\s*,\\s*)"_s);
+    const QString folded = fold(text);
+    QStringList parts;
+    qsizetype start = 0;
+    for (auto it = separator.globalMatch(folded); it.hasNext();) {
+        const QRegularExpressionMatch found = it.next();
+        parts.append(text.mid(start, found.capturedStart() - start));
+        start = found.capturedEnd();
+    }
+    parts.append(text.mid(start));
+
+    if (parts.size() > 1) {
+        QList<Intent> intents;
+        for (const QString &part : std::as_const(parts)) {
+            const QString clean = strip(part);
+            Intent intent;
+            // Le verbe se reporte : « ouvre Editor et Terminal »
+            if (!match(clean, &intent)) {
+                if (intents.isEmpty() || intents.last().kind != "app.open"_L1 || clean.isEmpty()
+                    || clean.count(u' ') > 2)
+                    break;
+                intent = { u"app.open"_s, clean, false };
+            }
+            intents.append(intent);
+        }
+        if (intents.size() == parts.size())
+            return intents;
+    }
+
+    Intent intent;
+    if (match(text, &intent))
+        return { intent };
+    return {};
+}
+
+// Remplace un mot à une faute près d'un mot du dictionnaire, s'il n'y
+// a qu'un candidat
+QString IntentEngine::correct(const QString &text) const
+{
+    QStringList words = text.split(u' ', Qt::SkipEmptyParts);
+    for (QString &word : words) {
+        const QString folded = fold(word);
+        if (folded.size() < 4 || m_vocabulary.contains(folded))
+            continue;
+        QSet<QString> candidates;
+        for (const QString &known : m_vocabulary) {
+            if (known.size() >= 4 && oneTypoApart(folded, known))
+                candidates.insert(known);
+        }
+        if (candidates.size() == 1)
+            word = *candidates.cbegin();
+    }
+    return words.join(u' ');
+}
+
+QList<Intent> IntentEngine::analyze(const QString &text) const
+{
+    if (text.size() > MaxLength)
+        return {};
+    const QString clean = strip(text.simplified().normalized(QString::NormalizationForm_C));
+    QList<Intent> intents = understand(clean);
+    if (intents.isEmpty()) {
+        const QString corrected = correct(clean);
+        if (corrected != clean) {
+            intents = understand(strip(corrected));
+            for (Intent &intent : intents)
+                intent.corrected = true;
+        }
+    }
+    return intents;
+}
+
+QVariant IntentEngine::parse(const QString &text) const
+{
+    if (text.size() <= MaxLength) {
+        Intent intent;
+        if (match(strip(text.simplified().normalized(QString::NormalizationForm_C)), &intent)
+            && BarKinds.contains(intent.kind))
+            return QVariantMap { { u"kind"_s, intent.kind }, { u"value"_s, intent.value } };
+    }
+    return QVariant::fromValue(nullptr);
+}

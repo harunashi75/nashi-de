@@ -5,7 +5,6 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import NashiUI
 import NashiKit
-import "launcher/intents.js" as Intents
 
 // La barre « Demande » de la maquette Nashi Vision : la barre en pilule en
 // bas, les réponses au-dessus, que l'on parcourt aux flèches. « apps » y
@@ -34,7 +33,7 @@ Item {
     property string pendingAction: ""
     property bool copied: false
     // Demande comprise (« volume 30 », « cpu », « page 3 »…), ou null
-    readonly property var intent: searching ? Intents.parse(query) : null
+    readonly property var intent: searching ? IntentEngine.parse(query) : null
     // Ses réponses, une ligne chacune : glyph, title, subtitle, run(), confirm
     readonly property var intentRows: intent ? buildIntentRows() : []
     // « extrais icones » cherche « icones » dans les fichiers

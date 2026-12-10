@@ -489,8 +489,15 @@ locale et sans modèle de langage obligatoire.
       conversations, mémoire, commandes, import et export compatibles avec
       Airi Mini — 2026-12-09
 - [ ] **[T]** Reprise de ses vraies données et usage dans la session
-- [ ] **[+]** Phase 2 : moteur d'intentions et d'actions en C++, partagé avec
-      la barre « Demande » (remplace `intents.js`), personnalité en phrases
+- [x] **[+]** Phase 2 : moteur d'intentions en C++ (dictionnaires français et
+      anglais, fautes de frappe, demandes multiples, contexte) partagé avec la
+      barre « Demande », et actions système avec confirmation — 2026-12-09
+- [ ] **[T]** Essai des actions dans la session : son, luminosité, Bluetooth,
+      Wi-Fi, espaces, verrouillage, veille, extinction
+- [ ] **[+]** Personnalité en phrases (`personality.json` n'influence pas encore
+      les réponses)
+- [ ] **[·]** Fermer des applications, rappels, « prépare mon espace de
+      travail » : attendent le service D-Bus
 - [ ] **[·]** Phase 3 : service D-Bus et systemd, Pulse, Réglages, paquet
 - [ ] **[·]** Phase 4 : voix locale
 - [ ] **[·]** Phase 6 : `llama.cpp` en extension facultative

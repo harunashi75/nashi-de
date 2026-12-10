@@ -115,6 +115,7 @@ int main(int argc, char *argv[])
 
     AppLauncher appLauncher;
     LauncherSearch launcherSearch;
+    IntentEngine intentEngine;
     ScreenOrder screenOrder;
     screenOrder.load();
     AppListModel appListModel;
@@ -241,6 +242,7 @@ int main(int argc, char *argv[])
     // n'est pas exposé : c'est un service D-Bus.
     AppLauncherSingleton::setInstance(&appLauncher);
     LauncherSearchSingleton::setInstance(&launcherSearch);
+    IntentEngineSingleton::setInstance(&intentEngine);
     ScreenOrderSingleton::setInstance(&screenOrder);
     AppListModelSingleton::setInstance(&appListModel);
     AppFilterModelSingleton::setInstance(&appFilterModel);

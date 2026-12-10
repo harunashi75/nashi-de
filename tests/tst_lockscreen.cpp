@@ -13,6 +13,7 @@
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QTimer>
 
 #include <memory>
 
@@ -40,6 +41,53 @@ signals:
     void succeeded();
     void infoMessageChanged();
     void errorMessageChanged();
+    void promptForSecretChanged();
+};
+
+// Comme KScreenLocker : une réponse n'est reçue que si PAM a posé la
+// question, sinon elle est perdue sans échec ni succès.
+class PromptingAuthenticator : public QObject
+{
+    Q_OBJECT
+    Q_PROPERTY(bool unlocked MEMBER unlocked CONSTANT)
+    Q_PROPERTY(QString infoMessage MEMBER message CONSTANT)
+    Q_PROPERTY(QString errorMessage MEMBER message CONSTANT)
+    Q_PROPERTY(QString promptForSecret MEMBER prompt NOTIFY promptForSecretChanged)
+
+public:
+    bool unlocked = false;
+    bool ready = true; // le processus PAM a démarré
+    bool asked = false;
+    QString message;
+    QString prompt;
+    QStringList received;
+
+    Q_INVOKABLE void startAuthenticating()
+    {
+        if (!ready || asked)
+            return;
+        asked = true;
+        // La question arrive plus tard, par D-Bus
+        QTimer::singleShot(50, this, [this] {
+            prompt = u"Password: "_s;
+            emit promptForSecretChanged();
+        });
+    }
+    Q_INVOKABLE void stopAuthenticating() {}
+    Q_INVOKABLE void respond(const QString &response)
+    {
+        if (prompt.isEmpty())
+            return;
+        prompt.clear();
+        received << response;
+    }
+
+signals:
+    void failed(int kind);
+    void succeeded();
+    void infoMessageChanged();
+    void errorMessageChanged();
+    void promptForSecretChanged();
 };
 
 class TestLockScreen : public QObject
@@ -136,6 +184,61 @@ private slots:
         QSignalSpy quit(view.engine(), &QQmlEngine::quit);
         emit authenticator.succeeded();
         QCOMPARE(quit.size(), 1);
+    }
+
+    // Vu après une veille : Entrée avant que PAM ait posé sa question ne
+    // doit jamais bloquer l'écran
+    void neverStaysStuck_data()
+    {
+        QTest::addColumn<bool>("emptyEnterFirst");
+        QTest::addColumn<bool>("ready");
+        QTest::newRow("Entrée à vide puis mot de passe") << true << true;
+        QTest::newRow("mot de passe avant la question") << false << true;
+        QTest::newRow("PAM pas encore démarré") << false << false;
+    }
+
+    void neverStaysStuck()
+    {
+        QFETCH(bool, emptyEnterFirst);
+        QFETCH(bool, ready);
+
+        PromptingAuthenticator authenticator;
+        authenticator.ready = ready;
+        QQuickView view;
+        view.rootContext()->setContextProperty(u"authenticator"_s, &authenticator);
+        view.rootContext()->setContextProperty(u"kscreenlocker_userName"_s, u"Haru"_s);
+        view.rootContext()->setContextProperty(u"kscreenlocker_userImage"_s, QString());
+        view.setResizeMode(QQuickView::SizeRootObjectToView);
+        view.resize(1366, 768);
+        // Rien n'est demandé au démarrage : PAM n'est pas encore prêt
+        authenticator.ready = false;
+        view.setSource(QUrl::fromLocalFile(QStringLiteral(NASHI_LOCK_DIR "/LockScreen.qml")));
+        QCOMPARE(view.status(), QQuickView::Ready);
+        authenticator.ready = ready;
+        view.show();
+        view.requestActivate();
+        QVERIFY(QTest::qWaitForWindowActive(&view));
+
+        if (emptyEnterFirst) {
+            QTest::keyClick(&view, Qt::Key_Return);
+            QTest::qWait(1200);
+        }
+        for (const char key : QByteArray("juste"))
+            QTest::keyClick(&view, key);
+        QTest::keyClick(&view, Qt::Key_Return);
+
+        if (!ready) {
+            // PAM ne répond pas : le champ doit redevenir utilisable
+            auto *watchdog = view.rootObject()->findChild<QObject *>(u"watchdog"_s);
+            QVERIFY(watchdog);
+            watchdog->setProperty("interval", 100);
+            QTRY_VERIFY(!view.rootObject()->property("busy").toBool());
+            authenticator.ready = true;
+            for (const char key : QByteArray("juste"))
+                QTest::keyClick(&view, key);
+            QTest::keyClick(&view, Qt::Key_Return);
+        }
+        QTRY_COMPARE(authenticator.received, QStringList { u"juste"_s });
     }
 
     // « Pendant ton absence » : ce que le shell a noté depuis le verrouillage

@@ -32,6 +32,8 @@ Item {
     // Quelqu'un est devant l'écran : l'authentification reste active
     property bool awake: false
     property bool busy: false
+    // Mot de passe envoyé, en attente de la réponse de PAM
+    property var pending: null
     property bool contrast: false
     property bool largeText: false
     readonly property real textScale: largeText ? 1.2 : 1
@@ -128,6 +130,7 @@ Item {
     Timer {
         interval: 1000
         repeat: true
+        triggeredOnStart: true
         running: root.awake && !authenticator.unlocked
         onTriggered: authenticator.startAuthenticating()
     }
@@ -394,11 +397,34 @@ Item {
         onTriggered: clock.now = new Date()
     }
 
+    // respond() est perdu, sans échec ni succès, si PAM n'a pas encore posé
+    // sa question (Entrée juste après une veille) : le mot de passe est gardé
+    // et renvoyé quand elle arrive
     function submit() {
         if (busy)
             return
+        if (password.text === "") {
+            wake()
+            return
+        }
         busy = true
-        authenticator.respond(password.text)
+        pending = password.text
+        authenticator.startAuthenticating()
+        authenticator.respond(pending)
+    }
+
+    // Aucune réponse : le champ ne reste jamais bloqué
+    Timer {
+        objectName: "watchdog"
+        interval: 15000
+        running: root.busy && !authenticator.unlocked
+        onTriggered: {
+            root.clearPassword()
+            root.handleMessage(root.french ? "Pas de réponse, réessaie."
+                                           : "No answer, please try again.")
+            notificationTimer.restart()
+            authenticator.startAuthenticating()
+        }
     }
 
     function handleMessage(message) {
@@ -420,12 +446,17 @@ Item {
 
     onClearPassword: {
         password.reset()
+        pending = null
         busy = false
         password.field.forceActiveFocus()
     }
 
     Connections {
         target: authenticator
+        function onPromptForSecretChanged() {
+            if (root.pending !== null && authenticator.promptForSecret)
+                authenticator.respond(root.pending)
+        }
         function onFailed(kind) {
             if (kind !== 0)
                 return

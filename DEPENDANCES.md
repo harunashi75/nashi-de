@@ -57,6 +57,7 @@ Qt Test, fourni par `qt6-base`.
 | `kservice` et `kconfig` | `kbuildsycoca6` (Files, après un changement d'application par défaut) et `kreadconfig6` (méthode de saisie) |
 | `breeze-icons` | icônes absentes du thème Nashi (tiré par kiconthemes) |
 | `libpulse` (`pactl`) avec PipeWire ou PulseAudio | volume, micro, touches multimédia |
+| `xdg-user-dirs` | dossiers personnels (Documents, Téléchargements, Images, Musique, Vidéos), créés à la connexion par son entrée « autostart » |
 
 ### Facultatives
 
@@ -109,7 +110,8 @@ perdant l'énergie et le partage d'écran par le portail KDE.
         kwin kscreenlocker polkit-kde-agent powerdevil \
         xdg-desktop-portal-kde xorg-xwayland pipewire libpulse \
         networkmanager bluez udisks2 accountsservice cups libarchive \
-        libvterm pacman-contrib kwallet-pam ttf-ubuntu-font-family
+        libvterm pacman-contrib kwallet-pam ttf-ubuntu-font-family \
+        xdg-user-dirs
 
 Sans Plasma : retirer `powerdevil` et `xdg-desktop-portal-kde`, ajouter
 `xdg-desktop-portal-gtk`.

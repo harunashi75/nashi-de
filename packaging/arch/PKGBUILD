@@ -20,6 +20,8 @@ depends=(
   kwin kscreenlocker polkit-kde-agent
   cups libarchive libvterm libpulse
   networkmanager udisks2 xorg-xwayland pipewire libtorrent-rasterbar
+  # Crée Documents, Téléchargements, Images, etc. à la première connexion
+  xdg-user-dirs
   # Obligatoires : sans eux à la compilation, nashi-media et nashi-pdf
   # disparaissent du paquet
   qt6-multimedia qt6-multimedia-ffmpeg qt6-webengine

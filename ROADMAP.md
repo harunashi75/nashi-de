@@ -46,7 +46,7 @@ lisible avec `git show 441ada2:ROADMAP.md`.
 ### À essayer dans la session
 
 - [x] **[T]** Connexion et verrouillage au style Vision, veille comprise ; le
-      mot de passe doit répondre au réveil — validé le 2026-12-11
+      mot de passe doit répondre au réveil — validé le 2026-12-11 sur le PC principal
 - [ ] **[T]** « Pendant ton absence » : verrouiller, recevoir une notification,
       déverrouiller
 - [ ] **[T]** Pulse et accueil : boutons, curseurs, Wi-Fi, cartes, autonomie,
@@ -55,15 +55,17 @@ lisible avec `git show 441ada2:ROADMAP.md`.
 - [ ] **[T]** Barre « Demande », demande par demande : volume, luminosité,
       lumière nuit, agenda, « cpu », « wifi », Bluetooth, PDF, vidéo,
       sous-titres, capture, vrai téléchargement
-- [ ] **[T]** Bascules : barre ou dock (Meta+Maj+D), panneau Vision ou barre
-      classique (Meta+Maj+T), avec des fenêtres ouvertes ; Alt+P
+- [x] **[T]** Bascules : barre ou dock (Meta+Maj+D), panneau Vision ou barre
+      classique (Meta+Maj+T), avec des fenêtres ouvertes ; Alt+P —
+      validé le 2026-12-11 sur le PC principal
 - [ ] **[T]** Espaces : Meta+1 à Meta+9, renommage, fenêtres qui suivent
-- [ ] **[T]** Espaces automatiques : terminal et éditeur → « Travail »,
+- [x] **[T]** Espaces automatiques : terminal et éditeur → « Travail »,
       navigateur → « Web », espace vide quitté retiré ; interrupteur dans
-      Réglages › Bureau
+      Réglages › Bureau — validé le 2026-12-11 sur le PC principal
 - [ ] **[T]** Réglages : modifier un raccourci, changer de méthode de saisie
-- [ ] **[T]** Nouveaux raccourcis (Meta+Q, Meta+Entrée, Meta+E, Meta+I,
-      Meta+↑/↓, Meta+Maj+1 à 9) et leur liste dans Réglages › Raccourcis
+- [x] **[T]** Nouveaux raccourcis (Meta+Q, Meta+Entrée, Meta+E, Meta+I,
+      Meta+↑/↓, Meta+Maj+1 à 9) et leur liste dans Réglages › Raccourcis —
+      validé le 2026-12-11 sur le PC principal
 - [ ] **[T]** Nashi Flow « nuit » et couleurs réelles de la veilleuse
 - [ ] **[T]** Lanceur : ouvrir un fichier trouvé par la recherche
 - [ ] **[T]** Usage réel de Nashi Notes et Nashi Editor
@@ -74,13 +76,14 @@ lisible avec `git show 441ada2:ROADMAP.md`.
 
 ### Matériel
 
-- [ ] **[T]** Hibernation
+- [x] **[T]** Hibernation — validé le 2026-12-11 sur le PC principal
 - [ ] **[T]** Écran branché et débranché à chaud, barre et dock sur plusieurs
       écrans
 - [ ] **[T]** Appairage Bluetooth avec code
 - [ ] **[T]** Imprimante réelle avec un serveur CUPS : ajout, page de test,
       impression d'un PDF
-- [ ] **[T]** Clés USB : montage, éjection, montage automatique
+- [x] **[T]** Clés USB : montage, éjection, montage automatique — validé le
+      2026-12-11 sur le PC principal, avec un disque externe USB 3.0
 - [ ] **[T]** Nashi Disques et Nashi USB : écriture, formatage et
       partitionnement sur un vrai support
 - [ ] **[T]** Gestes sur un pavé tactile
@@ -89,10 +92,10 @@ lisible avec `git show 441ada2:ROADMAP.md`.
 
 - [ ] **[T]** Reprise de ses vraies données et usage dans la session
 - [ ] **[T]** Démarrage à la demande après installation
-- [ ] **[T]** Depuis la barre « Demande » : actions (son, luminosité, Bluetooth,
+- [x] **[T]** Depuis la barre « Demande » : actions (son, luminosité, Bluetooth,
       Wi-Fi, espaces, verrouillage, veille, extinction), « oui » et choix,
       fermeture d'applications, rappels, espace de travail, ouverture d'un
-      fichier
+      fichier — validé le 2026-12-11 sur le PC principal
 - [ ] **[T]** Page Airi des Réglages, bouton et rappels de Pulse
 - [ ] **[T]** Relire ses phrases à l'usage et les ajuster
 - [ ] **[+]** Phase 4 : voix locale

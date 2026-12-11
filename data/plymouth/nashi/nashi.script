@@ -1,75 +1,131 @@
-# Écran de démarrage et d'arrêt de Nashi : le fond de nuit de la connexion,
-# la marque dans son halo qui respire et trois points animés. Le texte est en
+# Écran de démarrage et d'arrêt de Nashi, dans le style de Nashi Vision : la
+# nuit, une aura qui respire en bas, la marque en haut à gauche, le logo dans
+# son halo et la barre « Demande » qui montre l'avancement. Le texte est en
 # image, donc aucune police ni traduction à embarquer dans l'initramfs.
 # Images : ../generate.py
 
 width = Window.GetWidth();
 height = Window.GetHeight();
 
-# Fond : couvrir l'écran sans déformer
-background.image = Image("background.png");
-scale = Math.Max(width / background.image.GetWidth(), height / background.image.GetHeight());
-background.scaled = background.image.Scale(background.image.GetWidth() * scale,
-                                           background.image.GetHeight() * scale);
-background.sprite = Sprite(background.scaled);
-background.sprite.SetPosition(width / 2 - background.scaled.GetWidth() / 2,
-                              height / 2 - background.scaled.GetHeight() / 2, -10);
-
-# Image centrée à la hauteur donnée
-fun centered(name, y, z) {
-    image = Image(name);
+fun sprite_at(image, x, y, z) {
     sprite = Sprite(image);
-    sprite.SetPosition(width / 2 - image.GetWidth() / 2, y - image.GetHeight() / 2, z);
+    sprite.SetPosition(x, y, z);
     return sprite;
 }
 
-# Là où la connexion place l'avatar, puis son salut
-halo = centered("halo.png", height * 0.33, 0);
-logo = centered("logo.png", height * 0.33, 1);
-name = centered("name.png", height * 0.49, 1);
-
-dot.image = Image("dot.png");
-for (i = 0; i < 3; i++) {
-    dots[i] = Sprite(dot.image);
-    dots[i].SetPosition(width / 2 + (i - 1) * 30 - dot.image.GetWidth() / 2, height * 0.66, 1);
+# Image centrée sur le point donné
+fun centered(name, x, y, z) {
+    image = Image(name);
+    return sprite_at(image, x - image.GetWidth() / 2, y - image.GetHeight() / 2, z);
 }
 
-# Environ 50 appels par seconde : une vague de 1,2 s d'un point à l'autre,
-# et le halo respire en 3,2 s
+background = sprite_at(Image("background.png").Scale(width, height), 0, 0, -10);
+
+# Aura : son centre juste sous le bord de l'écran
+aura.image = Image("aura.png").Scale(Math.Min(1100, width * 1.2), height * 0.64);
+aura.sprite = sprite_at(aura.image, width / 2 - aura.image.GetWidth() / 2,
+                        height * 1.06 - aura.image.GetHeight() / 2, -5);
+
+brand = sprite_at(Image("brand.png"), Math.Max(20, width * 0.045) - 16, 16, 1);
+
+halo = centered("halo.png", width / 2, height * 0.42, 0);
+logo = centered("logo.png", width / 2, height * 0.42, 1);
+
+# La barre, là où se trouve la barre « Demande » du bureau
+bar_y = height - 100;
+bar_left = width / 2 - 190;
+pill = centered("bar.png", width / 2, bar_y, 1);
+
+track_left = bar_left + 56;
+track_width = 296;
+track = sprite_at(Image("track.png").Scale(track_width, 4), track_left, bar_y - 2, 2);
+
+fill.image = Image("fill.png");
+fill.sprite = sprite_at(fill.image.Scale(1, 4), track_left, bar_y - 2, 3);
+fill.sprite.SetOpacity(0);
+
+# Point de la barre « Demande », et la tête lumineuse du remplissage
+dot = centered("glow.png", bar_left + 28, bar_y, 2);
+head = centered("glow.png", track_left, bar_y, 4);
+head.SetOpacity(0);
+
+# À l'arrêt et au redémarrage, il n'y a pas d'avancement à montrer : un trait
+# de lumière va et vient
+mode = Plymouth.GetMode();
+booting = (mode == "boot" || mode == "resume");
+
+global.shown = 0;
+global.asking = 0;
+
+fun show_bar(left, length) {
+    if (length < 1)
+        length = 1;
+    fill.sprite.SetImage(fill.image.Scale(length, 4));
+    fill.sprite.SetX(left);
+    fill.sprite.SetOpacity(1);
+    head.SetX(left + length - 16);
+    head.SetOpacity(1);
+}
+
+# Avancement estimé par Plymouth ; il ne recule jamais
+fun progress(duration, value) {
+    if (!booting || global.asking || value <= global.shown)
+        return;
+    global.shown = Math.Min(1, value);
+    show_bar(track_left, track_width * global.shown);
+}
+Plymouth.SetBootProgressFunction(progress);
+
+# Environ 50 appels par seconde : l'aura respire en 7 s, le halo en 3,2 s et
+# le point en 1,6 s
 frame = 0;
 fun refresh() {
     frame++;
+    aura.sprite.SetOpacity(0.9 - 0.1 * Math.Cos(frame / 350 * 6.2832));
     halo.SetOpacity(0.85 - 0.15 * Math.Cos(frame / 160 * 6.2832));
-    for (i = 0; i < 3; i++)
-        dots[i].SetOpacity(0.25 + 0.75 * Math.Max(0, Math.Cos((frame / 60 - i / 4) * 6.2832)));
+    dot.SetOpacity(0.8 - 0.2 * Math.Cos(frame / 80 * 6.2832));
+    if (!booting && !global.asking) {
+        sweep = 0.5 - 0.5 * Math.Cos(frame / 110 * 6.2832);
+        show_bar(track_left + sweep * (track_width - 80), 80);
+    }
 }
 Plymouth.SetRefreshFunction(refresh);
 
-# Disque chiffré : un point clair par caractère saisi
+# Disque chiffré : la barre devient le champ de saisie, un point clair par
+# caractère
 bullet.image = Image("bullet.png");
 
 fun hide_bullets() {
-    for (i = 0; bullets[i]; i++)
-        bullets[i].SetOpacity(0);
+    for (i = 0; global.bullets[i]; i++)
+        global.bullets[i].SetOpacity(0);
 }
 
 fun show_password(prompt, count) {
+    global.asking = 1;
+    track.SetOpacity(0);
+    fill.sprite.SetOpacity(0);
+    head.SetOpacity(0);
     hide_bullets();
-    for (i = 0; i < count; i++) {
-        if (!bullets[i])
-            bullets[i] = Sprite(bullet.image);
-        bullets[i].SetPosition(width / 2 + (i - count / 2) * 20, height * 0.74, 2);
-        bullets[i].SetOpacity(1);
+    # Au-delà de la largeur de la barre, les points ne s'ajoutent plus
+    for (i = 0; i < count && i < 15; i++) {
+        if (!global.bullets[i])
+            global.bullets[i] = Sprite(bullet.image);
+        global.bullets[i].SetPosition(track_left + i * 20, bar_y - 7, 5);
+        global.bullets[i].SetOpacity(1);
     }
-    question.sprite = Sprite(Image.Text(prompt, 0.72, 0.70, 0.80));
-    question.sprite.SetPosition(width / 2 - question.sprite.GetImage().GetWidth() / 2,
-                                height * 0.70, 2);
+    global.question = Sprite(Image.Text(prompt, 0.72, 0.70, 0.80));
+    global.question.SetPosition(width / 2 - global.question.GetImage().GetWidth() / 2,
+                                bar_y - 68, 2);
 }
 
 fun show_normal() {
+    global.asking = 0;
     hide_bullets();
-    if (question.sprite)
-        question.sprite.SetOpacity(0);
+    if (global.question)
+        global.question.SetOpacity(0);
+    track.SetOpacity(1);
+    if (global.shown > 0)
+        show_bar(track_left, track_width * global.shown);
 }
 
 Plymouth.SetDisplayPasswordFunction(show_password);

@@ -855,8 +855,19 @@ NWindow {
         }
 
         HoverHandler {
+            // Pendant une vidéo, Qt redonne le survol à chaque image même si
+            // la souris ne bouge pas : seul un vrai déplacement réveille les
+            // commandes
+            property point last
+
             cursorShape: window.controlsShown ? Qt.ArrowCursor : Qt.BlankCursor
-            onPointChanged: window.wake()
+            onPointChanged: {
+                const at = point.scenePosition
+                if (Math.abs(at.x - last.x) < 1 && Math.abs(at.y - last.y) < 1)
+                    return
+                last = at
+                window.wake()
+            }
         }
 
         // Clic : lecture ou pause ; double-clic : plein écran

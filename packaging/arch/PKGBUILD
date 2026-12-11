@@ -20,13 +20,13 @@ depends=(
   kwin kscreenlocker polkit-kde-agent
   cups libarchive libvterm libpulse
   networkmanager udisks2 xorg-xwayland pipewire libtorrent-rasterbar
+  # Obligatoires : sans eux à la compilation, nashi-media et nashi-pdf
+  # disparaissent du paquet
+  qt6-multimedia qt6-multimedia-ffmpeg qt6-webengine
 )
 makedepends=(git cmake python qt6-tools qt6-shadertools boost)
 optdepends=(
   'plymouth: boot and shutdown screen (nashi-boot-splash enable)'
-  'qt6-webengine: nashi-pdf'
-  'qt6-multimedia: nashi-media'
-  'qt6-multimedia-ffmpeg: nashi-media playback'
   'powerdevil: brightness and power profiles (pulls plasma-workspace)'
   'xdg-desktop-portal-gtk: file chooser for third-party apps'
   'xdg-desktop-portal-kde: screen sharing (pulls plasma-workspace)'
@@ -70,6 +70,11 @@ build() {
 package_nashi-de-git() {
   cd "$srcdir/$_pkgname"
   DESTDIR="$pkgdir" cmake --install build --component Unspecified
+  # CMake saute sans erreur une application dont la bibliothèque manque
+  local app
+  for app in media pdf torrent; do
+    [[ -x "$pkgdir/usr/bin/nashi-$app" ]] || { echo "nashi-$app absent du paquet" >&2; return 1; }
+  done
 }
 
 # L'installateur : sur la clé live seulement, il se retire lui-même du

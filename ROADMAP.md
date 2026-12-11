@@ -108,18 +108,21 @@ Les fenêtres deviennent des surfaces que le bureau dispose seul : Focus,
 Coexistence, Dormant, puis Hibernation. Désactivé tant que la phase 1 n'est
 pas validée, avec toujours un mode traditionnel.
 
-- [ ] **[T]** Phase 1 sur le portable : Meta+Maj+E ou Réglages › Fenêtres
+- [x] **[T]** Phase 1 sur le portable : Meta+Maj+E ou Réglages › Fenêtres
       (activer, mémorisé),
       Meta+Maj+F (Focus), Meta+Maj+Page préc./suiv. (taille), Meta+Maj+L
       (verrouiller), réduire pour Dormant ; menu du dock et vue d'ensemble ;
-      plein écran, dialogues, XWayland, Firefox, deux écrans
-- [ ] **[T]** Phase 2 (codée) : sans barres de titre, transitions, pastille de
+      plein écran, dialogues, XWayland, Firefox, deux écrans —
+      validé le 2026-12-11 sur le PC principal (portable à vérifier)
+- [x] **[T]** Phase 2 (codée) : sans barres de titre, transitions, pastille de
       contrôles dans la marge au-dessus de chaque surface ; barres de titre
-      rendues à la désactivation
+      rendues à la désactivation —
+      validé le 2026-12-11 sur le PC principal
 - [ ] **[+]** Coins arrondis pour les applications tierces (effet KWin en C++)
-- [ ] **[T]** Phase 3 (codée) : Airi et la barre « Demande » (focus, réduire,
+- [x] **[T]** Phase 3 (codée) : Airi et la barre « Demande » (focus, réduire,
       ramener, plus ou moins de place, à gauche ou à droite, ensemble,
-      verrouiller la disposition), en français et en anglais
+      verrouiller la disposition), en français et en anglais —
+      validé le 2026-12-11 sur le PC principal
 - [ ] **[+]** Phase 4 : hibernation et restauration des activités
 
 ### Qualité et diffusion

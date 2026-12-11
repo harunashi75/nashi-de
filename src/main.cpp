@@ -299,6 +299,8 @@ int main(int argc, char *argv[])
             preferences.setSpatial(enabled);
             spatialMessage(enabled ? QObject::tr("Spatial est activé") : QObject::tr("Spatial est désactivé"));
         });
+    QObject::connect(&shortcutManager, &ShortcutManager::appRequested, &appLauncher,
+        [&appLauncher](const QString &desktopId) { appLauncher.launch(desktopId); });
     QObject::connect(&shortcutManager, &ShortcutManager::screenshotRequested, &app,
         [](const QStringList &arguments) {
             QProcess::startDetached(QStandardPaths::findExecutable(QStringLiteral("nashi-shot")), arguments);

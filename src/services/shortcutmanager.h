@@ -39,6 +39,8 @@ public:
 signals:
     void launcherRequested();
     void clipboardRequested();
+    // Meta+Entrée, Meta+E, Meta+I : ouvrir une application Nashi
+    void appRequested(const QString &desktopId);
     void pulseRequested();
     void bottomStyleToggleRequested();
     void topStyleToggleRequested();
@@ -63,6 +65,10 @@ signals:
     void screenshotRequested(const QStringList &arguments);
 
 private:
+    void registerAppActions();
+    // Les touches de Nashi, posées une seule fois : ensuite les choix faits
+    // dans les Réglages restent
+    void applyNashiKeys();
     QString configuredLauncherShortcut() const;
     void applyLauncherShortcut();
     void watchSettings();

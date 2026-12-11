@@ -92,6 +92,11 @@ void GlobalShortcuts::reload()
     loadActions();
 }
 
+QString GlobalShortcuts::keysFor(const QString &component, const QString &action) const
+{
+    return keysText(withoutEmpty(KGlobalAccel::self()->globalShortcut(component, action)));
+}
+
 void GlobalShortcuts::setComponent(const QString &component)
 {
     if (component == m_component)

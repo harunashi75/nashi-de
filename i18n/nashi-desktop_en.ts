@@ -2585,6 +2585,18 @@
         <source>Spatial : verrouiller ou libérer la disposition</source>
         <translation>Spatial: lock or unlock the layout</translation>
     </message>
+    <message>
+        <source>Ouvrir le Terminal</source>
+        <translation>Open Terminal</translation>
+    </message>
+    <message>
+        <source>Ouvrir les Fichiers</source>
+        <translation>Open Files</translation>
+    </message>
+    <message>
+        <source>Ouvrir les Réglages</source>
+        <translation>Open Settings</translation>
+    </message>
 </context>
 <context>
     <name>TopWindow</name>

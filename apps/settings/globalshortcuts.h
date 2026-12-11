@@ -29,6 +29,8 @@ public:
     void setComponent(const QString &component);
 
     Q_INVOKABLE void reload();
+    // Touches actuelles d'une action, pour la liste « à connaître » ; vide
+    Q_INVOKABLE QString keysFor(const QString &component, const QString &action) const;
     // Texte « portable » (Ctrl+Alt+K) ; vide : retire le raccourci
     Q_INVOKABLE void assign(const QString &action, const QString &sequence);
     Q_INVOKABLE void restoreDefault(const QString &action);

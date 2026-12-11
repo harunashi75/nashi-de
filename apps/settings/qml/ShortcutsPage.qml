@@ -27,6 +27,86 @@ ColumnLayout {
         id: errorBanner
     }
 
+    SectionLabel {
+        text: qsTr("À connaître")
+    }
+
+    NCard {
+        Layout.fillWidth: true
+
+        spacing: 0
+
+        Repeater {
+            // Relue après chaque changement : « actions » en est le signal
+            model: {
+                GlobalShortcuts.actions
+                const keys = (component, action) => GlobalShortcuts.keysFor(component, action)
+                const nashi = action => keys("nashi-desktop", action)
+                const kwin = action => keys("kwin", action)
+                // Montrer « Maj+1 », pas sa forme symbole (Méta+!)
+                const spaces = all => {
+                    const first = all.split(" ou ").find(key => /\+1$/.test(key))
+                    return first ? first + " … 9" : ""
+                }
+                return [
+                    { action: qsTr("Barre « Demande »"), keys: keys("plasmashell", "activate application launcher") },
+                    { action: qsTr("Pulse"), keys: nashi("toggle-pulse") },
+                    { action: qsTr("Verrouiller"), keys: keys("ksmserver", "Lock Session") },
+                    { action: qsTr("Presse-papiers"), keys: nashi("clipboard-history") },
+                    { action: qsTr("Terminal"), keys: nashi("open-terminal") },
+                    { action: qsTr("Fichiers"), keys: nashi("open-files") },
+                    { action: qsTr("Réglages"), keys: nashi("open-settings") },
+                    { action: qsTr("Fermer la fenêtre"), keys: kwin("Window Close") },
+                    { action: qsTr("Maximiser (Focus sous Spatial)"), keys: kwin("Window Maximize") },
+                    { action: qsTr("Réduire"), keys: kwin("Window Minimize") },
+                    { action: qsTr("Changer de fenêtre"), keys: kwin("Walk Through Windows") },
+                    { action: qsTr("Aller à un espace"), keys: spaces(nashi("go-to-space-1")) },
+                    { action: qsTr("Envoyer la fenêtre dans un espace"), keys: spaces(kwin("Window to Desktop 1")) },
+                    { action: qsTr("Capturer une zone"), keys: nashi("screenshot-region") },
+                    { action: qsTr("Activer Spatial"), keys: nashi("toggle-spatial") },
+                    { action: qsTr("Spatial : Focus"), keys: nashi("spatial-focus") },
+                    { action: qsTr("Spatial : plus de place"), keys: nashi("spatial-grow") },
+                    { action: qsTr("Spatial : moins de place"), keys: nashi("spatial-shrink") },
+                    { action: qsTr("Spatial : verrouiller la disposition"), keys: nashi("spatial-lock") }
+                ].filter(row => row.keys !== "")
+            }
+
+            delegate: Item {
+                id: known
+
+                required property var modelData
+                required property int index
+
+                Layout.fillWidth: true
+                implicitHeight: 36
+
+                Rectangle {
+                    visible: known.index > 0
+                    width: parent.width
+                    height: 1
+                    color: Theme.hairlineColor
+                }
+
+                Text {
+                    anchors.left: parent.left
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: known.modelData.action
+                    color: Theme.textColor
+                    font.pixelSize: 13
+                }
+
+                Text {
+                    anchors.right: parent.right
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: known.modelData.keys
+                    color: Theme.mutedTextColor
+                    font.pixelSize: 12
+                    font.weight: Font.DemiBold
+                }
+            }
+        }
+    }
+
     SettingRow {
         title: qsTr("Ouvrir le lanceur")
         description: {

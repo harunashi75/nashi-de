@@ -274,6 +274,10 @@ void Controller::apply()
         else if (space.isDormant(id))
             space.restore(id);
 
+        // Agrandie (Meta+↑) : sous Spatial, c'est le Focus
+        if (!minimized && window.value(QStringLiteral("maximized")).toBool())
+            space.focus(id);
+
         if (!minimized && m_focusOnRestore == id) {
             m_focusOnRestore.clear();
             space.focus(id);

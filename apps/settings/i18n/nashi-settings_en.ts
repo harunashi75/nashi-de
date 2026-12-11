@@ -3580,6 +3580,86 @@ Sent by Nashi Settings</translation>
         <source>Par défaut</source>
         <translation>Default</translation>
     </message>
+    <message>
+        <source>À connaître</source>
+        <translation>Good to know</translation>
+    </message>
+    <message>
+        <source>Barre « Demande »</source>
+        <translation>Ask bar</translation>
+    </message>
+    <message>
+        <source>Pulse</source>
+        <translation>Pulse</translation>
+    </message>
+    <message>
+        <source>Verrouiller</source>
+        <translation>Lock</translation>
+    </message>
+    <message>
+        <source>Presse-papiers</source>
+        <translation>Clipboard</translation>
+    </message>
+    <message>
+        <source>Terminal</source>
+        <translation>Terminal</translation>
+    </message>
+    <message>
+        <source>Fichiers</source>
+        <translation>Files</translation>
+    </message>
+    <message>
+        <source>Réglages</source>
+        <translation>Settings</translation>
+    </message>
+    <message>
+        <source>Fermer la fenêtre</source>
+        <translation>Close window</translation>
+    </message>
+    <message>
+        <source>Maximiser (Focus sous Spatial)</source>
+        <translation>Maximize (Focus in Spatial)</translation>
+    </message>
+    <message>
+        <source>Réduire</source>
+        <translation>Minimize</translation>
+    </message>
+    <message>
+        <source>Changer de fenêtre</source>
+        <translation>Switch window</translation>
+    </message>
+    <message>
+        <source>Aller à un espace</source>
+        <translation>Go to a space</translation>
+    </message>
+    <message>
+        <source>Envoyer la fenêtre dans un espace</source>
+        <translation>Send window to a space</translation>
+    </message>
+    <message>
+        <source>Capturer une zone</source>
+        <translation>Capture an area</translation>
+    </message>
+    <message>
+        <source>Activer Spatial</source>
+        <translation>Turn on Spatial</translation>
+    </message>
+    <message>
+        <source>Spatial : Focus</source>
+        <translation>Spatial: Focus</translation>
+    </message>
+    <message>
+        <source>Spatial : plus de place</source>
+        <translation>Spatial: more room</translation>
+    </message>
+    <message>
+        <source>Spatial : moins de place</source>
+        <translation>Spatial: less room</translation>
+    </message>
+    <message>
+        <source>Spatial : verrouiller la disposition</source>
+        <translation>Spatial: lock the layout</translation>
+    </message>
 </context>
 <context>
     <name>SoundPage</name>

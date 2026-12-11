@@ -1,11 +1,16 @@
 #include "shortcutmanager.h"
 
 #include <KGlobalAccel>
+#include <KGlobalShortcutInfo>
 
 #include <QAction>
 #include <QDebug>
 #include <QDBusConnection>
 #include <QDBusConnectionInterface>
+#include <QDBusMessage>
+#include <QDBusMetaType>
+#include <QDBusObjectPath>
+#include <QDBusReply>
 #include <QDir>
 #include <QFileInfo>
 #include <QKeySequence>
@@ -27,6 +32,67 @@ constexpr auto SystemLauncherAction = "activate application launcher";
 // Mêmes pas que plasma-pa
 constexpr int VolumeStep = 5;
 constexpr int VolumeSmallStep = 1;
+
+// Version des touches posées par applyNashiKeys()
+constexpr int NashiKeysVersion = 1;
+
+QDBusMessage globalAccel(const QString &path, const QString &interface, const QString &method,
+    const QVariantList &arguments = {})
+{
+    QDBusMessage message = QDBusMessage::createMethodCall(
+        QStringLiteral("org.kde.kglobalaccel"), path, interface, method);
+    message.setArguments(arguments);
+    return QDBusConnection::sessionBus().call(message, QDBus::Block, 3000);
+}
+
+bool setKeys(const KGlobalShortcutInfo &action, const QList<QKeySequence> &keys)
+{
+    const QStringList id { action.componentUniqueName(), action.uniqueName(),
+        action.componentFriendlyName(), action.friendlyName() };
+    return globalAccel(QStringLiteral("/kglobalaccel"), QStringLiteral("org.kde.KGlobalAccel"),
+        QStringLiteral("setForeignShortcutKeys"), { id, QVariant::fromValue(keys) })
+        .type() != QDBusMessage::ErrorMessage;
+}
+
+// Ajoute une touche à une action, après l'avoir retirée à qui la tenait
+bool giveKey(const QString &component, const QString &action, const QKeySequence &key)
+{
+    const QDBusReply<QDBusObjectPath> path = globalAccel(QStringLiteral("/kglobalaccel"),
+        QStringLiteral("org.kde.KGlobalAccel"), QStringLiteral("getComponent"), { component });
+    if (!path.isValid())
+        return false;
+
+    const QDBusReply<QList<KGlobalShortcutInfo>> infos = globalAccel(path.value().path(),
+        QStringLiteral("org.kde.kglobalaccel.Component"), QStringLiteral("allShortcutInfos"));
+    if (!infos.isValid())
+        return false;
+
+    for (const KGlobalShortcutInfo &info : infos.value()) {
+        if (info.uniqueName() != action)
+            continue;
+
+        const QDBusReply<QList<KGlobalShortcutInfo>> owners = globalAccel(QStringLiteral("/kglobalaccel"),
+            QStringLiteral("org.kde.KGlobalAccel"), QStringLiteral("globalShortcutsByKey"),
+            { QVariant::fromValue(key), QVariant::fromValue(KGlobalAccel::Equal) });
+        if (!owners.isValid())
+            return false;
+        for (const KGlobalShortcutInfo &owner : owners.value()) {
+            if (owner.componentUniqueName() == component && owner.uniqueName() == action)
+                continue;
+            QList<QKeySequence> left = owner.keys();
+            left.removeAll(key);
+            setKeys(owner, left);
+        }
+
+        QList<QKeySequence> keys = info.keys();
+        keys.removeIf([](const QKeySequence &known) { return known.isEmpty(); });
+        if (!keys.contains(key))
+            keys.append(key);
+        return setKeys(info, keys);
+    }
+
+    return false;
+}
 }
 
 ShortcutManager::ShortcutManager(bool clipboardHistoryAvailable, QObject *parent)
@@ -44,6 +110,7 @@ ShortcutManager::ShortcutManager(bool clipboardHistoryAvailable, QObject *parent
         registerScreenshotActions();
         registerSystemLauncherAction();
         registerSpaceActions();
+        registerAppActions();
     }
 
     registerLauncherAction();
@@ -127,6 +194,72 @@ ShortcutManager::ShortcutManager(bool clipboardHistoryAvailable, QObject *parent
         connect(action, &QAction::triggered, this, &ShortcutManager::clipboardRequested);
         KGlobalAccel::self()->setGlobalShortcut(action, QKeySequence(Qt::MetaModifier | Qt::Key_V));
     }
+
+    if (!plasmaRunning)
+        applyNashiKeys();
+}
+
+void ShortcutManager::registerAppActions()
+{
+    struct App {
+        const char *id;
+        QString label;
+        const char *desktopId;
+    };
+    const App apps[] = {
+        {"open-terminal", tr("Ouvrir le Terminal"), "org.nashi.Terminal"},
+        {"open-files", tr("Ouvrir les Fichiers"), "org.nashi.Files"},
+        {"open-settings", tr("Ouvrir les Réglages"), "org.nashi.Settings"},
+    };
+    for (const App &app : apps) {
+        auto *action = new QAction(app.label, this);
+        action->setObjectName(QString::fromLatin1(app.id));
+        action->setProperty("componentName", QStringLiteral("nashi-desktop"));
+        action->setProperty("componentDisplayName", QStringLiteral("Nashi"));
+        action->setAutoRepeat(false);
+        connect(action, &QAction::triggered, this,
+            [this, id = QString::fromLatin1(app.desktopId)] { emit appRequested(id); });
+        // Sans touche ici : applyNashiKeys() la pose, en la libérant
+        KGlobalAccel::self()->setGlobalShortcut(action, QList<QKeySequence> {});
+    }
+}
+
+void ShortcutManager::applyNashiKeys()
+{
+    QSettings settings(QStringLiteral("Nashi"), QStringLiteral("NashiDesktop"));
+    if (settings.value(QStringLiteral("shortcuts/keys")).toInt() >= NashiKeysVersion)
+        return;
+
+    qDBusRegisterMetaType<QKeySequence>();
+    qDBusRegisterMetaType<QList<QKeySequence>>();
+    qDBusRegisterMetaType<KGlobalShortcutInfo>();
+    qDBusRegisterMetaType<QList<KGlobalShortcutInfo>>();
+    qDBusRegisterMetaType<KGlobalAccel::MatchType>();
+
+    const QString shell = QStringLiteral("nashi-desktop");
+    const QString kwin = QStringLiteral("kwin");
+    const auto meta = [](Qt::Key key) { return QKeySequence(Qt::MetaModifier | key); };
+
+    bool done = giveKey(shell, QStringLiteral("open-terminal"), meta(Qt::Key_Return));
+    done &= giveKey(shell, QStringLiteral("open-files"), meta(Qt::Key_E));
+    done &= giveKey(shell, QStringLiteral("open-settings"), meta(Qt::Key_I));
+    done &= giveKey(kwin, QStringLiteral("Window Close"), meta(Qt::Key_Q));
+    done &= giveKey(kwin, QStringLiteral("Window Maximize"), meta(Qt::Key_Up));
+    done &= giveKey(kwin, QStringLiteral("Window Minimize"), meta(Qt::Key_Down));
+    // En disposition US, Maj+chiffre arrive comme le symbole : les deux
+    static const Qt::Key symbols[] = {Qt::Key_Exclam, Qt::Key_At, Qt::Key_NumberSign, Qt::Key_Dollar,
+        Qt::Key_Percent, Qt::Key_AsciiCircum, Qt::Key_Ampersand, Qt::Key_Asterisk, Qt::Key_ParenLeft};
+    for (int i = 1; i <= 9; ++i) {
+        const QString action = QStringLiteral("Window to Desktop %1").arg(i);
+        done &= giveKey(kwin, action, QKeySequence(Qt::MetaModifier | Qt::ShiftModifier | Qt::Key(Qt::Key_0 + i)));
+        done &= giveKey(kwin, action, meta(symbols[i - 1]));
+    }
+
+    // Un service absent au démarrage : on réessaiera à la prochaine session
+    if (done)
+        settings.setValue(QStringLiteral("shortcuts/keys"), NashiKeysVersion);
+    else
+        qWarning() << "Nashi Shortcuts: certaines touches n’ont pas pu être posées";
 }
 
 // Meta+1 à Meta+9 : aller à l'espace 1 à 9. Alt+chiffre, pris par les

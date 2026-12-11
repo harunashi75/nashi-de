@@ -165,6 +165,22 @@ private slots:
         QVERIFY(!controller.command("focus", "inconnue"));
     }
 
+    void maximizedBecomesFocus()
+    {
+        Spatial::Controller controller;
+        QVariantMap states;
+        connect(&controller, &Spatial::Controller::statesChanged,
+                [&states](const QVariantMap &value) { states = value; });
+        controller.setEnabled(true);
+        controller.setWindows({ window("a", {}, true), window("b", {}) });
+
+        QVariantMap maximized = window("b", QRect(0, 0, 1000, 800));
+        maximized.insert("maximized", true);
+        maximized.insert("active", true);
+        controller.setWindows({ window("a", QRect(12, 12, 482, 776)), maximized });
+        QCOMPARE(states.value("b").toMap().value("state").toString(), QStringLiteral("focus"));
+    }
+
     void titleBarsAreGivenBack()
     {
         Spatial::Controller controller;

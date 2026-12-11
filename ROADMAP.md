@@ -59,6 +59,8 @@ lisible avec `git show 441ada2:ROADMAP.md`.
       classique (Meta+Maj+T), avec des fenêtres ouvertes ; Alt+P
 - [ ] **[T]** Espaces : Meta+1 à Meta+9, renommage, fenêtres qui suivent
 - [ ] **[T]** Réglages : modifier un raccourci, changer de méthode de saisie
+- [ ] **[T]** Nouveaux raccourcis (Meta+Q, Meta+Entrée, Meta+E, Meta+I,
+      Meta+↑/↓, Meta+Maj+1 à 9) et leur liste dans Réglages › Raccourcis
 - [ ] **[T]** Nashi Flow « nuit » et couleurs réelles de la veilleuse
 - [ ] **[T]** Lanceur : ouvrir un fichier trouvé par la recherche
 - [ ] **[T]** Usage réel de Nashi Notes et Nashi Editor

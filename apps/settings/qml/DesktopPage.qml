@@ -59,6 +59,18 @@ ColumnLayout {
 
         SettingRow {
             divider: true
+            title: qsTr("Espaces automatiques")
+            description: qsTr("Terminal et éditeurs dans « Travail », navigateur dans « Web »… Un espace créé ainsi disparaît une fois vide et quitté.")
+
+            NSwitch {
+                Accessible.name: qsTr("Espaces automatiques")
+                checked: ThemeManager.autoSpaces
+                onToggled: value => ThemeManager.autoSpaces = value
+            }
+        }
+
+        SettingRow {
+            divider: true
             title: qsTr("Accueil du bureau")
             description: qsTr("L’heure, le salut et « En ce moment » sur le fond d’écran.")
 

@@ -15,6 +15,7 @@
 
 #include "controls/reminderlist.h"
 #include "applauncher.h"
+#include "autospaces.h"
 #include "homeinfo.h"
 #include "welcomestate.h"
 #include "services/screenorder.h"
@@ -42,6 +43,8 @@
 #include "qmlsingletons.h"
 
 #include <QtQml/qqmlextensionplugin.h>
+
+#include <KService>
 
 // Thème et composants partagés (kit/), embarqués dans le binaire
 Q_IMPORT_QML_PLUGIN(NashiKitPlugin)
@@ -223,6 +226,47 @@ int main(int argc, char *argv[])
     };
     QObject::connect(&preferences, &ThemeManager::spatialChanged, &app, followSpatial);
     followSpatial();
+    // Espaces automatiques, dans la session Nashi seulement : sous Plasma,
+    // les bureaux restent à Plasma
+    AutoSpaces autoSpaces([](const QString &application) {
+        KService::Ptr service = KService::serviceByDesktopName(application);
+        if (!service)
+            service = KService::serviceByDesktopName(application.toLower());
+        return service ? service->categories() : QStringList();
+    });
+    if (nashiSession) {
+        const QString group = QStringLiteral("autoSpaces/managed");
+        autoSpaces.setManaged(QSettings(QStringLiteral("Nashi"), QStringLiteral("NashiDesktop"))
+            .value(group).toMap());
+        QObject::connect(&autoSpaces, &AutoSpaces::managedChanged, &app, [&autoSpaces, group] {
+            QSettings(QStringLiteral("Nashi"), QStringLiteral("NashiDesktop"))
+                .setValue(group, autoSpaces.managed());
+        });
+
+        const auto followSetting = [&preferences, &autoSpaces] {
+            autoSpaces.setEnabled(preferences.autoSpaces());
+        };
+        QObject::connect(&preferences, &ThemeManager::autoSpacesChanged, &app, followSetting);
+        followSetting();
+
+        const auto followSpaces = [&workspaceControl, &autoSpaces] {
+            autoSpaces.setSpaces(workspaceControl.desktopIds(), workspaceControl.names(),
+                workspaceControl.currentIndex());
+        };
+        QObject::connect(&workspaceControl, &WorkspaceControl::desktopsChanged, &app, followSpaces);
+        QObject::connect(&workspaceControl, &WorkspaceControl::namesChanged, &app, followSpaces);
+        QObject::connect(&workspaceControl, &WorkspaceControl::currentChanged, &app, followSpaces);
+        QObject::connect(&kwinBridge, &KWinBridge::windowsReceived, &autoSpaces, &AutoSpaces::setWindows);
+
+        QObject::connect(&autoSpaces, &AutoSpaces::createRequested, &workspaceControl, &WorkspaceControl::create);
+        QObject::connect(&autoSpaces, &AutoSpaces::renameRequested, &workspaceControl, &WorkspaceControl::rename);
+        QObject::connect(&autoSpaces, &AutoSpaces::removeRequested, &workspaceControl, &WorkspaceControl::remove);
+        QObject::connect(&autoSpaces, &AutoSpaces::moveRequested, &kwinBridge,
+            [&kwinBridge](const QString &window, const QString &desktop) {
+                kwinBridge.sendCommand(QStringLiteral("move"), window, desktop);
+                kwinBridge.sendCommand(QStringLiteral("restore"), window);
+            });
+    }
     FavoritesManager favoritesManager;
     NotificationManager notificationManager;
 

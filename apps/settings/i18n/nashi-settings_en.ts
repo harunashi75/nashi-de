@@ -1121,6 +1121,14 @@
 <context>
     <name>DesktopPage</name>
     <message>
+        <source>Espaces automatiques</source>
+        <translation>Automatic spaces</translation>
+    </message>
+    <message>
+        <source>Terminal et éditeurs dans « Travail », navigateur dans « Web »… Un espace créé ainsi disparaît une fois vide et quitté.</source>
+        <translation>Terminal and editors go to “Work”, the browser to “Web”… A space created this way disappears once empty and left.</translation>
+    </message>
+    <message>
         <location filename="../qml/DesktopPage.qml" line="9"/>
         <source>Bureau et dock</source>
         <translation>Desktop and dock</translation>

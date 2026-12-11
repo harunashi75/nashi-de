@@ -2710,6 +2710,10 @@
         <source>Session</source>
         <translation>Session</translation>
     </message>
+    <message>
+        <source>Nouvel espace</source>
+        <translation>New space</translation>
+    </message>
 </context>
 <context>
     <name>TrayPopupWindow</name>
@@ -2948,6 +2952,29 @@
         <location filename="../ui/SurfaceControls.qml" line="1"/>
         <source>Fermer</source>
         <translation>Close</translation>
+    </message>
+</context>
+<context>
+    <name>AutoSpaces</name>
+    <message>
+        <source>Travail</source>
+        <translation>Work</translation>
+    </message>
+    <message>
+        <source>Web</source>
+        <translation>Web</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>Media</translation>
+    </message>
+    <message>
+        <source>Discussion</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>Jeux</source>
+        <translation>Games</translation>
     </message>
 </context>
 </TS>

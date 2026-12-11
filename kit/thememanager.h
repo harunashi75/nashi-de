@@ -82,6 +82,8 @@ class ThemeManager : public QObject
     // Les fenêtres Nashi cachent leurs boutons : Spatial les dispose
     Q_PROPERTY(bool managedWindows READ managedWindows NOTIFY spatialChanged)
     Q_PROPERTY(bool autoHideBars READ autoHideBars WRITE setAutoHideBars NOTIFY autoHideBarsChanged)
+    // Une application ouverte va dans l’espace de sa famille
+    Q_PROPERTY(bool autoSpaces READ autoSpaces WRITE setAutoSpaces NOTIFY autoSpacesChanged)
     Q_PROPERTY(bool desktopClock READ desktopClock WRITE setDesktopClock NOTIFY desktopClockChanged)
     // Bas de l'écran : "bar" (barre « Demande ») ou "dock"
     Q_PROPERTY(QString bottomStyle READ bottomStyle WRITE setBottomStyle NOTIFY bottomStyleChanged)
@@ -141,6 +143,8 @@ public:
     // ont tout l’écran
     bool autoHideBars() const;
     void setAutoHideBars(bool enabled);
+    bool autoSpaces() const;
+    void setAutoSpaces(bool enabled);
     bool desktopClock() const;
     void setDesktopClock(bool visible);
     QString bottomStyle() const;
@@ -186,6 +190,7 @@ signals:
     void reduceTransparencyChanged();
     void reduceMotionChanged();
     void autoHideBarsChanged();
+    void autoSpacesChanged();
     void desktopClockChanged();
     void spatialChanged();
     void bottomStyleChanged();
@@ -214,6 +219,7 @@ private:
     bool m_reduceTransparency = false;
     bool m_reduceMotion = false;
     bool m_autoHideBars = true;
+    bool m_autoSpaces = true;
     bool m_desktopClock = true;
     bool m_spatial = false;
     QString m_bottomStyle = QStringLiteral("bar");

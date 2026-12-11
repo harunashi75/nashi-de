@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Window
 
@@ -287,6 +288,66 @@ Window {
             onClicked: topWindow.openPanel("calendar")
         }
 
+        // Noms des espaces (maquette Nashi Vision : #spaceNav). Entre la
+        // marque et l'état, ils défilent s'ils manquent de place
+        Flickable {
+            id: spaceNav
+
+            visible: topWindow.vision && WorkspaceControl.count > 0 && width >= 120
+            anchors.centerIn: parent
+            width: Math.max(0, Math.min(spaceRow.implicitWidth,
+                bar.width - 2 * (statusButtons.width + topWindow.visionPad + 16)))
+            height: 36
+            contentWidth: spaceRow.implicitWidth
+            contentHeight: height
+            clip: true
+            boundsBehavior: Flickable.StopAtBounds
+
+            function revealCurrent() {
+                const button = spaceRepeater.itemAt(WorkspaceControl.currentIndex)
+                if (!button)
+                    return
+                if (button.x < contentX)
+                    contentX = button.x
+                else if (button.x + button.width > contentX + width)
+                    contentX = button.x + button.width - width
+            }
+
+            onWidthChanged: Qt.callLater(revealCurrent)
+            Connections {
+                target: WorkspaceControl
+                function onCurrentChanged() { Qt.callLater(spaceNav.revealCurrent) }
+            }
+
+            Row {
+                id: spaceRow
+
+                spacing: 6
+
+                Repeater {
+                    id: spaceRepeater
+
+                    model: WorkspaceControl.desktopIds
+
+                    delegate: SpaceTab {
+                        required property int index
+
+                        current: index === WorkspaceControl.currentIndex
+                        text: WorkspaceControl.names[index] ?? qsTr("Espace %1").arg(index + 1)
+                        Accessible.checkable: true
+                        Accessible.checked: current
+                        onClicked: WorkspaceControl.activate(index)
+                    }
+                }
+
+                SpaceTab {
+                    text: "+"
+                    Accessible.name: qsTr("Nouvel espace")
+                    onClicked: WorkspaceControl.create("")
+                }
+            }
+        }
+
         Row {
             id: statusButtons
             anchors.right: parent.right
@@ -558,6 +619,49 @@ Window {
                 tint: Theme.textColor
                 size: 20
             }
+        }
+    }
+
+    component SpaceTab: Button {
+        id: tab
+
+        property bool current: false
+
+        implicitHeight: 36
+        implicitWidth: label.implicitWidth + (current ? 14 : 0) + 32
+        padding: 0
+        hoverEnabled: true
+
+        contentItem: Item {
+            Row {
+                anchors.centerIn: parent
+                spacing: 8
+
+                Rectangle {
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: tab.current
+                    width: 6
+                    height: 6
+                    radius: 3
+                    color: Theme.accentColor
+                }
+                Text {
+                    id: label
+
+                    anchors.verticalCenter: parent.verticalCenter
+                    textFormat: Text.PlainText
+                    text: tab.text
+                    color: tab.current || tab.hovered ? Theme.textColor : Theme.mutedTextColor
+                    font { family: "Ubuntu"; pixelSize: 14 }
+                }
+            }
+        }
+
+        background: Rectangle {
+            radius: height / 2
+            color: tab.current ? Theme.surfaceHoverColor : "transparent"
+            border.width: tab.visualFocus ? 2 : 0
+            border.color: Theme.accentColor
         }
     }
 }

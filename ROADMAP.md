@@ -58,6 +58,9 @@ lisible avec `git show 441ada2:ROADMAP.md`.
 - [ ] **[T]** Bascules : barre ou dock (Meta+Maj+D), panneau Vision ou barre
       classique (Meta+Maj+T), avec des fenêtres ouvertes ; Alt+P
 - [ ] **[T]** Espaces : Meta+1 à Meta+9, renommage, fenêtres qui suivent
+- [ ] **[T]** Espaces automatiques : terminal et éditeur → « Travail »,
+      navigateur → « Web », espace vide quitté retiré ; interrupteur dans
+      Réglages › Bureau
 - [ ] **[T]** Réglages : modifier un raccourci, changer de méthode de saisie
 - [ ] **[T]** Nouveaux raccourcis (Meta+Q, Meta+Entrée, Meta+E, Meta+I,
       Meta+↑/↓, Meta+Maj+1 à 9) et leur liste dans Réglages › Raccourcis

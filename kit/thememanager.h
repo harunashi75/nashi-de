@@ -79,6 +79,7 @@ class ThemeManager : public QObject
 
     // Nashi Spatial : les fenêtres sont disposées par le bureau
     Q_PROPERTY(bool spatial READ spatial WRITE setSpatial NOTIFY spatialChanged)
+    Q_PROPERTY(bool autoHideBars READ autoHideBars WRITE setAutoHideBars NOTIFY autoHideBarsChanged)
     Q_PROPERTY(bool desktopClock READ desktopClock WRITE setDesktopClock NOTIFY desktopClockChanged)
     // Bas de l'écran : "bar" (barre « Demande ») ou "dock"
     Q_PROPERTY(QString bottomStyle READ bottomStyle WRITE setBottomStyle NOTIFY bottomStyleChanged)
@@ -129,6 +130,10 @@ public:
 
     bool spatial() const { return m_spatial; }
     void setSpatial(bool enabled);
+    // Barre « Demande » et panneau Vision cachés devant les fenêtres : elles
+    // ont tout l’écran
+    bool autoHideBars() const;
+    void setAutoHideBars(bool enabled);
     bool desktopClock() const;
     void setDesktopClock(bool visible);
     QString bottomStyle() const;
@@ -173,6 +178,7 @@ signals:
     void calmInterfaceChanged();
     void reduceTransparencyChanged();
     void reduceMotionChanged();
+    void autoHideBarsChanged();
     void desktopClockChanged();
     void spatialChanged();
     void bottomStyleChanged();
@@ -200,6 +206,7 @@ private:
     bool m_calmInterface = false;
     bool m_reduceTransparency = false;
     bool m_reduceMotion = false;
+    bool m_autoHideBars = true;
     bool m_desktopClock = true;
     bool m_spatial = false;
     QString m_bottomStyle = QStringLiteral("bar");

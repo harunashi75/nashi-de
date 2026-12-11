@@ -273,6 +273,14 @@ Window {
 
         topOffset: topBar.barBottom + 14
         rightOffset: topBar.sideGap
+        toast: toastWindow
+    }
+
+    ToastWindow {
+        id: toastWindow
+        transientParent: null
+        screen: rootWindow.panelScreen
+        LayerShell.Window.screen: rootWindow.layerScreen(rootWindow.panelScreen)
     }
 
     Connections {

@@ -12,7 +12,8 @@
 //      "x": 0, "y": 0, "width": 800, "height": 600,
 //      "screen": "eDP-1", "areaX": 0, "areaY": 0, "areaWidth": 1920,
 //      "areaHeight": 1040, "minWidth": 200, "minHeight": 100,
-//      "tileable": true, "fullScreen": false }, ...]
+//      "tileable": true, "fullScreen": false,
+//      "maximized": false }, ...]
 //   « area » est la zone utile (sans les barres) de l'écran
 //
 // Nashi -> KWin, réponse de pollCommands() : commandes à exécuter

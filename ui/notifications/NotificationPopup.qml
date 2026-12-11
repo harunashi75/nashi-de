@@ -7,10 +7,15 @@ import NashiKit
 Rectangle {
     id: root
 
-    width: 340
-    height: contentLayout.implicitHeight + 28
+    // Pastille de la maquette Nashi Vision : une ligne, qui descend du haut
+    property bool pill: false
+    property int maximumWidth: 640
+    property int urgency: 1
 
-    radius: 24
+    width: pill ? Math.min(maximumWidth, pillRow.implicitWidth + 36) : 340
+    height: pill ? 44 : contentLayout.implicitHeight + 28
+
+    radius: pill ? 22 : 24
 
     color: root.popupColor
 
@@ -34,7 +39,6 @@ Rectangle {
     opacity: 0
     transform: Translate {
         id: popupTranslate
-        x: 24
     }
 
     function showNotification(notification) {
@@ -82,13 +86,18 @@ Rectangle {
                 ? notification.body
                 : ""
 
+        root.urgency =
+            notification.urgency !== undefined
+                ? notification.urgency
+                : 1
+
         hideAnimation.stop()
         showAnimation.restart()
 
         hideTimer.interval =
             notificationQueue.length > 0
                 ? 2500
-                : 5000
+                : root.pill ? 4000 : 5000
 
         hideTimer.restart()
     }
@@ -117,16 +126,11 @@ Rectangle {
 
         NumberAnimation {
             target: popupTranslate
-            property: "x"
-            from: 24
+            property: root.pill ? "y" : "x"
+            from: root.pill ? -64 : 24
             to: 0
-            duration: 220 * Theme.motionScale
+            duration: (root.pill ? 450 : 220) * Theme.motionScale
             easing.type: Easing.OutCubic
-        }
-
-        onFinished: {
-            notificationActive = false
-            showNextNotification()
         }
     }
 
@@ -144,16 +148,64 @@ Rectangle {
 
         NumberAnimation {
             target: popupTranslate
-            property: "x"
+            property: root.pill ? "y" : "x"
             from: 0
-            to: 16
-            duration: 180 * Theme.motionScale
+            to: root.pill ? -64 : 16
+            duration: (root.pill ? 300 : 180) * Theme.motionScale
             easing.type: Easing.InCubic
+        }
+
+        // La suivante attend que la précédente soit partie
+        onFinished: showNextNotification()
+    }
+
+    Row {
+        id: pillRow
+
+        visible: root.pill
+        anchors.verticalCenter: parent.verticalCenter
+        x: 18
+        spacing: 10
+
+        // La largeur laissée au texte, une fois le point et les marges ôtés
+        readonly property int room: root.maximumWidth - 54
+
+        Rectangle {
+            anchors.verticalCenter: parent.verticalCenter
+            width: 8
+            height: 8
+            radius: 4
+            color: root.urgency === 2 ? Theme.dangerColor : Theme.accentColor
+        }
+        Text {
+            id: pillTitle
+
+            anchors.verticalCenter: parent.verticalCenter
+            width: Math.min(implicitWidth, pillRow.room)
+            textFormat: Text.PlainText
+            elide: Text.ElideRight
+            maximumLineCount: 1
+            text: (root.summary !== "" ? root.summary : root.appName).replace(/\s+/g, " ")
+            color: root.textColor
+            font { family: "Ubuntu"; pixelSize: 15 }
+        }
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: text !== "" && width > 40
+            width: Math.max(0, Math.min(implicitWidth, pillRow.room - pillTitle.width - 10))
+            textFormat: Text.PlainText
+            elide: Text.ElideRight
+            maximumLineCount: 1
+            text: root.body.replace(/\s+/g, " ")
+            color: root.mutedColor
+            font { family: "Ubuntu"; pixelSize: 15 }
         }
     }
 
     ColumnLayout {
         id: contentLayout
+
+        visible: !root.pill
 
         anchors {
             left: parent.left

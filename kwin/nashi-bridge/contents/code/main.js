@@ -318,7 +318,9 @@ function syncWindows(excludedInternalId = "") {
             // En plein écran, KWin la dit fixe : elle garde sa surface
             tileable: !window.transient && (window.fullScreen
                 || (window.moveable && window.resizeable)),
-            fullScreen: window.fullScreen
+            fullScreen: window.fullScreen,
+            // Agrandie dans les deux sens : les barres s'effacent
+            maximized: window.maximizeMode === 3
         })
     }
 
@@ -345,6 +347,7 @@ function watchWindow(window) {
     })
     window.interactiveMoveResizeFinished.connect(() => syncWindows())
     window.fullScreenChanged.connect(() => syncWindows())
+    window.maximizedChanged.connect(() => syncWindows())
 }
 
 workspace.windowAdded.connect(function(window) {

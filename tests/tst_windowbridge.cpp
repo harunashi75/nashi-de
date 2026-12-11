@@ -151,7 +151,7 @@ private slots:
         // Clés lues par TaskManager et le QML
         QCOMPARE(konsole.keys(), (QStringList {
             "active", "area", "desktopFileName", "desktops", "fullScreen", "height",
-            "internalId", "minimized", "minimum", "pid", "resourceClass", "screen",
+            "internalId", "maximized", "minimized", "minimum", "pid", "resourceClass", "screen",
             "tileable", "title", "width", "x", "y" }));
     }
 

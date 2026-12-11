@@ -38,6 +38,68 @@ Window {
     readonly property int reservedZone: barBottom + 6
     property date now: new Date()
 
+    // Panneau Vision devant une fenêtre maximisée : caché pour lui laisser
+    // tout l'écran, il revient quand le pointeur touche le milieu du bord haut
+    // (les coins restent aux boutons des fenêtres)
+    readonly property bool autoHide: vision && ThemeManager.autoHideBars
+    readonly property bool covered: {
+        const desktop = WorkspaceControl.desktopIds[WorkspaceControl.currentIndex]
+        const name = shell.screen ? shell.screen.name : ""
+        return TaskManager.windows.some(window => window.maximized && !window.minimized
+            && window.screen === name
+            && (!desktop || window.desktops.length === 0 || window.desktops.includes(desktop)))
+    }
+    readonly property bool wanted: !autoHide || !covered
+    property bool revealed: true
+
+    // 0 = caché au-dessus du bord, 1 = en place
+    property real reveal: revealed ? 1 : 0
+    Behavior on reveal {
+        NumberAnimation {
+            duration: Theme.motionNormal
+            easing.type: Easing.OutCubic
+        }
+    }
+
+    readonly property rect inputRect: {
+        if (revealed || reveal > 0)
+            return Qt.rect(0, 0, width, height)
+        const strip = Math.min(760, Math.floor(width / 2))
+        return Qt.rect(Math.floor((width - strip) / 2), 0, strip, 1)
+    }
+    onInputRectChanged: WindowMask.setInputRect(topWindow, inputRect)
+
+    function updateReveal() {
+        if (wanted) {
+            revealTimer.stop()
+            revealed = true
+        } else if (hover.hovered === revealed) {
+            revealTimer.stop()
+        } else {
+            revealTimer.restart()
+        }
+    }
+
+    onWantedChanged: updateReveal()
+    Component.onCompleted: {
+        revealed = wanted
+        WindowMask.setInputRect(topWindow, inputRect)
+    }
+
+    // Court délai à l'apparition, plus long avant de se cacher
+    Timer {
+        id: revealTimer
+
+        interval: topWindow.revealed ? 400 : 200
+        onTriggered: topWindow.revealed = topWindow.wanted || hover.hovered
+    }
+
+    HoverHandler {
+        id: hover
+
+        onHoveredChanged: topWindow.updateReveal()
+    }
+
     visible: true
     title: "Nashi Top"
     color: "transparent"
@@ -50,7 +112,7 @@ Window {
     LayerShell.Window.layer: LayerShell.Window.LayerTop
     LayerShell.Window.anchors: LayerShell.Window.AnchorTop
         | LayerShell.Window.AnchorLeft | LayerShell.Window.AnchorRight
-    LayerShell.Window.exclusionZone: reservedZone
+    LayerShell.Window.exclusionZone: autoHide && covered ? 0 : reservedZone
     LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityNone
 
     Timer {
@@ -74,14 +136,17 @@ Window {
         id: bar
 
         anchors.top: parent.top
+        // Revenu sur une fenêtre maximisée, un fond opaque : il la recouvre
         anchors.topMargin: Theme.desktopTopInset
+            - (1 - topWindow.reveal) * topWindow.barBottom
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.leftMargin: topWindow.sideGap
         anchors.rightMargin: topWindow.sideGap
         height: Theme.topBarHeight
         radius: Theme.topBarRadius
-        color: topWindow.vision ? "transparent" : Theme.panelColor
+        color: !topWindow.vision || (topWindow.autoHide && topWindow.covered)
+            ? Theme.panelColor : "transparent"
         border.color: topWindow.vision ? "transparent" : Theme.borderColor
         border.width: 1
 

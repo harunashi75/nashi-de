@@ -17,14 +17,19 @@ Window {
     property int topOffset: 68
     property int rightOffset: 12
 
+    // Pastille en haut au centre, utilisée avec le panneau Vision
+    property var toast: null
+
     function toggleNotifications() {
-        notificationPopup.dismiss()
+        dismissToast()
         notificationCenter.toggle()
     }
 
     // Un panneau s'ouvre sous la barre : la bulle ne doit pas le cacher
     function dismissToast() {
         notificationPopup.dismiss()
+        if (toast)
+            toast.dismiss()
     }
 
     function closeAll() {
@@ -33,7 +38,11 @@ Window {
 
     function showNotification(notification) {
         // Centre ouvert : la notification y apparaît déjà
-        if (!notificationCenter.visible)
+        if (notificationCenter.visible)
+            return
+        if (toast && ThemeManager.topStyle === "vision")
+            toast.show(notification)
+        else
             notificationPopup.showNotification(notification)
     }
 

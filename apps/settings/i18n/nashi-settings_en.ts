@@ -1178,6 +1178,16 @@
     </message>
     <message>
         <location filename="../qml/DesktopPage.qml" line="49"/>
+        <source>Plein écran pour les fenêtres</source>
+        <translation>Full screen for windows</translation>
+    </message>
+    <message>
+        <location filename="../qml/DesktopPage.qml" line="49"/>
+        <source>Une fenêtre maximisée cache les barres ; pointez au milieu du bord.</source>
+        <translation>A maximized window hides the bars; point at the middle of the edge.</translation>
+    </message>
+    <message>
+        <location filename="../qml/DesktopPage.qml" line="49"/>
         <location filename="../qml/DesktopPage.qml" line="53"/>
         <source>Accueil du bureau</source>
         <translation>Desktop home</translation>

@@ -237,6 +237,7 @@ qt_add_qml_module(nashi-desktop
         ui/AskWindow.qml
         ui/PickerWindow.qml
         ui/PopupsWindow.qml
+        ui/ToastWindow.qml
         ui/DockItem.qml
         ui/DockMenu.qml
         ui/Launcher.qml

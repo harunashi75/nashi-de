@@ -321,6 +321,21 @@ void ThemeManager::setSpatial(bool enabled)
     emit spatialChanged();
 }
 
+bool ThemeManager::autoHideBars() const
+{
+    return m_autoHideBars;
+}
+
+void ThemeManager::setAutoHideBars(bool enabled)
+{
+    if (m_autoHideBars == enabled)
+        return;
+
+    m_autoHideBars = enabled;
+    writePreference(QStringLiteral("desktop/autoHideBars"), enabled);
+    emit autoHideBarsChanged();
+}
+
 bool ThemeManager::desktopClock() const
 {
     return m_desktopClock;
@@ -510,6 +525,7 @@ void ThemeManager::reloadFromDisk()
     const bool oldCalm = m_calmInterface;
     const bool oldTransparency = m_reduceTransparency;
     const bool oldMotion = m_reduceMotion;
+    const bool oldAutoHideBars = m_autoHideBars;
     const bool oldDesktopClock = m_desktopClock;
     const bool oldSpatial = m_spatial;
     const QString oldBottomStyle = m_bottomStyle;
@@ -544,6 +560,8 @@ void ThemeManager::reloadFromDisk()
     if (m_spatial != oldSpatial)
         emit spatialChanged();
 
+    if (m_autoHideBars != oldAutoHideBars)
+        emit autoHideBarsChanged();
     if (m_desktopClock != oldDesktopClock)
         emit desktopClockChanged();
 
@@ -641,6 +659,7 @@ void ThemeManager::loadSettings()
         settings.value(QStringLiteral("accessibility/reduceMotion"), false).toBool();
 
     m_spatial = settings.value(QStringLiteral("spatial/enabled"), false).toBool();
+    m_autoHideBars = settings.value(QStringLiteral("desktop/autoHideBars"), true).toBool();
     m_desktopClock = settings.value(QStringLiteral("desktop/clock"), true).toBool();
     m_bottomStyle = knownValue(settings.value(QStringLiteral("desktop/bottom")).toString(), bottomStyles);
     m_topStyle = knownValue(settings.value(QStringLiteral("desktop/top")).toString(), topStyles);

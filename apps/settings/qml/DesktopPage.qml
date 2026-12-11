@@ -45,6 +45,19 @@ ColumnLayout {
         }
 
         SettingRow {
+            visible: ThemeManager.bottomStyle === "bar" || ThemeManager.topStyle === "vision"
+            divider: true
+            title: qsTr("Plein écran pour les fenêtres")
+            description: qsTr("Une fenêtre maximisée cache les barres ; pointez au milieu du bord.")
+
+            NSwitch {
+                Accessible.name: qsTr("Plein écran pour les fenêtres")
+                checked: ThemeManager.autoHideBars
+                onToggled: value => ThemeManager.autoHideBars = value
+            }
+        }
+
+        SettingRow {
             divider: true
             title: qsTr("Accueil du bureau")
             description: qsTr("L’heure, le salut et « En ce moment » sur le fond d’écran.")

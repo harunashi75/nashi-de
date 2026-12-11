@@ -510,8 +510,16 @@ Rectangle {
                         }
                         PanelButton {
                             visible: root.updates > 0
-                            text: qsTr("Voir les mises à jour")
+                            text: qsTr("Mettre à jour")
                             active: true
+                            onClicked: {
+                                root.closeRequested()
+                                AppLauncher.updateSystem()
+                            }
+                        }
+                        PanelButton {
+                            visible: root.updates > 0
+                            text: qsTr("Voir les mises à jour")
                             onClicked: {
                                 root.closeRequested()
                                 AppLauncher.openSettings("updates")

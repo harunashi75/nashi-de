@@ -2279,6 +2279,10 @@
         <translation>Mark as read</translation>
     </message>
     <message>
+        <source>Mettre à jour</source>
+        <translation>Update</translation>
+    </message>
+    <message>
         <location filename="../ui/PulsePanel.qml" line="513"/>
         <source>Voir les mises à jour</source>
         <translation>View updates</translation>

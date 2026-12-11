@@ -1,4 +1,5 @@
 #include "applauncher.h"
+#include "services/systemupdate.h"
 
 #include <QDBusConnection>
 #include <QDBusMessage>
@@ -181,6 +182,12 @@ void AppLauncher::openSettings(const QString &page)
     job->start();
 
     recordLaunch(desktopId);
+}
+
+void AppLauncher::updateSystem()
+{
+    if (!SystemUpdate::start(QStandardPaths::findExecutable(QStringLiteral("nashi-terminal"))))
+        qWarning() << "Nashi: impossible de lancer la mise à jour dans nashi-terminal";
 }
 
 void AppLauncher::capture(const QString &mode)

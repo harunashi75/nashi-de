@@ -61,9 +61,6 @@ private:
 
     QString m_archCheck;
     QString m_terminal;
-    QString m_pacman;
-    QString m_sudo;
-    QString m_eosUpdate;
     QString m_transaction;
     QString m_status;
     QTimer m_timeout;

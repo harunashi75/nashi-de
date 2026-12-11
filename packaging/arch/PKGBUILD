@@ -22,6 +22,9 @@ depends=(
   networkmanager udisks2 xorg-xwayland pipewire libtorrent-rasterbar
   # Crée Documents, Téléchargements, Images, etc. à la première connexion
   xdg-user-dirs
+  # Liste des mises à jour : checkupdates a besoin de fakeroot, qui n'est
+  # qu'optionnel pour pacman-contrib
+  pacman-contrib fakeroot
   # Obligatoires : sans eux à la compilation, nashi-media et nashi-pdf
   # disparaissent du paquet
   qt6-multimedia qt6-multimedia-ffmpeg qt6-webengine
@@ -36,7 +39,6 @@ optdepends=(
   'accountsservice: account page in Settings'
   'kio-extras: SMB and SFTP in Files'
   'kwallet-pam: unlock KWallet at login'
-  'pacman-contrib: update list in Settings'
   'ttf-ubuntu-font-family: default fonts'
   'dosfstools: format FAT'
   'exfatprogs: format exFAT'

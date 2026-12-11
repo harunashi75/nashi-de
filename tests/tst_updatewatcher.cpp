@@ -43,6 +43,32 @@ private slots:
         QCOMPARE(watcher.count(), 3);
     }
 
+    void checksAgainAfterPacman()
+    {
+        QTemporaryDir dir;
+        QTemporaryDir database;
+        QFile script(dir.filePath(u"checkupdates"_s));
+        QVERIFY(script.open(QIODevice::WriteOnly));
+        script.write("#!/bin/sh\nexit 2\n");
+        script.close();
+        script.setPermissions(script.permissions() | QFileDevice::ExeOwner);
+
+        UpdateWatcher watcher(nullptr, script.fileName());
+        watcher.watchDatabase(database.path(), 100);
+        QSignalSpy spy(&watcher, &UpdateWatcher::countChanged);
+
+        QFile lock(database.filePath(u"db.lck"_s));
+        QVERIFY(lock.open(QIODevice::WriteOnly));
+        lock.close();
+        // Pacman travaille : rien tant que le verrou est là
+        QTest::qWait(400);
+        QCOMPARE(spy.count(), 0);
+
+        QVERIFY(lock.remove());
+        QVERIFY(spy.wait(5000));
+        QCOMPARE(watcher.count(), 0);
+    }
+
     void doesNothingWithoutTheProgram()
     {
         UpdateWatcher watcher(nullptr, u"/nulle/part/checkupdates"_s);

@@ -1,8 +1,7 @@
 #include "updatesettings.h"
 
+#include "services/systemupdate.h"
 #include "settingscommand.h"
-
-#include <KShell>
 
 #include <QCoreApplication>
 #include <QDBusArgument>
@@ -10,7 +9,6 @@
 #include <QDBusMessage>
 #include <QDBusPendingReply>
 #include <QDBusServiceWatcher>
-#include <QProcess>
 #include <QRegularExpression>
 #include <QStandardPaths>
 #include <QVariantMap>
@@ -49,9 +47,6 @@ UpdateSettings::UpdateSettings(QObject *parent)
     : QObject(parent)
     , m_archCheck(QStandardPaths::findExecutable(u"checkupdates"_s))
     , m_terminal(nashiTerminal())
-    , m_pacman(QStandardPaths::findExecutable(u"pacman"_s))
-    , m_sudo(QStandardPaths::findExecutable(u"sudo"_s))
-    , m_eosUpdate(QStandardPaths::findExecutable(u"eos-update"_s))
 {
     m_timeout.setSingleShot(true);
     connect(&m_timeout, &QTimer::timeout, this, [this] {
@@ -99,7 +94,7 @@ bool UpdateSettings::canInstall() const
     if (busy() || !m_checked || m_packages.isEmpty())
         return false;
     if (!m_archCheck.isEmpty())
-        return !m_terminal.isEmpty() && (!m_eosUpdate.isEmpty() || (!m_sudo.isEmpty() && !m_pacman.isEmpty()));
+        return !m_terminal.isEmpty() && !SystemUpdate::command().isEmpty();
     return m_packageKit && (m_version == 1 || m_version == 2) &&
         std::any_of(m_packages.cbegin(), m_packages.cend(), [](const QVariant &item) {
             return !item.toMap().value(u"blocked"_s).toBool();
@@ -154,10 +149,7 @@ void UpdateSettings::install()
         return;
 
     if (!m_archCheck.isEmpty()) {
-        // Tapée dans le shell de Nashi Terminal, qui reste ouvert ensuite
-        const QStringList command = !m_eosUpdate.isEmpty() ? QStringList{m_eosUpdate}
-                                                           : QStringList{m_sudo, m_pacman, u"-Syu"_s};
-        if (!QProcess::startDetached(m_terminal, {u"--command"_s, KShell::joinArgs(command)}))
+        if (!SystemUpdate::start(m_terminal))
             emit failed(tr("Impossible d’ouvrir le programme de mise à jour dans le terminal."));
         return;
     }

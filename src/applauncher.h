@@ -20,6 +20,9 @@ public:
     // Ouvre Nashi Settings sur une page ("appearance", "display"…)
     Q_INVOKABLE void openSettings(const QString &page = QString());
 
+    // Lance la mise à jour du système dans Nashi Terminal
+    Q_INVOKABLE void updateSystem();
+
     // Ouvre l'assistant au premier lancement (nashi-settings --welcome)
     void openWelcome();
 

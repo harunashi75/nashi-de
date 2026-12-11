@@ -1,5 +1,6 @@
 #include "updatewatcher.h"
 
+#include <QFile>
 #include <QRegularExpression>
 #include <QStandardPaths>
 
@@ -36,6 +37,26 @@ void UpdateWatcher::check()
     if (m_program.isEmpty() || m_process.state() != QProcess::NotRunning)
         return;
     m_process.start(m_program, { u"--nocolor"_s });
+}
+
+void UpdateWatcher::watchDatabase(const QString &directory, int settle)
+{
+    if (m_program.isEmpty() || !m_database.addPath(directory))
+        return;
+    m_lock = directory + u"/db.lck"_s;
+    m_settle.setSingleShot(true);
+    m_settle.setInterval(settle);
+    connect(&m_database, &QFileSystemWatcher::directoryChanged, this, [this] {
+        m_locked = m_locked || QFile::exists(m_lock);
+        m_settle.start();
+    });
+    connect(&m_settle, &QTimer::timeout, this, [this] {
+        // Verrou encore là : son retrait relancera l'attente
+        if (!m_locked || QFile::exists(m_lock))
+            return;
+        m_locked = false;
+        check();
+    });
 }
 
 int UpdateWatcher::countPackages(const QByteArray &output)

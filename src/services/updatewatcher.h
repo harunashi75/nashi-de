@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QFileSystemWatcher>
 #include <QObject>
 #include <QProcess>
 #include <QTimer>
@@ -24,6 +25,11 @@ public:
     void start(int delay = 3 * 60 * 1000, int interval = 6 * 60 * 60 * 1000);
     Q_INVOKABLE void check();
 
+    // Recompte quand pacman a fini d'écrire : `directory` est le dossier de
+    // sa base, où db.lck existe pendant une opération. `settle` : calme
+    // attendu avant de vérifier
+    void watchDatabase(const QString &directory = QStringLiteral("/var/lib/pacman"), int settle = 5000);
+
     // Paquets listés par checkupdates (une ligne : « nom ancienne -> nouvelle »)
     static int countPackages(const QByteArray &output);
     // Code 0 : liste ; code 2 : rien à mettre à jour ; autre : échec (-1)
@@ -36,5 +42,9 @@ private:
     QString m_program;
     QTimer m_timer;
     QProcess m_process;
+    QFileSystemWatcher m_database;
+    QTimer m_settle;
+    QString m_lock;
+    bool m_locked = false;
     int m_count = -1;
 };

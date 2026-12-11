@@ -162,8 +162,10 @@ int main(int argc, char *argv[])
     AiriRemote airiRemote;
     BusyProcess busyProcess;
     UpdateWatcher updateWatcher;
-    if (nashiSession)
+    if (nashiSession) {
         updateWatcher.start();
+        updateWatcher.watchDatabase();
+    }
 
     QObject::connect(
         &kwinBridge,

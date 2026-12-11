@@ -1103,19 +1103,49 @@
 <context>
     <name>HardwareOsdWindow</name>
     <message>
-        <location filename="../ui/HardwareOsdWindow.qml" line="149"/>
+        <location filename="../ui/HardwareOsdWindow.qml" line="160"/>
         <source>Micro réactivé</source>
         <translation>Microphone on</translation>
     </message>
     <message>
-        <location filename="../ui/HardwareOsdWindow.qml" line="149"/>
+        <location filename="../ui/HardwareOsdWindow.qml" line="160"/>
         <source>Micro coupé</source>
         <translation>Microphone muted</translation>
     </message>
     <message>
-        <location filename="../ui/HardwareOsdWindow.qml" line="150"/>
+        <location filename="../ui/HardwareOsdWindow.qml" line="161"/>
         <source>%1 %</source>
         <translation>%1%</translation>
+    </message>
+    <message>
+        <location filename="../ui/HardwareOsdWindow.qml" line="249"/>
+        <source>LUMINOSITÉ</source>
+        <translation>BRIGHTNESS</translation>
+    </message>
+    <message>
+        <location filename="../ui/HardwareOsdWindow.qml" line="250"/>
+        <source>MICRO</source>
+        <translation>MICROPHONE</translation>
+    </message>
+    <message>
+        <location filename="../ui/HardwareOsdWindow.qml" line="251"/>
+        <source>VOLUME</source>
+        <translation>VOLUME</translation>
+    </message>
+    <message>
+        <location filename="../ui/HardwareOsdWindow.qml" line="262"/>
+        <source>Réactivé</source>
+        <translation>On</translation>
+    </message>
+    <message>
+        <location filename="../ui/HardwareOsdWindow.qml" line="262"/>
+        <source>Coupé</source>
+        <translation>Off</translation>
+    </message>
+    <message>
+        <location filename="../ui/HardwareOsdWindow.qml" line="263"/>
+        <source>Muet</source>
+        <translation>Muted</translation>
     </message>
 </context>
 <context>

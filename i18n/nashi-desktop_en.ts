@@ -999,6 +999,34 @@
         <source>Fermer</source>
         <translation>Close</translation>
     </message>
+    <message>
+        <source>Mettre en Dormant</source>
+        <translation>Make dormant</translation>
+    </message>
+    <message>
+        <source>Revenir en Coexistence</source>
+        <translation>Back to Coexistence</translation>
+    </message>
+    <message>
+        <source>Focus</source>
+        <translation>Focus</translation>
+    </message>
+    <message>
+        <source>Donner plus de place</source>
+        <translation>Give more room</translation>
+    </message>
+    <message>
+        <source>Donner moins de place</source>
+        <translation>Give less room</translation>
+    </message>
+    <message>
+        <source>Verrouiller la disposition</source>
+        <translation>Lock the layout</translation>
+    </message>
+    <message>
+        <source>Libérer la disposition</source>
+        <translation>Unlock the layout</translation>
+    </message>
 </context>
 <context>
     <name>EventStore</name>
@@ -1915,6 +1943,14 @@
         <source>Fermer %1</source>
         <translation>Close %1</translation>
     </message>
+    <message>
+        <source>Dormant</source>
+        <translation>Dormant</translation>
+    </message>
+    <message>
+        <source>Focus</source>
+        <translation>Focus</translation>
+    </message>
 </context>
 <context>
     <name>PowerControl</name>
@@ -2296,6 +2332,26 @@
         <source>Rappel</source>
         <translation>Reminder</translation>
     </message>
+    <message>
+        <source>Spatial est activé</source>
+        <translation>Spatial is on</translation>
+    </message>
+    <message>
+        <source>Spatial est désactivé</source>
+        <translation>Spatial is off</translation>
+    </message>
+    <message>
+        <source>La disposition est verrouillée</source>
+        <translation>The layout is locked</translation>
+    </message>
+    <message>
+        <source>Disposition verrouillée</source>
+        <translation>Layout locked</translation>
+    </message>
+    <message>
+        <source>Disposition libérée</source>
+        <translation>Layout unlocked</translation>
+    </message>
 </context>
 <context>
     <name>ResourceMonitor</name>
@@ -2464,6 +2520,26 @@
         <location filename="../src/services/shortcutmanager.cpp" line="240"/>
         <source>Ouvrir le lanceur</source>
         <translation>Open the launcher</translation>
+    </message>
+    <message>
+        <source>Activer ou désactiver Nashi Spatial</source>
+        <translation>Turn Nashi Spatial on or off</translation>
+    </message>
+    <message>
+        <source>Spatial : Focus sur la fenêtre active</source>
+        <translation>Spatial: focus the active window</translation>
+    </message>
+    <message>
+        <source>Spatial : plus de place pour la fenêtre active</source>
+        <translation>Spatial: more room for the active window</translation>
+    </message>
+    <message>
+        <source>Spatial : moins de place pour la fenêtre active</source>
+        <translation>Spatial: less room for the active window</translation>
+    </message>
+    <message>
+        <source>Spatial : verrouiller ou libérer la disposition</source>
+        <translation>Spatial: lock or unlock the layout</translation>
     </message>
 </context>
 <context>

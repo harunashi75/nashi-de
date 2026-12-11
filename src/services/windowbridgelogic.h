@@ -9,16 +9,23 @@
 //   [{ "internalId": "{uuid}", "desktopFileName": "...",
 //      "resourceClass": "...", "title": "...", "pid": "1234",
 //      "active": true, "minimized": false, "desktops": ["id"],
-//      "x": 0, "y": 0, "width": 800, "height": 600 }, ...]
+//      "x": 0, "y": 0, "width": 800, "height": 600,
+//      "screen": "eDP-1", "areaX": 0, "areaY": 0, "areaWidth": 1920,
+//      "areaHeight": 1040, "minWidth": 200, "minHeight": 100,
+//      "tileable": true, "fullScreen": false }, ...]
+//   « area » est la zone utile (sans les barres) de l'écran
 //
 // Nashi -> KWin, réponse de pollCommands() : commandes à exécuter
 //   [{ "action": "minimize" | "restore" | "close" | "move",
 //      "window": "{uuid}", "desktop": "id" (move seulement) }]
+//   « place » ajoute "x", "y", "width", "height" ; « sync » redemande un
+//   instantané, sans fenêtre.
 //   « ask » donne le clavier à la barre « Demande » de l'écran nommé dans
 //   "desktop", « askDone » le rend ; "window" est vide.
 
 #include <QByteArray>
 #include <QList>
+#include <QRect>
 #include <QString>
 #include <QVariantList>
 
@@ -31,10 +38,13 @@ struct Command
     QString action;
     QString window;
     QString desktop;
+    // place seulement
+    QRect rect = {};
 
     bool operator==(const Command &other) const
     {
-        return action == other.action && window == other.window && desktop == other.desktop;
+        return action == other.action && window == other.window && desktop == other.desktop
+            && rect == other.rect;
     }
 };
 
@@ -47,6 +57,9 @@ bool isWindowId(const QString &id);
 // Commande validée, ou rien si l'action ou la fenêtre est invalide
 std::optional<Command> makeCommand(
     const QString &action, const QString &window, const QString &desktop = {});
+
+// Placement d'une fenêtre (Nashi Spatial)
+std::optional<Command> makePlacement(const QString &window, const QRect &rect);
 
 QByteArray encodeCommands(const QList<Command> &commands);
 

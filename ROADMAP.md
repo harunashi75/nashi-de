@@ -94,6 +94,21 @@ lisible avec `git show 441ada2:ROADMAP.md`.
 - [ ] **[+]** Phase 5 : validation
 - [ ] **[+]** Phase 6 : `llama.cpp` en extension facultative
 
+### Nashi Spatial
+
+Les fenêtres deviennent des surfaces que le bureau dispose seul : Focus,
+Coexistence, Dormant, puis Hibernation. Désactivé tant que la phase 1 n'est
+pas validée, avec toujours un mode traditionnel.
+
+- [ ] **[T]** Phase 1 sur le portable : Meta+Maj+E ou Réglages › Fenêtres
+      (activer, mémorisé),
+      Meta+Maj+F (Focus), Meta+Maj+Page préc./suiv. (taille), Meta+Maj+L
+      (verrouiller), réduire pour Dormant ; menu du dock et vue d'ensemble ;
+      plein écran, dialogues, XWayland, Firefox, deux écrans
+- [ ] **[+]** Phase 2 : sans décorations, transitions, contrôles contextuels
+- [ ] **[+]** Phase 3 : intentions `spatial.*` dans Airi et la barre « Demande »
+- [ ] **[+]** Phase 4 : hibernation et restauration des activités
+
 ### Qualité et diffusion
 
 - [ ] **[C]** Icônes grisées dans les applications du lanceur : à identifier

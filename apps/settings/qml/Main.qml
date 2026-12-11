@@ -79,7 +79,7 @@ NWindow {
         { title: qsTr("Personnalisation"), pages: [
             { id: "appearance", icon: "appearance", title: qsTr("Apparence"), summary: qsTr("Thème, couleurs, fond d’écran"), view: appearancePage },
             { id: "desktop", icon: "desktop", title: qsTr("Bureau et dock"), summary: qsTr("Accueil, barre « Demande » ou dock"), view: desktopPage },
-            { id: "windows", icon: "windows", title: qsTr("Fenêtres"), summary: qsTr("Alt+Tab, mosaïque, effets, règles"), view: windowsPage }
+            { id: "windows", icon: "windows", title: qsTr("Fenêtres"), summary: qsTr("Spatial, Alt+Tab, mosaïque, effets, règles"), view: windowsPage }
         ] },
         { title: qsTr("Connectivité"), pages: [
             { id: "network", icon: "network", title: qsTr("Réseau"), summary: qsTr("Wi-Fi, VPN, DNS et adresses IP"), view: networkPage },

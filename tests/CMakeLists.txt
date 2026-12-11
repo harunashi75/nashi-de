@@ -29,6 +29,18 @@ target_link_libraries(tst_windowbridge
 
 add_test(NAME windowbridge COMMAND tst_windowbridge)
 
+add_executable(tst_spatiallogic
+    tst_spatiallogic.cpp
+)
+
+target_link_libraries(tst_spatiallogic
+    PRIVATE
+        nashi-logic
+        Qt6::Test
+)
+
+add_test(NAME spatiallogic COMMAND tst_spatiallogic)
+
 add_executable(tst_taskmanager
     tst_taskmanager.cpp
 )

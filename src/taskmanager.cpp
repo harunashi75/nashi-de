@@ -2,6 +2,8 @@
 
 #include <QVariantMap>
 
+#include <utility>
+
 TaskManager::TaskManager(QObject *parent)
     : QObject(parent)
 {
@@ -19,8 +21,48 @@ void TaskManager::updateWindows()
 
 void TaskManager::setWindows(const QVariantList &windows)
 {
-    m_windows = windows;
+    m_snapshot = windows;
+    publish();
+}
 
+void TaskManager::setSpatialEnabled(bool enabled)
+{
+    if (m_spatialEnabled == enabled)
+        return;
+
+    m_spatialEnabled = enabled;
+    emit spatialEnabledChanged();
+}
+
+void TaskManager::setSpatialStates(const QVariantMap &states)
+{
+    if (m_spatialStates == states)
+        return;
+
+    m_spatialStates = states;
+    publish();
+}
+
+void TaskManager::publish()
+{
+    QVariantList windows;
+    windows.reserve(m_snapshot.size());
+
+    for (const QVariant &entry : std::as_const(m_snapshot)) {
+        QVariantMap window = entry.toMap();
+        const auto state = m_spatialStates.constFind(
+            window.value(QStringLiteral("internalId")).toString());
+
+        if (state != m_spatialStates.constEnd()) {
+            const QVariantMap spatial = state->toMap();
+            window.insert(QStringLiteral("spatial"), spatial.value(QStringLiteral("state")));
+            window.insert(QStringLiteral("spatialLocked"), spatial.value(QStringLiteral("locked")));
+        }
+
+        windows.append(window);
+    }
+
+    m_windows = windows;
     emit windowsChanged();
 }
 

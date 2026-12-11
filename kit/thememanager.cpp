@@ -311,6 +311,16 @@ QString knownValue(const QString &value, const QStringList &known)
 
 } // namespace
 
+void ThemeManager::setSpatial(bool enabled)
+{
+    if (m_spatial == enabled)
+        return;
+
+    m_spatial = enabled;
+    writePreference(QStringLiteral("spatial/enabled"), enabled);
+    emit spatialChanged();
+}
+
 bool ThemeManager::desktopClock() const
 {
     return m_desktopClock;
@@ -501,6 +511,7 @@ void ThemeManager::reloadFromDisk()
     const bool oldTransparency = m_reduceTransparency;
     const bool oldMotion = m_reduceMotion;
     const bool oldDesktopClock = m_desktopClock;
+    const bool oldSpatial = m_spatial;
     const QString oldBottomStyle = m_bottomStyle;
     const QString oldTopStyle = m_topStyle;
     const bool oldAllScreens = m_allScreens;
@@ -529,6 +540,9 @@ void ThemeManager::reloadFromDisk()
 
     if (m_reduceMotion != oldMotion)
         emit reduceMotionChanged();
+
+    if (m_spatial != oldSpatial)
+        emit spatialChanged();
 
     if (m_desktopClock != oldDesktopClock)
         emit desktopClockChanged();
@@ -626,6 +640,7 @@ void ThemeManager::loadSettings()
     m_reduceMotion =
         settings.value(QStringLiteral("accessibility/reduceMotion"), false).toBool();
 
+    m_spatial = settings.value(QStringLiteral("spatial/enabled"), false).toBool();
     m_desktopClock = settings.value(QStringLiteral("desktop/clock"), true).toBool();
     m_bottomStyle = knownValue(settings.value(QStringLiteral("desktop/bottom")).toString(), bottomStyles);
     m_topStyle = knownValue(settings.value(QStringLiteral("desktop/top")).toString(), topStyles);

@@ -320,17 +320,28 @@ void KWinBridge::sendCommand(
         return;
     }
 
+    queue(*command);
+}
+
+void KWinBridge::placeWindow(const QString &window, const QRect &rect)
+{
+    if (const auto command = WindowBridge::makePlacement(window, rect))
+        queue(*command);
+}
+
+void KWinBridge::queue(const WindowBridge::Command &command)
+{
     if (!m_loaded) {
         qWarning()
             << "Nashi KWinBridge: script KWin absent, commande ignorée:"
-            << action;
+            << command.action;
         return;
     }
 
-    m_commands.append(*command);
+    m_commands.append(command);
 
     // Script bloqué ou absent : on ne garde que les plus récentes
-    constexpr qsizetype MaxQueuedCommands = 32;
+    constexpr qsizetype MaxQueuedCommands = 64;
 
     while (m_commands.size() > MaxQueuedCommands)
         m_commands.removeFirst();

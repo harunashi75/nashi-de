@@ -74,6 +74,51 @@ ShortcutManager::ShortcutManager(bool clipboardHistoryAvailable, QObject *parent
     KGlobalAccel::self()->setGlobalShortcut(top,
         QKeySequence(Qt::MetaModifier | Qt::ShiftModifier | Qt::Key_T));
 
+    auto *spatial = new QAction(tr("Activer ou désactiver Nashi Spatial"), this);
+    spatial->setObjectName(QStringLiteral("toggle-spatial"));
+    spatial->setProperty("componentName", QStringLiteral("nashi-desktop"));
+    spatial->setProperty("componentDisplayName", QStringLiteral("Nashi"));
+    spatial->setAutoRepeat(false);
+    connect(spatial, &QAction::triggered, this, &ShortcutManager::spatialToggleRequested);
+    KGlobalAccel::self()->setGlobalShortcut(spatial,
+        QKeySequence(Qt::MetaModifier | Qt::ShiftModifier | Qt::Key_E));
+
+    auto *focus = new QAction(tr("Spatial : Focus sur la fenêtre active"), this);
+    focus->setObjectName(QStringLiteral("spatial-focus"));
+    focus->setProperty("componentName", QStringLiteral("nashi-desktop"));
+    focus->setProperty("componentDisplayName", QStringLiteral("Nashi"));
+    focus->setAutoRepeat(false);
+    connect(focus, &QAction::triggered, this, &ShortcutManager::spatialFocusRequested);
+    KGlobalAccel::self()->setGlobalShortcut(focus,
+        QKeySequence(Qt::MetaModifier | Qt::ShiftModifier | Qt::Key_F));
+
+    struct SpatialAction {
+        const char *id;
+        QString label;
+        Qt::Key key;
+        int step;
+    };
+    const SpatialAction spatialActions[] = {
+        {"spatial-grow", tr("Spatial : plus de place pour la fenêtre active"), Qt::Key_PageUp, 1},
+        {"spatial-shrink", tr("Spatial : moins de place pour la fenêtre active"), Qt::Key_PageDown, -1},
+        {"spatial-lock", tr("Spatial : verrouiller ou libérer la disposition"), Qt::Key_L, 0},
+    };
+    for (const auto &shortcut : spatialActions) {
+        auto *action = new QAction(shortcut.label, this);
+        action->setObjectName(QString::fromLatin1(shortcut.id));
+        action->setProperty("componentName", QStringLiteral("nashi-desktop"));
+        action->setProperty("componentDisplayName", QStringLiteral("Nashi"));
+        action->setAutoRepeat(false);
+        connect(action, &QAction::triggered, this, [this, step = shortcut.step] {
+            if (step)
+                emit spatialResizeRequested(step);
+            else
+                emit spatialLockRequested();
+        });
+        KGlobalAccel::self()->setGlobalShortcut(action,
+            QKeySequence(Qt::MetaModifier | Qt::ShiftModifier | shortcut.key));
+    }
+
     if (clipboardHistoryAvailable) {
         auto *action = new QAction(tr("Afficher l’historique du presse-papiers"), this);
         action->setObjectName(QStringLiteral("clipboard-history"));

@@ -17,6 +17,21 @@ ColumnLayout {
         subtitle: qsTr("Changement de fenêtre, mosaïque, effets et règles")
     }
 
+    SectionLabel { text: "Nashi Spatial" }
+
+    SettingsGroup {
+        SettingRow {
+            title: qsTr("Disposer les fenêtres automatiquement")
+            description: qsTr("Meta+Maj+E pour l’activer ou le désactiver, Meta+Maj+F pour le Focus.")
+
+            NSwitch {
+                Accessible.name: "Nashi Spatial"
+                checked: ThemeManager.spatial
+                onToggled: value => ThemeManager.spatial = value
+            }
+        }
+    }
+
     SectionLabel { text: qsTr("Changer de fenêtre (Alt+Tab)") }
 
     SettingsGroup {

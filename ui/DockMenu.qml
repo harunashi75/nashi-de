@@ -58,11 +58,57 @@ Rectangle {
         MenuAction {
             visible: !!menu.targetWindow && menu.windows.length > 0
             enabled: !!menu.targetWindow && !menu.targetWindow.minimized
-            text: qsTr("Réduire")
+            text: TaskManager.spatialEnabled && menu.targetWindow && menu.targetWindow.spatial
+                ? qsTr("Mettre en Dormant") : qsTr("Réduire")
             onClicked: {
                 const id = menu.targetWindow.internalId
                 menu.closeRequested()
                 TaskManager.minimizeWindow(id)
+            }
+        }
+
+        // Nashi Spatial, si la fenêtre est disposée
+        MenuAction {
+            visible: !!menu.targetWindow && !!menu.targetWindow.spatial
+            text: menu.targetWindow && menu.targetWindow.spatial === "focus"
+                ? qsTr("Revenir en Coexistence") : qsTr("Focus")
+            onClicked: {
+                const id = menu.targetWindow.internalId
+                menu.closeRequested()
+                TaskManager.focusSurface(id)
+            }
+        }
+
+        MenuAction {
+            visible: !!menu.targetWindow && menu.targetWindow.spatial === "coexist"
+            enabled: !!menu.targetWindow && !menu.targetWindow.spatialLocked
+            text: qsTr("Donner plus de place")
+            onClicked: {
+                const id = menu.targetWindow.internalId
+                menu.closeRequested()
+                TaskManager.resizeSurface(id, 1)
+            }
+        }
+
+        MenuAction {
+            visible: !!menu.targetWindow && menu.targetWindow.spatial === "coexist"
+            enabled: !!menu.targetWindow && !menu.targetWindow.spatialLocked
+            text: qsTr("Donner moins de place")
+            onClicked: {
+                const id = menu.targetWindow.internalId
+                menu.closeRequested()
+                TaskManager.resizeSurface(id, -1)
+            }
+        }
+
+        MenuAction {
+            visible: !!menu.targetWindow && !!menu.targetWindow.spatial
+            text: menu.targetWindow && menu.targetWindow.spatialLocked
+                ? qsTr("Libérer la disposition") : qsTr("Verrouiller la disposition")
+            onClicked: {
+                const id = menu.targetWindow.internalId
+                menu.closeRequested()
+                TaskManager.lockLayout(id)
             }
         }
 

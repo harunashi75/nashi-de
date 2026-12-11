@@ -27,6 +27,7 @@
 #include "controls/mediacontrol.h"
 #include "controls/powercontrol.h"
 #include "taskmanager.h"
+#include "thememanager.h"
 #include "appfiltermodel.h"
 #include "favoritesmanager.h"
 #include "translations.h"
@@ -35,6 +36,7 @@
 #include "services/notificationservice.h"
 #include "services/shortcutmanager.h"
 #include "services/kwinbridge.h"
+#include "spatial/spatialcontroller.h"
 #include "sessionprotocol.h"
 #include "services/trayservice.h"
 #include "qmlsingletons.h"
@@ -189,6 +191,24 @@ int main(int argc, char *argv[])
             kwinBridge.sendCommand(QStringLiteral("move"), window, desktop);
         }
     );
+    // Nashi Spatial : désactivé par défaut, le choix est mémorisé
+    Spatial::Controller spatial;
+    QObject::connect(&spatial, &Spatial::Controller::statesChanged, &taskManager, &TaskManager::setSpatialStates);
+    QObject::connect(&spatial, &Spatial::Controller::restoreRequested, &taskManager, &TaskManager::restoreWindow);
+    QObject::connect(&taskManager, &TaskManager::spatialFocusRequested, &spatial, &Spatial::Controller::toggleFocus);
+    QObject::connect(&kwinBridge, &KWinBridge::windowsReceived, &spatial, &Spatial::Controller::setWindows);
+    QObject::connect(&spatial, &Spatial::Controller::placementRequested, &kwinBridge, &KWinBridge::placeWindow);
+    QObject::connect(&spatial, &Spatial::Controller::syncRequested, &kwinBridge,
+        [&kwinBridge] { kwinBridge.sendCommand(QStringLiteral("sync"), QString()); });
+    // L'interrupteur des Réglages et le raccourci passent par ThemeManager,
+    // qui surveille le fichier partagé
+    ThemeManager preferences;
+    const auto followSpatial = [&preferences, &spatial, &taskManager] {
+        spatial.setEnabled(preferences.spatial());
+        taskManager.setSpatialEnabled(preferences.spatial());
+    };
+    QObject::connect(&preferences, &ThemeManager::spatialChanged, &app, followSpatial);
+    followSpatial();
     FavoritesManager favoritesManager;
     NotificationManager notificationManager;
 
@@ -237,6 +257,34 @@ int main(int argc, char *argv[])
 
     ClipboardHistory clipboardHistory(nashiSession, &app);
     ShortcutManager shortcutManager(clipboardHistory.available());
+    // Réglages de Spatial, depuis un raccourci ou un menu
+    const auto spatialMessage = [&notificationManager](const QString &message) {
+        notificationManager.addNotification(QStringLiteral("Nashi"), QStringLiteral("Nashi Spatial"),
+            message, QStringLiteral("org.nashi.Settings"));
+    };
+    const auto resizeSurface = [&spatial, spatialMessage](const QString &window, int step) {
+        if (!spatial.changePriority(window, step) && spatial.isLocked(window))
+            spatialMessage(QObject::tr("La disposition est verrouillée"));
+    };
+    const auto lockLayout = [&spatial, spatialMessage](const QString &window) {
+        if (spatial.toggleLock(window))
+            spatialMessage(spatial.isLocked(window) ? QObject::tr("Disposition verrouillée")
+                                                    : QObject::tr("Disposition libérée"));
+    };
+    QObject::connect(&taskManager, &TaskManager::spatialResizeRequested, &app, resizeSurface);
+    QObject::connect(&taskManager, &TaskManager::spatialLockRequested, &app, lockLayout);
+    QObject::connect(&shortcutManager, &ShortcutManager::spatialFocusRequested, &app,
+        [&spatial] { spatial.toggleFocus(spatial.activeSurface()); });
+    QObject::connect(&shortcutManager, &ShortcutManager::spatialResizeRequested, &app,
+        [&spatial, resizeSurface](int step) { resizeSurface(spatial.activeSurface(), step); });
+    QObject::connect(&shortcutManager, &ShortcutManager::spatialLockRequested, &app,
+        [&spatial, lockLayout] { lockLayout(spatial.activeSurface()); });
+    QObject::connect(&shortcutManager, &ShortcutManager::spatialToggleRequested, &app,
+        [&preferences, spatialMessage] {
+            const bool enabled = !preferences.spatial();
+            preferences.setSpatial(enabled);
+            spatialMessage(enabled ? QObject::tr("Spatial est activé") : QObject::tr("Spatial est désactivé"));
+        });
     QObject::connect(&shortcutManager, &ShortcutManager::screenshotRequested, &app,
         [](const QStringList &arguments) {
             QProcess::startDetached(QStandardPaths::findExecutable(QStringLiteral("nashi-shot")), arguments);

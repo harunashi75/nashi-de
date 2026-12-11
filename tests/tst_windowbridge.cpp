@@ -82,6 +82,20 @@ private slots:
                  (QJsonObject { { "action", "move" }, { "window", Konsole }, { "desktop", desktop } }));
     }
 
+    void placementsCarryGeometry()
+    {
+        QVERIFY(!makePlacement(QStringLiteral("42"), QRect(0, 0, 10, 10)));
+        QVERIFY(!makePlacement(Konsole, QRect()));
+        QVERIFY(!makeCommand(QStringLiteral("sync"), Konsole));
+        QVERIFY(makeCommand(QStringLiteral("sync"), QString()));
+
+        const auto place = makePlacement(Konsole, QRect(12, 24, 800, 600));
+        QVERIFY(place);
+        QCOMPARE(QJsonDocument::fromJson(encodeCommands({ *place })).array().first().toObject(),
+                 (QJsonObject { { "action", "place" }, { "window", Konsole },
+                     { "x", 12 }, { "y", 24 }, { "width", 800 }, { "height", 600 } }));
+    }
+
     void noCommandsIsEmptyArray()
     {
         // Réponse d'attente expirée : le script relance simplement
@@ -136,8 +150,9 @@ private slots:
 
         // Clés lues par TaskManager et le QML
         QCOMPARE(konsole.keys(), (QStringList {
-            "active", "desktopFileName", "desktops", "height", "internalId", "minimized",
-            "pid", "resourceClass", "title", "width", "x", "y" }));
+            "active", "area", "desktopFileName", "desktops", "fullScreen", "height",
+            "internalId", "minimized", "minimum", "pid", "resourceClass", "screen",
+            "tileable", "title", "width", "x", "y" }));
     }
 
     void windowsWithoutValidIdAreSkipped()

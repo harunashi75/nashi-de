@@ -57,6 +57,24 @@ function closeWindow(internalId) {
     window.closeWindow()
 }
 
+// Nashi Spatial
+function placeWindow(command) {
+    const window = findWindow(command.window)
+
+    if (!window || window.fullScreen || !window.moveable || !window.resizeable)
+        return
+
+    // Une fenêtre maximisée garde sa géométrie tant qu'elle l'est
+    window.setMaximize(false, false)
+    window.tile = null
+    window.frameGeometry = {
+        x: command.x,
+        y: command.y,
+        width: command.width,
+        height: command.height
+    }
+}
+
 // La barre « Demande » : le seul « dock » du shell Nashi
 function askBar(screenName) {
     const bars = workspace.stackingOrder.filter(window => window.dock
@@ -109,6 +127,11 @@ function runCommand(command) {
         return
     }
 
+    if (command && command.action === "sync") {
+        syncWindows()
+        return
+    }
+
     if (
         !command
         || typeof command.action !== "string"
@@ -126,6 +149,9 @@ function runCommand(command) {
         break
     case "close":
         closeWindow(command.window)
+        break
+    case "place":
+        placeWindow(command)
         break
     case "move": {
         const window = findWindow(command.window)
@@ -255,6 +281,11 @@ function syncWindows(excludedInternalId = "") {
             activeInternalId !== "" &&
             internalId === activeInternalId
 
+        const area = workspace.clientArea(KWin.MaximizeArea, window)
+        const frame = window.frameGeometry
+        const client = window.clientGeometry
+        const minimum = window.minSize
+
         snapshot.push({
             internalId: internalId,
             desktopFileName:
@@ -274,7 +305,20 @@ function syncWindows(excludedInternalId = "") {
             x: window.frameGeometry.x,
             y: window.frameGeometry.y,
             width: window.frameGeometry.width,
-            height: window.frameGeometry.height
+            height: window.frameGeometry.height,
+            // Nashi Spatial
+            screen: window.output ? window.output.name : "",
+            areaX: Math.round(area.x),
+            areaY: Math.round(area.y),
+            areaWidth: Math.round(area.width),
+            areaHeight: Math.round(area.height),
+            // Taille minimale, décoration comprise
+            minWidth: Math.ceil(minimum.width + frame.width - client.width),
+            minHeight: Math.ceil(minimum.height + frame.height - client.height),
+            // En plein écran, KWin la dit fixe : elle garde sa surface
+            tileable: !window.transient && (window.fullScreen
+                || (window.moveable && window.resizeable)),
+            fullScreen: window.fullScreen
         })
     }
 
@@ -300,6 +344,7 @@ function watchWindow(window) {
             syncWindows()
     })
     window.interactiveMoveResizeFinished.connect(() => syncWindows())
+    window.fullScreenChanged.connect(() => syncWindows())
 }
 
 workspace.windowAdded.connect(function(window) {

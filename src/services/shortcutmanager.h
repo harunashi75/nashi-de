@@ -43,6 +43,11 @@ signals:
     void bottomStyleToggleRequested();
     void topStyleToggleRequested();
     void spaceRequested(int index);
+    void spatialToggleRequested();
+    void spatialFocusRequested();
+    // +1 : plus de place pour la fenêtre active, -1 : moins
+    void spatialResizeRequested(int step);
+    void spatialLockRequested();
     void launcherShortcutChanged();
 
     // Pas en pourcentage : positif pour monter, négatif pour baisser

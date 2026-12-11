@@ -306,7 +306,9 @@ Rectangle {
                                         Text {
                                             Layout.fillWidth: true
                                             text: [overview.workspaceText(task.modelData),
-                                                   task.modelData.minimized ? qsTr("Réduite") : ""].filter(Boolean).join(" · ")
+                                                   task.modelData.spatial === "dormant" ? qsTr("Dormant")
+                                                       : task.modelData.minimized ? qsTr("Réduite")
+                                                       : task.modelData.spatial === "focus" ? qsTr("Focus") : ""].filter(Boolean).join(" · ")
                                             color: Theme.mutedTextColor
                                             font.pixelSize: 11
                                             elide: Text.ElideRight

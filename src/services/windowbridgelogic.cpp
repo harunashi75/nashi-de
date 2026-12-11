@@ -5,6 +5,8 @@
 #include <QJsonObject>
 #include <QJsonParseError>
 #include <QStringList>
+#include <QRect>
+#include <QSize>
 #include <QUuid>
 #include <QVariantMap>
 
@@ -34,6 +36,13 @@ std::optional<Command> makeCommand(
         return Command { action, window, desktop };
     }
 
+    // Redemande un instantané
+    if (action == QLatin1String("sync")) {
+        if (!window.isEmpty() || !desktop.isEmpty())
+            return std::nullopt;
+        return Command { action, window, desktop };
+    }
+
     if (!isKnownAction(action) || !isWindowId(window))
         return std::nullopt;
 
@@ -41,6 +50,14 @@ std::optional<Command> makeCommand(
         return std::nullopt;
 
     return Command { action, window, desktop };
+}
+
+std::optional<Command> makePlacement(const QString &window, const QRect &rect)
+{
+    if (!isWindowId(window) || rect.isEmpty())
+        return std::nullopt;
+
+    return Command { QStringLiteral("place"), window, QString(), rect };
 }
 
 QByteArray encodeCommands(const QList<Command> &commands)
@@ -54,6 +71,12 @@ QByteArray encodeCommands(const QList<Command> &commands)
         };
         if (!command.desktop.isEmpty())
             object.insert(QStringLiteral("desktop"), command.desktop);
+        if (!command.rect.isEmpty()) {
+            object.insert(QStringLiteral("x"), command.rect.x());
+            object.insert(QStringLiteral("y"), command.rect.y());
+            object.insert(QStringLiteral("width"), command.rect.width());
+            object.insert(QStringLiteral("height"), command.rect.height());
+        }
         array.append(object);
     }
 
@@ -122,6 +145,17 @@ std::optional<QVariantList> parseWindows(const QByteArray &json, QString *error)
             { QStringLiteral("height"), object.value(QStringLiteral("height")).toDouble() },
             { QStringLiteral("minimized"),
               object.value(QStringLiteral("minimized")).toBool() },
+            { QStringLiteral("screen"), object.value(QStringLiteral("screen")).toString() },
+            { QStringLiteral("area"), QRect(
+                object.value(QStringLiteral("areaX")).toInt(),
+                object.value(QStringLiteral("areaY")).toInt(),
+                object.value(QStringLiteral("areaWidth")).toInt(),
+                object.value(QStringLiteral("areaHeight")).toInt()) },
+            { QStringLiteral("minimum"), QSize(
+                object.value(QStringLiteral("minWidth")).toInt(),
+                object.value(QStringLiteral("minHeight")).toInt()) },
+            { QStringLiteral("tileable"), object.value(QStringLiteral("tileable")).toBool() },
+            { QStringLiteral("fullScreen"), object.value(QStringLiteral("fullScreen")).toBool() },
         });
     }
 

@@ -86,6 +86,10 @@ add_library(nashi-logic STATIC
     src/controls/controllogic.h
     src/controls/controllogic.cpp
 
+    src/spatial/spatiallogic.h
+    src/spatial/spatiallogic.cpp
+    src/spatial/spatialcontroller.h
+    src/spatial/spatialcontroller.cpp
     src/services/windowbridgelogic.h
     src/services/windowbridgelogic.cpp
 

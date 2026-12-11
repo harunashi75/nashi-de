@@ -47,6 +47,7 @@ public:
 public slots:
     // Appelés par TaskManager (pas exportés sur D-Bus)
     void sendCommand(const QString &action, const QString &window, const QString &desktop = {});
+    void placeWindow(const QString &window, const QRect &rect);
 
     // Exportés sur D-Bus, pour le script KWin seulement
     Q_SCRIPTABLE void pushWindows(const QString &json);
@@ -64,6 +65,9 @@ private:
 
     // Refuse (AccessDenied) tout appel D-Bus qui ne vient pas de KWin
     bool callerIsKWin();
+
+    // Met en file et réveille le script
+    void queue(const WindowBridge::Command &command);
 
     // Répond au script en attente avec les commandes en file (ou [])
     void answerPoll();

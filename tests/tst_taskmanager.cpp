@@ -119,6 +119,27 @@ private slots:
         QCOMPARE(commands.at(3), (QVariantList { "restore", "{s1}" }));
     }
 
+    void spatialStatesJoinTheWindows()
+    {
+        TaskManager tasks;
+        tasks.setWindows(desktop());
+        QSignalSpy changed(&tasks, &TaskManager::windowsChanged);
+
+        const QVariantMap states {
+            { "{k1}", QVariantMap { { "state", "focus" }, { "locked", true } } },
+        };
+        tasks.setSpatialStates(states);
+        tasks.setSpatialStates(states);
+        QCOMPARE(changed.count(), 1);
+
+        const QVariantMap window = tasks.windowsForApp("org.kde.konsole").first().toMap();
+        QCOMPARE(window.value("spatial").toString(), QStringLiteral("focus"));
+        QVERIFY(window.value("spatialLocked").toBool());
+
+        tasks.setSpatialStates({});
+        QVERIFY(!tasks.windows().first().toMap().contains("spatial"));
+    }
+
     void noCommandWithoutWindow()
     {
         TaskManager tasks;

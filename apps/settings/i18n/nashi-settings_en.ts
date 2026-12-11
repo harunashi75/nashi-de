@@ -1901,8 +1901,8 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="82"/>
-        <source>Alt+Tab, mosaïque, effets, règles</source>
-        <translation>Alt+Tab, tiling, effects, rules</translation>
+        <source>Spatial, Alt+Tab, mosaïque, effets, règles</source>
+        <translation>Spatial, Alt+Tab, tiling, effects, rules</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="84"/>
@@ -4696,6 +4696,14 @@ Meta+T: draw your own tiling · Shift while dragging: drop into a tile</translat
         <location filename="../qml/WindowsPage.qml" line="204"/>
         <source>Supprimer</source>
         <translation>Remove</translation>
+    </message>
+    <message>
+        <source>Disposer les fenêtres automatiquement</source>
+        <translation>Arrange windows automatically</translation>
+    </message>
+    <message>
+        <source>Meta+Maj+E pour l’activer ou le désactiver, Meta+Maj+F pour le Focus.</source>
+        <translation>Meta+Shift+E to turn it on or off, Meta+Shift+F for Focus.</translation>
     </message>
 </context>
 <context>

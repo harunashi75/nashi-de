@@ -321,11 +321,14 @@ remove_live_parts() {
     fi
 }
 
-# Mises à jour : le trousseau de pacman (celui du live reste en mémoire)
-# et le dépôt [nashi], que publie .github/workflows/ci.yml
+# Mises à jour : le trousseau de pacman (celui du live reste en mémoire),
+# [multilib] pour les applications 32 bits (Steam, Wine) et le dépôt
+# [nashi], que publie .github/workflows/ci.yml
 configure_pacman() {
     in_target pacman-key --init
     in_target pacman-key --populate archlinux
+    # Commenté dans le pacman.conf d'Arch
+    run sed -i '/^#\[multilib\]$/,/^#Include/ s/^#//' "$TARGET/etc/pacman.conf"
     if (( dry_run )); then
         log "(essai) ajouter [nashi] à $TARGET/etc/pacman.conf"
     elif ! grep -q '^\[nashi\]' "$TARGET/etc/pacman.conf"; then

@@ -45,8 +45,8 @@ lisible avec `git show 441ada2:ROADMAP.md`.
 
 ### À essayer dans la session
 
-- [ ] **[T]** Connexion et verrouillage au style Vision, veille comprise ; le
-      mot de passe doit répondre au réveil (défaut corrigé le 2026-12-10)
+- [x] **[T]** Connexion et verrouillage au style Vision, veille comprise ; le
+      mot de passe doit répondre au réveil — validé le 2026-12-11
 - [ ] **[T]** « Pendant ton absence » : verrouiller, recevoir une notification,
       déverrouiller
 - [ ] **[T]** Pulse et accueil : boutons, curseurs, Wi-Fi, cartes, autonomie,

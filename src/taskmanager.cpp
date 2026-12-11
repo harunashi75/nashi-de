@@ -139,6 +139,49 @@ int TaskManager::Close(const QString &desktopId)
     return windows.size();
 }
 
+int TaskManager::Surface(const QString &action, const QString &desktopId)
+{
+    const bool global = action == QLatin1String("coexist") || action == QLatin1String("lock")
+        || action == QLatin1String("unlock");
+    if (global) {
+        if (!m_spatialEnabled)
+            return NeedsSpatial;
+        return m_arranger && m_arranger(action, QString()) ? Done : Refused;
+    }
+
+    const QVariantList windows = windowsForApp(desktopId);
+    if (windows.isEmpty())
+        return NotOpen;
+
+    // La fenêtre active, sinon la plus haute ; pour « restore », une réduite
+    QVariantMap chosen = windows.last().toMap();
+    for (const QVariant &entry : windows) {
+        const QVariantMap window = entry.toMap();
+        if (window.value(action == QLatin1String("restore") ? QStringLiteral("minimized")
+                                                            : QStringLiteral("active")).toBool())
+            chosen = window;
+    }
+    const QString id = chosen.value(QStringLiteral("internalId")).toString();
+
+    if (action == QLatin1String("dormant")) {
+        minimizeWindow(id);
+    } else if (action == QLatin1String("restore")) {
+        restoreWindow(id);
+    } else if (m_spatialEnabled) {
+        if (!m_arranger || !m_arranger(action, id))
+            return Refused;
+        // La mettre au premier plan : c'est elle qu'on retrouvera
+        if (action == QLatin1String("focus"))
+            restoreWindow(id);
+    } else if (action == QLatin1String("focus")) {
+        restoreWindow(id);
+        emit windowCommandRequested(QStringLiteral("maximize"), id);
+    } else {
+        return NeedsSpatial;
+    }
+    return Done;
+}
+
 void TaskManager::focusAsk(const QString &screen)
 {
     emit askFocusRequested(QStringLiteral("ask"), screen);

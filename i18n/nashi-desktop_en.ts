@@ -755,6 +755,50 @@
         <source>Épingler au dock</source>
         <translation>Pin to dock</translation>
     </message>
+    <message>
+        <source>Agrandir %1</source>
+        <translation>Maximize %1</translation>
+    </message>
+    <message>
+        <source>Réduire %1</source>
+        <translation>Minimize %1</translation>
+    </message>
+    <message>
+        <source>Ramener %1</source>
+        <translation>Bring back %1</translation>
+    </message>
+    <message>
+        <source>Donner plus de place à %1</source>
+        <translation>Give %1 more room</translation>
+    </message>
+    <message>
+        <source>Donner moins de place à %1</source>
+        <translation>Give %1 less room</translation>
+    </message>
+    <message>
+        <source>%1 à gauche</source>
+        <translation>%1 on the left</translation>
+    </message>
+    <message>
+        <source>%1 à droite</source>
+        <translation>%1 on the right</translation>
+    </message>
+    <message>
+        <source>Mettre %1 en hibernation</source>
+        <translation>Hibernate %1</translation>
+    </message>
+    <message>
+        <source>Afficher les applications ensemble</source>
+        <translation>Show apps together</translation>
+    </message>
+    <message>
+        <source>Verrouiller la disposition</source>
+        <translation>Lock the layout</translation>
+    </message>
+    <message>
+        <source>Déverrouiller la disposition</source>
+        <translation>Unlock the layout</translation>
+    </message>
 </context>
 <context>
     <name>AskStrip</name>
@@ -2849,6 +2893,49 @@
         <location filename="../src/controls/workspacecontrol.cpp" line="188"/>
         <source>Espace %1</source>
         <translation>Workspace %1</translation>
+    </message>
+</context>
+<context>
+    <name>SurfaceControls</name>
+    <message>
+        <location filename="../ui/SurfaceControls.qml" line="1"/>
+        <source>Focus</source>
+        <translation>Focus</translation>
+    </message>
+    <message>
+        <location filename="../ui/SurfaceControls.qml" line="1"/>
+        <source>Mosaïque</source>
+        <translation>Tile</translation>
+    </message>
+    <message>
+        <location filename="../ui/SurfaceControls.qml" line="1"/>
+        <source>Plus petite</source>
+        <translation>Smaller</translation>
+    </message>
+    <message>
+        <location filename="../ui/SurfaceControls.qml" line="1"/>
+        <source>Plus grande</source>
+        <translation>Larger</translation>
+    </message>
+    <message>
+        <location filename="../ui/SurfaceControls.qml" line="1"/>
+        <source>Verrouiller</source>
+        <translation>Lock</translation>
+    </message>
+    <message>
+        <location filename="../ui/SurfaceControls.qml" line="1"/>
+        <source>Déverrouiller</source>
+        <translation>Unlock</translation>
+    </message>
+    <message>
+        <location filename="../ui/SurfaceControls.qml" line="1"/>
+        <source>Réduire</source>
+        <translation>Minimize</translation>
+    </message>
+    <message>
+        <location filename="../ui/SurfaceControls.qml" line="1"/>
+        <source>Fermer</source>
+        <translation>Close</translation>
     </message>
 </context>
 </TS>

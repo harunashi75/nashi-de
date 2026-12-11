@@ -79,6 +79,8 @@ class ThemeManager : public QObject
 
     // Nashi Spatial : les fenêtres sont disposées par le bureau
     Q_PROPERTY(bool spatial READ spatial WRITE setSpatial NOTIFY spatialChanged)
+    // Les fenêtres Nashi cachent leurs boutons : Spatial les dispose
+    Q_PROPERTY(bool managedWindows READ managedWindows NOTIFY spatialChanged)
     Q_PROPERTY(bool autoHideBars READ autoHideBars WRITE setAutoHideBars NOTIFY autoHideBarsChanged)
     Q_PROPERTY(bool desktopClock READ desktopClock WRITE setDesktopClock NOTIFY desktopClockChanged)
     // Bas de l'écran : "bar" (barre « Demande ») ou "dock"
@@ -129,6 +131,11 @@ public:
     void setReduceMotion(bool reduce);
 
     bool spatial() const { return m_spatial; }
+    // Dans la session Nashi seulement : ailleurs personne ne les disposerait
+    bool managedWindows() const
+    {
+        return m_spatial && qEnvironmentVariable("XDG_CURRENT_DESKTOP").contains(QLatin1String("Nashi"));
+    }
     void setSpatial(bool enabled);
     // Barre « Demande » et panneau Vision cachés devant les fenêtres : elles
     // ont tout l’écran

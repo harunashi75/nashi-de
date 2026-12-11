@@ -77,6 +77,14 @@ QDBusReply<int> askDesktop(const QString &method, const QString &desktopId)
     return QDBusConnection::sessionBus().call(message, QDBus::Block, 3000);
 }
 
+QDBusReply<int> askSurface(const QString &action, const QString &desktopId)
+{
+    auto message = QDBusMessage::createMethodCall(u"org.nashi.Desktop"_s, u"/Windows"_s,
+        u"org.nashi.Windows"_s, u"Surface"_s);
+    message << action << desktopId;
+    return QDBusConnection::sessionBus().call(message, QDBus::Block, 3000);
+}
+
 }
 
 ActionResult SystemActions::run(const Intent &intent)
@@ -203,6 +211,8 @@ ActionResult SystemActions::run(const Intent &intent)
         return closeApplication(value);
     if (kind == "app.close.id"_L1)
         return closeDesktopId(value);
+    if (kind.startsWith("spatial."_L1))
+        return surface(kind.mid(8), value);
     if (kind == "file.open"_L1)
         return openFile(value);
     if (kind == "file.path"_L1)
@@ -277,6 +287,52 @@ ActionResult SystemActions::closeDesktopId(const QString &desktopId)
         return failure(tr("Je n’ai pas pu la fermer."));
     const KService::Ptr service = KService::serviceByDesktopName(desktopId);
     return { tr("Je ferme %1.").arg(service ? service->name() : desktopId) };
+}
+
+// « spatial.<action> » : <action> est suivi de « .id » après un choix
+ActionResult SystemActions::surface(QString action, const QString &value)
+{
+    const bool chosen = action.endsWith(".id"_L1);
+    if (chosen)
+        action.chop(3);
+    if (action == "hibernate"_L1)
+        return failure(tr("Je ne sais pas encore mettre une application en hibernation."));
+
+    QString desktopId = chosen ? value : QString();
+    if (!chosen && !value.isEmpty()) {
+        KService::List running;
+        for (const KService::Ptr &service : matching(value)) {
+            const QDBusReply<int> windows = askDesktop(u"Count"_s, service->desktopEntryName());
+            if (!windows.isValid())
+                return failure(tr("Le bureau Nashi ne répond pas : je ne vois pas les fenêtres."));
+            if (windows.value() > 0)
+                running.append(service);
+        }
+        if (running.isEmpty())
+            return failure(tr("Je ne vois pas « %1 » parmi les applications ouvertes.").arg(value));
+        if (running.size() > 1) {
+            ActionResult result { tr("Plusieurs applications correspondent. Laquelle ?") };
+            result.choiceKind = u"spatial."_s + action + u".id"_s;
+            for (const KService::Ptr &service : running.mid(0, 6))
+                result.choices.append({ service->desktopEntryName(), service->name() });
+            return result;
+        }
+        desktopId = running.first()->desktopEntryName();
+    }
+
+    const QDBusReply<int> reply = askSurface(action, desktopId);
+    if (!reply.isValid())
+        return failure(tr("Le bureau Nashi ne répond pas : je ne vois pas les fenêtres."));
+    switch (reply.value()) {
+    case 1:
+        return { tr("C’est fait.") };
+    case 2:
+        return failure(tr("Pour ça, active Nashi Spatial (Meta+Maj+E)."));
+    case 3:
+        return failure(tr("Je ne peux pas : disposition verrouillée, limite atteinte ou fenêtre non disposée."));
+    default:
+        return failure(tr("Je ne vois pas cette application parmi les applications ouvertes."));
+    }
 }
 
 ActionResult SystemActions::openFile(const QString &name)

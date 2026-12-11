@@ -208,6 +208,8 @@ TerminalWindow::TerminalWindow(const QString &directory, const QString &argument
     connect(m_poll, &QTimer::timeout, this, &TerminalWindow::refreshControls);
     connect(&m_theme, &ThemeManager::darkChanged, this, &TerminalWindow::applyTheme);
     connect(&m_theme, &ThemeManager::paletteChanged, this, &TerminalWindow::applyTheme);
+    connect(&m_theme, &ThemeManager::spatialChanged, this, &TerminalWindow::updateWindowButtons);
+    updateWindowButtons();
     applyTheme();
     addTab(directory, command);
     m_poll->start();
@@ -292,6 +294,14 @@ void TerminalWindow::buildTitleBar(QWidget *parent)
     connect(minimize, &QToolButton::clicked, this, &QWidget::showMinimized);
     connect(m_maximize, &QToolButton::clicked, this, &TerminalWindow::toggleMaximized);
     connect(close, &QToolButton::clicked, this, &QWidget::close);
+}
+
+void TerminalWindow::updateWindowButtons()
+{
+    const bool shown = !m_theme.managedWindows();
+    for (const char *name : {"minimize", "close"})
+        m_titleBar->findChild<QToolButton *>(QLatin1String(name))->setVisible(shown);
+    m_maximize->setVisible(shown);
 }
 
 void TerminalWindow::buildTabBar(QWidget *parent, QVBoxLayout *layout)

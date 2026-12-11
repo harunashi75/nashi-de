@@ -25,6 +25,7 @@ private:
     ActionResult openApplication(const QString &name);
     ActionResult launch(const QString &desktopId);
     ActionResult findFiles(const QString &query);
+    ActionResult surface(QString action, const QString &value);
     ActionResult openFile(const QString &name);
     ActionResult openPath(const QString &path);
     ActionResult closeApplication(const QString &name);

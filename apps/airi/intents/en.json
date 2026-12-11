@@ -5,6 +5,11 @@
   "enfind": "find|look for|search for"
  },
  "vocabulary": [
+  "focus",
+  "maximize",
+  "minimize",
+  "restore",
+  "layout",
   "close",
   "quit",
   "remind",
@@ -253,8 +258,80 @@
      "raw": true
   },
   {
+   "kind": "spatial.coexist",
+   "pattern": "(?:show (?:my |the )?(?:apps|applications|windows) +(?:together|side by side)|tile (?:the )?windows)",
+   "raw": true,
+   "fallback": true
+  },
+  {
+   "kind": "spatial.lock",
+   "pattern": "lock (?:the )?layout",
+   "raw": true,
+   "fallback": true
+  },
+  {
+   "kind": "spatial.unlock",
+   "pattern": "unlock (?:the )?layout",
+   "raw": true,
+   "fallback": true
+  },
+  {
+   "kind": "spatial.hibernate",
+   "pattern": "hibernate +(?!(?:the )?(?:computer|pc)\\b)(?:(?:the|my) +)?(?P<value>.+)",
+   "raw": true,
+   "fallback": true
+  },
+  {
+   "kind": "spatial.focus",
+   "pattern": "(?:focus(?: +on)?|maximi[sz]e) +(?:(?:the|my) +)?(?P<value>.+)",
+   "raw": true,
+   "fallback": true
+  },
+  {
+   "kind": "spatial.larger",
+   "pattern": "give +(?:(?:the|my) +)?(?P<value>.+) +more (?:room|space)",
+   "raw": true,
+   "fallback": true
+  },
+  {
+   "kind": "spatial.smaller",
+   "pattern": "give +(?:(?:the|my) +)?(?P<value>.+) +less (?:room|space)",
+   "raw": true,
+   "fallback": true
+  },
+  {
+   "kind": "spatial.dormant",
+   "pattern": "put +(?:(?:the|my) +)?(?P<value>.+) +aside",
+   "raw": true,
+   "fallback": true
+  },
+  {
+   "kind": "spatial.dormant",
+   "pattern": "(?:minimi[sz]e|hide) +(?:(?:the|my) +)?(?P<value>.+)",
+   "raw": true,
+   "fallback": true
+  },
+  {
+   "kind": "spatial.restore",
+   "pattern": "(?:bring back|restore) +(?:(?:the|my) +)?(?P<value>.+)",
+   "raw": true,
+   "fallback": true
+  },
+  {
+   "kind": "spatial.left",
+   "pattern": "(?:move|put|show) +(?:(?:the|my) +)?(?P<value>.+) +(?:on|to) the left",
+   "raw": true,
+   "fallback": true
+  },
+  {
+   "kind": "spatial.right",
+   "pattern": "(?:move|put|show) +(?:(?:the|my) +)?(?P<value>.+) +(?:on|to) the right",
+   "raw": true,
+   "fallback": true
+  },
+  {
    "kind": "app.close",
-   "pattern": "(?:close|quit) +(?:the +)?(?P<value>.+)",
+   "pattern": "(?:close|quit) +(?:the +)?(?:app +)?(?P<value>.+)",
    "raw": true,
    "fallback": true
   },

@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Id": "nashi-morph",
+        "Name": "Nashi Morph",
+        "Description": "Transitions des surfaces de Nashi Spatial",
+        "License": "GPL-2.0-or-later",
+        "EnabledByDefault": false
+    },
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}

@@ -17,7 +17,10 @@ bool isKnownAction(const QString &action)
     return action == QLatin1String("minimize")
         || action == QLatin1String("restore")
         || action == QLatin1String("close")
-        || action == QLatin1String("move");
+        || action == QLatin1String("move")
+        || action == QLatin1String("maximize")
+        || action == QLatin1String("bare")
+        || action == QLatin1String("release");
 }
 
 bool isWindowId(const QString &id)
@@ -157,6 +160,7 @@ std::optional<QVariantList> parseWindows(const QByteArray &json, QString *error)
             { QStringLiteral("tileable"), object.value(QStringLiteral("tileable")).toBool() },
             { QStringLiteral("fullScreen"), object.value(QStringLiteral("fullScreen")).toBool() },
             { QStringLiteral("maximized"), object.value(QStringLiteral("maximized")).toBool() },
+            { QStringLiteral("noBorder"), object.value(QStringLiteral("noBorder")).toBool() },
         });
     }
 

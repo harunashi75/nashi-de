@@ -75,6 +75,14 @@ function placeWindow(command) {
     }
 }
 
+// Spatial retire la barre de titre, et la rend quand la fenêtre le quitte
+function setNoBorder(internalId, noBorder) {
+    const window = findWindow(internalId)
+
+    if (window)
+        window.noBorder = noBorder
+}
+
 // La barre « Demande » : le seul « dock » du shell Nashi
 function askBar(screenName) {
     const bars = workspace.stackingOrder.filter(window => window.dock
@@ -149,6 +157,17 @@ function runCommand(command) {
         break
     case "close":
         closeWindow(command.window)
+        break
+    case "maximize": {
+        const window = findWindow(command.window)
+
+        if (window && window.maximizable)
+            window.setMaximize(true, true)
+        break
+    }
+    case "bare":
+    case "release":
+        setNoBorder(command.window, command.action === "bare")
         break
     case "place":
         placeWindow(command)
@@ -319,6 +338,7 @@ function syncWindows(excludedInternalId = "") {
             tileable: !window.transient && (window.fullScreen
                 || (window.moveable && window.resizeable)),
             fullScreen: window.fullScreen,
+            noBorder: window.noBorder,
             // Agrandie dans les deux sens : les barres s'effacent
             maximized: window.maximizeMode === 3
         })

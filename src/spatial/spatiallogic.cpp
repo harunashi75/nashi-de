@@ -218,6 +218,16 @@ bool Space::setPriority(const QString &id, int priority)
     return true;
 }
 
+bool Space::moveTo(const QString &id, bool first)
+{
+    const qsizetype index = indexOf(id);
+    if (index < 0 || m_locked)
+        return false;
+
+    m_surfaces.move(index, first ? 0 : m_surfaces.size() - 1);
+    return true;
+}
+
 Arrangement Space::arrange(const QRect &area, int gap) const
 {
     Arrangement result;

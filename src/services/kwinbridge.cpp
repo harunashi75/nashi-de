@@ -329,6 +329,17 @@ void KWinBridge::placeWindow(const QString &window, const QRect &rect)
         queue(*command);
 }
 
+void KWinBridge::setSurfaceAnimations(bool enabled)
+{
+    QDBusMessage message = QDBusMessage::createMethodCall(
+        QStringLiteral("org.kde.KWin"),
+        QStringLiteral("/Effects"),
+        QStringLiteral("org.kde.kwin.Effects"),
+        enabled ? QStringLiteral("loadEffect") : QStringLiteral("unloadEffect"));
+    message << QStringLiteral("nashi-morph");
+    QDBusConnection::sessionBus().asyncCall(message);
+}
+
 void KWinBridge::queue(const WindowBridge::Command &command)
 {
     if (!m_loaded) {

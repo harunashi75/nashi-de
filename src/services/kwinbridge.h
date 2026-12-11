@@ -48,6 +48,8 @@ public slots:
     // Appelés par TaskManager (pas exportés sur D-Bus)
     void sendCommand(const QString &action, const QString &window, const QString &desktop = {});
     void placeWindow(const QString &window, const QRect &rect);
+    // Charge ou retire l'effet « nashi-morph » (kwin/effects)
+    void setSurfaceAnimations(bool enabled);
 
     // Exportés sur D-Bus, pour le script KWin seulement
     Q_SCRIPTABLE void pushWindows(const QString &json);

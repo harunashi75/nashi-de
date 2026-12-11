@@ -3,6 +3,7 @@
 #include <QSet>
 #include <QVariantMap>
 
+#include <algorithm>
 #include <utility>
 
 namespace Spatial
@@ -41,6 +42,8 @@ void Controller::setEnabled(bool enabled)
     }
 
     for (auto it = m_windows.cbegin(); it != m_windows.cend(); ++it) {
+        if (m_bordered.contains(it.key()))
+            emit releaseRequested(it.key());
         if (!it->target.isNull() && !it->original.isEmpty())
             m_pending.insert(it.key(), it->original);
     }
@@ -142,6 +145,43 @@ bool Controller::isLocked(const QString &window) const
     return known != m_windows.constEnd() && m_spaces.value(known->space).isLocked();
 }
 
+bool Controller::command(const QString &action, const QString &window)
+{
+    if (!m_enabled)
+        return false;
+
+    if (action == QLatin1String("coexist") || action == QLatin1String("lock")
+        || action == QLatin1String("unlock")) {
+        for (Space &space : m_spaces) {
+            if (action == QLatin1String("coexist"))
+                space.coexist();
+            else
+                space.setLocked(action == QLatin1String("lock"));
+        }
+        apply();
+        return true;
+    }
+
+    Space *space = spaceOf(window);
+    if (!space)
+        return false;
+
+    if (action == QLatin1String("focus")) {
+        if (space->focused() != window)
+            toggleFocus(window);
+        return true;
+    }
+    if (action == QLatin1String("larger") || action == QLatin1String("smaller"))
+        return changePriority(window, action == QLatin1String("larger") ? 1 : -1);
+    if (action == QLatin1String("left") || action == QLatin1String("right")) {
+        if (!space->moveTo(window, action == QLatin1String("left")))
+            return false;
+        apply();
+        return true;
+    }
+    return false;
+}
+
 void Controller::publishStates()
 {
     QVariantMap states;
@@ -208,6 +248,11 @@ void Controller::apply()
         areas.insert(key, area);
         present.insert(id);
 
+        if (!m_windows.contains(id) && !window.value(QStringLiteral("noBorder")).toBool())
+            m_bordered.insert(id);
+        if (m_bordered.contains(id) && !window.value(QStringLiteral("noBorder")).toBool())
+            emit bareRequested(id);
+
         Window &known = m_windows[id];
         if (known.original.isNull()) {
             // Réactivé avant d'avoir pu la rendre : on garde sa vraie place
@@ -241,6 +286,12 @@ void Controller::apply()
             continue;
         }
         m_spaces[it->space].remove(it.key());
+        // Toujours ouverte (dialogue, plusieurs espaces) : barre rendue
+        const bool open = std::any_of(m_snapshot.cbegin(), m_snapshot.cend(), [&it](const QVariant &entry) {
+            return entry.toMap().value(QStringLiteral("internalId")).toString() == it.key();
+        });
+        if (open && m_bordered.contains(it.key()))
+            emit releaseRequested(it.key());
         it = m_windows.erase(it);
     }
 

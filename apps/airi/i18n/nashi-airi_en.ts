@@ -706,5 +706,21 @@ Profile files: %4</translation>
         <source>Voici ce que j’ai trouvé :</source>
         <translation>Here&apos;s what I found:</translation>
     </message>
+    <message>
+        <source>Je ne sais pas encore mettre une application en hibernation.</source>
+        <translation>I can’t hibernate an application yet.</translation>
+    </message>
+    <message>
+        <source>Pour ça, active Nashi Spatial (Meta+Maj+E).</source>
+        <translation>For that, turn on Nashi Spatial (Meta+Shift+E).</translation>
+    </message>
+    <message>
+        <source>Je ne peux pas : disposition verrouillée, limite atteinte ou fenêtre non disposée.</source>
+        <translation>I can’t: the layout is locked, the limit is reached or the window isn’t arranged.</translation>
+    </message>
+    <message>
+        <source>Je ne vois pas cette application parmi les applications ouvertes.</source>
+        <translation>I don’t see that application among the open ones.</translation>
+    </message>
 </context>
 </TS>

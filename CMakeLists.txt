@@ -238,6 +238,7 @@ qt_add_qml_module(nashi-desktop
         ui/PickerWindow.qml
         ui/PopupsWindow.qml
         ui/ToastWindow.qml
+        ui/SurfaceControls.qml
         ui/DockItem.qml
         ui/DockMenu.qml
         ui/Launcher.qml
@@ -508,6 +509,11 @@ install(DIRECTORY data/desktop-directories
 
 install(DIRECTORY kwin/nashi-bridge
     DESTINATION ${NASHI_DATA_DIR}/kwin
+)
+
+# Transitions des surfaces de Nashi Spatial
+install(DIRECTORY kwin/effects/nashi-morph
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/effects
 )
 
 # Gestes du pavé tactile, activés par la session (session-config/kwinrc)

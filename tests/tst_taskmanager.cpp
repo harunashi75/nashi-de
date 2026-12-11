@@ -152,6 +152,32 @@ private slots:
 
         QCOMPARE(commands.count(), 0);
     }
+
+    void surfaceRequests()
+    {
+        TaskManager manager;
+        manager.setWindows({ QVariantMap { { "internalId", "x" }, { "desktopFileName", "firefox" } } });
+        QSignalSpy commands(&manager, &TaskManager::windowCommandRequested);
+
+        // Sans Spatial : réduire et agrandir marchent, le reste non
+        QCOMPARE(manager.Surface("dormant", "absent"), int(TaskManager::NotOpen));
+        QCOMPARE(manager.Surface("dormant", "firefox"), int(TaskManager::Done));
+        QCOMPARE(commands.takeLast().at(0).toString(), QStringLiteral("minimize"));
+        QCOMPARE(manager.Surface("focus", "firefox"), int(TaskManager::Done));
+        QCOMPARE(commands.takeLast().at(0).toString(), QStringLiteral("maximize"));
+        QCOMPARE(manager.Surface("larger", "firefox"), int(TaskManager::NeedsSpatial));
+        QCOMPARE(manager.Surface("coexist", {}), int(TaskManager::NeedsSpatial));
+
+        QString asked;
+        manager.setArranger([&asked](const QString &action, const QString &window) {
+            asked = action + u':' + window;
+            return action != "larger";
+        });
+        manager.setSpatialEnabled(true);
+        QCOMPARE(manager.Surface("right", "firefox"), int(TaskManager::Done));
+        QCOMPARE(asked, QStringLiteral("right:x"));
+        QCOMPARE(manager.Surface("larger", "firefox"), int(TaskManager::Refused));
+    }
 };
 
 QTEST_GUILESS_MAIN(TestTaskManager)

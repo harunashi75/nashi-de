@@ -116,7 +116,11 @@ Item {
         const titles = {
             "app.open": qsTr("Ouvrir %1"), "app.close": qsTr("Fermer %1"), "file.open": qsTr("Ouvrir le fichier %1"),
             "files.find": qsTr("Chercher « %1 »"), "volume": qsTr("Volume à %1 %"),
-            "brightness": qsTr("Luminosité à %1 %"), "space.goto": qsTr("Aller à l’espace %1")
+            "brightness": qsTr("Luminosité à %1 %"), "space.goto": qsTr("Aller à l’espace %1"),
+            "spatial.focus": qsTr("Agrandir %1"), "spatial.dormant": qsTr("Réduire %1"),
+            "spatial.restore": qsTr("Ramener %1"), "spatial.larger": qsTr("Donner plus de place à %1"),
+            "spatial.smaller": qsTr("Donner moins de place à %1"), "spatial.left": qsTr("%1 à gauche"),
+            "spatial.right": qsTr("%1 à droite"), "spatial.hibernate": qsTr("Mettre %1 en hibernation")
         }
         if (titles[kind] !== undefined)
             return titles[kind].arg(value)
@@ -132,7 +136,10 @@ Item {
             "session.suspend": qsTr("Mettre en veille"), "session.reboot": qsTr("Redémarrer"),
             "session.poweroff": qsTr("Éteindre"), "workspace.prepare": qsTr("Préparer mon espace de travail"),
             "reminder": qsTr("Créer un rappel"), "reminder.list": qsTr("Voir mes rappels"),
-            "reminder.cancel": qsTr("Annuler le rappel")
+            "reminder.cancel": qsTr("Annuler le rappel"),
+            "spatial.coexist": qsTr("Afficher les applications ensemble"),
+            "spatial.lock": qsTr("Verrouiller la disposition"),
+            "spatial.unlock": qsTr("Déverrouiller la disposition")
         }
         return fixed[kind] ?? ""
     }

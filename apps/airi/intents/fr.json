@@ -10,6 +10,12 @@
   "the": "le|la|les|mon|ma|mes|un|une|du|de la"
  },
  "vocabulary": [
+  "concentre",
+  "reduis",
+  "agrandis",
+  "ramene",
+  "hibernation",
+  "disposition",
   "ferme",
   "quitte",
   "rappelle",
@@ -276,8 +282,80 @@
      "raw": true
   },
   {
+   "kind": "spatial.coexist",
+   "pattern": "(?:(?:affiche[rz]?|montre[rz]?|mets?|mettre) +(?:(?:mes|les) +)?(?:applications|applis|apps|fenetres) +(?:ensemble|cote a cote)|mosaique)",
+   "raw": true,
+   "fallback": true
+  },
+  {
+   "kind": "spatial.lock",
+   "pattern": "(?:verrouille|verrouiller|bloque|fige) +(?:la )?disposition",
+   "raw": true,
+   "fallback": true
+  },
+  {
+   "kind": "spatial.unlock",
+   "pattern": "(?:deverrouille|deverrouiller|debloque) +(?:la )?disposition",
+   "raw": true,
+   "fallback": true
+  },
+  {
+   "kind": "spatial.hibernate",
+   "pattern": "(?:mets?|mettre|mettez) +(?:(?:{the}) +|l')?(?:(?:application|appli|app|fenetre) +(?:de +)?)?(?P<value>.+) +en hibernation",
+   "raw": true,
+   "fallback": true
+  },
+  {
+   "kind": "spatial.focus",
+   "pattern": "(?:concentre[- ](?:toi|moi) +sur|focus(?: +sur)?|agrandi[stz]?|agrandir|maximise[rz]?) +(?!(?:le |la )?(?:volume|son|luminosite)\\b)(?:(?:{the}) +|l')?(?:(?:application|appli|app|fenetre) +(?:de +)?)?(?P<value>.+)",
+   "raw": true,
+   "fallback": true
+  },
+  {
+   "kind": "spatial.larger",
+   "pattern": "(?:donne[srz]?) +plus de place +(?:a la |a l'|au |a )(?P<value>.+)",
+   "raw": true,
+   "fallback": true
+  },
+  {
+   "kind": "spatial.smaller",
+   "pattern": "(?:donne[srz]?) +moins de place +(?:a la |a l'|au |a )(?P<value>.+)",
+   "raw": true,
+   "fallback": true
+  },
+  {
+   "kind": "spatial.dormant",
+   "pattern": "(?:mets?|mettre|mettez) +(?:(?:{the}) +|l')?(?:(?:application|appli|app|fenetre) +(?:de +)?)?(?P<value>.+) +de cote",
+   "raw": true,
+   "fallback": true
+  },
+  {
+   "kind": "spatial.dormant",
+   "pattern": "(?:reduis|reduit|reduire|reduisez|minimise[rz]?|cache[rz]?) +(?!(?:le |la )?(?:volume|son|luminosite)\\b)(?:(?:{the}) +|l')?(?:(?:application|appli|app|fenetre) +(?:de +)?)?(?P<value>.+)",
+   "raw": true,
+   "fallback": true
+  },
+  {
+   "kind": "spatial.restore",
+   "pattern": "(?:ramene|ramener|restaure|restaurer|reaffiche|reafficher) +(?:(?:{the}) +|l')?(?:(?:application|appli|app|fenetre) +(?:de +)?)?(?P<value>.+)",
+   "raw": true,
+   "fallback": true
+  },
+  {
+   "kind": "spatial.left",
+   "pattern": "(?:affiche[rz]?|mets?|mettre|place[rz]?|deplace[rz]?) +(?:(?:{the}) +|l')?(?:(?:application|appli|app|fenetre) +(?:de +)?)?(?P<value>.+) +a gauche",
+   "raw": true,
+   "fallback": true
+  },
+  {
+   "kind": "spatial.right",
+   "pattern": "(?:affiche[rz]?|mets?|mettre|place[rz]?|deplace[rz]?) +(?:(?:{the}) +|l')?(?:(?:application|appli|app|fenetre) +(?:de +)?)?(?P<value>.+) +a droite",
+   "raw": true,
+   "fallback": true
+  },
+  {
    "kind": "app.close",
-   "pattern": "(?:ferme|fermer|quitte|quitter) +(?:(?:{the}) +|l')?(?P<value>.+)",
+   "pattern": "(?:ferme|fermer|quitte|quitter) +(?:(?:{the}) +|l')?(?:(?:application|appli|app) +(?:de +)?)?(?P<value>.+)",
    "raw": true,
    "fallback": true
   },

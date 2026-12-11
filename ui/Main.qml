@@ -326,6 +326,38 @@ Window {
         }
     }
 
+    // Nashi Spatial : les contrôles de chaque surface visible, à la place
+    // des barres de titre. Le modèle est un texte pour que les délégués ne
+    // soient pas recréés à chaque changement de titre ou de géométrie
+    readonly property string surfaceKeys: {
+        if (!TaskManager.spatialEnabled)
+            return ""
+        const desktop = WorkspaceControl.desktopIds[WorkspaceControl.currentIndex]
+        const here = TaskManager.windows.filter(window => !!window.spatial
+            && window.spatial !== "dormant" && !window.minimized && !window.fullScreen
+            && (!desktop || window.desktops.length === 0 || window.desktops.includes(desktop)))
+        // En Focus, les autres surfaces de l'écran sont derrière
+        const focused = here.filter(window => window.spatial === "focus").map(window => window.screen)
+        return here.filter(window => window.spatial === "focus" || !focused.includes(window.screen))
+            .map(window => window.internalId + "|" + window.screen).join(",")
+    }
+
+    Instantiator {
+        model: rootWindow.surfaceKeys === "" ? [] : rootWindow.surfaceKeys.split(",")
+
+        delegate: SurfaceControls {
+            required property string modelData
+            readonly property var output: Qt.application.screens.find(
+                screen => screen.name === modelData.split("|")[1]) ?? rootWindow.primaryScreen
+
+            surfaceId: modelData.split("|")[0]
+            screenInfo: output
+            transientParent: null
+            screen: output
+            LayerShell.Window.screen: rootWindow.layerScreen(output)
+        }
+    }
+
     // La barre « Demande », sur chaque écran qui a la barre du haut
     Instantiator {
         id: askBars

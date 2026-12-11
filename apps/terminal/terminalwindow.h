@@ -72,6 +72,8 @@ private:
     Qt::Edges resizeEdges(const QPoint &position) const;
 
     ThemeManager m_theme;
+    // Cachés quand Spatial dispose les fenêtres
+    void updateWindowButtons();
     QWidget *m_surface = nullptr;
     QWidget *m_titleBar = nullptr;
     QLabel *m_titleIcon = nullptr;

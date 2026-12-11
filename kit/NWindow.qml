@@ -194,6 +194,7 @@ Window {
 
                 NWindowButton {
                     anchors.verticalCenter: parent.verticalCenter
+                    visible: !ThemeManager.managedWindows
                     iconSource: "qrc:/qt/qml/NashiKit/icons/window-minimize.svg"
                     Accessible.name: qsTr("Réduire")
                     onClicked: win.showMinimized()
@@ -201,6 +202,7 @@ Window {
 
                 NWindowButton {
                     anchors.verticalCenter: parent.verticalCenter
+                    visible: !ThemeManager.managedWindows
                     iconSource: win.maximized ? "qrc:/qt/qml/NashiKit/icons/window-restore.svg"
                         : "qrc:/qt/qml/NashiKit/icons/window-maximize.svg"
                     Accessible.name: win.maximized ? qsTr("Restaurer") : qsTr("Agrandir")
@@ -209,6 +211,7 @@ Window {
 
                 NWindowButton {
                     anchors.verticalCenter: parent.verticalCenter
+                    visible: !ThemeManager.managedWindows
                     iconSource: "qrc:/qt/qml/NashiKit/icons/window-close.svg"
                     Accessible.name: qsTr("Fermer")
                     onClicked: win.close()

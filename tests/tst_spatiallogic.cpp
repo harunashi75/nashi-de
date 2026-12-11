@@ -142,6 +142,57 @@ private slots:
         QCOMPARE(rectOf(arrangement, "c").height(), area.height());
     }
 
+    void airiCommands()
+    {
+        Spatial::Controller controller;
+        QSignalSpy placed(&controller, &Spatial::Controller::placementRequested);
+        QVERIFY(!controller.command("focus", "a"));
+
+        controller.setEnabled(true);
+        controller.setWindows({ window("a", {}, true), window("b", {}) });
+        placed.clear();
+
+        // « a » est à gauche : l'envoyer à droite échange les deux
+        QVERIFY(controller.command("right", "a"));
+        QVERIFY(!placed.isEmpty());
+        QVERIFY(controller.command("focus", "b"));
+        QVERIFY(controller.command("coexist", {}));
+        QVERIFY(controller.command("larger", "b"));
+        QVERIFY(controller.command("lock", {}));
+        QVERIFY(!controller.command("left", "a"));
+        QVERIFY(controller.command("unlock", {}));
+        QVERIFY(controller.command("left", "a"));
+        QVERIFY(!controller.command("focus", "inconnue"));
+    }
+
+    void titleBarsAreGivenBack()
+    {
+        Spatial::Controller controller;
+        QSignalSpy released(&controller, &Spatial::Controller::releaseRequested);
+        QVariantMap bare = window("b", QRect(100, 100, 300, 200));
+        bare.insert("noBorder", true);
+
+        QSignalSpy stripped(&controller, &Spatial::Controller::bareRequested);
+
+        controller.setEnabled(true);
+        controller.setWindows({ window("a", QRect(100, 100, 300, 200), true), bare });
+        QCOMPARE(stripped.size(), 1);
+        QCOMPARE(released.size(), 0);
+
+        // Seule « a » avait une barre de titre ; « b » n'en veut pas
+        controller.setEnabled(false);
+        QCOMPARE(released.size(), 1);
+        QCOMPARE(released.takeFirst().at(0).toString(), QStringLiteral("a"));
+
+        // Réactivé avant que KWin ait rendu la barre : on s'en souvient
+        QVariantMap stillBare = window("a", QRect(100, 100, 300, 200), true);
+        stillBare.insert("noBorder", true);
+        controller.setWindows({ stillBare, bare });
+        controller.setEnabled(true);
+        controller.setEnabled(false);
+        QCOMPARE(released.size(), 1);
+    }
+
     void controllerPlacesAndGivesBack()
     {
         Spatial::Controller controller;

@@ -105,8 +105,13 @@ pas validée, avec toujours un mode traditionnel.
       Meta+Maj+F (Focus), Meta+Maj+Page préc./suiv. (taille), Meta+Maj+L
       (verrouiller), réduire pour Dormant ; menu du dock et vue d'ensemble ;
       plein écran, dialogues, XWayland, Firefox, deux écrans
-- [ ] **[+]** Phase 2 : sans décorations, transitions, contrôles contextuels
-- [ ] **[+]** Phase 3 : intentions `spatial.*` dans Airi et la barre « Demande »
+- [ ] **[T]** Phase 2 (codée) : sans barres de titre, transitions, pastille de
+      contrôles dans la marge au-dessus de chaque surface ; barres de titre
+      rendues à la désactivation
+- [ ] **[+]** Coins arrondis pour les applications tierces (effet KWin en C++)
+- [ ] **[T]** Phase 3 (codée) : Airi et la barre « Demande » (focus, réduire,
+      ramener, plus ou moins de place, à gauche ou à droite, ensemble,
+      verrouiller la disposition), en français et en anglais
 - [ ] **[+]** Phase 4 : hibernation et restauration des activités
 
 ### Qualité et diffusion

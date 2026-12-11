@@ -206,6 +206,30 @@ private slots:
         QCOMPARE(first("set up my workspace"), u"workspace.prepare="_s);
         QCOMPARE(first("ferme le terminal"), u"app.close=terminal"_s);
         QCOMPARE(first("close the editor"), u"app.close=editor"_s);
+        QCOMPARE(first("ferme l'application Firefox"), u"app.close=Firefox"_s);
+        QCOMPARE(first("Concentre-toi sur Firefox."), u"spatial.focus=Firefox"_s);
+        QCOMPARE(first("agrandis le terminal"), u"spatial.focus=terminal"_s);
+        QCOMPARE(first("maximize Firefox"), u"spatial.focus=Firefox"_s);
+        QCOMPARE(first("Affiche Terminal à droite."), u"spatial.right=Terminal"_s);
+        QCOMPARE(first("Donne plus de place à Editor."), u"spatial.larger=Editor"_s);
+        QCOMPARE(first("Mets Firefox de côté."), u"spatial.dormant=Firefox"_s);
+        QCOMPARE(first("réduis Firefox"), u"spatial.dormant=Firefox"_s);
+        QCOMPARE(first("Ramène Firefox."), u"spatial.restore=Firefox"_s);
+        QCOMPARE(first("Affiche mes applications ensemble."), u"spatial.coexist="_s);
+        QCOMPARE(first("Mets Terminal en hibernation."), u"spatial.hibernate=Terminal"_s);
+        QCOMPARE(first("verrouille la disposition"), u"spatial.lock="_s);
+        QCOMPARE(first("unlock the layout"), u"spatial.unlock="_s);
+        QCOMPARE(first("minimize Firefox"), u"spatial.dormant=Firefox"_s);
+        QCOMPARE(first("give the editor more room"), u"spatial.larger=editor"_s);
+        // Fautes courantes de conjugaison
+        QCOMPARE(first("met files a droite"), u"spatial.right=files"_s);
+        QCOMPARE(first("reduit firefox"), u"spatial.dormant=firefox"_s);
+        QCOMPARE(first("met firefox de coté"), u"spatial.dormant=firefox"_s);
+        QCOMPARE(first("agrandi firefox"), u"spatial.focus=firefox"_s);
+        // Les demandes voisines gardent leur sens
+        QCOMPARE(first("verrouille l'écran"), u"session.lock="_s);
+        QVERIFY(!first("réduis le volume").startsWith("spatial."_L1));
+        QCOMPARE(first("remets le son"), u"mute.off="_s);
         QCOMPARE(first("peux-tu me rappeler de sortir et de fermer à 18h"),
             u"reminder=de sortir et de fermer à 18h"_s);
         QCOMPARE(first("remind me to call in 5 minutes"), u"reminder=to call in 5 minutes"_s);

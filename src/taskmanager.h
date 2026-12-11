@@ -5,6 +5,8 @@
 #include <QVariantList>
 #include <QVariantMap>
 
+#include <functional>
+
 // Fenêtres ouvertes, pour le dock et le sélecteur de fenêtres.
 //
 // La liste arrive du pont KWin (setWindows) ; les actions demandées
@@ -28,6 +30,11 @@ class TaskManager : public QObject
 
 public:
     explicit TaskManager(QObject *parent = nullptr);
+
+    // Réponses de Surface()
+    enum SurfaceResult { NotOpen, Done, NeedsSpatial, Refused };
+    // Nashi Spatial : Spatial::Controller::command
+    void setArranger(std::function<bool(const QString &, const QString &)> arranger) { m_arranger = std::move(arranger); }
 
     QVariantList windows() const;
 
@@ -91,6 +98,9 @@ public slots:
     // demande de les fermer (comme un clic sur la croix)
     Q_SCRIPTABLE int Count(const QString &desktopId) const;
     Q_SCRIPTABLE int Close(const QString &desktopId);
+    // Airi : agit sur la fenêtre d'une application. Sans Spatial, « focus »
+    // agrandit, « dormant » réduit et « restore » ramène. Rend un SurfaceResult
+    Q_SCRIPTABLE int Surface(const QString &action, const QString &desktopId);
     // Une application Nashi confie à la barre « Demande » ce qui a été tapé
     // hors d'un champ de saisie
     Q_SCRIPTABLE void Ask(const QString &text) { emit askTyped(text); }
@@ -116,6 +126,7 @@ private:
     // La liste de KWin complétée par les états de Spatial
     void publish();
 
+    std::function<bool(const QString &, const QString &)> m_arranger;
     bool m_spatialEnabled = false;
     QVariantMap m_spatialStates;
     QVariantList m_snapshot;

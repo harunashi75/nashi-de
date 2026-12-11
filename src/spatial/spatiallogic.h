@@ -66,6 +66,9 @@ public:
 
     // Faux si la surface est inconnue ou la disposition verrouillée
     bool setPriority(const QString &id, int priority);
+    // En tête (principale, à gauche) ou en dernier (à droite). Faux si la
+    // surface est inconnue ou la disposition verrouillée
+    bool moveTo(const QString &id, bool first);
     // Verrouillée : l'ordre et les tailles ne changent plus
     void setLocked(bool locked) { m_locked = locked; }
 

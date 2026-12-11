@@ -12,6 +12,7 @@
 
 #include <QHash>
 #include <QObject>
+#include <QSet>
 #include <QVariantList>
 
 namespace Spatial
@@ -41,6 +42,10 @@ public:
     // Disposition de l'écran et de l'espace de la fenêtre
     bool toggleLock(const QString &window);
     bool isLocked(const QString &window) const;
+    // Demande d'Airi : « focus », « larger », « smaller », « left »,
+    // « right » sur une fenêtre ; « coexist », « lock », « unlock » sur
+    // toutes les dispositions. Faux si Spatial ne peut pas le faire
+    bool command(const QString &action, const QString &window);
 
 public slots:
     void setWindows(const QVariantList &windows);
@@ -50,6 +55,10 @@ signals:
     // Fenêtres disposées : identifiant -> { "state": "focus", "coexist" ou
     // "dormant", "locked": bool }. Vide si Spatial est désactivé
     void statesChanged(const QVariantMap &states);
+    // La fenêtre est disposée : lui retirer la barre de titre
+    void bareRequested(const QString &window);
+    // La fenêtre sort de Spatial : lui rendre la barre de titre retirée
+    void releaseRequested(const QString &window);
     // Une fenêtre en Dormant reçoit le Focus
     void restoreRequested(const QString &window);
     // Des fenêtres vont bouger : redemander un instantané, la place
@@ -77,6 +86,9 @@ private:
     void giveBack();
 
     bool m_enabled = false;
+    // Fenêtres qui avaient une barre de titre avant que Spatial ne la
+    // retire ; les autres n'en veulent pas, on ne leur en impose pas
+    QSet<QString> m_bordered;
     // Places à rendre : fenêtre -> géométrie d'avant
     QHash<QString, QRect> m_pending;
     // Focus demandé pour une fenêtre encore réduite

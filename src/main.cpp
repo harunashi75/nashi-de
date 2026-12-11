@@ -193,16 +193,30 @@ int main(int argc, char *argv[])
     );
     // Nashi Spatial : désactivé par défaut, le choix est mémorisé
     Spatial::Controller spatial;
+    taskManager.setArranger([&spatial](const QString &action, const QString &window) {
+        return spatial.command(action, window);
+    });
     QObject::connect(&spatial, &Spatial::Controller::statesChanged, &taskManager, &TaskManager::setSpatialStates);
     QObject::connect(&spatial, &Spatial::Controller::restoreRequested, &taskManager, &TaskManager::restoreWindow);
     QObject::connect(&taskManager, &TaskManager::spatialFocusRequested, &spatial, &Spatial::Controller::toggleFocus);
     QObject::connect(&kwinBridge, &KWinBridge::windowsReceived, &spatial, &Spatial::Controller::setWindows);
     QObject::connect(&spatial, &Spatial::Controller::placementRequested, &kwinBridge, &KWinBridge::placeWindow);
+    QObject::connect(&spatial, &Spatial::Controller::bareRequested, &kwinBridge,
+        [&kwinBridge](const QString &window) { kwinBridge.sendCommand(QStringLiteral("bare"), window); });
+    QObject::connect(&spatial, &Spatial::Controller::releaseRequested, &kwinBridge,
+        [&kwinBridge](const QString &window) { kwinBridge.sendCommand(QStringLiteral("release"), window); });
     QObject::connect(&spatial, &Spatial::Controller::syncRequested, &kwinBridge,
         [&kwinBridge] { kwinBridge.sendCommand(QStringLiteral("sync"), QString()); });
     // L'interrupteur des Réglages et le raccourci passent par ThemeManager,
     // qui surveille le fichier partagé
     ThemeManager preferences;
+    // Transitions des surfaces : l'effet KWin n'est chargé qu'avec Spatial
+    const auto followMotion = [&preferences, &kwinBridge] {
+        kwinBridge.setSurfaceAnimations(preferences.spatial() && !preferences.reduceMotion());
+    };
+    QObject::connect(&preferences, &ThemeManager::spatialChanged, &app, followMotion);
+    QObject::connect(&preferences, &ThemeManager::reduceMotionChanged, &app, followMotion);
+    followMotion();
     const auto followSpatial = [&preferences, &spatial, &taskManager] {
         spatial.setEnabled(preferences.spatial());
         taskManager.setSpatialEnabled(preferences.spatial());

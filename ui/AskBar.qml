@@ -119,7 +119,7 @@ Item {
     function describe(kind, value) {
         const titles = {
             "app.open": qsTr("Ouvrir %1"), "app.close": qsTr("Fermer %1"), "file.open": qsTr("Ouvrir le fichier %1"),
-            "files.find": qsTr("Chercher « %1 »"), "volume": qsTr("Volume à %1 %"),
+            "files.find": qsTr("Chercher « %1 »"), "terminal.open": qsTr("Ouvrir %1 dans le terminal"), "volume": qsTr("Volume à %1 %"),
             "brightness": qsTr("Luminosité à %1 %"), "space.goto": qsTr("Aller à l’espace %1"),
             "spatial.focus": qsTr("Agrandir %1"), "spatial.dormant": qsTr("Réduire %1"),
             "spatial.restore": qsTr("Ramener %1"), "spatial.larger": qsTr("Donner plus de place à %1"),
@@ -141,6 +141,7 @@ Item {
             "session.poweroff": qsTr("Éteindre"), "workspace.prepare": qsTr("Préparer mon espace de travail"),
             "reminder": qsTr("Créer un rappel"), "reminder.list": qsTr("Voir mes rappels"),
             "reminder.cancel": qsTr("Annuler le rappel"),
+            "spatial.on": qsTr("Activer Nashi Spatial"), "spatial.off": qsTr("Désactiver Nashi Spatial"),
             "spatial.coexist": qsTr("Afficher les applications ensemble"),
             "spatial.lock": qsTr("Verrouiller la disposition"),
             "spatial.unlock": qsTr("Déverrouiller la disposition")

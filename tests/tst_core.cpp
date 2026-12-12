@@ -2,8 +2,11 @@
 
 #include "intentengine.h"
 #include "nashicore.h"
+#include "systemcapabilities.h"
 
+#include <QDir>
 #include <QSignalSpy>
+#include <QTemporaryDir>
 #include <QTest>
 
 using namespace Qt::StringLiterals;
@@ -259,6 +262,93 @@ private slots:
         fill(core);
         Intent again { u"again"_s, {} };
         QVERIFY(!core.resolve(&again));
+    }
+
+    void spatial_is_switched_listed_and_undone()
+    {
+        NashiCore core(&m_engine);
+        bool enabled = false;
+        QStringList surfaces;
+        SystemCapabilities::Controls controls;
+        controls.spatialEnabled = [&enabled] { return enabled; };
+        controls.setSpatialEnabled = [&enabled](bool on) { enabled = on; };
+        controls.windows = [] {
+            return QVariantList {
+                QVariantMap { { u"title"_s, u"Terminal"_s }, { u"desktopFileName"_s, u"term"_s }, { u"spatial"_s, u"dormant"_s } },
+                QVariantMap { { u"title"_s, u"Firefox"_s }, { u"desktopFileName"_s, u"ff"_s }, { u"spatial"_s, u"focus"_s } },
+                QVariantMap { { u"title"_s, u"Autre"_s }, { u"desktopFileName"_s, u"x"_s } },
+            };
+        };
+        controls.surfaceAction = [&surfaces](const QString &action, const QString &id) {
+            surfaces.append(action + u':' + id);
+            return 1;
+        };
+        controls.countWindows = [](const QString &) { return 1; };
+        SystemCapabilities system(controls);
+        system.registerIn(core);
+
+        // Désactivé : une ligne qui propose de l'activer
+        QVariantList rows = core.answers(u"spatial.list"_s);
+        QCOMPARE(rows.size(), 1);
+        QCOMPARE(rows.first().toMap().value(u"kind"_s).toString(), u"spatial.on"_s);
+
+        QVERIFY(!core.run({ u"spatial.on"_s, {} }).failed);
+        QVERIFY(enabled);
+        QVERIFY(core.undo().message.contains(u"désactivé"_s));
+        QVERIFY(!enabled);
+        core.run({ u"spatial.on"_s, {} });
+
+        // Les surfaces, au premier plan d'abord ; celle sans état est ignorée
+        rows = core.answers(u"spatial.list"_s);
+        QCOMPARE(rows.size(), 2);
+        QCOMPARE(rows.at(0).toMap().value(u"title"_s).toString(), u"Firefox"_s);
+        QCOMPARE(rows.at(1).toMap().value(u"title"_s).toString(), u"Terminal"_s);
+        QCOMPARE(rows.at(0).toMap().value(u"kind"_s).toString(), u"spatial.focus.id"_s);
+        QCOMPARE(rows.at(0).toMap().value(u"value"_s).toString(), u"ff"_s);
+        QVERIFY(core.run({ u"spatial.list"_s, {} }).message.contains(u"Firefox"_s));
+
+        // Réduire une surface se défait en la ramenant
+        core.run({ u"spatial.dormant.id"_s, u"ff"_s });
+        QCOMPARE(surfaces, QStringList { u"dormant:ff"_s });
+        core.undo();
+        QCOMPARE(surfaces.last(), u"restore:ff"_s);
+    }
+
+    void terminal_folders_are_found_by_name()
+    {
+        QTemporaryDir home;
+        QVERIFY(home.isValid());
+        QVERIFY(QDir().mkpath(home.filePath(u"Downloads/nashi_os/src"_s)));
+        QVERIFY(QDir().mkpath(home.filePath(u"work/src"_s)));
+        qputenv("HOME", home.path().toUtf8());
+
+        NashiCore core(&m_engine);
+        QStringList started;
+        SystemCapabilities::Controls controls;
+        controls.startTerminal = [&started](const QString &path) {
+            started.append(path);
+            return true;
+        };
+        SystemCapabilities system(controls);
+        system.registerIn(core);
+
+        // Un dossier introuvable
+        const ActionResult missing = core.run({ u"terminal.open"_s, u"nexistepas"_s });
+        QVERIFY(missing.failed);
+        QVERIFY(missing.message.contains(u"Je ne trouve pas de dossier"_s));
+        // Un nom unique : le terminal s'ouvre dans ce dossier
+        const ActionResult found = core.run({ u"terminal.open"_s, u"Nashi_OS"_s });
+        QVERIFY(!found.failed);
+        QCOMPARE(started, QStringList { home.filePath(u"Downloads/nashi_os"_s) });
+        // Un nom connu
+        QVERIFY(QDir().mkpath(home.filePath(u"Downloads"_s)));
+        qputenv("XDG_DOWNLOAD_DIR", home.filePath(u"Downloads"_s).toUtf8());
+        QVERIFY(!core.run({ u"terminal.open"_s, u"téléchargements"_s }).failed);
+        QCOMPARE(started.size(), 2);
+        // Deux dossiers du même nom : on demande lequel
+        const ActionResult many = core.run({ u"terminal.open"_s, u"src"_s });
+        QCOMPARE(many.choices.size(), 2);
+        QCOMPARE(many.choiceKind, u"terminal.path"_s);
     }
 
     void capabilities_are_listed_and_replaced_by_id()

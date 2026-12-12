@@ -77,7 +77,13 @@ lisible avec `git show 441ada2:ROADMAP.md`.
       puis « encore » ou « mets plutôt 40 » à Airi (et l'inverse) ; « annule »
       ou « défais » défait le dernier réglage (volume, luminosité, Wi-Fi,
       Bluetooth, thème, accent, mode calme, lecture) dans la barre et chez
-      Airi. À suivre : Pulse, Spatial, permissions, puis Nashi Web comme module
+      Airi — validé le 2026-12-11
+- [ ] **[T]** Nashi Core, étape 4 : Spatial par Core. « active Spatial » /
+      « désactive Spatial » (se défait par « annule ») ; « montre mes
+      surfaces » liste les surfaces et leur état, un clic ramène la surface au
+      premier plan ; « réduis X », « agrandis X », « verrouille la disposition »
+      se défont par « annule ». À suivre : Pulse, permissions, puis Nashi Web
+      comme module
 - [ ] **[T]** Réglages : modifier un raccourci, changer de méthode de saisie
 - [x] **[T]** Nouveaux raccourcis (Meta+Q, Meta+Entrée, Meta+E, Meta+I,
       Meta+↑/↓, Meta+Maj+1 à 9) et leur liste dans Réglages › Raccourcis —

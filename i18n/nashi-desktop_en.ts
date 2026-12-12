@@ -799,6 +799,18 @@
         <source>Déverrouiller la disposition</source>
         <translation>Unlock the layout</translation>
     </message>
+    <message>
+        <source>Activer Nashi Spatial</source>
+        <translation>Turn on Nashi Spatial</translation>
+    </message>
+    <message>
+        <source>Désactiver Nashi Spatial</source>
+        <translation>Turn off Nashi Spatial</translation>
+    </message>
+    <message>
+        <source>Ouvrir %1 dans le terminal</source>
+        <translation>Open %1 in the terminal</translation>
+    </message>
 </context>
 <context>
     <name>AskStrip</name>
@@ -3396,6 +3408,70 @@
     <message>
         <source>Voici ce que j’ai trouvé :</source>
         <translation>Here's what I found:</translation>
+    </message>
+    <message>
+        <source>Nashi Spatial</source>
+        <translation>Nashi Spatial</translation>
+    </message>
+    <message>
+        <source>Je ne peux pas régler Nashi Spatial ici.</source>
+        <translation>I can't adjust Nashi Spatial here.</translation>
+    </message>
+    <message>
+        <source>Nashi Spatial est déjà activé.</source>
+        <translation>Nashi Spatial is already on.</translation>
+    </message>
+    <message>
+        <source>Nashi Spatial est déjà désactivé.</source>
+        <translation>Nashi Spatial is already off.</translation>
+    </message>
+    <message>
+        <source>Nashi Spatial est activé.</source>
+        <translation>Nashi Spatial is on.</translation>
+    </message>
+    <message>
+        <source>Nashi Spatial est désactivé.</source>
+        <translation>Nashi Spatial is off.</translation>
+    </message>
+    <message>
+        <source>Nashi Spatial est désactivé</source>
+        <translation>Nashi Spatial is off</translation>
+    </message>
+    <message>
+        <source>Activer Spatial</source>
+        <translation>Turn on Spatial</translation>
+    </message>
+    <message>
+        <source>Aucune surface affichée</source>
+        <translation>No surface shown</translation>
+    </message>
+    <message>
+        <source>Au premier plan</source>
+        <translation>In front</translation>
+    </message>
+    <message>
+        <source>En coexistence</source>
+        <translation>Side by side</translation>
+    </message>
+    <message>
+        <source>De côté</source>
+        <translation>Set aside</translation>
+    </message>
+    <message>
+        <source>Je ne trouve pas de dossier « %1 ».</source>
+        <translation>I can't find a folder “%1”.</translation>
+    </message>
+    <message>
+        <source>Plusieurs dossiers correspondent. Lequel ?</source>
+        <translation>Several folders match. Which one?</translation>
+    </message>
+    <message>
+        <source>Nashi Terminal est introuvable.</source>
+        <translation>Nashi Terminal can't be found.</translation>
+    </message>
+    <message>
+        <source>J’ouvre le terminal dans %1.</source>
+        <translation>Opening the terminal in %1.</translation>
     </message>
 </context>
 <context>

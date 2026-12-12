@@ -41,6 +41,13 @@ public:
         std::function<int(const QString &)> countWindows;
         std::function<int(const QString &)> closeWindows;
         std::function<int(const QString &, const QString &)> surfaceAction;
+        // Nashi Spatial : activé ou non, l'activer, et les fenêtres avec leur
+        // état (« spatial » : focus, coexist ou dormant)
+        std::function<bool()> spatialEnabled;
+        std::function<void(bool)> setSpatialEnabled;
+        std::function<QVariantList()> windows;
+        // Ouvre Nashi Terminal dans ce dossier ; absent : lance nashi-terminal
+        std::function<bool(const QString &)> startTerminal;
     };
 
     explicit SystemCapabilities(const Controls &controls);
@@ -74,8 +81,12 @@ private:
     ActionResult launch(const QString &desktopId);
     ActionResult findFiles(const QString &query);
     ActionResult surface(QString action, const QString &value);
+    ActionResult spatial(const Intent &intent);
+    QVariantList answerSpatial(const Intent &intent) const;
     ActionResult openFile(const QString &name);
     ActionResult openPath(const QString &path);
+    ActionResult openTerminal(const QString &name);
+    ActionResult startTerminal(const QString &path);
     ActionResult closeApplication(const QString &name);
     ActionResult closeDesktopId(const QString &desktopId);
 

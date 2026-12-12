@@ -251,8 +251,14 @@ int main(int argc, char *argv[])
         .surfaceAction = [&taskManager](const QString &action, const QString &id) {
             return taskManager.Surface(action, id);
         },
+        .spatialEnabled = [&preferences] { return preferences.spatial(); },
+        .setSpatialEnabled = [&preferences](bool on) { preferences.setSpatial(on); },
+        .windows = [&taskManager] { return taskManager.windows(); },
     });
     systemCapabilities.registerIn(core);
+    // La liste des surfaces suit les fenêtres et l'état de Spatial
+    core.watch(&taskManager, &TaskManager::windowsChanged);
+    core.watch(&taskManager, &TaskManager::spatialEnabledChanged);
     DesktopCapabilities desktopCapabilities({
         .launcher = &appLauncher,
         .pdf = &appRemote,

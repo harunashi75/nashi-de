@@ -272,6 +272,16 @@
    "map": "folders"
   },
   {
+   "kind": "terminal.open",
+   "pattern": "{open} +(?:{the} +)?(?:dossier +|repertoire +)?(?P<value>.+?) +(?:dans|avec|sous) +(?:(?:le|mon|un|nashi) +)?(?:terminal|console|shell)",
+   "raw": true
+  },
+  {
+   "kind": "terminal.open",
+   "pattern": "{open} +(?:le +|un +|nashi +)?(?:terminal|console|shell) +(?:dans|sur|a|au) +(?:{the} +)?(?:dossier +|repertoire +)?(?P<value>.+)",
+   "raw": true
+  },
+  {
      "kind": "file.open",
      "pattern": "{open} +(?:{the} +)?fichier +(?P<value>.+)",
      "raw": true
@@ -280,6 +290,18 @@
      "kind": "file.open",
      "pattern": "{open} +(?:{the} +)?(?P<value>[^ ]+\\.[a-z0-9]{1,4})",
      "raw": true
+  },
+  {
+   "kind": "spatial.on",
+   "pattern": "(?:active[rz]?|allume[rz]?|lance[rz]?) +(?:nashi +)?spatial"
+  },
+  {
+   "kind": "spatial.off",
+   "pattern": "(?:desactive[rz]?|eteins|eteindre|coupe[rz]?|arrete[rz]?) +(?:nashi +)?spatial"
+  },
+  {
+   "kind": "spatial.list",
+   "pattern": "(?:(?:montre|affiche|liste)[rz]? +(?:moi +)?(?:mes +|les +)?surfaces|etat +(?:de +)?spatial|que montre spatial)"
   },
   {
    "kind": "spatial.coexist",

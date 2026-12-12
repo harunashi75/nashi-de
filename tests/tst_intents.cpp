@@ -101,6 +101,13 @@ private slots:
         QTest::newRow("éteindre le son") << u"éteins le son"_s << u"mute.on:"_s;
         QTest::newRow("éteindre le pc") << u"éteins l’ordinateur"_s << u"session.poweroff:"_s;
         QTest::newRow("contexte") << u"mets plutôt 40"_s << u"again.value:40"_s;
+        QTest::newRow("activer spatial") << u"active Spatial"_s << u"spatial.on:"_s;
+        QTest::newRow("désactiver spatial") << u"désactive nashi spatial"_s << u"spatial.off:"_s;
+        QTest::newRow("surfaces") << u"montre mes surfaces"_s << u"spatial.list:"_s;
+        QTest::newRow("dossier dans le terminal") << u"ouvre downloads dans le terminal"_s << u"terminal.open:downloads"_s;
+        QTest::newRow("mon dossier dans le terminal") << u"ouvre mon dossier downloads dans le terminal"_s << u"terminal.open:downloads"_s;
+        QTest::newRow("dossier nommé") << u"Ouvre le dossier nashi_os dans le terminal"_s << u"terminal.open:nashi_os"_s;
+        QTest::newRow("terminal dans") << u"ouvre le terminal dans documents"_s << u"terminal.open:documents"_s;
         QTest::newRow("annuler") << u"annule"_s << u"undo:"_s;
         QTest::newRow("annuler ça") << u"annule ça"_s << u"undo:"_s;
         QTest::newRow("défaire") << u"défais"_s << u"undo:"_s;

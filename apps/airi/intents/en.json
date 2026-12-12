@@ -248,6 +248,16 @@
    "map": "folders"
   },
   {
+   "kind": "terminal.open",
+   "pattern": "{enopen} +(?:(?:the|my) +)?(?:folder +|directory +)?(?P<value>.+?) +(?:in|with) +(?:(?:the|a|nashi) +)?(?:terminal|console|shell)",
+   "raw": true
+  },
+  {
+   "kind": "terminal.open",
+   "pattern": "{enopen} +(?:(?:the|a|nashi) +)?(?:terminal|console|shell) +(?:in|at|on) +(?:(?:the|my) +)?(?:folder +|directory +)?(?P<value>.+)",
+   "raw": true
+  },
+  {
      "kind": "file.open",
      "pattern": "{enopen} +(?:(?:the|my) +)?file +(?P<value>.+)",
      "raw": true
@@ -256,6 +266,18 @@
      "kind": "file.open",
      "pattern": "{enopen} +(?:(?:the|my) +)?(?P<value>[^ ]+\\.[a-z0-9]{1,4})",
      "raw": true
+  },
+  {
+   "kind": "spatial.on",
+   "pattern": "(?:enable|turn on|start) +(?:nashi +)?spatial"
+  },
+  {
+   "kind": "spatial.off",
+   "pattern": "(?:disable|turn off|stop) +(?:nashi +)?spatial"
+  },
+  {
+   "kind": "spatial.list",
+   "pattern": "(?:show|list) +(?:me +)?(?:my +|the +)?surfaces|spatial status"
   },
   {
    "kind": "spatial.coexist",

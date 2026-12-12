@@ -114,9 +114,11 @@ void SystemCapabilities::registerIn(NashiCore &core)
     add(u"system.spaces"_s, tr("Espaces"), { u"newspace"_s, u"space.goto"_s }, &SystemCapabilities::spaces,
         &SystemCapabilities::answerSpaces);
     add(u"system.files"_s, tr("Fichiers et dossiers"),
-        { u"folder.open"_s, u"file.open"_s, u"file.path"_s, u"files.find"_s }, &SystemCapabilities::files);
+        { u"folder.open"_s, u"file.open"_s, u"file.path"_s, u"files.find"_s, u"terminal.open"_s, u"terminal.path"_s }, &SystemCapabilities::files);
     add(u"system.apps"_s, tr("Applications"), { u"app.open"_s, u"app.id"_s, u"app.close"_s, u"app.close.id"_s },
         &SystemCapabilities::apps);
+    add(u"system.spatial"_s, tr("Nashi Spatial"), { u"spatial.on"_s, u"spatial.off"_s, u"spatial.list"_s },
+        &SystemCapabilities::spatial, &SystemCapabilities::answerSpatial);
     add(u"system.surface"_s, tr("Fenêtres (Nashi Spatial)"), { u"spatial."_s }, &SystemCapabilities::apps);
     add(u"system.capture"_s, tr("Capture"), { u"capture"_s }, &SystemCapabilities::capture,
         &SystemCapabilities::answerCapture);
@@ -132,9 +134,11 @@ void SystemCapabilities::registerIn(NashiCore &core)
         core.add(scanning);
         if (m_controls.wifi)
             core.watch(m_controls.wifi, &WifiNetworks::networksChanged);
-        core.watch(m_controls.network, &NetworkControl::wifiEnabledChanged);
+        if (m_controls.network)
+            core.watch(m_controls.network, &NetworkControl::wifiEnabledChanged);
     }
-    core.watch(m_controls.media, &MediaControl::playerChanged);
+    if (m_controls.media)
+        core.watch(m_controls.media, &MediaControl::playerChanged);
 
     // Redémarrer ou éteindre ne part jamais sans accord ; toucher à la session
     // ou fermer une application sur une demande mal tapée non plus
@@ -354,6 +358,10 @@ ActionResult SystemCapabilities::files(const Intent &intent)
             return failure(tr("Impossible d’ouvrir %1.").arg(homeRelative(path)));
         return { tr("J’ouvre %1.").arg(homeRelative(path)), {}, true };
     }
+    if (kind == "terminal.open"_L1)
+        return openTerminal(value);
+    if (kind == "terminal.path"_L1)
+        return startTerminal(value);
     if (kind == "file.open"_L1)
         return openFile(value);
     if (kind == "file.path"_L1)
@@ -592,8 +600,26 @@ ActionResult SystemCapabilities::surface(QString action, const QString &value)
     if (!m_controls.surfaceAction)
         return failure(tr("Le bureau Nashi ne répond pas : je ne vois pas les fenêtres."));
     switch (m_controls.surfaceAction(action, desktopId)) {
-    case 1:
-        return { tr("C’est fait.") };
+    case 1: {
+        ActionResult result { tr("C’est fait.") };
+        // Ce qui remet les choses comme avant, quand ça existe
+        static const QHash<QString, QString> opposite {
+            { u"dormant"_s, u"restore"_s }, { u"restore"_s, u"dormant"_s },
+            { u"larger"_s, u"smaller"_s }, { u"smaller"_s, u"larger"_s },
+            { u"lock"_s, u"unlock"_s }, { u"unlock"_s, u"lock"_s },
+            { u"focus"_s, u"coexist"_s },
+        };
+        const bool global = action == "coexist"_L1 || action == "lock"_L1 || action == "unlock"_L1;
+        const bool undoable = opposite.contains(action)
+            && (action != "focus"_L1 || (m_controls.spatialEnabled && m_controls.spatialEnabled()));
+        if (undoable) {
+            const QString back = opposite.value(action);
+            const bool backGlobal = back == "coexist"_L1 || back == "lock"_L1 || back == "unlock"_L1;
+            result.undoKind = u"spatial."_s + back + (backGlobal ? QString() : u".id"_s);
+            result.undoValue = backGlobal || global ? QString() : desktopId;
+        }
+        return result;
+    }
     case 2:
         return failure(tr("Pour ça, active Nashi Spatial (Meta+Maj+E)."));
     case 3:
@@ -601,6 +627,146 @@ ActionResult SystemCapabilities::surface(QString action, const QString &value)
     default:
         return failure(tr("Je ne vois pas cette application parmi les applications ouvertes."));
     }
+}
+
+ActionResult SystemCapabilities::spatial(const Intent &intent)
+{
+    if (!m_controls.spatialEnabled || !m_controls.setSpatialEnabled)
+        return failure(tr("Je ne peux pas régler Nashi Spatial ici."));
+    if (intent.kind == "spatial.list"_L1) {
+        QStringList lines;
+        for (const QVariant &row : answerSpatial(intent)) {
+            const QVariantMap map = row.toMap();
+            const QString detail = map.value(u"subtitle"_s).toString();
+            lines.append(detail.isEmpty() ? map.value(u"title"_s).toString()
+                                          : map.value(u"title"_s).toString() + u" : "_s + detail);
+        }
+        return { lines.join(u'\n') };
+    }
+    const bool on = intent.kind == "spatial.on"_L1;
+    if (m_controls.spatialEnabled() == on)
+        return { on ? tr("Nashi Spatial est déjà activé.") : tr("Nashi Spatial est déjà désactivé.") };
+    m_controls.setSpatialEnabled(on);
+    ActionResult result { on ? tr("Nashi Spatial est activé.") : tr("Nashi Spatial est désactivé.") };
+    result.undoKind = on ? u"spatial.off"_s : u"spatial.on"_s;
+    return result;
+}
+
+QVariantList SystemCapabilities::answerSpatial(const Intent &intent) const
+{
+    if (intent.kind != "spatial.list"_L1)
+        return {};
+    if (!m_controls.spatialEnabled || !m_controls.windows)
+        return {};
+    if (!m_controls.spatialEnabled())
+        return { row(u"action-run"_s, tr("Nashi Spatial est désactivé"), tr("Activer Spatial"), u"spatial.on"_s) };
+    // Au premier plan d'abord, puis en coexistence, puis de côté
+    const QStringList order { u"focus"_s, u"coexist"_s, u"dormant"_s };
+    QVariantList windows;
+    for (const QVariant &entry : m_controls.windows()) {
+        if (order.contains(entry.toMap().value(u"spatial"_s).toString()))
+            windows.append(entry);
+    }
+    std::stable_sort(windows.begin(), windows.end(), [&order](const QVariant &a, const QVariant &b) {
+        return order.indexOf(a.toMap().value(u"spatial"_s).toString())
+            < order.indexOf(b.toMap().value(u"spatial"_s).toString());
+    });
+    if (windows.isEmpty())
+        return { row(u"action-run"_s, tr("Aucune surface affichée"), tr("Nashi Spatial")) };
+    const QHash<QString, QString> states {
+        { u"focus"_s, tr("Au premier plan") }, { u"coexist"_s, tr("En coexistence") }, { u"dormant"_s, tr("De côté") },
+    };
+    QVariantList rows;
+    for (const QVariant &entry : std::as_const(windows)) {
+        const QVariantMap window = entry.toMap();
+        const QString state = window.value(u"spatial"_s).toString();
+        const QString id = window.value(u"desktopFileName"_s).toString();
+        const QString title = window.value(u"title"_s).toString();
+        // Un clic : ramener cette surface au premier plan
+        rows.append(row(u"action-run"_s, title.isEmpty() ? id : title, states.value(state),
+                        id.isEmpty() ? QString() : u"spatial.focus.id"_s, id));
+    }
+    return rows;
+}
+
+// Les dossiers que tout le monde nomme : « downloads », « téléchargements »…
+QString standardFolder(const QString &folded)
+{
+    static const QHash<QString, QStandardPaths::StandardLocation> known {
+        { u"downloads"_s, QStandardPaths::DownloadLocation }, { u"download"_s, QStandardPaths::DownloadLocation },
+        { u"telechargements"_s, QStandardPaths::DownloadLocation },
+        { u"documents"_s, QStandardPaths::DocumentsLocation },
+        { u"pictures"_s, QStandardPaths::PicturesLocation }, { u"images"_s, QStandardPaths::PicturesLocation },
+        { u"photos"_s, QStandardPaths::PicturesLocation },
+        { u"music"_s, QStandardPaths::MusicLocation }, { u"musique"_s, QStandardPaths::MusicLocation },
+        { u"videos"_s, QStandardPaths::MoviesLocation },
+        { u"desktop"_s, QStandardPaths::DesktopLocation }, { u"bureau"_s, QStandardPaths::DesktopLocation },
+        { u"home"_s, QStandardPaths::HomeLocation }, { u"dossier personnel"_s, QStandardPaths::HomeLocation },
+        { u"maison"_s, QStandardPaths::HomeLocation },
+    };
+    return known.contains(folded) ? QStandardPaths::writableLocation(known.value(folded)) : QString();
+}
+
+// Les dossiers du répertoire personnel qui portent ce nom, les moins profonds
+// d'abord. Quelques niveaux seulement : la recherche ne doit pas se faire sentir
+QStringList findFolders(const QString &folded)
+{
+    constexpr int MaxDepth = 4;
+    constexpr int MaxVisited = 4000;
+    static const QStringList skipped { u"node_modules"_s, u"target"_s, u"build"_s, u"venv"_s };
+    QStringList found;
+    QList<std::pair<QString, int>> queue { { QDir::homePath(), 0 } };
+    int visited = 0;
+    for (int at = 0; at < queue.size() && visited < MaxVisited && found.size() < 6; ++at) {
+        const auto [path, depth] = queue.at(at);
+        const QFileInfoList entries = QDir(path).entryInfoList(QDir::Dirs | QDir::NoDotAndDotDot);
+        for (const QFileInfo &entry : entries) {
+            ++visited;
+            if (entry.isSymLink())
+                continue;
+            if (IntentEngine::fold(entry.fileName()) == folded)
+                found.append(entry.absoluteFilePath());
+            if (depth + 1 < MaxDepth && !skipped.contains(entry.fileName()))
+                queue.append({ entry.absoluteFilePath(), depth + 1 });
+        }
+    }
+    return found;
+}
+
+ActionResult SystemCapabilities::openTerminal(const QString &name)
+{
+    const QString wanted = name.trimmed();
+    const QString folded = IntentEngine::fold(wanted);
+    QString path = standardFolder(folded);
+    if (path.isEmpty() && (wanted.startsWith(u'/') || wanted.startsWith(u"~/"_s))) {
+        const QString expanded = wanted.startsWith(u'~') ? QDir::homePath() + wanted.mid(1) : wanted;
+        if (QFileInfo(expanded).isDir())
+            path = expanded;
+    }
+    if (path.isEmpty()) {
+        const QStringList found = findFolders(folded);
+        if (found.isEmpty())
+            return failure(tr("Je ne trouve pas de dossier « %1 ».").arg(wanted));
+        if (found.size() > 1) {
+            ActionResult result { tr("Plusieurs dossiers correspondent. Lequel ?") };
+            result.choiceKind = u"terminal.path"_s;
+            for (const QString &candidate : found)
+                result.choices.append({ candidate, homeRelative(candidate) });
+            return result;
+        }
+        path = found.first();
+    }
+    return startTerminal(path);
+}
+
+ActionResult SystemCapabilities::startTerminal(const QString &path)
+{
+    const QString terminal = QStandardPaths::findExecutable(u"nashi-terminal"_s);
+    const bool started = m_controls.startTerminal ? m_controls.startTerminal(path)
+        : !terminal.isEmpty() && QProcess::startDetached(terminal, { u"--workdir"_s, path });
+    if (!started)
+        return failure(tr("Nashi Terminal est introuvable."));
+    return { tr("J’ouvre le terminal dans %1.").arg(homeRelative(path)), {}, true };
 }
 
 ActionResult SystemCapabilities::openFile(const QString &name)

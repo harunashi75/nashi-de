@@ -34,7 +34,12 @@ if [[ $1 == enable ]]; then
     [[ -n $root ]] || command -v plymouthd >/dev/null || die "installer d'abord : pacman -S plymouth"
 
     mkdir -p "$(dirname "$config")" "$(dirname "$hook")"
-    printf '[Daemon]\nTheme=nashi\n' > "$config"
+    # Les textes sont des images : thème anglais hors français
+    theme=nashi
+    if [[ -f $root/etc/locale.conf ]] && ! grep -qE '^LANG="?fr' "$root/etc/locale.conf"; then
+        theme=nashi-en
+    fi
+    printf '[Daemon]\nTheme=%s\n' "$theme" > "$config"
     cat > "$hook" <<'HOOK'
 # Écrit par nashi-boot-splash : « plymouth » juste après udev ou systemd
 if [[ " ${HOOKS[*]} " != *" plymouth "* ]]; then
@@ -51,7 +56,7 @@ HOOK
 else
     rm -f "$hook"
     sed -i '/^options /s/ splash\b//' "$entry"
-    if [[ -f $config ]] && grep -qx 'Theme=nashi' "$config"; then
+    if [[ -f $config ]] && grep -qxE 'Theme=nashi(-en)?' "$config"; then
         rm -f "$config"
     fi
 fi

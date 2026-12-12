@@ -1,13 +1,10 @@
 #!/usr/bin/env python3
 """Régénère les images de l'écran de démarrage Nashi (rsvg-convert, Ubuntu).
 
-Style de Nashi Vision : la nuit, Airi qui réfléchit au centre de son souffle,
-la marque et son point en haut à gauche, et la barre « Demande » qui sert de
-progression.
-
-L'anneau (energy*.png) et l'étincelle (flare.png) sont la scène même de
-l'écran de chargement (apps/splash), à exporter avec une carte graphique :
-    nashi-splash --render-boot data/plymouth/nashi
+Le même univers que la connexion : les étoiles, Airi au centre, et la
+constellation qui se dessine autour d'elle en guise de progression. Les
+textes sont en image, donc aucune traduction à embarquer dans l'initramfs ;
+le thème anglais (nashi-en) ne remplace que ces images-là.
 """
 
 import math
@@ -15,12 +12,13 @@ import subprocess
 from pathlib import Path
 
 THEME = Path(__file__).resolve().parent / "nashi"
+ENGLISH = THEME.parent / "nashi-en"
 
 
-def render(name, width, height, body):
+def render(name, width, height, body, theme=THEME):
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}">'
            f'{body}</svg>')
-    subprocess.run(["rsvg-convert", "--format=png", f"--output={THEME / name}"],
+    subprocess.run(["rsvg-convert", "--format=png", f"--output={theme / name}"],
                    input=svg.encode(), check=True)
 
 
@@ -32,10 +30,9 @@ def radial(cx, cy, radius, stops):
 
 
 # ── Airi ─────────────────────────────────────────────────
-# Le même dessin que kit/NAiri.qml (400 × 390), dans sa pose de réflexion :
-# tête penchée, yeux levés, anneau en pointillés. Plymouth ne sait pas
-# exécuter le QML, d'où ces images.
-AIRI_WIDTH = 220
+# Le même dessin que kit/NAiri.qml (400 × 390). Plymouth ne sait pas exécuter
+# le QML, d'où ces images.
+AIRI_WIDTH = 180
 AIRI_HEIGHT = round(AIRI_WIDTH * 390 / 400)
 
 
@@ -95,7 +92,7 @@ def line(d, color, width, opacity=1):
     return f'<path d="{d}" fill="none" {stroke(color, width, opacity)}/>'
 
 
-HEAD = 'rotate(-12 200 170)'
+HEAD = 'rotate(0)'
 robot = Robot()
 body = [
     # Bras
@@ -135,40 +132,71 @@ airi("airi.png", "".join(body))
 
 # Les yeux à part, pour qu'ils clignent : ouverts, mi-clos, fermés
 for index, lid in enumerate((1, 0.45, 0.08)):
-    eyes = "".join(f'<path d="{ellipse(cx, 139, 15, 24)}" fill="#b6f5ff" fill-opacity="0.25"/>'
-                   f'<path d="{ellipse(cx, 139, 13, 22)}" fill="#b6f5ff"/>' for cx in (164, 236))
-    airi(f"eyes{index}.png",
-         f'<g transform="{HEAD} translate(12 -7) translate(0 {139 * (1 - lid)}) scale(1 {lid})">{eyes}</g>')
+    eyes = "".join(f'<path d="{ellipse(cx, 150, 15, 24)}" fill="#b6f5ff" fill-opacity="0.25"/>'
+                   f'<path d="{ellipse(cx, 150, 13, 22)}" fill="#b6f5ff"/>' for cx in (164, 236))
+    airi(f"eyes{index}.png", f'<g transform="translate(0 {150 * (1 - lid)}) scale(1 {lid})">{eyes}</g>')
 
-# L'ombre au sol, qui ne flotte pas avec elle
-airi("shadow.png",
-     radial(0, 0, 105, [(0, "#000000", 0.6), (1, "#000000", 0)])
-     + '<g transform="translate(200 350) scale(1 0.162)"><circle r="105" fill="url(#g)"/></g>')
+# Son « z » quand elle dort
+render("z.png", 16, 16, line("M4 4H12L4 12H12", "#c5b5ff", 2))
 
-# L'anneau en pointillés qui tourne pendant qu'elle réfléchit : 36 traits,
-# donc 10° suffisent pour un tour sans couture, en DASH_FRAMES images
-DASH_FRAMES = 16
-DASH_SIZE = 200
-for index in range(DASH_FRAMES):
-    radius = 92
-    period = 2 * math.pi * radius / 36
-    render(f"dash{index}.png", DASH_SIZE, DASH_SIZE,
-           f'<circle cx="100" cy="100" r="{radius}" fill="none" stroke="#b59af5" stroke-width="1.4" '
-           f'stroke-dasharray="{period * 0.4} {period * 0.6}" '
-           f'transform="rotate({index * 10 / DASH_FRAMES} 100 100)"/>')
 
-# La nuit bleue derrière l'anneau
+def glow(name, size, color, alpha, extra=""):
+    half = size / 2
+    render(name, size, size,
+           radial(half, half, half, [(0, color, alpha), (1, color, 0)])
+           + f'<circle cx="{half}" cy="{half}" r="{half}" fill="url(#g)"/>' + extra)
+
+
+# Le ciel : la nuit et ses nébuleuses ; les étoiles sont posées par le script
+def nebula(ident, cx, cy, radius, color, alpha):
+    return (radial(cx, cy, radius, [(0, color, alpha), (1, color, 0)]).replace('id="g"', f'id="{ident}"')
+            + f'<rect width="640" height="400" fill="url(#{ident})"/>')
+
+
 render("background.png", 640, 400,
-       '<rect width="640" height="400" fill="#06070f"/>'
-       + radial(320, 172, 320, [(0, "#0f1236", 1), (1, "#06070f", 1)])
-       + '<rect width="640" height="400" fill="url(#g)"/>')
+       '<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">'
+       '<stop offset="0" stop-color="#07060c"/><stop offset="1" stop-color="#0e0c18"/></linearGradient>'
+       '<rect width="640" height="400" fill="url(#sky)"/>'
+       + nebula("a", 140, 288, 243, "#8c74ff", 0.14)
+       + nebula("b", 500, 112, 205, "#c774d8", 0.1)
+       + nebula("c", 352, 368, 192, "#5c8cff", 0.08))
 
-# La lueur violette à l'intérieur de l'anneau
-render("core.png", 360, 360,
-       radial(180, 180, 180, [(0, "#7a40f0", 0.3), (0.7, "#5a1fc4", 0.26), (1, "#3a1590", 0)])
-       + '<circle cx="180" cy="180" r="180" fill="url(#g)"/>')
+for index, (size, color) in enumerate(((3, "#ebe8ff"), (4, "#ebe8ff"), (5, "#c5b5ff"))):
+    render(f"star{index}.png", size, size,
+           f'<circle cx="{size / 2}" cy="{size / 2}" r="{size / 2 - 0.3}" fill="{color}"/>')
+glow("star3.png", 12, "#c5b5ff", 0.6, '<circle cx="6" cy="6" r="2" fill="#f3f0ff"/>')
 
-# Marque en haut à gauche : le point de la barre « Demande » et NASHI
+# La première lumière, puis l'éclat du big bang
+glow("light.png", 200, "#c5b5ff", 0.9, '<circle cx="100" cy="100" r="6" fill="#ffffff"/>')
+glow("flash.png", 400, "#c5b5ff", 0.6)
+# La lueur derrière Airi, et celle, rose, du trou noir à l'extinction
+glow("core.png", 510, "#8c74ff", 0.16)
+glow("hole.png", 420, "#ff7a9c", 0.22)
+
+# La constellation : l'orbite, ses étoiles et les fils de l'une à l'autre.
+# RADIUS et NODES sont aussi dans nashi.script.
+RADIUS = 170
+NODES = 24
+for name, alpha, width in (("ring.png", 0.11, 1.2), ("pulse.png", 0.9, 2)):
+    render(name, 2 * RADIUS + 4, 2 * RADIUS + 4,
+           f'<circle cx="{RADIUS + 2}" cy="{RADIUS + 2}" r="{RADIUS}" fill="none" '
+           f'stroke="#c5b5ff" stroke-opacity="{alpha}" stroke-width="{width}"/>')
+glow("node.png", 40, "#8c74ff", 0.6, '<circle cx="20" cy="20" r="4.5" fill="#f3f0ff"/>')
+
+
+def node(index):
+    angle = -math.pi / 2 + index * 2 * math.pi / NODES
+    return RADIUS * math.cos(angle), RADIUS * math.sin(angle)
+
+
+for index in range(1, NODES):
+    (x0, y0), (x1, y1) = node(index - 1), node(index)
+    width, height = math.ceil(abs(x1 - x0)) + 4, math.ceil(abs(y1 - y0)) + 4
+    ox, oy = (x0 + x1) / 2 - width / 2, (y0 + y1) / 2 - height / 2
+    render(f"seg{index}.png", width, height,
+           line(f"M{x0 - ox} {y0 - oy}L{x1 - ox} {y1 - oy}", "#c5b5ff", 1.2, 0.5))
+
+# Marque en haut à gauche : un point et NASHI
 render("brand.png", 140, 32,
        radial(16, 16, 14, [(0, "#c5b5ff", 0.6), (1, "#c5b5ff", 0)])
        + '<circle cx="16" cy="16" r="14" fill="url(#g)"/>'
@@ -176,15 +204,13 @@ render("brand.png", 140, 32,
        + '<text x="34" y="21" font-family="Ubuntu" font-weight="400" font-size="13" '
          'letter-spacing="4.5" fill="#9c98b3">NASHI</text>')
 
-# La barre : la pastille, son point lumineux, la piste et son remplissage
-render("bar.png", 380, 56,
-       '<rect x="0.5" y="0.5" width="379" height="55" rx="27.5" fill="#14121e" '
-       'fill-opacity="0.85" stroke="#2a2638"/>')
-render("glow.png", 32, 32,
-       radial(16, 16, 16, [(0, "#c5b5ff", 0.75), (1, "#c5b5ff", 0)])
-       + '<circle cx="16" cy="16" r="16" fill="url(#g)"/>'
-       + '<circle cx="16" cy="16" r="4" fill="#c5b5ff"/>')
-for name, color in (("track.png", "#2a2638"), ("fill.png", "#c5b5ff")):
-    render(name, 16, 4, f'<rect width="16" height="4" fill="{color}"/>')
-
-render("bullet.png", 14, 14, '<circle cx="7" cy="7" r="5" fill="#f3f0ff"/>')
+# Les quelques mots, en français et en anglais
+ENGLISH.mkdir(exist_ok=True)
+for name, size, color, french, english in (
+        ("wake.png", 18, "#b7b2cc", "Nashi se réveille", "Nashi is waking up"),
+        ("bye.png", 24, "#f3f0ff", "À tout à l’heure.", "See you soon."),
+        ("disk.png", 24, "#f3f0ff", "Le disque est chiffré", "The disk is encrypted")):
+    for theme, words in ((THEME, french), (ENGLISH, english)):
+        render(name, 480, 40,
+               f'<text x="240" y="28" text-anchor="middle" font-family="Ubuntu" font-weight="300" '
+               f'font-size="{size}" fill="{color}">{words}</text>', theme)

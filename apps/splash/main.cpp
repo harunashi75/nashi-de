@@ -1,6 +1,7 @@
 // L'écran de chargement de Nashi, de la connexion jusqu'au bureau (lancé par
-// nashi-session-run). « --render-boot <dossier> » écrit à la place les images
-// de l'anneau pour l'écran de démarrage (data/plymouth) : c'est la même scène.
+// nashi-session-run).
+
+#include "translations.h"
 
 #include <LayerShellQt/Window>
 
@@ -26,69 +27,10 @@ namespace {
 // Le bureau le prend quand ses fenêtres sont là (src/main.cpp)
 const auto ReadyName = u"org.nashi.ShellReady"_s;
 // Assez longtemps pour ne pas clignoter, jamais assez pour bloquer
-constexpr int Shortest = 3000;
+constexpr int Shortest = 3600;
 constexpr int Longest = 20000;
 constexpr int Settle = 700;
-constexpr int Fade = 650;
-
-// Les images de Plymouth : celles de nashi.script
-constexpr int Frames = 32;
-constexpr int RingSize = 520;
-constexpr int FlareSize = 220;
-
-// De la lumière sur du noir à une image transparente, aux nuances un peu
-// réduites pour que l'initramfs reste léger
-QImage transparent(const QImage &light)
-{
-    QImage result(light.size(), QImage::Format_ARGB32_Premultiplied);
-    for (int y = 0; y < light.height(); ++y) {
-        auto *line = reinterpret_cast<QRgb *>(result.scanLine(y));
-        for (int x = 0; x < light.width(); ++x) {
-            const QRgb pixel = light.pixel(x, y);
-            const int red = qRed(pixel) & ~7, green = qGreen(pixel) & ~7, blue = qBlue(pixel) & ~7;
-            line[x] = qRgba(red, green, blue, qMax(red, qMax(green, blue)));
-        }
-    }
-    return result;
-}
-
-bool render(const QString &directory)
-{
-    QQuickView view;
-    view.setColor(Qt::black);
-    view.setResizeMode(QQuickView::SizeRootObjectToView);
-    view.setSource(QUrl(u"qrc:/qt/qml/NashiSplash/qml/AiriEnergy.qml"_s));
-    QQuickItem *energy = view.rootObject();
-    if (!energy)
-        return false;
-
-    const auto shot = [&](int size, const QString &name) {
-        view.resize(size, size);
-        energy->setSize(QSizeF(size, size));
-        QCoreApplication::processEvents();
-        const QImage image = view.grabWindow();
-        // Sans carte graphique, le shader ne dessine rien
-        QImage black(image.size(), image.format());
-        black.fill(Qt::black);
-        if (image.isNull() || image == black) {
-            qWarning("nashi-splash : rien à exporter, il faut une carte graphique et un écran (session Wayland)");
-            return false;
-        }
-        return transparent(image).save(directory + u'/' + name, "png", 0);
-    };
-
-    view.resize(RingSize, RingSize);
-    view.show();
-    energy->setProperty("accent", QColor(u"#c5b5ff"_s));
-    energy->setProperty("mode", 1);
-    for (int i = 0; i < Frames; ++i) {
-        energy->setProperty("time", double(i) / Frames);
-        if (!shot(RingSize, u"energy%1.png"_s.arg(i)))
-            return false;
-    }
-    energy->setProperty("mode", 2);
-    return shot(FlareSize, u"flare.png"_s);
-}
+constexpr int Fade = 800;
 
 }
 
@@ -99,9 +41,7 @@ int main(int argc, char *argv[])
     app.setOrganizationName(u"Nashi"_s);
     app.setDesktopFileName(u"org.nashi.Splash"_s);
 
-    const QStringList arguments = app.arguments();
-    if (arguments.size() == 3 && arguments.at(1) == "--render-boot"_L1)
-        return render(arguments.at(2)) ? 0 : 1;
+    Nashi::loadTranslations(app, u"nashi-splash"_s);
 
     if (!QSettings(u"Nashi"_s, u"NashiDesktop"_s).value(u"session/splash"_s, true).toBool())
         return 0;

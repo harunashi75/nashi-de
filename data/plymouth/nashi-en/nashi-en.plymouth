@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Nashi OS
+Description=Nashi OS boot and shutdown screen (English)
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/nashi-en
+ScriptFile=/usr/share/plymouth/themes/nashi-en/nashi.script

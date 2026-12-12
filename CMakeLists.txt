@@ -640,6 +640,14 @@ add_subdirectory(data/lockscreen/module)
 install(DIRECTORY data/plymouth/nashi
     DESTINATION ${CMAKE_INSTALL_DATADIR}/plymouth/themes
 )
+# Le même en anglais : seuls les textes (des images) et le .plymouth changent
+install(DIRECTORY data/plymouth/nashi/
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/plymouth/themes/nashi-en
+    REGEX "(plymouth|wake\\.png|bye\\.png|disk\\.png)$" EXCLUDE
+)
+install(DIRECTORY data/plymouth/nashi-en/
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/plymouth/themes/nashi-en
+)
 install(PROGRAMS data/plymouth/nashi-boot-splash DESTINATION ${CMAKE_INSTALL_BINDIR})
 
 # Schémas appliqués aux applications KDE par le changement de thème

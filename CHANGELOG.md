@@ -6,6 +6,12 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Loading screens in the Nashi universe**: no more progress bar. At boot a
+  single light bursts into stars and Airi wakes up while her constellation
+  draws itself; an encrypted disk's passphrase becomes that constellation.
+  After login you come out of hyperspace and the desktop settles into orbit.
+  At shutdown the sky falls into a black hole. The boot screen is also
+  available in English.
 - **Login and lock screens in the Nashi universe**: stars that move away from
   the pointer, Airi in the middle, and no password box: each character becomes
   a star orbiting around her. A wrong password makes them burst; the right one

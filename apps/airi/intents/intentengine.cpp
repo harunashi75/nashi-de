@@ -16,7 +16,7 @@ const QSet<QString> BarKinds {
     u"volume"_s, u"brightness"_s, u"accent"_s, u"newspace"_s, u"pdfpage"_s, u"pdfsearch"_s,
     u"extract"_s, u"capture"_s, u"playpause"_s, u"cinema"_s, u"subtitles"_s, u"time"_s,
     u"agenda"_s, u"system"_s, u"wifi"_s, u"undo"_s,
-    u"spatial.list"_s, u"web.list"_s
+    u"spatial.list"_s, u"web.list"_s, u"note.list"_s, u"note.find"_s, u"photos.recent"_s
 };
 
 // Valeur d'une demande qui désigne l'application de la précédente (« dessus »)

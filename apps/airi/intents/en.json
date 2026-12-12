@@ -68,6 +68,29 @@
  },
  "rules": [
   {
+   "kind": "note.add",
+   "pattern": "(?:notes? *[:\\-] *|(?:add|create|take|write) +(?:a +)?note +(?:[:\\-] *)?)(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "note.list",
+   "pattern": "(?:(?:show|list) +)?(?:my )?(?:latest |recent )?notes"
+  },
+  {
+   "kind": "note.find",
+   "pattern": "(?:find|search|look) +(?:in +)?(?:my +)?notes +(?:for +|about +)?(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "event.add",
+   "pattern": "(?:add|create|schedule|book) +(?:an? +)?(?:appointment|event|meeting) +(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "photos.recent",
+   "pattern": "(?:(?:show|display) +)?(?:my )?(?:latest|recent) (?:photos|pictures|images)|(?:my )?(?:photos|pictures) recent"
+  },
+  {
      "kind": "reminder",
      "pattern": "remind me +(?P<value>.+)",
      "raw": true

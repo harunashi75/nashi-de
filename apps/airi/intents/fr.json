@@ -88,6 +88,29 @@
  },
  "rules": [
   {
+   "kind": "note.add",
+   "pattern": "(?:notes? *[:\\-] *|(?:ajoute|cree|prends?|ecris|fais) +(?:moi +)?(?:une +)?note +(?:[:\\-] *)?)(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "note.list",
+   "pattern": "(?:(?:montre|liste|affiche)[- ](?:moi )?)?(?:mes|les) (?:dernieres )?notes"
+  },
+  {
+   "kind": "note.find",
+   "pattern": "{find} +(?:dans +)?(?:{the} +)?notes +(?:sur +|de +|avec +)?(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "event.add",
+   "pattern": "(?:ajoute|cree|planifie|programme|mets?|note) +(?:moi +)?(?:un +|une +)?(?:rendez-?vous|evenement|rdv) +(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "photos.recent",
+   "pattern": "(?:(?:montre|affiche)[- ](?:moi )?)?(?:mes )?(?:dernieres|recentes) (?:photos|images)|(?:mes )?(?:photos|images) recentes"
+  },
+  {
      "kind": "reminder",
      "pattern": "(?:rappelle[- ]moi|(?:me )?rappeler(?:[- ]moi)?|fais[- ]moi penser) +(?P<value>.+)",
      "raw": true

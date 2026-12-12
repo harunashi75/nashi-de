@@ -37,6 +37,8 @@ public:
     QVariantList downloads() const { return m_downloads; }
     QVariantList todayEvents() const { return m_todayEvents; }
     QString downloadsFolder() const { return m_downloadsFolder; }
+    // Le fichier d'événements de Nashi Calendar (Core y ajoute des rendez-vous)
+    EventStore *events() const { return m_events; }
 
     void refresh(const QDateTime &now);
     void scanDownloads(const QDateTime &now);

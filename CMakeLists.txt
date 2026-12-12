@@ -219,6 +219,8 @@ qt_add_executable(nashi-desktop
     src/controls/reminderlist.cpp
     apps/calendar/eventstore.h
     apps/calendar/eventstore.cpp
+    apps/notes/notestore.h
+    apps/notes/notestore.cpp
     src/main.cpp
     src/desktopcapabilities.h
     src/desktopcapabilities.cpp
@@ -333,7 +335,7 @@ target_include_directories(nashi-desktop
 )
 
 target_include_directories(nashi-desktop PRIVATE
-    ${PROJECT_SOURCE_DIR}/apps/calendar ${PROJECT_SOURCE_DIR}/apps/settings)
+    ${PROJECT_SOURCE_DIR}/apps/calendar ${PROJECT_SOURCE_DIR}/apps/notes ${PROJECT_SOURCE_DIR}/apps/settings)
 
 # Les en-têtes de libkscreen (ScreenOrder) demandent C++20
 target_compile_features(nashi-desktop PRIVATE cxx_std_20)

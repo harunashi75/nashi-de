@@ -124,7 +124,7 @@ Item {
         const titles = {
             "app.open": qsTr("Ouvrir %1"), "app.close": qsTr("Fermer %1"), "file.open": qsTr("Ouvrir le fichier %1"),
             "files.find": qsTr("Chercher « %1 »"), "terminal.open": qsTr("Ouvrir %1 dans le terminal"), "app.quit": qsTr("Arrêter les processus de %1"),
-            "web.open": qsTr("Ouvrir %1"), "web.search": qsTr("Chercher « %1 » sur le web"), "volume": qsTr("Volume à %1 %"),
+            "web.open": qsTr("Ouvrir %1"), "note.add": qsTr("Créer la note « %1 »"), "event.add": qsTr("Ajouter le rendez-vous « %1 »"), "web.search": qsTr("Chercher « %1 » sur le web"), "volume": qsTr("Volume à %1 %"),
             "brightness": qsTr("Luminosité à %1 %"), "space.goto": qsTr("Aller à l’espace %1"),
             "spatial.focus": qsTr("Agrandir %1"), "spatial.dormant": qsTr("Réduire %1"),
             "spatial.restore": qsTr("Ramener %1"), "spatial.larger": qsTr("Donner plus de place à %1"),

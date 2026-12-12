@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Window
+import QtQuick.Effects
 import QtWebEngine
 import NashiKit
 
@@ -32,6 +33,16 @@ NWindow {
         settings.fullScreenSupportEnabled: true
         settings.javascriptCanOpenWindows: false
 
+        // Les coins de la page suivent ceux de la fenêtre (arrondis sauf en
+        // plein écran ou maximisée)
+        layer.enabled: page.cornerRadius > 0 && GraphicsInfo.api !== GraphicsInfo.Software
+        layer.effect: MultiEffect {
+            maskEnabled: true
+            maskSource: cornerMask
+            maskThresholdMin: 0.5
+            maskSpreadAtMin: 1.0
+        }
+
         onFullScreenRequested: request => {
             request.accept()
             page.visibility = request.toggleOn ? Window.FullScreen : Window.Windowed
@@ -42,6 +53,15 @@ NWindow {
             grantFeaturePermission(securityOrigin, feature, false)
         // Un lien qui veut sa fenêtre s'ouvre dans cette page
         onNewWindowRequested: request => view.url = request.requestedUrl
+    }
+
+    Rectangle {
+        id: cornerMask
+
+        anchors.fill: parent
+        radius: page.cornerRadius
+        layer.enabled: true
+        visible: false
     }
 
     // Avancement du chargement

@@ -104,6 +104,12 @@ private slots:
         QTest::newRow("activer spatial") << u"active Spatial"_s << u"spatial.on:"_s;
         QTest::newRow("désactiver spatial") << u"désactive nashi spatial"_s << u"spatial.off:"_s;
         QTest::newRow("surfaces") << u"montre mes surfaces"_s << u"spatial.list:"_s;
+        QTest::newRow("note avec deux-points") << u"note : acheter du café"_s << u"note.add:acheter du café"_s;
+        QTest::newRow("ajoute une note") << u"ajoute une note appeler maman"_s << u"note.add:appeler maman"_s;
+        QTest::newRow("mes notes") << u"mes notes"_s << u"note.list:"_s;
+        QTest::newRow("cherche dans mes notes") << u"cherche dans mes notes recette"_s << u"note.find:recette"_s;
+        QTest::newRow("rendez-vous") << u"ajoute un rendez-vous demain à 14h dentiste"_s << u"event.add:demain à 14h dentiste"_s;
+        QTest::newRow("dernières photos") << u"mes dernières photos"_s << u"photos.recent:"_s;
         QTest::newRow("dossier dans le terminal") << u"ouvre downloads dans le terminal"_s << u"terminal.open:downloads"_s;
         QTest::newRow("mon dossier dans le terminal") << u"ouvre mon dossier downloads dans le terminal"_s << u"terminal.open:downloads"_s;
         QTest::newRow("dossier nommé") << u"Ouvre le dossier nashi_os dans le terminal"_s << u"terminal.open:nashi_os"_s;

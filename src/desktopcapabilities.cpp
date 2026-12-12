@@ -4,9 +4,20 @@
 #include "controls/appremote.h"
 #include "controls/busyprocess.h"
 #include "homeinfo.h"
+#include "eventstore.h"
 #include "launchersearch.h"
+#include "notestore.h"
 
+#include <QDateTime>
+#include <QDir>
+#include <QDirIterator>
+#include <QUuid>
+#include <QFileInfo>
+#include <QLocale>
 #include <QRegularExpression>
+#include <QStandardPaths>
+
+#include <algorithm>
 
 using namespace Qt::StringLiterals;
 using namespace Core;
@@ -103,6 +114,250 @@ void DesktopCapabilities::registerIn(NashiCore &core)
     extract.answer = [this](const Intent &intent) { return answerExtract(intent); };
     core.add(extract);
     core.watch(m_sources.search, &LauncherSearch::filesChanged);
+
+    // Notes, rendez-vous et photos : les applications répondent à la barre
+    // sans ouvrir de fenêtre
+    Capability notes;
+    notes.id = u"desktop.notes"_s;
+    notes.title = tr("Notes");
+    notes.kinds = { u"note.add"_s, u"note.list"_s, u"note.find"_s, u"note.remove"_s };
+    notes.run = [this](const Intent &intent) { return runNotes(intent); };
+    notes.answer = [this](const Intent &intent) { return answerNotes(intent); };
+    core.add(notes);
+    core.watch(m_sources.notes, &NoteStore::changed);
+
+    Capability events;
+    events.id = u"desktop.events"_s;
+    events.title = tr("Agenda");
+    events.kinds = { u"event.add"_s, u"event.remove"_s };
+    events.run = [this](const Intent &intent) { return runEvent(intent); };
+    events.answer = [this](const Intent &intent) { return answerEvent(intent); };
+    core.add(events);
+
+    Capability photos;
+    photos.id = u"desktop.photos"_s;
+    photos.title = tr("Photos");
+    photos.kinds = { u"photos.recent"_s };
+    photos.run = [this](const Intent &intent) { return runPhotos(intent); };
+    photos.answer = [this](const Intent &intent) { return answerPhotos(intent); };
+    core.add(photos);
+}
+
+namespace {
+
+QString firstLine(const QString &text)
+{
+    return text.section(u'\n', 0, 0).simplified();
+}
+
+// Titre d'une note d'après son texte : sa première ligne, raccourcie
+QString noteTitle(const QString &text)
+{
+    const QString line = firstLine(text);
+    return line.size() > 40 ? line.left(39).trimmed() + u"…"_s : line;
+}
+
+}
+
+QVariantList DesktopCapabilities::answerNotes(const Intent &intent) const
+{
+    const QString open = u"app.id"_s;
+    const QString app = u"org.nashi.Notes"_s;
+    if (intent.kind == "note.add"_L1) {
+        const QString text = intent.value.simplified();
+        return { row(u"app-notes"_s, tr("Créer la note « %1 »").arg(text), tr("Notes"), intent.kind, intent.value) };
+    }
+    const QVariantList found = m_sources.notes->notes(intent.kind == "note.find"_L1 ? intent.value : QString());
+    if (found.isEmpty())
+        return { row(u"app-notes"_s, intent.kind == "note.find"_L1 ? tr("Aucune note ne parle de « %1 »").arg(intent.value)
+                                                                      : tr("Aucune note pour l’instant"),
+                     tr("Notes"), open, app) };
+    QVariantList rows;
+    for (int i = 0; i < found.size() && i < 5; ++i) {
+        const QVariantMap note = found.at(i).toMap();
+        const QString title = note.value(u"title"_s).toString();
+        const QString body = firstLine(note.value(u"text"_s).toString());
+        rows.append(row(u"app-notes"_s, title.isEmpty() ? body : title,
+                        QDateTime::fromMSecsSinceEpoch(note.value(u"updated"_s).toLongLong()).toString(u"d MMM · HH:mm"_s),
+                        open, app));
+    }
+    return rows;
+}
+
+ActionResult DesktopCapabilities::runNotes(const Intent &intent)
+{
+    NoteStore &store = *m_sources.notes;
+    if (intent.kind == "note.remove"_L1)
+        return store.remove(intent.value) ? ActionResult { tr("Note supprimée.") } : failure(tr("Je ne retrouve pas cette note."));
+    if (intent.kind != "note.add"_L1) {
+        const QVariantList rows = answerNotes(intent);
+        return describe(rows.mid(0, 5));
+    }
+    const QString text = intent.value.trimmed();
+    if (text.isEmpty())
+        return failure(tr("Quelle note ?"));
+    const QString id = store.save({}, noteTitle(text), text);
+    if (id.isEmpty())
+        return failure(store.error().isEmpty() ? tr("Je n’ai pas pu écrire la note.") : store.error());
+    ActionResult result { tr("Note créée : %1").arg(noteTitle(text)) };
+    result.undoKind = u"note.remove"_s;
+    result.undoValue = id;
+    return result;
+}
+
+namespace {
+
+const QStringList &weekdayNames()
+{
+    // Lundi = 1 … dimanche = 7 ; français puis anglais
+    static const QStringList names {
+        u"lundi|monday"_s, u"mardi|tuesday"_s, u"mercredi|wednesday"_s, u"jeudi|thursday"_s,
+        u"vendredi|friday"_s, u"samedi|saturday"_s, u"dimanche|sunday"_s
+    };
+    return names;
+}
+
+}
+
+DesktopCapabilities::EventDraft DesktopCapabilities::parseEvent(const QString &text, const QDate &today)
+{
+    const auto options = QRegularExpression::CaseInsensitiveOption | QRegularExpression::UseUnicodePropertiesOption;
+    QString rest = u" "_s + text.simplified() + u" "_s;
+    EventDraft draft;
+    draft.date = today;
+
+    // L'heure : « à 14h », « 14h30 », « at 3 pm », « 9:15 »
+    static const QRegularExpression timeRule(
+        uR"((?:^|\s)(?:(?:a|à|at)\s+)?(\d{1,2})\s*(?:h|:)\s*(\d{2})?(?=\s)|(?:^|\s)(?:at\s+)?(\d{1,2})\s*(am|pm)(?=\s))"_s, options);
+    const QRegularExpressionMatch time = timeRule.match(rest);
+    if (time.hasMatch()) {
+        int hour = !time.captured(1).isEmpty() ? time.captured(1).toInt() : time.captured(3).toInt();
+        const int minute = time.captured(2).toInt();
+        const QString meridiem = time.captured(4).toLower();
+        if (meridiem == "pm"_L1 && hour < 12)
+            hour += 12;
+        if (meridiem == "am"_L1 && hour == 12)
+            hour = 0;
+        if (hour < 24 && minute < 60) {
+            draft.time = QStringLiteral("%1:%2").arg(hour, 2, 10, QLatin1Char('0')).arg(minute, 2, 10, QLatin1Char('0'));
+            rest.remove(time.capturedStart(), time.capturedLength());
+            rest.insert(time.capturedStart(), u" "_s);
+        }
+    }
+
+    // Le jour : aujourd'hui, demain, après-demain, un jour de la semaine
+    static const QRegularExpression after(uR"((?:^|\s)(?:apr[eè]s[- ]demain|day after tomorrow)(?=\s))"_s, options);
+    static const QRegularExpression tomorrow(uR"((?:^|\s)(?:demain|tomorrow)(?=\s))"_s, options);
+    static const QRegularExpression todayRule(uR"((?:^|\s)(?:aujourd['’]?hui|today|ce soir|tonight)(?=\s))"_s, options);
+    QRegularExpressionMatch day = after.match(rest);
+    if (day.hasMatch()) {
+        draft.date = today.addDays(2);
+    } else if ((day = tomorrow.match(rest)).hasMatch()) {
+        draft.date = today.addDays(1);
+    } else if ((day = todayRule.match(rest)).hasMatch()) {
+        draft.date = today;
+    } else {
+        for (int i = 0; i < weekdayNames().size(); ++i) {
+            const QRegularExpression weekday(uR"((?:^|\s)(?:(?:ce|le|ce prochain|next|on)\s+)?()"_s + weekdayNames().at(i) + uR"()(?=\s))"_s, options);
+            day = weekday.match(rest);
+            if (day.hasMatch()) {
+                int ahead = (i + 1) - today.dayOfWeek();
+                if (ahead <= 0)
+                    ahead += 7;
+                draft.date = today.addDays(ahead);
+                break;
+            }
+        }
+    }
+    if (day.hasMatch()) {
+        rest.remove(day.capturedStart(), day.capturedLength());
+        rest.insert(day.capturedStart(), u" "_s);
+    }
+
+    // Ce qui reste est le titre, sans les petits mots du début
+    static const QRegularExpression lead(uR"(^(?:(?:pour|de|le|la|à|a|for|about|called|named)(?=\s|$)|d['’]|[:\-])\s*)"_s, options);
+    QString title = rest.simplified();
+    for (QString before; before != title;) {
+        before = title;
+        title.remove(lead);
+    }
+    draft.title = title.simplified();
+    if (!draft.title.isEmpty())
+        draft.title[0] = draft.title.at(0).toUpper();
+    return draft;
+}
+
+QVariantList DesktopCapabilities::answerEvent(const Intent &intent) const
+{
+    if (intent.kind != "event.add"_L1)
+        return {};
+    const EventDraft draft = parseEvent(intent.value, QDate::currentDate());
+    if (draft.title.isEmpty())
+        return { row(u"app-calendar"_s, tr("Quel rendez-vous ?"), tr("Agenda")) };
+    const QString when = QLocale().toString(draft.date, u"dddd d MMMM"_s)
+        + (draft.time.isEmpty() ? tr(" · toute la journée") : u" · "_s + draft.time);
+    return { row(u"app-calendar"_s, tr("Ajouter « %1 »").arg(draft.title), when, intent.kind, intent.value) };
+}
+
+ActionResult DesktopCapabilities::runEvent(const Intent &intent)
+{
+    EventStore &events = *m_sources.home->events();
+    if (intent.kind == "event.remove"_L1)
+        return events.remove(intent.value) ? ActionResult { tr("Rendez-vous supprimé.") } : failure(tr("Je ne retrouve pas ce rendez-vous."));
+    const EventDraft draft = parseEvent(intent.value, QDate::currentDate());
+    if (draft.title.isEmpty())
+        return failure(tr("Quel rendez-vous ?"));
+    const QString id = QUuid::createUuid().toString(QUuid::WithoutBraces);
+    const QVariantMap event {
+        { u"id"_s, id }, { u"title"_s, draft.title }, { u"date"_s, draft.date.toString(Qt::ISODate) },
+        { u"time"_s, draft.time }, { u"color"_s, u"#C5B5FF"_s }, { u"note"_s, QString() }
+    };
+    if (!events.save(event))
+        return failure(events.error().isEmpty() ? tr("Je n’ai pas pu écrire l’agenda.") : events.error());
+    m_sources.home->refresh(QDateTime::currentDateTime());
+    ActionResult result { tr("%1 : %2%3.").arg(QLocale().toString(draft.date, u"dddd d MMMM"_s), draft.title,
+                                              draft.time.isEmpty() ? QString() : u" · "_s + draft.time) };
+    result.undoKind = u"event.remove"_s;
+    result.undoValue = id;
+    return result;
+}
+
+namespace {
+
+// Les images les plus récentes du dossier Images, sous-dossiers compris
+QList<QFileInfo> latestPictures(int count)
+{
+    static const QStringList filters { u"*.png"_s, u"*.jpg"_s, u"*.jpeg"_s, u"*.webp"_s, u"*.gif"_s, u"*.bmp"_s, u"*.avif"_s };
+    QList<QFileInfo> found;
+    const QString folder = QStandardPaths::writableLocation(QStandardPaths::PicturesLocation);
+    QDirIterator it(folder, filters, QDir::Files | QDir::NoDotAndDotDot, QDirIterator::Subdirectories);
+    while (it.hasNext() && found.size() < 2000) {
+        it.next();
+        found.append(it.fileInfo());
+    }
+    std::sort(found.begin(), found.end(), [](const QFileInfo &a, const QFileInfo &b) {
+        return a.lastModified() > b.lastModified();
+    });
+    return found.mid(0, count);
+}
+
+}
+
+QVariantList DesktopCapabilities::answerPhotos(const Intent &) const
+{
+    const QList<QFileInfo> pictures = latestPictures(5);
+    if (pictures.isEmpty())
+        return { row(u"app-photos"_s, tr("Aucune photo dans Images"), tr("Photos"), u"app.id"_s, u"org.nashi.Photos"_s) };
+    QVariantList rows;
+    for (const QFileInfo &picture : pictures)
+        rows.append(row(u"app-photos"_s, picture.fileName(), picture.lastModified().toString(u"d MMM · HH:mm"_s),
+                        u"file.path"_s, picture.absoluteFilePath()));
+    return rows;
+}
+
+ActionResult DesktopCapabilities::runPhotos(const Intent &intent)
+{
+    return describe(answerPhotos(intent));
 }
 
 QVariantList DesktopCapabilities::answerAgenda(const Intent &) const

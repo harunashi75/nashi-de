@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Effects
 import QtQuick.Layouts
 import NashiUI
 import NashiKit
@@ -170,12 +171,25 @@ Rectangle {
         // La largeur laissée au texte, une fois le point et les marges ôtés
         readonly property int room: root.maximumWidth - 54
 
-        Rectangle {
+        // Le point lumineux de la maquette (halo de 12 px)
+        Item {
             anchors.verticalCenter: parent.verticalCenter
             width: 8
             height: 8
-            radius: 4
-            color: root.urgency === 2 ? Theme.dangerColor : Theme.accentColor
+
+            RectangularShadow {
+                anchors.fill: dot
+                radius: dot.radius
+                blur: 12
+                color: dot.color
+            }
+            Rectangle {
+                id: dot
+
+                anchors.fill: parent
+                radius: 4
+                color: root.urgency === 2 ? Theme.dangerColor : Theme.accentColor
+            }
         }
         Text {
             id: pillTitle

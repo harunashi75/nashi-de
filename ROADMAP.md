@@ -96,6 +96,10 @@ lisible avec `git show 441ada2:ROADMAP.md`.
       « mets YouTube à droite », « montre mes pages » ; téléchargements dans
       Téléchargements ; Chromium isolé (permissions refusées). À suivre :
       favoris, historique, navigation privée, fenêtre de permissions
+- [ ] **[T]** Apps natives comme capacités (Notes, Agenda, Photos) : « note : acheter
+      du café » (se défait par « annule »), « mes notes », « cherche dans mes notes
+      recette », « ajoute un rendez-vous demain à 14h dentiste » (se défait),
+      « mes dernières photos » ; réponses dans la barre, sans ouvrir de fenêtre
 - [ ] **[T]** Réglages : modifier un raccourci, changer de méthode de saisie
 - [x] **[T]** Nouveaux raccourcis (Meta+Q, Meta+Entrée, Meta+E, Meta+I,
       Meta+↑/↓, Meta+Maj+1 à 9) et leur liste dans Réglages › Raccourcis —

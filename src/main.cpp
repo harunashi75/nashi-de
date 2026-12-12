@@ -42,6 +42,7 @@
 #include "core/systemcapabilities.h"
 #include "core/webcapabilities.h"
 #include "desktopcapabilities.h"
+#include "notestore.h"
 #include "spatial/spatialcontroller.h"
 #include "sessionprotocol.h"
 #include "services/trayservice.h"
@@ -260,12 +261,16 @@ int main(int argc, char *argv[])
     // La liste des surfaces suit les fenêtres et l'état de Spatial
     core.watch(&taskManager, &TaskManager::windowsChanged);
     core.watch(&taskManager, &TaskManager::spatialEnabledChanged);
+    // Les notes de Nashi Notes : Core y ajoute et en relit
+    NoteStore noteStore(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)
+        + QStringLiteral("/Nashi/nashi-notes/notes.json"));
     DesktopCapabilities desktopCapabilities({
         .launcher = &appLauncher,
         .pdf = &appRemote,
         .busy = &busyProcess,
         .home = &homeInfo,
         .search = &launcherSearch,
+        .notes = &noteStore,
     });
     desktopCapabilities.registerIn(core);
     // Le Web (nashi-web) : sites, recherches et navigation

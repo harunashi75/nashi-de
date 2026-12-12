@@ -346,6 +346,14 @@
         <translation>Open file %1</translation>
     </message>
     <message>
+        <source>Créer la note « %1 »</source>
+        <translation>Create the note “%1”</translation>
+    </message>
+    <message>
+        <source>Ajouter le rendez-vous « %1 »</source>
+        <translation>Add the appointment “%1”</translation>
+    </message>
+    <message>
         <location filename="../ui/AskBar.qml" line="105"/>
         <source>Chercher « %1 »</source>
         <translation>Search for “%1”</translation>
@@ -3528,6 +3536,78 @@
 </context>
 <context>
     <name>DesktopCapabilities</name>
+    <message>
+        <source>Notes</source>
+        <translation>Notes</translation>
+    </message>
+    <message>
+        <source>Photos</source>
+        <translation>Photos</translation>
+    </message>
+    <message>
+        <source>Créer la note « %1 »</source>
+        <translation>Create the note “%1”</translation>
+    </message>
+    <message>
+        <source>Aucune note ne parle de « %1 »</source>
+        <translation>No note mentions “%1”</translation>
+    </message>
+    <message>
+        <source>Aucune note pour l’instant</source>
+        <translation>No notes yet</translation>
+    </message>
+    <message>
+        <source>Note supprimée.</source>
+        <translation>Note deleted.</translation>
+    </message>
+    <message>
+        <source>Je ne retrouve pas cette note.</source>
+        <translation>I can’t find that note.</translation>
+    </message>
+    <message>
+        <source>Quelle note ?</source>
+        <translation>Which note?</translation>
+    </message>
+    <message>
+        <source>Je n’ai pas pu écrire la note.</source>
+        <translation>I couldn’t write the note.</translation>
+    </message>
+    <message>
+        <source>Note créée : %1</source>
+        <translation>Note created: %1</translation>
+    </message>
+    <message>
+        <source>Quel rendez-vous ?</source>
+        <translation>Which appointment?</translation>
+    </message>
+    <message>
+        <source>Ajouter « %1 »</source>
+        <translation>Add “%1”</translation>
+    </message>
+    <message>
+        <source> · toute la journée</source>
+        <translation> · all day</translation>
+    </message>
+    <message>
+        <source>Rendez-vous supprimé.</source>
+        <translation>Appointment deleted.</translation>
+    </message>
+    <message>
+        <source>Je ne retrouve pas ce rendez-vous.</source>
+        <translation>I can’t find that appointment.</translation>
+    </message>
+    <message>
+        <source>Je n’ai pas pu écrire l’agenda.</source>
+        <translation>I couldn’t write to the calendar.</translation>
+    </message>
+    <message>
+        <source>%1 : %2%3.</source>
+        <translation>%1: %2%3.</translation>
+    </message>
+    <message>
+        <source>Aucune photo dans Images</source>
+        <translation>No photos in Pictures</translation>
+    </message>
     <message>
         <source>Agenda</source>
         <translation>Calendar</translation>

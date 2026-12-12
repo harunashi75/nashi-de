@@ -3,12 +3,14 @@
 #include "core/nashicore.h"
 
 #include <QCoreApplication>
+#include <QDate>
 
 class AppLauncher;
 class AppRemote;
 class BusyProcess;
 class HomeInfo;
 class LauncherSearch;
+class NoteStore;
 
 // Les capacités qui dépendent d'objets du bureau lui-même : l'agenda, le
 // processus le plus gourmand, le PDF ouvert, les archives trouvées. Le reste
@@ -24,6 +26,7 @@ public:
         BusyProcess *busy = nullptr;
         HomeInfo *home = nullptr;
         LauncherSearch *search = nullptr;
+        NoteStore *notes = nullptr;
     };
 
     explicit DesktopCapabilities(const Sources &sources);
@@ -31,6 +34,15 @@ public:
     void registerIn(Core::NashiCore &core);
 
     static bool isArchive(const QString &name);
+
+    // « demain à 14h dentiste » : le titre, la date (aaaa-MM-jj) et l'heure
+    // (HH:mm, vide : toute la journée). Le titre est vide si rien ne reste.
+    struct EventDraft {
+        QString title;
+        QDate date;
+        QString time;
+    };
+    static EventDraft parseEvent(const QString &text, const QDate &today);
 
 private:
     QVariantList answerAgenda(const Intent &intent) const;
@@ -41,6 +53,12 @@ private:
     ActionResult runSystem(const Intent &intent);
     ActionResult runPdf(const Intent &intent);
     ActionResult runExtract(const Intent &intent);
+    QVariantList answerNotes(const Intent &intent) const;
+    QVariantList answerEvent(const Intent &intent) const;
+    QVariantList answerPhotos(const Intent &intent) const;
+    ActionResult runNotes(const Intent &intent);
+    ActionResult runEvent(const Intent &intent);
+    ActionResult runPhotos(const Intent &intent);
 
     Sources m_sources;
 };

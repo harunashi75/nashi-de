@@ -87,8 +87,18 @@ private slots:
         QCOMPARE(settingsApp.wallpaper(), QStringLiteral("/tmp/fond nashi.png"));
         QTRY_COMPARE(shell.wallpaper(), QStringLiteral("/tmp/fond nashi.png"));
 
+        // Les anciens fonds unis et dégradés redeviennent Nashi Flow
         settingsApp.setWallpaper(QStringLiteral("color:#e9f5f1"));
-        QTRY_COMPARE(shell.wallpaper(), QStringLiteral("color:#e9f5f1"));
+        QCOMPARE(settingsApp.wallpaper(), QString());
+        QTRY_COMPARE(shell.wallpaper(), QString());
+        settingsApp.setWallpaper(QStringLiteral("flow:dark"));
+        QTRY_COMPARE(shell.wallpaper(), QStringLiteral("flow:dark"));
+
+        QVERIFY(!shell.skyFollowsHour());
+        settingsApp.setSkyFollowsHour(true);
+        QTRY_VERIFY(shell.skyFollowsHour());
+        settingsApp.setSkyFollowsHour(false);
+        QTRY_VERIFY(!shell.skyFollowsHour());
 
         QSignalSpy calmSpy(&shell, &ThemeManager::calmInterfaceChanged);
 

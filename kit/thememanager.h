@@ -46,8 +46,7 @@ class ThemeManager : public QObject
     )
 
     // Fond d'écran : "" = Nashi Flow selon le thème, "flow:dark",
-    // "flow:light", "nashi" = fond fixe, "gradient:#rrggbb",
-    // "color:#rrggbb" = couleur unie, sinon chemin d'une image
+    // "flow:light", sinon chemin d'une image
     Q_PROPERTY(
         QString wallpaper
         READ wallpaper
@@ -84,6 +83,8 @@ class ThemeManager : public QObject
     Q_PROPERTY(bool autoHideBars READ autoHideBars WRITE setAutoHideBars NOTIFY autoHideBarsChanged)
     // Une application ouverte va dans l’espace de sa famille
     Q_PROPERTY(bool autoSpaces READ autoSpaces WRITE setAutoSpaces NOTIFY autoSpacesChanged)
+    // Nashi Flow prend les couleurs de l'aube, du jour et du soir
+    Q_PROPERTY(bool skyFollowsHour READ skyFollowsHour WRITE setSkyFollowsHour NOTIFY skyFollowsHourChanged)
     Q_PROPERTY(bool desktopClock READ desktopClock WRITE setDesktopClock NOTIFY desktopClockChanged)
     // Le robot Airi à côté de la barre « Demande »
     Q_PROPERTY(bool airiAvatar READ airiAvatar WRITE setAiriAvatar NOTIFY airiAvatarChanged)
@@ -153,6 +154,8 @@ public:
     void setAutoHideBars(bool enabled);
     bool autoSpaces() const;
     void setAutoSpaces(bool enabled);
+    bool skyFollowsHour() const { return m_skyFollowsHour; }
+    void setSkyFollowsHour(bool follows);
     bool desktopClock() const;
     void setDesktopClock(bool visible);
     bool airiAvatar() const;
@@ -209,6 +212,7 @@ signals:
     void reduceMotionChanged();
     void autoHideBarsChanged();
     void autoSpacesChanged();
+    void skyFollowsHourChanged();
     void desktopClockChanged();
     void airiAvatarChanged();
     void airiNotificationsChanged();
@@ -242,6 +246,7 @@ private:
     bool m_reduceMotion = false;
     bool m_autoHideBars = true;
     bool m_autoSpaces = true;
+    bool m_skyFollowsHour = false;
     bool m_desktopClock = true;
     bool m_airiAvatar = true;
     bool m_airiNotifications = true;

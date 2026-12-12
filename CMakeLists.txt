@@ -256,6 +256,9 @@ qt_add_executable(nashi-desktop
     src/qmlsingletons.h
     src/windowmask.h
 
+    src/starfield.h
+    src/starfield.cpp
+
     src/appfiltermodel.h
     src/appfiltermodel.cpp
 

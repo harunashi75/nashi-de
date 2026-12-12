@@ -7,7 +7,7 @@ import QtQuick.Layouts
 import NashiKit
 import NashiSettings
 
-// Section « fond d'écran » de la page Apparence : Nashi Flow (animé), fond fixe, couleur unie, ou
+// Section « fond d'écran » de la page Apparence : Nashi Flow (animé) ou une
 // image. Appliqué tout de suite au bureau.
 ColumnLayout {
     id: page
@@ -15,13 +15,6 @@ ColumnLayout {
     spacing: 10
 
     readonly property string current: ThemeManager.wallpaper
-
-    // Couleurs assorties au fond Nashi (maquette : prune, sarcelle,
-    // vieux rose), puis des tons plus sombres et plus clairs
-    readonly property var colors: [
-        "#514269", "#244b57", "#784b58", "#202b50",
-        "#151727", "#2c2e3b", "#eae8f4", "#f9f8ff"
-    ]
 
     readonly property int tileWidth: 196
     readonly property int tileHeight: 118
@@ -144,7 +137,7 @@ ColumnLayout {
     }
 
     // ============================================================
-    // Fonds prédéfinis et couleurs
+    // Nashi Flow
     // ============================================================
 
     SectionLabel {
@@ -180,84 +173,35 @@ ColumnLayout {
         }
     }
 
-    SectionLabel {
-        text: qsTr("Fonds prédéfinis")
-    }
-
-    Flow {
+    RowLayout {
         Layout.fillWidth: true
-        spacing: 14
-
-        Repeater {
-            model: [
-                { color: "transparent", label: "Nashi" },
-                { color: "#235b62", label: qsTr("Océan") },
-                { color: "#784b58", label: qsTr("Crépuscule") },
-                { color: "#426953", label: qsTr("Forêt") }
-            ]
-
-            delegate: Tile {
-                id: preset
-
-                required property var modelData
-                readonly property string value: modelData.color === "transparent" ? "nashi" : "gradient:" + modelData.color
-
-                label: modelData.label
-                selected: page.current === value
-                onPicked: ThemeManager.wallpaper = value
-
-                NWallpaper {
-                    anchors.fill: parent
-                    presetColor: preset.modelData.color
-                }
-            }
-        }
-    }
-
-    SectionLabel {
-        text: qsTr("Couleurs")
-    }
-
-    Flow {
-        Layout.fillWidth: true
+        Layout.topMargin: 6
         spacing: 12
 
-        Repeater {
-            model: page.colors
+        ColumnLayout {
+            Layout.fillWidth: true
+            spacing: 2
 
-            delegate: Rectangle {
-                id: swatch
-
-                required property string modelData
-
-                readonly property bool selected: page.current === "color:" + modelData
-
-                width: 52
-                height: 52
-                radius: 18
-
-                color: modelData
-
-                border.width: selected ? 3 : 1
-                border.color: selected ? Theme.accentColor : Theme.hairlineColor
-
-                Text {
-                    anchors.centerIn: parent
-
-                    visible: swatch.selected
-                    text: "✓"
-                    color: Qt.color(swatch.modelData).hslLightness > 0.5 ? "#25243a" : "white"
-                    font.pixelSize: 16
-                    font.weight: Font.Bold
-                }
-
-                MouseArea {
-                    anchors.fill: parent
-                    cursorShape: Qt.PointingHandCursor
-
-                    onClicked: ThemeManager.wallpaper = "color:" + swatch.modelData
-                }
+            Text {
+                Layout.fillWidth: true
+                text: qsTr("Le ciel suit l’heure")
+                color: Theme.textColor
+                font.pixelSize: 13
+                wrapMode: Text.WordWrap
             }
+            Text {
+                Layout.fillWidth: true
+                text: qsTr("Aube, jour, soir et nuit. Il remplace alors le choix clair ou sombre.")
+                color: Theme.mutedTextColor
+                font.pixelSize: 12
+                wrapMode: Text.WordWrap
+            }
+        }
+
+        NSwitch {
+            checked: ThemeManager.skyFollowsHour
+            onToggled: value => ThemeManager.skyFollowsHour = value
+            Accessible.name: qsTr("Le ciel suit l’heure")
         }
     }
 
@@ -290,10 +234,7 @@ ColumnLayout {
         // Image choisie hors de la bibliothèque : affichée en premier
         Tile {
             readonly property bool custom: page.current !== ""
-                && page.current !== "nashi"
                 && !page.current.startsWith("flow:")
-                && !page.current.startsWith("color:")
-                && !page.current.startsWith("gradient:")
                 && !WallpaperLibrary.images.some(i => i.path === page.current)
 
             visible: custom

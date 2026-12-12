@@ -26,12 +26,14 @@ QtObject {
         ThemeManager.wallpaper
 
     // Fond animé Nashi Flow : "" (suit le thème), "flow:dark",
-    // "flow:light". "nashi" = ancien fond fixe.
+    // "flow:light". Sinon le chemin d'une image.
     readonly property bool flowWallpaper:
         wallpaper === "" || wallpaper.startsWith("flow:")
 
     readonly property bool flowLight:
-        wallpaper === "flow:light" || (wallpaper === "" && !darkMode)
+        // Quand le ciel suit l'heure, il reste assez sombre pour l'encre claire
+        !(flowWallpaper && ThemeManager.skyFollowsHour)
+        && (wallpaper === "flow:light" || (wallpaper === "" && !darkMode))
 
     // Confort & accessibilité (Réglages > Accessibilité)
     readonly property bool calmInterface:
@@ -97,30 +99,32 @@ QtObject {
     readonly property color accentSecondaryColor:
         Qt.tint(accentColor, Qt.rgba(85 / 255, 108 / 255, 170 / 255, 0.45))
 
-    // Couleurs de Nashi Flow (animé et fixe) : les lilas d'origine, tournés
-    // vers la teinte de l'accent choisi. En lilas, rien ne change.
-    function flowColors(light, accent) {
-        const lilac = Qt.color(accents.lilac)
+    // Le ciel de Nashi Flow (animé et fixe) : la nuit, le jour sur fond clair,
+    // ou, si on lui donne une heure (de 0 à 24), les couleurs de ce moment.
+    // Les nébuleuses prennent la teinte de l'accent.
+    function skyColors(light, accent, hour) {
         const target = Qt.color(accent)
-        const tone = hex => {
-            const color = Qt.color(hex)
-            if (String(target) === String(lilac))
-                return color
-            const saturation = color.hslSaturation * target.hslSaturation / lilac.hslSaturation
-            // Sur fond clair, le jaune et le vert paraissent bien plus pâles
-            // que le lilas à clarté égale : leurs rubans sont un peu foncés
-            const luma = c => 0.299 * c.r + 0.587 * c.g + 0.114 * c.b
-            const shade = light && color.hslLightness < 0.9
-                ? Math.max(0, luma(target) - luma(lilac)) * 1.4 : 0
-            return Qt.hsla(target.hslHue, Math.min(1, saturation), color.hslLightness - shade, 1)
+        const base = Math.max(0, target.hslHue)
+        const clouds = [0, 0.125, -0.11].map(shift =>
+            Qt.hsla((base + shift + 1) % 1, light ? 0.75 : 0.8, light ? 0.68 : 0.62, 1))
+        if (light)
+            return { top: Qt.color("#f8f7ff"), bottom: Qt.color("#e6e3fa"), brightness: 0.8, day: false, clouds: clouds }
+
+        // Heure, haut du ciel, horizon, éclat des étoiles
+        const moments = [[0, "#07060c", "#0e0c18", 1], [5, "#07060c", "#0e0c18", 1], [7, "#1b1740", "#b4607a", 0.55],
+                         [10, "#24366e", "#5f79b8", 0.3], [17, "#242f66", "#6c63a6", 0.35], [20, "#160f33", "#9a4a64", 0.7],
+                         [22, "#07060c", "#0e0c18", 1], [24, "#07060c", "#0e0c18", 1]]
+        const h = hour < 0 ? 0 : hour
+        const next = moments.findIndex(m => m[0] > h)
+        const from = moments[next - 1], to = moments[next]
+        const t = (h - from[0]) / (to[0] - from[0])
+        const mix = (a, b) => {
+            const x = Qt.color(a), y = Qt.color(b)
+            return Qt.rgba(x.r + (y.r - x.r) * t, x.g + (y.g - x.g) * t, x.b + (y.b - x.b) * t, 1)
         }
-        const base = light
-            ? { top: "#f8f7ff", bottom: "#ece8fb", aura: "#8c74ff",
-                ribbons: ["#b7a8ff", "#a08cf0", "#c5b5f5", "#8c74ff"] }
-            : { top: "#08070d", bottom: "#0d0b16", aura: "#c5b5ff",
-                ribbons: ["#6e58c8", "#8c74ff", "#c5b5ff", "#9678e1"] }
-        return { top: tone(base.top), bottom: tone(base.bottom), aura: tone(base.aura),
-                 ribbons: base.ribbons.map(tone) }
+        const brightness = from[3] + (to[3] - from[3]) * t
+        return { top: mix(from[1], to[1]), bottom: mix(from[2], to[2]), brightness: brightness,
+                 day: brightness < 0.5, clouds: clouds }
     }
 
     function withAlpha(c, a) {

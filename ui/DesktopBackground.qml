@@ -2,22 +2,12 @@ import QtQuick
 import NashiUI
 import NashiKit
 
-// Fond du bureau. Par défaut : Nashi Flow, le fond animé (shader).
-// Sinon le fond fixe NWallpaper ("nashi") ou l'un de ses dégradés
-// ("gradient:#rrggbb"), la couleur unie ("color:#rrggbb") ou l'image
-// choisie dans Réglages, posée par-dessus en fondu.
+// Fond du bureau : Nashi Flow, l'univers animé, ou l'image choisie dans
+// Réglages, posée par-dessus en fondu.
 Item {
     id: desktopAtmosphere
 
-    readonly property bool solidWallpaper:
-        Theme.wallpaper.startsWith("color:")
-
-    readonly property bool gradientWallpaper:
-        Theme.wallpaper.startsWith("gradient:")
-
-    readonly property bool imageWallpaper:
-        !Theme.flowWallpaper && Theme.wallpaper !== "nashi"
-        && !solidWallpaper && !gradientWallpaper
+    readonly property bool imageWallpaper: !Theme.flowWallpaper
 
     // Coin haut gauche de l'écran, en coordonnées globales
     property real originX: 0
@@ -36,15 +26,11 @@ Item {
         })
     }
 
-    // Fond par défaut, partagé avec l'aperçu de Réglages
+    // Fond fixe : sous une image absente, et en rendu logiciel
     NWallpaper {
         anchors.fill: parent
 
-        presetColor: desktopAtmosphere.gradientWallpaper
-            ? Theme.wallpaper.substring(9)
-            : "transparent"
-        // En rendu logiciel, le secours suit le thème de Flow
-        light: Theme.flowWallpaper && Theme.flowLight
+        light: Theme.flowLight
     }
 
     // Nashi Flow, par-dessus le fond fixe qui sert de secours
@@ -60,22 +46,6 @@ Item {
     // ------------------------------------------------------------
     // Fond choisi par l'utilisateur
     // ------------------------------------------------------------
-
-    Rectangle {
-        anchors.fill: parent
-
-        visible: opacity > 0
-        opacity: desktopAtmosphere.solidWallpaper ? 1 : 0
-        color: desktopAtmosphere.solidWallpaper
-            ? Theme.wallpaper.substring(6)
-            : "transparent"
-
-        Behavior on opacity {
-            NumberAnimation {
-                duration: Theme.motionSlow
-            }
-        }
-    }
 
     Image {
         id: wallpaperImage

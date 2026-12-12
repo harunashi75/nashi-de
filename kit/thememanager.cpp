@@ -23,6 +23,16 @@ void writePreference(const QString &key, const QVariant &value)
     settings.sync();
 }
 
+// Les fonds unis et dégradés d'avant n'existent plus : ce qui n'est ni une
+// image ni Nashi Flow redevient Nashi Flow
+QString knownWallpaper(const QString &value)
+{
+    if (value == QStringLiteral("nashi") || value.startsWith(QStringLiteral("color:"))
+            || value.startsWith(QStringLiteral("gradient:")))
+        return {};
+    return value;
+}
+
 }
 
 ThemeManager::ThemeManager(QObject *parent)
@@ -145,6 +155,7 @@ void ThemeManager::setWallpaper(const QString &wallpaper)
 
     if (value.startsWith(QStringLiteral("file://")))
         value = QUrl(value).toLocalFile();
+    value = knownWallpaper(value);
 
     if (m_wallpaper == value)
         return;
@@ -354,6 +365,15 @@ void ThemeManager::setAutoSpaces(bool enabled)
     m_autoSpaces = enabled;
     writePreference(QStringLiteral("desktop/autoSpaces"), enabled);
     emit autoSpacesChanged();
+}
+
+void ThemeManager::setSkyFollowsHour(bool follows)
+{
+    if (m_skyFollowsHour == follows)
+        return;
+    m_skyFollowsHour = follows;
+    saveSettings();
+    emit skyFollowsHourChanged();
 }
 
 bool ThemeManager::desktopClock() const
@@ -607,6 +627,7 @@ void ThemeManager::reloadFromDisk()
     const bool oldMotion = m_reduceMotion;
     const bool oldAutoHideBars = m_autoHideBars;
     const bool oldAutoSpaces = m_autoSpaces;
+    const bool oldSkyFollowsHour = m_skyFollowsHour;
     const bool oldDesktopClock = m_desktopClock;
     const bool oldAiriAvatar = m_airiAvatar;
     const bool oldAiriNotifications = m_airiNotifications;
@@ -649,6 +670,8 @@ void ThemeManager::reloadFromDisk()
         emit autoHideBarsChanged();
     if (m_autoSpaces != oldAutoSpaces)
         emit autoSpacesChanged();
+    if (m_skyFollowsHour != oldSkyFollowsHour)
+        emit skyFollowsHourChanged();
     if (m_desktopClock != oldDesktopClock)
         emit desktopClockChanged();
     if (m_airiAvatar != oldAiriAvatar)
@@ -744,7 +767,8 @@ void ThemeManager::loadSettings()
         ? QStringLiteral("lilac")
         : savedPalette;
 
-    m_wallpaper = settings.value(QStringLiteral("appearance/wallpaper")).toString();
+    m_wallpaper = knownWallpaper(settings.value(QStringLiteral("appearance/wallpaper")).toString());
+    m_skyFollowsHour = settings.value(QStringLiteral("appearance/skyFollowsHour"), false).toBool();
 
     m_calmInterface =
         settings.value(QStringLiteral("accessibility/calmInterface"), false).toBool();
@@ -792,6 +816,7 @@ void ThemeManager::saveSettings()
     );
 
     settings.setValue(QStringLiteral("appearance/wallpaper"), m_wallpaper);
+    settings.setValue(QStringLiteral("appearance/skyFollowsHour"), m_skyFollowsHour);
 
     settings.setValue(QStringLiteral("accessibility/calmInterface"), m_calmInterface);
     settings.setValue(QStringLiteral("accessibility/reduceTransparency"), m_reduceTransparency);

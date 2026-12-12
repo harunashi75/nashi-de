@@ -6,6 +6,12 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Nashi Flow is now a universe**: stars that move away from the pointer and
+  come back, constellations around it, depth, a nebula in the accent colour, a
+  black hole when you hold the click on the desktop, and notifications that
+  cross the sky as comets. In Settings, the sky can follow the time of day.
+  The plain colours and gradient wallpapers are gone: Nashi Flow or your own
+  picture (an old choice becomes Nashi Flow).
 - **Orbit in the apps**: each app now opens on a scene you touch instead of
   menus and lists, with a line to say what you want. Files are stars, notes
   are thoughts, programs are living cells, transfers are comets, disks are

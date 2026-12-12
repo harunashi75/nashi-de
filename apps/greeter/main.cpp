@@ -8,6 +8,7 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
+#include <QTimer>
 
 #include <QtQml/qqmlextensionplugin.h>
 
@@ -42,7 +43,9 @@ int main(int argc, char *argv[])
 
     Greeter greeter(options);
     // greetd lance la session quand ce processus et KWin se terminent
-    QObject::connect(&greeter, &Greeter::started, &app, &QCoreApplication::quit, Qt::QueuedConnection);
+    // Le temps du saut vers le bureau
+    QObject::connect(&greeter, &Greeter::started, &app,
+        [&app] { QTimer::singleShot(600, &app, &QCoreApplication::quit); });
 
     QQmlApplicationEngine engine;
     engine.setInitialProperties({ { u"greeter"_s, QVariant::fromValue(&greeter) } });

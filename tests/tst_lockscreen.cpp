@@ -183,7 +183,8 @@ private slots:
 
         QSignalSpy quit(view.engine(), &QQmlEngine::quit);
         emit authenticator.succeeded();
-        QCOMPARE(quit.size(), 1);
+        // Après le saut vers le bureau
+        QTRY_COMPARE(quit.size(), 1);
     }
 
     // Vu après une veille : Entrée avant que PAM ait posé sa question ne

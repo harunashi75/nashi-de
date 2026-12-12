@@ -617,7 +617,9 @@ set(NASHI_LOCK_QML
     kit/NAiri.qml
     kit/NLogo.qml
     kit/nashi-logo.svg
-    kit/NPasswordBar.qml
+    kit/NPasswordOrbit.qml
+    kit/NAstre.qml
+    kit/NPowerHole.qml
 )
 install(FILES ${NASHI_LOCK_QML}
     DESTINATION ${CMAKE_INSTALL_DATADIR}/plasma/shells/org.nashi.shell/contents/lockscreen

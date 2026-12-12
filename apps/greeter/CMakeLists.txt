@@ -25,7 +25,6 @@ qt_add_qml_module(nashi-greeter
     QML_FILES
         qml/Main.qml
         qml/GreeterButton.qml
-        qml/GreeterCombo.qml
 )
 
 target_include_directories(nashi-greeter PRIVATE

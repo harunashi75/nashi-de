@@ -155,7 +155,9 @@ qt_add_qml_module(nashi-kit
         NHole.qml
         NViewButton.qml
         NLogo.qml
-        NPasswordBar.qml
+        NPasswordOrbit.qml
+        NAstre.qml
+        NPowerHole.qml
 )
 
 # Chargement des traductions, pour les main.cpp (kit/translations.h)

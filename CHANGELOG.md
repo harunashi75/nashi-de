@@ -6,6 +6,11 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Login and lock screens in the Nashi universe**: stars that move away from
+  the pointer, Airi in the middle, and no password box: each character becomes
+  a star orbiting around her. A wrong password makes them burst; the right one
+  sends you through hyperspace to the desktop. Accounts are planets, sessions
+  are moons, and power is a black hole where you hold the action you want.
 - **Nashi Flow is now a universe**: stars that move away from the pointer and
   come back, constellations around it, depth, a nebula in the accent colour, a
   black hole when you hold the click on the desktop, and notifications that

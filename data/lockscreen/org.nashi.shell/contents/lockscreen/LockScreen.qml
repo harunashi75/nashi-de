@@ -95,9 +95,17 @@ Item {
         onTriggered: root.refreshActivity()
     }
 
-    // Fond Nashi, ou l'image choisie dans Réglages › Énergie › Verrouillage
+    // Le saut vers le bureau : court, et l'écran se ferme quoi qu'il arrive
+    property real warp: 0
+    NumberAnimation on warp { id: jump; running: false; to: 1; duration: 550; easing.type: Easing.InCubic }
+    Timer { id: leave; interval: 600; onTriggered: Qt.quit() }
+
+    // L'univers Nashi, ou l'image choisie dans Réglages › Énergie › Verrouillage
     NNight {
+        id: night
         anchors.fill: parent
+        animated: !root.contrast
+        warp: root.warp
         image: (typeof config !== "undefined" && config && config.wallpaperImage)
             ? "file://" + config.wallpaperImage : ""
     }
@@ -111,6 +119,7 @@ Item {
         anchors.fill: parent
         onPressed: {
             menu.visible = false
+            power.open = false
             root.wake()
         }
     }
@@ -144,8 +153,8 @@ Item {
 
     Keys.onPressed: event => {
         if (event.key === Qt.Key_Escape) {
-            if (menu.visible)
-                menu.visible = false
+            if (menu.visible || power.open)
+                menu.visible = power.open = false
             else
                 password.reset()
             password.field.forceActiveFocus()
@@ -197,15 +206,6 @@ Item {
         anchors { top: parent.top; right: parent.right; rightMargin: root.margin; topMargin: 12 }
         spacing: 4
 
-        Text {
-            height: 40
-            rightPadding: 12
-            verticalAlignment: Text.AlignVCenter
-            text: Qt.formatTime(clock.now, "HH:mm") + " · "
-                + Qt.locale().toString(clock.now, root.french ? "dddd d MMMM" : "dddd, MMMM d")
-            color: root.dim
-            font { family: root.fontFamily; pixelSize: 13 * root.textScale }
-        }
         LockButton {
             visible: system.item !== null && system.item.wifiAvailable
             width: 40
@@ -225,22 +225,70 @@ Item {
             label: root.french ? "Accessibilité" : "Accessibility"
             onClicked: root.openMenu("access")
         }
-        LockButton {
-            visible: system.item !== null
-            width: 40
-            height: 40
-            iconOnly: true
-            iconName: "system-shutdown-symbolic"
-            label: root.french ? "Alimentation" : "Power"
-            onClicked: root.openMenu("power")
-        }
     }
 
-    // Avatar, salut et mot de passe
-    Column {
-        anchors.centerIn: parent
-        spacing: root.compact ? 16 : 28
-        transform: Translate { id: nudge }
+    // Tout s'efface pendant le saut
+    Item {
+        id: scene
+
+        anchors.fill: parent
+        opacity: 1 - root.warp
+
+        // L'heure
+        Column {
+            anchors.horizontalCenter: parent.horizontalCenter
+            y: root.height * 0.07
+
+            Text {
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: Qt.formatTime(clock.now, "HH:mm")
+                color: root.ink
+                font { family: root.fontFamily; weight: Font.Light; pixelSize: Math.max(48, Math.min(96, root.height * 0.12)) }
+            }
+            Text {
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: Qt.locale().toString(clock.now, root.french ? "dddd d MMMM" : "dddd, MMMM d")
+                color: root.soft
+                font { family: root.fontFamily; pixelSize: 15 * root.textScale }
+            }
+        }
+
+        // Airi, et les étoiles du mot de passe autour d'elle
+        NPasswordOrbit {
+            id: password
+
+            x: (root.width - width) / 2
+            y: root.height * 0.53 - height / 2
+            transform: Translate { id: nudge }
+            radius: Math.max(86, Math.min(150, root.height * 0.19))
+            busy: root.busy
+            contrast: root.contrast
+            textScale: root.textScale
+            fontFamily: root.fontFamily
+            placeholder: root.french ? "Mot de passe" : "Password"
+            submitName: root.french ? "Déverrouiller" : "Unlock"
+            submitLabel: root.french ? "ouvrir" : "open"
+            revealName: root.french ? "Afficher ou masquer le mot de passe"
+                                    : "Show or hide the password"
+            revealLabel: root.french ? "voir" : "show"
+            hideLabel: root.french ? "cacher" : "hide"
+            onSubmitted: root.submit()
+            onTextChanged: {
+                if (text.length > 0) {
+                    root.awake = true
+                    idleTimer.restart()
+                }
+            }
+
+            NAiri {
+                width: password.radius * 0.95
+                // Endormie tant que personne ne tape
+                mood: root.mistaken ? "error"
+                    : root.busy ? "thinking"
+                    : password.text !== "" ? "listening" : "sleep"
+                animated: !root.contrast
+            }
+        }
 
         SequentialAnimation {
             id: shake
@@ -250,80 +298,101 @@ Item {
             PropertyAnimation { target: nudge; property: "x"; to: 0; duration: 50 }
         }
 
-        NAiri {
-            anchors.horizontalCenter: parent.horizontalCenter
-            width: root.compact ? 120 : 190
-            // Endormie tant que personne ne tape
-            mood: root.mistaken ? "error"
-                : root.busy ? "thinking"
-                : password.text !== "" ? "listening" : "sleep"
-            animated: !root.contrast
-        }
-        Text {
-            anchors.horizontalCenter: parent.horizontalCenter
-            width: Math.min(implicitWidth, root.width - 2 * root.margin)
-            elide: Text.ElideRight
-            textFormat: Text.PlainText
-            text: (root.french ? "Bon retour, " : "Welcome back, ") + root.firstName + "."
-            color: root.ink
-            font {
-                family: root.fontFamily
-                weight: Font.Light
-                pixelSize: Math.max(44, Math.min(root.compact ? 56 : 88, root.width * 0.07))
+        Column {
+            anchors { top: password.bottom; topMargin: root.compact ? 4 : 14; horizontalCenter: parent.horizontalCenter }
+            spacing: 6
+
+            Text {
+                anchors.horizontalCenter: parent.horizontalCenter
+                width: Math.min(implicitWidth, root.width - 2 * root.margin)
+                elide: Text.ElideRight
+                textFormat: Text.PlainText
+                text: (root.french ? "Bon retour, " : "Welcome back, ") + root.firstName + "."
+                color: root.ink
+                font {
+                    family: root.fontFamily
+                    weight: Font.Light
+                    pixelSize: Math.max(24, Math.min(40, root.height * 0.045))
+                }
+            }
+            Text {
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: password.text !== ""
+                    ? (root.french ? "Entrée pour ouvrir · Échap pour effacer" : "Enter to open · Esc to clear")
+                    : (root.french ? "Écris ton mot de passe." : "Type your password.")
+                        + (root.away ? " " + root.away : "")
+                color: root.soft
+                font { family: root.fontFamily; pixelSize: 15 * root.textScale }
+            }
+            // Hauteur réservée : le message ne fait pas sauter l'écran
+            Text {
+                objectName: "notice"
+                anchors.horizontalCenter: parent.horizontalCenter
+                width: 460
+                height: Math.max(20, implicitHeight)
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WordWrap
+                textFormat: Text.PlainText
+                text: root.notification
+                color: "#ffb8c5"
+                font { family: root.fontFamily; pixelSize: 14 * root.textScale }
+                Accessible.role: Accessible.AlertMessage
+                Accessible.name: text
             }
         }
-        Text {
-            anchors.horizontalCenter: parent.horizontalCenter
-            text: (root.french ? "Ta session t’attend." : "Your session is waiting.")
-                + (root.away ? " " + root.away : "")
-            color: root.soft
-            font { family: root.fontFamily; pixelSize: 19 * root.textScale }
+
+        // Pendant ton absence : un satellite, sans rien dévoiler
+        Rectangle {
+            x: root.margin
+            anchors.verticalCenter: away.verticalCenter
+            visible: away.visible
+            width: 12
+            height: 12
+            radius: 6
+            color: "#c5b5ff"
         }
         Text {
+            id: away
+
             objectName: "absence"
-            anchors.horizontalCenter: parent.horizontalCenter
-            width: Math.min(implicitWidth, root.width - 2 * root.margin)
+            anchors { left: parent.left; bottom: parent.bottom; leftMargin: root.margin + 22; bottomMargin: 40 }
+            width: Math.min(implicitWidth, root.width * 0.55)
             visible: root.absence !== ""
-            horizontalAlignment: Text.AlignHCenter
-            elide: Text.ElideRight
+            wrapMode: Text.WordWrap
             textFormat: Text.PlainText
             text: root.absence
             color: root.dim
-            font { family: root.fontFamily; pixelSize: 16 * root.textScale }
-        }
-        NPasswordBar {
-            id: password
-            anchors.horizontalCenter: parent.horizontalCenter
-            busy: root.busy
-            contrast: root.contrast
-            textScale: root.textScale
-            fontFamily: root.fontFamily
-            placeholder: root.french ? "Mot de passe" : "Password"
-            submitName: root.french ? "Déverrouiller" : "Unlock"
-            revealName: root.french ? "Afficher ou masquer le mot de passe"
-                                    : "Show or hide the password"
-            onSubmitted: root.submit()
-            onTextChanged: {
-                if (text.length > 0) {
-                    root.awake = true
-                    idleTimer.restart()
-                }
-            }
-        }
-        // Hauteur réservée : le message ne fait pas sauter l'écran
-        Text {
-            objectName: "notice"
-            anchors.horizontalCenter: parent.horizontalCenter
-            width: 460
-            height: Math.max(20, implicitHeight)
-            horizontalAlignment: Text.AlignHCenter
-            wrapMode: Text.WordWrap
-            textFormat: Text.PlainText
-            text: root.notification
-            color: "#ffb8c5"
             font { family: root.fontFamily; pixelSize: 14 * root.textScale }
-            Accessible.role: Accessible.AlertMessage
-            Accessible.name: text
+        }
+
+        NPowerHole {
+            id: power
+
+            anchors { right: parent.right; bottom: parent.bottom; rightMargin: root.margin; bottomMargin: 30 }
+            visible: system.item !== null
+            label: root.french ? "Alimentation" : "Power"
+            hint: root.french ? "maintiens pour confirmer" : "hold to confirm"
+            entries: {
+                const fr = root.french
+                const list = []
+                if (!system.item)
+                    return list
+                if (system.item.canSuspend)
+                    list.push({ id: "suspend", text: fr ? "Veille" : "Suspend" })
+                if (system.item.canReboot)
+                    list.push({ id: "reboot", text: fr ? "Redémarrer" : "Restart" })
+                if (system.item.canPowerOff)
+                    list.push({ id: "poweroff", text: fr ? "Éteindre" : "Shut down" })
+                return list
+            }
+            onChosen: id => {
+                if (id === "suspend")
+                    system.item.suspend()
+                else if (id === "reboot")
+                    system.item.reboot()
+                else if (id === "poweroff")
+                    system.item.powerOff()
+            }
         }
     }
 
@@ -343,16 +412,6 @@ Item {
                     { id: "contrast", text: fr ? "Contraste renforcé" : "High contrast" },
                     { id: "large", text: fr ? "Texte agrandi" : "Larger text" }
                 ]
-            if (kind === "power" && system.item) {
-                const list = []
-                if (system.item.canSuspend)
-                    list.push({ id: "suspend", text: fr ? "Mettre en veille" : "Suspend" })
-                if (system.item.canReboot)
-                    list.push({ id: "reboot", text: fr ? "Redémarrer" : "Restart" })
-                if (system.item.canPowerOff)
-                    list.push({ id: "poweroff", text: fr ? "Éteindre" : "Shut down" })
-                return list
-            }
             return []
         }
 
@@ -363,15 +422,6 @@ Item {
                 root.contrast = !root.contrast
             else if (id === "large")
                 root.largeText = !root.largeText
-            else {
-                visible = false
-                if (id === "suspend")
-                    system.item.suspend()
-                else if (id === "reboot")
-                    system.item.reboot()
-                else if (id === "poweroff")
-                    system.item.powerOff()
-            }
         }
 
         visible: false
@@ -475,6 +525,8 @@ Item {
         function onFailed(kind) {
             if (kind !== 0)
                 return
+            password.burst()
+            night.burst()
             root.handleMessage(root.french ? "Mot de passe incorrect" : "Wrong password")
             root.clearPassword()
             authenticator.startAuthenticating()
@@ -485,7 +537,12 @@ Item {
         }
         function onSucceeded() {
             authenticator.stopAuthenticating()
-            Qt.quit()
+            if (root.contrast) {
+                Qt.quit()
+            } else {
+                jump.start()
+                leave.start()
+            }
         }
         function onInfoMessageChanged() { root.handleMessage(authenticator.infoMessage) }
         function onErrorMessageChanged() { root.handleMessage(authenticator.errorMessage) }

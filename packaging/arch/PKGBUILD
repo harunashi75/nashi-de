@@ -5,7 +5,7 @@
 pkgbase=nashi-de-git
 pkgname=(nashi-de-git nashi-install-git nashi-greeter-git nashi-keyring)
 _pkgname=nashi-de
-pkgver=0.1.0.r164.g915d8be
+pkgver=0.2.0.r0.g0000000
 pkgrel=1
 pkgdesc='Nashi DE: desktop shell, session and applications for Wayland (KWin based)'
 arch=(x86_64)
@@ -53,13 +53,14 @@ conflicts=(nashi-de)
 source=("${_pkgname}::git+file://${NASHI_SRC:-$(realpath "${startdir}/../..")}")
 sha256sums=(SKIP)
 
+# Version de project() dans CMakeLists.txt, puis le nombre de commits : le
+# numéro ne fait que monter, avec ou sans étiquette git (une étiquette
+# v0.2.0 repartirait de r0 et ferait descendre la version vue par pacman)
 pkgver() {
   cd "$srcdir/$_pkgname"
-  local d
-  d=$(git describe --long --tags --match 'v[0-9]*' 2>/dev/null | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g')
-  if [ -n "$d" ]; then echo "$d"; else
-    printf '0.1.0.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
-  fi
+  local version
+  version=$(sed -n '/^project(/,/^)/s/^ *VERSION \([0-9.]*\)$/\1/p' CMakeLists.txt)
+  printf '%s.r%s.g%s' "${version:-0.0.0}" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
 build() {

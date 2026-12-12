@@ -1,7 +1,9 @@
 cmake_minimum_required(VERSION 3.20)
 
 project(nashi-desktop
-    VERSION 0.1.0
+    # Version de Nashi OS (paquets, Réglages › À propos, notifications) :
+    # à changer ici seulement, et à noter dans CHANGELOG.md
+    VERSION 0.2.0
     LANGUAGES CXX
 )
 
@@ -433,6 +435,7 @@ endif()
 # tourne depuis ce dossier de build, puis à l'emplacement installé.
 target_compile_definitions(nashi-desktop
     PRIVATE
+        NASHI_VERSION="${PROJECT_VERSION}"
         NASHI_BUILD_DIR="${CMAKE_CURRENT_BINARY_DIR}"
         NASHI_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}"
         NASHI_INSTALL_DATA_DIR="${CMAKE_INSTALL_FULL_DATADIR}/nashi"

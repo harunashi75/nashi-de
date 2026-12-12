@@ -9,22 +9,44 @@ and comes with a live ISO and an installer for Arch Linux.
 Nashi is a personal project: one person, one test laptop. It works and it is
 used every day, but expect rough edges. Open an issue if you hit one.
 
+Current version: **0.2.0** — see [CHANGELOG.md](CHANGELOG.md).
+
 ![The Nashi desktop](docs/screenshots/desktop.png)
 
 ## What is in it
 
 **Nashi DE**, the desktop:
 
-- an **ask bar** to open apps, search files, calculate or just ask ("volume 30",
-  "page 3", "remind me…"), or a classic dock and launcher if you prefer;
-- a slim top panel (or a classic top bar) and **Pulse**, one panel for sliders,
-  switches, battery, updates, tray icons and the session;
-- named workspaces, notifications, clipboard history, an Alt+Tab switcher and
-  touchpad gestures;
+- an **ask bar** to open apps, search files, calculate or just ask: "volume 30",
+  "agenda", "page 3", "note: buy coffee", "close everything except Firefox". The
+  answer shows up in the bar; "undo" takes back the last change, and anything
+  sensitive (shutting down, closing apps) asks first. A classic dock and
+  launcher are still there if you prefer;
+- **Airi**, a small local assistant next to the bar, in English and French. No
+  language model and nothing sent online;
+- a slim top panel (or a classic top bar) and **Pulse**, one screen for
+  switches, volume, what runs in the background and the session;
+- **Nashi Spatial** (off by default, Settings › Windows): windows become
+  surfaces that the desktop lays out on its own — one in focus, several side by
+  side, the rest asleep — without title bars, and you can ask for a layout in
+  the bar ("put the terminal on the right");
+- named workspaces that can fill themselves (terminal and editor in "Work",
+  browser in "Web"), notifications with their action buttons, clipboard
+  history, an Alt+Tab switcher and touchpad gestures;
 - a lock screen with a "while you were away" summary, a login screen (on top of
   `greetd`) and a boot splash.
 
-KWin scripts bridge the shell to the compositor.
+Under the bar, **Nashi Core** knows what the system can do: the bar, Airi and
+other programs ask it over D-Bus (`org.nashi.Core`). A program that asks for
+something sensitive gets a prompt on the desktop (deny, allow once, always
+allow), and the answers are kept in Settings › Permissions.
+
+KWin scripts and a KWin effect bridge the shell to the compositor.
+
+<p>
+  <img src="docs/screenshots/askbar.png" width="49%" alt="The ask bar answering &quot;agenda&quot;">
+  <img src="docs/screenshots/pulse.png" width="49%" alt="Pulse">
+</p>
 
 **Apps**, all written for Nashi (no KDE or GNOME app is wrapped):
 
@@ -40,6 +62,7 @@ KWin scripts bridge the shell to the compositor.
 | Disks, USB | Mount, format and partition disks; write an ISO to a key |
 | Monitor | Processor, memory and processes |
 | Torrent | Download magnet links and torrent files |
+| Web | Web pages without address bar or tabs, opened from the ask bar ("YouTube", "search Qt 6"); logins are kept, downloads are notified |
 | Airi | A local assistant behind the ask bar, in English and French; no language model, nothing sent online |
 | Shot | Screenshots of the screen, a window or an area |
 | Install | Installs Nashi OS on a disk, from the live key |
@@ -47,16 +70,16 @@ KWin scripts bridge the shell to the compositor.
 Nashi is translated to English and French; the language follows the system.
 
 <p>
-  <img src="docs/screenshots/launcher.png" width="49%" alt="Launcher">
-  <img src="docs/screenshots/calendar.png" width="49%" alt="Calendar">
-</p>
-<p>
+  <img src="docs/screenshots/web.png" width="49%" alt="A Nashi Web page">
   <img src="docs/screenshots/files.png" width="49%" alt="Files">
-  <img src="docs/screenshots/terminal.png" width="49%" alt="Terminal">
 </p>
 <p>
+  <img src="docs/screenshots/terminal.png" width="49%" alt="Terminal">
   <img src="docs/screenshots/settings.png" width="49%" alt="Settings">
-  <img src="docs/screenshots/installer.png" width="49%" alt="Installer">
+</p>
+<p>
+  <img src="docs/screenshots/media.png" width="49%" alt="Media">
+  <img src="docs/screenshots/calendar.png" width="49%" alt="Calendar">
 </p>
 
 ## Try it
@@ -81,6 +104,8 @@ use the Install app that opens on its own. In its current form the installer:
 
 Everything the installer does is previewed in the final summary before
 anything is written. Secure Boot must be off.
+
+<img src="docs/screenshots/installer.png" width="60%" alt="Installer">
 
 ### On an existing Arch system
 
@@ -123,7 +148,11 @@ The full list of dependencies, required and optional, is in
 Then choose **Nashi DE** at the login screen. [session/README.md](session/README.md)
 lists what gets installed and where.
 
-Run the tests with `ctest --test-dir build`. They run without a display.
+Run the tests with `ctest --test-dir build`. They run without a display,
+including the interface tests of the ask bar (`tests/askbar`).
+
+The version number lives in one place, `project()` in `CMakeLists.txt`; the
+packages add the number of commits to it (`0.2.0.r263.g…`).
 
 ## Layout
 
@@ -132,18 +161,19 @@ Run the tests with `ctest --test-dir build`. They run without a display.
 | `src/`, `ui/` | The desktop shell (C++ and QML) |
 | `kit/` | NashiKit: the shared QML controls, theme and translation loader |
 | `apps/` | One folder per app |
-| `kwin/`, `session/` | KWin scripts, session start and supervisor |
+| `kwin/`, `session/` | KWin scripts and effect, session start and supervisor |
 | `style/`, `data/` | Qt style, icon theme, colors, lock screen, boot splash |
 | `packaging/` | PKGBUILD, the live ISO profile and the build script |
-| `tests/` | Qt Test suites |
+| `tests/` | Qt Test and Qt Quick Test suites |
 | `i18n/` and `apps/*/i18n/` | Translation catalogs |
 
 ## Status and plans
 
 [ROADMAP.md](ROADMAP.md) (in French) is the working list: what is left to do
 and to test on real hardware, then what is done. Next up: testing the new ISO
-on real hardware, signing the packages, accessibility, and measuring startup
-and memory.
+on real hardware, accessibility with Orca, measuring startup and memory, and
+the last phase of Nashi Spatial (putting activities to sleep and bringing them
+back). [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
 
 ## License
 

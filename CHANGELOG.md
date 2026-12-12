@@ -1,0 +1,88 @@
+# Changelog
+
+What changed in each version of Nashi OS. The version number is set in
+`CMakeLists.txt`; packages built from git add the number of commits to it
+(for example `0.2.0.r263.g23a4150`).
+
+## 0.2.0 — 2026-12-12
+
+The desktop moves to the "Nashi Vision" design, and starts to understand what
+you ask it.
+
+### Desktop
+
+- New look everywhere: a night-blue palette for the shell, the apps, the title
+  bars, the Qt style and the icons, with an animated "night" background.
+- **Ask bar**: open apps, search, calculate, or ask in plain words. The answer
+  shows up in the bar. It can be used instead of the dock, or next to it.
+- **Pulse** replaces the quick settings: switches, volume, the apps running in
+  the background, updates and the session in one place.
+- A slim top panel, as an alternative to the classic top bar.
+- Named workspaces, tabs at the top, and automatic workspaces that group apps
+  by kind ("Work", "Web"…).
+- New shortcuts to close, maximize and send a window to a workspace.
+- Volume, brightness and microphone popups in the new style.
+- Notifications as pills; their action buttons now work, and clicking a
+  notification opens the app that sent it.
+- Login and lock screens redone, with a "while you were away" summary on the
+  lock screen; a matching boot and shutdown splash.
+
+### Assistant and system
+
+- **Airi** rewritten in C++ and Qt 6 (`nashi-airi`): a local intent engine in
+  English and French, actions on the system, reminders, a bit of
+  conversation, and a small robot next to the ask bar. No language model, and
+  nothing is sent online.
+- **Nashi Core** (`org.nashi.Core` on D-Bus): one registry of what the system
+  can do, used by the ask bar, Airi and other programs. It asks before
+  sensitive actions, remembers the context ("make it louder"), can undo the
+  last change and chain several actions in one request. Notes, events and
+  recent photos can be created and found from the bar.
+- **Permissions**: when another program asks Core for something sensitive, the
+  desktop asks you (deny, allow once, always allow). Answers are listed in
+  Settings › Permissions.
+
+### Nashi Spatial (off by default)
+
+- Phase 1: windows become surfaces arranged by the desktop — Focus,
+  Coexistence (side by side) and Dormant.
+- Phase 2: surfaces without title bars, with a small controls pill.
+- Phase 3: the ask bar and Airi can move, enlarge, put to sleep and bring back
+  surfaces.
+- Turn it on in Settings › Windows or with Meta+Shift+E.
+
+### Apps
+
+- **Nashi Web**: web pages without address bar or tabs, opened from the ask
+  bar. Logins are kept between sessions, login popups stay attached to their
+  page, and downloads are notified.
+- **Nashi Torrent**: magnet links and torrent files.
+- Media: full screen, new controls.
+- Terminal, Media and Files: big source files split into smaller parts (no
+  visible change).
+
+### Packaging
+
+- The `[nashi]` pacman repository is signed; the `nashi-keyring` package
+  installs the key.
+- One package with the whole desktop; personal folders created at first login.
+- The installer enables `[multilib]` by default.
+- Package versions now follow the project version
+  (`0.2.0.r<commits>.g<hash>`).
+- Interface tests for the ask bar (Qt Quick Test), run in CI with the rest.
+
+## 0.1.0 — 2026-12-07
+
+First usable version.
+
+- Nashi DE on KWin: dock and launcher, top bar, quick settings, notifications,
+  clipboard history, Alt+Tab switcher, touchpad gestures, lock screen.
+- Own apps built on a shared kit: Files, Terminal (without Konsole), Editor,
+  Notes, Calculator, Screenshot, Settings, Calendar, Photos, Media, PDF,
+  Archive, Disks, System Monitor, USB key writer.
+- English and French translations; dates and numbers follow the locale.
+- Keyboard and screen reader support in the kit, the launcher and the
+  notifications.
+- Live ISO with `nashi-install`, Wi-Fi, Bluetooth and audio output choice.
+- `[nashi]` pacman repository published by GitHub Actions; CI build and tests
+  on every push.

@@ -105,6 +105,7 @@ int main(int argc, char *argv[])
     app.setApplicationName("Nashi");
     app.setApplicationDisplayName("Nashi Desktop");
     app.setOrganizationName("Nashi");
+    app.setApplicationVersion(QStringLiteral(NASHI_VERSION));
     Nashi::loadTranslations(app, QStringLiteral("nashi-desktop"));
 
     migrateLegacyConfig();

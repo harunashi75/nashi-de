@@ -2,6 +2,7 @@
 
 #include "managers/notificationmanager.h"
 
+#include <QCoreApplication>
 #include <QDBusConnection>
 #include <QDBusError>
 #include <QDebug>
@@ -291,7 +292,7 @@ void NotificationService::GetServerInformation(
 {
     name = QStringLiteral("Nashi Desktop");
     vendor = QStringLiteral("Nashi");
-    version = QStringLiteral("0.1.0");
+    version = QCoreApplication::applicationVersion();
     specVersion = QStringLiteral("1.2");
 }
 

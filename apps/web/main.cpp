@@ -52,14 +52,24 @@ int main(int argc, char *argv[])
         QCoreApplication::translate("main", "[adresses…]"));
     parser.process(app);
 
+    // Seuls les adresses http(s) et les sites connus (« youtube ») s'ouvrent.
+    // Le reste (un chemin, un file://…) est ignoré : en faire une recherche
+    // enverrait le texte, et peut-être un nom de dossier, au moteur de recherche.
+    QList<QUrl> addresses;
+    for (const QString &argument : parser.positionalArguments()) {
+        const QUrl url = WebLogic::resolve(argument);
+        if (url.isValid())
+            addresses.append(url);
+        else
+            qWarning("Nashi Web : « %s » n'est pas une adresse web, ignoré.", qUtf8Printable(argument));
+    }
+
     // Déjà lancé : on lui confie les adresses
     auto bus = QDBusConnection::sessionBus();
     const QString name = QLatin1String(PageManager::Name);
     if (bus.interface() && bus.interface()->isServiceRegistered(name)) {
-        for (const QString &argument : parser.positionalArguments()) {
-            bus.call(QDBusMessage::createMethodCall(name, QLatin1String(PageManager::Path), name, u"Open"_s)
-                << WebLogic::addressFrom(argument).toString());
-        }
+        for (const QUrl &url : std::as_const(addresses))
+            bus.call(QDBusMessage::createMethodCall(name, QLatin1String(PageManager::Path), name, u"Open"_s) << url.toString());
         return EXIT_SUCCESS;
     }
 
@@ -84,13 +94,8 @@ int main(int argc, char *argv[])
         return EXIT_FAILURE;
     }
 
-    for (const QString &argument : parser.positionalArguments()) {
-        const QUrl url = WebLogic::resolve(argument);
-        if (url.isValid())
-            pages.Open(url.toString());
-        else
-            pages.Search(argument);
-    }
+    for (const QUrl &url : std::as_const(addresses))
+        pages.Open(url.toString());
 
     // Sans page ni téléchargement, le service s'éteint de lui-même (le moteur
     // Web pèse lourd)

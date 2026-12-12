@@ -723,4 +723,11 @@ Profile files: %4</translation>
         <translation>I don’t see that application among the open ones.</translation>
     </message>
 </context>
+<context>
+    <name>CoreClient</name>
+    <message>
+        <source>Le bureau Nashi ne répond pas : je ne peux pas agir pour l’instant.</source>
+        <translation>The Nashi desktop is not responding: I can't act right now.</translation>
+    </message>
+</context>
 </TS>

@@ -11,6 +11,8 @@ public:
     ActionResult run(const Intent &intent) override { return call(intent, false); }
     ActionResult runConfirmed(const Intent &intent) override { return call(intent, true); }
 
+    bool resolve(Intent *intent) override;
+
 private:
     ActionResult call(const Intent &intent, bool confirmed);
 };

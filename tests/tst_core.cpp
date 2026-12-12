@@ -152,13 +152,122 @@ private slots:
         QCOMPARE(m_done, (QStringList { u"volume.up:"_s, u"volume.up:"_s }));
     }
 
+    void answers_come_from_the_capability_and_flag_sensitive_actions()
+    {
+        NashiCore core(&m_engine);
+        fill(core);
+        Capability agenda = capability(u"agenda"_s, { u"agenda"_s });
+        agenda.answer = [](const Intent &) {
+            return QVariantList {
+                QVariantMap { { u"title"_s, u"Dentiste"_s }, { u"kind"_s, u"volume"_s }, { u"value"_s, u"10"_s } },
+                QVariantMap { { u"title"_s, u"Éteindre"_s }, { u"kind"_s, u"session.poweroff"_s } },
+                QVariantMap { { u"title"_s, u"Info"_s } },
+            };
+        };
+        core.add(agenda);
+        const QVariantList rows = core.answers(u"agenda"_s);
+        QCOMPARE(rows.size(), 3);
+        QVERIFY(!rows.at(0).toMap().value(u"confirm"_s).toBool());
+        QVERIFY(rows.at(1).toMap().value(u"confirm"_s).toBool());
+        QVERIFY(!rows.at(2).toMap().value(u"confirm"_s).toBool());
+        // Une demande sans réponse à montrer
+        QVERIFY(core.answers(u"volume"_s, u"30"_s).isEmpty());
+        QVERIFY(core.answers(u"inconnu"_s).isEmpty());
+    }
+
+    void prepare_and_watch()
+    {
+        NashiCore core(&m_engine);
+        QStringList prepared;
+        Capability wifi = capability(u"wifi"_s, { u"wifi"_s });
+        wifi.prepare = [&prepared](const Intent &intent) { prepared.append(intent.kind); };
+        core.add(wifi);
+        core.prepare(u"wifi"_s);
+        core.prepare(u"volume"_s);
+        QCOMPARE(prepared, QStringList { u"wifi"_s });
+
+        QObject source;
+        QObject::connect(&source, &QObject::objectNameChanged, &core, [] {});
+        core.watch(&source, &QObject::objectNameChanged);
+        QSignalSpy spy(&core, &NashiCore::revisionChanged);
+        source.setObjectName(u"x"_s);
+        QCOMPARE(spy.count(), 1);
+        QCOMPARE(core.revision(), 1);
+    }
+
+    void undo_reverts_the_last_action_that_can_be_undone()
+    {
+        NashiCore core(&m_engine);
+        Capability audio;
+        audio.id = u"audio"_s;
+        audio.kinds = { u"volume"_s };
+        int level = 20;
+        audio.run = [&level](const Intent &intent) {
+            ActionResult result { u"Volume à "_s + intent.value };
+            result.undoKind = u"volume"_s;
+            result.undoValue = QString::number(level);
+            level = intent.value.toInt();
+            return result;
+        };
+        core.add(audio);
+        QVERIFY(core.undo().failed);
+        core.run({ u"volume"_s, u"50"_s });
+        core.run({ u"volume"_s, u"70"_s });
+        QCOMPARE(level, 70);
+        QCOMPARE(core.lastUndoable(), u"Volume à 70"_s);
+        QVERIFY(!core.undo().failed);
+        QCOMPARE(level, 50);
+        QVERIFY(!core.undo().failed);
+        QCOMPARE(level, 20);
+        // Défaire n'est pas lui-même à défaire
+        QVERIFY(core.undo().failed);
+        QVERIFY(core.lastUndoable().isEmpty());
+    }
+
+    void undo_is_understood_in_a_sentence_and_answered_by_the_bar()
+    {
+        NashiCore core(&m_engine);
+        fill(core);
+        QVERIFY(core.ask(u"annule"_s).value(u"understood"_s).toBool());
+        const QVariantList rows = core.answers(u"undo"_s);
+        QCOMPARE(rows.size(), 1);
+        QVERIFY(rows.first().toMap().value(u"kind"_s).toString().isEmpty());
+    }
+
+    void context_is_shared_whoever_asked()
+    {
+        NashiCore core(&m_engine);
+        fill(core);
+        // Une demande faite par la barre (déjà comprise) ...
+        core.run({ u"volume.up"_s, {} });
+        // ... se répète par « encore », d'où qu'il vienne
+        Intent again { u"again"_s, {} };
+        QVERIFY(core.resolve(&again));
+        QCOMPARE(again.kind, u"volume.up"_s);
+        Intent value { u"again.value"_s, u"40"_s };
+        QVERIFY(core.resolve(&value));
+        QCOMPARE(value.kind, u"volume"_s);
+        QCOMPARE(value.value, u"40"_s);
+        Intent other { u"wifi.on"_s, {} };
+        QVERIFY(core.resolve(&other));
+        QCOMPARE(other.kind, u"wifi.on"_s);
+    }
+
+    void again_without_context_is_not_resolved()
+    {
+        NashiCore core(&m_engine);
+        fill(core);
+        Intent again { u"again"_s, {} };
+        QVERIFY(!core.resolve(&again));
+    }
+
     void capabilities_are_listed_and_replaced_by_id()
     {
         NashiCore core(&m_engine);
         fill(core);
         core.add(capability(u"audio"_s, { u"volume"_s }));
-        QCOMPARE(core.capabilities().size(), 2);
-        QCOMPARE(core.describeCapabilities().size(), 2);
+        QCOMPARE(core.capabilities().size(), 3);
+        QCOMPARE(core.describeCapabilities().size(), 3);
     }
 };
 

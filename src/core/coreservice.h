@@ -28,6 +28,9 @@ public slots:
     // Une demande déjà comprise : { message, failed, opened, confirm, choices,
     // choiceKind } — voir NashiCore::request
     QVariantMap Run(const QString &kind, const QString &value, bool corrected, bool confirmed);
+    // « encore » et « mets plutôt 40 » : la demande précédente. { resolved,
+    // kind, value } ; resolved est faux si rien ne s'y rapporte
+    QVariantMap Resolve(const QString &kind, const QString &value);
     // Une phrase : { understood, reply, awaiting, opened, failed }
     QVariantMap Ask(const QString &text);
     // Oui ou non à la question en attente

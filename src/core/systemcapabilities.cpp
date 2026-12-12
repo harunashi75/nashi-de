@@ -6,6 +6,7 @@
 #include "controls/mediacontrol.h"
 #include "controls/networkcontrol.h"
 #include "controls/powercontrol.h"
+#include "controls/wifinetworks.h"
 #include "controls/workspacecontrol.h"
 #include "launchersearch.h"
 #include "thememanager.h"
@@ -20,6 +21,7 @@
 #include <QFileInfo>
 #include <QLocale>
 #include <QProcess>
+#include <QTimer>
 #include <QStandardPaths>
 #include <QUrl>
 
@@ -84,30 +86,55 @@ SystemCapabilities::SystemCapabilities(const Controls &controls)
 
 void SystemCapabilities::registerIn(NashiCore &core)
 {
-    const auto add = [&core, this](const QString &id, const QString &title, const QStringList &kinds,
-                                   ActionResult (SystemCapabilities::*run)(const Intent &)) {
+    using Run = ActionResult (SystemCapabilities::*)(const Intent &);
+    using Answer = QVariantList (SystemCapabilities::*)(const Intent &) const;
+    const auto add = [&core, this](const QString &id, const QString &title, const QStringList &kinds, Run run,
+                                   Answer answer = nullptr) {
         Capability capability;
         capability.id = id;
         capability.title = title;
         capability.kinds = kinds;
         capability.run = [this, run](const Intent &intent) { return (this->*run)(intent); };
+        if (answer)
+            capability.answer = [this, answer](const Intent &intent) { return (this->*answer)(intent); };
         core.add(capability);
     };
-    add(u"system.audio"_s, tr("Son"), { u"volume"_s, u"volume."_s, u"mute."_s }, &SystemCapabilities::audio);
-    add(u"system.display"_s, tr("Luminosité"), { u"brightness"_s, u"brightness."_s }, &SystemCapabilities::display);
-    add(u"system.network"_s, tr("Réseau"), { u"wifi"_s, u"wifi."_s }, &SystemCapabilities::network);
+    add(u"system.audio"_s, tr("Son"), { u"volume"_s, u"volume."_s, u"mute."_s }, &SystemCapabilities::audio,
+        &SystemCapabilities::answerAudio);
+    add(u"system.display"_s, tr("Luminosité"), { u"brightness"_s, u"brightness."_s }, &SystemCapabilities::display,
+        &SystemCapabilities::answerDisplay);
+    add(u"system.network"_s, tr("Réseau"), { u"wifi"_s, u"wifi."_s }, &SystemCapabilities::network,
+        &SystemCapabilities::answerNetwork);
     add(u"system.bluetooth"_s, tr("Bluetooth"), { u"bluetooth."_s }, &SystemCapabilities::bluetooth);
     add(u"system.theme"_s, tr("Thème et notifications"),
-        { u"theme."_s, u"accent"_s, u"dnd."_s }, &SystemCapabilities::theme);
-    add(u"system.media"_s, tr("Lecture"), { u"playpause"_s, u"media."_s }, &SystemCapabilities::media);
-    add(u"system.spaces"_s, tr("Espaces"), { u"newspace"_s, u"space.goto"_s }, &SystemCapabilities::spaces);
+        { u"theme."_s, u"accent"_s, u"dnd."_s }, &SystemCapabilities::theme,
+        &SystemCapabilities::answerTheme);
+    add(u"system.media"_s, tr("Lecture"), { u"playpause"_s, u"media."_s, u"cinema"_s, u"subtitles"_s },
+        &SystemCapabilities::media, &SystemCapabilities::answerMedia);
+    add(u"system.spaces"_s, tr("Espaces"), { u"newspace"_s, u"space.goto"_s }, &SystemCapabilities::spaces,
+        &SystemCapabilities::answerSpaces);
     add(u"system.files"_s, tr("Fichiers et dossiers"),
         { u"folder.open"_s, u"file.open"_s, u"file.path"_s, u"files.find"_s }, &SystemCapabilities::files);
     add(u"system.apps"_s, tr("Applications"), { u"app.open"_s, u"app.id"_s, u"app.close"_s, u"app.close.id"_s },
         &SystemCapabilities::apps);
     add(u"system.surface"_s, tr("Fenêtres (Nashi Spatial)"), { u"spatial."_s }, &SystemCapabilities::apps);
-    add(u"system.capture"_s, tr("Capture"), { u"capture"_s }, &SystemCapabilities::capture);
-    add(u"system.clock"_s, tr("Heure"), { u"time"_s }, &SystemCapabilities::clock);
+    add(u"system.capture"_s, tr("Capture"), { u"capture"_s }, &SystemCapabilities::capture,
+        &SystemCapabilities::answerCapture);
+    add(u"system.clock"_s, tr("Heure"), { u"time"_s }, &SystemCapabilities::clock, &SystemCapabilities::answerClock);
+
+    // « wifi » : chercher les réseaux avant de répondre
+    if (const Capability *network = core.find(u"wifi"_s)) {
+        Capability scanning = *network;
+        scanning.prepare = [this](const Intent &intent) {
+            if (intent.kind == "wifi"_L1 && m_controls.wifi)
+                m_controls.wifi->scan();
+        };
+        core.add(scanning);
+        if (m_controls.wifi)
+            core.watch(m_controls.wifi, &WifiNetworks::networksChanged);
+        core.watch(m_controls.network, &NetworkControl::wifiEnabledChanged);
+    }
+    core.watch(m_controls.media, &MediaControl::playerChanged);
 
     // Redémarrer ou éteindre ne part jamais sans accord ; toucher à la session
     // ou fermer une application sur une demande mal tapée non plus
@@ -140,14 +167,22 @@ ActionResult SystemCapabilities::audio(const Intent &intent)
     const QString kind = intent.kind;
     if (kind == "mute.on"_L1 || kind == "mute.off"_L1) {
         const bool mute = kind == "mute.on"_L1;
+        const bool was = m_controls.audio->muted();
         m_controls.audio->setMuted(mute);
-        return { mute ? tr("Son coupé.") : tr("Son réactivé.") };
+        ActionResult result { mute ? tr("Son coupé.") : tr("Son réactivé.") };
+        if (was != mute)
+            result.undoKind = mute ? u"mute.off"_s : u"mute.on"_s;
+        return result;
     }
+    const int before = m_controls.audio->volume();
     const int level = qBound(0, kind == "volume"_L1 ? intent.value.toInt()
         : m_controls.audio->volume() + (kind == "volume.up"_L1 ? Step : -Step), 100);
     m_controls.audio->setMuted(false);
     m_controls.audio->setVolume(level);
-    return { tr("Volume à %1 %.").arg(level) };
+    ActionResult result { tr("Volume à %1 %.").arg(level) };
+    result.undoKind = u"volume"_s;
+    result.undoValue = QString::number(before);
+    return result;
 }
 
 ActionResult SystemCapabilities::display(const Intent &intent)
@@ -155,10 +190,14 @@ ActionResult SystemCapabilities::display(const Intent &intent)
     if (!m_controls.display->brightnessAvailable())
         return failure(tr("Je ne peux pas régler la luminosité de cet écran."));
     const QString kind = intent.kind;
+    const int before = m_controls.display->brightness();
     const int level = qBound(5, kind == "brightness"_L1 ? intent.value.toInt()
         : m_controls.display->brightness() + (kind == "brightness.up"_L1 ? Step : -Step), 100);
     m_controls.display->setBrightness(level);
-    return { tr("Luminosité à %1 %.").arg(level) };
+    ActionResult result { tr("Luminosité à %1 %.").arg(level) };
+    result.undoKind = u"brightness"_s;
+    result.undoValue = QString::number(before);
+    return result;
 }
 
 ActionResult SystemCapabilities::network(const Intent &intent)
@@ -168,9 +207,19 @@ ActionResult SystemCapabilities::network(const Intent &intent)
         return failure(tr("Il n’y a pas de Wi-Fi sur cet ordinateur."));
     if (kind == "wifi"_L1)
         return { m_controls.network->wifiEnabled() ? tr("Le Wi-Fi est activé.") : tr("Le Wi-Fi est désactivé.") };
+    if (kind == "wifi.connect"_L1) {
+        if (!m_controls.wifi)
+            return failure(tr("Je ne peux pas me connecter à un réseau ici."));
+        m_controls.wifi->connectTo(intent.value);
+        return { tr("Connexion à « %1 ».").arg(intent.value) };
+    }
     const bool on = kind == "wifi.on"_L1;
+    const bool was = m_controls.network->wifiEnabled();
     m_controls.network->setWifiEnabled(on);
-    return { on ? tr("Wi-Fi activé.") : tr("Wi-Fi désactivé.") };
+    ActionResult result { on ? tr("Wi-Fi activé.") : tr("Wi-Fi désactivé.") };
+    if (was != on)
+        result.undoKind = on ? u"wifi.off"_s : u"wifi.on"_s;
+    return result;
 }
 
 ActionResult SystemCapabilities::bluetooth(const Intent &intent)
@@ -178,42 +227,74 @@ ActionResult SystemCapabilities::bluetooth(const Intent &intent)
     if (!m_controls.bluetooth->bluetoothAvailable())
         return failure(tr("Il n’y a pas de Bluetooth disponible."));
     const bool on = intent.kind == "bluetooth.on"_L1;
+    const bool was = m_controls.bluetooth->bluetoothEnabled();
     m_controls.bluetooth->setBluetoothEnabled(on);
-    return { on ? tr("Bluetooth activé.") : tr("Bluetooth désactivé.") };
+    ActionResult result { on ? tr("Bluetooth activé.") : tr("Bluetooth désactivé.") };
+    if (was != on)
+        result.undoKind = on ? u"bluetooth.off"_s : u"bluetooth.on"_s;
+    return result;
 }
 
 ActionResult SystemCapabilities::theme(const Intent &intent)
 {
     const QString kind = intent.kind;
-    if (kind == "theme.dark"_L1) {
-        m_controls.theme->setDarkMode();
-        return { tr("Mode sombre activé.") };
-    }
-    if (kind == "theme.light"_L1) {
-        m_controls.theme->setLightMode();
-        return { tr("Mode clair activé.") };
+    if (kind == "theme.dark"_L1 || kind == "theme.light"_L1) {
+        const QString before = m_controls.theme->mode();
+        const bool dark = kind == "theme.dark"_L1;
+        if (dark)
+            m_controls.theme->setDarkMode();
+        else
+            m_controls.theme->setLightMode();
+        ActionResult result { dark ? tr("Mode sombre activé.") : tr("Mode clair activé.") };
+        // Le mode automatique ne se rétablit pas par une demande
+        if (before == "dark"_L1 || before == "light"_L1)
+            result.undoKind = before == "dark"_L1 ? u"theme.dark"_s : u"theme.light"_s;
+        return result;
     }
     if (kind == "accent"_L1) {
+        const QString before = m_controls.theme->palette();
         m_controls.theme->setPalette(intent.value);
-        return { tr("Couleur d’accent changée.") };
+        ActionResult result { tr("Couleur d’accent changée.") };
+        result.undoKind = u"accent"_s;
+        result.undoValue = before;
+        return result;
     }
     const bool on = kind == "dnd.on"_L1;
+    const bool was = m_controls.theme->doNotDisturb();
     m_controls.theme->setDoNotDisturb(on);
-    return { on ? tr("Je ne laisse plus rien te déranger.") : tr("Les notifications reviennent.") };
+    ActionResult result { on ? tr("Je ne laisse plus rien te déranger.") : tr("Les notifications reviennent.") };
+    if (was != on)
+        result.undoKind = on ? u"dnd.off"_s : u"dnd.on"_s;
+    return result;
 }
 
 ActionResult SystemCapabilities::media(const Intent &intent)
 {
     const QString kind = intent.kind;
-    if (m_controls.media->player().value(u"name"_s).toString().isEmpty())
+    const QString player = m_controls.media->player().value(u"name"_s).toString();
+    if (kind == "cinema"_L1 || kind == "subtitles"_L1) {
+        if (player != "nashi_media"_L1)
+            return failure(tr("Aucune vidéo ouverte dans Nashi Media."));
+        if (kind == "cinema"_L1)
+            m_controls.media->toggleCinema();
+        else
+            m_controls.media->cycleSubtitles();
+        return { tr("C’est fait.") };
+    }
+    if (player.isEmpty())
         return failure(tr("Aucun lecteur en cours."));
-    if (kind == "playpause"_L1)
+    ActionResult result { tr("C’est fait.") };
+    if (kind == "playpause"_L1) {
         m_controls.media->playPause();
-    else if (kind == "media.next"_L1)
+        result.undoKind = u"playpause"_s;
+    } else if (kind == "media.next"_L1) {
         m_controls.media->next();
-    else
+        result.undoKind = u"media.previous"_s;
+    } else {
         m_controls.media->previous();
-    return { tr("C’est fait.") };
+        result.undoKind = u"media.next"_s;
+    }
+    return result;
 }
 
 ActionResult SystemCapabilities::session(const Intent &intent)
@@ -300,9 +381,127 @@ ActionResult SystemCapabilities::capture(const Intent &intent)
     const QStringList arguments = value == "region"_L1 ? QStringList { u"-r"_s }
         : value == "window"_L1 ? QStringList { u"-u"_s } : QStringList { u"-b"_s, u"-f"_s };
     const QString shot = QStandardPaths::findExecutable(u"nashi-shot"_s);
-    if (shot.isEmpty() || !QProcess::startDetached(shot, arguments))
+    if (shot.isEmpty())
         return failure(tr("Nashi Capture est introuvable."));
+    // Laisse la barre se refermer : elle ne doit pas être dans l'image
+    QTimer::singleShot(450, [shot, arguments] { QProcess::startDetached(shot, arguments); });
     return { tr("Capture lancée."), {}, true };
+}
+
+namespace {
+
+// Une ligne de réponse de la barre « Demande »
+QVariantMap row(const QString &glyph, const QString &title, const QString &subtitle,
+                const QString &kind = {}, const QString &value = {}, const QString &ui = {})
+{
+    return { { u"glyph"_s, glyph }, { u"title"_s, title }, { u"subtitle"_s, subtitle },
+             { u"kind"_s, kind }, { u"value"_s, value }, { u"ui"_s, ui } };
+}
+
+}
+
+QVariantList SystemCapabilities::answerAudio(const Intent &intent) const
+{
+    if (intent.kind != "volume"_L1)
+        return {};
+    return { row(u"action-run"_s, tr("Mettre le volume à %1 %").arg(intent.value), tr("Demande"), intent.kind, intent.value) };
+}
+
+QVariantList SystemCapabilities::answerDisplay(const Intent &intent) const
+{
+    if (intent.kind != "brightness"_L1)
+        return {};
+    return { row(u"action-run"_s, tr("Mettre la luminosité à %1 %").arg(intent.value), tr("Demande"), intent.kind, intent.value) };
+}
+
+QVariantList SystemCapabilities::answerTheme(const Intent &intent) const
+{
+    if (intent.kind != "accent"_L1)
+        return {};
+    const QHash<QString, QString> names {
+        { u"lilac"_s, tr("Lilas") }, { u"mint"_s, tr("Menthe") }, { u"rose"_s, tr("Rose") },
+        { u"sky"_s, tr("Ciel") }, { u"sun"_s, tr("Soleil") },
+    };
+    return { row(u"action-run"_s, tr("Changer l’accent : %1").arg(names.value(intent.value, intent.value)),
+                 tr("Demande"), intent.kind, intent.value) };
+}
+
+QVariantList SystemCapabilities::answerSpaces(const Intent &intent) const
+{
+    if (intent.kind != "newspace"_L1)
+        return {};
+    return { row(u"action-run"_s, intent.value.isEmpty() ? tr("Créer un espace") : tr("Créer l’espace « %1 »").arg(intent.value),
+                 tr("Demande"), intent.kind, intent.value) };
+}
+
+QVariantList SystemCapabilities::answerClock(const Intent &) const
+{
+    const QDateTime now = QDateTime::currentDateTime();
+    return { row(u"app-calendar"_s, tr("Il est %1").arg(QLocale().toString(now.time(), u"HH:mm"_s)),
+                 QLocale().toString(now.date(), tr("dddd d MMMM"))) };
+}
+
+QVariantList SystemCapabilities::answerNetwork(const Intent &intent) const
+{
+    if (intent.kind != "wifi"_L1)
+        return {};
+    if (!m_controls.network->wifiAvailable())
+        return { row(u"shell-offline"_s, tr("Pas de Wi-Fi sur cet ordinateur"), tr("Réseau")) };
+    const bool enabled = m_controls.network->wifiEnabled();
+    QVariantList rows { row(enabled ? u"shell-wifi"_s : u"shell-offline"_s,
+                            enabled ? tr("Désactiver le Wi-Fi") : tr("Activer le Wi-Fi"), tr("Réseau"),
+                            enabled ? u"wifi.off"_s : u"wifi.on"_s) };
+    if (enabled && m_controls.wifi) {
+        const QVariantList networks = m_controls.wifi->networks();
+        for (int i = 0; i < networks.size() && i < 5; ++i) {
+            const QVariantMap network = networks.at(i).toMap();
+            const QString ssid = network.value(u"ssid"_s).toString();
+            const bool active = network.value(u"active"_s).toBool();
+            const bool direct = network.value(u"known"_s).toBool() || !network.value(u"secured"_s).toBool();
+            const QString subtitle = active ? tr("Connecté") : direct ? tr("Se connecter") : tr("Mot de passe requis");
+            // Le mot de passe se tape dans Pulse
+            rows.append(active ? row(u"shell-wifi"_s, ssid, subtitle)
+                : direct ? row(u"shell-wifi"_s, ssid, subtitle, u"wifi.connect"_s, ssid)
+                : row(u"shell-wifi"_s, ssid, subtitle, {}, {}, u"pulse"_s));
+        }
+    }
+    return rows;
+}
+
+QVariantList SystemCapabilities::answerMedia(const Intent &intent) const
+{
+    const QVariantMap player = m_controls.media->player();
+    const QString name = player.value(u"name"_s).toString();
+    const QString title = player.value(u"title"_s).toString();
+    if (intent.kind == "playpause"_L1) {
+        if (name.isEmpty())
+            return { row(u"app-media"_s, tr("Aucun lecteur en cours"), tr("Lecture")) };
+        return { row(u"app-media"_s, player.value(u"playing"_s).toBool() ? tr("Mettre en pause") : tr("Reprendre la lecture"),
+                     title.isEmpty() ? name : title, intent.kind) };
+    }
+    if (intent.kind != "cinema"_L1 && intent.kind != "subtitles"_L1)
+        return {};
+    if (name != "nashi_media"_L1)
+        return { row(u"app-media"_s, tr("Aucune vidéo ouverte dans Nashi Media"), tr("Vidéo")) };
+    return { row(u"app-media"_s, intent.kind == "cinema"_L1 ? tr("Regarder en plein écran") : tr("Changer les sous-titres"),
+                 title.isEmpty() ? tr("Vidéo") : title, intent.kind) };
+}
+
+QVariantList SystemCapabilities::answerCapture(const Intent &intent) const
+{
+    QList<std::pair<QString, QString>> choices {
+        { u"screen"_s, tr("Capturer l’écran maintenant") },
+        { u"region"_s, tr("Capturer une zone") },
+        { u"window"_s, tr("Capturer une fenêtre") },
+    };
+    // Le mode demandé d'abord
+    std::stable_sort(choices.begin(), choices.end(), [&intent](const auto &a, const auto &b) {
+        return (a.first == intent.value) > (b.first == intent.value);
+    });
+    QVariantList rows;
+    for (const auto &[mode, title] : std::as_const(choices))
+        rows.append(row(u"app-shot"_s, title, tr("Capture"), u"capture"_s, mode));
+    return rows;
 }
 
 ActionResult SystemCapabilities::clock(const Intent &)

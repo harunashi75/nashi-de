@@ -43,3 +43,19 @@ ActionResult CoreClient::call(const Intent &intent, bool confirmed)
     }
     return result;
 }
+
+bool CoreClient::resolve(Intent *intent)
+{
+    auto message = QDBusMessage::createMethodCall(u"org.nashi.Core"_s, u"/org/nashi/Core"_s,
+        u"org.nashi.Core"_s, u"Resolve"_s);
+    message << intent->kind << intent->value;
+    const QDBusMessage reply = QDBusConnection::sessionBus().call(message, QDBus::Block, 3000);
+    if (reply.type() != QDBusMessage::ReplyMessage)
+        return false;
+    const auto map = unpack<QVariantMap>(reply.arguments().value(0));
+    if (!map.value(u"resolved"_s).toBool())
+        return false;
+    intent->kind = map.value(u"kind"_s).toString();
+    intent->value = map.value(u"value"_s).toString();
+    return true;
+}

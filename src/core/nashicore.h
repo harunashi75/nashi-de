@@ -24,6 +24,8 @@ class NashiCore : public QObject, public Actions
     Q_OBJECT
     // « idle » ; « awaiting » : une confirmation ou un choix est attendu
     Q_PROPERTY(QString state READ state NOTIFY stateChanged)
+    // Change quand une donnée des réponses change (voir watch)
+    Q_PROPERTY(int revision READ revision NOTIFY revisionChanged)
 
 public:
     explicit NashiCore(const IntentEngine *engine, QObject *parent = nullptr);
@@ -32,6 +34,28 @@ public:
     const QList<Capability> &capabilities() const { return m_capabilities; }
     const Capability *find(const QString &kind) const;
     QString state() const { return m_pending.active() ? QStringLiteral("awaiting") : QStringLiteral("idle"); }
+
+    int revision() const { return m_revision; }
+
+    // « encore » et « mets plutôt 40 » deviennent la demande précédente. Faux
+    // si rien ne s'y rapporte ; les autres demandes restent telles quelles
+    bool resolve(Intent *intent) override;
+    // Défait la dernière action qui peut l'être
+    ActionResult undo();
+    // Ce qui serait défait (sa réponse d'origine), vide s'il n'y a rien
+    QString lastUndoable() const { return m_undo.isEmpty() ? QString() : m_undo.last().label; }
+
+    // Les réponses affichées pour une demande comprise : voir Capability::answer.
+    // « confirm » est vrai pour une ligne dont la demande exige un oui
+    Q_INVOKABLE QVariantList answers(const QString &kind, const QString &value = {}) const;
+    // À appeler quand la demande apparaît : la capacité va chercher ce qu'il lui faut
+    Q_INVOKABLE void prepare(const QString &kind, const QString &value = {}) const;
+    // Les réponses changent avec ce signal de la source
+    template<typename Source, typename Signal>
+    void watch(const Source *source, Signal signal)
+    {
+        connect(source, signal, this, &NashiCore::touch);
+    }
 
     // Une demande déjà comprise (Actions : Airi, barre « Demande »)
     ActionResult run(const Intent &intent) override { return execute(intent, false); }
@@ -56,6 +80,10 @@ signals:
     // Une demande vient d'être traitée : ok est faux si elle a échoué
     void responded(const QString &kind, bool ok, const QString &message);
     void stateChanged();
+    void revisionChanged();
+
+private slots:
+    void touch();
 
 private:
     struct Pending {
@@ -74,6 +102,13 @@ private:
     Pending m_pending;
     // Dernière demande, pour « encore » et « mets plutôt 40 »
     Intent m_last;
+    int m_revision = 0;
+    struct Undo {
+        QString label;
+        Intent intent;
+    };
+    QList<Undo> m_undo;
+    bool m_undoing = false;
 };
 
 }

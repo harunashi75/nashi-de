@@ -101,6 +101,9 @@ private slots:
         QTest::newRow("éteindre le son") << u"éteins le son"_s << u"mute.on:"_s;
         QTest::newRow("éteindre le pc") << u"éteins l’ordinateur"_s << u"session.poweroff:"_s;
         QTest::newRow("contexte") << u"mets plutôt 40"_s << u"again.value:40"_s;
+        QTest::newRow("annuler") << u"annule"_s << u"undo:"_s;
+        QTest::newRow("annuler ça") << u"annule ça"_s << u"undo:"_s;
+        QTest::newRow("défaire") << u"défais"_s << u"undo:"_s;
         QTest::newRow("saluer et demander") << u"Bonjour, comment ça va ?"_s << u"greet: talk.how:"_s;
         QTest::newRow("fatigue") << u"je suis très fatiguée"_s << u"talk.tired:"_s;
         QTest::newRow("détresse") << u"franchement j'ai envie de mourir, voilà"_s << u"talk.crisis:"_s;

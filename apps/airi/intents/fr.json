@@ -376,6 +376,10 @@
    "pattern": "encore|recommence|refais(?: le)?"
   },
   {
+   "kind": "undo",
+   "pattern": "annule(?: (?:ca|cela|tout ca|la derniere (?:action|demande|chose)))?|defais(?: (?:ca|cela))?|reviens en arriere|rollback"
+  },
+  {
    "kind": "again.value",
    "pattern": "(?:(?:{set}) +)?(?:plutot +)?(?:a +)?(?P<value>\\d{1,3}) ?%?(?: plutot)?"
   },

@@ -3011,4 +3011,541 @@
         <translation>Games</translation>
     </message>
 </context>
+<context>
+    <name>SystemCapabilities</name>
+    <message>
+        <source>Son</source>
+        <translation>Sound</translation>
+    </message>
+    <message>
+        <source>Luminosité</source>
+        <translation>Brightness</translation>
+    </message>
+    <message>
+        <source>Réseau</source>
+        <translation>Network</translation>
+    </message>
+    <message>
+        <source>Bluetooth</source>
+        <translation>Bluetooth</translation>
+    </message>
+    <message>
+        <source>Thème et notifications</source>
+        <translation>Theme and notifications</translation>
+    </message>
+    <message>
+        <source>Lecture</source>
+        <translation>Playback</translation>
+    </message>
+    <message>
+        <source>Espaces</source>
+        <translation>Spaces</translation>
+    </message>
+    <message>
+        <source>Fichiers et dossiers</source>
+        <translation>Files and folders</translation>
+    </message>
+    <message>
+        <source>Applications</source>
+        <translation>Applications</translation>
+    </message>
+    <message>
+        <source>Fenêtres (Nashi Spatial)</source>
+        <translation>Windows (Nashi Spatial)</translation>
+    </message>
+    <message>
+        <source>Capture</source>
+        <translation>Screenshot</translation>
+    </message>
+    <message>
+        <source>Heure</source>
+        <translation>Time</translation>
+    </message>
+    <message>
+        <source>Session</source>
+        <translation>Session</translation>
+    </message>
+    <message>
+        <source>Redémarrer l’ordinateur ? (oui / non)</source>
+        <translation>Restart the computer? (yes / no)</translation>
+    </message>
+    <message>
+        <source>Éteindre l’ordinateur ? (oui / non)</source>
+        <translation>Shut down the computer? (yes / no)</translation>
+    </message>
+    <message>
+        <source>Tu veux bien toucher à la session ? (oui / non)</source>
+        <translation>Do you really want to act on the session? (yes / no)</translation>
+    </message>
+    <message>
+        <source>Fermer « %1 » ? (oui / non)</source>
+        <translation>Close “%1”? (yes / no)</translation>
+    </message>
+    <message>
+        <source>Son coupé.</source>
+        <translation>Sound muted.</translation>
+    </message>
+    <message>
+        <source>Son réactivé.</source>
+        <translation>Sound back on.</translation>
+    </message>
+    <message>
+        <source>Volume à %1 %.</source>
+        <translation>Volume at %1%.</translation>
+    </message>
+    <message>
+        <source>Je ne peux pas régler la luminosité de cet écran.</source>
+        <translation>I can't change this screen's brightness.</translation>
+    </message>
+    <message>
+        <source>Luminosité à %1 %.</source>
+        <translation>Brightness at %1%.</translation>
+    </message>
+    <message>
+        <source>Il n’y a pas de Wi-Fi sur cet ordinateur.</source>
+        <translation>This computer has no Wi-Fi.</translation>
+    </message>
+    <message>
+        <source>Le Wi-Fi est activé.</source>
+        <translation>Wi-Fi is on.</translation>
+    </message>
+    <message>
+        <source>Le Wi-Fi est désactivé.</source>
+        <translation>Wi-Fi is off.</translation>
+    </message>
+    <message>
+        <source>Je ne peux pas me connecter à un réseau ici.</source>
+        <translation>I can't connect to a network here.</translation>
+    </message>
+    <message>
+        <source>Connexion à « %1 ».</source>
+        <translation>Connecting to “%1”.</translation>
+    </message>
+    <message>
+        <source>Wi-Fi activé.</source>
+        <translation>Wi-Fi turned on.</translation>
+    </message>
+    <message>
+        <source>Wi-Fi désactivé.</source>
+        <translation>Wi-Fi turned off.</translation>
+    </message>
+    <message>
+        <source>Il n’y a pas de Bluetooth disponible.</source>
+        <translation>No Bluetooth available.</translation>
+    </message>
+    <message>
+        <source>Bluetooth activé.</source>
+        <translation>Bluetooth turned on.</translation>
+    </message>
+    <message>
+        <source>Bluetooth désactivé.</source>
+        <translation>Bluetooth turned off.</translation>
+    </message>
+    <message>
+        <source>Mode sombre activé.</source>
+        <translation>Dark mode on.</translation>
+    </message>
+    <message>
+        <source>Mode clair activé.</source>
+        <translation>Light mode on.</translation>
+    </message>
+    <message>
+        <source>Couleur d’accent changée.</source>
+        <translation>Accent colour changed.</translation>
+    </message>
+    <message>
+        <source>Je ne laisse plus rien te déranger.</source>
+        <translation>Nothing will disturb you now.</translation>
+    </message>
+    <message>
+        <source>Les notifications reviennent.</source>
+        <translation>Notifications are back.</translation>
+    </message>
+    <message>
+        <source>Aucune vidéo ouverte dans Nashi Media.</source>
+        <translation>No video is open in Nashi Media.</translation>
+    </message>
+    <message>
+        <source>C’est fait.</source>
+        <translation>Done.</translation>
+    </message>
+    <message>
+        <source>Aucun lecteur en cours.</source>
+        <translation>No active player.</translation>
+    </message>
+    <message>
+        <source>Le système ne me permet pas de le faire.</source>
+        <translation>The system won't let me do that.</translation>
+    </message>
+    <message>
+        <source>Session verrouillée.</source>
+        <translation>Session locked.</translation>
+    </message>
+    <message>
+        <source>Mise en veille.</source>
+        <translation>Going to sleep.</translation>
+    </message>
+    <message>
+        <source>À tout de suite !</source>
+        <translation>See you in a moment!</translation>
+    </message>
+    <message>
+        <source>Espace créé.</source>
+        <translation>Space created.</translation>
+    </message>
+    <message>
+        <source>Direction « %1 ».</source>
+        <translation>Heading to “%1”.</translation>
+    </message>
+    <message>
+        <source>Je ne trouve pas d’espace « %1 ».</source>
+        <translation>I can't find a space called “%1”.</translation>
+    </message>
+    <message>
+        <source>Impossible d’ouvrir %1.</source>
+        <translation>Could not open %1.</translation>
+    </message>
+    <message>
+        <source>J’ouvre %1.</source>
+        <translation>Opening %1.</translation>
+    </message>
+    <message>
+        <source>Nashi Capture est introuvable.</source>
+        <translation>Nashi Shot was not found.</translation>
+    </message>
+    <message>
+        <source>Capture lancée.</source>
+        <translation>Screenshot started.</translation>
+    </message>
+    <message>
+        <source>Mettre le volume à %1 %</source>
+        <translation>Set the volume to %1%</translation>
+    </message>
+    <message>
+        <source>Demande</source>
+        <translation>Request</translation>
+    </message>
+    <message>
+        <source>Mettre la luminosité à %1 %</source>
+        <translation>Set the brightness to %1%</translation>
+    </message>
+    <message>
+        <source>Lilas</source>
+        <translation>Lilac</translation>
+    </message>
+    <message>
+        <source>Menthe</source>
+        <translation>Mint</translation>
+    </message>
+    <message>
+        <source>Rose</source>
+        <translation>Rose</translation>
+    </message>
+    <message>
+        <source>Ciel</source>
+        <translation>Sky</translation>
+    </message>
+    <message>
+        <source>Soleil</source>
+        <translation>Sun</translation>
+    </message>
+    <message>
+        <source>Changer l’accent : %1</source>
+        <translation>Change the accent: %1</translation>
+    </message>
+    <message>
+        <source>Créer un espace</source>
+        <translation>Create a space</translation>
+    </message>
+    <message>
+        <source>Créer l’espace « %1 »</source>
+        <translation>Create the “%1” space</translation>
+    </message>
+    <message>
+        <source>Il est %1</source>
+        <translation>It is %1</translation>
+    </message>
+    <message>
+        <source>dddd d MMMM</source>
+        <translation>dddd, MMMM d</translation>
+    </message>
+    <message>
+        <source>Pas de Wi-Fi sur cet ordinateur</source>
+        <translation>No Wi-Fi on this computer</translation>
+    </message>
+    <message>
+        <source>Désactiver le Wi-Fi</source>
+        <translation>Turn off Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Activer le Wi-Fi</source>
+        <translation>Turn on Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Connecté</source>
+        <translation>Connected</translation>
+    </message>
+    <message>
+        <source>Se connecter</source>
+        <translation>Connect</translation>
+    </message>
+    <message>
+        <source>Mot de passe requis</source>
+        <translation>Password required</translation>
+    </message>
+    <message>
+        <source>Aucun lecteur en cours</source>
+        <translation>No player running</translation>
+    </message>
+    <message>
+        <source>Mettre en pause</source>
+        <translation>Pause</translation>
+    </message>
+    <message>
+        <source>Reprendre la lecture</source>
+        <translation>Resume playback</translation>
+    </message>
+    <message>
+        <source>Aucune vidéo ouverte dans Nashi Media</source>
+        <translation>No video open in Nashi Media</translation>
+    </message>
+    <message>
+        <source>Vidéo</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <source>Regarder en plein écran</source>
+        <translation>Watch in full screen</translation>
+    </message>
+    <message>
+        <source>Changer les sous-titres</source>
+        <translation>Change subtitles</translation>
+    </message>
+    <message>
+        <source>Capturer l’écran maintenant</source>
+        <translation>Capture the screen now</translation>
+    </message>
+    <message>
+        <source>Capturer une zone</source>
+        <translation>Capture an area</translation>
+    </message>
+    <message>
+        <source>Capturer une fenêtre</source>
+        <translation>Capture a window</translation>
+    </message>
+    <message>
+        <source>Il est %1, nous sommes %2.</source>
+        <translation>It's %1, %2.</translation>
+    </message>
+    <message>
+        <source>Je ne trouve plus cette application.</source>
+        <translation>I can't find that application any more.</translation>
+    </message>
+    <message>
+        <source>Je ne trouve pas d’application « %1 ».</source>
+        <translation>I can't find an application called “%1”.</translation>
+    </message>
+    <message>
+        <source>Plusieurs applications correspondent. Laquelle ?</source>
+        <translation>Several applications match. Which one?</translation>
+    </message>
+    <message>
+        <source>Je ne vois pas « %1 » parmi les applications ouvertes.</source>
+        <translation>I don’t see “%1” among the open apps.</translation>
+    </message>
+    <message>
+        <source>Je n’ai pas pu la fermer.</source>
+        <translation>I could not close it.</translation>
+    </message>
+    <message>
+        <source>Je ferme %1.</source>
+        <translation>Closing %1.</translation>
+    </message>
+    <message>
+        <source>Je ne sais pas encore mettre une application en hibernation.</source>
+        <translation>I can’t hibernate an application yet.</translation>
+    </message>
+    <message>
+        <source>Le bureau Nashi ne répond pas : je ne vois pas les fenêtres.</source>
+        <translation>The Nashi desktop is not answering: I cannot see the windows.</translation>
+    </message>
+    <message>
+        <source>Pour ça, active Nashi Spatial (Meta+Maj+E).</source>
+        <translation>For that, turn on Nashi Spatial (Meta+Shift+E).</translation>
+    </message>
+    <message>
+        <source>Je ne peux pas : disposition verrouillée, limite atteinte ou fenêtre non disposée.</source>
+        <translation>I can’t: the layout is locked, the limit is reached or the window isn’t arranged.</translation>
+    </message>
+    <message>
+        <source>Je ne vois pas cette application parmi les applications ouvertes.</source>
+        <translation>I don’t see that application among the open ones.</translation>
+    </message>
+    <message>
+        <source>Aucun fichier trouvé pour « %1 ».</source>
+        <translation>No file found for “%1”.</translation>
+    </message>
+    <message>
+        <source>Plusieurs fichiers correspondent. Lequel ?</source>
+        <translation>Several files match. Which one?</translation>
+    </message>
+    <message>
+        <source>%1 est un programme : je t’ouvre seulement son dossier.</source>
+        <translation>%1 is a program: I only opened its folder.</translation>
+    </message>
+    <message>
+        <source>Voici ce que j’ai trouvé :</source>
+        <translation>Here's what I found:</translation>
+    </message>
+</context>
+<context>
+    <name>DesktopCapabilities</name>
+    <message>
+        <source>Agenda</source>
+        <translation>Calendar</translation>
+    </message>
+    <message>
+        <source>Système</source>
+        <translation>System</translation>
+    </message>
+    <message>
+        <source>Processus</source>
+        <translation>Processes</translation>
+    </message>
+    <message>
+        <source>Terminer ce processus ? (oui / non)</source>
+        <translation>End this process? (yes / no)</translation>
+    </message>
+    <message>
+        <source>Processus terminé.</source>
+        <translation>Process ended.</translation>
+    </message>
+    <message>
+        <source>Je ne peux pas terminer ce processus.</source>
+        <translation>I can't end this process.</translation>
+    </message>
+    <message>
+        <source>PDF</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>Archives</source>
+        <translation>Archives</translation>
+    </message>
+    <message>
+        <source>Rien de prévu aujourd’hui</source>
+        <translation>Nothing planned today</translation>
+    </message>
+    <message>
+        <source>Aujourd’hui · toute la journée</source>
+        <translation>Today · all day</translation>
+    </message>
+    <message>
+        <source>Aujourd’hui · %1</source>
+        <translation>Today · %1</translation>
+    </message>
+    <message>
+        <source>Mesure en cours…</source>
+        <translation>Measuring…</translation>
+    </message>
+    <message>
+        <source>%1 utilise le plus : %2 %</source>
+        <translation>%1 uses the most: %2 %</translation>
+    </message>
+    <message>
+        <source>Ouvrir le Moniteur</source>
+        <translation>Open Monitor</translation>
+    </message>
+    <message>
+        <source>Terminer %1</source>
+        <translation>Quit %1</translation>
+    </message>
+    <message>
+        <source>Aucun PDF ouvert</source>
+        <translation>No PDF open</translation>
+    </message>
+    <message>
+        <source>Aller à la page %1 de %2</source>
+        <translation>Go to page %1 of %2</translation>
+    </message>
+    <message>
+        <source>Chercher « %1 » dans %2</source>
+        <translation>Search “%1” in %2</translation>
+    </message>
+    <message>
+        <source>Aucun PDF ouvert.</source>
+        <translation>No PDF is open.</translation>
+    </message>
+    <message>
+        <source>Page %1.</source>
+        <translation>Page %1.</translation>
+    </message>
+    <message>
+        <source>Je cherche « %1 ».</source>
+        <translation>Searching for “%1”.</translation>
+    </message>
+    <message>
+        <source>Extraire %1 ici</source>
+        <translation>Extract %1 here</translation>
+    </message>
+    <message>
+        <source>Recherche de l’archive…</source>
+        <translation>Looking for the archive…</translation>
+    </message>
+    <message>
+        <source>Aucune archive nommée « %1 »</source>
+        <translation>No archive named “%1”</translation>
+    </message>
+    <message>
+        <source>Archive</source>
+        <translation>Archive</translation>
+    </message>
+    <message>
+        <source>J’extrais l’archive.</source>
+        <translation>Extracting the archive.</translation>
+    </message>
+    <message>
+        <source>Dis-moi laquelle : passe par la barre « Demande » pour choisir l’archive.</source>
+        <translation>Tell me which one: use the Ask bar to pick the archive.</translation>
+    </message>
+</context>
+<context>
+    <name>Core::NashiCore</name>
+    <message>
+        <source>Tu veux bien que je le fasse ? (oui / non)</source>
+        <translation>Do you want me to do it? (yes / no)</translation>
+    </message>
+    <message>
+        <source>Pour ça, passe par la barre « Demande » : je ne sais pas encore le faire ici.</source>
+        <translation>Use the ask bar for that: I can't do it here yet.</translation>
+    </message>
+    <message>
+        <source>D’accord, j’annule.</source>
+        <translation>Okay, cancelled.</translation>
+    </message>
+    <message>
+        <source>Je ne sais pas à quoi tu fais référence.</source>
+        <translation>I don't know what you're referring to.</translation>
+    </message>
+    <message>
+        <source>Contexte</source>
+        <translation>Context</translation>
+    </message>
+    <message>
+        <source>Annuler : %1</source>
+        <translation>Undo: %1</translation>
+    </message>
+    <message>
+        <source>Rien à annuler</source>
+        <translation>Nothing to undo</translation>
+    </message>
+    <message>
+        <source>Je n’ai rien à annuler.</source>
+        <translation>I have nothing to undo.</translation>
+    </message>
+    <message>
+        <source>C’est annulé. %1</source>
+        <translation>Undone. %1</translation>
+    </message>
+</context>
 </TS>

@@ -352,6 +352,10 @@
    "pattern": "again|once more"
   },
   {
+   "kind": "undo",
+   "pattern": "undo(?: (?:that|it))?|cancel (?:that|it)|revert(?: (?:that|it))?|take that back|go back"
+  },
+  {
    "kind": "greet",
    "pattern": "(?:hello|hi|hey)(?: +airi)?"
   },

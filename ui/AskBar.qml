@@ -47,7 +47,11 @@ Item {
     property string pendingAction: ""
     property bool copied: false
     // Demande comprise (« volume 30 », « cpu », « page 3 »…), ou null
-    readonly property var intent: searching ? IntentEngine.parse(query) : null
+    // (« annule » répond non à une question d'Airi, il ne défait rien)
+    readonly property var intent: {
+        const parsed = searching ? IntentEngine.parse(query) : null
+        return parsed && parsed.kind === "undo" && AiriRemote.awaiting ? null : parsed
+    }
     // Ses réponses, une ligne chacune : glyph, title, subtitle, run(), confirm
     // Ce que la barre ne sait pas faire elle-même mais qu'Airi comprend,
     // ou la réponse à une question d'Airi
@@ -224,139 +228,22 @@ Item {
         return { glyph: glyph, title: title, subtitle: subtitle, run: run, confirm: confirm === true }
     }
 
-    // Archives parmi les fichiers trouvés (« extrais icones »)
-    function isArchive(name) {
-        return /\.(zip|tar|tar\.(gz|xz|bz2|zst)|tgz|txz|tbz2|7z|rar|gz|xz|bz2|zst)$/i.test(name)
+    // Les réponses de la demande comprise : Nashi Core les compose (une ligne
+    // pour une valeur à régler, plusieurs pour un agenda ou des réseaux) et
+    // exécute celle qu'on choisit
+    function buildIntentRows() {
+        // Relu quand une donnée de la réponse change
+        const revision = NashiCore.revision
+        return NashiCore.answers(intent.kind, String(intent.value ?? "")).map(answer => row(
+            answer.glyph, answer.title, answer.subtitle, () => runCoreAnswer(answer), answer.confirm))
     }
 
-    // Les réponses de la demande comprise : une ligne pour une valeur à
-    // régler, plusieurs pour un agenda ou une liste de réseaux
-    function buildIntentRows() {
-        const demand = qsTr("Demande")
-        const done = () => closeRequested()
-        const value = intent.value
-        switch (intent.kind) {
-        case "newspace":
-            return [row("action-run", value !== "" ? qsTr("Créer l’espace « %1 »").arg(value)
-                                                  : qsTr("Créer un espace"), demand,
-                        () => { NashiCore.request("newspace", String(value)); done() })]
-        case "volume":
-            return [row("action-run", qsTr("Mettre le volume à %1 %").arg(value), demand, () => {
-                NashiCore.request("volume", String(value))
-                done()
-            })]
-        case "brightness":
-            return [row("action-run", qsTr("Mettre la luminosité à %1 %").arg(value), demand,
-                        () => { NashiCore.request("brightness", String(value)); done() })]
-        case "accent":
-            return [row("action-run", qsTr("Changer l’accent : %1").arg(Theme.accentNames[value]), demand,
-                        () => { NashiCore.request("accent", String(value)); done() })]
-        case "time": {
-            const now = new Date()
-            return [row("app-calendar", qsTr("Il est %1").arg(Qt.formatTime(now, "HH:mm")),
-                        now.toLocaleDateString(Qt.locale(), qsTr("dddd d MMMM")), done)]
-        }
-        case "agenda": {
-            const open = () => { AppLauncher.launch("org.nashi.Calendar"); done() }
-            const events = HomeInfo.todayEvents.slice(0, 5)
-            if (events.length === 0)
-                return [row("app-calendar", qsTr("Rien de prévu aujourd’hui"), qsTr("Agenda"), open)]
-            return events.map(event => row("app-calendar", event.title,
-                event.time !== "" ? qsTr("Aujourd’hui · %1").arg(event.time)
-                                  : qsTr("Aujourd’hui · toute la journée"), open))
-        }
-        case "system": {
-            if (BusyProcess.name === "")
-                return [row("app-monitor", qsTr("Mesure en cours…"), qsTr("Système"), done)]
-            const rows = [row("app-monitor",
-                qsTr("%1 utilise le plus : %2 %").arg(BusyProcess.name).arg(Math.round(BusyProcess.cpu)),
-                qsTr("Ouvrir le Moniteur"), () => { AppLauncher.launch("org.nashi.Monitor"); done() })]
-            if (BusyProcess.canTerminate)
-                rows.push(row("action-warning", qsTr("Terminer %1").arg(BusyProcess.name), qsTr("Système"),
-                              () => { BusyProcess.terminate(); done() }, true))
-            return rows
-        }
-        case "wifi": {
-            if (!NetworkControl.wifiAvailable)
-                return [row("shell-offline", qsTr("Pas de Wi-Fi sur cet ordinateur"), qsTr("Réseau"), done)]
-            const rows = [row(NetworkControl.wifiEnabled ? "shell-wifi" : "shell-offline",
-                NetworkControl.wifiEnabled ? qsTr("Désactiver le Wi-Fi") : qsTr("Activer le Wi-Fi"),
-                qsTr("Réseau"), () => { NetworkControl.toggleWifi(); done() })]
-            if (NetworkControl.wifiEnabled) {
-                WifiNetworks.networks.slice(0, 5).forEach(network => rows.push(row(
-                    "shell-wifi", network.ssid,
-                    network.active ? qsTr("Connecté")
-                        : network.known || !network.secured ? qsTr("Se connecter")
-                        : qsTr("Mot de passe requis"),
-                    () => {
-                        if (network.active) {
-                            done()
-                        } else if (network.known || !network.secured) {
-                            WifiNetworks.connectTo(network.ssid)
-                            done()
-                        } else {
-                            // Le mot de passe se tape dans Pulse
-                            pulseRequested()
-                        }
-                    })))
-            }
-            return rows
-        }
-        case "playpause": {
-            const player = MediaControl.player
-            if (!player.name)
-                return [row("app-media", qsTr("Aucun lecteur en cours"), qsTr("Lecture"), done)]
-            return [row("app-media", player.playing ? qsTr("Mettre en pause") : qsTr("Reprendre la lecture"),
-                        player.title || player.name, () => { MediaControl.playPause(); done() })]
-        }
-        case "cinema":
-        case "subtitles": {
-            const player = MediaControl.player
-            const cinema = intent.kind === "cinema"
-            if (player.name !== "nashi_media")
-                return [row("app-media", qsTr("Aucune vidéo ouverte dans Nashi Media"), qsTr("Vidéo"), done)]
-            return [row("app-media", cinema ? qsTr("Regarder en plein écran") : qsTr("Changer les sous-titres"),
-                        player.title || qsTr("Vidéo"), () => {
-                if (cinema)
-                    MediaControl.toggleCinema()
-                else
-                    MediaControl.cycleSubtitles()
-                done()
-            })]
-        }
-        case "pdfpage":
-        case "pdfsearch": {
-            if (AppRemote.pdfName === "")
-                return [row("app-pdf", qsTr("Aucun PDF ouvert"), qsTr("PDF"), done)]
-            if (intent.kind === "pdfpage") {
-                const page = AppRemote.pdfPages > 0 ? Math.max(1, Math.min(AppRemote.pdfPages, value)) : value
-                return [row("app-pdf", qsTr("Aller à la page %1 de %2").arg(page).arg(AppRemote.pdfName),
-                            qsTr("PDF"), () => { AppRemote.pdfGoToPage(page); done() })]
-            }
-            return [row("app-pdf", qsTr("Chercher « %1 » dans %2").arg(value).arg(AppRemote.pdfName),
-                        qsTr("PDF"), () => { AppRemote.pdfSearch(value); done() })]
-        }
-        case "capture": {
-            const choices = [
-                { mode: "screen", title: qsTr("Capturer l’écran maintenant") },
-                { mode: "region", title: qsTr("Capturer une zone") },
-                { mode: "window", title: qsTr("Capturer une fenêtre") }
-            ]
-            choices.sort((a, b) => (b.mode === value) - (a.mode === value))
-            return choices.map(choice => row("app-shot", choice.title, qsTr("Capture"),
-                () => { done(); AppLauncher.capture(choice.mode) }))
-        }
-        case "extract": {
-            const archives = LauncherSearch.files.filter(file => !file.isDir && isArchive(file.name)).slice(0, 4)
-            if (archives.length === 0)
-                return [row("file-archive", LauncherSearch.searchingFiles
-                                ? qsTr("Recherche de l’archive…")
-                                : qsTr("Aucune archive nommée « %1 »").arg(value), qsTr("Archive"), done)]
-            return archives.map(file => row("file-archive", qsTr("Extraire %1 ici").arg(file.name),
-                file.folder, () => { AppLauncher.extractArchive(file.path); done() }))
-        }
-        }
-        return []
+    function runCoreAnswer(answer) {
+        closeRequested()
+        if (answer.ui === "pulse")
+            pulseRequested()
+        else if (answer.kind !== "")
+            NashiCore.request(answer.kind, answer.value, answer.confirm)
     }
 
     function runIntentRow(index) {
@@ -375,10 +262,7 @@ Item {
     onIntentChanged: {
         if (!intent)
             return
-        if (intent.kind === "pdfpage" || intent.kind === "pdfsearch")
-            AppRemote.refreshPdf()
-        else if (intent.kind === "wifi")
-            WifiNetworks.scan()
+        NashiCore.prepare(intent.kind, String(intent.value ?? ""))
     }
 
     Connections {

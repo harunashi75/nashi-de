@@ -29,6 +29,13 @@ QVariantMap CoreService::Run(const QString &kind, const QString &value, bool cor
     return NashiCore::toMap(result);
 }
 
+QVariantMap CoreService::Resolve(const QString &kind, const QString &value)
+{
+    Intent intent { kind, value };
+    const bool resolved = m_core->resolve(&intent);
+    return { { u"resolved"_s, resolved }, { u"kind"_s, intent.kind }, { u"value"_s, intent.value } };
+}
+
 QVariantMap CoreService::Ask(const QString &text)
 {
     return m_core->ask(text);

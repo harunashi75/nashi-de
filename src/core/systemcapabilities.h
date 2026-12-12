@@ -13,6 +13,7 @@ class MediaControl;
 class NetworkControl;
 class PowerControl;
 class ThemeManager;
+class WifiNetworks;
 class WorkspaceControl;
 
 namespace Core {
@@ -33,6 +34,7 @@ public:
         NetworkControl *network = nullptr;
         PowerControl *power = nullptr;
         WorkspaceControl *spaces = nullptr;
+        WifiNetworks *wifi = nullptr;
         ThemeManager *theme = nullptr;
         // Les fenêtres, connues du TaskManager du bureau : nombre de fenêtres
         // d'une application, fermeture, et action de surface (Spatial)
@@ -46,6 +48,16 @@ public:
     void registerIn(NashiCore &core);
 
 private:
+    // Les réponses de la barre « Demande » (Capability::answer)
+    QVariantList answerAudio(const Intent &intent) const;
+    QVariantList answerDisplay(const Intent &intent) const;
+    QVariantList answerTheme(const Intent &intent) const;
+    QVariantList answerSpaces(const Intent &intent) const;
+    QVariantList answerClock(const Intent &intent) const;
+    QVariantList answerNetwork(const Intent &intent) const;
+    QVariantList answerMedia(const Intent &intent) const;
+    QVariantList answerCapture(const Intent &intent) const;
+
     ActionResult audio(const Intent &intent);
     ActionResult display(const Intent &intent);
     ActionResult network(const Intent &intent);

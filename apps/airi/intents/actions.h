@@ -17,6 +17,10 @@ struct ActionResult {
     // Rien n'a été fait : « message » est la question à poser, et la demande
     // repart avec runConfirmed() si l'utilisateur dit oui
     bool confirm = false;
+    // Comment défaire ce qui vient d'être fait (« volume », 30) ; vide si
+    // c'est impossible
+    QString undoKind;
+    QString undoValue;
 };
 
 // Ce que Nashi sait faire sur le système (voir Nashi Core). Seules les actions
@@ -29,4 +33,7 @@ public:
     virtual ActionResult run(const Intent &intent) = 0;
     // L'utilisateur a déjà dit oui à la question : pas de nouvelle confirmation
     virtual ActionResult runConfirmed(const Intent &intent) { return run(intent); }
+    // « encore », « mets plutôt 40 » : la demande précédente, que ce soit la
+    // barre ou Airi qui l'ait faite. Faux si cette source n'en garde pas
+    virtual bool resolve(Intent *intent) { Q_UNUSED(intent); return false; }
 };

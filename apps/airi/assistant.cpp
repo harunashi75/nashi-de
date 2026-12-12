@@ -192,7 +192,12 @@ QString Assistant::reply(const QString &session, const QString &text)
         }
 
         // « encore », « mets plutôt 40 » : la demande précédente
-        if (intent.kind == "again"_L1 || intent.kind == "again.value"_L1) {
+        // Nashi Core garde la dernière demande, que la barre ou Airi l'ait faite
+        Intent shared = intent;
+        if ((intent.kind == "again"_L1 || intent.kind == "again.value"_L1) && m_actions
+            && m_actions->resolve(&shared) && shared.kind != intent.kind) {
+            intent = shared;
+        } else if (intent.kind == "again"_L1 || intent.kind == "again.value"_L1) {
             const QString last = m_last.first == session ? m_last.second.kind.section(u'.', 0, 0) : QString();
             if (intent.kind == "again"_L1 && !last.isEmpty()) {
                 intent = m_last.second;

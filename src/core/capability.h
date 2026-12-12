@@ -4,6 +4,7 @@
 
 #include <QString>
 #include <QStringList>
+#include <QVariantList>
 
 #include <functional>
 
@@ -27,6 +28,13 @@ struct Capability {
     // Question posée avant de confirmer ; vide : la question générale
     std::function<QString(const Intent &)> question;
     std::function<ActionResult(const Intent &)> run;
+    // Les réponses que la barre « Demande » affiche pour cette demande, une
+    // ligne chacune : { glyph, title, subtitle, kind, value, ui }. « kind » et
+    // « value » : la demande à lancer au choix de la ligne ; « ui » : une
+    // action de l'interface (« pulse »). Vide : rien à montrer
+    std::function<QVariantList(const Intent &)> answer;
+    // Ce qu'il faut aller chercher avant de répondre (recherche de réseaux…)
+    std::function<void(const Intent &)> prepare;
 
     static bool matches(const QString &pattern, const QString &kind)
     {

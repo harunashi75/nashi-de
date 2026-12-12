@@ -11,12 +11,33 @@ namespace {
 const QStringList Yes { u"oui"_s, u"yes"_s, u"ok"_s, u"vas-y"_s, u"confirme"_s };
 const QStringList No { u"non"_s, u"no"_s, u"annule"_s, u"cancel"_s };
 
+// Combien d'actions on peut défaire, de la plus récente à la plus ancienne
+constexpr int MaxUndo = 10;
+
 }
 
 NashiCore::NashiCore(const IntentEngine *engine, QObject *parent)
     : QObject(parent)
     , m_engine(engine)
 {
+    // Le contexte des demandes : « annule » défait la dernière action
+    Capability context;
+    context.id = u"core.context"_s;
+    context.title = tr("Contexte");
+    context.kinds = { u"undo"_s };
+    context.run = [this](const Intent &) { return undo(); };
+    context.answer = [this](const Intent &) {
+        const bool any = !m_undo.isEmpty();
+        return QVariantList { QVariantMap {
+            { u"glyph"_s, u"action-run"_s },
+            { u"title"_s, any ? tr("Annuler : %1").arg(lastUndoable()) : tr("Rien à annuler") },
+            { u"subtitle"_s, tr("Demande") },
+            { u"kind"_s, any ? u"undo"_s : QString() },
+            { u"value"_s, QString() },
+            { u"ui"_s, QString() },
+        } };
+    };
+    add(context);
 }
 
 void NashiCore::add(const Capability &capability)
@@ -58,6 +79,65 @@ void NashiCore::setPending(const Pending &pending)
         emit stateChanged();
 }
 
+ActionResult NashiCore::undo()
+{
+    if (m_undo.isEmpty())
+        return { tr("Je n’ai rien à annuler."), {}, false, true };
+    const Undo last = m_undo.takeLast();
+    m_undoing = true;
+    const ActionResult result = execute(last.intent, true);
+    m_undoing = false;
+    touch();
+    if (result.failed)
+        return result;
+    return { tr("C’est annulé. %1").arg(result.message), {}, result.opened };
+}
+
+bool NashiCore::resolve(Intent *intent)
+{
+    if (intent->kind != "again"_L1 && intent->kind != "again.value"_L1)
+        return true;
+    const QString last = m_last.kind.section(u'.', 0, 0);
+    if (intent->kind == "again"_L1 && !last.isEmpty()) {
+        *intent = m_last;
+        return true;
+    }
+    if (last == "volume"_L1 || last == "brightness"_L1) {
+        *intent = { last, QString::number(qMin(100, intent->value.toInt())) };
+        return true;
+    }
+    return false;
+}
+
+void NashiCore::touch()
+{
+    ++m_revision;
+    emit revisionChanged();
+}
+
+QVariantList NashiCore::answers(const QString &kind, const QString &value) const
+{
+    const Capability *capability = find(kind);
+    if (!capability || !capability->answer)
+        return {};
+    QVariantList rows = capability->answer({ kind, value });
+    for (QVariant &entry : rows) {
+        QVariantMap row = entry.toMap();
+        const QString action = row.value(u"kind"_s).toString();
+        const Capability *target = action.isEmpty() ? nullptr : find(action);
+        row.insert(u"confirm"_s, target && target->needsConfirmation({ action, row.value(u"value"_s).toString() }));
+        entry = row;
+    }
+    return rows;
+}
+
+void NashiCore::prepare(const QString &kind, const QString &value) const
+{
+    const Capability *capability = find(kind);
+    if (capability && capability->prepare)
+        capability->prepare({ kind, value });
+}
+
 ActionResult NashiCore::execute(const Intent &intent, bool confirmed)
 {
     const Capability *capability = find(intent.kind);
@@ -73,6 +153,15 @@ ActionResult NashiCore::execute(const Intent &intent, bool confirmed)
         return result;
     }
     const ActionResult result = capability->run(intent);
+    if (!result.failed && intent.kind != "undo"_L1) {
+        m_last = intent;
+        if (!m_undoing && !result.undoKind.isEmpty()) {
+            m_undo.append({ result.message, { result.undoKind, result.undoValue } });
+            while (m_undo.size() > MaxUndo)
+                m_undo.removeFirst();
+        }
+        touch();
+    }
     emit responded(intent.kind, !result.failed, result.message);
     return result;
 }
@@ -118,7 +207,6 @@ QVariantMap NashiCore::runIntents(const QList<Intent> &intents)
     bool failed = false;
     Pending pending;
     for (const Intent &intent : intents) {
-        m_last = intent;
         const ActionResult result = execute(intent, false);
         opened = opened || result.opened;
         failed = failed || result.failed;
@@ -191,17 +279,9 @@ QVariantMap NashiCore::ask(const QString &text)
 
     // « encore », « mets plutôt 40 » : la demande précédente
     for (Intent &intent : intents) {
-        if (intent.kind != "again"_L1 && intent.kind != "again.value"_L1)
-            continue;
-        const QString last = m_last.kind.section(u'.', 0, 0);
-        if (intent.kind == "again"_L1 && !last.isEmpty()) {
-            intent = m_last;
-        } else if (last == "volume"_L1 || last == "brightness"_L1) {
-            intent = { last, QString::number(qMin(100, intent.value.toInt())) };
-        } else {
+        if (!resolve(&intent))
             return { { u"understood"_s, true }, { u"reply"_s, tr("Je ne sais pas à quoi tu fais référence.") },
                      { u"awaiting"_s, false }, { u"opened"_s, false }, { u"failed"_s, true } };
-        }
     }
 
     // Tout ou rien : une phrase que Core ne traite pas en entier va à Airi

@@ -212,6 +212,8 @@ qt_add_executable(nashi-desktop
     apps/calendar/eventstore.h
     apps/calendar/eventstore.cpp
     src/main.cpp
+    src/desktopcapabilities.h
+    src/desktopcapabilities.cpp
 
     src/applauncher.h
     src/applauncher.cpp

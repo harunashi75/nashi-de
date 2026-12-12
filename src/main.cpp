@@ -40,6 +40,7 @@
 #include "core/coreservice.h"
 #include "core/nashicore.h"
 #include "core/systemcapabilities.h"
+#include "desktopcapabilities.h"
 #include "spatial/spatialcontroller.h"
 #include "sessionprotocol.h"
 #include "services/trayservice.h"
@@ -243,6 +244,7 @@ int main(int argc, char *argv[])
         .network = &networkControl,
         .power = &powerControl,
         .spaces = &workspaceControl,
+        .wifi = &wifiNetworks,
         .theme = &preferences,
         .countWindows = [&taskManager](const QString &id) { return taskManager.Count(id); },
         .closeWindows = [&taskManager](const QString &id) { return taskManager.Close(id); },
@@ -251,6 +253,14 @@ int main(int argc, char *argv[])
         },
     });
     systemCapabilities.registerIn(core);
+    DesktopCapabilities desktopCapabilities({
+        .launcher = &appLauncher,
+        .pdf = &appRemote,
+        .busy = &busyProcess,
+        .home = &homeInfo,
+        .search = &launcherSearch,
+    });
+    desktopCapabilities.registerIn(core);
     Core::CoreService coreService(&core);
     if (!coreService.publish())
         qWarning("Nashi Core : service D-Bus indisponible.");

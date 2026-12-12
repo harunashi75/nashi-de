@@ -29,7 +29,7 @@ NWindow {
     readonly property bool localFolder: !!directory && directory.local
     readonly property bool fileFolder: !!directory && !directory.inTrash
     readonly property var selection: current ? current.selectedUrls : []
-    readonly property bool fileShortcutsEnabled: !address.activeFocus && !search.activeFocus
+    readonly property bool fileShortcutsEnabled: !toolbar.editing
         && !nameDialog.visible && !propertiesDialog.visible && !openWithDialog.visible && !trashDialog.visible
         && !emptyTrashDialog.visible && !deleteDialog.visible && !networkDialog.visible && !transfersDialog.visible
         && !conflictDialog.visible
@@ -144,6 +144,42 @@ NWindow {
         }
     }
 
+    function openInNewPane(folder) {
+        paneRows.append({ startFolder: folder.toString() })
+        activeIndex = paneCount - 1
+        Qt.callLater(syncCurrentPane)
+    }
+
+    function reloadPanes() {
+        for (let i = 0; i < paneCount; ++i)
+            panes.itemAt(i)?.directory.reload()
+    }
+
+    function chooseFolder() {
+        openFolderDialog.openFor("folder", localFolder
+            ? decodeURIComponent(directory.folder.toString().replace("file://", "")) : FileActions.home)
+    }
+
+    function askServer() {
+        networkDialog.open()
+    }
+
+    function askEmptyTrash() {
+        emptyTrashDialog.open()
+    }
+
+    function showProperties(urls) {
+        propertiesDialog.show(urls)
+    }
+
+    function openWith(url, name) {
+        openWithDialog.show(url, name)
+    }
+
+    function showTransfers() {
+        transfersDialog.open()
+    }
+
     function confirmDelete(urls, name) {
         if (urls.length > 0) {
             deleteDialog.targets = urls
@@ -169,8 +205,8 @@ NWindow {
         }
     }
 
-    Shortcut { sequence: "Ctrl+L"; onActivated: { address.forceActiveFocus(); address.selectAll() } }
-    Shortcut { sequence: "Ctrl+F"; onActivated: { search.forceActiveFocus(); search.selectAll() } }
+    Shortcut { sequence: "Ctrl+L"; onActivated: toolbar.focusAddress() }
+    Shortcut { sequence: "Ctrl+F"; onActivated: toolbar.focusSearch() }
     function chooseSort(column, descending) {
         folderMenu.close()
         current?.setSort(column, descending)
@@ -265,211 +301,11 @@ NWindow {
         anchors.topMargin: WindowMetrics.ContentTopMargin
         spacing: 10
 
-        RowLayout {
+        Toolbar {
+            id: toolbar
+
             Layout.fillWidth: true
-            spacing: window.compact ? 5 : 10
-
-            NTextField {
-                id: search
-
-                Layout.preferredWidth: window.sidebarWidth
-                Layout.maximumWidth: window.sidebarWidth
-                implicitHeight: 38
-                leftPadding: 12
-                rightPadding: 8
-                placeholderText: qsTr("Rechercher…")
-                Accessible.name: qsTr("Rechercher dans le dossier actif")
-                text: window.directory ? window.directory.search : ""
-                onTextEdited: {
-                    if (window.directory)
-                        window.directory.search = text
-                }
-            }
-
-            Rectangle {
-                Layout.fillWidth: true
-                Layout.minimumWidth: 100
-                implicitHeight: Theme.controlHeight
-                radius: Theme.radiusControl
-                color: Theme.surfaceColor
-
-                RowLayout {
-                    anchors.fill: parent
-                    anchors.margins: 3
-                    spacing: 1
-
-                    PathButton {
-                        text: "‹"
-                        fontSize: 22
-                        textLift: 4
-                        ToolTip.text: qsTr("Précédent")
-                        enabled: !!window.directory && window.directory.canGoBack
-                        onClicked: window.directory.goBack()
-                    }
-
-                    PathButton {
-                        text: "›"
-                        fontSize: 22
-                        textLift: 4
-                        ToolTip.text: qsTr("Suivant")
-                        enabled: !!window.directory && window.directory.canGoForward
-                        onClicked: window.directory.goForward()
-                    }
-
-                    NTextField {
-                        id: address
-
-                        Layout.fillWidth: true
-                        Layout.minimumWidth: 0
-                        implicitHeight: 32
-                        leftPadding: 5
-                        rightPadding: 5
-                        Accessible.name: qsTr("Chemin du dossier actif")
-                        selectByMouse: true
-                        background: null
-                        text: window.directory ? window.directory.path : ""
-                        color: crumbBar.visible ? "transparent" : Theme.textColor
-
-                        // Dossier courant seul ; le › ouvre la liste des dossiers du chemin
-                        Item {
-                            id: crumbBar
-
-                            anchors.fill: parent
-                            visible: !address.activeFocus && window.crumbs.length > 0
-
-                            // Clic sur le nom ou dans le vide : saisir un chemin
-                            TapHandler {
-                                onTapped: {
-                                    address.forceActiveFocus()
-                                    address.selectAll()
-                                }
-                            }
-
-                            FilesButton {
-                                id: crumbArrow
-
-                                anchors.left: parent.left
-                                height: parent.height
-                                quiet: true
-                                implicitWidth: 24
-                                radius: Theme.radiusMenuItem
-                                text: "›"
-                                fontSize: 18
-                                textLift: 3
-                                Accessible.name: qsTr("Dossiers du chemin")
-                                ToolTip.text: qsTr("Dossiers parents")
-                                onClicked: crumbMenu.popup(crumbArrow, 0, crumbArrow.height + 4)
-                            }
-
-                            Text {
-                                anchors.left: crumbArrow.right
-                                anchors.right: parent.right
-                                anchors.verticalCenter: parent.verticalCenter
-                                textFormat: Text.PlainText
-                                text: window.crumbs.length > 0 ? window.crumbs[window.crumbs.length - 1].name : ""
-                                color: Theme.textColor
-                                font.pixelSize: 14
-                                font.weight: Font.DemiBold
-                                elide: Text.ElideMiddle
-                            }
-                        }
-
-                        function restorePath() {
-                            text = Qt.binding(() => window.directory ? window.directory.path : "")
-                            focus = false
-                        }
-
-                        onAccepted: {
-                            if (window.directory)
-                                window.directory.openPath(text)
-                            restorePath()
-                        }
-                        Keys.onEscapePressed: restorePath()
-                    }
-
-                    PathButton {
-                        text: "+"
-                        ToolTip.text: qsTr("Nouveau dossier")
-                        enabled: window.fileFolder && !FileActions.busy
-                        onClicked: window.newEntry(window.directory.folder, false)
-                    }
-                }
-            }
-
-            Rectangle {
-                implicitWidth: viewButtons.implicitWidth + 6
-                implicitHeight: Theme.controlHeight
-                radius: Theme.radiusControl
-                color: Theme.surfaceColor
-
-              Row {
-                id: viewButtons
-
-                anchors.centerIn: parent
-                spacing: 2
-
-                Repeater {
-                    model: 4
-
-                    delegate: FilesButton {
-                        id: layoutButton
-
-                        required property int index
-
-                        text: index + 1
-                        implicitWidth: window.compact ? 28 : 36
-                        implicitHeight: 32
-                        radius: Theme.radiusMenuItem
-                        quiet: true
-                        selected: window.paneCount === index + 1
-                        Accessible.checkable: true
-                        Accessible.checked: selected
-                        Accessible.name: index === 0 ? qsTr("Une vue") : qsTr("%n vue(s)", "", index + 1)
-                        ToolTip.text: Accessible.name
-                        onClicked: window.setPaneCount(index + 1)
-
-                        contentItem: Item {
-                            Row {
-                                anchors.centerIn: parent
-                                spacing: window.compact ? 3 : 5
-
-                                Item {
-                                    id: gridGlyph
-
-                                    width: window.compact ? 13 : 17
-                                    height: 14
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    readonly property color stroke: layoutButton.selected ? Theme.inkColor : Theme.textColor
-
-                                    Rectangle {
-                                        anchors.fill: parent
-                                        radius: 2
-                                        color: "transparent"
-                                        border.color: gridGlyph.stroke
-                                    }
-                                    Rectangle {
-                                        anchors.horizontalCenter: parent.horizontalCenter
-                                        anchors.top: parent.top
-                                        anchors.bottom: parent.bottom
-                                        width: 1
-                                        visible: layoutButton.index > 0
-                                        color: gridGlyph.stroke
-                                    }
-                                    Rectangle {
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        anchors.right: parent.right
-                                        width: layoutButton.index === 2 ? parent.width / 2 : parent.width
-                                        height: 1
-                                        visible: layoutButton.index >= 2
-                                        color: gridGlyph.stroke
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            }
+            host: window
         }
 
         RowLayout {
@@ -477,122 +313,11 @@ NWindow {
             Layout.fillHeight: true
             spacing: 10
 
-            ListView {
-                id: placeList
-
+            PlaceList {
                 Layout.preferredWidth: window.sidebarWidth
                 Layout.maximumWidth: window.sidebarWidth
                 Layout.fillHeight: true
-                spacing: 4
-                clip: true
-                boundsBehavior: Flickable.StopAtBounds
-                model: FileActions.places
-
-                delegate: Column {
-                    id: placeRow
-
-                    required property var modelData
-                    required property int index
-                    readonly property bool device: !!modelData.udi
-                    // Premier emplacement qui n'est pas un dossier personnel
-                    readonly property bool systemStart: modelData.icon === "drive-harddisk-symbolic"
-                        && modelData.url.toString() === "file:///"
-
-                    width: placeList.width
-                    spacing: 4
-
-                    Text {
-                        visible: placeRow.index === 0 || placeRow.systemStart
-                        text: placeRow.index === 0 ? qsTr("Dossiers") : qsTr("Système")
-                        color: Theme.mutedTextColor
-                        font.pixelSize: Theme.fontSmall
-                        font.weight: Font.DemiBold
-                        leftPadding: 12
-                        topPadding: placeRow.index === 0 ? 2 : 12
-                        bottomPadding: 4
-                    }
-
-                    RowLayout {
-                        width: parent.width
-                        spacing: 0
-
-                        FilesButton {
-                            id: place
-
-                            Layout.fillWidth: true
-                            Layout.minimumWidth: 0
-                            quiet: true
-                            implicitHeight: Theme.controlHeight
-                            text: placeRow.modelData.name
-                            enabled: !placeRow.device || placeRow.modelData.mounted || !FileActions.storageBusy
-                            ToolTip.text: placeRow.device && !placeRow.modelData.mounted
-                                ? qsTr("Monter %1").arg(text) : text
-                            ToolTip.visible: hovered && (label.truncated || (placeRow.device && !placeRow.modelData.mounted))
-                            selected: !!window.directory
-                                && placeRow.modelData.url.toString() === window.directory.folder.toString()
-                            onClicked: {
-                                if (placeRow.device && !placeRow.modelData.mounted)
-                                    window.mountDevice(placeRow.modelData.udi)
-                                else
-                                    window.directory?.openFolder(placeRow.modelData.url)
-                            }
-
-                            contentItem: RowLayout {
-                                spacing: 8
-
-                                NIcon {
-                                    Layout.leftMargin: window.compact ? 6 : 12
-                                    source: "qrc:/qt/qml/NashiKit/icons/place-"
-                                        + window.placeGlyph(placeRow.modelData.icon) + ".svg"
-                                    tint: place.selected ? Theme.inkColor : Theme.accentTextColor
-                                    size: 18
-                                    horizontalPadding: 0
-                                    visible: !window.compact
-                                }
-
-                                Text {
-                                    id: label
-
-                                    Layout.fillWidth: true
-                                    Layout.leftMargin: window.compact ? 7 : 0
-                                    Layout.rightMargin: 5
-                                    textFormat: Text.PlainText
-                                    text: place.text
-                                    elide: Text.ElideRight
-                                    color: place.selected ? Theme.inkColor : Theme.textColor
-                                    font.pixelSize: window.compact ? 12 : 13
-                                }
-                            }
-
-                            // Clic droit : menu de l'emplacement (corbeille,
-                            // disque…), comme Nautilus et Dolphin
-                            MouseArea {
-                                anchors.fill: parent
-                                acceptedButtons: Qt.RightButton
-
-                                onClicked: mouse => {
-                                    const point = mapToItem(window.contentItem, mouse.x, mouse.y)
-                                    window.showPlaceMenu(placeRow.modelData, point.x, point.y)
-                                }
-                            }
-                        }
-
-                        FilesButton {
-                            visible: placeRow.device
-                            enabled: !FileActions.storageBusy
-                            Layout.preferredWidth: 26
-                            implicitHeight: Theme.controlHeight
-                            quiet: true
-                            text: "⋯"
-                            ToolTip.text: qsTr("Actions pour %1").arg(placeRow.modelData.name)
-                            Accessible.name: ToolTip.text
-                            onClicked: {
-                                const point = mapToItem(window.contentItem, 0, height)
-                                window.showPlaceMenu(placeRow.modelData, point.x, point.y)
-                            }
-                        }
-                    }
-                }
+                host: window
             }
 
             GridLayout {
@@ -652,480 +377,39 @@ NWindow {
         }
 
         // Ligne d'état sous les vues (maquette : <small> de .files-main)
-        RowLayout {
+        StatusBar {
             Layout.fillWidth: true
             Layout.leftMargin: window.sidebarWidth + 10
-            visible: statusLine.text !== "" || FileActions.transfers.length > 0
-
-            Text {
-                id: statusLine
-
-                Layout.fillWidth: true
-                textFormat: Text.PlainText
-                text: window.statusText !== "" ? window.statusText
-                    : FileActions.transfers.length === 1 ? FileActions.transfers[0].label
-                    : FileActions.transfers.length > 1 ? qsTr("%n transfert(s) en cours", "", FileActions.transfers.length)
-                    : FileActions.busy ? qsTr("Opération en cours…")
-                    : (window.fileFolder && window.directory.showHidden ? qsTr("Fichiers cachés visibles") : "")
-                color: window.statusIsError && window.statusText !== ""
-                    ? Theme.dangerColor : Theme.mutedTextColor
-                font.pixelSize: 12
-                elide: Text.ElideRight
-            }
-
-            ProgressBar {
-                readonly property var transfer: FileActions.transfers[0]
-                visible: FileActions.transfers.length === 1
-                Layout.preferredWidth: window.compact ? 70 : 130
-                from: 0
-                to: 100
-                value: Math.max(0, transfer?.percent ?? 0)
-                indeterminate: !!transfer && transfer.percent < 0
-                Accessible.name: transfer?.label ?? ""
-            }
-
-            FilesButton {
-                readonly property var transfer: FileActions.transfers[0]
-                visible: FileActions.transfers.length === 1
-                enabled: transfer?.cancellable ?? false
-                implicitHeight: 28
-                text: qsTr("Annuler")
-                onClicked: FileActions.cancelTransfer(transfer.id)
-            }
-
-            FilesButton {
-                visible: FileActions.transfers.length > 1
-                implicitHeight: 28
-                text: qsTr("Transferts")
-                onClicked: transfersDialog.open()
-            }
+            host: window
         }
     }
 
-    component PathButton: FilesButton {
-        quiet: true
-        implicitWidth: window.compact ? 28 : 34
-        implicitHeight: 31
-        Accessible.name: ToolTip.text
-    }
 
-    // Menus de la maquette (.app-menu) : panneau arrondi, entrées
-    // transparentes aux coins arrondis, surlignées par la surface
-    component FileMenu: NMenu {}
 
-    component FileMenuItem: NMenuItem {}
 
-    component FileMenuSeparator: MenuSeparator {
-        topPadding: 4
-        bottomPadding: 4
-        leftPadding: 10
-        rightPadding: 10
-        contentItem: Rectangle {
-            implicitHeight: 1
-            color: Theme.borderColor
-        }
-    }
-
-    FileMenu {
-        id: crumbMenu
-
-        height: Math.min(implicitHeight, 360)
-
-        Repeater {
-            model: window.crumbs
-
-            delegate: FileMenuItem {
-                required property var modelData
-                required property int index
-
-                text: modelData.name
-                checkable: true
-                checked: index === window.crumbs.length - 1
-                onTriggered: window.directory.openPath(modelData.path)
-            }
-        }
-    }
-
-    FileMenu {
+    VolumeMenu {
         id: volumeMenu
 
-        property url url
-        property bool isTrash
-        property string udi
-        property bool mounted
-        property bool canEject
-        readonly property bool device: udi !== ""
-
-        FileMenuItem {
-            text: qsTr("Ouvrir")
-            visible: volumeMenu.mounted
-            onTriggered: window.directory?.openFolder(volumeMenu.url)
-        }
-        FileMenuItem {
-            text: qsTr("Ouvrir dans une nouvelle vue")
-            visible: volumeMenu.mounted
-            enabled: window.paneCount < 4
-            onTriggered: {
-                paneRows.append({ startFolder: volumeMenu.url.toString() })
-                window.activeIndex = window.paneCount - 1
-                Qt.callLater(window.syncCurrentPane)
-            }
-        }
-        FileMenuItem {
-            text: qsTr("Vider la corbeille…")
-            visible: volumeMenu.isTrash
-            enabled: !FileActions.busy
-            onTriggered: emptyTrashDialog.open()
-        }
-        FileMenuSeparator { visible: volumeMenu.device }
-        FileMenuItem {
-            text: qsTr("Monter")
-            visible: volumeMenu.device && !volumeMenu.mounted
-            onTriggered: window.mountDevice(volumeMenu.udi)
-        }
-        FileMenuItem {
-            text: qsTr("Démonter")
-            visible: volumeMenu.device && volumeMenu.mounted
-            enabled: !FileActions.busy
-            onTriggered: FileActions.manageDevice(volumeMenu.udi, FileActions.UnmountDevice)
-        }
-        FileMenuItem {
-            text: qsTr("Retirer en toute sécurité")
-            visible: volumeMenu.canEject
-            enabled: !FileActions.busy
-            onTriggered: FileActions.manageDevice(volumeMenu.udi, FileActions.EjectDevice)
-        }
+        host: window
     }
 
-    FileMenu {
+    FolderMenu {
         id: folderMenu
 
-        // Fenêtre à part (comme son sous-menu) : peut sortir de la fenêtre de l'app
-        popupType: Popup.Window
-        // Un appui sur le bouton ne ferme pas : son clic s'en charge
-        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
-        onClosed: viewMenu.close()
-
-        FileMenuItem {
-            text: qsTr("Ajouter une vue")
-            enabled: window.paneCount < 4
-            onTriggered: window.setPaneCount(window.paneCount + 1)
-        }
-        FileMenuItem {
-            text: qsTr("Vue unique")
-            enabled: window.paneCount > 1
-            onTriggered: window.setPaneCount(1)
-        }
-        FileMenuSeparator {}
-        FileMenuItem {
-            text: qsTr("Nouveau dossier")
-            enabled: window.fileFolder && !FileActions.busy
-            onTriggered: window.newEntry(window.directory.folder, false)
-        }
-        FileMenuItem {
-            text: qsTr("Se connecter à un serveur…")
-            enabled: !!window.directory
-            onTriggered: networkDialog.open()
-        }
-        FileMenuItem {
-            text: qsTr("Ouvrir un dossier…")
-            enabled: !!window.directory
-            onTriggered: {
-                openFolderDialog.openFor("folder", window.localFolder
-                    ? decodeURIComponent(window.directory.folder.toString().replace("file://", "")) : FileActions.home)
-            }
-        }
-        FileMenuItem {
-            text: qsTr("Actualiser")
-            onTriggered: {
-                for (let i = 0; i < window.paneCount; ++i)
-                    panes.itemAt(i)?.directory.reload()
-            }
-        }
-        FileMenuSeparator {}
-        FileMenuItem {
-            text: qsTr("Annuler la dernière opération")
-            enabled: FileActions.canUndo
-            onTriggered: FileActions.undo()
-        }
-        FileMenuItem {
-            text: qsTr("Coller")
-            enabled: window.fileFolder && FileActions.canPaste && FileActions.canStartTransfer
-            onTriggered: FileActions.paste(window.directory.folder)
-        }
-        FileMenuItem {
-            text: qsTr("Afficher les fichiers cachés")
-            checkable: true
-            enabled: window.fileFolder
-            checked: window.fileFolder && window.directory.showHidden
-            onTriggered: window.directory.showHidden = checked
-        }
-        FileMenuItem {
-            text: qsTr("Afficher les miniatures")
-            checkable: true
-            enabled: !!window.current
-            checked: !!window.current && window.current.showPreviews
-            onTriggered: window.current.showPreviews = checked
-        }
-        ViewMenu {}
-        FileMenuItem {
-            text: qsTr("Ouvrir dans Nashi Terminal")
-            enabled: window.localFolder
-            onTriggered: FileActions.openTerminal(window.directory.folder)
-        }
-        FileMenuItem {
-            text: qsTr("Monter les supports au branchement")
-            checkable: true
-            checked: FileActions.autoMount
-            onTriggered: FileActions.autoMount = checked
-        }
-        FileMenuItem {
-            text: qsTr("Vider la corbeille…")
-            visible: !!window.directory && window.directory.inTrash
-            enabled: !FileActions.busy
-            onTriggered: emptyTrashDialog.open()
-        }
+        host: window
     }
 
-    // Paramètres d’affichage de la vue active
-    component ViewMenu: NMenu {
-        id: viewMenu
 
-        title: qsTr("Paramètres d’affichage")
-        popupType: Popup.Window
-        enabled: !!window.current
-
-        readonly property var sortModes: [
-            { label: qsTr("Nom"), column: DirectoryModel.Name },
-            { label: qsTr("Taille"), column: DirectoryModel.Size },
-            { label: qsTr("Date"), column: DirectoryModel.Modified },
-            { label: qsTr("Type"), column: DirectoryModel.Type }
-        ]
-
-        Item {
-            implicitWidth: parent ? parent.width : 200
-            implicitHeight: 40
-
-            RowLayout {
-                anchors.fill: parent
-                anchors.leftMargin: 12
-                anchors.rightMargin: 6
-                spacing: 4
-
-                Text {
-                    Layout.fillWidth: true
-                    text: qsTr("Zoom")
-                    color: Theme.textColor
-                    font.pixelSize: WindowMetrics.MenuFontSize
-                }
-                FilesButton {
-                    quiet: true
-                    text: "−"
-                    fontSize: 18
-                    implicitWidth: 30
-                    implicitHeight: 30
-                    radius: Theme.radiusMenuItem
-                    enabled: !!window.current && window.current.zoom > 0.75
-                    Accessible.name: qsTr("Zoom arrière")
-                    onClicked: window.zoomBy(-0.25)
-                }
-                Text {
-                    Layout.preferredWidth: 42
-                    horizontalAlignment: Text.AlignHCenter
-                    text: Math.round((window.current?.zoom ?? 1) * 100) + " %"
-                    color: Theme.textColor
-                    font.pixelSize: WindowMetrics.MenuFontSize
-                    TapHandler { onTapped: window.zoomBy(0) }
-                }
-                FilesButton {
-                    quiet: true
-                    text: "+"
-                    fontSize: 18
-                    implicitWidth: 30
-                    implicitHeight: 30
-                    radius: Theme.radiusMenuItem
-                    enabled: !!window.current && window.current.zoom < 2
-                    Accessible.name: qsTr("Zoom avant")
-                    onClicked: window.zoomBy(0.25)
-                }
-            }
-        }
-        FileMenuSeparator {}
-        FileMenuItem {
-            text: qsTr("Icônes")
-            checkable: true
-            checked: window.current?.viewMode === "icons"
-            onTriggered: window.setViewMode("icons")
-        }
-        FileMenuItem {
-            text: qsTr("Compacte")
-            checkable: true
-            checked: window.current?.viewMode === "compact"
-            onTriggered: window.setViewMode("compact")
-        }
-        FileMenuItem {
-            text: qsTr("Détails")
-            checkable: true
-            checked: window.current?.viewMode === "details"
-            onTriggered: window.setViewMode("details")
-        }
-        FileMenuSeparator {}
-        Repeater {
-            model: viewMenu.sortModes
-
-            delegate: FileMenuItem {
-                required property var modelData
-
-                text: qsTr("Trier par %1").arg(modelData.label.toLowerCase())
-                checkable: true
-                checked: !!window.directory && window.directory.sortColumn === modelData.column
-                onTriggered: window.chooseSort(modelData.column, window.directory.sortDescending)
-            }
-        }
-        FileMenuSeparator {}
-        FileMenuItem {
-            text: qsTr("Ordre croissant")
-            checkable: true
-            checked: !!window.directory && !window.directory.sortDescending
-            onTriggered: window.chooseSort(window.directory.sortColumn, false)
-        }
-        FileMenuItem {
-            text: qsTr("Ordre décroissant")
-            checkable: true
-            checked: !!window.directory && window.directory.sortDescending
-            onTriggered: window.chooseSort(window.directory.sortColumn, true)
-        }
-    }
-
-    FileMenu {
+    BackgroundMenu {
         id: backgroundMenu
 
-        property url folder
-        property bool inTrash
-        property bool local
-
-        FileMenuItem {
-            text: qsTr("Nouveau fichier…")
-            visible: !backgroundMenu.inTrash
-            enabled: !FileActions.busy
-            onTriggered: window.newEntry(backgroundMenu.folder, true)
-        }
-        FileMenuItem {
-            text: qsTr("Nouveau dossier…")
-            visible: !backgroundMenu.inTrash
-            enabled: !FileActions.busy
-            onTriggered: window.newEntry(backgroundMenu.folder, false)
-        }
-        FileMenuItem {
-            text: qsTr("Coller")
-            visible: !backgroundMenu.inTrash
-            enabled: FileActions.canPaste && FileActions.canStartTransfer
-            onTriggered: FileActions.paste(backgroundMenu.folder)
-        }
-        FileMenuItem {
-            text: qsTr("Ouvrir dans Nashi Terminal")
-            visible: backgroundMenu.local
-            onTriggered: FileActions.openTerminal(backgroundMenu.folder)
-        }
-        FileMenuItem {
-            text: qsTr("Propriétés…")
-            visible: backgroundMenu.local
-            onTriggered: propertiesDialog.show([backgroundMenu.folder])
-        }
-        FileMenuItem {
-            text: qsTr("Vider la corbeille…")
-            visible: backgroundMenu.inTrash
-            enabled: !FileActions.busy
-            onTriggered: emptyTrashDialog.open()
-        }
+        host: window
     }
 
-    FileMenu {
+    ItemMenu {
         id: itemMenu
 
-        property url target
-        property var targets: []
-        property string itemName
-        property bool isDirectory
-        property DirectoryModel source
-        readonly property bool inTrash: !!source && source.inTrash
-        readonly property bool local: !!source && source.local
-        readonly property bool atTrashRoot: inTrash && source.folder.toString() === FileActions.trashUrl.toString()
-
-        FileMenuItem {
-            text: qsTr("Ouvrir")
-            enabled: itemMenu.targets.length === 1
-            onTriggered: {
-                if (itemMenu.isDirectory)
-                    itemMenu.source?.openFolder(itemMenu.target)
-                else
-                    FileActions.openFile(itemMenu.target)
-            }
-        }
-        FileMenuItem {
-            text: qsTr("Ouvrir avec…")
-            visible: !itemMenu.isDirectory && (itemMenu.local || itemMenu.inTrash)
-            enabled: itemMenu.targets.length === 1
-            onTriggered: openWithDialog.show(itemMenu.target, itemMenu.itemName)
-        }
-        FileMenuItem {
-            text: qsTr("Ouvrir dans Nashi Terminal")
-            visible: itemMenu.isDirectory && itemMenu.local
-            enabled: itemMenu.targets.length === 1
-            onTriggered: FileActions.openTerminal(itemMenu.target)
-        }
-        FileMenuItem {
-            text: qsTr("Copier")
-            visible: !itemMenu.inTrash
-            onTriggered: FileActions.copyToClipboard(itemMenu.targets, false)
-        }
-        FileMenuItem {
-            text: qsTr("Couper")
-            visible: !itemMenu.inTrash
-            onTriggered: FileActions.copyToClipboard(itemMenu.targets, true)
-        }
-        FileMenuItem {
-            text: qsTr("Renommer…")
-            visible: !itemMenu.inTrash
-            enabled: !FileActions.busy && itemMenu.targets.length === 1
-            onTriggered: window.rename(itemMenu.target, itemMenu.itemName)
-        }
-        FileMenuSeparator { visible: !itemMenu.inTrash }
-        FileMenuItem {
-            text: qsTr("Compresser…")
-            visible: itemMenu.local
-            enabled: itemMenu.targets.length > 0
-            onTriggered: FileActions.compress(itemMenu.targets)
-        }
-        FileMenuItem {
-            text: qsTr("Extraire…")
-            visible: itemMenu.local && !itemMenu.isDirectory && itemMenu.targets.length === 1
-                && FileActions.isArchive(itemMenu.target)
-            onTriggered: FileActions.extractArchive(itemMenu.target)
-        }
-        FileMenuItem {
-            text: qsTr("Mettre à la corbeille…")
-            visible: itemMenu.local
-            enabled: !FileActions.busy
-            onTriggered: window.trash(itemMenu.targets, itemMenu.itemName)
-        }
-        FileMenuItem {
-            text: qsTr("Restaurer")
-            visible: itemMenu.atTrashRoot
-            enabled: !FileActions.busy
-            onTriggered: FileActions.restore(itemMenu.targets)
-        }
-        FileMenuItem {
-            text: qsTr("Supprimer définitivement…")
-            enabled: !FileActions.busy && itemMenu.targets.length > 0
-            onTriggered: window.confirmDelete(itemMenu.targets, itemMenu.itemName)
-        }
-        FileMenuSeparator { visible: itemMenu.local }
-        FileMenuItem {
-            text: qsTr("Propriétés…")
-            visible: itemMenu.local
-            onTriggered: propertiesDialog.show(itemMenu.targets)
-        }
+        host: window
     }
 
     NFileDialog {

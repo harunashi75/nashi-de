@@ -21,6 +21,15 @@ qt_add_qml_module(nashi-files
         qml/PropertiesDialog.qml
         qml/OpenWithDialog.qml
         qml/ConflictDialog.qml
+        qml/Toolbar.qml
+        qml/PlaceList.qml
+        qml/StatusBar.qml
+        qml/FileMenuSeparator.qml
+        qml/FolderMenu.qml
+        qml/ViewMenu.qml
+        qml/VolumeMenu.qml
+        qml/BackgroundMenu.qml
+        qml/ItemMenu.qml
 )
 
 qt_add_resources(nashi-files "nashi_files_icon"

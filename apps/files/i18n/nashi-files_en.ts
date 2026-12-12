@@ -2,6 +2,39 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="en" sourcelanguage="fr">
 <context>
+    <name>BackgroundMenu</name>
+    <message>
+        <location filename="../qml/BackgroundMenu.qml" line="20"/>
+        <source>Nouveau fichier…</source>
+        <translation>New file…</translation>
+    </message>
+    <message>
+        <location filename="../qml/BackgroundMenu.qml" line="26"/>
+        <source>Nouveau dossier…</source>
+        <translation>New folder…</translation>
+    </message>
+    <message>
+        <location filename="../qml/BackgroundMenu.qml" line="32"/>
+        <source>Coller</source>
+        <translation>Paste</translation>
+    </message>
+    <message>
+        <location filename="../qml/BackgroundMenu.qml" line="38"/>
+        <source>Ouvrir dans Nashi Terminal</source>
+        <translation>Open in Nashi Terminal</translation>
+    </message>
+    <message>
+        <location filename="../qml/BackgroundMenu.qml" line="43"/>
+        <source>Propriétés…</source>
+        <translation>Properties…</translation>
+    </message>
+    <message>
+        <location filename="../qml/BackgroundMenu.qml" line="48"/>
+        <source>Vider la corbeille…</source>
+        <translation>Empty trash…</translation>
+    </message>
+</context>
+<context>
     <name>ConflictDialog</name>
     <message>
         <location filename="../qml/ConflictDialog.qml" line="35"/>
@@ -462,6 +495,74 @@
     </message>
 </context>
 <context>
+    <name>FolderMenu</name>
+    <message>
+        <location filename="../qml/FolderMenu.qml" line="22"/>
+        <source>Ajouter une vue</source>
+        <translation>Add a view</translation>
+    </message>
+    <message>
+        <location filename="../qml/FolderMenu.qml" line="27"/>
+        <source>Vue unique</source>
+        <translation>Single view</translation>
+    </message>
+    <message>
+        <location filename="../qml/FolderMenu.qml" line="33"/>
+        <source>Nouveau dossier</source>
+        <translation>New folder</translation>
+    </message>
+    <message>
+        <location filename="../qml/FolderMenu.qml" line="38"/>
+        <source>Se connecter à un serveur…</source>
+        <translation>Connect to server…</translation>
+    </message>
+    <message>
+        <location filename="../qml/FolderMenu.qml" line="43"/>
+        <source>Ouvrir un dossier…</source>
+        <translation>Open folder…</translation>
+    </message>
+    <message>
+        <location filename="../qml/FolderMenu.qml" line="48"/>
+        <source>Actualiser</source>
+        <translation>Refresh</translation>
+    </message>
+    <message>
+        <location filename="../qml/FolderMenu.qml" line="53"/>
+        <source>Annuler la dernière opération</source>
+        <translation>Undo last operation</translation>
+    </message>
+    <message>
+        <location filename="../qml/FolderMenu.qml" line="58"/>
+        <source>Coller</source>
+        <translation>Paste</translation>
+    </message>
+    <message>
+        <location filename="../qml/FolderMenu.qml" line="63"/>
+        <source>Afficher les fichiers cachés</source>
+        <translation>Show hidden files</translation>
+    </message>
+    <message>
+        <location filename="../qml/FolderMenu.qml" line="70"/>
+        <source>Afficher les miniatures</source>
+        <translation>Show thumbnails</translation>
+    </message>
+    <message>
+        <location filename="../qml/FolderMenu.qml" line="82"/>
+        <source>Ouvrir dans Nashi Terminal</source>
+        <translation>Open in Nashi Terminal</translation>
+    </message>
+    <message>
+        <location filename="../qml/FolderMenu.qml" line="87"/>
+        <source>Monter les supports au branchement</source>
+        <translation>Mount media when plugged in</translation>
+    </message>
+    <message>
+        <location filename="../qml/FolderMenu.qml" line="93"/>
+        <source>Vider la corbeille…</source>
+        <translation>Empty trash…</translation>
+    </message>
+</context>
+<context>
     <name>FolderPane</name>
     <message>
         <location filename="../qml/FolderPane.qml" line="211"/>
@@ -548,395 +649,142 @@
     </message>
 </context>
 <context>
-    <name>Main</name>
+    <name>ItemMenu</name>
     <message>
-        <location filename="../qml/Main.qml" line="258"/>
-        <source>Menu de Nashi Files</source>
-        <translation>Nashi Files menu</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="280"/>
-        <source>Rechercher…</source>
-        <translation>Search…</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="281"/>
-        <source>Rechercher dans le dossier actif</source>
-        <translation>Search the current folder</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="305"/>
-        <source>Précédent</source>
-        <translation>Back</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="314"/>
-        <source>Suivant</source>
-        <translation>Forward</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="327"/>
-        <source>Chemin du dossier actif</source>
-        <translation>Current folder path</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="359"/>
-        <source>Dossiers du chemin</source>
-        <translation>Path folders</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="360"/>
-        <source>Dossiers parents</source>
-        <translation>Parent folders</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="392"/>
-        <location filename="../qml/Main.qml" line="821"/>
-        <location filename="../qml/Main.qml" line="1243"/>
-        <source>Nouveau dossier</source>
-        <translation>New folder</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="427"/>
-        <source>Une vue</source>
-        <translation>One view</translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../qml/Main.qml" line="427"/>
-        <source>%n vue(s)</source>
-        <translation>
-            <numerusform>%n view</numerusform>
-            <numerusform>%n views</numerusform>
-        </translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="506"/>
-        <source>Dossiers</source>
-        <translation>Folders</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="506"/>
-        <source>Système</source>
-        <translation>System</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="529"/>
-        <source>Monter %1</source>
-        <translation>Mount %1</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="587"/>
-        <source>Actions pour %1</source>
-        <translation>Actions for %1</translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../qml/Main.qml" line="667"/>
-        <source>%n transfert(s) en cours</source>
-        <translation>
-            <numerusform>%n transfer in progress</numerusform>
-            <numerusform>%n transfers in progress</numerusform>
-        </translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="668"/>
-        <source>Opération en cours…</source>
-        <translation>Operation in progress…</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="669"/>
-        <source>Fichiers cachés visibles</source>
-        <translation>Hidden files shown</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="692"/>
-        <location filename="../qml/Main.qml" line="1213"/>
-        <source>Annuler</source>
-        <translation>Cancel</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="699"/>
-        <source>Transferts</source>
-        <translation>Transfers</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="782"/>
-        <source>Monter</source>
-        <translation>Mount</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="787"/>
-        <source>Démonter</source>
-        <translation>Unmount</translation>
-    </message>
-    <message>
-        <source>Éjecter le disque</source>
-        <translation type="vanished">Eject drive</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="810"/>
-        <source>Ajouter une vue</source>
-        <translation>Add a view</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="815"/>
-        <source>Vue unique</source>
-        <translation>Single view</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="826"/>
-        <source>Se connecter à un serveur…</source>
-        <translation>Connect to server…</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="831"/>
-        <source>Ouvrir un dossier…</source>
-        <translation>Open folder…</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="839"/>
-        <source>Actualiser</source>
-        <translation>Refresh</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="847"/>
-        <source>Annuler la dernière opération</source>
-        <translation>Undo last operation</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="852"/>
-        <location filename="../qml/Main.qml" line="1020"/>
-        <source>Coller</source>
-        <translation>Paste</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="857"/>
-        <source>Afficher les fichiers cachés</source>
-        <translation>Show hidden files</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="864"/>
-        <source>Afficher les miniatures</source>
-        <translation>Show thumbnails</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="872"/>
-        <location filename="../qml/Main.qml" line="1026"/>
-        <location filename="../qml/Main.qml" line="1072"/>
-        <source>Ouvrir dans Nashi Terminal</source>
-        <translation>Open in Nashi Terminal</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="877"/>
-        <source>Monter les supports au branchement</source>
-        <translation>Mount media when plugged in</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="775"/>
-        <location filename="../qml/Main.qml" line="883"/>
-        <location filename="../qml/Main.qml" line="1036"/>
-        <source>Vider la corbeille…</source>
-        <translation>Empty trash…</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="894"/>
-        <source>Paramètres d’affichage</source>
-        <translation>View settings</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="899"/>
-        <location filename="../qml/Main.qml" line="1260"/>
-        <source>Nom</source>
-        <translation>Name</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="900"/>
-        <source>Taille</source>
-        <translation>Size</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="901"/>
-        <source>Date</source>
-        <translation>Date</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="902"/>
-        <source>Type</source>
-        <translation>Type</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="917"/>
-        <source>Zoom</source>
-        <translation>Zoom</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="929"/>
-        <source>Zoom arrière</source>
-        <translation>Zoom out</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="948"/>
-        <source>Zoom avant</source>
-        <translation>Zoom in</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="955"/>
-        <source>Icônes</source>
-        <translation>Icons</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="961"/>
-        <source>Compacte</source>
-        <translation>Compact</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="967"/>
-        <source>Détails</source>
-        <translation>Details</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="979"/>
-        <source>Trier par %1</source>
-        <translation>Sort by %1</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="987"/>
-        <source>Ordre croissant</source>
-        <translation>Ascending</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="993"/>
-        <source>Ordre décroissant</source>
-        <translation>Descending</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="1008"/>
-        <source>Nouveau fichier…</source>
-        <translation>New file…</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="1014"/>
-        <source>Nouveau dossier…</source>
-        <translation>New folder…</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="1031"/>
-        <location filename="../qml/Main.qml" line="1125"/>
-        <source>Propriétés…</source>
-        <translation>Properties…</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="760"/>
-        <location filename="../qml/Main.qml" line="1056"/>
+        <location filename="../qml/ItemMenu.qml" line="25"/>
         <source>Ouvrir</source>
         <translation>Open</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="765"/>
-        <source>Ouvrir dans une nouvelle vue</source>
-        <translation>Open in new view</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="793"/>
-        <source>Retirer en toute sécurité</source>
-        <translation>Safely remove</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="1066"/>
+        <location filename="../qml/ItemMenu.qml" line="35"/>
         <source>Ouvrir avec…</source>
         <translation>Open with…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1078"/>
+        <location filename="../qml/ItemMenu.qml" line="41"/>
+        <source>Ouvrir dans Nashi Terminal</source>
+        <translation>Open in Nashi Terminal</translation>
+    </message>
+    <message>
+        <location filename="../qml/ItemMenu.qml" line="47"/>
         <source>Copier</source>
         <translation>Copy</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1083"/>
+        <location filename="../qml/ItemMenu.qml" line="52"/>
         <source>Couper</source>
         <translation>Cut</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1088"/>
+        <location filename="../qml/ItemMenu.qml" line="57"/>
         <source>Renommer…</source>
         <translation>Rename…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1095"/>
+        <location filename="../qml/ItemMenu.qml" line="64"/>
         <source>Compresser…</source>
         <translation>Compress…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1101"/>
+        <location filename="../qml/ItemMenu.qml" line="70"/>
         <source>Extraire…</source>
         <translation>Extract…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1107"/>
+        <location filename="../qml/ItemMenu.qml" line="76"/>
         <source>Mettre à la corbeille…</source>
         <translation>Move to trash…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1113"/>
+        <location filename="../qml/ItemMenu.qml" line="82"/>
         <source>Restaurer</source>
         <translation>Restore</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1119"/>
+        <location filename="../qml/ItemMenu.qml" line="88"/>
         <source>Supprimer définitivement…</source>
         <translation>Delete permanently…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1134"/>
+        <location filename="../qml/ItemMenu.qml" line="94"/>
+        <source>Propriétés…</source>
+        <translation>Properties…</translation>
+    </message>
+</context>
+<context>
+    <name>Main</name>
+    <message>
+        <location filename="../qml/Main.qml" line="294"/>
+        <source>Menu de Nashi Files</source>
+        <translation>Nashi Files menu</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="527"/>
+        <source>Nouveau dossier</source>
+        <translation>New folder</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="497"/>
+        <source>Annuler</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="544"/>
+        <source>Nom</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="418"/>
         <source>Ouvrir un dossier</source>
         <translation>Open folder</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1144"/>
+        <location filename="../qml/Main.qml" line="428"/>
         <source>Se connecter à un serveur</source>
         <translation>Connect to server</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1153"/>
+        <location filename="../qml/Main.qml" line="437"/>
         <source>Saisissez une adresse qui commence par smb:// ou sftp://.</source>
         <translation>Enter an address starting with smb:// or sftp://.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1159"/>
+        <location filename="../qml/Main.qml" line="443"/>
         <source>Adresse SMB ou SFTP</source>
         <translation>SMB or SFTP address</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1170"/>
+        <location filename="../qml/Main.qml" line="454"/>
         <source>Transferts en cours</source>
         <translation>Transfers in progress</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1215"/>
+        <location filename="../qml/Main.qml" line="499"/>
         <source>Annuler %1</source>
         <translation>Cancel %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1243"/>
+        <location filename="../qml/Main.qml" line="527"/>
         <source>Renommer</source>
         <translation>Rename</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1243"/>
+        <location filename="../qml/Main.qml" line="527"/>
         <source>Nouveau fichier</source>
         <translation>New file</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1275"/>
+        <location filename="../qml/Main.qml" line="559"/>
         <source>Mettre à la corbeille</source>
         <translation>Move to trash</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1281"/>
+        <location filename="../qml/Main.qml" line="565"/>
         <source>Déplacer « %1 » vers la corbeille ?</source>
         <translation>Move “%1” to the trash?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="1282"/>
+        <location filename="../qml/Main.qml" line="566"/>
         <source>Déplacer %n élément(s) vers la corbeille ?</source>
         <translation>
             <numerusform>Move %n item to the trash?</numerusform>
@@ -944,22 +792,22 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1297"/>
+        <location filename="../qml/Main.qml" line="581"/>
         <source>Supprimer définitivement</source>
         <translation>Delete permanently</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1300"/>
+        <location filename="../qml/Main.qml" line="584"/>
         <source>Supprimer</source>
         <translation>Delete</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1312"/>
+        <location filename="../qml/Main.qml" line="596"/>
         <source>Supprimer définitivement « %1 » ? Cette action est irréversible.</source>
         <translation>Permanently delete “%1”? This can&apos;t be undone.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="1313"/>
+        <location filename="../qml/Main.qml" line="597"/>
         <source>Supprimer définitivement %n élément(s) ? Cette action est irréversible.</source>
         <translation>
             <numerusform>Permanently delete %n item? This can&apos;t be undone.</numerusform>
@@ -967,12 +815,12 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1325"/>
+        <location filename="../qml/Main.qml" line="609"/>
         <source>Vider la corbeille</source>
         <translation>Empty trash</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1329"/>
+        <location filename="../qml/Main.qml" line="613"/>
         <source>Supprimer définitivement tous les éléments de la corbeille ?</source>
         <translation>Permanently delete all items in the trash?</translation>
     </message>
@@ -1009,6 +857,29 @@
         <location filename="../qml/OpenWithDialog.qml" line="181"/>
         <source>Toujours utiliser pour ce type de fichier</source>
         <translation>Always use for this file type</translation>
+    </message>
+</context>
+<context>
+    <name>PlaceList</name>
+    <message>
+        <location filename="../qml/PlaceList.qml" line="36"/>
+        <source>Dossiers</source>
+        <translation>Folders</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaceList.qml" line="36"/>
+        <source>Système</source>
+        <translation>System</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaceList.qml" line="59"/>
+        <source>Monter %1</source>
+        <translation>Mount %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaceList.qml" line="117"/>
+        <source>Actions pour %1</source>
+        <translation>Actions for %1</translation>
     </message>
 </context>
 <context>
@@ -1101,34 +972,227 @@
     </message>
 </context>
 <context>
+    <name>StatusBar</name>
+    <message numerus="yes">
+        <location filename="../qml/StatusBar.qml" line="26"/>
+        <source>%n transfert(s) en cours</source>
+        <translation>
+            <numerusform>%n transfer in progress</numerusform>
+            <numerusform>%n transfers in progress</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/StatusBar.qml" line="27"/>
+        <source>Opération en cours…</source>
+        <translation>Operation in progress…</translation>
+    </message>
+    <message>
+        <location filename="../qml/StatusBar.qml" line="28"/>
+        <source>Fichiers cachés visibles</source>
+        <translation>Hidden files shown</translation>
+    </message>
+    <message>
+        <location filename="../qml/StatusBar.qml" line="51"/>
+        <source>Annuler</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <location filename="../qml/StatusBar.qml" line="58"/>
+        <source>Transferts</source>
+        <translation>Transfers</translation>
+    </message>
+</context>
+<context>
+    <name>Toolbar</name>
+    <message>
+        <location filename="../qml/Toolbar.qml" line="67"/>
+        <source>Rechercher…</source>
+        <translation>Search…</translation>
+    </message>
+    <message>
+        <location filename="../qml/Toolbar.qml" line="68"/>
+        <source>Rechercher dans le dossier actif</source>
+        <translation>Search the current folder</translation>
+    </message>
+    <message>
+        <location filename="../qml/Toolbar.qml" line="92"/>
+        <source>Précédent</source>
+        <translation>Back</translation>
+    </message>
+    <message>
+        <location filename="../qml/Toolbar.qml" line="101"/>
+        <source>Suivant</source>
+        <translation>Forward</translation>
+    </message>
+    <message>
+        <location filename="../qml/Toolbar.qml" line="114"/>
+        <source>Chemin du dossier actif</source>
+        <translation>Current folder path</translation>
+    </message>
+    <message>
+        <location filename="../qml/Toolbar.qml" line="146"/>
+        <source>Dossiers du chemin</source>
+        <translation>Path folders</translation>
+    </message>
+    <message>
+        <location filename="../qml/Toolbar.qml" line="147"/>
+        <source>Dossiers parents</source>
+        <translation>Parent folders</translation>
+    </message>
+    <message>
+        <location filename="../qml/Toolbar.qml" line="179"/>
+        <source>Nouveau dossier</source>
+        <translation>New folder</translation>
+    </message>
+    <message>
+        <location filename="../qml/Toolbar.qml" line="214"/>
+        <source>Une vue</source>
+        <translation>One view</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/Toolbar.qml" line="214"/>
+        <source>%n vue(s)</source>
+        <translation>
+            <numerusform>%n view</numerusform>
+            <numerusform>%n views</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>ViewMenu</name>
+    <message>
+        <location filename="../qml/ViewMenu.qml" line="16"/>
+        <source>Paramètres d’affichage</source>
+        <translation>View settings</translation>
+    </message>
+    <message>
+        <location filename="../qml/ViewMenu.qml" line="21"/>
+        <source>Nom</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <location filename="../qml/ViewMenu.qml" line="22"/>
+        <source>Taille</source>
+        <translation>Size</translation>
+    </message>
+    <message>
+        <location filename="../qml/ViewMenu.qml" line="23"/>
+        <source>Date</source>
+        <translation>Date</translation>
+    </message>
+    <message>
+        <location filename="../qml/ViewMenu.qml" line="24"/>
+        <source>Type</source>
+        <translation>Type</translation>
+    </message>
+    <message>
+        <location filename="../qml/ViewMenu.qml" line="39"/>
+        <source>Zoom</source>
+        <translation>Zoom</translation>
+    </message>
+    <message>
+        <location filename="../qml/ViewMenu.qml" line="51"/>
+        <source>Zoom arrière</source>
+        <translation>Zoom out</translation>
+    </message>
+    <message>
+        <location filename="../qml/ViewMenu.qml" line="70"/>
+        <source>Zoom avant</source>
+        <translation>Zoom in</translation>
+    </message>
+    <message>
+        <location filename="../qml/ViewMenu.qml" line="77"/>
+        <source>Icônes</source>
+        <translation>Icons</translation>
+    </message>
+    <message>
+        <location filename="../qml/ViewMenu.qml" line="83"/>
+        <source>Compacte</source>
+        <translation>Compact</translation>
+    </message>
+    <message>
+        <location filename="../qml/ViewMenu.qml" line="89"/>
+        <source>Détails</source>
+        <translation>Details</translation>
+    </message>
+    <message>
+        <location filename="../qml/ViewMenu.qml" line="101"/>
+        <source>Trier par %1</source>
+        <translation>Sort by %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/ViewMenu.qml" line="109"/>
+        <source>Ordre croissant</source>
+        <translation>Ascending</translation>
+    </message>
+    <message>
+        <location filename="../qml/ViewMenu.qml" line="115"/>
+        <source>Ordre décroissant</source>
+        <translation>Descending</translation>
+    </message>
+</context>
+<context>
+    <name>VolumeMenu</name>
+    <message>
+        <location filename="../qml/VolumeMenu.qml" line="23"/>
+        <source>Ouvrir</source>
+        <translation>Open</translation>
+    </message>
+    <message>
+        <location filename="../qml/VolumeMenu.qml" line="28"/>
+        <source>Ouvrir dans une nouvelle vue</source>
+        <translation>Open in new view</translation>
+    </message>
+    <message>
+        <location filename="../qml/VolumeMenu.qml" line="34"/>
+        <source>Vider la corbeille…</source>
+        <translation>Empty trash…</translation>
+    </message>
+    <message>
+        <location filename="../qml/VolumeMenu.qml" line="41"/>
+        <source>Monter</source>
+        <translation>Mount</translation>
+    </message>
+    <message>
+        <location filename="../qml/VolumeMenu.qml" line="46"/>
+        <source>Démonter</source>
+        <translation>Unmount</translation>
+    </message>
+    <message>
+        <location filename="../qml/VolumeMenu.qml" line="52"/>
+        <source>Retirer en toute sécurité</source>
+        <translation>Safely remove</translation>
+    </message>
+</context>
+<context>
     <name>main</name>
     <message>
-        <location filename="../main.cpp" line="33"/>
+        <location filename="../main.cpp" line="34"/>
         <source>Gestionnaire de fichiers de Nashi</source>
         <translation>Nashi file manager</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="35"/>
+        <location filename="../main.cpp" line="36"/>
         <source>Surveiller les volumes amovibles pour la session.</source>
         <translation>Watch removable volumes for the session.</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="36"/>
+        <location filename="../main.cpp" line="37"/>
         <source>dossier</source>
         <translation>folder</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="37"/>
+        <location filename="../main.cpp" line="38"/>
         <source>Dossier ou adresse SMB/SFTP à ouvrir.</source>
         <translation>Folder or SMB/SFTP address to open.</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="38"/>
+        <location filename="../main.cpp" line="39"/>
         <source>[dossier]</source>
         <translation>[folder]</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="61"/>
+        <location filename="../main.cpp" line="62"/>
         <source>Impossible d’ouvrir « %1 ».</source>
         <translation>Couldn&apos;t open “%1”.</translation>
     </message>

@@ -10,8 +10,12 @@ qt_add_qml_module(nashi-media
     QML_FILES
         qml/Main.qml
         qml/MediaButton.qml
+        qml/MediaControls.qml
+        qml/MediaMenu.qml
         qml/MediaOpenDialog.qml
         qml/MediaPanel.qml
+        qml/MediaTopBar.qml
+        qml/MediaWelcome.qml
 )
 
 qt_add_resources(nashi-media "nashi_media_icon"

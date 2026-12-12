@@ -31,7 +31,7 @@ NWindow {
     readonly property bool compact: width < 600
     // Pendant une vidéo, les commandes s'effacent quand la souris se repose
     readonly property bool controlsShown: !playing || !player.hasVideo || !idle.expired
-        || controlsHover.hovered || menu.visible || seek.pressed || panelOpen
+        || controls.hovered || menu.visible || controls.seeking || panelOpen
 
     // Panneau latéral
     property bool panelOpen: false
@@ -157,6 +157,10 @@ NWindow {
     function openDialog() {
         fileDialog.subtitles = false
         fileDialog.open()
+    }
+
+    function openAddressDialog() {
+        addressDialog.open()
     }
 
     function openSubtitleDialog() {
@@ -661,7 +665,7 @@ NWindow {
     }
 
     Shortcut { sequences: [StandardKey.Open]; enabled: !window.dialogOpen; onActivated: window.openDialog() }
-    Shortcut { sequence: "Ctrl+U"; enabled: !window.dialogOpen; onActivated: addressDialog.open() }
+    Shortcut { sequence: "Ctrl+U"; enabled: !window.dialogOpen; onActivated: window.openAddressDialog() }
     Shortcut { sequences: [StandardKey.Quit, StandardKey.Close]; onActivated: window.close() }
     Key { sequence: "Space"; onActivated: window.togglePlay() }
     Key { sequence: "S"; onActivated: window.stopPlayback() }
@@ -722,113 +726,10 @@ NWindow {
     }
 
     // Menu de l'app : ouvrir et accès aux réglages du lecteur
-    Popup {
+    MediaMenu {
         id: menu
 
-        width: 270
-        margins: 8
-        padding: 10
-        focus: true
-        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
-
-        background: Rectangle {
-            radius: Theme.radiusMenu
-            color: Theme.panelColor
-            border.color: Theme.withAlpha(Theme.textColor, 0.12)
-        }
-
-        component Entry: NMenuItem {
-            Layout.fillWidth: true
-        }
-
-        contentItem: ColumnLayout {
-            spacing: 2
-
-            NButton {
-                Layout.fillWidth: true
-                Layout.bottomMargin: 4
-                primary: true
-                text: qsTr("+ Ouvrir un média")
-                onClicked: {
-                    menu.close()
-                    window.openDialog()
-                }
-            }
-            Entry {
-                text: qsTr("Ouvrir une adresse réseau…")
-                onClicked: {
-                    menu.close()
-                    addressDialog.open()
-                }
-            }
-            Entry {
-                text: qsTr("Ajouter des sous-titres…")
-                onClicked: {
-                    menu.close()
-                    window.openSubtitleDialog()
-                }
-            }
-            Rectangle {
-                Layout.fillWidth: true
-                Layout.topMargin: 4
-                Layout.bottomMargin: 4
-                implicitHeight: 1
-                color: Theme.borderColor
-            }
-            Entry {
-                text: qsTr("Playlist (%1)").arg(window.playlist.length)
-                onClicked: {
-                    menu.close()
-                    window.showPanel("playlist")
-                }
-            }
-            Entry {
-                text: qsTr("Piste audio")
-                onClicked: {
-                    menu.close()
-                    window.showPanel("audio")
-                }
-            }
-            Entry {
-                text: qsTr("Sous-titres")
-                onClicked: {
-                    menu.close()
-                    window.showPanel("subtitles")
-                }
-            }
-            Entry {
-                text: qsTr("Vitesse, image et informations")
-                onClicked: {
-                    menu.close()
-                    window.showPanel("video")
-                }
-            }
-            Rectangle {
-                Layout.fillWidth: true
-                Layout.topMargin: 4
-                Layout.bottomMargin: 4
-                implicitHeight: 1
-                color: Theme.borderColor
-            }
-            Entry {
-                text: qsTr("Lecture aléatoire")
-                checkable: true
-                checked: window.shuffle
-                onClicked: window.toggleShuffle()
-            }
-            Entry {
-                text: window.repeatMode === "off" ? qsTr("Répéter : non")
-                    : window.repeatMode === "all" ? qsTr("Répéter : la playlist") : qsTr("Répéter : le média")
-                onClicked: window.cycleRepeat()
-            }
-            Entry {
-                text: window.fullScreen ? qsTr("Quitter le plein écran") : qsTr("Plein écran")
-                onClicked: {
-                    menu.close()
-                    window.toggleFullScreen()
-                }
-            }
-        }
+        host: window
     }
 
     // Écran, sombre dans les deux thèmes
@@ -888,72 +789,14 @@ NWindow {
         }
 
         // Accueil, et écran des morceaux sans image
-        Column {
+        MediaWelcome {
             anchors.centerIn: parent
             anchors.verticalCenterOffset: -50
             width: parent.width - 48
             visible: !video.visible || window.notice !== ""
-            spacing: 12
-
-            Image {
-                id: cover
-
-                // Place restante au-dessus des commandes, sous le titre
-                readonly property real side: Math.max(82, Math.min(360, stage.width - 48, stage.height - 220))
-
-                anchors.horizontalCenter: parent.horizontalCenter
-                width: side
-                height: side
-                visible: status === Image.Ready
-                source: mpris.coverUrl
-                fillMode: Image.PreserveAspectFit
-                mipmap: true
-            }
-            Rectangle {
-                visible: !cover.visible
-                anchors.horizontalCenter: parent.horizontalCenter
-                width: 82
-                height: 82
-                radius: 30
-                color: "#0dffffff"
-
-                NIcon {
-                    anchors.centerIn: parent
-                    source: "qrc:/qt/qml/NashiKit/icons/" + (window.hasMedia ? "file-audio" : "app-media") + ".svg"
-                    tint: Theme.accentColor
-                    size: 40
-                }
-            }
-            Text {
-                width: parent.width
-                horizontalAlignment: Text.AlignHCenter
-                wrapMode: Text.Wrap
-                maximumLineCount: 2
-                elide: Text.ElideRight
-                textFormat: Text.PlainText
-                text: window.hasMedia ? window.trackTitle : "Nashi Media"
-                color: "#ffffff"
-                font.pixelSize: Theme.fontTitle
-                font.bold: true
-            }
-            Text {
-                width: parent.width
-                horizontalAlignment: Text.AlignHCenter
-                wrapMode: Text.Wrap
-                textFormat: Text.PlainText
-                text: window.notice !== "" ? window.notice
-                    : window.hasMedia ? window.artist || qsTr("Lecture audio")
-                    : qsTr("Ouvrez une vidéo ou un fichier audio.")
-                color: "#bcbcc8"
-                font.pixelSize: Theme.fontBody
-            }
-            NButton {
-                anchors.horizontalCenter: parent.horizontalCenter
-                visible: !window.hasMedia
-                primary: true
-                text: qsTr("+ Ouvrir un média")
-                onClicked: window.openDialog()
-            }
+            host: window
+            coverUrl: mpris.coverUrl
+            area: Qt.size(stage.width, stage.height)
         }
 
         // Sous-titres des fichiers externes (ceux des fichiers vidéo sont
@@ -1008,7 +851,7 @@ NWindow {
         // Plein écran : titre et sortie en haut
         // ========================================================
 
-        Rectangle {
+        MediaTopBar {
             id: topBar
 
             visible: window.fullScreen
@@ -1017,48 +860,8 @@ NWindow {
                 right: parent.right
                 top: parent.top
             }
-            height: 90
             opacity: window.controlsShown ? 1 : 0
-            gradient: Gradient {
-                GradientStop { position: 0; color: "#bb000000" }
-                GradientStop { position: 1; color: "transparent" }
-            }
-
-            Behavior on opacity {
-                NumberAnimation { duration: Theme.motionFast }
-            }
-
-            TapHandler { gesturePolicy: TapHandler.ReleaseWithinBounds }
-
-            Text {
-                anchors {
-                    left: parent.left
-                    right: exitFullScreen.left
-                    top: parent.top
-                    margins: 24
-                    rightMargin: 12
-                }
-                textFormat: Text.PlainText
-                elide: Text.ElideRight
-                text: window.hasMedia ? window.trackTitle : "Nashi Media"
-                color: "#ffffff"
-                font.pixelSize: Theme.fontTitle - 2
-                font.bold: true
-            }
-
-            MediaButton {
-                id: exitFullScreen
-
-                anchors {
-                    right: parent.right
-                    top: parent.top
-                    margins: 18
-                }
-                enabled: topBar.opacity > 0
-                glyph: "exit-fullscreen"
-                label: qsTr("Quitter le plein écran (Échap)")
-                onClicked: window.showNormal()
-            }
+            host: window
         }
 
         // ========================================================
@@ -1081,22 +884,6 @@ NWindow {
             }
         }
 
-        component Pill: Rectangle {
-            default property alias items: row.data
-
-            implicitWidth: row.implicitWidth + 8
-            implicitHeight: 44
-            radius: height / 2
-            color: "#c929292d"
-            border.color: "#16ffffff"
-
-            Row {
-                id: row
-
-                anchors.centerIn: parent
-                spacing: 2
-            }
-        }
 
         // Panneau latéral, au-dessus des commandes
         Loader {
@@ -1124,7 +911,7 @@ NWindow {
             }
         }
 
-        ColumnLayout {
+        MediaControls {
             id: controls
 
             anchors {
@@ -1133,258 +920,14 @@ NWindow {
                 bottom: parent.bottom
                 margins: window.fullScreen ? 24 : 14
             }
-            spacing: 8
             opacity: window.controlsShown ? 1 : 0
             enabled: window.controlsShown
+            host: window
+            mediaPlayer: player
+            playerSettings: settings
 
             Behavior on opacity {
                 NumberAnimation { duration: Theme.motionFast }
-            }
-
-            HoverHandler { id: controlsHover }
-            // Un clic entre les pastilles ne doit pas mettre en pause
-            TapHandler { gesturePolicy: TapHandler.ReleaseWithinBounds }
-
-            Slider {
-                id: seek
-
-                Layout.fillWidth: true
-                padding: 0
-                implicitHeight: 22
-                focusPolicy: Qt.TabFocus
-                enabled: window.hasMedia && player.seekable && player.duration > 0
-                opacity: enabled ? 1 : 0.45
-                from: 0
-                to: Math.max(1, player.duration)
-                Accessible.name: qsTr("Position de lecture")
-                onMoved: window.seekTo(value)
-
-                Binding on value {
-                    when: !seek.pressed
-                    value: player.position
-                }
-
-                background: Rectangle {
-                    y: (seek.height - height) / 2
-                    width: seek.width
-                    height: 7
-                    radius: 4
-                    color: "#45ffffff"
-
-                    Rectangle {
-                        width: seek.visualPosition * parent.width
-                        height: parent.height
-                        radius: parent.radius
-                        color: Theme.accentColor
-                    }
-
-                    // Portion répétée
-                    Rectangle {
-                        visible: window.loopA >= 0 && player.duration > 0
-                        x: window.loopA / Math.max(1, player.duration) * parent.width
-                        width: (window.loopB >= 0 ? window.loopB : window.loopA + 400)
-                            / Math.max(1, player.duration) * parent.width - x
-                        height: parent.height
-                        radius: 2
-                        color: "#ffffff"
-                        opacity: 0.8
-                    }
-                }
-
-                handle: Rectangle {
-                    x: seek.visualPosition * (seek.width - width)
-                    y: (seek.height - height) / 2
-                    width: 15
-                    height: 15
-                    radius: 8
-                    color: Theme.accentColor
-                    border.width: 2
-                    border.color: "#ffffff"
-                }
-
-                HoverHandler { id: seekHover }
-
-                // Temps sous le curseur
-                Rectangle {
-                    readonly property real at: seekHover.point.position.x
-
-                    visible: seekHover.hovered
-                    x: Math.max(0, Math.min(seek.width - width, at - width / 2))
-                    y: -height - 4
-                    width: preview.implicitWidth + 20
-                    height: preview.implicitHeight + 12
-                    radius: 12
-                    color: "#ec29292d"
-
-                    Text {
-                        id: preview
-
-                        anchors.centerIn: parent
-                        text: window.format(Math.max(0, Math.min(1, parent.at / seek.width)) * player.duration)
-                        color: "#ffffff"
-                        font.pixelSize: Theme.fontSmall
-                    }
-                }
-            }
-
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: 8
-
-                Pill {
-                    MediaButton {
-                        glyph: "previous"
-                        label: qsTr("Précédent (P)")
-                        enabled: window.playlist.length > 1
-                        onClicked: window.skip(-1)
-                    }
-                    MediaButton {
-                        glyph: window.playing ? "pause" : "play"
-                        label: window.playing ? qsTr("Pause (Espace)") : qsTr("Lecture (Espace)")
-                        highlighted: true
-                        onClicked: window.togglePlay()
-                    }
-                    MediaButton {
-                        glyph: "next"
-                        label: qsTr("Suivant (N)")
-                        enabled: window.playlist.length > 1
-                        onClicked: window.skip(1)
-                    }
-                }
-
-                Pill {
-                    MediaButton {
-                        glyph: settings.muted || settings.volume === 0 ? "mute" : "volume"
-                        label: settings.muted ? qsTr("Réactiver le son (M)") : qsTr("Couper le son (M)")
-                        onClicked: window.toggleMute()
-                    }
-                    Slider {
-                        id: volume
-
-                        anchors.verticalCenter: parent.verticalCenter
-                        visible: !window.compact
-                        width: 70
-                        height: 24
-                        padding: 0
-                        rightInset: 0
-                        focusPolicy: Qt.TabFocus
-                        Accessible.name: qsTr("Volume")
-                        onMoved: window.setVolume(value)
-
-                        Binding on value {
-                            when: !volume.pressed
-                            value: settings.muted ? 0 : settings.volume
-                        }
-
-                        background: Rectangle {
-                            y: (volume.height - height) / 2
-                            width: volume.width
-                            height: 4
-                            radius: 2
-                            color: "#40ffffff"
-
-                            Rectangle {
-                                width: volume.visualPosition * parent.width
-                                height: parent.height
-                                radius: parent.radius
-                                color: "#ffffff"
-                            }
-                        }
-
-                        handle: Rectangle {
-                            x: volume.visualPosition * (volume.width - width)
-                            y: (volume.height - height) / 2
-                            width: 10
-                            height: 10
-                            radius: 5
-                            color: "#ffffff"
-                        }
-                    }
-                    Item {
-                        visible: !window.compact
-                        width: 8
-                        height: 1
-                    }
-                }
-
-                Pill {
-                    implicitWidth: time.implicitWidth + 24
-
-                    Text {
-                        id: time
-
-                        text: window.format(player.position) + " / " + window.format(player.duration)
-                        color: "#ffffff"
-                        font.pixelSize: Theme.fontSmall
-                        font.features: ({ "tnum": 1 })
-                    }
-                }
-
-                Text {
-                    Layout.fillWidth: true
-                    Layout.minimumWidth: 0
-                    textFormat: Text.PlainText
-                    elide: Text.ElideRight
-                    opacity: window.compact || window.fullScreen ? 0 : 1
-                    text: window.hasMedia ? window.trackTitle : qsTr("Aucun média")
-                    color: "#dddddd"
-                    font.pixelSize: Theme.fontSmall
-                }
-
-                Pill {
-                    MediaButton {
-                        visible: window.speed !== 1
-                        implicitWidth: speedLabel.implicitWidth + 16
-                        label: qsTr("Vitesse %1× — rétablir (=)").arg(window.speed)
-                        onClicked: window.setSpeed(1)
-
-                        Text {
-                            id: speedLabel
-
-                            anchors.centerIn: parent
-                            text: window.speed + "×"
-                            color: Theme.accentColor
-                            font.pixelSize: Theme.fontSmall
-                            font.bold: true
-                        }
-                    }
-                    MediaButton {
-                        glyph: "subtitles"
-                        active: window.subtitleKind !== "off"
-                        label: qsTr("Sous-titres (V)")
-                        onClicked: window.togglePanel("subtitles")
-                    }
-                    MediaButton {
-                        glyph: "tracks"
-                        active: window.audioList.length > 1
-                        label: qsTr("Pistes audio (B)")
-                        onClicked: window.togglePanel("audio")
-                    }
-                    MediaButton {
-                        glyph: "speed"
-                        visible: !window.compact
-                        active: window.loopA >= 0
-                        label: qsTr("Vitesse, image, informations (I)")
-                        onClicked: window.togglePanel("video")
-                    }
-                    MediaButton {
-                        glyph: "playlist"
-                        active: window.panelOpen && window.panelTab === "playlist"
-                        label: qsTr("Playlist (Ctrl+L)")
-                        onClicked: window.togglePanel("playlist")
-                    }
-                    MediaButton {
-                        glyph: "add"
-                        visible: !window.compact
-                        label: qsTr("Ouvrir un média (Ctrl+O)")
-                        onClicked: window.openDialog()
-                    }
-                    MediaButton {
-                        glyph: window.fullScreen ? "exit-fullscreen" : "fullscreen"
-                        label: window.fullScreen ? qsTr("Quitter le plein écran (F)") : qsTr("Plein écran (F)")
-                        onClicked: window.toggleFullScreen()
-                    }
-                }
             }
         }
     }

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "terminalsettings.h"
 #include "thememanager.h"
 
 #include <QMainWindow>
@@ -14,6 +15,7 @@ class QTabBar;
 class QToolButton;
 class QTimer;
 class QVBoxLayout;
+class TerminalMenu;
 class TerminalPage;
 
 class TerminalWindow final : public QMainWindow
@@ -55,10 +57,6 @@ private:
     void addZoomRow();
     void toggleMenu();
     void showContextMenu(const QPoint &globalPosition);
-    void clearMenu();
-    QPushButton *addMenuItem(const QString &label);
-    void addMenuSeparator();
-    void openMenu(const QPoint &anchor);
     void closeMenu();
     void focusInput();
     void clearOutput();
@@ -67,7 +65,6 @@ private:
     void updateMaximizeButton();
     void toggleMaximized();
     void applyOutputColors(TerminalPage *page);
-    QString accentName() const;
     void applyTheme();
     Qt::Edges resizeEdges(const QPoint &position) const;
 
@@ -94,22 +91,13 @@ private:
     QLabel *m_message = nullptr;
     QLabel *m_sessionLabel = nullptr;
     QToolButton *m_menuButton = nullptr;
-    QFrame *m_menu = nullptr;
-    QVBoxLayout *m_menuItems = nullptr;
+    TerminalMenu *m_menu = nullptr;
     QTimer *m_poll = nullptr;
     TerminalPage *m_current = nullptr;
     bool m_busy = false;
-    QString m_shell;
-    int m_fontSize = 13;
+    TerminalSettings m_settings;
+    // Écart du zoom (Ctrl++, Ctrl+-) avec la taille des réglages
     int m_zoom = 0;
-    QString m_fontFamily;
-    int m_lineSpacing = 2;
-    int m_cursorStyle = 0;
-    bool m_cursorBlink = false;
-    bool m_copyOnSelect = false;
-    bool m_middlePaste = true;
-    int m_historyLimit = 10000;
-    bool m_notifications = true;
     bool m_shellFailed = false;
     bool m_confirmingClose = false;
     bool m_closing = false;

@@ -61,23 +61,7 @@
 <context>
     <name>Main</name>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="427"/>
-        <source>%n vue(s)</source>
-        <translation>
-            <numerusform>%n vue</numerusform>
-            <numerusform>%n vues</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../qml/Main.qml" line="667"/>
-        <source>%n transfert(s) en cours</source>
-        <translation>
-            <numerusform>%n transfert en cours</numerusform>
-            <numerusform>%n transferts en cours</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../qml/Main.qml" line="1282"/>
+        <location filename="../qml/Main.qml" line="566"/>
         <source>Déplacer %n élément(s) vers la corbeille ?</source>
         <translation>
             <numerusform>Déplacer %n élément vers la corbeille ?</numerusform>
@@ -85,11 +69,33 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="1313"/>
+        <location filename="../qml/Main.qml" line="597"/>
         <source>Supprimer définitivement %n élément(s) ? Cette action est irréversible.</source>
         <translation>
             <numerusform>Supprimer définitivement %n élément ? Cette action est irréversible.</numerusform>
             <numerusform>Supprimer définitivement %n éléments ? Cette action est irréversible.</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>StatusBar</name>
+    <message numerus="yes">
+        <location filename="../qml/StatusBar.qml" line="26"/>
+        <source>%n transfert(s) en cours</source>
+        <translation>
+            <numerusform>%n transfert en cours</numerusform>
+            <numerusform>%n transferts en cours</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>Toolbar</name>
+    <message numerus="yes">
+        <location filename="../qml/Toolbar.qml" line="214"/>
+        <source>%n vue(s)</source>
+        <translation>
+            <numerusform>%n vue</numerusform>
+            <numerusform>%n vues</numerusform>
         </translation>
     </message>
 </context>

@@ -2,13 +2,12 @@
 
 #include "outputview.h"
 #include "ptysession.h"
+#include "settingsdialog.h"
+#include "terminalmenu.h"
+#include "terminalstyle.h"
 #include "windowmetrics.h"
 
 #include <QApplication>
-#include <QCheckBox>
-#include <QComboBox>
-#include <QFontComboBox>
-#include <QFontDatabase>
 #include <QClipboard>
 #include <QCloseEvent>
 #include <QDBusConnection>
@@ -16,7 +15,6 @@
 #include <QDBusPendingCall>
 #include <QDesktopServices>
 #include <QDialog>
-#include <QDialogButtonBox>
 #include <QDir>
 #include <QElapsedTimer>
 #include <QFileInfo>
@@ -28,17 +26,12 @@
 #include <QLineEdit>
 #include <QMessageBox>
 #include <QMouseEvent>
-#include <QPainter>
 #include <QPointer>
 #include <QPushButton>
 #include <QScopedValueRollback>
-#include <QScrollArea>
-#include <QSettings>
 #include <QShortcut>
 #include <QSignalBlocker>
-#include <QSpinBox>
 #include <QStackedWidget>
-#include <QStyle>
 #include <QTabBar>
 #include <QTimer>
 #include <QToolButton>
@@ -49,70 +42,9 @@ namespace {
 const auto NewTab = QKeySequence(QStringLiteral("Ctrl+Shift+T"));
 const auto CloseTab = QKeySequence(QStringLiteral("Ctrl+Shift+W"));
 constexpr int ResizeMargin = 6;
-constexpr int MinimumFontSize = 8;
-constexpr int MaximumFontSize = 32;
-constexpr int MaximumHistory = 100000;
 
-// Pictogramme SVG blanc recoloré (barre de titre).
-QPixmap tintedGlyph(const QString &path, const QColor &color, int size, qreal ratio)
-{
-    QPixmap pixmap = QIcon(path).pixmap(QSize(size, size), ratio);
-    QPainter painter(&pixmap);
-    painter.setCompositionMode(QPainter::CompositionMode_SourceIn);
-    painter.fillRect(pixmap.rect(), color);
-    return pixmap;
-}
-
-void restyle(QWidget *widget)
-{
-    widget->style()->unpolish(widget);
-    widget->style()->polish(widget);
-    widget->update();
-}
-
-// Fenêtre sans décoration du système, comme la fenêtre principale. Le fond
-// arrondi est un panneau à part : une fenêtre translucide n'en peint pas.
-void frameless(QDialog &dialog)
-{
-    dialog.setWindowFlags(Qt::Dialog | Qt::FramelessWindowHint);
-    dialog.setAttribute(Qt::WA_TranslucentBackground);
-    auto *surface = new QFrame(&dialog);
-    surface->setObjectName(QStringLiteral("dialogSurface"));
-    surface->lower();
-}
-
-// Interrupteur de la maquette (mêmes cotes que NSwitch)
-class Switch final : public QCheckBox
-{
-public:
-    Switch(const QColor &accent, const QColor &off, const QColor &knob, QWidget *parent)
-        : QCheckBox(parent), m_accent(accent), m_off(off), m_knob(knob)
-    {
-        setCursor(Qt::PointingHandCursor);
-    }
-
-    QSize sizeHint() const override { return {46, 27}; }
-
-protected:
-    bool hitButton(const QPoint &position) const override { return rect().contains(position); }
-
-    void paintEvent(QPaintEvent *) override
-    {
-        QPainter painter(this);
-        painter.setRenderHint(QPainter::Antialiasing);
-        painter.setPen(hasFocus() ? QPen(isChecked() ? QColor(QStringLiteral("#1a1530")) : m_accent, 2)
-                                  : QPen(Qt::NoPen));
-        painter.setBrush(isChecked() ? m_accent : m_off);
-        const QRectF track(1, 1, 44, 25);
-        painter.drawRoundedRect(track, 12.5, 12.5);
-        painter.setPen(Qt::NoPen);
-        painter.setBrush(isChecked() ? QColor(QStringLiteral("#1a1530")) : m_knob);
-        painter.drawEllipse(QRectF(isChecked() ? 22 : 3, 3, 21, 21));
-    }
-
-private:
-    QColor m_accent, m_off, m_knob;
-};
+using TerminalStyle::restyle;
+using TerminalStyle::tintedGlyph;
 }
 
 class TerminalPage final : public QWidget
@@ -154,17 +86,7 @@ TerminalWindow::TerminalWindow(const QString &directory, const QString &argument
     layout->setContentsMargins(WindowMetrics::ContentMargin, WindowMetrics::ContentTopMargin,
         WindowMetrics::ContentMargin, WindowMetrics::ContentMargin);
     layout->setSpacing(10);
-    const QSettings settings;
-    m_shell = settings.value(QStringLiteral("shell")).toString();
-    m_fontSize = qBound(MinimumFontSize, settings.value(QStringLiteral("fontSize"), 13).toInt(), MaximumFontSize);
-    m_historyLimit = qBound(0, settings.value(QStringLiteral("scrollbackLines"), 10000).toInt(), MaximumHistory);
-    m_notifications = settings.value(QStringLiteral("bellNotifications"), true).toBool();
-    m_fontFamily = settings.value(QStringLiteral("fontFamily")).toString();
-    m_lineSpacing = qBound(0, settings.value(QStringLiteral("lineSpacing"), 2).toInt(), 12);
-    m_cursorStyle = qBound(0, settings.value(QStringLiteral("cursorStyle"), 0).toInt(), 3);
-    m_cursorBlink = settings.value(QStringLiteral("cursorBlink"), false).toBool();
-    m_copyOnSelect = settings.value(QStringLiteral("copyOnSelect"), false).toBool();
-    m_middlePaste = settings.value(QStringLiteral("middleClickPaste"), true).toBool();
+    m_settings = TerminalSettings::load();
     buildTabBar(content, layout);
 
     m_message = new QLabel(argumentError, content);
@@ -264,27 +186,7 @@ void TerminalWindow::buildTitleBar(QWidget *parent)
     m_menuButton->setFixedSize(WindowMetrics::TitleMenuButtonSize, WindowMetrics::TitleMenuButtonSize);
     connect(m_menuButton, &QToolButton::clicked, this, &TerminalWindow::toggleMenu);
 
-    m_menu = new QFrame(parent);
-    m_menu->setObjectName(QStringLiteral("terminalMenuPanel"));
-    m_menu->setFixedWidth(WindowMetrics::MenuWidth);
-    m_menu->hide();
-    auto *menuLayout = new QVBoxLayout(m_menu);
-    // 1 px de bordure compris dans la marge
-    menuLayout->setContentsMargins(WindowMetrics::MenuPadding - 1, WindowMetrics::MenuPadding - 1,
-        WindowMetrics::MenuPadding - 1, WindowMetrics::MenuPadding - 1);
-    auto *scroll = new QScrollArea(m_menu);
-    scroll->setObjectName(QStringLiteral("menuScroll"));
-    scroll->setFrameShape(QFrame::NoFrame);
-    scroll->setWidgetResizable(true);
-    scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    scroll->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    auto *menuContent = new QWidget(scroll);
-    menuContent->setObjectName(QStringLiteral("menuContent"));
-    m_menuItems = new QVBoxLayout(menuContent);
-    m_menuItems->setContentsMargins(0, 0, 0, 0);
-    m_menuItems->setSpacing(WindowMetrics::MenuSpacing);
-    scroll->setWidget(menuContent);
-    menuLayout->addWidget(scroll);
+    m_menu = new TerminalMenu(parent);
 
     auto *minimize = addButton({}, tr("Réduire"));
     m_maximize = addButton({}, tr("Agrandir"));
@@ -607,7 +509,7 @@ void TerminalWindow::addTab(const QString &directory, const QString &command)
     applyViewSettings(page);
     const QSize grid = page->view->gridSize();
     page->session->resize(grid.width(), grid.height());
-    if (!page->session->start(directory, m_shell)) {
+    if (!page->session->start(directory, m_settings.shell)) {
         delete page;
         m_shellFailed = true;
         m_message->setText(tr("Impossible de démarrer le shell sélectionné. Vérifiez son chemin dans les réglages."));
@@ -705,7 +607,7 @@ bool TerminalWindow::confirmTermination(const QString &message, const QString &a
     QScopedValueRollback confirming(m_confirmingClose, true);
     QMessageBox dialog(QMessageBox::Warning, tr("Processus en cours"), message,
         QMessageBox::Cancel, this);
-    frameless(dialog);
+    TerminalStyle::frameless(dialog);
     dialog.setIcon(QMessageBox::NoIcon);
     auto *accept = dialog.addButton(action, QMessageBox::DestructiveRole);
     dialog.setDefaultButton(QMessageBox::Cancel);
@@ -790,15 +692,15 @@ void TerminalWindow::toggleMenu()
         return;
     }
 
-    clearMenu();
+    m_menu->clear();
 
-    auto *create = addMenuItem(tr("Nouvel onglet"));
+    auto *create = m_menu->addItem(tr("Nouvel onglet"));
     create->setToolTip(NewTab.toString(QKeySequence::NativeText));
     connect(create, &QPushButton::clicked, this, [this] {
         closeMenu();
         newTab();
     });
-    auto *closeTab = addMenuItem(tr("Fermer l’onglet"));
+    auto *closeTab = m_menu->addItem(tr("Fermer l’onglet"));
     closeTab->setToolTip(CloseTab.toString(QKeySequence::NativeText));
     closeTab->setEnabled(m_current != nullptr);
     connect(closeTab, &QPushButton::clicked, this, [this] {
@@ -806,28 +708,28 @@ void TerminalWindow::toggleMenu()
         requestCloseTab(m_current);
     });
 
-    addMenuSeparator();
-    auto *search = addMenuItem(tr("Rechercher…"));
+    m_menu->addSeparator();
+    auto *search = m_menu->addItem(tr("Rechercher…"));
     search->setToolTip(tr("Ctrl+Maj+F"));
     search->setEnabled(m_current != nullptr);
     connect(search, &QPushButton::clicked, this, &TerminalWindow::showSearch);
 
-    auto *stop = addMenuItem(tr("Arrêter le processus…"));
+    auto *stop = m_menu->addItem(tr("Arrêter le processus…"));
     stop->setEnabled(m_current && m_current->session->busy());
     connect(stop, &QPushButton::clicked, this, [this] {
         closeMenu();
         closeForegroundProcess();
     });
 
-    addMenuSeparator();
+    m_menu->addSeparator();
     addZoomRow();
-    addMenuSeparator();
-    auto *settings = addMenuItem(tr("Réglages…"));
+    m_menu->addSeparator();
+    auto *settings = m_menu->addItem(tr("Réglages…"));
     connect(settings, &QPushButton::clicked, this, &TerminalWindow::showSettings);
 
     // Aligné sous le bouton du menu, comme dans Nashi Files
     const QPoint anchor = m_menuButton->mapTo(this, QPoint(m_menuButton->width(), m_menuButton->height() + 8));
-    openMenu(anchor - QPoint(m_menu->width(), 0));
+    m_menu->open(anchor - QPoint(m_menu->width(), 0));
     create->setFocus();
 }
 
@@ -836,11 +738,11 @@ void TerminalWindow::showContextMenu(const QPoint &globalPosition)
     if (!m_current)
         return;
     closeMenu();
-    clearMenu();
+    m_menu->clear();
     OutputView *view = m_current->view;
 
     const auto add = [this](const QString &label, const QString &shortcut, bool enabled, auto action) {
-        auto *button = addMenuItem(label);
+        auto *button = m_menu->addItem(label);
         button->setToolTip(shortcut);
         button->setEnabled(enabled);
         connect(button, &QPushButton::clicked, this, [this, action] {
@@ -854,60 +756,15 @@ void TerminalWindow::showContextMenu(const QPoint &globalPosition)
     add(tr("Coller"), tr("Ctrl+Maj+V"), !QApplication::clipboard()->text().isEmpty(),
         [view] { view->paste(); });
     add(tr("Tout sélectionner"), {}, true, [view] { view->selectAll(); });
-    addMenuSeparator();
+    m_menu->addSeparator();
     add(tr("Rechercher…"), tr("Ctrl+Maj+F"), true, [this] { showSearch(); });
     add(tr("Effacer l’affichage"), {}, !view->alternateScreen(), [this] { clearOutput(); });
-    addMenuSeparator();
+    m_menu->addSeparator();
     add(tr("Nouvel onglet"), NewTab.toString(QKeySequence::NativeText), true, [this] { newTab(); });
     add(tr("Fermer l’onglet"), CloseTab.toString(QKeySequence::NativeText), true,
         [this] { requestCloseTab(m_current); });
 
-    openMenu(mapFromGlobal(globalPosition));
-}
-
-void TerminalWindow::clearMenu()
-{
-    while (auto *item = m_menuItems->takeAt(0)) {
-        delete item->widget();
-        delete item;
-    }
-}
-
-QPushButton *TerminalWindow::addMenuItem(const QString &label)
-{
-    auto *button = new QPushButton(label, m_menuItems->parentWidget());
-    button->setCursor(Qt::PointingHandCursor);
-    button->setObjectName(QStringLiteral("menuItem"));
-    button->setFixedHeight(WindowMetrics::MenuItemHeight);
-    m_menuItems->addWidget(button);
-    return button;
-}
-
-void TerminalWindow::addMenuSeparator()
-{
-    auto *line = new QFrame(m_menuItems->parentWidget());
-    line->setObjectName(QStringLiteral("menuSeparator"));
-    line->setFixedHeight(1);
-    auto *holder = new QVBoxLayout;
-    holder->setContentsMargins(10, 4, 10, 4);
-    holder->addWidget(line);
-    auto *wrapper = new QWidget(m_menuItems->parentWidget());
-    wrapper->setLayout(holder);
-    m_menuItems->addWidget(wrapper);
-}
-
-// Place le menu à partir de son coin haut gauche, sans sortir de la fenêtre.
-void TerminalWindow::openMenu(const QPoint &anchor)
-{
-    m_menuItems->addStretch();
-    m_menuItems->activate();
-    const QMargins insets = m_menu->contentsMargins() + m_menu->layout()->contentsMargins();
-    const int menuHeight = m_menuItems->sizeHint().height() + insets.top() + insets.bottom();
-    m_menu->resize(m_menu->width(), qMin(menuHeight, height() - 16));
-    m_menu->move(qBound(8, anchor.x(), qMax(8, width() - m_menu->width() - 8)),
-        qBound(8, anchor.y(), qMax(8, height() - m_menu->height() - 8)));
-    m_menu->show();
-    m_menu->raise();
+    m_menu->open(mapFromGlobal(globalPosition));
 }
 
 void TerminalWindow::closeMenu()
@@ -1000,7 +857,7 @@ void TerminalWindow::notifyBell(TerminalPage *page)
         QApplication::beep();
         return;
     }
-    if (!m_notifications || m_stack->indexOf(page) < 0)
+    if (!m_settings.notifications || m_stack->indexOf(page) < 0)
         return;
     page->hasBell = true;
     updateTabLabel(page);
@@ -1020,217 +877,10 @@ void TerminalWindow::notifyBell(TerminalPage *page)
 void TerminalWindow::showSettings()
 {
     closeMenu();
-    QDialog dialog(this);
-    dialog.setWindowTitle(tr("Réglages du terminal"));
-    frameless(dialog);
-    dialog.setFixedWidth(qMin(420, width() - 20));
-    auto *layout = new QVBoxLayout(&dialog);
-    layout->setContentsMargins(20, 18, 20, 16);
-    layout->setSpacing(10);
-    auto *title = new QLabel(dialog.windowTitle(), &dialog);
-    title->setObjectName(QStringLiteral("dialogTitle"));
-    layout->addWidget(title);
-
-    auto *scroll = new QScrollArea(&dialog);
-    scroll->setObjectName(QStringLiteral("menuScroll"));
-    scroll->setFrameShape(QFrame::NoFrame);
-    scroll->setWidgetResizable(true);
-    scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    auto *body = new QWidget(scroll);
-    body->setObjectName(QStringLiteral("menuContent"));
-    auto *bodyLayout = new QVBoxLayout(body);
-    bodyLayout->setContentsMargins(0, 0, 0, 0);
-    bodyLayout->setSpacing(10);
-    scroll->setWidget(body);
-    layout->addWidget(scroll, 1);
-
-    const auto card = [&dialog, bodyLayout](const QString &heading) {
-        auto *frame = new QFrame(&dialog);
-        frame->setObjectName(QStringLiteral("card"));
-        auto *column = new QVBoxLayout(frame);
-        column->setContentsMargins(12, 12, 12, 12);
-        column->setSpacing(8);
-        auto *caption = new QLabel(heading, frame);
-        caption->setObjectName(QStringLiteral("cardTitle"));
-        QFont bold = caption->font();
-        bold.setBold(true);
-        caption->setFont(bold);
-        column->addWidget(caption);
-        bodyLayout->addWidget(frame);
-        return column;
-    };
-    // Une ligne « libellé + interrupteur »
-    const bool dark = m_theme.dark();
-    const auto toggle = [this, &dialog, dark](QVBoxLayout *column, const QString &text, bool value) {
-        auto *row = new QHBoxLayout;
-        column->addLayout(row);
-        auto *label = new QLabel(text, &dialog);
-        label->setWordWrap(true);
-        row->addWidget(label, 1);
-        auto *sw = new Switch(QColor(accentName()),
-            QColor(dark ? QStringLiteral("#110f19") : QStringLiteral("#f8f7ff")),
-            QColor(dark ? QStringLiteral("#b7b2cc") : QStringLiteral("#625e78")), &dialog);
-        sw->setAccessibleName(text);
-        sw->setChecked(value);
-        row->addWidget(sw);
-        return sw;
-    };
-    const auto choice = [&dialog](QVBoxLayout *column, const QString &text, const QStringList &items, int current) {
-        auto *row = new QHBoxLayout;
-        column->addLayout(row);
-        auto *label = new QLabel(text, &dialog);
-        row->addWidget(label, 1);
-        auto *combo = new QComboBox(&dialog);
-        combo->addItems(items);
-        combo->setCurrentIndex(current);
-        combo->setAccessibleName(text);
-        combo->setFixedWidth(170);
-        label->setBuddy(combo);
-        row->addWidget(combo);
-        return combo;
-    };
-
-    auto *session = card(tr("Session"));
-    auto *shellLabel = new QLabel(tr("Shell des nouveaux onglets"), &dialog);
-    session->addWidget(shellLabel);
-    auto *shell = new QLineEdit(m_shell, &dialog);
-    shell->setObjectName(QStringLiteral("shellPath"));
-    shell->setPlaceholderText(tr("Shell par défaut ($SHELL)"));
-    shellLabel->setBuddy(shell);
-    session->addWidget(shell);
-
-    auto *display = card(tr("Apparence"));
-    // Valeur encadrée de « − » et « + », sans les flèches du système
-    const auto number = [&dialog, display](const QString &label, int minimum, int maximum, int value, int step) {
-        auto *row = new QHBoxLayout;
-        row->setSpacing(6);
-        auto *text = new QLabel(label, &dialog);
-        row->addWidget(text, 1);
-        auto *box = new QSpinBox(&dialog);
-        box->setRange(minimum, maximum);
-        box->setValue(value);
-        box->setSingleStep(step);
-        box->setButtonSymbols(QAbstractSpinBox::NoButtons);
-        box->setAlignment(Qt::AlignCenter);
-        box->setFixedSize(86, 30);
-        box->setAccessibleName(label);
-        text->setBuddy(box);
-        const auto button = [&dialog, box](const QString &symbol, const QString &name, int direction) {
-            auto *stepper = new QToolButton(&dialog);
-            stepper->setText(symbol);
-            stepper->setAccessibleName(name);
-            stepper->setAutoRepeat(true);
-            stepper->setFocusPolicy(Qt::NoFocus);
-            stepper->setCursor(Qt::PointingHandCursor);
-            stepper->setFixedSize(30, 30);
-            QObject::connect(stepper, &QToolButton::clicked, box, [box, direction] { box->stepBy(direction); });
-            return stepper;
-        };
-        row->addWidget(button(QStringLiteral("−"), tr("%1 : diminuer").arg(label), -1));
-        row->addWidget(box);
-        row->addWidget(button(QStringLiteral("+"), tr("%1 : augmenter").arg(label), 1));
-        display->addLayout(row);
-        return box;
-    };
-    auto *font = number(tr("Taille du texte"), MinimumFontSize, MaximumFontSize, m_fontSize, 1);
-    font->setSuffix(QStringLiteral(" px"));
-    auto *spacing = number(tr("Interligne"), 0, 12, m_lineSpacing, 1);
-    spacing->setSuffix(QStringLiteral(" px"));
-    auto *familyRow = new QHBoxLayout;
-    display->addLayout(familyRow);
-    auto *familyLabel = new QLabel(tr("Police"), &dialog);
-    familyRow->addWidget(familyLabel, 1);
-    auto *family = new QFontComboBox(&dialog);
-    family->setFontFilters(QFontComboBox::MonospacedFonts);
-    family->setEditable(false);
-    family->setFixedWidth(170);
-    family->setAccessibleName(tr("Police"));
-    familyLabel->setBuddy(family);
-    family->insertItem(0, tr("Police système"));
-    family->insertSeparator(1);
-    family->setCurrentIndex(m_fontFamily.isEmpty() ? 0 : qMax(0, family->findText(m_fontFamily)));
-    familyRow->addWidget(family);
-
-    auto *cursorCard = card(tr("Curseur"));
-    auto *cursor = choice(cursorCard, tr("Forme"),
-        {tr("Selon le programme"), tr("Bloc"), tr("Souligné"),
-         tr("Barre")}, m_cursorStyle);
-    auto *blink = toggle(cursorCard, tr("Curseur clignotant"), m_cursorBlink);
-
-    auto *behavior = card(tr("Comportement"));
-    auto *history = number(tr("Lignes de défilement"), 0, MaximumHistory, m_historyLimit, 1000);
-    // number() ajoute à « display » : on déplace la ligne dans la bonne carte
-    behavior->addLayout(display->takeAt(display->count() - 1)->layout());
-    auto *copyOnSelect = toggle(behavior, tr("Copier automatiquement la sélection"), m_copyOnSelect);
-    auto *middlePaste = toggle(behavior, tr("Coller avec le clic du milieu"), m_middlePaste);
-    auto *notifications = toggle(behavior, tr("Notifier les sonneries en arrière-plan"),
-        m_notifications);
-
-    auto *error = new QLabel(&dialog);
-    error->setObjectName(QStringLiteral("dialogError"));
-    error->setWordWrap(true);
-    error->hide();
-    layout->addWidget(error);
-    auto *buttons = new QDialogButtonBox(QDialogButtonBox::Save | QDialogButtonBox::Cancel, &dialog);
-    buttons->button(QDialogButtonBox::Save)->setText(tr("Enregistrer"));
-    buttons->button(QDialogButtonBox::Cancel)->setText(tr("Annuler"));
-    buttons->button(QDialogButtonBox::Save)->setObjectName(QStringLiteral("primary"));
-    // Déjà habillé au calcul de sa taille : relire le style avec ce nom
-    restyle(buttons->button(QDialogButtonBox::Save));
-    for (auto *button : buttons->buttons()) {
-        button->setIcon({});
-        button->setCursor(Qt::PointingHandCursor);
-    }
-    auto *defaults = buttons->addButton(tr("Par défaut"), QDialogButtonBox::ResetRole);
-    defaults->setIcon({});
-    defaults->setCursor(Qt::PointingHandCursor);
-    connect(defaults, &QPushButton::clicked, &dialog, [=] {
-        font->setValue(13);
-        spacing->setValue(2);
-        family->setCurrentIndex(0);
-        cursor->setCurrentIndex(0);
-        blink->setChecked(false);
-        history->setValue(10000);
-        copyOnSelect->setChecked(false);
-        middlePaste->setChecked(true);
-        notifications->setChecked(true);
-    });
-    layout->addWidget(buttons);
-    // La zone défilante prend la hauteur de son contenu, dans les limites de la fenêtre
-    scroll->setMinimumHeight(qMin(body->sizeHint().height() + 2, qMax(160, height() - 220)));
-    connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
-    connect(buttons, &QDialogButtonBox::accepted, &dialog, [&] {
-        if (!shell->text().trimmed().isEmpty() && PtySession::resolveShell(shell->text().trimmed()).isEmpty()) {
-            error->setText(tr("Indiquez le chemin absolu d’un shell exécutable."));
-            error->show();
-            shell->setFocus();
-            return;
-        }
-        dialog.accept();
-    });
-    if (dialog.exec() == QDialog::Accepted) {
-        m_shell = shell->text().trimmed();
-        m_fontSize = font->value();
+    if (TerminalSettingsDialog::edit(this, m_settings, QColor(TerminalStyle::accent(m_theme.palette())),
+            m_theme.dark())) {
         m_zoom = 0;
-        m_historyLimit = history->value();
-        m_notifications = notifications->isChecked();
-        m_lineSpacing = spacing->value();
-        m_fontFamily = family->currentIndex() <= 1 ? QString() : family->currentText();
-        m_cursorStyle = cursor->currentIndex();
-        m_cursorBlink = blink->isChecked();
-        m_copyOnSelect = copyOnSelect->isChecked();
-        m_middlePaste = middlePaste->isChecked();
-        QSettings settings;
-        settings.setValue(QStringLiteral("fontFamily"), m_fontFamily);
-        settings.setValue(QStringLiteral("lineSpacing"), m_lineSpacing);
-        settings.setValue(QStringLiteral("cursorStyle"), m_cursorStyle);
-        settings.setValue(QStringLiteral("cursorBlink"), m_cursorBlink);
-        settings.setValue(QStringLiteral("copyOnSelect"), m_copyOnSelect);
-        settings.setValue(QStringLiteral("middleClickPaste"), m_middlePaste);
-        settings.setValue(QStringLiteral("shell"), m_shell);
-        settings.setValue(QStringLiteral("fontSize"), m_fontSize);
-        settings.setValue(QStringLiteral("scrollbackLines"), m_historyLimit);
-        settings.setValue(QStringLiteral("bellNotifications"), m_notifications);
+        m_settings.save();
         for (int i = 0; i < m_stack->count(); ++i)
             applyViewSettings(static_cast<TerminalPage *>(m_stack->widget(i)));
         if (!m_current)
@@ -1244,19 +894,19 @@ void TerminalWindow::showSettings()
 void TerminalWindow::applyViewSettings(TerminalPage *page)
 {
     auto *view = page->view;
-    view->setFontFamily(m_fontFamily);
-    view->setLineSpacing(m_lineSpacing);
-    view->setFontSize(m_fontSize + m_zoom);
-    view->setHistoryLimit(m_historyLimit);
-    view->setCursorStyle(m_cursorStyle);
-    view->setCursorBlink(m_cursorBlink);
-    view->setCopyOnSelect(m_copyOnSelect);
-    view->setMiddleClickPaste(m_middlePaste);
+    view->setFontFamily(m_settings.fontFamily);
+    view->setLineSpacing(m_settings.lineSpacing);
+    view->setFontSize(m_settings.fontSize + m_zoom);
+    view->setHistoryLimit(m_settings.historyLimit);
+    view->setCursorStyle(m_settings.cursorStyle);
+    view->setCursorBlink(m_settings.cursorBlink);
+    view->setCopyOnSelect(m_settings.copyOnSelect);
+    view->setMiddleClickPaste(m_settings.middlePaste);
 }
 
 void TerminalWindow::addZoomRow()
 {
-    auto *row = new QWidget(m_menuItems->parentWidget());
+    auto *row = new QWidget(m_menu->itemParent());
     row->setFixedHeight(WindowMetrics::MenuItemHeight);
     auto *layout = new QHBoxLayout(row);
     layout->setContentsMargins(0, 0, 0, 0);
@@ -1282,148 +932,40 @@ void TerminalWindow::addZoomRow()
     auto *plus = button(QStringLiteral("+"), tr("Zoom avant"));
     plus->setFixedWidth(30);
     const auto refresh = [this, percent, minus, plus] {
-        const int size = m_fontSize + m_zoom;
-        percent->setText(QStringLiteral("%1 %").arg(qRound(size * 100.0 / m_fontSize)));
-        minus->setEnabled(size > MinimumFontSize);
-        plus->setEnabled(size < MaximumFontSize);
+        const int size = m_settings.fontSize + m_zoom;
+        percent->setText(QStringLiteral("%1 %").arg(qRound(size * 100.0 / m_settings.fontSize)));
+        minus->setEnabled(size > TerminalSettings::MinimumFontSize);
+        plus->setEnabled(size < TerminalSettings::MaximumFontSize);
     };
     refresh();
     connect(minus, &QPushButton::clicked, this, [this, refresh] { zoom(-1); refresh(); });
     connect(plus, &QPushButton::clicked, this, [this, refresh] { zoom(1); refresh(); });
     connect(percent, &QPushButton::clicked, this, [this, refresh] { zoom(0); refresh(); });
-    m_menuItems->addWidget(row);
+    m_menu->addRow(row);
 }
 
 void TerminalWindow::zoom(int step)
 {
-    const int size = step ? qBound(MinimumFontSize, m_fontSize + m_zoom + step, MaximumFontSize) : m_fontSize;
-    m_zoom = size - m_fontSize;
+    const int size = step ? qBound(TerminalSettings::MinimumFontSize, m_settings.fontSize + m_zoom + step,
+        TerminalSettings::MaximumFontSize) : m_settings.fontSize;
+    m_zoom = size - m_settings.fontSize;
     for (int i = 0; i < m_stack->count(); ++i)
         static_cast<TerminalPage *>(m_stack->widget(i))->view->setFontSize(size);
-}
-
-QString TerminalWindow::accentName() const
-{
-    return QHash<QString, QString> {
-        { QStringLiteral("lilac"), QStringLiteral("#c5b5ff") },
-        { QStringLiteral("mint"), QStringLiteral("#a8e6c4") },
-        { QStringLiteral("rose"), QStringLiteral("#ffb5c7") },
-        { QStringLiteral("sky"), QStringLiteral("#a9d4ff") },
-        { QStringLiteral("sun"), QStringLiteral("#f6d08b") },
-    }.value(m_theme.palette(), QStringLiteral("#c5b5ff"));
 }
 
 void TerminalWindow::applyOutputColors(TerminalPage *page)
 {
     const bool dark = m_theme.dark();
-    const QColor accent(accentName());
-    page->view->setColors(dark, accent);
+    page->view->setColors(dark, QColor(TerminalStyle::accent(m_theme.palette())));
 }
 
 void TerminalWindow::applyTheme()
 {
     const bool dark = m_theme.dark();
-    const QString panel = dark ? QStringLiteral("#110f19") : QStringLiteral("#f8f7ff");
-    const QString surface = dark ? QStringLiteral("#1e1b2c") : QStringLiteral("#ece8fb");
-    const QString text = dark ? QStringLiteral("#f3f0ff") : QStringLiteral("#1a1530");
-    const QString muted = dark ? QStringLiteral("#b7b2cc") : QStringLiteral("#625e78");
-    const QString hover = dark ? QStringLiteral("#2a2638") : QStringLiteral("#e0daf6");
-    const QString border = dark ? QStringLiteral("#434454") : QStringLiteral("#ded9ec");
-    const QString accent = accentName();
+    const QString accent = TerminalStyle::accent(m_theme.palette());
     const QColor accentColor(accent);
-    // Qt dessine des coins carrés dès que le rayon dépasse la moitié de la
-    // hauteur : les min-height gardent les arrondis quelle que soit la police.
-    QString style = QStringLiteral(R"(
-        QWidget#surface { background: %1; border: 1px solid %7; border-radius: @window; }
-        QWidget#surface[windowMaximized="true"] { border: 0; border-radius: 0; }
-        QLabel { color: %3; }
-        QLabel#title { font-size: 14px; font-weight: 700; }
-        QTabBar::tab { background: %2; color: %4; border: 1px solid transparent;
-                       border-radius: @control; padding: 8px 14px; margin-right: 6px; min-height: 18px; }
-        QTabBar::tab:selected { background: %5; color: #1a1530; }
-        QTabBar::tab:hover:!selected { background: %6; }
-        QLineEdit#terminalSearch { background: %2; color: %3; border: 1px solid %7;
-                                   border-radius: @control; padding: 6px 10px; min-height: 20px; }
-        QLabel#message, QLabel#status { color: %4; font-size: 12px; }
-        QLabel#footer { color: %4; font-size: 11px; }
-        QLabel#statusDot { background: #8bcba4; border-radius: 3px; }
-        QLabel#statusDot[busy="true"] { background: %5; }
-        QFrame#outputPanel { background: %2; border: 1px solid transparent; border-radius: @card; }
-        QPushButton#clear { background: %1; color: %3; border: 1px solid transparent; border-radius: @item;
-                            padding: 5px 11px; font-size: 12px; min-height: 18px; }
-        QPushButton#clear:hover { background: %6; }
-        QPushButton#clear:focus { border-color: %5; }
-        QPushButton#clear:disabled { color: %4; }
-        QToolButton { background: %2; color: %3; border: 1px solid transparent; border-radius: 14px; font-size: 16px; }
-        QToolButton:hover, QToolButton:pressed { background: %6; }
-        QToolButton:focus { border-color: %5; }
-        QToolButton:checked { background: %5; color: #1a1530; }
-        QToolButton[titleButton="true"] { background: @veil10; border-radius: 12px; padding: 0; }
-        QToolButton[titleButton="true"]:hover { background: @veil15; }
-        QToolButton[titleButton="true"]:pressed { background: @veil30; }
-        QToolButton#terminalMenu { background: transparent; border-radius: @hamburger; }
-        QToolButton#terminalMenu:hover { background: @veil10; }
-        QToolButton#terminalMenu:checked, QToolButton#terminalMenu:pressed { background: @veil30; }
-        QTabBar QToolButton#closeTab { background: transparent; color: %4; border: 0; border-radius: 6px;
-                               margin: 0 7px; font-size: 14px; }
-        QToolButton#closeTab:hover, QToolButton#closeTab:pressed { background: %6; }
-        QTabBar QToolButton#closeTab[onSelected="true"] { color: #1a1530; }
-        QTabBar QToolButton#closeTab[onSelected="true"]:hover,
-        QTabBar QToolButton#closeTab[onSelected="true"]:pressed { background: rgba(26, 21, 48, 40); }
-        QFrame#terminalMenuPanel { background: %1; border: 1px solid %7; border-radius: @menu; }
-        QScrollArea#menuScroll, QWidget#menuContent { background: %1; border: 0; }
-        QFrame#menuSeparator { background: %7; border: 0; }
-        QPushButton#menuItem { background: transparent; color: %3; border: 1px solid transparent; border-radius: 12px;
-                               padding: 0 11px; text-align: left; font-size: 13px; }
-        QPushButton#menuItem:hover, QPushButton#menuItem:focus { background: %2; }
-        QPushButton#zoomButton { background: transparent; color: %3; border: 1px solid transparent; border-radius: 12px;
-                                 padding: 0; text-align: center; font-size: 13px; }
-        QPushButton#zoomButton:hover { background: %2; }
-        QPushButton#zoomButton:disabled { color: %4; }
-        QPushButton#menuItem:disabled { color: %4; }
-        QFrame#outputPanel QScrollBar:vertical { background: transparent; width: 6px; margin: 4px 0; }
-        QFrame#outputPanel QScrollBar::handle:vertical { background: %4; border-radius: 3px; min-height: 20px; }
-        QFrame#outputPanel QScrollBar::add-line:vertical,
-        QFrame#outputPanel QScrollBar::sub-line:vertical { height: 0; }
-        QFrame#outputPanel QScrollBar::add-page:vertical,
-        QFrame#outputPanel QScrollBar::sub-page:vertical { background: transparent; }
-        QFrame#dialogSurface { background: %1; border: 1px solid %7; border-radius: @card; }
-        QLabel#dialogTitle { font-size: 16px; font-weight: 600; }
-        QLabel#dialogError { color: #ff7b8e; font-size: 12px; }
-        QDialog QLabel { font-size: 12px; }
-        QDialog QLabel#dialogTitle { font-size: 16px; }
-        QFrame#card { background: %2; border: 0; border-radius: @control; }
-        QDialog QLineEdit, QDialog QSpinBox { background: %1; color: %3; border: 1px solid transparent;
-            border-radius: @item; padding: 5px 10px; font-size: 12px; min-height: 18px;
-            selection-background-color: %5; selection-color: #1a1530; }
-        QDialog QSpinBox { padding: 0 6px; }
-        QDialog QLineEdit:focus, QDialog QSpinBox:focus { border-color: %5; }
-        QDialog QToolButton { background: %1; border-radius: @item; }
-        QDialog QToolButton:hover, QDialog QToolButton:pressed { background: %6; }
-        QDialog QPushButton { background: %2; color: %3; border: 2px solid transparent; border-radius: @control;
-            padding: 7px 16px; font-size: 13px; font-weight: 600; min-height: 16px; }
-        QDialog QPushButton:hover { background: %6; }
-        QDialog QPushButton:focus { border-color: %5; }
-        QDialog QPushButton#primary { background: %5; color: #1a1530; }
-        QDialog QPushButton#primary:focus { border-color: %3; }
-        QDialog QPushButton#destructive { background: #ff7b8e; color: #1a1530; }
-        QMessageBox QLabel { font-size: 13px; padding: 6px; }
-        QToolTip { background: %6; color: %3; border: 1px solid %7; border-radius: @item;
-                   padding: 0 5px; font-size: 12px; }
-)").arg(panel, surface, text, muted, accent, hover, border);
-    const std::pair<const char *, int> shapes[] = {
-        {"@window", WindowMetrics::RadiusWindow}, {"@menu", WindowMetrics::RadiusMenu},
-        {"@card", WindowMetrics::RadiusCard}, {"@control", WindowMetrics::RadiusControl},
-        {"@item", WindowMetrics::RadiusMenuItem},
-    };
-    for (const auto &[name, radius] : shapes)
-        style.replace(QLatin1String(name), QStringLiteral("%1px").arg(radius));
-    const QColor veil(text);
-    for (const int percent : {10, 15, 30})
-        style.replace(QStringLiteral("@veil%1").arg(percent), QStringLiteral("rgba(%1, %2, %3, %4)")
-            .arg(veil.red()).arg(veil.green()).arg(veil.blue()).arg(percent * 255 / 100));
-    style.replace(QLatin1String("@hamburger"), QStringLiteral("%1px").arg(WindowMetrics::TitleMenuButtonRadius));
-    setStyleSheet(style);
+    const QColor text(dark ? QStringLiteral("#f3f0ff") : QStringLiteral("#1a1530"));
+    setStyleSheet(TerminalStyle::styleSheet(dark, accent));
 
     const qreal ratio = devicePixelRatioF();
     m_titleIcon->setPixmap(tintedGlyph(QStringLiteral(":/nashi/icons/glyph-terminal.svg"),

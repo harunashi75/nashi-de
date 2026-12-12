@@ -4450,117 +4450,127 @@ Sent by Nashi Settings</translation>
     </message>
     <message>
         <location filename="../qml/Welcome.qml" line="245"/>
-        <location filename="../qml/Welcome.qml" line="249"/>
+        <source>Nashi Spatial</source>
+        <translation>Nashi Spatial</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="246"/>
+        <source>Les fenêtres se disposent toutes seules. Meta+Maj+E pour changer.</source>
+        <translation>Windows arrange themselves. Meta+Shift+E to switch.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="257"/>
+        <location filename="../qml/Welcome.qml" line="261"/>
         <source>Accueil sur le bureau</source>
         <translation>Home on the desktop</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="246"/>
+        <location filename="../qml/Welcome.qml" line="258"/>
         <source>L’heure, le salut et « En ce moment » sur le fond d’écran.</source>
         <translation>The time, a greeting and “Right now” on the wallpaper.</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="260"/>
+        <location filename="../qml/Welcome.qml" line="272"/>
         <source>C’est prêt</source>
         <translation>All set</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="261"/>
+        <location filename="../qml/Welcome.qml" line="273"/>
         <source>Quelques gestes utiles pour commencer.</source>
         <translation>A few useful moves to get started.</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="266"/>
+        <location filename="../qml/Welcome.qml" line="278"/>
         <source>Lanceur</source>
         <translation>Launcher</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="267"/>
+        <location filename="../qml/Welcome.qml" line="279"/>
         <source>Applications, fichiers, calculs et actions du système.</source>
         <translation>Apps, files, calculations and system actions.</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="268"/>
+        <location filename="../qml/Welcome.qml" line="280"/>
         <source>Méta</source>
         <translation>Meta</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="273"/>
+        <location filename="../qml/Welcome.qml" line="285"/>
         <source>Changer de fenêtre</source>
         <translation>Switch windows</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="274"/>
+        <location filename="../qml/Welcome.qml" line="286"/>
         <source>Alt + Tab</source>
         <translation>Alt + Tab</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="279"/>
+        <location filename="../qml/Welcome.qml" line="291"/>
         <source>Historique du presse-papiers</source>
         <translation>Clipboard history</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="280"/>
+        <location filename="../qml/Welcome.qml" line="292"/>
         <source>Méta + V</source>
         <translation>Meta + V</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="285"/>
+        <location filename="../qml/Welcome.qml" line="297"/>
         <source>Pavé tactile</source>
         <translation>Touchpad</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="286"/>
+        <location filename="../qml/Welcome.qml" line="298"/>
         <source>Trois doigts vers le haut : lanceur ; vers le bas : bureau. Quatre doigts vers le haut : vue d’ensemble.</source>
         <translation>Three fingers up: launcher; down: desktop. Four fingers up: overview.</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="287"/>
+        <location filename="../qml/Welcome.qml" line="299"/>
         <source>3 doigts</source>
         <translation>3 fingers</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="292"/>
+        <location filename="../qml/Welcome.qml" line="304"/>
         <source>Menu du bureau</source>
         <translation>Desktop menu</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="293"/>
+        <location filename="../qml/Welcome.qml" line="305"/>
         <source>Fichiers, terminal, capture d’écran, personnalisation.</source>
         <translation>Files, terminal, screenshot, personalization.</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="294"/>
+        <location filename="../qml/Welcome.qml" line="306"/>
         <source>Clic droit</source>
         <translation>Right click</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="331"/>
+        <location filename="../qml/Welcome.qml" line="343"/>
         <source>Passer</source>
         <translation>Skip</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="337"/>
+        <location filename="../qml/Welcome.qml" line="349"/>
         <source>Retour</source>
         <translation>Back</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="343"/>
+        <location filename="../qml/Welcome.qml" line="355"/>
         <source>Ouvrir les Réglages</source>
         <translation>Open Settings</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="352"/>
+        <location filename="../qml/Welcome.qml" line="364"/>
         <source>Commencer</source>
         <translation>Get started</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="353"/>
+        <location filename="../qml/Welcome.qml" line="365"/>
         <source>Terminer</source>
         <translation>Finish</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="353"/>
+        <location filename="../qml/Welcome.qml" line="365"/>
         <source>Suivant</source>
         <translation>Next</translation>
     </message>

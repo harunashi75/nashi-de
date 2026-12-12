@@ -6,6 +6,9 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Vision is the default**, on the live system and after installing: dark
+  theme, Vision panel, ask bar, Airi and Nashi Spatial are all on. The classic
+  top bar, the dock and plain windows stay one click away in Settings.
 - **Settings in the ask bar**: type "bluetooth", "appearance", "colours",
   "sound", "display", "notifications" or "settings" and change things without
   opening Settings. Bluetooth devices can be connected and paired from there.

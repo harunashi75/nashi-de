@@ -242,6 +242,18 @@ NWindow {
 
                     SettingRow {
                         divider: true
+                        title: qsTr("Nashi Spatial")
+                        description: qsTr("Les fenêtres se disposent toutes seules. Meta+Maj+E pour changer.")
+
+                        NSwitch {
+                            Accessible.name: "Nashi Spatial"
+                            checked: ThemeManager.spatial
+                            onToggled: value => ThemeManager.spatial = value
+                        }
+                    }
+
+                    SettingRow {
+                        divider: true
                         title: qsTr("Accueil sur le bureau")
                         description: qsTr("L’heure, le salut et « En ce moment » sur le fond d’écran.")
 

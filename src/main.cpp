@@ -204,7 +204,7 @@ int main(int argc, char *argv[])
             kwinBridge.sendCommand(QStringLiteral("move"), window, desktop);
         }
     );
-    // Nashi Spatial : désactivé par défaut, le choix est mémorisé
+    // Nashi Spatial : activé par défaut, le choix est mémorisé
     Spatial::Controller spatial;
     taskManager.setArranger([&spatial](const QString &action, const QString &window) {
         return spatial.command(action, window);
@@ -373,6 +373,8 @@ int main(int argc, char *argv[])
     notificationService.registerService();
 
     followDecorationTheme(&app);
+    if (nashiSession)
+        preferences.themeAppsOnFirstStart();
 
     TrayService trayService(&app);
     if (nashiSession)

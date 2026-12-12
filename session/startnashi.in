@@ -64,7 +64,7 @@ if [ -z "${NASHI_USE_SYSTEM_THEME:-}" ]; then
     # thème change, puis demande à KWin de le relire.
     NASHI_DECORATIONS="$NASHI_THEME_DATA/nashi/decoration"
     if [ -n "${XDG_RUNTIME_DIR:-}" ] && mkdir -p "$XDG_RUNTIME_DIR/nashi-config" \
-        && cp -f "$NASHI_DECORATIONS/light/kwinrc" "$XDG_RUNTIME_DIR/nashi-config/kwinrc"; then
+        && cp -f "$NASHI_DECORATIONS/dark/kwinrc" "$XDG_RUNTIME_DIR/nashi-config/kwinrc"; then
         export NASHI_DECORATIONS
         export XDG_CONFIG_DIRS="$XDG_RUNTIME_DIR/nashi-config:${XDG_CONFIG_DIRS:-/etc/xdg}"
     fi

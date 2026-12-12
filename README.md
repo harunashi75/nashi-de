@@ -26,7 +26,7 @@ Current version: **0.2.0** — see [CHANGELOG.md](CHANGELOG.md).
   language model and nothing sent online;
 - a slim top panel (or a classic top bar) and **Pulse**, one screen for
   switches, volume, what runs in the background and the session;
-- **Nashi Spatial** (off by default, Settings › Windows): windows become
+- **Nashi Spatial** (on by default, can be turned off in Settings › Windows): windows become
   surfaces that the desktop lays out on its own — one in focus, several side by
   side, the rest asleep — without title bars, and you can ask for a layout in
   the bar ("put the terminal on the right");

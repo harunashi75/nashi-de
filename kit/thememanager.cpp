@@ -3,6 +3,7 @@
 #include "colorscheme.h"
 
 #include <KConfig>
+#include <KConfigGroup>
 
 #include <QDebug>
 #include <QDir>
@@ -698,7 +699,7 @@ void ThemeManager::loadSettings()
     const QString savedMode =
         settings.value(
             QStringLiteral("appearance/mode"),
-            QStringLiteral("light")
+            QStringLiteral("dark")
         ).toString().toLower();
 
     if (
@@ -708,7 +709,7 @@ void ThemeManager::loadSettings()
     ) {
         m_mode = savedMode;
     } else {
-        m_mode = QStringLiteral("light");
+        m_mode = QStringLiteral("dark");
     }
 
     m_lightHour = qBound(0, settings.value(QStringLiteral("appearance/lightHour"), 7).toInt(), 23);
@@ -734,7 +735,7 @@ void ThemeManager::loadSettings()
     m_reduceMotion =
         settings.value(QStringLiteral("accessibility/reduceMotion"), false).toBool();
 
-    m_spatial = settings.value(QStringLiteral("spatial/enabled"), false).toBool();
+    m_spatial = settings.value(QStringLiteral("spatial/enabled"), true).toBool();
     m_autoHideBars = settings.value(QStringLiteral("desktop/autoHideBars"), true).toBool();
     m_autoSpaces = settings.value(QStringLiteral("desktop/autoSpaces"), true).toBool();
     m_desktopClock = settings.value(QStringLiteral("desktop/clock"), true).toBool();
@@ -804,6 +805,13 @@ void ThemeManager::updateEffectiveTheme(bool applyToSystem)
 
     if (changed)
         emit darkChanged();
+}
+
+void ThemeManager::themeAppsOnFirstStart()
+{
+    const KConfig globals(QStringLiteral("kdeglobals"), KConfig::SimpleConfig);
+    if (globals.group(QStringLiteral("General")).readEntry("ColorScheme", QString()).isEmpty())
+        applyNashiThemeToApps();
 }
 
 void ThemeManager::applyNashiThemeToApps()

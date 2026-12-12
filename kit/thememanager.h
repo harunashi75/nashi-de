@@ -191,6 +191,8 @@ public:
     Q_INVOKABLE QStringList palettes() const;
 
     Q_INVOKABLE void applyNashiThemeToApps();
+    // Un compte qui n'a encore aucune couleur KDE reçoit celles de Nashi
+    void themeAppsOnFirstStart();
 
 signals:
     void modeChanged();
@@ -221,7 +223,7 @@ signals:
     void notificationBannersChanged();
 
 private:
-    QString m_mode = QStringLiteral("light");
+    QString m_mode = QStringLiteral("dark");
     QString m_palette = QStringLiteral("lilac");
 
     bool m_dark = false;
@@ -239,7 +241,7 @@ private:
     bool m_airiAvatar = true;
     bool m_airiNotifications = true;
     QString m_airiPresence = QStringLiteral("discreet");
-    bool m_spatial = false;
+    bool m_spatial = true;
     QString m_bottomStyle = QStringLiteral("bar");
     QString m_topStyle = QStringLiteral("vision");
     bool m_allScreens = true;

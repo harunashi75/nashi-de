@@ -20,11 +20,19 @@ private slots:
         QSettings::setPath(QSettings::NativeFormat, QSettings::UserScope, m_config.path());
     }
 
-    void lightModeByDefault()
+    // Les réglages de la maquette Nashi Vision 4 ; le bureau traditionnel
+    // (barre classique, dock) se choisit
+    void visionByDefault()
     {
         ThemeManager firstStart;
-        QCOMPARE(firstStart.mode(), QStringLiteral("light"));
-        QVERIFY(!firstStart.dark());
+        QCOMPARE(firstStart.mode(), QStringLiteral("dark"));
+        QVERIFY(firstStart.dark());
+        QCOMPARE(firstStart.palette(), QStringLiteral("lilac"));
+        QCOMPARE(firstStart.topStyle(), QStringLiteral("vision"));
+        QCOMPARE(firstStart.bottomStyle(), QStringLiteral("bar"));
+        QVERIFY(firstStart.spatial());
+        QVERIFY(firstStart.airiAvatar());
+        QVERIFY(firstStart.airiNotifications());
     }
 
     void autoModeFollowsTheHour()

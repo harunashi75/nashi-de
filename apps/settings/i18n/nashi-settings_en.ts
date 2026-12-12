@@ -4325,263 +4325,392 @@ Sent by Nashi Settings</translation>
 <context>
     <name>Welcome</name>
     <message>
-        <location filename="../qml/Welcome.qml" line="17"/>
-        <location filename="../qml/Welcome.qml" line="126"/>
+        <location filename="../qml/Welcome.qml" line="18"/>
         <source>Bienvenue dans Nashi</source>
         <translation>Welcome to Nashi</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="116"/>
         <source>Nashi</source>
-        <translation>Nashi</translation>
+        <translation type="vanished">Nashi</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="127"/>
         <source>Votre bureau est prêt. Quelques choix rapides pour le faire vôtre : chacun s&apos;applique tout de suite et reste modifiable dans Réglages.</source>
-        <translation>Your desktop is ready. A few quick choices to make it yours: each one applies right away and can be changed later in Settings.</translation>
+        <translation type="vanished">Your desktop is ready. A few quick choices to make it yours: each one applies right away and can be changed later in Settings.</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="134"/>
         <source>Apparence</source>
-        <translation>Appearance</translation>
+        <translation type="vanished">Appearance</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="135"/>
         <source>Clair, sombre, ou selon l&apos;heure ; puis la couleur des boutons et des sélections.</source>
-        <translation>Light, dark, or based on the time of day; then the color of buttons and selections.</translation>
+        <translation type="vanished">Light, dark, or based on the time of day; then the color of buttons and selections.</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="138"/>
+        <location filename="../qml/Welcome.qml" line="474"/>
         <source>Mode</source>
         <translation>Mode</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="148"/>
+        <location filename="../qml/Welcome.qml" line="484"/>
         <source>Couleur d’accent</source>
         <translation>Accent color</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="160"/>
         <source>Fond d’écran</source>
-        <translation>Wallpaper</translation>
+        <translation type="vanished">Wallpaper</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="161"/>
         <source>Nashi Flow, un dégradé, une couleur ou l&apos;une de vos images.</source>
-        <translation>Nashi Flow, a gradient, a color or one of your pictures.</translation>
+        <translation type="vanished">Nashi Flow, a gradient, a color or one of your pictures.</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="172"/>
         <source>Bureau et clavier</source>
-        <translation>Desktop and keyboard</translation>
+        <translation type="vanished">Desktop and keyboard</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="173"/>
         <source>Votre disposition de clavier, et la barre « Demande » ou un dock.</source>
-        <translation>Your keyboard layout, and the Ask bar or a dock.</translation>
+        <translation type="vanished">Your keyboard layout, and the Ask bar or a dock.</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="178"/>
-        <location filename="../qml/Welcome.qml" line="182"/>
+        <location filename="../qml/Welcome.qml" line="558"/>
+        <location filename="../qml/Welcome.qml" line="562"/>
         <source>Disposition du clavier</source>
         <translation>Keyboard layout</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="179"/>
+        <location filename="../qml/Welcome.qml" line="559"/>
         <source>Registre des dispositions XKB indisponible.</source>
         <translation>XKB layout registry unavailable.</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="186"/>
+        <location filename="../qml/Welcome.qml" line="566"/>
         <source>Disposition système</source>
         <translation>System layout</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="193"/>
-        <location filename="../qml/Welcome.qml" line="198"/>
         <source>En haut de l’écran</source>
-        <translation>Top of the screen</translation>
+        <translation type="vanished">Top of the screen</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="194"/>
         <source>Meta+Maj+T pour passer de l’un à l’autre.</source>
-        <translation>Meta+Shift+T to switch between them.</translation>
+        <translation type="vanished">Meta+Shift+T to switch between them.</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="200"/>
+        <location filename="../qml/Welcome.qml" line="517"/>
         <source>Panneau Vision</source>
         <translation>Vision panel</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="201"/>
+        <location filename="../qml/Welcome.qml" line="523"/>
         <source>Barre classique</source>
         <translation>Classic bar</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="210"/>
-        <location filename="../qml/Welcome.qml" line="215"/>
         <source>En bas de l’écran</source>
-        <translation>Bottom of the screen</translation>
+        <translation type="vanished">Bottom of the screen</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="211"/>
         <source>Meta+Maj+D pour passer de l’un à l’autre.</source>
-        <translation>Meta+Shift+D switches between them.</translation>
+        <translation type="vanished">Meta+Shift+D switches between them.</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="217"/>
+        <location filename="../qml/Welcome.qml" line="540"/>
         <source>Barre « Demande »</source>
         <translation>Ask bar</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="218"/>
+        <location filename="../qml/Welcome.qml" line="546"/>
         <source>Dock</source>
         <translation>Dock</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="228"/>
-        <location filename="../qml/Welcome.qml" line="232"/>
+        <location filename="../qml/Welcome.qml" line="574"/>
+        <location filename="../qml/Welcome.qml" line="578"/>
         <source>Position du dock</source>
         <translation>Dock position</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="234"/>
+        <location filename="../qml/Welcome.qml" line="533"/>
+        <location filename="../qml/Welcome.qml" line="580"/>
         <source>En bas</source>
         <translation>Bottom</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="235"/>
+        <location filename="../qml/Welcome.qml" line="581"/>
         <source>À gauche</source>
         <translation>Left</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="236"/>
+        <location filename="../qml/Welcome.qml" line="582"/>
         <source>À droite</source>
         <translation>Right</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="245"/>
+        <location filename="../qml/Welcome.qml" line="413"/>
+        <location filename="../qml/Welcome.qml" line="591"/>
         <source>Nashi Spatial</source>
         <translation>Nashi Spatial</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="246"/>
+        <location filename="../qml/Welcome.qml" line="32"/>
+        <source>Salut</source>
+        <translation>Hello</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="32"/>
+        <source>Ambiance</source>
+        <translation>Mood</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="32"/>
+        <source>Fond</source>
+        <translation>Wallpaper</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="32"/>
+        <source>Bureau</source>
+        <translation>Desktop</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="38"/>
+        <source>Salut, moi c’est Airi !</source>
+        <translation>Hi, I’m Airi!</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="39"/>
+        <source>Salut %1, moi c’est Airi !</source>
+        <translation>Hi %1, I’m Airi!</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="40"/>
+        <source>Quelle ambiance te va ?</source>
+        <translation>What mood suits you?</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="41"/>
+        <source>Et derrière les fenêtres ?</source>
+        <translation>And behind the windows?</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="42"/>
+        <source>Comment on range ton bureau ?</source>
+        <translation>How shall we arrange your desktop?</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="43"/>
+        <source>C’est à toi !</source>
+        <translation>It’s all yours!</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="43"/>
+        <source>C’est à toi, %1 !</source>
+        <translation>It’s all yours, %1!</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="48"/>
+        <source>Ton bureau est prêt. Quatre petites questions pour le faire à ton image.</source>
+        <translation>Your desktop is ready. A few quick questions to make it yours.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="49"/>
+        <source>Clair, sombre ou selon l’heure, puis ta couleur. Regarde, tout change en direct.</source>
+        <translation>Light, dark or by time of day, then your color. Watch, everything changes live.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="50"/>
+        <source>Nashi Flow suit ta couleur. Une image à toi marche aussi.</source>
+        <translation>Nashi Flow follows your color. A picture of yours works too.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="51"/>
+        <source>Touche un modèle pour l’essayer. Rien n’est définitif : tout se change dans Réglages.</source>
+        <translation>Tap a layout to try it. Nothing is final: it all changes in Settings.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="53"/>
+        <source>Touche une phrase : je l’écris dans la barre « Demande », puis Entrée.</source>
+        <translation>Tap a phrase: I type it into the Ask bar, then press Enter.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="54"/>
+        <source>Voici quelques gestes utiles pour commencer.</source>
+        <translation>A few handy gestures to get started.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="60"/>
+        <source>ouvre le terminal</source>
+        <translation>open the terminal</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="61"/>
+        <source>accent soleil</source>
+        <translation>accent sun</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="62"/>
+        <source>15% de 80</source>
+        <translation>15% of 80</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="67"/>
+        <source>Fenêtres</source>
+        <translation>Windows</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="68"/>
+        <source>Presse-papiers</source>
+        <translation>Clipboard</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="69"/>
+        <source>3 doigts ↑</source>
+        <translation>3 fingers ↑</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="403"/>
+        <source>Un bureau qui écoute, se range et te ressemble.</source>
+        <translation>A desktop that listens, tidies itself and feels like you.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="411"/>
+        <source>La barre « Demande »</source>
+        <translation>The Ask bar</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="412"/>
+        <source>Écris ce que tu veux : ouvrir, calculer, régler.</source>
+        <translation>Type what you want: open, calculate, adjust.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="414"/>
+        <source>Les fenêtres se disposent toutes seules.</source>
+        <translation>Windows arrange themselves.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="415"/>
+        <source>Airi</source>
+        <translation>Airi</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="416"/>
+        <source>Elle te dit tes notifications et connaît quelques tours.</source>
+        <translation>She reads you your notifications and knows a few tricks.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="510"/>
+        <source>En haut</source>
+        <translation>Top</translation>
+    </message>
+    <message>
+        <location filename="../qml/Welcome.qml" line="592"/>
         <source>Les fenêtres se disposent toutes seules. Meta+Maj+E pour changer.</source>
         <translation>Windows arrange themselves. Meta+Shift+E to switch.</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="257"/>
-        <location filename="../qml/Welcome.qml" line="261"/>
+        <location filename="../qml/Welcome.qml" line="603"/>
+        <location filename="../qml/Welcome.qml" line="607"/>
         <source>Accueil sur le bureau</source>
         <translation>Home on the desktop</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="258"/>
+        <location filename="../qml/Welcome.qml" line="604"/>
         <source>L’heure, le salut et « En ce moment » sur le fond d’écran.</source>
         <translation>The time, a greeting and “Right now” on the wallpaper.</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="272"/>
         <source>C’est prêt</source>
-        <translation>All set</translation>
+        <translation type="vanished">All set</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="273"/>
         <source>Quelques gestes utiles pour commencer.</source>
-        <translation>A few useful moves to get started.</translation>
+        <translation type="vanished">A few useful moves to get started.</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="278"/>
+        <location filename="../qml/Welcome.qml" line="66"/>
+        <location filename="../qml/Welcome.qml" line="69"/>
         <source>Lanceur</source>
         <translation>Launcher</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="279"/>
         <source>Applications, fichiers, calculs et actions du système.</source>
-        <translation>Apps, files, calculations and system actions.</translation>
+        <translation type="vanished">Apps, files, calculations and system actions.</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="280"/>
+        <location filename="../qml/Welcome.qml" line="66"/>
         <source>Méta</source>
         <translation>Meta</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="285"/>
         <source>Changer de fenêtre</source>
-        <translation>Switch windows</translation>
+        <translation type="vanished">Switch windows</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="286"/>
+        <location filename="../qml/Welcome.qml" line="67"/>
         <source>Alt + Tab</source>
         <translation>Alt + Tab</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="291"/>
         <source>Historique du presse-papiers</source>
-        <translation>Clipboard history</translation>
+        <translation type="vanished">Clipboard history</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="292"/>
+        <location filename="../qml/Welcome.qml" line="68"/>
         <source>Méta + V</source>
         <translation>Meta + V</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="297"/>
         <source>Pavé tactile</source>
-        <translation>Touchpad</translation>
+        <translation type="vanished">Touchpad</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="298"/>
         <source>Trois doigts vers le haut : lanceur ; vers le bas : bureau. Quatre doigts vers le haut : vue d’ensemble.</source>
-        <translation>Three fingers up: launcher; down: desktop. Four fingers up: overview.</translation>
+        <translation type="vanished">Three fingers up: launcher; down: desktop. Four fingers up: overview.</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="299"/>
         <source>3 doigts</source>
-        <translation>3 fingers</translation>
+        <translation type="vanished">3 fingers</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="304"/>
+        <location filename="../qml/Welcome.qml" line="70"/>
         <source>Menu du bureau</source>
         <translation>Desktop menu</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="305"/>
         <source>Fichiers, terminal, capture d’écran, personnalisation.</source>
-        <translation>Files, terminal, screenshot, personalization.</translation>
+        <translation type="vanished">Files, terminal, screenshot, personalization.</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="306"/>
+        <location filename="../qml/Welcome.qml" line="70"/>
         <source>Clic droit</source>
         <translation>Right click</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="343"/>
+        <location filename="../qml/Welcome.qml" line="788"/>
         <source>Passer</source>
         <translation>Skip</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="349"/>
+        <location filename="../qml/Welcome.qml" line="794"/>
         <source>Retour</source>
         <translation>Back</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="355"/>
+        <location filename="../qml/Welcome.qml" line="802"/>
         <source>Ouvrir les Réglages</source>
         <translation>Open Settings</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="364"/>
+        <location filename="../qml/Welcome.qml" line="811"/>
         <source>Commencer</source>
         <translation>Get started</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="365"/>
+        <location filename="../qml/Welcome.qml" line="812"/>
         <source>Terminer</source>
         <translation>Finish</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="365"/>
+        <location filename="../qml/Welcome.qml" line="812"/>
         <source>Suivant</source>
         <translation>Next</translation>
     </message>
@@ -4989,17 +5118,17 @@ Meta+T: draw your own tiling · Shift while dragging: drop into a tile</translat
 <context>
     <name>main</name>
     <message>
-        <location filename="../main.cpp" line="49"/>
+        <location filename="../main.cpp" line="51"/>
         <source>Bienvenue dans Nashi</source>
         <translation>Welcome to Nashi</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="79"/>
+        <location filename="../main.cpp" line="81"/>
         <source>Page affichée à l’ouverture.</source>
         <translation>Page shown at startup.</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="83"/>
+        <location filename="../main.cpp" line="85"/>
         <source>Assistant au premier lancement.</source>
         <translation>First-run assistant.</translation>
     </message>

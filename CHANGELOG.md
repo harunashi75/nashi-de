@@ -6,6 +6,9 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **A new welcome screen**: Airi asks about mood, wallpaper and desktop
+  layout, drawn as little screens you can tap, and ends in her ring of energy
+  with phrases to try in the Ask bar.
 - **A new installer, with Airi as your guide**: one question at a time over
   Nashi Flow, a disk erase that needs a held button, and Airi in her ring of
   energy while the system is copied.

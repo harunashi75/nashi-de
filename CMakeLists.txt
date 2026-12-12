@@ -330,6 +330,7 @@ qt_add_qml_module(nashi-desktop
         ui/panel/TrayButton.qml
         ui/PanelToolTip.qml
         ui/PulsePanel.qml
+        ui/panel/TrayConstellation.qml
         ui/panel/PanelButton.qml
         ui/panel/WifiList.qml
         ui/panel/OutputList.qml

@@ -256,6 +256,7 @@ Window {
         LayerShell.Window.screen: rootWindow.layerScreen(rootWindow.panelScreen)
         topOffset: topBar.barBottom + 14
         overflowItems: topBar.trayOverflow
+        suppressed: statusPanel.page === "quick"
         onOpened: {
             statusPanel.close()
             popups.closeAll()

@@ -6,6 +6,11 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Volume, brightness and microphone keys** raise a horizon at the bottom of
+  the screen, with Airi listening and stars that move with the sound (the
+  traditional panel keeps the classic pill).
+- **Background app menus in Pulse** unfold under the app as a constellation,
+  instead of opening in a corner like a panel menu.
 - **Pulse is a little universe**: Airi and the battery in the middle, quick
   settings as planets that come closer when on, volume and brightness as arcs
   you drag, notifications as satellites, reminders as moons, and the session as

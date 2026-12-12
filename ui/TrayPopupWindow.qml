@@ -14,6 +14,9 @@ Window {
     required property var overflowItems
     signal opened()
 
+    // Pulse ouvert : il montre lui-même les menus
+    property bool suppressed: false
+
     property string page: ""
 
     function toggleItems() {
@@ -50,7 +53,7 @@ Window {
         target: TrayService
 
         function onMenuOpened() {
-            if (popup.page === "menu")
+            if (popup.page === "menu" || popup.suppressed)
                 return
             popup.page = "menu"
             popup.opened()

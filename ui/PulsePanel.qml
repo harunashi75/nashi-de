@@ -15,6 +15,9 @@ Item {
 
     signal closeRequested()
     signal notificationsRequested()
+    // L'application en fond dont le menu est déplié
+    property string menuFor: ""
+
     // Les actions de session, ouvertes sur le trou noir
     property alias sessionOpen: session.open
 
@@ -704,13 +707,30 @@ Item {
                     border.color: Theme.withAlpha(Theme.accentColor, 0.5)
                     opacity: modelData.passive ? 0.6 : 1
 
+                    id: app
+
+                    // Cerclée quand son menu est ouvert
+                    Rectangle {
+                        anchors.centerIn: parent
+                        visible: trayMenu.open && root.menuFor === app.modelData.id
+                        width: 52
+                        height: 52
+                        radius: 26
+                        color: "transparent"
+                        border.color: Theme.textColor
+                        border.width: 1.5
+                    }
                     TrayButton {
                         anchors.centerIn: parent
                         width: 34
                         height: 34
                         activeFocusOnTab: true
-                        trayItem: parent.modelData
+                        trayItem: app.modelData
                         onSelected: root.closeRequested()
+                        onMenuRequested: {
+                            root.menuFor = app.modelData.id
+                            trayMenu.star = app.mapToItem(root, app.width / 2, app.height / 2)
+                        }
                     }
                 }
             }
@@ -969,6 +989,12 @@ Item {
         }
         onChosen: id => root.runSession(id)
     }
+
+    TrayConstellation {
+        id: trayMenu
+        anchors.fill: parent
+    }
+    Component.onDestruction: TrayService.closeMenu()
 
     // ========================================================
     // Les pièces

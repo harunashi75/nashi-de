@@ -452,6 +452,7 @@ QVariantList TrayService::items() const
         auto data = m_items.value(id)->presentation;
         if (!data.isEmpty()) {
             data.insert(QStringLiteral("id"), id);
+            data.insert(QStringLiteral("isMenu"), m_items.value(id)->isMenu());
             result.append(data);
         }
     }

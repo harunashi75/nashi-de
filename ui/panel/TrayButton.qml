@@ -10,6 +10,8 @@ Rectangle {
     required property var trayItem
     property bool showLabel: false
     signal selected()
+    // Le menu de l'application va s'ouvrir
+    signal menuRequested()
 
     implicitWidth: showLabel ? content.implicitWidth + 18 : 34
     implicitHeight: 34
@@ -23,7 +25,9 @@ Rectangle {
 
     function trigger(mouseButton, x = width / 2, y = height / 2) {
         const position = mapToGlobal(x, y)
-        if (mouseButton === Qt.RightButton) {
+        // Pour certaines, le clic ordinaire ouvre aussi le menu
+        if (mouseButton === Qt.RightButton || (mouseButton === Qt.LeftButton && trayItem.isMenu === true)) {
+            menuRequested()
             TrayService.openMenu(trayItem.id, position)
         } else if (mouseButton === Qt.MiddleButton) {
             TrayService.secondaryActivate(trayItem.id, position)

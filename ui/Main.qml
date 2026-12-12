@@ -397,6 +397,7 @@ Window {
         bottomOffset: rootWindow.askOffset
         overlaid: statusPanel.open
         pleased: pleasedTimer.running
+        failed: failedTimer.running
 
         onClicked: {
             pleasedTimer.restart()
@@ -420,6 +421,24 @@ Window {
         id: pleasedTimer
 
         interval: 1800
+    }
+
+    Timer {
+        id: failedTimer
+
+        interval: 1800
+    }
+
+    // Nashi Core annonce chaque résultat à Airi
+    Connections {
+        target: NashiCore
+
+        function onResponded(kind, ok, message) {
+            if (ok)
+                pleasedTimer.restart()
+            else
+                failedTimer.restart()
+        }
     }
 
     Connections {

@@ -239,19 +239,18 @@ Item {
         case "newspace":
             return [row("action-run", value !== "" ? qsTr("Créer l’espace « %1 »").arg(value)
                                                   : qsTr("Créer un espace"), demand,
-                        () => { WorkspaceControl.create(value); done() })]
+                        () => { NashiCore.request("newspace", String(value)); done() })]
         case "volume":
             return [row("action-run", qsTr("Mettre le volume à %1 %").arg(value), demand, () => {
-                AudioControl.setMuted(false)
-                AudioControl.setVolume(value)
+                NashiCore.request("volume", String(value))
                 done()
             })]
         case "brightness":
             return [row("action-run", qsTr("Mettre la luminosité à %1 %").arg(value), demand,
-                        () => { DisplayControl.setBrightness(value); done() })]
+                        () => { NashiCore.request("brightness", String(value)); done() })]
         case "accent":
             return [row("action-run", qsTr("Changer l’accent : %1").arg(Theme.accentNames[value]), demand,
-                        () => { ThemeManager.palette = value; done() })]
+                        () => { NashiCore.request("accent", String(value)); done() })]
         case "time": {
             const now = new Date()
             return [row("app-calendar", qsTr("Il est %1").arg(Qt.formatTime(now, "HH:mm")),

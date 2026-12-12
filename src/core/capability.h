@@ -1,0 +1,54 @@
+#pragma once
+
+#include "actions.h"
+
+#include <QString>
+#include <QStringList>
+
+#include <functional>
+
+namespace Core {
+
+// Une capacité de Nashi : ce que le système sait faire, les demandes
+// (« kind » d'IntentEngine) qu'elle traite et ce qu'elle exige avant d'agir.
+// Les modules (système, Nashi Web plus tard) enregistrent les leurs dans
+// NashiCore ; rien d'autre ne s'exécute.
+struct Capability {
+    QString id;
+    QString title;
+    // « volume » : exactement cette demande ; « volume. » : toutes celles
+    // qui commencent ainsi
+    QStringList kinds;
+    // Ces demandes ne partent jamais sans un oui
+    QStringList sensitive;
+    // Celles-ci demandent un oui quand elles ne sont reconnues qu'après la
+    // correction d'une faute de frappe
+    QStringList sensitiveWhenCorrected;
+    // Question posée avant de confirmer ; vide : la question générale
+    std::function<QString(const Intent &)> question;
+    std::function<ActionResult(const Intent &)> run;
+
+    static bool matches(const QString &pattern, const QString &kind)
+    {
+        return pattern.endsWith(u'.') ? kind.startsWith(pattern) : kind == pattern;
+    }
+
+    static bool matchesAny(const QStringList &patterns, const QString &kind)
+    {
+        for (const QString &pattern : patterns) {
+            if (matches(pattern, kind))
+                return true;
+        }
+        return false;
+    }
+
+    bool handles(const QString &kind) const { return matchesAny(kinds, kind); }
+
+    bool needsConfirmation(const Intent &intent) const
+    {
+        return matchesAny(sensitive, intent.kind)
+            || (intent.corrected && matchesAny(sensitiveWhenCorrected, intent.kind));
+    }
+};
+
+}

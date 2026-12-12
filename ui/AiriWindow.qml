@@ -19,6 +19,8 @@ Window {
     property int bottomOffset: 28
     // Airi vient de réussir quelque chose (voir Main.qml)
     property bool pleased: false
+    // Nashi Core n'a pas pu faire ce qui était demandé
+    property bool failed: false
     // Un panneau passager (Pulse, notifications) couvre le bureau
     property bool overlaid: false
 
@@ -32,7 +34,8 @@ Window {
     readonly property int robotSize: hover.hovered || mood === "happy" ? 108 : idleSize
     readonly property int surface: 120
 
-    readonly property string mood: pleased ? "happy"
+    readonly property string mood: failed ? "error"
+        : pleased ? "happy"
         : bar.searching ? "thinking"
         : bar.opened ? "listening" : "idle"
 

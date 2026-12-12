@@ -164,6 +164,32 @@ target_link_libraries(nashi-logic
 # doivent être visibles de l'enregistrement des types QML.
 qt_extract_metatypes(nashi-logic)
 
+# Nashi Core : registre des capacités, confirmations, contexte et D-Bus.
+# Les capacités du bureau agissent par les contrôles de nashi-logic.
+add_library(nashi-core STATIC
+    src/core/capability.h
+    src/core/nashicore.h
+    src/core/nashicore.cpp
+    src/core/coreservice.h
+    src/core/coreservice.cpp
+    src/core/systemcapabilities.h
+    src/core/systemcapabilities.cpp
+)
+target_include_directories(nashi-core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src/core)
+target_compile_features(nashi-core PUBLIC cxx_std_20)
+target_link_libraries(nashi-core
+    PUBLIC
+        nashi-intents
+        nashi-logic
+        Qt6::Core
+        Qt6::DBus
+    PRIVATE
+        nashi-kit
+        Qt6::Gui
+        KF6::Service
+        KF6::KIOGui
+)
+
 qt_add_executable(nashi-desktop
     # Veilleuse de KWin, pour Pulse (même classe que Réglages)
     apps/settings/nightlightsettings.h
@@ -308,6 +334,7 @@ target_include_directories(nashi-desktop PRIVATE ${PROJECT_SOURCE_DIR}/kit)
 target_link_libraries(nashi-desktop
     PRIVATE
         nashi-logic
+        nashi-core
         nashi-intents
         nashi-reminders
         nashi-monitor-logic
@@ -329,7 +356,7 @@ target_link_libraries(nashi-desktop
 )
 
 # Catalogue du shell : interface, contrôles système et statistiques
-nashi_add_translations(nashi-desktop nashi-logic nashi-monitor-logic)
+nashi_add_translations(nashi-desktop nashi-logic nashi-monitor-logic nashi-core)
 
 # ============================================================
 # Chemins et installation

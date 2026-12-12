@@ -59,7 +59,8 @@ private:
     QString userName();
     QString reply(const QString &session, const QString &text);
     // *failed : l'action n'a pas abouti
-    QString perform(const QString &session, const Intent &intent, bool *failed = nullptr);
+    // confirmed : l'utilisateur a déjà dit oui à la question
+    QString perform(const QString &session, const Intent &intent, bool *failed = nullptr, bool confirmed = false);
     Voice::Character character();
     // Noter, lister ou annuler un rappel
     QString remind(const Intent &intent);

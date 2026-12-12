@@ -427,3 +427,7 @@ if(TARGET nashi-torrent-core)
     target_link_libraries(tst_torrent PRIVATE nashi-torrent-core Qt6::Test)
     add_test(NAME torrent COMMAND tst_torrent)
 endif()
+
+add_executable(tst_core tst_core.cpp)
+target_link_libraries(tst_core PRIVATE nashi-core Qt6::Test)
+add_test(NAME core COMMAND tst_core)

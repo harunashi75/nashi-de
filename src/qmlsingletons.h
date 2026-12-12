@@ -13,6 +13,7 @@
 // sa propre instance de toute classe constructible par défaut, au lieu
 // d'utiliser celle de main().
 
+#include "core/nashicore.h"
 #include "homeinfo.h"
 #include "intentengine.h"
 #include "qmlsingleton.h"
@@ -51,6 +52,14 @@ struct IntentEngineSingleton : QmlSingleton<IntentEngine>
     QML_FOREIGN(IntentEngine)
     QML_SINGLETON
     QML_NAMED_ELEMENT(IntentEngine)
+};
+
+struct NashiCoreSingleton : QmlSingleton<Core::NashiCore>
+{
+    Q_GADGET
+    QML_FOREIGN(Core::NashiCore)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(NashiCore)
 };
 
 struct MediaControlSingleton : QmlSingleton<MediaControl>

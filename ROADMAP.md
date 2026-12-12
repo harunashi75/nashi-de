@@ -66,6 +66,12 @@ lisible avec `git show 441ada2:ROADMAP.md`.
 - [x] **[T]** Espaces automatiques : terminal et éditeur → « Travail »,
       navigateur → « Web », espace vide quitté retiré ; interrupteur dans
       Réglages › Bureau — validé le 2026-12-11 sur le PC principal
+- [ ] **[T]** Nashi Core (étape 1) : « volume 30 », « luminosité 50 », « espace Jeux »
+      et l'accent depuis la barre passent par `NashiCore.request` ; Airi agit
+      par `org.nashi.Core` (« éteins » demande toujours un oui) ; Airi se
+      réjouit ou fait la tête selon le résultat. À suivre : réponses riches
+      (agenda, Wi-Fi, processus) dans Core, contexte partagé barre/Airi, Pulse,
+      Spatial, puis Nashi Web comme module
 - [ ] **[T]** Réglages : modifier un raccourci, changer de méthode de saisie
 - [x] **[T]** Nouveaux raccourcis (Meta+Q, Meta+Entrée, Meta+E, Meta+I,
       Meta+↑/↓, Meta+Maj+1 à 9) et leur liste dans Réglages › Raccourcis —

@@ -1,0 +1,79 @@
+#pragma once
+
+#include "capability.h"
+
+#include <QList>
+#include <QObject>
+#include <QVariantList>
+#include <QVariantMap>
+
+class IntentEngine;
+
+namespace Core {
+
+// Nashi Core : le moteur central. Il reçoit les demandes de la barre
+// « Demande » et d'Airi, les rattache à une capacité enregistrée, vérifie ce
+// qu'elle exige (confirmation des actions sensibles), l'exécute, garde le
+// contexte des demandes successives et annonce chaque résultat (au bureau,
+// à Airi, à Nashi Spatial) par le signal « responded ».
+//
+// Il n'agit que par les capacités enregistrées : aucune phrase n'est jamais
+// exécutée comme une commande.
+class NashiCore : public QObject, public Actions
+{
+    Q_OBJECT
+    // « idle » ; « awaiting » : une confirmation ou un choix est attendu
+    Q_PROPERTY(QString state READ state NOTIFY stateChanged)
+
+public:
+    explicit NashiCore(const IntentEngine *engine, QObject *parent = nullptr);
+
+    void add(const Capability &capability);
+    const QList<Capability> &capabilities() const { return m_capabilities; }
+    const Capability *find(const QString &kind) const;
+    QString state() const { return m_pending.active() ? QStringLiteral("awaiting") : QStringLiteral("idle"); }
+
+    // Une demande déjà comprise (Actions : Airi, barre « Demande »)
+    ActionResult run(const Intent &intent) override { return execute(intent, false); }
+    ActionResult runConfirmed(const Intent &intent) override { return execute(intent, true); }
+    ActionResult execute(const Intent &intent, bool confirmed);
+
+    // Une phrase, comprise par IntentEngine. { understood, reply, awaiting,
+    // opened, failed } ; « understood » faux : ni Core ni ses capacités ne
+    // la traitent en entier (Airi y répondra)
+    QVariantMap ask(const QString &text);
+    // Réponse à la question en attente
+    QVariantMap answer(bool yes);
+
+    // Pour le QML et D-Bus : une demande comprise → { message, failed,
+    // opened, confirm, choices, choiceKind }
+    Q_INVOKABLE QVariantMap request(const QString &kind, const QString &value = {}, bool confirmed = false);
+    Q_INVOKABLE QVariantList describeCapabilities() const;
+
+    static QVariantMap toMap(const ActionResult &result);
+
+signals:
+    // Une demande vient d'être traitée : ok est faux si elle a échoué
+    void responded(const QString &kind, bool ok, const QString &message);
+    void stateChanged();
+
+private:
+    struct Pending {
+        QList<Intent> confirm;
+        QList<std::pair<QString, QString>> choices;
+        QString choiceKind;
+        bool active() const { return !confirm.isEmpty() || !choices.isEmpty(); }
+    };
+
+    QString question(const Capability &capability, const Intent &intent) const;
+    void setPending(const Pending &pending);
+    QVariantMap runIntents(const QList<Intent> &intents);
+
+    const IntentEngine *m_engine;
+    QList<Capability> m_capabilities;
+    Pending m_pending;
+    // Dernière demande, pour « encore » et « mets plutôt 40 »
+    Intent m_last;
+};
+
+}

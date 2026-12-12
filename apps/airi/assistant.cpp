@@ -111,11 +111,16 @@ Voice::Character Assistant::character()
     return result;
 }
 
-QString Assistant::perform(const QString &session, const Intent &intent, bool *failed)
+QString Assistant::perform(const QString &session, const Intent &intent, bool *failed, bool confirmed)
 {
     if (!m_actions)
         return tr("Je ne peux pas agir sur le système ici.");
-    const ActionResult result = m_actions->run(intent);
+    const ActionResult result = confirmed ? m_actions->runConfirmed(intent) : m_actions->run(intent);
+    // Nashi Core exige un oui que la conversation n'a pas encore demandé
+    if (result.confirm) {
+        m_pending = { session, { intent }, {}, {} };
+        return result.message;
+    }
     if (failed)
         *failed = result.failed;
     m_opened = m_opened || result.opened;
@@ -142,7 +147,7 @@ QString Assistant::reply(const QString &session, const QString &text)
         if (yes.contains(folded)) {
             QStringList answers;
             for (const Intent &intent : pending.confirm)
-                answers.append(perform(session, intent));
+                answers.append(perform(session, intent, nullptr, true));
             return answers.join(u'\n');
         }
         if (no.contains(folded))

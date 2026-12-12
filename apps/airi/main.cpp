@@ -1,6 +1,6 @@
 #include "airiservice.h"
 #include "assistant.h"
-#include "systemactions.h"
+#include "coreclient.h"
 #include "translations.h"
 
 #include <QDBusConnection>
@@ -66,7 +66,7 @@ int main(int argc, char *argv[])
         return EXIT_FAILURE;
     }
 
-    SystemActions actions;
+    CoreClient actions;
     Assistant assistant(directory, &actions);
     AiriService dbus(&assistant);
 

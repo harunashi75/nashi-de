@@ -1,0 +1,73 @@
+#pragma once
+
+#include "nashicore.h"
+
+#include <QCoreApplication>
+
+#include <functional>
+
+class AudioControl;
+class BluetoothControl;
+class DisplayControl;
+class MediaControl;
+class NetworkControl;
+class PowerControl;
+class ThemeManager;
+class WorkspaceControl;
+
+namespace Core {
+
+// Les capacités du bureau : son, écran, réseau, thème, session, espaces,
+// dossiers, applications, fenêtres (Spatial), capture. Elles agissent par les
+// mêmes contrôles que le reste du bureau.
+class SystemCapabilities
+{
+    Q_DECLARE_TR_FUNCTIONS(SystemCapabilities)
+
+public:
+    struct Controls {
+        AudioControl *audio = nullptr;
+        BluetoothControl *bluetooth = nullptr;
+        DisplayControl *display = nullptr;
+        MediaControl *media = nullptr;
+        NetworkControl *network = nullptr;
+        PowerControl *power = nullptr;
+        WorkspaceControl *spaces = nullptr;
+        ThemeManager *theme = nullptr;
+        // Les fenêtres, connues du TaskManager du bureau : nombre de fenêtres
+        // d'une application, fermeture, et action de surface (Spatial)
+        std::function<int(const QString &)> countWindows;
+        std::function<int(const QString &)> closeWindows;
+        std::function<int(const QString &, const QString &)> surfaceAction;
+    };
+
+    explicit SystemCapabilities(const Controls &controls);
+
+    void registerIn(NashiCore &core);
+
+private:
+    ActionResult audio(const Intent &intent);
+    ActionResult display(const Intent &intent);
+    ActionResult network(const Intent &intent);
+    ActionResult bluetooth(const Intent &intent);
+    ActionResult theme(const Intent &intent);
+    ActionResult media(const Intent &intent);
+    ActionResult session(const Intent &intent);
+    ActionResult spaces(const Intent &intent);
+    ActionResult files(const Intent &intent);
+    ActionResult apps(const Intent &intent);
+    ActionResult capture(const Intent &intent);
+    ActionResult clock(const Intent &intent);
+    ActionResult openApplication(const QString &name);
+    ActionResult launch(const QString &desktopId);
+    ActionResult findFiles(const QString &query);
+    ActionResult surface(QString action, const QString &value);
+    ActionResult openFile(const QString &name);
+    ActionResult openPath(const QString &path);
+    ActionResult closeApplication(const QString &name);
+    ActionResult closeDesktopId(const QString &desktopId);
+
+    Controls m_controls;
+};
+
+}

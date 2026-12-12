@@ -37,6 +37,9 @@
 #include "services/notificationservice.h"
 #include "services/shortcutmanager.h"
 #include "services/kwinbridge.h"
+#include "core/coreservice.h"
+#include "core/nashicore.h"
+#include "core/systemcapabilities.h"
 #include "spatial/spatialcontroller.h"
 #include "sessionprotocol.h"
 #include "services/trayservice.h"
@@ -228,6 +231,29 @@ int main(int argc, char *argv[])
     };
     QObject::connect(&preferences, &ThemeManager::spatialChanged, &app, followSpatial);
     followSpatial();
+
+    // Nashi Core : les demandes de la barre « Demande » et d'Airi y passent,
+    // et org.nashi.Core les offre aux autres composants
+    Core::NashiCore core(&intentEngine);
+    Core::SystemCapabilities systemCapabilities({
+        .audio = &audioControl,
+        .bluetooth = &bluetoothControl,
+        .display = &displayControl,
+        .media = &mediaControl,
+        .network = &networkControl,
+        .power = &powerControl,
+        .spaces = &workspaceControl,
+        .theme = &preferences,
+        .countWindows = [&taskManager](const QString &id) { return taskManager.Count(id); },
+        .closeWindows = [&taskManager](const QString &id) { return taskManager.Close(id); },
+        .surfaceAction = [&taskManager](const QString &action, const QString &id) {
+            return taskManager.Surface(action, id);
+        },
+    });
+    systemCapabilities.registerIn(core);
+    Core::CoreService coreService(&core);
+    if (!coreService.publish())
+        qWarning("Nashi Core : service D-Bus indisponible.");
     // Espaces automatiques, dans la session Nashi seulement : sous Plasma,
     // les bureaux restent à Plasma
     AutoSpaces autoSpaces([](const QString &application) {
@@ -396,6 +422,7 @@ int main(int argc, char *argv[])
     HomeInfoSingleton::setInstance(&homeInfo);
     AppRemoteSingleton::setInstance(&appRemote);
     AiriRemoteSingleton::setInstance(&airiRemote);
+    NashiCoreSingleton::setInstance(&core);
     ReminderListSingleton::setInstance(&reminderList);
     BusyProcessSingleton::setInstance(&busyProcess);
     UpdateWatcherSingleton::setInstance(&updateWatcher);

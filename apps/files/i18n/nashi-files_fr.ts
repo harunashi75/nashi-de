@@ -4,7 +4,7 @@
 <context>
     <name>FileActions</name>
     <message numerus="yes">
-        <location filename="../fileactions.cpp" line="677"/>
+        <location filename="../fileactions.cpp" line="678"/>
         <source>%n élément(s) mis à la corbeille.</source>
         <translation>
             <numerusform>%n élément mis à la corbeille.</numerusform>
@@ -12,7 +12,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../fileactions.cpp" line="734"/>
+        <location filename="../fileactions.cpp" line="735"/>
         <source>%n élément(s) coupé(s).</source>
         <translation>
             <numerusform>%n élément coupé.</numerusform>
@@ -20,7 +20,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../fileactions.cpp" line="735"/>
+        <location filename="../fileactions.cpp" line="736"/>
         <source>%n élément(s) copié(s).</source>
         <translation>
             <numerusform>%n élément copié.</numerusform>
@@ -61,7 +61,7 @@
 <context>
     <name>Main</name>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="418"/>
+        <location filename="../qml/Main.qml" line="427"/>
         <source>%n vue(s)</source>
         <translation>
             <numerusform>%n vue</numerusform>
@@ -69,7 +69,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="649"/>
+        <location filename="../qml/Main.qml" line="667"/>
         <source>%n transfert(s) en cours</source>
         <translation>
             <numerusform>%n transfert en cours</numerusform>
@@ -77,7 +77,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="1239"/>
+        <location filename="../qml/Main.qml" line="1282"/>
         <source>Déplacer %n élément(s) vers la corbeille ?</source>
         <translation>
             <numerusform>Déplacer %n élément vers la corbeille ?</numerusform>
@@ -85,7 +85,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="1270"/>
+        <location filename="../qml/Main.qml" line="1313"/>
         <source>Supprimer définitivement %n élément(s) ? Cette action est irréversible.</source>
         <translation>
             <numerusform>Supprimer définitivement %n élément ? Cette action est irréversible.</numerusform>

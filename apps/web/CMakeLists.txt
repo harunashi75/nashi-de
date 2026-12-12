@@ -2,7 +2,7 @@
 # d'onglets : la barre « Demande » ouvre, cherche et navigue (par Nashi Core),
 # chaque page est une fenêtre sans chrome que Nashi Spatial dispose.
 
-qt_add_executable(nashi-web main.cpp pagemanager.h pagemanager.cpp)
+qt_add_executable(nashi-web main.cpp pagemanager.h pagemanager.cpp downloads.h downloads.cpp)
 
 qt_add_qml_module(nashi-web
     URI NashiWeb

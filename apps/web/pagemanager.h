@@ -28,6 +28,12 @@ public:
     bool publish();
     int pageCount() const;
 
+    // Une page (Page.qml) veut une nouvelle fenêtre : connexion « avec
+    // Google », lien ouvert ailleurs. Rend la page vide qui l'accueillera ;
+    // la page d'origine y charge la demande (request.openIn), ce qui garde le
+    // lien entre les deux (window.opener)
+    Q_INVOKABLE QObject *openPopup(const QRect &geometry, bool background);
+
 signals:
     void pagesChanged();
 
@@ -46,6 +52,7 @@ public slots:
 
 private:
     QString open(const QUrl &url);
+    QQuickWindow *create(const QUrl &url, const QRect &geometry, bool activate);
     QQuickWindow *find(const QString &target) const;
     void prune();
 

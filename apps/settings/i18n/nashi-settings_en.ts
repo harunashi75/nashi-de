@@ -14,62 +14,62 @@
         <translation>Version, system information</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="53"/>
+        <location filename="../qml/AboutPage.qml" line="42"/>
         <source>Version %1 · KWin + Qt %2</source>
         <translation>Version %1 · KWin + Qt %2</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="62"/>
+        <location filename="../qml/AboutPage.qml" line="51"/>
         <source>Cet ordinateur</source>
         <translation>This computer</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="72"/>
+        <location filename="../qml/AboutPage.qml" line="61"/>
         <source>Système</source>
         <translation>System</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="73"/>
+        <location filename="../qml/AboutPage.qml" line="62"/>
         <source>Noyau</source>
         <translation>Kernel</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="74"/>
+        <location filename="../qml/AboutPage.qml" line="63"/>
         <source>Nom de la machine</source>
         <translation>Hostname</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="75"/>
+        <location filename="../qml/AboutPage.qml" line="64"/>
         <source>Utilisateur</source>
         <translation>User</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="76"/>
+        <location filename="../qml/AboutPage.qml" line="65"/>
         <source>Processeur</source>
         <translation>Processor</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="77"/>
+        <location filename="../qml/AboutPage.qml" line="66"/>
         <source>Mémoire</source>
         <translation>Memory</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="127"/>
+        <location filename="../qml/AboutPage.qml" line="116"/>
         <source>Premiers pas</source>
         <translation>Getting started</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="131"/>
+        <location filename="../qml/AboutPage.qml" line="120"/>
         <source>Assistant d’accueil</source>
         <translation>Welcome assistant</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="132"/>
+        <location filename="../qml/AboutPage.qml" line="121"/>
         <source>Apparence, fond d’écran, clavier et raccourcis utiles.</source>
         <translation>Appearance, wallpaper, keyboard and useful shortcuts.</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="135"/>
+        <location filename="../qml/AboutPage.qml" line="124"/>
         <source>Ouvrir</source>
         <translation>Open</translation>
     </message>
@@ -484,12 +484,13 @@
 <context>
     <name>AiriPage</name>
     <message>
-        <location filename="../qml/AiriPage.qml" line="19"/>
+        <location filename="../qml/AiriPage.qml" line="30"/>
+        <location filename="../qml/AiriPage.qml" line="34"/>
         <source>Robot sur le bureau</source>
         <translation>Robot on the desktop</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="20"/>
+        <location filename="../qml/AiriPage.qml" line="31"/>
         <source>Airi se tient à côté de la barre « Demande » : elle écoute, réfléchit et se réjouit avec toi.</source>
         <translation>Airi stands next to the Ask bar: she listens, thinks and cheers with you.</translation>
     </message>
@@ -504,82 +505,82 @@
         <translation>Ask in the bar: Airi acts on your computer, offline.</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="30"/>
+        <location filename="../qml/AiriPage.qml" line="42"/>
         <source>Espace de travail</source>
         <translation>Workspace</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="31"/>
+        <location filename="../qml/AiriPage.qml" line="43"/>
         <source>Applications ouvertes par « prépare mon espace de travail », séparées par des virgules.</source>
         <translation>Apps opened by “set up my workspace”, separated by commas.</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="37"/>
+        <location filename="../qml/AiriPage.qml" line="49"/>
         <source>Applications de l’espace de travail</source>
         <translation>Workspace apps</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="46"/>
+        <location filename="../qml/AiriPage.qml" line="58"/>
         <source>Historique</source>
         <translation>History</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="47"/>
+        <location filename="../qml/AiriPage.qml" line="59"/>
         <source>Relire, renommer ou supprimer tes conversations, importer et exporter tes données.</source>
         <translation>Read, rename or delete your conversations, import and export your data.</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="51"/>
+        <location filename="../qml/AiriPage.qml" line="63"/>
         <source>Ouvrir</source>
         <translation>Open</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="57"/>
+        <location filename="../qml/AiriPage.qml" line="69"/>
         <source>Rappels</source>
         <translation>Reminders</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="62"/>
+        <location filename="../qml/AiriPage.qml" line="74"/>
         <source>Aucun rappel en attente</source>
         <translation>No pending reminders</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="63"/>
+        <location filename="../qml/AiriPage.qml" line="75"/>
         <source>Essaie « rappelle-moi dans 10 minutes de boire ».</source>
         <translation>Try “remind me to drink in 10 minutes”.</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="80"/>
+        <location filename="../qml/AiriPage.qml" line="92"/>
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="87"/>
+        <location filename="../qml/AiriPage.qml" line="99"/>
         <source>Souvenirs</source>
         <translation>Memories</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="91"/>
+        <location filename="../qml/AiriPage.qml" line="103"/>
         <source>Ajouter un souvenir</source>
         <translation>Add a memory</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="100"/>
+        <location filename="../qml/AiriPage.qml" line="112"/>
         <source>Ce qu’Airi doit retenir…</source>
         <translation>What Airi should remember…</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="101"/>
+        <location filename="../qml/AiriPage.qml" line="113"/>
         <source>Nouveau souvenir</source>
         <translation>New memory</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="108"/>
+        <location filename="../qml/AiriPage.qml" line="120"/>
         <source>Retenir</source>
         <translation>Remember</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="126"/>
+        <location filename="../qml/AiriPage.qml" line="138"/>
         <source>Oublier</source>
         <translation>Forget</translation>
     </message>
@@ -729,6 +730,34 @@
         <location filename="../audiosettings.cpp" line="170"/>
         <source>Le réglage audio n’a pas pu être appliqué.</source>
         <translation>The audio setting couldn&apos;t be applied.</translation>
+    </message>
+</context>
+<context>
+    <name>AutoSpaces</name>
+    <message>
+        <location filename="../../../src/autospaces.cpp" line="39"/>
+        <source>Travail</source>
+        <translation>Work</translation>
+    </message>
+    <message>
+        <location filename="../../../src/autospaces.cpp" line="41"/>
+        <source>Web</source>
+        <translation>Web</translation>
+    </message>
+    <message>
+        <location filename="../../../src/autospaces.cpp" line="43"/>
+        <source>Média</source>
+        <translation>Media</translation>
+    </message>
+    <message>
+        <location filename="../../../src/autospaces.cpp" line="45"/>
+        <source>Discussion</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <location filename="../../../src/autospaces.cpp" line="47"/>
+        <source>Jeux</source>
+        <translation>Games</translation>
     </message>
 </context>
 <context>
@@ -1131,10 +1160,13 @@
 <context>
     <name>DesktopPage</name>
     <message>
+        <location filename="../qml/DesktopPage.qml" line="62"/>
+        <location filename="../qml/DesktopPage.qml" line="66"/>
         <source>Espaces automatiques</source>
         <translation>Automatic spaces</translation>
     </message>
     <message>
+        <location filename="../qml/DesktopPage.qml" line="63"/>
         <source>Terminal et éditeurs dans « Travail », navigateur dans « Web »… Un espace créé ainsi disparaît une fois vide et quitté.</source>
         <translation>Terminal and editors go to “Work”, the browser to “Web”… A space created this way disappears once empty and left.</translation>
     </message>
@@ -1195,128 +1227,129 @@
         <translation>Dock</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="49"/>
+        <location filename="../qml/DesktopPage.qml" line="50"/>
+        <location filename="../qml/DesktopPage.qml" line="54"/>
         <source>Plein écran pour les fenêtres</source>
         <translation>Full screen for windows</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="49"/>
+        <location filename="../qml/DesktopPage.qml" line="51"/>
         <source>Une fenêtre maximisée cache les barres ; pointez au milieu du bord.</source>
         <translation>A maximized window hides the bars; point at the middle of the edge.</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="49"/>
-        <location filename="../qml/DesktopPage.qml" line="53"/>
+        <location filename="../qml/DesktopPage.qml" line="74"/>
+        <location filename="../qml/DesktopPage.qml" line="78"/>
         <source>Accueil du bureau</source>
         <translation>Desktop home</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="50"/>
+        <location filename="../qml/DesktopPage.qml" line="75"/>
         <source>L’heure, le salut et « En ce moment » sur le fond d’écran.</source>
         <translation>The time, a greeting and “Right now” on the wallpaper.</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="60"/>
-        <location filename="../qml/DesktopPage.qml" line="65"/>
+        <location filename="../qml/DesktopPage.qml" line="85"/>
+        <location filename="../qml/DesktopPage.qml" line="90"/>
         <source>Moniteur système dans la barre du haut</source>
         <translation>System monitor in the top bar</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="61"/>
+        <location filename="../qml/DesktopPage.qml" line="86"/>
         <source>Afficher l’usage du processeur et de la mémoire.</source>
         <translation>Show processor and memory usage.</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="73"/>
-        <location filename="../qml/DesktopPage.qml" line="85"/>
+        <location filename="../qml/DesktopPage.qml" line="98"/>
+        <location filename="../qml/DesktopPage.qml" line="110"/>
         <source>Taille du dock</source>
         <translation>Dock size</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="74"/>
+        <location filename="../qml/DesktopPage.qml" line="99"/>
         <source>Dimensions des boutons du dock.</source>
         <translation>Size of the dock buttons.</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="91"/>
+        <location filename="../qml/DesktopPage.qml" line="116"/>
         <source>%1 px</source>
         <translation>%1 px</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="101"/>
-        <location filename="../qml/DesktopPage.qml" line="107"/>
+        <location filename="../qml/DesktopPage.qml" line="126"/>
+        <location filename="../qml/DesktopPage.qml" line="132"/>
         <source>Visibilité du dock</source>
         <translation>Dock visibility</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="102"/>
+        <location filename="../qml/DesktopPage.qml" line="127"/>
         <source>Masquage automatique : approchez le pointeur du bord.</source>
         <translation>Auto-hide: move the pointer to the edge.</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="109"/>
+        <location filename="../qml/DesktopPage.qml" line="134"/>
         <source>Toujours visible</source>
         <translation>Always visible</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="110"/>
+        <location filename="../qml/DesktopPage.qml" line="135"/>
         <source>Masquage automatique</source>
         <translation>Auto-hide</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="111"/>
+        <location filename="../qml/DesktopPage.qml" line="136"/>
         <source>Éviter les fenêtres</source>
         <translation>Dodge windows</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="112"/>
+        <location filename="../qml/DesktopPage.qml" line="137"/>
         <source>Masqué</source>
         <translation>Hidden</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="121"/>
+        <location filename="../qml/DesktopPage.qml" line="146"/>
         <source>Position à l’écran</source>
         <translation>Position on screen</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="126"/>
+        <location filename="../qml/DesktopPage.qml" line="151"/>
         <source>Position du dock</source>
         <translation>Dock position</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="128"/>
+        <location filename="../qml/DesktopPage.qml" line="153"/>
         <source>En bas</source>
         <translation>Bottom</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="129"/>
+        <location filename="../qml/DesktopPage.qml" line="154"/>
         <source>À gauche</source>
         <translation>Left</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="130"/>
+        <location filename="../qml/DesktopPage.qml" line="155"/>
         <source>À droite</source>
         <translation>Right</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="139"/>
-        <location filename="../qml/DesktopPage.qml" line="144"/>
+        <location filename="../qml/DesktopPage.qml" line="164"/>
+        <location filename="../qml/DesktopPage.qml" line="169"/>
         <source>Mode panneau</source>
         <translation>Panel mode</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="140"/>
+        <location filename="../qml/DesktopPage.qml" line="165"/>
         <source>Étendre le dock sur tout le bord de l’écran.</source>
         <translation>Stretch the dock along the whole screen edge.</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="152"/>
-        <location filename="../qml/DesktopPage.qml" line="157"/>
+        <location filename="../qml/DesktopPage.qml" line="177"/>
+        <location filename="../qml/DesktopPage.qml" line="182"/>
         <source>Applications ouvertes</source>
         <translation>Open applications</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="153"/>
+        <location filename="../qml/DesktopPage.qml" line="178"/>
         <source>Afficher aussi les applications non épinglées.</source>
         <translation>Also show applications that aren&apos;t pinned.</translation>
     </message>
@@ -1641,17 +1674,17 @@
         <translation>The global shortcuts service is not responding.</translation>
     </message>
     <message>
-        <location filename="../globalshortcuts.cpp" line="165"/>
+        <location filename="../globalshortcuts.cpp" line="170"/>
         <source>Impossible de vérifier si ces touches sont libres.</source>
         <translation>Couldn&apos;t check whether these keys are free.</translation>
     </message>
     <message>
-        <location filename="../globalshortcuts.cpp" line="172"/>
+        <location filename="../globalshortcuts.cpp" line="177"/>
         <source>« %1 » est déjà utilisé par : %2 — %3.</source>
         <translation>“%1” is already used by: %2 — %3.</translation>
     </message>
     <message>
-        <location filename="../globalshortcuts.cpp" line="181"/>
+        <location filename="../globalshortcuts.cpp" line="186"/>
         <source>Le raccourci n’a pas pu être enregistré.</source>
         <translation>The shortcut couldn&apos;t be saved.</translation>
     </message>
@@ -3493,188 +3526,208 @@ Sent by Nashi Settings</translation>
         <translation>Nashi shortcuts work everywhere, even when an app has keyboard focus.</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="31"/>
+        <location filename="../qml/ShortcutsPage.qml" line="111"/>
         <source>Ouvrir le lanceur</source>
         <translation>Open the launcher</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="34"/>
+        <location filename="../qml/ShortcutsPage.qml" line="114"/>
         <source>Toujours avec %1. Ajoutez un raccourci personnel si vous le souhaitez.</source>
         <translation>Always with %1. Add a personal shortcut if you like.</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="35"/>
+        <location filename="../qml/ShortcutsPage.qml" line="115"/>
         <source>Ajoutez un raccourci personnel si vous le souhaitez.</source>
         <translation>Add a personal shortcut if you like.</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="49"/>
+        <location filename="../qml/ShortcutsPage.qml" line="129"/>
         <source>« %1 » est déjà utilisé par : %2.</source>
         <translation>“%1” is already used by: %2.</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="60"/>
-        <location filename="../qml/ShortcutsPage.qml" line="191"/>
+        <location filename="../qml/ShortcutsPage.qml" line="140"/>
+        <location filename="../qml/ShortcutsPage.qml" line="271"/>
         <source>Retirer</source>
         <translation>Remove</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="67"/>
+        <location filename="../qml/ShortcutsPage.qml" line="147"/>
         <source>Touches multimédia</source>
         <translation>Media keys</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="77"/>
+        <location filename="../qml/ShortcutsPage.qml" line="157"/>
         <source>Volume +  /  Volume −</source>
         <translation>Volume +  /  Volume −</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="77"/>
+        <location filename="../qml/ShortcutsPage.qml" line="157"/>
         <source>Monter / baisser le son de 5 %</source>
         <translation>Raise / lower volume by 5%</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="78"/>
+        <location filename="../qml/ShortcutsPage.qml" line="158"/>
         <source>Maj + Volume +  /  −</source>
         <translation>Shift + Volume +  /  −</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="78"/>
+        <location filename="../qml/ShortcutsPage.qml" line="158"/>
         <source>Par pas de 1 %</source>
         <translation>In 1% steps</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="79"/>
+        <location filename="../qml/ShortcutsPage.qml" line="159"/>
         <source>Muet</source>
         <translation>Mute</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="79"/>
+        <location filename="../qml/ShortcutsPage.qml" line="159"/>
         <source>Couper / rétablir le son</source>
         <translation>Mute / unmute</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="136"/>
+        <location filename="../qml/ShortcutsPage.qml" line="216"/>
         <source>Fenêtres, bureaux, captures…</source>
         <translation>Windows, desktops, screenshots…</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="141"/>
+        <location filename="../qml/ShortcutsPage.qml" line="221"/>
         <source>Catégorie</source>
         <translation>Category</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="142"/>
+        <location filename="../qml/ShortcutsPage.qml" line="222"/>
         <source>Cliquez sur des touches pour les changer.</source>
         <translation>Click on keys to change them.</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="145"/>
+        <location filename="../qml/ShortcutsPage.qml" line="225"/>
         <source>Catégorie de raccourcis</source>
         <translation>Shortcut category</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="154"/>
+        <location filename="../qml/ShortcutsPage.qml" line="234"/>
         <source>Rechercher</source>
         <translation>Search</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="161"/>
+        <location filename="../qml/ShortcutsPage.qml" line="241"/>
         <source>Nom de l’action…</source>
         <translation>Action name…</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="162"/>
+        <location filename="../qml/ShortcutsPage.qml" line="242"/>
         <source>Rechercher un raccourci</source>
         <translation>Search for a shortcut</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="184"/>
+        <location filename="../qml/ShortcutsPage.qml" line="264"/>
         <source>Aucun</source>
         <translation>None</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="197"/>
+        <location filename="../qml/ShortcutsPage.qml" line="277"/>
         <source>Par défaut</source>
         <translation>Default</translation>
     </message>
     <message>
+        <location filename="../qml/ShortcutsPage.qml" line="31"/>
         <source>À connaître</source>
         <translation>Good to know</translation>
     </message>
     <message>
+        <location filename="../qml/ShortcutsPage.qml" line="52"/>
         <source>Barre « Demande »</source>
         <translation>Ask bar</translation>
     </message>
     <message>
+        <location filename="../qml/ShortcutsPage.qml" line="53"/>
         <source>Pulse</source>
         <translation>Pulse</translation>
     </message>
     <message>
+        <location filename="../qml/ShortcutsPage.qml" line="54"/>
         <source>Verrouiller</source>
         <translation>Lock</translation>
     </message>
     <message>
+        <location filename="../qml/ShortcutsPage.qml" line="55"/>
         <source>Presse-papiers</source>
         <translation>Clipboard</translation>
     </message>
     <message>
+        <location filename="../qml/ShortcutsPage.qml" line="56"/>
         <source>Terminal</source>
         <translation>Terminal</translation>
     </message>
     <message>
+        <location filename="../qml/ShortcutsPage.qml" line="57"/>
         <source>Fichiers</source>
         <translation>Files</translation>
     </message>
     <message>
+        <location filename="../qml/ShortcutsPage.qml" line="58"/>
         <source>Réglages</source>
         <translation>Settings</translation>
     </message>
     <message>
+        <location filename="../qml/ShortcutsPage.qml" line="59"/>
         <source>Fermer la fenêtre</source>
         <translation>Close window</translation>
     </message>
     <message>
+        <location filename="../qml/ShortcutsPage.qml" line="60"/>
         <source>Maximiser (Focus sous Spatial)</source>
         <translation>Maximize (Focus in Spatial)</translation>
     </message>
     <message>
+        <location filename="../qml/ShortcutsPage.qml" line="61"/>
         <source>Réduire</source>
         <translation>Minimize</translation>
     </message>
     <message>
+        <location filename="../qml/ShortcutsPage.qml" line="62"/>
         <source>Changer de fenêtre</source>
         <translation>Switch window</translation>
     </message>
     <message>
+        <location filename="../qml/ShortcutsPage.qml" line="63"/>
         <source>Aller à un espace</source>
         <translation>Go to a space</translation>
     </message>
     <message>
+        <location filename="../qml/ShortcutsPage.qml" line="64"/>
         <source>Envoyer la fenêtre dans un espace</source>
         <translation>Send window to a space</translation>
     </message>
     <message>
+        <location filename="../qml/ShortcutsPage.qml" line="65"/>
         <source>Capturer une zone</source>
         <translation>Capture an area</translation>
     </message>
     <message>
+        <location filename="../qml/ShortcutsPage.qml" line="66"/>
         <source>Activer Spatial</source>
         <translation>Turn on Spatial</translation>
     </message>
     <message>
+        <location filename="../qml/ShortcutsPage.qml" line="67"/>
         <source>Spatial : Focus</source>
         <translation>Spatial: Focus</translation>
     </message>
     <message>
+        <location filename="../qml/ShortcutsPage.qml" line="68"/>
         <source>Spatial : plus de place</source>
         <translation>Spatial: more room</translation>
     </message>
     <message>
+        <location filename="../qml/ShortcutsPage.qml" line="69"/>
         <source>Spatial : moins de place</source>
         <translation>Spatial: less room</translation>
     </message>
     <message>
+        <location filename="../qml/ShortcutsPage.qml" line="70"/>
         <source>Spatial : verrouiller la disposition</source>
         <translation>Spatial: lock the layout</translation>
     </message>
@@ -3887,62 +3940,62 @@ Sent by Nashi Settings</translation>
 <context>
     <name>UpdateSettings</name>
     <message>
-        <location filename="../updatesettings.cpp" line="61"/>
+        <location filename="../updatesettings.cpp" line="56"/>
         <source>La recherche de mises à jour a expiré.</source>
         <translation>The update check timed out.</translation>
     </message>
     <message>
-        <location filename="../updatesettings.cpp" line="69"/>
+        <location filename="../updatesettings.cpp" line="64"/>
         <source>Le service de mises à jour s’est arrêté.</source>
         <translation>The update service stopped.</translation>
     </message>
     <message>
-        <location filename="../updatesettings.cpp" line="120"/>
+        <location filename="../updatesettings.cpp" line="115"/>
         <source>Impossible de consulter les mises à jour des dépôts.</source>
         <translation>Couldn&apos;t check the repositories for updates.</translation>
     </message>
     <message>
-        <location filename="../updatesettings.cpp" line="132"/>
+        <location filename="../updatesettings.cpp" line="127"/>
         <source>Le format des mises à jour des dépôts est inconnu.</source>
         <translation>The repositories&apos; update format is unknown.</translation>
     </message>
     <message>
-        <location filename="../updatesettings.cpp" line="145"/>
+        <location filename="../updatesettings.cpp" line="140"/>
         <source>Le service PackageKit est indisponible.</source>
         <translation>The PackageKit service is unavailable.</translation>
     </message>
     <message>
-        <location filename="../updatesettings.cpp" line="161"/>
+        <location filename="../updatesettings.cpp" line="153"/>
         <source>Impossible d’ouvrir le programme de mise à jour dans le terminal.</source>
         <translation>Couldn&apos;t open the updater in the terminal.</translation>
     </message>
     <message>
-        <location filename="../updatesettings.cpp" line="195"/>
+        <location filename="../updatesettings.cpp" line="187"/>
         <source>Impossible de démarrer une opération PackageKit.</source>
         <translation>Couldn&apos;t start a PackageKit operation.</translation>
     </message>
     <message>
-        <location filename="../updatesettings.cpp" line="221"/>
+        <location filename="../updatesettings.cpp" line="213"/>
         <source>PackageKit n’a pas pu exécuter l’opération.</source>
         <translation>PackageKit couldn&apos;t run the operation.</translation>
     </message>
     <message>
-        <location filename="../updatesettings.cpp" line="298"/>
+        <location filename="../updatesettings.cpp" line="290"/>
         <source>L’opération de mise à jour a échoué.</source>
         <translation>The update operation failed.</translation>
     </message>
     <message>
-        <location filename="../updatesettings.cpp" line="306"/>
+        <location filename="../updatesettings.cpp" line="298"/>
         <source>Installation terminée. Redémarrez l’ordinateur.</source>
         <translation>Installation finished. Restart the computer.</translation>
     </message>
     <message>
-        <location filename="../updatesettings.cpp" line="307"/>
+        <location filename="../updatesettings.cpp" line="299"/>
         <source>Installation terminée. Rouvrez votre session.</source>
         <translation>Installation finished. Log out and back in.</translation>
     </message>
     <message>
-        <location filename="../updatesettings.cpp" line="308"/>
+        <location filename="../updatesettings.cpp" line="300"/>
         <source>Installation terminée.</source>
         <translation>Installation finished.</translation>
     </message>
@@ -4588,162 +4641,162 @@ Sent by Nashi Settings</translation>
         <translation>Window switching, tiling, effects and rules</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="20"/>
+        <location filename="../qml/WindowsPage.qml" line="35"/>
         <source>Changer de fenêtre (Alt+Tab)</source>
         <translation>Switch windows (Alt+Tab)</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="24"/>
+        <location filename="../qml/WindowsPage.qml" line="39"/>
         <source>Présentation</source>
         <translation>Style</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="25"/>
+        <location filename="../qml/WindowsPage.qml" line="40"/>
         <source>Vignettes des fenêtres, aux couleurs de Nashi.</source>
         <translation>Window thumbnails in Nashi colors.</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="26"/>
+        <location filename="../qml/WindowsPage.qml" line="41"/>
         <source>Sélecteur de KDE : il dépend de Plasma.</source>
         <translation>KDE switcher: it depends on Plasma.</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="29"/>
+        <location filename="../qml/WindowsPage.qml" line="44"/>
         <source>Présentation du sélecteur de fenêtres</source>
         <translation>Window switcher style</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="39"/>
-        <location filename="../qml/WindowsPage.qml" line="43"/>
+        <location filename="../qml/WindowsPage.qml" line="54"/>
+        <location filename="../qml/WindowsPage.qml" line="58"/>
         <source>Fenêtres de tous les espaces de travail</source>
         <translation>Windows from all workspaces</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="40"/>
+        <location filename="../qml/WindowsPage.qml" line="55"/>
         <source>Sinon, seulement celles de l’espace courant.</source>
         <translation>Otherwise, only those of the current workspace.</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="51"/>
-        <location filename="../qml/WindowsPage.qml" line="54"/>
+        <location filename="../qml/WindowsPage.qml" line="66"/>
+        <location filename="../qml/WindowsPage.qml" line="69"/>
         <source>Une seule fenêtre par application</source>
         <translation>One window per application</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="61"/>
+        <location filename="../qml/WindowsPage.qml" line="76"/>
         <source>Mosaïque</source>
         <translation>Tiling</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="65"/>
-        <location filename="../qml/WindowsPage.qml" line="69"/>
+        <location filename="../qml/WindowsPage.qml" line="80"/>
+        <location filename="../qml/WindowsPage.qml" line="84"/>
         <source>Agrandir en glissant vers le haut</source>
         <translation>Maximize by dragging to the top</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="66"/>
+        <location filename="../qml/WindowsPage.qml" line="81"/>
         <source>Déposer une fenêtre contre le haut de l’écran l’agrandit.</source>
         <translation>Dropping a window at the top of the screen maximizes it.</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="77"/>
-        <location filename="../qml/WindowsPage.qml" line="81"/>
+        <location filename="../qml/WindowsPage.qml" line="92"/>
+        <location filename="../qml/WindowsPage.qml" line="96"/>
         <source>Ancrer sur les côtés et dans les coins</source>
         <translation>Snap to sides and corners</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="78"/>
+        <location filename="../qml/WindowsPage.qml" line="93"/>
         <source>Déposer une fenêtre contre un bord lui donne la moitié ou le quart de l’écran.</source>
         <translation>Dropping a window against an edge gives it half or a quarter of the screen.</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="89"/>
+        <location filename="../qml/WindowsPage.qml" line="104"/>
         <source>Au clavier</source>
         <translation>With the keyboard</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="90"/>
+        <location filename="../qml/WindowsPage.qml" line="105"/>
         <source>Meta+← ou → : moitié de l’écran · Meta+↑ : agrandir
 Meta+T : dessiner sa propre mosaïque · Maj en glissant : placer dans une case</source>
         <translation>Meta+← or →: half the screen · Meta+↑: maximize
 Meta+T: draw your own tiling · Shift while dragging: drop into a tile</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="94"/>
+        <location filename="../qml/WindowsPage.qml" line="109"/>
         <source>Effets</source>
         <translation>Effects</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="98"/>
-        <location filename="../qml/WindowsPage.qml" line="102"/>
+        <location filename="../qml/WindowsPage.qml" line="113"/>
+        <location filename="../qml/WindowsPage.qml" line="117"/>
         <source>Coin actif</source>
         <translation>Hot corner</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="99"/>
+        <location filename="../qml/WindowsPage.qml" line="114"/>
         <source>La souris dans le coin en haut à gauche ouvre la vue d’ensemble.</source>
         <translation>Moving the mouse to the top-left corner opens the overview.</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="110"/>
+        <location filename="../qml/WindowsPage.qml" line="125"/>
         <source>Flou derrière les surfaces transparentes</source>
         <translation>Blur behind transparent surfaces</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="113"/>
+        <location filename="../qml/WindowsPage.qml" line="128"/>
         <source>Flou</source>
         <translation>Blur</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="121"/>
-        <location filename="../qml/WindowsPage.qml" line="125"/>
+        <location filename="../qml/WindowsPage.qml" line="136"/>
+        <location filename="../qml/WindowsPage.qml" line="140"/>
         <source>Secouer la souris pour la retrouver</source>
         <translation>Shake the mouse to find it</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="122"/>
+        <location filename="../qml/WindowsPage.qml" line="137"/>
         <source>Le pointeur grossit un instant.</source>
         <translation>The pointer grows for a moment.</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="133"/>
-        <location filename="../qml/WindowsPage.qml" line="137"/>
+        <location filename="../qml/WindowsPage.qml" line="148"/>
+        <location filename="../qml/WindowsPage.qml" line="152"/>
         <source>Réduire en lampe magique</source>
         <translation>Magic lamp minimize</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="134"/>
+        <location filename="../qml/WindowsPage.qml" line="149"/>
         <source>La fenêtre s’écoule vers le dock au lieu de rétrécir.</source>
         <translation>The window flows into the dock instead of shrinking.</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="145"/>
-        <location filename="../qml/WindowsPage.qml" line="149"/>
+        <location filename="../qml/WindowsPage.qml" line="160"/>
+        <location filename="../qml/WindowsPage.qml" line="164"/>
         <source>Fenêtres élastiques</source>
         <translation>Wobbly windows</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="146"/>
+        <location filename="../qml/WindowsPage.qml" line="161"/>
         <source>Les fenêtres ondulent quand on les déplace.</source>
         <translation>Windows wobble when you move them.</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="156"/>
+        <location filename="../qml/WindowsPage.qml" line="171"/>
         <source>Règles des applications</source>
         <translation>Application rules</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="162"/>
+        <location filename="../qml/WindowsPage.qml" line="177"/>
         <source>Règles</source>
         <translation>Rules</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="164"/>
+        <location filename="../qml/WindowsPage.qml" line="179"/>
         <source>Par exemple : garder une app au premier plan, ou l’ouvrir sur un espace donné.</source>
         <translation>For example: keep an app on top, or open it on a given workspace.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/WindowsPage.qml" line="165"/>
+        <location filename="../qml/WindowsPage.qml" line="180"/>
         <source>%n règle(s)</source>
         <translation>
             <numerusform>%n rule</numerusform>
@@ -4751,65 +4804,67 @@ Meta+T: draw your own tiling · Shift while dragging: drop into a tile</translat
         </translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="168"/>
+        <location filename="../qml/WindowsPage.qml" line="183"/>
         <source>+ Ajouter</source>
         <translation>+ Add</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="181"/>
+        <location filename="../qml/WindowsPage.qml" line="196"/>
         <source>premier plan</source>
         <translation>on top</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="181"/>
+        <location filename="../qml/WindowsPage.qml" line="196"/>
         <source>agrandie</source>
         <translation>maximized</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="181"/>
+        <location filename="../qml/WindowsPage.qml" line="196"/>
         <source>plein écran</source>
         <translation>full screen</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="182"/>
+        <location filename="../qml/WindowsPage.qml" line="197"/>
         <source>sans barre de titre</source>
         <translation>no title bar</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="182"/>
+        <location filename="../qml/WindowsPage.qml" line="197"/>
         <source>hors du dock</source>
         <translation>not in the dock</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="191"/>
+        <location filename="../qml/WindowsPage.qml" line="206"/>
         <source>sur %1</source>
         <translation>on %1</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="191"/>
+        <location filename="../qml/WindowsPage.qml" line="206"/>
         <source>sur un autre espace</source>
         <translation>on another workspace</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="193"/>
+        <location filename="../qml/WindowsPage.qml" line="208"/>
         <source>Règle avancée (faite dans Plasma)</source>
         <translation>Advanced rule (made in Plasma)</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="200"/>
+        <location filename="../qml/WindowsPage.qml" line="215"/>
         <source>Modifier</source>
         <translation>Edit</translation>
     </message>
     <message>
-        <location filename="../qml/WindowsPage.qml" line="204"/>
+        <location filename="../qml/WindowsPage.qml" line="219"/>
         <source>Supprimer</source>
         <translation>Remove</translation>
     </message>
     <message>
+        <location filename="../qml/WindowsPage.qml" line="24"/>
         <source>Disposer les fenêtres automatiquement</source>
         <translation>Arrange windows automatically</translation>
     </message>
     <message>
+        <location filename="../qml/WindowsPage.qml" line="25"/>
         <source>Meta+Maj+E pour l’activer ou le désactiver, Meta+Maj+F pour le Focus.</source>
         <translation>Meta+Shift+E to turn it on or off, Meta+Shift+F for Focus.</translation>
     </message>

@@ -15,7 +15,7 @@
 <context>
     <name>WindowsPage</name>
     <message numerus="yes">
-        <location filename="../qml/WindowsPage.qml" line="165"/>
+        <location filename="../qml/WindowsPage.qml" line="180"/>
         <source>%n règle(s)</source>
         <translation>
             <numerusform>%n règle</numerusform>

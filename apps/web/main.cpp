@@ -1,3 +1,4 @@
+#include "downloads.h"
 #include "pagemanager.h"
 #include "translations.h"
 #include "weblogic.h"
@@ -71,13 +72,10 @@ int main(int argc, char *argv[])
     profile->setPersistentCookiesPolicy(QQuickWebEngineProfile::AllowPersistentCookies);
     profile->setHttpCacheType(QQuickWebEngineProfile::DiskHttpCache);
 
-    // Les téléchargements vont dans le dossier Téléchargements
-    const QString downloads = QStandardPaths::writableLocation(QStandardPaths::DownloadLocation);
-    QObject::connect(profile, &QQuickWebEngineProfile::downloadRequested, &app,
-        [downloads](QQuickWebEngineDownloadRequest *download) {
-            download->setDownloadDirectory(downloads);
-            download->accept();
-        });
+    // Les téléchargements vont dans le dossier Téléchargements, montrés par
+    // des notifications
+    Downloads downloads(QStandardPaths::writableLocation(QStandardPaths::DownloadLocation));
+    QObject::connect(profile, &QQuickWebEngineProfile::downloadRequested, &downloads, &Downloads::add);
 
     QQmlApplicationEngine engine;
     PageManager pages(&engine, profile);
@@ -94,21 +92,24 @@ int main(int argc, char *argv[])
             pages.Search(argument);
     }
 
-    // Sans page, le service s'éteint de lui-même (le moteur Web pèse lourd)
+    // Sans page ni téléchargement, le service s'éteint de lui-même (le moteur
+    // Web pèse lourd)
     QTimer idle;
     idle.setSingleShot(true);
     idle.setInterval(IdleMinutes * 60 * 1000);
-    QObject::connect(&idle, &QTimer::timeout, &app, [&app, &pages] {
-        if (pages.pageCount() == 0)
+    const auto unused = [&pages, &downloads] { return pages.pageCount() == 0 && downloads.active() == 0; };
+    QObject::connect(&idle, &QTimer::timeout, &app, [&app, unused] {
+        if (unused())
             app.quit();
     });
-    const auto watch = [&idle, &pages] {
-        if (pages.pageCount() == 0)
+    const auto watch = [&idle, unused] {
+        if (unused())
             idle.start();
         else
             idle.stop();
     };
     QObject::connect(&pages, &PageManager::pagesChanged, &app, watch);
+    QObject::connect(&downloads, &Downloads::activeChanged, &app, watch);
     watch();
     return app.exec();
 }

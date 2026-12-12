@@ -12,42 +12,42 @@
 <context>
     <name>Installer</name>
     <message>
-        <location filename="../installer.cpp" line="149"/>
+        <location filename="../installer.cpp" line="160"/>
         <source>Par défaut</source>
         <translation>Default</translation>
     </message>
     <message>
-        <location filename="../installer.cpp" line="180"/>
+        <location filename="../installer.cpp" line="196"/>
         <source>Choisissez un nom d’utilisateur.</source>
         <translation>Choose a user name.</translation>
     </message>
     <message>
-        <location filename="../installer.cpp" line="182"/>
+        <location filename="../installer.cpp" line="198"/>
         <source>32 caractères au plus.</source>
         <translation>32 characters at most.</translation>
     </message>
     <message>
-        <location filename="../installer.cpp" line="184"/>
+        <location filename="../installer.cpp" line="200"/>
         <source>Commencez par une lettre minuscule.</source>
         <translation>Start with a lowercase letter.</translation>
     </message>
     <message>
-        <location filename="../installer.cpp" line="186"/>
+        <location filename="../installer.cpp" line="202"/>
         <source>Lettres minuscules sans accent, chiffres, « - » et « _ » seulement.</source>
         <translation>Only unaccented lowercase letters, digits, “-” and “_”.</translation>
     </message>
     <message>
-        <location filename="../installer.cpp" line="188"/>
+        <location filename="../installer.cpp" line="204"/>
         <source>Ce nom est réservé par le système.</source>
         <translation>This name is reserved by the system.</translation>
     </message>
     <message>
-        <location filename="../installer.cpp" line="196"/>
+        <location filename="../installer.cpp" line="212"/>
         <source>Choisissez un nom pour l’ordinateur.</source>
         <translation>Choose a name for the computer.</translation>
     </message>
     <message>
-        <location filename="../installer.cpp" line="198"/>
+        <location filename="../installer.cpp" line="214"/>
         <source>Lettres minuscules sans accent, chiffres et « - » seulement, sans « - » au début ni à la fin.</source>
         <translation>Only unaccented lowercase letters, digits and “-”, with no “-” at the start or end.</translation>
     </message>
@@ -61,7 +61,7 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="69"/>
-        <location filename="../qml/Main.qml" line="474"/>
+        <location filename="../qml/Main.qml" line="486"/>
         <source>%1 · %2</source>
         <translation>%1 · %2</translation>
     </message>
@@ -172,7 +172,7 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="158"/>
-        <location filename="../qml/Main.qml" line="470"/>
+        <location filename="../qml/Main.qml" line="482"/>
         <source>Clavier</source>
         <translation>Keyboard</translation>
     </message>
@@ -198,7 +198,7 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="201"/>
-        <location filename="../qml/Main.qml" line="479"/>
+        <location filename="../qml/Main.qml" line="491"/>
         <source>Fuseau horaire</source>
         <translation>Time zone</translation>
     </message>
@@ -214,7 +214,7 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="218"/>
-        <location filename="../qml/Main.qml" line="492"/>
+        <location filename="../qml/Main.qml" line="504"/>
         <source>Disque</source>
         <translation>Disk</translation>
     </message>
@@ -264,147 +264,147 @@
         <translation>It is used to log in and to administer the computer.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="337"/>
-        <location filename="../qml/Main.qml" line="342"/>
+        <location filename="../qml/Main.qml" line="339"/>
+        <location filename="../qml/Main.qml" line="344"/>
         <source>Nom complet</source>
         <translation>Full name</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="341"/>
+        <location filename="../qml/Main.qml" line="343"/>
         <source>Ex. Camille Martin</source>
         <translation>E.g. Camille Martin</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="352"/>
-        <location filename="../qml/Main.qml" line="356"/>
+        <location filename="../qml/Main.qml" line="354"/>
+        <location filename="../qml/Main.qml" line="358"/>
         <source>Nom d’utilisateur</source>
         <translation>User name</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="366"/>
-        <location filename="../qml/Main.qml" line="371"/>
+        <location filename="../qml/Main.qml" line="372"/>
+        <location filename="../qml/Main.qml" line="377"/>
         <source>Mot de passe</source>
         <translation>Password</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="375"/>
+        <location filename="../qml/Main.qml" line="381"/>
         <source>Confirmer</source>
         <translation>Confirm</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="380"/>
+        <location filename="../qml/Main.qml" line="386"/>
         <source>Confirmer le mot de passe</source>
         <translation>Confirm the password</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="385"/>
+        <location filename="../qml/Main.qml" line="393"/>
         <source>Les deux mots de passe sont différents.</source>
         <translation>The two passwords are different.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="388"/>
-        <location filename="../qml/Main.qml" line="392"/>
+        <location filename="../qml/Main.qml" line="396"/>
+        <location filename="../qml/Main.qml" line="400"/>
         <source>Nom de l’ordinateur</source>
         <translation>Computer name</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="411"/>
-        <location filename="../qml/Main.qml" line="426"/>
+        <location filename="../qml/Main.qml" line="423"/>
+        <location filename="../qml/Main.qml" line="438"/>
         <source>Ouvrir la session automatiquement</source>
         <translation>Log in automatically</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="417"/>
+        <location filename="../qml/Main.qml" line="429"/>
         <source>Sans mot de passe au démarrage. Le mot de passe reste demandé pour administrer l’ordinateur.</source>
         <translation>No password at startup. The password is still asked to administer the computer.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="436"/>
+        <location filename="../qml/Main.qml" line="448"/>
         <source>Prêt à installer</source>
         <translation>Ready to install</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="437"/>
+        <location filename="../qml/Main.qml" line="449"/>
         <source>Vérifiez vos choix. Rien n’a encore été modifié sur l’ordinateur.</source>
         <translation>Check your choices. Nothing has been changed on the computer yet.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="466"/>
+        <location filename="../qml/Main.qml" line="478"/>
         <source>Langue</source>
         <translation>Language</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="483"/>
+        <location filename="../qml/Main.qml" line="495"/>
         <source>Compte</source>
         <translation>Account</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="485"/>
+        <location filename="../qml/Main.qml" line="497"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="488"/>
+        <location filename="../qml/Main.qml" line="500"/>
         <source>Ordinateur</source>
         <translation>Computer</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="511"/>
+        <location filename="../qml/Main.qml" line="523"/>
         <source>Tout le contenu de « %1 » sera effacé définitivement.</source>
         <translation>Everything on “%1” will be permanently erased.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="525"/>
+        <location filename="../qml/Main.qml" line="537"/>
         <source>L’installation s’est arrêtée</source>
         <translation>The installation stopped</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="526"/>
+        <location filename="../qml/Main.qml" line="538"/>
         <source>Installation de Nashi OS</source>
         <translation>Installing Nashi OS</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="529"/>
+        <location filename="../qml/Main.qml" line="541"/>
         <source>Cela prend quelques minutes. Gardez l’ordinateur branché.</source>
         <translation>This takes a few minutes. Keep the computer plugged in.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="576"/>
+        <location filename="../qml/Main.qml" line="588"/>
         <source>Détail : %1</source>
         <translation>Detail: %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="586"/>
+        <location filename="../qml/Main.qml" line="598"/>
         <source>Le journal complet est dans %1.</source>
         <translation>The full log is in %1.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="597"/>
+        <location filename="../qml/Main.qml" line="609"/>
         <source>Nashi OS est installé</source>
         <translation>Nashi OS is installed</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="598"/>
+        <location filename="../qml/Main.qml" line="610"/>
         <source>Redémarrez, puis retirez la clé quand l’écran s’éteint. Vous retrouverez votre compte à l’écran de connexion.</source>
         <translation>Restart, then remove the key when the screen goes dark. Your account will be waiting at the login screen.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="637"/>
+        <location filename="../qml/Main.qml" line="649"/>
         <source>Retour</source>
         <translation>Back</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="645"/>
+        <location filename="../qml/Main.qml" line="657"/>
         <source>Suivant</source>
         <translation>Next</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="652"/>
+        <location filename="../qml/Main.qml" line="664"/>
         <source>Installer</source>
         <translation>Install</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="673"/>
+        <location filename="../qml/Main.qml" line="685"/>
         <source>Redémarrer</source>
         <translation>Restart</translation>
     </message>

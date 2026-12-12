@@ -4,7 +4,7 @@
 <context>
     <name>ArchiveSession</name>
     <message numerus="yes">
-        <location filename="../archivesession.cpp" line="214"/>
+        <location filename="../archivesession.cpp" line="212"/>
         <source>%n élément(s)</source>
         <translation>
             <numerusform>%n élément</numerusform>
@@ -12,7 +12,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../archivesession.cpp" line="319"/>
+        <location filename="../archivesession.cpp" line="317"/>
         <source>%n fichier(s) extrait(s).</source>
         <translation>
             <numerusform>%n fichier extrait.</numerusform>
@@ -20,7 +20,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../archivesession.cpp" line="321"/>
+        <location filename="../archivesession.cpp" line="319"/>
         <source>%n déjà présent(s) ou refusé(s), laissé(s) intact(s).</source>
         <translation>
             <numerusform>%n déjà présent ou refusé, laissé intact.</numerusform>

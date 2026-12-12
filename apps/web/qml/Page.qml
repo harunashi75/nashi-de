@@ -11,12 +11,15 @@ NWindow {
     id: page
 
     property string pageId: ""
+    // PageManager, qui ouvre les fenêtres que la page demande
+    property QtObject manager
     // Le profil partagé de Nashi Web (main.cpp), gardé sur disque
     property WebEngineProfile profile
     property url startUrl
 
     readonly property url url: view.url
     readonly property bool loading: view.loading
+    readonly property alias webView: view
 
     function goBack() { view.goBack() }
     function goForward() { view.goForward() }
@@ -33,7 +36,6 @@ NWindow {
         anchors.fill: parent
         // Avant l'adresse : la page doit se charger dans ce profil
         profile: page.profile
-        url: page.startUrl
         settings.fullScreenSupportEnabled: true
         settings.javascriptCanOpenWindows: false
 
@@ -55,8 +57,28 @@ NWindow {
         // notifications restent refusés tant qu'aucune interface ne les propose
         onFeaturePermissionRequested: (securityOrigin, feature) =>
             grantFeaturePermission(securityOrigin, feature, false)
-        // Un lien qui veut sa fenêtre s'ouvre dans cette page
-        onNewWindowRequested: request => view.url = request.requestedUrl
+        // Un lien ou une connexion qui veut sa fenêtre : une nouvelle page, que
+        // la demande remplit elle-même pour garder le lien avec celle-ci
+        // (window.opener, indispensable aux connexions « avec Google »)
+        onNewWindowRequested: request => {
+            const popup = page.manager
+                ? page.manager.openPopup(request.requestedGeometry,
+                                         request.destination === WebEngineNewWindowRequest.InNewBackgroundTab)
+                : null
+            if (popup)
+                request.openIn(popup.webView)
+            else
+                view.url = request.requestedUrl
+        }
+        // window.close() d'une fenêtre de connexion, une fois terminée
+        onWindowCloseRequested: page.close()
+
+        // Une page ouverte par une autre ne charge rien d'elle-même : la
+        // demande la remplit (onNewWindowRequested)
+        Component.onCompleted: {
+            if (page.startUrl.toString() !== "")
+                url = page.startUrl
+        }
     }
 
     Rectangle {

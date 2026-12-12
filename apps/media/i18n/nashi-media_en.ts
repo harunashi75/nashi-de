@@ -5,7 +5,7 @@
     <name>Main</name>
     <message>
         <location filename="../qml/Main.qml" line="56"/>
-        <location filename="../qml/Main.qml" line="784"/>
+        <location filename="../qml/Main.qml" line="786"/>
         <source>Piste audio</source>
         <translation>Audio track</translation>
     </message>
@@ -16,7 +16,7 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="83"/>
-        <location filename="../qml/Main.qml" line="791"/>
+        <location filename="../qml/Main.qml" line="793"/>
         <source>Sous-titres</source>
         <translation>Subtitles</translation>
     </message>
@@ -92,7 +92,7 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="231"/>
-        <location filename="../qml/Main.qml" line="812"/>
+        <location filename="../qml/Main.qml" line="814"/>
         <source>Lecture aléatoire</source>
         <translation>Shuffle</translation>
     </message>
@@ -223,173 +223,173 @@
         <translation>Could not play this file.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="633"/>
+        <location filename="../qml/Main.qml" line="635"/>
         <source>Ouvrir une adresse réseau</source>
         <translation>Open a Network Address</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="649"/>
+        <location filename="../qml/Main.qml" line="651"/>
         <source>https://… ou rtsp://… (flux, radio, vidéo)</source>
         <translation>https://… or rtsp://… (stream, radio, video)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="650"/>
+        <location filename="../qml/Main.qml" line="652"/>
         <source>Adresse du média</source>
         <translation>Media address</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="718"/>
+        <location filename="../qml/Main.qml" line="720"/>
         <source>Menu de Nashi Media</source>
         <translation>Nashi Media menu</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="749"/>
-        <location filename="../qml/Main.qml" line="941"/>
+        <location filename="../qml/Main.qml" line="751"/>
+        <location filename="../qml/Main.qml" line="954"/>
         <source>+ Ouvrir un média</source>
         <translation>+ Open media</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="756"/>
+        <location filename="../qml/Main.qml" line="758"/>
         <source>Ouvrir une adresse réseau…</source>
         <translation>Open a network address…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="763"/>
+        <location filename="../qml/Main.qml" line="765"/>
         <source>Ajouter des sous-titres…</source>
         <translation>Add subtitles…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="777"/>
+        <location filename="../qml/Main.qml" line="779"/>
         <source>Playlist (%1)</source>
         <translation>Playlist (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1325"/>
+        <location filename="../qml/Main.qml" line="1338"/>
         <source>Vitesse %1× — rétablir (=)</source>
         <translation>Speed %1× — reset (=)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="798"/>
+        <location filename="../qml/Main.qml" line="800"/>
         <source>Vitesse, image et informations</source>
         <translation>Speed, picture and information</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="818"/>
+        <location filename="../qml/Main.qml" line="820"/>
         <source>Répéter : non</source>
         <translation>Repeat: off</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="819"/>
+        <location filename="../qml/Main.qml" line="821"/>
         <source>Répéter : la playlist</source>
         <translation>Repeat: playlist</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="819"/>
+        <location filename="../qml/Main.qml" line="821"/>
         <source>Répéter : le média</source>
         <translation>Repeat: media</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="823"/>
+        <location filename="../qml/Main.qml" line="825"/>
         <source>Quitter le plein écran</source>
         <translation>Exit full screen</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="823"/>
+        <location filename="../qml/Main.qml" line="825"/>
         <source>Plein écran</source>
         <translation>Full screen</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="932"/>
+        <location filename="../qml/Main.qml" line="945"/>
         <source>Lecture audio</source>
         <translation>Audio playback</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="933"/>
+        <location filename="../qml/Main.qml" line="946"/>
         <source>Ouvrez une vidéo ou un fichier audio.</source>
         <translation>Open a video or an audio file.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1046"/>
+        <location filename="../qml/Main.qml" line="1059"/>
         <source>Quitter le plein écran (Échap)</source>
         <translation>Exit full screen (Esc)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1146"/>
+        <location filename="../qml/Main.qml" line="1159"/>
         <source>Position de lecture</source>
         <translation>Playback position</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1224"/>
+        <location filename="../qml/Main.qml" line="1237"/>
         <source>Précédent (P)</source>
         <translation>Previous (P)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1230"/>
+        <location filename="../qml/Main.qml" line="1243"/>
         <source>Pause (Espace)</source>
         <translation>Pause (Space)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1230"/>
+        <location filename="../qml/Main.qml" line="1243"/>
         <source>Lecture (Espace)</source>
         <translation>Play (Space)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1236"/>
+        <location filename="../qml/Main.qml" line="1249"/>
         <source>Suivant (N)</source>
         <translation>Next (N)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1245"/>
+        <location filename="../qml/Main.qml" line="1258"/>
         <source>Réactiver le son (M)</source>
         <translation>Unmute (M)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1245"/>
+        <location filename="../qml/Main.qml" line="1258"/>
         <source>Couper le son (M)</source>
         <translation>Mute (M)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1258"/>
+        <location filename="../qml/Main.qml" line="1271"/>
         <source>Volume</source>
         <translation>Volume</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1316"/>
+        <location filename="../qml/Main.qml" line="1329"/>
         <source>Aucun média</source>
         <translation>No media</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1341"/>
+        <location filename="../qml/Main.qml" line="1354"/>
         <source>Sous-titres (V)</source>
         <translation>Subtitles (V)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1347"/>
+        <location filename="../qml/Main.qml" line="1360"/>
         <source>Pistes audio (B)</source>
         <translation>Audio tracks (B)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1354"/>
+        <location filename="../qml/Main.qml" line="1367"/>
         <source>Vitesse, image, informations (I)</source>
         <translation>Speed, picture, information (I)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1360"/>
+        <location filename="../qml/Main.qml" line="1373"/>
         <source>Playlist (Ctrl+L)</source>
         <translation>Playlist (Ctrl+L)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1366"/>
+        <location filename="../qml/Main.qml" line="1379"/>
         <source>Ouvrir un média (Ctrl+O)</source>
         <translation>Open media (Ctrl+O)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1371"/>
+        <location filename="../qml/Main.qml" line="1384"/>
         <source>Quitter le plein écran (F)</source>
         <translation>Exit full screen (F)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1371"/>
+        <location filename="../qml/Main.qml" line="1384"/>
         <source>Plein écran (F)</source>
         <translation>Full screen (F)</translation>
     </message>
@@ -710,7 +710,7 @@ Drop files here or add some.</translation>
 <context>
     <name>Mpris</name>
     <message>
-        <location filename="../mpris.cpp" line="206"/>
+        <location filename="../mpris.cpp" line="224"/>
         <source>Lecture d&apos;une vidéo</source>
         <translation>Playing a video</translation>
     </message>

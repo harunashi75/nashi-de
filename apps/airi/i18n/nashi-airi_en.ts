@@ -91,72 +91,73 @@
         <translation>I can&apos;t act on the system here.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="168"/>
+        <location filename="../assistant.cpp" line="173"/>
         <source>Essaie « ouvre le terminal » ou « mets le volume à 30 », ou tape /aide.</source>
         <translation>Try “open the terminal” or “set the volume to 30”, or type /help.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="197"/>
+        <location filename="../assistant.cpp" line="217"/>
+        <location filename="../assistant.cpp" line="234"/>
         <source>Je ne sais pas à quoi tu fais référence.</source>
         <translation>I don&apos;t know what you&apos;re referring to.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="226"/>
+        <location filename="../assistant.cpp" line="263"/>
         <source>Redémarrer l’ordinateur ? (oui / non)</source>
         <translation>Restart the computer? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="227"/>
+        <location filename="../assistant.cpp" line="264"/>
         <source>Éteindre l’ordinateur ? (oui / non)</source>
         <translation>Shut down the computer? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="228"/>
+        <location filename="../assistant.cpp" line="265"/>
         <source>Tu veux bien toucher à la session ? (oui / non)</source>
         <translation>Do you really want to act on the session? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="180"/>
+        <location filename="../assistant.cpp" line="198"/>
         <source>Je peux ouvrir tes applications et tes dossiers, régler le son, la luminosité ou le thème, chercher des fichiers, te faire des rappels et retenir ce que tu me confies. Tape /aide pour les commandes.</source>
         <translation>I can open your apps and folders, adjust sound, brightness or theme, search files, set reminders and remember what you tell me. Type /help for the commands.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="219"/>
+        <location filename="../assistant.cpp" line="256"/>
         <source>Fermer « %1 » ? (oui / non)</source>
         <translation>Close “%1”? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="253"/>
+        <location filename="../assistant.cpp" line="296"/>
         <source>Aucun rappel en attente.</source>
         <translation>No pending reminders.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="254"/>
+        <location filename="../assistant.cpp" line="297"/>
         <source>Tes rappels :</source>
         <translation>Your reminders:</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="263"/>
+        <location filename="../assistant.cpp" line="306"/>
         <source>Rappel annulé : %1</source>
         <translation>Reminder cancelled: %1</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="267"/>
+        <location filename="../assistant.cpp" line="310"/>
         <source>Dis-moi quand : « rappelle-moi dans 10 minutes de… » ou « rappelle-moi à 18h de… ».</source>
         <translation>Tell me when: “remind me to … in 10 minutes” or “remind me to … at 6pm”.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="269"/>
+        <location filename="../assistant.cpp" line="312"/>
         <source>Te rappeler quoi ?</source>
         <translation>Remind you of what?</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="272"/>
+        <location filename="../assistant.cpp" line="315"/>
         <source>C’est noté pour %1 : %2</source>
         <translation>Noted for %1: %2</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="288"/>
+        <location filename="../assistant.cpp" line="331"/>
         <source>Commandes disponibles :
 /retiens texte : enregistrer un souvenir
 /souvenirs [page] : consulter les souvenirs, dix par page
@@ -183,52 +184,52 @@
 /help: show this help</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="300"/>
+        <location filename="../assistant.cpp" line="343"/>
         <source>Tu peux aussi me le demander : « ouvre le terminal », « mets le volume à 30 », « passe en mode sombre », « trouve mes PDF », « ouvre mes téléchargements »…</source>
         <translation>You can also just ask: “open the terminal”, “set the volume to 30”, “switch to dark mode”, “find my PDF”, “open my downloads”…</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="309"/>
+        <location filename="../assistant.cpp" line="352"/>
         <source>Indique un numéro de page positif, par exemple /souvenirs 2.</source>
         <translation>Give a positive page number, for example /memories 2.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="314"/>
+        <location filename="../assistant.cpp" line="357"/>
         <source>Aucun souvenir enregistré.</source>
         <translation>No saved memory.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="319"/>
+        <location filename="../assistant.cpp" line="362"/>
         <source>Page inexistante. Choisis une page de 1 à %1.</source>
         <translation>No such page. Choose a page from 1 to %1.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="320"/>
+        <location filename="../assistant.cpp" line="363"/>
         <source>Souvenirs enregistrés (page %1/%2) :</source>
         <translation>Saved memories (page %1/%2):</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="330"/>
+        <location filename="../assistant.cpp" line="373"/>
         <source>Souvenir enregistré : %1</source>
         <translation>Memory saved: %1</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="336"/>
+        <location filename="../assistant.cpp" line="379"/>
         <source>Indique le numéro du souvenir (voir /souvenirs) ou son texte exact.</source>
         <translation>Give the memory&apos;s number (see /memories) or its exact text.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="345"/>
+        <location filename="../assistant.cpp" line="388"/>
         <source>Ce souvenir n’existe pas.</source>
         <translation>That memory does not exist.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="348"/>
+        <location filename="../assistant.cpp" line="391"/>
         <source>Souvenir supprimé : %1</source>
         <translation>Memory deleted: %1</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="360"/>
+        <location filename="../assistant.cpp" line="403"/>
         <source>Ton espace de travail : %1. Pour le changer : /travail editor, terminal</source>
         <translation>Your workspace: %1. To change it: /work editor, terminal</translation>
     </message>
@@ -237,68 +238,77 @@
         <translation type="vanished">Eight apps at most.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="366"/>
+        <location filename="../assistant.cpp" line="409"/>
         <source>Espace de travail enregistré : %1</source>
         <translation>Workspace saved: %1</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="374"/>
+        <location filename="../assistant.cpp" line="417"/>
         <source>Valeur limitée à %1 caractères.</source>
         <translation>Value limited to %1 characters.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="376"/>
+        <location filename="../assistant.cpp" line="419"/>
         <source>Activité mise à jour.</source>
         <translation>Activity updated.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="376"/>
+        <location filename="../assistant.cpp" line="419"/>
         <source>Ton de conversation mis à jour.</source>
         <translation>Conversation tone updated.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="390"/>
+        <location filename="../assistant.cpp" line="433"/>
         <source>Indique un nombre entre 0 et 1.</source>
         <translation>Give a number between 0 and 1.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="394"/>
+        <location filename="../assistant.cpp" line="437"/>
         <source>Indique un texte de 1 à 500 caractères.</source>
         <translation>Give a text of 1 to 500 characters.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="399"/>
+        <location filename="../assistant.cpp" line="442"/>
         <source>Limite de 50 éléments atteinte.</source>
         <translation>Limit of 50 items reached.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="406"/>
+        <location filename="../assistant.cpp" line="449"/>
         <source>Relation mise à jour selon ta demande.</source>
         <translation>Relationship updated as you asked.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="410"/>
+        <location filename="../assistant.cpp" line="453"/>
         <source>Commande inconnue. Tape /aide pour voir les commandes.</source>
         <translation>Unknown command. Type /help to see the commands.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="417"/>
+        <location filename="../assistant.cpp" line="460"/>
         <source>Le message doit contenir entre 1 et %1 caractères.</source>
         <translation>The message must be 1 to %1 characters long.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="486"/>
+        <location filename="../assistant.cpp" line="529"/>
         <source>Le titre doit contenir entre 1 et 120 caractères.</source>
         <translation>The title must be 1 to 120 characters long.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="534"/>
+        <location filename="../assistant.cpp" line="577"/>
         <source>Sauvegarde impossible : %1</source>
         <translation>Could not save: %1</translation>
     </message>
     <message>
+        <location filename="../assistant.cpp" line="281"/>
         <source>Je m’arrête là.</source>
-        <translation>I'll stop there.</translation>
+        <translation>I&apos;ll stop there.</translation>
+    </message>
+</context>
+<context>
+    <name>CoreClient</name>
+    <message>
+        <location filename="../coreclient.cpp" line="30"/>
+        <source>Le bureau Nashi ne répond pas : je ne peux pas agir pour l’instant.</source>
+        <translation>The Nashi desktop is not responding: I can&apos;t act right now.</translation>
     </message>
 </context>
 <context>
@@ -486,252 +496,196 @@ Profile files: %4</translation>
 <context>
     <name>SystemActions</name>
     <message>
-        <location filename="../systemactions.cpp" line="92"/>
         <source>Volume à %1 %.</source>
-        <translation>Volume at %1%.</translation>
+        <translation type="vanished">Volume at %1%.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="97"/>
         <source>Son coupé.</source>
-        <translation>Sound muted.</translation>
+        <translation type="vanished">Sound muted.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="97"/>
         <source>Son réactivé.</source>
-        <translation>Sound back on.</translation>
+        <translation type="vanished">Sound back on.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="101"/>
         <source>Je ne peux pas régler la luminosité de cet écran.</source>
-        <translation>I can&apos;t change this screen&apos;s brightness.</translation>
+        <translation type="vanished">I can&apos;t change this screen&apos;s brightness.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="105"/>
         <source>Luminosité à %1 %.</source>
-        <translation>Brightness at %1%.</translation>
+        <translation type="vanished">Brightness at %1%.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="109"/>
         <source>Il n’y a pas de Wi-Fi sur cet ordinateur.</source>
-        <translation>This computer has no Wi-Fi.</translation>
+        <translation type="vanished">This computer has no Wi-Fi.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="111"/>
         <source>Le Wi-Fi est activé.</source>
-        <translation>Wi-Fi is on.</translation>
+        <translation type="vanished">Wi-Fi is on.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="111"/>
         <source>Le Wi-Fi est désactivé.</source>
-        <translation>Wi-Fi is off.</translation>
+        <translation type="vanished">Wi-Fi is off.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="114"/>
         <source>Wi-Fi activé.</source>
-        <translation>Wi-Fi turned on.</translation>
+        <translation type="vanished">Wi-Fi turned on.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="114"/>
         <source>Wi-Fi désactivé.</source>
-        <translation>Wi-Fi turned off.</translation>
+        <translation type="vanished">Wi-Fi turned off.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="118"/>
         <source>Il n’y a pas de Bluetooth disponible.</source>
-        <translation>No Bluetooth available.</translation>
+        <translation type="vanished">No Bluetooth available.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="121"/>
         <source>Bluetooth activé.</source>
-        <translation>Bluetooth turned on.</translation>
+        <translation type="vanished">Bluetooth turned on.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="121"/>
         <source>Bluetooth désactivé.</source>
-        <translation>Bluetooth turned off.</translation>
+        <translation type="vanished">Bluetooth turned off.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="125"/>
         <source>Mode sombre activé.</source>
-        <translation>Dark mode on.</translation>
+        <translation type="vanished">Dark mode on.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="129"/>
         <source>Mode clair activé.</source>
-        <translation>Light mode on.</translation>
+        <translation type="vanished">Light mode on.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="133"/>
         <source>Couleur d’accent changée.</source>
-        <translation>Accent colour changed.</translation>
+        <translation type="vanished">Accent colour changed.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="138"/>
         <source>Je ne laisse plus rien te déranger.</source>
-        <translation>Nothing will disturb you now.</translation>
+        <translation type="vanished">Nothing will disturb you now.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="138"/>
         <source>Les notifications reviennent.</source>
-        <translation>Notifications are back.</translation>
+        <translation type="vanished">Notifications are back.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="142"/>
         <source>Aucun lecteur en cours.</source>
-        <translation>No active player.</translation>
+        <translation type="vanished">No active player.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="149"/>
         <source>C’est fait.</source>
-        <translation>Done.</translation>
+        <translation type="vanished">Done.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="156"/>
         <source>Le système ne me permet pas de le faire.</source>
-        <translation>The system won&apos;t let me do that.</translation>
+        <translation type="vanished">The system won&apos;t let me do that.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="159"/>
         <source>Session verrouillée.</source>
-        <translation>Session locked.</translation>
+        <translation type="vanished">Session locked.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="163"/>
         <source>Mise en veille.</source>
-        <translation>Going to sleep.</translation>
+        <translation type="vanished">Going to sleep.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="169"/>
         <source>À tout de suite !</source>
-        <translation>See you in a moment!</translation>
+        <translation type="vanished">See you in a moment!</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="173"/>
         <source>Espace créé.</source>
-        <translation>Space created.</translation>
+        <translation type="vanished">Space created.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="181"/>
         <source>Direction « %1 ».</source>
-        <translation>Heading to “%1”.</translation>
+        <translation type="vanished">Heading to “%1”.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="184"/>
         <source>Je ne trouve pas d’espace « %1 ».</source>
-        <translation>I can&apos;t find a space called “%1”.</translation>
+        <translation type="vanished">I can&apos;t find a space called “%1”.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="196"/>
-        <location filename="../systemactions.cpp" line="234"/>
-        <location filename="../systemactions.cpp" line="317"/>
         <source>J’ouvre %1.</source>
-        <translation>Opening %1.</translation>
+        <translation type="vanished">Opening %1.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="195"/>
-        <location filename="../systemactions.cpp" line="314"/>
         <source>Impossible d’ouvrir %1.</source>
-        <translation>Could not open %1.</translation>
+        <translation type="vanished">Could not open %1.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="218"/>
         <source>Capture lancée.</source>
-        <translation>Screenshot started.</translation>
+        <translation type="vanished">Screenshot started.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="217"/>
         <source>Nashi Capture est introuvable.</source>
-        <translation>Nashi Shot was not found.</translation>
+        <translation type="vanished">Nashi Shot was not found.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="222"/>
         <source>Il est %1, nous sommes %2.</source>
-        <translation>It&apos;s %1, %2.</translation>
+        <translation type="vanished">It&apos;s %1, %2.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="225"/>
         <source>Pour ça, passe par la barre « Demande » : je ne sais pas encore le faire ici.</source>
-        <translation>Use the ask bar for that: I can&apos;t do it here yet.</translation>
+        <translation type="vanished">Use the ask bar for that: I can&apos;t do it here yet.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="232"/>
         <source>Je ne trouve plus cette application.</source>
-        <translation>I can&apos;t find that application any more.</translation>
+        <translation type="vanished">I can&apos;t find that application any more.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="244"/>
-        <location filename="../systemactions.cpp" line="266"/>
         <source>Plusieurs applications correspondent. Laquelle ?</source>
-        <translation>Several applications match. Which one?</translation>
+        <translation type="vanished">Several applications match. Which one?</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="241"/>
         <source>Je ne trouve pas d’application « %1 ».</source>
-        <translation>I can&apos;t find an application called “%1”.</translation>
+        <translation type="vanished">I can&apos;t find an application called “%1”.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="258"/>
         <source>Le bureau Nashi ne répond pas : je ne vois pas les fenêtres.</source>
-        <translation>The Nashi desktop is not answering: I cannot see the windows.</translation>
+        <translation type="vanished">The Nashi desktop is not answering: I cannot see the windows.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="263"/>
         <source>Je ne vois pas « %1 » parmi les applications ouvertes.</source>
-        <translation>I don’t see “%1” among the open apps.</translation>
+        <translation type="vanished">I don’t see “%1” among the open apps.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="277"/>
         <source>Je n’ai pas pu la fermer.</source>
-        <translation>I could not close it.</translation>
+        <translation type="vanished">I could not close it.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="279"/>
         <source>Je ferme %1.</source>
-        <translation>Closing %1.</translation>
+        <translation type="vanished">Closing %1.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="297"/>
-        <location filename="../systemactions.cpp" line="326"/>
         <source>Aucun fichier trouvé pour « %1 ».</source>
-        <translation>No file found for “%1”.</translation>
+        <translation type="vanished">No file found for “%1”.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="300"/>
         <source>Plusieurs fichiers correspondent. Lequel ?</source>
-        <translation>Several files match. Which one?</translation>
+        <translation type="vanished">Several files match. Which one?</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="316"/>
         <source>%1 est un programme : je t’ouvre seulement son dossier.</source>
-        <translation>%1 is a program: I only opened its folder.</translation>
+        <translation type="vanished">%1 is a program: I only opened its folder.</translation>
     </message>
     <message>
-        <location filename="../systemactions.cpp" line="327"/>
         <source>Voici ce que j’ai trouvé :</source>
-        <translation>Here&apos;s what I found:</translation>
+        <translation type="vanished">Here&apos;s what I found:</translation>
     </message>
     <message>
         <source>Je ne sais pas encore mettre une application en hibernation.</source>
-        <translation>I can’t hibernate an application yet.</translation>
+        <translation type="vanished">I can’t hibernate an application yet.</translation>
     </message>
     <message>
         <source>Pour ça, active Nashi Spatial (Meta+Maj+E).</source>
-        <translation>For that, turn on Nashi Spatial (Meta+Shift+E).</translation>
+        <translation type="vanished">For that, turn on Nashi Spatial (Meta+Shift+E).</translation>
     </message>
     <message>
         <source>Je ne peux pas : disposition verrouillée, limite atteinte ou fenêtre non disposée.</source>
-        <translation>I can’t: the layout is locked, the limit is reached or the window isn’t arranged.</translation>
+        <translation type="vanished">I can’t: the layout is locked, the limit is reached or the window isn’t arranged.</translation>
     </message>
     <message>
         <source>Je ne vois pas cette application parmi les applications ouvertes.</source>
-        <translation>I don’t see that application among the open ones.</translation>
-    </message>
-</context>
-<context>
-    <name>CoreClient</name>
-    <message>
-        <source>Le bureau Nashi ne répond pas : je ne peux pas agir pour l’instant.</source>
-        <translation>The Nashi desktop is not responding: I can't act right now.</translation>
+        <translation type="vanished">I don’t see that application among the open ones.</translation>
     </message>
 </context>
 </TS>

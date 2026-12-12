@@ -40,10 +40,22 @@ QString PageManager::open(const QUrl &url)
 {
     if (!WebLogic::isOpenable(url))
         return {};
+    QQuickWindow *window = create(url, {}, true);
+    return window ? window->property("pageId").toString() : QString();
+}
+
+QObject *PageManager::openPopup(const QRect &geometry, bool background)
+{
+    return create({}, geometry, !background);
+}
+
+QQuickWindow *PageManager::create(const QUrl &url, const QRect &geometry, bool activate)
+{
     QQmlComponent component(m_engine, u"NashiWeb"_s, u"Page"_s);
     const QString id = u"page-%1"_s.arg(m_next++);
     QObject *object = component.createWithInitialProperties({
         { u"pageId"_s, id },
+        { u"manager"_s, QVariant::fromValue<QObject *>(this) },
         { u"profile"_s, QVariant::fromValue(m_profile) },
         { u"startUrl"_s, url },
     });
@@ -51,11 +63,16 @@ QString PageManager::open(const QUrl &url)
     if (!window) {
         qWarning() << "Nashi Web :" << component.errorString();
         delete object;
-        return {};
+        return nullptr;
     }
+    // Le moteur QML ne doit pas la détruire : elle vit jusqu'à sa fermeture
+    QQmlEngine::setObjectOwnership(window, QQmlEngine::CppOwnership);
     // La fenêtre appartient à la page : elle disparaît quand on la ferme
     window->setProperty("pageId", id);
     window->setFlag(Qt::WindowDoesNotAcceptFocus, false);
+    // Une fenêtre de connexion garde la taille que la page demande
+    if (geometry.width() > 0 && geometry.height() > 0)
+        window->resize(geometry.size());
     connect(window, &QQuickWindow::closing, this, [this, window] {
         window->deleteLater();
         QMetaObject::invokeMethod(this, [this] { prune(); emit pagesChanged(); }, Qt::QueuedConnection);
@@ -63,10 +80,12 @@ QString PageManager::open(const QUrl &url)
     connect(window, &QObject::destroyed, this, [this] { prune(); emit pagesChanged(); });
     m_pages.append(window);
     window->show();
-    window->raise();
-    window->requestActivate();
+    if (activate) {
+        window->raise();
+        window->requestActivate();
+    }
     emit pagesChanged();
-    return id;
+    return window;
 }
 
 QString PageManager::Open(const QString &url)

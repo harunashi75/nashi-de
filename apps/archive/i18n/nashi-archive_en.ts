@@ -37,7 +37,7 @@
         <translation>Could not open “%1”: %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../archivesession.cpp" line="214"/>
+        <location filename="../archivesession.cpp" line="212"/>
         <source>%n élément(s)</source>
         <translation>
             <numerusform>%n item</numerusform>
@@ -45,27 +45,27 @@
         </translation>
     </message>
     <message>
-        <location filename="../archivesession.cpp" line="284"/>
+        <location filename="../archivesession.cpp" line="282"/>
         <source>Impossible de créer le dossier « %1 ».</source>
         <translation>Could not create the folder “%1”.</translation>
     </message>
     <message>
-        <location filename="../archivesession.cpp" line="295"/>
+        <location filename="../archivesession.cpp" line="293"/>
         <source>Extraction…</source>
         <translation>Extracting…</translation>
     </message>
     <message>
-        <location filename="../archivesession.cpp" line="307"/>
+        <location filename="../archivesession.cpp" line="305"/>
         <source>Extraction annulée.</source>
         <translation>Extraction cancelled.</translation>
     </message>
     <message>
-        <location filename="../archivesession.cpp" line="316"/>
+        <location filename="../archivesession.cpp" line="314"/>
         <source>Cette archive demande un mot de passe.</source>
         <translation>This archive needs a password.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../archivesession.cpp" line="319"/>
+        <location filename="../archivesession.cpp" line="317"/>
         <source>%n fichier(s) extrait(s).</source>
         <translation>
             <numerusform>%n file extracted.</numerusform>
@@ -73,7 +73,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../archivesession.cpp" line="321"/>
+        <location filename="../archivesession.cpp" line="319"/>
         <source>%n déjà présent(s) ou refusé(s), laissé(s) intact(s).</source>
         <translation>
             <numerusform>%n already present or refused, left untouched.</numerusform>
@@ -81,27 +81,27 @@
         </translation>
     </message>
     <message>
-        <location filename="../archivesession.cpp" line="359"/>
+        <location filename="../archivesession.cpp" line="357"/>
         <source>Archive</source>
         <translation>Archive</translation>
     </message>
     <message>
-        <location filename="../archivesession.cpp" line="372"/>
+        <location filename="../archivesession.cpp" line="370"/>
         <source>Choisissez un nom d’archive sans « / ».</source>
         <translation>Choose an archive name without “/”.</translation>
     </message>
     <message>
-        <location filename="../archivesession.cpp" line="384"/>
+        <location filename="../archivesession.cpp" line="382"/>
         <source>Création de %1…</source>
         <translation>Creating %1…</translation>
     </message>
     <message>
-        <location filename="../archivesession.cpp" line="408"/>
+        <location filename="../archivesession.cpp" line="406"/>
         <source>Création annulée.</source>
         <translation>Creation cancelled.</translation>
     </message>
     <message>
-        <location filename="../archivesession.cpp" line="416"/>
+        <location filename="../archivesession.cpp" line="414"/>
         <source>« %1 » est prête.</source>
         <translation>“%1” is ready.</translation>
     </message>

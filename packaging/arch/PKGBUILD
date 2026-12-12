@@ -14,8 +14,6 @@ license=(GPL-3.0-or-later)
 # Pas de paquet -debug : il alourdirait le dépôt [nashi] publié
 options=(!debug)
 depends=(
-  # La clé des paquets : les mises à jour de [nashi] sont signées
-  nashi-keyring
   qt6-base qt6-declarative qt6-svg
   kconfig kcoreaddons kservice kio kglobalaccel kguiaddons solid
   libkscreen layer-shell-qt
@@ -75,6 +73,11 @@ build() {
 }
 
 package_nashi-de-git() {
+  # La clé des paquets : les mises à jour de [nashi] sont signées. Ici et
+  # non dans le depends commun : il est construit par cette recette, et
+  # makepkg -s ne pourrait pas l'installer avant la compilation
+  depends+=(nashi-keyring)
+
   cd "$srcdir/$_pkgname"
   DESTDIR="$pkgdir" cmake --install build --component Unspecified
   # CMake saute sans erreur une application dont la bibliothèque manque

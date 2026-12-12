@@ -296,6 +296,10 @@ const QStringList dockModes {
 const QStringList bottomStyles {
     QStringLiteral("bar"), QStringLiteral("dock")
 };
+// Le premier est le défaut
+const QStringList airiPresences {
+    QStringLiteral("discreet"), QStringLiteral("silent"), QStringLiteral("chatty")
+};
 const QStringList topStyles {
     QStringLiteral("vision"), QStringLiteral("classic")
 };
@@ -379,6 +383,36 @@ void ThemeManager::setAiriAvatar(bool visible)
     m_airiAvatar = visible;
     writePreference(QStringLiteral("airi/avatar"), visible);
     emit airiAvatarChanged();
+}
+
+bool ThemeManager::airiNotifications() const
+{
+    return m_airiNotifications;
+}
+
+void ThemeManager::setAiriNotifications(bool spoken)
+{
+    if (m_airiNotifications == spoken)
+        return;
+
+    m_airiNotifications = spoken;
+    writePreference(QStringLiteral("airi/notifications"), spoken);
+    emit airiNotificationsChanged();
+}
+
+QString ThemeManager::airiPresence() const
+{
+    return m_airiPresence;
+}
+
+void ThemeManager::setAiriPresence(const QString &presence)
+{
+    if (m_airiPresence == presence || !airiPresences.contains(presence))
+        return;
+
+    m_airiPresence = presence;
+    writePreference(QStringLiteral("airi/presence"), presence);
+    emit airiPresenceChanged();
 }
 
 QString ThemeManager::bottomStyle() const
@@ -559,6 +593,8 @@ void ThemeManager::reloadFromDisk()
     const bool oldAutoSpaces = m_autoSpaces;
     const bool oldDesktopClock = m_desktopClock;
     const bool oldAiriAvatar = m_airiAvatar;
+    const bool oldAiriNotifications = m_airiNotifications;
+    const QString oldAiriPresence = m_airiPresence;
     const bool oldSpatial = m_spatial;
     const QString oldBottomStyle = m_bottomStyle;
     const QString oldTopStyle = m_topStyle;
@@ -600,6 +636,10 @@ void ThemeManager::reloadFromDisk()
         emit desktopClockChanged();
     if (m_airiAvatar != oldAiriAvatar)
         emit airiAvatarChanged();
+    if (m_airiNotifications != oldAiriNotifications)
+        emit airiNotificationsChanged();
+    if (m_airiPresence != oldAiriPresence)
+        emit airiPresenceChanged();
 
     if (m_bottomStyle != oldBottomStyle)
         emit bottomStyleChanged();
@@ -699,6 +739,8 @@ void ThemeManager::loadSettings()
     m_autoSpaces = settings.value(QStringLiteral("desktop/autoSpaces"), true).toBool();
     m_desktopClock = settings.value(QStringLiteral("desktop/clock"), true).toBool();
     m_airiAvatar = settings.value(QStringLiteral("airi/avatar"), true).toBool();
+    m_airiNotifications = settings.value(QStringLiteral("airi/notifications"), true).toBool();
+    m_airiPresence = knownValue(settings.value(QStringLiteral("airi/presence")).toString(), airiPresences);
     m_bottomStyle = knownValue(settings.value(QStringLiteral("desktop/bottom")).toString(), bottomStyles);
     m_topStyle = knownValue(settings.value(QStringLiteral("desktop/top")).toString(), topStyles);
     m_allScreens = settings.value(QStringLiteral("desktop/allScreens"), true).toBool();

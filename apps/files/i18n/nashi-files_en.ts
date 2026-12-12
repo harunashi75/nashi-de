@@ -862,24 +862,21 @@
 <context>
     <name>PlaceList</name>
     <message>
-        <location filename="../qml/PlaceList.qml" line="36"/>
         <source>Dossiers</source>
-        <translation>Folders</translation>
+        <translation type="vanished">Folders</translation>
     </message>
     <message>
-        <location filename="../qml/PlaceList.qml" line="36"/>
         <source>Système</source>
-        <translation>System</translation>
+        <translation type="vanished">System</translation>
     </message>
     <message>
-        <location filename="../qml/PlaceList.qml" line="59"/>
+        <location filename="../qml/PlaceList.qml" line="58"/>
         <source>Monter %1</source>
         <translation>Mount %1</translation>
     </message>
     <message>
-        <location filename="../qml/PlaceList.qml" line="117"/>
         <source>Actions pour %1</source>
-        <translation>Actions for %1</translation>
+        <translation type="vanished">Actions for %1</translation>
     </message>
 </context>
 <context>
@@ -1167,32 +1164,32 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../main.cpp" line="34"/>
+        <location filename="../main.cpp" line="33"/>
         <source>Gestionnaire de fichiers de Nashi</source>
         <translation>Nashi file manager</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="36"/>
+        <location filename="../main.cpp" line="35"/>
         <source>Surveiller les volumes amovibles pour la session.</source>
         <translation>Watch removable volumes for the session.</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="37"/>
+        <location filename="../main.cpp" line="36"/>
         <source>dossier</source>
         <translation>folder</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="38"/>
+        <location filename="../main.cpp" line="37"/>
         <source>Dossier ou adresse SMB/SFTP à ouvrir.</source>
         <translation>Folder or SMB/SFTP address to open.</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="39"/>
+        <location filename="../main.cpp" line="38"/>
         <source>[dossier]</source>
         <translation>[folder]</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="62"/>
+        <location filename="../main.cpp" line="61"/>
         <source>Impossible d’ouvrir « %1 ».</source>
         <translation>Couldn&apos;t open “%1”.</translation>
     </message>

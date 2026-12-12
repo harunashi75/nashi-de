@@ -112,8 +112,16 @@ void SystemCapabilities::registerIn(NashiCore &core)
     add(u"system.network"_s, tr("Réseau"), { u"wifi"_s, u"wifi."_s }, &SystemCapabilities::network,
         &SystemCapabilities::answerNetwork);
     add(u"system.bluetooth"_s, tr("Bluetooth"), { u"bluetooth."_s }, &SystemCapabilities::bluetooth);
+    // Jumeler ou oublier un appareil : la barre le fait tout de suite, un
+    // autre programme doit d'abord demander
+    if (const Capability *found = core.find(u"bluetooth.pair"_s)) {
+        Capability pairing = *found;
+        pairing.sensitiveWhenCorrected = { u"bluetooth.pair"_s, u"bluetooth.answer"_s, u"bluetooth.connect"_s,
+            u"bluetooth.disconnect"_s };
+        core.add(pairing);
+    }
     add(u"system.theme"_s, tr("Thème et notifications"),
-        { u"theme."_s, u"accent"_s, u"dnd."_s }, &SystemCapabilities::theme,
+        { u"theme."_s, u"accent"_s, u"dnd."_s, u"notifications."_s, u"airi."_s }, &SystemCapabilities::theme,
         &SystemCapabilities::answerTheme);
     add(u"system.media"_s, tr("Lecture"), { u"playpause"_s, u"media."_s, u"cinema"_s, u"subtitles"_s },
         &SystemCapabilities::media, &SystemCapabilities::answerMedia);
@@ -129,6 +137,8 @@ void SystemCapabilities::registerIn(NashiCore &core)
     add(u"system.capture"_s, tr("Capture"), { u"capture"_s }, &SystemCapabilities::capture,
         &SystemCapabilities::answerCapture);
     add(u"system.clock"_s, tr("Heure"), { u"time"_s }, &SystemCapabilities::clock, &SystemCapabilities::answerClock);
+    add(u"system.sound"_s, tr("Sortie audio"), { u"sound."_s }, &SystemCapabilities::audio);
+    registerPanels(core);
 
     // « wifi » : chercher les réseaux avant de répondre
     if (const Capability *network = core.find(u"wifi"_s)) {
@@ -195,6 +205,10 @@ void SystemCapabilities::registerIn(NashiCore &core)
 ActionResult SystemCapabilities::audio(const Intent &intent)
 {
     const QString kind = intent.kind;
+    if (kind == "sound.output"_L1) {
+        m_controls.audio->setOutput(intent.value);
+        return { tr("Sortie audio changée.") };
+    }
     if (kind == "mute.on"_L1 || kind == "mute.off"_L1) {
         const bool mute = kind == "mute.on"_L1;
         const bool was = m_controls.audio->muted();
@@ -256,6 +270,35 @@ ActionResult SystemCapabilities::bluetooth(const Intent &intent)
 {
     if (!m_controls.bluetooth->bluetoothAvailable())
         return failure(tr("Il n’y a pas de Bluetooth disponible."));
+    const QString kind = intent.kind;
+    m_bluetoothError.clear();
+    if (kind == "bluetooth.connect"_L1) {
+        m_controls.bluetooth->connectBluetoothDevice(intent.value);
+        return { tr("Je connecte l’appareil.") };
+    }
+    if (kind == "bluetooth.disconnect"_L1) {
+        m_controls.bluetooth->disconnectBluetoothDevice(intent.value);
+        return { tr("Je déconnecte l’appareil.") };
+    }
+    if (kind == "bluetooth.pair"_L1) {
+        m_controls.bluetooth->pairDevice(intent.value);
+        return { tr("Je lance le jumelage.") };
+    }
+    if (kind == "bluetooth.answer"_L1) {
+        m_controls.bluetooth->answerPairing(intent.value);
+        return { tr("Code confirmé.") };
+    }
+    if (kind == "bluetooth.cancel"_L1) {
+        m_controls.bluetooth->cancelPairing();
+        return { tr("Jumelage annulé.") };
+    }
+    if (kind == "bluetooth.scan"_L1) {
+        m_controls.bluetooth->startDiscovery();
+        QTimer::singleShot(30 * 1000, m_controls.bluetooth, &BluetoothControl::stopDiscovery);
+        return { tr("Je cherche les appareils.") };
+    }
+    if (kind != "bluetooth.on"_L1 && kind != "bluetooth.off"_L1)
+        return failure(tr("Je ne sais pas faire ça avec le Bluetooth."));
     const bool on = intent.kind == "bluetooth.on"_L1;
     const bool was = m_controls.bluetooth->bluetoothEnabled();
     m_controls.bluetooth->setBluetoothEnabled(on);
@@ -268,6 +311,28 @@ ActionResult SystemCapabilities::bluetooth(const Intent &intent)
 ActionResult SystemCapabilities::theme(const Intent &intent)
 {
     const QString kind = intent.kind;
+    if (kind == "theme.auto"_L1) {
+        const QString before = m_controls.theme->mode();
+        m_controls.theme->setAutoMode();
+        ActionResult result { tr("Le thème suit l’heure.") };
+        if (before == "dark"_L1 || before == "light"_L1)
+            result.undoKind = before == "dark"_L1 ? u"theme.dark"_s : u"theme.light"_s;
+        return result;
+    }
+    if (kind == "notifications.banners.on"_L1 || kind == "notifications.banners.off"_L1) {
+        const bool shown = kind.endsWith(".on"_L1);
+        m_controls.theme->setNotificationBanners(shown);
+        return { shown ? tr("Les notifications s’annoncent.") : tr("Les notifications restent dans le centre.") };
+    }
+    if (kind == "airi.notifications.on"_L1 || kind == "airi.notifications.off"_L1) {
+        const bool spoken = kind.endsWith(".on"_L1);
+        m_controls.theme->setAiriNotifications(spoken);
+        return { spoken ? tr("Je te dirai les notifications.") : tr("Je laisse les notifications en haut de l’écran.") };
+    }
+    if (kind.startsWith("theme."_L1) && kind != "theme.dark"_L1 && kind != "theme.light"_L1)
+        return failure(tr("Je ne connais pas ce thème."));
+    if (kind.startsWith("notifications."_L1) || kind.startsWith("airi."_L1))
+        return failure(tr("Je ne sais pas régler ça."));
     if (kind == "theme.dark"_L1 || kind == "theme.light"_L1) {
         const QString before = m_controls.theme->mode();
         const bool dark = kind == "theme.dark"_L1;

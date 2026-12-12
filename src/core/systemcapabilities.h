@@ -57,6 +57,17 @@ public:
     void registerIn(NashiCore &core);
 
 private:
+    // Les réglages dans la barre (settingscapabilities.cpp)
+    void registerPanels(NashiCore &core);
+    QVariantList answerPanel(const Intent &intent) const;
+    QVariantList bluetoothPanel() const;
+    QVariantList appearancePanel(bool modes) const;
+    QVariantList soundPanel() const;
+    QVariantList displayPanel() const;
+    QVariantList notificationsPanel() const;
+    // Le dernier échec Bluetooth, montré dans la réponse
+    QString m_bluetoothError;
+
     // Les réponses de la barre « Demande » (Capability::answer)
     QVariantList answerAudio(const Intent &intent) const;
     QVariantList answerDisplay(const Intent &intent) const;

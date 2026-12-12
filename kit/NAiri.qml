@@ -16,6 +16,10 @@ Item {
     // Regard, de -1 à 1 (suivre le pointeur)
     property real lookX: 0
     property real lookY: 0
+    // Elle écoute la musique avec toi
+    property bool dancing: false
+    // Un câlin (appui long) : un cœur
+    property bool loved: false
 
     implicitWidth: 200
     implicitHeight: 195
@@ -82,6 +86,16 @@ Item {
         NumberAnimation { to: 0.35; duration: 500 }
         NumberAnimation { to: 1; duration: 500 }
     }
+    // Le balancement de la tête en musique
+    property real sway: 0
+    readonly property bool swaying: dancing && (mood === "idle" || mood === "happy")
+    SequentialAnimation on sway {
+        running: robot.moving && robot.swaying
+        loops: Animation.Infinite
+        NumberAnimation { to: 7; duration: 520; easing.type: Easing.InOutSine }
+        NumberAnimation { to: -7; duration: 520; easing.type: Easing.InOutSine }
+    }
+    onSwayingChanged: if (!swaying) sway = 0
     onFailedChanged: if (!failed) shake = 0
     onListeningChanged: if (!listening) pulse = 1
     onHappyChanged: if (!happy) wave = -65
@@ -283,7 +297,7 @@ Item {
                 width: 400; height: 390
                 transform: Rotation {
                     origin.x: 200; origin.y: 170
-                    angle: (robot.thinking ? -12 : robot.listening ? 8 : 0) + robot.shake
+                    angle: (robot.thinking ? -12 : robot.listening ? 8 : 0) + robot.shake + robot.sway
                     Behavior on angle { enabled: robot.animated; NumberAnimation { duration: 500; easing.type: Easing.OutCubic } }
                 }
 
@@ -378,6 +392,21 @@ Item {
                 }
 
                 FlatPart { d: "M190 180 Q200 188 210 180"; line: "#ccb6f5ff"; lineWidth: 3 }
+            }
+
+            Text {
+                x: 318; y: 66 - robot.sway * 2
+                visible: robot.swaying
+                text: "♪"
+                color: "#c6a8ff"
+                font { family: "Ubuntu"; pixelSize: 44 }
+            }
+            Text {
+                x: 44; y: 40
+                visible: robot.loved
+                text: "♥"
+                color: "#ff8fb8"
+                font { family: "Ubuntu"; pixelSize: 62 }
             }
 
             Text {

@@ -315,6 +315,29 @@ private slots:
         QCOMPARE(surfaces.last(), u"restore:ff"_s);
     }
 
+    // Les réglages dans la barre : des lignes, et rien sans le matériel
+    void settings_panels_are_answered_without_hardware()
+    {
+        NashiCore core(&m_engine);
+        SystemCapabilities system({});
+        system.registerIn(core);
+
+        const QVariantList index = core.answers(u"panel.settings"_s);
+        QVERIFY(!index.isEmpty());
+        QCOMPARE(index.first().toMap().value(u"ui"_s).toString(), u"ask:wifi"_s);
+        QVERIFY(index.first().toMap().value(u"keep"_s).toBool());
+        QCOMPARE(core.answers(u"panel.bluetooth"_s).size(), 1);
+        QVERIFY(core.answers(u"panel.sound"_s).isEmpty());
+        QVERIFY(core.answers(u"panel.appearance"_s).isEmpty());
+        // Demandé en texte : la même liste
+        QVERIFY(!core.run({ u"panel.settings"_s, {} }).failed);
+        // Un autre programme doit demander avant de jumeler
+        Intent pair { u"bluetooth.pair"_s, u"AA"_s };
+        pair.corrected = true;
+        QVERIFY(core.find(pair.kind)->needsConfirmation(pair));
+        QVERIFY(!core.find(pair.kind)->needsConfirmation({ u"bluetooth.pair"_s, u"AA"_s }));
+    }
+
     void terminal_folders_are_found_by_name()
     {
         QTemporaryDir home;

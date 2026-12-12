@@ -59,8 +59,8 @@ RowLayout {
     NTextField {
         id: search
 
-        Layout.preferredWidth: toolbar.host.sidebarWidth
-        Layout.maximumWidth: toolbar.host.sidebarWidth
+        Layout.preferredWidth: toolbar.host.compact ? 95 : 160
+        Layout.maximumWidth: toolbar.host.compact ? 95 : 160
         implicitHeight: 38
         leftPadding: 12
         rightPadding: 8

@@ -4,6 +4,19 @@ What changed in each version of Nashi OS. The version number is set in
 `CMakeLists.txt`; packages built from git add the number of commits to it
 (for example `0.2.0.r263.g23a4150`).
 
+## Unreleased
+
+- **Settings in the ask bar**: type "bluetooth", "appearance", "colours",
+  "sound", "display", "notifications" or "settings" and change things without
+  opening Settings. Bluetooth devices can be connected and paired from there.
+- **Airi says the notifications** in a speech bubble (can be turned off in
+  Settings › Airi, which brings the pills back).
+- **Airi keeps you company**: she greets you, notices the charger, the
+  network, Bluetooth devices and finished downloads, nods to music and offers
+  shortcuts when clicked. Settings › Airi › Presence: silent, discreet, chatty.
+- **Nashi Files**: the sidebar is now a column of round icon buttons; names
+  show on hover.
+
 ## 0.2.0 — 2026-12-12
 
 The desktop moves to the "Nashi Vision" design, and starts to understand what

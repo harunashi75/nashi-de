@@ -13,7 +13,7 @@ NWindow {
     property string initialError: ""
     readonly property int paneCount: paneRows.count
     readonly property bool compact: compactWindow
-    readonly property int sidebarWidth: compact ? 95 : 160
+    readonly property int sidebarWidth: compact ? 44 : 56
     property int activeIndex: 0
     property string statusText: initialError
     property bool statusIsError: initialError !== ""

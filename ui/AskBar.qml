@@ -42,7 +42,12 @@ Item {
     readonly property string query: searchInput.text.trim()
     readonly property string calculation: searching ? LauncherSearch.calculate(query) : ""
     // Ce qu'Airi comprend remplace les actions trouvées par mots-clés
-    readonly property var actionResults: searching && !forAiri ? matchActions(query) : []
+    // Devant un réglage dans la barre, seules les pages des Réglages restent
+    // (ses lignes remplacent déjà les actions rapides)
+    readonly property var actionResults: !searching || forAiri ? []
+        : intent && intent.kind.startsWith("panel.")
+            ? matchActions(query).filter(action => action.id.startsWith("settings:"))
+            : matchActions(query)
     // Action à confirmer d'un second clic (déconnexion, extinction…)
     property string pendingAction: ""
     property bool copied: false
@@ -235,28 +240,42 @@ Item {
         return { glyph: glyph, title: title, subtitle: subtitle, run: run, confirm: confirm === true }
     }
 
+    // Une réponse de Nashi Core : « active » et « swatch » pour les réglages
+    function coreRow(answer) {
+        return Object.assign(row(answer.glyph, answer.title, answer.subtitle, () => runCoreAnswer(answer), answer.confirm),
+            { active: answer.active === true, swatch: answer.swatch ?? "" })
+    }
+
     // Les réponses de la demande comprise : Nashi Core les compose (une ligne
     // pour une valeur à régler, plusieurs pour un agenda ou des réseaux) et
     // exécute celle qu'on choisit
     function buildIntentRows() {
         // Relu quand une donnée de la réponse change
         const revision = NashiCore.revision
-        return NashiCore.answers(intent.kind, String(intent.value ?? "")).map(answer => row(
-            answer.glyph, answer.title, answer.subtitle, () => runCoreAnswer(answer), answer.confirm))
+        return NashiCore.answers(intent.kind, String(intent.value ?? "")).map(coreRow)
     }
 
     // Les lignes que Nashi Core propose pour un texte qui n'est pas une demande
     // (« youtube » : ouvrir le site ; en bas : le chercher sur le web)
     function suggestionRows(last) {
         const revision = NashiCore.revision
-        return NashiCore.suggestions(query, last).map(answer => row(
-            answer.glyph, answer.title, answer.subtitle, () => runCoreAnswer(answer), answer.confirm))
+        return NashiCore.suggestions(query, last).map(coreRow)
     }
 
     function runCoreAnswer(answer) {
-        closeRequested()
-        if (answer.ui === "pulse")
+        const ui = answer.ui ?? ""
+        // Une autre réponse dans la barre : la demande remplace le texte
+        if (ui.startsWith("ask:")) {
+            prepare(ui.slice(4))
+            return
+        }
+        // Un réglage change sur place : la barre reste ouverte
+        if (!answer.keep)
+            closeRequested()
+        if (ui === "pulse")
             pulseRequested()
+        else if (ui.startsWith("settings:"))
+            AppLauncher.openSettings(ui.slice(9))
         else if (answer.kind !== "")
             NashiCore.request(answer.kind, answer.value, answer.confirm)
     }
@@ -385,6 +404,9 @@ Item {
         property string title
         property string subtitle
         property bool current: false
+        // Le choix en cours d'un réglage, et la couleur d'accent montrée
+        property bool active: false
+        property string swatch
 
         signal activated()
         signal menuRequested(real x, real y)
@@ -407,12 +429,23 @@ Item {
 
             anchors.verticalCenter: parent.verticalCenter
             x: 16
+            visible: row.swatch === ""
             name: row.iconName !== "" && !path ? row.iconName : ""
             source: row.iconName === "" ? "qrc:/qt/qml/NashiKit/icons/" + row.glyph + ".svg"
                 : path ? "file://" + row.iconName : ""
             tint: row.iconName === "" || glyph !== "" ? Theme.accentTextColor : "transparent"
             size: row.iconName === "" ? 20 : 28
             width: 28
+        }
+        Rectangle {
+            anchors.centerIn: rowIcon
+            visible: row.swatch !== ""
+            width: 22
+            height: 22
+            radius: 11
+            color: Theme.accents[row.swatch] ?? "transparent"
+            border.width: 1
+            border.color: Theme.hairlineColor
         }
         Text {
             anchors {
@@ -434,8 +467,8 @@ Item {
             width: Math.min(implicitWidth, row.width * 0.4)
             textFormat: Text.PlainText
             elide: Text.ElideMiddle
-            text: row.subtitle
-            color: Theme.mutedTextColor
+            text: row.active ? "✓  " + row.subtitle : row.subtitle
+            color: row.active ? Theme.accentTextColor : Theme.mutedTextColor
             font { family: "Ubuntu"; pixelSize: 13 }
         }
 
@@ -914,6 +947,8 @@ Item {
                                 ? qsTr("%1 : valider de nouveau pour confirmer").arg(modelData.title)
                                 : modelData.title
                             subtitle: modelData.subtitle
+                            active: modelData.active === true
+                            swatch: modelData.swatch ?? ""
                             current: launcherRoot.selected === index
                             onActivated: launcherRoot.runIntentRow(index)
                         }

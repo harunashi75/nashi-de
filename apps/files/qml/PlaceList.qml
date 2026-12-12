@@ -6,14 +6,16 @@ import QtQuick.Layouts
 import NashiKit
 import NashiFiles
 
-// Barre latérale : dossiers personnels, système et supports
+// Barre latérale : dossiers personnels, système et supports, en pastilles
+// rondes comme les boutons de Pulse. Le nom est dans l'info-bulle
 ListView {
     id: placeList
 
     // La fenêtre (Main.qml) : l'état et les actions de Nashi Files
     required property var host
+    readonly property int bubbleSize: host.compact ? 40 : 48
 
-    spacing: 4
+    spacing: 8
     clip: true
     boundsBehavior: Flickable.StopAtBounds
     model: FileActions.places
@@ -29,97 +31,65 @@ ListView {
             && modelData.url.toString() === "file:///"
 
         width: placeList.width
-        spacing: 4
+        spacing: 8
 
-        Text {
-            visible: placeRow.index === 0 || placeRow.systemStart
-            text: placeRow.index === 0 ? qsTr("Dossiers") : qsTr("Système")
-            color: Theme.mutedTextColor
-            font.pixelSize: Theme.fontSmall
-            font.weight: Font.DemiBold
-            leftPadding: 12
-            topPadding: placeRow.index === 0 ? 2 : 12
-            bottomPadding: 4
+        // Sépare les dossiers personnels du système
+        Rectangle {
+            anchors.horizontalCenter: parent.horizontalCenter
+            visible: placeRow.systemStart
+            width: 24
+            height: 2
+            radius: 1
+            color: Theme.borderColor
         }
 
-        RowLayout {
-            width: parent.width
-            spacing: 0
+        FilesButton {
+            id: place
 
-            FilesButton {
-                id: place
+            anchors.horizontalCenter: parent.horizontalCenter
+            implicitWidth: placeList.bubbleSize
+            implicitHeight: placeList.bubbleSize
+            radius: width / 2
+            text: placeRow.modelData.name
+            enabled: !placeRow.device || placeRow.modelData.mounted || !FileActions.storageBusy
+            // Un support non monté reste en retrait
+            opacity: placeRow.device && !placeRow.modelData.mounted ? 0.55 : 1
+            ToolTip.text: placeRow.device && !placeRow.modelData.mounted
+                ? qsTr("Monter %1").arg(text) : text
+            selected: !!placeList.host.directory
+                && placeRow.modelData.url.toString() === placeList.host.directory.folder.toString()
 
-                Layout.fillWidth: true
-                Layout.minimumWidth: 0
-                quiet: true
-                implicitHeight: Theme.controlHeight
-                text: placeRow.modelData.name
-                enabled: !placeRow.device || placeRow.modelData.mounted || !FileActions.storageBusy
-                ToolTip.text: placeRow.device && !placeRow.modelData.mounted
-                    ? qsTr("Monter %1").arg(text) : text
-                ToolTip.visible: hovered && (label.truncated || (placeRow.device && !placeRow.modelData.mounted))
-                selected: !!placeList.host.directory
-                    && placeRow.modelData.url.toString() === placeList.host.directory.folder.toString()
-                onClicked: {
-                    if (placeRow.device && !placeRow.modelData.mounted)
-                        placeList.host.mountDevice(placeRow.modelData.udi)
-                    else
-                        placeList.host.directory?.openFolder(placeRow.modelData.url)
-                }
+            function showMenu() {
+                const point = mapToItem(placeList.host.contentItem, width + 4, 0)
+                placeList.host.showPlaceMenu(placeRow.modelData, point.x, point.y)
+            }
 
-                contentItem: RowLayout {
-                    spacing: 8
+            onClicked: {
+                if (placeRow.device && !placeRow.modelData.mounted)
+                    placeList.host.mountDevice(placeRow.modelData.udi)
+                else
+                    placeList.host.directory?.openFolder(placeRow.modelData.url)
+            }
+            Keys.onMenuPressed: showMenu()
 
-                    NIcon {
-                        Layout.leftMargin: placeList.host.compact ? 6 : 12
-                        source: "qrc:/qt/qml/NashiKit/icons/place-"
-                            + placeList.host.placeGlyph(placeRow.modelData.icon) + ".svg"
-                        tint: place.selected ? Theme.inkColor : Theme.accentTextColor
-                        size: 18
-                        horizontalPadding: 0
-                        visible: !placeList.host.compact
-                    }
-
-                    Text {
-                        id: label
-
-                        Layout.fillWidth: true
-                        Layout.leftMargin: placeList.host.compact ? 7 : 0
-                        Layout.rightMargin: 5
-                        textFormat: Text.PlainText
-                        text: place.text
-                        elide: Text.ElideRight
-                        color: place.selected ? Theme.inkColor : Theme.textColor
-                        font.pixelSize: placeList.host.compact ? 12 : 13
-                    }
-                }
-
-                // Clic droit : menu de l'emplacement (corbeille,
-                // disque…), comme Nautilus et Dolphin
-                MouseArea {
-                    anchors.fill: parent
-                    acceptedButtons: Qt.RightButton
-
-                    onClicked: mouse => {
-                        const point = mapToItem(placeList.host.contentItem, mouse.x, mouse.y)
-                        placeList.host.showPlaceMenu(placeRow.modelData, point.x, point.y)
-                    }
+            contentItem: Item {
+                NIcon {
+                    anchors.centerIn: parent
+                    source: "qrc:/qt/qml/NashiKit/icons/place-"
+                        + placeList.host.placeGlyph(placeRow.modelData.icon) + ".svg"
+                    tint: place.selected ? Theme.inkColor : Theme.accentTextColor
+                    size: placeList.host.compact ? 20 : 24
+                    horizontalPadding: 0
                 }
             }
 
-            FilesButton {
-                visible: placeRow.device
-                enabled: !FileActions.storageBusy
-                Layout.preferredWidth: 26
-                implicitHeight: Theme.controlHeight
-                quiet: true
-                text: "⋯"
-                ToolTip.text: qsTr("Actions pour %1").arg(placeRow.modelData.name)
-                Accessible.name: ToolTip.text
-                onClicked: {
-                    const point = mapToItem(placeList.host.contentItem, 0, height)
-                    placeList.host.showPlaceMenu(placeRow.modelData, point.x, point.y)
-                }
+            // Clic droit : menu de l'emplacement (corbeille, disque…),
+            // comme Nautilus et Dolphin
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.RightButton
+
+                onClicked: place.showMenu()
             }
         }
     }

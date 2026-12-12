@@ -193,6 +193,34 @@
    "pattern": "cpu|lent|lente|ram|memoire|processus"
   },
   {
+   "kind": "panel.bluetooth",
+   "pattern": "(?:(?:{open}|montre|affiche) +(?:{the} +)?)?bluetooth|(?:mes )?(?:appareils|peripheriques)(?: bluetooth)?|(?:connecte|connecter) +(?:{the} +)?(?:casque|ecouteurs|enceinte|manette|appareils?|peripheriques?|bluetooth)"
+  },
+  {
+   "kind": "panel.appearance",
+   "pattern": "apparence|(?:le )?theme|personnalisation|personnaliser"
+  },
+  {
+   "kind": "panel.accent",
+   "pattern": "(?:(?:(?:{set}|change|changer) +)(?:{the} +|l')?)?(?:couleurs?(?: d'accent)?|accents?)"
+  },
+  {
+   "kind": "panel.sound",
+   "pattern": "son|audio|volume|sorties? (?:audio|son)|haut[- ]parleurs?|enceintes"
+  },
+  {
+   "kind": "panel.display",
+   "pattern": "ecran|ecrans|affichage|luminosite"
+  },
+  {
+   "kind": "panel.notifications",
+   "pattern": "notifications?"
+  },
+  {
+   "kind": "panel.settings",
+   "pattern": "reglages?|parametres|preferences"
+  },
+  {
    "kind": "wifi",
    "pattern": "wi-?fi|reseau|reseaux|internet"
   },

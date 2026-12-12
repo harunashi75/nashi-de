@@ -194,6 +194,7 @@ add_library(nashi-core STATIC
     src/core/permissions.cpp
     src/core/systemcapabilities.h
     src/core/systemcapabilities.cpp
+    src/core/settingscapabilities.cpp
     src/core/webcapabilities.h
     src/core/webcapabilities.cpp
 )
@@ -293,6 +294,8 @@ qt_add_qml_module(nashi-desktop
         ui/DockWindow.qml
         ui/AskWindow.qml
         ui/AiriWindow.qml
+        ui/AiriBubbleWindow.qml
+        ui/AiriCompanion.qml
         ui/PickerWindow.qml
         ui/PermissionPrompt.qml
         ui/PopupsWindow.qml

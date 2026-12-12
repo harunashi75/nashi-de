@@ -506,81 +506,118 @@
     </message>
     <message>
         <location filename="../qml/AiriPage.qml" line="42"/>
+        <location filename="../qml/AiriPage.qml" line="46"/>
+        <source>Dire les notifications</source>
+        <translation>Say notifications</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="43"/>
+        <source>Dans une bulle, à la place de la pastille en haut de l’écran.</source>
+        <translation>In a bubble, instead of the pill at the top of the screen.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="55"/>
+        <location filename="../qml/AiriPage.qml" line="60"/>
+        <source>Présence</source>
+        <translation>Presence</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="56"/>
+        <source>Ce qu’Airi dit d’elle-même : le chargeur, le réseau, un casque, un téléchargement fini. Rien en mode calme ni en plein écran.</source>
+        <translation>What Airi says on her own: the charger, the network, a headset, a finished download. Nothing in quiet mode or full screen.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="63"/>
+        <source>Silencieuse</source>
+        <translation>Silent</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="64"/>
+        <source>Discrète</source>
+        <translation>Discreet</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="65"/>
+        <source>Bavarde</source>
+        <translation>Chatty</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="74"/>
         <source>Espace de travail</source>
         <translation>Workspace</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="43"/>
+        <location filename="../qml/AiriPage.qml" line="75"/>
         <source>Applications ouvertes par « prépare mon espace de travail », séparées par des virgules.</source>
         <translation>Apps opened by “set up my workspace”, separated by commas.</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="49"/>
+        <location filename="../qml/AiriPage.qml" line="81"/>
         <source>Applications de l’espace de travail</source>
         <translation>Workspace apps</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="58"/>
+        <location filename="../qml/AiriPage.qml" line="90"/>
         <source>Historique</source>
         <translation>History</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="59"/>
+        <location filename="../qml/AiriPage.qml" line="91"/>
         <source>Relire, renommer ou supprimer tes conversations, importer et exporter tes données.</source>
         <translation>Read, rename or delete your conversations, import and export your data.</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="63"/>
+        <location filename="../qml/AiriPage.qml" line="95"/>
         <source>Ouvrir</source>
         <translation>Open</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="69"/>
+        <location filename="../qml/AiriPage.qml" line="101"/>
         <source>Rappels</source>
         <translation>Reminders</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="74"/>
+        <location filename="../qml/AiriPage.qml" line="106"/>
         <source>Aucun rappel en attente</source>
         <translation>No pending reminders</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="75"/>
+        <location filename="../qml/AiriPage.qml" line="107"/>
         <source>Essaie « rappelle-moi dans 10 minutes de boire ».</source>
         <translation>Try “remind me to drink in 10 minutes”.</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="92"/>
+        <location filename="../qml/AiriPage.qml" line="124"/>
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="99"/>
+        <location filename="../qml/AiriPage.qml" line="131"/>
         <source>Souvenirs</source>
         <translation>Memories</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="103"/>
+        <location filename="../qml/AiriPage.qml" line="135"/>
         <source>Ajouter un souvenir</source>
         <translation>Add a memory</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="112"/>
+        <location filename="../qml/AiriPage.qml" line="144"/>
         <source>Ce qu’Airi doit retenir…</source>
         <translation>What Airi should remember…</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="113"/>
+        <location filename="../qml/AiriPage.qml" line="145"/>
         <source>Nouveau souvenir</source>
         <translation>New memory</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="120"/>
+        <location filename="../qml/AiriPage.qml" line="152"/>
         <source>Retenir</source>
         <translation>Remember</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="138"/>
+        <location filename="../qml/AiriPage.qml" line="170"/>
         <source>Oublier</source>
         <translation>Forget</translation>
     </message>

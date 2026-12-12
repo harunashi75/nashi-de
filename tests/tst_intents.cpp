@@ -34,7 +34,16 @@ private slots:
         QTest::newRow("luminosité") << u"Luminosité 2"_s << u"brightness:5"_s;
         QTest::newRow("accent") << u"accent menthe"_s << u"accent:mint"_s;
         QTest::newRow("accent inconnu") << u"accent taupe"_s << QString();
-        QTest::newRow("mot seul") << u"volume"_s << QString();
+        // Un mot seul montre le réglage sans rien changer
+        QTest::newRow("mot seul") << u"volume"_s << u"panel.sound:"_s;
+        QTest::newRow("bluetooth seul") << u"bluetooth"_s << u"panel.bluetooth:"_s;
+        QTest::newRow("casque") << u"connecte mon casque"_s << u"panel.bluetooth:"_s;
+        QTest::newRow("apparence") << u"Apparence"_s << u"panel.appearance:"_s;
+        QTest::newRow("couleurs") << u"changer la couleur d'accent"_s << u"panel.accent:"_s;
+        QTest::newRow("accent choisi") << u"accent menthe"_s << u"accent:mint"_s;
+        QTest::newRow("écran") << u"écran"_s << u"panel.display:"_s;
+        QTest::newRow("notifications") << u"notifications"_s << u"panel.notifications:"_s;
+        QTest::newRow("réglages") << u"réglages"_s << u"panel.settings:"_s;
         QTest::newRow("espace") << u"Nouvel espace Lecture"_s << u"newspace:Lecture"_s;
         QTest::newRow("espace sans nom") << u"nouvel espace"_s << u"newspace:"_s;
         QTest::newRow("espace anglais") << u"new space Music"_s << u"newspace:Music"_s;

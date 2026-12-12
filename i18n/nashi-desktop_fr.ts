@@ -2,9 +2,20 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fr" sourcelanguage="fr">
 <context>
+    <name>AiriBubbleWindow</name>
+    <message numerus="yes">
+        <location filename="../ui/AiriBubbleWindow.qml" line="108"/>
+        <source>%n autres notifications</source>
+        <translation>
+            <numerusform>%n autre notification</numerusform>
+            <numerusform>%n autres notifications</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>AskBar</name>
     <message numerus="yes">
-        <location filename="../ui/AskBar.qml" line="989"/>
+        <location filename="../ui/AskBar.qml" line="1024"/>
         <source>%n fenêtre(s)</source>
         <translation>
             <numerusform>%n fenêtre</numerusform>

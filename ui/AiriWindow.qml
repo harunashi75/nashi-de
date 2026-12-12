@@ -8,7 +8,8 @@ import NashiKit
 // Airi, le petit robot de la maquette Nashi Vision 4 : posé à droite de la
 // barre « Demande », dont il suit la largeur et le retrait. Il écoute quand
 // on écrit, réfléchit quand une demande est en cours, se réjouit d'une
-// action réussie. Un clic ouvre la barre.
+// action réussie, hoche la tête en musique et regarde autour d'elle quand il
+// ne se passe rien. Un clic ouvre sa bulle, un appui long la câline.
 // La surface garde sa taille ; seul le robot reçoit le pointeur.
 Window {
     id: airiWindow
@@ -25,6 +26,9 @@ Window {
     property bool overlaid: false
 
     signal clicked()
+    signal petted()
+    // La marge sous le robot, pour que la bulle se pose au-dessus
+    readonly property int baseMargin: narrow ? 100 : Math.max(0, bottomOffset - 11)
 
     readonly property real screenWidth: screenInfo ? screenInfo.width : 1280
     // Pas la place à droite de la barre : le robot passe au-dessus, au bord
@@ -58,7 +62,7 @@ Window {
     // -1 : ignore la zone réservée par la barre (sinon Airi monte quand elle est active)
     LayerShell.Window.exclusionZone: -1
     LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityNone
-    LayerShell.Window.margins.bottom: narrow ? 100 : Math.max(0, bottomOffset - 11)
+    LayerShell.Window.margins.bottom: baseMargin
 
     // À droite de la barre (qui est centrée), ou au bord de l'écran si étroit
     readonly property real robotX: narrow
@@ -78,6 +82,8 @@ Window {
         opacity: airiWindow.bar.reveal
         mood: airiWindow.mood
         animated: !Theme.reduceMotion
+        dancing: !!MediaControl.player.playing
+        loved: loveTimer.running
 
         Behavior on width {
             enabled: !Theme.reduceMotion
@@ -93,5 +99,38 @@ Window {
 
     TapHandler {
         onTapped: airiWindow.clicked()
+        onLongPressed: {
+            loveTimer.restart()
+            airiWindow.petted()
+        }
+    }
+
+    Timer {
+        id: loveTimer
+
+        interval: 2000
+    }
+
+    // Désœuvrée, elle jette un œil ici ou là
+    Timer {
+        interval: 7000
+        running: airiWindow.visible && airiWindow.mood === "idle" && !hover.hovered && !Theme.reduceMotion
+        repeat: true
+        onTriggered: {
+            robot.lookX = Math.random() * 2 - 1
+            robot.lookY = Math.random() - 0.5
+            glanceTimer.restart()
+            interval = 5000 + Math.random() * 9000
+        }
+    }
+
+    Timer {
+        id: glanceTimer
+
+        interval: 1200
+        onTriggered: {
+            robot.lookX = 0
+            robot.lookY = 0
+        }
     }
 }

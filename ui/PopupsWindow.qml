@@ -19,6 +19,11 @@ Window {
 
     // Pastille en haut au centre, utilisée avec le panneau Vision
     property var toast: null
+    // La bulle d'Airi (AiriBubbleWindow.qml) : elle dit les notifications,
+    // sauf si on l'a désactivé ou si elle n'est pas là
+    property var airi: null
+    readonly property bool airiSpeaks: airi !== null && ThemeManager.airiNotifications
+        && ThemeManager.airiAvatar && !Theme.calmInterface
 
     function toggleNotifications() {
         dismissToast()
@@ -30,6 +35,8 @@ Window {
         notificationPopup.dismiss()
         if (toast)
             toast.dismiss()
+        if (airi)
+            airi.clear()
     }
 
     function closeAll() {
@@ -40,7 +47,9 @@ Window {
         // Centre ouvert : la notification y apparaît déjà
         if (notificationCenter.visible)
             return
-        if (toast && ThemeManager.topStyle === "vision")
+        if (airiSpeaks)
+            airi.notify(notification)
+        else if (toast && ThemeManager.topStyle === "vision")
             toast.show(notification)
         else
             notificationPopup.showNotification(notification)

@@ -87,6 +87,10 @@ class ThemeManager : public QObject
     Q_PROPERTY(bool desktopClock READ desktopClock WRITE setDesktopClock NOTIFY desktopClockChanged)
     // Le robot Airi à côté de la barre « Demande »
     Q_PROPERTY(bool airiAvatar READ airiAvatar WRITE setAiriAvatar NOTIFY airiAvatarChanged)
+    // Airi dit les notifications dans une bulle (sinon : pastille en haut)
+    Q_PROPERTY(bool airiNotifications READ airiNotifications WRITE setAiriNotifications NOTIFY airiNotificationsChanged)
+    // Ce qu'Airi dit d'elle-même : « silent », « discreet » ou « chatty »
+    Q_PROPERTY(QString airiPresence READ airiPresence WRITE setAiriPresence NOTIFY airiPresenceChanged)
     // Bas de l'écran : "bar" (barre « Demande ») ou "dock"
     Q_PROPERTY(QString bottomStyle READ bottomStyle WRITE setBottomStyle NOTIFY bottomStyleChanged)
     // Haut de l'écran : "vision" (panneau Nashi Vision) ou "classic" (barre
@@ -151,6 +155,10 @@ public:
     void setDesktopClock(bool visible);
     bool airiAvatar() const;
     void setAiriAvatar(bool visible);
+    bool airiNotifications() const;
+    void setAiriNotifications(bool spoken);
+    QString airiPresence() const;
+    void setAiriPresence(const QString &presence);
     QString bottomStyle() const;
     void setBottomStyle(const QString &value);
     QString topStyle() const;
@@ -197,6 +205,8 @@ signals:
     void autoSpacesChanged();
     void desktopClockChanged();
     void airiAvatarChanged();
+    void airiNotificationsChanged();
+    void airiPresenceChanged();
     void spatialChanged();
     void bottomStyleChanged();
     void topStyleChanged();
@@ -227,6 +237,8 @@ private:
     bool m_autoSpaces = true;
     bool m_desktopClock = true;
     bool m_airiAvatar = true;
+    bool m_airiNotifications = true;
+    QString m_airiPresence = QStringLiteral("discreet");
     bool m_spatial = false;
     QString m_bottomStyle = QStringLiteral("bar");
     QString m_topStyle = QStringLiteral("vision");

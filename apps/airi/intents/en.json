@@ -169,6 +169,30 @@
    "pattern": "memory|process|slow"
   },
   {
+   "kind": "panel.bluetooth",
+   "pattern": "(?:(?:show|open) +(?:(?:the|my) +)?)?bluetooth devices|(?:my )?devices|connect +(?:(?:the|my|a) +)?(?:headset|headphones|speaker|controller|devices?|bluetooth)"
+  },
+  {
+   "kind": "panel.appearance",
+   "pattern": "appearance|theme|personali[sz]e"
+  },
+  {
+   "kind": "panel.accent",
+   "pattern": "(?:(?:set|change) +(?:(?:the|my) +)?)?(?:accent )?colou?rs?|accents?"
+  },
+  {
+   "kind": "panel.sound",
+   "pattern": "sound|(?:audio )?outputs?|speakers"
+  },
+  {
+   "kind": "panel.display",
+   "pattern": "screens?|display|brightness"
+  },
+  {
+   "kind": "panel.settings",
+   "pattern": "settings|preferences"
+  },
+  {
    "kind": "wifi",
    "pattern": "network"
   },

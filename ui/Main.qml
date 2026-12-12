@@ -274,6 +274,51 @@ Window {
         topOffset: topBar.barBottom + 14
         rightOffset: topBar.sideGap
         toast: toastWindow
+        airi: airiBubble
+    }
+
+    AiriBubbleWindow {
+        id: airiBubble
+
+        screenInfo: rootWindow.panelScreen
+        screen: rootWindow.panelScreen
+        LayerShell.Window.screen: rootWindow.layerScreen(rootWindow.panelScreen)
+        robotShown: airiWindow.visible && rootWindow.panelScreen === rootWindow.primaryScreen
+        robotX: airiWindow.robotX
+        robotSize: airiWindow.robotSize
+        robotMargin: airiWindow.baseMargin
+
+        onCenterRequested: rootWindow.openNotificationsPanel(rootWindow.panelScreen)
+    }
+
+    // Les réglages qu'Airi propose quand on clique sur elle
+    function airiMenu() {
+        if (airiBubble.message?.type === "menu") {
+            airiBubble.close()
+            return
+        }
+        const choices = [{ label: qsTr("Écrire…"), run: () => askWithAiri("") }]
+        if (NetworkControl && NetworkControl.wifiAvailable)
+            choices.push({ label: qsTr("Wi-Fi"), run: () => askWithAiri("wifi") })
+        if (BluetoothControl.bluetoothAvailable)
+            choices.push({ label: qsTr("Bluetooth"), run: () => askWithAiri("bluetooth") })
+        choices.push({ label: qsTr("Apparence"), run: () => askWithAiri(qsTr("apparence")) })
+        choices.push({ label: qsTr("Son"), run: () => askWithAiri(qsTr("son")) })
+        airiBubble.ask(airiCompanion.greeting(), choices)
+    }
+
+    // La barre « Demande » avec la demande déjà écrite
+    function askWithAiri(text) {
+        openLauncher(text, rootWindow.primaryScreen)
+    }
+
+    AiriCompanion {
+        id: airiCompanion
+
+        bubble: airiBubble
+        busy: statusPanel.open || trayPopup.visible || TaskManager.windows.some(
+            window => window.fullScreen && !window.minimized)
+        onAskRequested: text => rootWindow.askWithAiri(text)
     }
 
     ToastWindow {
@@ -401,8 +446,9 @@ Window {
 
         onClicked: {
             pleasedTimer.restart()
-            askWindow?.open()
+            rootWindow.airiMenu()
         }
+        onPetted: pleasedTimer.restart()
 
         // Remplace la barre quand il n'y en a pas
         QtObject {

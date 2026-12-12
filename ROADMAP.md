@@ -174,10 +174,12 @@ pas validée, avec toujours un mode traditionnel.
 - [x] **[+]** Signer les paquets du dépôt `[nashi]` — fait le 2026-12-12 (clé
       `nashi-keyring`, secret `NASHI_SIGNING_KEY` à ajouter dans GitHub)
 - [ ] **[+]** Accessibilité : essai réel avec Orca
-- [ ] **[+]** Découper les gros fichiers (`terminalwindow.cpp`,
-      `apps/files/qml/Main.qml`, `apps/media/qml/Main.qml`)
+- [x] **[+]** Découper les gros fichiers (`terminalwindow.cpp`,
+      `apps/files/qml/Main.qml`, `apps/media/qml/Main.qml`) — fait le
+      2026-12-12
 - [ ] **[+]** Mesurer la mémoire et le démarrage du bureau complet
-- [ ] **[+]** Numéros de version et journal des changements
+- [x] **[+]** Numéros de version et journal des changements — fait le
+      2026-12-12 (0.2.0, `CHANGELOG.md`)
 
 ## Fait
 

@@ -13,6 +13,8 @@ qt_add_executable(nashi-settings
     settingssingletons.h
     airisettings.h
     airisettings.cpp
+    permissionsettings.h
+    permissionsettings.cpp
 
     settingscommand.h
     settingscommand.cpp
@@ -91,6 +93,7 @@ qt_add_qml_module(nashi-settings
         qml/DesktopPage.qml
         qml/NotificationsPage.qml
         qml/AiriPage.qml
+        qml/PermissionsPage.qml
         qml/KeyboardPage.qml
         qml/AccountPage.qml
         qml/PageHeader.qml
@@ -142,6 +145,7 @@ target_link_libraries(nashi-settings
     PRIVATE
         nashi-logic
         nashi-airi-logic
+        nashi-permissions
         nashi-kitplugin
         Qt6::Core
         Qt6::Gui

@@ -68,7 +68,9 @@ int main(int argc, char *argv[])
 
     CoreClient actions;
     Assistant assistant(directory, &actions);
-    AiriService dbus(&assistant);
+    // Seul le bureau lui confie des phrases (installé, ou dans ce build)
+    AiriService dbus(&assistant, { QCoreApplication::applicationDirPath() + u"/nashi-desktop"_s,
+                                   QStringLiteral(NASHI_DESKTOP_BIN), QStringLiteral(NASHI_DESKTOP_BUILD_BIN) });
 
     QQmlApplicationEngine engine;
     engine.setInitialProperties({ { u"assistant"_s, QVariant::fromValue(&assistant) } });

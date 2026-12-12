@@ -94,10 +94,12 @@ public slots:
     // Voir Spatial::Controller::statesChanged
     void setSpatialStates(const QVariantMap &states);
 
-    // Exportés sur D-Bus : fenêtres ouvertes d'une application, et
-    // demande de les fermer (comme un clic sur la croix)
+    // Fenêtres ouvertes d'une application (exporté sur D-Bus), et demande de
+    // les fermer comme un clic sur la croix. Close n'est pas exporté : un
+    // autre programme passe par Nashi Core (app.close), qui demande l'accord
+    // de l'utilisateur pour fermer plusieurs applications
     Q_SCRIPTABLE int Count(const QString &desktopId) const;
-    Q_SCRIPTABLE int Close(const QString &desktopId);
+    int Close(const QString &desktopId);
     // Airi : agit sur la fenêtre d'une application. Sans Spatial, « focus »
     // agrandit, « dormant » réduit et « restore » ramène. Rend un SurfaceResult
     Q_SCRIPTABLE int Surface(const QString &action, const QString &desktopId);

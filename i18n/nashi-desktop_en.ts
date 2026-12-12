@@ -1024,6 +1024,14 @@
     </message>
 </context>
 <context>
+    <name>Core::CoreService</name>
+    <message>
+        <location filename="../src/core/coreservice.cpp" line="73"/>
+        <source>Réservé aux composants de Nashi : utilise Run.</source>
+        <translation>Reserved for Nashi components: use Run.</translation>
+    </message>
+</context>
+<context>
     <name>Core::NashiCore</name>
     <message>
         <location filename="../src/core/nashicore.cpp" line="71"/>
@@ -1080,6 +1088,19 @@
         <location filename="../src/core/nashicore.cpp" line="300"/>
         <source>Je m’arrête là.</source>
         <translation>I&apos;ll stop there.</translation>
+    </message>
+</context>
+<context>
+    <name>Core::Permissions</name>
+    <message>
+        <location filename="../src/core/permissions.cpp" line="59"/>
+        <source>Refusé : je ne sais pas quel programme le demande.</source>
+        <translation>Refused: I can’t tell which program is asking.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/permissions.cpp" line="94"/>
+        <source>Refusé : tu n’as pas autorisé « %1 » à le faire.</source>
+        <translation>Refused: you did not allow “%1” to do this.</translation>
     </message>
 </context>
 <context>
@@ -2502,6 +2523,52 @@
     </message>
 </context>
 <context>
+    <name>PermissionPrompt</name>
+    <message>
+        <location filename="../ui/PermissionPrompt.qml" line="93"/>
+        <source>%1 demande une permission</source>
+        <translation>%1 asks for permission</translation>
+    </message>
+    <message>
+        <location filename="../ui/PermissionPrompt.qml" line="105"/>
+        <source>« %1 » demande une permission</source>
+        <translation>“%1” asks for permission</translation>
+    </message>
+    <message>
+        <location filename="../ui/PermissionPrompt.qml" line="124"/>
+        <source>Programme : %1</source>
+        <translation>Program: %1</translation>
+    </message>
+    <message>
+        <location filename="../ui/PermissionPrompt.qml" line="133"/>
+        <source>« Toujours autoriser » lui permet tout ce qui touche à : %1. Réglages › Permissions pour le retirer.</source>
+        <translation>“Always allow” lets it do anything related to: %1. Remove it in Settings › Permissions.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../ui/PermissionPrompt.qml" line="144"/>
+        <source>%n autre(s) demande(s) en attente</source>
+        <translation>
+            <numerusform>%n other request waiting</numerusform>
+            <numerusform>%n other requests waiting</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../ui/PermissionPrompt.qml" line="157"/>
+        <source>Toujours autoriser</source>
+        <translation>Always allow</translation>
+    </message>
+    <message>
+        <location filename="../ui/PermissionPrompt.qml" line="164"/>
+        <source>Autoriser une fois</source>
+        <translation>Allow once</translation>
+    </message>
+    <message>
+        <location filename="../ui/PermissionPrompt.qml" line="174"/>
+        <source>Refuser</source>
+        <translation>Deny</translation>
+    </message>
+</context>
+<context>
     <name>PowerControl</name>
     <message>
         <location filename="../src/controls/powercontrol.cpp" line="367"/>
@@ -2877,37 +2944,37 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/main.cpp" line="340"/>
+        <location filename="../src/main.cpp" line="351"/>
         <source>Action de session interrompue</source>
         <translation>Session action interrupted</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="352"/>
+        <location filename="../src/main.cpp" line="363"/>
         <source>Rappel</source>
         <translation>Reminder</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="397"/>
+        <location filename="../src/main.cpp" line="408"/>
         <source>Spatial est activé</source>
         <translation>Spatial is on</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="397"/>
+        <location filename="../src/main.cpp" line="408"/>
         <source>Spatial est désactivé</source>
         <translation>Spatial is off</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="378"/>
+        <location filename="../src/main.cpp" line="389"/>
         <source>La disposition est verrouillée</source>
         <translation>The layout is locked</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="382"/>
+        <location filename="../src/main.cpp" line="393"/>
         <source>Disposition verrouillée</source>
         <translation>Layout locked</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="383"/>
+        <location filename="../src/main.cpp" line="394"/>
         <source>Disposition libérée</source>
         <translation>Layout unlocked</translation>
     </message>

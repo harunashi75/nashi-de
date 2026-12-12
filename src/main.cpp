@@ -39,6 +39,7 @@
 #include "services/kwinbridge.h"
 #include "core/coreservice.h"
 #include "core/nashicore.h"
+#include "core/permissions.h"
 #include "core/systemcapabilities.h"
 #include "core/webcapabilities.h"
 #include "desktopcapabilities.h"
@@ -276,7 +277,17 @@ int main(int argc, char *argv[])
     // Le Web (nashi-web) : sites, recherches et navigation
     Core::WebCapabilities webCapabilities;
     webCapabilities.registerIn(core);
-    Core::CoreService coreService(&core);
+    // Les autres programmes : leurs demandes sensibles attendent l'accord de
+    // l'utilisateur (PermissionPrompt.qml), une fois ou pour toujours
+    Core::PermissionStore permissionStore(Core::PermissionStore::defaultPath());
+    Core::Permissions permissions(&core, &permissionStore);
+    // Airi pose elle-même ses questions : installée à côté du bureau, ou
+    // dans ce build
+    Core::CoreService coreService(&core, &permissions, {
+        QCoreApplication::applicationDirPath() + QStringLiteral("/nashi-airi"),
+        QStringLiteral(NASHI_AIRI_BIN),
+        QStringLiteral(NASHI_AIRI_BUILD_BIN),
+    });
     if (!coreService.publish())
         qWarning("Nashi Core : service D-Bus indisponible.");
     // Espaces automatiques, dans la session Nashi seulement : sous Plasma,
@@ -448,6 +459,7 @@ int main(int argc, char *argv[])
     AppRemoteSingleton::setInstance(&appRemote);
     AiriRemoteSingleton::setInstance(&airiRemote);
     NashiCoreSingleton::setInstance(&core);
+    PermissionsSingleton::setInstance(&permissions);
     ReminderListSingleton::setInstance(&reminderList);
     BusyProcessSingleton::setInstance(&busyProcess);
     UpdateWatcherSingleton::setInstance(&updateWatcher);

@@ -14,6 +14,7 @@
 // d'utiliser celle de main().
 
 #include "core/nashicore.h"
+#include "core/permissions.h"
 #include "homeinfo.h"
 #include "intentengine.h"
 #include "qmlsingleton.h"
@@ -60,6 +61,14 @@ struct NashiCoreSingleton : QmlSingleton<Core::NashiCore>
     QML_FOREIGN(Core::NashiCore)
     QML_SINGLETON
     QML_NAMED_ELEMENT(NashiCore)
+};
+
+struct PermissionsSingleton : QmlSingleton<Core::Permissions>
+{
+    Q_GADGET
+    QML_FOREIGN(Core::Permissions)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(Permissions)
 };
 
 struct MediaControlSingleton : QmlSingleton<MediaControl>

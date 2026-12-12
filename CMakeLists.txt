@@ -169,6 +169,17 @@ add_library(nashi-weblogic STATIC src/core/weblogic.h src/core/weblogic.cpp)
 target_include_directories(nashi-weblogic PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src/core)
 target_link_libraries(nashi-weblogic PUBLIC Qt6::Core)
 
+# Permissions : qui appelle par D-Bus, et ce que l'utilisateur lui a permis.
+# Partagé par Nashi Core, Airi et Réglages › Permissions
+add_library(nashi-permissions STATIC
+    src/core/caller.h
+    src/core/caller.cpp
+    src/core/permissionstore.h
+    src/core/permissionstore.cpp
+)
+target_include_directories(nashi-permissions PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src/core)
+target_link_libraries(nashi-permissions PUBLIC Qt6::Core Qt6::DBus)
+
 # Nashi Core : registre des capacités, confirmations, contexte et D-Bus.
 # Les capacités du bureau agissent par les contrôles de nashi-logic.
 add_library(nashi-core STATIC
@@ -177,6 +188,8 @@ add_library(nashi-core STATIC
     src/core/nashicore.cpp
     src/core/coreservice.h
     src/core/coreservice.cpp
+    src/core/permissions.h
+    src/core/permissions.cpp
     src/core/systemcapabilities.h
     src/core/systemcapabilities.cpp
     src/core/webcapabilities.h
@@ -188,6 +201,7 @@ target_link_libraries(nashi-core
     PUBLIC
         nashi-intents
         nashi-logic
+        nashi-permissions
         nashi-weblogic
         Qt6::Core
         Qt6::DBus
@@ -278,6 +292,7 @@ qt_add_qml_module(nashi-desktop
         ui/AskWindow.qml
         ui/AiriWindow.qml
         ui/PickerWindow.qml
+        ui/PermissionPrompt.qml
         ui/PopupsWindow.qml
         ui/ToastWindow.qml
         ui/SurfaceControls.qml
@@ -420,6 +435,9 @@ target_compile_definitions(nashi-desktop
         NASHI_BUILD_DIR="${CMAKE_CURRENT_BINARY_DIR}"
         NASHI_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}"
         NASHI_INSTALL_DATA_DIR="${CMAKE_INSTALL_FULL_DATADIR}/nashi"
+        # Airi est de confiance pour Nashi Core : installée, ou dans ce build
+        NASHI_AIRI_BIN="${CMAKE_INSTALL_FULL_BINDIR}/nashi-airi"
+        NASHI_AIRI_BUILD_BIN="$<TARGET_FILE:nashi-airi>"
 )
 
 add_executable(nashi-session-supervisor

@@ -7,6 +7,7 @@
 #include "qmlsingleton.h"
 
 #include "airisettings.h"
+#include "permissionsettings.h"
 #include "controls/bluetoothcontrol.h"
 #include "controls/displaycontrol.h"
 #include "controls/networkcontrol.h"
@@ -21,6 +22,14 @@ struct AiriSettingsSingleton : QmlSingleton<AiriSettings>
     QML_FOREIGN(AiriSettings)
     QML_SINGLETON
     QML_NAMED_ELEMENT(AiriSettings)
+};
+
+struct PermissionSettingsSingleton : QmlSingleton<PermissionSettings>
+{
+    Q_GADGET
+    QML_FOREIGN(PermissionSettings)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(PermissionSettings)
 };
 
 struct DisplayControlSingleton : QmlSingleton<DisplayControl>

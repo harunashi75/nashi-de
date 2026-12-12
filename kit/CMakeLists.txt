@@ -47,6 +47,7 @@ qt_add_qml_module(nashi-kit
         icons/settings-power.svg
         icons/settings-keyboard.svg
         icons/settings-account.svg
+        icons/settings-permissions.svg
         icons/settings-about.svg
         icons/shell-launcher.svg
         icons/shell-settings.svg

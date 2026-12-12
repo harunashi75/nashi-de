@@ -2132,41 +2132,51 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="104"/>
+        <source>Permissions</source>
+        <translation>Permissions</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="104"/>
+        <source>Ce que les autres programmes peuvent demander</source>
+        <translation>What other programs may ask for</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="105"/>
         <source>Mises à jour</source>
         <translation>Updates</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="104"/>
+        <location filename="../qml/Main.qml" line="105"/>
         <source>Dépôts et mises à jour système</source>
         <translation>Repositories and system updates</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="105"/>
+        <location filename="../qml/Main.qml" line="106"/>
         <source>À propos</source>
         <translation>About</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="105"/>
+        <location filename="../qml/Main.qml" line="106"/>
         <source>Version, informations système</source>
         <translation>Version, system information</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="158"/>
+        <location filename="../qml/Main.qml" line="159"/>
         <source>Retour aux réglages</source>
         <translation>Back to settings</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="177"/>
+        <location filename="../qml/Main.qml" line="178"/>
         <source>Rechercher un réglage…</source>
         <translation>Search settings…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="236"/>
+        <location filename="../qml/Main.qml" line="237"/>
         <source>Réglages</source>
         <translation>Settings</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="240"/>
+        <location filename="../qml/Main.qml" line="241"/>
         <source>Aucun réglage trouvé</source>
         <translation>No settings found</translation>
     </message>
@@ -2670,6 +2680,44 @@
         <location filename="../qml/PasswordDialog.qml" line="90"/>
         <source>Changer</source>
         <translation>Change</translation>
+    </message>
+</context>
+<context>
+    <name>PermissionsPage</name>
+    <message>
+        <location filename="../qml/PermissionsPage.qml" line="14"/>
+        <source>Permissions</source>
+        <translation>Permissions</translation>
+    </message>
+    <message>
+        <location filename="../qml/PermissionsPage.qml" line="15"/>
+        <source>Quand un programme qui n’est pas Nashi demande une action sensible (éteindre, fermer des applications…), Nashi te pose la question. Voici ceux que tu as toujours autorisés.</source>
+        <translation>When a program that is not part of Nashi asks for a sensitive action (shutting down, closing apps…), Nashi asks you first. These are the programs you always allowed.</translation>
+    </message>
+    <message>
+        <location filename="../qml/PermissionsPage.qml" line="21"/>
+        <source>Aucun programme autorisé</source>
+        <translation>No program allowed</translation>
+    </message>
+    <message>
+        <location filename="../qml/PermissionsPage.qml" line="22"/>
+        <source>Choisis « Toujours autoriser » quand Nashi te pose la question pour qu’un programme apparaisse ici.</source>
+        <translation>Choose “Always allow” when Nashi asks, and the program will appear here.</translation>
+    </message>
+    <message>
+        <location filename="../qml/PermissionsPage.qml" line="39"/>
+        <source>Retirer</source>
+        <translation>Remove</translation>
+    </message>
+    <message>
+        <location filename="../qml/PermissionsPage.qml" line="40"/>
+        <source>Retirer les permissions de %1</source>
+        <translation>Remove the permissions of %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/PermissionsPage.qml" line="51"/>
+        <source>Les composants de Nashi (barre « Demande », Airi) posent eux-mêmes leurs questions et n’apparaissent pas ici.</source>
+        <translation>Nashi’s own components (ask bar, Airi) ask their own questions and are not listed here.</translation>
     </message>
 </context>
 <context>
@@ -4888,12 +4936,12 @@ Meta+T: draw your own tiling · Shift while dragging: drop into a tile</translat
         <translation>Welcome to Nashi</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="75"/>
+        <location filename="../main.cpp" line="79"/>
         <source>Page affichée à l’ouverture.</source>
         <translation>Page shown at startup.</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="79"/>
+        <location filename="../main.cpp" line="83"/>
         <source>Assistant au premier lancement.</source>
         <translation>First-run assistant.</translation>
     </message>

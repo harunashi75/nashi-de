@@ -576,6 +576,13 @@ Window {
         LayerShell.Window.screen: rootWindow.layerScreen(rootWindow.panelScreen)
     }
 
+    // Un autre programme demande une action sensible à Nashi Core
+    PermissionPrompt {
+        transientParent: null
+        screen: rootWindow.panelScreen
+        LayerShell.Window.screen: rootWindow.layerScreen(rootWindow.panelScreen)
+    }
+
     // Paramètres rapides (bouton d'état de la barre du haut)
     StatusPanelWindow {
         id: statusPanel

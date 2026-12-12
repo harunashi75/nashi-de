@@ -1,16 +1,27 @@
 #pragma once
 
+#include "caller.h"
 #include "nashicore.h"
 
+#include <QDBusContext>
 #include <QObject>
+#include <QStringList>
 #include <QVariantList>
 #include <QVariantMap>
 
 namespace Core {
 
+class Permissions;
+
 // Nashi Core sur D-Bus (org.nashi.Core, /org/nashi/Core), pour Airi, Nashi
-// Web et les autres composants de Nashi OS
-class CoreService : public QObject
+// Web et les autres programmes.
+//
+// Les composants de Nashi (« trusted » : Airi) posent eux-mêmes leurs
+// questions. Pour les autres, une demande sensible passe par Permissions :
+// l'utilisateur répond dans le bureau, et la réponse D-Bus attend jusque-là
+// (une minute au plus : appeler Run avec un délai assez long). Ask, Answer et
+// Resolve, qui touchent à la conversation en cours, leur sont refusés.
+class CoreService : public QObject, protected QDBusContext
 {
     Q_OBJECT
     Q_CLASSINFO("D-Bus Interface", "org.nashi.Core")
@@ -19,14 +30,15 @@ public:
     static constexpr auto Name = "org.nashi.Core";
     static constexpr auto Path = "/org/nashi/Core";
 
-    explicit CoreService(NashiCore *core, QObject *parent = nullptr);
+    // « trusted » : les exécutables des composants de Nashi
+    CoreService(NashiCore *core, Permissions *permissions, const QStringList &trusted, QObject *parent = nullptr);
 
     // Publie l'objet et le nom. Faux si le nom est déjà pris
     bool publish();
 
 public slots:
     // Une demande déjà comprise : { message, failed, opened, confirm, choices,
-    // choiceKind } — voir NashiCore::request
+    // choiceKind } ; « denied » : l'utilisateur ne l'a pas permise
     QVariantMap Run(const QString &kind, const QString &value, bool corrected, bool confirmed);
     // « encore » et « mets plutôt 40 » : la demande précédente. { resolved,
     // kind, value } ; resolved est faux si rien ne s'y rapporte
@@ -42,7 +54,12 @@ signals:
     Q_SCRIPTABLE void Responded(const QString &kind, bool ok, const QString &message);
 
 private:
+    // Qui appelle ; un appel venu de l'intérieur du bureau est de confiance
+    Caller caller() const;
+
     NashiCore *m_core;
+    Permissions *m_permissions;
+    QStringList m_trusted;
 };
 
 }

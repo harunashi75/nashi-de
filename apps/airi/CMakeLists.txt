@@ -18,7 +18,7 @@ target_link_libraries(nashi-reminders PUBLIC Qt6::Core nashi-intents)
 add_library(nashi-airi-logic STATIC airistore.h airistore.cpp assistant.h assistant.cpp airiservice.h airiservice.cpp voice.h voice.cpp)
 target_include_directories(nashi-airi-logic PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_features(nashi-airi-logic PUBLIC cxx_std_20)
-target_link_libraries(nashi-airi-logic PUBLIC Qt6::Core nashi-intents nashi-reminders)
+target_link_libraries(nashi-airi-logic PUBLIC Qt6::Core Qt6::DBus nashi-intents nashi-reminders nashi-permissions)
 qt_add_resources(nashi-airi-logic "nashi_voice"
     PREFIX "/nashi/voice"
     BASE voice
@@ -43,6 +43,12 @@ qt_add_resources(nashi-airi "nashi_airi_icon"
 target_link_libraries(nashi-airi PRIVATE
     nashi-airi-logic nashi-logic nashi-kit nashi-kitplugin Qt6::Quick Qt6::QuickControls2 Qt6::DBus
     KF6::ConfigCore KF6::Service KF6::KIOGui
+)
+
+# Seul le bureau lui confie des phrases : installé, ou dans ce build
+target_compile_definitions(nashi-airi PRIVATE
+    NASHI_DESKTOP_BIN="${CMAKE_INSTALL_FULL_BINDIR}/nashi-desktop"
+    NASHI_DESKTOP_BUILD_BIN="$<TARGET_FILE:nashi-desktop>"
 )
 
 nashi_add_translations(nashi-airi nashi-airi-logic nashi-reminders)

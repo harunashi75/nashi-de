@@ -99,6 +99,11 @@ lisible avec `git show 441ada2:ROADMAP.md`.
       du café » (se défait par « annule »), « mes notes », « cherche dans mes notes
       recette », « ajoute un rendez-vous demain à 14h dentiste » (se défait),
       « mes dernières photos » ; réponses dans la barre, sans ouvrir de fenêtre
+- [ ] **[T]** Permissions de Nashi Core : un autre programme qui demande une
+      action sensible par `org.nashi.Core` (éteindre, fermer une application)
+      fait apparaître la question du bureau (Refuser, Autoriser une fois,
+      Toujours autoriser) ; « Toujours » apparaît dans Réglages › Permissions
+      et se retire ; Airi et la barre ne demandent rien de plus
 - [ ] **[T]** Réglages : modifier un raccourci, changer de méthode de saisie
 - [x] **[T]** Nouveaux raccourcis (Meta+Q, Meta+Entrée, Meta+E, Meta+I,
       Meta+↑/↓, Meta+Maj+1 à 9) et leur liste dans Réglages › Raccourcis —

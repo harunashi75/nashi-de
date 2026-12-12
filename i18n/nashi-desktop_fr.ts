@@ -69,6 +69,17 @@
     </message>
 </context>
 <context>
+    <name>PermissionPrompt</name>
+    <message numerus="yes">
+        <location filename="../ui/PermissionPrompt.qml" line="144"/>
+        <source>%n autre(s) demande(s) en attente</source>
+        <translation>
+            <numerusform>%n autre demande en attente</numerusform>
+            <numerusform>%n autres demandes en attente</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>PulsePanel</name>
     <message numerus="yes">
         <location filename="../ui/PulsePanel.qml" line="69"/>

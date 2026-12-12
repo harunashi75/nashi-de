@@ -53,6 +53,10 @@ int main(int argc, char *argv[])
         + QStringLiteral("/Nashi/nashi-airi"));
     AiriSettingsSingleton::setInstance(&airiSettings);
 
+    // Le même fichier que le bureau (Nashi Core)
+    PermissionSettings permissionSettings(Core::PermissionStore::defaultPath());
+    PermissionSettingsSingleton::setInstance(&permissionSettings);
+
     DisplayControl displayControl;
 
     DisplayControlSingleton::setInstance(&displayControl);

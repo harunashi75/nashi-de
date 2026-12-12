@@ -27,6 +27,16 @@ public:
     bool registerService();
     void unregisterService();
 
+    // Hors de D-Bus : sinon n'importe quel programme pourrait « cliquer » sur
+    // le bouton d'une notification à la place de l'utilisateur
+    Q_INVOKABLE void invokeAction(
+        uint id,
+        const QString &actionKey
+    );
+
+    // Développement uniquement
+    void runDevelopmentTest();
+
 public slots:
     uint Notify(
         const QString &appName,
@@ -39,8 +49,6 @@ public slots:
         int expireTimeout
     );
 
-    void runDevelopmentTest();
-
     void CloseNotification(uint id);
 
     QStringList GetCapabilities();
@@ -50,11 +58,6 @@ public slots:
         QString &vendor,
         QString &version,
         QString &specVersion
-    );
-
-    void invokeAction(
-        uint id,
-        const QString &actionKey
     );
 
 signals:

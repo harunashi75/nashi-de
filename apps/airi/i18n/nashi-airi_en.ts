@@ -2,6 +2,14 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="en_US" sourcelanguage="fr">
 <context>
+    <name>AiriService</name>
+    <message>
+        <location filename="../airiservice.cpp" line="21"/>
+        <source>Je n’écoute que la barre « Demande » de Nashi.</source>
+        <translation>I only listen to the Nashi ask bar.</translation>
+    </message>
+</context>
+<context>
     <name>AiriStore</name>
     <message>
         <location filename="../airistore.cpp" line="98"/>

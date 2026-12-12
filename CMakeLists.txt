@@ -666,6 +666,14 @@ if(Boost_FOUND)
     find_package(LibtorrentRasterbar CONFIG QUIET)
 endif()
 if(LibtorrentRasterbar_FOUND)
+    # En Debug, sa configuration ajoute TORRENT_USE_ASSERTS, alors que la
+    # bibliothèque installée est compilée sans : les structures échangées
+    # n'ont plus la même forme et les états lus sont faux
+    get_target_property(_torrent_defs LibtorrentRasterbar::torrent-rasterbar
+        INTERFACE_COMPILE_DEFINITIONS)
+    list(FILTER _torrent_defs EXCLUDE REGEX "TORRENT_USE_ASSERTS")
+    set_target_properties(LibtorrentRasterbar::torrent-rasterbar PROPERTIES
+        INTERFACE_COMPILE_DEFINITIONS "${_torrent_defs}")
     add_subdirectory(apps/torrent)
 else()
     message(STATUS "libtorrent ou Boost absent : nashi-torrent ne sera pas compilé")

@@ -65,6 +65,9 @@ public:
     );
 
     Q_INVOKABLE void removeNotification(uint id);
+    // Un bouton de la notification (« default » : un clic sur elle). Elle est
+    // retirée, sauf si l'application l'a voulue « resident »
+    Q_INVOKABLE void invokeAction(uint id, const QString &key);
     Q_INVOKABLE void markAsRead(uint id);
     Q_INVOKABLE void markAllAsRead();
     Q_INVOKABLE void clearAll();
@@ -78,6 +81,9 @@ signals:
     void notificationAdded(
         const QVariantMap &notification
     );
+
+    // closed : la notification a été retirée après l'action
+    void actionInvoked(uint id, const QString &key, bool closed);
 
 private:
     QVariantList m_notifications;

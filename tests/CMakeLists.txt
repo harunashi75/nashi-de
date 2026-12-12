@@ -441,3 +441,14 @@ add_executable(tst_permissions tst_permissions.cpp)
 target_link_libraries(tst_permissions PRIVATE nashi-core Qt6::Test Qt6::DBus)
 add_test(NAME permissions COMMAND dbus-run-session -- $<TARGET_FILE:tst_permissions>)
 set_tests_properties(permissions PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
+
+# Notifications : boutons des applications et ce que D-Bus n'expose pas
+add_executable(tst_notifications tst_notifications.cpp
+    ${PROJECT_SOURCE_DIR}/src/managers/notificationmanager.cpp
+    ${PROJECT_SOURCE_DIR}/src/managers/notificationmanager.h
+    ${PROJECT_SOURCE_DIR}/src/services/notificationservice.cpp
+    ${PROJECT_SOURCE_DIR}/src/services/notificationservice.h
+)
+target_include_directories(tst_notifications PRIVATE ${PROJECT_SOURCE_DIR}/src)
+target_link_libraries(tst_notifications PRIVATE Qt6::Test Qt6::DBus)
+add_test(NAME notifications COMMAND dbus-run-session -- $<TARGET_FILE:tst_notifications>)

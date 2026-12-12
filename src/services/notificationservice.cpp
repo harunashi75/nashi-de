@@ -23,6 +23,15 @@ NotificationService::NotificationService(
     : QObject(parent),
       m_manager(manager)
 {
+    // Un bouton cliqué dans le bureau : l'application en est avertie
+    if (m_manager) {
+        connect(m_manager, &NotificationManager::actionInvoked, this,
+            [this](uint id, const QString &key, bool closed) {
+                invokeAction(id, key);
+                if (closed)
+                    emit NotificationClosed(id, 2);
+            });
+    }
     qDebug()
         << "Nashi NotificationService:"
         << "prepared";
@@ -268,7 +277,8 @@ void NotificationService::CloseNotification(uint id)
 QStringList NotificationService::GetCapabilities()
 {
     return {
-        QStringLiteral("body")
+        QStringLiteral("body"),
+        QStringLiteral("actions")
     };
 }
 

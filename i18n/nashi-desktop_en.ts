@@ -2396,22 +2396,22 @@
 <context>
     <name>NotificationCard</name>
     <message>
-        <location filename="../ui/notifications/NotificationCard.qml" line="40"/>
+        <location filename="../ui/notifications/NotificationCard.qml" line="44"/>
         <source>À l&apos;instant</source>
         <translation>Just now</translation>
     </message>
     <message>
-        <location filename="../ui/notifications/NotificationCard.qml" line="43"/>
+        <location filename="../ui/notifications/NotificationCard.qml" line="47"/>
         <source>Il y a %1 min</source>
         <translation>%1 min ago</translation>
     </message>
     <message>
-        <location filename="../ui/notifications/NotificationCard.qml" line="127"/>
+        <location filename="../ui/notifications/NotificationCard.qml" line="140"/>
         <source>Retirer la notification</source>
         <translation>Remove notification</translation>
     </message>
     <message>
-        <location filename="../ui/notifications/NotificationCard.qml" line="138"/>
+        <location filename="../ui/notifications/NotificationCard.qml" line="151"/>
         <source>×</source>
         <translation>×</translation>
     </message>

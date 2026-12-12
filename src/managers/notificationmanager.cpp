@@ -131,6 +131,12 @@ uint NotificationManager::addNotification(
         desktopEntry
     );
 
+    // « resident » : elle reste après le clic sur un de ses boutons
+    notification.insert(
+        QStringLiteral("resident"),
+        hints.value(QStringLiteral("resident")).toBool()
+    );
+
     m_notifications.prepend(notification);
 
     emit notificationsChanged();
@@ -172,6 +178,11 @@ bool NotificationManager::replaceNotification(
             QStringLiteral("appName"),
             appName
         );
+
+        // Un nouveau titre (« Téléchargement terminé ») mérite une bulle ;
+        // une simple avancée du texte, non
+        const bool retitled =
+            notification.value(QStringLiteral("summary")).toString() != summary;
 
         notification.insert(
             QStringLiteral("summary"),
@@ -239,9 +250,17 @@ bool NotificationManager::replaceNotification(
             desktopEntry
         );
 
+        notification.insert(
+            QStringLiteral("resident"),
+            hints.value(QStringLiteral("resident")).toBool()
+        );
+
         m_notifications[i] = notification;
 
         emit notificationsChanged();
+
+        if (retitled)
+            emit notificationAdded(notification);
 
         qDebug()
             << "Nashi Notification replaced:"
@@ -321,6 +340,37 @@ void NotificationManager::removeNotification(uint id)
             return;
         }
     }
+}
+
+void NotificationManager::invokeAction(uint id, const QString &key)
+{
+    if (id == 0 || key.isEmpty())
+        return;
+
+    bool resident = false;
+    bool found = false;
+    for (const QVariant &entry : std::as_const(m_notifications)) {
+        const QVariantMap notification = entry.toMap();
+        if (notification.value(QStringLiteral("id")).toUInt() != id)
+            continue;
+        found = true;
+        resident = notification.value(QStringLiteral("resident")).toBool();
+        // Seulement les boutons que l'application a proposés
+        const QStringList actions = notification.value(QStringLiteral("actions")).toStringList();
+        bool offered = false;
+        for (qsizetype at = 0; at + 1 < actions.size(); at += 2)
+            offered = offered || actions.at(at) == key;
+        if (!offered)
+            return;
+        break;
+    }
+    if (!found)
+        return;
+
+    // Comme les autres serveurs : une notification qui a servi s'en va
+    if (!resident)
+        removeNotification(id);
+    emit actionInvoked(id, key, !resident);
 }
 
 void NotificationManager::markAsRead(uint id)

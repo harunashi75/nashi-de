@@ -328,6 +328,7 @@ qt_add_qml_module(nashi-desktop
         ui/notifications/NotificationCenter.qml
         ui/notifications/NotificationCard.qml
         ui/notifications/NotificationPopup.qml
+        ui/notifications/NotificationActions.qml
         ui/wallpaper/FlowWallpaper.qml
 )
 

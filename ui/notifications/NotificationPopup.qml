@@ -31,6 +31,23 @@ Rectangle {
     property string appName: ""
     property string summary: ""
     property string body: ""
+    // Pour ses boutons (NotificationActions) et le clic sur la bulle
+    property int notificationId: 0
+    property var actions: []
+    readonly property bool hasDefault: actions ? actions.indexOf("default") % 2 === 0 : false
+
+    // Le clic sur la bulle : l'action « default » de l'application
+    function activate() {
+        if (hasDefault)
+            NotificationManager.invokeAction(notificationId, "default")
+        leave()
+    }
+
+    // La bulle a servi : elle s'en va
+    function leave() {
+        hideTimer.stop()
+        hideAnimation.restart()
+    }
 
     property var notificationQueue: []
     property bool notificationActive: false
@@ -92,12 +109,17 @@ Rectangle {
                 ? notification.urgency
                 : 1
 
+        root.notificationId = notification.id !== undefined ? notification.id : 0
+        root.actions = notification.actions !== undefined ? notification.actions : []
+
         hideAnimation.stop()
         showAnimation.restart()
 
+        // Avec des boutons : le temps de les lire
         hideTimer.interval =
             notificationQueue.length > 0
                 ? 2500
+                : actionButtons.visible || pillActions.visible ? 8000
                 : root.pill ? 4000 : 5000
 
         hideTimer.restart()
@@ -160,6 +182,25 @@ Rectangle {
         onFinished: showNextNotification()
     }
 
+    // Sous le pointeur, elle reste ; un clic la déclenche (action « default »)
+    HoverHandler {
+        id: hover
+
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+        onHoveredChanged: {
+            if (hovered)
+                hideTimer.stop()
+            else if (root.notificationActive && root.opacity > 0)
+                hideTimer.restart()
+        }
+    }
+
+    MouseArea {
+        anchors.fill: parent
+        cursorShape: root.hasDefault ? Qt.PointingHandCursor : Qt.ArrowCursor
+        onClicked: root.activate()
+    }
+
     Row {
         id: pillRow
 
@@ -168,8 +209,10 @@ Rectangle {
         x: 18
         spacing: 10
 
-        // La largeur laissée au texte, une fois le point et les marges ôtés
+        // La largeur laissée au texte, une fois le point, les boutons et les
+        // marges ôtés
         readonly property int room: root.maximumWidth - 54
+            - (pillActions.visible ? pillActions.width + 10 : 0)
 
         // Le point lumineux de la maquette (halo de 12 px)
         Item {
@@ -213,6 +256,15 @@ Rectangle {
             text: root.body.replace(/\s+/g, " ")
             color: root.mutedColor
             font { family: "Ubuntu"; pixelSize: 15 }
+        }
+        NotificationActions {
+            id: pillActions
+
+            anchors.verticalCenter: parent.verticalCenter
+            notificationId: root.notificationId
+            actions: root.actions
+            textColor: root.textColor
+            onInvoked: root.leave()
         }
     }
 
@@ -271,6 +323,17 @@ Rectangle {
             font.pixelSize: 10
 
             wrapMode: Text.Wrap
+        }
+
+        NotificationActions {
+            id: actionButtons
+
+            Layout.topMargin: 6
+            Layout.bottomMargin: 2
+            notificationId: root.notificationId
+            actions: root.actions
+            textColor: root.textColor
+            onInvoked: root.leave()
         }
     }
 }

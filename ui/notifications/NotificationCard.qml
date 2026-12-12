@@ -16,6 +16,10 @@ Rectangle {
 
     readonly property int urgency:
         notification.urgency !== undefined ? notification.urgency : 1
+    readonly property var actions:
+        notification.actions !== undefined ? notification.actions : []
+    // Un clic sur la carte : l'action « default » de l'application
+    readonly property bool hasDefault: actions.indexOf("default") % 2 === 0
 
     height: content.implicitHeight + 24
 
@@ -98,14 +102,23 @@ Rectangle {
             font.pixelSize: 11
             elide: Text.ElideRight
         }
+
+        NotificationActions {
+            Layout.topMargin: 4
+            notificationId: card.notification.id
+            actions: card.actions
+        }
     }
 
     MouseArea {
         id: hover
 
         anchors.fill: parent
+        z: -1
         hoverEnabled: true
-        acceptedButtons: Qt.NoButton
+        acceptedButtons: card.hasDefault ? Qt.LeftButton : Qt.NoButton
+        cursorShape: card.hasDefault ? Qt.PointingHandCursor : Qt.ArrowCursor
+        onClicked: NotificationManager.invokeAction(card.notification.id, "default")
     }
 
     // Retirer

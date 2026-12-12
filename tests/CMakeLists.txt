@@ -452,3 +452,33 @@ add_executable(tst_notifications tst_notifications.cpp
 target_include_directories(tst_notifications PRIVATE ${PROJECT_SOURCE_DIR}/src)
 target_link_libraries(tst_notifications PRIVATE Qt6::Test Qt6::DBus)
 add_test(NAME notifications COMMAND dbus-run-session -- $<TARGET_FILE:tst_notifications>)
+
+# Interface : la vraie barre « Demande » avec de faux objets du bureau
+# (askbar/fakes.h) ; les cas sont dans askbar/tst_askbar.qml
+find_package(Qt6 REQUIRED COMPONENTS QuickTest)
+set(askbar_ui
+    ${PROJECT_SOURCE_DIR}/ui/AskBar.qml
+    ${PROJECT_SOURCE_DIR}/ui/ShellButton.qml
+    ${PROJECT_SOURCE_DIR}/ui/panel/PanelButton.qml
+    ${PROJECT_SOURCE_DIR}/ui/launcher/AppTile.qml
+)
+foreach(file IN LISTS askbar_ui)
+    get_filename_component(name ${file} NAME)
+    set_source_files_properties(${file} PROPERTIES QT_RESOURCE_ALIAS ${name})
+endforeach()
+qt_add_executable(tst_askbar askbar/tst_askbar.cpp)
+qt_add_qml_module(tst_askbar
+    URI NashiUI
+    VERSION 1.0
+    OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/askbar/NashiUI
+    QML_FILES ${askbar_ui}
+    SOURCES askbar/fakes.h askbar/fakes.cpp
+)
+target_include_directories(tst_askbar PRIVATE ${PROJECT_SOURCE_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR}/askbar)
+target_link_libraries(tst_askbar PRIVATE
+    nashi-core nashi-intents nashi-kit nashi-kitplugin
+    Qt6::QuickTest Qt6::Quick Qt6::QuickControls2
+)
+target_compile_definitions(tst_askbar PRIVATE QUICK_TEST_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/askbar")
+add_test(NAME askbar COMMAND tst_askbar)
+set_tests_properties(askbar PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_CONTROLS_STYLE=Basic" TIMEOUT 120)

@@ -5,6 +5,7 @@
 #include "systemcapabilities.h"
 
 #include <QDir>
+#include <QProcess>
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
@@ -349,6 +350,106 @@ private slots:
         const ActionResult many = core.run({ u"terminal.open"_s, u"src"_s });
         QCOMPARE(many.choices.size(), 2);
         QCOMPARE(many.choiceKind, u"terminal.path"_s);
+    }
+
+    void a_failed_step_stops_the_rest()
+    {
+        NashiCore core(&m_engine);
+        fill(core);
+        Capability failing = capability(u"apps"_s, { u"app.open"_s });
+        failing.run = [this](const Intent &intent) {
+            m_done.append(intent.kind + u':' + intent.value);
+            ActionResult result { u"introuvable"_s };
+            result.failed = true;
+            return result;
+        };
+        core.add(failing);
+        const QVariantMap answer = core.ask(u"ouvre Steam et mets le volume à 30"_s);
+        QCOMPARE(m_done, QStringList { u"app.open:Steam"_s });
+        QVERIFY(answer.value(u"failed"_s).toBool());
+        QVERIFY(answer.value(u"reply"_s).toString().contains(u"arrête"_s));
+    }
+
+    void steps_after_a_question_wait_for_the_yes()
+    {
+        NashiCore core(&m_engine);
+        fill(core);
+        // « redémarre » attend un oui : le volume d'après aussi
+        QVariantMap answer = core.ask(u"redémarre et mets le volume à 30"_s);
+        QVERIFY(answer.value(u"awaiting"_s).toBool());
+        QVERIFY(m_done.isEmpty());
+        answer = core.ask(u"oui"_s);
+        QCOMPARE(m_done, (QStringList { u"session.reboot:"_s, u"volume:30"_s }));
+        // Un non abandonne tout
+        m_done.clear();
+        core.ask(u"redémarre et mets le volume à 30"_s);
+        core.ask(u"non"_s);
+        QVERIFY(m_done.isEmpty());
+    }
+
+    void close_all_keeps_what_is_asked_and_waits_for_a_yes()
+    {
+        NashiCore core(&m_engine);
+        QStringList closed;
+        SystemCapabilities::Controls controls;
+        controls.windows = [] {
+            return QVariantList {
+                QVariantMap { { u"desktopFileName"_s, u"netflix"_s }, { u"title"_s, u"Netflix"_s } },
+                QVariantMap { { u"desktopFileName"_s, u"discord"_s }, { u"title"_s, u"Discord"_s } },
+                QVariantMap { { u"desktopFileName"_s, u"steam"_s }, { u"title"_s, u"Steam"_s } },
+                QVariantMap { { u"desktopFileName"_s, u"org.nashi.Desktop"_s }, { u"title"_s, u"Nashi"_s } },
+            };
+        };
+        controls.closeWindows = [&closed](const QString &id) {
+            closed.append(id);
+            return 1;
+        };
+        SystemCapabilities system(controls);
+        system.registerIn(core);
+
+        QVariantMap answer = core.ask(u"ferme tout et garde Netflix"_s);
+        QVERIFY(answer.value(u"awaiting"_s).toBool());
+        QVERIFY(closed.isEmpty());
+        QVERIFY(answer.value(u"reply"_s).toString().contains(u"Discord"_s));
+        QVERIFY(!answer.value(u"reply"_s).toString().contains(u"Netflix"_s));
+        core.ask(u"oui"_s);
+        QCOMPARE(closed, (QStringList { u"discord"_s, u"steam"_s }));
+    }
+
+    void quitting_an_app_ends_its_processes_and_children()
+    {
+        QProcess parent;
+        parent.start(u"sh"_s, { u"-c"_s, u"sleep 60 & wait"_s });
+        QVERIFY(parent.waitForStarted());
+        QTest::qWait(300);
+
+        NashiCore core(&m_engine);
+        SystemCapabilities::Controls controls;
+        const qint64 pid = parent.processId();
+        controls.windows = [pid] {
+            return QVariantList { QVariantMap { { u"desktopFileName"_s, u"fakeapp"_s },
+                { u"title"_s, u"FakeApp"_s }, { u"pid"_s, QString::number(pid) } } };
+        };
+        SystemCapabilities system(controls);
+        system.registerIn(core);
+
+        QVERIFY(core.run({ u"app.quit"_s, u"fakeapp"_s }).confirm);
+        QVERIFY(!core.runConfirmed({ u"app.quit"_s, u"fakeapp"_s }).failed);
+        QVERIFY(parent.waitForFinished(3000));
+        QVERIFY(core.runConfirmed({ u"app.quit"_s, u"inconnue"_s }).failed);
+    }
+
+    void the_previous_app_is_found_from_the_context()
+    {
+        NashiCore core(&m_engine);
+        core.add(capability(u"apps"_s, { u"app.open"_s, u"spatial."_s }));
+        core.run({ u"app.open"_s, u"Netflix"_s });
+        Intent focus { u"spatial.focus"_s, u"@previous"_s };
+        QVERIFY(core.resolve(&focus));
+        QCOMPARE(focus.value, u"Netflix"_s);
+        NashiCore empty(&m_engine);
+        Intent none { u"spatial.focus"_s, u"@previous"_s };
+        QVERIFY(!empty.resolve(&none));
     }
 
     void capabilities_are_listed_and_replaced_by_id()

@@ -19,6 +19,9 @@ const QSet<QString> BarKinds {
     u"spatial.list"_s
 };
 
+// Valeur d'une demande qui désigne l'application de la précédente (« dessus »)
+const QString PreviousValue = u"@previous"_s;
+
 // Une phrase plus longue n'est pas une commande
 constexpr int MaxLength = 200;
 
@@ -212,16 +215,31 @@ QList<Intent> IntentEngine::understand(const QString &text) const
     const bool reminder = match(strip(parts.first()), &first) && first.kind == "reminder"_L1;
 
     if (parts.size() > 1 && !reminder) {
+        // Le verbe se reporte : « ouvre Editor et Terminal », « ferme Steam et Discord »
+        static const QSet<QString> carried {
+            u"app.open"_s, u"app.close"_s, u"spatial.dormant"_s, u"spatial.restore"_s
+        };
         QList<Intent> intents;
         for (const QString &part : std::as_const(parts)) {
             const QString clean = strip(part);
             Intent intent;
-            // Le verbe se reporte : « ouvre Editor et Terminal »
             if (!match(clean, &intent)) {
-                if (intents.isEmpty() || intents.last().kind != "app.open"_L1 || clean.isEmpty()
+                if (intents.isEmpty() || !carried.contains(intents.last().kind) || clean.isEmpty()
                     || clean.count(u' ') > 2)
                     break;
-                intent = { u"app.open"_s, clean, false };
+                intent = { intents.last().kind, clean, false };
+            }
+            // « mets le focus dessus », « arrête ses processus » : l'application
+            // de la demande d'avant
+            if (intent.value == PreviousValue) {
+                QString subject;
+                for (auto at = intents.crbegin(); at != intents.crend() && subject.isEmpty(); ++at) {
+                    if (at->kind.startsWith(u"app."_s) || at->kind.startsWith(u"spatial."_s))
+                        subject = at->value;
+                }
+                if (subject.isEmpty() || subject == PreviousValue)
+                    break;
+                intent.value = subject;
             }
             intents.append(intent);
         }

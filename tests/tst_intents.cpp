@@ -108,6 +108,18 @@ private slots:
         QTest::newRow("mon dossier dans le terminal") << u"ouvre mon dossier downloads dans le terminal"_s << u"terminal.open:downloads"_s;
         QTest::newRow("dossier nommé") << u"Ouvre le dossier nashi_os dans le terminal"_s << u"terminal.open:nashi_os"_s;
         QTest::newRow("terminal dans") << u"ouvre le terminal dans documents"_s << u"terminal.open:documents"_s;
+        QTest::newRow("tout fermer") << u"ferme tout"_s << u"app.closeall:"_s;
+        QTest::newRow("tout fermer sauf") << u"Ferme tout et garde Netflix"_s << u"app.closeall:Netflix"_s;
+        QTest::newRow("tout fermer sauf deux") << u"ferme tout sauf Discord et Steam"_s << u"app.closeall:Discord et Steam"_s;
+        QTest::newRow("fermer deux") << u"ferme Steam et Discord"_s << u"app.close:Steam app.close:Discord"_s;
+        QTest::newRow("fermer et arrêter") << u"Ferme Discord et arrête ses processus"_s
+            << u"app.close:Discord app.quit:Discord"_s;
+        QTest::newRow("processus d'une application") << u"arrête les processus de Discord"_s << u"app.quit:Discord"_s;
+        QTest::newRow("ouvrir et focus") << u"Ouvre Netflix et mets le focus dessus"_s
+            << u"app.open:Netflix spatial.focus:Netflix"_s;
+        QTest::newRow("trois ouvertures") << u"Ouvre YouTube, Wikipédia et OMG! Ubuntu!"_s
+            << u"app.open:YouTube app.open:Wikipédia app.open:OMG! Ubuntu"_s;
+        QTest::newRow("focus dessus seul") << u"mets le focus dessus"_s << u"spatial.focus:@previous"_s;
         QTest::newRow("annuler") << u"annule"_s << u"undo:"_s;
         QTest::newRow("annuler ça") << u"annule ça"_s << u"undo:"_s;
         QTest::newRow("défaire") << u"défais"_s << u"undo:"_s;

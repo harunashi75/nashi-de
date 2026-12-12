@@ -76,6 +76,16 @@ private:
     ActionResult files(const Intent &intent);
     ActionResult apps(const Intent &intent);
     ActionResult capture(const Intent &intent);
+    // « ferme tout et garde Netflix », « arrête les processus de Discord »
+    struct RunningApp {
+        QString id;
+        QString name;
+        QList<qint64> pids;
+    };
+    QList<RunningApp> runningApps() const;
+    QList<RunningApp> appsToClose(const QString &keep) const;
+    ActionResult closeAll(const Intent &intent);
+    ActionResult quitProcesses(const Intent &intent);
     ActionResult clock(const Intent &intent);
     ActionResult openApplication(const QString &name);
     ActionResult launch(const QString &desktopId);

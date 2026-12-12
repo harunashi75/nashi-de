@@ -21,6 +21,10 @@
 #include <QFileInfo>
 #include <QLocale>
 #include <QProcess>
+#include <QRegularExpression>
+#include <QFile>
+#include <csignal>
+#include <unistd.h>
 #include <QTimer>
 #include <QStandardPaths>
 #include <QUrl>
@@ -155,6 +159,26 @@ void SystemCapabilities::registerIn(NashiCore &core)
     };
     session.run = [this](const Intent &intent) { return this->session(intent); };
     core.add(session);
+
+    // Fermer tout, ou arrêter les processus d'une application, ne part jamais
+    // sans un oui
+    Capability bulk;
+    bulk.id = u"system.bulk"_s;
+    bulk.title = tr("Fermer plusieurs applications");
+    bulk.kinds = { u"app.closeall"_s, u"app.quit"_s };
+    bulk.sensitive = { u"app.closeall"_s, u"app.quit"_s };
+    bulk.question = [this](const Intent &intent) {
+        if (intent.kind == "app.quit"_L1)
+            return tr("Arrêter tous les processus de « %1 » ? (oui / non)").arg(intent.value);
+        QStringList names;
+        for (const RunningApp &app : appsToClose(intent.value))
+            names.append(app.name);
+        return names.isEmpty() ? QString() : tr("Fermer %1 ? (oui / non)").arg(names.join(u", "_s));
+    };
+    bulk.run = [this](const Intent &intent) {
+        return intent.kind == "app.quit"_L1 ? quitProcesses(intent) : closeAll(intent);
+    };
+    core.add(bulk);
 
     if (const Capability *apps = core.find(u"app.close"_s)) {
         Capability closing = *apps;
@@ -767,6 +791,187 @@ ActionResult SystemCapabilities::startTerminal(const QString &path)
     if (!started)
         return failure(tr("Nashi Terminal est introuvable."));
     return { tr("J’ouvre le terminal dans %1.").arg(homeRelative(path)), {}, true };
+}
+
+namespace {
+
+// Ce que le bureau ne ferme jamais en bloc : lui-même et sa session
+bool isShell(const QString &desktopId)
+{
+    const QString id = desktopId.toLower();
+    return id.isEmpty() || id.startsWith(u"org.nashi.desktop"_s) || id.startsWith(u"org.nashi.session"_s)
+        || id.startsWith(u"org.nashi.greeter"_s) || id.startsWith(u"org.nashi.lockscreen"_s);
+}
+
+// « Netflix et Discord », « Netflix, Discord » : les noms à garder
+QStringList splitNames(const QString &text)
+{
+    static const QRegularExpression separator(uR"(\s*(?:,|\bet\b|\band\b|&)\s*)"_s,
+        QRegularExpression::CaseInsensitiveOption);
+    QStringList names;
+    for (const QString &name : text.split(separator, Qt::SkipEmptyParts)) {
+        if (!name.trimmed().isEmpty())
+            names.append(name.trimmed());
+    }
+    return names;
+}
+
+// Heure de démarrage du processus, pour ne pas viser un autre qui reprendrait
+// le même numéro. 0 s'il n'existe plus
+quint64 startTime(qint64 pid)
+{
+    QFile stat(u"/proc/%1/stat"_s.arg(pid));
+    if (!stat.open(QIODevice::ReadOnly))
+        return 0;
+    const QByteArray data = stat.readAll();
+    // Le nom (2e champ) est entre parenthèses et peut contenir des espaces
+    const qsizetype close = data.lastIndexOf(')');
+    if (close < 0)
+        return 0;
+    const QList<QByteArray> fields = data.mid(close + 2).split(' ');
+    return fields.size() > 19 ? fields.at(19).toULongLong() : 0;
+}
+
+qint64 parentOf(qint64 pid)
+{
+    QFile stat(u"/proc/%1/stat"_s.arg(pid));
+    if (!stat.open(QIODevice::ReadOnly))
+        return 0;
+    const QByteArray data = stat.readAll();
+    const qsizetype close = data.lastIndexOf(')');
+    const QList<QByteArray> fields = data.mid(close + 2).split(' ');
+    return fields.size() > 1 ? fields.at(1).toLongLong() : 0;
+}
+
+// Le processus et tout ce qu'il a lancé
+QList<qint64> processTree(qint64 root)
+{
+    QHash<qint64, QList<qint64>> children;
+    const QStringList entries = QDir(u"/proc"_s).entryList(QDir::Dirs | QDir::NoDotAndDotDot);
+    for (const QString &entry : entries) {
+        bool number = false;
+        const qint64 pid = entry.toLongLong(&number);
+        if (number)
+            children[parentOf(pid)].append(pid);
+    }
+    QList<qint64> tree { root };
+    for (qsizetype at = 0; at < tree.size(); ++at)
+        tree.append(children.value(tree.at(at)));
+    return tree;
+}
+
+}
+
+// Les applications qui ont une fenêtre, sans le bureau
+QList<SystemCapabilities::RunningApp> SystemCapabilities::runningApps() const
+{
+    QList<RunningApp> apps;
+    if (!m_controls.windows)
+        return apps;
+    for (const QVariant &entry : m_controls.windows()) {
+        const QVariantMap window = entry.toMap();
+        const QString id = window.value(u"desktopFileName"_s).toString();
+        if (isShell(id))
+            continue;
+        RunningApp *app = nullptr;
+        for (RunningApp &known : apps) {
+            if (known.id.compare(id, Qt::CaseInsensitive) == 0)
+                app = &known;
+        }
+        if (!app) {
+            const KService::Ptr service = KService::serviceByDesktopName(id);
+            const QString title = window.value(u"title"_s).toString();
+            RunningApp created;
+            created.id = id;
+            created.name = service ? service->name() : (title.isEmpty() ? id : title);
+            apps.append(created);
+            app = &apps.last();
+        }
+        const qint64 pid = window.value(u"pid"_s).toLongLong();
+        if (pid > 1 && !app->pids.contains(pid))
+            app->pids.append(pid);
+    }
+    return apps;
+}
+
+// Tout sauf ce qu'on garde (« netflix et discord »)
+QList<SystemCapabilities::RunningApp> SystemCapabilities::appsToClose(const QString &keep) const
+{
+    const QStringList keepNames = splitNames(keep);
+    QList<RunningApp> result;
+    for (const RunningApp &app : runningApps()) {
+        bool kept = false;
+        for (const QString &name : keepNames) {
+            const QString wanted = IntentEngine::fold(name);
+            bool match = IntentEngine::fold(app.name).contains(wanted) || IntentEngine::fold(app.id).contains(wanted);
+            for (const KService::Ptr &service : matching(name))
+                match = match || service->desktopEntryName().compare(app.id, Qt::CaseInsensitive) == 0;
+            kept = kept || match;
+        }
+        if (!kept)
+            result.append(app);
+    }
+    return result;
+}
+
+ActionResult SystemCapabilities::closeAll(const Intent &intent)
+{
+    if (!m_controls.closeWindows)
+        return failure(tr("Le bureau Nashi ne répond pas : je ne vois pas les fenêtres."));
+    const QList<RunningApp> apps = appsToClose(intent.value);
+    if (apps.isEmpty())
+        return failure(tr("Il n’y a rien à fermer."));
+    QStringList names;
+    for (const RunningApp &app : apps) {
+        m_controls.closeWindows(app.id);
+        names.append(app.name);
+    }
+    return { tr("Je ferme %1.").arg(names.join(u", "_s)) };
+}
+
+ActionResult SystemCapabilities::quitProcesses(const Intent &intent)
+{
+    const QString wanted = IntentEngine::fold(intent.value);
+    QList<qint64> roots;
+    QStringList names;
+    QStringList ids;
+    for (const KService::Ptr &service : matching(intent.value))
+        ids.append(service->desktopEntryName());
+    for (const RunningApp &app : runningApps()) {
+        const bool match = ids.contains(app.id, Qt::CaseInsensitive)
+            || IntentEngine::fold(app.name).contains(wanted) || IntentEngine::fold(app.id).contains(wanted);
+        if (!match)
+            continue;
+        names.append(app.name);
+        roots.append(app.pids);
+    }
+    if (roots.isEmpty())
+        return failure(tr("Je ne vois pas « %1 » parmi les applications ouvertes.").arg(intent.value));
+
+    // Le processus et ses enfants, jamais le bureau ni ce qui le porte
+    QList<std::pair<qint64, quint64>> targets;
+    const qint64 self = getpid();
+    QSet<qint64> protectedPids { self };
+    for (qint64 up = parentOf(self); up > 1 && !protectedPids.contains(up); up = parentOf(up))
+        protectedPids.insert(up);
+    for (const qint64 root : std::as_const(roots)) {
+        for (const qint64 pid : processTree(root)) {
+            if (pid > 1 && !protectedPids.contains(pid))
+                targets.append({ pid, startTime(pid) });
+        }
+    }
+    if (targets.isEmpty())
+        return failure(tr("Je ne peux pas arrêter ces processus."));
+    for (const auto &[pid, started] : std::as_const(targets))
+        ::kill(static_cast<pid_t>(pid), SIGTERM);
+    // Ceux qui ne répondent pas à la demande polie sont arrêtés ensuite
+    QTimer::singleShot(2500, [targets] {
+        for (const auto &[pid, started] : targets) {
+            if (started != 0 && startTime(pid) == started)
+                ::kill(static_cast<pid_t>(pid), SIGKILL);
+        }
+    });
+    return { tr("J’arrête les processus de %1.").arg(names.join(u", "_s)) };
 }
 
 ActionResult SystemCapabilities::openFile(const QString &name)

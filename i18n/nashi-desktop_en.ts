@@ -811,6 +811,14 @@
         <source>Ouvrir %1 dans le terminal</source>
         <translation>Open %1 in the terminal</translation>
     </message>
+    <message>
+        <source>Arrêter les processus de %1</source>
+        <translation>Stop the processes of %1</translation>
+    </message>
+    <message>
+        <source>Tout fermer</source>
+        <translation>Close everything</translation>
+    </message>
 </context>
 <context>
     <name>AskStrip</name>
@@ -3473,6 +3481,30 @@
         <source>J’ouvre le terminal dans %1.</source>
         <translation>Opening the terminal in %1.</translation>
     </message>
+    <message>
+        <source>Fermer plusieurs applications</source>
+        <translation>Close several applications</translation>
+    </message>
+    <message>
+        <source>Arrêter tous les processus de « %1 » ? (oui / non)</source>
+        <translation>Stop all processes of “%1”? (yes / no)</translation>
+    </message>
+    <message>
+        <source>Fermer %1 ? (oui / non)</source>
+        <translation>Close %1? (yes / no)</translation>
+    </message>
+    <message>
+        <source>Il n’y a rien à fermer.</source>
+        <translation>There is nothing to close.</translation>
+    </message>
+    <message>
+        <source>Je ne peux pas arrêter ces processus.</source>
+        <translation>I can't stop these processes.</translation>
+    </message>
+    <message>
+        <source>J’arrête les processus de %1.</source>
+        <translation>Stopping the processes of %1.</translation>
+    </message>
 </context>
 <context>
     <name>DesktopCapabilities</name>
@@ -3622,6 +3654,10 @@
     <message>
         <source>C’est annulé. %1</source>
         <translation>Undone. %1</translation>
+    </message>
+    <message>
+        <source>Je m’arrête là.</source>
+        <translation>I'll stop there.</translation>
     </message>
 </context>
 </TS>

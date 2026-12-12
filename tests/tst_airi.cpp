@@ -93,6 +93,29 @@ private slots:
         QVERIFY(QDir(dir.path() + u"/sessions"_s).isEmpty());
     }
 
+    void sequences()
+    {
+        QTemporaryDir dir;
+        FakeActions actions;
+        Assistant airi(dir.path(), &actions);
+
+        // La suite attend le oui de ce qui demande confirmation
+        const QString id = airi.send({}, u"redémarre et mets le volume à 30"_s);
+        QVERIFY(actions.done.isEmpty());
+        airi.send(id, u"oui"_s);
+        QCOMPARE(actions.done, (QStringList { u"session.reboot:"_s, u"volume:30"_s }));
+        actions.done.clear();
+
+        // « dessus » : l'application de la demande d'avant, dans la phrase
+        airi.send(id, u"ouvre Netflix et mets le focus dessus"_s);
+        QCOMPARE(actions.done, (QStringList { u"app.open:Netflix"_s, u"spatial.focus:Netflix"_s }));
+        actions.done.clear();
+        // … ou dans la conversation
+        airi.send(id, u"ouvre Steam"_s);
+        airi.send(id, u"mets le focus dessus"_s);
+        QCOMPARE(actions.done, (QStringList { u"app.open:Steam"_s, u"spatial.focus:Steam"_s }));
+    }
+
     void requests()
     {
         QTemporaryDir dir;

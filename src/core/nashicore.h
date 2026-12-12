@@ -40,6 +40,9 @@ public:
     // « encore » et « mets plutôt 40 » deviennent la demande précédente. Faux
     // si rien ne s'y rapporte ; les autres demandes restent telles quelles
     bool resolve(Intent *intent) override;
+    // La question à poser avant d'exécuter cette demande, vide si elle n'en
+    // demande pas
+    QString confirmationFor(const Intent &intent) const;
     // Défait la dernière action qui peut l'être
     ActionResult undo();
     // Ce qui serait défait (sa réponse d'origine), vide s'il n'y a rien

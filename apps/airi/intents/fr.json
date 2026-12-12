@@ -292,6 +292,26 @@
      "raw": true
   },
   {
+   "kind": "app.closeall",
+   "pattern": "(?:ferme[rz]?|quitte[rz]?|termine[rz]?) +(?:tout|toutes? les (?:applications|applis|apps|fenetres)|tout le monde)(?: +(?:sauf|excepte|et garde|et gardes|et laisse|en gardant|mais garde|mais laisse) +(?:(?:{the}) +|l')?(?P<value>.+))?",
+   "raw": true
+  },
+  {
+   "kind": "app.quit",
+   "pattern": "(?:arrete[rz]?|tue[rz]?|stoppe[rz]?|termine[rz]?|kill) +(?:(?:ses|leurs) +(?:processus|process)|le +processus|-le)|tue-le|kill-le",
+   "value": "@previous"
+  },
+  {
+   "kind": "app.quit",
+   "pattern": "(?:arrete[rz]?|tue[rz]?|stoppe[rz]?|termine[rz]?|kill) +(?:les +)?(?:processus|process) +(?:(?:de +l'|de +la +|de +|du +|d')?)(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "spatial.focus",
+   "pattern": "(?:mets?|mettre|passe[rz]?) +(?:(?:le|en) +)?(?:focus|focalise)(?: +(?:dessus|sur (?:lui|elle|ca)))?|(?:concentre[- ](?:toi|moi)|focus|agrandis|agrandir) +(?:dessus|sur (?:lui|elle|ca))|agrandis[- ]le",
+   "value": "@previous"
+  },
+  {
    "kind": "spatial.on",
    "pattern": "(?:active[rz]?|allume[rz]?|lance[rz]?) +(?:nashi +)?spatial"
   },

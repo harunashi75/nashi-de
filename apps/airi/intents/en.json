@@ -268,6 +268,26 @@
      "raw": true
   },
   {
+   "kind": "app.closeall",
+   "pattern": "(?:close|quit) +(?:everything|all(?: +(?:apps|applications|windows))?)(?: +(?:except|but keep|and keep|keeping) +(?:the +)?(?P<value>.+))?",
+   "raw": true
+  },
+  {
+   "kind": "app.quit",
+   "pattern": "(?:stop|kill|end|terminate) +(?:its|their) +(?:processes|process)|kill it",
+   "value": "@previous"
+  },
+  {
+   "kind": "app.quit",
+   "pattern": "(?:stop|kill|end|terminate) +(?:the +)?(?:processes|process) +(?:of +)?(?:the +)?(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "spatial.focus",
+   "pattern": "(?:give|put|set|make) +(?:it +)?(?:the +)?focus(?: +on +it)?|focus +(?:on +)?it|focus on that",
+   "value": "@previous"
+  },
+  {
    "kind": "spatial.on",
    "pattern": "(?:enable|turn on|start) +(?:nashi +)?spatial"
   },

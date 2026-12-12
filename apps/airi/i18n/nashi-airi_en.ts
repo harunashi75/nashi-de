@@ -296,6 +296,10 @@
         <source>Sauvegarde impossible : %1</source>
         <translation>Could not save: %1</translation>
     </message>
+    <message>
+        <source>Je m’arrête là.</source>
+        <translation>I'll stop there.</translation>
+    </message>
 </context>
 <context>
     <name>Main</name>

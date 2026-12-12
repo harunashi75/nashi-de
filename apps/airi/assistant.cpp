@@ -175,7 +175,20 @@ QString Assistant::reply(const QString &session, const QString &text)
 
     QStringList answers;
     bool flourished = false;
-    for (Intent intent : std::as_const(intents)) {
+    // Ce qui agit sur le système, par opposition à la conversation
+    const auto acts = [](const Intent &intent) {
+        return intent.kind != "greet"_L1 && intent.kind != "thanks"_L1 && !intent.kind.startsWith("talk."_L1)
+            && !intent.kind.startsWith("reminder"_L1) && !intent.kind.startsWith("again"_L1)
+            && intent.kind != "workspace.prepare"_L1;
+    };
+    for (qsizetype at = 0; at < intents.size(); ++at) {
+        Intent intent = intents.at(at);
+        // Une question attend un oui : la suite attend avec elle, pour que
+        // « ferme tout et ouvre Steam » n'ouvre pas Steam avant
+        if (m_pending.session == session && !m_pending.confirm.isEmpty() && acts(intent)) {
+            m_pending.confirm.append(intent);
+            continue;
+        }
         // La conversation : une phrase, rien à faire sur le système
         if (intent.kind == "greet"_L1 || intent.kind == "thanks"_L1) {
             answers.append(m_voice.say(intent.kind, self));
@@ -192,6 +205,20 @@ QString Assistant::reply(const QString &session, const QString &text)
         }
 
         // « encore », « mets plutôt 40 » : la demande précédente
+        // « mets le focus dessus » : l'application de la demande d'avant
+        if (intent.value == "@previous"_L1) {
+            Intent shared = intent;
+            if (m_actions && m_actions->resolve(&shared) && shared.value != "@previous"_L1) {
+                intent = shared;
+            } else if (m_last.first == session && !m_last.second.value.isEmpty()
+                       && (m_last.second.kind.startsWith("app."_L1) || m_last.second.kind.startsWith("spatial."_L1))) {
+                intent.value = m_last.second.value;
+            } else {
+                answers.append(tr("Je ne sais pas à quoi tu fais référence."));
+                continue;
+            }
+        }
+
         // Nashi Core garde la dernière demande, que la barre ou Airi l'ait faite
         Intent shared = intent;
         if ((intent.kind == "again"_L1 || intent.kind == "again.value"_L1) && m_actions
@@ -247,6 +274,12 @@ QString Assistant::reply(const QString &session, const QString &text)
             answers.append(flourished ? extra + u' ' + answer : answer);
         } else {
             answers.append(answer);
+        }
+        // Une étape manquée : la suite n'a plus de sens
+        if (failed) {
+            if (at + 1 < intents.size())
+                answers.append(tr("Je m’arrête là."));
+            break;
         }
     }
     return answers.join(u'\n');

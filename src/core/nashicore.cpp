@@ -93,8 +93,23 @@ ActionResult NashiCore::undo()
     return { tr("C’est annulé. %1").arg(result.message), {}, result.opened };
 }
 
+QString NashiCore::confirmationFor(const Intent &intent) const
+{
+    const Capability *capability = find(intent.kind);
+    return capability && capability->needsConfirmation(intent) ? question(*capability, intent) : QString();
+}
+
 bool NashiCore::resolve(Intent *intent)
 {
+    // « mets le focus dessus » : l'application de la demande précédente
+    if (intent->value == "@previous"_L1) {
+        if (!m_last.kind.startsWith("app."_L1) && !m_last.kind.startsWith("spatial."_L1))
+            return false;
+        if (m_last.value.isEmpty() || m_last.value == "@previous"_L1)
+            return false;
+        intent->value = m_last.value;
+        return true;
+    }
     if (intent->kind != "again"_L1 && intent->kind != "again.value"_L1)
         return true;
     const QString last = m_last.kind.section(u'.', 0, 0);
@@ -206,18 +221,36 @@ QVariantMap NashiCore::runIntents(const QList<Intent> &intents)
     bool opened = false;
     bool failed = false;
     Pending pending;
-    for (const Intent &intent : intents) {
+    for (qsizetype at = 0; at < intents.size(); ++at) {
+        const Intent &intent = intents.at(at);
         const ActionResult result = execute(intent, false);
         opened = opened || result.opened;
         failed = failed || result.failed;
         lines.append(result.message);
         if (result.confirm) {
-            pending.confirm.append(intent);
-        } else if (!result.choices.isEmpty()) {
+            // Le reste attend lui aussi : « ferme tout et ouvre Steam » ne doit
+            // pas ouvrir Steam avant que tout soit fermé
+            for (qsizetype later = at; later < intents.size(); ++later) {
+                pending.confirm.append(intents.at(later));
+                if (later > at) {
+                    const QString asked = confirmationFor(intents.at(later));
+                    if (!asked.isEmpty())
+                        lines.append(asked);
+                }
+            }
+            break;
+        }
+        if (!result.choices.isEmpty()) {
             pending.choices = result.choices;
             pending.choiceKind = result.choiceKind;
             for (int i = 0; i < result.choices.size(); ++i)
                 lines.append(u"%1. %2"_s.arg(QString::number(i + 1), result.choices.at(i).second));
+        }
+        // Une étape manquée : la suite n'a plus de sens
+        if (result.failed) {
+            if (at + 1 < intents.size())
+                lines.append(tr("Je m’arrête là."));
+            break;
         }
     }
     setPending(pending);
@@ -242,11 +275,16 @@ QVariantMap NashiCore::answer(bool yes)
     QStringList lines;
     bool opened = false;
     bool failed = false;
-    for (const Intent &intent : pending.confirm) {
-        const ActionResult result = execute(intent, true);
+    for (qsizetype at = 0; at < pending.confirm.size(); ++at) {
+        const ActionResult result = execute(pending.confirm.at(at), true);
         opened = opened || result.opened;
         failed = failed || result.failed;
         lines.append(result.message);
+        if (result.failed) {
+            if (at + 1 < pending.confirm.size())
+                lines.append(tr("Je m’arrête là."));
+            break;
+        }
     }
     return { { u"understood"_s, true }, { u"reply"_s, lines.join(u'\n') },
              { u"awaiting"_s, false }, { u"opened"_s, opened }, { u"failed"_s, failed } };

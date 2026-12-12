@@ -82,8 +82,13 @@ lisible avec `git show 441ada2:ROADMAP.md`.
       « désactive Spatial » (se défait par « annule ») ; « montre mes
       surfaces » liste les surfaces et leur état, un clic ramène la surface au
       premier plan ; « réduis X », « agrandis X », « verrouille la disposition »
-      se défont par « annule ». À suivre : Pulse, permissions, puis Nashi Web
-      comme module
+      se défont par « annule » ; « ouvre downloads dans le terminal »
+- [ ] **[T]** Nashi Core, étape 5 : enchaîner plusieurs actions. « ferme tout et
+      garde Netflix » (liste ce qui sera fermé, demande un oui), « ferme
+      Discord et arrête ses processus » (le processus et ses enfants), « ouvre
+      Netflix et mets le focus dessus », « ferme Steam et Discord » ; une
+      étape qui échoue arrête la suite ; la suite d'une question attend le oui.
+      À suivre : Nashi Web (YouTube, Wikipédia…), voix, Pulse, permissions
 - [ ] **[T]** Réglages : modifier un raccourci, changer de méthode de saisie
 - [x] **[T]** Nouveaux raccourcis (Meta+Q, Meta+Entrée, Meta+E, Meta+I,
       Meta+↑/↓, Meta+Maj+1 à 9) et leur liste dans Réglages › Raccourcis —

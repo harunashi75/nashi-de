@@ -141,6 +141,18 @@ ColumnLayout {
         enabled: !LoginSettings.busy
 
         SettingRow {
+            title: qsTr("Écran de chargement")
+            description: qsTr("Airi et son souffle, le temps que le bureau se charge.")
+
+            NSwitch {
+                Accessible.name: qsTr("Écran de chargement")
+                checked: ThemeManager.sessionSplash
+                onToggled: value => ThemeManager.sessionSplash = value
+            }
+        }
+
+        SettingRow {
+            divider: true
             title: qsTr("Connexion automatique")
             description: qsTr("Ouvrir une session sans mot de passe au démarrage de l’ordinateur.")
             iconName: "preferences-system-login-symbolic"

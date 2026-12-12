@@ -469,6 +469,13 @@ int main(int argc, char *argv[])
 
     engine.loadFromModule("NashiUI", "Main");
 
+    // Les fenêtres sont là : l'écran de chargement (nashi-splash) s'efface
+    if (nashiSession && !engine.rootObjects().isEmpty()) {
+        QTimer::singleShot(0, &app, [] {
+            QDBusConnection::sessionBus().registerService(QStringLiteral("org.nashi.ShellReady"));
+        });
+    }
+
     if (engine.rootObjects().isEmpty())
         return EXIT_FAILURE;
 

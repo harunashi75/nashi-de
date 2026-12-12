@@ -401,6 +401,21 @@ void ThemeManager::setAiriNotifications(bool spoken)
     emit airiNotificationsChanged();
 }
 
+bool ThemeManager::sessionSplash() const
+{
+    return m_sessionSplash;
+}
+
+void ThemeManager::setSessionSplash(bool shown)
+{
+    if (m_sessionSplash == shown)
+        return;
+
+    m_sessionSplash = shown;
+    writePreference(QStringLiteral("session/splash"), shown);
+    emit sessionSplashChanged();
+}
+
 QString ThemeManager::airiPresence() const
 {
     return m_airiPresence;
@@ -595,6 +610,7 @@ void ThemeManager::reloadFromDisk()
     const bool oldDesktopClock = m_desktopClock;
     const bool oldAiriAvatar = m_airiAvatar;
     const bool oldAiriNotifications = m_airiNotifications;
+    const bool oldSessionSplash = m_sessionSplash;
     const QString oldAiriPresence = m_airiPresence;
     const bool oldSpatial = m_spatial;
     const QString oldBottomStyle = m_bottomStyle;
@@ -639,6 +655,8 @@ void ThemeManager::reloadFromDisk()
         emit airiAvatarChanged();
     if (m_airiNotifications != oldAiriNotifications)
         emit airiNotificationsChanged();
+    if (m_sessionSplash != oldSessionSplash)
+        emit sessionSplashChanged();
     if (m_airiPresence != oldAiriPresence)
         emit airiPresenceChanged();
 
@@ -741,6 +759,7 @@ void ThemeManager::loadSettings()
     m_desktopClock = settings.value(QStringLiteral("desktop/clock"), true).toBool();
     m_airiAvatar = settings.value(QStringLiteral("airi/avatar"), true).toBool();
     m_airiNotifications = settings.value(QStringLiteral("airi/notifications"), true).toBool();
+    m_sessionSplash = settings.value(QStringLiteral("session/splash"), true).toBool();
     m_airiPresence = knownValue(settings.value(QStringLiteral("airi/presence")).toString(), airiPresences);
     m_bottomStyle = knownValue(settings.value(QStringLiteral("desktop/bottom")).toString(), bottomStyles);
     m_topStyle = knownValue(settings.value(QStringLiteral("desktop/top")).toString(), topStyles);

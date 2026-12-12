@@ -6,6 +6,10 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **New loading screen, the same from boot to desktop**: Airi, thinking, in
+  the middle of her breath, a large ring of living energy. It shows while the
+  computer starts and stops (live USB key included), then while the desktop
+  loads after login. The second one can be turned off in Settings › Startup.
 - **Vision is the default**, on the live system and after installing: dark
   theme, Vision panel, ask bar, Airi and Nashi Spatial are all on. The classic
   top bar, the dock and plain windows stay one click away in Settings.

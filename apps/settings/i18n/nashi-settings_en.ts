@@ -3908,116 +3908,127 @@ Sent by Nashi Settings</translation>
         <translation>The Nashi login screen is not installed (nashi-greeter-git package).</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="231"/>
+        <location filename="../qml/StartupPage.qml" line="243"/>
         <source>Fond Nashi.</source>
         <translation>Nashi background.</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="144"/>
-        <location filename="../qml/StartupPage.qml" line="149"/>
+        <location filename="../qml/StartupPage.qml" line="156"/>
+        <location filename="../qml/StartupPage.qml" line="161"/>
         <source>Connexion automatique</source>
         <translation>Automatic login</translation>
     </message>
     <message>
+        <location filename="../qml/StartupPage.qml" line="144"/>
+        <location filename="../qml/StartupPage.qml" line="148"/>
+        <source>Écran de chargement</source>
+        <translation>Loading screen</translation>
+    </message>
+    <message>
         <location filename="../qml/StartupPage.qml" line="145"/>
+        <source>Airi et son souffle, le temps que le bureau se charge.</source>
+        <translation>Airi and her breath, while the desktop loads.</translation>
+    </message>
+    <message>
+        <location filename="../qml/StartupPage.qml" line="157"/>
         <source>Ouvrir une session sans mot de passe au démarrage de l’ordinateur.</source>
         <translation>Log in without a password when the computer starts.</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="166"/>
+        <location filename="../qml/StartupPage.qml" line="178"/>
         <source>Compte</source>
         <translation>Account</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="169"/>
+        <location filename="../qml/StartupPage.qml" line="181"/>
         <source>Compte ouvert automatiquement</source>
         <translation>Account logged in automatically</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="180"/>
+        <location filename="../qml/StartupPage.qml" line="192"/>
         <source>Session</source>
         <translation>Session</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="183"/>
+        <location filename="../qml/StartupPage.qml" line="195"/>
         <source>Session ouverte automatiquement</source>
         <translation>Session opened automatically</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="193"/>
-        <location filename="../qml/StartupPage.qml" line="196"/>
+        <location filename="../qml/StartupPage.qml" line="205"/>
+        <location filename="../qml/StartupPage.qml" line="208"/>
         <source>Compte proposé</source>
         <translation>Suggested account</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="197"/>
+        <location filename="../qml/StartupPage.qml" line="209"/>
         <source>Le dernier utilisé</source>
         <translation>Last used</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="206"/>
-        <location filename="../qml/StartupPage.qml" line="209"/>
+        <location filename="../qml/StartupPage.qml" line="218"/>
+        <location filename="../qml/StartupPage.qml" line="221"/>
         <source>Session proposée</source>
         <translation>Suggested session</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="210"/>
+        <location filename="../qml/StartupPage.qml" line="222"/>
         <source>La dernière utilisée</source>
         <translation>Last used</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="219"/>
-        <location filename="../qml/StartupPage.qml" line="222"/>
+        <location filename="../qml/StartupPage.qml" line="231"/>
+        <location filename="../qml/StartupPage.qml" line="234"/>
         <source>Afficher l’horloge</source>
         <translation>Show the clock</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="230"/>
+        <location filename="../qml/StartupPage.qml" line="242"/>
         <source>Fond d’écran</source>
         <translation>Wallpaper</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="238"/>
+        <location filename="../qml/StartupPage.qml" line="250"/>
         <source>Fond du bureau</source>
         <translation>Desktop wallpaper</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="242"/>
+        <location filename="../qml/StartupPage.qml" line="254"/>
         <source>Image…</source>
         <translation>Image…</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="247"/>
+        <location filename="../qml/StartupPage.qml" line="259"/>
         <source>Par défaut</source>
         <translation>Default</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="263"/>
+        <location filename="../qml/StartupPage.qml" line="275"/>
         <source>Enregistrement…</source>
         <translation>Saving…</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="264"/>
+        <location filename="../qml/StartupPage.qml" line="276"/>
         <source>Le mot de passe d’un administrateur sera demandé pour enregistrer.</source>
         <translation>An administrator password will be required to save.</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="270"/>
+        <location filename="../qml/StartupPage.qml" line="282"/>
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="276"/>
+        <location filename="../qml/StartupPage.qml" line="288"/>
         <source>Appliquer</source>
         <translation>Apply</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="290"/>
+        <location filename="../qml/StartupPage.qml" line="302"/>
         <source>Fond de l’écran de connexion</source>
         <translation>Login screen background</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="300"/>
+        <location filename="../qml/StartupPage.qml" line="312"/>
         <source>Choisir un script</source>
         <translation>Choose a script</translation>
     </message>

@@ -89,6 +89,8 @@ class ThemeManager : public QObject
     Q_PROPERTY(bool airiAvatar READ airiAvatar WRITE setAiriAvatar NOTIFY airiAvatarChanged)
     // Airi dit les notifications dans une bulle (sinon : pastille en haut)
     Q_PROPERTY(bool airiNotifications READ airiNotifications WRITE setAiriNotifications NOTIFY airiNotificationsChanged)
+    // L'écran de chargement de la session (nashi-splash)
+    Q_PROPERTY(bool sessionSplash READ sessionSplash WRITE setSessionSplash NOTIFY sessionSplashChanged)
     // Ce qu'Airi dit d'elle-même : « silent », « discreet » ou « chatty »
     Q_PROPERTY(QString airiPresence READ airiPresence WRITE setAiriPresence NOTIFY airiPresenceChanged)
     // Bas de l'écran : "bar" (barre « Demande ») ou "dock"
@@ -157,6 +159,8 @@ public:
     void setAiriAvatar(bool visible);
     bool airiNotifications() const;
     void setAiriNotifications(bool spoken);
+    bool sessionSplash() const;
+    void setSessionSplash(bool shown);
     QString airiPresence() const;
     void setAiriPresence(const QString &presence);
     QString bottomStyle() const;
@@ -209,6 +213,7 @@ signals:
     void airiAvatarChanged();
     void airiNotificationsChanged();
     void airiPresenceChanged();
+    void sessionSplashChanged();
     void spatialChanged();
     void bottomStyleChanged();
     void topStyleChanged();
@@ -240,6 +245,7 @@ private:
     bool m_desktopClock = true;
     bool m_airiAvatar = true;
     bool m_airiNotifications = true;
+    bool m_sessionSplash = true;
     QString m_airiPresence = QStringLiteral("discreet");
     bool m_spatial = true;
     QString m_bottomStyle = QStringLiteral("bar");

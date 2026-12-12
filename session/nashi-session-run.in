@@ -43,6 +43,13 @@ GTK_USE_PORTAL XMODIFIERS XDG_CONFIG_DIRS XDG_DATA_DIRS QT_PLUGIN_PATH"
     fi
 fi
 
+# L'écran de chargement, d'ici à ce que le bureau soit prêt. Détaché : il
+# se ferme seul. NASHI_SPLASH vide : pas d'écran.
+NASHI_SPLASH="${NASHI_SPLASH-@NASHI_SPLASH_PATH@}"
+if [ -n "$NASHI_SPLASH" ] && [ -x "$NASHI_SPLASH" ]; then
+    ("$NASHI_SPLASH" &)
+fi
+
 # 2. Trouve les services que le superviseur démarrera.
 if [ -z "$NASHI_SKIP_HELPERS" ]; then
     # Fenêtre d'authentification pour les actions privilégiées. Son

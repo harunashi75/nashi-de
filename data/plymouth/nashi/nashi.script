@@ -1,6 +1,7 @@
 # Écran de démarrage et d'arrêt de Nashi, dans le style de Nashi Vision : la
-# nuit, une aura qui respire en bas, la marque en haut à gauche, le logo dans
-# son halo et la barre « Demande » qui montre l'avancement. Le texte est en
+# nuit, Airi qui réfléchit au centre d'un anneau d'énergie qui ondule et
+# respire, la marque en haut à gauche et la barre « Demande » qui
+# montre l'avancement. Le texte est en
 # image, donc aucune police ni traduction à embarquer dans l'initramfs.
 # Images : ../generate.py
 
@@ -21,15 +22,49 @@ fun centered(name, x, y, z) {
 
 background = sprite_at(Image("background.png").Scale(width, height), 0, 0, -10);
 
-# Aura : son centre juste sous le bord de l'écran
-aura.image = Image("aura.png").Scale(Math.Min(1100, width * 1.2), height * 0.64);
-aura.sprite = sprite_at(aura.image, width / 2 - aura.image.GetWidth() / 2,
-                        height * 1.06 - aura.image.GetHeight() / 2, -5);
-
 brand = sprite_at(Image("brand.png"), Math.Max(20, width * 0.045) - 16, 16, 1);
 
-halo = centered("halo.png", width / 2, height * 0.42, 0);
-logo = centered("logo.png", width / 2, height * 0.42, 1);
+# Airi, un peu au-dessus du milieu
+center_x = Math.Int(width / 2);
+center_y = Math.Int(height * 0.43);
+
+# Centre d'une image (le robot est un peu plus bas que le centre du cercle)
+core = centered("core.png", center_x, center_y, -3);
+
+# L'anneau d'énergie : une boucle de 32 images, chacune fondue dans la
+# suivante pour que le mouvement reste fluide
+for (i = 0; i < 32; i++)
+    energy.image[i] = Image("energy" + i + ".png");
+energy_x = center_x - energy.image[0].GetWidth() / 2;
+energy_y = center_y - energy.image[0].GetHeight() / 2;
+energy_now = sprite_at(energy.image[0], energy_x, energy_y, -2);
+energy_next = sprite_at(energy.image[1], energy_x, energy_y, -1);
+energy_next.SetOpacity(0);
+
+# Deux éclats qui courent sur l'anneau, en sens contraires
+flare.image = Image("flare.png");
+flare.half = flare.image.GetWidth() / 2;
+for (i = 0; i < 2; i++)
+    flares[i] = sprite_at(flare.image, -500, -500, 4);
+
+fun place_flare(sprite, angle, radius, opacity) {
+    sprite.SetX(center_x + radius * Math.Cos(angle) - flare.half);
+    sprite.SetY(center_y + radius * Math.Sin(angle) - flare.half);
+    sprite.SetOpacity(opacity);
+}
+
+for (i = 0; i < 16; i++)
+    dash.image[i] = Image("dash" + i + ".png");
+dashes = sprite_at(dash.image[0], center_x - 100, center_y - 100, 0);
+
+airi_image = Image("airi.png");
+airi_x = center_x - airi_image.GetWidth() / 2;
+airi_y = center_y - airi_image.GetHeight() / 2 - 4;
+shadow = sprite_at(Image("shadow.png"), airi_x, airi_y, 1);
+body = sprite_at(airi_image, airi_x, airi_y, 2);
+for (i = 0; i < 3; i++)
+    eyes.image[i] = Image("eyes" + i + ".png");
+eyes.sprite = sprite_at(eyes.image[0], airi_x, airi_y, 3);
 
 # La barre, là où se trouve la barre « Demande » du bureau
 bar_y = height - 100;
@@ -76,14 +111,45 @@ fun progress(duration, value) {
 }
 Plymouth.SetBootProgressFunction(progress);
 
-# Environ 50 appels par seconde : l'aura respire en 7 s, le halo en 3,2 s et
-# le point en 1,6 s
+# Environ 50 appels par seconde : l'anneau fait sa boucle (et une
+# respiration) en 3,8 s, Airi flotte en 3,4 s et le point bat
+# en 1,6 s
 frame = 0;
 fun refresh() {
     frame++;
-    aura.sprite.SetOpacity(0.9 - 0.1 * Math.Cos(frame / 350 * 6.2832));
-    halo.SetOpacity(0.85 - 0.15 * Math.Cos(frame / 160 * 6.2832));
     dot.SetOpacity(0.8 - 0.2 * Math.Cos(frame / 80 * 6.2832));
+    core.SetOpacity(0.75 - 0.25 * Math.Cos(frame / 160 * 6.2832));
+
+    # Six rafraîchissements par image de l'anneau
+    step = frame % 6;
+    index = Math.Int(frame / 6) % 32;
+    if (step == 0) {
+        energy_now.SetImage(energy.image[index]);
+        energy_next.SetImage(energy.image[(index + 1) % 32]);
+    }
+    blend = step / 6;
+    energy_now.SetOpacity(1 - blend * blend);
+    energy_next.SetOpacity(1 - (1 - blend) * (1 - blend));
+
+    turn = frame / 420 * 6.2832;
+    place_flare(flares[0], turn - 1.4, 182, 0.85);
+    place_flare(flares[1], 1.25 - turn, 172, 0.7);
+
+    dashes.SetImage(dash.image[frame % 16]);
+
+    # Elle flotte, et cligne des yeux toutes les 5 s
+    lift = -3 + 3 * Math.Cos(frame / 170 * 6.2832);
+    body.SetY(airi_y + lift);
+    eyes.sprite.SetY(airi_y + lift);
+    blink = frame % 250;
+    lid = 0;
+    if (blink >= 115 && blink < 127) {
+        lid = 1;
+        if (blink >= 118 && blink < 123)
+            lid = 2;
+    }
+    eyes.sprite.SetImage(eyes.image[lid]);
+
     if (!booting && !global.asking) {
         sweep = 0.5 - 0.5 * Math.Cos(frame / 110 * 6.2832);
         show_bar(track_left + sweep * (track_width - 80), 80);

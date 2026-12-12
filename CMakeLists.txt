@@ -466,6 +466,7 @@ target_compile_definitions(nashi-session-supervisor PRIVATE
 
 # Scripts de session : les chemins installés y sont écrits ici.
 set(NASHI_BIN_PATH "${CMAKE_INSTALL_FULL_BINDIR}/nashi-desktop")
+set(NASHI_SPLASH_PATH "${CMAKE_INSTALL_FULL_BINDIR}/nashi-splash")
 set(NASHI_SESSION_RUN_PATH "${CMAKE_INSTALL_FULL_LIBEXECDIR}/nashi-session-run")
 set(NASHI_STARTNASHI_PATH "${CMAKE_INSTALL_FULL_BINDIR}/startnashi")
 
@@ -653,6 +654,7 @@ add_subdirectory(apps/calendar)
 add_subdirectory(apps/calculator)
 add_subdirectory(apps/photos)
 add_subdirectory(apps/shot)
+add_subdirectory(apps/splash)
 add_subdirectory(apps/notes)
 add_subdirectory(apps/archive)
 add_subdirectory(apps/editor)

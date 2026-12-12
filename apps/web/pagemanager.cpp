@@ -5,12 +5,14 @@
 #include <QDBusConnection>
 #include <QQmlComponent>
 #include <QQuickWindow>
+#include <QtWebEngineQuick/QQuickWebEngineProfile>
 
 using namespace Qt::StringLiterals;
 
-PageManager::PageManager(QQmlEngine *engine, QObject *parent)
+PageManager::PageManager(QQmlEngine *engine, QQuickWebEngineProfile *profile, QObject *parent)
     : QObject(parent)
     , m_engine(engine)
+    , m_profile(profile)
 {
 }
 
@@ -40,7 +42,11 @@ QString PageManager::open(const QUrl &url)
         return {};
     QQmlComponent component(m_engine, u"NashiWeb"_s, u"Page"_s);
     const QString id = u"page-%1"_s.arg(m_next++);
-    QObject *object = component.createWithInitialProperties({ { u"pageId"_s, id }, { u"startUrl"_s, url } });
+    QObject *object = component.createWithInitialProperties({
+        { u"pageId"_s, id },
+        { u"profile"_s, QVariant::fromValue(m_profile) },
+        { u"startUrl"_s, url },
+    });
     auto *window = qobject_cast<QQuickWindow *>(object);
     if (!window) {
         qWarning() << "Nashi Web :" << component.errorString();

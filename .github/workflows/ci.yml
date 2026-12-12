@@ -32,7 +32,7 @@ jobs:
             qt6-multimedia qt6-multimedia-ffmpeg \
             kconfig kcoreaddons kservice kio kglobalaccel kguiaddons \
             kcolorscheme solid libkscreen layer-shell-qt \
-            cups libarchive libvterm libpulse \
+            cups libarchive libvterm libpulse libtorrent-rasterbar boost \
             dbus polkit mesa
 
       - uses: actions/checkout@v7
@@ -42,6 +42,14 @@ jobs:
 
       - name: Compilation
         run: cmake --build build
+
+      - name: Applications facultatives compilées
+        run: |
+          # CMake saute sans erreur une application dont la bibliothèque
+          # manque : la CI doit le voir avant la publication du paquet
+          for app in media pdf torrent web; do
+            test -x "build/apps/$app/nashi-$app" || { echo "nashi-$app non compilé" >&2; exit 1; }
+          done
 
       - name: Tests
         run: |
@@ -66,7 +74,9 @@ jobs:
           sh -n apps/greeter/nashi-greeter-session.in
 
       - name: PKGBUILD
-        run: bash -n packaging/arch/PKGBUILD
+        run: |
+          bash -n packaging/arch/PKGBUILD
+          bash -n packaging/arch/nashi-keyring.install
 
   # Dépôt pacman [nashi] : les paquets sont les fichiers de la version
   # GitHub « repo », que pacman télécharge directement
@@ -88,6 +98,8 @@ jobs:
           fetch-depth: 0
 
       - name: Paquets
+        env:
+          NASHI_SIGNING_KEY: ${{ secrets.NASHI_SIGNING_KEY }}
         run: |
           # Une recompilation du même commit doit rester une mise à jour
           sed -i "s/^pkgrel=.*/pkgrel=$GITHUB_RUN_NUMBER/" packaging/arch/PKGBUILD
@@ -95,7 +107,17 @@ jobs:
           useradd -m builder
           echo 'builder ALL=(ALL) NOPASSWD: /usr/bin/pacman' > /etc/sudoers.d/builder
           chown -R builder .
-          sudo -u builder packaging/build-iso.sh --repo-only
+          # Les machines installées refusent un paquet non signé : sans la
+          # clé, on ne publie rien
+          if [ -z "$NASHI_SIGNING_KEY" ]; then
+            echo "Secret NASHI_SIGNING_KEY absent : paquets non publiés." >&2
+            exit 1
+          fi
+          printf '%s\n' "$NASHI_SIGNING_KEY" | sudo -u builder gpg --batch --import
+          # La clé du secret doit être celle que nashi-keyring installe
+          fpr=$(cut -d: -f1 packaging/keyring/nashi-trusted)
+          sudo -u builder gpg --batch --list-secret-keys "$fpr" >/dev/null
+          sudo -u builder env GPGKEY="$fpr" packaging/build-iso.sh --repo-only
 
       - name: Publication
         env:
@@ -108,11 +130,14 @@ jobs:
             --notes 'Paquets publiés automatiquement. Voir le README.'
           # nashi.db est un lien vers l'archive : publier son contenu
           mkdir upload
-          cp ./*.pkg.tar.zst upload/
-          cp -L nashi.db nashi.files upload/
+          cp ./*.pkg.tar.zst ./*.pkg.tar.zst.sig upload/
+          cp -L nashi.db nashi.db.sig nashi.files nashi.files.sig upload/
+          # La clé publique, pour les systèmes qui ajoutent [nashi] à la main
+          cp "$GITHUB_WORKSPACE/packaging/keyring/nashi.gpg" upload/
           # Les paquets d'abord, la base ensuite, les anciens en dernier
-          gh release upload repo upload/*.pkg.tar.zst --clobber
-          gh release upload repo upload/nashi.db upload/nashi.files --clobber
+          gh release upload repo upload/*.pkg.tar.zst upload/*.pkg.tar.zst.sig upload/nashi.gpg --clobber
+          gh release upload repo upload/nashi.db upload/nashi.db.sig \
+            upload/nashi.files upload/nashi.files.sig --clobber
           gh release view repo --json assets --jq '.assets[].name' |
             while read -r name; do
               [ -e "upload/$name" ] || gh release delete-asset repo "$name" --yes

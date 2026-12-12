@@ -1,0 +1,17 @@
+# Ajoute la clé de Nashi au trousseau de pacman, comme archlinux-keyring.
+# Trousseau pas encore créé (construction de l'ISO) : l'installateur le
+# remplira avec pacman-key --populate archlinux nashi.
+
+populate() {
+    if usr/bin/pacman-key --list-keys >/dev/null 2>&1; then
+        usr/bin/pacman-key --populate nashi
+    fi
+}
+
+post_install() {
+    populate
+}
+
+post_upgrade() {
+    populate
+}

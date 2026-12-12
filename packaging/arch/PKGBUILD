@@ -3,7 +3,7 @@
 # git local, branche courante). Pour une version publiée, remplacer `source`
 # par l'URL GitHub et un tag.
 pkgbase=nashi-de-git
-pkgname=(nashi-de-git nashi-install-git nashi-greeter-git)
+pkgname=(nashi-de-git nashi-install-git nashi-greeter-git nashi-keyring)
 _pkgname=nashi-de
 pkgver=0.1.0.r164.g915d8be
 pkgrel=1
@@ -14,6 +14,8 @@ license=(GPL-3.0-or-later)
 # Pas de paquet -debug : il alourdirait le dépôt [nashi] publié
 options=(!debug)
 depends=(
+  # La clé des paquets : les mises à jour de [nashi] sont signées
+  nashi-keyring
   qt6-base qt6-declarative qt6-svg
   kconfig kcoreaddons kservice kio kglobalaccel kguiaddons solid
   libkscreen layer-shell-qt
@@ -76,7 +78,7 @@ package_nashi-de-git() {
   DESTDIR="$pkgdir" cmake --install build --component Unspecified
   # CMake saute sans erreur une application dont la bibliothèque manque
   local app
-  for app in media pdf torrent; do
+  for app in media pdf torrent web; do
     [[ -x "$pkgdir/usr/bin/nashi-$app" ]] || { echo "nashi-$app absent du paquet" >&2; return 1; }
   done
 }
@@ -104,4 +106,17 @@ package_nashi-greeter-git() {
   conflicts=(nashi-greeter)
   cd "$srcdir/$_pkgname"
   DESTDIR="$pkgdir" cmake --install build --component nashi-greeter
+}
+
+# La clé qui signe les paquets et la base de [nashi] (packaging/keyring)
+package_nashi-keyring() {
+  pkgdesc='Nashi OS package signing key for pacman'
+  arch=(any)
+  depends=(pacman)
+  optdepends=()
+  provides=()
+  conflicts=()
+  install=nashi-keyring.install
+  cd "$srcdir/$_pkgname/packaging/keyring"
+  install -Dm644 -t "$pkgdir/usr/share/pacman/keyrings" nashi.gpg nashi-trusted nashi-revoked
 }

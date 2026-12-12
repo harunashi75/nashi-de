@@ -64,8 +64,14 @@ int main(int argc, char *argv[])
 
     app.setQuitOnLastWindowClosed(false);
 
+    // Un profil nommé, gardé sur disque (~/.local/share/Nashi/nashi-web) :
+    // cookies, connexions et cache survivent à l'arrêt du service. Le profil
+    // par défaut de Qt WebEngine est privé et oubliait tout.
+    auto *profile = new QQuickWebEngineProfile(u"nashi-web"_s, &app);
+    profile->setPersistentCookiesPolicy(QQuickWebEngineProfile::AllowPersistentCookies);
+    profile->setHttpCacheType(QQuickWebEngineProfile::DiskHttpCache);
+
     // Les téléchargements vont dans le dossier Téléchargements
-    auto *profile = QQuickWebEngineProfile::defaultProfile();
     const QString downloads = QStandardPaths::writableLocation(QStandardPaths::DownloadLocation);
     QObject::connect(profile, &QQuickWebEngineProfile::downloadRequested, &app,
         [downloads](QQuickWebEngineDownloadRequest *download) {
@@ -74,7 +80,7 @@ int main(int argc, char *argv[])
         });
 
     QQmlApplicationEngine engine;
-    PageManager pages(&engine);
+    PageManager pages(&engine, profile);
     if (!pages.publish()) {
         qWarning("Nashi Web : service D-Bus indisponible.");
         return EXIT_FAILURE;

@@ -35,6 +35,7 @@ KDE Frameworks 6.32.
 | `qt6-webengine` (Qt PDF) | `nashi-pdf` n'est pas compilé (obligatoire dans le paquet Arch) |
 | `qt6-webengine` (Qt WebEngine) | `nashi-web` n'est pas compilé : pas de pages Web (obligatoire dans le paquet Arch) |
 | `qt6-multimedia` | `nashi-media` n'est pas compilé (obligatoire dans le paquet Arch) |
+| `libtorrent-rasterbar` et `boost` (en-têtes, seulement à la compilation) | `nashi-torrent` n'est pas compilé (obligatoire dans le paquet Arch) |
 | `kcolorscheme` | seulement pour les tests (`tst_colorscheme`) |
 
 Les tests (`NASHI_BUILD_TESTS`, activé par défaut) demandent aussi le module
@@ -111,7 +112,8 @@ perdant l'énergie et le partage d'écran par le portail KDE.
         kwin kscreenlocker polkit-kde-agent powerdevil \
         xdg-desktop-portal-kde xorg-xwayland pipewire libpulse \
         networkmanager bluez udisks2 accountsservice cups libarchive \
-        libvterm pacman-contrib fakeroot kwallet-pam ttf-ubuntu-font-family \
+        libvterm libtorrent-rasterbar boost pacman-contrib fakeroot kwallet-pam \
+        ttf-ubuntu-font-family \
         xdg-user-dirs
 
 Sans Plasma : retirer `powerdevil` et `xdg-desktop-portal-kde`, ajouter

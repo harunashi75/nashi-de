@@ -6,6 +6,7 @@
 #include <QQmlEngine>
 #include <QVariantList>
 
+class QQuickWebEngineProfile;
 class QQuickWindow;
 
 // Nashi Web sur D-Bus (org.nashi.Web, /org/nashi/Web). Chaque page est une
@@ -21,7 +22,8 @@ public:
     static constexpr auto Name = "org.nashi.Web";
     static constexpr auto Path = "/org/nashi/Web";
 
-    explicit PageManager(QQmlEngine *engine, QObject *parent = nullptr);
+    // Toutes les pages partagent « profile » : cookies et connexions
+    explicit PageManager(QQmlEngine *engine, QQuickWebEngineProfile *profile, QObject *parent = nullptr);
 
     bool publish();
     int pageCount() const;
@@ -48,6 +50,7 @@ private:
     void prune();
 
     QQmlEngine *m_engine;
+    QQuickWebEngineProfile *m_profile;
     QList<QPointer<QQuickWindow>> m_pages;
     int m_next = 1;
 };

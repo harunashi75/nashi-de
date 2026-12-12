@@ -23,7 +23,6 @@ lisible avec `git show 441ada2:ROADMAP.md`.
 3. Une semaine d'usage réel, en notant chaque retour dans le journal.
 4. Essais matériels : hibernation, écran branché à chaud, Bluetooth,
    imprimante, Disques et USB sur un vrai support.
-5. Signer les paquets avant de proposer Nashi à d'autres personnes.
 
 ## À faire
 
@@ -167,7 +166,8 @@ pas validée, avec toujours un mode traditionnel.
 
 - [ ] **[C]** Icônes grisées dans les applications du lanceur : à identifier
       avec une capture
-- [ ] **[+]** Signer les paquets du dépôt `[nashi]`
+- [x] **[+]** Signer les paquets du dépôt `[nashi]` — fait le 2026-12-12 (clé
+      `nashi-keyring`, secret `NASHI_SIGNING_KEY` à ajouter dans GitHub)
 - [ ] **[+]** Accessibilité : essai réel avec Orca
 - [ ] **[+]** Découper les gros fichiers (`terminalwindow.cpp`,
       `apps/files/qml/Main.qml`, `apps/media/qml/Main.qml`)

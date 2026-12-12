@@ -326,13 +326,14 @@ remove_live_parts() {
 # [nashi], que publie .github/workflows/ci.yml
 configure_pacman() {
     in_target pacman-key --init
-    in_target pacman-key --populate archlinux
+    # nashi : la clé qui signe [nashi] (paquet nashi-keyring)
+    in_target pacman-key --populate archlinux nashi
     # Commenté dans le pacman.conf d'Arch
     run sed -i '/^#\[multilib\]$/,/^#Include/ s/^#//' "$TARGET/etc/pacman.conf"
     if (( dry_run )); then
         log "(essai) ajouter [nashi] à $TARGET/etc/pacman.conf"
     elif ! grep -q '^\[nashi\]' "$TARGET/etc/pacman.conf"; then
-        printf '\n[nashi]\nSigLevel = Optional TrustAll\nServer = %s\n' \
+        printf '\n[nashi]\nSigLevel = Required DatabaseRequired\nServer = %s\n' \
             https://github.com/harunashi75/nashi-de/releases/download/repo \
             >> "$TARGET/etc/pacman.conf"
     fi

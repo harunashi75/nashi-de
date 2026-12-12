@@ -35,8 +35,9 @@ btrfs-progs
 xfsprogs
 f2fs-tools
 
-# Nashi DE (dépôt [nashi])
+# Nashi DE (dépôt [nashi]) et la clé de ses paquets
 nashi-de-git
+nashi-keyring
 
 # Installateur (dépôt [nashi]) et ses outils : partitions, copie du
 # live, chroot

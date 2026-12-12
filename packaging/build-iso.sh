@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
 # Construit Nashi OS live :
-#   1. les paquets nashi-de-git, nashi-install-git et nashi-greeter-git
-#      (PKGBUILD de packaging/arch), depuis le dernier commit du dépôt : ce qui
-#      n'est pas commité n'y est pas ;
+#   1. les paquets nashi-de-git, nashi-install-git, nashi-greeter-git et
+#      nashi-keyring (PKGBUILD de packaging/arch), depuis le dernier commit du
+#      dépôt : ce qui n'est pas commité n'y est pas ;
 #   2. le dépôt pacman [nashi] dans packaging/out/repo/x86_64 ;
 #   3. l'ISO avec mkarchiso (demande sudo) dans packaging/out/iso.
 #
 # Usage : packaging/build-iso.sh [--repo-only]
+#
+# Avec GPGKEY (empreinte d'une clé du trousseau GnuPG), les paquets et la
+# base sont signés : c'est ce que fait la CI pour le dépôt publié. Sans, ils
+# ne le sont pas, ce qui suffit pour l'ISO (son dépôt local est approuvé).
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
@@ -24,13 +28,19 @@ mkdir -p "$repo"
 echo "==> Paquet nashi-de-git"
 # Copie : makepkg réécrit pkgver dans le PKGBUILD qu'il construit.
 mkdir -p "$out/build"
-cp "$here/arch/PKGBUILD" "$out/build/PKGBUILD"
+cp "$here/arch/PKGBUILD" "$here/arch/nashi-keyring.install" "$out/build/"
+sign=()
+repo_sign=()
+if [ -n "${GPGKEY:-}" ]; then
+    sign=(--sign)
+    repo_sign=(--sign --key "$GPGKEY")
+fi
 # Sans -f : si cette version (même commit) est déjà construite, makepkg
 # s'arrête avec le code 13 et l'on garde le paquet existant. Le recompiler
 # donnerait un fichier du même nom mais d'un autre contenu, que pacman
 # refuserait ensuite (somme de contrôle différente de celle déjà en cache).
 rc=0
-(cd "$out/build" && NASHI_SRC="$(dirname "$here")" PKGDEST="$repo" makepkg -s --noconfirm) || rc=$?
+(cd "$out/build" && NASHI_SRC="$(dirname "$here")" PKGDEST="$repo" makepkg -s --noconfirm "${sign[@]}") || rc=$?
 if [ "$rc" = 13 ]; then
     echo "    déjà construit pour ce commit, paquet conservé"
 elif [ "$rc" != 0 ]; then
@@ -40,8 +50,9 @@ fi
 echo "==> Dépôt [nashi]"
 # -R retire du dossier les anciennes versions remplacées. Pas de -n : il
 # ignorerait un paquet reconstruit et laisserait une somme de contrôle périmée.
-repo-add -R "$repo/nashi.db.tar.gz" "$repo"/nashi-de-git-*.pkg.tar.zst "$repo"/nashi-install-git-*.pkg.tar.zst \
-    "$repo"/nashi-greeter-git-*.pkg.tar.zst
+repo-add -R "${repo_sign[@]}" "$repo/nashi.db.tar.gz" "$repo"/nashi-de-git-*.pkg.tar.zst \
+    "$repo"/nashi-install-git-*.pkg.tar.zst "$repo"/nashi-greeter-git-*.pkg.tar.zst \
+    "$repo"/nashi-keyring-*.pkg.tar.zst
 
 [ "${1:-}" = "--repo-only" ] && exit 0
 

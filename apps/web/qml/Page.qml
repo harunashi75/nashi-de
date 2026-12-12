@@ -11,6 +11,8 @@ NWindow {
     id: page
 
     property string pageId: ""
+    // Le profil partagé de Nashi Web (main.cpp), gardé sur disque
+    property WebEngineProfile profile
     property url startUrl
 
     readonly property url url: view.url
@@ -29,6 +31,8 @@ NWindow {
         id: view
 
         anchors.fill: parent
+        // Avant l'adresse : la page doit se charger dans ce profil
+        profile: page.profile
         url: page.startUrl
         settings.fullScreenSupportEnabled: true
         settings.javascriptCanOpenWindows: false

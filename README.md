@@ -84,10 +84,16 @@ anything is written. Secure Boot must be off.
 
 ### On an existing Arch system
 
-Add the `[nashi]` repository at the end of `/etc/pacman.conf`:
+The packages are signed. First add the Nashi key to pacman's keyring:
+
+    curl -LO https://github.com/harunashi75/nashi-de/releases/download/repo/nashi.gpg
+    sudo pacman-key --add nashi.gpg
+    sudo pacman-key --lsign-key C828025101EF1FD32D3DEDDC7F540ACFCAA9238C
+
+Then add the `[nashi]` repository at the end of `/etc/pacman.conf`:
 
     [nashi]
-    SigLevel = Optional TrustAll
+    SigLevel = Required DatabaseRequired
     Server = https://github.com/harunashi75/nashi-de/releases/download/repo
 
 Then run `sudo pacman -Syu nashi-de-git` and pick **Nashi DE** in the session
@@ -101,9 +107,9 @@ To also use the Nashi login screen in place of your current one:
 KWallet is unlocked at login when `kwallet-pam` is installed and the wallet
 has the same password as the account (not with automatic login).
 
-The packages are built and published by GitHub Actions on every push to
-`main`. They are not signed yet: pacman relies on HTTPS and on this GitHub
-account.
+The packages are built, signed and published by GitHub Actions on every
+push to `main`. The `nashi-keyring` package keeps the key up to date
+(`packaging/keyring`).
 
 ### From source
 

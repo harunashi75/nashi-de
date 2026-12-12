@@ -432,6 +432,13 @@ add_executable(tst_core tst_core.cpp)
 target_link_libraries(tst_core PRIVATE nashi-core Qt6::Test)
 add_test(NAME core COMMAND tst_core)
 
+# Disques, clés et transferts, avec des données fabriquées
+add_executable(tst_devicecapabilities tst_devicecapabilities.cpp
+    ${PROJECT_SOURCE_DIR}/src/devicecapabilities.cpp)
+target_include_directories(tst_devicecapabilities PRIVATE ${PROJECT_SOURCE_DIR}/src)
+target_link_libraries(tst_devicecapabilities PRIVATE nashi-core Qt6::Test)
+add_test(NAME devicecapabilities COMMAND tst_devicecapabilities)
+
 add_executable(tst_web tst_web.cpp)
 target_link_libraries(tst_web PRIVATE nashi-core nashi-weblogic Qt6::Test)
 add_test(NAME web COMMAND tst_web)

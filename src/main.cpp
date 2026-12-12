@@ -43,6 +43,8 @@
 #include "core/systemcapabilities.h"
 #include "core/webcapabilities.h"
 #include "desktopcapabilities.h"
+#include "devicecapabilities.h"
+#include "udisksclient.h"
 #include "notestore.h"
 #include "spatial/spatialcontroller.h"
 #include "sessionprotocol.h"
@@ -275,6 +277,45 @@ int main(int argc, char *argv[])
         .notes = &noteStore,
     });
     desktopCapabilities.registerIn(core);
+    // Disques et clés (UDisks), et les transferts de Nashi Torrent
+    UDisksClient disks;
+    // Le résultat d'une éjection arrive plus tard : Airi le dit
+    const auto notifyDisks = [](const QString &message) {
+        QDBusMessage notify = QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.Notifications"),
+            QStringLiteral("/org/freedesktop/Notifications"), QStringLiteral("org.freedesktop.Notifications"), QStringLiteral("Notify"));
+        notify << QCoreApplication::translate("main", "Disques") << uint(0) << QStringLiteral("org.nashi.Disks")
+               << QCoreApplication::translate("main", "Disques") << message.toHtmlEscaped()
+               << QStringList() << QVariantMap { { QStringLiteral("desktop-entry"), QStringLiteral("org.nashi.Disks") } } << -1;
+        QDBusConnection::sessionBus().asyncCall(notify);
+    };
+    QObject::connect(&disks, &UDisksClient::done, &app, notifyDisks);
+    QObject::connect(&disks, &UDisksClient::failed, &app, notifyDisks);
+    // Appel direct : la réponse doit être là quand la barre demande
+    const auto torrentCall = [](const QString &method) {
+        QDBusMessage message = QDBusMessage::createMethodCall(QStringLiteral("org.nashi.Torrent"),
+            QStringLiteral("/Torrent"), QStringLiteral("org.nashi.Torrent"), method);
+        message.setAutoStartService(false);
+        return QDBusConnection::sessionBus().call(message, QDBus::Block, 300);
+    };
+    DeviceCapabilities deviceCapabilities({
+        .drives = [&disks] { return disks.drives(); },
+        .refreshDrives = [&disks] { disks.refresh(); },
+        .eject = [&disks](const QString &drive, bool powerOff) {
+            powerOff ? disks.powerOff(drive) : disks.eject(drive);
+        },
+        .transfers = [torrentCall]() -> std::optional<QVariantList> {
+            const QDBusMessage reply = torrentCall(QStringLiteral("Transfers"));
+            if (reply.type() != QDBusMessage::ReplyMessage)
+                return std::nullopt;
+            return QJsonDocument::fromJson(reply.arguments().value(0).toString().toUtf8())
+                .array().toVariantList();
+        },
+        .pauseTransfers = [torrentCall](bool paused) {
+            torrentCall(paused ? QStringLiteral("PauseAll") : QStringLiteral("ResumeAll"));
+        },
+    });
+    deviceCapabilities.registerIn(core);
+    core.watch(&disks, &UDisksClient::drivesChanged);
     // Le Web (nashi-web) : sites, recherches et navigation
     Core::WebCapabilities webCapabilities;
     webCapabilities.registerIn(core);

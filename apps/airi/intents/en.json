@@ -5,6 +5,9 @@
   "enfind": "find|look for|search for"
  },
  "vocabulary": [
+  "disks",
+  "torrents",
+  "eject",
   "focus",
   "maximize",
   "minimize",
@@ -67,6 +70,41 @@
   }
  },
  "rules": [
+  {
+   "kind": "disks",
+   "pattern": "(?:(?:show|list)(?: me)? +)?(?:my |the )?(?:disks|drives|usb (?:keys?|sticks?|drives?))"
+  },
+  {
+   "kind": "disks",
+   "pattern": "how much (?:disk )?(?:space|storage)(?: is)?(?: there)?(?: do i have)?(?: left| free| available)?|(?:free|disk) space"
+  },
+  {
+   "kind": "disk.eject",
+   "pattern": "(?:eject|unmount|safely remove) +(?:(?:the|my) +)?(?:usb(?: key| stick| drive)?|key|stick|drive|disk|sd card|card|cd|dvd)(?: +(?P<value>.+))?",
+   "raw": true
+  },
+  {
+   "kind": "disk.eject",
+   "pattern": "eject +(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "torrents",
+   "pattern": "(?:(?:show|list)(?: me)? +)?(?:my |the )?torrents|how are (?:my |the )?(?:torrents|downloads)(?: doing| going)?"
+  },
+  {
+   "kind": "torrents.pause",
+   "pattern": "(?:pause|stop|suspend) +(?:(?:my|the|all) +)?(?:torrents|downloads)"
+  },
+  {
+   "kind": "torrents.resume",
+   "pattern": "(?:resume|restart|continue) +(?:(?:my|the|all) +)?(?:torrents|downloads)"
+  },
+  {
+   "kind": "calculate",
+   "pattern": "(?P<value>(?:calculate|what(?: is|'s)|how much is) +[(]*-?\\d.*)",
+   "raw": true
+  },
   {
    "kind": "note.add",
    "pattern": "(?:notes? *[:\\-] *|(?:add|create|take|write) +(?:a +)?note +(?:[:\\-] *)?)(?P<value>.+)",

@@ -81,6 +81,8 @@ add_subdirectory(style)
 
 # Avant le shell, qui reprend sa lecture de /proc
 add_subdirectory(apps/monitor)
+# Le shell et nashi-usb reprennent son client UDisks
+add_subdirectory(apps/disks)
 
 # Logique sans interface (contrôles système, pont KWin, fenêtres),
 # partagée avec les tests
@@ -241,6 +243,8 @@ qt_add_executable(nashi-desktop
     src/main.cpp
     src/desktopcapabilities.h
     src/desktopcapabilities.cpp
+    src/devicecapabilities.h
+    src/devicecapabilities.cpp
 
     src/applauncher.h
     src/applauncher.cpp
@@ -369,6 +373,7 @@ target_link_libraries(nashi-desktop
         nashi-logic
         nashi-core
         nashi-intents
+        nashi-disks-core
         nashi-reminders
         nashi-monitor-logic
         nashi-kit
@@ -389,7 +394,7 @@ target_link_libraries(nashi-desktop
 )
 
 # Catalogue du shell : interface, contrôles système et statistiques
-nashi_add_translations(nashi-desktop nashi-logic nashi-monitor-logic nashi-core)
+nashi_add_translations(nashi-desktop nashi-logic nashi-monitor-logic nashi-core nashi-disks-core)
 
 # ============================================================
 # Chemins et installation
@@ -658,7 +663,6 @@ add_subdirectory(apps/splash)
 add_subdirectory(apps/notes)
 add_subdirectory(apps/archive)
 add_subdirectory(apps/editor)
-add_subdirectory(apps/disks)
 add_subdirectory(apps/usb)
 add_subdirectory(apps/install)
 add_subdirectory(apps/greeter)

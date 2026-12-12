@@ -115,6 +115,18 @@ void DesktopCapabilities::registerIn(NashiCore &core)
     core.add(extract);
     core.watch(m_sources.search, &LauncherSearch::filesChanged);
 
+    // Le même moteur que la ligne « = » de la barre, pour Airi et les autres
+    Capability calculator;
+    calculator.id = u"desktop.calculator"_s;
+    calculator.title = tr("Calculatrice");
+    calculator.kinds = { u"calculate"_s };
+    calculator.run = [this](const Intent &intent) {
+        const QString value = m_sources.search->calculate(intent.value);
+        return value.isEmpty() ? failure(tr("Je n’arrive pas à faire ce calcul."))
+                               : ActionResult { u"%1 = %2"_s.arg(LauncherSearch::spoken(intent.value), value) };
+    };
+    core.add(calculator);
+
     // Notes, rendez-vous et photos : les applications répondent à la barre
     // sans ouvrir de fenêtre
     Capability notes;

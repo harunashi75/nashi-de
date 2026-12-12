@@ -4,6 +4,9 @@
 #include <QDir>
 #include <QElapsedTimer>
 #include <QFile>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QFileInfo>
 #include <QLocale>
 #include <QSaveFile>
@@ -330,6 +333,16 @@ void TorrentSession::openFolder(int id) const
 QString TorrentSession::formatSize(double bytes) const
 {
     return QLocale().formattedDataSize(qint64(bytes), 1);
+}
+
+QString TorrentSession::summary() const
+{
+    QJsonArray transfers;
+    for (const Item &item : m_items) {
+        transfers.append(QJsonObject { { u"name"_s, item.name }, { u"state"_s, item.state },
+            { u"progress"_s, item.progress }, { u"rate"_s, item.downRate } });
+    }
+    return QString::fromUtf8(QJsonDocument(transfers).toJson(QJsonDocument::Compact));
 }
 
 int TorrentSession::activeCount() const

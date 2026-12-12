@@ -151,6 +151,8 @@ Item {
             "session.poweroff": qsTr("Éteindre"), "workspace.prepare": qsTr("Préparer mon espace de travail"),
             "reminder": qsTr("Créer un rappel"), "reminder.list": qsTr("Voir mes rappels"),
             "reminder.cancel": qsTr("Annuler le rappel"),
+            "disk.eject": qsTr("Éjecter la clé"), "torrents.pause": qsTr("Mettre les téléchargements en pause"),
+            "torrents.resume": qsTr("Reprendre les téléchargements"),
             "app.closeall": qsTr("Tout fermer"), "web.back": qsTr("Page précédente"),
             "web.forward": qsTr("Page suivante"), "web.reload": qsTr("Actualiser la page"), "web.close": qsTr("Fermer la page"), "spatial.on": qsTr("Activer Nashi Spatial"), "spatial.off": qsTr("Désactiver Nashi Spatial"),
             "spatial.coexist": qsTr("Afficher les applications ensemble"),

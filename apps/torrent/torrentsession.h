@@ -80,6 +80,9 @@ public:
     Q_INVOKABLE void openFolder(int id) const;
     Q_INVOKABLE QString formatSize(double bytes) const;
 
+    // Les transferts en JSON, pour le bureau : name, state, progress, rate
+    QString summary() const;
+
     int listenPort() const;
     void connectPeer(int id, const QString &address, int port);
     // Écrit les fichiers de reprise avant de quitter

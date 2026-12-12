@@ -15,7 +15,7 @@
 <context>
     <name>AskBar</name>
     <message numerus="yes">
-        <location filename="../ui/AskBar.qml" line="1024"/>
+        <location filename="../ui/AskBar.qml" line="1026"/>
         <source>%n fenêtre(s)</source>
         <translation>
             <numerusform>%n fenêtre</numerusform>

@@ -93,6 +93,16 @@ private slots:
         QTest::addColumn<QString>("text");
         QTest::addColumn<QString>("expected");
 
+        QTest::newRow("éjecter la clé") << u"éjecte la clé"_s << u"disk.eject:"_s;
+        QTest::newRow("éjecter par nom") << u"éjecte la clé PHOTOS"_s << u"disk.eject:PHOTOS"_s;
+        QTest::newRow("pause des téléchargements") << u"mets les téléchargements en pause"_s << u"torrents.pause:"_s;
+        QTest::newRow("reprendre les torrents") << u"reprends les torrents"_s << u"torrents.resume:"_s;
+        QTest::newRow("pause reste la lecture") << u"pause"_s << u"playpause:"_s;
+        QTest::newRow("mes téléchargements restent un dossier") << u"ouvre mes téléchargements"_s << u"folder.open:downloads"_s;
+        QTest::newRow("retirer un rappel") << u"retire le rappel 2"_s << u"reminder.cancel:2"_s;
+        QTest::newRow("calcul en mots") << u"combien font 12 fois 4"_s << u"calculate:combien font 12 fois 4"_s;
+        QTest::newRow("calcul à virgule") << u"calcule 3,5*2"_s << u"calculate:calcule 3,5*2"_s;
+        QTest::newRow("calcul seul") << u"(3+4)*2"_s << u"calculate:(3+4)*2"_s;
         QTest::newRow("ouvrir") << u"Peux-tu ouvrir le terminal ?"_s << u"app.open:terminal"_s;
         QTest::newRow("autre formulation") << u"Airi, lance l'application Terminal stp"_s << u"app.open:Terminal"_s;
         QTest::newRow("volume") << u"Mets le volume à 30 %."_s << u"volume:30"_s;
@@ -118,6 +128,12 @@ private slots:
         QTest::newRow("mes notes") << u"mes notes"_s << u"note.list:"_s;
         QTest::newRow("cherche dans mes notes") << u"cherche dans mes notes recette"_s << u"note.find:recette"_s;
         QTest::newRow("rendez-vous") << u"ajoute un rendez-vous demain à 14h dentiste"_s << u"event.add:demain à 14h dentiste"_s;
+        QTest::newRow("mes disques") << u"mes disques"_s << u"disks:"_s;
+        QTest::newRow("clés usb") << u"clés USB"_s << u"disks:"_s;
+        QTest::newRow("place restante") << u"combien de place il me reste ?"_s << u"disks:"_s;
+        QTest::newRow("espace disque") << u"espace disque"_s << u"disks:"_s;
+        QTest::newRow("torrents") << u"mes torrents"_s << u"torrents:"_s;
+        QTest::newRow("où en sont") << u"où en sont mes téléchargements"_s << u"torrents:"_s;
         QTest::newRow("dernières photos") << u"mes dernières photos"_s << u"photos.recent:"_s;
         QTest::newRow("dossier dans le terminal") << u"ouvre downloads dans le terminal"_s << u"terminal.open:downloads"_s;
         QTest::newRow("mon dossier dans le terminal") << u"ouvre mon dossier downloads dans le terminal"_s << u"terminal.open:downloads"_s;

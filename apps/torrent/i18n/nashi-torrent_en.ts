@@ -197,27 +197,27 @@
 <context>
     <name>TorrentSession</name>
     <message>
-        <location filename="../torrentsession.cpp" line="44"/>
+        <location filename="../torrentsession.cpp" line="47"/>
         <source>Lien magnet invalide</source>
         <translation>Invalid magnet link</translation>
     </message>
     <message>
-        <location filename="../torrentsession.cpp" line="51"/>
+        <location filename="../torrentsession.cpp" line="54"/>
         <source>Ni un lien magnet, ni un fichier .torrent</source>
         <translation>Neither a magnet link nor a .torrent file</translation>
     </message>
     <message>
-        <location filename="../torrentsession.cpp" line="57"/>
+        <location filename="../torrentsession.cpp" line="60"/>
         <source>Fichier .torrent illisible</source>
         <translation>Unreadable .torrent file</translation>
     </message>
     <message>
-        <location filename="../torrentsession.cpp" line="131"/>
+        <location filename="../torrentsession.cpp" line="134"/>
         <source>Ce torrent est déjà dans la liste</source>
         <translation>This torrent is already in the list</translation>
     </message>
     <message>
-        <location filename="../torrentsession.cpp" line="132"/>
+        <location filename="../torrentsession.cpp" line="135"/>
         <source>Ajout impossible : %1</source>
         <translation>Could not add it: %1</translation>
     </message>

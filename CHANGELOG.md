@@ -6,6 +6,11 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Disks and USB drives in the Ask bar**: free space, the list of disks, and
+  safe ejection, with a notification once the drive can be removed.
+- **Calculator in the Ask bar and for Airi**: sums can be written in words
+  ("what is 12 times 4", "15% of 80").
+- **Torrent in the Ask bar**: follow the transfers, pause and resume them.
 - **New loading screen, the same from boot to desktop**: Airi, thinking, in
   the middle of her breath, a large ring of living energy. It shows while the
   computer starts and stops (live USB key included), then while the desktop

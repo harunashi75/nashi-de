@@ -51,6 +51,16 @@ private slots:
     {
         LauncherSearch search;
         QCOMPARE(search.calculate(QStringLiteral("2024")), QString());
+        const std::pair<const char *, const char *> spoken[] = {
+            { "combien font 12 fois 4 ?", "48" }, { "calcule 10 divisé par 4", "2,5" },
+            { "15 % de 80", "12" }, { "racine carrée de 81", "9" }, { "5 au carré", "25" },
+            { "what is 7 minus 2 plus 1", "6" }, { "2 puissance 8", "256" }, { "3 x 4", "12" },
+        };
+        for (const auto &[text, result] : spoken)
+            QCOMPARE(search.calculate(QString::fromUtf8(text)), QString::fromUtf8(result));
+        // Des mots qui ne sont pas un calcul
+        QCOMPARE(search.calculate(QStringLiteral("combien de place il reste")), QString());
+        QCOMPARE(search.calculate(QStringLiteral("1920x1080")), QString());
         QCOMPARE(search.calculate(QStringLiteral("firefox")), QString());
         QCOMPARE(search.calculate(QStringLiteral("e")), QString());
         QCOMPARE(search.calculate(QStringLiteral("1000*12")), QStringLiteral("12 000"));

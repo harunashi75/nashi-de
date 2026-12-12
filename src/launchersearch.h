@@ -37,6 +37,8 @@ public:
     // Évalue une expression : + - * / % ^, parenthèses, virgule
     // décimale, pi, e, sqrt, sin, cos, tan, ln, log, abs, round
     static std::optional<double> evaluate(const QString &expression);
+    // « combien font 12 fois 4 » → « 12*4 » : les mots d'un calcul en signes
+    static QString spoken(const QString &text);
 
     // Fichiers dont le nom contient query : récents (liste XDG) d'abord,
     // puis le dossier racine parcouru en largeur, sans les dossiers

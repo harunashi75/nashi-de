@@ -10,6 +10,9 @@
   "the": "le|la|les|mon|ma|mes|un|une|du|de la"
  },
  "vocabulary": [
+  "disques",
+  "torrents",
+  "ejecte",
   "concentre",
   "reduis",
   "agrandis",
@@ -87,6 +90,50 @@
   }
  },
  "rules": [
+  {
+   "kind": "disks",
+   "pattern": "(?:(?:montre|affiche|liste)(?:[- ]moi)? +)?(?:mes |les )?(?:disques|clefs? usb|cles? usb|cles)"
+  },
+  {
+   "kind": "disks",
+   "pattern": "(?:il (?:me |nous )?reste )?combien (?:de place|d'espace)(?: disque)?(?: libre| disponible)?(?: +(?:il )?(?:me |nous )?reste(?:[- ]t[- ]il)?| +j'ai)?(?: +sur (?:le |mon )?(?:disque|ordinateur|pc))?"
+  },
+  {
+   "kind": "disks",
+   "pattern": "(?:combien )?(?:il )?(?:me )?reste combien de (?:place|espace)|(?:espace|place) (?:disque|libre|restante?)(?: (?:libre|restante?))?"
+  },
+  {
+   "kind": "disk.eject",
+   "pattern": "(?:ejecte|ejecter|retire|retirer|demonte|demonter) +(?:(?:la|ma|le|mon) +)?(?:cle(?: usb)?|clef(?: usb)?|disque(?: externe| usb)?|carte(?: sd)?|cd|dvd|usb)(?: +(?P<value>.+))?",
+   "raw": true
+  },
+  {
+   "kind": "disk.eject",
+   "pattern": "(?:ejecte|ejecter) +(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "torrents",
+   "pattern": "(?:(?:montre|affiche|liste)(?:[- ]moi)? +)?(?:mes |les )?torrents|ou en (?:sont|est) +(?:mes |les |mon |le )?(?:torrents?|telechargements?)"
+  },
+  {
+   "kind": "torrents.pause",
+   "pattern": "(?:pause|mets? en pause|suspends?|arrete|stoppe) +(?:(?:mes|les|tous les) +)?(?:torrents|telechargements)|mets? +(?:(?:mes|les|tous les) +)?(?:torrents|telechargements) +en pause"
+  },
+  {
+   "kind": "torrents.resume",
+   "pattern": "(?:reprends?|reprendre|relance|relancer) +(?:(?:mes|les|tous les) +)?(?:torrents|telechargements)"
+  },
+  {
+   "kind": "calculate",
+   "pattern": "(?P<value>(?:combien (?:font|fait|ca fait)|calcule[rz]?(?:[- ]moi)?) +.*\\d.*)",
+   "raw": true
+  },
+  {
+   "kind": "calculate",
+   "pattern": "(?P<value>[(]*-?\\d[\\d .,()]*(?:[-+*/^×÷] *[(]*-?\\d[\\d .,()%]*)+)",
+   "raw": true
+  },
   {
    "kind": "note.add",
    "pattern": "(?:notes? *[:\\-] *|(?:ajoute|cree|prends?|ecris|fais) +(?:moi +)?(?:une +)?note +(?:[:\\-] *)?)(?P<value>.+)",

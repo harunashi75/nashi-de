@@ -18,7 +18,7 @@ const QSet<QString> BarKinds {
     u"agenda"_s, u"system"_s, u"wifi"_s, u"undo"_s,
     u"spatial.list"_s, u"web.list"_s, u"note.list"_s, u"note.find"_s, u"photos.recent"_s,
     u"panel.bluetooth"_s, u"panel.appearance"_s, u"panel.accent"_s, u"panel.sound"_s, u"panel.display"_s,
-    u"panel.notifications"_s, u"panel.settings"_s
+    u"panel.notifications"_s, u"panel.settings"_s, u"disks"_s, u"torrents"_s
 };
 
 // Valeur d'une demande qui désigne l'application de la précédente (« dessus »)
@@ -201,7 +201,7 @@ bool IntentEngine::match(const QString &text, Intent *intent) const
 // retenu que si chaque morceau est compris
 QList<Intent> IntentEngine::understand(const QString &text) const
 {
-    const QRegularExpression separator(u"(?:\\s+(?:"_s + m_connectors.join(u'|') + u")\\s+|\\s*,\\s*)"_s);
+    const QRegularExpression separator(u"(?:\\s+(?:"_s + m_connectors.join(u'|') + u")\\s+|\\s*(?!(?<=\\d),\\d),\\s*)"_s);
     const QString folded = fold(text);
     QStringList parts;
     qsizetype start = 0;

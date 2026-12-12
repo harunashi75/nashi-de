@@ -398,7 +398,7 @@
         <location filename="../ui/AskBar.qml" line="116"/>
         <location filename="../ui/AskBar.qml" line="117"/>
         <location filename="../ui/AskBar.qml" line="118"/>
-        <location filename="../ui/AskBar.qml" line="774"/>
+        <location filename="../ui/AskBar.qml" line="776"/>
         <source>Réglages</source>
         <translation>Settings</translation>
     </message>
@@ -499,22 +499,37 @@
         <translation>Add the appointment “%1”</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="583"/>
+        <location filename="../ui/AskBar.qml" line="154"/>
+        <source>Éjecter la clé</source>
+        <translation>Eject the drive</translation>
+    </message>
+    <message>
+        <location filename="../ui/AskBar.qml" line="154"/>
+        <source>Mettre les téléchargements en pause</source>
+        <translation>Pause downloads</translation>
+    </message>
+    <message>
+        <location filename="../ui/AskBar.qml" line="155"/>
+        <source>Reprendre les téléchargements</source>
+        <translation>Resume downloads</translation>
+    </message>
+    <message>
+        <location filename="../ui/AskBar.qml" line="585"/>
         <source>photos</source>
         <translation>photos</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="583"/>
+        <location filename="../ui/AskBar.qml" line="585"/>
         <source>volume 30</source>
         <translation>volume 30</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="584"/>
+        <location filename="../ui/AskBar.qml" line="586"/>
         <source>lumière nuit</source>
         <translation>night light</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="585"/>
+        <location filename="../ui/AskBar.qml" line="587"/>
         <source>verrouiller</source>
         <translation>lock</translation>
     </message>
@@ -768,73 +783,73 @@
         <translation type="vanished">Extract %1 here</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="672"/>
+        <location filename="../ui/AskBar.qml" line="674"/>
         <source>Que veux-tu faire ?</source>
         <translation>What do you want to do?</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="679"/>
+        <location filename="../ui/AskBar.qml" line="681"/>
         <source>%1 · demande quelque chose</source>
         <translation>%1 · ask for anything</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="680"/>
+        <location filename="../ui/AskBar.qml" line="682"/>
         <source>Demande. Nashi s’occupe du reste.</source>
         <translation>Ask. Nashi takes care of the rest.</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="712"/>
+        <location filename="../ui/AskBar.qml" line="714"/>
         <source>Effacer</source>
         <translation>Clear</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="766"/>
+        <location filename="../ui/AskBar.qml" line="768"/>
         <source>RÉPONSES</source>
         <translation>ANSWERS</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="767"/>
+        <location filename="../ui/AskBar.qml" line="769"/>
         <source>TOUTES LES APPS</source>
         <translation>ALL APPS</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="799"/>
+        <location filename="../ui/AskBar.qml" line="801"/>
         <source>Application récente</source>
         <translation>Recent app</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="947"/>
-        <location filename="../ui/AskBar.qml" line="1044"/>
+        <location filename="../ui/AskBar.qml" line="949"/>
+        <location filename="../ui/AskBar.qml" line="1046"/>
         <source>%1 : valider de nouveau pour confirmer</source>
         <translation>%1: validate again to confirm</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="978"/>
+        <location filename="../ui/AskBar.qml" line="980"/>
         <source>Copié dans le presse-papiers</source>
         <translation>Copied to the clipboard</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="979"/>
+        <location filename="../ui/AskBar.qml" line="981"/>
         <source>Entrée pour copier le résultat</source>
         <translation>Enter to copy the result</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1005"/>
+        <location filename="../ui/AskBar.qml" line="1007"/>
         <source>Application</source>
         <translation>Application</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1023"/>
+        <location filename="../ui/AskBar.qml" line="1025"/>
         <source>Espace actuel</source>
         <translation>Current space</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1023"/>
+        <location filename="../ui/AskBar.qml" line="1025"/>
         <source>Espace</source>
         <translation>Space</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/AskBar.qml" line="1024"/>
+        <location filename="../ui/AskBar.qml" line="1026"/>
         <source>%n fenêtre(s)</source>
         <translation>
             <numerusform>%n window</numerusform>
@@ -842,42 +857,42 @@
         </translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1098"/>
+        <location filename="../ui/AskBar.qml" line="1100"/>
         <source>Recherche dans tes fichiers…</source>
         <translation>Searching your files…</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1112"/>
+        <location filename="../ui/AskBar.qml" line="1114"/>
         <source>Aucun résultat</source>
         <translation>No results</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1112"/>
+        <location filename="../ui/AskBar.qml" line="1114"/>
         <source>Aucune application</source>
         <translation>No applications</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1124"/>
+        <location filename="../ui/AskBar.qml" line="1126"/>
         <source>↑ ↓ choisir · Entrée exécuter · Échap fermer</source>
         <translation>↑ ↓ choose · Enter run · Esc close</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1125"/>
+        <location filename="../ui/AskBar.qml" line="1127"/>
         <source>Écris ce que tu cherches · Échap fermer</source>
         <translation>Type what you’re looking for · Esc close</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1137"/>
+        <location filename="../ui/AskBar.qml" line="1139"/>
         <source>Ouvrir</source>
         <translation>Open</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1145"/>
+        <location filename="../ui/AskBar.qml" line="1147"/>
         <source>Retirer du dock</source>
         <translation>Unpin from dock</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1145"/>
+        <location filename="../ui/AskBar.qml" line="1147"/>
         <source>Épingler au dock</source>
         <translation>Pin to dock</translation>
     </message>
@@ -922,27 +937,27 @@
         <translation>Hibernate %1</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="156"/>
+        <location filename="../ui/AskBar.qml" line="158"/>
         <source>Afficher les applications ensemble</source>
         <translation>Show apps together</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="157"/>
+        <location filename="../ui/AskBar.qml" line="159"/>
         <source>Verrouiller la disposition</source>
         <translation>Lock the layout</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="158"/>
+        <location filename="../ui/AskBar.qml" line="160"/>
         <source>Déverrouiller la disposition</source>
         <translation>Unlock the layout</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="155"/>
+        <location filename="../ui/AskBar.qml" line="157"/>
         <source>Activer Nashi Spatial</source>
         <translation>Turn on Nashi Spatial</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="155"/>
+        <location filename="../ui/AskBar.qml" line="157"/>
         <source>Désactiver Nashi Spatial</source>
         <translation>Turn off Nashi Spatial</translation>
     </message>
@@ -957,7 +972,7 @@
         <translation>Stop the processes of %1</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="154"/>
+        <location filename="../ui/AskBar.qml" line="156"/>
         <source>Tout fermer</source>
         <translation>Close everything</translation>
     </message>
@@ -967,22 +982,22 @@
         <translation>Search the web for “%1”</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="154"/>
+        <location filename="../ui/AskBar.qml" line="156"/>
         <source>Page précédente</source>
         <translation>Previous page</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="155"/>
+        <location filename="../ui/AskBar.qml" line="157"/>
         <source>Page suivante</source>
         <translation>Next page</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="155"/>
+        <location filename="../ui/AskBar.qml" line="157"/>
         <source>Actualiser la page</source>
         <translation>Reload the page</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="155"/>
+        <location filename="../ui/AskBar.qml" line="157"/>
         <source>Fermer la page</source>
         <translation>Close the page</translation>
     </message>
@@ -1317,111 +1332,111 @@
 <context>
     <name>DesktopCapabilities</name>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="122"/>
-        <location filename="../src/desktopcapabilities.cpp" line="168"/>
-        <location filename="../src/desktopcapabilities.cpp" line="174"/>
+        <location filename="../src/desktopcapabilities.cpp" line="134"/>
+        <location filename="../src/desktopcapabilities.cpp" line="180"/>
+        <location filename="../src/desktopcapabilities.cpp" line="186"/>
         <source>Notes</source>
         <translation>Notes</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="139"/>
-        <location filename="../src/desktopcapabilities.cpp" line="350"/>
+        <location filename="../src/desktopcapabilities.cpp" line="151"/>
+        <location filename="../src/desktopcapabilities.cpp" line="362"/>
         <source>Photos</source>
         <translation>Photos</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="168"/>
+        <location filename="../src/desktopcapabilities.cpp" line="180"/>
         <source>Créer la note « %1 »</source>
         <translation>Create the note “%1”</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="172"/>
+        <location filename="../src/desktopcapabilities.cpp" line="184"/>
         <source>Aucune note ne parle de « %1 »</source>
         <translation>No note mentions “%1”</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="173"/>
+        <location filename="../src/desktopcapabilities.cpp" line="185"/>
         <source>Aucune note pour l’instant</source>
         <translation>No notes yet</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="191"/>
+        <location filename="../src/desktopcapabilities.cpp" line="203"/>
         <source>Note supprimée.</source>
         <translation>Note deleted.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="191"/>
+        <location filename="../src/desktopcapabilities.cpp" line="203"/>
         <source>Je ne retrouve pas cette note.</source>
         <translation>I can’t find that note.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="198"/>
+        <location filename="../src/desktopcapabilities.cpp" line="210"/>
         <source>Quelle note ?</source>
         <translation>Which note?</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="201"/>
+        <location filename="../src/desktopcapabilities.cpp" line="213"/>
         <source>Je n’ai pas pu écrire la note.</source>
         <translation>I couldn’t write the note.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="202"/>
+        <location filename="../src/desktopcapabilities.cpp" line="214"/>
         <source>Note créée : %1</source>
         <translation>Note created: %1</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="296"/>
-        <location filename="../src/desktopcapabilities.cpp" line="309"/>
+        <location filename="../src/desktopcapabilities.cpp" line="308"/>
+        <location filename="../src/desktopcapabilities.cpp" line="321"/>
         <source>Quel rendez-vous ?</source>
         <translation>Which appointment?</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="299"/>
+        <location filename="../src/desktopcapabilities.cpp" line="311"/>
         <source>Ajouter « %1 »</source>
         <translation>Add “%1”</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="298"/>
+        <location filename="../src/desktopcapabilities.cpp" line="310"/>
         <source> · toute la journée</source>
         <translation> · all day</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="306"/>
+        <location filename="../src/desktopcapabilities.cpp" line="318"/>
         <source>Rendez-vous supprimé.</source>
         <translation>Appointment deleted.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="306"/>
+        <location filename="../src/desktopcapabilities.cpp" line="318"/>
         <source>Je ne retrouve pas ce rendez-vous.</source>
         <translation>I can’t find that appointment.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="316"/>
+        <location filename="../src/desktopcapabilities.cpp" line="328"/>
         <source>Je n’ai pas pu écrire l’agenda.</source>
         <translation>I couldn’t write to the calendar.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="318"/>
+        <location filename="../src/desktopcapabilities.cpp" line="330"/>
         <source>%1 : %2%3.</source>
         <translation>%1: %2%3.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="350"/>
+        <location filename="../src/desktopcapabilities.cpp" line="362"/>
         <source>Aucune photo dans Images</source>
         <translation>No photos in Pictures</translation>
     </message>
     <message>
         <location filename="../src/desktopcapabilities.cpp" line="70"/>
-        <location filename="../src/desktopcapabilities.cpp" line="131"/>
-        <location filename="../src/desktopcapabilities.cpp" line="296"/>
-        <location filename="../src/desktopcapabilities.cpp" line="369"/>
+        <location filename="../src/desktopcapabilities.cpp" line="143"/>
+        <location filename="../src/desktopcapabilities.cpp" line="308"/>
+        <location filename="../src/desktopcapabilities.cpp" line="381"/>
         <source>Agenda</source>
         <translation>Calendar</translation>
     </message>
     <message>
         <location filename="../src/desktopcapabilities.cpp" line="79"/>
-        <location filename="../src/desktopcapabilities.cpp" line="390"/>
-        <location filename="../src/desktopcapabilities.cpp" line="395"/>
+        <location filename="../src/desktopcapabilities.cpp" line="402"/>
+        <location filename="../src/desktopcapabilities.cpp" line="407"/>
         <source>Système</source>
         <translation>System</translation>
     </message>
@@ -1447,9 +1462,9 @@
     </message>
     <message>
         <location filename="../src/desktopcapabilities.cpp" line="101"/>
-        <location filename="../src/desktopcapabilities.cpp" line="410"/>
-        <location filename="../src/desktopcapabilities.cpp" line="413"/>
-        <location filename="../src/desktopcapabilities.cpp" line="416"/>
+        <location filename="../src/desktopcapabilities.cpp" line="422"/>
+        <location filename="../src/desktopcapabilities.cpp" line="425"/>
+        <location filename="../src/desktopcapabilities.cpp" line="428"/>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
@@ -1459,97 +1474,107 @@
         <translation>Archives</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="369"/>
+        <location filename="../src/desktopcapabilities.cpp" line="121"/>
+        <source>Calculatrice</source>
+        <translation>Calculator</translation>
+    </message>
+    <message>
+        <location filename="../src/desktopcapabilities.cpp" line="125"/>
+        <source>Je n’arrive pas à faire ce calcul.</source>
+        <translation>I can’t work that one out.</translation>
+    </message>
+    <message>
+        <location filename="../src/desktopcapabilities.cpp" line="381"/>
         <source>Rien de prévu aujourd’hui</source>
         <translation>Nothing planned today</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="375"/>
+        <location filename="../src/desktopcapabilities.cpp" line="387"/>
         <source>Aujourd’hui · toute la journée</source>
         <translation>Today · all day</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="375"/>
+        <location filename="../src/desktopcapabilities.cpp" line="387"/>
         <source>Aujourd’hui · %1</source>
         <translation>Today · %1</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="390"/>
+        <location filename="../src/desktopcapabilities.cpp" line="402"/>
         <source>Mesure en cours…</source>
         <translation>Measuring…</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="392"/>
+        <location filename="../src/desktopcapabilities.cpp" line="404"/>
         <source>%1 utilise le plus : %2 %</source>
         <translation>%1 uses the most: %2 %</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="393"/>
+        <location filename="../src/desktopcapabilities.cpp" line="405"/>
         <source>Ouvrir le Moniteur</source>
         <translation>Open Monitor</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="395"/>
+        <location filename="../src/desktopcapabilities.cpp" line="407"/>
         <source>Terminer %1</source>
         <translation>Quit %1</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="410"/>
+        <location filename="../src/desktopcapabilities.cpp" line="422"/>
         <source>Aucun PDF ouvert</source>
         <translation>No PDF open</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="413"/>
+        <location filename="../src/desktopcapabilities.cpp" line="425"/>
         <source>Aller à la page %1 de %2</source>
         <translation>Go to page %1 of %2</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="416"/>
+        <location filename="../src/desktopcapabilities.cpp" line="428"/>
         <source>Chercher « %1 » dans %2</source>
         <translation>Search “%1” in %2</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="425"/>
+        <location filename="../src/desktopcapabilities.cpp" line="437"/>
         <source>Aucun PDF ouvert.</source>
         <translation>No PDF is open.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="429"/>
+        <location filename="../src/desktopcapabilities.cpp" line="441"/>
         <source>Page %1.</source>
         <translation>Page %1.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="432"/>
+        <location filename="../src/desktopcapabilities.cpp" line="444"/>
         <source>Je cherche « %1 ».</source>
         <translation>Searching for “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="444"/>
+        <location filename="../src/desktopcapabilities.cpp" line="456"/>
         <source>Extraire %1 ici</source>
         <translation>Extract %1 here</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="451"/>
+        <location filename="../src/desktopcapabilities.cpp" line="463"/>
         <source>Recherche de l’archive…</source>
         <translation>Looking for the archive…</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="452"/>
+        <location filename="../src/desktopcapabilities.cpp" line="464"/>
         <source>Aucune archive nommée « %1 »</source>
         <translation>No archive named “%1”</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="453"/>
+        <location filename="../src/desktopcapabilities.cpp" line="465"/>
         <source>Archive</source>
         <translation>Archive</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="460"/>
+        <location filename="../src/desktopcapabilities.cpp" line="472"/>
         <source>J’extrais l’archive.</source>
         <translation>Extracting the archive.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="462"/>
+        <location filename="../src/desktopcapabilities.cpp" line="474"/>
         <source>Dis-moi laquelle : passe par la barre « Demande » pour choisir l’archive.</source>
         <translation>Tell me which one: use the Ask bar to pick the archive.</translation>
     </message>
@@ -1595,6 +1620,157 @@
         <location filename="../ui/DesktopMenuWindow.qml" line="78"/>
         <source>Réglages</source>
         <translation>Settings</translation>
+    </message>
+</context>
+<context>
+    <name>DeviceCapabilities</name>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="60"/>
+        <source>Disques et clés USB</source>
+        <translation>Disks and USB drives</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="64"/>
+        <source>Éjecter la clé ? (oui / non)</source>
+        <translation>Eject the drive? (yes / no)</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="79"/>
+        <source>Téléchargements de Torrent</source>
+        <translation>Torrent downloads</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="168"/>
+        <location filename="../src/devicecapabilities.cpp" line="179"/>
+        <source>%1 libres sur %2</source>
+        <translation>%1 free of %2</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="169"/>
+        <source>Système</source>
+        <translation>System</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="169"/>
+        <source>Dossier personnel</source>
+        <translation>Home folder</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="178"/>
+        <source>Éjecter « %1 »</source>
+        <translation>Eject “%1”</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="184"/>
+        <source>Aucun disque à montrer</source>
+        <translation>No disk to show</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="184"/>
+        <source>Disques</source>
+        <translation>Disks</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="192"/>
+        <source>Il n’y a aucune clé à éjecter.</source>
+        <translation>There is no drive to eject.</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="193"/>
+        <source>Je ne vois pas « %1 ».</source>
+        <translation>I can’t see “%1”.</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="195"/>
+        <source>Laquelle ?</source>
+        <translation>Which one?</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="206"/>
+        <source>J’éjecte « %1 », attends mon signal.</source>
+        <translation>Ejecting “%1”, wait for my signal.</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="215"/>
+        <source>Torrent n’est pas ouvert</source>
+        <translation>Torrent isn’t open</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="215"/>
+        <source>Rien ne se télécharge</source>
+        <translation>Nothing is downloading</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="217"/>
+        <source>Aucun transfert</source>
+        <translation>No transfers</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="217"/>
+        <location filename="../src/devicecapabilities.cpp" line="240"/>
+        <location filename="../src/devicecapabilities.cpp" line="242"/>
+        <source>Torrent</source>
+        <translation>Torrent</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="230"/>
+        <source>%1 %</source>
+        <translation>%1%</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="232"/>
+        <source>%1/s</source>
+        <translation>%1/s</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="233"/>
+        <source>En pause · %1</source>
+        <translation>Paused · %1</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="234"/>
+        <source>Terminé</source>
+        <translation>Finished</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="235"/>
+        <source>Erreur</source>
+        <translation>Error</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="236"/>
+        <source>Préparation…</source>
+        <translation>Preparing…</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="240"/>
+        <source>Tout mettre en pause</source>
+        <translation>Pause all</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="242"/>
+        <source>Tout reprendre</source>
+        <translation>Resume all</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="250"/>
+        <source>Torrent n’est pas ouvert.</source>
+        <translation>Torrent isn’t open.</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="252"/>
+        <source>Il n’y a aucun transfert.</source>
+        <translation>There are no transfers.</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="254"/>
+        <source>Téléchargements en pause.</source>
+        <translation>Downloads paused.</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="254"/>
+        <source>Téléchargements relancés.</source>
+        <translation>Downloads resumed.</translation>
     </message>
 </context>
 <context>
@@ -3126,37 +3302,37 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/main.cpp" line="352"/>
+        <location filename="../src/main.cpp" line="393"/>
         <source>Action de session interrompue</source>
         <translation>Session action interrupted</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="364"/>
+        <location filename="../src/main.cpp" line="405"/>
         <source>Rappel</source>
         <translation>Reminder</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="411"/>
+        <location filename="../src/main.cpp" line="452"/>
         <source>Spatial est activé</source>
         <translation>Spatial is on</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="411"/>
+        <location filename="../src/main.cpp" line="452"/>
         <source>Spatial est désactivé</source>
         <translation>Spatial is off</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="392"/>
+        <location filename="../src/main.cpp" line="433"/>
         <source>La disposition est verrouillée</source>
         <translation>The layout is locked</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="396"/>
+        <location filename="../src/main.cpp" line="437"/>
         <source>Disposition verrouillée</source>
         <translation>Layout locked</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="397"/>
+        <location filename="../src/main.cpp" line="438"/>
         <source>Disposition libérée</source>
         <translation>Layout unlocked</translation>
     </message>
@@ -4512,6 +4688,234 @@
     </message>
 </context>
 <context>
+    <name>UDisksClient</name>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="49"/>
+        <location filename="../apps/disks/udisksclient.cpp" line="66"/>
+        <source>Système EFI</source>
+        <translation>EFI system</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="50"/>
+        <source>Données</source>
+        <translation>Data</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="52"/>
+        <location filename="../apps/disks/udisksclient.cpp" line="61"/>
+        <source>Swap Linux</source>
+        <translation>Linux swap</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="55"/>
+        <source>Linux x86-64 /</source>
+        <translation>Linux x86-64 /</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="56"/>
+        <source>Récupération Windows</source>
+        <translation>Windows recovery</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="57"/>
+        <source>Réservée Microsoft</source>
+        <translation>Microsoft reserved</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="58"/>
+        <source>Démarrage BIOS</source>
+        <translation>BIOS boot</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="65"/>
+        <source>NTFS / exFAT</source>
+        <translation>NTFS / exFAT</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="349"/>
+        <source>Image disque</source>
+        <translation>Disk image</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="512"/>
+        <source>L’appareil est utilisé : fermez les fichiers ouverts dessus, puis réessayez.</source>
+        <translation>The device is in use: close the files open on it, then try again.</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="514"/>
+        <location filename="../apps/disks/udisksclient.cpp" line="516"/>
+        <source>Action non autorisée.</source>
+        <translation>Action not allowed.</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="518"/>
+        <source>Action annulée.</source>
+        <translation>Action cancelled.</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="520"/>
+        <source>Le volume est déjà monté.</source>
+        <translation>The volume is already mounted.</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="522"/>
+        <source>Le volume n’est pas monté.</source>
+        <translation>The volume is not mounted.</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="524"/>
+        <source>Cette opération n’est pas prise en charge pour cet appareil.</source>
+        <translation>This operation is not supported for this device.</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="526"/>
+        <source>Opération annulée.</source>
+        <translation>Operation cancelled.</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="528"/>
+        <source>UDisks n’est pas disponible : installez udisks2.</source>
+        <translation>UDisks is not available: install udisks2.</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="595"/>
+        <location filename="../apps/disks/udisksclient.cpp" line="616"/>
+        <source>Démontage…</source>
+        <translation>Unmounting…</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="607"/>
+        <source>Montage…</source>
+        <translation>Mounting…</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="609"/>
+        <source>Volume monté.</source>
+        <translation>Volume mounted.</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="609"/>
+        <source>Volume monté sur %1.</source>
+        <translation>Volume mounted on %1.</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="616"/>
+        <source>Volume démonté.</source>
+        <translation>Volume unmounted.</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="623"/>
+        <source>Éjection…</source>
+        <translation>Ejecting…</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="623"/>
+        <source>Vous pouvez retirer le support.</source>
+        <translation>You can remove the media.</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="631"/>
+        <source>Arrêt du disque…</source>
+        <translation>Powering off the disk…</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="631"/>
+        <source>Vous pouvez débrancher le disque.</source>
+        <translation>You can unplug the disk.</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="646"/>
+        <location filename="../apps/disks/udisksclient.cpp" line="712"/>
+        <source>Formatage…</source>
+        <translation>Formatting…</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="646"/>
+        <source>Volume formaté.</source>
+        <translation>Volume formatted.</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="653"/>
+        <source>Changement du nom…</source>
+        <translation>Renaming…</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="653"/>
+        <source>Nom modifié.</source>
+        <translation>Name changed.</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="660"/>
+        <source>Suppression…</source>
+        <translation>Deleting…</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="660"/>
+        <source>Partition supprimée.</source>
+        <translation>Partition deleted.</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="674"/>
+        <source>Création de la partition…</source>
+        <translation>Creating the partition…</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="674"/>
+        <source>Partition créée.</source>
+        <translation>Partition created.</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="685"/>
+        <source>Effacement du disque…</source>
+        <translation>Erasing the disk…</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="685"/>
+        <source>Disque effacé : table de partitions vide créée.</source>
+        <translation>Disk erased: empty partition table created.</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="707"/>
+        <source>Effacement de la clé…</source>
+        <translation>Erasing the key…</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="712"/>
+        <source>Clé formatée.</source>
+        <translation>Key formatted.</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="720"/>
+        <source>Vérification…</source>
+        <translation>Checking…</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="722"/>
+        <source>Le système de fichiers est en bon état.</source>
+        <translation>The file system is in good shape.</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="723"/>
+        <source>Le système de fichiers est endommagé : utilisez Réparer.</source>
+        <translation>The file system is damaged: use Repair.</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="731"/>
+        <source>Réparation…</source>
+        <translation>Repairing…</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="733"/>
+        <source>Système de fichiers réparé.</source>
+        <translation>File system repaired.</translation>
+    </message>
+    <message>
+        <location filename="../apps/disks/udisksclient.cpp" line="734"/>
+        <source>La réparation n’a pas pu aboutir.</source>
+        <translation>The repair could not be completed.</translation>
+    </message>
+</context>
+<context>
     <name>WebCapabilities</name>
     <message>
         <location filename="../src/core/webcapabilities.cpp" line="83"/>
@@ -4779,6 +5183,15 @@
         <location filename="../src/controls/workspacecontrol.cpp" line="188"/>
         <source>Espace %1</source>
         <translation>Workspace %1</translation>
+    </message>
+</context>
+<context>
+    <name>main</name>
+    <message>
+        <location filename="../src/main.cpp" line="286"/>
+        <location filename="../src/main.cpp" line="287"/>
+        <source>Disques</source>
+        <translation>Disks</translation>
     </message>
 </context>
 </TS>

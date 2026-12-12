@@ -241,9 +241,35 @@ std::optional<double> LauncherSearch::evaluate(const QString &expression)
     return value;
 }
 
+QString LauncherSearch::spoken(const QString &text)
+{
+    QString result = text.simplified().toLower();
+    const auto replace = [&result](const QString &pattern, const QString &with) {
+        result.replace(QRegularExpression(pattern, QRegularExpression::UseUnicodePropertiesOption), with);
+    };
+    replace(QStringLiteral(R"(^(?:combien (?:font|fait|[cç]a fait)|calcule[rz]?(?:[- ]moi)?|calculate|what(?: is|'s|’s)|how much is) +)"), {});
+    replace(QStringLiteral(R"([ ?=]+$)"), {});
+    replace(QStringLiteral(R"((?:la )?(?:racine(?: carr[ée]e)?|square root)(?: de| of)? +(\d+(?:[.,]\d+)?))"), QStringLiteral("sqrt(\\1)"));
+    replace(QStringLiteral(R"((\d+(?:[.,]\d+)?) *(?:%|pour ?cent|percent) +(?:de|of) +)"), QStringLiteral("\\1/100*"));
+    replace(QStringLiteral(R"( +(?:au carr[ée]|squared))"), QStringLiteral("^2"));
+    // Entre deux nombres seulement : « plus » reste un mot ailleurs
+    const std::pair<const char *, const char *> operators[] = {
+        { "fois|multipli[ée] par|times|multiplied by|x", "*" },
+        { "divis[ée] par|divided by", "/" },
+        { "plus", "+" },
+        { "moins|minus", "-" },
+        { "puissance|to the power of", "^" },
+    };
+    for (const auto &[words, sign] : operators) {
+        replace(QStringLiteral(R"((?<=[\d)]) +(?:%1) +(?=[\d(s-]))").arg(QString::fromUtf8(words)),
+                QString::fromLatin1(sign));
+    }
+    return result;
+}
+
 QString LauncherSearch::calculate(const QString &text) const
 {
-    const QString expression = normalized(text);
+    const QString expression = normalized(spoken(text));
     // Un nombre seul (« 2024 », « -3 ») n'est pas un calcul
     static const QRegularExpression operation(QStringLiteral(R"([-+*/%^(]|[a-zA-Zπ])"));
     static const QRegularExpression plainNumber(QStringLiteral(R"(^[-+]?[\d.]+$)"));

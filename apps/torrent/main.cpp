@@ -75,6 +75,9 @@ int main(int argc, char *argv[])
     });
 
     TorrentRemote remote;
+    remote.summary = [&session] { return session.summary(); };
+    QObject::connect(&remote, &TorrentRemote::pauseRequested, &session,
+        [&session](bool paused) { paused ? session.pauseAll() : session.resumeAll(); });
     bus.registerObject(u"/Torrent"_s, &remote, QDBusConnection::ExportScriptableSlots);
 
     QQmlApplicationEngine engine;

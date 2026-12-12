@@ -22,12 +22,12 @@ TextField {
     background: Rectangle {
         radius: height / 2
 
-        color: field.inCard ? Theme.controlColor : Theme.surfaceColor
+        color: field.inCard ? Theme.controlColor : Theme.veilColor
 
-        border.width: field.activeFocus ? 2 : (field.inCard ? 1 : 0)
+        border.width: field.activeFocus ? 2 : 1
         border.color: field.inCard
             ? (field.activeFocus ? Theme.accentTextColor : Theme.withAlpha(Theme.textColor, 0.54))
-            : Theme.accentColor
+            : field.activeFocus ? Theme.accentColor : Theme.outlineColor
 
         Behavior on border.color {
             ColorAnimation {

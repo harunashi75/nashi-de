@@ -15,8 +15,8 @@ Rectangle {
 
     radius: Theme.radiusControl
     opacity: enabled ? 1 : Theme.disabledOpacity
-    border.width: activeFocus ? 2 : 0
-    border.color: primary ? Theme.textColor : Theme.accentTextColor
+    border.width: activeFocus ? 2 : primary ? 0 : 1
+    border.color: primary || activeFocus ? Theme.textColor : Theme.outlineColor
 
     activeFocusOnTab: true
     Accessible.role: Accessible.Button
@@ -32,11 +32,8 @@ Rectangle {
             : mouse.containsMouse
                 ? Qt.lighter(Theme.accentColor, 1.08)
                 : Theme.accentColor)
-        // Posé sur une carte (surface) : un ton au-dessus pour rester
-        // visible
-        : (mouse.containsMouse
-            ? Qt.lighter(Theme.surfaceHoverColor, Theme.darkMode ? 1.15 : 0.97)
-            : Theme.surfaceHoverColor)
+        // Une bulle au contour d’accent
+        : (mouse.containsMouse ? Theme.veilHoverColor : Theme.veilColor)
 
     Behavior on color {
         ColorAnimation {

@@ -37,7 +37,7 @@ Rectangle {
 
     // Maquette : .folder-pane (liseré gris #8884, accent si active)
     radius: Theme.radiusCard
-    color: Theme.surfaceColor
+    color: Theme.veilColor
     border.width: paneDrop.containsDrag ? 2 : activePane && canClose ? 1 : 0
     border.color: paneDrop.containsDrag ? Theme.accentColor : Theme.withAlpha(Theme.accentColor, 0.7)
 

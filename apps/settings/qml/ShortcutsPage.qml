@@ -31,7 +31,7 @@ ColumnLayout {
         text: qsTr("À connaître")
     }
 
-    OrbitCard {
+    NCard {
         Layout.fillWidth: true
 
         spacing: 0
@@ -147,7 +147,7 @@ ColumnLayout {
         text: qsTr("Touches multimédia")
     }
 
-    OrbitCard {
+    NCard {
         Layout.fillWidth: true
 
         spacing: 0

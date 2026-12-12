@@ -1,20 +1,14 @@
 import QtQuick
 import QtQuick.Controls
 
+// Allumer, c'est ramener la lune sur son astre : éteinte, elle tourne au loin
 Control {
     id: control
 
-    // Le réglage reste la source de vérité de checked.
-    implicitWidth: 46
-    implicitHeight: 27
-    padding: 0
-    focusPolicy: Qt.StrongFocus
-    hoverEnabled: true
-    opacity: enabled ? 1 : Theme.disabledOpacity
-
     property bool checked: false
+    signal toggled(bool value)
+
     // Sans nom explicite, celui de la ligne de réglage qui le porte
-    // (SettingRow : `title` et `control`)
     readonly property string rowTitle: {
         let item = control.parent
         while (item) {
@@ -24,14 +18,22 @@ Control {
         }
         return ""
     }
+    // 0 éteint, 1 allumé
+    property real pull: checked ? 1 : 0
+    Behavior on pull { NumberAnimation { duration: Theme.motionNormal; easing.type: Easing.OutBack } }
+
+    implicitWidth: 44
+    implicitHeight: 44
+    padding: 0
+    focusPolicy: Qt.StrongFocus
+    hoverEnabled: true
+    opacity: enabled ? 1 : Theme.disabledOpacity
 
     Accessible.role: Accessible.CheckBox
     Accessible.name: rowTitle
     Accessible.checkable: true
     Accessible.checked: checked
     Accessible.onToggleAction: toggled(!checked)
-
-    signal toggled(bool value)
 
     Keys.onSpacePressed: toggled(!checked)
     Keys.onReturnPressed: toggled(!checked)
@@ -41,27 +43,49 @@ Control {
         onTapped: control.toggled(!control.checked)
     }
 
-    background: Rectangle {
-        radius: height / 2
-        color: control.checked ? Theme.accentColor : Theme.panelColor
-        // Éteint, un contour fin garde le rail visible quand il a la
-        // couleur du fond (dialogues)
-        border.width: control.activeFocus ? 2 : (control.checked ? 0 : 1)
-        border.color: control.checked ? Theme.inkColor
-            : control.activeFocus ? Theme.accentColor
-            : Theme.withAlpha(Theme.textColor, 0.3)
-
+    background: Item {
+        // Halo
         Rectangle {
-            width: 21
-            height: 21
+            anchors.centerIn: parent
+            width: 44
+            height: 44
+            radius: 22
+            color: Theme.withAlpha(Theme.accentColor, 0.22)
+            opacity: control.pull
+            scale: control.hovered ? 1.12 : 1
+        }
+        // L'orbite
+        Rectangle {
+            anchors.centerIn: parent
+            width: 36
+            height: 36
+            radius: 18
+            color: "transparent"
+            border.width: control.activeFocus ? 2 : 1
+            border.color: control.checked || control.activeFocus ? Theme.accentColor
+                : Theme.withAlpha(Theme.textColor, control.hovered ? 0.45 : 0.25)
+        }
+        // L'astre
+        Rectangle {
+            anchors.centerIn: parent
+            width: 12 + 12 * control.pull
+            height: width
             radius: width / 2
-            x: control.checked ? parent.width - width - 3 : 3
-            anchors.verticalCenter: parent.verticalCenter
-            color: control.checked ? Theme.inkColor : Theme.mutedTextColor
+            color: control.checked ? Theme.accentColor : "transparent"
+            border.width: 1.5
+            border.color: control.checked ? Theme.accentColor : Theme.withAlpha(Theme.textColor, 0.35)
+        }
+        // La lune
+        Rectangle {
+            readonly property real distance: 18 * (1 - control.pull)
 
-            Behavior on x {
-                NumberAnimation { duration: Theme.motionFast }
-            }
+            x: parent.width / 2 - width / 2 + distance * 0.72
+            y: parent.height / 2 - height / 2 - distance * 0.72
+            width: 8
+            height: 8
+            radius: 4
+            color: Theme.mutedTextColor
+            opacity: Math.max(0, 1 - control.pull)
         }
     }
 }

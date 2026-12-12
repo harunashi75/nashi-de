@@ -18,7 +18,7 @@ Rectangle {
     signal pageRequested(int page)
 
     radius: Theme.radiusMedium
-    color: Theme.surfaceColor
+    color: Theme.veilColor
 
     PdfBookmarkModel {
         id: bookmarks

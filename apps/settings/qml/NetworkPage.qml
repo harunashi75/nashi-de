@@ -53,7 +53,7 @@ ColumnLayout {
                 : qsTr("Désactivé : aucun réseau sans fil ne sera utilisé.")
             iconName: "network-wireless-symbolic"
 
-            OrbitSwitch {
+            NSwitch {
                 checked: NetworkControl.wifiEnabled
                 onToggled: (value) => NetworkControl.setWifiEnabled(value)
             }
@@ -106,7 +106,7 @@ ColumnLayout {
         }
     }
 
-    OrbitCard {
+    NCard {
         Layout.fillWidth: true
 
         visible: WifiNetworks.available && NetworkControl.wifiEnabled

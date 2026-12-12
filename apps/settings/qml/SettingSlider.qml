@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import NashiKit
 
-OrbitSlider {
+NSlider {
     id: slider
 
     required property real savedValue

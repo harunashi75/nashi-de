@@ -131,6 +131,7 @@ qt_add_qml_module(nashi-kit
         NIcon.qml
         NSlider.qml
         NWindow.qml
+        NSky.qml
         NWindowButton.qml
         NSwitch.qml
         NCard.qml

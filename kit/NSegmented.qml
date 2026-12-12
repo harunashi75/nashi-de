@@ -50,9 +50,9 @@ Rectangle {
 
     radius: height / 2
 
-    color: Theme.surfaceColor
-    border.width: activeFocus ? 2 : 0
-    border.color: Theme.accentTextColor
+    color: Theme.veilColor
+    border.width: activeFocus ? 2 : 1
+    border.color: activeFocus ? Theme.accentTextColor : Theme.outlineColor
 
     // Pastille du choix courant
     Rectangle {

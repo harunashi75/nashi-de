@@ -201,12 +201,6 @@ NWindow {
         }
     }
 
-    // Nashi Flow, aux couleurs de l'accent
-    NWallpaper {
-        anchors.fill: parent
-        light: !Theme.darkMode
-    }
-
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: window.contentMargin

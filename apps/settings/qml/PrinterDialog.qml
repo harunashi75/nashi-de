@@ -49,7 +49,7 @@ NDialog {
                 color: Theme.textColor
                 font.pixelSize: 13
             }
-            OrbitSwitch {
+            NSwitch {
                 Accessible.name: qsTr("Imprimante par défaut")
                 enabled: !PrinterSettings.busy && dialog.printer.isDefault !== true
                 checked: dialog.printer.isDefault === true
@@ -78,7 +78,7 @@ NDialog {
                     wrapMode: Text.WordWrap
                 }
             }
-            OrbitSwitch {
+            NSwitch {
                 Accessible.name: qsTr("En pause")
                 enabled: !PrinterSettings.busy
                 checked: dialog.printer.paused === true

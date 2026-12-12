@@ -17,6 +17,10 @@ QString accent(const QString &palette);
 
 QString styleSheet(bool dark, const QString &accent);
 
+// La surface de la fenêtre, avec ses étoiles
+QWidget *skySurface(QWidget *parent);
+void paintSky(QWidget *surface, bool dark, const QString &accent);
+
 // Pictogramme SVG blanc recoloré (barre de titre)
 QPixmap tintedGlyph(const QString &path, const QColor &color, int size, qreal ratio);
 

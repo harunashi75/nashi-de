@@ -8,7 +8,10 @@
 #include <QIcon>
 #include <QPainter>
 #include <QStyle>
+#include <QStyleOption>
 #include <QWidget>
+
+#include <cmath>
 
 namespace TerminalStyle {
 
@@ -34,7 +37,7 @@ QString styleSheet(bool dark, const QString &accent)
     // Qt dessine des coins carrés dès que le rayon dépasse la moitié de la
     // hauteur : les min-height gardent les arrondis quelle que soit la police.
     QString style = QStringLiteral(R"(
-        QWidget#surface { background: %1; border: 1px solid %7; border-radius: @window; }
+        QWidget#surface { background: @night; border: 1px solid %7; border-radius: @window; }
         QWidget#surface[windowMaximized="true"] { border: 0; border-radius: 0; }
         QLabel { color: %3; }
         QLabel#title { font-size: 14px; font-weight: 700; }
@@ -48,7 +51,7 @@ QString styleSheet(bool dark, const QString &accent)
         QLabel#footer { color: %4; font-size: 11px; }
         QLabel#statusDot { background: #8bcba4; border-radius: 3px; }
         QLabel#statusDot[busy="true"] { background: %5; }
-        QFrame#outputPanel { background: %2; border: 1px solid transparent; border-radius: @card; }
+        QFrame#outputPanel { background: @veil6; border: 1px solid @line; border-radius: @card; }
         QPushButton#clear { background: %1; color: %3; border: 1px solid transparent; border-radius: @item;
                             padding: 5px 11px; font-size: 12px; min-height: 18px; }
         QPushButton#clear:hover { background: %6; }
@@ -118,12 +121,77 @@ QString styleSheet(bool dark, const QString &accent)
     };
     for (const auto &[name, radius] : shapes)
         style.replace(QLatin1String(name), QStringLiteral("%1px").arg(radius));
+    style.replace(QLatin1String("@night"), dark ? QStringLiteral("#07060d") : QStringLiteral("#ece9f8"));
+    const QColor tone(accent);
+    const auto tinted = [&tone](int alpha) {
+        return QStringLiteral("rgba(%1, %2, %3, %4)")
+            .arg(tone.red()).arg(tone.green()).arg(tone.blue()).arg(alpha);
+    };
+    style.replace(QLatin1String("@veil6"), tinted(dark ? 15 : 30));
+    style.replace(QLatin1String("@line"), tinted(dark ? 46 : 128));
     const QColor veil(text);
     for (const int percent : {10, 15, 30})
         style.replace(QStringLiteral("@veil%1").arg(percent), QStringLiteral("rgba(%1, %2, %3, %4)")
             .arg(veil.red()).arg(veil.green()).arg(veil.blue()).arg(percent * 255 / 100));
     style.replace(QLatin1String("@hamburger"), QStringLiteral("%1px").arg(WindowMetrics::TitleMenuButtonRadius));
     return style;
+}
+
+namespace {
+
+// Le ciel d'Orbite (kit/NSky.qml), immobile : le terminal reste au calme
+class SkySurface final : public QWidget
+{
+public:
+    using QWidget::QWidget;
+
+protected:
+    void paintEvent(QPaintEvent *) override
+    {
+        QStyleOption option;
+        option.initFrom(this);
+        QPainter painter(this);
+        style()->drawPrimitive(QStyle::PE_Widget, &option, &painter, this);
+
+        const QColor accent = property("skyAccent").value<QColor>();
+        const QColor text = property("skyText").value<QColor>();
+        painter.setRenderHint(QPainter::Antialiasing);
+        painter.setPen(Qt::NoPen);
+
+        QRadialGradient glow(rect().center(), qMax(width(), height()) * 0.48);
+        QColor core = accent;
+        core.setAlphaF(0.11);
+        glow.setColorAt(0, core);
+        core.setAlphaF(0);
+        glow.setColorAt(1, core);
+        painter.setBrush(glow);
+        painter.drawRect(rect());
+
+        for (int i = 0; i < 90; ++i) {
+            const double x = std::fmod(i * 0.61803398875, 1.0);
+            const double y = std::fmod(i * 0.75487766625, 1.0);
+            const double depth = std::fmod(i * 0.56984029099, 1.0);
+            QColor star = i % 3 == 0 ? accent : text;
+            star.setAlphaF(0.12 + 0.38 * std::abs(std::sin(depth + x * 9)));
+            painter.setBrush(star);
+            const double size = 1 + depth * 2;
+            painter.drawEllipse(QRectF(12 + x * (width() - 24), 12 + y * (height() - 24), size, size));
+        }
+    }
+};
+
+}
+
+QWidget *skySurface(QWidget *parent)
+{
+    return new SkySurface(parent);
+}
+
+void paintSky(QWidget *surface, bool dark, const QString &accent)
+{
+    surface->setProperty("skyAccent", QColor(accent));
+    surface->setProperty("skyText", QColor(dark ? QStringLiteral("#f3f0ff") : QStringLiteral("#1a1530")));
+    surface->update();
 }
 
 QPixmap tintedGlyph(const QString &path, const QColor &color, int size, qreal ratio)

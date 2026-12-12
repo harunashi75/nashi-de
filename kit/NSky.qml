@@ -3,9 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Shapes
 
-import NashiKit
-
-// Le ciel d'Orbite, derrière tous les réglages : nuit profonde (ou aube en
+// Le ciel d'Orbite, derrière toutes les fenêtres Nashi : nuit profonde (ou aube en
 // clair), une lueur d'accent au centre et des étoiles qui dérivent
 Rectangle {
     id: sky

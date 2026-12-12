@@ -452,7 +452,7 @@ VTermScreenCell OutputView::cellAt(int row, int column) const
 void OutputView::paintEvent(QPaintEvent *event)
 {
     QPainter painter(viewport());
-    painter.fillRect(event->rect(), m_background);
+    // Pas de fond : le ciel de la fenêtre se voit derrière le texte
     VTermPos cursor {};
     vterm_state_get_cursorpos(m_state, &cursor);
     const bool showCursor = m_cursorVisible && m_scrollRow == historySize() && (m_blinkOn || !hasFocus());

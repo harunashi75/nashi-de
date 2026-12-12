@@ -6,6 +6,9 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Every Nashi app under the same sky**: the starry background, moons for
+  switches, star trails for sliders, outlined bubbles for buttons and see-through
+  panels, in all the apps, the installer and the terminal.
 - **Orbit, a new home for Settings**: no menus or switches. Airi sits in the
   middle of six living objects (light, sound, links, energy, mood, space) that
   you shape by hand. Say how you feel and the desktop adapts, and go back in

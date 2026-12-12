@@ -135,7 +135,7 @@ NDialog {
                 textRole: "name"
                 background: Rectangle {
                     radius: Theme.radiusControl
-                    color: colorBox.hovered ? Theme.surfaceHoverColor : Theme.surfaceColor
+                    color: colorBox.hovered ? Theme.veilHoverColor : Theme.veilColor
                     border.width: colorBox.visualFocus ? 2 : 0
                     border.color: Theme.accentColor
                 }
@@ -161,7 +161,7 @@ NDialog {
                     KeyNavigation.tab: saveButton
                     background: Rectangle {
                         radius: Theme.radiusControl
-                        color: Theme.surfaceColor
+                        color: Theme.veilColor
                         border.width: noteField.activeFocus ? 2 : 0
                         border.color: Theme.accentColor
                     }

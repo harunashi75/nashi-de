@@ -395,7 +395,7 @@ NWindow {
                             width: Math.min(content.implicitWidth + 28, line.width * 0.82)
                             height: content.height + 20
                             radius: Theme.radiusMedium
-                            color: line.mine ? Theme.accentSoftColor : Theme.surfaceColor
+                            color: line.mine ? Theme.accentSoftColor : Theme.veilColor
 
                             // Sélectionnable, pour copier une réponse
                             TextEdit {

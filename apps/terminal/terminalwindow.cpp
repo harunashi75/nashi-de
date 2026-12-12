@@ -67,7 +67,7 @@ TerminalWindow::TerminalWindow(const QString &directory, const QString &argument
     resize(820, 560);
     setMinimumSize(410, 280);
 
-    m_surface = new QWidget(this);
+    m_surface = TerminalStyle::skySurface(this);
     m_surface->setObjectName(QStringLiteral("surface"));
     m_surface->setMouseTracking(true);
     setCentralWidget(m_surface);
@@ -966,6 +966,7 @@ void TerminalWindow::applyTheme()
     const QColor accentColor(accent);
     const QColor text(dark ? QStringLiteral("#f3f0ff") : QStringLiteral("#1a1530"));
     setStyleSheet(TerminalStyle::styleSheet(dark, accent));
+    TerminalStyle::paintSky(m_surface, dark, accent);
 
     const qreal ratio = devicePixelRatioF();
     m_titleIcon->setPixmap(tintedGlyph(QStringLiteral(":/nashi/icons/glyph-terminal.svg"),

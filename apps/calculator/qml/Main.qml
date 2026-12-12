@@ -139,7 +139,7 @@ NWindow {
 
                     background: Rectangle {
                         radius: Theme.radiusMenuItem
-                        color: entry.hovered ? Theme.surfaceHoverColor : Theme.surfaceColor
+                        color: entry.hovered ? Theme.veilHoverColor : Theme.veilColor
                         border.width: entry.visualFocus ? 2 : 0
                         border.color: Theme.accentTextColor
                     }
@@ -216,7 +216,7 @@ NWindow {
             Layout.fillWidth: true
             Layout.preferredHeight: 110
             radius: 24
-            color: Theme.surfaceColor
+            color: Theme.veilColor
 
             Column {
                 anchors {

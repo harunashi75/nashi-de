@@ -590,7 +590,7 @@ NWindow {
                                 title: qsTr("Nashi Spatial")
                                 description: qsTr("Les fenêtres se disposent toutes seules. Meta+Maj+E pour changer.")
 
-                                OrbitSwitch {
+                                NSwitch {
                                     Accessible.name: "Nashi Spatial"
                                     checked: ThemeManager.spatial
                                     onToggled: value => ThemeManager.spatial = value
@@ -602,7 +602,7 @@ NWindow {
                                 title: qsTr("Accueil sur le bureau")
                                 description: qsTr("L’heure, le salut et « En ce moment » sur le fond d’écran.")
 
-                                OrbitSwitch {
+                                NSwitch {
                                     Accessible.name: qsTr("Accueil sur le bureau")
                                     checked: ThemeManager.desktopClock
                                     onToggled: value => ThemeManager.desktopClock = value

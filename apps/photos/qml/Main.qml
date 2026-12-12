@@ -446,7 +446,7 @@ NWindow {
 
                 background: Rectangle {
                     radius: Theme.radiusMenuItem
-                    color: thumb.hovered ? Theme.surfaceHoverColor : Theme.surfaceColor
+                    color: thumb.hovered ? Theme.veilHoverColor : Theme.veilColor
                     border.width: thumb.index === window.current ? 2 : 0
                     border.color: Theme.accentColor
                 }

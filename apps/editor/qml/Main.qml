@@ -671,7 +671,7 @@ NWindow {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 radius: Theme.radiusMedium
-                color: Theme.surfaceColor
+                color: Theme.veilColor
 
                 ColumnLayout {
                     anchors.fill: parent

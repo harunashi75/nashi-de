@@ -67,7 +67,7 @@ NDialog {
             // La place restante dans la fenêtre
             implicitHeight: Math.max(80, Math.min(300, dialog.parent.height - 250))
             radius: Theme.radiusControl
-            color: Theme.surfaceColor
+            color: Theme.veilColor
 
             ListView {
                 id: list
@@ -159,7 +159,7 @@ NDialog {
             Layout.fillWidth: true
             implicitHeight: rememberRow.implicitHeight + 16
             radius: Theme.radiusControl
-            color: Theme.surfaceColor
+            color: Theme.veilColor
 
             RowLayout {
                 id: rememberRow

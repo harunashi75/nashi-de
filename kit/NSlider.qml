@@ -1,54 +1,72 @@
 import QtQuick
 import QtQuick.Controls
 
-// Curseur Nashi : piste ronde, remplissage en accent, poignée blanche.
+// Curseur Nashi : une traînée d’étoiles, et un astre qu’on pousse le long.
 Slider {
     id: control
 
     property color accent: Theme.accentColor
-    property color trackColor: Theme.surfaceHoverColor
+    property color trackColor: Theme.withAlpha(Theme.textColor, 0.25)
 
     implicitHeight: 26
     opacity: enabled ? 1 : Theme.disabledOpacity
 
-    background: Rectangle {
+    background: Item {
         x: control.leftPadding
         y: control.topPadding + control.availableHeight / 2 - height / 2
         width: control.availableWidth
         height: 8
-        radius: 4
 
-        color: control.trackColor
+        Repeater {
+            model: Math.max(0, Math.floor(parent.width / 9))
 
+            Rectangle {
+                required property int index
+
+                x: index * 9 + 3
+                anchors.verticalCenter: parent.verticalCenter
+                width: 3
+                height: 3
+                radius: 1.5
+                color: control.trackColor
+            }
+        }
         Rectangle {
+            anchors.verticalCenter: parent.verticalCenter
             width: control.visualPosition * parent.width
-            height: parent.height
-            radius: parent.radius
-
-            color: control.accent
+            height: 4
+            radius: 2
+            gradient: Gradient {
+                orientation: Gradient.Horizontal
+                GradientStop { position: 0; color: Theme.withAlpha(control.accent, 0) }
+                GradientStop { position: 1; color: control.accent }
+            }
         }
     }
 
-    handle: Rectangle {
-        x: control.leftPadding
-           + control.visualPosition * (control.availableWidth - width)
+    handle: Item {
+        x: control.leftPadding + control.visualPosition * (control.availableWidth - width)
         y: control.topPadding + control.availableHeight / 2 - height / 2
-
         width: 22
         height: 22
-        radius: 11
 
-        color: "white"
-        border.width: 2
-        border.color: control.visualFocus ? Theme.textColor : control.accent
+        Rectangle {
+            anchors.centerIn: parent
+            width: control.pressed ? 34 : 26
+            height: width
+            radius: width / 2
+            color: Theme.withAlpha(control.accent, 0.28)
 
-        scale: control.pressed ? 1.12 : 1.0
-
-        Behavior on scale {
-            NumberAnimation {
-                duration: 120 * Theme.motionScale
-                easing.type: Easing.OutCubic
-            }
+            Behavior on width { NumberAnimation { duration: Theme.motionFast } }
+        }
+        Rectangle {
+            anchors.centerIn: parent
+            width: 14
+            height: 14
+            radius: 7
+            color: control.accent
+            border.width: control.visualFocus ? 2 : 0
+            border.color: Theme.textColor
         }
     }
 }

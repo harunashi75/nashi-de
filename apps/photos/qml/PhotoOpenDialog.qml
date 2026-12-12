@@ -158,7 +158,7 @@ NDialog {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 radius: Theme.radiusMedium
-                color: Theme.surfaceColor
+                color: Theme.veilColor
 
                 ListView {
                     id: list

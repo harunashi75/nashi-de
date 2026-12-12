@@ -107,7 +107,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.fillHeight: true
         radius: Theme.radiusCard
-        color: Theme.surfaceColor
+        color: Theme.veilColor
         clip: true
 
         ListView {

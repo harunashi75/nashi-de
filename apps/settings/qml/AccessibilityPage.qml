@@ -19,7 +19,7 @@ ColumnLayout {
             description: qsTr("Masque les widgets du bureau (l'horloge) pour un écran épuré.")
             iconName: "preferences-desktop-accessibility-symbolic"
 
-            OrbitSwitch {
+            NSwitch {
                 checked: ThemeManager.calmInterface
                 onToggled: (value) => ThemeManager.calmInterface = value
             }
@@ -31,7 +31,7 @@ ColumnLayout {
             description: qsTr("Dock, panneaux et fenêtres deviennent opaques : le texte se lit mieux sur un fond chargé.")
             iconName: "preferences-desktop-accessibility-symbolic"
 
-            OrbitSwitch {
+            NSwitch {
                 checked: ThemeManager.reduceTransparency
                 onToggled: (value) => ThemeManager.reduceTransparency = value
             }
@@ -43,7 +43,7 @@ ColumnLayout {
             description: qsTr("Supprime les fondus, glissements et rebonds du bureau et des apps.")
             iconName: "preferences-desktop-accessibility-symbolic"
 
-            OrbitSwitch {
+            NSwitch {
                 checked: ThemeManager.reduceMotion
                 onToggled: (value) => ThemeManager.reduceMotion = value
             }

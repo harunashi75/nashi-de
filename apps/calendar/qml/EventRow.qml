@@ -12,7 +12,7 @@ Rectangle {
 
     implicitHeight: texts.implicitHeight + 20
     radius: 15
-    color: Theme.panelColor
+    color: Theme.veilColor
     border.width: activeFocus || mouse.containsMouse ? 1 : 0
     border.color: Theme.accentColor
 

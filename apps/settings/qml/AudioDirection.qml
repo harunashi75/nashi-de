@@ -74,7 +74,7 @@ ColumnLayout {
             divider: true
             title: section.muteTitle
 
-            OrbitSwitch {
+            NSwitch {
                 enabled: !AudioSettings.busy
                 Accessible.name: section.muteTitle
                 checked: section.audioState.muted ?? false

@@ -78,7 +78,7 @@ RowLayout {
         Layout.minimumWidth: 100
         implicitHeight: Theme.controlHeight
         radius: Theme.radiusControl
-        color: Theme.surfaceColor
+        color: Theme.veilColor
 
         RowLayout {
             anchors.fill: parent
@@ -187,7 +187,7 @@ RowLayout {
         implicitWidth: viewButtons.implicitWidth + 6
         implicitHeight: Theme.controlHeight
         radius: Theme.radiusControl
-        color: Theme.surfaceColor
+        color: Theme.veilColor
 
       Row {
         id: viewButtons

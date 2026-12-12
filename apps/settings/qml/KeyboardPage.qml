@@ -159,7 +159,7 @@ ColumnLayout {
                 divider: true
                 title: modelData.title
 
-                OrbitSwitch {
+                NSwitch {
                     enabled: !InputSettings.busy
                     Accessible.name: option.title
                     checked: page.pointer[option.modelData.key] ?? false
@@ -176,7 +176,7 @@ ColumnLayout {
             title: qsTr("Gestes Nashi")
             description: qsTr("Quatre doigts vers le haut ouvrent toujours la vue d'ensemble, vers la gauche ou la droite ils changent de bureau")
 
-            OrbitSwitch {
+            NSwitch {
                 Accessible.name: qsTr("Gestes Nashi")
                 checked: GestureSettings.enabled
                 onToggled: value => GestureSettings.enabled = value

@@ -1,6 +1,7 @@
 import QtQuick.Layouts
+import NashiKit
 
-OrbitCard {
+NCard {
     Layout.fillWidth: true
     padding: 4
     spacing: 0

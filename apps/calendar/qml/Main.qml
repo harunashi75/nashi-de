@@ -253,7 +253,7 @@ NWindow {
                             Layout.preferredWidth: 1
                             Layout.preferredHeight: 1
                             radius: window.compactWindow ? 11 : 16
-                            color: Theme.surfaceColor
+                            color: Theme.veilColor
                             opacity: window.view === "month" && day.getMonth() !== window.chosen.getMonth() ? 0.55 : 1
                             border.width: activeFocus ? 2 : selected || dayMouse.containsMouse ? 1 : 0
                             border.color: Theme.accentColor
@@ -403,7 +403,7 @@ NWindow {
 
                             event: modelData
                             width: group.width
-                            color: Theme.surfaceColor
+                            color: Theme.veilColor
                             onActivated: window.editEvent(modelData)
                         }
                     }
@@ -424,7 +424,7 @@ NWindow {
                 Layout.preferredWidth: 215
                 Layout.preferredHeight: window.compactWindow ? 145 : -1
                 radius: 22
-                color: Theme.surfaceColor
+                color: Theme.veilColor
 
                 ColumnLayout {
                     anchors.fill: parent

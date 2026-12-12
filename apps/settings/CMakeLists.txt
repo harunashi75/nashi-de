@@ -101,10 +101,6 @@ qt_add_qml_module(nashi-settings
         qml/OrbitEnergy.qml
         qml/OrbitMood.qml
         qml/OrbitSpace.qml
-        qml/OrbitSky.qml
-        qml/OrbitSwitch.qml
-        qml/OrbitSlider.qml
-        qml/OrbitCard.qml
         qml/OrbitPill.qml
         qml/OrbitField.qml
         qml/Constellation.qml

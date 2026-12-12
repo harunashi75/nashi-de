@@ -16,9 +16,9 @@ ComboBox {
 
     background: Rectangle {
         radius: Theme.radiusControl
-        color: combo.hovered || combo.popup.visible ? Theme.surfaceHoverColor : Theme.controlColor
-        border.width: combo.visualFocus ? 2 : 0
-        border.color: Theme.accentTextColor
+        color: combo.hovered || combo.popup.visible ? Theme.veilHoverColor : Theme.veilColor
+        border.width: combo.visualFocus ? 2 : 1
+        border.color: combo.visualFocus ? Theme.accentTextColor : Theme.outlineColor
     }
 
     contentItem: Text {

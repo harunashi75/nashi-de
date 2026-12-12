@@ -86,7 +86,7 @@ NDialog {
                 && (dialog.question.destDate || dialog.question.sourceDate || dialog.question.destSize || dialog.question.sourceSize)
             implicitHeight: comparison.implicitHeight + 20
             radius: Theme.radiusControl
-            color: Theme.surfaceColor
+            color: Theme.veilColor
 
             GridLayout {
                 id: comparison
@@ -162,7 +162,7 @@ NDialog {
             visible: !!dialog.question.multiple
             implicitHeight: allRow.implicitHeight + 16
             radius: Theme.radiusControl
-            color: Theme.surfaceColor
+            color: Theme.veilColor
 
             RowLayout {
                 id: allRow

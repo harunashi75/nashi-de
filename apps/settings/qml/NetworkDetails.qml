@@ -112,7 +112,7 @@ ColumnLayout {
             divider: true
             title: qsTr("Accepter les DNS IPv4 du réseau")
 
-            OrbitSwitch {
+            NSwitch {
                 id: auto4
                 enabled: !NetworkSettings.busy
                 Accessible.name: qsTr("Accepter les DNS IPv4 du réseau")
@@ -139,7 +139,7 @@ ColumnLayout {
             divider: true
             title: qsTr("Accepter les DNS IPv6 du réseau")
 
-            OrbitSwitch {
+            NSwitch {
                 id: auto6
                 enabled: !NetworkSettings.busy
                 Accessible.name: qsTr("Accepter les DNS IPv6 du réseau")

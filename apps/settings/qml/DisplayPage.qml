@@ -129,7 +129,7 @@ ColumnLayout {
             divider: true
             title: qsTr("Écran actif")
 
-            OrbitSwitch {
+            NSwitch {
                 Accessible.name: qsTr("Écran actif")
                 enabled: page.editable && (!page.output.enabled || (page.output.canDisable === true && page.enabledCount > 1))
                 checked: page.output.enabled ?? false
@@ -192,7 +192,7 @@ ColumnLayout {
                 ? qsTr("Chaque écran a sa barre et son dock ; les panneaux s'ouvrent sur l'écran utilisé")
                 : qsTr("Barre et dock sur l'écran principal seulement ; le fond d'écran reste sur tous les écrans")
 
-            OrbitSwitch {
+            NSwitch {
                 Accessible.name: qsTr("Barre et dock sur tous les écrans")
                 checked: ThemeManager.allScreens
                 onToggled: value => ThemeManager.allScreens = value
@@ -208,7 +208,7 @@ ColumnLayout {
             description: DisplayControl.brightnessAvailable ? DisplayControl.brightness + " %"
                 : qsTr("Utilisez les commandes de l’écran.")
 
-            OrbitSlider {
+            NSlider {
                 width: 190
                 visible: DisplayControl.brightnessAvailable
                 Accessible.name: qsTr("Luminosité")
@@ -248,7 +248,7 @@ ColumnLayout {
                 : NightLightSettings.mode === "Times" ? qsTr("En attente jusqu’à %1").arg(NightLightSettings.eveningBegin)
                 : qsTr("En attente du coucher du soleil")
 
-            OrbitSwitch {
+            NSwitch {
                 Accessible.name: qsTr("Veilleuse")
                 enabled: NightLightSettings.available
                 checked: NightLightSettings.active

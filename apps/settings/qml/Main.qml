@@ -23,11 +23,6 @@ NWindow {
     // « orbit » : l’accueil ; « home » : la liste de tous les réglages
     property string page: "orbit"
     readonly property bool orbiting: page === "orbit"
-
-    backdrop: OrbitSky {
-        anchors.fill: parent
-        radius: window.cornerRadius
-    }
     property var screenController: null
     property bool closeAfterScreenTest: false
 

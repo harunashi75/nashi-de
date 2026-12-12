@@ -27,8 +27,8 @@ Window {
     // Contenu : sous la barre de titre
     default property alias content: body.data
 
-    // Décor derrière toute la fenêtre, barre de titre comprise
-    property alias backdrop: decor.data
+    // Le ciel étoilé derrière toute la fenêtre, barre de titre comprise
+    property bool sky: true
 
     // Éléments en plus dans la barre, avant les boutons
     property alias headerItems: extraRow.data
@@ -122,9 +122,10 @@ Window {
             event.accepted = true
         }
 
-        Item {
-            id: decor
+        Loader {
             anchors.fill: parent
+            active: win.sky && win.chrome
+            sourceComponent: NSky { radius: win.cornerRadius }
         }
 
         // ========================================================

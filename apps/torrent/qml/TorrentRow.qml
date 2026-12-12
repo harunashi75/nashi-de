@@ -56,7 +56,7 @@ Rectangle {
     visible: matches
     height: matches ? content.implicitHeight + 28 : 0
     radius: 18
-    color: Theme.surfaceColor
+    color: Theme.veilColor
 
     ColumnLayout {
         id: content

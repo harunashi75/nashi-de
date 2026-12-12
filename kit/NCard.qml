@@ -16,7 +16,9 @@ Rectangle {
 
     radius: Theme.radiusMedium
 
-    color: Theme.cardColor
+    color: Theme.veilColor
+    border.width: 1
+    border.color: Theme.lineColor
 
     ColumnLayout {
         id: column

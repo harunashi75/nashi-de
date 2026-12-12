@@ -53,7 +53,7 @@ ColumnLayout {
         Layout.fillHeight: true
         Layout.minimumHeight: 180
         radius: Theme.radiusMedium
-        color: Theme.cardColor
+        color: Theme.veilColor
         clip: true
 
         ListView {

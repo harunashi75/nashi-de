@@ -296,7 +296,7 @@ NWindow {
                         anchors.fill: parent
                         anchors.margins: 5
                         radius: 23
-                        color: cardMouse.containsMouse ? Theme.surfaceHoverColor : Theme.surfaceColor
+                        color: cardMouse.containsMouse ? Theme.veilHoverColor : Theme.veilColor
                         border.width: activeFocus ? 2 : 0
                         border.color: Theme.accentColor
 
@@ -377,7 +377,7 @@ NWindow {
                 implicitHeight: 62
                 visible: window.confirming
                 radius: 18
-                color: Theme.surfaceColor
+                color: Theme.veilColor
 
                 RowLayout {
                     anchors.fill: parent
@@ -400,7 +400,7 @@ NWindow {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 radius: 24
-                color: Theme.surfaceColor
+                color: Theme.veilColor
 
                 ColumnLayout {
                     anchors.fill: parent

@@ -152,7 +152,7 @@ NDialog {
                     color: Theme.textColor
                     font.pixelSize: 13
                 }
-                OrbitSwitch {
+                NSwitch {
                     Accessible.name: option.modelData.title
                     checked: dialog.chosen[option.modelData.id] === true
                     onToggled: value => dialog.toggle(option.modelData.id, value)

@@ -15,7 +15,7 @@ ColumnLayout {
         subtitle: qsTr("Version, informations système")
     }
 
-    OrbitCard {
+    NCard {
         Layout.fillWidth: true
         radius: 23
 
@@ -51,7 +51,7 @@ ColumnLayout {
         text: qsTr("Cet ordinateur")
     }
 
-    OrbitCard {
+    NCard {
         Layout.fillWidth: true
 
         spacing: 0

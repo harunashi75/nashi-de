@@ -38,7 +38,7 @@ NDialog {
         Layout.fillWidth: true
         implicitHeight: column.implicitHeight + 24
         radius: Theme.radiusControl
-        color: Theme.surfaceColor
+        color: Theme.veilColor
 
         ColumnLayout {
             id: column

@@ -39,7 +39,7 @@ ColumnLayout {
     }
 
     // Profil (maquette : .ns-brand)
-    OrbitCard {
+    NCard {
         Layout.fillWidth: true
 
         visible: AccountSettings.available

@@ -133,7 +133,7 @@ NDialog {
                     wrapMode: Text.WordWrap
                 }
             }
-            OrbitSwitch {
+            NSwitch {
                 id: admin
 
                 Accessible.name: qsTr("Administrateur")

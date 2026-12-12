@@ -15,7 +15,7 @@ Rectangle {
     signal chosen(string path)
 
     radius: Theme.radiusCard
-    color: Theme.surfaceColor
+    color: Theme.veilColor
 
     function iconFor(kind) {
         return kind === "usb" || kind === "sd" ? "qrc:/qt/qml/NashiKit/icons/app-usb.svg"

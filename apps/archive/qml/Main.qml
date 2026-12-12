@@ -238,7 +238,7 @@ NWindow {
             implicitHeight: 62
             visible: window.session.busy
             radius: Theme.radiusControl
-            color: Theme.surfaceColor
+            color: Theme.veilColor
 
             ColumnLayout {
                 anchors.fill: parent

@@ -84,7 +84,7 @@ ColumnLayout {
                         Accessible.name: qsTr("Retirer %1").arg(entryRow.modelData.name)
                         onClicked: AutostartSettings.remove(entryRow.modelData.id)
                     }
-                    OrbitSwitch {
+                    NSwitch {
                         anchors.verticalCenter: parent.verticalCenter
                         Accessible.name: qsTr("Ouvrir %1 à la connexion").arg(entryRow.modelData.name)
                         checked: entryRow.modelData.enabled
@@ -144,7 +144,7 @@ ColumnLayout {
             title: qsTr("Écran de chargement")
             description: qsTr("Airi et son souffle, le temps que le bureau se charge.")
 
-            OrbitSwitch {
+            NSwitch {
                 Accessible.name: qsTr("Écran de chargement")
                 checked: ThemeManager.sessionSplash
                 onToggled: value => ThemeManager.sessionSplash = value
@@ -157,7 +157,7 @@ ColumnLayout {
             description: qsTr("Ouvrir une session sans mot de passe au démarrage de l’ordinateur.")
             iconName: "preferences-system-login-symbolic"
 
-            OrbitSwitch {
+            NSwitch {
                 Accessible.name: qsTr("Connexion automatique")
                 checked: page.login.autologinUser !== ""
                 onToggled: value => {
@@ -230,7 +230,7 @@ ColumnLayout {
             divider: true
             title: qsTr("Afficher l’horloge")
 
-            OrbitSwitch {
+            NSwitch {
                 Accessible.name: qsTr("Afficher l’horloge")
                 checked: page.login.showClock === true
                 onToggled: value => LoginSettings.set("showClock", value)

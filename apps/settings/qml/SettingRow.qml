@@ -9,7 +9,7 @@ import NashiKit
 //   SettingRow {
 //       title: qsTr("Sourdine")
 //       description: qsTr("Coupe le son.")
-//       OrbitSwitch { … }
+//       NSwitch { … }
 //   }
 Rectangle {
     id: row

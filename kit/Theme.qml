@@ -127,6 +127,12 @@ QtObject {
         return Qt.rgba(c.r, c.g, c.b, a)
     }
 
+    // Voile et liseré d'accent, posés sur le ciel : panneaux, cartes, bulles
+    readonly property color veilColor: withAlpha(accentColor, darkMode ? 0.06 : 0.12)
+    readonly property color veilHoverColor: withAlpha(accentColor, darkMode ? 0.24 : 0.32)
+    readonly property color lineColor: withAlpha(accentColor, darkMode ? 0.18 : 0.5)
+    readonly property color outlineColor: withAlpha(accentColor, darkMode ? 0.4 : 0.85)
+
     readonly property color accentSoftColor: withAlpha(accentColor, darkMode ? 0.22 : 0.50)
     readonly property color accentSofterColor: withAlpha(accentColor, darkMode ? 0.10 : 0.24)
     readonly property color glowColor: withAlpha(accentColor, 0.30)

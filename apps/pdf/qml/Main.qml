@@ -610,7 +610,7 @@ NWindow {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 radius: Theme.radiusMedium
-                color: Theme.surfaceColor
+                color: Theme.veilColor
                 clip: true
 
                 // La vue est recréée à chaque document : PdfMultiPageView

@@ -51,6 +51,9 @@ public:
     // Les réponses affichées pour une demande comprise : voir Capability::answer.
     // « confirm » est vrai pour une ligne dont la demande exige un oui
     Q_INVOKABLE QVariantList answers(const QString &kind, const QString &value = {}) const;
+    // Pour un texte qui n'est pas une demande : les lignes proposées en haut de
+    // la liste, ou (last) tout en bas
+    Q_INVOKABLE QVariantList suggestions(const QString &text, bool last = false) const;
     // À appeler quand la demande apparaît : la capacité va chercher ce qu'il lui faut
     Q_INVOKABLE void prepare(const QString &kind, const QString &value = {}) const;
     // Les réponses changent avec ce signal de la source
@@ -96,6 +99,7 @@ private:
         bool active() const { return !confirm.isEmpty() || !choices.isEmpty(); }
     };
 
+    QVariantList withConfirmation(QVariantList rows) const;
     QString question(const Capability &capability, const Intent &intent) const;
     void setPending(const Pending &pending);
     QVariantMap runIntents(const QList<Intent> &intents);

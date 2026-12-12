@@ -819,6 +819,26 @@
         <source>Tout fermer</source>
         <translation>Close everything</translation>
     </message>
+    <message>
+        <source>Chercher « %1 » sur le web</source>
+        <translation>Search the web for “%1”</translation>
+    </message>
+    <message>
+        <source>Page précédente</source>
+        <translation>Previous page</translation>
+    </message>
+    <message>
+        <source>Page suivante</source>
+        <translation>Next page</translation>
+    </message>
+    <message>
+        <source>Actualiser la page</source>
+        <translation>Reload the page</translation>
+    </message>
+    <message>
+        <source>Fermer la page</source>
+        <translation>Close the page</translation>
+    </message>
 </context>
 <context>
     <name>AskStrip</name>
@@ -3658,6 +3678,73 @@
     <message>
         <source>Je m’arrête là.</source>
         <translation>I'll stop there.</translation>
+    </message>
+</context>
+<context>
+    <name>Core::WebCapabilities</name>
+    <message>
+        <source>Web</source>
+        <translation>Web</translation>
+    </message>
+    <message>
+        <source>Je ferme %1.</source>
+        <translation>Closing %1.</translation>
+    </message>
+    <message>
+        <source>Je ne connais pas ce site : « %1 ». Dis « recherche %1 » pour le chercher.</source>
+        <translation>I don't know this site: “%1”. Say “search %1” to look it up.</translation>
+    </message>
+    <message>
+        <source>J’ouvre %1.</source>
+        <translation>Opening %1.</translation>
+    </message>
+    <message>
+        <source>Que veux-tu que je cherche ?</source>
+        <translation>What do you want me to search for?</translation>
+    </message>
+    <message>
+        <source>Je cherche « %1 » sur le web.</source>
+        <translation>Searching the web for “%1”.</translation>
+    </message>
+    <message>
+        <source>Aucune page web n’est ouverte.</source>
+        <translation>No web page is open.</translation>
+    </message>
+    <message>
+        <source>Je ne vois pas de page « %1 ».</source>
+        <translation>I can't see a page “%1”.</translation>
+    </message>
+    <message>
+        <source>Page précédente.</source>
+        <translation>Previous page.</translation>
+    </message>
+    <message>
+        <source>Page suivante.</source>
+        <translation>Next page.</translation>
+    </message>
+    <message>
+        <source>la page</source>
+        <translation>the page</translation>
+    </message>
+    <message>
+        <source>J’actualise %1.</source>
+        <translation>Reloading %1.</translation>
+    </message>
+    <message>
+        <source>Aucune page web ouverte</source>
+        <translation>No web page open</translation>
+    </message>
+    <message>
+        <source>Ouvrir %1</source>
+        <translation>Open %1</translation>
+    </message>
+    <message>
+        <source>Web · %1</source>
+        <translation>Web · %1</translation>
+    </message>
+    <message>
+        <source>Rechercher « %1 » sur le web</source>
+        <translation>Search the web for “%1”</translation>
     </message>
 </context>
 </TS>

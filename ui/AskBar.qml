@@ -57,7 +57,11 @@ Item {
     // ou la réponse à une question d'Airi
     readonly property bool forAiri: searching && intent === null && calculation === "" && (AiriRemote.awaiting || IntentEngine.understands(query))
     readonly property var intentRows: intent ? buildIntentRows()
-        : forAiri ? [row("action-run", airiTitle(query), "Airi", () => AiriRemote.ask(query))] : []
+        : forAiri ? [row("action-run", airiTitle(query), "Airi", () => AiriRemote.ask(query))]
+        : searching && calculation === "" ? suggestionRows(false) : []
+    // Proposer de chercher sur le web : tout en bas, après les fichiers
+    readonly property var offerRows: searching && intent === null && !forAiri && calculation === ""
+        ? suggestionRows(true) : []
     // « extrais icones » cherche « icones » dans les fichiers
     readonly property string fileQuery: intent && intent.kind === "extract" ? intent.value : query
     // Pour « extrais », les archives sont dans les réponses, pas dans la liste
@@ -72,7 +76,7 @@ Item {
     readonly property var spaceResults: searching ? matchSpaces(query) : []
     readonly property int spaceCount: spaceResults.length
     readonly property int resultCount: topCount + appCount + spaceCount
-        + actionResults.length + fileResults.length
+        + actionResults.length + fileResults.length + offerRows.length
 
     // Actions système et pages des Réglages, trouvées par mots-clés
     readonly property var systemActions: [
@@ -119,7 +123,8 @@ Item {
     function describe(kind, value) {
         const titles = {
             "app.open": qsTr("Ouvrir %1"), "app.close": qsTr("Fermer %1"), "file.open": qsTr("Ouvrir le fichier %1"),
-            "files.find": qsTr("Chercher « %1 »"), "terminal.open": qsTr("Ouvrir %1 dans le terminal"), "app.quit": qsTr("Arrêter les processus de %1"), "volume": qsTr("Volume à %1 %"),
+            "files.find": qsTr("Chercher « %1 »"), "terminal.open": qsTr("Ouvrir %1 dans le terminal"), "app.quit": qsTr("Arrêter les processus de %1"),
+            "web.open": qsTr("Ouvrir %1"), "web.search": qsTr("Chercher « %1 » sur le web"), "volume": qsTr("Volume à %1 %"),
             "brightness": qsTr("Luminosité à %1 %"), "space.goto": qsTr("Aller à l’espace %1"),
             "spatial.focus": qsTr("Agrandir %1"), "spatial.dormant": qsTr("Réduire %1"),
             "spatial.restore": qsTr("Ramener %1"), "spatial.larger": qsTr("Donner plus de place à %1"),
@@ -141,7 +146,8 @@ Item {
             "session.poweroff": qsTr("Éteindre"), "workspace.prepare": qsTr("Préparer mon espace de travail"),
             "reminder": qsTr("Créer un rappel"), "reminder.list": qsTr("Voir mes rappels"),
             "reminder.cancel": qsTr("Annuler le rappel"),
-            "app.closeall": qsTr("Tout fermer"), "spatial.on": qsTr("Activer Nashi Spatial"), "spatial.off": qsTr("Désactiver Nashi Spatial"),
+            "app.closeall": qsTr("Tout fermer"), "web.back": qsTr("Page précédente"),
+            "web.forward": qsTr("Page suivante"), "web.reload": qsTr("Actualiser la page"), "web.close": qsTr("Fermer la page"), "spatial.on": qsTr("Activer Nashi Spatial"), "spatial.off": qsTr("Désactiver Nashi Spatial"),
             "spatial.coexist": qsTr("Afficher les applications ensemble"),
             "spatial.lock": qsTr("Verrouiller la disposition"),
             "spatial.unlock": qsTr("Déverrouiller la disposition")
@@ -239,6 +245,14 @@ Item {
             answer.glyph, answer.title, answer.subtitle, () => runCoreAnswer(answer), answer.confirm))
     }
 
+    // Les lignes que Nashi Core propose pour un texte qui n'est pas une demande
+    // (« youtube » : ouvrir le site ; en bas : le chercher sur le web)
+    function suggestionRows(last) {
+        const revision = NashiCore.revision
+        return NashiCore.suggestions(query, last).map(answer => row(
+            answer.glyph, answer.title, answer.subtitle, () => runCoreAnswer(answer), answer.confirm))
+    }
+
     function runCoreAnswer(answer) {
         closeRequested()
         if (answer.ui === "pulse")
@@ -324,7 +338,11 @@ Item {
         if (at < fileResults.length) {
             AppLauncher.openFile(fileResults[at].path)
             closeRequested()
+            return
         }
+        at -= fileResults.length
+        if (at < offerRows.length)
+            offerRows[at].run()
     }
 
     function move(step) {
@@ -1016,6 +1034,24 @@ Item {
                                 AppLauncher.openFile(modelData.path)
                                 launcherRoot.closeRequested()
                             }
+                        }
+                    }
+
+                    Repeater {
+                        model: launcherRoot.offerRows
+
+                        delegate: ResultRow {
+                            required property var modelData
+                            required property int index
+
+                            width: resultColumn.width
+                            glyph: modelData.glyph
+                            title: modelData.title
+                            subtitle: modelData.subtitle
+                            current: launcherRoot.selected === launcherRoot.topCount
+                                + launcherRoot.appCount + launcherRoot.spaceCount
+                                + launcherRoot.actionResults.length + launcherRoot.fileResults.length + index
+                            onActivated: modelData.run()
                         }
                     }
 

@@ -1,0 +1,137 @@
+#include "pagemanager.h"
+
+#include "weblogic.h"
+
+#include <QDBusConnection>
+#include <QQmlComponent>
+#include <QQuickWindow>
+
+using namespace Qt::StringLiterals;
+
+PageManager::PageManager(QQmlEngine *engine, QObject *parent)
+    : QObject(parent)
+    , m_engine(engine)
+{
+}
+
+bool PageManager::publish()
+{
+    auto bus = QDBusConnection::sessionBus();
+    return bus.registerObject(QLatin1String(Path), this, QDBusConnection::ExportAllSlots)
+        && bus.registerService(QLatin1String(Name));
+}
+
+void PageManager::prune()
+{
+    m_pages.removeIf([](const QPointer<QQuickWindow> &page) { return page.isNull(); });
+}
+
+int PageManager::pageCount() const
+{
+    int count = 0;
+    for (const auto &page : m_pages)
+        count += !page.isNull();
+    return count;
+}
+
+QString PageManager::open(const QUrl &url)
+{
+    if (!WebLogic::isOpenable(url))
+        return {};
+    QQmlComponent component(m_engine, u"NashiWeb"_s, u"Page"_s);
+    const QString id = u"page-%1"_s.arg(m_next++);
+    QObject *object = component.createWithInitialProperties({ { u"pageId"_s, id }, { u"startUrl"_s, url } });
+    auto *window = qobject_cast<QQuickWindow *>(object);
+    if (!window) {
+        qWarning() << "Nashi Web :" << component.errorString();
+        delete object;
+        return {};
+    }
+    // La fenêtre appartient à la page : elle disparaît quand on la ferme
+    window->setProperty("pageId", id);
+    window->setFlag(Qt::WindowDoesNotAcceptFocus, false);
+    connect(window, &QQuickWindow::closing, this, [this, window] {
+        window->deleteLater();
+        QMetaObject::invokeMethod(this, [this] { prune(); emit pagesChanged(); }, Qt::QueuedConnection);
+    });
+    connect(window, &QObject::destroyed, this, [this] { prune(); emit pagesChanged(); });
+    m_pages.append(window);
+    window->show();
+    window->raise();
+    window->requestActivate();
+    emit pagesChanged();
+    return id;
+}
+
+QString PageManager::Open(const QString &url)
+{
+    return open(QUrl(url));
+}
+
+QString PageManager::Search(const QString &query)
+{
+    return query.simplified().isEmpty() ? QString() : open(WebLogic::searchUrl(query));
+}
+
+QQuickWindow *PageManager::find(const QString &target) const
+{
+    if (target.trimmed().isEmpty()) {
+        // La page au premier plan, sinon la dernière ouverte
+        QQuickWindow *last = nullptr;
+        for (const auto &page : m_pages) {
+            if (page.isNull())
+                continue;
+            if (page->isActive())
+                return page;
+            last = page;
+        }
+        return last;
+    }
+    // La plus récente d'abord
+    for (auto it = m_pages.crbegin(); it != m_pages.crend(); ++it) {
+        QQuickWindow *page = it->data();
+        if (page && WebLogic::pageMatches(page->title(), page->property("url").toUrl(), target))
+            return page;
+    }
+    return nullptr;
+}
+
+bool PageManager::Back(const QString &target)
+{
+    QQuickWindow *page = find(target);
+    return page && QMetaObject::invokeMethod(page, "goBack");
+}
+
+bool PageManager::Forward(const QString &target)
+{
+    QQuickWindow *page = find(target);
+    return page && QMetaObject::invokeMethod(page, "goForward");
+}
+
+bool PageManager::Reload(const QString &target)
+{
+    QQuickWindow *page = find(target);
+    return page && QMetaObject::invokeMethod(page, "reloadPage");
+}
+
+bool PageManager::Close(const QString &target)
+{
+    QQuickWindow *page = find(target);
+    return page && page->close();
+}
+
+QVariantList PageManager::Pages()
+{
+    QVariantList list;
+    for (const auto &page : m_pages) {
+        if (page.isNull())
+            continue;
+        list.append(QVariantMap {
+            { u"id"_s, page->property("pageId") },
+            { u"title"_s, page->title() },
+            { u"url"_s, page->property("url").toUrl().toString() },
+            { u"active"_s, page->isActive() },
+        });
+    }
+    return list;
+}

@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Nashi Web
+GenericName=Web
+GenericName[fr]=Web
+Comment=The Web as a part of Nashi OS
+Comment[fr]=Le Web, comme capacité de Nashi OS
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-web %u
+Icon=org.nashi.Web
+Categories=Network;WebBrowser;Qt;
+Keywords=web;internet;browser;site;
+Keywords[fr]=web;internet;navigateur;site;
+MimeType=x-scheme-handler/http;x-scheme-handler/https;
+StartupWMClass=nashi-web
+NoDisplay=true

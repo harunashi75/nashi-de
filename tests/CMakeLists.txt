@@ -431,3 +431,7 @@ endif()
 add_executable(tst_core tst_core.cpp)
 target_link_libraries(tst_core PRIVATE nashi-core Qt6::Test)
 add_test(NAME core COMMAND tst_core)
+
+add_executable(tst_web tst_web.cpp)
+target_link_libraries(tst_web PRIVATE nashi-core nashi-weblogic Qt6::Test)
+add_test(NAME web COMMAND tst_web)

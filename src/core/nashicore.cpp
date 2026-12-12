@@ -135,7 +135,11 @@ QVariantList NashiCore::answers(const QString &kind, const QString &value) const
     const Capability *capability = find(kind);
     if (!capability || !capability->answer)
         return {};
-    QVariantList rows = capability->answer({ kind, value });
+    return withConfirmation(capability->answer({ kind, value }));
+}
+
+QVariantList NashiCore::withConfirmation(QVariantList rows) const
+{
     for (QVariant &entry : rows) {
         QVariantMap row = entry.toMap();
         const QString action = row.value(u"kind"_s).toString();
@@ -144,6 +148,17 @@ QVariantList NashiCore::answers(const QString &kind, const QString &value) const
         entry = row;
     }
     return rows;
+}
+
+QVariantList NashiCore::suggestions(const QString &text, bool last) const
+{
+    QVariantList rows;
+    for (const Capability &capability : m_capabilities) {
+        const auto &source = last ? capability.offer : capability.suggest;
+        if (source)
+            rows.append(source(text));
+    }
+    return withConfirmation(rows);
 }
 
 void NashiCore::prepare(const QString &kind, const QString &value) const

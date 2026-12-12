@@ -35,6 +35,8 @@ namespace Core {
 
 namespace {
 
+bool isShell(const QString &desktopId);
+
 constexpr int Step = 10;
 
 QString homeRelative(const QString &path)
@@ -567,6 +569,27 @@ ActionResult SystemCapabilities::openApplication(const QString &name)
 
 // Seules les applications ouvertes comptent. Fermer revient à cliquer
 // sur la croix : l'application peut proposer d'enregistrer
+// Les fenêtres dont le titre contient ce nom (une page Web n'a pas d'application) :
+// leur identifiant, « window:<id> » pour une page
+QList<QPair<QString, QString>> SystemCapabilities::windowsByTitle(const QString &name) const
+{
+    QList<QPair<QString, QString>> found;
+    const QString wanted = IntentEngine::fold(name);
+    if (!m_controls.windows || wanted.size() < 2)
+        return found;
+    for (const QVariant &entry : m_controls.windows()) {
+        const QVariantMap window = entry.toMap();
+        const QString id = window.value(u"desktopFileName"_s).toString();
+        const QString title = window.value(u"title"_s).toString();
+        if (isShell(id) || !IntentEngine::fold(title).contains(wanted))
+            continue;
+        const bool page = id.compare(u"org.nashi.Web"_s, Qt::CaseInsensitive) == 0;
+        const QString target = page ? u"window:"_s + window.value(u"internalId"_s).toString() : id;
+        found.append({ target, title });
+    }
+    return found;
+}
+
 ActionResult SystemCapabilities::closeApplication(const QString &name)
 {
     KService::List running;
@@ -609,7 +632,20 @@ ActionResult SystemCapabilities::surface(QString action, const QString &value)
             if (m_controls.countWindows && m_controls.countWindows(service->desktopEntryName()) > 0)
                 running.append(service);
         }
-        if (running.isEmpty())
+        // Une page Web ou une fenêtre sans application : par son titre
+        if (running.isEmpty()) {
+            const auto byTitle = windowsByTitle(value);
+            if (byTitle.size() == 1) {
+                desktopId = byTitle.first().first;
+            } else if (byTitle.size() > 1) {
+                ActionResult result { tr("Plusieurs applications correspondent. Laquelle ?") };
+                result.choiceKind = u"spatial."_s + action + u".id"_s;
+                for (const auto &[id, title] : byTitle.mid(0, 6))
+                    result.choices.append({ id, title });
+                return result;
+            }
+        }
+        if (running.isEmpty() && desktopId.isEmpty())
             return failure(tr("Je ne vois pas « %1 » parmi les applications ouvertes.").arg(value));
         if (running.size() > 1) {
             ActionResult result { tr("Plusieurs applications correspondent. Laquelle ?") };
@@ -618,7 +654,8 @@ ActionResult SystemCapabilities::surface(QString action, const QString &value)
                 result.choices.append({ service->desktopEntryName(), service->name() });
             return result;
         }
-        desktopId = running.first()->desktopEntryName();
+        if (!running.isEmpty())
+            desktopId = running.first()->desktopEntryName();
     }
 
     if (!m_controls.surfaceAction)
@@ -870,9 +907,14 @@ QList<SystemCapabilities::RunningApp> SystemCapabilities::runningApps() const
         return apps;
     for (const QVariant &entry : m_controls.windows()) {
         const QVariantMap window = entry.toMap();
-        const QString id = window.value(u"desktopFileName"_s).toString();
+        QString id = window.value(u"desktopFileName"_s).toString();
         if (isShell(id))
             continue;
+        // Chaque page Web est à part : « ferme tout et garde YouTube » ne doit pas
+        // les fermer toutes ensemble
+        const bool page = id.compare(u"org.nashi.Web"_s, Qt::CaseInsensitive) == 0;
+        if (page)
+            id = u"window:"_s + window.value(u"internalId"_s).toString();
         RunningApp *app = nullptr;
         for (RunningApp &known : apps) {
             if (known.id.compare(id, Qt::CaseInsensitive) == 0)
@@ -888,7 +930,8 @@ QList<SystemCapabilities::RunningApp> SystemCapabilities::runningApps() const
             app = &apps.last();
         }
         const qint64 pid = window.value(u"pid"_s).toLongLong();
-        if (pid > 1 && !app->pids.contains(pid))
+        // Les pages partagent le processus de Nashi Web : on les ferme, on ne le tue pas
+        if (!page && pid > 1 && !app->pids.contains(pid))
             app->pids.append(pid);
     }
     return apps;

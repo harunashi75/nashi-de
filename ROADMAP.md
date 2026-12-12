@@ -89,6 +89,13 @@ lisible avec `git show 441ada2:ROADMAP.md`.
       Netflix et mets le focus dessus », « ferme Steam et Discord » ; une
       étape qui échoue arrête la suite ; la suite d'une question attend le oui.
       À suivre : Nashi Web (YouTube, Wikipédia…), voix, Pulse, permissions
+- [ ] **[T]** Nashi Web, étape 1 : « YouTube » ou « ouvre Wikipédia » ouvre une page
+      sans barre d'adresse ni onglets (survol du haut : précédent, suivant,
+      actualiser, fermer) ; « recherche Qt 6 » ou une ligne « Rechercher … sur le
+      web » ; « page précédente », « actualise YouTube », « ferme la page »,
+      « mets YouTube à droite », « montre mes pages » ; téléchargements dans
+      Téléchargements ; Chromium isolé (permissions refusées). À suivre :
+      favoris, historique, navigation privée, fenêtre de permissions
 - [ ] **[T]** Réglages : modifier un raccourci, changer de méthode de saisie
 - [x] **[T]** Nouveaux raccourcis (Meta+Q, Meta+Entrée, Meta+E, Meta+I,
       Meta+↑/↓, Meta+Maj+1 à 9) et leur liste dans Réglages › Raccourcis —

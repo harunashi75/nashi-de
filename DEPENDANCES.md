@@ -33,6 +33,7 @@ KDE Frameworks 6.32.
 | Paquet | Sans lui |
 |---|---|
 | `qt6-webengine` (Qt PDF) | `nashi-pdf` n'est pas compilé (obligatoire dans le paquet Arch) |
+| `qt6-webengine` (Qt WebEngine) | `nashi-web` n'est pas compilé : pas de pages Web (obligatoire dans le paquet Arch) |
 | `qt6-multimedia` | `nashi-media` n'est pas compilé (obligatoire dans le paquet Arch) |
 | `kcolorscheme` | seulement pour les tests (`tst_colorscheme`) |
 

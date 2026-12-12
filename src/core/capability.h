@@ -33,6 +33,10 @@ struct Capability {
     // « value » : la demande à lancer au choix de la ligne ; « ui » : une
     // action de l'interface (« pulse »). Vide : rien à montrer
     std::function<QVariantList(const Intent &)> answer;
+    // Des lignes pour un texte tapé qui n'est pas une demande : en haut de la
+    // liste (suggest), ou tout en bas (offer). Même forme que « answer »
+    std::function<QVariantList(const QString &)> suggest;
+    std::function<QVariantList(const QString &)> offer;
     // Ce qu'il faut aller chercher avant de répondre (recherche de réseaux…)
     std::function<void(const Intent &)> prepare;
 

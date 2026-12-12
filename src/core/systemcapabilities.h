@@ -4,6 +4,8 @@
 
 #include <QCoreApplication>
 
+#include <QPair>
+
 #include <functional>
 
 class AudioControl;
@@ -98,6 +100,7 @@ private:
     ActionResult openTerminal(const QString &name);
     ActionResult startTerminal(const QString &path);
     ActionResult closeApplication(const QString &name);
+    QList<QPair<QString, QString>> windowsByTitle(const QString &name) const;
     ActionResult closeDesktopId(const QString &desktopId);
 
     Controls m_controls;

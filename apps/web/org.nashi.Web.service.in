@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.nashi.Web
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-web --service

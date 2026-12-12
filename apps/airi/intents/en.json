@@ -248,6 +248,45 @@
    "map": "folders"
   },
   {
+   "kind": "web.open",
+   "pattern": "{enopen} +(?:(?:the|my) +)?(?:site +|page +|url +)?(?:web +)?(?P<value>https?://\\S+|(?:www\\.)?[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.(?:com|org|net|fr|io|dev|app|co|uk|eu|info|tv|me|ai|be|ch|ca|de|es|it|us|xyz|wiki|news|tech|online|site|blog)(?:/\\S*)?)",
+   "raw": true
+  },
+  {
+   "kind": "web.open",
+   "pattern": "{enopen} +(?:the +)?(?:site|url|website) +(?:of +)?(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "web.search",
+   "pattern": "(?:search|google) +(?:the +web +for +|online +for +|for +)?(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "web.back",
+   "pattern": "(?:go +)?(?:back +(?:a|one) +page|previous +page)(?: +(?:on|in|of) +(?P<value>.+))?",
+   "raw": true
+  },
+  {
+   "kind": "web.forward",
+   "pattern": "(?:go +)?(?:forward +(?:a|one) +page|next +page)(?: +(?:on|in|of) +(?P<value>.+))?",
+   "raw": true
+  },
+  {
+   "kind": "web.reload",
+   "pattern": "(?:reload|refresh)(?: +(?:(?:the|this|my) +page|(?P<value>.+)))?",
+   "raw": true
+  },
+  {
+   "kind": "web.close",
+   "pattern": "close +(?:the|this) +page(?: +(?P<value>.+))?",
+   "raw": true
+  },
+  {
+   "kind": "web.list",
+   "pattern": "(?:show|list) +(?:me +)?(?:my +|the +)?(?:web +)?pages|which +(?:web +)?pages +are +open"
+  },
+  {
    "kind": "terminal.open",
    "pattern": "{enopen} +(?:(?:the|my) +)?(?:folder +|directory +)?(?P<value>.+?) +(?:in|with) +(?:(?:the|a|nashi) +)?(?:terminal|console|shell)",
    "raw": true

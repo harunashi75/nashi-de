@@ -164,6 +164,11 @@ target_link_libraries(nashi-logic
 # doivent être visibles de l'enregistrement des types QML.
 qt_extract_metatypes(nashi-logic)
 
+# Adresses et noms de sites, partagés par Nashi Core et Nashi Web
+add_library(nashi-weblogic STATIC src/core/weblogic.h src/core/weblogic.cpp)
+target_include_directories(nashi-weblogic PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src/core)
+target_link_libraries(nashi-weblogic PUBLIC Qt6::Core)
+
 # Nashi Core : registre des capacités, confirmations, contexte et D-Bus.
 # Les capacités du bureau agissent par les contrôles de nashi-logic.
 add_library(nashi-core STATIC
@@ -174,6 +179,8 @@ add_library(nashi-core STATIC
     src/core/coreservice.cpp
     src/core/systemcapabilities.h
     src/core/systemcapabilities.cpp
+    src/core/webcapabilities.h
+    src/core/webcapabilities.cpp
 )
 target_include_directories(nashi-core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src/core)
 target_compile_features(nashi-core PUBLIC cxx_std_20)
@@ -181,6 +188,7 @@ target_link_libraries(nashi-core
     PUBLIC
         nashi-intents
         nashi-logic
+        nashi-weblogic
         Qt6::Core
         Qt6::DBus
     PRIVATE
@@ -653,6 +661,14 @@ if(Qt6Multimedia_FOUND)
     add_subdirectory(apps/media)
 else()
     message(STATUS "Qt Multimedia absent : nashi-media ne sera pas compilé")
+endif()
+
+# Nashi Web : seulement si Qt WebEngine est installé
+find_package(Qt6 OPTIONAL_COMPONENTS WebEngineQuick)
+if(Qt6WebEngineQuick_FOUND)
+    add_subdirectory(apps/web)
+else()
+    message(STATUS "Qt WebEngine absent : nashi-web ne sera pas compilé")
 endif()
 
 # ============================================================

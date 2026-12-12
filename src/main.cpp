@@ -40,6 +40,7 @@
 #include "core/coreservice.h"
 #include "core/nashicore.h"
 #include "core/systemcapabilities.h"
+#include "core/webcapabilities.h"
 #include "desktopcapabilities.h"
 #include "spatial/spatialcontroller.h"
 #include "sessionprotocol.h"
@@ -267,6 +268,9 @@ int main(int argc, char *argv[])
         .search = &launcherSearch,
     });
     desktopCapabilities.registerIn(core);
+    // Le Web (nashi-web) : sites, recherches et navigation
+    Core::WebCapabilities webCapabilities;
+    webCapabilities.registerIn(core);
     Core::CoreService coreService(&core);
     if (!coreService.publish())
         qWarning("Nashi Core : service D-Bus indisponible.");

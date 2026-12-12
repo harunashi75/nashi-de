@@ -103,6 +103,10 @@ void TaskManager::closeWindow(
 // sa classe de ressource correspond à l'identifiant (sans casse).
 static bool belongsTo(const QVariantMap &window, const QString &desktopId)
 {
+    // « window:<identifiant> » vise une seule fenêtre (une page Web, par exemple),
+    // quand elle n'a pas d'application à elle
+    if (desktopId.startsWith(QLatin1String("window:")))
+        return window.value(QStringLiteral("internalId")).toString() == desktopId.mid(7);
     return window.value(QStringLiteral("desktopFileName")).toString()
                .compare(desktopId, Qt::CaseInsensitive) == 0
         || window.value(QStringLiteral("resourceClass")).toString()

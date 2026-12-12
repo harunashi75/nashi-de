@@ -272,6 +272,50 @@
    "map": "folders"
   },
   {
+   "kind": "web.open",
+   "pattern": "{open} +(?:{the} +)?(?:site +|page +|url +)?(?:web +)?(?P<value>https?://\\S+|(?:www\\.)?[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.(?:com|org|net|fr|io|dev|app|co|uk|eu|info|tv|me|ai|be|ch|ca|de|es|it|us|xyz|wiki|news|tech|online|site|blog)(?:/\\S*)?)",
+   "raw": true
+  },
+  {
+   "kind": "web.open",
+   "pattern": "{open} +(?:{the} +)?(?:site|url) +(?:web +)?(?:de +|du +|d')?(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "web.search",
+   "pattern": "(?:recherche[rz]?|google) +(?:sur +(?:le +)?(?:web|internet|google) +)?(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "web.search",
+   "pattern": "(?:cherche[rz]?|trouve[rz]?) +(?P<value>.+?) +(?:sur|dans) +(?:le +)?(?:web|internet|google)",
+   "raw": true
+  },
+  {
+   "kind": "web.back",
+   "pattern": "(?:(?:retourne|retour|reviens|va)(?: +a)?(?: +la)? +)?page +(?:precedente|d'avant)(?: +(?:de|sur|pour) +(?P<value>.+))?",
+   "raw": true
+  },
+  {
+   "kind": "web.forward",
+   "pattern": "(?:(?:va|avance)(?: +a)?(?: +la)? +)?page +suivante(?: +(?:de|sur|pour) +(?P<value>.+))?",
+   "raw": true
+  },
+  {
+   "kind": "web.reload",
+   "pattern": "(?:actualise[rz]?|recharge[rz]?|rafraichi[rs]?)(?: +(?:(?:la|cette|ma) +page|(?P<value>.+)))?",
+   "raw": true
+  },
+  {
+   "kind": "web.close",
+   "pattern": "ferme[rz]? +(?:la|cette) +page(?: +(?P<value>.+))?",
+   "raw": true
+  },
+  {
+   "kind": "web.list",
+   "pattern": "(?:(?:montre|affiche|liste)[rz]? +(?:moi +)?(?:mes +|les +)?pages(?: +web)?|quelles pages(?: web)? sont ouvertes)"
+  },
+  {
    "kind": "terminal.open",
    "pattern": "{open} +(?:{the} +)?(?:dossier +|repertoire +)?(?P<value>.+?) +(?:dans|avec|sous) +(?:(?:le|mon|un|nashi) +)?(?:terminal|console|shell)",
    "raw": true

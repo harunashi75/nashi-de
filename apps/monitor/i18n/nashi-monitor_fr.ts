@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fr" sourcelanguage="fr">
 <context>
+    <name>OrbitView</name>
+    <message numerus="yes">
+        <location filename="../qml/OrbitView.qml" line="263"/>
+        <source>%1 · %2 % · %3 · %n processus</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>PerformancePage</name>
     <message numerus="yes">
         <location filename="../qml/PerformancePage.qml" line="16"/>

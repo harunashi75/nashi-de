@@ -3,6 +3,7 @@ pkg_check_modules(LibVTerm REQUIRED IMPORTED_TARGET vterm>=0.3)
 
 add_library(nashi-terminal-ui STATIC
     terminalwindow.cpp terminalwindow.h
+    intents.cpp intents.h
     terminalmenu.cpp terminalmenu.h
     terminalsettings.cpp terminalsettings.h
     terminalstyle.cpp terminalstyle.h

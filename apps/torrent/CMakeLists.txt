@@ -18,6 +18,7 @@ qt_add_qml_module(nashi-torrent
     VERSION 1.0
     QML_FILES
         qml/Main.qml
+        qml/OrbitView.qml
         qml/TorrentRow.qml
 )
 

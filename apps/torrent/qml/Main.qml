@@ -13,6 +13,8 @@ NWindow {
     required property var startSources
 
     property string filter: "all"
+    // La scène Orbite, ou la vue d'origine
+    property bool classic: false
     property string problem: ""
     // Venus d'un navigateur ou du gestionnaire de fichiers : à confirmer
     property var pending: []
@@ -139,13 +141,33 @@ NWindow {
         }
     }
 
-    headerItems: NWindowButton {
-        id: menuButton
+    headerItems: [
+        NViewButton {
+            classic: window.classic
+            onClicked: window.classic = !window.classic
+        },
+        NWindowButton {
+            id: menuButton
 
-        iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
-        flat: true
-        Accessible.name: qsTr("Menu de Torrent")
-        onClicked: appMenu.visible ? appMenu.close() : appMenu.popup(menuButton, width - appMenu.width, height + 8)
+            iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
+            flat: true
+            Accessible.name: qsTr("Menu de Torrent")
+            onClicked: appMenu.visible ? appMenu.close() : appMenu.popup(menuButton, width - appMenu.width, height + 8)
+        }
+    ]
+
+    OrbitView {
+        anchors.fill: parent
+        visible: !window.classic
+        session: window.session
+        problem: window.problem
+        onAdd: source => window.add(source)
+        onBrowse: torrentDialog.openFor("openMany", "")
+        onRemoveRequested: (id, name) => {
+            window.removeId = id
+            window.removeName = name
+            removal.open()
+        }
     }
 
     NMenu {
@@ -177,6 +199,7 @@ NWindow {
         anchors.margins: window.contentMargin
         anchors.topMargin: WindowMetrics.ContentTopMargin
         spacing: 10
+        visible: window.classic
 
         RowLayout {
             Layout.fillWidth: true

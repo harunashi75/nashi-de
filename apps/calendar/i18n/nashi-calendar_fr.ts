@@ -4,8 +4,8 @@
 <context>
     <name>Main</name>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="265"/>
-        <location filename="../qml/Main.qml" line="448"/>
+        <location filename="../qml/Main.qml" line="282"/>
+        <location filename="../qml/Main.qml" line="465"/>
         <source>%n événement(s)</source>
         <translation>
             <numerusform>%n événement</numerusform>

@@ -5,6 +5,7 @@
 #include <QHash>
 #include <QSet>
 #include <QTimer>
+#include <QVariantList>
 
 // Processus de la machine, relus dans /proc. Les lignes gardent leur
 // place d'une lecture à l'autre : la liste ne saute pas en défilant.
@@ -88,6 +89,9 @@ public:
     double totalDisk() const { return m_totalDisk; }
 
     Q_INVOKABLE void refresh();
+    // Pour la vue Orbite : les programmes les plus gourmands, tous processus
+    // réunis ; { key, name, cpu, memory, count, own, stopped }
+    Q_INVOKABLE QVariantList cells(int count) const;
     // Trier sur cette colonne ; la même colonne inverse l'ordre
     Q_INVOKABLE void sortBy(const QString &key);
     Q_INVOKABLE void toggleExpanded(const QString &key);

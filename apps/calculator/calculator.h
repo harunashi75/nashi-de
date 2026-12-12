@@ -25,6 +25,10 @@ public:
 
     // Touches : 0-9 . ( ) + - * / % = C ⌫ ±
     Q_INVOKABLE void press(const QString &key);
+    // Un calcul écrit d'un coup (« 15 % de 80 », « 12 × 3,5 ») : ajouté à
+    // l'historique ; faux s'il ne se lit pas
+    Q_INVOKABLE bool compute(const QString &expression);
+    Q_INVOKABLE void forget(int index);
     // Reprend le résultat d'une entrée de l'historique
     Q_INVOKABLE void recall(int index);
     Q_INVOKABLE void clearHistory();

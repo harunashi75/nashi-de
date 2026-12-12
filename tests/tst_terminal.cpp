@@ -1,3 +1,4 @@
+#include "intents.h"
 #include "outputview.h"
 #include "ptysession.h"
 #include "terminalwindow.h"
@@ -47,6 +48,7 @@ private slots:
     void respectsShellAndPersistsBashHistory();
     void tabsZoomAndProcessConfirmation();
     void savesSettings();
+    void proposesCommands();
 
 private:
     QTemporaryDir m_home;
@@ -353,6 +355,16 @@ void TerminalTest::savesSettings()
     QCOMPARE(stored.value(QStringLiteral("scrollbackLines")).toInt(), 1234);
     QVERIFY(!stored.value(QStringLiteral("bellNotifications")).toBool());
     QVERIFY(window.close());
+}
+
+void TerminalTest::proposesCommands()
+{
+    QCOMPARE(proposeCommand(QStringLiteral("Combien de place reste-t-il ?")), QStringLiteral("df -h"));
+    QCOMPARE(proposeCommand(QStringLiteral("mets à jour le système")), QStringLiteral("sudo pacman -Syu"));
+    QCOMPARE(proposeCommand(QStringLiteral("quelle mémoire reste")), QStringLiteral("free -h"));
+    QCOMPARE(proposeCommand(QStringLiteral("ls -a")), QStringLiteral("ls -a"));
+    QVERIFY(proposeCommand(QStringLiteral("fais-moi un café")).isEmpty());
+    QVERIFY(proposeCommand(QStringLiteral("   ")).isEmpty());
 }
 
 QTEST_MAIN(TerminalTest)

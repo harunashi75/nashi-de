@@ -1,5 +1,11 @@
 #include "photofolder.h"
 
+#include <QFileInfo>
+
+#include <QDateTime>
+
+#include <QDirIterator>
+
 #include "collation.h"
 #include <QDir>
 #include <QImageReader>
@@ -62,6 +68,31 @@ QVariantList PhotoFolder::entries(const QUrl &folder, const QString &filter)
             { QStringLiteral("isDir"), info.isDir() },
         });
     }
+    return result;
+}
+
+QVariantList PhotoFolder::timeline(const QUrl &folder)
+{
+    // De quoi remonter loin sans figer la fenêtre sur un disque entier
+    constexpr qsizetype Limit = 4000;
+    QList<QFileInfo> found;
+    QDirIterator files(folder.toLocalFile(), QDir::Files | QDir::Readable, QDirIterator::Subdirectories);
+    while (files.hasNext() && found.size() < Limit) {
+        files.next();
+        if (isImage(QUrl::fromLocalFile(files.filePath())))
+            found.append(files.fileInfo());
+    }
+    std::sort(found.begin(), found.end(), [](const QFileInfo &a, const QFileInfo &b) {
+        return a.lastModified() > b.lastModified();
+    });
+
+    QVariantList result;
+    result.reserve(found.size());
+    for (const QFileInfo &info : std::as_const(found))
+        result.append(QVariantMap{ { QStringLiteral("url"), QUrl::fromLocalFile(info.absoluteFilePath()) },
+                                   { QStringLiteral("name"), info.fileName() },
+                                   { QStringLiteral("folder"), info.dir().dirName() },
+                                   { QStringLiteral("modified"), info.lastModified().toMSecsSinceEpoch() } });
     return result;
 }
 

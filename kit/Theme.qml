@@ -127,6 +127,12 @@ QtObject {
         return Qt.rgba(c.r, c.g, c.b, a)
     }
 
+    // Couleur dérivée de l'accent : décalage de teinte (en tours) et opacité
+    function hue(alpha, shift) {
+        const c = accentColor
+        return Qt.hsla((Math.max(0, c.hslHue) + (shift || 0) + 1) % 1, 0.9, darkMode ? 0.74 : 0.55, alpha)
+    }
+
     // Voile et liseré d'accent, posés sur le ciel : panneaux, cartes, bulles
     readonly property color veilColor: withAlpha(accentColor, darkMode ? 0.06 : 0.12)
     readonly property color veilHoverColor: withAlpha(accentColor, darkMode ? 0.24 : 0.32)

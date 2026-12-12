@@ -12,6 +12,8 @@ NWindow {
 
     required property var initialImages
 
+    // Les souvenirs en spirale ; faux dès qu'on en ouvre un
+    property bool spiral: initialImages.length === 0
     property var images: []
     property int current: -1
     readonly property bool hasImage: current >= 0 && current < images.length
@@ -57,6 +59,7 @@ NWindow {
     function show(index) {
         if (images.length === 0)
             return
+        spiral = false
         reset()
         current = (index + images.length) % images.length
         strip.positionViewAtIndex(current, ListView.Contain)
@@ -150,13 +153,27 @@ NWindow {
         onActivated: window.showNormal()
     }
 
-    headerItems: NWindowButton {
-        id: menuButton
+    headerItems: [
+        NViewButton {
+            classic: !window.spiral
+            onClicked: window.spiral = !window.spiral
+        },
+        NWindowButton {
+            id: menuButton
 
-        iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
-        flat: true
-        Accessible.name: qsTr("Menu de Nashi Photos")
-        onClicked: window.toggleMenu(menuButton)
+            iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
+            flat: true
+            Accessible.name: qsTr("Menu de Nashi Photos")
+            onClicked: window.toggleMenu(menuButton)
+        }
+    ]
+
+    OrbitView {
+        anchors.fill: parent
+        visible: window.spiral
+        library: folders
+        onOpened: url => window.open([url])
+        onBrowse: fileDialog.open()
     }
 
     component MenuEntry: NMenuItem {
@@ -202,6 +219,7 @@ NWindow {
             bottomMargin: 10
         }
         spacing: 10
+        visible: !window.spiral
 
         RowLayout {
             Layout.fillWidth: true

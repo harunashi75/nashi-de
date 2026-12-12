@@ -88,7 +88,9 @@ Rectangle {
                         PdfPageImage {
                             anchors.fill: parent
                             document: sidebar.document
-                            currentFrame: thumbnail.index
+                            // Qt ignore le numéro tant que l'image n'est pas chargée
+                            onStatusChanged: if (status === Image.Ready && currentFrame !== thumbnail.index)
+                                currentFrame = thumbnail.index
                             asynchronous: true
                             sourceSize.width: 240
                             fillMode: Image.PreserveAspectFit

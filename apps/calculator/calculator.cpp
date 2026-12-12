@@ -195,6 +195,30 @@ void Calculator::press(const QString &key)
     emit changed();
 }
 
+bool Calculator::compute(const QString &expression)
+{
+    static const QRegularExpression percentOf(QStringLiteral("%\\s*(?:de|of)\\b"),
+        QRegularExpression::CaseInsensitiveOption);
+    QString text = expression;
+    text.replace(percentOf, QStringLiteral("%*"));
+    text.replace(u'×', u'*').replace(u'÷', u'/').replace(u'−', u'-').replace(u',', u'.');
+    text.remove(u' ');
+    if (text.isEmpty() || !evaluate(text))
+        return false;
+    m_expression = text;
+    m_done = m_error = false;
+    press(QStringLiteral("="));
+    return true;
+}
+
+void Calculator::forget(int index)
+{
+    if (index < 0 || index >= m_history.size())
+        return;
+    m_history.removeAt(index);
+    saveHistory();
+}
+
 void Calculator::recall(int index)
 {
     if (index < 0 || index >= m_history.size())

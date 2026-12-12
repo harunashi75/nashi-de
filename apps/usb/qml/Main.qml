@@ -12,6 +12,8 @@ NWindow {
     required property var session
 
     property string page: "write"
+    // La scène Orbite, ou la vue d'origine
+    property bool classic: false
     property string target: ""
 
     readonly property var targetInfo: client.drive(target)
@@ -63,13 +65,27 @@ NWindow {
         onActivated: imageDialog.openFor("open", "")
     }
 
-    headerItems: NWindowButton {
-        id: menuButton
+    headerItems: [
+        NViewButton {
+            classic: window.classic
+            onClicked: window.classic = !window.classic
+        },
+        NWindowButton {
+            id: menuButton
 
-        iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
-        flat: true
-        Accessible.name: qsTr("Menu de Clé USB")
-        onClicked: appMenu.visible ? appMenu.close() : appMenu.popup(menuButton, width - appMenu.width, height + 8)
+            iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
+            flat: true
+            Accessible.name: qsTr("Menu de Clé USB")
+            onClicked: appMenu.visible ? appMenu.close() : appMenu.popup(menuButton, width - appMenu.width, height + 8)
+        }
+    ]
+
+    OrbitView {
+        anchors.fill: parent
+        visible: !window.classic
+        client: window.client
+        session: window.session
+        onBrowse: imageDialog.openFor("open", "")
     }
 
     NMenu {
@@ -88,6 +104,7 @@ NWindow {
     Flickable {
         id: scroller
 
+        visible: window.classic
         anchors.fill: parent
         anchors.margins: window.contentMargin
         anchors.topMargin: WindowMetrics.ContentTopMargin

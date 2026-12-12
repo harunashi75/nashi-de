@@ -444,6 +444,30 @@ int DirectoryModel::rowCount(const QModelIndex &parent) const
     return parent.isValid() ? 0 : m_entries.size();
 }
 
+QVariantList DirectoryModel::stars(int folders, int files) const
+{
+    QVariantList result;
+    QList<const Entry *> recent;
+    for (const Entry &entry : m_entries) {
+        if (!entry.directory)
+            recent.append(&entry);
+        else if (result.size() < folders)
+            result.append(QVariantMap{ { QStringLiteral("url"), entry.url }, { QStringLiteral("name"), entry.name },
+                                       { QStringLiteral("directory"), true },
+                                       { QStringLiteral("modified"), entry.modified.toMSecsSinceEpoch() } });
+    }
+    const qsizetype count = std::min<qsizetype>(files, recent.size());
+    std::partial_sort(recent.begin(), recent.begin() + count, recent.end(),
+        [](const Entry *a, const Entry *b) { return a->modified > b->modified; });
+    for (qsizetype i = 0; i < count; ++i) {
+        const Entry &entry = *recent.at(i);
+        result.append(QVariantMap{ { QStringLiteral("url"), entry.url }, { QStringLiteral("name"), entry.name },
+                                   { QStringLiteral("directory"), false },
+                                   { QStringLiteral("modified"), entry.modified.toMSecsSinceEpoch() } });
+    }
+    return result;
+}
+
 QUrl DirectoryModel::urlAt(int row) const
 {
     return data(index(row, 0), FileUrl).toUrl();

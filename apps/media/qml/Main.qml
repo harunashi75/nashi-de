@@ -16,6 +16,9 @@ NWindow {
 
     required property var initialMedia
 
+    // L'anneau de temps plutôt que l'écran du lecteur ; une vidéo garde l'écran
+    property bool classic: false
+    readonly property bool ringShown: !classic && !fullScreen && !(hasMedia && player.hasVideo)
     property var playlist: []
     property int current: -1
     property string notice: ""
@@ -716,14 +719,21 @@ NWindow {
         }
     }
 
-    headerItems: NWindowButton {
-        id: menuButton
+    headerItems: [
+        NViewButton {
+            visible: !(window.hasMedia && player.hasVideo)
+            classic: window.classic
+            onClicked: window.classic = !window.classic
+        },
+        NWindowButton {
+            id: menuButton
 
-        iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
-        flat: true
-        Accessible.name: qsTr("Menu de Nashi Media")
-        onClicked: window.toggleMenu(menuButton)
-    }
+            iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
+            flat: true
+            Accessible.name: qsTr("Menu de Nashi Media")
+            onClicked: window.toggleMenu(menuButton)
+        }
+    ]
 
     // Menu de l'app : ouvrir et accès aux réglages du lecteur
     MediaMenu {
@@ -732,9 +742,20 @@ NWindow {
         host: window
     }
 
+    OrbitView {
+        anchors.fill: parent
+        visible: window.ringShown
+        host: window
+        mediaPlayer: player
+        volume: settings.muted ? 0 : settings.volume
+        coverUrl: mpris.coverUrl
+    }
+
     // Écran, sombre dans les deux thèmes
     Rectangle {
         id: stage
+
+        visible: !window.ringShown
 
         anchors {
             fill: parent

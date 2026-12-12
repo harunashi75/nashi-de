@@ -10,6 +10,7 @@
 #include <QSet>
 #include <QTimer>
 #include <QUrl>
+#include <QVariantList>
 #include <QtQml/qqmlregistration.h>
 
 namespace KIO {
@@ -62,6 +63,9 @@ public:
     Q_INVOKABLE void goUp();
     Q_INVOKABLE void reload();
     Q_INVOKABLE void forgetMount(const QUrl &mount, const QUrl &fallback);
+    // Pour la vue Orbite : les premiers dossiers, puis les fichiers du plus
+    // récent au plus ancien ; { url, name, directory, modified (ms) }
+    Q_INVOKABLE QVariantList stars(int folders, int files) const;
     Q_INVOKABLE QUrl urlAt(int row) const;
     Q_INVOKABLE QString nameAt(int row) const;
     Q_INVOKABLE int rowForUrl(const QUrl &url) const;

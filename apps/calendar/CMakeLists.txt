@@ -10,6 +10,7 @@ qt_add_qml_module(nashi-calendar
     VERSION 1.0
     QML_FILES
         qml/Main.qml
+        qml/OrbitView.qml
         qml/EventDialog.qml
         qml/EventRow.qml
 )

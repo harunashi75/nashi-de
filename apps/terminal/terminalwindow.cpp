@@ -1,5 +1,7 @@
 #include "terminalwindow.h"
 
+#include "intents.h"
+
 #include "outputview.h"
 #include "ptysession.h"
 #include "settingsdialog.h"
@@ -103,6 +105,7 @@ TerminalWindow::TerminalWindow(const QString &directory, const QString &argument
     auto *footer = new QWidget(m_output);
     buildFooter(footer);
     m_output->layout()->addWidget(footer);
+    buildAskBar(content, layout);
 
     new QShortcut(NewTab, this, [this] { newTab(); });
     new QShortcut(CloseTab, this, [this] { requestCloseTab(m_current); });
@@ -115,6 +118,7 @@ TerminalWindow::TerminalWindow(const QString &directory, const QString &argument
         });
     }
     new QShortcut(QKeySequence(QStringLiteral("Ctrl+Shift+F")), this, [this] { showSearch(); });
+    new QShortcut(QKeySequence(QStringLiteral("Ctrl+Shift+L")), this, [this] { m_ask->setFocus(); });
     m_findNext = new QShortcut(QKeySequence(Qt::Key_F3), this, [this] { findOutput(false); });
     m_findPrevious = new QShortcut(QKeySequence(Qt::SHIFT | Qt::Key_F3), this, [this] { findOutput(true); });
     m_findNext->setEnabled(false);
@@ -314,6 +318,71 @@ void TerminalWindow::buildFooter(QWidget *parent)
     auto *keys = new QLabel(tr("Ctrl+Maj+C Copier · Ctrl+Maj+V Coller"), parent);
     keys->setObjectName(QStringLiteral("footer"));
     row->addWidget(keys);
+}
+
+// On dit ce qu'on veut faire ; la commande est proposée, jamais lancée seule
+void TerminalWindow::buildAskBar(QWidget *parent, QVBoxLayout *layout)
+{
+    m_proposal = new QWidget(parent);
+    auto *row = new QHBoxLayout(m_proposal);
+    row->setContentsMargins(6, 0, 6, 0);
+    row->setSpacing(8);
+    m_proposalText = new QLabel(m_proposal);
+    m_proposalText->setObjectName(QStringLiteral("proposal"));
+    m_proposalText->setTextFormat(Qt::PlainText);
+    m_proposalText->setWordWrap(true);
+    row->addWidget(m_proposalText, 1);
+    m_run = new QPushButton(tr("Lancer"), m_proposal);
+    m_run->setObjectName(QStringLiteral("run"));
+    auto *dismiss = new QPushButton(tr("Non"), m_proposal);
+    dismiss->setObjectName(QStringLiteral("clear"));
+    for (QPushButton *button : {m_run, dismiss}) {
+        button->setCursor(Qt::PointingHandCursor);
+        row->addWidget(button);
+    }
+    m_proposal->hide();
+    layout->addWidget(m_proposal);
+
+    m_ask = new QLineEdit(parent);
+    m_ask->setObjectName(QStringLiteral("ask"));
+    m_ask->setAlignment(Qt::AlignCenter);
+    m_ask->setPlaceholderText(tr("Dis ce que tu veux faire… (Ctrl+Maj+L)"));
+    m_ask->setAccessibleName(tr("Demander une commande"));
+    layout->addWidget(m_ask);
+
+    connect(m_ask, &QLineEdit::returnPressed, this, [this] { propose(m_ask->text()); });
+    connect(m_run, &QPushButton::clicked, this, &TerminalWindow::runProposal);
+    connect(dismiss, &QPushButton::clicked, this, [this] {
+        m_proposal->hide();
+        focusInput();
+    });
+}
+
+void TerminalWindow::propose(const QString &request)
+{
+    if (request.trimmed().isEmpty())
+        return;
+    m_command = proposeCommand(request);
+    m_run->setVisible(!m_command.isEmpty());
+    m_proposalText->setText(m_command.isEmpty() ? tr("Je ne connais pas encore cette demande.")
+                                                : tr("Je propose :  ❯ %1").arg(m_command));
+    m_proposal->show();
+    m_ask->clear();
+    if (!m_command.isEmpty())
+        m_run->setFocus();
+}
+
+void TerminalWindow::runProposal()
+{
+    auto *session = m_current ? m_current->session : nullptr;
+    if (!session || !session->running() || session->busy()) {
+        m_proposalText->setText(tr("Une commande est en cours : attends qu’elle finisse."));
+        return;
+    }
+    // La ligne déjà commencée est effacée (Ctrl+E, Ctrl+U) pour ne pas s'y coller
+    session->write(QByteArray("\x05\x15") + m_command.toUtf8() + '\n');
+    m_proposal->hide();
+    focusInput();
 }
 
 bool TerminalWindow::eventFilter(QObject *watched, QEvent *event)

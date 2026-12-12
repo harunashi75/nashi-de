@@ -176,7 +176,7 @@
         <translation>The folder “%1” is no longer accessible.</translation>
     </message>
     <message>
-        <location filename="../directorymodel.cpp" line="478"/>
+        <location filename="../directorymodel.cpp" line="502"/>
         <source>1 octet</source>
         <translation>1 byte</translation>
     </message>
@@ -714,77 +714,77 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="294"/>
+        <location filename="../qml/Main.qml" line="307"/>
         <source>Menu de Nashi Files</source>
         <translation>Nashi Files menu</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="527"/>
+        <location filename="../qml/Main.qml" line="564"/>
         <source>Nouveau dossier</source>
         <translation>New folder</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="497"/>
+        <location filename="../qml/Main.qml" line="534"/>
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="544"/>
+        <location filename="../qml/Main.qml" line="581"/>
         <source>Nom</source>
         <translation>Name</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="418"/>
+        <location filename="../qml/Main.qml" line="455"/>
         <source>Ouvrir un dossier</source>
         <translation>Open folder</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="428"/>
+        <location filename="../qml/Main.qml" line="465"/>
         <source>Se connecter à un serveur</source>
         <translation>Connect to server</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="437"/>
+        <location filename="../qml/Main.qml" line="474"/>
         <source>Saisissez une adresse qui commence par smb:// ou sftp://.</source>
         <translation>Enter an address starting with smb:// or sftp://.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="443"/>
+        <location filename="../qml/Main.qml" line="480"/>
         <source>Adresse SMB ou SFTP</source>
         <translation>SMB or SFTP address</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="454"/>
+        <location filename="../qml/Main.qml" line="491"/>
         <source>Transferts en cours</source>
         <translation>Transfers in progress</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="499"/>
+        <location filename="../qml/Main.qml" line="536"/>
         <source>Annuler %1</source>
         <translation>Cancel %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="527"/>
+        <location filename="../qml/Main.qml" line="564"/>
         <source>Renommer</source>
         <translation>Rename</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="527"/>
+        <location filename="../qml/Main.qml" line="564"/>
         <source>Nouveau fichier</source>
         <translation>New file</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="559"/>
+        <location filename="../qml/Main.qml" line="596"/>
         <source>Mettre à la corbeille</source>
         <translation>Move to trash</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="565"/>
+        <location filename="../qml/Main.qml" line="602"/>
         <source>Déplacer « %1 » vers la corbeille ?</source>
         <translation>Move “%1” to the trash?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="566"/>
+        <location filename="../qml/Main.qml" line="603"/>
         <source>Déplacer %n élément(s) vers la corbeille ?</source>
         <translation>
             <numerusform>Move %n item to the trash?</numerusform>
@@ -792,22 +792,22 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="581"/>
+        <location filename="../qml/Main.qml" line="618"/>
         <source>Supprimer définitivement</source>
         <translation>Delete permanently</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="584"/>
+        <location filename="../qml/Main.qml" line="621"/>
         <source>Supprimer</source>
         <translation>Delete</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="596"/>
+        <location filename="../qml/Main.qml" line="633"/>
         <source>Supprimer définitivement « %1 » ? Cette action est irréversible.</source>
         <translation>Permanently delete “%1”? This can&apos;t be undone.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="597"/>
+        <location filename="../qml/Main.qml" line="634"/>
         <source>Supprimer définitivement %n élément(s) ? Cette action est irréversible.</source>
         <translation>
             <numerusform>Permanently delete %n item? This can&apos;t be undone.</numerusform>
@@ -815,12 +815,12 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="609"/>
+        <location filename="../qml/Main.qml" line="646"/>
         <source>Vider la corbeille</source>
         <translation>Empty trash</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="613"/>
+        <location filename="../qml/Main.qml" line="650"/>
         <source>Supprimer définitivement tous les éléments de la corbeille ?</source>
         <translation>Permanently delete all items in the trash?</translation>
     </message>
@@ -857,6 +857,67 @@
         <location filename="../qml/OpenWithDialog.qml" line="181"/>
         <source>Toujours utiliser pour ce type de fichier</source>
         <translation>Always use for this file type</translation>
+    </message>
+</context>
+<context>
+    <name>OrbitView</name>
+    <message>
+        <location filename="../qml/OrbitView.qml" line="28"/>
+        <source>La corbeille. Clic droit sur une étoile pour la restaurer.</source>
+        <translation>The trash. Right-click a star to restore it.</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitView.qml" line="29"/>
+        <source>Les récents sont près du centre. Glisse une étoile dans un amas ou dans le trou noir ; clic droit pour tout le reste.</source>
+        <translation>Recent files are near the centre. Drag a star into a cluster or into the black hole; right-click for everything else.</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitView.qml" line="30"/>
+        <source>Cherche, ou « nouveau dossier Vacances »</source>
+        <translation>Search, or “new folder Holidays”</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitView.qml" line="67"/>
+        <source>Plusieurs portent ce nom : précise.</source>
+        <translation>Several have that name: be more precise.</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitView.qml" line="67"/>
+        <source>Rien de ce nom ici.</source>
+        <translation>Nothing by that name here.</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitView.qml" line="132"/>
+        <source>Remonter d’un dossier</source>
+        <translation>Go up one folder</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitView.qml" line="292"/>
+        <source>corbeille</source>
+        <translation>trash</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitView.qml" line="302"/>
+        <source>Précédent</source>
+        <translation>Back</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitView.qml" line="307"/>
+        <source>annuler</source>
+        <translation>cancel</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitView.qml" line="312"/>
+        <source>vider la corbeille</source>
+        <translation>empty the trash</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/OrbitView.qml" line="320"/>
+        <source>%n autre(s) plus loin : cherche-les</source>
+        <translation>
+            <numerusform>%n more further out: search for it</numerusform>
+            <numerusform>%n more further out: search for them</numerusform>
+        </translation>
     </message>
 </context>
 <context>

@@ -38,6 +38,9 @@ private:
     void buildSearchBar(QWidget *parent, QVBoxLayout *layout);
     void buildOutputPanel(QWidget *parent);
     void buildFooter(QWidget *parent);
+    void buildAskBar(QWidget *parent, QVBoxLayout *layout);
+    void propose(const QString &request);
+    void runProposal();
     void addTab(const QString &directory, const QString &command = {});
     void newTab();
     void switchTab(TerminalPage *page);
@@ -94,6 +97,11 @@ private:
     TerminalMenu *m_menu = nullptr;
     QTimer *m_poll = nullptr;
     TerminalPage *m_current = nullptr;
+    QLineEdit *m_ask = nullptr;
+    QWidget *m_proposal = nullptr;
+    QLabel *m_proposalText = nullptr;
+    QPushButton *m_run = nullptr;
+    QString m_command;
     bool m_busy = false;
     TerminalSettings m_settings;
     // Écart du zoom (Ctrl++, Ctrl+-) avec la taille des réglages

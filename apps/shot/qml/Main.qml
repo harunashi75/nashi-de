@@ -25,6 +25,8 @@ NWindow {
     property int pendingMode: 0
     property bool waiting: false
     property bool cropping: false
+    // La scène Orbite, ou la vue d'origine
+    property bool classic: false
     property string status: qsTr("Prêt")
     property bool statusIsError: false
     readonly property bool working: waiting || camera.busy
@@ -310,13 +312,35 @@ NWindow {
         }
     }
 
-    headerItems: NWindowButton {
-        id: menuButton
+    headerItems: [
+        NViewButton {
+            classic: window.classic
+            onClicked: window.classic = !window.classic
+        },
+        NWindowButton {
+            id: menuButton
 
-        iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
-        flat: true
-        Accessible.name: qsTr("Menu de Nashi Shot")
-        onClicked: window.toggleMenu(menuButton)
+            iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
+            flat: true
+            Accessible.name: qsTr("Menu de Nashi Shot")
+            onClicked: window.toggleMenu(menuButton)
+        }
+    ]
+
+    OrbitView {
+        anchors.fill: parent
+        visible: !window.classic
+        document: shot
+        busy: window.working
+        status: window.status === qsTr("Prêt") ? "" : window.status
+        grabbed: window.pendingMode >= 2
+        onCaptureRequested: (mode, delay) => {
+            modeBox.currentIndex = mode
+            window.capture(delay)
+        }
+        onSaveRequested: window.save()
+        onSaveAsRequested: window.askSaveAs()
+        onCopyRequested: window.copy()
     }
 
     Popup {
@@ -365,6 +389,7 @@ NWindow {
             bottomMargin: 10
         }
         spacing: 10
+        visible: window.classic
 
         RowLayout {
             Layout.fillWidth: true

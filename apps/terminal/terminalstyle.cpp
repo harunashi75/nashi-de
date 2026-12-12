@@ -52,6 +52,14 @@ QString styleSheet(bool dark, const QString &accent)
         QLabel#statusDot { background: #8bcba4; border-radius: 3px; }
         QLabel#statusDot[busy="true"] { background: %5; }
         QFrame#outputPanel { background: @veil6; border: 1px solid @line; border-radius: @card; }
+        QLineEdit#ask { background: %1; color: %3; border: 1px solid %7; border-radius: 19px;
+                        padding: 0 16px; min-height: 36px; font-size: 13px;
+                        selection-background-color: %5; selection-color: #1a1530; }
+        QLineEdit#ask:focus { border: 2px solid %5; }
+        QLabel#proposal { color: %3; font-size: 13px; }
+        QPushButton#run { background: %5; color: #1a1530; border: 2px solid transparent; border-radius: @item;
+                          padding: 4px 14px; font-size: 12px; font-weight: 600; min-height: 18px; }
+        QPushButton#run:focus { border-color: %3; }
         QPushButton#clear { background: %1; color: %3; border: 1px solid transparent; border-radius: @item;
                             padding: 5px 11px; font-size: 12px; min-height: 18px; }
         QPushButton#clear:hover { background: %6; }

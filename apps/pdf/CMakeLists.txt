@@ -9,6 +9,7 @@ qt_add_qml_module(nashi-pdf
         pdfremote.h pdfremote.cpp
     QML_FILES
         qml/Main.qml
+        qml/OrbitView.qml
         qml/PdfSidebar.qml
         qml/PdfOpenDialog.qml
         qml/PdfPrintDialog.qml

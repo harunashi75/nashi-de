@@ -404,6 +404,47 @@ void ProcessModel::rebuild()
     }
 }
 
+QVariantList ProcessModel::cells(int count) const
+{
+    struct Cell {
+        double cpu = 0;
+        double memory = 0;
+        int count = 0;
+        bool own = true;
+        bool stopped = true;
+    };
+    const uint me = ::getuid();
+    QHash<QString, Cell> programs;
+    for (const Process &process : m_processes) {
+        // Les fils du noyau n'ont pas de mémoire à eux
+        if (process.memory <= 0)
+            continue;
+        Cell &cell = programs[process.name];
+        cell.cpu += process.cpu;
+        cell.memory += process.memory;
+        ++cell.count;
+        cell.own = cell.own && process.uid == me;
+        cell.stopped = cell.stopped && process.state == u'T';
+    }
+
+    // La place prise à l'écran : la mémoire, et un processeur occupé compte double
+    const auto weight = [](const Cell &cell) { return cell.memory * (1 + cell.cpu / 10); };
+    QStringList names = programs.keys();
+    std::sort(names.begin(), names.end(), [&](const QString &a, const QString &b) {
+        return weight(programs.value(a)) > weight(programs.value(b));
+    });
+
+    QVariantList result;
+    for (const QString &name : names.first(std::min<qsizetype>(count, names.size()))) {
+        const Cell cell = programs.value(name);
+        result.append(QVariantMap{ { QStringLiteral("key"), QString(u"g:" + name) }, { QStringLiteral("name"), name },
+                                   { QStringLiteral("cpu"), cell.cpu }, { QStringLiteral("memory"), cell.memory },
+                                   { QStringLiteral("count"), cell.count }, { QStringLiteral("own"), cell.own },
+                                   { QStringLiteral("stopped"), cell.stopped } });
+    }
+    return result;
+}
+
 bool ProcessModel::send(const QString &key, const QString &action)
 {
     int signal = 0;

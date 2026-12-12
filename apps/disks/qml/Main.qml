@@ -11,6 +11,8 @@ NWindow {
     required property var client
 
     property string selected: ""
+    // La scène Orbite, ou la vue d'origine
+    property bool classic: false
     property string notice: ""
     property string error: ""
 
@@ -137,13 +139,33 @@ NWindow {
         }
     }
 
-    headerItems: NWindowButton {
-        id: menuButton
+    headerItems: [
+        NViewButton {
+            classic: window.classic
+            onClicked: window.classic = !window.classic
+        },
+        NWindowButton {
+            id: menuButton
 
-        iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
-        flat: true
-        Accessible.name: qsTr("Menu de Disques")
-        onClicked: appMenu.visible ? appMenu.close() : appMenu.popup(menuButton, width - appMenu.width, height + 8)
+            iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
+            flat: true
+            Accessible.name: qsTr("Menu de Disques")
+            onClicked: appMenu.visible ? appMenu.close() : appMenu.popup(menuButton, width - appMenu.width, height + 8)
+        }
+    ]
+
+    OrbitView {
+        anchors.fill: parent
+        visible: !window.classic
+        client: window.client
+        selected: window.selected
+        message: window.error || window.notice
+        onSelect: path => {
+            window.dismissMessages()
+            window.selected = path
+        }
+        onVolumeAction: (action, volume) => window.handleVolume(action, volume)
+        onDriveAction: action => window.handleDrive(action)
     }
 
     NMenu {
@@ -197,6 +219,7 @@ NWindow {
         anchors.margins: window.contentMargin
         anchors.topMargin: WindowMetrics.ContentTopMargin
         spacing: 12
+        visible: window.classic
 
         // Résultat de la dernière opération
         Rectangle {

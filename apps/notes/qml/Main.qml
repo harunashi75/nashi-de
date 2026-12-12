@@ -12,6 +12,8 @@ NWindow {
     required property var store
 
     property bool editing: false
+    // La liste en cartes plutôt que les pensées qui flottent
+    property bool classic: false
     // Vide tant qu'une nouvelle note n'a rien à enregistrer
     property string noteId: ""
     // Modifications pas encore écrites
@@ -139,7 +141,8 @@ NWindow {
         enabled: window.shortcutsEnabled
         onActivated: {
             window.home()
-            search.forceActiveFocus()
+            if (window.classic)
+                search.forceActiveFocus()
         }
     }
     Shortcut {
@@ -148,13 +151,33 @@ NWindow {
         onActivated: window.confirming ? window.confirming = false : window.home()
     }
 
-    headerItems: NWindowButton {
-        id: menuButton
+    headerItems: [
+        NViewButton {
+            classic: window.classic
+            onClicked: {
+                if (window.flush()) {
+                    window.editing = false
+                    window.classic = !window.classic
+                }
+            }
+        },
+        NWindowButton {
+            id: menuButton
 
-        iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
-        flat: true
-        Accessible.name: qsTr("Menu de Nashi Notes")
-        onClicked: appMenu.visible ? appMenu.close() : appMenu.popup(menuButton, width - appMenu.width, height + 8)
+            iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
+            flat: true
+            Accessible.name: qsTr("Menu de Nashi Notes")
+            onClicked: appMenu.visible ? appMenu.close() : appMenu.popup(menuButton, width - appMenu.width, height + 8)
+        }
+    ]
+
+    OrbitView {
+        id: orbit
+
+        anchors.fill: parent
+        visible: !window.classic && !window.editing
+        store: window.store
+        onOpened: note => window.openNote(note)
     }
 
     NMenu {
@@ -218,6 +241,7 @@ NWindow {
         anchors.margins: window.contentMargin
         anchors.topMargin: WindowMetrics.ContentTopMargin
         spacing: 12
+        visible: !orbit.visible
 
         Text {
             Layout.fillWidth: true

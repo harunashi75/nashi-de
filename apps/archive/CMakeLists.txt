@@ -21,6 +21,7 @@ qt_add_qml_module(nashi-archive
     VERSION 1.0
     QML_FILES
         qml/Main.qml
+        qml/OrbitView.qml
         qml/ArchiveView.qml
         qml/ComposeView.qml
 )

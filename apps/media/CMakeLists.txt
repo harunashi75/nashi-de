@@ -9,6 +9,7 @@ qt_add_qml_module(nashi-media
         subtitlefile.h subtitlefile.cpp
     QML_FILES
         qml/Main.qml
+        qml/OrbitView.qml
         qml/MediaButton.qml
         qml/MediaControls.qml
         qml/MediaMenu.qml

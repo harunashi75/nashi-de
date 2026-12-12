@@ -6,6 +6,14 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Orbit in the apps**: each app now opens on a scene you touch instead of
+  menus and lists, with a line to say what you want. Files are stars, notes
+  are thoughts, programs are living cells, transfers are comets, disks are
+  planets and a disk image is a seed you plant in the USB stick. "Vue
+  classique" in the title bar brings back the previous view.
+- **The terminal suggests commands**: say what you want to do in the line at
+  the bottom; nothing runs until you accept it.
+- **PDF page thumbnails** now show their own page instead of the first one.
 - **Every Nashi app under the same sky**: the starry background, moons for
   switches, star trails for sliders, outlined bubbles for buttons and see-through
   panels, in all the apps, the installer and the terminal.

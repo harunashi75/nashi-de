@@ -20,6 +20,8 @@ NWindow {
     // Rang du prochain « sans-titre »
     property int untitledCount: 0
     property string message: ""
+    // La scène Orbite, ou la vue d'origine
+    property bool classic: false
     // Fermeture de la fenêtre confirmée pour tous les documents
     property bool quitting: false
     // Enregistrements et fermetures demandés (voir askSave, saveAs)
@@ -300,6 +302,36 @@ NWindow {
         palette.openIn(mode)
     }
 
+    // La ligne « demande » de la vue Orbite
+    function ask(phrase) {
+        if (phrase === qsTr("fichiers…")) {
+            openPalette("files")
+        } else if (phrase === qsTr("ouvrir…")) {
+            askOpen()
+        } else if (phrase === qsTr("commandes…")) {
+            openPalette("commands")
+        } else if (/^(enregistre|enregistrer|save)$/i.test(phrase)) {
+            save(view)
+        } else if (/^(nouveau|new)$/i.test(phrase)) {
+            newDocument()
+        } else if (view) {
+            const line = phrase.match(/^(?:(?:va (?:à|a) la )?ligne|line|:)?\s*(\d+)$/i)
+            if (line) {
+                view.goToLine(Number(line[1]))
+                return
+            }
+            const query = phrase.replace(/^(?:va (?:à|a)|cherche|go to|find)\s+/i, "")
+            const edit = view.editor
+            const found = backend.find(edit.textDocument, query, edit.selectionEnd, false, false)
+            if (found.start < 0) {
+                orbit.say(qsTr("Je ne trouve pas « %1 » dans ce texte.").arg(query))
+            } else {
+                edit.select(found.start, found.end)
+                view.focusText()
+            }
+        }
+    }
+
     function zoom(step) {
         settings.fontSize = step === 0 ? 13 : Math.max(9, Math.min(28, settings.fontSize + step))
         for (const v of views)
@@ -389,6 +421,7 @@ NWindow {
         }
     }
 
+    Shortcut { sequence: "Ctrl+L"; enabled: window.shortcutsEnabled && !window.classic; onActivated: orbit.focusAsk() }
     Shortcut { sequences: [StandardKey.New]; enabled: window.shortcutsEnabled; onActivated: window.newDocument() }
     Shortcut { sequences: [StandardKey.Open]; enabled: window.shortcutsEnabled; onActivated: window.askOpen() }
     Shortcut { sequences: [StandardKey.Save]; enabled: window.shortcutsEnabled; onActivated: window.save(window.view) }
@@ -415,13 +448,32 @@ NWindow {
         onActivated: window.toggleSearch(false)
     }
 
-    headerItems: NWindowButton {
-        id: menuButton
+    headerItems: [
+        NViewButton {
+            classic: window.classic
+            onClicked: window.classic = !window.classic
+        },
+        NWindowButton {
+            id: menuButton
 
-        iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
-        flat: true
-        Accessible.name: qsTr("Menu de Nashi Editor")
-        onClicked: appMenu.visible ? appMenu.close() : appMenu.popup(menuButton, width - appMenu.width, height + 8)
+            iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
+            flat: true
+            Accessible.name: qsTr("Menu de Nashi Editor")
+            onClicked: appMenu.visible ? appMenu.close() : appMenu.popup(menuButton, width - appMenu.width, height + 8)
+        }
+    ]
+
+    // Sous le texte : le fil des versions, les lunes et la ligne « demande »
+    OrbitView {
+        id: orbit
+
+        anchors.fill: parent
+        visible: !window.classic
+        view: window.view
+        documents: window.views
+        current: window.current
+        onSelectRequested: index => window.select(index)
+        onCommand: phrase => window.ask(phrase)
     }
 
     // Menu de l'app (maquette : .app-menu)
@@ -639,7 +691,10 @@ NWindow {
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: window.contentMargin
-        anchors.topMargin: WindowMetrics.ContentTopMargin
+        anchors.topMargin: WindowMetrics.ContentTopMargin + (window.classic ? 0 : 76)
+        anchors.leftMargin: window.classic ? window.contentMargin : window.width >= 700 ? 92 : 12
+        anchors.rightMargin: window.classic ? window.contentMargin : window.views.length > 1 ? 150 : 24
+        anchors.bottomMargin: window.classic ? window.contentMargin : 112
         spacing: 6
 
         RowLayout {
@@ -653,7 +708,7 @@ NWindow {
 
                 Layout.preferredWidth: 220
                 Layout.fillHeight: true
-                visible: settings.projectVisible && window.width > 640
+                visible: window.classic && settings.projectVisible && window.width > 640
                 backend: backend
                 root: settings.projectFolder
                 showHidden: settings.showHidden
@@ -671,7 +726,7 @@ NWindow {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 radius: Theme.radiusMedium
-                color: Theme.veilColor
+                color: window.classic ? Theme.veilColor : "transparent"
 
                 ColumnLayout {
                     anchors.fill: parent
@@ -686,6 +741,7 @@ NWindow {
                         Layout.leftMargin: 8
                         Layout.rightMargin: 8
                         implicitHeight: 32
+                        visible: window.classic
                         orientation: ListView.Horizontal
                         spacing: 2
                         clip: true
@@ -954,6 +1010,7 @@ NWindow {
 
         // Barre d'état : tout ce qu'on peut cliquer est du texte
         RowLayout {
+            visible: window.classic
             Layout.fillWidth: true
             Layout.leftMargin: 10
             Layout.rightMargin: 10

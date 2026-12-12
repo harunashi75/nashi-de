@@ -191,24 +191,32 @@
     </message>
 </context>
 <context>
+    <name>NViewButton</name>
+    <message>
+        <location filename="../NViewButton.qml" line="10"/>
+        <source>Vue classique</source>
+        <translation>Classic view</translation>
+    </message>
+</context>
+<context>
     <name>NWindow</name>
     <message>
-        <location filename="../NWindow.qml" line="199"/>
+        <location filename="../NWindow.qml" line="208"/>
         <source>Réduire</source>
         <translation>Minimize</translation>
     </message>
     <message>
-        <location filename="../NWindow.qml" line="208"/>
+        <location filename="../NWindow.qml" line="217"/>
         <source>Restaurer</source>
         <translation>Restore</translation>
     </message>
     <message>
-        <location filename="../NWindow.qml" line="208"/>
+        <location filename="../NWindow.qml" line="217"/>
         <source>Agrandir</source>
         <translation>Maximize</translation>
     </message>
     <message>
-        <location filename="../NWindow.qml" line="216"/>
+        <location filename="../NWindow.qml" line="225"/>
         <source>Fermer</source>
         <translation>Close</translation>
     </message>

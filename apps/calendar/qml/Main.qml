@@ -17,6 +17,8 @@ NWindow {
     // Jour sélectionné : il détermine aussi le mois ou la semaine affichés
     property date chosen: today
     property string view: "month"
+    // La grille du calendrier plutôt que le fleuve du temps
+    property bool classic: false
 
     readonly property date monthStart: new Date(chosen.getFullYear(), chosen.getMonth(), 1, 12)
     readonly property date gridStart: sunday(view === "week" ? chosen : monthStart)
@@ -92,13 +94,27 @@ NWindow {
     Shortcut { sequence: "PgUp"; enabled: window.shortcutsEnabled; onActivated: window.move(-1) }
     Shortcut { sequence: "PgDown"; enabled: window.shortcutsEnabled; onActivated: window.move(1) }
 
-    headerItems: NWindowButton {
-        id: menuButton
+    headerItems: [
+        NViewButton {
+            classic: window.classic
+            onClicked: window.classic = !window.classic
+        },
+        NWindowButton {
+            id: menuButton
 
-        iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
-        flat: true
-        Accessible.name: qsTr("Menu de Nashi Calendar")
-        onClicked: appMenu.visible ? appMenu.close() : appMenu.popup(menuButton, width - appMenu.width, height + 8)
+            iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
+            flat: true
+            Accessible.name: qsTr("Menu de Nashi Calendar")
+            onClicked: appMenu.visible ? appMenu.close() : appMenu.popup(menuButton, width - appMenu.width, height + 8)
+        }
+    ]
+
+    OrbitView {
+        anchors.fill: parent
+        visible: !window.classic
+        store: window.store
+        onEdited: event => window.editEvent(event)
+        onSaved: date => window.chosen = window.fromKey(date)
     }
 
     NMenu {
@@ -134,6 +150,7 @@ NWindow {
         anchors.margins: window.contentMargin
         anchors.topMargin: WindowMetrics.ContentTopMargin
         spacing: 10
+        visible: window.classic
 
         // Titre de la période et navigation (maquette : .cal-top)
         Flow {

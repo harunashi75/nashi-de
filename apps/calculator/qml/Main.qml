@@ -11,6 +11,10 @@ NWindow {
 
     required property var calculator
 
+    // La scène Orbite, ou le clavier de touches
+    property bool classic: false
+    onClassicChanged: classic ? main.forceActiveFocus() : orbit.forceActiveFocus()
+
     // Disposition de la maquette : 4 colonnes, 6 rangées
     readonly property var keys: [
         { label: "AC", key: "C", kind: "utility", name: qsTr("Tout effacer") },
@@ -45,19 +49,33 @@ NWindow {
     title: "Nashi Calculator"
     iconSource: "qrc:/nashi/icons/org.nashi.Calculator.svg"
     glyphSource: "qrc:/qt/qml/NashiKit/icons/app-calculator.svg"
-    width: 380
-    height: 620
-    minimumWidth: 340
+    width: 820
+    height: 640
+    minimumWidth: 420
     minimumHeight: 450
     visible: true
 
-    headerItems: NWindowButton {
-        id: menuButton
+    headerItems: [
+        NViewButton {
+            classic: window.classic
+            onClicked: window.classic = !window.classic
+        },
+        NWindowButton {
+            id: menuButton
 
-        iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
-        flat: true
-        Accessible.name: qsTr("Menu de Nashi Calculator")
-        onClicked: window.toggleHistory(menuButton)
+            iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
+            flat: true
+            Accessible.name: qsTr("Menu de Nashi Calculator")
+            onClicked: window.toggleHistory(menuButton)
+        }
+    ]
+
+    OrbitView {
+        id: orbit
+
+        anchors.fill: parent
+        visible: !window.classic
+        calculator: window.calculator
     }
 
     Popup {
@@ -172,8 +190,7 @@ NWindow {
         }
         width: Math.min(480, parent.width - 2 * window.contentMargin)
         spacing: 10
-
-        focus: true
+        visible: window.classic
         Keys.onPressed: event => {
             if (event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier))
                 return

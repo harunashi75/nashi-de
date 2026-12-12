@@ -15,6 +15,7 @@ qt_add_qml_module(nashi-editor
         editorbackend.h editorbackend.cpp
     QML_FILES
         qml/Main.qml
+        qml/OrbitView.qml
         qml/EditorView.qml
         qml/ProjectPanel.qml
         qml/Palette.qml

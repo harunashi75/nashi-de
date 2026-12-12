@@ -13,6 +13,8 @@ NWindow {
     required property var processes
 
     property string page: "performance"
+    // La scène Orbite, ou la vue d'origine
+    property bool classic: false
     readonly property bool visibleToUser: visibility !== Window.Minimized && visible
 
     function refreshAll() {
@@ -34,13 +36,13 @@ NWindow {
     Binding {
         target: window.monitor
         property: "active"
-        value: window.page === "performance" && window.visibleToUser
+        value: window.classic && window.page === "performance" && window.visibleToUser
     }
 
     Binding {
         target: window.processes
         property: "active"
-        value: window.page === "processes" && window.visibleToUser
+        value: (!window.classic || window.page === "processes") && window.visibleToUser
     }
 
     Binding {
@@ -49,14 +51,26 @@ NWindow {
         value: Math.max(1000, window.monitor.interval)
     }
 
-    headerItems: NWindowButton {
-        id: menuButton
+    headerItems: [
+        NViewButton {
+            classic: window.classic
+            onClicked: window.classic = !window.classic
+        },
+        NWindowButton {
+            id: menuButton
 
-        iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
-        flat: true
-        Accessible.name: qsTr("Menu du Moniteur système")
-        onClicked: menu.visible ? menu.close()
-            : menu.popup(menuButton, width - menu.width, height + 8)
+            iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
+            flat: true
+            Accessible.name: qsTr("Menu du Moniteur système")
+            onClicked: menu.visible ? menu.close()
+                : menu.popup(menuButton, width - menu.width, height + 8)
+        }
+    ]
+
+    OrbitView {
+        anchors.fill: parent
+        visible: !window.classic
+        processes: window.processes
     }
 
     NMenu {
@@ -114,6 +128,7 @@ NWindow {
         anchors.fill: parent
         anchors.margins: window.contentMargin
         spacing: 12
+        visible: window.classic
 
         NSegmented {
             Layout.alignment: Qt.AlignHCenter

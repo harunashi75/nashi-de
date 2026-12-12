@@ -86,6 +86,23 @@ private slots:
         reread.clearHistory();
         QVERIFY(Calculator(path).history().isEmpty());
     }
+
+    void computeAtOnce()
+    {
+        QTemporaryDir dir;
+        Calculator calculator(dir.filePath("history.ini"));
+        QVERIFY(calculator.compute(u"15 % de 80"_s));
+        QCOMPARE(calculator.display(), "12");
+        QVERIFY(calculator.compute(u"12 × 3,5"_s));
+        QVERIFY(calculator.compute(u"(10)−(-4)"_s));
+        QCOMPARE(calculator.history().size(), 3);
+        QVERIFY(!calculator.compute(u"1/0"_s));
+        QVERIFY(!calculator.compute(u"bonjour"_s));
+        QCOMPARE(calculator.history().size(), 3);
+        calculator.forget(0);
+        QCOMPARE(calculator.history().size(), 2);
+        QCOMPARE(calculator.history().first().toMap().value("result").toString(), "42");
+    }
 };
 
 QTEST_GUILESS_MAIN(CalculatorTest)

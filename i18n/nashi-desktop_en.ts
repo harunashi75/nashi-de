@@ -3035,77 +3035,87 @@
 <context>
     <name>PulsePanel</name>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="40"/>
+        <location filename="../ui/PulsePanel.qml" line="55"/>
         <source>%1 h %2</source>
         <translation>%1 h %2</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="41"/>
+        <location filename="../ui/PulsePanel.qml" line="56"/>
         <source>%1 min</source>
         <translation>%1 min</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="44"/>
+        <location filename="../ui/PulsePanel.qml" line="75"/>
+        <source>Je n’ai pas compris, essaie autrement.</source>
+        <translation>I didn’t get that, try another way.</translation>
+    </message>
+    <message>
+        <location filename="../ui/PulsePanel.qml" line="83"/>
+        <source>%1 Entrée pour confirmer.</source>
+        <translation>%1 Press Enter to confirm.</translation>
+    </message>
+    <message>
+        <location filename="../ui/PulsePanel.qml" line="115"/>
         <source>Pense à brancher.</source>
         <translation>Plug in soon.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="45"/>
+        <location filename="../ui/PulsePanel.qml" line="116"/>
         <source>Mode calme.</source>
         <translation>Quiet mode.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="46"/>
+        <location filename="../ui/PulsePanel.qml" line="117"/>
         <source>Hors ligne.</source>
         <translation>Offline.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="47"/>
+        <location filename="../ui/PulsePanel.qml" line="118"/>
         <source>Tout va bien.</source>
         <translation>All good.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="47"/>
+        <location filename="../ui/PulsePanel.qml" line="118"/>
         <source>Rien ne t’attend.</source>
         <translation>Nothing is waiting.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="54"/>
+        <location filename="../ui/PulsePanel.qml" line="125"/>
         <source>Batterie à %1 %, pleine dans %2.</source>
         <translation>Battery at %1%, full in %2.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="56"/>
+        <location filename="../ui/PulsePanel.qml" line="127"/>
         <source>Batterie à %1 %, en charge.</source>
         <translation>Battery at %1%, charging.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="58"/>
+        <location filename="../ui/PulsePanel.qml" line="129"/>
         <source>Batterie à %1 %, pour %2.</source>
         <translation>Battery at %1%, %2 left.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="60"/>
+        <location filename="../ui/PulsePanel.qml" line="131"/>
         <source>Batterie à %1 %.</source>
         <translation>Battery at %1%.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="63"/>
+        <location filename="../ui/PulsePanel.qml" line="134"/>
         <source>Aucune connexion au réseau.</source>
         <translation>No network connection.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="65"/>
+        <location filename="../ui/PulsePanel.qml" line="136"/>
         <source>Connecté par câble.</source>
         <translation>Connected by cable.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="67"/>
+        <location filename="../ui/PulsePanel.qml" line="138"/>
         <source>Connecté à %1.</source>
         <translation>Connected to %1.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/PulsePanel.qml" line="69"/>
+        <location filename="../ui/PulsePanel.qml" line="140"/>
         <source>%n téléchargement(s) tourne(nt) en fond.</source>
         <translation>
             <numerusform>A download is running in the background.</numerusform>
@@ -3113,253 +3123,304 @@
         </translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="71"/>
+        <location filename="../ui/PulsePanel.qml" line="142"/>
         <source>Les notifications attendent ton retour.</source>
         <translation>Notifications will wait for you.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="73"/>
+        <location filename="../ui/PulsePanel.qml" line="144"/>
         <source>Aucune alerte.</source>
         <translation>No alerts.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="121"/>
         <source>PULSE</source>
-        <translation>PULSE</translation>
+        <translation type="vanished">PULSE</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="150"/>
+        <location filename="../ui/PulsePanel.qml" line="393"/>
         <source>Réseau</source>
         <translation>Network</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="175"/>
+        <location filename="../ui/PulsePanel.qml" line="425"/>
         <source>Calme</source>
         <translation>Quiet</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="176"/>
+        <location filename="../ui/PulsePanel.qml" line="426"/>
         <source>Notifications silencieuses</source>
         <translation>Silent notifications</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="182"/>
+        <location filename="../ui/PulsePanel.qml" line="436"/>
         <source>Sombre</source>
         <translation>Dark</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="194"/>
+        <location filename="../ui/PulsePanel.qml" line="452"/>
         <source>Lumière nuit</source>
         <translation>Night light</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="210"/>
+        <location filename="../ui/PulsePanel.qml" line="478"/>
+        <source>tous…</source>
+        <translation>all…</translation>
+    </message>
+    <message>
+        <location filename="../ui/PulsePanel.qml" line="534"/>
         <source>Son coupé</source>
         <translation>Muted</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="210"/>
+        <location filename="../ui/PulsePanel.qml" line="534"/>
         <source>Volume</source>
         <translation>Volume</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="220"/>
+        <location filename="../ui/PulsePanel.qml" line="551"/>
         <source>Luminosité</source>
         <translation>Brightness</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="183"/>
+        <location filename="../ui/PulsePanel.qml" line="437"/>
         <source>Mode sombre</source>
         <translation>Dark mode</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="232"/>
+        <location filename="../ui/PulsePanel.qml" line="235"/>
+        <source>Fermer</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <location filename="../ui/PulsePanel.qml" line="467"/>
         <source>Choisir un réseau</source>
         <translation>Choose a network</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="238"/>
+        <location filename="../ui/PulsePanel.qml" line="564"/>
+        <source>sortie</source>
+        <translation>output</translation>
+    </message>
+    <message>
+        <location filename="../ui/PulsePanel.qml" line="566"/>
         <source>Sortie audio</source>
         <translation>Audio output</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="276"/>
+        <location filename="../ui/PulsePanel.qml" line="204"/>
         <source>dddd d MMMM</source>
         <translation>dddd, MMMM d</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="290"/>
         <source>APPLICATIONS ACTIVES</source>
-        <translation>RUNNING APPS</translation>
+        <translation type="vanished">RUNNING APPS</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="325"/>
+        <location filename="../ui/PulsePanel.qml" line="688"/>
         <source>EN FOND</source>
         <translation>IN THE BACKGROUND</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="358"/>
         <source>Téléchargement · %1 reçus</source>
-        <translation>Downloading · %1 received</translation>
+        <translation type="vanished">Downloading · %1 received</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="368"/>
         <source>Rien ne tourne en fond.</source>
-        <translation>Nothing is running in the background.</translation>
+        <translation type="vanished">Nothing is running in the background.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="406"/>
+        <location filename="../ui/PulsePanel.qml" line="654"/>
         <source>Piste précédente</source>
         <translation>Previous track</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="412"/>
+        <location filename="../ui/PulsePanel.qml" line="663"/>
         <source>Mettre en pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="412"/>
+        <location filename="../ui/PulsePanel.qml" line="663"/>
         <source>Lire</source>
         <translation>Play</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="419"/>
+        <location filename="../ui/PulsePanel.qml" line="670"/>
         <source>Piste suivante</source>
         <translation>Next track</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="435"/>
         <source>RAPPELS</source>
-        <translation>REMINDERS</translation>
+        <translation type="vanished">REMINDERS</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="468"/>
+        <location filename="../ui/PulsePanel.qml" line="837"/>
         <source>Annuler le rappel</source>
         <translation>Cancel the reminder</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="480"/>
         <source>RÉSUMÉ</source>
-        <translation>SUMMARY</translation>
+        <translation type="vanished">SUMMARY</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/PulsePanel.qml" line="487"/>
         <source>%n notification(s) à lire.</source>
-        <translation>
+        <translation type="vanished">
             <numerusform>%n unread notification.</numerusform>
             <numerusform>%n unread notifications.</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="488"/>
         <source>Aucune notification à lire.</source>
-        <translation>No unread notifications.</translation>
+        <translation type="vanished">No unread notifications.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/PulsePanel.qml" line="490"/>
         <source>%n mise(s) à jour attend(ent) ton accord.</source>
-        <translation>
+        <translation type="vanished">
             <numerusform>An update is waiting for your approval.</numerusform>
             <numerusform>%n updates are waiting for your approval.</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="502"/>
         <source>Voir</source>
-        <translation>View</translation>
+        <translation type="vanished">View</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="508"/>
+        <location filename="../ui/PulsePanel.qml" line="902"/>
         <source>Marquer comme lues</source>
         <translation>Mark as read</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="513"/>
         <source>Mettre à jour</source>
-        <translation>Update</translation>
+        <translation type="vanished">Update</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="522"/>
+        <location filename="../ui/PulsePanel.qml" line="908"/>
         <source>Voir les mises à jour</source>
         <translation>View updates</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="532"/>
         <source>Échap pour revenir</source>
-        <translation>Esc to go back</translation>
+        <translation type="vanished">Esc to go back</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="546"/>
+        <location filename="../ui/PulsePanel.qml" line="960"/>
         <source>Verrouiller</source>
         <translation>Lock</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="547"/>
+        <location filename="../ui/PulsePanel.qml" line="962"/>
         <source>Veille</source>
         <translation>Sleep</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="548"/>
+        <location filename="../ui/PulsePanel.qml" line="963"/>
         <source>Quitter</source>
         <translation>Log out</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="549"/>
+        <location filename="../ui/PulsePanel.qml" line="965"/>
         <source>Redémarrer</source>
         <translation>Restart</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="550"/>
+        <location filename="../ui/PulsePanel.qml" line="967"/>
         <source>Éteindre</source>
         <translation>Shut down</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="586"/>
         <source>SESSION</source>
-        <translation>SESSION</translation>
+        <translation type="vanished">SESSION</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="591"/>
+        <location filename="../ui/PulsePanel.qml" line="329"/>
         <source>Fermeture des applications…</source>
         <translation>Closing applications…</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="592"/>
         <source>Valide de nouveau pour confirmer.</source>
-        <translation>Confirm again to go ahead.</translation>
+        <translation type="vanished">Confirm again to go ahead.</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="593"/>
         <source>Que veux-tu faire ?</source>
-        <translation>What do you want to do?</translation>
+        <translation type="vanished">What do you want to do?</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="607"/>
         <source>Confirmer</source>
-        <translation>Confirm</translation>
+        <translation type="vanished">Confirm</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="616"/>
         <source>Retour</source>
-        <translation>Back</translation>
+        <translation type="vanished">Back</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="635"/>
+        <location filename="../ui/PulsePanel.qml" line="953"/>
         <source>Session</source>
         <translation>Session</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="645"/>
+        <location filename="../ui/PulsePanel.qml" line="217"/>
         <source>Réglages</source>
         <translation>Settings</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="664"/>
+        <location filename="../ui/PulsePanel.qml" line="236"/>
         <source>Fermer Pulse</source>
         <translation>Close Pulse</translation>
     </message>
     <message>
-        <location filename="../ui/PulsePanel.qml" line="769"/>
+        <location filename="../ui/PulsePanel.qml" line="774"/>
+        <source>%1 · %2 reçus</source>
+        <translation>%1 · %2 received</translation>
+    </message>
+    <message>
+        <location filename="../ui/PulsePanel.qml" line="795"/>
+        <source>À VENIR</source>
+        <translation>COMING UP</translation>
+    </message>
+    <message>
+        <location filename="../ui/PulsePanel.qml" line="857"/>
+        <source>EN ATTENTE</source>
+        <translation>ON HOLD</translation>
+    </message>
+    <message>
+        <location filename="../ui/PulsePanel.qml" line="857"/>
+        <source>POUR TOI</source>
+        <translation>FOR YOU</translation>
+    </message>
+    <message>
+        <location filename="../ui/PulsePanel.qml" line="882"/>
+        <source>Mises à jour</source>
+        <translation>Updates</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../ui/PulsePanel.qml" line="883"/>
+        <source>%n attend(ent) ton accord</source>
+        <translation>
+            <numerusform>%n is waiting for your approval</numerusform>
+            <numerusform>%n are waiting for your approval</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../ui/PulsePanel.qml" line="896"/>
+        <source>Voir les notifications</source>
+        <translation>Show notifications</translation>
+    </message>
+    <message>
+        <location filename="../ui/PulsePanel.qml" line="931"/>
+        <source>Dis-moi : « calme », « volume 30 », « coupe le son »…</source>
+        <translation>Tell me: “quiet”, “volume 30”, “mute”…</translation>
+    </message>
+    <message>
+        <location filename="../ui/PulsePanel.qml" line="934"/>
+        <source>Dis ce que tu veux</source>
+        <translation>Say what you want</translation>
+    </message>
+    <message>
+        <location filename="../ui/PulsePanel.qml" line="954"/>
+        <source>maintiens pour confirmer</source>
+        <translation>hold to confirm</translation>
+    </message>
+    <message>
+        <location filename="../ui/PulsePanel.qml" line="1223"/>
         <source>%1 %</source>
         <translation>%1%</translation>
     </message>

@@ -12,10 +12,16 @@ Rectangle {
     property bool animated: true
     // Le saut vers le bureau, de 0 à 1
     property real warp: 0
+    // Le ciel de jour, celui de la nuit par défaut
+    property bool light: false
+    // Lumière de nuit : la nébuleuse se réchauffe
+    property bool warm: false
+    // Éclat des étoiles, baissé en mode calme
+    property real starLight: 1
 
     gradient: Gradient {
-        GradientStop { position: 0; color: "#07060c" }
-        GradientStop { position: 1; color: "#0e0c18" }
+        GradientStop { position: 0; color: night.light ? "#ece9f8" : "#07060c" }
+        GradientStop { position: 1; color: night.light ? "#dcd6f2" : "#0e0c18" }
     }
 
     // Les étoiles sont repoussées depuis le centre (mot de passe refusé)
@@ -62,7 +68,7 @@ Rectangle {
         Shape {
             anchors.fill: parent
             Cloud { px: night.width * 0.22; py: night.height * 0.72; reach: Math.max(night.width, night.height) * 0.38; tone: "#268c74ff" }
-            Cloud { px: night.width * 0.78; py: night.height * 0.28; reach: Math.max(night.width, night.height) * 0.32; tone: "#1ac774d8" }
+            Cloud { px: night.width * 0.78; py: night.height * 0.28; reach: Math.max(night.width, night.height) * 0.32; tone: night.warm ? "#26e8934a" : "#1ac774d8" }
             Cloud { px: night.width * 0.55; py: night.height * 0.92; reach: Math.max(night.width, night.height) * 0.3; tone: "#175c8cff" }
         }
 
@@ -88,7 +94,8 @@ Rectangle {
                             r: 0.5 + z * 1.4, p: Math.random() * 7, ox: 0, oy: 0, vx: 0, vy: 0 })
                 const dot = dots.itemAt(i)
                 if (dot)
-                    dot.color = Math.random() < 0.22 ? "#c5b5ff" : "#ebe8ff"
+                    dot.color = Math.random() < 0.22 ? (night.light ? "#6a53d4" : "#c5b5ff")
+                                                     : (night.light ? "#8c80c0" : "#ebe8ff")
             }
             stars = list
             draw()
@@ -139,7 +146,7 @@ Rectangle {
                 dot.rotation = angle
                 dot.x = x - length / 2
                 dot.y = y - size / 2
-                dot.opacity = (0.3 + s.z * 0.7) * (0.75 + 0.25 * Math.sin(time * 1.6 + s.p))
+                dot.opacity = night.starLight * (0.3 + s.z * 0.7) * (0.75 + 0.25 * Math.sin(time * 1.6 + s.p))
             }
         }
 
@@ -155,6 +162,7 @@ Rectangle {
     onWidthChanged: place.restart()
     onHeightChanged: place.restart()
     onWarpChanged: universe.draw()
+    onLightChanged: place.restart()
 
     Image {
         id: picture

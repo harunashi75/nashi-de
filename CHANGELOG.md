@@ -6,6 +6,11 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Pulse is a little universe**: Airi and the battery in the middle, quick
+  settings as planets that come closer when on, volume and brightness as arcs
+  you drag, notifications as satellites, reminders as moons, and the session as
+  a black hole. A line at the bottom understands what you say, like the Ask
+  bar.
 - **The installer and the welcome tour** draw Airi's constellation instead of
   the energy ring; in the installer it follows the real progress.
 - **Loading screens in the Nashi universe**: no more progress bar. At boot a

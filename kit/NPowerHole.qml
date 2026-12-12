@@ -12,10 +12,15 @@ Item {
     property string label: ""
     property string hint: ""
     property bool open: false
+    // En quart de cercle autour du trou, au lieu d'une rangée
+    property bool radial: false
+    property color ink: "#f3f0ff"
+    property color soft: "#b7b2cc"
 
     signal chosen(string id)
 
-    readonly property var tones: ["#b7a8ff", "#f6cf85", "#ff9fb2"]
+    readonly property var tones: entries.length > 3
+        ? ["#b7a8ff", "#8fd8ff", "#9ff0c4", "#f6cf85", "#ff9fb2"] : ["#b7a8ff", "#f6cf85", "#ff9fb2"]
 
     implicitWidth: 56
     implicitHeight: 56
@@ -37,10 +42,8 @@ Item {
         }
     }
 
-    Row {
-        anchors { right: parent.left; rightMargin: 28; bottom: parent.bottom; bottomMargin: -6 }
+    Item {
         visible: hole.open
-        spacing: 34
 
         Repeater {
             model: hole.entries
@@ -52,6 +55,14 @@ Item {
                 required property int index
 
                 property real progress: 0
+                // Le centre de son astre, depuis le coin du trou noir
+                readonly property real angle: Math.PI * (1.02 + index * 0.115)
+                readonly property real centreX: hole.radial ? 28 + Math.cos(angle) * 190
+                    : -52 - (hole.entries.length - 1 - index) * 90
+                readonly property real centreY: hole.radial ? 28 + Math.sin(angle) * 190 : 16
+
+                x: centreX - width / 2
+                y: centreY - orb.radius
 
                 width: orb.implicitWidth
                 height: orb.implicitHeight
@@ -76,8 +87,10 @@ Item {
 
                 NAstre {
                     id: orb
-                    radius: 22
-                    tone: hole.tones[choice.index % 3]
+                    radius: hole.radial ? 17 : 22
+                    ink: hole.ink
+                    soft: hole.soft
+                    tone: hole.tones[choice.index % hole.tones.length]
                     label: choice.modelData.text
                     selected: choice.progress > 0
                     Keys.onSpacePressed: event => { if (!event.isAutoRepeat) choice.start() }
@@ -88,7 +101,7 @@ Item {
                 // L'anneau qui se referme
                 Canvas {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    y: -8
+                    y: orb.radius - 30
                     width: 60
                     height: 60
                     property real done: choice.progress
@@ -98,7 +111,7 @@ Item {
                         ctx.reset()
                         if (done <= 0)
                             return
-                        ctx.strokeStyle = "#ffffff"
+                        ctx.strokeStyle = hole.ink
                         ctx.lineWidth = 3
                         ctx.beginPath()
                         ctx.arc(30, 30, 28, -Math.PI / 2, -Math.PI / 2 + done * 2 * Math.PI)
@@ -117,7 +130,12 @@ Item {
         }
     }
     Text {
-        anchors { right: parent.left; rightMargin: 28; bottom: parent.top; bottomMargin: 14 }
+        anchors {
+            right: parent.left
+            rightMargin: hole.radial ? 14 : 28
+            bottom: parent.top
+            bottomMargin: hole.radial ? 190 : 14
+        }
         visible: hole.open
         text: hole.hint
         color: "#9c98b3"

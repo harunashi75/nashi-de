@@ -10,6 +10,8 @@ Item {
     property color tone: "#c5b5ff"
     property real radius: 20
     property bool selected: false
+    property color ink: "#f3f0ff"
+    property color soft: "#b7b2cc"
 
     signal clicked()
 
@@ -56,7 +58,7 @@ Item {
         radius: astre.radius
         color: astre.alpha(astre.selected ? 0.85 : mouse.containsMouse ? 0.45 : 0.25)
         border.width: astre.activeFocus ? 2 : 1
-        border.color: astre.activeFocus ? "#ffffff" : astre.alpha(0.85)
+        border.color: astre.activeFocus ? astre.ink : astre.alpha(0.85)
     }
     Text {
         id: caption
@@ -64,7 +66,7 @@ Item {
         visible: astre.label !== ""
         textFormat: Text.PlainText
         text: astre.label
-        color: astre.selected ? "#f3f0ff" : "#b7b2cc"
+        color: astre.selected ? astre.ink : astre.soft
         font { family: "Ubuntu"; pixelSize: 13 }
     }
     MouseArea {

@@ -13,14 +13,21 @@ NWindow {
     title: "Nashi Settings"
     iconSource: "qrc:/nashi/icons/org.nashi.Settings.svg"
     glyphSource: "qrc:/qt/qml/NashiKit/icons/app-settings.svg"
-    width: 940
-    height: 680
+    width: 1080
+    height: 760
     minimumWidth: 620
     minimumHeight: 420
     visible: true
 
     // Also set by --page for links from the shell.
-    property string page: "home"
+    // « orbit » : l’accueil ; « home » : la liste de tous les réglages
+    property string page: "orbit"
+    readonly property bool orbiting: page === "orbit"
+
+    backdrop: OrbitSky {
+        anchors.fill: parent
+        radius: window.cornerRadius
+    }
     property var screenController: null
     property bool closeAfterScreenTest: false
 
@@ -132,14 +139,30 @@ NWindow {
         search.clear()
         page = id
         flick.contentY = 0
-        if (id === "home")
+        if (id === "orbit")
+            orbit.forceActiveFocus()
+        else if (id === "home")
             search.forceActiveFocus()
         else
             back.forceActiveFocus(Qt.OtherFocusReason)
     }
 
+    Orbit {
+        id: orbit
+
+        anchors.fill: parent
+        anchors.margins: window.contentMargin
+        anchors.topMargin: 6
+        visible: window.orbiting
+        focus: visible
+        groups: window.groups
+        onOpenPage: id => window.navigate(id)
+    }
+
     ColumnLayout {
         id: contentLayout
+
+        visible: !window.orbiting
 
         anchors.fill: parent
         anchors.margins: window.contentMargin
@@ -150,30 +173,23 @@ NWindow {
             Layout.fillWidth: true
             spacing: 8
 
-            Button {
+            OrbitPill {
                 id: back
 
-                visible: !!window.selectedPage && search.text === ""
-                implicitWidth: 42
+                visible: search.text === ""
                 implicitHeight: 42
-                Accessible.name: qsTr("Retour aux réglages")
-                icon.source: "qrc:/qt/qml/NashiKit/icons/settings-back.svg"
-                icon.color: Theme.textColor
-                icon.width: 21
-                icon.height: 21
-                background: Rectangle {
-                    radius: height / 2
-                    color: back.hovered ? Theme.surfaceHoverColor : Theme.surfaceColor
-                    border.width: back.visualFocus ? 2 : 0
-                    border.color: Theme.accentColor
-                }
-                onClicked: window.navigate("home")
+                text: window.selectedPage ? qsTr("← Constellations") : qsTr("← Orbite")
+                Accessible.name: text
+                onClicked: window.navigate(window.selectedPage ? "home" : "orbit")
             }
 
-            NTextField {
+            Item { Layout.fillWidth: true }
+
+            OrbitField {
                 id: search
 
                 Layout.fillWidth: true
+                Layout.maximumWidth: 520
                 implicitHeight: 42
                 placeholderText: qsTr("Rechercher un réglage…")
                 Accessible.name: placeholderText
@@ -191,6 +207,10 @@ NWindow {
                         window.navigate("home")
                 }
             }
+
+            Item { Layout.fillWidth: true }
+            // Contrepoids : la recherche reste au centre
+            Item { Layout.preferredWidth: back.visible ? back.width : 0 }
         }
 
         Flickable {
@@ -205,6 +225,7 @@ NWindow {
 
             ScrollBar.vertical: NScrollBar {
                 parent: contentLayout.parent
+                visible: !window.orbiting && size < 1
                 x: contentLayout.x + flick.x + flick.width + 4
                 y: contentLayout.y + flick.y
                 height: flick.height
@@ -214,7 +235,9 @@ NWindow {
                 id: pageLoader
 
                 y: 4
-                width: flick.width
+                // Une colonne calme au milieu du ciel
+                width: Math.min(flick.width, 760)
+                x: (flick.width - width) / 2
                 sourceComponent: window.selectedPage && search.text === ""
                     ? window.selectedPage.view : homePage
                 onLoaded: flick.contentY = 0
@@ -234,13 +257,9 @@ NWindow {
         ColumnLayout {
             spacing: 0
 
-            PageHeader { title: qsTr("Réglages") }
-
-            Text {
-                visible: window.results.length === 0
-                text: qsTr("Aucun réglage trouvé")
-                color: Theme.mutedTextColor
-                font.pixelSize: 14
+            PageHeader {
+                title: qsTr("Réglages")
+                subtitle: window.results.length === 0 ? qsTr("Aucun réglage trouvé") : ""
             }
 
             Repeater {
@@ -251,40 +270,17 @@ NWindow {
 
                     required property var modelData
                     Layout.fillWidth: true
-                    spacing: 9
+                    spacing: 4
 
                     SectionLabel {
-                        Layout.leftMargin: 4
+                        Layout.alignment: Qt.AlignHCenter
                         text: group.modelData.title
                     }
 
-                    // Tuiles carrées : mêmes colonnes et même taille dans
-                    // toutes les catégories, quelle que soit la largeur.
-                    Grid {
-                        id: cards
-
-                        readonly property int minimumSide: 156
-                        readonly property real side: Math.floor((width - (columns - 1) * spacing) / columns)
-
+                    Constellation {
                         Layout.fillWidth: true
-                        Layout.bottomMargin: 8
-                        columns: Math.max(1, Math.floor((width + spacing) / (minimumSide + spacing)))
-                        spacing: 9
-
-                        Repeater {
-                            model: group.modelData.pages
-
-                            delegate: NavItem {
-                                required property var modelData
-
-                                width: cards.side
-                                height: cards.side
-                                text: modelData.title
-                                summary: modelData.summary
-                                iconSource: "qrc:/qt/qml/NashiKit/icons/settings-" + modelData.icon + ".svg"
-                                onClicked: window.navigate(modelData.id)
-                            }
-                        }
+                        pages: group.modelData.pages
+                        onChosen: id => window.navigate(id)
                     }
                 }
             }

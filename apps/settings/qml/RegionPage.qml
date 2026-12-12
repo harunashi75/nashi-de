@@ -138,7 +138,7 @@ ColumnLayout {
             description: !RegionSettings.canNtp ? qsTr("Service de synchronisation indisponible.")
                 : !RegionSettings.ntp ? "" : RegionSettings.synchronized ? qsTr("Synchronisée") : qsTr("Synchronisation en attente")
 
-            NSwitch {
+            OrbitSwitch {
                 Accessible.name: qsTr("Heure automatique")
                 enabled: page.editClock && RegionSettings.canNtp
                 checked: RegionSettings.ntp

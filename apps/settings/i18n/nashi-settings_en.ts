@@ -517,7 +517,7 @@
     </message>
     <message>
         <location filename="../qml/AiriPage.qml" line="55"/>
-        <location filename="../qml/AiriPage.qml" line="60"/>
+        <location filename="../qml/AiriPage.qml" line="59"/>
         <source>Présence</source>
         <translation>Presence</translation>
     </message>
@@ -527,97 +527,97 @@
         <translation>What Airi says on her own: the charger, the network, a headset, a finished download. Nothing in quiet mode or full screen.</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="63"/>
+        <location filename="../qml/AiriPage.qml" line="62"/>
         <source>Silencieuse</source>
         <translation>Silent</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="64"/>
+        <location filename="../qml/AiriPage.qml" line="63"/>
         <source>Discrète</source>
         <translation>Discreet</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="65"/>
+        <location filename="../qml/AiriPage.qml" line="64"/>
         <source>Bavarde</source>
         <translation>Chatty</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="74"/>
+        <location filename="../qml/AiriPage.qml" line="73"/>
         <source>Espace de travail</source>
         <translation>Workspace</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="75"/>
+        <location filename="../qml/AiriPage.qml" line="74"/>
         <source>Applications ouvertes par « prépare mon espace de travail », séparées par des virgules.</source>
         <translation>Apps opened by “set up my workspace”, separated by commas.</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="81"/>
+        <location filename="../qml/AiriPage.qml" line="80"/>
         <source>Applications de l’espace de travail</source>
         <translation>Workspace apps</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="90"/>
+        <location filename="../qml/AiriPage.qml" line="89"/>
         <source>Historique</source>
         <translation>History</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="91"/>
+        <location filename="../qml/AiriPage.qml" line="90"/>
         <source>Relire, renommer ou supprimer tes conversations, importer et exporter tes données.</source>
         <translation>Read, rename or delete your conversations, import and export your data.</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="95"/>
+        <location filename="../qml/AiriPage.qml" line="94"/>
         <source>Ouvrir</source>
         <translation>Open</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="101"/>
+        <location filename="../qml/AiriPage.qml" line="100"/>
         <source>Rappels</source>
         <translation>Reminders</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="106"/>
+        <location filename="../qml/AiriPage.qml" line="105"/>
         <source>Aucun rappel en attente</source>
         <translation>No pending reminders</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="107"/>
+        <location filename="../qml/AiriPage.qml" line="106"/>
         <source>Essaie « rappelle-moi dans 10 minutes de boire ».</source>
         <translation>Try “remind me to drink in 10 minutes”.</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="124"/>
+        <location filename="../qml/AiriPage.qml" line="123"/>
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="131"/>
+        <location filename="../qml/AiriPage.qml" line="130"/>
         <source>Souvenirs</source>
         <translation>Memories</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="135"/>
+        <location filename="../qml/AiriPage.qml" line="134"/>
         <source>Ajouter un souvenir</source>
         <translation>Add a memory</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="144"/>
+        <location filename="../qml/AiriPage.qml" line="143"/>
         <source>Ce qu’Airi doit retenir…</source>
         <translation>What Airi should remember…</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="145"/>
+        <location filename="../qml/AiriPage.qml" line="144"/>
         <source>Nouveau souvenir</source>
         <translation>New memory</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="152"/>
+        <location filename="../qml/AiriPage.qml" line="151"/>
         <source>Retenir</source>
         <translation>Remember</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="170"/>
+        <location filename="../qml/AiriPage.qml" line="169"/>
         <source>Oublier</source>
         <translation>Forget</translation>
     </message>
@@ -724,6 +724,11 @@
         <location filename="../qml/AudioDirection.qml" line="20"/>
         <source>Entrée</source>
         <translation>Input</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioDirection.qml" line="20"/>
+        <source>Sortie</source>
+        <translation>Output</translation>
     </message>
     <message>
         <location filename="../qml/AudioDirection.qml" line="25"/>
@@ -1197,13 +1202,13 @@
 <context>
     <name>DesktopPage</name>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="62"/>
-        <location filename="../qml/DesktopPage.qml" line="66"/>
+        <location filename="../qml/DesktopPage.qml" line="60"/>
+        <location filename="../qml/DesktopPage.qml" line="64"/>
         <source>Espaces automatiques</source>
         <translation>Automatic spaces</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="63"/>
+        <location filename="../qml/DesktopPage.qml" line="61"/>
         <source>Terminal et éditeurs dans « Travail », navigateur dans « Web »… Un espace créé ainsi disparaît une fois vide et quitté.</source>
         <translation>Terminal and editors go to “Work”, the browser to “Web”… A space created this way disappears once empty and left.</translation>
     </message>
@@ -1223,7 +1228,7 @@
     </message>
     <message>
         <location filename="../qml/DesktopPage.qml" line="15"/>
-        <location filename="../qml/DesktopPage.qml" line="20"/>
+        <location filename="../qml/DesktopPage.qml" line="19"/>
         <source>En haut de l’écran</source>
         <translation>Top of the screen</translation>
     </message>
@@ -1233,160 +1238,160 @@
         <translation>Meta+Shift+T to switch between them.</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="22"/>
+        <location filename="../qml/DesktopPage.qml" line="21"/>
         <source>Panneau Vision</source>
         <translation>Vision panel</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="23"/>
+        <location filename="../qml/DesktopPage.qml" line="22"/>
         <source>Barre classique</source>
         <translation>Classic bar</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="32"/>
-        <location filename="../qml/DesktopPage.qml" line="37"/>
+        <location filename="../qml/DesktopPage.qml" line="31"/>
+        <location filename="../qml/DesktopPage.qml" line="35"/>
         <source>En bas de l’écran</source>
         <translation>Bottom of the screen</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="33"/>
+        <location filename="../qml/DesktopPage.qml" line="32"/>
         <source>Meta+Maj+D pour passer de l’un à l’autre.</source>
         <translation>Meta+Shift+D switches between them.</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="39"/>
+        <location filename="../qml/DesktopPage.qml" line="37"/>
         <source>Barre « Demande »</source>
         <translation>Ask bar</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="40"/>
+        <location filename="../qml/DesktopPage.qml" line="38"/>
         <source>Dock</source>
         <translation>Dock</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="50"/>
-        <location filename="../qml/DesktopPage.qml" line="54"/>
+        <location filename="../qml/DesktopPage.qml" line="48"/>
+        <location filename="../qml/DesktopPage.qml" line="52"/>
         <source>Plein écran pour les fenêtres</source>
         <translation>Full screen for windows</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="51"/>
+        <location filename="../qml/DesktopPage.qml" line="49"/>
         <source>Une fenêtre maximisée cache les barres ; pointez au milieu du bord.</source>
         <translation>A maximized window hides the bars; point at the middle of the edge.</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="74"/>
-        <location filename="../qml/DesktopPage.qml" line="78"/>
+        <location filename="../qml/DesktopPage.qml" line="72"/>
+        <location filename="../qml/DesktopPage.qml" line="76"/>
         <source>Accueil du bureau</source>
         <translation>Desktop home</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="75"/>
+        <location filename="../qml/DesktopPage.qml" line="73"/>
         <source>L’heure, le salut et « En ce moment » sur le fond d’écran.</source>
         <translation>The time, a greeting and “Right now” on the wallpaper.</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="85"/>
-        <location filename="../qml/DesktopPage.qml" line="90"/>
+        <location filename="../qml/DesktopPage.qml" line="83"/>
+        <location filename="../qml/DesktopPage.qml" line="88"/>
         <source>Moniteur système dans la barre du haut</source>
         <translation>System monitor in the top bar</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="86"/>
+        <location filename="../qml/DesktopPage.qml" line="84"/>
         <source>Afficher l’usage du processeur et de la mémoire.</source>
         <translation>Show processor and memory usage.</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="98"/>
-        <location filename="../qml/DesktopPage.qml" line="110"/>
+        <location filename="../qml/DesktopPage.qml" line="96"/>
+        <location filename="../qml/DesktopPage.qml" line="108"/>
         <source>Taille du dock</source>
         <translation>Dock size</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="99"/>
+        <location filename="../qml/DesktopPage.qml" line="97"/>
         <source>Dimensions des boutons du dock.</source>
         <translation>Size of the dock buttons.</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="116"/>
+        <location filename="../qml/DesktopPage.qml" line="114"/>
         <source>%1 px</source>
         <translation>%1 px</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="126"/>
-        <location filename="../qml/DesktopPage.qml" line="132"/>
+        <location filename="../qml/DesktopPage.qml" line="124"/>
+        <location filename="../qml/DesktopPage.qml" line="129"/>
         <source>Visibilité du dock</source>
         <translation>Dock visibility</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="127"/>
+        <location filename="../qml/DesktopPage.qml" line="125"/>
         <source>Masquage automatique : approchez le pointeur du bord.</source>
         <translation>Auto-hide: move the pointer to the edge.</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="134"/>
+        <location filename="../qml/DesktopPage.qml" line="131"/>
         <source>Toujours visible</source>
         <translation>Always visible</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="135"/>
+        <location filename="../qml/DesktopPage.qml" line="132"/>
         <source>Masquage automatique</source>
         <translation>Auto-hide</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="136"/>
+        <location filename="../qml/DesktopPage.qml" line="133"/>
         <source>Éviter les fenêtres</source>
         <translation>Dodge windows</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="137"/>
+        <location filename="../qml/DesktopPage.qml" line="134"/>
         <source>Masqué</source>
         <translation>Hidden</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="146"/>
+        <location filename="../qml/DesktopPage.qml" line="143"/>
         <source>Position à l’écran</source>
         <translation>Position on screen</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="151"/>
+        <location filename="../qml/DesktopPage.qml" line="147"/>
         <source>Position du dock</source>
         <translation>Dock position</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="153"/>
+        <location filename="../qml/DesktopPage.qml" line="149"/>
         <source>En bas</source>
         <translation>Bottom</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="154"/>
+        <location filename="../qml/DesktopPage.qml" line="150"/>
         <source>À gauche</source>
         <translation>Left</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="155"/>
+        <location filename="../qml/DesktopPage.qml" line="151"/>
         <source>À droite</source>
         <translation>Right</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="164"/>
-        <location filename="../qml/DesktopPage.qml" line="169"/>
+        <location filename="../qml/DesktopPage.qml" line="160"/>
+        <location filename="../qml/DesktopPage.qml" line="165"/>
         <source>Mode panneau</source>
         <translation>Panel mode</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="165"/>
+        <location filename="../qml/DesktopPage.qml" line="161"/>
         <source>Étendre le dock sur tout le bord de l’écran.</source>
         <translation>Stretch the dock along the whole screen edge.</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="177"/>
-        <location filename="../qml/DesktopPage.qml" line="182"/>
+        <location filename="../qml/DesktopPage.qml" line="173"/>
+        <location filename="../qml/DesktopPage.qml" line="178"/>
         <source>Applications ouvertes</source>
         <translation>Open applications</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="178"/>
+        <location filename="../qml/DesktopPage.qml" line="174"/>
         <source>Afficher aussi les applications non épinglées.</source>
         <translation>Also show applications that aren&apos;t pinned.</translation>
     </message>
@@ -1450,7 +1455,7 @@
     </message>
     <message>
         <location filename="../qml/DisplayPage.qml" line="103"/>
-        <location filename="../qml/DisplayPage.qml" line="140"/>
+        <location filename="../qml/DisplayPage.qml" line="143"/>
         <source>Écran principal</source>
         <translation>Primary screen</translation>
     </message>
@@ -1460,169 +1465,169 @@
         <translation>Screen to configure</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="127"/>
         <location filename="../qml/DisplayPage.qml" line="130"/>
+        <location filename="../qml/DisplayPage.qml" line="133"/>
         <source>Écran actif</source>
         <translation>Screen enabled</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="143"/>
+        <location filename="../qml/DisplayPage.qml" line="146"/>
         <source>Définir comme principal</source>
         <translation>Set as primary</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="152"/>
+        <location filename="../qml/DisplayPage.qml" line="155"/>
         <source>Résolution et fréquence</source>
         <translation>Resolution and refresh rate</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="155"/>
+        <location filename="../qml/DisplayPage.qml" line="158"/>
         <source>Résolution et fréquence de rafraîchissement</source>
         <translation>Resolution and refresh rate</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="166"/>
         <location filename="../qml/DisplayPage.qml" line="169"/>
+        <location filename="../qml/DisplayPage.qml" line="172"/>
         <source>Mise à l’échelle</source>
         <translation>Scale</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="180"/>
+        <location filename="../qml/DisplayPage.qml" line="183"/>
         <source>Plusieurs écrans</source>
         <translation>Multiple screens</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="187"/>
-        <location filename="../qml/DisplayPage.qml" line="193"/>
+        <location filename="../qml/DisplayPage.qml" line="190"/>
+        <location filename="../qml/DisplayPage.qml" line="196"/>
         <source>Barre et dock sur tous les écrans</source>
         <translation>Bar and dock on every screen</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="189"/>
+        <location filename="../qml/DisplayPage.qml" line="192"/>
         <source>Chaque écran a sa barre et son dock ; les panneaux s&apos;ouvrent sur l&apos;écran utilisé</source>
         <translation>Each screen has its own bar and dock; panels open on the screen in use</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="190"/>
+        <location filename="../qml/DisplayPage.qml" line="193"/>
         <source>Barre et dock sur l&apos;écran principal seulement ; le fond d&apos;écran reste sur tous les écrans</source>
         <translation>Bar and dock on the primary screen only; the wallpaper stays on every screen</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="200"/>
-        <location filename="../qml/DisplayPage.qml" line="204"/>
-        <location filename="../qml/DisplayPage.qml" line="211"/>
+        <location filename="../qml/DisplayPage.qml" line="203"/>
+        <location filename="../qml/DisplayPage.qml" line="207"/>
+        <location filename="../qml/DisplayPage.qml" line="214"/>
         <source>Luminosité</source>
         <translation>Brightness</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="204"/>
+        <location filename="../qml/DisplayPage.qml" line="207"/>
         <source>Luminosité non réglable</source>
         <translation>Brightness not adjustable</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="206"/>
+        <location filename="../qml/DisplayPage.qml" line="209"/>
         <source>Utilisez les commandes de l’écran.</source>
         <translation>Use the screen&apos;s own controls.</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="221"/>
-        <location filename="../qml/DisplayPage.qml" line="241"/>
-        <location filename="../qml/DisplayPage.qml" line="249"/>
+        <location filename="../qml/DisplayPage.qml" line="224"/>
+        <location filename="../qml/DisplayPage.qml" line="244"/>
+        <location filename="../qml/DisplayPage.qml" line="252"/>
         <source>Veilleuse</source>
         <translation>Night light</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="242"/>
+        <location filename="../qml/DisplayPage.qml" line="245"/>
         <source>Indisponible : KWin ne la propose pas ici.</source>
         <translation>Unavailable: KWin doesn&apos;t offer it here.</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="243"/>
+        <location filename="../qml/DisplayPage.qml" line="246"/>
         <source>Des couleurs plus chaudes le soir, pour reposer les yeux.</source>
         <translation>Warmer colors in the evening, easier on the eyes.</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="244"/>
+        <location filename="../qml/DisplayPage.qml" line="247"/>
         <source>Active en ce moment · %1 K</source>
         <translation>Active now · %1 K</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="245"/>
+        <location filename="../qml/DisplayPage.qml" line="248"/>
         <source>En attente jusqu’à %1</source>
         <translation>Waiting until %1</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="246"/>
+        <location filename="../qml/DisplayPage.qml" line="249"/>
         <source>En attente du coucher du soleil</source>
         <translation>Waiting for sunset</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="259"/>
+        <location filename="../qml/DisplayPage.qml" line="262"/>
         <source>Quand</source>
         <translation>When</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="262"/>
+        <location filename="../qml/DisplayPage.qml" line="265"/>
         <source>Quand activer la veilleuse</source>
         <translation>When to turn on night light</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="264"/>
+        <location filename="../qml/DisplayPage.qml" line="267"/>
         <source>Du coucher au lever du soleil</source>
         <translation>Sunset to sunrise</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="265"/>
+        <location filename="../qml/DisplayPage.qml" line="268"/>
         <source>Horaires personnalisés</source>
         <translation>Custom schedule</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="266"/>
+        <location filename="../qml/DisplayPage.qml" line="269"/>
         <source>Toujours</source>
         <translation>Always</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="276"/>
+        <location filename="../qml/DisplayPage.qml" line="279"/>
         <source>De</source>
         <translation>From</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="277"/>
+        <location filename="../qml/DisplayPage.qml" line="280"/>
         <source>Début de la soirée</source>
         <translation>Evening start</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="281"/>
+        <location filename="../qml/DisplayPage.qml" line="283"/>
         <source>Heure de début</source>
         <translation>Start time</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="291"/>
+        <location filename="../qml/DisplayPage.qml" line="293"/>
         <source>À</source>
         <translation>To</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="292"/>
+        <location filename="../qml/DisplayPage.qml" line="294"/>
         <source>Retour aux couleurs normales</source>
         <translation>Back to normal colors</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="296"/>
+        <location filename="../qml/DisplayPage.qml" line="297"/>
         <source>Heure de fin</source>
         <translation>End time</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="306"/>
+        <location filename="../qml/DisplayPage.qml" line="307"/>
         <source>Température</source>
         <translation>Temperature</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="307"/>
+        <location filename="../qml/DisplayPage.qml" line="308"/>
         <source>Plus la valeur est basse, plus la lumière est chaude.</source>
         <translation>The lower the value, the warmer the light.</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayPage.qml" line="314"/>
+        <location filename="../qml/DisplayPage.qml" line="315"/>
         <source>Température de la veilleuse</source>
         <translation>Night light temperature</translation>
     </message>
@@ -1948,272 +1953,281 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="60"/>
+        <location filename="../qml/Main.qml" line="67"/>
         <source>Conserver cette disposition ?</source>
         <translation>Keep this layout?</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="63"/>
+        <location filename="../qml/Main.qml" line="70"/>
         <source>Rétablissement de l’affichage précédent dans %1 s.</source>
         <translation>Reverting to the previous display in %1 s.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="71"/>
+        <location filename="../qml/Main.qml" line="78"/>
         <source>Conserver</source>
         <translation>Keep</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="72"/>
+        <location filename="../qml/Main.qml" line="79"/>
         <source>Rétablir</source>
         <translation>Revert</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="79"/>
+        <location filename="../qml/Main.qml" line="86"/>
         <source>Personnalisation</source>
         <translation>Personalization</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="80"/>
+        <location filename="../qml/Main.qml" line="87"/>
         <source>Apparence</source>
         <translation>Appearance</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="80"/>
+        <location filename="../qml/Main.qml" line="87"/>
         <source>Thème, couleurs, fond d’écran</source>
         <translation>Theme, colors, wallpaper</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="81"/>
+        <location filename="../qml/Main.qml" line="88"/>
         <source>Bureau et dock</source>
         <translation>Desktop and dock</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="81"/>
+        <location filename="../qml/Main.qml" line="88"/>
         <source>Accueil, barre « Demande » ou dock</source>
         <translation>Home screen, Ask bar or dock</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="82"/>
+        <location filename="../qml/Main.qml" line="89"/>
         <source>Fenêtres</source>
         <translation>Windows</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="82"/>
+        <location filename="../qml/Main.qml" line="89"/>
         <source>Spatial, Alt+Tab, mosaïque, effets, règles</source>
         <translation>Spatial, Alt+Tab, tiling, effects, rules</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="84"/>
+        <location filename="../qml/Main.qml" line="91"/>
         <source>Connectivité</source>
         <translation>Connectivity</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="85"/>
+        <location filename="../qml/Main.qml" line="92"/>
         <source>Réseau</source>
         <translation>Network</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="85"/>
+        <location filename="../qml/Main.qml" line="92"/>
         <source>Wi-Fi, VPN, DNS et adresses IP</source>
         <translation>Wi-Fi, VPN, DNS and IP addresses</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="86"/>
+        <location filename="../qml/Main.qml" line="93"/>
         <source>Bluetooth</source>
         <translation>Bluetooth</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="86"/>
+        <location filename="../qml/Main.qml" line="93"/>
         <source>Appareils et connexion</source>
         <translation>Devices and connection</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="88"/>
+        <location filename="../qml/Main.qml" line="95"/>
         <source>Matériel</source>
         <translation>Hardware</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="89"/>
+        <location filename="../qml/Main.qml" line="96"/>
         <source>Affichage</source>
         <translation>Display</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="89"/>
+        <location filename="../qml/Main.qml" line="96"/>
         <source>Résolution, échelle, écrans, luminosité, veilleuse</source>
         <translation>Resolution, scale, screens, brightness, night light</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="90"/>
+        <location filename="../qml/Main.qml" line="97"/>
         <source>Son</source>
         <translation>Sound</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="90"/>
+        <location filename="../qml/Main.qml" line="97"/>
         <source>Sorties, entrées, micro et volume</source>
         <translation>Outputs, inputs, microphone and volume</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="91"/>
+        <location filename="../qml/Main.qml" line="98"/>
         <source>Imprimantes</source>
         <translation>Printers</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="91"/>
+        <location filename="../qml/Main.qml" line="98"/>
         <source>Imprimante par défaut, file d’impression</source>
         <translation>Default printer, print queue</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="93"/>
+        <location filename="../qml/Main.qml" line="100"/>
         <source>Système</source>
         <translation>System</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="94"/>
+        <location filename="../qml/Main.qml" line="101"/>
         <source>Langue, région et heure</source>
         <translation>Language, region and time</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="94"/>
+        <location filename="../qml/Main.qml" line="101"/>
         <source>Langue, formats, date, fuseau et synchronisation</source>
         <translation>Language, formats, date, time zone and sync</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="95"/>
+        <location filename="../qml/Main.qml" line="102"/>
         <source>Airi</source>
         <translation>Airi</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="95"/>
+        <location filename="../qml/Main.qml" line="102"/>
         <source>Souvenirs, rappels, espace de travail</source>
         <translation>Memories, reminders, workspace</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="96"/>
+        <location filename="../qml/Main.qml" line="103"/>
         <source>Notifications</source>
         <translation>Notifications</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="96"/>
+        <location filename="../qml/Main.qml" line="103"/>
         <source>Ne pas déranger, alertes</source>
         <translation>Do not disturb, alerts</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="97"/>
+        <location filename="../qml/Main.qml" line="104"/>
         <source>Énergie</source>
         <translation>Power</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="97"/>
+        <location filename="../qml/Main.qml" line="104"/>
         <source>Veille, délais, capot, batterie et profils</source>
         <translation>Sleep, delays, lid, battery and profiles</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="98"/>
+        <location filename="../qml/Main.qml" line="105"/>
         <source>Clavier et souris</source>
         <translation>Keyboard and mouse</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="98"/>
+        <location filename="../qml/Main.qml" line="105"/>
         <source>Disposition, vitesse, pavé tactile, gestes</source>
         <translation>Layout, speed, touchpad, gestures</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="99"/>
+        <location filename="../qml/Main.qml" line="106"/>
         <source>Raccourcis</source>
         <translation>Shortcuts</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="99"/>
+        <location filename="../qml/Main.qml" line="106"/>
         <source>Lanceur, fenêtres, captures</source>
         <translation>Launcher, windows, screenshots</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="100"/>
+        <location filename="../qml/Main.qml" line="107"/>
         <source>Compte</source>
         <translation>Account</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="100"/>
+        <location filename="../qml/Main.qml" line="107"/>
         <source>Profil, mot de passe, autres comptes</source>
         <translation>Profile, password, other accounts</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="101"/>
+        <location filename="../qml/Main.qml" line="108"/>
         <source>Accessibilité</source>
         <translation>Accessibility</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="101"/>
+        <location filename="../qml/Main.qml" line="108"/>
         <source>Confort visuel et animations</source>
         <translation>Visual comfort and animations</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="102"/>
+        <location filename="../qml/Main.qml" line="109"/>
         <source>Démarrage</source>
         <translation>Startup</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="102"/>
+        <location filename="../qml/Main.qml" line="109"/>
         <source>Applications au démarrage, écran de connexion</source>
         <translation>Startup apps, login screen</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="103"/>
+        <location filename="../qml/Main.qml" line="110"/>
         <source>Applications par défaut</source>
         <translation>Default applications</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="103"/>
+        <location filename="../qml/Main.qml" line="110"/>
         <source>Navigateur, courrier, documents et médias</source>
         <translation>Browser, email, documents and media</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="104"/>
+        <location filename="../qml/Main.qml" line="111"/>
         <source>Permissions</source>
         <translation>Permissions</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="104"/>
+        <location filename="../qml/Main.qml" line="111"/>
         <source>Ce que les autres programmes peuvent demander</source>
         <translation>What other programs may ask for</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="105"/>
+        <location filename="../qml/Main.qml" line="112"/>
         <source>Mises à jour</source>
         <translation>Updates</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="105"/>
+        <location filename="../qml/Main.qml" line="112"/>
         <source>Dépôts et mises à jour système</source>
         <translation>Repositories and system updates</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="106"/>
+        <location filename="../qml/Main.qml" line="113"/>
         <source>À propos</source>
         <translation>About</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="106"/>
+        <location filename="../qml/Main.qml" line="113"/>
         <source>Version, informations système</source>
         <translation>Version, system information</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="159"/>
-        <source>Retour aux réglages</source>
-        <translation>Back to settings</translation>
+        <location filename="../qml/Main.qml" line="181"/>
+        <source>← Constellations</source>
+        <translation>← Constellations</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="178"/>
+        <location filename="../qml/Main.qml" line="181"/>
+        <source>← Orbite</source>
+        <translation>← Orbit</translation>
+    </message>
+    <message>
+        <source>Retour aux réglages</source>
+        <translation type="vanished">Back to settings</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="194"/>
         <source>Rechercher un réglage…</source>
         <translation>Search settings…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="237"/>
+        <location filename="../qml/Main.qml" line="261"/>
         <source>Réglages</source>
         <translation>Settings</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="241"/>
+        <location filename="../qml/Main.qml" line="262"/>
         <source>Aucun réglage trouvé</source>
         <translation>No settings found</translation>
     </message>
@@ -2677,6 +2691,385 @@
         <location filename="../qml/NotificationsPage.qml" line="27"/>
         <source>Afficher les nouvelles notifications à l’écran.</source>
         <translation>Show new notifications on screen.</translation>
+    </message>
+</context>
+<context>
+    <name>Orbit</name>
+    <message>
+        <location filename="../qml/Orbit.qml" line="114"/>
+        <source>Voilà, comme avant.</source>
+        <translation>There, just as before.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Orbit.qml" line="143"/>
+        <source>j’ai mal aux yeux</source>
+        <translation>my eyes hurt</translation>
+    </message>
+    <message>
+        <location filename="../qml/Orbit.qml" line="144"/>
+        <source>J’adoucis la lumière et je réchauffe les couleurs.</source>
+        <translation>I’m softening the light and warming the colors.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Orbit.qml" line="146"/>
+        <source>je dois me concentrer</source>
+        <translation>I need to concentrate</translation>
+    </message>
+    <message>
+        <location filename="../qml/Orbit.qml" line="147"/>
+        <source>Fenêtres rangées, notifications en silence, son discret.</source>
+        <translation>Windows tidied, notifications silenced, sound turned low.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Orbit.qml" line="149"/>
+        <source>je vais dormir</source>
+        <translation>I’m going to sleep</translation>
+    </message>
+    <message>
+        <location filename="../qml/Orbit.qml" line="150"/>
+        <source>Tout se fait doux et silencieux. Bonne nuit.</source>
+        <translation>Everything goes soft and quiet. Good night.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Orbit.qml" line="153"/>
+        <source>je prends le train</source>
+        <translation>I’m taking the train</translation>
+    </message>
+    <message>
+        <location filename="../qml/Orbit.qml" line="154"/>
+        <source>Je fais durer l’énergie le plus longtemps possible.</source>
+        <translation>I’ll make the energy last as long as I can.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Orbit.qml" line="156"/>
+        <source>fais la fête</source>
+        <translation>let’s party</translation>
+    </message>
+    <message>
+        <location filename="../qml/Orbit.qml" line="157"/>
+        <source>C’est parti !</source>
+        <translation>Here we go!</translation>
+    </message>
+    <message>
+        <location filename="../qml/Orbit.qml" line="159"/>
+        <source>bonjour, il fait sombre</source>
+        <translation>good morning, it’s dark</translation>
+    </message>
+    <message>
+        <location filename="../qml/Orbit.qml" line="160"/>
+        <source>Bonjour ! J’ouvre les rideaux.</source>
+        <translation>Good morning! Opening the curtains.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Orbit.qml" line="192"/>
+        <source>Je n’ai pas encore compris. Essaie une des idées.</source>
+        <translation>I didn’t get that yet. Try one of the ideas.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Orbit.qml" line="219"/>
+        <source>Tout va bien.</source>
+        <translation>All is well.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Orbit.qml" line="219"/>
+        <source>Tout va bien, %1.</source>
+        <translation>All is well, %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Orbit.qml" line="229"/>
+        <source>Touche un astre, ou dis-moi ce que tu ressens.</source>
+        <translation>Tap a star, or tell me how you feel.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Orbit.qml" line="398"/>
+        <source>← Orbite</source>
+        <translation>← Orbit</translation>
+    </message>
+    <message>
+        <location filename="../qml/Orbit.qml" line="406"/>
+        <source>En détail</source>
+        <translation>In detail</translation>
+    </message>
+    <message>
+        <location filename="../qml/Orbit.qml" line="436"/>
+        <source>Dis-le avec tes mots…</source>
+        <translation>Say it in your own words…</translation>
+    </message>
+    <message>
+        <location filename="../qml/Orbit.qml" line="454"/>
+        <source>remonter le temps</source>
+        <translation>go back in time</translation>
+    </message>
+    <message>
+        <location filename="../qml/Orbit.qml" line="475"/>
+        <source>Avant : %1, %2</source>
+        <translation>Before: %1, %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/Orbit.qml" line="495"/>
+        <source>Tous les réglages</source>
+        <translation>All settings</translation>
+    </message>
+</context>
+<context>
+    <name>OrbitEnergy</name>
+    <message>
+        <location filename="../qml/OrbitEnergy.qml" line="18"/>
+        <source>au calme</source>
+        <translation>calm</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitEnergy.qml" line="19"/>
+        <source>à pleine puissance</source>
+        <translation>full power</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitEnergy.qml" line="19"/>
+        <source>en équilibre</source>
+        <translation>balanced</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitEnergy.qml" line="22"/>
+        <source>Sur secteur</source>
+        <translation>Plugged in</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitEnergy.qml" line="26"/>
+        <source>%1 h %2</source>
+        <translation>%1 h %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitEnergy.qml" line="29"/>
+        <source>Énergie</source>
+        <translation>Energy</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitEnergy.qml" line="31"/>
+        <source>Glisse à gauche pour durer, à droite pour la puissance.</source>
+        <translation>Slide left to last longer, right for power.</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitEnergy.qml" line="32"/>
+        <source>Cet ordinateur ne propose pas de modes de puissance.</source>
+        <translation>This computer offers no power modes.</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitEnergy.qml" line="33"/>
+        <source>sur secteur</source>
+        <translation>plugged in</translation>
+    </message>
+</context>
+<context>
+    <name>OrbitLight</name>
+    <message>
+        <location filename="../qml/OrbitLight.qml" line="11"/>
+        <source>Lumière</source>
+        <translation>Light</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitLight.qml" line="13"/>
+        <source>Déplace le soleil et la lune pour choisir quand la soirée commence et finit. Au centre, glisse : haut et bas pour la force, gauche et droite pour la chaleur. Un toucher allume la veilleuse.</source>
+        <translation>Move the sun and the moon to choose when the evening starts and ends. In the middle, drag up and down for strength, left and right for warmth. A tap turns on night light.</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitLight.qml" line="15"/>
+        <source>couleurs chaudes</source>
+        <translation>warm colors</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitLight.qml" line="15"/>
+        <source>couleurs franches</source>
+        <translation>true colors</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitLight.qml" line="86"/>
+        <source>%1 h</source>
+        <translation>%1:00</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitLight.qml" line="107"/>
+        <source>soirée %1 → %2 · %3 K</source>
+        <translation>evening %1 → %2 · %3 K</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitLight.qml" line="108"/>
+        <source>Veilleuse indisponible ici</source>
+        <translation>Night light unavailable here</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitLight.qml" line="167"/>
+        <source>Couleurs chaudes, tout de suite.</source>
+        <translation>Warm colors, right away.</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitLight.qml" line="167"/>
+        <source>La veilleuse reprend son rythme.</source>
+        <translation>Night light is back to its schedule.</translation>
+    </message>
+</context>
+<context>
+    <name>OrbitLinks</name>
+    <message>
+        <location filename="../qml/OrbitLinks.qml" line="35"/>
+        <source>Liens</source>
+        <translation>Links</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitLinks.qml" line="37"/>
+        <source>Approche un objet de toi pour le relier. Éloigne-le pour le libérer. Touche-toi pour couper le Bluetooth.</source>
+        <translation>Bring an object close to connect it. Push it away to release it. Tap yourself to turn Bluetooth off.</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitLinks.qml" line="38"/>
+        <source>Le Bluetooth dort. Touche-toi pour le réveiller.</source>
+        <translation>Bluetooth is asleep. Tap yourself to wake it.</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitLinks.qml" line="39"/>
+        <source>rien près de toi</source>
+        <translation>nothing near you</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/OrbitLinks.qml" line="39"/>
+        <source>%n objet(s) près de toi</source>
+        <translation>
+            <numerusform>%n object near you</numerusform>
+            <numerusform>%n objects near you</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitLinks.qml" line="40"/>
+        <source>hors ligne</source>
+        <translation>offline</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitLinks.qml" line="108"/>
+        <source>toi</source>
+        <translation>you</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitLinks.qml" line="175"/>
+        <source>Je relie %1.</source>
+        <translation>Connecting %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitLinks.qml" line="175"/>
+        <source>%1 est libre.</source>
+        <translation>%1 is free.</translation>
+    </message>
+</context>
+<context>
+    <name>OrbitMood</name>
+    <message>
+        <location filename="../qml/OrbitMood.qml" line="18"/>
+        <source>Ambiance</source>
+        <translation>Mood</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitMood.qml" line="20"/>
+        <source>Promène ton doigt : de gauche à droite la couleur, en haut le jour, en bas la nuit, au milieu selon l’heure.</source>
+        <translation>Move your finger: left to right for the color, top for day, bottom for night, middle to follow the time.</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitMood.qml" line="21"/>
+        <source>Jour</source>
+        <translation>Day</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitMood.qml" line="21"/>
+        <source>Nuit</source>
+        <translation>Night</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitMood.qml" line="21"/>
+        <source>Au fil des heures</source>
+        <translation>Through the hours</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitMood.qml" line="65"/>
+        <source>jour</source>
+        <translation>day</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitMood.qml" line="65"/>
+        <source>selon l’heure</source>
+        <translation>by time of day</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitMood.qml" line="65"/>
+        <source>nuit</source>
+        <translation>night</translation>
+    </message>
+</context>
+<context>
+    <name>OrbitSound</name>
+    <message>
+        <location filename="../qml/OrbitSound.qml" line="19"/>
+        <source>Son</source>
+        <translation>Sound</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitSound.qml" line="21"/>
+        <source>Étire l’onde pour monter le son, resserre-la pour le baisser. Touche le cœur pour le silence, ou une sortie pour y envoyer le son.</source>
+        <translation>Stretch the wave to raise the volume, squeeze it to lower it. Tap the heart to mute, or an output to send sound there.</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitSound.qml" line="22"/>
+        <source>Indisponible</source>
+        <translation>Unavailable</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitSound.qml" line="23"/>
+        <source>Silence</source>
+        <translation>Muted</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitSound.qml" line="59"/>
+        <source>silence</source>
+        <translation>muted</translation>
+    </message>
+</context>
+<context>
+    <name>OrbitSpace</name>
+    <message>
+        <location filename="../qml/OrbitSpace.qml" line="12"/>
+        <source>Libre</source>
+        <translation>Free</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitSpace.qml" line="12"/>
+        <source>Harmonie</source>
+        <translation>Harmony</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitSpace.qml" line="12"/>
+        <source>Immersion</source>
+        <translation>Immersion</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitSpace.qml" line="14"/>
+        <source>Tes fenêtres restent où tu les poses.</source>
+        <translation>Your windows stay where you put them.</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitSpace.qml" line="15"/>
+        <source>Les fenêtres se rangent toutes seules.</source>
+        <translation>Windows arrange themselves.</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitSpace.qml" line="16"/>
+        <source>Les fenêtres se rangent et les barres s’effacent.</source>
+        <translation>Windows arrange themselves and the bars fade away.</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitSpace.qml" line="20"/>
+        <source>Espace</source>
+        <translation>Space</translation>
+    </message>
+    <message>
+        <location filename="../qml/OrbitSpace.qml" line="22"/>
+        <source>Choisis la gravité de tes fenêtres. </source>
+        <translation>Choose the gravity of your windows. </translation>
     </message>
 </context>
 <context>
@@ -4425,29 +4818,29 @@ Sent by Nashi Settings</translation>
     </message>
     <message>
         <location filename="../qml/Welcome.qml" line="574"/>
-        <location filename="../qml/Welcome.qml" line="578"/>
+        <location filename="../qml/Welcome.qml" line="577"/>
         <source>Position du dock</source>
         <translation>Dock position</translation>
     </message>
     <message>
         <location filename="../qml/Welcome.qml" line="533"/>
-        <location filename="../qml/Welcome.qml" line="580"/>
+        <location filename="../qml/Welcome.qml" line="579"/>
         <source>En bas</source>
         <translation>Bottom</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="581"/>
+        <location filename="../qml/Welcome.qml" line="580"/>
         <source>À gauche</source>
         <translation>Left</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="582"/>
+        <location filename="../qml/Welcome.qml" line="581"/>
         <source>À droite</source>
         <translation>Right</translation>
     </message>
     <message>
         <location filename="../qml/Welcome.qml" line="413"/>
-        <location filename="../qml/Welcome.qml" line="591"/>
+        <location filename="../qml/Welcome.qml" line="590"/>
         <source>Nashi Spatial</source>
         <translation>Nashi Spatial</translation>
     </message>
@@ -4602,18 +4995,18 @@ Sent by Nashi Settings</translation>
         <translation>Top</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="592"/>
+        <location filename="../qml/Welcome.qml" line="591"/>
         <source>Les fenêtres se disposent toutes seules. Meta+Maj+E pour changer.</source>
         <translation>Windows arrange themselves. Meta+Shift+E to switch.</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="603"/>
-        <location filename="../qml/Welcome.qml" line="607"/>
+        <location filename="../qml/Welcome.qml" line="602"/>
+        <location filename="../qml/Welcome.qml" line="606"/>
         <source>Accueil sur le bureau</source>
         <translation>Home on the desktop</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="604"/>
+        <location filename="../qml/Welcome.qml" line="603"/>
         <source>L’heure, le salut et « En ce moment » sur le fond d’écran.</source>
         <translation>The time, a greeting and “Right now” on the wallpaper.</translation>
     </message>
@@ -4685,32 +5078,32 @@ Sent by Nashi Settings</translation>
         <translation>Right click</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="788"/>
+        <location filename="../qml/Welcome.qml" line="787"/>
         <source>Passer</source>
         <translation>Skip</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="794"/>
+        <location filename="../qml/Welcome.qml" line="793"/>
         <source>Retour</source>
         <translation>Back</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="802"/>
+        <location filename="../qml/Welcome.qml" line="801"/>
         <source>Ouvrir les Réglages</source>
         <translation>Open Settings</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="811"/>
+        <location filename="../qml/Welcome.qml" line="810"/>
         <source>Commencer</source>
         <translation>Get started</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="812"/>
+        <location filename="../qml/Welcome.qml" line="811"/>
         <source>Terminer</source>
         <translation>Finish</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="812"/>
+        <location filename="../qml/Welcome.qml" line="811"/>
         <source>Suivant</source>
         <translation>Next</translation>
     </message>
@@ -4822,22 +5215,22 @@ Sent by Nashi Settings</translation>
         <translation>Open on</translation>
     </message>
     <message>
-        <location filename="../qml/WindowRuleDialog.qml" line="175"/>
+        <location filename="../qml/WindowRuleDialog.qml" line="174"/>
         <source>Espace de travail</source>
         <translation>Workspace</translation>
     </message>
     <message>
-        <location filename="../qml/WindowRuleDialog.qml" line="176"/>
+        <location filename="../qml/WindowRuleDialog.qml" line="175"/>
         <source>L’espace courant</source>
         <translation>The current workspace</translation>
     </message>
     <message>
-        <location filename="../qml/WindowRuleDialog.qml" line="193"/>
+        <location filename="../qml/WindowRuleDialog.qml" line="192"/>
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../qml/WindowRuleDialog.qml" line="198"/>
+        <location filename="../qml/WindowRuleDialog.qml" line="197"/>
         <source>Enregistrer</source>
         <translation>Save</translation>
     </message>
@@ -5118,17 +5511,17 @@ Meta+T: draw your own tiling · Shift while dragging: drop into a tile</translat
 <context>
     <name>main</name>
     <message>
-        <location filename="../main.cpp" line="51"/>
+        <location filename="../main.cpp" line="49"/>
         <source>Bienvenue dans Nashi</source>
         <translation>Welcome to Nashi</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="81"/>
+        <location filename="../main.cpp" line="79"/>
         <source>Page affichée à l’ouverture.</source>
         <translation>Page shown at startup.</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="85"/>
+        <location filename="../main.cpp" line="83"/>
         <source>Assistant au premier lancement.</source>
         <translation>First-run assistant.</translation>
     </message>

@@ -6,6 +6,11 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Orbit, a new home for Settings**: no menus or switches. Airi sits in the
+  middle of six living objects (light, sound, links, energy, mood, space) that
+  you shape by hand. Say how you feel and the desktop adapts, and go back in
+  time instead of undoing. The other pages are drawn as constellations over the
+  same starry sky, with moons for switches and bubbles for short choices.
 - **A new welcome screen**: Airi asks about mood, wallpaper and desktop
   layout, drawn as little screens you can tap, and ends in her ring of energy
   with phrases to try in the Ask bar.

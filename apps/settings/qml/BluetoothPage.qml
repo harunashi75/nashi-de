@@ -141,7 +141,7 @@ ColumnLayout {
             : qsTr("Désactivé")
         iconName: "preferences-system-bluetooth-symbolic"
 
-        NSwitch {
+        OrbitSwitch {
             checked: BluetoothControl.bluetoothEnabled
             onToggled: (value) => BluetoothControl.setBluetoothEnabled(value)
         }
@@ -227,7 +227,7 @@ ColumnLayout {
         text: qsTr("Mes appareils")
     }
 
-    NCard {
+    OrbitCard {
         Layout.fillWidth: true
 
         visible: BluetoothControl.bluetoothEnabled
@@ -296,7 +296,7 @@ ColumnLayout {
         }
     }
 
-    NCard {
+    OrbitCard {
         Layout.fillWidth: true
 
         visible: BluetoothControl.bluetoothEnabled

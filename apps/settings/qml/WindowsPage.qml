@@ -24,7 +24,7 @@ ColumnLayout {
             title: qsTr("Disposer les fenêtres automatiquement")
             description: qsTr("Meta+Maj+E pour l’activer ou le désactiver, Meta+Maj+F pour le Focus.")
 
-            NSwitch {
+            OrbitSwitch {
                 Accessible.name: "Nashi Spatial"
                 checked: ThemeManager.spatial
                 onToggled: value => ThemeManager.spatial = value
@@ -54,7 +54,7 @@ ColumnLayout {
             title: qsTr("Fenêtres de tous les espaces de travail")
             description: qsTr("Sinon, seulement celles de l’espace courant.")
 
-            NSwitch {
+            OrbitSwitch {
                 Accessible.name: qsTr("Fenêtres de tous les espaces de travail")
                 checked: page.options.allDesktops === true
                 onToggled: value => WindowSettings.setOption("allDesktops", value)
@@ -65,7 +65,7 @@ ColumnLayout {
             divider: true
             title: qsTr("Une seule fenêtre par application")
 
-            NSwitch {
+            OrbitSwitch {
                 Accessible.name: qsTr("Une seule fenêtre par application")
                 checked: page.options.onePerApp === true
                 onToggled: value => WindowSettings.setOption("onePerApp", value)
@@ -80,7 +80,7 @@ ColumnLayout {
             title: qsTr("Agrandir en glissant vers le haut")
             description: qsTr("Déposer une fenêtre contre le haut de l’écran l’agrandit.")
 
-            NSwitch {
+            OrbitSwitch {
                 Accessible.name: qsTr("Agrandir en glissant vers le haut")
                 checked: page.options.edgeMaximize === true
                 onToggled: value => WindowSettings.setOption("edgeMaximize", value)
@@ -92,7 +92,7 @@ ColumnLayout {
             title: qsTr("Ancrer sur les côtés et dans les coins")
             description: qsTr("Déposer une fenêtre contre un bord lui donne la moitié ou le quart de l’écran.")
 
-            NSwitch {
+            OrbitSwitch {
                 Accessible.name: qsTr("Ancrer sur les côtés et dans les coins")
                 checked: page.options.edgeTiling === true
                 onToggled: value => WindowSettings.setOption("edgeTiling", value)
@@ -113,7 +113,7 @@ ColumnLayout {
             title: qsTr("Coin actif")
             description: qsTr("La souris dans le coin en haut à gauche ouvre la vue d’ensemble.")
 
-            NSwitch {
+            OrbitSwitch {
                 Accessible.name: qsTr("Coin actif")
                 checked: page.options.hotCorner === true
                 onToggled: value => WindowSettings.setOption("hotCorner", value)
@@ -124,7 +124,7 @@ ColumnLayout {
             divider: true
             title: qsTr("Flou derrière les surfaces transparentes")
 
-            NSwitch {
+            OrbitSwitch {
                 Accessible.name: qsTr("Flou")
                 checked: page.options.blur === true
                 onToggled: value => WindowSettings.setOption("blur", value)
@@ -136,7 +136,7 @@ ColumnLayout {
             title: qsTr("Secouer la souris pour la retrouver")
             description: qsTr("Le pointeur grossit un instant.")
 
-            NSwitch {
+            OrbitSwitch {
                 Accessible.name: qsTr("Secouer la souris pour la retrouver")
                 checked: page.options.shakecursor === true
                 onToggled: value => WindowSettings.setOption("shakecursor", value)
@@ -148,7 +148,7 @@ ColumnLayout {
             title: qsTr("Réduire en lampe magique")
             description: qsTr("La fenêtre s’écoule vers le dock au lieu de rétrécir.")
 
-            NSwitch {
+            OrbitSwitch {
                 Accessible.name: qsTr("Réduire en lampe magique")
                 checked: page.options.magiclamp === true
                 onToggled: value => WindowSettings.setOption("magiclamp", value)
@@ -160,7 +160,7 @@ ColumnLayout {
             title: qsTr("Fenêtres élastiques")
             description: qsTr("Les fenêtres ondulent quand on les déplace.")
 
-            NSwitch {
+            OrbitSwitch {
                 Accessible.name: qsTr("Fenêtres élastiques")
                 checked: page.options.wobbly === true
                 onToggled: value => WindowSettings.setOption("wobbly", value)

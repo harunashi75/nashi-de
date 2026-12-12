@@ -16,7 +16,6 @@ ColumnLayout {
             description: qsTr("Meta+Maj+T pour passer de l’un à l’autre.")
 
             SettingCombo {
-                width: 220
                 Accessible.name: qsTr("En haut de l’écran")
                 model: [
                     { id: "vision", label: qsTr("Panneau Vision") },
@@ -33,7 +32,6 @@ ColumnLayout {
             description: qsTr("Meta+Maj+D pour passer de l’un à l’autre.")
 
             SettingCombo {
-                width: 220
                 Accessible.name: qsTr("En bas de l’écran")
                 model: [
                     { id: "bar", label: qsTr("Barre « Demande »") },
@@ -50,7 +48,7 @@ ColumnLayout {
             title: qsTr("Plein écran pour les fenêtres")
             description: qsTr("Une fenêtre maximisée cache les barres ; pointez au milieu du bord.")
 
-            NSwitch {
+            OrbitSwitch {
                 Accessible.name: qsTr("Plein écran pour les fenêtres")
                 checked: ThemeManager.autoHideBars
                 onToggled: value => ThemeManager.autoHideBars = value
@@ -62,7 +60,7 @@ ColumnLayout {
             title: qsTr("Espaces automatiques")
             description: qsTr("Terminal et éditeurs dans « Travail », navigateur dans « Web »… Un espace créé ainsi disparaît une fois vide et quitté.")
 
-            NSwitch {
+            OrbitSwitch {
                 Accessible.name: qsTr("Espaces automatiques")
                 checked: ThemeManager.autoSpaces
                 onToggled: value => ThemeManager.autoSpaces = value
@@ -74,7 +72,7 @@ ColumnLayout {
             title: qsTr("Accueil du bureau")
             description: qsTr("L’heure, le salut et « En ce moment » sur le fond d’écran.")
 
-            NSwitch {
+            OrbitSwitch {
                 Accessible.name: qsTr("Accueil du bureau")
                 checked: ThemeManager.desktopClock
                 onToggled: value => ThemeManager.desktopClock = value
@@ -86,7 +84,7 @@ ColumnLayout {
             description: qsTr("Afficher l’usage du processeur et de la mémoire.")
             divider: true
 
-            NSwitch {
+            OrbitSwitch {
                 Accessible.name: qsTr("Moniteur système dans la barre du haut")
                 checked: ThemeManager.monitorTray
                 onToggled: value => ThemeManager.monitorTray = value
@@ -100,7 +98,7 @@ ColumnLayout {
             divider: true
 
             RowLayout {
-                NSlider {
+                OrbitSlider {
                     Layout.preferredWidth: 150
                     from: 36
                     to: 64
@@ -128,7 +126,6 @@ ColumnLayout {
             divider: true
 
             SettingCombo {
-                width: 220
                 Accessible.name: qsTr("Visibilité du dock")
                 model: [
                     { id: "always", label: qsTr("Toujours visible") },
@@ -147,7 +144,6 @@ ColumnLayout {
             divider: true
 
             SettingCombo {
-                width: 220
                 Accessible.name: qsTr("Position du dock")
                 model: [
                     { id: "bottom", label: qsTr("En bas") },
@@ -165,7 +161,7 @@ ColumnLayout {
             description: qsTr("Étendre le dock sur tout le bord de l’écran.")
             divider: true
 
-            NSwitch {
+            OrbitSwitch {
                 Accessible.name: qsTr("Mode panneau")
                 checked: ThemeManager.dockExtend
                 onToggled: value => ThemeManager.dockExtend = value
@@ -178,7 +174,7 @@ ColumnLayout {
             description: qsTr("Afficher aussi les applications non épinglées.")
             divider: true
 
-            NSwitch {
+            OrbitSwitch {
                 Accessible.name: qsTr("Applications ouvertes")
                 checked: ThemeManager.dockShowRunning
                 onToggled: value => ThemeManager.dockShowRunning = value

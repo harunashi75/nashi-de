@@ -152,7 +152,7 @@ NDialog {
                     color: Theme.textColor
                     font.pixelSize: 13
                 }
-                NSwitch {
+                OrbitSwitch {
                     Accessible.name: option.modelData.title
                     checked: dialog.chosen[option.modelData.id] === true
                     onToggled: value => dialog.toggle(option.modelData.id, value)
@@ -171,7 +171,6 @@ NDialog {
                 font.pixelSize: 13
             }
             SettingCombo {
-                width: 200
                 Accessible.name: qsTr("Espace de travail")
                 model: [{ id: "", label: qsTr("L’espace courant") }].concat(WindowRules.desktops)
                 selectedId: dialog.desktop

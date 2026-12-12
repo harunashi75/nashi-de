@@ -30,7 +30,7 @@ ColumnLayout {
             title: qsTr("Robot sur le bureau")
             description: qsTr("Airi se tient à côté de la barre « Demande » : elle écoute, réfléchit et se réjouit avec toi.")
 
-            NSwitch {
+            OrbitSwitch {
                 Accessible.name: qsTr("Robot sur le bureau")
                 checked: ThemeManager.airiAvatar
                 onToggled: value => ThemeManager.airiAvatar = value
@@ -42,7 +42,7 @@ ColumnLayout {
             title: qsTr("Dire les notifications")
             description: qsTr("Dans une bulle, à la place de la pastille en haut de l’écran.")
 
-            NSwitch {
+            OrbitSwitch {
                 Accessible.name: qsTr("Dire les notifications")
                 enabled: ThemeManager.airiAvatar
                 checked: ThemeManager.airiNotifications
@@ -56,7 +56,6 @@ ColumnLayout {
             description: qsTr("Ce qu’Airi dit d’elle-même : le chargeur, le réseau, un casque, un téléchargement fini. Rien en mode calme ni en plein écran.")
 
             SettingCombo {
-                width: 220
                 Accessible.name: qsTr("Présence")
                 enabled: ThemeManager.airiAvatar
                 model: [

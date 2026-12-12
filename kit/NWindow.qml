@@ -27,6 +27,9 @@ Window {
     // Contenu : sous la barre de titre
     default property alias content: body.data
 
+    // Décor derrière toute la fenêtre, barre de titre comprise
+    property alias backdrop: decor.data
+
     // Éléments en plus dans la barre, avant les boutons
     property alias headerItems: extraRow.data
 
@@ -117,6 +120,11 @@ Window {
                 return
             ShellAsk.ask(event.text)
             event.accepted = true
+        }
+
+        Item {
+            id: decor
+            anchors.fill: parent
         }
 
         // ========================================================

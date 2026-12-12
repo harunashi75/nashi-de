@@ -93,6 +93,21 @@ qt_add_qml_module(nashi-settings
 
     QML_FILES
         qml/Main.qml
+        qml/Orbit.qml
+        qml/OrbitScene.qml
+        qml/OrbitLight.qml
+        qml/OrbitSound.qml
+        qml/OrbitLinks.qml
+        qml/OrbitEnergy.qml
+        qml/OrbitMood.qml
+        qml/OrbitSpace.qml
+        qml/OrbitSky.qml
+        qml/OrbitSwitch.qml
+        qml/OrbitSlider.qml
+        qml/OrbitCard.qml
+        qml/OrbitPill.qml
+        qml/OrbitField.qml
+        qml/Constellation.qml
         qml/NavItem.qml
         qml/SettingsGroup.qml
         qml/DesktopPage.qml

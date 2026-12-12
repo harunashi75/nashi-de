@@ -225,7 +225,7 @@ ColumnLayout {
             divider: true
             title: qsTr("Ignorer l’action si un écran externe est actif")
 
-            NSwitch {
+            OrbitSwitch {
                 Accessible.name: qsTr("Ignorer l’action du capot avec un écran externe")
                 enabled: page.editingEnabled
                 checked: page.policy.inhibitLid ?? true
@@ -270,7 +270,7 @@ ColumnLayout {
             title: qsTr("Verrouiller à la mise en veille")
             description: qsTr("La session est verrouillée au réveil.")
 
-            NSwitch {
+            OrbitSwitch {
                 Accessible.name: qsTr("Verrouiller à la mise en veille")
                 checked: page.lock.lockOnResume === true
                 onToggled: value => LockSettings.setLockOnResume(value)

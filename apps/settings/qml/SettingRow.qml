@@ -9,7 +9,7 @@ import NashiKit
 //   SettingRow {
 //       title: qsTr("Sourdine")
 //       description: qsTr("Coupe le son.")
-//       NSwitch { … }
+//       OrbitSwitch { … }
 //   }
 Rectangle {
     id: row
@@ -29,7 +29,7 @@ Rectangle {
 
     radius: 23
 
-    color: Theme.cardColor
+    color: "transparent"
 
     Rectangle {
         visible: row.divider

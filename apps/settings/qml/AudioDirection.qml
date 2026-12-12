@@ -17,7 +17,7 @@ ColumnLayout {
 
     spacing: 6
 
-    SectionLabel { text: section.input ? qsTr("Entrée") : "Sortie" }
+    SectionLabel { text: section.input ? qsTr("Entrée") : qsTr("Sortie") }
 
     SettingsGroup {
         SettingRow {
@@ -74,7 +74,7 @@ ColumnLayout {
             divider: true
             title: section.muteTitle
 
-            NSwitch {
+            OrbitSwitch {
                 enabled: !AudioSettings.busy
                 Accessible.name: section.muteTitle
                 checked: section.audioState.muted ?? false

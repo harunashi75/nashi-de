@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fr" sourcelanguage="fr">
 <context>
+    <name>OrbitLinks</name>
+    <message numerus="yes">
+        <location filename="../qml/OrbitLinks.qml" line="39"/>
+        <source>%n objet(s) près de toi</source>
+        <translation>
+            <numerusform>%n objet près de toi</numerusform>
+            <numerusform>%n objets près de toi</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>UpdatesPage</name>
     <message numerus="yes">
         <location filename="../qml/UpdatesPage.qml" line="53"/>

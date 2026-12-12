@@ -1,70 +1,69 @@
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Layouts
 
 import NashiKit
 
+// Une page de réglages, vue comme une étoile de sa constellation
 Button {
-    id: card
+    id: star
 
     property string summary
     property url iconSource
+    // Décale son scintillement de celui des voisines
+    property int seed: 0
 
-    padding: 12
+    // Le centre de l'astre, pour tracer les liens
+    readonly property real coreY: 34
+
+    padding: 0
     hoverEnabled: true
     Accessible.description: summary
+    ToolTip.visible: hovered
+    ToolTip.delay: 500
+    ToolTip.text: summary
 
-    background: Rectangle {
-        radius: 22
-        color: card.hovered ? Theme.surfaceHoverColor : Theme.surfaceColor
-        border.width: card.visualFocus ? 2 : 0
-        border.color: Theme.accentColor
-    }
+    background: Item {}
 
     contentItem: Item {
-        ColumnLayout {
-            anchors.centerIn: parent
+        Rectangle {
+            id: halo
+
+            anchors.horizontalCenter: parent.horizontalCenter
+            y: star.coreY - height / 2
+            width: star.hovered || star.visualFocus ? 68 : 58
+            height: width
+            radius: width / 2
+            color: Theme.withAlpha(Theme.accentColor, star.hovered || star.visualFocus ? 0.22 : 0.08)
+
+            Behavior on width { NumberAnimation { duration: Theme.motionFast } }
+        }
+        Rectangle {
+            anchors.centerIn: halo
+            width: 46
+            height: 46
+            radius: 23
+            color: Theme.darkMode ? "#141120" : "#ffffff"
+            border.width: star.visualFocus ? 2 : 1
+            border.color: Theme.withAlpha(Theme.accentColor, star.hovered || star.visualFocus ? 1 : 0.45)
+
+            NIcon {
+                anchors.centerIn: parent
+                source: star.iconSource
+                tint: Theme.accentTextColor
+                size: 22
+            }
+        }
+        Text {
+            anchors.horizontalCenter: parent.horizontalCenter
+            y: star.coreY + 36
             width: parent.width
-            spacing: 6
-
-            Rectangle {
-                Layout.alignment: Qt.AlignHCenter
-                Layout.preferredWidth: 48
-                Layout.preferredHeight: 48
-                radius: 17
-                color: Qt.tint(Theme.panelColor, Theme.withAlpha(Theme.accentColor, Theme.darkMode ? 0.19 : 0.50))
-
-                NIcon {
-                    anchors.centerIn: parent
-                    source: card.iconSource
-                    tint: Theme.accentTextColor
-                    size: 24
-                }
-            }
-
-            Text {
-                Layout.fillWidth: true
-                Layout.topMargin: 2
-                text: card.text
-                color: Theme.textColor
-                font.pixelSize: 13
-                font.weight: Font.DemiBold
-                horizontalAlignment: Text.AlignHCenter
-                wrapMode: Text.WordWrap
-                maximumLineCount: 2
-                elide: Text.ElideRight
-            }
-
-            Text {
-                Layout.fillWidth: true
-                text: card.summary
-                color: Theme.mutedTextColor
-                font.pixelSize: 11
-                horizontalAlignment: Text.AlignHCenter
-                wrapMode: Text.WordWrap
-                maximumLineCount: 3
-                elide: Text.ElideRight
-            }
+            text: star.text
+            color: Theme.textColor
+            font.pixelSize: 12
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.WordWrap
+            maximumLineCount: 2
+            elide: Text.ElideRight
         }
     }
 }

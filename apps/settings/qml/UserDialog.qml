@@ -98,7 +98,7 @@ NDialog {
                 color: Theme.textColor
                 font.pixelSize: 13
             }
-            NSwitch {
+            OrbitSwitch {
                 Accessible.name: qsTr(qsTr("Administrateur"))
                 enabled: !AccountSettings.busy
                 checked: dialog.user.admin === true
@@ -156,7 +156,7 @@ NDialog {
                     wrapMode: Text.WordWrap
                 }
             }
-            NSwitch {
+            OrbitSwitch {
                 Accessible.name: qsTr("Supprimer aussi ses fichiers")
                 checked: dialog.removeFiles
                 onToggled: value => dialog.removeFiles = value

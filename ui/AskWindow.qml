@@ -25,6 +25,10 @@ Window {
     // L'utilisateur demande quelque chose (Meta, clic ou frappe)
     property bool asking: false
     readonly property bool opened: asking || askBar.searching
+    // Pour Airi (AiriWindow.qml) : une demande est écrite, et la largeur
+    // actuelle de la barre
+    readonly property bool searching: askBar.searching
+    readonly property real barWidth: askBar.barItem.width
 
     // Une fenêtre du bureau courant, non réduite, est sur cet écran
     readonly property bool windowed: {

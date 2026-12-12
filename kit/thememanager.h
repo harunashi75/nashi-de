@@ -85,6 +85,8 @@ class ThemeManager : public QObject
     // Une application ouverte va dans l’espace de sa famille
     Q_PROPERTY(bool autoSpaces READ autoSpaces WRITE setAutoSpaces NOTIFY autoSpacesChanged)
     Q_PROPERTY(bool desktopClock READ desktopClock WRITE setDesktopClock NOTIFY desktopClockChanged)
+    // Le robot Airi à côté de la barre « Demande »
+    Q_PROPERTY(bool airiAvatar READ airiAvatar WRITE setAiriAvatar NOTIFY airiAvatarChanged)
     // Bas de l'écran : "bar" (barre « Demande ») ou "dock"
     Q_PROPERTY(QString bottomStyle READ bottomStyle WRITE setBottomStyle NOTIFY bottomStyleChanged)
     // Haut de l'écran : "vision" (panneau Nashi Vision) ou "classic" (barre
@@ -147,6 +149,8 @@ public:
     void setAutoSpaces(bool enabled);
     bool desktopClock() const;
     void setDesktopClock(bool visible);
+    bool airiAvatar() const;
+    void setAiriAvatar(bool visible);
     QString bottomStyle() const;
     void setBottomStyle(const QString &value);
     QString topStyle() const;
@@ -192,6 +196,7 @@ signals:
     void autoHideBarsChanged();
     void autoSpacesChanged();
     void desktopClockChanged();
+    void airiAvatarChanged();
     void spatialChanged();
     void bottomStyleChanged();
     void topStyleChanged();
@@ -221,6 +226,7 @@ private:
     bool m_autoHideBars = true;
     bool m_autoSpaces = true;
     bool m_desktopClock = true;
+    bool m_airiAvatar = true;
     bool m_spatial = false;
     QString m_bottomStyle = QStringLiteral("bar");
     QString m_topStyle = QStringLiteral("vision");

@@ -32,6 +32,13 @@ Item {
     // Quelqu'un est devant l'écran : l'authentification reste active
     property bool awake: false
     property bool busy: false
+    // Airi fait la tête un instant après un mot de passe refusé
+    property bool mistaken: false
+    Timer {
+        id: mistakenTimer
+        interval: 1600
+        onTriggered: root.mistaken = false
+    }
     // Mot de passe envoyé, en attente de la réponse de PAM
     property var pending: null
     property bool contrast: false
@@ -243,14 +250,14 @@ Item {
             PropertyAnimation { target: nudge; property: "x"; to: 0; duration: 50 }
         }
 
-        NHalo {
+        NAiri {
             anchors.horizontalCenter: parent.horizontalCenter
-            width: root.compact ? 96 : 132
-            height: width
-            name: root.firstName
-            photo: kscreenlocker_userImage ? "file://" + kscreenlocker_userImage : ""
+            width: root.compact ? 120 : 190
+            // Endormie tant que personne ne tape
+            mood: root.mistaken ? "error"
+                : root.busy ? "thinking"
+                : password.text !== "" ? "listening" : "sleep"
             animated: !root.contrast
-            fontFamily: root.fontFamily
         }
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
@@ -472,6 +479,8 @@ Item {
             root.clearPassword()
             authenticator.startAuthenticating()
             notificationTimer.restart()
+            root.mistaken = true
+            mistakenTimer.restart()
             shake.start()
         }
         function onSucceeded() {

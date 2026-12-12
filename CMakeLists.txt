@@ -238,6 +238,7 @@ qt_add_qml_module(nashi-desktop
         ui/Dock.qml
         ui/DockWindow.qml
         ui/AskWindow.qml
+        ui/AiriWindow.qml
         ui/PickerWindow.qml
         ui/PopupsWindow.qml
         ui/ToastWindow.qml
@@ -540,6 +541,7 @@ set(NASHI_LOCK_QML
     kit/NIcon.qml
     kit/NNight.qml
     kit/NHalo.qml
+    kit/NAiri.qml
     kit/NLogo.qml
     kit/nashi-logo.svg
     kit/NPasswordBar.qml

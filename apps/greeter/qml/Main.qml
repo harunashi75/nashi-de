@@ -44,6 +44,14 @@ Window {
     title: "Nashi Login Manager"
     color: "#08070d"
 
+    // Airi fait la tête un instant après un mot de passe refusé
+    property bool mistaken: false
+    Timer {
+        id: mistakenTimer
+        interval: 1600
+        onTriggered: window.mistaken = false
+    }
+
     function submit() {
         greeter.login(userIndex, sessionBox.currentIndex, password.text)
     }
@@ -51,6 +59,8 @@ Window {
     Connections {
         target: window.greeter
         function onRejected() {
+            window.mistaken = true
+            mistakenTimer.restart()
             password.reset()
             password.field.forceActiveFocus()
             shake.start()
@@ -227,13 +237,13 @@ Window {
             PropertyAnimation { target: nudge; property: "x"; to: 0; duration: 50 }
         }
 
-        NHalo {
+        NAiri {
             anchors.horizontalCenter: parent.horizontalCenter
-            width: window.compact ? 96 : 132
-            height: width
-            name: window.shownName
-            fontFamily: window.fontFamily
+            width: window.compact ? 120 : 190
             animated: !window.contrast
+            mood: window.mistaken ? "error"
+                : window.greeter.busy ? "thinking"
+                : password.text !== "" ? "listening" : "idle"
         }
         Text {
             anchors.horizontalCenter: parent.horizontalCenter

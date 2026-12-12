@@ -484,6 +484,16 @@
 <context>
     <name>AiriPage</name>
     <message>
+        <location filename="../qml/AiriPage.qml" line="19"/>
+        <source>Robot sur le bureau</source>
+        <translation>Robot on the desktop</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="20"/>
+        <source>Airi se tient à côté de la barre « Demande » : elle écoute, réfléchit et se réjouit avec toi.</source>
+        <translation>Airi stands next to the Ask bar: she listens, thinks and cheers with you.</translation>
+    </message>
+    <message>
         <location filename="../qml/AiriPage.qml" line="14"/>
         <source>Airi</source>
         <translation>Airi</translation>

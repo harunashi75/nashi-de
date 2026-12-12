@@ -145,6 +145,7 @@ qt_add_qml_module(nashi-kit
         NWallpaper.qml
         NNight.qml
         NHalo.qml
+        NAiri.qml
         NLogo.qml
         NPasswordBar.qml
 )

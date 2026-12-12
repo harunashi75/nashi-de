@@ -27,6 +27,18 @@ ColumnLayout {
 
     SettingsGroup {
         SettingRow {
+            title: qsTr("Robot sur le bureau")
+            description: qsTr("Airi se tient à côté de la barre « Demande » : elle écoute, réfléchit et se réjouit avec toi.")
+
+            NSwitch {
+                Accessible.name: qsTr("Robot sur le bureau")
+                checked: ThemeManager.airiAvatar
+                onToggled: value => ThemeManager.airiAvatar = value
+            }
+        }
+
+        SettingRow {
+            divider: true
             title: qsTr("Espace de travail")
             description: qsTr("Applications ouvertes par « prépare mon espace de travail », séparées par des virgules.")
 

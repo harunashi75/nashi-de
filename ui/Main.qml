@@ -380,6 +380,64 @@ Window {
         }
     }
 
+    // Airi, à droite de la barre de l'écran principal
+    AiriWindow {
+        id: airiWindow
+
+        // (count : l'Instantiator crée les barres après coup)
+        readonly property var askWindow: askBars.count >= 0 ? rootWindow.askBarFor(rootWindow.primaryScreen) : null
+
+        // Pas de barre (dock) : pas de robot
+        visible: askWindow !== null && shown
+        screenInfo: rootWindow.primaryScreen
+        bar: askWindow ?? stubBar
+        transientParent: null
+        screen: rootWindow.primaryScreen
+        LayerShell.Window.screen: rootWindow.layerScreen(rootWindow.primaryScreen)
+        bottomOffset: rootWindow.askOffset
+        overlaid: statusPanel.open
+        pleased: pleasedTimer.running
+
+        onClicked: {
+            pleasedTimer.restart()
+            askWindow?.open()
+        }
+
+        // Remplace la barre quand il n'y en a pas
+        QtObject {
+            id: stubBar
+
+            readonly property bool windowed: false
+            readonly property bool opened: false
+            readonly property bool searching: false
+            readonly property real reveal: 0
+            readonly property real barWidth: 0
+        }
+    }
+
+    // Airi se réjouit d'une action réussie ou d'une notification
+    Timer {
+        id: pleasedTimer
+
+        interval: 1800
+    }
+
+    Connections {
+        target: AiriRemote
+
+        function onOpened() {
+            pleasedTimer.restart()
+        }
+    }
+
+    Connections {
+        target: NotificationManager
+
+        function onNotificationAdded() {
+            pleasedTimer.restart()
+        }
+    }
+
     Connections {
         target: TaskManager
 

@@ -39,6 +39,10 @@ lisible avec `git show 441ada2:ROADMAP.md`.
       `nashi-greeter`)
 - [ ] **[T]** Wi-Fi depuis l'écran de connexion
 - [ ] **[T]** Écran de démarrage et d'arrêt au style de nuit
+- [ ] **[T]** Airi (robot Vision 4) : à droite de la barre, qui se rétrécit avec
+      des fenêtres et se cache avec elle ; états écoute, réflexion, content ;
+      endormie au verrouillage, qui fait la tête au mauvais mot de passe
+      (connexion et verrouillage) ; interrupteur dans Réglages › Airi
 - [ ] **[T]** Installation `minimal`, sans `plasma-workspace`
 - [ ] **[+]** « Changer d'utilisateur » : greetd ne sait pas ouvrir une seconde
       session, à revoir avec Nashi Login Manager

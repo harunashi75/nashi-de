@@ -366,6 +366,21 @@ void ThemeManager::setDesktopClock(bool visible)
     emit desktopClockChanged();
 }
 
+bool ThemeManager::airiAvatar() const
+{
+    return m_airiAvatar;
+}
+
+void ThemeManager::setAiriAvatar(bool visible)
+{
+    if (m_airiAvatar == visible)
+        return;
+
+    m_airiAvatar = visible;
+    writePreference(QStringLiteral("airi/avatar"), visible);
+    emit airiAvatarChanged();
+}
+
 QString ThemeManager::bottomStyle() const
 {
     return m_bottomStyle;
@@ -543,6 +558,7 @@ void ThemeManager::reloadFromDisk()
     const bool oldAutoHideBars = m_autoHideBars;
     const bool oldAutoSpaces = m_autoSpaces;
     const bool oldDesktopClock = m_desktopClock;
+    const bool oldAiriAvatar = m_airiAvatar;
     const bool oldSpatial = m_spatial;
     const QString oldBottomStyle = m_bottomStyle;
     const QString oldTopStyle = m_topStyle;
@@ -582,6 +598,8 @@ void ThemeManager::reloadFromDisk()
         emit autoSpacesChanged();
     if (m_desktopClock != oldDesktopClock)
         emit desktopClockChanged();
+    if (m_airiAvatar != oldAiriAvatar)
+        emit airiAvatarChanged();
 
     if (m_bottomStyle != oldBottomStyle)
         emit bottomStyleChanged();
@@ -680,6 +698,7 @@ void ThemeManager::loadSettings()
     m_autoHideBars = settings.value(QStringLiteral("desktop/autoHideBars"), true).toBool();
     m_autoSpaces = settings.value(QStringLiteral("desktop/autoSpaces"), true).toBool();
     m_desktopClock = settings.value(QStringLiteral("desktop/clock"), true).toBool();
+    m_airiAvatar = settings.value(QStringLiteral("airi/avatar"), true).toBool();
     m_bottomStyle = knownValue(settings.value(QStringLiteral("desktop/bottom")).toString(), bottomStyles);
     m_topStyle = knownValue(settings.value(QStringLiteral("desktop/top")).toString(), topStyles);
     m_allScreens = settings.value(QStringLiteral("desktop/allScreens"), true).toBool();

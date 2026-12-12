@@ -23,6 +23,8 @@ Item {
     // Un tour demandé (« /danse ») : "dance", "party", "spin", "jump",
     // "wave", "love", "sleep", "hide", ou rien
     property string trick: ""
+    // Les yeux fermés par politesse (un mot de passe qu'on tape)
+    property bool shy: false
 
     implicitWidth: 200
     implicitHeight: 195
@@ -434,7 +436,7 @@ Item {
                     // Ouverts
                     Item {
                         width: 400; height: 390
-                        visible: !robot.happy && !robot.asleep && !robot.failed
+                        visible: !robot.happy && !robot.asleep && !robot.failed && !robot.shy
                         transform: Scale { origin.x: 200; origin.y: 139; yScale: robot.blink }
                         FlatPart { d: stage.ellipse(164, 139, 15, 24); fill: "#40b6f5ff" }
                         FlatPart { d: stage.ellipse(236, 139, 15, 24); fill: "#40b6f5ff" }
@@ -444,13 +446,13 @@ Item {
                     // Content : deux arcs vers le haut
                     Item {
                         width: 400; height: 390
-                        visible: robot.happy
+                        visible: robot.happy && !robot.shy
                         FlatPart { d: "M148 146 Q164 120 180 146 M220 146 Q236 120 252 146"; line: "#b6f5ff"; lineWidth: 7 }
                     }
                     // Endormie : paupières fermées
                     Item {
                         width: 400; height: 390
-                        visible: robot.asleep
+                        visible: robot.asleep || robot.shy
                         FlatPart { d: "M148 143 Q164 155 180 143 M220 143 Q236 155 252 143"; line: "#b6f5ff"; lineWidth: 5 }
                     }
                     // Erreur : deux croix

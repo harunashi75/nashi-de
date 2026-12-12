@@ -193,11 +193,11 @@ QString Installer::usernameProblem(const QString &name) const
 {
     const QString code = InstallLogic::usernameProblem(name, m_takenNames);
     if (code == u"empty")
-        return tr("Choisissez un nom d’utilisateur.");
+        return tr("Choisis un nom d’utilisateur.");
     if (code == u"long")
         return tr("32 caractères au plus.");
     if (code == u"start")
-        return tr("Commencez par une lettre minuscule.");
+        return tr("Commence par une lettre minuscule.");
     if (code == u"characters")
         return tr("Lettres minuscules sans accent, chiffres, « - » et « _ » seulement.");
     if (code == u"taken")
@@ -209,7 +209,7 @@ QString Installer::hostnameProblem(const QString &name) const
 {
     const QString code = InstallLogic::hostnameProblem(name);
     if (code == u"empty")
-        return tr("Choisissez un nom pour l’ordinateur.");
+        return tr("Choisis un nom pour l’ordinateur.");
     if (code == u"characters")
         return tr("Lettres minuscules sans accent, chiffres et « - » seulement, sans « - » au début ni à la fin.");
     return {};

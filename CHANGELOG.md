@@ -6,6 +6,9 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **A new installer, with Airi as your guide**: one question at a time over
+  Nashi Flow, a disk erase that needs a held button, and Airi in her ring of
+  energy while the system is copied.
 - **Airi's tricks**: type / in the Ask bar to make her dance, party, spin,
   jump, hide, flip a coin or roll a die.
 - **Nashi Flow follows the accent colour**, animated or still.

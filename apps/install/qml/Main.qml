@@ -8,17 +8,18 @@ import NashiKit
 import NashiInstall
 
 // nashi-install : installe Nashi OS sur un disque entier depuis la clé
-// live. Langue, clavier, fuseau, disque et compte se choisissent étape
-// par étape ; rien n'est écrit sur le disque avant « Installer ».
+// live. Airi accompagne : elle pose une question à la fois (langue,
+// clavier, heure, disque, compte), raconte l'installation et fête la fin.
+// Rien n'est écrit sur le disque avant d'avoir maintenu « Installer ».
 NWindow {
     id: window
 
     title: qsTr("Installer Nashi OS")
     iconSource: "qrc:/nashi/icons/org.nashi.Install.svg"
-    width: 820
-    height: 620
-    minimumWidth: 600
-    minimumHeight: 520
+    width: 1120
+    height: 740
+    minimumWidth: 780
+    minimumHeight: 600
     visible: true
 
     // Étapes : 0 langue, 1 clavier, 2 fuseau, 3 disque, 4 compte,
@@ -40,6 +41,78 @@ NWindow {
     property string password: ""
     property string confirmation: ""
     property bool autologin: false
+
+    readonly property bool cinema: step >= installStep
+    readonly property bool failed: step === installStep && Installer.errorCode !== ""
+    // Elle détourne le regard pendant qu'on tape un mot de passe
+    property bool secretTyping: false
+
+    readonly property var stepNames: [qsTr("Langue"), qsTr("Clavier"), qsTr("Heure"),
+        qsTr("Disque"), qsTr("Toi"), qsTr("Départ")]
+
+    // Ce qu'Airi dit à chaque étape : une phrase, puis une précision
+    readonly property string headline: {
+        switch (step) {
+        case 0: return qsTr("Salut, moi c’est Airi !")
+        case 1: return qsTr("Quel clavier as-tu sous les doigts ?")
+        case 2: return qsTr("Tu es où dans le monde ?")
+        case 3: return qsTr("Où est-ce que je m’installe ?")
+        case 4: return fullName.trim() === "" ? qsTr("Et toi, comment tu t’appelles ?")
+                                              : qsTr("Enchantée, %1 !").arg(fullName.trim().split(" ")[0])
+        case 5: return qsTr("On y va ?")
+        case 6: return failed ? qsTr("Aïe… l’installation s’est arrêtée") : stepLabel(Installer.step)
+        default: return qsTr("C’est fait, Nashi OS est installé !")
+        }
+    }
+    readonly property string detail: {
+        switch (step) {
+        case 0: return qsTr("Je t’accompagne pendant toute l’installation. Dans quelle langue on se parle ?")
+        case 1: return qsTr("Ce sera celui de l’écran de connexion et de ta session.")
+        case 2: return qsTr("Choisis une ville proche : je réglerai l’heure.")
+        case 3: return qsTr("Je prends tout le disque choisi : ce qu’il contient sera effacé.")
+        case 4: return secretTyping ? qsTr("Je ne regarde pas, promis.")
+                                    : qsTr("Ton compte ouvre la session et administre l’ordinateur.")
+        case 5: return qsTr("Relis bien. Rien n’a encore été modifié sur l’ordinateur.")
+        case 6: return failed ? errorText(Installer.errorCode)
+                              : qsTr("Quelques minutes. Garde l’ordinateur branché.")
+        default: return qsTr("Redémarre, puis retire la clé quand l’écran s’éteint. On se retrouve à l’écran de connexion.")
+        }
+    }
+
+    // La part du travail déjà faite : la copie en occupe l'essentiel
+    readonly property real share: {
+        if (step > installStep)
+            return 1
+        const order = ["check", "partition", "format", "copy", "system", "user", "boot", "finish"]
+        const index = order.indexOf(Installer.step)
+        if (index < 3)
+            return Math.max(0, index) * 0.02
+        if (index === 3)
+            return 0.06 + Installer.progress / 100 * 0.70
+        return 0.76 + (index - 4) * 0.06
+    }
+
+    // Pendant la copie : quelques mots sur ce qui attend
+    readonly property var tips: [
+        qsTr("Écris dans la barre « Demande » ce que tu veux : « ouvre le terminal », « accent soleil »…"),
+        qsTr("Tape / dans la barre : je connais quelques tours."),
+        qsTr("Une clé USB ? Demande-moi « éjecte la clé »."),
+        qsTr("Tes notifications, c’est moi qui te les dirai."),
+        qsTr("Change la couleur d’accent : le fond d’écran la suit.")
+    ]
+    property int tip: 0
+    Timer {
+        interval: 7000
+        repeat: true
+        running: window.step === window.installStep && !window.failed
+        onTriggered: window.tip = (window.tip + 1) % window.tips.length
+    }
+
+    // Une petite joie à chaque étape franchie
+    Timer {
+        id: cheer
+        interval: 900
+    }
 
     readonly property var selectedDisk: Installer.disks.find(entry => entry.path === disk)
     readonly property string usernameProblem: Installer.usernameProblem(username)
@@ -76,7 +149,7 @@ NWindow {
         case "format": return qsTr("Formatage…")
         case "copy": return qsTr("Copie du système…")
         case "system": return qsTr("Configuration du système…")
-        case "user": return qsTr("Création de votre compte…")
+        case "user": return qsTr("Création de ton compte…")
         case "boot": return qsTr("Installation du démarrage…")
         case "finish": return qsTr("Finalisation…")
         default: return qsTr("Préparation…")
@@ -87,18 +160,21 @@ NWindow {
         switch (code) {
         case "auth": return qsTr("L’autorisation a été refusée : rien n’a été modifié.")
         case "notlive": return qsTr("L’installation se lance seulement depuis la clé Nashi OS.")
-        case "notuefi": return qsTr("Cet ordinateur a démarré en mode BIOS. Nashi OS demande un démarrage UEFI : activez-le dans les réglages du microprogramme, puis redémarrez sur la clé.")
-        case "livedisk": return qsTr("Ce disque contient la clé Nashi OS : choisissez-en un autre.")
-        case "mounted": return qsTr("Ce disque est en cours d’utilisation : choisissez-en un autre.")
+        case "notuefi": return qsTr("Cet ordinateur a démarré en mode BIOS. Nashi OS demande un démarrage UEFI : active-le dans les réglages du microprogramme, puis redémarre sur la clé.")
+        case "livedisk": return qsTr("Ce disque contient la clé Nashi OS : choisis-en un autre.")
+        case "mounted": return qsTr("Ce disque est en cours d’utilisation : choisis-en un autre.")
         case "small": return qsTr("Ce disque est trop petit : il faut au moins 20 Go.")
         case "disk": return qsTr("Ce disque n’est plus disponible.")
         case "source":
-        case "tools": return qsTr("La clé Nashi OS est incomplète : recréez-la à partir de l’image.")
+        case "tools": return qsTr("La clé Nashi OS est incomplète : recrée-la à partir de l’image.")
         default: return qsTr("L’installation n’a pas abouti.")
         }
     }
 
     onStepChanged: {
+        secretTyping = false
+        if (step > 0 && step < installStep)
+            cheer.restart()
         if (step === 0)
             languageList.showCurrent()
         else if (step === 1)
@@ -125,21 +201,165 @@ NWindow {
         }
     }
 
+    // Nashi Flow, aux couleurs de l'accent
+    NWallpaper {
+        anchors.fill: parent
+        light: !Theme.darkMode
+    }
+
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: window.contentMargin
         anchors.topMargin: 6
-        spacing: 14
+        spacing: 16
 
-        StackLayout {
+        // Le chemin : les étapes passées se rouvrent d'un clic
+        Row {
+            Layout.alignment: Qt.AlignHCenter
+            spacing: 6
+            visible: !window.cinema
+
+            Repeater {
+                model: window.stepNames
+
+                Rectangle {
+                    id: chip
+
+                    required property string modelData
+                    required property int index
+                    readonly property bool current: index === window.step
+                    readonly property bool done: index < window.step
+
+                    width: chipText.implicitWidth + 24
+                    height: 30
+                    radius: 15
+                    color: current ? Theme.accentColor
+                        : chipHover.hovered && done ? Theme.surfaceHoverColor : Theme.glassColor
+                    border.width: 1
+                    border.color: done ? Qt.alpha(Theme.accentColor, 0.6) : Theme.hairlineColor
+
+                    Accessible.role: Accessible.PageTab
+                    Accessible.name: modelData
+
+                    Behavior on color { ColorAnimation { duration: Theme.motionFast } }
+
+                    Text {
+                        id: chipText
+
+                        anchors.centerIn: parent
+                        text: chip.done ? "✓ " + chip.modelData : chip.modelData
+                        color: chip.current ? Theme.inkColor : chip.done ? Theme.textColor : Theme.mutedTextColor
+                        font.pixelSize: 12
+                        font.weight: chip.current ? Font.DemiBold : Font.Normal
+                    }
+
+                    HoverHandler {
+                        id: chipHover
+                        enabled: chip.done
+                        cursorShape: Qt.PointingHandCursor
+                    }
+                    TapHandler {
+                        enabled: chip.done
+                        onTapped: window.step = chip.index
+                    }
+                }
+            }
+        }
+
+        // Les questions : Airi à gauche, la réponse à droite
+        RowLayout {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            currentIndex: window.step
+            visible: !window.cinema
+            spacing: 22
+
+            Item {
+                Layout.preferredWidth: Math.min(340, window.width * 0.32)
+                Layout.fillHeight: true
+
+                Rectangle {
+                    id: speech
+
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.bottom: guide.top
+                    anchors.bottomMargin: 14
+                    height: speechColumn.implicitHeight + 32
+                    radius: Theme.radiusLarge
+                    color: Theme.glassColor
+                    border.width: 1
+                    border.color: Qt.alpha(Theme.accentColor, 0.35)
+
+                    // La pointe de la bulle
+                    Rectangle {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        anchors.verticalCenter: parent.bottom
+                        width: 14
+                        height: 14
+                        rotation: 45
+                        color: parent.color
+                    }
+
+                    ColumnLayout {
+                        id: speechColumn
+
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.top: parent.top
+                        anchors.margins: 16
+                        spacing: 8
+
+                        Text {
+                            Layout.fillWidth: true
+                            textFormat: Text.PlainText
+                            text: window.headline
+                            color: Theme.textColor
+                            font.pixelSize: 21
+                            font.weight: Font.Bold
+                            font.letterSpacing: -0.5
+                            wrapMode: Text.WordWrap
+                        }
+                        Text {
+                            Layout.fillWidth: true
+                            textFormat: Text.PlainText
+                            text: window.detail
+                            color: Theme.mutedTextColor
+                            font.pixelSize: 13
+                            lineHeight: 1.2
+                            wrapMode: Text.WordWrap
+                        }
+                    }
+                }
+
+                NAiri {
+                    id: guide
+
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.bottom: parent.bottom
+                    width: Math.min(230, parent.width * 0.8, parent.height * 0.42)
+                    animated: !Theme.reduceMotion
+                    shy: window.secretTyping
+                    mood: cheer.running || window.step === 0 ? "happy"
+                        : window.step === 3 ? "thinking" : "listening"
+                }
+            }
+
+            Rectangle {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                radius: Theme.radiusXLarge
+                color: Theme.glassColor
+                border.width: 1
+                border.color: Theme.hairlineColor
+
+                StackLayout {
+                    anchors.fill: parent
+                    anchors.margins: 18
+                    currentIndex: Math.min(window.step, window.summaryStep)
 
             // 0. Langue
-            StepPage {
-                title: qsTr("Bienvenue dans Nashi OS")
-                subtitle: qsTr("Choisissez la langue de l’installation et du système.")
+            ColumnLayout {
+                spacing: 10
 
                 ChoiceList {
                     id: languageList
@@ -154,9 +374,8 @@ NWindow {
             }
 
             // 1. Clavier
-            StepPage {
-                title: qsTr("Clavier")
-                subtitle: qsTr("La disposition de votre clavier, pour l’écran de connexion et votre session.")
+            ColumnLayout {
+                spacing: 10
 
                 ChoiceList {
                     id: layoutList
@@ -197,9 +416,8 @@ NWindow {
             }
 
             // 2. Fuseau horaire
-            StepPage {
-                title: qsTr("Fuseau horaire")
-                subtitle: qsTr("Recherchez une ville proche de chez vous.")
+            ColumnLayout {
+                spacing: 10
 
                 ChoiceList {
                     id: timezoneList
@@ -214,9 +432,8 @@ NWindow {
             }
 
             // 3. Disque
-            StepPage {
-                title: qsTr("Disque")
-                subtitle: qsTr("Nashi OS occupera tout le disque choisi : tout son contenu sera effacé.")
+            ColumnLayout {
+                spacing: 10
 
                 Repeater {
                     model: Installer.disks
@@ -228,59 +445,90 @@ NWindow {
                         readonly property bool selected: modelData.path === window.disk
 
                         Layout.fillWidth: true
-                        implicitHeight: diskColumn.implicitHeight + 24
+                        implicitHeight: 74
                         radius: Theme.radiusMedium
                         color: selected ? Theme.accentSoftColor
                             : diskHover.hovered && modelData.usable ? Theme.surfaceHoverColor : Theme.cardColor
-                        border.width: selected ? 2 : 0
+                        border.width: selected || activeFocus ? 2 : 0
                         border.color: Theme.accentColor
                         opacity: modelData.usable ? 1 : Theme.disabledOpacity
+                        activeFocusOnTab: modelData.usable
 
                         Accessible.role: Accessible.RadioButton
                         Accessible.name: window.diskLabel(modelData)
                         Accessible.checkable: true
                         Accessible.checked: selected
 
-                        ColumnLayout {
-                            id: diskColumn
+                        Keys.onSpacePressed: window.disk = modelData.path
+                        Keys.onReturnPressed: window.disk = modelData.path
 
-                            anchors.left: parent.left
-                            anchors.right: parent.right
-                            anchors.verticalCenter: parent.verticalCenter
-                            anchors.margins: 16
-                            spacing: 2
+                        RowLayout {
+                            anchors.fill: parent
+                            anchors.leftMargin: 18
+                            anchors.rightMargin: 18
+                            spacing: 14
 
-                            Text {
+                            // Le voyant du disque
+                            Rectangle {
+                                implicitWidth: 22
+                                implicitHeight: 22
+                                radius: 11
+                                color: "transparent"
+                                border.width: 2
+                                border.color: diskRow.selected ? Theme.accentColor : Theme.mutedTextColor
+
+                                Rectangle {
+                                    anchors.centerIn: parent
+                                    width: 10
+                                    height: 10
+                                    radius: 5
+                                    color: Theme.accentColor
+                                    visible: diskRow.selected
+                                }
+                            }
+
+                            ColumnLayout {
                                 Layout.fillWidth: true
-                                textFormat: Text.PlainText
-                                text: window.diskLabel(diskRow.modelData)
-                                color: Theme.textColor
-                                font.pixelSize: 14
-                                font.weight: Font.DemiBold
-                                elide: Text.ElideRight
+                                spacing: 2
+
+                                Text {
+                                    Layout.fillWidth: true
+                                    textFormat: Text.PlainText
+                                    text: diskRow.modelData.model !== "" ? diskRow.modelData.model : diskRow.modelData.path
+                                    color: Theme.textColor
+                                    font.pixelSize: 15
+                                    font.weight: Font.DemiBold
+                                    elide: Text.ElideRight
+                                }
+                                Text {
+                                    Layout.fillWidth: true
+                                    textFormat: Text.PlainText
+                                    text: {
+                                        const entry = diskRow.modelData
+                                        const parts = [entry.path]
+                                        if (entry.transport !== "")
+                                            parts.push(entry.transport.toUpperCase())
+                                        if (entry.live)
+                                            parts.push(qsTr("clé Nashi OS"))
+                                        else if (entry.inUse)
+                                            parts.push(qsTr("en cours d’utilisation"))
+                                        else if (entry.tooSmall)
+                                            parts.push(qsTr("trop petit (20 Go au moins)"))
+                                        else if (entry.removable)
+                                            parts.push(qsTr("amovible"))
+                                        return parts.join(" · ")
+                                    }
+                                    color: Theme.mutedTextColor
+                                    font.pixelSize: 12
+                                    elide: Text.ElideRight
+                                }
                             }
 
                             Text {
-                                Layout.fillWidth: true
-                                textFormat: Text.PlainText
-                                text: {
-                                    const entry = diskRow.modelData
-                                    const parts = [entry.path]
-                                    if (entry.transport !== "")
-                                        parts.push(entry.transport.toUpperCase())
-                                    if (entry.live)
-                                        parts.push(qsTr("clé Nashi OS"))
-                                    else if (entry.inUse)
-                                        parts.push(qsTr("en cours d’utilisation"))
-                                    else if (entry.tooSmall)
-                                        parts.push(qsTr("trop petit (20 Go au moins)"))
-                                    else if (entry.removable)
-                                        parts.push(qsTr("amovible"))
-                                    return parts.join(" · ")
-                                }
-                                color: Theme.mutedTextColor
-                                font.pixelSize: 12
-                                elide: Text.ElideRight
+                                text: diskRow.modelData.sizeLabel
+                                color: Theme.textColor
+                                font.pixelSize: 20
+                                font.weight: Font.Light
                             }
                         }
 
@@ -309,110 +557,118 @@ NWindow {
             }
 
             // 4. Compte
-            StepPage {
-                title: qsTr("Votre compte")
-                subtitle: qsTr("Il sert à ouvrir la session et à administrer l’ordinateur.")
+            ColumnLayout {
+                spacing: 6
 
-                GridLayout {
+                component FieldLabel: Text {
+                    Layout.topMargin: 6
+                    color: Theme.mutedTextColor
+                    font.pixelSize: 12
+                }
+                component Problem: Text {
                     Layout.fillWidth: true
-                    columns: 2
-                    columnSpacing: 14
-                    rowSpacing: 8
+                    visible: text !== ""
+                    color: Theme.dangerColor
+                    font.pixelSize: 12
+                    wrapMode: Text.WordWrap
+                }
 
-                    component FieldLabel: Text {
-                        Layout.alignment: Qt.AlignVCenter
-                        color: Theme.textColor
-                        font.pixelSize: 13
-                    }
-
-                    // Message sous un champ : une cellule vide le décale dans
-                    // la colonne des champs
-                    component Problem: Text {
-                        Layout.fillWidth: true
-                        Layout.topMargin: -4
-                        visible: text !== ""
-                        color: Theme.dangerColor
-                        font.pixelSize: 12
-                        wrapMode: Text.WordWrap
-                    }
-
-                    FieldLabel { text: qsTr("Nom complet") }
-                    NTextField {
-                        Layout.fillWidth: true
-                        text: window.fullName
-                        placeholderText: qsTr("Ex. Camille Martin")
-                        Accessible.name: qsTr("Nom complet")
-                        onTextEdited: {
-                            window.fullName = text
-                            if (!window.usernameEdited)
-                                window.username = Installer.suggestUsername(text)
-                            if (!window.hostnameEdited)
-                                window.hostname = Installer.suggestHostname(window.username)
-                        }
-                    }
-
-                    FieldLabel { text: qsTr("Nom d’utilisateur") }
-                    NTextField {
-                        Layout.fillWidth: true
-                        text: window.username
-                        Accessible.name: qsTr("Nom d’utilisateur")
-                        onTextEdited: {
-                            window.username = text
-                            window.usernameEdited = true
-                            if (!window.hostnameEdited)
-                                window.hostname = Installer.suggestHostname(text)
-                        }
-                    }
-                    Item { visible: usernameMessage.visible }
-                    Problem {
-                        id: usernameMessage
-                        text: window.username !== "" ? window.usernameProblem : ""
-                    }
-
-                    FieldLabel { text: qsTr("Mot de passe") }
-                    NTextField {
-                        Layout.fillWidth: true
-                        echoMode: TextInput.Password
-                        text: window.password
-                        Accessible.name: qsTr("Mot de passe")
-                        onTextEdited: window.password = text
-                    }
-
-                    FieldLabel { text: qsTr("Confirmer") }
-                    NTextField {
-                        Layout.fillWidth: true
-                        echoMode: TextInput.Password
-                        text: window.confirmation
-                        Accessible.name: qsTr("Confirmer le mot de passe")
-                        onTextEdited: window.confirmation = text
-                    }
-                    Item { visible: passwordMessage.visible }
-                    Problem {
-                        id: passwordMessage
-                        text: window.confirmation !== "" && !window.passwordsMatch
-                            ? qsTr("Les deux mots de passe sont différents.") : ""
-                    }
-
-                    FieldLabel { text: qsTr("Nom de l’ordinateur") }
-                    NTextField {
-                        Layout.fillWidth: true
-                        text: window.hostname
-                        Accessible.name: qsTr("Nom de l’ordinateur")
-                        onTextEdited: {
-                            window.hostname = text
-                            window.hostnameEdited = true
-                        }
-                    }
-                    Item { visible: hostnameMessage.visible }
-                    Problem {
-                        id: hostnameMessage
-                        text: window.hostname !== "" ? window.hostnameProblem : ""
+                FieldLabel { text: qsTr("Nom complet") }
+                NTextField {
+                    Layout.fillWidth: true
+                    text: window.fullName
+                    placeholderText: qsTr("Ex. Camille Martin")
+                    Accessible.name: qsTr("Nom complet")
+                    onTextEdited: {
+                        window.fullName = text
+                        if (!window.usernameEdited)
+                            window.username = Installer.suggestUsername(text)
+                        if (!window.hostnameEdited)
+                            window.hostname = Installer.suggestHostname(window.username)
                     }
                 }
 
                 RowLayout {
                     Layout.fillWidth: true
-                    Layout.topMargin: 6
+                    spacing: 12
+                    uniformCellSizes: true
+
+                    ColumnLayout {
+                        Layout.alignment: Qt.AlignTop
+                        spacing: 6
+
+                        FieldLabel { text: qsTr("Nom d’utilisateur") }
+                        NTextField {
+                            Layout.fillWidth: true
+                            text: window.username
+                            Accessible.name: qsTr("Nom d’utilisateur")
+                            onTextEdited: {
+                                window.username = text
+                                window.usernameEdited = true
+                                if (!window.hostnameEdited)
+                                    window.hostname = Installer.suggestHostname(text)
+                            }
+                        }
+                        Problem { text: window.username !== "" ? window.usernameProblem : "" }
+                    }
+                    ColumnLayout {
+                        Layout.alignment: Qt.AlignTop
+                        spacing: 6
+
+                        FieldLabel { text: qsTr("Nom de l’ordinateur") }
+                        NTextField {
+                            Layout.fillWidth: true
+                            text: window.hostname
+                            Accessible.name: qsTr("Nom de l’ordinateur")
+                            onTextEdited: {
+                                window.hostname = text
+                                window.hostnameEdited = true
+                            }
+                        }
+                        Problem { text: window.hostname !== "" ? window.hostnameProblem : "" }
+                    }
+                }
+
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 12
+                    uniformCellSizes: true
+
+                    ColumnLayout {
+                        spacing: 6
+
+                        FieldLabel { text: qsTr("Mot de passe") }
+                        NTextField {
+                            Layout.fillWidth: true
+                            echoMode: TextInput.Password
+                            text: window.password
+                            Accessible.name: qsTr("Mot de passe")
+                            onTextEdited: window.password = text
+                            onActiveFocusChanged: window.secretTyping = activeFocus
+                        }
+                    }
+                    ColumnLayout {
+                        spacing: 6
+
+                        FieldLabel { text: qsTr("Confirmer") }
+                        NTextField {
+                            Layout.fillWidth: true
+                            echoMode: TextInput.Password
+                            text: window.confirmation
+                            Accessible.name: qsTr("Confirmer le mot de passe")
+                            onTextEdited: window.confirmation = text
+                            onActiveFocusChanged: window.secretTyping = activeFocus
+                        }
+                    }
+                }
+                Problem {
+                    text: window.confirmation !== "" && !window.passwordsMatch
+                        ? qsTr("Les deux mots de passe sont différents.") : ""
+                }
+
+                RowLayout {
+                    Layout.fillWidth: true
+                    Layout.topMargin: 10
                     spacing: 12
 
                     ColumnLayout {
@@ -444,9 +700,8 @@ NWindow {
             }
 
             // 5. Résumé
-            StepPage {
-                title: qsTr("Prêt à installer")
-                subtitle: qsTr("Vérifiez vos choix. Rien n’a encore été modifié sur l’ordinateur.")
+            ColumnLayout {
+                spacing: 10
 
                 NCard {
                     Layout.fillWidth: true
@@ -531,85 +786,178 @@ NWindow {
 
                 Item { Layout.fillHeight: true }
             }
+                }
+            }
+        }
 
-            // 6. Installation
-            StepPage {
-                title: Installer.errorCode !== "" ? qsTr("L’installation s’est arrêtée")
-                                                 : qsTr("Installation de Nashi OS")
-                subtitle: Installer.errorCode !== ""
-                    ? window.errorText(Installer.errorCode)
-                    : qsTr("Cela prend quelques minutes. Gardez l’ordinateur branché.")
+        // L'installation puis la fin : Airi au milieu de son souffle
+        Item {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            visible: window.cinema
+            clip: true
 
-                Item { Layout.fillHeight: true }
+            Item {
+                id: stage
+
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.top: parent.top
+                anchors.bottom: words.top
+                width: parent.width
+
+                readonly property real ring: Math.min(width, height)
+
+                AiriEnergy {
+                    anchors.centerIn: parent
+                    width: stage.ring
+                    height: width
+                    visible: !window.failed
+                    accent: Theme.accentColor
+                    NumberAnimation on time {
+                        from: 0
+                        to: 1
+                        duration: 3840
+                        loops: Animation.Infinite
+                        running: window.cinema && !Theme.reduceMotion
+                    }
+                    NumberAnimation on turn {
+                        from: 0
+                        to: 1
+                        duration: 8400
+                        loops: Animation.Infinite
+                        running: window.cinema && !Theme.reduceMotion
+                    }
+                }
+
+                NAiri {
+                    anchors.centerIn: parent
+                    width: stage.ring * 0.42
+                    animated: !Theme.reduceMotion
+                    mood: window.failed ? "error" : window.step > window.installStep ? "happy" : "thinking"
+                    trick: window.step > window.installStep ? "party" : ""
+                }
+            }
+
+            // La fête : des confettis
+            Repeater {
+                model: window.step > window.installStep && !Theme.reduceMotion ? 60 : 0
+
+                Rectangle {
+                    id: confetti
+
+                    required property int index
+                    readonly property real start: Math.random()
+                    property real fall: 0
+
+                    x: start * parent.width + Math.sin(fall * 9 + index) * 18
+                    y: -20 + fall * (parent.height + 20)
+                    width: 8
+                    height: 12
+                    radius: 2
+                    rotation: fall * 720 + index * 37
+                    color: ["#c5b5ff", "#a8e6c4", "#ffb5c7", "#a9d4ff", "#f6d08b"][index % 5]
+
+                    SequentialAnimation on fall {
+                        loops: Animation.Infinite
+                        PauseAnimation { duration: (confetti.index * 137) % 2500 }
+                        NumberAnimation { from: 0; to: 1; duration: 2400 + (confetti.index * 53) % 1600 }
+                    }
+                }
+            }
+
+            ColumnLayout {
+                id: words
+
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.bottom: parent.bottom
+                width: Math.min(640, parent.width)
+                spacing: 8
 
                 Text {
                     Layout.fillWidth: true
-                    visible: Installer.errorCode === ""
-                    text: window.stepLabel(Installer.step)
+                    horizontalAlignment: Text.AlignHCenter
+                    textFormat: Text.PlainText
+                    text: window.headline
                     color: Theme.textColor
-                    font.pixelSize: 15
-                    font.weight: Font.DemiBold
+                    font.pixelSize: 24
+                    font.weight: Font.Bold
+                    font.letterSpacing: -0.5
+                    wrapMode: Text.WordWrap
+                }
+                Text {
+                    Layout.fillWidth: true
+                    horizontalAlignment: Text.AlignHCenter
+                    textFormat: Text.PlainText
+                    text: window.detail
+                    color: Theme.mutedTextColor
+                    font.pixelSize: 13
+                    wrapMode: Text.WordWrap
                 }
 
                 // Barre : la copie occupe l'essentiel du temps
-                Rectangle {
+                RowLayout {
                     Layout.fillWidth: true
-                    visible: Installer.errorCode === ""
-                    implicitHeight: 10
-                    radius: 5
-                    color: Theme.hairlineColor
-
-                    readonly property real share: {
-                        const order = ["check", "partition", "format", "copy", "system", "user", "boot", "finish"]
-                        const index = order.indexOf(Installer.step)
-                        if (index < 3)
-                            return Math.max(0, index) * 0.02
-                        if (index === 3)
-                            return 0.06 + Installer.progress / 100 * 0.70
-                        return 0.76 + (index - 4) * 0.06
-                    }
+                    Layout.topMargin: 6
+                    visible: window.step === window.installStep && !window.failed
+                    spacing: 12
 
                     Rectangle {
-                        width: parent.width * parent.share
-                        height: parent.height
-                        radius: parent.radius
-                        color: Theme.accentColor
+                        Layout.fillWidth: true
+                        implicitHeight: 10
+                        radius: 5
+                        color: Theme.hairlineColor
 
-                        Behavior on width {
-                            NumberAnimation { duration: Theme.motionNormal }
+                        Rectangle {
+                            width: parent.width * window.share
+                            height: parent.height
+                            radius: parent.radius
+                            color: Theme.accentColor
+
+                            Behavior on width {
+                                NumberAnimation { duration: Theme.motionNormal }
+                            }
                         }
+                    }
+                    Text {
+                        text: qsTr("%1 %").arg(Math.round(window.share * 100))
+                        color: Theme.textColor
+                        font.pixelSize: 13
+                        font.weight: Font.DemiBold
                     }
                 }
 
                 Text {
                     Layout.fillWidth: true
-                    visible: Installer.errorCode !== ""
+                    Layout.topMargin: 8
+                    horizontalAlignment: Text.AlignHCenter
+                    visible: window.step === window.installStep && !window.failed
                     textFormat: Text.PlainText
-                    text: Installer.errorDetail !== "" ? qsTr("Détail : %1").arg(Installer.errorDetail) : ""
-                    color: Theme.mutedTextColor
-                    font.pixelSize: 12
+                    text: "💡 " + window.tips[window.tip]
+                    color: Theme.accentTextColor
+                    font.pixelSize: 13
                     wrapMode: Text.WordWrap
                 }
 
                 Text {
                     Layout.fillWidth: true
-                    visible: Installer.errorCode !== "" && Installer.errorCode !== "auth"
+                    horizontalAlignment: Text.AlignHCenter
+                    visible: window.failed && Installer.errorDetail !== ""
+                    textFormat: Text.PlainText
+                    text: qsTr("Détail : %1").arg(Installer.errorDetail)
+                    color: Theme.mutedTextColor
+                    font.pixelSize: 12
+                    wrapMode: Text.WordWrap
+                }
+                Text {
+                    Layout.fillWidth: true
+                    horizontalAlignment: Text.AlignHCenter
+                    visible: window.failed && Installer.errorCode !== "auth"
                     textFormat: Text.PlainText
                     text: qsTr("Le journal complet est dans %1.").arg(Installer.logPath)
                     color: Theme.mutedTextColor
                     font.pixelSize: 12
                     wrapMode: Text.WordWrap
                 }
-
-                Item { Layout.fillHeight: true }
-            }
-
-            // 7. Fin
-            StepPage {
-                title: qsTr("Nashi OS est installé")
-                subtitle: qsTr("Redémarrez, puis retirez la clé quand l’écran s’éteint. Vous retrouverez votre compte à l’écran de connexion.")
-
-                Item { Layout.fillHeight: true }
             }
         }
 
@@ -617,38 +965,13 @@ NWindow {
             Layout.fillWidth: true
             spacing: 8
 
-            // Avancement dans les étapes de choix
-            Row {
-                spacing: 6
-                visible: window.step <= window.summaryStep
-                Layout.alignment: Qt.AlignVCenter
-
-                Repeater {
-                    model: window.summaryStep + 1
-
-                    Rectangle {
-                        required property int index
-
-                        width: index === window.step ? 22 : 8
-                        height: 8
-                        radius: 4
-                        color: index === window.step ? Theme.accentColor : Theme.hairlineColor
-
-                        Behavior on width {
-                            NumberAnimation { duration: Theme.motionFast }
-                        }
-                    }
-                }
+            NButton {
+                visible: (window.step > 0 && window.step <= window.summaryStep) || window.failed
+                text: qsTr("Retour")
+                onClicked: window.step = window.failed ? window.summaryStep : window.step - 1
             }
 
             Item { Layout.fillWidth: true }
-
-            NButton {
-                visible: (window.step > 0 && window.step <= window.summaryStep)
-                    || (window.step === window.installStep && Installer.errorCode !== "")
-                text: qsTr("Retour")
-                onClicked: window.step = window.step === window.installStep ? window.summaryStep : window.step - 1
-            }
 
             NButton {
                 visible: window.step < window.summaryStep
@@ -658,11 +981,10 @@ NWindow {
                 onClicked: window.step += 1
             }
 
-            NButton {
+            HoldButton {
                 visible: window.step === window.summaryStep
-                primary: true
-                text: qsTr("Installer")
-                onClicked: {
+                text: qsTr("Maintiens pour effacer et installer")
+                onTriggered: {
                     window.step = window.installStep
                     Installer.start({
                         disk: window.disk,

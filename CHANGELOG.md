@@ -6,6 +6,8 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Airi's tricks**: type / in the Ask bar to make her dance, party, spin,
+  jump, hide, flip a coin or roll a die.
 - **Nashi Flow follows the accent colour**, animated or still.
 - **Disks and USB drives in the Ask bar**: free space, the list of disks, and
   safe ejection, with a notification once the drive can be removed.

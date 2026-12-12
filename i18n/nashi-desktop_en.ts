@@ -245,366 +245,416 @@
         <translation type="vanished">Ask Airi: %1</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="88"/>
-        <location filename="../ui/AskBar.qml" line="149"/>
+        <location filename="../ui/AskBar.qml" line="116"/>
+        <location filename="../ui/AskBar.qml" line="177"/>
         <source>Verrouiller l’écran</source>
         <translation>Lock screen</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="88"/>
-        <location filename="../ui/AskBar.qml" line="89"/>
-        <location filename="../ui/AskBar.qml" line="90"/>
-        <location filename="../ui/AskBar.qml" line="91"/>
-        <location filename="../ui/AskBar.qml" line="92"/>
-        <location filename="../ui/AskBar.qml" line="93"/>
+        <location filename="../ui/AskBar.qml" line="116"/>
+        <location filename="../ui/AskBar.qml" line="117"/>
+        <location filename="../ui/AskBar.qml" line="118"/>
+        <location filename="../ui/AskBar.qml" line="119"/>
+        <location filename="../ui/AskBar.qml" line="120"/>
+        <location filename="../ui/AskBar.qml" line="121"/>
         <source>Session</source>
         <translation>Session</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="89"/>
-        <location filename="../ui/AskBar.qml" line="150"/>
+        <location filename="../ui/AskBar.qml" line="117"/>
+        <location filename="../ui/AskBar.qml" line="178"/>
         <source>Mettre en veille</source>
         <translation>Sleep</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="90"/>
+        <location filename="../ui/AskBar.qml" line="118"/>
         <source>Hiberner</source>
         <translation>Hibernate</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="91"/>
+        <location filename="../ui/AskBar.qml" line="119"/>
         <source>Se déconnecter</source>
         <translation>Log out</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="92"/>
-        <location filename="../ui/AskBar.qml" line="150"/>
+        <location filename="../ui/AskBar.qml" line="120"/>
+        <location filename="../ui/AskBar.qml" line="178"/>
         <source>Redémarrer</source>
         <translation>Restart</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="93"/>
-        <location filename="../ui/AskBar.qml" line="151"/>
+        <location filename="../ui/AskBar.qml" line="121"/>
+        <location filename="../ui/AskBar.qml" line="179"/>
         <source>Éteindre</source>
         <translation>Shut down</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="94"/>
-        <location filename="../ui/AskBar.qml" line="148"/>
+        <location filename="../ui/AskBar.qml" line="122"/>
+        <location filename="../ui/AskBar.qml" line="176"/>
         <source>Passer en mode clair</source>
         <translation>Switch to light mode</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="94"/>
-        <location filename="../ui/AskBar.qml" line="147"/>
+        <location filename="../ui/AskBar.qml" line="122"/>
+        <location filename="../ui/AskBar.qml" line="175"/>
         <source>Passer en mode sombre</source>
         <translation>Switch to dark mode</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="94"/>
-        <location filename="../ui/AskBar.qml" line="101"/>
+        <location filename="../ui/AskBar.qml" line="122"/>
+        <location filename="../ui/AskBar.qml" line="129"/>
         <source>Apparence</source>
         <translation>Appearance</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="95"/>
-        <location filename="../ui/AskBar.qml" line="149"/>
+        <location filename="../ui/AskBar.qml" line="123"/>
+        <location filename="../ui/AskBar.qml" line="177"/>
         <source>Désactiver le mode calme</source>
         <translation>Turn off quiet mode</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="95"/>
-        <location filename="../ui/AskBar.qml" line="148"/>
+        <location filename="../ui/AskBar.qml" line="123"/>
+        <location filename="../ui/AskBar.qml" line="176"/>
         <source>Activer le mode calme</source>
         <translation>Turn on quiet mode</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="95"/>
-        <location filename="../ui/AskBar.qml" line="110"/>
+        <location filename="../ui/AskBar.qml" line="123"/>
+        <location filename="../ui/AskBar.qml" line="138"/>
         <source>Notifications</source>
         <translation>Notifications</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="96"/>
-        <location filename="../ui/AskBar.qml" line="147"/>
+        <location filename="../ui/AskBar.qml" line="124"/>
+        <location filename="../ui/AskBar.qml" line="175"/>
         <source>Désactiver le Bluetooth</source>
         <translation>Turn off Bluetooth</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="96"/>
-        <location filename="../ui/AskBar.qml" line="146"/>
+        <location filename="../ui/AskBar.qml" line="124"/>
+        <location filename="../ui/AskBar.qml" line="174"/>
         <source>Activer le Bluetooth</source>
         <translation>Turn on Bluetooth</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="96"/>
-        <location filename="../ui/AskBar.qml" line="98"/>
+        <location filename="../ui/AskBar.qml" line="124"/>
+        <location filename="../ui/AskBar.qml" line="126"/>
         <source>Réglages rapides</source>
         <translation>Quick settings</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="97"/>
+        <location filename="../ui/AskBar.qml" line="125"/>
         <source>Afficher le bureau</source>
         <translation>Show desktop</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="97"/>
-        <location filename="../ui/AskBar.qml" line="103"/>
+        <location filename="../ui/AskBar.qml" line="125"/>
+        <location filename="../ui/AskBar.qml" line="131"/>
         <source>Fenêtres</source>
         <translation>Windows</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="98"/>
+        <location filename="../ui/AskBar.qml" line="126"/>
         <source>Ouvrir Pulse</source>
         <translation>Open Pulse</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="99"/>
+        <location filename="../ui/AskBar.qml" line="127"/>
         <source>Lumière nuit</source>
         <translation>Night light</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="99"/>
-        <location filename="../ui/AskBar.qml" line="106"/>
+        <location filename="../ui/AskBar.qml" line="127"/>
+        <location filename="../ui/AskBar.qml" line="134"/>
         <source>Affichage</source>
         <translation>Display</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="100"/>
+        <location filename="../ui/AskBar.qml" line="128"/>
         <source>Vue d’ensemble</source>
         <translation>Overview</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="100"/>
+        <location filename="../ui/AskBar.qml" line="128"/>
         <source>Fenêtres et espaces de travail</source>
         <translation>Windows and workspaces</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="101"/>
-        <location filename="../ui/AskBar.qml" line="102"/>
-        <location filename="../ui/AskBar.qml" line="103"/>
-        <location filename="../ui/AskBar.qml" line="104"/>
-        <location filename="../ui/AskBar.qml" line="105"/>
-        <location filename="../ui/AskBar.qml" line="106"/>
-        <location filename="../ui/AskBar.qml" line="107"/>
-        <location filename="../ui/AskBar.qml" line="108"/>
-        <location filename="../ui/AskBar.qml" line="109"/>
-        <location filename="../ui/AskBar.qml" line="110"/>
-        <location filename="../ui/AskBar.qml" line="111"/>
-        <location filename="../ui/AskBar.qml" line="112"/>
-        <location filename="../ui/AskBar.qml" line="113"/>
-        <location filename="../ui/AskBar.qml" line="114"/>
-        <location filename="../ui/AskBar.qml" line="115"/>
-        <location filename="../ui/AskBar.qml" line="116"/>
-        <location filename="../ui/AskBar.qml" line="117"/>
-        <location filename="../ui/AskBar.qml" line="118"/>
-        <location filename="../ui/AskBar.qml" line="776"/>
+        <location filename="../ui/AskBar.qml" line="129"/>
+        <location filename="../ui/AskBar.qml" line="130"/>
+        <location filename="../ui/AskBar.qml" line="131"/>
+        <location filename="../ui/AskBar.qml" line="132"/>
+        <location filename="../ui/AskBar.qml" line="133"/>
+        <location filename="../ui/AskBar.qml" line="134"/>
+        <location filename="../ui/AskBar.qml" line="135"/>
+        <location filename="../ui/AskBar.qml" line="136"/>
+        <location filename="../ui/AskBar.qml" line="137"/>
+        <location filename="../ui/AskBar.qml" line="138"/>
+        <location filename="../ui/AskBar.qml" line="139"/>
+        <location filename="../ui/AskBar.qml" line="140"/>
+        <location filename="../ui/AskBar.qml" line="141"/>
+        <location filename="../ui/AskBar.qml" line="142"/>
+        <location filename="../ui/AskBar.qml" line="143"/>
+        <location filename="../ui/AskBar.qml" line="144"/>
+        <location filename="../ui/AskBar.qml" line="145"/>
+        <location filename="../ui/AskBar.qml" line="146"/>
+        <location filename="../ui/AskBar.qml" line="804"/>
         <source>Réglages</source>
         <translation>Settings</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="102"/>
+        <location filename="../ui/AskBar.qml" line="130"/>
         <source>Bureau et dock</source>
         <translation>Desktop and dock</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="104"/>
+        <location filename="../ui/AskBar.qml" line="132"/>
         <source>Réseau</source>
         <translation>Network</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="105"/>
+        <location filename="../ui/AskBar.qml" line="133"/>
         <source>Bluetooth</source>
         <translation>Bluetooth</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="107"/>
+        <location filename="../ui/AskBar.qml" line="135"/>
         <source>Son</source>
         <translation>Sound</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="108"/>
+        <location filename="../ui/AskBar.qml" line="136"/>
         <source>Imprimantes</source>
         <translation>Printers</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="109"/>
+        <location filename="../ui/AskBar.qml" line="137"/>
         <source>Langue, région et heure</source>
         <translation>Language, region and time</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="111"/>
+        <location filename="../ui/AskBar.qml" line="139"/>
         <source>Énergie</source>
         <translation>Power</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="112"/>
+        <location filename="../ui/AskBar.qml" line="140"/>
         <source>Clavier et souris</source>
         <translation>Keyboard and mouse</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="113"/>
+        <location filename="../ui/AskBar.qml" line="141"/>
         <source>Raccourcis</source>
         <translation>Shortcuts</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="114"/>
+        <location filename="../ui/AskBar.qml" line="142"/>
         <source>Compte</source>
         <translation>Account</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="115"/>
+        <location filename="../ui/AskBar.qml" line="143"/>
         <source>Accessibilité</source>
         <translation>Accessibility</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="116"/>
+        <location filename="../ui/AskBar.qml" line="144"/>
         <source>Applications par défaut</source>
         <translation>Default applications</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="117"/>
+        <location filename="../ui/AskBar.qml" line="145"/>
         <source>Mises à jour</source>
         <translation>Updates</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="118"/>
+        <location filename="../ui/AskBar.qml" line="146"/>
         <source>À propos</source>
         <translation>About</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="130"/>
-        <location filename="../ui/AskBar.qml" line="132"/>
+        <location filename="../ui/AskBar.qml" line="158"/>
+        <location filename="../ui/AskBar.qml" line="160"/>
         <source>Ouvrir %1</source>
         <translation>Open %1</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="130"/>
+        <location filename="../ui/AskBar.qml" line="158"/>
         <source>Fermer %1</source>
         <translation>Close %1</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="130"/>
+        <location filename="../ui/AskBar.qml" line="158"/>
         <source>Ouvrir le fichier %1</source>
         <translation>Open file %1</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="132"/>
+        <location filename="../ui/AskBar.qml" line="160"/>
         <source>Créer la note « %1 »</source>
         <translation>Create the note “%1”</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="132"/>
+        <location filename="../ui/AskBar.qml" line="160"/>
         <source>Ajouter le rendez-vous « %1 »</source>
         <translation>Add the appointment “%1”</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="154"/>
+        <location filename="../ui/AskBar.qml" line="182"/>
         <source>Éjecter la clé</source>
         <translation>Eject the drive</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="154"/>
+        <location filename="../ui/AskBar.qml" line="182"/>
         <source>Mettre les téléchargements en pause</source>
         <translation>Pause downloads</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="155"/>
+        <location filename="../ui/AskBar.qml" line="183"/>
         <source>Reprendre les téléchargements</source>
         <translation>Resume downloads</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="585"/>
+        <location filename="../ui/AskBar.qml" line="613"/>
         <source>photos</source>
         <translation>photos</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="585"/>
+        <location filename="../ui/AskBar.qml" line="613"/>
         <source>volume 30</source>
         <translation>volume 30</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="586"/>
+        <location filename="../ui/AskBar.qml" line="614"/>
         <source>lumière nuit</source>
         <translation>night light</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="587"/>
+        <location filename="../ui/AskBar.qml" line="615"/>
         <source>verrouiller</source>
         <translation>lock</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="131"/>
+        <location filename="../ui/AskBar.qml" line="159"/>
         <source>Chercher « %1 »</source>
         <translation>Search for “%1”</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="132"/>
+        <location filename="../ui/AskBar.qml" line="89"/>
+        <source>Danser</source>
+        <translation>Dance</translation>
+    </message>
+    <message>
+        <location filename="../ui/AskBar.qml" line="90"/>
+        <source>Faire la fête</source>
+        <translation>Party</translation>
+    </message>
+    <message>
+        <location filename="../ui/AskBar.qml" line="91"/>
+        <source>Faire la toupie</source>
+        <translation>Spin around</translation>
+    </message>
+    <message>
+        <location filename="../ui/AskBar.qml" line="92"/>
+        <source>Sauter de joie</source>
+        <translation>Jump for joy</translation>
+    </message>
+    <message>
+        <location filename="../ui/AskBar.qml" line="93"/>
+        <source>Faire coucou</source>
+        <translation>Wave hello</translation>
+    </message>
+    <message>
+        <location filename="../ui/AskBar.qml" line="94"/>
+        <source>Un câlin</source>
+        <translation>A hug</translation>
+    </message>
+    <message>
+        <location filename="../ui/AskBar.qml" line="95"/>
+        <source>Faire dodo</source>
+        <translation>Take a nap</translation>
+    </message>
+    <message>
+        <location filename="../ui/AskBar.qml" line="96"/>
+        <source>Jouer à cache-cache</source>
+        <translation>Play hide and seek</translation>
+    </message>
+    <message>
+        <location filename="../ui/AskBar.qml" line="97"/>
+        <source>Pile ou face</source>
+        <translation>Flip a coin</translation>
+    </message>
+    <message>
+        <location filename="../ui/AskBar.qml" line="98"/>
+        <source>Lancer un dé</source>
+        <translation>Roll a die</translation>
+    </message>
+    <message>
+        <location filename="../ui/AskBar.qml" line="160"/>
         <source>Volume à %1 %</source>
         <translation>Volume to %1%</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="133"/>
+        <location filename="../ui/AskBar.qml" line="161"/>
         <source>Luminosité à %1 %</source>
         <translation>Brightness to %1%</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="133"/>
+        <location filename="../ui/AskBar.qml" line="161"/>
         <source>Aller à l’espace %1</source>
         <translation>Go to space %1</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="142"/>
+        <location filename="../ui/AskBar.qml" line="170"/>
         <source>Ouvrir le dossier</source>
         <translation>Open the folder</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="142"/>
+        <location filename="../ui/AskBar.qml" line="170"/>
         <source>Monter le volume</source>
         <translation>Turn the volume up</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="143"/>
+        <location filename="../ui/AskBar.qml" line="171"/>
         <source>Baisser le volume</source>
         <translation>Turn the volume down</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="143"/>
+        <location filename="../ui/AskBar.qml" line="171"/>
         <source>Couper le son</source>
         <translation>Mute</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="144"/>
+        <location filename="../ui/AskBar.qml" line="172"/>
         <source>Remettre le son</source>
         <translation>Unmute</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="144"/>
+        <location filename="../ui/AskBar.qml" line="172"/>
         <source>Augmenter la luminosité</source>
         <translation>Increase brightness</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="145"/>
+        <location filename="../ui/AskBar.qml" line="173"/>
         <source>Baisser la luminosité</source>
         <translation>Lower brightness</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="151"/>
+        <location filename="../ui/AskBar.qml" line="179"/>
         <source>Préparer mon espace de travail</source>
         <translation>Set up my workspace</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="152"/>
+        <location filename="../ui/AskBar.qml" line="180"/>
         <source>Créer un rappel</source>
         <translation>Create a reminder</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="152"/>
+        <location filename="../ui/AskBar.qml" line="180"/>
         <source>Voir mes rappels</source>
         <translation>Show my reminders</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="153"/>
+        <location filename="../ui/AskBar.qml" line="181"/>
         <source>Annuler le rappel</source>
         <translation>Cancel the reminder</translation>
     </message>
@@ -681,12 +731,12 @@
         <translation type="vanished">No Wi-Fi on this computer</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="146"/>
+        <location filename="../ui/AskBar.qml" line="174"/>
         <source>Désactiver le Wi-Fi</source>
         <translation>Turn off Wi-Fi</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="145"/>
+        <location filename="../ui/AskBar.qml" line="173"/>
         <source>Activer le Wi-Fi</source>
         <translation>Turn on Wi-Fi</translation>
     </message>
@@ -783,73 +833,73 @@
         <translation type="vanished">Extract %1 here</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="674"/>
+        <location filename="../ui/AskBar.qml" line="702"/>
         <source>Que veux-tu faire ?</source>
         <translation>What do you want to do?</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="681"/>
+        <location filename="../ui/AskBar.qml" line="709"/>
         <source>%1 · demande quelque chose</source>
         <translation>%1 · ask for anything</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="682"/>
+        <location filename="../ui/AskBar.qml" line="710"/>
         <source>Demande. Nashi s’occupe du reste.</source>
         <translation>Ask. Nashi takes care of the rest.</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="714"/>
+        <location filename="../ui/AskBar.qml" line="742"/>
         <source>Effacer</source>
         <translation>Clear</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="768"/>
+        <location filename="../ui/AskBar.qml" line="796"/>
         <source>RÉPONSES</source>
         <translation>ANSWERS</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="769"/>
+        <location filename="../ui/AskBar.qml" line="797"/>
         <source>TOUTES LES APPS</source>
         <translation>ALL APPS</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="801"/>
+        <location filename="../ui/AskBar.qml" line="829"/>
         <source>Application récente</source>
         <translation>Recent app</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="949"/>
-        <location filename="../ui/AskBar.qml" line="1046"/>
+        <location filename="../ui/AskBar.qml" line="977"/>
+        <location filename="../ui/AskBar.qml" line="1074"/>
         <source>%1 : valider de nouveau pour confirmer</source>
         <translation>%1: validate again to confirm</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="980"/>
+        <location filename="../ui/AskBar.qml" line="1008"/>
         <source>Copié dans le presse-papiers</source>
         <translation>Copied to the clipboard</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="981"/>
+        <location filename="../ui/AskBar.qml" line="1009"/>
         <source>Entrée pour copier le résultat</source>
         <translation>Enter to copy the result</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1007"/>
+        <location filename="../ui/AskBar.qml" line="1035"/>
         <source>Application</source>
         <translation>Application</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1025"/>
+        <location filename="../ui/AskBar.qml" line="1053"/>
         <source>Espace actuel</source>
         <translation>Current space</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1025"/>
+        <location filename="../ui/AskBar.qml" line="1053"/>
         <source>Espace</source>
         <translation>Space</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/AskBar.qml" line="1026"/>
+        <location filename="../ui/AskBar.qml" line="1054"/>
         <source>%n fenêtre(s)</source>
         <translation>
             <numerusform>%n window</numerusform>
@@ -857,147 +907,147 @@
         </translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1100"/>
+        <location filename="../ui/AskBar.qml" line="1128"/>
         <source>Recherche dans tes fichiers…</source>
         <translation>Searching your files…</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1114"/>
+        <location filename="../ui/AskBar.qml" line="1142"/>
         <source>Aucun résultat</source>
         <translation>No results</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1114"/>
+        <location filename="../ui/AskBar.qml" line="1142"/>
         <source>Aucune application</source>
         <translation>No applications</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1126"/>
+        <location filename="../ui/AskBar.qml" line="1154"/>
         <source>↑ ↓ choisir · Entrée exécuter · Échap fermer</source>
         <translation>↑ ↓ choose · Enter run · Esc close</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1127"/>
+        <location filename="../ui/AskBar.qml" line="1155"/>
         <source>Écris ce que tu cherches · Échap fermer</source>
         <translation>Type what you’re looking for · Esc close</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1139"/>
+        <location filename="../ui/AskBar.qml" line="1167"/>
         <source>Ouvrir</source>
         <translation>Open</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1147"/>
+        <location filename="../ui/AskBar.qml" line="1175"/>
         <source>Retirer du dock</source>
         <translation>Unpin from dock</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1147"/>
+        <location filename="../ui/AskBar.qml" line="1175"/>
         <source>Épingler au dock</source>
         <translation>Pin to dock</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="134"/>
+        <location filename="../ui/AskBar.qml" line="162"/>
         <source>Agrandir %1</source>
         <translation>Maximize %1</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="134"/>
+        <location filename="../ui/AskBar.qml" line="162"/>
         <source>Réduire %1</source>
         <translation>Minimize %1</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="135"/>
+        <location filename="../ui/AskBar.qml" line="163"/>
         <source>Ramener %1</source>
         <translation>Bring back %1</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="135"/>
+        <location filename="../ui/AskBar.qml" line="163"/>
         <source>Donner plus de place à %1</source>
         <translation>Give %1 more room</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="136"/>
+        <location filename="../ui/AskBar.qml" line="164"/>
         <source>Donner moins de place à %1</source>
         <translation>Give %1 less room</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="136"/>
+        <location filename="../ui/AskBar.qml" line="164"/>
         <source>%1 à gauche</source>
         <translation>%1 on the left</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="137"/>
+        <location filename="../ui/AskBar.qml" line="165"/>
         <source>%1 à droite</source>
         <translation>%1 on the right</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="137"/>
+        <location filename="../ui/AskBar.qml" line="165"/>
         <source>Mettre %1 en hibernation</source>
         <translation>Hibernate %1</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="158"/>
+        <location filename="../ui/AskBar.qml" line="186"/>
         <source>Afficher les applications ensemble</source>
         <translation>Show apps together</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="159"/>
+        <location filename="../ui/AskBar.qml" line="187"/>
         <source>Verrouiller la disposition</source>
         <translation>Lock the layout</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="160"/>
+        <location filename="../ui/AskBar.qml" line="188"/>
         <source>Déverrouiller la disposition</source>
         <translation>Unlock the layout</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="157"/>
+        <location filename="../ui/AskBar.qml" line="185"/>
         <source>Activer Nashi Spatial</source>
         <translation>Turn on Nashi Spatial</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="157"/>
+        <location filename="../ui/AskBar.qml" line="185"/>
         <source>Désactiver Nashi Spatial</source>
         <translation>Turn off Nashi Spatial</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="131"/>
+        <location filename="../ui/AskBar.qml" line="159"/>
         <source>Ouvrir %1 dans le terminal</source>
         <translation>Open %1 in the terminal</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="131"/>
+        <location filename="../ui/AskBar.qml" line="159"/>
         <source>Arrêter les processus de %1</source>
         <translation>Stop the processes of %1</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="156"/>
+        <location filename="../ui/AskBar.qml" line="184"/>
         <source>Tout fermer</source>
         <translation>Close everything</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="132"/>
+        <location filename="../ui/AskBar.qml" line="160"/>
         <source>Chercher « %1 » sur le web</source>
         <translation>Search the web for “%1”</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="156"/>
+        <location filename="../ui/AskBar.qml" line="184"/>
         <source>Page précédente</source>
         <translation>Previous page</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="157"/>
+        <location filename="../ui/AskBar.qml" line="185"/>
         <source>Page suivante</source>
         <translation>Next page</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="157"/>
+        <location filename="../ui/AskBar.qml" line="185"/>
         <source>Actualiser la page</source>
         <translation>Reload the page</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="157"/>
+        <location filename="../ui/AskBar.qml" line="185"/>
         <source>Fermer la page</source>
         <translation>Close the page</translation>
     </message>
@@ -2711,6 +2761,21 @@
         <location filename="../ui/Main.qml" line="306"/>
         <source>son</source>
         <translation>sound</translation>
+    </message>
+    <message>
+        <location filename="../ui/Main.qml" line="433"/>
+        <source>Pile !</source>
+        <translation>Heads!</translation>
+    </message>
+    <message>
+        <location filename="../ui/Main.qml" line="433"/>
+        <source>Face !</source>
+        <translation>Tails!</translation>
+    </message>
+    <message>
+        <location filename="../ui/Main.qml" line="436"/>
+        <source>Le dé dit… %1 !</source>
+        <translation>The die says… %1!</translation>
     </message>
 </context>
 <context>

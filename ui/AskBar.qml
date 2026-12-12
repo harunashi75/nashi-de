@@ -44,7 +44,7 @@ Item {
     // Ce qu'Airi comprend remplace les actions trouvées par mots-clés
     // Devant un réglage dans la barre, seules les pages des Réglages restent
     // (ses lignes remplacent déjà les actions rapides)
-    readonly property var actionResults: !searching || forAiri ? []
+    readonly property var actionResults: !searching || forAiri || trickRows.length > 0 ? []
         : intent && intent.kind.startsWith("panel.")
             ? matchActions(query).filter(action => action.id.startsWith("settings:"))
             : matchActions(query)
@@ -61,11 +61,12 @@ Item {
     // Ce que la barre ne sait pas faire elle-même mais qu'Airi comprend,
     // ou la réponse à une question d'Airi
     readonly property bool forAiri: searching && intent === null && calculation === "" && (AiriRemote.awaiting || IntentEngine.understands(query))
-    readonly property var intentRows: intent ? buildIntentRows()
+    readonly property var intentRows: trickRows.length > 0 ? trickRows
+        : intent ? buildIntentRows()
         : forAiri ? [row("action-run", airiTitle(query), "Airi", () => AiriRemote.ask(query))]
         : searching && calculation === "" ? suggestionRows(false) : []
     // Proposer de chercher sur le web : tout en bas, après les fichiers
-    readonly property var offerRows: searching && intent === null && !forAiri && calculation === ""
+    readonly property var offerRows: searching && intent === null && !forAiri && calculation === "" && trickRows.length === 0
         ? suggestionRows(true) : []
     // « extrais icones » cherche « icones » dans les fichiers
     readonly property string fileQuery: intent && intent.kind === "extract" ? intent.value : query
@@ -82,6 +83,33 @@ Item {
     readonly property int spaceCount: spaceResults.length
     readonly property int resultCount: topCount + appCount + spaceCount
         + actionResults.length + fileResults.length + offerRows.length
+
+    // Les tours d'Airi : « /danse ». « / » seul les montre tous
+    readonly property var tricks: [
+        { name: "dance", words: ["danse", "dance"], title: qsTr("Danser") },
+        { name: "party", words: ["fete", "party"], title: qsTr("Faire la fête") },
+        { name: "spin", words: ["toupie", "spin"], title: qsTr("Faire la toupie") },
+        { name: "jump", words: ["saute", "jump"], title: qsTr("Sauter de joie") },
+        { name: "wave", words: ["coucou", "wave"], title: qsTr("Faire coucou") },
+        { name: "love", words: ["calin", "love"], title: qsTr("Un câlin") },
+        { name: "sleep", words: ["dodo", "sleep"], title: qsTr("Faire dodo") },
+        { name: "hide", words: ["cache", "hide"], title: qsTr("Jouer à cache-cache") },
+        { name: "coin", words: ["piece", "coin"], title: qsTr("Pile ou face") },
+        { name: "dice", words: ["de", "dice"], title: qsTr("Lancer un dé") }
+    ]
+    readonly property var trickRows: {
+        if (!searching || !query.startsWith("/") || !ThemeManager.airiAvatar || Theme.calmInterface)
+            return []
+        const typed = simplify(query.slice(1))
+        const exact = trick => trick.words.includes(typed) ? 0 : 1
+        return tricks.filter(trick => trick.words.some(word => word.startsWith(typed)))
+            .sort((a, b) => exact(a) - exact(b))
+            .map(trick => row("action-run", trick.title, "/" + trick.words[0], () => {
+                airiTrick(trick.name)
+                closeRequested()
+            }))
+    }
+    signal airiTrick(string name)
 
     // Actions système et pages des Réglages, trouvées par mots-clés
     readonly property var systemActions: [

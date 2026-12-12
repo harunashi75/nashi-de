@@ -21,6 +21,7 @@ Window {
     property int bottomOffset: 28
 
     signal pulseRequested()
+    signal airiTrick(string name)
 
     // L'utilisateur demande quelque chose (Meta, clic ou frappe)
     property bool asking: false
@@ -201,5 +202,6 @@ Window {
         }
         onCloseRequested: askWindow.close()
         onPulseRequested: askWindow.pulseRequested()
+        onAiriTrick: name => askWindow.airiTrick(name)
     }
 }

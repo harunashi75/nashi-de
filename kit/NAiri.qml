@@ -20,16 +20,23 @@ Item {
     property bool dancing: false
     // Un câlin (appui long) : un cœur
     property bool loved: false
+    // Un tour demandé (« /danse ») : "dance", "party", "spin", "jump",
+    // "wave", "love", "sleep", "hide", ou rien
+    property string trick: ""
 
     implicitWidth: 200
     implicitHeight: 195
     height: width * 390 / 400
 
-    readonly property bool listening: mood === "listening"
-    readonly property bool thinking: mood === "thinking"
-    readonly property bool happy: mood === "happy"
-    readonly property bool asleep: mood === "sleep"
-    readonly property bool failed: mood === "error"
+    // Pendant un tour, il remplace l'humeur
+    readonly property string shownMood: trick === "sleep" ? "sleep" : trick !== "" ? "happy" : mood
+    readonly property bool dancingHard: trick === "dance" || trick === "party"
+
+    readonly property bool listening: shownMood === "listening"
+    readonly property bool thinking: shownMood === "thinking"
+    readonly property bool happy: shownMood === "happy"
+    readonly property bool asleep: shownMood === "sleep"
+    readonly property bool failed: shownMood === "error"
     readonly property bool moving: animated && visible
 
     // Élévation du robot (flotte, ou rebondit quand il est content)
@@ -41,13 +48,13 @@ Item {
     property real pulse: 1
 
     SequentialAnimation {
-        running: robot.moving && !robot.happy
+        running: robot.moving && !robot.happy && robot.trick === ""
         loops: Animation.Infinite
         NumberAnimation { target: robot; property: "lift"; to: -12; duration: robot.asleep ? 3000 : 1700; easing.type: Easing.InOutSine }
         NumberAnimation { target: robot; property: "lift"; to: 0; duration: robot.asleep ? 3000 : 1700; easing.type: Easing.InOutSine }
     }
     SequentialAnimation {
-        running: robot.moving && robot.happy
+        running: robot.moving && robot.happy && robot.trick !== "jump" && !robot.dancingHard
         loops: Animation.Infinite
         NumberAnimation { target: robot; property: "lift"; to: -22; duration: 800; easing.type: Easing.InOutQuad }
         NumberAnimation { target: robot; property: "lift"; to: 0; duration: 800; easing.type: Easing.InOutQuad }
@@ -86,6 +93,53 @@ Item {
         NumberAnimation { to: 0.35; duration: 500 }
         NumberAnimation { to: 1; duration: 500 }
     }
+    // Les tours. « groove » va de -1 à 1 au rythme de la danse, « turn » est
+    // la pirouette, « drop » la plongée hors champ de cache-cache
+    property real groove: 0
+    property real turn: 0
+    property real drop: 0
+    property real leap: 0
+
+    SequentialAnimation on groove {
+        running: robot.moving && robot.dancingHard
+        loops: Animation.Infinite
+        NumberAnimation { to: 1; duration: 260; easing.type: Easing.InOutSine }
+        NumberAnimation { to: -1; duration: 260; easing.type: Easing.InOutSine }
+    }
+    SequentialAnimation {
+        running: robot.moving && robot.dancingHard
+        loops: Animation.Infinite
+        NumberAnimation { target: robot; property: "leap"; to: -30; duration: 130; easing.type: Easing.OutQuad }
+        NumberAnimation { target: robot; property: "leap"; to: 0; duration: 130; easing.type: Easing.InQuad }
+    }
+    SequentialAnimation {
+        running: robot.moving && robot.trick === "jump"
+        loops: Animation.Infinite
+        NumberAnimation { target: robot; property: "leap"; to: -95; duration: 330; easing.type: Easing.OutQuad }
+        NumberAnimation { target: robot; property: "leap"; to: 0; duration: 330; easing.type: Easing.InQuad }
+        PauseAnimation { duration: 90 }
+    }
+    NumberAnimation on turn {
+        running: robot.moving && robot.trick === "spin"
+        from: 0
+        to: 360
+        duration: 700
+        loops: Animation.Infinite
+    }
+    SequentialAnimation on drop {
+        running: robot.moving && robot.trick === "hide"
+        NumberAnimation { to: 420; duration: 450; easing.type: Easing.InBack }
+        PauseAnimation { duration: 1300 }
+        NumberAnimation { to: 0; duration: 500; easing.type: Easing.OutBack }
+    }
+    onTrickChanged: {
+        groove = 0
+        turn = 0
+        drop = 0
+        leap = 0
+        lift = 0
+    }
+
     // Le balancement de la tête en musique
     property real sway: 0
     readonly property bool swaying: dancing && (mood === "idle" || mood === "happy")
@@ -253,23 +307,42 @@ Item {
             id: bot
 
             width: 400; height: 390
-            y: robot.lift
-            transform: Rotation {
-                origin.x: 200; origin.y: 220
-                angle: robot.happy ? -robot.lift / 22 * 3 : 0
-            }
+            x: robot.groove * 16
+            y: robot.lift + robot.leap + robot.drop
+            opacity: robot.drop > 300 ? 0 : 1
+            transform: [
+                Rotation {
+                    origin.x: 200; origin.y: 220
+                    angle: robot.dancingHard ? robot.groove * 11 : robot.happy ? -robot.lift / 22 * 3 : 0
+                },
+                Rotation {
+                    origin.x: 200; origin.y: 220
+                    axis { x: 0; y: 1; z: 0 }
+                    angle: robot.turn
+                }
+            ]
 
-            // Bras gauche
-            PurplePart {
-                d: "M145 240 Q110 240 109 280 Q110 300 130 296 L155 264Z"
-                box: Qt.rect(109, 240, 46, 60)
+            // Bras gauche : il se lève en dansant
+            Item {
+                width: 400; height: 390
+                transform: Rotation {
+                    origin.x: 140; origin.y: 255
+                    angle: robot.dancingHard ? 85 + robot.groove * 30 : 0
+                }
+                PurplePart {
+                    d: "M145 240 Q110 240 109 280 Q110 300 130 296 L155 264Z"
+                    box: Qt.rect(109, 240, 46, 60)
+                }
+                ShellPart { d: stage.ellipse(121, 291, 17, 14); box: Qt.rect(104, 277, 34, 28) }
             }
-            ShellPart { d: stage.ellipse(121, 291, 17, 14); box: Qt.rect(104, 277, 34, 28) }
 
             // Bras droit : il salue quand Airi est contente
             Item {
                 width: 400; height: 390
-                transform: Rotation { origin.x: 260; origin.y: 255; angle: robot.happy ? robot.wave : 0 }
+                transform: Rotation {
+                    origin.x: 260; origin.y: 255
+                    angle: robot.dancingHard ? -85 + robot.groove * 30 : robot.happy ? robot.wave : 0
+                }
                 PurplePart {
                     d: "M255 240 Q290 240 291 280 Q290 300 270 296 L245 264Z"
                     box: Qt.rect(245, 240, 46, 60)
@@ -396,14 +469,14 @@ Item {
 
             Text {
                 x: 318; y: 66 - robot.sway * 2
-                visible: robot.swaying
+                visible: robot.swaying || robot.dancingHard
                 text: "♪"
                 color: "#c6a8ff"
                 font { family: "Ubuntu"; pixelSize: 44 }
             }
             Text {
                 x: 44; y: 40
-                visible: robot.loved
+                visible: robot.loved || robot.trick === "love"
                 text: "♥"
                 color: "#ff8fb8"
                 font { family: "Ubuntu"; pixelSize: 62 }

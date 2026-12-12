@@ -422,6 +422,20 @@ Window {
             bottomOffset: rootWindow.askOffset
 
             onPulseRequested: rootWindow.toggleStatusPanel("quick", modelData)
+            onAiriTrick: name => rootWindow.airiTrick(name)
+        }
+    }
+
+    // « /danse » et les autres tours. Le hasard se joue dans la bulle
+    function airiTrick(name) {
+        if (name === "coin") {
+            airiWindow.perform("spin")
+            airiBubble.say(Math.random() < 0.5 ? qsTr("Pile !") : qsTr("Face !"), "")
+        } else if (name === "dice") {
+            airiWindow.perform("jump")
+            airiBubble.say(qsTr("Le dé dit… %1 !").arg(1 + Math.floor(Math.random() * 6)), "")
+        } else {
+            airiWindow.perform(name)
         }
     }
 

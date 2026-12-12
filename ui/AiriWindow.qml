@@ -35,8 +35,28 @@ Window {
     readonly property bool narrow: (screenWidth - bar.barWidth) / 2 - 10 < 108 + 12
     // Petite quand des fenêtres sont ouvertes, comme la barre
     readonly property int idleSize: bar.windowed && !bar.opened ? 65 : 88
-    readonly property int robotSize: hover.hovered || mood === "happy" ? 108 : idleSize
-    readonly property int surface: 120
+    readonly property int robotSize: trick !== "" ? 150 : hover.hovered || mood === "happy" ? 108 : idleSize
+    // Plus haute le temps d'un tour : elle saute et lance des confettis
+    readonly property int surface: trick !== "" ? 260 : 120
+
+    // Le tour en cours (NAiri.trick)
+    property string trick: ""
+
+    function perform(name) {
+        if (!shown)
+            return
+        trick = ""
+        trick = name
+        trickTimer.interval = name === "party" ? 7000 : name === "dance" ? 6000
+            : name === "sleep" ? 5000 : name === "spin" ? 2100 : 3000
+        trickTimer.restart()
+    }
+
+    Timer {
+        id: trickTimer
+
+        onTriggered: airiWindow.trick = ""
+    }
 
     readonly property string mood: failed ? "error"
         : pleased ? "happy"
@@ -84,10 +104,38 @@ Window {
         animated: !Theme.reduceMotion
         dancing: !!MediaControl.player.playing
         loved: loveTimer.running
+        trick: airiWindow.trick
 
         Behavior on width {
             enabled: !Theme.reduceMotion
             NumberAnimation { duration: 350; easing.type: Easing.OutCubic }
+        }
+    }
+
+    // Les confettis de la fête
+    Repeater {
+        model: airiWindow.trick === "party" && !Theme.reduceMotion ? 46 : 0
+
+        Rectangle {
+            id: confetti
+
+            required property int index
+            readonly property real start: airiWindow.robotX + airiWindow.robotSize / 2 - 130 + Math.random() * 260
+            property real fall: 0
+
+            x: start + Math.sin(fall * 9 + index) * 14
+            y: -20 + fall * (airiWindow.height + 20)
+            width: 7
+            height: 11
+            radius: 2
+            rotation: fall * 720 + index * 37
+            color: ["#c5b5ff", "#a8e6c4", "#ffb5c7", "#a9d4ff", "#f6d08b"][index % 5]
+
+            SequentialAnimation on fall {
+                loops: Animation.Infinite
+                PauseAnimation { duration: (confetti.index * 137) % 1500 }
+                NumberAnimation { from: 0; to: 1; duration: 1400 + (confetti.index * 53) % 900 }
+            }
         }
     }
 

@@ -134,6 +134,25 @@ Item {
             compare(TestLog.calls.length, 0)
         }
 
+        function test_slash_commands_play_airi_tricks() {
+            const spy = createTemporaryQmlObject("import QtTest; SignalSpy { signalName: 'airiTrick' }", root)
+            spy.target = bar
+            write("/")
+            compare(bar.intentRows.length, bar.tricks.length)
+            // « /de » : le dé d'abord, puis ce qui commence pareil
+            write("/de")
+            compare(bar.intentRows[0].subtitle, "/de")
+            write("/danse")
+            compare(bar.intentRows.length, 1)
+            enter()
+            compare(spy.count, 1)
+            compare(spy.signalArguments[0][0], "dance")
+            compare(closed.count, 1)
+            // Les commandes d'Airi ne sont pas des tours
+            write("/souvenirs")
+            compare(bar.trickRows.length, 0)
+        }
+
         function test_calculation_is_copied() {
             write("12*8")
             compare(bar.calculation, "96")

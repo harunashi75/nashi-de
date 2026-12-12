@@ -20,6 +20,24 @@ ShaderEffect {
     readonly property real itemHeight: height
     property real time: 0
 
+    // Teintes de l'accent : elles glissent quand il change
+    readonly property var tones: Theme.flowColors(light, Theme.accentColor)
+    property color topColor: tones.top
+    property color bottomColor: tones.bottom
+    property color auraColor: tones.aura
+    property color ribbon0: tones.ribbons[0]
+    property color ribbon1: tones.ribbons[1]
+    property color ribbon2: tones.ribbons[2]
+    property color ribbon3: tones.ribbons[3]
+
+    Behavior on topColor { ColorAnimation { duration: Theme.motionSlow } }
+    Behavior on bottomColor { ColorAnimation { duration: Theme.motionSlow } }
+    Behavior on auraColor { ColorAnimation { duration: Theme.motionSlow } }
+    Behavior on ribbon0 { ColorAnimation { duration: Theme.motionSlow } }
+    Behavior on ribbon1 { ColorAnimation { duration: Theme.motionSlow } }
+    Behavior on ribbon2 { ColorAnimation { duration: Theme.motionSlow } }
+    Behavior on ribbon3 { ColorAnimation { duration: Theme.motionSlow } }
+
     property real lastTick: 0
 
     fragmentShader: Qt.resolvedUrl("flow.frag.qsb")

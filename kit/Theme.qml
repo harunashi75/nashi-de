@@ -97,6 +97,32 @@ QtObject {
     readonly property color accentSecondaryColor:
         Qt.tint(accentColor, Qt.rgba(85 / 255, 108 / 255, 170 / 255, 0.45))
 
+    // Couleurs de Nashi Flow (animé et fixe) : les lilas d'origine, tournés
+    // vers la teinte de l'accent choisi. En lilas, rien ne change.
+    function flowColors(light, accent) {
+        const lilac = Qt.color(accents.lilac)
+        const target = Qt.color(accent)
+        const tone = hex => {
+            const color = Qt.color(hex)
+            if (String(target) === String(lilac))
+                return color
+            const saturation = color.hslSaturation * target.hslSaturation / lilac.hslSaturation
+            // Sur fond clair, le jaune et le vert paraissent bien plus pâles
+            // que le lilas à clarté égale : leurs rubans sont un peu foncés
+            const luma = c => 0.299 * c.r + 0.587 * c.g + 0.114 * c.b
+            const shade = light && color.hslLightness < 0.9
+                ? Math.max(0, luma(target) - luma(lilac)) * 1.4 : 0
+            return Qt.hsla(target.hslHue, Math.min(1, saturation), color.hslLightness - shade, 1)
+        }
+        const base = light
+            ? { top: "#f8f7ff", bottom: "#ece8fb", aura: "#8c74ff",
+                ribbons: ["#b7a8ff", "#a08cf0", "#c5b5f5", "#8c74ff"] }
+            : { top: "#08070d", bottom: "#0d0b16", aura: "#c5b5ff",
+                ribbons: ["#6e58c8", "#8c74ff", "#c5b5ff", "#9678e1"] }
+        return { top: tone(base.top), bottom: tone(base.bottom), aura: tone(base.aura),
+                 ribbons: base.ribbons.map(tone) }
+    }
+
     function withAlpha(c, a) {
         return Qt.rgba(c.r, c.g, c.b, a)
     }

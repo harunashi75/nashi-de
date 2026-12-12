@@ -6,8 +6,9 @@ import QtQuick.Shapes
 // bureau, sous Flow ou à sa place, et par les aperçus de Réglages (à
 // n'importe quelle taille).
 //
-// Les préréglages Océan, Crépuscule et Forêt ont leurs propres teintes. Une
-// autre couleur donne les siennes. « light » : la version claire de Flow.
+// Sans préréglage, les teintes suivent la couleur d'accent. Océan, Crépuscule
+// et Forêt ont les leurs, une autre couleur donne les siennes.
+// « light » : la version claire de Flow.
 Item {
     id: wallpaper
 
@@ -30,11 +31,7 @@ Item {
                 ribbons: [presetColor, Qt.lighter(presetColor, 1.3), bright, presetColor]
             }
         }
-        if (light)
-            return { top: "#f8f7ff", bottom: "#ece8fb", aura: "#8c74ff",
-                     ribbons: ["#b7a8ff", "#a08cf0", "#c5b5f5", "#8c74ff"] }
-        return { top: "#08070d", bottom: "#0d0b16", aura: "#c5b5ff",
-                 ribbons: ["#6e58c8", "#8c74ff", "#c5b5ff", "#9678e1"] }
+        return Theme.flowColors(light, Theme.accentColor)
     }
 
     function tint(color, alpha) {

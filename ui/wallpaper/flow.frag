@@ -13,11 +13,17 @@ layout(std140, binding = 0) uniform buf {
     float itemHeight;
     float time;
     bool light;
+    // Theme.flowColors : les teintes de l'accent
+    vec4 topColor;
+    vec4 bottomColor;
+    vec4 auraColor;
+    vec4 ribbon0;
+    vec4 ribbon1;
+    vec4 ribbon2;
+    vec4 ribbon3;
 };
 
 const float PI = 3.14159265358979;
-
-vec3 rgb(int r, int g, int b) { return vec3(r, g, b) / 255.0; }
 
 void main()
 {
@@ -27,12 +33,9 @@ void main()
     vec2 p = qt_TexCoord0 * vec2(w, h);
     float strength = day ? 0.85 : 1.0;
 
-    vec3 color = mix(day ? rgb(248, 247, 255) : rgb(8, 7, 13),
-                     day ? rgb(236, 232, 251) : rgb(13, 11, 22), qt_TexCoord0.y);
+    vec3 color = mix(topColor.rgb, bottomColor.rgb, qt_TexCoord0.y);
 
-    vec3 ribbons[4] = day
-        ? vec3[4](rgb(183, 168, 255), rgb(160, 140, 240), rgb(197, 181, 245), rgb(140, 116, 255))
-        : vec3[4](rgb(110, 88, 200), rgb(140, 116, 255), rgb(197, 181, 255), rgb(150, 120, 225));
+    vec3 ribbons[4] = vec3[4](ribbon0.rgb, ribbon1.rgb, ribbon2.rgb, ribbon3.rgb);
 
     for (int i = 0; i < 4; ++i) {
         float n = float(i);
@@ -71,7 +74,7 @@ void main()
     float r = length((p - vec2(w * 0.5, h * 1.06)) / radius);
     float glow = r < 0.55 ? mix(0.34, 0.09, r / 0.55)
                           : mix(0.09, 0.0, clamp((r - 0.55) / 0.45, 0.0, 1.0));
-    color = mix(color, day ? rgb(140, 116, 255) : rgb(197, 181, 255),
+    color = mix(color, auraColor.rgb,
                 glow * (0.8 + 0.2 * breath) * strength);
 
     // Grain très fin : pas de bandes dans les dégradés sombres

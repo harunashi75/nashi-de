@@ -6,6 +6,7 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Nashi Flow follows the accent colour**, animated or still.
 - **Disks and USB drives in the Ask bar**: free space, the list of disks, and
   safe ejection, with a notification once the drive can be removed.
 - **Calculator in the Ask bar and for Airi**: sums can be written in words

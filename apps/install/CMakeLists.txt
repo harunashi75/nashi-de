@@ -8,11 +8,6 @@ target_link_libraries(nashi-install-logic PUBLIC Qt6::Core)
 
 qt_add_executable(nashi-install main.cpp)
 
-# L'anneau d'Airi, partagé avec l'écran de chargement (apps/splash)
-set(splash "${PROJECT_SOURCE_DIR}/apps/splash")
-set_source_files_properties(${splash}/qml/AiriEnergy.qml
-    PROPERTIES QT_RESOURCE_ALIAS qml/AiriEnergy.qml)
-
 qt_add_qml_module(nashi-install
     URI NashiInstall
     VERSION 1.0
@@ -22,13 +17,6 @@ qt_add_qml_module(nashi-install
         qml/Main.qml
         qml/ChoiceList.qml
         qml/HoldButton.qml
-        ${splash}/qml/AiriEnergy.qml
-)
-
-qt_add_shaders(nashi-install "nashi_install_shaders"
-    PREFIX "/qt/qml/NashiSplash"
-    BASE ${splash}
-    FILES ${splash}/energy.frag
 )
 
 qt_add_resources(nashi-install "nashi_install_icon"

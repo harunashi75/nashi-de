@@ -82,11 +82,6 @@ qt_add_executable(nashi-settings
     ${PROJECT_SOURCE_DIR}/src/services/autostartrules.cpp
 )
 
-# L'anneau d'Airi, partagé avec l'écran de chargement (apps/splash)
-set(splash "${PROJECT_SOURCE_DIR}/apps/splash")
-set_source_files_properties(${splash}/qml/AiriEnergy.qml
-    PROPERTIES QT_RESOURCE_ALIAS qml/AiriEnergy.qml)
-
 qt_add_qml_module(nashi-settings
     URI NashiSettings
     VERSION 1.0
@@ -149,13 +144,6 @@ qt_add_qml_module(nashi-settings
         qml/AutostartAppDialog.qml
         qml/AddPrinterDialog.qml
         qml/PrinterDialog.qml
-        ${splash}/qml/AiriEnergy.qml
-)
-
-qt_add_shaders(nashi-settings "nashi_settings_shaders"
-    PREFIX "/qt/qml/NashiSplash"
-    BASE ${splash}
-    FILES ${splash}/energy.frag
 )
 
 qt_add_resources(nashi-settings "nashi_settings_icon"

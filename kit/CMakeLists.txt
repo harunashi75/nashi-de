@@ -152,6 +152,7 @@ qt_add_qml_module(nashi-kit
         NOrb.qml
         NPill.qml
         NHold.qml
+        NConstellation.qml
         NHole.qml
         NViewButton.qml
         NLogo.qml

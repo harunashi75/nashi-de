@@ -614,7 +614,7 @@ NWindow {
             }
         }
 
-        // La fin : Airi au milieu de son souffle, et de quoi essayer
+        // La fin : Airi au milieu de sa constellation, et de quoi essayer
         Item {
             Layout.fillWidth: true
             Layout.fillHeight: true
@@ -630,25 +630,12 @@ NWindow {
 
                 readonly property real ring: Math.min(width, height)
 
-                AiriEnergy {
+                NConstellation {
                     anchors.centerIn: parent
                     width: stage.ring
                     height: width
-                    accent: Theme.accentColor
-                    NumberAnimation on time {
-                        from: 0
-                        to: 1
-                        duration: 3840
-                        loops: Animation.Infinite
-                        running: window.finale && !Theme.reduceMotion
-                    }
-                    NumberAnimation on turn {
-                        from: 0
-                        to: 1
-                        duration: 8400
-                        loops: Animation.Infinite
-                        running: window.finale && !Theme.reduceMotion
-                    }
+                    running: window.finale
+                    progress: window.finale ? 1 : 0
                 }
 
                 NAiri {

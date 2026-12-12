@@ -784,7 +784,8 @@ NWindow {
             }
         }
 
-        // L'installation puis la fin : Airi au milieu de son souffle
+        // L'installation puis la fin : Airi au milieu de sa constellation, qui se
+        // dessine avec l'avancement
         Item {
             Layout.fillWidth: true
             Layout.fillHeight: true
@@ -801,26 +802,14 @@ NWindow {
 
                 readonly property real ring: Math.min(width, height)
 
-                AiriEnergy {
+                NConstellation {
                     anchors.centerIn: parent
                     width: stage.ring
                     height: width
                     visible: !window.failed
-                    accent: Theme.accentColor
-                    NumberAnimation on time {
-                        from: 0
-                        to: 1
-                        duration: 3840
-                        loops: Animation.Infinite
-                        running: window.cinema && !Theme.reduceMotion
-                    }
-                    NumberAnimation on turn {
-                        from: 0
-                        to: 1
-                        duration: 8400
-                        loops: Animation.Infinite
-                        running: window.cinema && !Theme.reduceMotion
-                    }
+                    running: window.cinema
+                    progress: window.step > window.installStep ? 1
+                        : window.cinema ? Installer.progress / 100 : 0
                 }
 
                 NAiri {

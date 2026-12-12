@@ -6,6 +6,8 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **The installer and the welcome tour** draw Airi's constellation instead of
+  the energy ring; in the installer it follows the real progress.
 - **Loading screens in the Nashi universe**: no more progress bar. At boot a
   single light bursts into stars and Airi wakes up while her constellation
   draws itself; an encrypted disk's passphrase becomes that constellation.

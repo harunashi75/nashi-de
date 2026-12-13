@@ -165,7 +165,7 @@
 <context>
     <name>RestScreen</name>
     <message numerus="yes">
-        <location filename="../ui/RestScreen.qml" line="29"/>
+        <location filename="../ui/RestScreen.qml" line="33"/>
         <source>dans %n jour(s)</source>
         <translation>
             <numerusform>dans %n jour</numerusform>
@@ -173,7 +173,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/RestScreen.qml" line="119"/>
+        <location filename="../ui/RestScreen.qml" line="165"/>
         <source>et %n autre(s)</source>
         <translation>
             <numerusform>et %n autre</numerusform>

@@ -7,7 +7,9 @@ import QtQuick.Layouts
 import NashiKit
 
 // Longue liste de choix { id, label } avec recherche : langues,
-// dispositions de clavier, fuseaux horaires
+// dispositions de clavier, fuseaux horaires. En Calme : des mots sur le
+// papier, le choisi à l'encre après un point de lumière, et une ligne
+// soulignée pour chercher.
 ColumnLayout {
     id: list
 
@@ -17,7 +19,7 @@ ColumnLayout {
 
     signal chosen(string id)
 
-    spacing: 8
+    spacing: 10
 
     // Minuscules sans accents : « francais » trouve « français »
     function simplify(text) {
@@ -38,93 +40,102 @@ ColumnLayout {
             view.positionViewAtIndex(index, ListView.Center)
     }
 
+    ListView {
+        id: view
+
+        Layout.fillWidth: true
+        Layout.fillHeight: true
+        Layout.minimumHeight: 150
+        clip: true
+        model: list.filtered
+        spacing: 0
+        boundsBehavior: Flickable.StopAtBounds
+        keyNavigationEnabled: true
+        currentIndex: list.filtered.findIndex(choice => choice.id === list.currentId)
+        highlightFollowsCurrentItem: false
+        ScrollBar.vertical: NScrollBar {}
+
+        delegate: Item {
+            id: row
+
+            required property var modelData
+            required property int index
+            readonly property bool selected: modelData.id === list.currentId
+            readonly property bool lit: selected || hover.hovered
+
+            width: ListView.view.width
+            height: 32
+
+            Accessible.role: Accessible.RadioButton
+            Accessible.name: modelData.label
+            Accessible.checkable: true
+            Accessible.checked: selected
+
+            Row {
+                anchors.centerIn: parent
+                spacing: 10
+
+                Rectangle {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 5
+                    height: 5
+                    radius: 2.5
+                    color: row.selected ? Theme.accentTextColor : "transparent"
+                }
+                Text {
+                    width: Math.min(implicitWidth, row.width - 60)
+                    textFormat: Text.PlainText
+                    text: row.modelData.label
+                    color: row.lit ? Theme.textColor : Theme.mutedTextColor
+                    font.pixelSize: 15
+                    elide: Text.ElideRight
+
+                    Behavior on color { ColorAnimation { duration: Theme.motionFast } }
+                }
+                // Pour garder le mot centré malgré le point devant lui
+                Item { width: 5; height: 1 }
+            }
+
+            HoverHandler {
+                id: hover
+                cursorShape: Qt.PointingHandCursor
+            }
+            TapHandler { onTapped: list.chosen(row.modelData.id) }
+        }
+
+        Keys.onReturnPressed: {
+            if (currentIndex >= 0)
+                list.chosen(list.filtered[currentIndex].id)
+        }
+        Keys.onUpPressed: {
+            if (currentIndex > 0)
+                list.chosen(list.filtered[currentIndex - 1].id)
+        }
+        Keys.onDownPressed: {
+            if (currentIndex < count - 1)
+                list.chosen(list.filtered[currentIndex + 1].id)
+            else
+                search.forceActiveFocus()
+        }
+
+        Text {
+            anchors.centerIn: parent
+            visible: view.count === 0
+            text: qsTr("Aucun résultat")
+            color: Theme.subtleTextColor
+            font.pixelSize: 14
+        }
+    }
+
     NTextField {
         id: search
 
-        Layout.fillWidth: true
+        Layout.alignment: Qt.AlignHCenter
+        Layout.preferredWidth: 320
+        horizontalAlignment: TextInput.AlignHCenter
         placeholderText: list.placeholder
         Accessible.name: list.placeholder
         onTextChanged: view.positionViewAtBeginning()
-        Keys.onDownPressed: view.forceActiveFocus()
-    }
-
-    Rectangle {
-        Layout.fillWidth: true
-        Layout.fillHeight: true
-        Layout.minimumHeight: 180
-        radius: Theme.radiusMedium
-        color: Theme.veilColor
-        clip: true
-
-        ListView {
-            id: view
-
-            anchors.fill: parent
-            anchors.margins: 6
-            model: list.filtered
-            spacing: 2
-            boundsBehavior: Flickable.StopAtBounds
-            keyNavigationEnabled: true
-            currentIndex: list.filtered.findIndex(choice => choice.id === list.currentId)
-            ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
-
-            delegate: Rectangle {
-                id: row
-
-                required property var modelData
-                required property int index
-                readonly property bool selected: modelData.id === list.currentId
-
-                width: ListView.view.width
-                height: 36
-                radius: Theme.radiusMenuItem
-                color: selected ? Theme.accentColor
-                    : hover.hovered ? Theme.surfaceHoverColor : "transparent"
-
-                Accessible.role: Accessible.RadioButton
-                Accessible.name: modelData.label
-                Accessible.checkable: true
-                Accessible.checked: selected
-
-                Text {
-                    anchors.fill: parent
-                    anchors.leftMargin: 12
-                    anchors.rightMargin: 12
-                    verticalAlignment: Text.AlignVCenter
-                    textFormat: Text.PlainText
-                    text: row.modelData.label
-                    color: row.selected ? Theme.inkColor : Theme.textColor
-                    font.pixelSize: 13
-                    font.weight: row.selected ? Font.DemiBold : Font.Normal
-                    elide: Text.ElideRight
-                }
-
-                HoverHandler { id: hover }
-                TapHandler { onTapped: list.chosen(row.modelData.id) }
-            }
-
-            Keys.onReturnPressed: {
-                if (currentIndex >= 0)
-                    list.chosen(list.filtered[currentIndex].id)
-            }
-            Keys.onUpPressed: {
-                if (currentIndex <= 0)
-                    search.forceActiveFocus()
-                else
-                    list.chosen(list.filtered[currentIndex - 1].id)
-            }
-            Keys.onDownPressed: {
-                if (currentIndex < count - 1)
-                    list.chosen(list.filtered[currentIndex + 1].id)
-            }
-
-            Text {
-                anchors.centerIn: parent
-                visible: view.count === 0
-                text: qsTr("Aucun résultat")
-                color: Theme.mutedTextColor
-                font.pixelSize: 13
-            }
-        }
+        Keys.onUpPressed: view.forceActiveFocus()
     }
 }

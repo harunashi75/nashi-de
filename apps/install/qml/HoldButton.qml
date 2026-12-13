@@ -2,9 +2,10 @@ import QtQuick
 
 import NashiKit
 
-// Bouton à maintenir : pour ce qui ne se rattrape pas. La jauge se remplit
-// tant qu'on appuie (souris, doigt, Espace ou Entrée) ; relâcher annule.
-Rectangle {
+// À maintenir, pour ce qui ne se rattrape pas. En Calme : un mot à l'encre,
+// et sous lui un trait rouge qui se dessine tant qu'on appuie (souris, doigt,
+// Espace ou Entrée) ; relâcher le fait repartir.
+Item {
     id: button
 
     property string text: ""
@@ -14,14 +15,9 @@ Rectangle {
 
     signal triggered()
 
-    implicitWidth: label.implicitWidth + 56
-    implicitHeight: 48
-    radius: height / 2
-    color: Qt.alpha(Theme.dangerColor, 0.18)
-    border.width: activeFocus ? 2 : 1
-    border.color: Theme.dangerColor
+    implicitWidth: label.implicitWidth
+    implicitHeight: label.implicitHeight + 8
     activeFocusOnTab: true
-    scale: pressing ? 0.98 : 1
 
     Accessible.role: Accessible.Button
     Accessible.name: text
@@ -53,22 +49,21 @@ Rectangle {
         }
     }
 
-    Rectangle {
-        width: Math.max(height, parent.width * button.held)
-        height: parent.height
-        radius: parent.radius
-        color: Theme.dangerColor
-        visible: button.held > 0
-    }
-
     Text {
         id: label
 
-        anchors.centerIn: parent
         text: button.text
-        color: button.held > 0.5 ? Theme.inkColor : Theme.textColor
-        font.pixelSize: 14
-        font.weight: Font.DemiBold
+        color: Theme.textColor
+        font.pixelSize: 15
+        font.underline: button.activeFocus && button.held === 0
+    }
+
+    // Le trait qui se dessine
+    Rectangle {
+        anchors.bottom: parent.bottom
+        width: parent.width * button.held
+        height: 1
+        color: Theme.dangerColor
     }
 
     TapHandler {

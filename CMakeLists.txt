@@ -262,8 +262,6 @@ qt_add_executable(nashi-desktop
     src/qmlsingletons.h
     src/windowmask.h
 
-    src/aura.h
-    src/aura.cpp
     src/idlewatch.h
     src/idlewatch.cpp
 

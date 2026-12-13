@@ -121,12 +121,12 @@
 <context>
     <name>AiriRemote</name>
     <message>
-        <location filename="../src/controls/airiremote.cpp" line="33"/>
+        <location filename="../src/controls/airiremote.cpp" line="34"/>
         <source>Airi réfléchit…</source>
         <translation>Airi is thinking…</translation>
     </message>
     <message>
-        <location filename="../src/controls/airiremote.cpp" line="46"/>
+        <location filename="../src/controls/airiremote.cpp" line="47"/>
         <source>Airi n’est pas disponible.</source>
         <translation>Airi is not available.</translation>
     </message>
@@ -3778,7 +3778,7 @@
         <translation type="vanished">The die says… %1!</translation>
     </message>
     <message>
-        <location filename="../ui/Main.qml" line="243"/>
+        <location filename="../ui/Main.qml" line="261"/>
         <source>presse-papiers</source>
         <translation>clipboard</translation>
     </message>
@@ -4417,7 +4417,7 @@
 <context>
     <name>RestScreen</name>
     <message numerus="yes">
-        <location filename="../ui/RestScreen.qml" line="29"/>
+        <location filename="../ui/RestScreen.qml" line="33"/>
         <source>dans %n jour(s)</source>
         <translation>
             <numerusform>in %n day</numerusform>
@@ -4425,52 +4425,52 @@
         </translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="31"/>
+        <location filename="../ui/RestScreen.qml" line="35"/>
         <source>demain à %1</source>
         <translation>tomorrow at %1</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="31"/>
+        <location filename="../ui/RestScreen.qml" line="35"/>
         <source>demain</source>
         <translation>tomorrow</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="33"/>
+        <location filename="../ui/RestScreen.qml" line="37"/>
         <source>aujourd’hui</source>
         <translation>today</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="35"/>
+        <location filename="../ui/RestScreen.qml" line="39"/>
         <source>maintenant</source>
         <translation>now</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="38"/>
+        <location filename="../ui/RestScreen.qml" line="42"/>
         <source>dans %1 h %2</source>
         <translation>in %1 h %2</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="39"/>
+        <location filename="../ui/RestScreen.qml" line="43"/>
         <source>dans %1 min</source>
         <translation>in %1 min</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="47"/>
+        <location filename="../ui/RestScreen.qml" line="51"/>
         <source>en charge, %1 %</source>
         <translation>charging, %1%</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="49"/>
+        <location filename="../ui/RestScreen.qml" line="53"/>
         <source>batterie à %1 %, pense à brancher</source>
         <translation>battery at %1%, time to plug in</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="52"/>
+        <location filename="../ui/RestScreen.qml" line="56"/>
         <source>hors ligne</source>
         <translation>offline</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/RestScreen.qml" line="119"/>
+        <location filename="../ui/RestScreen.qml" line="165"/>
         <source>et %n autre(s)</source>
         <translation>
             <numerusform>and %n other</numerusform>
@@ -4478,37 +4478,37 @@
         </translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="127"/>
+        <location filename="../ui/RestScreen.qml" line="173"/>
         <source>Calme. Rien ne te dérangera.</source>
         <translation>Calm. Nothing will disturb you.</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="144"/>
+        <location filename="../ui/RestScreen.qml" line="190"/>
         <source>notifications</source>
         <translation>notifications</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="144"/>
+        <location filename="../ui/RestScreen.qml" line="190"/>
         <source>agenda</source>
         <translation>agenda</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="156"/>
+        <location filename="../ui/RestScreen.qml" line="202"/>
         <source>Tu reprends « %1 » ?</source>
         <translation>Pick up “%1” again?</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="162"/>
+        <location filename="../ui/RestScreen.qml" line="208"/>
         <source>oui</source>
         <translation>yes</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="166"/>
+        <location filename="../ui/RestScreen.qml" line="212"/>
         <source>Reprendre « %1 »</source>
         <translation>Resume “%1”</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="177"/>
+        <location filename="../ui/RestScreen.qml" line="223"/>
         <source>plus tard</source>
         <translation>later</translation>
     </message>

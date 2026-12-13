@@ -6,6 +6,16 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Calme, the installer.** One question at a time on the paper, with
+  Nashi Aura breathing behind and Airi's light at the top (she closes her
+  eyes while you type a password). Steps are words at the top; lists are
+  words with a lilac dot before the chosen one and an underlined line to
+  search; the account fields are underlined lines with pale names; "back",
+  "next" and "hold to erase and install" are words, the last one drawing a
+  red line while held. During the installation only a thin line of light
+  and a few pale words remain while the aura works; no more cards, chips,
+  speech bubble or confetti. Nashi Aura moves into the kit so the shell
+  and the installer share it.
 - **A Calme logo.** Nashi's logo is now the word itself: "nashi" in thin
   letters, the dot of the i being Airi's light in the accent colour, with a
   faint halo. It follows light and dark mode. It replaces the dark violet

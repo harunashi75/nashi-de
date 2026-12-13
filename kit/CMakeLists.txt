@@ -26,6 +26,8 @@ qt_add_qml_module(nashi-kit
         filebrowser.h
         filebrowser.cpp
         windowmetrics.h
+        aura.h
+        aura.cpp
 
     RESOURCES
         icons/settings-back.svg

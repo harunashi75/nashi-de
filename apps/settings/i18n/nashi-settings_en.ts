@@ -14,62 +14,62 @@
         <translation>Version, system information</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="41"/>
+        <location filename="../qml/AboutPage.qml" line="35"/>
         <source>Version %1 · KWin + Qt %2</source>
         <translation>Version %1 · KWin + Qt %2</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="50"/>
+        <location filename="../qml/AboutPage.qml" line="44"/>
         <source>Cet ordinateur</source>
         <translation>This computer</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="60"/>
+        <location filename="../qml/AboutPage.qml" line="54"/>
         <source>Système</source>
         <translation>System</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="61"/>
+        <location filename="../qml/AboutPage.qml" line="55"/>
         <source>Noyau</source>
         <translation>Kernel</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="62"/>
+        <location filename="../qml/AboutPage.qml" line="56"/>
         <source>Nom de la machine</source>
         <translation>Hostname</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="63"/>
+        <location filename="../qml/AboutPage.qml" line="57"/>
         <source>Utilisateur</source>
         <translation>User</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="64"/>
+        <location filename="../qml/AboutPage.qml" line="58"/>
         <source>Processeur</source>
         <translation>Processor</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="65"/>
+        <location filename="../qml/AboutPage.qml" line="59"/>
         <source>Mémoire</source>
         <translation>Memory</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="115"/>
+        <location filename="../qml/AboutPage.qml" line="109"/>
         <source>Premiers pas</source>
         <translation>Getting started</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="119"/>
+        <location filename="../qml/AboutPage.qml" line="113"/>
         <source>Assistant d’accueil</source>
         <translation>Welcome assistant</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="120"/>
+        <location filename="../qml/AboutPage.qml" line="114"/>
         <source>Apparence, fond d’écran, clavier et raccourcis utiles.</source>
         <translation>Appearance, wallpaper, keyboard and useful shortcuts.</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="123"/>
+        <location filename="../qml/AboutPage.qml" line="117"/>
         <source>Ouvrir</source>
         <translation>Open</translation>
     </message>

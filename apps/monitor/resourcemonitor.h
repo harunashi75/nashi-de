@@ -86,6 +86,7 @@ private:
     void refreshNetworks(double elapsed, QVariantList *out);
     void refreshGpus(QVariantList *out);
     QString gpuName(const QString &device) const;
+    QString readGpuName(const QString &device) const;
     double cpuTemperature() const;
 
     QString m_procPath;
@@ -103,4 +104,6 @@ private:
     QList<History> m_coreHistory;
     QHash<QString, DiskCounters> m_diskCounters;
     QHash<QString, NetCounters> m_netCounters;
+    // Noms lus une fois dans pci.ids, par carte
+    mutable QHash<QString, QString> m_gpuNames;
 };

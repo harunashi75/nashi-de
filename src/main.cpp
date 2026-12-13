@@ -47,6 +47,8 @@
 #include "core/journal.h"
 #include "nightlightsettings.h"
 #include "desktopcapabilities.h"
+#include "machinecapabilities.h"
+#include "resourcemonitor.h"
 #include "devicecapabilities.h"
 #include "udisksclient.h"
 #include "notestore.h"
@@ -156,8 +158,9 @@ int main(int argc, char *argv[])
     }
     WorkspaceControl workspaceControl(&app);
     TaskManager taskManager;
-    // Activé par la barre du haut si son indicateur est affiché
-    SystemStats systemStats;
+    // Processeur, mémoire, disques, réseau, GPU : « la machine », mesurés
+    // seulement quand elle est montrée
+    ResourceMonitor resourceMonitor;
     // Le même fichier que Nashi Calendar (organisation et nom de l'application)
     HomeInfo homeInfo(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)
         + QStringLiteral("/Nashi/nashi-calendar/events.json"),
@@ -274,13 +277,13 @@ int main(int argc, char *argv[])
     DesktopCapabilities desktopCapabilities({
         .launcher = &appLauncher,
         .pdf = &appRemote,
-        .busy = &busyProcess,
-        .stats = &systemStats,
         .home = &homeInfo,
         .search = &launcherSearch,
         .notes = &noteStore,
     });
     desktopCapabilities.registerIn(core);
+    MachineCapabilities machineCapabilities({ .busy = &busyProcess, .resources = &resourceMonitor });
+    machineCapabilities.registerIn(core);
     // Disques et clés (UDisks), et les transferts de Nashi Torrent
     UDisksClient disks;
     // Le résultat d'une éjection arrive plus tard : Airi le dit
@@ -540,7 +543,6 @@ int main(int argc, char *argv[])
     NotificationManagerSingleton::setInstance(&notificationManager);
     TrayServiceSingleton::setInstance(&trayService);
     ShortcutsSingleton::setInstance(&shortcutManager);
-    SystemStatsSingleton::setInstance(&systemStats);
     HomeInfoSingleton::setInstance(&homeInfo);
     AppRemoteSingleton::setInstance(&appRemote);
     AiriRemoteSingleton::setInstance(&airiRemote);

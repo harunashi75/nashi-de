@@ -111,9 +111,11 @@ then rows; their verbs show on hover.
 Some tools no longer need a window and live in the line:
 
 - **calculations**: "12 × 4.5", Enter copies the result;
-- **the machine**: "cpu", "memory" or "the machine" show the processor, the
-  memory, the hungriest program (with "close") and the temperature, measured
-  only while the control is shown. Still incomplete;
+- **the machine**, which replaces the system monitor: "cpu" or "the machine"
+  give one word for the whole computer, then a line per resource, each
+  opening its detail: "processor", "memory", "gpu", "disk activity",
+  "traffic" and "processes", where a click stops a program after a
+  confirmation. Measured only while it is shown;
 - **screenshots**: "capture", or the Print keys; the image is copied and kept
   in Pictures.
 

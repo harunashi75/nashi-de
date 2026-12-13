@@ -43,7 +43,6 @@
 #include "services/screenorder.h"
 #include "services/shortcutmanager.h"
 #include "services/trayservice.h"
-#include "systemstats.h"
 #include "taskmanager.h"
 
 #include <QtQml/qqmlregistration.h>
@@ -244,14 +243,6 @@ struct BusyProcessSingleton : QmlSingleton<BusyProcess>
     QML_FOREIGN(BusyProcess)
     QML_SINGLETON
     QML_NAMED_ELEMENT(BusyProcess)
-};
-
-struct SystemStatsSingleton : QmlSingleton<SystemStats>
-{
-    Q_GADGET
-    QML_FOREIGN(SystemStats)
-    QML_SINGLETON
-    QML_NAMED_ELEMENT(SystemStats)
 };
 
 struct TrayServiceSingleton : QmlSingleton<TrayService>

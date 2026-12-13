@@ -116,8 +116,9 @@ public:
     Q_INVOKABLE void settle() { m_gesture.clear(); }
     // Un geste direct dans un contrôle (un interrupteur, un choix) : il se
     // fait et se défait, mais n'est pas écrit au journal — c'est toi qui
-    // l'as fait, pas Nashi pour toi
-    Q_INVOKABLE QVariantMap set(const QString &kind, const QString &value = {});
+    // l'as fait, pas Nashi pour toi. Une action sensible renvoie d'abord sa
+    // question (« confirm ») ; « confirmed » : le second geste qui y répond
+    Q_INVOKABLE QVariantMap set(const QString &kind, const QString &value = {}, bool confirmed = false);
     // Défait une ligne précise du journal ; { message, failed }
     Q_INVOKABLE QVariantMap undoEntry(qint64 id);
 

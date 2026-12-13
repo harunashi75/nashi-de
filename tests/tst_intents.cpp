@@ -67,7 +67,19 @@ private slots:
         QTest::newRow("oublier une heure") << u"oublie la dernière heure"_s << u"memory.forget:la dernière heure"_s;
         QTest::newRow("pause") << u"ne retiens rien"_s << u"memory.pause:"_s;
         QTest::newRow("reprendre la mémoire") << u"reprends la mémoire"_s << u"memory.resume:"_s;
-        QTest::newRow("mémoire vive") << u"mémoire"_s << u"system:"_s;
+        // « la machine » et ses détails, qui remplacent Nashi Monitor
+        QTest::newRow("mémoire vive") << u"mémoire"_s << u"control:mémoire"_s;
+        QTest::newRow("machine") << u"la machine"_s << u"system:"_s;
+        QTest::newRow("processeur") << u"le processeur"_s << u"control:processeur"_s;
+        QTest::newRow("gpu") << u"carte graphique"_s << u"control:gpu"_s;
+        QTest::newRow("programmes") << u"qu'est-ce qui rame"_s << u"control:programmes"_s;
+        QTest::newRow("processus") << u"processus"_s << u"control:programmes"_s;
+        QTest::newRow("débit") << u"débit"_s << u"control:débit"_s;
+        QTest::newRow("usage des disques") << u"usage des disques"_s << u"control:disques"_s;
+        // « disques » seul liste toujours les disques (place libre, éjection)
+        QTest::newRow("disques") << u"disques"_s << u"disks:"_s;
+        // « ma mémoire » reste la mémoire de ce qui a été fait
+        QTest::newRow("ma mémoire") << u"ma mémoire"_s << u"memory.when:"_s;
         // Les objets : « ça »
         QTest::newRow("ça") << u"ça"_s << u"object.show:"_s;
         QTest::newRow("c'est quoi ça") << u"c'est quoi ça"_s << u"object.show:"_s;

@@ -2270,240 +2270,220 @@
 <context>
     <name>DesktopCapabilities</name>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="161"/>
-        <location filename="../src/desktopcapabilities.cpp" line="207"/>
-        <location filename="../src/desktopcapabilities.cpp" line="213"/>
+        <location filename="../src/desktopcapabilities.cpp" line="113"/>
+        <location filename="../src/desktopcapabilities.cpp" line="159"/>
+        <location filename="../src/desktopcapabilities.cpp" line="165"/>
         <source>Notes</source>
         <translation>Notes</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="178"/>
-        <location filename="../src/desktopcapabilities.cpp" line="389"/>
+        <location filename="../src/desktopcapabilities.cpp" line="130"/>
+        <location filename="../src/desktopcapabilities.cpp" line="341"/>
         <source>Photos</source>
         <translation>Photos</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="207"/>
+        <location filename="../src/desktopcapabilities.cpp" line="159"/>
         <source>Créer la note « %1 »</source>
         <translation>Create the note “%1”</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="211"/>
+        <location filename="../src/desktopcapabilities.cpp" line="163"/>
         <source>Aucune note ne parle de « %1 »</source>
         <translation>No note mentions “%1”</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="212"/>
+        <location filename="../src/desktopcapabilities.cpp" line="164"/>
         <source>Aucune note pour l’instant</source>
         <translation>No notes yet</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="230"/>
+        <location filename="../src/desktopcapabilities.cpp" line="182"/>
         <source>Note supprimée.</source>
         <translation>Note deleted.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="230"/>
+        <location filename="../src/desktopcapabilities.cpp" line="182"/>
         <source>Je ne retrouve pas cette note.</source>
         <translation>I can’t find that note.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="237"/>
+        <location filename="../src/desktopcapabilities.cpp" line="189"/>
         <source>Quelle note ?</source>
         <translation>Which note?</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="240"/>
+        <location filename="../src/desktopcapabilities.cpp" line="192"/>
         <source>Je n’ai pas pu écrire la note.</source>
         <translation>I couldn’t write the note.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="241"/>
+        <location filename="../src/desktopcapabilities.cpp" line="193"/>
         <source>Note créée : %1</source>
         <translation>Note created: %1</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="335"/>
-        <location filename="../src/desktopcapabilities.cpp" line="348"/>
+        <location filename="../src/desktopcapabilities.cpp" line="287"/>
+        <location filename="../src/desktopcapabilities.cpp" line="300"/>
         <source>Quel rendez-vous ?</source>
         <translation>Which appointment?</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="338"/>
+        <location filename="../src/desktopcapabilities.cpp" line="290"/>
         <source>Ajouter « %1 »</source>
         <translation>Add “%1”</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="337"/>
+        <location filename="../src/desktopcapabilities.cpp" line="289"/>
         <source> · toute la journée</source>
         <translation> · all day</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="345"/>
+        <location filename="../src/desktopcapabilities.cpp" line="297"/>
         <source>Rendez-vous supprimé.</source>
         <translation>Appointment deleted.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="345"/>
+        <location filename="../src/desktopcapabilities.cpp" line="297"/>
         <source>Je ne retrouve pas ce rendez-vous.</source>
         <translation>I can’t find that appointment.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="355"/>
+        <location filename="../src/desktopcapabilities.cpp" line="307"/>
         <source>Je n’ai pas pu écrire l’agenda.</source>
         <translation>I couldn’t write to the calendar.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="357"/>
+        <location filename="../src/desktopcapabilities.cpp" line="309"/>
         <source>%1 : %2%3.</source>
         <translation>%1: %2%3.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="389"/>
+        <location filename="../src/desktopcapabilities.cpp" line="341"/>
         <source>Aucune photo dans Images</source>
         <translation>No photos in Pictures</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="73"/>
-        <location filename="../src/desktopcapabilities.cpp" line="170"/>
-        <location filename="../src/desktopcapabilities.cpp" line="335"/>
-        <location filename="../src/desktopcapabilities.cpp" line="408"/>
+        <location filename="../src/desktopcapabilities.cpp" line="71"/>
+        <location filename="../src/desktopcapabilities.cpp" line="122"/>
+        <location filename="../src/desktopcapabilities.cpp" line="287"/>
+        <location filename="../src/desktopcapabilities.cpp" line="360"/>
         <source>Agenda</source>
         <translation>Calendar</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="82"/>
         <source>Système</source>
-        <translation>System</translation>
+        <translation type="vanished">System</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="88"/>
-        <location filename="../src/desktopcapabilities.cpp" line="446"/>
         <source>La machine</source>
-        <translation>The machine</translation>
+        <translation type="vanished">The machine</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="115"/>
         <source>Processus</source>
-        <translation>Processes</translation>
+        <translation type="vanished">Processes</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="118"/>
         <source>Terminer ce processus ? (oui / non)</source>
-        <translation>End this process? (yes / no)</translation>
+        <translation type="vanished">End this process? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="120"/>
         <source>Processus terminé.</source>
-        <translation>Process ended.</translation>
+        <translation type="vanished">Process ended.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="121"/>
         <source>Je ne peux pas terminer ce processus.</source>
-        <translation>I can&apos;t end this process.</translation>
+        <translation type="vanished">I can&apos;t end this process.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="128"/>
-        <location filename="../src/desktopcapabilities.cpp" line="477"/>
-        <location filename="../src/desktopcapabilities.cpp" line="480"/>
-        <location filename="../src/desktopcapabilities.cpp" line="483"/>
+        <location filename="../src/desktopcapabilities.cpp" line="80"/>
+        <location filename="../src/desktopcapabilities.cpp" line="381"/>
+        <location filename="../src/desktopcapabilities.cpp" line="384"/>
+        <location filename="../src/desktopcapabilities.cpp" line="387"/>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="138"/>
+        <location filename="../src/desktopcapabilities.cpp" line="90"/>
         <source>Archives</source>
         <translation>Archives</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="148"/>
+        <location filename="../src/desktopcapabilities.cpp" line="100"/>
         <source>Calculatrice</source>
         <translation>Calculator</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="152"/>
+        <location filename="../src/desktopcapabilities.cpp" line="104"/>
         <source>Je n’arrive pas à faire ce calcul.</source>
         <translation>I can’t work that one out.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="408"/>
+        <location filename="../src/desktopcapabilities.cpp" line="360"/>
         <source>Rien de prévu aujourd’hui</source>
         <translation>Nothing planned today</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="414"/>
+        <location filename="../src/desktopcapabilities.cpp" line="366"/>
         <source>Aujourd’hui · toute la journée</source>
         <translation>Today · all day</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="414"/>
+        <location filename="../src/desktopcapabilities.cpp" line="366"/>
         <source>Aujourd’hui · %1</source>
         <translation>Today · %1</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="442"/>
         <source>je mesure…</source>
-        <translation>measuring…</translation>
+        <translation type="vanished">measuring…</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="442"/>
         <source>calme</source>
-        <translation>calm</translation>
+        <translation type="vanished">calm</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="442"/>
         <source>occupée</source>
-        <translation>busy</translation>
+        <translation type="vanished">busy</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="442"/>
         <source>à fond</source>
-        <translation>flat out</translation>
+        <translation type="vanished">flat out</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="445"/>
         <source>ferme %1</source>
-        <translation>close %1</translation>
+        <translation type="vanished">close %1</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="454"/>
         <source>processeur</source>
-        <translation>processor</translation>
+        <translation type="vanished">processor</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="454"/>
         <source>%1 %</source>
-        <translation>%1 %</translation>
+        <translation type="vanished">%1 %</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="456"/>
         <source>mémoire</source>
-        <translation>memory</translation>
+        <translation type="vanished">memory</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="456"/>
         <source>%1 sur %2 Go</source>
-        <translation>%1 of %2 GB</translation>
+        <translation type="vanished">%1 of %2 GB</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="460"/>
         <source>le plus gourmand</source>
-        <translation>the hungriest</translation>
+        <translation type="vanished">the hungriest</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="460"/>
         <source>%1 · %2 %</source>
-        <translation>%1 · %2 %</translation>
+        <translation type="vanished">%1 · %2 %</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="462"/>
         <source>température</source>
-        <translation>temperature</translation>
+        <translation type="vanished">temperature</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="462"/>
         <source>%1 °C</source>
-        <translation>%1 °C</translation>
+        <translation type="vanished">%1 °C</translation>
     </message>
     <message>
         <source>Mesure en cours…</source>
@@ -2522,62 +2502,62 @@
         <translation type="vanished">Quit %1</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="477"/>
+        <location filename="../src/desktopcapabilities.cpp" line="381"/>
         <source>Aucun PDF ouvert</source>
         <translation>No PDF open</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="480"/>
+        <location filename="../src/desktopcapabilities.cpp" line="384"/>
         <source>Aller à la page %1 de %2</source>
         <translation>Go to page %1 of %2</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="483"/>
+        <location filename="../src/desktopcapabilities.cpp" line="387"/>
         <source>Chercher « %1 » dans %2</source>
         <translation>Search “%1” in %2</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="492"/>
+        <location filename="../src/desktopcapabilities.cpp" line="396"/>
         <source>Aucun PDF ouvert.</source>
         <translation>No PDF is open.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="496"/>
+        <location filename="../src/desktopcapabilities.cpp" line="400"/>
         <source>Page %1.</source>
         <translation>Page %1.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="499"/>
+        <location filename="../src/desktopcapabilities.cpp" line="403"/>
         <source>Je cherche « %1 ».</source>
         <translation>Searching for “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="511"/>
+        <location filename="../src/desktopcapabilities.cpp" line="415"/>
         <source>Extraire %1 ici</source>
         <translation>Extract %1 here</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="518"/>
+        <location filename="../src/desktopcapabilities.cpp" line="422"/>
         <source>Recherche de l’archive…</source>
         <translation>Looking for the archive…</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="519"/>
+        <location filename="../src/desktopcapabilities.cpp" line="423"/>
         <source>Aucune archive nommée « %1 »</source>
         <translation>No archive named “%1”</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="520"/>
+        <location filename="../src/desktopcapabilities.cpp" line="424"/>
         <source>Archive</source>
         <translation>Archive</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="527"/>
+        <location filename="../src/desktopcapabilities.cpp" line="431"/>
         <source>J’extrais l’archive.</source>
         <translation>Extracting the archive.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="529"/>
+        <location filename="../src/desktopcapabilities.cpp" line="433"/>
         <source>Dis-moi laquelle : passe par la barre « Demande » pour choisir l’archive.</source>
         <translation>Tell me which one: use the Ask bar to pick the archive.</translation>
     </message>
@@ -2915,6 +2895,11 @@
     <message>
         <source>coupé</source>
         <translation type="vanished">muted</translation>
+    </message>
+    <message>
+        <location filename="../ui/EphemeralWindow.qml" line="87"/>
+        <source>%1 Encore une fois pour confirmer.</source>
+        <translation>%1 Once more to confirm.</translation>
     </message>
 </context>
 <context>
@@ -3736,6 +3721,418 @@
     </message>
 </context>
 <context>
+    <name>MachineCapabilities</name>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="47"/>
+        <source>%1 %</source>
+        <translation>%1 %</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="59"/>
+        <source>%1 °C</source>
+        <translation>%1 °C</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="82"/>
+        <source>Système</source>
+        <translation>System</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="88"/>
+        <location filename="../src/machinecapabilities.cpp" line="209"/>
+        <location filename="../src/machinecapabilities.cpp" line="218"/>
+        <source>La machine</source>
+        <translation>The machine</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="89"/>
+        <location filename="../src/machinecapabilities.cpp" line="277"/>
+        <location filename="../src/machinecapabilities.cpp" line="310"/>
+        <source>Processeur</source>
+        <translation>Processor</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="90"/>
+        <location filename="../src/machinecapabilities.cpp" line="317"/>
+        <location filename="../src/machinecapabilities.cpp" line="328"/>
+        <source>Mémoire</source>
+        <translation>Memory</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="91"/>
+        <location filename="../src/machinecapabilities.cpp" line="337"/>
+        <source>GPU</source>
+        <translation>GPU</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="92"/>
+        <location filename="../src/machinecapabilities.cpp" line="374"/>
+        <location filename="../src/machinecapabilities.cpp" line="397"/>
+        <source>Disques</source>
+        <translation>Disks</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="93"/>
+        <location filename="../src/machinecapabilities.cpp" line="423"/>
+        <location filename="../src/machinecapabilities.cpp" line="425"/>
+        <source>Débit</source>
+        <translation>Traffic</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="94"/>
+        <location filename="../src/machinecapabilities.cpp" line="434"/>
+        <location filename="../src/machinecapabilities.cpp" line="450"/>
+        <source>Programmes</source>
+        <translation>Programs</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="109"/>
+        <source>Processus</source>
+        <translation>Processes</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="114"/>
+        <source>Terminer ce processus ? (oui / non)</source>
+        <translation>End this process? (yes / no)</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="114"/>
+        <source>Arrêter %1 ? (oui / non)</source>
+        <translation>Stop %1? (yes / no)</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="118"/>
+        <source>Processus terminé.</source>
+        <translation>Process ended.</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="119"/>
+        <source>Je ne peux pas terminer ce processus.</source>
+        <translation>I can’t end this process.</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="121"/>
+        <source>J’ai demandé à %1 de s’arrêter.</source>
+        <translation>I asked %1 to stop.</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="122"/>
+        <source>Je ne peux pas arrêter %1.</source>
+        <translation>I can’t stop %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="163"/>
+        <source>%1 Go</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="165"/>
+        <source>%1 Mo</source>
+        <translation>%1 MB</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="166"/>
+        <source>%1 ko</source>
+        <translation>%1 kB</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="174"/>
+        <source>%1 sur %2 Go</source>
+        <translation>%1 of %2 GB</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="177"/>
+        <source>%1 sur %2 Mo</source>
+        <translation>%1 of %2 MB</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="178"/>
+        <source>%1 sur %2</source>
+        <translation>%1 of %2</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="183"/>
+        <source>%1/s</source>
+        <translation>%1/s</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="209"/>
+        <location filename="../src/machinecapabilities.cpp" line="277"/>
+        <location filename="../src/machinecapabilities.cpp" line="317"/>
+        <location filename="../src/machinecapabilities.cpp" line="337"/>
+        <location filename="../src/machinecapabilities.cpp" line="374"/>
+        <location filename="../src/machinecapabilities.cpp" line="423"/>
+        <location filename="../src/machinecapabilities.cpp" line="434"/>
+        <source>je mesure…</source>
+        <translation>measuring…</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="214"/>
+        <source>calme</source>
+        <translation>calm</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="214"/>
+        <source>occupée</source>
+        <translation>busy</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="214"/>
+        <source>à fond</source>
+        <translation>flat out</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="217"/>
+        <source>ferme %1</source>
+        <translation>close %1</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="221"/>
+        <source>processeur</source>
+        <translation>processor</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="224"/>
+        <source>mémoire</source>
+        <translation>memory</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="237"/>
+        <source>disques</source>
+        <translation>disks</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="237"/>
+        <location filename="../src/machinecapabilities.cpp" line="252"/>
+        <location filename="../src/machinecapabilities.cpp" line="387"/>
+        <location filename="../src/machinecapabilities.cpp" line="397"/>
+        <location filename="../src/machinecapabilities.cpp" line="417"/>
+        <location filename="../src/machinecapabilities.cpp" line="425"/>
+        <source>au repos</source>
+        <translation>idle</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="238"/>
+        <source>lecture %1 · écriture %2</source>
+        <translation>read %1 · write %2</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="252"/>
+        <source>réseau</source>
+        <translation>network</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="253"/>
+        <location filename="../src/machinecapabilities.cpp" line="418"/>
+        <location filename="../src/machinecapabilities.cpp" line="425"/>
+        <source>↓ %1 · ↑ %2</source>
+        <translation>↓ %1 · ↑ %2</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="257"/>
+        <source>le plus gourmand</source>
+        <translation>the hungriest</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="257"/>
+        <source>%1 · %2 %</source>
+        <translation>%1 · %2 %</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="265"/>
+        <location filename="../src/machinecapabilities.cpp" line="294"/>
+        <location filename="../src/machinecapabilities.cpp" line="354"/>
+        <source>température</source>
+        <translation>temperature</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="283"/>
+        <source>modèle</source>
+        <translation>model</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="287"/>
+        <source>cœurs</source>
+        <translation>cores</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="287"/>
+        <source>%1 cœurs, %2 fils</source>
+        <translation>%1 cores, %2 threads</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="288"/>
+        <source>%1 cœurs</source>
+        <translation>%1 cores</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="291"/>
+        <location filename="../src/machinecapabilities.cpp" line="363"/>
+        <source>fréquence</source>
+        <translation>frequency</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="291"/>
+        <source>%1 GHz</source>
+        <translation>%1 GHz</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="297"/>
+        <source>charge (1, 5, 15 min)</source>
+        <translation>load (1, 5, 15 min)</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="302"/>
+        <source>processus</source>
+        <translation>processes</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="306"/>
+        <source>allumée depuis</source>
+        <translation>on for</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="306"/>
+        <source>%1 j %2 h</source>
+        <translation>%1 d %2 h</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="307"/>
+        <source>%1 h %2</source>
+        <translation>%1 h %2</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="320"/>
+        <source>utilisée</source>
+        <translation>used</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="321"/>
+        <source>disponible</source>
+        <translation>available</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="322"/>
+        <source>en cache</source>
+        <translation>cached</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="326"/>
+        <source>échange</source>
+        <translation>swap</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="337"/>
+        <source>non mesurable</source>
+        <translation>not measurable</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="338"/>
+        <source>Son pilote ne publie pas son activité.</source>
+        <translation>Its driver does not report its activity.</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="348"/>
+        <source>carte</source>
+        <translation>card</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="351"/>
+        <source>mémoire vidéo</source>
+        <translation>video memory</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="357"/>
+        <source>consommation</source>
+        <translation>power</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="357"/>
+        <source>%1 W</source>
+        <translation>%1 W</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="360"/>
+        <source>ventilateur</source>
+        <translation>fan</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="360"/>
+        <source>%1 tr/min</source>
+        <translation>%1 rpm</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="363"/>
+        <source>%1 MHz</source>
+        <translation>%1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="386"/>
+        <source>%1 · système</source>
+        <translation>%1 · system</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="388"/>
+        <source>écrit %1</source>
+        <translation>writes %1</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="389"/>
+        <source>lit %1</source>
+        <translation>reads %1</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="390"/>
+        <source>lit %1 · écrit %2</source>
+        <translation>reads %1 · writes %2</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="394"/>
+        <source>%1 · %2 libres</source>
+        <translation>%1 · %2 free</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="397"/>
+        <source>%1 % occupés</source>
+        <translation>%1 % busy</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="398"/>
+        <source>« disques » dans la ligne les liste, pour éjecter une clé.</source>
+        <translation>“disks” in the line lists them, to eject a key.</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="417"/>
+        <source>déconnecté</source>
+        <translation>disconnected</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="423"/>
+        <source>aucune connexion</source>
+        <translation>no connection</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="426"/>
+        <source>Adresse : %1</source>
+        <translation>Address: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="442"/>
+        <source>%1 ×%2</source>
+        <translation>%1 ×%2</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="443"/>
+        <source>%1 · %2</source>
+        <translation>%1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../src/machinecapabilities.cpp" line="450"/>
+        <source>Un clic arrête le programme, après confirmation.</source>
+        <translation>A click stops the program, after a confirmation.</translation>
+    </message>
+</context>
+<context>
     <name>Main</name>
     <message>
         <source>Écrire…</source>
@@ -4346,37 +4743,37 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/main.cpp" line="405"/>
+        <location filename="../src/main.cpp" line="400"/>
         <source>Action de session interrompue</source>
         <translation>Session action interrupted</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="417"/>
+        <location filename="../src/main.cpp" line="412"/>
         <source>Rappel</source>
         <translation>Reminder</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="505"/>
+        <location filename="../src/main.cpp" line="500"/>
         <source>Spatial est activé</source>
         <translation>Spatial is on</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="505"/>
+        <location filename="../src/main.cpp" line="500"/>
         <source>Spatial est désactivé</source>
         <translation>Spatial is off</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="486"/>
+        <location filename="../src/main.cpp" line="481"/>
         <source>La disposition est verrouillée</source>
         <translation>The layout is locked</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="490"/>
+        <location filename="../src/main.cpp" line="485"/>
         <source>Disposition verrouillée</source>
         <translation>Layout locked</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="491"/>
+        <location filename="../src/main.cpp" line="486"/>
         <source>Disposition libérée</source>
         <translation>Layout unlocked</translation>
     </message>
@@ -6581,8 +6978,8 @@
         <translation type="vanished">Disks</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="297"/>
-        <location filename="../src/main.cpp" line="298"/>
+        <location filename="../src/main.cpp" line="293"/>
+        <location filename="../src/main.cpp" line="294"/>
         <source>Lieux</source>
         <translation>Places</translation>
     </message>

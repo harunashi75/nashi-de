@@ -100,10 +100,10 @@ void NashiCore::refuse(const QString &what, const QString &why)
     m_journal->record(entry);
 }
 
-QVariantMap NashiCore::set(const QString &kind, const QString &value)
+QVariantMap NashiCore::set(const QString &kind, const QString &value, bool confirmed)
 {
     m_direct = true;
-    const ActionResult result = execute({ kind, value }, false);
+    const ActionResult result = execute({ kind, value }, confirmed);
     m_direct = false;
     return toMap(result);
 }

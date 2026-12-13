@@ -63,6 +63,24 @@ bool BusyProcess::isProtected(const QString &name, int pid)
     return false;
 }
 
+QVariantList BusyProcess::programs(int count) const
+{
+    QVariantList result;
+    for (const QVariant &entry : m_model.cells(count)) {
+        QVariantMap program = entry.toMap();
+        program.insert(QStringLiteral("protected"), isProtected(program.value(QStringLiteral("name")).toString(), 0));
+        result.append(program);
+    }
+    return result;
+}
+
+bool BusyProcess::terminate(const QString &key)
+{
+    if (!key.startsWith(QStringLiteral("g:")) || isProtected(key.mid(2), 0))
+        return false;
+    return m_model.send(key, QStringLiteral("term"));
+}
+
 bool BusyProcess::terminate()
 {
     if (!canTerminate())

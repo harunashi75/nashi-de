@@ -32,6 +32,14 @@ public:
     // Demande l'arrêt poli (SIGTERM) ; faux pour un processus protégé
     Q_INVOKABLE bool terminate();
 
+    // Les programmes de l'utilisateur qui pèsent le plus, tous leurs
+    // processus réunis : { key (« g:nom »), name, cpu, memory, count,
+    // protected }, pour le contrôle « programmes »
+    QVariantList programs(int count) const;
+    // Arrêt poli de tous les processus d'un programme de programs() ;
+    // faux s'il est protégé ou déjà parti
+    bool terminate(const QString &key);
+
     static bool isProtected(const QString &name, int pid);
 
 signals:

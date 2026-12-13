@@ -6,6 +6,20 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **The machine, complete.** What Nashi Monitor showed now lives in the
+  line. "cpu" or "the machine" opens the overview of the mockup (one word,
+  then processor, memory, GPU, disks, network, the hungriest program and
+  the temperature), and each of its lines opens its detail: "processor"
+  (model, cores, frequency, temperature, load, uptime), "memory" (used,
+  available, cached, swap), "gpu" (card, video memory, temperature, power,
+  fan, frequency, for drivers that report their activity, like AMD),
+  "disk activity" (each disk: reading, writing, free space), "traffic"
+  (each Ethernet or Wi-Fi link, and the address) and "processes" (the
+  programs that weigh the most; a click stops one). Everything is measured
+  only while one of these controls is shown. Sensitive actions in an
+  ephemeral control, like stopping a program or "close" on the hungriest
+  one, now ask "once more to confirm" instead of doing nothing.
+
 - **Calme, the installer.** One question at a time on the paper, with
   Nashi Aura breathing behind and Airi's light at the top (she closes her
   eyes while you type a password). Steps are words at the top; lists are

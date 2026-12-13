@@ -562,6 +562,16 @@ void ResourceMonitor::refreshNetworks(double elapsed, QVariantList *out)
 // Nom lu dans la base des identifiants PCI : fournisseur puis périphérique
 QString ResourceMonitor::gpuName(const QString &device) const
 {
+    const auto known = m_gpuNames.constFind(device);
+    if (known != m_gpuNames.constEnd())
+        return *known;
+    const QString name = readGpuName(device);
+    m_gpuNames.insert(device, name);
+    return name;
+}
+
+QString ResourceMonitor::readGpuName(const QString &device) const
+{
     const QString vendor = readText(device + QStringLiteral("vendor")).mid(2).toLower();
     const QString id = readText(device + QStringLiteral("device")).mid(2).toLower();
     if (vendor.isEmpty() || id.isEmpty())

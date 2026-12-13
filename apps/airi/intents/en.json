@@ -6,6 +6,10 @@
   "enit": "this|that|it|this file|this document|this folder|this image|this photo|this page|this link|this pdf|this text|this site"
  },
  "vocabulary": [
+  "processor",
+  "programs",
+  "traffic",
+  "bandwidth",
   "memory",
   "history",
   "timeline",
@@ -378,7 +382,37 @@
   },
   {
    "kind": "system",
-   "pattern": "cpu|ram|memory|process|slow|processor|(?:the )?machine|monitor|temperature"
+   "pattern": "cpu|slow|(?:the )?machine|(?:the )?(?:system )?monitor|(?:the )?temperature"
+  },
+  {
+   "kind": "control",
+   "pattern": "(?:the )?processor|(?:the )?(?:cpu )?cores",
+   "value": "processeur"
+  },
+  {
+   "kind": "control",
+   "pattern": "(?:the )?(?:memory|ram)",
+   "value": "mémoire"
+  },
+  {
+   "kind": "control",
+   "pattern": "(?:the )?(?:gpu|graphics card|video card)",
+   "value": "gpu"
+  },
+  {
+   "kind": "control",
+   "pattern": "(?:the )?(?:process|processes|programs|running programs|tasks)|what(?:'s| is) using (?:the )?(?:cpu|memory|everything)|what(?:'s| is) slowing (?:it|everything|the machine) down",
+   "value": "programmes"
+  },
+  {
+   "kind": "control",
+   "pattern": "(?:the )?(?:network )?(?:traffic|bandwidth|throughput)|(?:the )?network (?:activity|speed)",
+   "value": "débit"
+  },
+  {
+   "kind": "control",
+   "pattern": "(?:the )?disk activity|(?:the )?busy disks?",
+   "value": "disques"
   },
   {
    "kind": "panel.bluetooth",

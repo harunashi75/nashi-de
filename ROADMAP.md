@@ -151,8 +151,8 @@ voix et un LLM local facultatif. L'ancien bureau est dans `old/`.
 ### Nashi Spatial
 
 Les fenêtres deviennent des surfaces que le bureau dispose seul : Focus,
-Coexistence, Dormant, puis Hibernation. Désactivé par défaut, avec toujours
-un mode traditionnel.
+Coexistence, Dormant, puis Hibernation. Activé par défaut, avec toujours un
+mode traditionnel (Réglages › Fenêtres).
 
 - [ ] **[+]** Coins arrondis pour les applications tierces (effet KWin en C++)
 - [ ] **[+]** Phase 4 : hibernation et restauration des activités

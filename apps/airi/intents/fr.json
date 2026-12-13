@@ -11,6 +11,9 @@
   "it": "ca|cela|ceci|ce fichier|ce document|ce dossier|cette image|cette photo|cette page|ce lien|ce pdf|ce texte|ce site|cette archive"
  },
  "vocabulary": [
+  "processeur",
+  "programmes",
+  "debit",
   "memoire",
   "historique",
   "retrouve",
@@ -431,7 +434,37 @@
   },
   {
    "kind": "system",
-   "pattern": "cpu|lent|lente|ram|memoire|processus|processeur|(?:la )?machine|moniteur|temperature"
+   "pattern": "cpu|lent|lente|(?:la )?machine|(?:le )?moniteur(?: systeme)?|(?:la )?temperature|ca rame"
+  },
+  {
+   "kind": "control",
+   "pattern": "(?:le )?processeur|(?:les )?coeurs(?: du processeur)?",
+   "value": "processeur"
+  },
+  {
+   "kind": "control",
+   "pattern": "(?:la )?(?:memoire|ram)(?: vive)?",
+   "value": "mémoire"
+  },
+  {
+   "kind": "control",
+   "pattern": "(?:le |la )?(?:gpu|carte graphique|carte video)",
+   "value": "gpu"
+  },
+  {
+   "kind": "control",
+   "pattern": "(?:les )?(?:processus|programmes(?: ouverts| en cours)?|taches)|qui consomme(?: le plus)?|qu'est-ce qui (?:consomme|rame|ralentit)(?: tout| la machine)?",
+   "value": "programmes"
+  },
+  {
+   "kind": "control",
+   "pattern": "(?:le )?debit|(?:le )?trafic(?: reseau)?|(?:la )?bande passante|(?:la )?vitesse (?:du )?reseau|(?:l'|les? )?(?:usage|utilisation) (?:du )?reseau",
+   "value": "débit"
+  },
+  {
+   "kind": "control",
+   "pattern": "(?:l'|les? )?(?:usage|utilisation) (?:des )?disques?|(?:les )?disques? (?:occupes?|qui travaillent?)",
+   "value": "disques"
   },
   {
    "kind": "panel.bluetooth",

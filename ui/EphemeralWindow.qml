@@ -16,6 +16,14 @@ Window {
 
     // Le contrôle montré (« volume », « son », « bluetooth »…)
     property string name: ""
+    // Une action sensible attend un second geste : sa demande, et sa question
+    property string confirming: ""
+    property string question: ""
+
+    onNameChanged: {
+        confirming = ""
+        question = ""
+    }
     property bool shown: false
     // Ouvert depuis la ligne : il prend le clavier ; depuis une touche, non
     property bool interactive: false
@@ -37,6 +45,8 @@ Window {
     }
 
     function hide() {
+        confirming = ""
+        question = ""
         shown = false
         interactive = false
         NashiCore.settle()
@@ -67,8 +77,18 @@ Window {
     function request(kind, value) {
         if (!kind)
             return
-        // Ton geste : il se défait, mais n'est pas écrit au journal
-        NashiCore.set(kind, String(value ?? ""))
+        // Ton geste : il se défait, mais n'est pas écrit au journal. Une
+        // action sensible (arrêter un programme) se confirme d'un second geste
+        const key = kind + "\n" + String(value ?? "")
+        const result = NashiCore.set(kind, String(value ?? ""), confirming === key)
+        if (result.confirm) {
+            confirming = key
+            // « Arrêter Firefox ? (oui / non) » : la ligne attend un mot, ici un geste
+            question = qsTr("%1 Encore une fois pour confirmer.").arg(String(result.message).replace(/\s*\([^)]*\)\s*$/, ""))
+        } else {
+            confirming = ""
+            question = result.failed ? result.message : ""
+        }
         keep()
     }
 
@@ -81,6 +101,12 @@ Window {
         } else if (ui.startsWith("settings:")) {
             hide()
             AppLauncher.openSettings(ui.slice(9))
+        } else if (row.kind === "control") {
+            // Le détail d'une ligne (« la machine » → « processeur ») : il
+            // remplace le contrôle, sans rien dire au-dessus de la ligne
+            confirming = ""
+            question = ""
+            NashiCore.showControl(row.value)
         } else {
             request(row.kind, row.value)
         }
@@ -241,6 +267,19 @@ Window {
                             font { family: Calme.font; pixelSize: 12 }
                         }
                     }
+                }
+
+                // La question d'une action sensible, ou ce qui a échoué
+                Text {
+                    width: parent.width
+                    horizontalAlignment: Text.AlignHCenter
+                    wrapMode: Text.WordWrap
+                    visible: text !== ""
+                    text: ephemeral.question
+                    color: Calme.ink
+                    font { family: Calme.font; pixelSize: 13 }
+                    Accessible.role: Accessible.AlertMessage
+                    Accessible.name: text
                 }
             }
         }
@@ -592,7 +631,8 @@ Window {
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
                         text: row.modelData.info ?? ""
-                        color: row.modelData.active ? Calme.light : Calme.faint
+                        // Une valeur à lire reste lisible ; ce qui ouvre ou agit, plus discret
+                        color: row.modelData.active ? Calme.light : row.acts ? Calme.faint : Calme.soft
                         font { family: Calme.font; pixelSize: 13 }
                     }
                     Rectangle {

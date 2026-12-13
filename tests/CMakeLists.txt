@@ -367,6 +367,15 @@ target_include_directories(tst_busyprocess PRIVATE ${PROJECT_SOURCE_DIR}/src)
 target_link_libraries(tst_busyprocess PRIVATE nashi-monitor-logic Qt6::Test)
 add_test(NAME busyprocess COMMAND tst_busyprocess)
 
+add_executable(tst_machine tst_machine.cpp
+    ${PROJECT_SOURCE_DIR}/src/machinecapabilities.cpp
+    ${PROJECT_SOURCE_DIR}/src/machinecapabilities.h
+    ${PROJECT_SOURCE_DIR}/src/controls/busyprocess.cpp
+    ${PROJECT_SOURCE_DIR}/src/controls/busyprocess.h)
+target_include_directories(tst_machine PRIVATE ${PROJECT_SOURCE_DIR}/src)
+target_link_libraries(tst_machine PRIVATE nashi-core nashi-monitor-logic Qt6::Test)
+add_test(NAME machine COMMAND tst_machine)
+
 add_executable(tst_intents tst_intents.cpp)
 target_link_libraries(tst_intents PRIVATE nashi-intents Qt6::Test)
 add_test(NAME intents COMMAND tst_intents)

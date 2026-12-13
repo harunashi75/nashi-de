@@ -337,10 +337,22 @@ Elle n'est compilée que si `libtorrent-rasterbar` et `boost` sont installés.
 
 ## Moniteur système
 
-**Moniteur système** affiche l’usage du processeur, du GPU (pilotes qui
-publient `gpu_busy_percent`, comme AMD), de la mémoire et du disque,
-l’activité, les débits et l’espace occupé des disques USB branchés, et la liste de vos processus, que l’on peut rechercher, trier et
-arrêter. Sans l’ouvrir, « cpu » dans la ligne donne l’usage du moment.
+Le Moniteur n’est plus une application : il vit dans la ligne.
+« cpu » ou « la machine » montre l’ensemble (un mot, puis une ligne par
+ressource), et chaque ligne ouvre son détail :
+
+| Dans la ligne | Ce qui s’affiche |
+|---|---|
+| « processeur » | modèle, cœurs, fréquence, température, charge, durée depuis l’allumage |
+| « mémoire » | utilisée, disponible, en cache, échange |
+| « gpu », « carte graphique » | carte, mémoire vidéo, température, consommation, ventilateur, fréquence (pilotes qui publient `gpu_busy_percent`, comme AMD) |
+| « usage des disques » | chaque disque : lecture, écriture, place libre |
+| « débit » | chaque lien Ethernet ou Wi-Fi, et l’adresse |
+| « processus », « qu’est-ce qui rame » | les programmes qui pèsent le plus ; un clic en arrête un, après confirmation |
+
+Tout n’est mesuré que le temps qu’un de ces contrôles est montré. Les
+programmes dont la session dépend (KWin, le bureau, PipeWire…) ne
+s’arrêtent pas d’ici.
 
 ## Énergie et verrouillage
 

@@ -97,6 +97,15 @@ private slots:
         QTest::newRow("ranger anglais") << u"move this to Documents"_s << u"object.move:Documents"_s;
         QTest::newRow("corbeille anglais") << u"trash this"_s << u"object.trash:"_s;
         QTest::newRow("c'est quoi anglais") << u"what's this"_s << u"object.show:"_s;
+        // L'interface éphémère : les réglages sans ligne à eux
+        QTest::newRow("veilleuse") << u"veilleuse"_s << u"control:veilleuse"_s;
+        QTest::newRow("lumière nuit") << u"la lumière de nuit"_s << u"control:veilleuse"_s;
+        QTest::newRow("micro") << u"micro"_s << u"control:micro"_s;
+        QTest::newRow("lecteur") << u"ce qui joue"_s << u"control:lecture"_s;
+        QTest::newRow("lumière") << u"lumière"_s << u"control:lumière"_s;
+        QTest::newRow("veilleuse anglais") << u"night light"_s << u"control:veilleuse"_s;
+        QTest::newRow("lecture anglais") << u"now playing"_s << u"control:lecture"_s;
+        QTest::newRow("l'activité Lecture reste") << u"activité Lecture"_s << u"activity.open:Lecture"_s;
         QTest::newRow("plus d'espaces") << u"nouvel espace Lecture"_s << QString();
         QTest::newRow("page") << u"page 3"_s << u"pdfpage:3"_s;
         QTest::newRow("page collée") << u"Page12"_s << u"pdfpage:12"_s;
@@ -213,6 +222,11 @@ private slots:
         QTest::newRow("pas compris") << u"que penses-tu de la pluie"_s << QString();
         QTest::newRow("note normale") << u"ajoute une note acheter du pain"_s << u"note.add:acheter du pain"_s;
         QTest::newRow("recherche normale") << u"cherche chats sur le web"_s << u"web.search:chats"_s;
+        QTest::newRow("allumer la veilleuse") << u"allume la veilleuse"_s << u"nightlight.on:"_s;
+        QTest::newRow("éteindre la veilleuse") << u"éteins la veilleuse"_s << u"nightlight.off:"_s;
+        QTest::newRow("couper le micro") << u"coupe le micro"_s << u"mic.off:"_s;
+        QTest::newRow("ouvrir le micro") << u"ouvre le micro"_s << u"mic.on:"_s;
+        QTest::newRow("micro anglais") << u"mute the mic"_s << u"mic.off:"_s;
         QTest::newRow("commande shell") << u"rm -rf ~"_s << QString();
         QTest::newRow("trop long") << QString(u"ouvre "_s + QString(300, u'a')) << QString();
     }

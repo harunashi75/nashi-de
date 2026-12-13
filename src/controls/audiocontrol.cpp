@@ -118,6 +118,7 @@ void AudioControl::scheduleRefresh()
 void AudioControl::refreshAudioState()
 {
     refreshOutputs();
+    refreshMicrophone();
 
     Pactl::run(
         this,
@@ -245,10 +246,56 @@ void AudioControl::toggleMicrophone()
             Pactl::run(this, {QStringLiteral("get-source-mute"), source}, [this](bool read, const QByteArray &state) {
                 m_microphoneBusy = false;
                 if (read) {
-                    if (const auto muted = Pactl::parseMute(state))
+                    if (const auto muted = Pactl::parseMute(state)) {
+                        storeMicrophone(*muted);
                         emit microphoneToggled(*muted);
+                    }
                 }
             });
+        });
+    });
+}
+
+void AudioControl::storeMicrophone(bool muted)
+{
+    const int state = muted ? 0 : 1;
+    if (state == m_microphone)
+        return;
+    m_microphone = state;
+    emit microphoneChanged();
+}
+
+// Le micro par défaut ; une source « monitor » est la sortie, pas un micro
+void AudioControl::refreshMicrophone()
+{
+    Pactl::run(this, {QStringLiteral("get-default-source")}, [this](bool ok, const QByteArray &output) {
+        const QString source = QString::fromUtf8(output).trimmed();
+        if (!ok || source.isEmpty() || source.endsWith(QLatin1String(".monitor"))) {
+            if (m_microphone != -1) {
+                m_microphone = -1;
+                emit microphoneChanged();
+            }
+            return;
+        }
+        Pactl::run(this, {QStringLiteral("get-source-mute"), source}, [this](bool read, const QByteArray &state) {
+            if (!read)
+                return;
+            if (const auto muted = Pactl::parseMute(state))
+                storeMicrophone(*muted);
+        });
+    });
+}
+
+void AudioControl::setMicrophoneMuted(bool muted)
+{
+    Pactl::run(this, {QStringLiteral("get-default-source")}, [this, muted](bool ok, const QByteArray &output) {
+        const QString source = QString::fromUtf8(output).trimmed();
+        if (!ok || source.isEmpty() || source.endsWith(QLatin1String(".monitor")))
+            return;
+        Pactl::run(this, {QStringLiteral("set-source-mute"), source, muted ? QStringLiteral("1") : QStringLiteral("0")},
+                   [this, muted](bool changed, const QByteArray &) {
+            if (changed)
+                storeMicrophone(muted);
         });
     });
 }

@@ -104,13 +104,14 @@ void SystemCapabilities::registerIn(NashiCore &core)
             capability.answer = [this, answer](const Intent &intent) { return (this->*answer)(intent); };
         core.add(capability);
     };
-    add(u"system.audio"_s, tr("Son"), { u"volume"_s, u"volume."_s, u"mute."_s }, &SystemCapabilities::audio,
+    add(u"system.audio"_s, tr("Son"), { u"volume"_s, u"volume."_s, u"mute."_s, u"mic."_s }, &SystemCapabilities::audio,
         &SystemCapabilities::answerAudio);
     add(u"system.display"_s, tr("Luminosité"), { u"brightness"_s, u"brightness."_s }, &SystemCapabilities::display,
         &SystemCapabilities::answerDisplay);
     add(u"system.network"_s, tr("Réseau"), { u"wifi"_s, u"wifi."_s }, &SystemCapabilities::network,
         &SystemCapabilities::answerNetwork);
     add(u"system.bluetooth"_s, tr("Bluetooth"), { u"bluetooth."_s }, &SystemCapabilities::bluetooth);
+    add(u"system.nightlight"_s, tr("Veilleuse"), { u"nightlight."_s }, &SystemCapabilities::nightLight);
     // Jumeler ou oublier un appareil : la barre le fait tout de suite, un
     // autre programme doit d'abord demander
     if (const Capability *found = core.find(u"bluetooth.pair"_s)) {
@@ -206,6 +207,17 @@ ActionResult SystemCapabilities::audio(const Intent &intent)
         m_controls.audio->setOutput(intent.value);
         return { tr("Sortie audio changée.") };
     }
+    if (kind == "mic.on"_L1 || kind == "mic.off"_L1) {
+        if (m_controls.audio->microphone() < 0)
+            return failure(tr("Je ne trouve pas de micro."));
+        const bool open = kind == "mic.on"_L1;
+        const bool was = m_controls.audio->microphone() == 1;
+        m_controls.audio->setMicrophoneMuted(!open);
+        ActionResult result { open ? tr("Micro ouvert.") : tr("Micro coupé.") };
+        if (was != open)
+            result.undoKind = open ? u"mic.off"_s : u"mic.on"_s;
+        return result;
+    }
     if (kind == "mute.on"_L1 || kind == "mute.off"_L1) {
         const bool mute = kind == "mute.on"_L1;
         const bool was = m_controls.audio->muted();
@@ -223,6 +235,19 @@ ActionResult SystemCapabilities::audio(const Intent &intent)
     ActionResult result { tr("Volume à %1 %.").arg(level) };
     result.undoKind = u"volume"_s;
     result.undoValue = QString::number(before);
+    return result;
+}
+
+ActionResult SystemCapabilities::nightLight(const Intent &intent)
+{
+    if (!m_controls.nightLight || m_controls.nightLight() < 0 || !m_controls.setNightLight)
+        return failure(tr("La veilleuse n’est pas disponible ici."));
+    const bool on = intent.kind == "nightlight.on"_L1;
+    const bool was = m_controls.nightLight() == 1;
+    m_controls.setNightLight(on);
+    ActionResult result { on ? tr("Veilleuse allumée.") : tr("Veilleuse éteinte.") };
+    if (was != on)
+        result.undoKind = on ? u"nightlight.off"_s : u"nightlight.on"_s;
     return result;
 }
 
@@ -516,27 +541,8 @@ QVariantList SystemCapabilities::answerNetwork(const Intent &intent) const
 {
     if (intent.kind != "wifi"_L1)
         return {};
-    if (!m_controls.network->wifiAvailable())
-        return { row(u"shell-offline"_s, tr("Pas de Wi-Fi sur cet ordinateur"), tr("Réseau")) };
-    const bool enabled = m_controls.network->wifiEnabled();
-    QVariantList rows { row(enabled ? u"shell-wifi"_s : u"shell-offline"_s,
-                            enabled ? tr("Désactiver le Wi-Fi") : tr("Activer le Wi-Fi"), tr("Réseau"),
-                            enabled ? u"wifi.off"_s : u"wifi.on"_s) };
-    if (enabled && m_controls.wifi) {
-        const QVariantList networks = m_controls.wifi->networks();
-        for (int i = 0; i < networks.size() && i < 5; ++i) {
-            const QVariantMap network = networks.at(i).toMap();
-            const QString ssid = network.value(u"ssid"_s).toString();
-            const bool active = network.value(u"active"_s).toBool();
-            const bool direct = network.value(u"known"_s).toBool() || !network.value(u"secured"_s).toBool();
-            const QString subtitle = active ? tr("Connecté") : direct ? tr("Se connecter") : tr("Mot de passe requis");
-            // Le mot de passe se tape dans la ligne d'intention
-            rows.append(active ? row(u"shell-wifi"_s, ssid, subtitle)
-                : direct ? row(u"shell-wifi"_s, ssid, subtitle, u"wifi.connect"_s, ssid)
-                : row(u"shell-wifi"_s, ssid, subtitle, {}, {}, u"password:"_s + ssid));
-        }
-    }
-    return rows;
+    // Les réseaux se choisissent dans le contrôle éphémère
+    return m_core ? m_core->answers(u"control"_s, u"wifi"_s) : QVariantList {};
 }
 
 QVariantList SystemCapabilities::answerMedia(const Intent &intent) const

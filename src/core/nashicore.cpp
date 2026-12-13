@@ -1,5 +1,6 @@
 #include "nashicore.h"
 
+#include "controls.h"
 #include "intentengine.h"
 
 using namespace Qt::StringLiterals;
@@ -38,6 +39,131 @@ NashiCore::NashiCore(const IntentEngine *engine, QObject *parent)
         } };
     };
     add(context);
+
+    // « montre le volume », depuis Airi ou D-Bus : le contrôle apparaît
+    Capability controls;
+    controls.id = u"core.controls"_s;
+    controls.title = tr("Interface éphémère");
+    controls.kinds = { u"control"_s };
+    controls.run = [this](const Intent &intent) {
+        const QVariantMap shown = control(intent.value);
+        if (!showControl(intent.value))
+            return ActionResult { tr("Je ne sais pas régler « %1 ».").arg(intent.value), {}, false, true };
+        const QString words = Controls::summary(shown.value(u"parts"_s).toList());
+        return ActionResult { words.isEmpty() ? shown.value(u"title"_s).toString()
+                                              : u"%1 : %2"_s.arg(shown.value(u"title"_s).toString(), words) };
+    };
+    controls.answer = [this](const Intent &intent) {
+        const QVariantMap shown = control(intent.value);
+        if (shown.value(u"parts"_s).toList().isEmpty())
+            return QVariantList {};
+        return QVariantList { QVariantMap {
+            { u"glyph"_s, u"action-run"_s },
+            { u"title"_s, shown.value(u"title"_s) },
+            { u"subtitle"_s, Controls::summary(shown.value(u"parts"_s).toList()) },
+            { u"kind"_s, QString() },
+            { u"value"_s, QString() },
+            { u"ui"_s, u"control:"_s + shown.value(u"name"_s).toString() },
+        } };
+    };
+    add(controls);
+}
+
+QString NashiCore::controlName(const QString &name) const
+{
+    const QString wanted = IntentEngine::fold(name.simplified());
+    for (const Capability &capability : m_capabilities) {
+        for (const Capability::Control &declared : capability.controls) {
+            if (IntentEngine::fold(declared.name) == wanted)
+                return declared.name;
+        }
+    }
+    return {};
+}
+
+QVariantMap NashiCore::control(const QString &name) const
+{
+    const QString found = controlName(name);
+    QString title;
+    QVariantList parts;
+    for (const Capability &capability : m_capabilities) {
+        if (!capability.control)
+            continue;
+        for (const Capability::Control &declared : capability.controls) {
+            if (declared.name != found)
+                continue;
+            if (title.isEmpty())
+                title = declared.title;
+            parts += capability.control(found);
+        }
+    }
+    return { { u"name"_s, found }, { u"title"_s, title }, { u"parts"_s, parts } };
+}
+
+QString NashiCore::controlFor(const QString &kind) const
+{
+    for (const Capability &capability : m_capabilities) {
+        for (const Capability::Control &declared : capability.controls) {
+            if (Capability::matchesAny(declared.kinds, kind))
+                return declared.name;
+        }
+    }
+    return {};
+}
+
+QVariantList NashiCore::controlList() const
+{
+    QVariantList list;
+    QStringList seen;
+    for (const Capability &capability : m_capabilities) {
+        for (const Capability::Control &declared : capability.controls) {
+            if (seen.contains(declared.name))
+                continue;
+            seen.append(declared.name);
+            list.append(QVariantMap { { u"name"_s, declared.name }, { u"title"_s, declared.title } });
+        }
+    }
+    return list;
+}
+
+bool NashiCore::showControl(const QString &name)
+{
+    const QString found = controlName(name);
+    if (found.isEmpty() || control(found).value(u"parts"_s).toList().isEmpty())
+        return false;
+    for (const Capability &capability : m_capabilities) {
+        if (!capability.prepare)
+            continue;
+        for (const Capability::Control &declared : capability.controls) {
+            if (declared.name == found)
+                capability.prepare({ u"control"_s, found });
+        }
+    }
+    emit controlRequested(found);
+    return true;
+}
+
+QVariantMap NashiCore::adjust(const QString &kind, const QString &value)
+{
+    const Capability *capability = find(kind);
+    // Un geste ne fait jamais ce qui demande un oui
+    if (!capability || !capability->run || capability->needsConfirmation({ kind, value }))
+        return toMap(ActionResult { tr("Ce réglage ne se glisse pas."), {}, false, true });
+    const ActionResult result = capability->run({ kind, value });
+    if (!result.failed) {
+        // Seule la première valeur du geste garde de quoi revenir en arrière
+        if (m_gesture != kind && !result.undoKind.isEmpty()) {
+            m_undo.append({ result.message, { result.undoKind, result.undoValue } });
+            while (m_undo.size() > MaxUndo)
+                m_undo.removeFirst();
+        } else if (m_gesture == kind && !m_undo.isEmpty()) {
+            m_undo.last().label = result.message;
+        }
+        m_gesture = kind;
+        m_last = { kind, value };
+        touch();
+    }
+    return toMap(result);
 }
 
 void NashiCore::add(const Capability &capability)
@@ -170,6 +296,8 @@ void NashiCore::prepare(const QString &kind, const QString &value) const
 
 ActionResult NashiCore::execute(const Intent &intent, bool confirmed)
 {
+    // Une demande ordinaire termine le geste en cours
+    m_gesture.clear();
     const Capability *capability = find(intent.kind);
     if (!capability || !capability->run) {
         ActionResult result { tr("Pour ça, passe par la barre « Demande » : je ne sais pas encore le faire ici.") };
@@ -225,6 +353,12 @@ QVariantList NashiCore::describeCapabilities() const
             { u"title"_s, capability.title },
             { u"kinds"_s, capability.kinds },
             { u"sensitive"_s, capability.sensitive },
+            { u"controls"_s, [&capability] {
+                 QStringList names;
+                 for (const Capability::Control &declared : capability.controls)
+                     names.append(declared.name);
+                 return names;
+             }() },
         });
     }
     return list;

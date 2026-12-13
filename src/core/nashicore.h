@@ -80,6 +80,23 @@ public:
     Q_INVOKABLE QVariantMap request(const QString &kind, const QString &value = {}, bool confirmed = false);
     Q_INVOKABLE QVariantList describeCapabilities() const;
 
+    // Interface éphémère : un contrôle par son nom (« son », « lumière »)
+    // → { name, title, parts } (controls.h) ; parts vide : personne ne le
+    // déclare. Ses parties viennent de toutes les capacités qui le déclarent
+    Q_INVOKABLE QVariantMap control(const QString &name) const;
+    // Le contrôle qu'une demande réussie fait apparaître, vide sinon
+    Q_INVOKABLE QString controlFor(const QString &kind) const;
+    // Tous les contrôles déclarés : [{ name, title }]
+    Q_INVOKABLE QVariantList controlList() const;
+    // Le montrer (barre, Airi, D-Bus) : ce qu'il faut est cherché, puis le
+    // bureau le dessine (controlRequested)
+    Q_INVOKABLE bool showControl(const QString &name);
+    // Un geste continu (glisser un niveau) : chaque valeur s'applique tout
+    // de suite, sans qu'Airi le dise ; « annule » revient à la valeur
+    // d'avant le geste, que settle() termine
+    Q_INVOKABLE QVariantMap adjust(const QString &kind, const QString &value);
+    Q_INVOKABLE void settle() { m_gesture.clear(); }
+
     static QVariantMap toMap(const ActionResult &result);
 
 signals:
@@ -87,6 +104,8 @@ signals:
     void responded(const QString &kind, bool ok, const QString &message);
     void stateChanged();
     void revisionChanged();
+    // Le bureau doit dessiner ce contrôle (EphemeralWindow)
+    void controlRequested(const QString &name);
 
 private slots:
     void touch();
@@ -116,6 +135,9 @@ private:
     };
     QList<Undo> m_undo;
     bool m_undoing = false;
+    // Le geste en cours (adjust) : sa demande, déjà inscrite pour « annule »
+    QString m_gesture;
+    QString controlName(const QString &name) const;
 };
 
 }

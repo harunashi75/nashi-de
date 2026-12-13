@@ -21,11 +21,11 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/AskBar.qml" line="639"/>
+        <location filename="../ui/AskBar.qml" line="645"/>
         <source>Airi : %n notification(s) en attente</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Airi : %n notification en attente</numerusform>
+            <numerusform>Airi : %n notifications en attente</numerusform>
         </translation>
     </message>
 </context>
@@ -34,7 +34,7 @@
     <message numerus="yes">
         <location filename="../src/core/activities.cpp" line="523"/>
         <source>%n fenêtre(s)</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>%n fenêtre</numerusform>
             <numerusform>%n fenêtres</numerusform>
         </translation>
@@ -45,7 +45,7 @@
     <message numerus="yes">
         <location filename="../ui/EdgeWindow.qml" line="129"/>
         <source>%n notification(s)</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>%n notification</numerusform>
             <numerusform>%n notifications</numerusform>
         </translation>
@@ -156,7 +156,7 @@
     <message numerus="yes">
         <location filename="../ui/RestScreen.qml" line="29"/>
         <source>dans %n jour(s)</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>dans %n jour</numerusform>
             <numerusform>dans %n jours</numerusform>
         </translation>
@@ -164,9 +164,9 @@
     <message numerus="yes">
         <location filename="../ui/RestScreen.qml" line="119"/>
         <source>et %n autre(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>et %n autre</numerusform>
+            <numerusform>et %n autres</numerusform>
         </translation>
     </message>
 </context>

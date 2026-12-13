@@ -51,8 +51,14 @@ nothing is on screen.
   to budget" (the extension stays), "move this to Documents", "where is this",
   "note this", "trash this" (after a yes). Renaming, moving and the trash undo
   with "undo";
-- **a control only while you need it**: volume, brightness and the microphone
-  show one slider in the middle of the screen, then fade;
+- **a control only while you need it**, generated rather than drawn: each
+  part of the system declares what it can adjust — a level, a switch, a
+  choice, a list — and the desktop draws it in the middle of the screen, then
+  lets it fade. "sound" gives the volume, the output and the microphone;
+  "bluetooth" the switch and the devices; "wifi" the networks; "theme" night,
+  day or by the hour and the accent colour; "notifications", "night light",
+  "player" likewise. Volume, brightness and microphone keys open theirs;
+  dragging a level is undone at once with "undo";
 - **Nashi Spatial** (on by default, can be turned off in Settings › Windows): windows become
   surfaces that the desktop lays out on its own — one in focus, several side by
   side, the rest asleep — without title bars, and you can ask for a layout in

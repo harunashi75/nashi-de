@@ -323,6 +323,42 @@
    "pattern": "{it}|c'est quoi +{it}|qu'est-ce que (?:c'est que )?{it}|que (?:faire|faire|je fais) (?:de|avec) +{it}|(?:qu'est-ce que je peux faire|que puis-je faire) (?:de|avec) +{it}"
   },
   {
+   "kind": "nightlight.on",
+   "pattern": "(?:{on}|mets?) +(?:la )?(?:veilleuse|lumiere (?:de )?nuit)"
+  },
+  {
+   "kind": "nightlight.off",
+   "pattern": "{off} +(?:la )?(?:veilleuse|lumiere (?:de )?nuit)"
+  },
+  {
+   "kind": "mic.off",
+   "pattern": "(?:{off}|ferme[rz]?|mute[rz]?) +(?:le |mon )?micro(?:phone)?"
+  },
+  {
+   "kind": "mic.on",
+   "pattern": "(?:{on}|ouvre[rz]?|remets?) +(?:le |mon )?micro(?:phone)?"
+  },
+  {
+   "kind": "control",
+   "pattern": "(?:la )?veilleuse|(?:la )?lumiere (?:de )?nuit",
+   "value": "veilleuse"
+  },
+  {
+   "kind": "control",
+   "pattern": "(?:le |mon )?micro(?:phone)?",
+   "value": "micro"
+  },
+  {
+   "kind": "control",
+   "pattern": "(?:le )?lecteur|(?:qu'est-ce )?qui joue|ce qui joue|(?:la )?lecture en cours|(?:la )?musique en cours",
+   "value": "lecture"
+  },
+  {
+   "kind": "control",
+   "pattern": "(?:la )?lumiere",
+   "value": "lumière"
+  },
+  {
    "kind": "pdfpage",
    "pattern": "page ?(?P<value>\\d{1,5})"
   },

@@ -131,12 +131,20 @@ Window {
                 pleasedTimer.restart()
             else
                 failedTimer.restart()
-            if (ok && (kind.startsWith("volume") || kind.startsWith("mute")))
-                ephemeral.show("volume")
-            else if (ok && kind.startsWith("brightness"))
-                ephemeral.show("brightness")
-            else
+            // Un réglage réussi montre son contrôle ; s'il vient du contrôle
+            // déjà là, celui-ci reste simplement ouvert
+            const control = ok ? NashiCore.controlFor(kind) : ""
+            if (control === "")
                 ask.say(message)
+            else if (ephemeral.shown && ephemeral.handles(kind))
+                ephemeral.keep()
+            else
+                ephemeral.show(control)
+        }
+
+        // « son », « bluetooth », « wifi »… : le contrôle demandé, au clavier
+        function onControlRequested(name) {
+            ephemeral.show(name, true)
         }
     }
 
@@ -188,16 +196,18 @@ Window {
         transientParent: null
         screen: rootWindow.primaryScreen
         LayerShell.Window.screen: rootWindow.layerScreen(rootWindow.primaryScreen)
+
+        onPasswordRequested: ssid => ask.password(ssid)
     }
 
     Connections {
         target: DisplayControl
-        function onBrightnessIndicator(level) { ephemeral.show("brightness") }
+        function onBrightnessIndicator(level) { ephemeral.show("lumière") }
     }
 
     Connections {
         target: AudioControl
-        function onMicrophoneToggled(muted) { ephemeral.show("microphone", muted ? 0 : 1) }
+        function onMicrophoneToggled(muted) { ephemeral.show("micro") }
     }
 
     // ============================================================

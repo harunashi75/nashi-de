@@ -184,6 +184,7 @@ target_link_libraries(nashi-permissions PUBLIC Qt6::Core Qt6::DBus)
 # Les capacités du bureau agissent par les contrôles de nashi-logic.
 add_library(nashi-core STATIC
     src/core/capability.h
+    src/core/controls.h
     src/core/nashicore.h
     src/core/nashicore.cpp
     src/core/coreservice.h

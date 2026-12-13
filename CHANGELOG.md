@@ -26,6 +26,21 @@ What changed in each version of Nashi OS. The version number is set in
   entries older than 90 days are erased. "don't remember anything" pauses it
   (the top edge says so), "resume memory" turns it back on, "forget the last
   hour / today / everything" erases after a yes.
+- **Ephemeral interface** (Calme, step 5). Settings no longer have panels or
+  lists of rows: each capability of Nashi Core declares what it can adjust
+  (a level, a switch, a choice, a list, a text with actions) and the desktop
+  draws it in the middle of the screen for as long as you need it. "sound"
+  shows the volume, the output and the microphone together; "bluetooth" its
+  switch and the devices (pair, connect); "wifi" its switch and the networks
+  (a protected one asks for its password in the line); "theme" night, day or
+  by the hour and the accent colour; "notifications" do not disturb and how
+  they are announced; "night light", "microphone" and "player" (what is
+  playing, previous, pause, next) too. A setting changed by a request shows
+  its control; volume, brightness and microphone keys open theirs. It fades
+  after a moment (longer for a list), stays while the pointer is on it, and
+  works with the keyboard when opened from the line. Dragging a level applies
+  live and "undo" brings back the value from before the gesture. New
+  requests: "turn on the night light", "mute the mic".
 - **Objects and verbs** (Calme, step 4). In the line, "this" (« ça ») is what
   you have in front of you: the file open in the last window you used (Nashi
   apps, the terminal's folder), the Nashi Web page, else a download from the

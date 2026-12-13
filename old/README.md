@@ -28,4 +28,12 @@ Puis, le même jour, les écrans autour du bureau sont passés en Calme
 | `plymouth/` | Le démarrage : big bang, constellation, trou noir à l'arrêt | Airi s'éveille dans un anneau fin ; « À bientôt. » à l'arrêt |
 | `settings/Welcome.qml`, `settings/WallpaperSection.qml` | L'accueil en cinq étapes (fond, dock ou barre…) | Quatre phrases d'Airi : jour ou nuit, sa couleur, la ligne |
 
+Puis l'interface éphémère est devenue générée (maquette
+`design/calme/ephemere.html`) :
+
+| Ici | Ce que c'était | Ce qui le remplace |
+|---|---|---|
+| `ui/EphemeralWindow.qml` | Le contrôle de l'étape 1, écrit à la main pour le volume, la lumière et le micro | Le même contrôle, dessiné depuis ce que chaque capacité de Nashi Core déclare (niveau, interrupteur, choix, liste) |
+| les lignes « son », « bluetooth », « apparence »… de la barre (`src/core/settingscapabilities.cpp`) | Une liste de lignes par réglage | Une ligne qui ouvre le contrôle éphémère |
+
 L'historique de chaque fichier reste lisible avec `git log --follow old/<chemin>`.

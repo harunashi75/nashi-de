@@ -45,6 +45,7 @@
 #include "core/activities.h"
 #include "core/memory.h"
 #include "core/objects.h"
+#include "nightlightsettings.h"
 #include "desktopcapabilities.h"
 #include "devicecapabilities.h"
 #include "udisksclient.h"
@@ -245,6 +246,8 @@ int main(int argc, char *argv[])
     // Nashi Core : les demandes de la barre « Demande » et d'Airi y passent,
     // et org.nashi.Core les offre aux autres composants
     Core::NashiCore core(&intentEngine);
+    // La veilleuse de KWin, pour son contrôle éphémère (Réglages a la sienne)
+    NightLightSettings nightLight;
     Core::SystemCapabilities systemCapabilities({
         .audio = &audioControl,
         .bluetooth = &bluetoothControl,
@@ -262,8 +265,12 @@ int main(int argc, char *argv[])
         .spatialEnabled = [&preferences] { return preferences.spatial(); },
         .setSpatialEnabled = [&preferences](bool on) { preferences.setSpatial(on); },
         .windows = [&taskManager] { return taskManager.windows(); },
+        .nightLight = [&nightLight] { return nightLight.available() ? (nightLight.active() ? 1 : 0) : -1; },
+        .setNightLight = [&nightLight](bool on) { nightLight.setNow(on); },
     });
     systemCapabilities.registerIn(core);
+    core.watch(&nightLight, &NightLightSettings::stateChanged);
+    core.watch(&nightLight, &NightLightSettings::settingsChanged);
     // La liste des surfaces suit les fenêtres et l'état de Spatial
     core.watch(&taskManager, &TaskManager::windowsChanged);
     core.watch(&taskManager, &TaskManager::spatialEnabledChanged);

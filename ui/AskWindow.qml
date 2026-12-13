@@ -115,6 +115,12 @@ Window {
         TaskManager.focusAsk(screenName)
     }
 
+    // Un Wi-Fi protégé choisi dans le contrôle éphémère : son mot de passe
+    function password(ssid) {
+        open("")
+        askBar.askPassword(ssid)
+    }
+
     // Rend le clavier à la fenêtre qui l'avait
     function close() {
         if (!opened)

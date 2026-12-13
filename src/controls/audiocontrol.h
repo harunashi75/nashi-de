@@ -43,6 +43,9 @@ public:
     Q_INVOKABLE void setMuted(bool muted);
     Q_INVOKABLE void toggleMute();
     void toggleMicrophone();
+    // Le micro par défaut : 1 ouvert, 0 coupé, -1 inconnu (pas de micro)
+    int microphone() const { return m_microphone; }
+    void setMicrophoneMuted(bool muted);
 
     QVariantList outputs() const;
 
@@ -54,11 +57,15 @@ signals:
     void mutedChanged();
     void outputsChanged();
     void microphoneToggled(bool muted);
+    void microphoneChanged();
 
 private:
     int m_volume = 70;
     bool m_muted = false;
     bool m_microphoneBusy = false;
+    int m_microphone = -1;
+    void refreshMicrophone();
+    void storeMicrophone(bool muted);
 
     // Curseur de volume : un seul pactl à la fois, la dernière
     // valeur demandée attend son tour (les intermédiaires sont

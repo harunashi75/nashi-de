@@ -351,6 +351,12 @@ Item {
             prepare(ui.slice(4))
             return
         }
+        // Un réglage : son contrôle éphémère apparaît au milieu de l'écran
+        if (ui.startsWith("control:")) {
+            closeRequested()
+            NashiCore.showControl(ui.slice(8))
+            return
+        }
         // Un Wi-Fi protégé : la ligne demande le mot de passe
         if (ui.startsWith("password:")) {
             askPassword(ui.slice(9))

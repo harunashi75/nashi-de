@@ -48,6 +48,9 @@ public:
         std::function<QVariantList()> windows;
         // Ouvre Nashi Terminal dans ce dossier ; absent : lance nashi-terminal
         std::function<bool(const QString &)> startTerminal;
+        // La veilleuse de KWin : -1 absente, 0 éteinte, 1 allumée ; l'allumer
+        std::function<int()> nightLight;
+        std::function<void(bool)> setNightLight;
     };
 
     explicit SystemCapabilities(const Controls &controls);
@@ -58,11 +61,19 @@ private:
     // Les réglages dans la barre (settingscapabilities.cpp)
     void registerPanels(NashiCore &core);
     QVariantList answerPanel(const Intent &intent) const;
-    QVariantList bluetoothPanel() const;
-    QVariantList appearancePanel(bool modes) const;
-    QVariantList soundPanel() const;
-    QVariantList displayPanel() const;
-    QVariantList notificationsPanel() const;
+    // L'interface éphémère : ce que chaque réglage montre (controls.h)
+    void registerControls(NashiCore &core);
+    QVariantList controlParts(const QString &name) const;
+    QVariantMap volumePart() const;
+    QVariantMap microphonePart() const;
+    QVariantMap nightLightPart() const;
+    QVariantMap accentPart() const;
+    QVariantList bluetoothParts() const;
+    QVariantList wifiParts() const;
+    QVariantList notificationParts() const;
+    QVariantList playerParts() const;
+    ActionResult nightLight(const Intent &intent);
+    NashiCore *m_core = nullptr;
     // Le dernier échec Bluetooth, montré dans la réponse
     QString m_bluetoothError;
 

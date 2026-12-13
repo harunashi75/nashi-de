@@ -3,6 +3,7 @@
 #include "actions.h"
 
 #include <QString>
+#include <QList>
 #include <QStringList>
 #include <QVariantList>
 
@@ -39,6 +40,19 @@ struct Capability {
     std::function<QVariantList(const QString &)> offer;
     // Ce qu'il faut aller chercher avant de répondre (recherche de réseaux…)
     std::function<void(const Intent &)> prepare;
+
+    // Interface éphémère (controls.h) : les contrôles que la capacité sait
+    // montrer, par nom (« son », « bluetooth »), et pour chacun les demandes
+    // qui le font apparaître une fois réussies (« volume. »)
+    struct Control {
+        QString name;
+        QString title;
+        QStringList kinds;
+    };
+    QList<Control> controls;
+    // Les parties d'un contrôle, dans l'ordre où les dessiner ; « prepare »
+    // reçoit { « control », nom } quand il apparaît
+    std::function<QVariantList(const QString &name)> control;
 
     static bool matches(const QString &pattern, const QString &kind)
     {

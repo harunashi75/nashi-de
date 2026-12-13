@@ -1,5 +1,6 @@
 // Nashi Core : registre des capacités, confirmations, contexte et phrases.
 
+#include "controls.h"
 #include "intentengine.h"
 #include "nashicore.h"
 #include "systemcapabilities.h"
@@ -475,13 +476,163 @@ private slots:
         QVERIFY(!empty.resolve(&none));
     }
 
+    // Interface éphémère : les capacités déclarent, Core rassemble
+    void controls_are_declared_and_merged()
+    {
+        NashiCore core(&m_engine);
+        int level = 30;
+        QStringList prepared;
+        Capability audio = capability(u"audio"_s, { u"volume"_s });
+        audio.run = [&level](const Intent &intent) {
+            const int before = level;
+            level = intent.value.toInt();
+            ActionResult result { u"Volume à %1."_s.arg(level) };
+            result.undoKind = u"volume"_s;
+            result.undoValue = QString::number(before);
+            return result;
+        };
+        audio.controls = { { u"son"_s, u"Son"_s, { u"volume"_s } } };
+        audio.control = [&level](const QString &) {
+            return QVariantList { Controls::level(u"volume"_s, u"volume"_s, level, QString::number(level), u"volume"_s) };
+        };
+        audio.prepare = [&prepared](const Intent &intent) { prepared.append(intent.kind + u':' + intent.value); };
+        core.add(audio);
+        // Une autre capacité ajoute sa partie au même contrôle
+        Capability mic = capability(u"mic"_s, { u"mic."_s });
+        mic.controls = { { u"son"_s, u"Son"_s, { u"mic."_s } }, { u"lumière"_s, u"Lumière"_s, {} } };
+        mic.control = [](const QString &name) {
+            return name == u"son"_s ? QVariantList { Controls::toggle(u"mic"_s, u"micro"_s, true, { u"coupé"_s, u"ouvert"_s },
+                                                                      u"mic.on"_s, u"mic.off"_s) }
+                                    : QVariantList {};
+        };
+        core.add(mic);
+
+        const QVariantMap son = core.control(u"SON"_s);
+        QCOMPARE(son.value(u"name"_s).toString(), u"son"_s);
+        QCOMPARE(son.value(u"title"_s).toString(), u"Son"_s);
+        const QVariantList parts = son.value(u"parts"_s).toList();
+        QCOMPARE(parts.size(), 2);
+        QCOMPARE(parts.at(0).toMap().value(u"type"_s).toString(), u"level"_s);
+        QCOMPARE(parts.at(1).toMap().value(u"text"_s).toString(), u"ouvert"_s);
+        QCOMPARE(Controls::summary(parts), u"30 · ouvert"_s);
+        // Sans accent, et un contrôle sans partie ne se montre pas
+        QCOMPARE(core.control(u"lumiere"_s).value(u"name"_s).toString(), u"lumière"_s);
+        QVERIFY(core.control(u"inconnu"_s).value(u"parts"_s).toList().isEmpty());
+        QCOMPARE(core.controlFor(u"volume"_s), u"son"_s);
+        QCOMPARE(core.controlFor(u"mic.off"_s), u"son"_s);
+        QVERIFY(core.controlFor(u"session.reboot"_s).isEmpty());
+        QCOMPARE(core.controlList().size(), 2);
+
+        // Le montrer : ce qu'il faut est cherché, puis le bureau le dessine
+        QSignalSpy requested(&core, &NashiCore::controlRequested);
+        QVERIFY(core.showControl(u"son"_s));
+        QCOMPARE(requested.size(), 1);
+        QCOMPARE(requested.first().first().toString(), u"son"_s);
+        QCOMPARE(prepared, QStringList { u"control:son"_s });
+        QVERIFY(!core.showControl(u"lumière"_s));
+
+        // Dans la barre, une ligne qui l'ouvre ; demandé à Airi, il apparaît
+        const QVariantList rows = core.answers(u"control"_s, u"son"_s);
+        QCOMPARE(rows.size(), 1);
+        QCOMPARE(rows.first().toMap().value(u"ui"_s).toString(), u"control:son"_s);
+        QCOMPARE(rows.first().toMap().value(u"subtitle"_s).toString(), u"30 · ouvert"_s);
+        QCOMPARE(core.run({ u"control"_s, u"son"_s }).message, u"Son : 30 · ouvert"_s);
+        QCOMPARE(requested.size(), 2);
+        QVERIFY(core.run({ u"control"_s, u"rien"_s }).failed);
+        QVERIFY(core.describeCapabilities().last().toMap().value(u"controls"_s).toStringList().contains(u"son"_s));
+    }
+
+    // Glisser un niveau : chaque valeur s'applique, « annule » revient au début
+    void a_gesture_is_undone_at_once()
+    {
+        NashiCore core(&m_engine);
+        int level = 30;
+        Capability audio = capability(u"audio"_s, { u"volume"_s });
+        audio.run = [&level](const Intent &intent) {
+            const int before = level;
+            level = intent.value.toInt();
+            ActionResult result { u"Volume à %1."_s.arg(level) };
+            result.undoKind = u"volume"_s;
+            result.undoValue = QString::number(before);
+            return result;
+        };
+        core.add(audio);
+        QSignalSpy said(&core, &NashiCore::responded);
+        for (const int value : { 35, 48, 62 })
+            core.adjust(u"volume"_s, QString::number(value));
+        core.settle();
+        QCOMPARE(level, 62);
+        // Airi ne dit rien pendant le geste
+        QCOMPARE(said.size(), 0);
+        QCOMPARE(core.lastUndoable(), u"Volume à 62."_s);
+        core.undo();
+        QCOMPARE(level, 30);
+        QVERIFY(core.lastUndoable().isEmpty());
+
+        // Deux gestes : deux retours
+        core.adjust(u"volume"_s, u"40"_s);
+        core.settle();
+        core.adjust(u"volume"_s, u"50"_s);
+        core.settle();
+        core.undo();
+        QCOMPARE(level, 40);
+        core.undo();
+        QCOMPARE(level, 30);
+
+        // Ce qui demande un oui ne se glisse pas
+        core.add(capability(u"session"_s, { u"session."_s }, { u"session.reboot"_s }));
+        QVERIFY(core.adjust(u"session.reboot"_s, {}).value(u"failed"_s).toBool());
+        QVERIFY(!m_done.contains(u"session.reboot:"_s));
+    }
+
+    // Les réglages du bureau en contrôles : la veilleuse, sans autre matériel
+    void system_controls_follow_the_hardware()
+    {
+        NashiCore core(&m_engine);
+        int night = 0;
+        SystemCapabilities::Controls controls;
+        controls.nightLight = [&night] { return night; };
+        controls.setNightLight = [&night](bool on) { night = on ? 1 : 0; };
+        SystemCapabilities system(controls);
+        system.registerIn(core);
+
+        const QVariantList parts = core.control(u"veilleuse"_s).value(u"parts"_s).toList();
+        QCOMPARE(parts.size(), 1);
+        QCOMPARE(parts.first().toMap().value(u"type"_s).toString(), u"switch"_s);
+        QCOMPARE(parts.first().toMap().value(u"on"_s).toBool(), false);
+        // « lumière » sans luminosité réglable : seulement la veilleuse
+        QCOMPARE(core.control(u"lumière"_s).value(u"parts"_s).toList().size(), 1);
+        QVERIFY(core.control(u"son"_s).value(u"parts"_s).toList().isEmpty());
+
+        QVERIFY(!core.run({ u"nightlight.on"_s, {} }).failed);
+        QCOMPARE(night, 1);
+        QCOMPARE(core.controlFor(u"nightlight.on"_s), u"veilleuse"_s);
+        QVERIFY(core.control(u"veilleuse"_s).value(u"parts"_s).toList().first().toMap().value(u"on"_s).toBool());
+        core.undo();
+        QCOMPARE(night, 0);
+
+        // « écran » dans la barre : une ligne qui ouvre le contrôle
+        const QVariantList rows = core.answers(u"panel.display"_s);
+        QCOMPARE(rows.size(), 1);
+        QCOMPARE(rows.first().toMap().value(u"ui"_s).toString(), u"control:lumière"_s);
+        // Sans Bluetooth : le contrôle le dit
+        QCOMPARE(core.control(u"bluetooth"_s).value(u"parts"_s).toList().first().toMap().value(u"type"_s).toString(),
+                 u"info"_s);
+
+        // Sans veilleuse non plus : rien à montrer
+        night = -1;
+        QVERIFY(core.control(u"veilleuse"_s).value(u"parts"_s).toList().isEmpty());
+        QVERIFY(core.run({ u"nightlight.on"_s, {} }).failed);
+    }
+
     void capabilities_are_listed_and_replaced_by_id()
     {
         NashiCore core(&m_engine);
         fill(core);
         core.add(capability(u"audio"_s, { u"volume"_s }));
-        QCOMPARE(core.capabilities().size(), 3);
-        QCOMPARE(core.describeCapabilities().size(), 3);
+        // Avec les deux de Core : « annule » et l'interface éphémère
+        QCOMPARE(core.capabilities().size(), 4);
+        QCOMPARE(core.describeCapabilities().size(), 4);
     }
 };
 

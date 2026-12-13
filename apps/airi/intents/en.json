@@ -279,6 +279,37 @@
    "pattern": "{enit}|what(?: is|'s) +{enit}|what +can +i +do +with +{enit}"
   },
   {
+   "kind": "nightlight.on",
+   "pattern": "(?:turn on|enable|switch on) +(?:the )?night ?light"
+  },
+  {
+   "kind": "nightlight.off",
+   "pattern": "(?:turn off|disable|switch off) +(?:the )?night ?light"
+  },
+  {
+   "kind": "mic.off",
+   "pattern": "(?:mute|turn off|disable) +(?:the |my )?(?:mic|microphone)"
+  },
+  {
+   "kind": "mic.on",
+   "pattern": "(?:unmute|turn on|enable) +(?:the |my )?(?:mic|microphone)"
+  },
+  {
+   "kind": "control",
+   "pattern": "(?:the )?night ?light",
+   "value": "veilleuse"
+  },
+  {
+   "kind": "control",
+   "pattern": "(?:the |my )?(?:mic|microphone)",
+   "value": "micro"
+  },
+  {
+   "kind": "control",
+   "pattern": "(?:the )?player|now playing|what'?s playing",
+   "value": "lecture"
+  },
+  {
    "kind": "pdfsearch",
    "pattern": "search(?: for)? +(?:[«\\\"“] *)?(?P<value>.+?)(?: *[»\\\"”])? +in +(?:(?:the|my|this) )?(?:report|pdf|document)s?",
    "raw": true

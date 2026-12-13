@@ -1,14 +1,20 @@
-// Les réglages demandés dans la barre « Demande » : « bluetooth »,
-// « apparence », « couleurs », « son », « écran », « notifications »,
-// « réglages ». Chaque réponse est une liste de lignes qu'on choisit sans
-// ouvrir l'application Réglages ; « keep » garde la barre ouverte, « active »
-// marque le choix en cours, « swatch » montre une couleur d'accent.
+// Les réglages, en interface éphémère : chaque réglage déclare ce qu'il sait
+// montrer (controls.h), et le bureau le dessine au milieu de l'écran le temps
+// d'en avoir besoin. « son » donne le volume, la sortie et le micro ;
+// « bluetooth » l'interrupteur et les appareils ; « thème » le mode et la
+// couleur. Chaque geste revient à Core comme une demande ordinaire.
+//
+// Dans la barre « Demande », « son », « bluetooth », « apparence »… ne
+// donnent plus une liste de lignes : une seule, qui ouvre le contrôle.
 #include "systemcapabilities.h"
 
+#include "controls.h"
 #include "controls/audiocontrol.h"
 #include "controls/bluetoothcontrol.h"
 #include "controls/displaycontrol.h"
+#include "controls/mediacontrol.h"
 #include "controls/networkcontrol.h"
+#include "controls/wifinetworks.h"
 #include "thememanager.h"
 
 #include <QTimer>
@@ -18,15 +24,6 @@ using namespace Qt::StringLiterals;
 namespace Core {
 
 namespace {
-
-// Une ligne qui règle sans fermer la barre
-QVariantMap setting(const QString &glyph, const QString &title, const QString &subtitle,
-                    const QString &kind, const QString &value = {}, bool active = false)
-{
-    return { { u"glyph"_s, glyph }, { u"title"_s, title }, { u"subtitle"_s, subtitle },
-             { u"kind"_s, kind }, { u"value"_s, value }, { u"ui"_s, QString() },
-             { u"keep"_s, true }, { u"active"_s, active } };
-}
 
 // Une ligne d'information, ou qui ouvre autre chose
 QVariantMap link(const QString &glyph, const QString &title, const QString &subtitle = {},
@@ -38,37 +35,109 @@ QVariantMap link(const QString &glyph, const QString &title, const QString &subt
 }
 
 constexpr int NearbyShown = 6;
+constexpr int NetworksShown = 5;
 constexpr int DiscoveryTime = 30 * 1000;
+
+// Les couleurs d'accent (kit/Theme.qml), pour les points du choix
+const QHash<QString, QString> &accentColors()
+{
+    static const QHash<QString, QString> colors {
+        { u"lilac"_s, u"#c5b5ff"_s }, { u"mint"_s, u"#a8e6c4"_s }, { u"rose"_s, u"#ffb5c7"_s },
+        { u"sky"_s, u"#a9d4ff"_s }, { u"sun"_s, u"#f6d08b"_s },
+    };
+    return colors;
+}
 
 }
 
 void SystemCapabilities::registerPanels(NashiCore &core)
 {
+    m_core = &core;
     Capability panels;
     panels.id = u"system.panels"_s;
     panels.title = tr("Réglages dans la barre");
     panels.kinds = { u"panel."_s };
     panels.answer = [this](const Intent &intent) { return answerPanel(intent); };
-    // Demandé à Airi hors de la barre : la même liste, en texte
+    // Demandé à Airi hors de la barre : le contrôle apparaît, et elle le dit
     panels.run = [this](const Intent &intent) {
-        QStringList lines;
-        for (const QVariant &row : answerPanel(intent))
-            lines.append(row.toMap().value(u"title"_s).toString());
-        return lines.isEmpty() ? ActionResult { tr("Rien à régler ici."), {}, false, true }
-                               : ActionResult { lines.join(u'\n') };
-    };
-    // Une recherche d'appareils, seulement le temps de la réponse
-    panels.prepare = [this](const Intent &intent) {
-        BluetoothControl *bluetooth = m_controls.bluetooth;
-        if (intent.kind != "panel.bluetooth"_L1 || !bluetooth)
-            return;
-        m_bluetoothError.clear();
-        if (bluetooth->bluetoothEnabled() && !bluetooth->discovering()) {
-            bluetooth->startDiscovery();
-            QTimer::singleShot(DiscoveryTime, bluetooth, &BluetoothControl::stopDiscovery);
-        }
+        const QString panel = intent.kind.mid(6);
+        if (panel == "settings"_L1)
+            return ActionResult { tr("Dis « son », « écran », « bluetooth », « wifi », « apparence » ou « notifications ».") };
+        static const QHash<QString, QString> names {
+            { u"sound"_s, u"son"_s }, { u"display"_s, u"lumière"_s }, { u"bluetooth"_s, u"bluetooth"_s },
+            { u"appearance"_s, u"thème"_s }, { u"accent"_s, u"accent"_s }, { u"notifications"_s, u"notifications"_s },
+        };
+        return m_core->execute({ u"control"_s, names.value(panel) }, true);
     };
     core.add(panels);
+    registerControls(core);
+}
+
+QVariantList SystemCapabilities::answerPanel(const Intent &intent) const
+{
+    const QString panel = intent.kind.mid(6);
+    const auto open = [this](const QString &name) { return m_core->answers(u"control"_s, name); };
+    if (panel == "sound"_L1)
+        return open(u"son"_s);
+    if (panel == "display"_L1)
+        return open(u"lumière"_s);
+    if (panel == "bluetooth"_L1)
+        return open(u"bluetooth"_s);
+    if (panel == "appearance"_L1)
+        return open(u"thème"_s);
+    if (panel == "accent"_L1)
+        return open(u"accent"_s);
+    if (panel == "notifications"_L1)
+        return open(u"notifications"_s);
+    if (panel != "settings"_L1)
+        return {};
+    return {
+        link(u"settings-network"_s, tr("Wi-Fi et réseau"), {}, u"ask:wifi"_s),
+        link(u"settings-bluetooth"_s, tr("Bluetooth"), {}, u"ask:bluetooth"_s),
+        link(u"settings-appearance"_s, tr("Apparence"), {}, u"ask:apparence"_s),
+        link(u"settings-sound"_s, tr("Son"), {}, u"ask:son"_s),
+        link(u"settings-display"_s, tr("Écran"), {}, u"ask:ecran"_s),
+        link(u"settings-notifications"_s, tr("Notifications"), {}, u"ask:notifications"_s),
+        link(u"shell-settings"_s, tr("Tous les réglages"), tr("Réglages"), u"settings:"_s),
+    };
+}
+
+void SystemCapabilities::registerControls(NashiCore &core)
+{
+    Capability controls;
+    controls.id = u"system.controls"_s;
+    controls.title = tr("Réglages éphémères");
+    // Chaque contrôle, et les demandes qui le montrent une fois faites
+    controls.controls = {
+        { u"volume"_s, tr("Volume"), { u"volume"_s, u"volume."_s, u"mute."_s } },
+        { u"son"_s, tr("Son"), { u"sound."_s } },
+        { u"micro"_s, tr("Micro"), { u"mic."_s } },
+        { u"lumière"_s, tr("Lumière"), { u"brightness"_s, u"brightness."_s } },
+        { u"veilleuse"_s, tr("Veilleuse"), { u"nightlight."_s } },
+        { u"bluetooth"_s, tr("Bluetooth"), { u"bluetooth.on"_s, u"bluetooth.off"_s } },
+        { u"wifi"_s, tr("Wi-Fi"), { u"wifi.on"_s, u"wifi.off"_s } },
+        { u"thème"_s, tr("Thème"), { u"theme."_s } },
+        { u"accent"_s, tr("Couleur"), { u"accent"_s } },
+        { u"notifications"_s, tr("Notifications"), { u"dnd."_s, u"notifications."_s, u"airi.notifications."_s } },
+        { u"lecture"_s, tr("Lecture"), { u"playpause"_s, u"media."_s } },
+    };
+    controls.control = [this](const QString &name) { return controlParts(name); };
+    // Ce qu'il faut chercher quand il apparaît : appareils, réseaux
+    controls.prepare = [this](const Intent &intent) {
+        if (intent.kind != "control"_L1)
+            return;
+        BluetoothControl *bluetooth = m_controls.bluetooth;
+        if (intent.value == "bluetooth"_L1 && bluetooth) {
+            m_bluetoothError.clear();
+            if (bluetooth->bluetoothEnabled() && !bluetooth->discovering()) {
+                bluetooth->startDiscovery();
+                QTimer::singleShot(DiscoveryTime, bluetooth, &BluetoothControl::stopDiscovery);
+            }
+        }
+        if (intent.value == "wifi"_L1 && m_controls.wifi)
+            m_controls.wifi->scan();
+    };
+    core.add(controls);
 
     if (BluetoothControl *bluetooth = m_controls.bluetooth) {
         // Avant les watch : la réponse relue voit déjà le message
@@ -84,6 +153,7 @@ void SystemCapabilities::registerPanels(NashiCore &core)
         core.watch(m_controls.audio, &AudioControl::outputsChanged);
         core.watch(m_controls.audio, &AudioControl::volumeChanged);
         core.watch(m_controls.audio, &AudioControl::mutedChanged);
+        core.watch(m_controls.audio, &AudioControl::microphoneChanged);
     }
     if (m_controls.display)
         core.watch(m_controls.display, &DisplayControl::brightnessChanged);
@@ -96,185 +166,255 @@ void SystemCapabilities::registerPanels(NashiCore &core)
     }
 }
 
-QVariantList SystemCapabilities::answerPanel(const Intent &intent) const
+QVariantList SystemCapabilities::controlParts(const QString &name) const
 {
-    const QString panel = intent.kind.mid(6);
-    if (panel == "bluetooth"_L1)
-        return bluetoothPanel();
-    if (panel == "appearance"_L1 || panel == "accent"_L1)
-        return appearancePanel(panel == "appearance"_L1);
-    if (panel == "sound"_L1)
-        return soundPanel();
-    if (panel == "display"_L1)
-        return displayPanel();
-    if (panel == "notifications"_L1)
-        return notificationsPanel();
-    if (panel != "settings"_L1)
-        return {};
-    return {
-        link(u"settings-network"_s, tr("Wi-Fi et réseau"), {}, u"ask:wifi"_s),
-        link(u"settings-bluetooth"_s, tr("Bluetooth"), {}, u"ask:bluetooth"_s),
-        link(u"settings-appearance"_s, tr("Apparence"), {}, u"ask:apparence"_s),
-        link(u"settings-sound"_s, tr("Son"), {}, u"ask:son"_s),
-        link(u"settings-display"_s, tr("Écran"), {}, u"ask:ecran"_s),
-        link(u"settings-notifications"_s, tr("Notifications"), {}, u"ask:notifications"_s),
-        link(u"shell-settings"_s, tr("Tous les réglages"), tr("Réglages"), u"settings:"_s),
-    };
+    using namespace Core::Controls;
+    if (name == "volume"_L1)
+        return m_controls.audio ? QVariantList { volumePart() } : QVariantList {};
+    if (name == "son"_L1) {
+        if (!m_controls.audio)
+            return {};
+        QVariantList parts { volumePart() };
+        const QVariantList outputs = m_controls.audio->outputs();
+        if (outputs.size() > 1) {
+            QVariantList options;
+            for (const QVariant &entry : outputs) {
+                const QVariantMap output = entry.toMap();
+                options.append(option(output.value(u"description"_s).toString(), u"sound.output"_s,
+                                      output.value(u"name"_s).toString(), output.value(u"active"_s).toBool()));
+            }
+            parts.append(choice(u"output"_s, tr("sortie"), options));
+        }
+        const QVariantMap microphone = microphonePart();
+        if (!microphone.isEmpty())
+            parts.append(microphone);
+        return parts;
+    }
+    if (name == "micro"_L1) {
+        const QVariantMap microphone = microphonePart();
+        return microphone.isEmpty() ? QVariantList {} : QVariantList { microphone };
+    }
+    if (name == u"lumière"_s) {
+        QVariantList parts;
+        if (m_controls.display && m_controls.display->brightnessAvailable()) {
+            const int level = m_controls.display->brightness();
+            parts.append(Core::Controls::level(u"brightness"_s, tr("lumière"), level, QString::number(level),
+                                         u"brightness"_s, 5));
+        }
+        const QVariantMap night = nightLightPart();
+        if (!night.isEmpty())
+            parts.append(night);
+        return parts;
+    }
+    if (name == "veilleuse"_L1) {
+        const QVariantMap night = nightLightPart();
+        return night.isEmpty() ? QVariantList {} : QVariantList { night };
+    }
+    if (name == "bluetooth"_L1)
+        return bluetoothParts();
+    if (name == "wifi"_L1)
+        return wifiParts();
+    if (name == u"thème"_s) {
+        ThemeManager *theme = m_controls.theme;
+        if (!theme)
+            return {};
+        const QString mode = theme->mode();
+        return {
+            choice(u"mode"_s, tr("thème"), {
+                option(tr("nuit"), u"theme.dark"_s, {}, mode == "dark"_L1),
+                option(tr("jour"), u"theme.light"_s, {}, mode == "light"_L1),
+                option(tr("selon l’heure"), u"theme.auto"_s, {}, mode == "auto"_L1),
+            }),
+            accentPart(),
+        };
+    }
+    if (name == "accent"_L1)
+        return m_controls.theme ? QVariantList { accentPart() } : QVariantList {};
+    if (name == "notifications"_L1)
+        return notificationParts();
+    if (name == "lecture"_L1)
+        return playerParts();
+    return {};
 }
 
-QVariantList SystemCapabilities::bluetoothPanel() const
+QVariantMap SystemCapabilities::volumePart() const
 {
+    const bool muted = m_controls.audio->muted();
+    const int volume = m_controls.audio->volume();
+    return Core::Controls::level(u"volume"_s, tr("volume"), muted ? 0 : volume,
+                           muted ? tr("coupé") : QString::number(volume), u"volume"_s);
+}
+
+QVariantMap SystemCapabilities::microphonePart() const
+{
+    if (!m_controls.audio || m_controls.audio->microphone() < 0)
+        return {};
+    return Core::Controls::toggle(u"microphone"_s, tr("micro"), m_controls.audio->microphone() == 1,
+                            { tr("coupé", "micro"), tr("ouvert", "micro") }, u"mic.on"_s, u"mic.off"_s);
+}
+
+QVariantMap SystemCapabilities::nightLightPart() const
+{
+    const int state = m_controls.nightLight ? m_controls.nightLight() : -1;
+    if (state < 0)
+        return {};
+    return Core::Controls::toggle(u"nightlight"_s, tr("veilleuse"), state == 1, { tr("éteinte"), tr("allumée") },
+                            u"nightlight.on"_s, u"nightlight.off"_s,
+                            state == 1 ? tr("Des couleurs plus chaudes, pour le soir") : QString());
+}
+
+QVariantMap SystemCapabilities::accentPart() const
+{
+    ThemeManager *theme = m_controls.theme;
+    const QHash<QString, QString> names {
+        { u"lilac"_s, tr("lilas") }, { u"mint"_s, tr("menthe") }, { u"rose"_s, tr("rose") },
+        { u"sky"_s, tr("ciel") }, { u"sun"_s, tr("soleil") },
+    };
+    QVariantList options;
+    for (const QString &palette : theme->palettes())
+        options.append(Core::Controls::option(names.value(palette, palette), u"accent"_s, palette,
+                                        theme->palette() == palette, accentColors().value(palette, u"#c5b5ff"_s)));
+    return Core::Controls::choice(u"accent"_s, tr("couleur"), options);
+}
+
+QVariantList SystemCapabilities::bluetoothParts() const
+{
+    using namespace Core::Controls;
     BluetoothControl *bluetooth = m_controls.bluetooth;
     if (!bluetooth || !bluetooth->bluetoothAvailable())
-        return { link(u"shell-bluetooth-off"_s, tr("Pas de Bluetooth sur cet ordinateur")) };
+        return { info(u"bluetooth"_s, tr("bluetooth"), tr("absent"), {}, tr("Pas de Bluetooth sur cet ordinateur")) };
 
-    const QString glyph = u"shell-bluetooth"_s;
-    const QString more = u"settings:bluetooth"_s;
-    QVariantList rows;
+    const bool enabled = bluetooth->bluetoothEnabled();
+    const QVariantList devices = bluetooth->bluetoothDevices();
+    QStringList connected;
+    for (const QVariant &entry : devices) {
+        const QVariantMap device = entry.toMap();
+        if (device.value(u"connected"_s).toBool())
+            connected.append(device.value(u"name"_s).toString());
+    }
+    QVariantList parts { toggle(u"power"_s, tr("bluetooth"), enabled, { tr("éteint"), tr("allumé") },
+                                u"bluetooth.on"_s, u"bluetooth.off"_s,
+                                connected.isEmpty() ? QString() : tr("%1 connecté").arg(connected.join(u", "_s))) };
+    if (!enabled)
+        return parts;
 
+    QVariantList items;
+    // Un jumelage en cours passe avant tout
     const QVariantMap prompt = bluetooth->pairingPrompt();
     const QString type = prompt.value(u"type"_s).toString();
     const QString code = prompt.value(u"code"_s).toString();
     if (type == "confirm"_L1) {
-        rows.append(setting(glyph, code.isEmpty() ? tr("Autoriser le jumelage") : tr("Confirmer le code %1").arg(code),
-                            tr("Jumelage"), u"bluetooth.answer"_s, code));
-        rows.append(setting(glyph, tr("Refuser"), tr("Jumelage"), u"bluetooth.cancel"_s));
+        items.append(item(code.isEmpty() ? tr("Autoriser le jumelage") : tr("Confirmer le code %1").arg(code),
+                          tr("jumelage"), u"bluetooth.answer"_s, code));
+        items.append(item(tr("Refuser"), tr("jumelage"), u"bluetooth.cancel"_s));
     } else if (type == "display"_L1) {
-        rows.append(link(glyph, tr("Tape %1 sur l’appareil, puis Entrée").arg(code), tr("Jumelage")));
+        items.append(item(tr("Tape %1 sur l’appareil, puis Entrée").arg(code), tr("jumelage")));
     } else if (!type.isEmpty()) {
-        rows.append(link(glyph, tr("Cet appareil demande un code : passe par Réglages"), tr("Jumelage"), more));
-        rows.append(setting(glyph, tr("Annuler le jumelage"), tr("Jumelage"), u"bluetooth.cancel"_s));
+        items.append(item(tr("Cet appareil demande un code"), tr("Réglages"), {}, {}, false, u"settings:bluetooth"_s));
+        items.append(item(tr("Annuler le jumelage"), tr("jumelage"), u"bluetooth.cancel"_s));
     }
     if (!m_bluetoothError.isEmpty())
-        rows.append(link(u"shell-bluetooth-off"_s, m_bluetoothError));
-
-    if (!bluetooth->bluetoothEnabled()) {
-        rows.append(setting(u"shell-bluetooth-off"_s, tr("Activer le Bluetooth"), tr("Désactivé"), u"bluetooth.on"_s));
-        rows.append(link(u"settings-bluetooth"_s, tr("Réglages Bluetooth"), {}, more));
-        return rows;
-    }
-
-    const QVariantList devices = bluetooth->bluetoothDevices();
-    // En tête, une ligne qui ne change rien : Entrée ne déconnecte pas une
-    // souris par mégarde
-    if (rows.isEmpty())
-        rows.append(link(glyph, tr("Bluetooth activé"), tr("Réglages"), more));
+        items.append(item(m_bluetoothError, {}));
     for (const QVariant &entry : devices) {
         const QVariantMap device = entry.toMap();
         if (!device.value(u"paired"_s).toBool())
             continue;
-        const bool connected = device.value(u"connected"_s).toBool();
+        const bool on = device.value(u"connected"_s).toBool();
         const int battery = device.value(u"battery"_s).toInt();
-        const QString state = !connected ? tr("Se connecter")
-            : battery >= 0 ? tr("Connecté · %1 % · déconnecter").arg(battery) : tr("Connecté · déconnecter");
-        rows.append(setting(glyph, device.value(u"name"_s).toString(), state,
-                            connected ? u"bluetooth.disconnect"_s : u"bluetooth.connect"_s,
-                            device.value(u"address"_s).toString(), connected));
+        const QString state = !on ? tr("se connecter") : battery >= 0 ? tr("connecté · %1 %").arg(battery) : tr("connecté");
+        items.append(item(device.value(u"name"_s).toString(), state,
+                          on ? u"bluetooth.disconnect"_s : u"bluetooth.connect"_s,
+                          device.value(u"address"_s).toString(), on));
     }
     int nearby = 0;
     for (const QVariant &entry : devices) {
         const QVariantMap device = entry.toMap();
         const QString address = device.value(u"address"_s).toString();
-        QString name = device.value(u"name"_s).toString();
+        const QString name = device.value(u"name"_s).toString();
         // Sans nom, BlueZ donne l'adresse : rien à reconnaître là-dedans
         if (device.value(u"paired"_s).toBool() || name.isEmpty()
             || name.compare(QString(address).replace(u':', u'-'), Qt::CaseInsensitive) == 0 || name == address)
             continue;
-        rows.append(setting(glyph, name, tr("Jumeler"), u"bluetooth.pair"_s, address));
+        items.append(item(name, tr("jumeler"), u"bluetooth.pair"_s, address));
         if (++nearby == NearbyShown)
             break;
     }
-    rows.append(bluetooth->discovering()
-        ? link(glyph, tr("Recherche des appareils…"))
-        : setting(glyph, tr("Chercher de nouveaux appareils"), {}, u"bluetooth.scan"_s));
-    rows.append(setting(u"shell-bluetooth-off"_s, tr("Désactiver le Bluetooth"), tr("Activé"), u"bluetooth.off"_s));
-    return rows;
+    QVariantMap devicesPart = list(u"devices"_s, tr("appareils"), items,
+                                   bluetooth->discovering() ? tr("recherche d’appareils…") : QString());
+    if (!bluetooth->discovering())
+        devicesPart.insert(u"actions"_s, QVariantList { action(tr("chercher d’autres appareils"), u"bluetooth.scan"_s) });
+    parts.append(devicesPart);
+    return parts;
 }
 
-QVariantList SystemCapabilities::appearancePanel(bool modes) const
+QVariantList SystemCapabilities::wifiParts() const
 {
-    ThemeManager *theme = m_controls.theme;
-    if (!theme)
-        return {};
-    QVariantList rows;
-    if (modes) {
-        const QString mode = theme->mode();
-        rows.append(setting(u"shell-moon"_s, tr("Mode sombre"), tr("Apparence"), u"theme.dark"_s, {}, mode == "dark"_L1));
-        rows.append(setting(u"shell-sun"_s, tr("Mode clair"), tr("Apparence"), u"theme.light"_s, {}, mode == "light"_L1));
-        rows.append(setting(u"settings-appearance"_s, tr("Automatique selon l’heure"), tr("Apparence"),
-                            u"theme.auto"_s, {}, mode == "auto"_L1));
+    using namespace Core::Controls;
+    if (!m_controls.network || !m_controls.network->wifiAvailable())
+        return { info(u"wifi"_s, tr("wi-fi"), tr("absent"), {}, tr("Pas de Wi-Fi sur cet ordinateur")) };
+    const bool enabled = m_controls.network->wifiEnabled();
+    QVariantList parts { toggle(u"power"_s, tr("wi-fi"), enabled, { tr("éteint"), tr("allumé") },
+                                u"wifi.on"_s, u"wifi.off"_s) };
+    if (!enabled || !m_controls.wifi)
+        return parts;
+    QVariantList items;
+    const QVariantList networks = m_controls.wifi->networks();
+    for (int i = 0; i < networks.size() && i < NetworksShown; ++i) {
+        const QVariantMap network = networks.at(i).toMap();
+        const QString ssid = network.value(u"ssid"_s).toString();
+        const bool active = network.value(u"active"_s).toBool();
+        const bool known = network.value(u"known"_s).toBool();
+        const bool secured = network.value(u"secured"_s).toBool();
+        const QString state = active ? tr("connecté") : known ? tr("connu") : secured ? tr("protégé") : tr("ouvert", "réseau Wi-Fi");
+        // Le mot de passe se tape dans la ligne d'intention
+        if (active)
+            items.append(item(ssid, state, {}, {}, true));
+        else if (known || !secured)
+            items.append(item(ssid, state, u"wifi.connect"_s, ssid));
+        else
+            items.append(item(ssid, state, {}, {}, false, u"password:"_s + ssid));
     }
-    const QHash<QString, QString> names {
-        { u"lilac"_s, tr("Lilas") }, { u"mint"_s, tr("Menthe") }, { u"rose"_s, tr("Rose") },
-        { u"sky"_s, tr("Ciel") }, { u"sun"_s, tr("Soleil") },
-    };
-    for (const QString &palette : theme->palettes()) {
-        QVariantMap accent = setting(u"settings-appearance"_s, names.value(palette, palette), tr("Couleur d’accent"),
-                                     u"accent"_s, palette, theme->palette() == palette);
-        accent.insert(u"swatch"_s, palette);
-        rows.append(accent);
-    }
-    rows.append(link(u"settings-appearance"_s, tr("Fond d’écran et plus"), tr("Réglages"), u"settings:appearance"_s));
-    return rows;
+    parts.append(list(u"networks"_s, tr("réseaux"), items, items.isEmpty() ? tr("recherche des réseaux…") : QString()));
+    return parts;
 }
 
-QVariantList SystemCapabilities::soundPanel() const
+QVariantList SystemCapabilities::notificationParts() const
 {
-    AudioControl *audio = m_controls.audio;
-    if (!audio)
-        return {};
-    const bool muted = audio->muted();
-    const QString level = muted ? tr("Son coupé") : tr("Volume à %1 %").arg(audio->volume());
-    // En tête : l'état (Entrée ouvre les Réglages sans rien changer)
-    QVariantList rows { link(u"settings-sound"_s, level, tr("Réglages"), u"settings:sound"_s) };
-    for (const QVariant &entry : audio->outputs()) {
-        const QVariantMap output = entry.toMap();
-        const bool active = output.value(u"active"_s).toBool();
-        rows.append(setting(u"settings-sound"_s, output.value(u"description"_s).toString(),
-                            active ? tr("Sortie utilisée") : tr("Utiliser cette sortie"), u"sound.output"_s,
-                            output.value(u"name"_s).toString(), active));
-    }
-    rows.append(setting(u"settings-sound"_s, tr("Plus fort"), level, u"volume.up"_s));
-    rows.append(setting(u"settings-sound"_s, tr("Moins fort"), level, u"volume.down"_s));
-    rows.append(setting(u"settings-sound"_s, muted ? tr("Remettre le son") : tr("Couper le son"), level,
-                        muted ? u"mute.off"_s : u"mute.on"_s));
-    return rows;
-}
-
-QVariantList SystemCapabilities::displayPanel() const
-{
-    if (!m_controls.display || !m_controls.display->brightnessAvailable()) {
-        return { link(u"settings-display"_s, tr("Résolution, écrans et lumière nuit"), tr("Réglages"),
-                      u"settings:display"_s) };
-    }
-    const QString level = tr("Luminosité à %1 %").arg(m_controls.display->brightness());
-    return {
-        link(u"settings-display"_s, level, tr("Réglages"), u"settings:display"_s),
-        setting(u"shell-sun"_s, tr("Plus lumineux"), level, u"brightness.up"_s),
-        setting(u"shell-moon"_s, tr("Moins lumineux"), level, u"brightness.down"_s),
-    };
-}
-
-QVariantList SystemCapabilities::notificationsPanel() const
-{
+    using namespace Core::Controls;
     ThemeManager *theme = m_controls.theme;
     if (!theme)
         return {};
     const bool calm = theme->doNotDisturb();
-    const bool banners = theme->notificationBanners();
-    const bool spoken = theme->airiNotifications();
     return {
-        setting(u"shell-bell-off"_s, calm ? tr("Désactiver le mode calme") : tr("Activer le mode calme"),
-                tr("Notifications"), calm ? u"dnd.off"_s : u"dnd.on"_s, {}, calm),
-        setting(u"settings-notifications"_s, tr("Annoncer les notifications"),
-                banners ? tr("Activé") : tr("Désactivé"),
-                banners ? u"notifications.banners.off"_s : u"notifications.banners.on"_s, {}, banners),
-        setting(u"settings-notifications"_s, tr("C’est Airi qui les dit"),
-                spoken ? tr("Activé") : tr("Désactivé"),
-                spoken ? u"airi.notifications.off"_s : u"airi.notifications.on"_s, {}, spoken),
-        link(u"settings-notifications"_s, tr("Réglages des notifications"), tr("Réglages"),
-             u"settings:notifications"_s),
+        toggle(u"calm"_s, tr("ne pas déranger"), calm, { tr("non"), tr("oui") }, u"dnd.on"_s, u"dnd.off"_s,
+               calm ? tr("Airi garde les notifications pour plus tard") : QString()),
+        toggle(u"banners"_s, tr("annoncer les notifications"), theme->notificationBanners(), { tr("non"), tr("oui") },
+               u"notifications.banners.on"_s, u"notifications.banners.off"_s),
+        toggle(u"spoken"_s, tr("c’est Airi qui les dit"), theme->airiNotifications(), { tr("non"), tr("oui") },
+               u"airi.notifications.on"_s, u"airi.notifications.off"_s),
     };
+}
+
+QVariantList SystemCapabilities::playerParts() const
+{
+    using namespace Core::Controls;
+    if (!m_controls.media)
+        return {};
+    const QVariantMap player = m_controls.media->player();
+    const QString name = player.value(u"name"_s).toString();
+    if (name.isEmpty())
+        return { info(u"player"_s, tr("lecture"), tr("rien en cours")) };
+    const QString title = player.value(u"title"_s).toString();
+    const QString artist = player.value(u"artist"_s).toString();
+    QVariantList actions;
+    if (player.value(u"canPrevious"_s).toBool())
+        actions.append(action(tr("précédent"), u"media.previous"_s));
+    if (player.value(u"canPlayPause"_s).toBool())
+        actions.append(action(player.value(u"playing"_s).toBool() ? tr("pause") : tr("lecture"), u"playpause"_s));
+    if (player.value(u"canNext"_s).toBool())
+        actions.append(action(tr("suivant"), u"media.next"_s));
+    const QString text = title.isEmpty() ? name : artist.isEmpty() ? title : u"%1 — %2"_s.arg(artist, title);
+    return { info(u"player"_s, tr("lecture"), text, actions) };
 }
 
 }

@@ -66,6 +66,15 @@ voix et un LLM local facultatif. L'ancien bureau est dans `old/`.
       « où est ça », « note ça », « mets ça à la corbeille », puis « annule ».
       À vérifier sur une vraie session : le fichier vu dans chaque app Nashi,
       le courriel (xdg-email), l'impression
+- [ ] **[T]** Étape 5, l'interface éphémère générée : « son », « bluetooth »,
+      « wifi », « thème », « accent », « notifications », « veilleuse »,
+      « micro », « ce qui joue » ; touches de volume, de luminosité et du
+      micro ; « allume la veilleuse », « coupe le micro » ; glisser puis
+      « annule ». À vérifier sur une vraie session : le clavier dans le
+      contrôle ouvert depuis la ligne (KWin et layer-shell), le Wi-Fi protégé
+      qui passe à la ligne, le jumelage Bluetooth
+- [ ] **[+]** Interface éphémère, ensuite : une app déclare ses propres
+      contrôles par D-Bus (Nashi Media d'abord, avec la position de lecture)
 - [ ] **[+]** Mémoire, ensuite : une page dans Réglages (pause, durée, tout
       oublier) ; les fichiers ouverts par les apps tierces (recently-used.xbel)
 - [ ] **[+]** Activités, ensuite : que chaque app Nashi garde son état exact

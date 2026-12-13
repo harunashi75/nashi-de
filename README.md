@@ -11,7 +11,7 @@ used every day, but expect rough edges. Open an issue if you hit one.
 
 Current version: **0.2.0** — see [CHANGELOG.md](CHANGELOG.md).
 
-![The Nashi desktop](docs/screenshots/desktop.png)
+![The Nashi desktop at rest: the time, the date and the next appointment](docs/screenshots/desktop.png)
 
 ## What is in it
 
@@ -88,41 +88,52 @@ KWin scripts and a KWin effect bridge the shell to the compositor.
 
 <p>
   <img src="docs/screenshots/askbar.png" width="49%" alt="The line answering &quot;volume 30&quot;">
-  <img src="docs/screenshots/ephemeral.png" width="49%" alt="The volume control, shown only while it is needed">
+  <img src="docs/screenshots/ephemeral.png" width="49%" alt="The theme control, shown only while it is needed">
 </p>
 
-**Apps**, all written for Nashi (no KDE or GNOME app is wrapped):
+**Apps**, all written for Nashi (no KDE or GNOME app is wrapped), in the same
+calm style as the desktop: a large title, one sentence that says where you are,
+then rows; their verbs show on hover.
 
 | App | What it does |
 |---|---|
-| Files | Browse files, trash, USB keys, SMB and SFTP shares |
+| Places | Files, archives, USB keys and disks in one app: browse and filter by typing, trash, SMB and SFTP shares; enter an archive like a folder, compress and extract; mount, eject, check, format and partition disks; write an ISO to a key |
 | Terminal | Tabs, built on libvterm |
-| Settings | Appearance, displays, network, Bluetooth, sound, printers, accounts, updates |
-| Calendar, Notes | Everyday tools; the line also calculates |
+| Settings | Appearance, displays, network, Bluetooth, sound, printers, accounts, permissions, updates |
 | Reader | Photos, PDF, films and music in one app |
+| Calendar, Notes | Everyday tools, also reachable from the line ("note: buy coffee", "agenda") |
 | Editor | A code editor with a project panel |
-| Archive | Open, extract and create archives |
-| Disks, USB | Mount, format and partition disks; write an ISO to a key |
-| Monitor | Processor, memory and processes |
 | Torrent | Download magnet links and torrent files |
 | Web | Web pages without address bar or tabs, opened from the line ("YouTube", "search Qt 6"); logins are kept, downloads are notified |
 | Airi | A local assistant behind the line, in English and French; no language model, nothing sent online |
-| Shot | Screenshots of the screen, a window or an area |
-| Install | Installs Nashi OS on a disk, from the live key |
+| Install | Installs Nashi OS on a disk, from the live key, with Airi as a guide |
+
+Some tools no longer need a window and live in the line:
+
+- **calculations**: "12 × 4.5", Enter copies the result;
+- **the machine**: "cpu", "memory" or "the machine" show the processor, the
+  memory, the hungriest program (with "close") and the temperature, measured
+  only while the control is shown. Still incomplete;
+- **screenshots**: "capture", or the Print keys; the image is copied and kept
+  in Pictures.
 
 Nashi is translated to English and French; the language follows the system.
 
 <p>
-  <img src="docs/screenshots/web.png" width="49%" alt="A Nashi Web page">
-  <img src="docs/screenshots/files.png" width="49%" alt="Files">
+  <img src="docs/screenshots/places.png" width="49%" alt="Places">
+  <img src="docs/screenshots/terminal.png" width="49%" alt="Terminal">
 </p>
 <p>
-  <img src="docs/screenshots/terminal.png" width="49%" alt="Terminal">
   <img src="docs/screenshots/settings.png" width="49%" alt="Settings">
+  <img src="docs/screenshots/calendar.png" width="49%" alt="Calendar">
 </p>
 <p>
   <img src="docs/screenshots/reader.png" width="49%" alt="Reader">
-  <img src="docs/screenshots/calendar.png" width="49%" alt="Calendar">
+  <img src="docs/screenshots/web.png" width="49%" alt="A Nashi Web page">
+</p>
+<p>
+  <img src="docs/screenshots/notes.png" width="49%" alt="Notes">
+  <img src="docs/screenshots/editor.png" width="49%" alt="Editor">
 </p>
 
 ## Try it
@@ -203,7 +214,7 @@ packages add the number of commits to it (`0.2.0.r263.g…`).
 |---|---|
 | `src/`, `ui/` | The desktop shell (C++ and QML) |
 | `kit/` | NashiKit: the shared QML controls, theme and translation loader |
-| `apps/` | One folder per app |
+| `apps/` | One folder per app; `archive`, `disks`, `usb` and `monitor` are now libraries used by Places and the line |
 | `kwin/`, `session/` | KWin scripts and effect, session start and supervisor |
 | `style/`, `data/` | Qt style, icon theme, colors, lock screen, boot splash |
 | `packaging/` | PKGBUILD, the live ISO profile and the build script |

@@ -21,35 +21,21 @@ ColumnLayout {
     readonly property bool fits: target !== "" && session.fits(target)
     readonly property bool ready: session.hasImage && target !== "" && fits && !session.running
 
-    spacing: 12
+    spacing: 18
 
-    NCard {
+    ColumnLayout {
         Layout.fillWidth: true
 
         Text {
-            text: qsTr("1. Image")
-            color: Theme.mutedTextColor
-            font.pixelSize: 13
-            font.weight: Font.DemiBold
+            text: qsTr("l’image")
+            color: Theme.subtleTextColor
+            font.pixelSize: Theme.fontSmall + 1
         }
 
         RowLayout {
             Layout.fillWidth: true
             spacing: 12
 
-            Rectangle {
-                Layout.preferredWidth: 44
-                Layout.preferredHeight: 44
-                radius: 16
-                color: Theme.accentSofterColor
-
-                NIcon {
-                    anchors.centerIn: parent
-                    source: "qrc:/qt/qml/NashiKit/icons/place-drive.svg"
-                    tint: Theme.accentColor
-                    size: 22
-                }
-            }
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 2
@@ -59,8 +45,7 @@ ColumnLayout {
                     textFormat: Text.PlainText
                     text: page.session.hasImage ? page.image.name : qsTr("Aucune image choisie")
                     color: Theme.textColor
-                    font.pixelSize: 14
-                    font.weight: Font.DemiBold
+                    font.pixelSize: 16
                     elide: Text.ElideMiddle
                 }
                 Text {
@@ -76,7 +61,7 @@ ColumnLayout {
                 }
             }
             NButton {
-                text: page.session.hasImage ? qsTr("Changer…") : qsTr("Choisir une image…")
+                text: page.session.hasImage ? qsTr("change…") : qsTr("choisis une image…")
                 primary: !page.session.hasImage
                 enabled: !page.session.running
                 onClicked: page.chooseImage()
@@ -94,14 +79,13 @@ ColumnLayout {
         }
     }
 
-    NCard {
+    ColumnLayout {
         Layout.fillWidth: true
 
         Text {
-            text: qsTr("2. Clé USB")
-            color: Theme.mutedTextColor
-            font.pixelSize: 13
-            font.weight: Font.DemiBold
+            text: qsTr("la clé")
+            color: Theme.subtleTextColor
+            font.pixelSize: Theme.fontSmall + 1
         }
         TargetPicker {
             Layout.fillWidth: true
@@ -120,7 +104,7 @@ ColumnLayout {
         }
     }
 
-    NCard {
+    ColumnLayout {
         Layout.fillWidth: true
 
         RowLayout {
@@ -153,7 +137,7 @@ ColumnLayout {
         Layout.alignment: Qt.AlignRight
         primary: true
         enabled: page.ready
-        text: qsTr("Écrire sur la clé…")
+        text: qsTr("grave sur la clé…")
         onClicked: page.writeRequested()
     }
 }

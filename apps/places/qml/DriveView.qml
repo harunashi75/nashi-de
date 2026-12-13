@@ -115,7 +115,7 @@ Flickable {
                     text: view.drive.name
                     color: Theme.textColor
                     font.pixelSize: 22
-                    font.weight: Font.DemiBold
+                    font.weight: Font.Light
                     elide: Text.ElideRight
                 }
                 Text {
@@ -138,7 +138,7 @@ Flickable {
             }
         }
 
-        NCard {
+        ColumnLayout {
             Layout.fillWidth: true
             visible: view.drive.mediaAvailable
 
@@ -170,7 +170,7 @@ Flickable {
 
                         Text {
                             text: cell.modelData.name
-                            color: Theme.mutedTextColor
+                            color: Theme.subtleTextColor
                             font.pixelSize: Theme.fontCaption
                         }
                         Text {
@@ -198,7 +198,7 @@ Flickable {
         }
 
         // Disque vierge
-        NCard {
+        ColumnLayout {
             Layout.fillWidth: true
             visible: view.drive.blank === true
 
@@ -212,17 +212,17 @@ Flickable {
             NButton {
                 primary: true
                 enabled: !view.client.busy
-                text: qsTr("Créer une table de partitions…")
+                text: qsTr("crée une table de partitions…")
                 onClicked: view.driveAction("createTable")
             }
         }
 
         Text {
             visible: view.volumes.length > 0
-            text: qsTr("Volumes")
-            color: Theme.mutedTextColor
-            font.pixelSize: 13
-            font.weight: Font.DemiBold
+            Layout.topMargin: 8
+            text: qsTr("volumes")
+            color: Theme.subtleTextColor
+            font.pixelSize: Theme.fontSmall + 1
         }
 
         VolumeBar {

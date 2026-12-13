@@ -27,16 +27,15 @@ ColumnLayout {
         { value: "ext4", text: qsTr("ext4 (Linux)") }
     ].filter(item => client.canFormat(item.value))
 
-    spacing: 12
+    spacing: 18
 
-    NCard {
+    ColumnLayout {
         Layout.fillWidth: true
 
         Text {
-            text: qsTr("Clé USB")
-            color: Theme.mutedTextColor
-            font.pixelSize: 13
-            font.weight: Font.DemiBold
+            text: qsTr("la clé")
+            color: Theme.subtleTextColor
+            font.pixelSize: Theme.fontSmall + 1
         }
         TargetPicker {
             Layout.fillWidth: true
@@ -48,10 +47,10 @@ ColumnLayout {
         }
     }
 
-    NCard {
+    ColumnLayout {
         Layout.fillWidth: true
 
-        Text { text: qsTr("Système de fichiers"); color: Theme.mutedTextColor; font.pixelSize: Theme.fontSmall }
+        Text { text: qsTr("Système de fichiers"); color: Theme.subtleTextColor; font.pixelSize: Theme.fontSmall }
         NComboBox {
             id: fsBox
 
@@ -63,19 +62,18 @@ ColumnLayout {
             Accessible.name: qsTr("Système de fichiers")
         }
 
-        Text { text: qsTr("Nom de la clé"); color: Theme.mutedTextColor; font.pixelSize: Theme.fontSmall }
+        Text { text: qsTr("Nom de la clé"); color: Theme.subtleTextColor; font.pixelSize: Theme.fontSmall }
         NTextField {
             id: nameField
 
             Layout.fillWidth: true
-            inCard: true
             enabled: !page.session.running
             maximumLength: fsBox.currentValue === "vfat" ? 11 : 32
             placeholderText: qsTr("Sans nom")
             Accessible.name: qsTr("Nom de la clé")
         }
 
-        Text { text: qsTr("Table de partitions"); color: Theme.mutedTextColor; font.pixelSize: Theme.fontSmall }
+        Text { text: qsTr("Table de partitions"); color: Theme.subtleTextColor; font.pixelSize: Theme.fontSmall }
         NSegmented {
             id: tableChoice
 
@@ -94,7 +92,7 @@ ColumnLayout {
         Layout.alignment: Qt.AlignRight
         primary: true
         enabled: page.ready
-        text: qsTr("Formater la clé…")
+        text: qsTr("formate la clé…")
         onClicked: page.formatRequested()
     }
 }

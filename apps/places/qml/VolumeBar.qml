@@ -3,7 +3,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import NashiKit
 
-// Les volumes d'un disque côte à côte, largeur proportionnelle à la taille
+// Les volumes d'un disque côte à côte, largeur proportionnelle à la taille.
+// Calme : des contours fins ; la part prise, un voile ; le choisi, en lumière.
 Item {
     id: bar
 
@@ -41,7 +42,7 @@ Item {
         return result
     }
 
-    implicitHeight: 84
+    implicitHeight: 66
 
     Row {
         spacing: bar.gap
@@ -59,10 +60,10 @@ Item {
 
                 width: bar.widths[index] ?? bar.minimumWidth
                 height: bar.height
-                radius: 14
-                color: modelData.free ? "transparent" : Theme.surfaceHoverColor
-                border.width: selected || activeFocus ? 2 : (modelData.free ? 1 : 0)
-                border.color: selected || activeFocus ? Theme.accentColor : Theme.withAlpha(Theme.textColor, 0.3)
+                radius: Theme.radiusSmall
+                color: "transparent"
+                border.width: 1
+                border.color: selected || activeFocus ? Theme.accentColor : Theme.outlineColor
                 clip: true
                 activeFocusOnTab: true
                 Accessible.role: Accessible.Button
@@ -76,7 +77,7 @@ Item {
                     visible: !segment.modelData.free
                     width: parent.width * segment.fill
                     height: parent.height
-                    color: Theme.withAlpha(Theme.accentColor, 0.34)
+                    color: Theme.withAlpha(Theme.textColor, 0.06)
                 }
 
                 Column {
@@ -87,12 +88,11 @@ Item {
                     Text {
                         width: parent.width
                         textFormat: Text.PlainText
-                        text: segment.modelData.free ? "Libre"
+                        text: segment.modelData.free ? qsTr("libre")
                             : (segment.modelData.label || segment.modelData.name || segment.modelData.typeName
                                || segment.modelData.device.replace("/dev/", ""))
-                        color: Theme.textColor
+                        color: segment.selected ? Theme.textColor : Theme.mutedTextColor
                         font.pixelSize: 12
-                        font.weight: Font.DemiBold
                         elide: Text.ElideRight
                     }
                     Text {
@@ -108,7 +108,7 @@ Item {
                         width: parent.width
                         visible: segment.modelData.mounted || segment.modelData.swap
                         textFormat: Text.PlainText
-                        text: segment.modelData.swap ? "Actif" : segment.modelData.mountPoint
+                        text: segment.modelData.swap ? qsTr("actif") : segment.modelData.mountPoint
                         color: Theme.subtleTextColor
                         font.pixelSize: Theme.fontCaption
                         elide: Text.ElideMiddle
@@ -123,8 +123,8 @@ Item {
                 Rectangle {
                     anchors.fill: parent
                     radius: parent.radius
-                    color: "white"
-                    opacity: hover.hovered && !segment.selected ? 0.06 : 0
+                    color: Theme.textColor
+                    opacity: hover.hovered && !segment.selected ? 0.04 : 0
                 }
             }
         }

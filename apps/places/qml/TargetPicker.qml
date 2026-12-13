@@ -53,7 +53,7 @@ ColumnLayout {
             onActivated: index => picker.picked(picker.entries[index].path)
         }
         NButton {
-            text: qsTr("Actualiser")
+            text: qsTr("actualise")
             enabled: !picker.locked
             onClicked: picker.client.refresh()
         }

@@ -6,6 +6,13 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Calme, Places' disk and key sheets.** The disk sheet has no cards any
+  more: the name in light type, its details as pale labels, volumes drawn as
+  thin outlines with the used part as a soft veil and the chosen one in lilac,
+  the occupancy as a thin line, and the volume's actions as words ("open",
+  "mount", "format…"). The write and format sheets lose their cards and icon
+  tile too, with pale section labels and lowercase verbs ("write to the key…",
+  "format the key…").
 - **Calme, the Reader's side panels.** The PDF side is two words ("pages",
   "contents") with the pages small on the paper, the current one's number
   in lilac, separated from the page by a thin line. The film panel is dark

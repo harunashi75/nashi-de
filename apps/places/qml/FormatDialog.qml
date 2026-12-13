@@ -37,7 +37,7 @@ NDialog {
             text: qsTr("Toutes les données de ce volume seront effacées.")
             color: Theme.dangerColor
             font.pixelSize: 13
-            font.weight: Font.DemiBold
+            font.weight: Font.Normal
             wrapMode: Text.Wrap
         }
 

@@ -488,13 +488,13 @@
     </message>
     <message>
         <location filename="../qml/DriveView.qml" line="215"/>
-        <source>Créer une table de partitions…</source>
-        <translation>Create a partition table…</translation>
+        <source>crée une table de partitions…</source>
+        <translation>create a partition table…</translation>
     </message>
     <message>
-        <location filename="../qml/DriveView.qml" line="222"/>
-        <source>Volumes</source>
-        <translation>Volumes</translation>
+        <location filename="../qml/DriveView.qml" line="223"/>
+        <source>volumes</source>
+        <translation>volumes</translation>
     </message>
 </context>
 <context>
@@ -874,45 +874,45 @@
     </message>
     <message>
         <location filename="../qml/FormatPage.qml" line="36"/>
-        <source>Clé USB</source>
-        <translation>USB Key</translation>
+        <source>la clé</source>
+        <translation>the key</translation>
     </message>
     <message>
-        <location filename="../qml/FormatPage.qml" line="54"/>
-        <location filename="../qml/FormatPage.qml" line="63"/>
+        <location filename="../qml/FormatPage.qml" line="53"/>
+        <location filename="../qml/FormatPage.qml" line="62"/>
         <source>Système de fichiers</source>
         <translation>File system</translation>
     </message>
     <message>
-        <location filename="../qml/FormatPage.qml" line="66"/>
-        <location filename="../qml/FormatPage.qml" line="75"/>
+        <location filename="../qml/FormatPage.qml" line="65"/>
+        <location filename="../qml/FormatPage.qml" line="73"/>
         <source>Nom de la clé</source>
         <translation>Key name</translation>
     </message>
     <message>
-        <location filename="../qml/FormatPage.qml" line="74"/>
+        <location filename="../qml/FormatPage.qml" line="72"/>
         <source>Sans nom</source>
         <translation>Unnamed</translation>
     </message>
     <message>
-        <location filename="../qml/FormatPage.qml" line="78"/>
+        <location filename="../qml/FormatPage.qml" line="76"/>
         <source>Table de partitions</source>
         <translation>Partition table</translation>
     </message>
     <message>
-        <location filename="../qml/FormatPage.qml" line="86"/>
+        <location filename="../qml/FormatPage.qml" line="84"/>
         <source>MBR (le plus compatible)</source>
         <translation>MBR (most compatible)</translation>
     </message>
     <message>
-        <location filename="../qml/FormatPage.qml" line="87"/>
+        <location filename="../qml/FormatPage.qml" line="85"/>
         <source>GPT</source>
         <translation>GPT</translation>
     </message>
     <message>
-        <location filename="../qml/FormatPage.qml" line="97"/>
-        <source>Formater la clé…</source>
-        <translation>Format the key…</translation>
+        <location filename="../qml/FormatPage.qml" line="95"/>
+        <source>formate la clé…</source>
+        <translation>format the key…</translation>
     </message>
 </context>
 <context>
@@ -1936,8 +1936,8 @@
     </message>
     <message>
         <location filename="../qml/TargetPicker.qml" line="56"/>
-        <source>Actualiser</source>
-        <translation>Refresh</translation>
+        <source>actualise</source>
+        <translation>refresh</translation>
     </message>
     <message>
         <location filename="../qml/TargetPicker.qml" line="65"/>
@@ -2244,9 +2244,19 @@
 <context>
     <name>VolumeBar</name>
     <message>
-        <location filename="../qml/VolumeBar.qml" line="69"/>
+        <location filename="../qml/VolumeBar.qml" line="70"/>
         <source>Espace libre</source>
         <translation>Free space</translation>
+    </message>
+    <message>
+        <location filename="../qml/VolumeBar.qml" line="91"/>
+        <source>libre</source>
+        <translation>free</translation>
+    </message>
+    <message>
+        <location filename="../qml/VolumeBar.qml" line="111"/>
+        <source>actif</source>
+        <translation>active</translation>
     </message>
 </context>
 <context>
@@ -2267,168 +2277,168 @@
         <translation>Volume</translation>
     </message>
     <message>
-        <location filename="../qml/VolumeDetails.qml" line="72"/>
+        <location filename="../qml/VolumeDetails.qml" line="69"/>
         <source>%1 utilisés · %2 libres</source>
         <translation>%1 used · %2 free</translation>
     </message>
     <message>
-        <location filename="../qml/VolumeDetails.qml" line="87"/>
+        <location filename="../qml/VolumeDetails.qml" line="84"/>
         <source>Appareil</source>
         <translation>Device</translation>
     </message>
     <message>
-        <location filename="../qml/VolumeDetails.qml" line="88"/>
+        <location filename="../qml/VolumeDetails.qml" line="85"/>
         <source>Système de fichiers</source>
         <translation>File system</translation>
     </message>
     <message>
-        <location filename="../qml/VolumeDetails.qml" line="88"/>
+        <location filename="../qml/VolumeDetails.qml" line="85"/>
         <source>Chiffré</source>
         <translation>Encrypted</translation>
     </message>
     <message>
-        <location filename="../qml/VolumeDetails.qml" line="88"/>
+        <location filename="../qml/VolumeDetails.qml" line="85"/>
         <source>Aucun</source>
         <translation>None</translation>
     </message>
     <message>
-        <location filename="../qml/VolumeDetails.qml" line="89"/>
+        <location filename="../qml/VolumeDetails.qml" line="86"/>
         <source>Type</source>
         <translation>Type</translation>
     </message>
     <message>
-        <location filename="../qml/VolumeDetails.qml" line="90"/>
+        <location filename="../qml/VolumeDetails.qml" line="87"/>
         <source>Monté sur</source>
         <translation>Mounted on</translation>
     </message>
     <message>
-        <location filename="../qml/VolumeDetails.qml" line="90"/>
+        <location filename="../qml/VolumeDetails.qml" line="87"/>
         <source>Swap actif</source>
         <translation>Active swap</translation>
     </message>
     <message>
-        <location filename="../qml/VolumeDetails.qml" line="90"/>
+        <location filename="../qml/VolumeDetails.qml" line="87"/>
         <source>Non monté</source>
         <translation>Not mounted</translation>
     </message>
     <message>
-        <location filename="../qml/VolumeDetails.qml" line="92"/>
+        <location filename="../qml/VolumeDetails.qml" line="89"/>
         <source>Lecture seule</source>
         <translation>Read only</translation>
     </message>
     <message>
-        <location filename="../qml/VolumeDetails.qml" line="92"/>
+        <location filename="../qml/VolumeDetails.qml" line="89"/>
         <source>Oui</source>
         <translation>Yes</translation>
     </message>
     <message>
-        <location filename="../qml/VolumeDetails.qml" line="124"/>
+        <location filename="../qml/VolumeDetails.qml" line="121"/>
         <source>Ce volume sert au système en marche : le démonter, le formater ou le supprimer est bloqué.</source>
         <translation>This volume is used by the running system: unmounting, formatting or deleting it is blocked.</translation>
     </message>
     <message>
-        <location filename="../qml/VolumeDetails.qml" line="138"/>
-        <source>Créer une partition…</source>
-        <translation>Create a partition…</translation>
+        <location filename="../qml/VolumeDetails.qml" line="136"/>
+        <source>crée une partition…</source>
+        <translation>create a partition…</translation>
     </message>
     <message>
-        <location filename="../qml/VolumeDetails.qml" line="144"/>
-        <source>Ouvrir</source>
-        <translation>Open</translation>
+        <location filename="../qml/VolumeDetails.qml" line="142"/>
+        <source>ouvre</source>
+        <translation>open</translation>
     </message>
     <message>
-        <location filename="../qml/VolumeDetails.qml" line="151"/>
-        <source>Monter</source>
-        <translation>Mount</translation>
+        <location filename="../qml/VolumeDetails.qml" line="149"/>
+        <source>monte</source>
+        <translation>mount</translation>
     </message>
     <message>
-        <location filename="../qml/VolumeDetails.qml" line="157"/>
-        <source>Démonter</source>
-        <translation>Unmount</translation>
+        <location filename="../qml/VolumeDetails.qml" line="155"/>
+        <source>démonte</source>
+        <translation>unmount</translation>
     </message>
     <message>
-        <location filename="../qml/VolumeDetails.qml" line="163"/>
-        <source>Renommer…</source>
-        <translation>Rename…</translation>
+        <location filename="../qml/VolumeDetails.qml" line="161"/>
+        <source>renomme…</source>
+        <translation>rename…</translation>
     </message>
     <message>
-        <location filename="../qml/VolumeDetails.qml" line="169"/>
-        <source>Formater…</source>
-        <translation>Format…</translation>
+        <location filename="../qml/VolumeDetails.qml" line="167"/>
+        <source>formate…</source>
+        <translation>format…</translation>
     </message>
     <message>
-        <location filename="../qml/VolumeDetails.qml" line="175"/>
-        <source>Vérifier</source>
-        <translation>Check</translation>
+        <location filename="../qml/VolumeDetails.qml" line="173"/>
+        <source>vérifie</source>
+        <translation>check</translation>
     </message>
     <message>
-        <location filename="../qml/VolumeDetails.qml" line="181"/>
-        <source>Réparer</source>
-        <translation>Repair</translation>
+        <location filename="../qml/VolumeDetails.qml" line="179"/>
+        <source>répare</source>
+        <translation>repair</translation>
     </message>
     <message>
-        <location filename="../qml/VolumeDetails.qml" line="187"/>
-        <source>Supprimer la partition…</source>
-        <translation>Delete the partition…</translation>
+        <location filename="../qml/VolumeDetails.qml" line="185"/>
+        <source>supprime la partition…</source>
+        <translation>delete the partition…</translation>
     </message>
 </context>
 <context>
     <name>WritePage</name>
     <message>
         <location filename="../qml/WritePage.qml" line="30"/>
-        <source>1. Image</source>
-        <translation>1. Image</translation>
+        <source>l’image</source>
+        <translation>the image</translation>
     </message>
     <message>
-        <location filename="../qml/WritePage.qml" line="60"/>
+        <location filename="../qml/WritePage.qml" line="46"/>
         <source>Aucune image choisie</source>
         <translation>No image chosen</translation>
     </message>
     <message>
-        <location filename="../qml/WritePage.qml" line="70"/>
+        <location filename="../qml/WritePage.qml" line="55"/>
         <source>Image disque</source>
         <translation>Disk image</translation>
     </message>
     <message>
-        <location filename="../qml/WritePage.qml" line="72"/>
+        <location filename="../qml/WritePage.qml" line="57"/>
         <source>Une ISO de distribution Linux, ou une image disque (.img).</source>
         <translation>A Linux distribution ISO, or a disk image (.img).</translation>
     </message>
     <message>
-        <location filename="../qml/WritePage.qml" line="79"/>
-        <source>Changer…</source>
-        <translation>Change…</translation>
+        <location filename="../qml/WritePage.qml" line="64"/>
+        <source>change…</source>
+        <translation>change…</translation>
     </message>
     <message>
-        <location filename="../qml/WritePage.qml" line="79"/>
-        <source>Choisir une image…</source>
-        <translation>Choose an image…</translation>
+        <location filename="../qml/WritePage.qml" line="64"/>
+        <source>choisis une image…</source>
+        <translation>choose an image…</translation>
+    </message>
+    <message>
+        <location filename="../qml/WritePage.qml" line="86"/>
+        <source>la clé</source>
+        <translation>the key</translation>
+    </message>
+    <message>
+        <location filename="../qml/WritePage.qml" line="140"/>
+        <source>grave sur la clé…</source>
+        <translation>write to the key…</translation>
     </message>
     <message>
         <location filename="../qml/WritePage.qml" line="101"/>
-        <source>2. Clé USB</source>
-        <translation>2. USB key</translation>
-    </message>
-    <message>
-        <location filename="../qml/WritePage.qml" line="117"/>
         <source>Cette clé est plus petite que l&apos;image.</source>
         <translation>This key is smaller than the image.</translation>
     </message>
     <message>
-        <location filename="../qml/WritePage.qml" line="134"/>
-        <location filename="../qml/WritePage.qml" line="146"/>
+        <location filename="../qml/WritePage.qml" line="118"/>
+        <location filename="../qml/WritePage.qml" line="130"/>
         <source>Vérifier après l&apos;écriture</source>
         <translation>Check after writing</translation>
     </message>
     <message>
-        <location filename="../qml/WritePage.qml" line="137"/>
+        <location filename="../qml/WritePage.qml" line="121"/>
         <source>Relit la clé et la compare à l&apos;image : plus long, mais une clé défectueuse est repérée.</source>
         <translation>Reads the key back and compares it to the image: slower, but a faulty key is caught.</translation>
-    </message>
-    <message>
-        <location filename="../qml/WritePage.qml" line="156"/>
-        <source>Écrire sur la clé…</source>
-        <translation>Write to the key…</translation>
     </message>
 </context>
 <context>

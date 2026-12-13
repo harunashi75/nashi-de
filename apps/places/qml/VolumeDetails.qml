@@ -5,7 +5,7 @@ import QtQuick.Layouts
 import NashiKit
 
 // Détails et actions du volume choisi
-NCard {
+ColumnLayout {
     id: card
 
     required property var client
@@ -39,8 +39,7 @@ NCard {
             textFormat: Text.PlainText
             text: card.title
             color: Theme.textColor
-            font.pixelSize: 16
-            font.weight: Font.DemiBold
+            font.pixelSize: 17
             elide: Text.ElideRight
         }
         Text {
@@ -51,18 +50,16 @@ NCard {
         }
     }
 
-    // Occupation
+    // Occupation : un trait fin, la part prise en lumière
     Rectangle {
         Layout.fillWidth: true
-        implicitHeight: 8
-        radius: 4
+        implicitHeight: 1
         visible: !card.free && card.volume.total > 0
-        color: Theme.surfaceHoverColor
+        color: Theme.lineColor
 
         Rectangle {
             width: parent.width * Math.min(1, Math.max(0, card.volume.used / card.volume.total))
-            height: parent.height
-            radius: 4
+            height: 1
             color: Theme.accentColor
         }
     }
@@ -103,7 +100,7 @@ NCard {
 
                 Text {
                     text: cell.modelData.name
-                    color: Theme.mutedTextColor
+                    color: Theme.subtleTextColor
                     font.pixelSize: Theme.fontCaption
                 }
                 Text {
@@ -129,62 +126,63 @@ NCard {
 
     Flow {
         Layout.fillWidth: true
-        spacing: 8
+        Layout.topMargin: 4
+        spacing: 18
 
         NButton {
             visible: card.free
             primary: true
             enabled: !card.locked
-            text: qsTr("Créer une partition…")
+            text: qsTr("crée une partition…")
             onClicked: card.createRequested()
         }
         NButton {
             visible: !card.free && card.volume.hasFilesystem && card.volume.mounted
             primary: true
-            text: qsTr("Ouvrir")
+            text: qsTr("ouvre")
             onClicked: card.openRequested()
         }
         NButton {
             visible: !card.free && card.volume.hasFilesystem && !card.volume.mounted
             primary: true
             enabled: !card.locked
-            text: qsTr("Monter")
+            text: qsTr("monte")
             onClicked: card.mountRequested()
         }
         NButton {
             visible: !card.free && card.volume.hasFilesystem && card.volume.mounted
             enabled: !card.locked && !card.inUse
-            text: qsTr("Démonter")
+            text: qsTr("démonte")
             onClicked: card.unmountRequested()
         }
         NButton {
             visible: !card.free && card.volume.hasFilesystem
             enabled: !card.locked
-            text: qsTr("Renommer…")
+            text: qsTr("renomme…")
             onClicked: card.renameRequested()
         }
         NButton {
             visible: !card.free
             enabled: !card.locked && !card.inUse
-            text: qsTr("Formater…")
+            text: qsTr("formate…")
             onClicked: card.formatRequested()
         }
         NButton {
             visible: !card.free && card.volume.hasFilesystem
             enabled: !card.locked
-            text: qsTr("Vérifier")
+            text: qsTr("vérifie")
             onClicked: card.checkRequested()
         }
         NButton {
             visible: !card.free && card.volume.hasFilesystem
             enabled: !card.locked && !card.inUse
-            text: qsTr("Réparer")
+            text: qsTr("répare")
             onClicked: card.repairRequested()
         }
         NButton {
             visible: !card.free && card.isPartition
             enabled: !card.locked && !card.inUse
-            text: qsTr("Supprimer la partition…")
+            text: qsTr("supprime la partition…")
             onClicked: card.deleteRequested()
         }
     }

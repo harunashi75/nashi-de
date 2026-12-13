@@ -23,17 +23,18 @@ namespace
 {
 // Mesures de NashiKit (kit/windowmetrics.h), à l'échelle des applications
 // tierces, plus denses que celles de Nashi
+// Calme (design/calme/apps.html) : coins à peine adoucis, traits fins
 constexpr int ControlHeight = 34;
-constexpr qreal ControlRadius = 12;
-constexpr qreal MenuRadius = 16;
-constexpr qreal MenuItemRadius = 10;
-constexpr qreal FrameRadius = 14;
-constexpr qreal TipRadius = 10;
-constexpr qreal IndicatorRadius = 6;
-constexpr int MenuPadding = 6;
-constexpr int ScrollBarExtent = 12;
-constexpr int SliderGroove = 8;
-constexpr int SliderHandle = 20;
+constexpr qreal ControlRadius = 6;
+constexpr qreal MenuRadius = 8;
+constexpr qreal MenuItemRadius = 4;
+constexpr qreal FrameRadius = 8;
+constexpr qreal TipRadius = 6;
+constexpr qreal IndicatorRadius = 3;
+constexpr int MenuPadding = 8;
+constexpr int ScrollBarExtent = 10;
+constexpr int SliderGroove = 2;
+constexpr int SliderHandle = 12;
 
 QColor mix(const QColor &base, const QColor &over, qreal amount)
 {
@@ -150,15 +151,22 @@ void drawField(QPainter *painter, const QRectF &rect, const QStyleOption *option
     const bool focus = enabled(option) && (option->state & QStyle::State_HasFocus);
     const QColor fill = palette.color(QPalette::Base);
     if (focus)
-        fillRounded(painter, rect, radius, fill, palette.color(QPalette::Highlight), 2);
+        fillRounded(painter, rect, radius, fill, alpha(palette.color(QPalette::WindowText), 0.55), 1.5);
     else
         fillRounded(painter, rect, radius, fill,
                     hovered(option) ? alpha(palette.color(QPalette::Text), 0.42) : fieldOutlineColor(palette));
 }
 
+// Le trait d'une barre de progression, centré dans la place du widget
+QRectF thinBar(const QRectF &rect, bool horizontal)
+{
+    return horizontal ? QRectF(rect.left(), rect.center().y() - 1.5, rect.width(), 3)
+                      : QRectF(rect.center().x() - 1.5, rect.top(), 3, rect.height());
+}
+
 void drawFocusRing(QPainter *painter, const QRectF &rect, const QPalette &palette, qreal radius)
 {
-    fillRounded(painter, rect, radius, Qt::transparent, palette.color(QPalette::Highlight), 2);
+    fillRounded(painter, rect, radius, Qt::transparent, alpha(palette.color(QPalette::WindowText), 0.55), 1.5);
 }
 
 bool isMenuOrTip(const QWidget *widget)
@@ -449,9 +457,11 @@ void NashiStyle::drawPrimitive(PrimitiveElement element, const QStyleOption *opt
                 drawFocusRing(painter, rect, palette, ControlRadius);
             return;
         }
-        const QColor fill = primary ? accentColor(palette, hovered(option), pressed)
-                                    : buttonColor(palette, hovered(option), pressed);
-        fillRounded(painter, rect, ControlRadius, fill, primary ? Qt::transparent : outlineColor(palette));
+        // Calme : pas d’aplat d’accent ; le bouton principal est cerclé de lumière
+        // (la couleur des liens, qui est celle d’Airi dans les schémas Nashi)
+        const QColor fill = buttonColor(palette, hovered(option), pressed);
+        fillRounded(painter, rect, ControlRadius, fill,
+                    primary ? palette.color(QPalette::Link) : outlineColor(palette));
         if (focused(option))
             drawFocusRing(painter, rect, palette, ControlRadius);
         return;
@@ -638,32 +648,24 @@ void NashiStyle::drawControl(ControlElement element, const QStyleOption *option,
     switch (element) {
     case CE_PushButtonLabel:
         if (const auto *button = qstyleoption_cast<const QStyleOptionButton *>(option)) {
-            if ((button->features & QStyleOptionButton::DefaultButton) && enabled(option)) {
-                // Encre sur l'accent, comme NButton primary
-                QStyleOptionButton copy(*button);
-                copy.palette.setColor(QPalette::ButtonText, palette.color(QPalette::HighlightedText));
-                QProxyStyle::drawControl(element, &copy, painter, widget);
-                return;
-            }
+            // Calme : le bouton principal garde l'encre, seul son trait change
         }
         break;
     case CE_MenuItem:
         if (const auto *item = qstyleoption_cast<const QStyleOptionMenuItem *>(option)) {
-            if (item->menuItemType == QStyleOptionMenuItem::Separator && item->text.isEmpty()) {
-                const QRectF r = option->rect;
-                painter->save();
-                painter->setPen(QPen(outlineColor(palette), 1));
-                painter->drawLine(QPointF(r.left() + 8, r.center().y() + 0.5), QPointF(r.right() - 8, r.center().y() + 0.5));
-                painter->restore();
+            // Calme : pas de trait entre les groupes, un peu d'air suffit
+            if (item->menuItemType == QStyleOptionMenuItem::Separator && item->text.isEmpty())
                 return;
-            }
             QStyleOptionMenuItem copy(*item);
-            if ((item->state & State_Selected) && enabled(option)) {
-                // Thème clair : le survol neutre disparaît sur le fond du menu
-                const bool light = palette.color(QPalette::Window).lightness() > 128;
-                fillRounded(painter, option->rect, MenuItemRadius,
-                            light ? alpha(palette.color(QPalette::Highlight), 0.60) : buttonColor(palette, true, false));
+            // Des mots pâles ; celui qu'on vise passe à l'encre sur un voile léger
+            const bool selected = (item->state & State_Selected) && enabled(option);
+            if (selected) {
+                fillRounded(painter, option->rect, MenuItemRadius, alpha(palette.color(QPalette::WindowText), 0.06));
                 copy.state &= ~State_Selected;
+            } else if (enabled(option)) {
+                const QColor soft = palette.color(QPalette::PlaceholderText);
+                for (const auto role : {QPalette::WindowText, QPalette::Text, QPalette::ButtonText})
+                    copy.palette.setColor(role, soft);
             }
             // Le fond reste celui du menu arrondi
             copy.palette.setBrush(QPalette::Window, Qt::transparent);
@@ -691,14 +693,19 @@ void NashiStyle::drawControl(ControlElement element, const QStyleOption *option,
     case CE_MenuEmptyArea:
     case CE_MenuTearoff:
         return;
-    case CE_ProgressBarGroove:
-        fillRounded(painter, option->rect, 4, mix(palette.color(QPalette::Button), palette.color(QPalette::ButtonText), 0.12));
+    case CE_ProgressBarGroove: {
+        // Calme : un trait fin, pas une jauge
+        const bool horizontal = option->state & State_Horizontal;
+        fillRounded(painter, thinBar(option->rect, horizontal), 1.5,
+                    mix(palette.color(QPalette::Button), palette.color(QPalette::ButtonText), 0.12));
         return;
+    }
     case CE_ProgressBarContents:
         if (const auto *bar = qstyleoption_cast<const QStyleOptionProgressBar *>(option)) {
-            const QRectF groove = option->rect;
             const bool horizontal = bar->state & State_Horizontal;
-            const QColor accent = enabled(option) ? palette.color(QPalette::Highlight)
+            const QRectF groove = thinBar(option->rect, horizontal);
+            // Calme : ce qui est fait, à l'encre
+            const QColor accent = enabled(option) ? palette.color(QPalette::WindowText)
                                                   : alpha(palette.color(QPalette::WindowText), 0.35);
             if (bar->minimum == 0 && bar->maximum == 0) {
                 // Occupé : un segment qui va et vient
@@ -709,7 +716,7 @@ void NashiStyle::drawControl(ControlElement element, const QStyleOption *option,
                 const qreal at = travel * (phase < 0.5 ? phase * 2 : 2 - phase * 2);
                 const QRectF part = horizontal ? QRectF(groove.left() + at, groove.top(), size, groove.height())
                                                : QRectF(groove.left(), groove.top() + at, groove.width(), size);
-                fillRounded(painter, part, 4, accent);
+                fillRounded(painter, part, 1.5, accent);
                 return;
             }
             const qreal range = qreal(bar->maximum) - bar->minimum;
@@ -727,7 +734,7 @@ void NashiStyle::drawControl(ControlElement element, const QStyleOption *option,
                 if (!bar->bottomToTop != inverted)
                     part.moveBottom(groove.bottom());
             }
-            fillRounded(painter, part, 4, accent);
+            fillRounded(painter, part, 1.5, accent);
             return;
         }
         break;
@@ -825,9 +832,9 @@ void NashiStyle::drawComplexControl(ComplexControl control, const QStyleOptionCo
             const bool horizontal = slider->orientation == Qt::Horizontal;
             const QRectF groove = proxy()->subControlRect(control, slider, SC_SliderGroove, widget);
             const QRectF handle = proxy()->subControlRect(control, slider, SC_SliderHandle, widget);
-            const QColor accent = enabled(option) ? palette.color(QPalette::Highlight)
+            const QColor accent = enabled(option) ? palette.color(QPalette::WindowText)
                                                   : alpha(palette.color(QPalette::WindowText), 0.35);
-            // Piste (NSlider), remplie d'accent jusqu'à la poignée
+            // Piste (NSlider) : un trait, la part faite à l'encre jusqu'au point
             fillRounded(painter, groove, SliderGroove / 2.0,
                         mix(palette.color(QPalette::Button), palette.color(QPalette::ButtonText), 0.14));
             QRectF filled = groove;
@@ -861,10 +868,11 @@ void NashiStyle::drawComplexControl(ComplexControl control, const QStyleOptionCo
                 painter->restore();
             }
 
-            // Poignée blanche cerclée d'accent
+            // Le point, à l'encre ; cerclé de lumière quand il a le clavier
             const bool focus = focused(option);
-            fillRounded(painter, handle.adjusted(1, 1, -1, -1), handle.width() / 2, QColor(Qt::white),
-                        focus ? palette.color(QPalette::WindowText) : accent, 2);
+            const QRectF dot = handle.adjusted(2, 2, -2, -2);
+            fillRounded(painter, dot, dot.width() / 2, accent,
+                        focus ? palette.color(QPalette::Highlight) : Qt::transparent, focus ? 1.5 : 0);
             return;
         }
         break;
@@ -919,12 +927,12 @@ QPalette NashiStyle::standardPalette() const
 {
     // NashiLight, pour les programmes lancés hors de la session Nashi
     QPalette palette;
-    const QColor window(236, 232, 251), base(255, 255, 255), button(248, 247, 255), text(26, 21, 48);
-    const QColor muted(98, 94, 120), accent(197, 181, 255), ink(26, 21, 48);
+    const QColor window(251, 251, 249), base(251, 251, 249), button(241, 240, 236), text(28, 28, 27);
+    const QColor muted(122, 120, 115), accent(226, 221, 245), ink(28, 28, 27);
     palette.setColor(QPalette::Window, window);
     palette.setColor(QPalette::WindowText, text);
     palette.setColor(QPalette::Base, base);
-    palette.setColor(QPalette::AlternateBase, QColor(248, 247, 255));
+    palette.setColor(QPalette::AlternateBase, QColor(246, 245, 242));
     palette.setColor(QPalette::Text, text);
     palette.setColor(QPalette::Button, button);
     palette.setColor(QPalette::ButtonText, text);
@@ -934,8 +942,8 @@ QPalette NashiStyle::standardPalette() const
     palette.setColor(QPalette::ToolTipBase, base);
     palette.setColor(QPalette::ToolTipText, text);
     palette.setColor(QPalette::PlaceholderText, muted);
-    palette.setColor(QPalette::Link, QColor(98, 78, 190));
-    palette.setColor(QPalette::LinkVisited, QColor(120, 90, 170));
+    palette.setColor(QPalette::Link, QColor(108, 85, 217));
+    palette.setColor(QPalette::LinkVisited, QColor(108, 85, 217));
     palette.setColor(QPalette::Light, Qt::white);
     palette.setColor(QPalette::Midlight, QColor(242, 240, 250));
     palette.setColor(QPalette::Mid, QColor(200, 198, 215));

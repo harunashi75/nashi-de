@@ -1,12 +1,15 @@
-// Sélecteur de fenêtres (Alt+Tab) de Nashi DE, chargé par KWin.
-// N'utilise que QtQuick, KWin et Kirigami (icônes) : aucun composant
-// Plasma. Les couleurs viennent du schéma Nashi (palette système) :
-// fenêtre = panneau, bouton = surface, sélection = accent.
+// Passer (Alt+Tab) de Nashi, en Calme (design/calme/apps.html) : l'écran
+// se voile, et les fenêtres ouvertes sont une courte liste de mots au
+// milieu. Tab passe à la suivante, relâcher Alt ouvre. Pas de vignettes,
+// pas d'icônes.
+//
+// Chargé par KWin : n'utilise que QtQuick et KWin, aucun composant Plasma.
+// Les couleurs viennent du schéma Nashi (palette système) : fenêtre =
+// papier, texte = encre, texte d'aide = gris doux, sélection = lumière.
 
 import QtQuick
 import QtQuick.Window
 import org.kde.kwin as KWin
-import org.kde.kirigami as Kirigami
 
 KWin.TabBoxSwitcher {
     id: tabBox
@@ -20,6 +23,15 @@ KWin.TabBoxSwitcher {
         colorGroup: SystemPalette.Active
     }
 
+    // « Thèse — Nashi PDF » : la chose à gauche, l'app à droite, en pâle
+    function split(caption) {
+        const parts = caption.split(/ [—–-] /)
+        if (parts.length < 2)
+            return { name: caption, app: "" }
+        const app = parts.pop()
+        return { name: parts.join(" — "), app: app }
+    }
+
     // Une Window dans un Item hors fenêtre ne serait jamais montrée :
     // l'Instantiator la crée à part, le temps de l'affichage
     Instantiator {
@@ -28,46 +40,45 @@ KWin.TabBoxSwitcher {
         delegate: Window {
             id: popup
 
-            readonly property int maxWidth: tabBox.screenGeometry.width * 0.9
-            readonly property int maxHeight: tabBox.screenGeometry.height * 0.8
-            readonly property real screenRatio: tabBox.screenGeometry.height > 0
-                ? tabBox.screenGeometry.height / tabBox.screenGeometry.width : 0.5625
-            readonly property int columns: Math.max(1, Math.min(grid.count, Math.floor((maxWidth - 36) / grid.cellWidth)))
-            readonly property int rows: Math.max(1, Math.ceil(grid.count / columns))
-
             visible: true
             flags: Qt.ToolTip | Qt.FramelessWindowHint | Qt.X11BypassWindowManagerHint
             color: "transparent"
 
-            width: Math.min(maxWidth, columns * grid.cellWidth + 36)
-            height: Math.min(maxHeight, rows * grid.cellHeight + 36 + caption.height + 10)
-            x: tabBox.screenGeometry.x + (tabBox.screenGeometry.width - width) / 2
-            y: tabBox.screenGeometry.y + (tabBox.screenGeometry.height - height) / 2
+            x: tabBox.screenGeometry.x
+            y: tabBox.screenGeometry.y
+            width: tabBox.screenGeometry.width
+            height: tabBox.screenGeometry.height
 
-            // Panneau (maquette : .panel, 28 px d'arrondi)
+            // Le voile : le travail reste deviné derrière
             Rectangle {
                 anchors.fill: parent
-                radius: 28
-                color: colors.window
-                border.width: 1
-                border.color: Qt.rgba(colors.windowText.r, colors.windowText.g, colors.windowText.b, 0.12)
+                color: Qt.darker(colors.window, 1.25)
+                opacity: 0
+                NumberAnimation on opacity { to: 0.94; duration: 220 }
+            }
 
-                GridView {
-                    id: grid
+            Column {
+                id: box
 
-                    readonly property int thumbnailWidth: 220
-                    readonly property int thumbnailHeight: Math.round(thumbnailWidth * popup.screenRatio)
+                anchors.centerIn: parent
+                width: Math.min(560, popup.width * 0.8)
+                spacing: 0
 
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.top: parent.top
-                    anchors.bottom: caption.top
-                    anchors.margins: 18
-                    anchors.bottomMargin: 10
+                Text {
+                    text: tabBox.french ? "PASSER" : "SWITCH"
+                    color: colors.placeholderText
+                    font.pixelSize: 12
+                    font.letterSpacing: 2.4
+                    bottomPadding: 14
+                }
+
+                ListView {
+                    id: list
+
+                    width: parent.width
+                    height: Math.min(contentHeight, popup.height * 0.6)
                     clip: true
                     interactive: false
-                    cellWidth: thumbnailWidth + 24
-                    cellHeight: thumbnailHeight + 58
                     model: tabBox.model
                     currentIndex: tabBox.currentIndex
                     keyNavigationWraps: true
@@ -75,74 +86,57 @@ KWin.TabBoxSwitcher {
                     onCurrentIndexChanged: tabBox.currentIndex = currentIndex
 
                     delegate: Item {
-                        id: cell
+                        id: row
 
                         required property int index
                         required property string caption
-                        required property var icon
-                        required property var windowId
                         required property bool minimized
-                        readonly property bool current: GridView.isCurrentItem
+                        readonly property bool current: ListView.isCurrentItem
+                        readonly property var parts: tabBox.split(caption)
 
-                        width: grid.cellWidth
-                        height: grid.cellHeight
+                        width: list.width
+                        height: 50
                         Accessible.name: caption
                         Accessible.role: Accessible.ListItem
 
-                        // Carte (maquette : .tile) ; la fenêtre choisie prend l'accent
+                        Text {
+                            anchors.left: parent.left
+                            anchors.leftMargin: row.current ? 10 : 0
+                            anchors.right: app.left
+                            anchors.rightMargin: 24
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: row.parts.name
+                            textFormat: Text.PlainText
+                            elide: Text.ElideRight
+                            color: row.current || mouse.containsMouse ? colors.windowText : colors.placeholderText
+                            opacity: row.minimized && !row.current ? 0.6 : 1
+                            font.pixelSize: 19
+                            font.weight: Font.Light
+
+                            Behavior on anchors.leftMargin { NumberAnimation { duration: 200 } }
+                        }
+
+                        Text {
+                            id: app
+
+                            anchors.right: parent.right
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: row.minimized ? (row.parts.app ? row.parts.app + (tabBox.french ? " · réduite" : " · minimized")
+                                                                 : (tabBox.french ? "réduite" : "minimized"))
+                                                : row.parts.app
+                            textFormat: Text.PlainText
+                            color: row.current ? colors.highlight : colors.placeholderText
+                            opacity: row.current ? 1 : 0.7
+                            font.pixelSize: 13
+                        }
+
                         Rectangle {
-                            anchors.fill: parent
-                            anchors.margins: 4
-                            radius: 22
-                            color: cell.current
-                                ? Qt.rgba(colors.highlight.r, colors.highlight.g, colors.highlight.b, 0.22)
-                                : mouse.containsMouse ? Qt.lighter(colors.button, 1.15) : colors.button
-                            border.width: cell.current ? 2 : 0
-                            border.color: colors.highlight
-
-                            Item {
-                                id: preview
-
-                                anchors.left: parent.left
-                                anchors.right: parent.right
-                                anchors.top: parent.top
-                                anchors.margins: 8
-                                height: grid.thumbnailHeight
-
-                                KWin.WindowThumbnail {
-                                    anchors.fill: parent
-                                    wId: cell.windowId
-                                    opacity: cell.minimized ? 0.55 : 1
-                                }
-                            }
-
-                            Row {
-                                anchors.left: parent.left
-                                anchors.right: parent.right
-                                anchors.bottom: parent.bottom
-                                anchors.leftMargin: 12
-                                anchors.rightMargin: 12
-                                anchors.bottomMargin: 10
-                                spacing: 8
-
-                                Kirigami.Icon {
-                                    id: appIcon
-                                    width: 20
-                                    height: 20
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    source: cell.icon
-                                }
-                                Text {
-                                    width: parent.width - appIcon.width - parent.spacing
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    text: cell.caption
-                                    textFormat: Text.PlainText
-                                    elide: Text.ElideRight
-                                    color: colors.windowText
-                                    font.pixelSize: 12
-                                    font.weight: cell.current ? Font.DemiBold : Font.Normal
-                                }
-                            }
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+                            anchors.bottom: parent.bottom
+                            height: 1
+                            color: colors.windowText
+                            opacity: 0.1
                         }
 
                         MouseArea {
@@ -150,35 +144,26 @@ KWin.TabBoxSwitcher {
 
                             anchors.fill: parent
                             hoverEnabled: true
-                            onClicked: tabBox.model.activate(cell.index)
+                            onClicked: tabBox.model.activate(row.index)
                         }
                     }
                 }
 
-                // Titre complet de la fenêtre choisie
                 Text {
-                    id: caption
-
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.bottom: parent.bottom
-                    anchors.margins: 18
-                    anchors.topMargin: 0
-                    horizontalAlignment: Text.AlignHCenter
-                    text: grid.currentItem ? grid.currentItem.caption : ""
-                    textFormat: Text.PlainText
-                    elide: Text.ElideMiddle
-                    color: colors.windowText
-                    font.pixelSize: 14
-                    font.weight: Font.DemiBold
+                    visible: list.count === 0
+                    topPadding: 8
+                    text: tabBox.french ? "Rien d’ouvert." : "Nothing open."
+                    color: colors.placeholderText
+                    font.pixelSize: 15
                 }
 
                 Text {
-                    anchors.centerIn: parent
-                    visible: grid.count === 0
-                    text: tabBox.french ? "Aucune fenêtre" : "No windows"
+                    topPadding: 16
+                    text: tabBox.french ? "Tab passe à la suivante · relâche pour ouvrir"
+                                        : "Tab moves to the next · release to open"
                     color: colors.placeholderText
-                    font.pixelSize: 14
+                    opacity: 0.7
+                    font.pixelSize: 12
                 }
             }
         }

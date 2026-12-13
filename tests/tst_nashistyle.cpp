@@ -49,7 +49,7 @@ private slots:
 
     void metrics()
     {
-        QCOMPARE(style->pixelMetric(QStyle::PM_ScrollBarExtent), 12);
+        QCOMPARE(style->pixelMetric(QStyle::PM_ScrollBarExtent), 10);
         QPushButton button(u"OK"_s);
         QVERIFY(button.sizeHint().height() >= 34);
         QVERIFY(button.sizeHint().width() >= 80);
@@ -128,9 +128,9 @@ private slots:
         window.show();
         QVERIFY(QTest::qWaitForWindowExposed(&window));
 
-        // L'accent de la palette remplit le bouton par défaut
+        // Calme : le bouton par défaut est cerclé de lumière (couleur des liens)
         const QImage image = primary->grab().toImage();
-        QVERIFY(contains(image, palette.color(QPalette::Highlight)));
+        QVERIFY(contains(image, palette.color(QPalette::Link)));
         QVERIFY(!window.grab().isNull());
 
         QMenu menu;

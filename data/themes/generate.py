@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Régénère la décoration de fenêtres Nashi."""
+"""Régénère la décoration de fenêtres Nashi (Calme : design/calme/apps.html)."""
 
 from pathlib import Path
 
@@ -10,9 +10,10 @@ ROOT = Path(__file__).resolve().parent
 def generate_decoration(folder, background, edges, ink, muted, disabled):
     directory = ROOT / folder
     directory.mkdir(exist_ok=True)
-    # Fond des fenêtres de Nashi : la barre de titre se fond dans l'appli.
-    # Coins de 24 en haut et 18 en bas ; avec des bords de 6 (voir Nashirc),
-    # le contenu carré reste à l'intérieur des arrondis.
+    # Calme : la barre de titre se fond dans l'appli, fine (36 de haut),
+    # coins de 10. Avec des bords de 6 (voir Nashirc), le contenu carré
+    # reste à l'intérieur des arrondis.
+    r, h = 10, 36
     maximized = []
     frame = []
     for row, (prefix, edge) in enumerate(zip(("decoration", "decoration-inactive"), edges)):
@@ -20,20 +21,20 @@ def generate_decoration(folder, background, edges, ink, muted, disabled):
         # Aucun trait : Qt compte leur épaisseur dans la taille de l'élément,
         # ce qui laisse des jours entre les morceaux répétés du cadre.
         parts = [
-            ("topleft", 0, 0, "M0 24A24 24 0 0 1 24 0V56H0Z", "M1 24A23 23 0 0 1 24 1V56H1Z"),
-            ("top", 24, 0, "M0 0H32V56H0Z", "M0 1H32V56H0Z"),
-            ("topright", 56, 0, "M0 0A24 24 0 0 1 24 24V56H0Z", "M0 1A23 23 0 0 1 23 24V56H0Z"),
-            ("left", 0, 56, "M0 0H24V12H0Z", "M1 0H24V12H1Z"),
-            ("right", 56, 56, "M0 0H24V12H0Z", "M0 0H23V12H0Z"),
-            ("bottomleft", 0, 68, "M0 0H24V24H18A18 18 0 0 1 0 6Z", "M1 0H24V23H18A17 17 0 0 1 1 6Z"),
-            ("bottom", 24, 68, "M0 0H32V24H0Z", "M0 0H32V23H0Z"),
-            ("bottomright", 56, 68, "M0 0H24V6A18 18 0 0 1 6 24H0Z", "M0 0H23V6A17 17 0 0 1 6 23H0Z"),
+            ("topleft", 0, 0, f"M0 {r}A{r} {r} 0 0 1 {r} 0H24V{h}H0Z", f"M1 {r}A{r - 1} {r - 1} 0 0 1 {r} 1H24V{h}H1Z"),
+            ("top", 24, 0, f"M0 0H32V{h}H0Z", f"M0 1H32V{h}H0Z"),
+            ("topright", 56, 0, f"M0 0H{24 - r}A{r} {r} 0 0 1 24 {r}V{h}H0Z", f"M0 1H{24 - r}A{r - 1} {r - 1} 0 0 1 23 {r}V{h}H0Z"),
+            ("left", 0, h, "M0 0H24V12H0Z", "M1 0H24V12H1Z"),
+            ("right", 56, h, "M0 0H24V12H0Z", "M0 0H23V12H0Z"),
+            ("bottomleft", 0, h + 12, f"M0 0H24V24H{r}A{r} {r} 0 0 1 0 {24 - r}Z", f"M1 0H24V23H{r}A{r - 1} {r - 1} 0 0 1 1 {24 - r}Z"),
+            ("bottom", 24, h + 12, "M0 0H32V24H0Z", "M0 0H32V23H0Z"),
+            ("bottomright", 56, h + 12, f"M0 0H24V{24 - r}A{r} {r} 0 0 1 {24 - r} 24H0Z", f"M0 0H23V{24 - r}A{r - 1} {r - 1} 0 0 1 {24 - r} 23H0Z"),
         ]
         for name, x, y, outer, inner in parts:
             frame.append(f'<g id="{prefix}-{name}" transform="translate({x} {y + row * 100})">'
                          f'<path d="{outer}" fill="{edge}"/>'
                          f'<path d="{inner}" fill="{background}"/></g>')
-        frame.append(f'<rect id="{prefix}-center" x="24" y="{56 + row * 100}" width="32" height="12" opacity="0"/>')
+        frame.append(f'<rect id="{prefix}-center" x="24" y="{h + row * 100}" width="32" height="12" opacity="0"/>')
         maximized.append(f'<rect id="decoration-maximized{prefix.removeprefix("decoration")}-center"'
                          f' x="90" y="{row * 100}" width="40" height="40" fill="{background}"/>')
     write_svg(directory / "decoration.svg", 130, 192, frame + maximized)
@@ -52,13 +53,14 @@ def generate_decoration(folder, background, edges, ink, muted, disabled):
         "appmenu": "M7 8h10M7 12h10M7 16h10",
     }
     for button, glyph in glyphs.items():
-        # (état, voile de la pastille, couleur du pictogramme)
+        # (état, voile de la pastille, couleur du pictogramme) : au repos,
+        # un trait pâle sans pastille ; l'encre et un voile au survol
         states = [
-            ("active", 0.1, ink),
-            ("inactive", 0.05, muted),
-            ("hover", 0.15, ink),
-            ("pressed", 0.3, ink),
-            ("deactivated", 0.05, disabled),
+            ("active", 0, muted),
+            ("inactive", 0, disabled),
+            ("hover", 0.08, ink),
+            ("pressed", 0.16, ink),
+            ("deactivated", 0, disabled),
         ]
         elements = []
         for index, (state, veil, color) in enumerate(states):
@@ -83,7 +85,7 @@ def generate_light_settings():
     """Réglages et description du thème clair, dérivés du thème sombre."""
     dark, light = ROOT / "decoration", ROOT / "decoration-light"
     rc = (dark / "Nashirc").read_text(encoding="utf-8")
-    rc = rc.replace("243,240,255,255", "26,21,48,255").replace("183,178,204,255", "98,94,120,255")
+    rc = rc.replace("141,139,134,255", "122,120,115,255").replace("74,73,70,255", "185,183,177,255")
     (light / "NashiLightrc").write_text(rc, encoding="utf-8")
     metadata = (dark / "metadata.desktop").read_text(encoding="utf-8")
     metadata = metadata.replace("Name=Nashi\n", "Name=Nashi Light\n", 1)
@@ -92,8 +94,9 @@ def generate_light_settings():
 
 
 if __name__ == "__main__":
-    generate_decoration("decoration", "#110f19", ("#4d4a66", "#383746"),
-                        "#f0e9ff", "#aaa4ba", "#6d687c")
-    generate_decoration("decoration-light", "#f8f7ff", ("#bdb8d4", "#d2cfe0"),
-                        "#1a1530", "#625e78", "#a9a7b8")
+    # Papier, traits, encre, gris doux, gris pâle (Calme)
+    generate_decoration("decoration", "#131314", ("#2a2a2b", "#222223"),
+                        "#ecebe8", "#8d8b86", "#4a4946")
+    generate_decoration("decoration-light", "#fbfbf9", ("#dddbd6", "#e6e4df"),
+                        "#1c1c1b", "#7a7873", "#b9b7b1")
     generate_light_settings()

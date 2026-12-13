@@ -6,6 +6,16 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Apps in Calme, step 2: switching and other apps' windows.** Alt+Tab is
+  now "Switch": the screen dims and the open windows are a short list of
+  words in the middle (the thing on the left, its app on the right, pale),
+  without thumbnails or icons; Tab moves on, releasing Alt opens. Windows of
+  other apps (KDE, Qt) get the Calme decoration: a thin bar with the title
+  centred and three pale strokes instead of round buttons, corners of 10.
+  The Nashi colour schemes and the Qt style follow Calme: paper and ink,
+  selections as a soft veil rather than a block of colour, menus as pale
+  words without separators, the main button outlined with light, sliders
+  and progress bars as a thin line.
 - **Apps in Calme, step 1: paper and ink everywhere.** Every Nashi app now
   shares the look of the Calme desktop: plain paper, ink text, thin lines and
   one light (Airi's accent). The window shows only its title, centred and

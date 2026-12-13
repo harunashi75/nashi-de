@@ -5,6 +5,9 @@
   "enfind": "find|look for|search for"
  },
  "vocabulary": [
+  "memory",
+  "history",
+  "timeline",
   "activity",
   "activities",
   "resume",
@@ -180,6 +183,39 @@
   {
    "kind": "activity.open",
    "pattern": "activity +(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "memory.pause",
+   "pattern": "(?:don't|do not) remember anything|pause (?:the )?memory|private mode|stop remembering"
+  },
+  {
+   "kind": "memory.resume",
+   "pattern": "(?:resume|turn on|restart) (?:the )?memory|you can remember again|remember again|end private mode"
+  },
+  {
+   "kind": "memory.forget",
+   "pattern": "forget +(?:what i did +)?(?P<value>today|yesterday|this morning|this afternoon|this evening|tonight|the last (?:\\d+ )?(?:hours?|minutes?)|this week|last week|everything|my history|my memory)",
+   "raw": true
+  },
+  {
+   "kind": "memory.when",
+   "pattern": "what (?:was i doing|did i do|have i done)(?: +(?P<value>.+))?",
+   "raw": true
+  },
+  {
+   "kind": "memory.when",
+   "pattern": "(?:my timeline|timeline|my history|history|my memory|my day)(?: +(?P<value>.+))?",
+   "raw": true
+  },
+  {
+   "kind": "memory.find",
+   "pattern": "(?:find again|refind|bring back|reopen) +(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "memory.find",
+   "pattern": "what was (?:the|that) +(?P<value>.+)",
    "raw": true
   },
   {

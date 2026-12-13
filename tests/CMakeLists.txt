@@ -432,6 +432,11 @@ add_executable(tst_activities tst_activities.cpp)
 target_link_libraries(tst_activities PRIVATE nashi-core Qt6::Test)
 add_test(NAME activities COMMAND tst_activities)
 
+# La mémoire, avec une horloge et un bureau imités
+add_executable(tst_memory tst_memory.cpp)
+target_link_libraries(tst_memory PRIVATE nashi-core Qt6::Test)
+add_test(NAME memory COMMAND tst_memory)
+
 # Permissions de Nashi Core : mémoire, appelant, questions et D-Bus
 add_executable(tst_permissions tst_permissions.cpp)
 target_link_libraries(tst_permissions PRIVATE nashi-core Qt6::Test Qt6::DBus)

@@ -54,6 +54,13 @@ voix et un LLM local facultatif. L'ancien bureau est dans `old/`.
       avec leurs fichiers, terminal dans son dossier, pages de Nashi Web,
       apps tierces relancées, proposition de reprise sur l'écran de repos
       (aussi après une session coupée), nom de l'activité dans le bord du haut
+- [ ] **[T]** Étape 3, la mémoire : « qu'est-ce que je faisais mardi
+      après-midi », « ma journée d'hier », « retrouve le pdf de mardi »,
+      « ne retiens rien » / « reprends la mémoire » (le bord du haut le dit),
+      « oublie la dernière heure ». À vérifier après quelques jours de vraie
+      utilisation : ce qui est retenu, les lignes qui rouvrent
+- [ ] **[+]** Mémoire, ensuite : une page dans Réglages (pause, durée, tout
+      oublier) ; les fichiers ouverts par les apps tierces (recently-used.xbel)
 - [ ] **[+]** Activités, ensuite : que chaque app Nashi garde son état exact
       (onglets, position dans le fichier) ; fenêtres remises à leur place
 

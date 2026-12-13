@@ -43,7 +43,7 @@
 <context>
     <name>EdgeWindow</name>
     <message numerus="yes">
-        <location filename="../ui/EdgeWindow.qml" line="126"/>
+        <location filename="../ui/EdgeWindow.qml" line="129"/>
         <source>%n notification(s)</source>
         <translation type="unfinished">
             <numerusform>%n notification</numerusform>

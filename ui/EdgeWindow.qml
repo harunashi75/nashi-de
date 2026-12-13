@@ -30,6 +30,9 @@ Window {
                 : NetworkControl.ssid !== "" ? NetworkControl.ssid : qsTr("en ligne"))
         if (ThemeManager.doNotDisturb)
             parts.push(qsTr("calme"))
+        // « ne retiens rien » : on le voit, pour ne pas l'oublier
+        if (Memory.paused)
+            parts.push(qsTr("mémoire en pause"))
         return parts.join("   ")
     }
 

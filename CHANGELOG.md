@@ -17,6 +17,15 @@ What changed in each version of Nashi OS. The version number is set in
   "notifications" what is waiting, "background" the apps in the background and
   their menus, "clipboard" what was copied; a protected Wi-Fi asks for its
   password in the line.
+- **Memory and timeline** (Calme, step 3). Nashi remembers what you worked on
+  and when: activities, files and folders opened in its apps, Nashi Web pages,
+  other apps, finished downloads. Ask the line "what was I doing tuesday
+  afternoon", "my day yesterday", "find again the pdf from tuesday"; each line
+  reopens its file, page, app or activity. Nothing else is kept (no window
+  titles, notification text or typing), the file is private to you and
+  entries older than 90 days are erased. "don't remember anything" pauses it
+  (the top edge says so), "resume memory" turns it back on, "forget the last
+  hour / today / everything" erases after a yes.
 - **Login, lock, boot and welcome in Calme**, with a calm, living Airi: a
   breathing light with two eyes that blinks, follows the pointer, looks down
   at the line while you type, sulks at a wrong password and smiles when you

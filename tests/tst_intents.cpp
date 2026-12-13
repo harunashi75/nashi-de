@@ -59,6 +59,15 @@ private slots:
         QTest::newRow("renommer") << u"renomme l'activité en Thèse"_s << u"activity.rename:Thèse"_s;
         QTest::newRow("oublier") << u"oublie l'activité Lecture"_s << u"activity.forget:Lecture"_s;
         QTest::newRow("reprendre la musique") << u"reprends la musique"_s << u"playpause:"_s;
+        // La mémoire
+        QTest::newRow("mémoire quand") << u"qu'est-ce que je faisais mardi après-midi"_s << u"memory.when:mardi après-midi"_s;
+        QTest::newRow("mémoire journée") << u"ma journée d'hier"_s << u"memory.when:d'hier"_s;
+        QTest::newRow("mémoire anglais") << u"what was I doing yesterday"_s << u"memory.when:yesterday"_s;
+        QTest::newRow("retrouver") << u"retrouve le pdf de mardi"_s << u"memory.find:le pdf de mardi"_s;
+        QTest::newRow("oublier une heure") << u"oublie la dernière heure"_s << u"memory.forget:la dernière heure"_s;
+        QTest::newRow("pause") << u"ne retiens rien"_s << u"memory.pause:"_s;
+        QTest::newRow("reprendre la mémoire") << u"reprends la mémoire"_s << u"memory.resume:"_s;
+        QTest::newRow("mémoire vive") << u"mémoire"_s << u"system:"_s;
         QTest::newRow("plus d'espaces") << u"nouvel espace Lecture"_s << QString();
         QTest::newRow("page") << u"page 3"_s << u"pdfpage:3"_s;
         QTest::newRow("page collée") << u"Page12"_s << u"pdfpage:12"_s;

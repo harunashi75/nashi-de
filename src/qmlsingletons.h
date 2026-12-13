@@ -14,6 +14,7 @@
 // d'utiliser celle de main().
 
 #include "core/activities.h"
+#include "core/memory.h"
 #include "core/nashicore.h"
 #include "core/permissions.h"
 #include "homeinfo.h"
@@ -70,6 +71,14 @@ struct ActivitiesSingleton : QmlSingleton<Core::Activities>
     QML_FOREIGN(Core::Activities)
     QML_SINGLETON
     QML_NAMED_ELEMENT(Activities)
+};
+
+struct MemorySingleton : QmlSingleton<Core::Memory>
+{
+    Q_GADGET
+    QML_FOREIGN(Core::Memory)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(Memory)
 };
 
 struct PermissionsSingleton : QmlSingleton<Core::Permissions>

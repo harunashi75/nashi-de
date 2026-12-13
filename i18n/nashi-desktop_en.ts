@@ -1476,6 +1476,153 @@
     </message>
 </context>
 <context>
+    <name>Core::Memory</name>
+    <message>
+        <location filename="../src/core/memory.cpp" line="363"/>
+        <source>%1–%2</source>
+        <translation>%1–%2</translation>
+    </message>
+    <message>
+        <location filename="../src/core/memory.cpp" line="365"/>
+        <source>dddd d MMMM</source>
+        <translation>dddd, MMMM d</translation>
+    </message>
+    <message>
+        <location filename="../src/core/memory.cpp" line="370"/>
+        <source>Fichier</source>
+        <translation>File</translation>
+    </message>
+    <message>
+        <location filename="../src/core/memory.cpp" line="373"/>
+        <source>Téléchargé</source>
+        <translation>Downloaded</translation>
+    </message>
+    <message>
+        <location filename="../src/core/memory.cpp" line="376"/>
+        <source>Dossier</source>
+        <translation>Folder</translation>
+    </message>
+    <message>
+        <location filename="../src/core/memory.cpp" line="379"/>
+        <source>Page web</source>
+        <translation>Web page</translation>
+    </message>
+    <message>
+        <location filename="../src/core/memory.cpp" line="382"/>
+        <source>Activité</source>
+        <translation>Activity</translation>
+    </message>
+    <message>
+        <location filename="../src/core/memory.cpp" line="385"/>
+        <source>App</source>
+        <translation>App</translation>
+    </message>
+    <message>
+        <location filename="../src/core/memory.cpp" line="388"/>
+        <location filename="../src/core/memory.cpp" line="390"/>
+        <source>%1 · %2</source>
+        <translation>%1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../src/core/memory.cpp" line="402"/>
+        <source>aujourd’hui</source>
+        <translation>today</translation>
+    </message>
+    <message>
+        <location filename="../src/core/memory.cpp" line="404"/>
+        <source>Je ne situe pas « %1 »</source>
+        <translation>I can’t place “%1”</translation>
+    </message>
+    <message>
+        <location filename="../src/core/memory.cpp" line="404"/>
+        <source>Essaie « hier », « mardi après-midi » ou « il y a 2 heures »</source>
+        <translation>Try “yesterday”, “tuesday afternoon” or “2 hours ago”</translation>
+    </message>
+    <message>
+        <location filename="../src/core/memory.cpp" line="420"/>
+        <source>Rien en mémoire pour %1</source>
+        <translation>Nothing remembered for %1</translation>
+    </message>
+    <message>
+        <location filename="../src/core/memory.cpp" line="421"/>
+        <source>La mémoire est en pause. Dis « reprends la mémoire ».</source>
+        <translation>Memory is paused. Say “resume memory”.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/memory.cpp" line="422"/>
+        <source>Nashi ne retient que ce qui est ouvert pendant que tu travailles</source>
+        <translation>Nashi only remembers what is open while you work</translation>
+    </message>
+    <message>
+        <location filename="../src/core/memory.cpp" line="463"/>
+        <source>Je ne retrouve rien pour « %1 »</source>
+        <translation>I can’t find anything for “%1”</translation>
+    </message>
+    <message>
+        <location filename="../src/core/memory.cpp" line="463"/>
+        <location filename="../src/core/memory.cpp" line="467"/>
+        <location filename="../src/core/memory.cpp" line="471"/>
+        <location filename="../src/core/memory.cpp" line="510"/>
+        <source>Mémoire</source>
+        <translation>Memory</translation>
+    </message>
+    <message>
+        <location filename="../src/core/memory.cpp" line="467"/>
+        <source>Oublier %1</source>
+        <translation>Forget %1</translation>
+    </message>
+    <message>
+        <location filename="../src/core/memory.cpp" line="469"/>
+        <source>Ne plus rien retenir</source>
+        <translation>Stop remembering</translation>
+    </message>
+    <message>
+        <location filename="../src/core/memory.cpp" line="469"/>
+        <source>Jusqu’à « reprends la mémoire »</source>
+        <translation>Until “resume memory”</translation>
+    </message>
+    <message>
+        <location filename="../src/core/memory.cpp" line="471"/>
+        <source>Retenir de nouveau</source>
+        <translation>Remember again</translation>
+    </message>
+    <message>
+        <location filename="../src/core/memory.cpp" line="479"/>
+        <source>Je ne retiens plus rien. Dis « reprends la mémoire » quand tu veux.</source>
+        <translation>I’m not remembering anything now. Say “resume memory” whenever you like.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/memory.cpp" line="484"/>
+        <source>Je retiens de nouveau ce sur quoi tu travailles.</source>
+        <translation>I’m remembering what you work on again.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/memory.cpp" line="491"/>
+        <source>J’ai tout oublié.</source>
+        <translation>I forgot everything.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/memory.cpp" line="495"/>
+        <source>Je ne situe pas « %1 ». Dis par exemple « oublie la dernière heure ».</source>
+        <translation>I can’t place “%1”. Say for example “forget the last hour”.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/memory.cpp" line="497"/>
+        <source>Je n’avais rien retenu pour %1.</source>
+        <translation>I hadn’t remembered anything for %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/memory.cpp" line="498"/>
+        <source>J’ai oublié %1.</source>
+        <translation>I forgot %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/memory.cpp" line="514"/>
+        <source>Oublier ce que j’ai retenu pour « %1 » ?</source>
+        <translation>Forget what I remembered for “%1”?</translation>
+    </message>
+</context>
+<context>
     <name>Core::NashiCore</name>
     <message>
         <location filename="../src/core/nashicore.cpp" line="71"/>
@@ -2144,12 +2291,17 @@
         <translation>calm</translation>
     </message>
     <message>
-        <location filename="../ui/EdgeWindow.qml" line="120"/>
+        <location filename="../ui/EdgeWindow.qml" line="35"/>
+        <source>mémoire en pause</source>
+        <translation>memory paused</translation>
+    </message>
+    <message>
+        <location filename="../ui/EdgeWindow.qml" line="123"/>
         <source>activités</source>
         <translation>activities</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/EdgeWindow.qml" line="126"/>
+        <location filename="../ui/EdgeWindow.qml" line="129"/>
         <source>%n notification(s)</source>
         <translation>
             <numerusform>%n notification</numerusform>
@@ -2157,12 +2309,12 @@
         </translation>
     </message>
     <message>
-        <location filename="../ui/EdgeWindow.qml" line="128"/>
+        <location filename="../ui/EdgeWindow.qml" line="131"/>
         <source>notifications</source>
         <translation>notifications</translation>
     </message>
     <message>
-        <location filename="../ui/EdgeWindow.qml" line="138"/>
+        <location filename="../ui/EdgeWindow.qml" line="141"/>
         <source>repos</source>
         <translation>rest</translation>
     </message>
@@ -3602,37 +3754,37 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/main.cpp" line="372"/>
+        <location filename="../src/main.cpp" line="390"/>
         <source>Action de session interrompue</source>
         <translation>Session action interrupted</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="384"/>
+        <location filename="../src/main.cpp" line="402"/>
         <source>Rappel</source>
         <translation>Reminder</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="431"/>
+        <location filename="../src/main.cpp" line="449"/>
         <source>Spatial est activé</source>
         <translation>Spatial is on</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="431"/>
+        <location filename="../src/main.cpp" line="449"/>
         <source>Spatial est désactivé</source>
         <translation>Spatial is off</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="412"/>
+        <location filename="../src/main.cpp" line="430"/>
         <source>La disposition est verrouillée</source>
         <translation>The layout is locked</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="416"/>
+        <location filename="../src/main.cpp" line="434"/>
         <source>Disposition verrouillée</source>
         <translation>Layout locked</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="417"/>
+        <location filename="../src/main.cpp" line="435"/>
         <source>Disposition libérée</source>
         <translation>Layout unlocked</translation>
     </message>
@@ -5511,8 +5663,8 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../src/main.cpp" line="285"/>
         <location filename="../src/main.cpp" line="286"/>
+        <location filename="../src/main.cpp" line="287"/>
         <source>Disques</source>
         <translation>Disks</translation>
     </message>

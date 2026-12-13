@@ -10,6 +10,9 @@
   "the": "le|la|les|mon|ma|mes|un|une|du|de la"
  },
  "vocabulary": [
+  "memoire",
+  "historique",
+  "retrouve",
   "activite",
   "activites",
   "range",
@@ -209,6 +212,39 @@
   {
    "kind": "activity.open",
    "pattern": "activite +(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "memory.pause",
+   "pattern": "ne retiens (?:plus )?rien|(?:mets? )?(?:la )?memoire en pause|pause (?:la )?memoire|mode prive|arrete de (?:tout )?retenir"
+  },
+  {
+   "kind": "memory.resume",
+   "pattern": "(?:reprends?|reactive|rallume)[rz]? (?:la )?memoire|tu peux (?:de nouveau |a nouveau )?retenir|retiens de nouveau|fin du mode prive"
+  },
+  {
+   "kind": "memory.forget",
+   "pattern": "oublie[rz]? +(?:ce que j'ai fait +)?(?P<value>aujourd'hui|hier|avant[- ]hier|ce matin|cet apres[- ]midi|ce soir|(?:la|les) (?:\\d+ )?dernieres? (?:heures?|minutes?)|cette semaine|la semaine derniere|tout|tout l'historique|mon historique|ma memoire|toute la memoire)",
+   "raw": true
+  },
+  {
+   "kind": "memory.when",
+   "pattern": "(?:qu'est[- ]ce que |que )?(?:je faisais|j'ai fait|j'ai fais|ai[- ]je fait|je faisais quoi|j'ai fait quoi)(?: +(?P<value>.+))?",
+   "raw": true
+  },
+  {
+   "kind": "memory.when",
+   "pattern": "(?:ma journee|mon historique|historique|ma timeline|timeline|chronologie|ma memoire)(?: +(?P<value>.+))?",
+   "raw": true
+  },
+  {
+   "kind": "memory.find",
+   "pattern": "(?:retrouve|rouvre)[rz]? +(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "memory.find",
+   "pattern": "c'etait quoi +(?P<value>.+)",
    "raw": true
   },
   {

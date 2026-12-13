@@ -37,6 +37,13 @@ nothing is on screen.
   Nashi apps with their files, the terminal in its folder, Nashi Web pages,
   other apps relaunched. The rest screen offers to pick up where you left off,
   even after a session ended in the middle;
+- **a memory of your work**: "what was I doing tuesday afternoon", "my day
+  yesterday", "find again the pdf from tuesday". Nashi remembers activities,
+  files and folders opened in its apps, web pages, other apps and downloads,
+  with when; each line reopens what it shows. Never window titles,
+  notification text or what you type; it stays on the computer, is erased
+  after 90 days, pauses with "don't remember anything" and forgets with
+  "forget the last hour";
 - **a control only while you need it**: volume, brightness and the microphone
   show one slider in the middle of the screen, then fade;
 - **Nashi Spatial** (on by default, can be turned off in Settings › Windows): windows become

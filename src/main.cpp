@@ -42,6 +42,7 @@
 #include "core/systemcapabilities.h"
 #include "core/webcapabilities.h"
 #include "core/activities.h"
+#include "core/memory.h"
 #include "desktopcapabilities.h"
 #include "devicecapabilities.h"
 #include "udisksclient.h"
@@ -327,6 +328,23 @@ int main(int argc, char *argv[])
     });
     activities.registerIn(core);
     QObject::connect(&taskManager, &TaskManager::windowsChanged, &activities, &Core::Activities::windowsChanged);
+    // La mémoire : ce sur quoi on a travaillé, et quand (« qu'est-ce que je
+    // faisais mardi »). Locale, effacée après 90 jours, en pause sur demande
+    Core::Memory memory(Core::Memory::defaultPath(), {
+        .items = [&activities] { return activities.snapshot(); },
+        .activity = [&activities] { return activities.current(); },
+        .appName = [](const QString &id) {
+            const KService::Ptr service = KService::serviceByDesktopName(id);
+            return service ? service->name() : id;
+        },
+    });
+    memory.registerIn(core);
+    QObject::connect(&taskManager, &TaskManager::windowsChanged, &memory, &Core::Memory::windowsChanged);
+    QObject::connect(&activities, &Core::Activities::changed, &memory, &Core::Memory::windowsChanged);
+    QObject::connect(&homeInfo, &HomeInfo::downloadFinished, &memory, [&memory](const QString &name) {
+        memory.record(QStringLiteral("download"), name,
+            QStandardPaths::writableLocation(QStandardPaths::DownloadLocation) + u'/' + name);
+    });
     // Les autres programmes : leurs demandes sensibles attendent l'accord de
     // l'utilisateur (PermissionPrompt.qml), une fois ou pour toujours
     Core::PermissionStore permissionStore(Core::PermissionStore::defaultPath());
@@ -483,6 +501,7 @@ int main(int argc, char *argv[])
     AiriRemoteSingleton::setInstance(&airiRemote);
     NashiCoreSingleton::setInstance(&core);
     ActivitiesSingleton::setInstance(&activities);
+    MemorySingleton::setInstance(&memory);
     PermissionsSingleton::setInstance(&permissions);
     ReminderListSingleton::setInstance(&reminderList);
     BusyProcessSingleton::setInstance(&busyProcess);

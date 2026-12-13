@@ -20,7 +20,8 @@ const QSet<QString> BarKinds {
     u"panel.bluetooth"_s, u"panel.appearance"_s, u"panel.accent"_s, u"panel.sound"_s, u"panel.display"_s,
     u"panel.notifications"_s, u"panel.settings"_s, u"disks"_s, u"torrents"_s,
     u"activity.list"_s, u"activity.new"_s, u"activity.open"_s, u"activity.leave"_s, u"activity.rename"_s,
-    u"activity.forget"_s
+    u"activity.forget"_s, u"memory.when"_s, u"memory.find"_s, u"memory.forget"_s, u"memory.pause"_s,
+    u"memory.resume"_s
 };
 
 // Valeur d'une demande qui désigne l'application de la précédente (« dessus »)

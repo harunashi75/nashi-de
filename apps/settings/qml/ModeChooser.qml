@@ -1,81 +1,80 @@
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
 
 import NashiKit
 
-// Mode clair, sombre ou automatique (Apparence, assistant d'accueil)
+// Mode clair, sombre ou automatique, en Calme : trois mots, chacun précédé
+// d'un rond de la couleur de son papier ; le choisi à l'encre, souligné.
 RowLayout {
-    spacing: 8
+    spacing: 30
 
     Repeater {
         model: [
-            { value: "light", label: qsTr("Clair") },
-            { value: "dark", label: qsTr("Sombre") },
-            { value: "auto", label: qsTr("Automatique") }
+            { value: "light", label: qsTr("clair") },
+            { value: "dark", label: qsTr("sombre") },
+            { value: "auto", label: qsTr("automatique") }
         ]
 
-        delegate: Button {
-            id: modeButton
+        delegate: Item {
+            id: mode
 
             required property var modelData
             readonly property bool selected: ThemeManager.mode === modelData.value
-            readonly property bool previewDark: modelData.value === "dark"
-                || (modelData.value === "auto" && Theme.darkMode)
 
-            Layout.fillWidth: true
-            Layout.preferredWidth: 150
-            text: modelData.label
+            implicitWidth: row.implicitWidth
+            implicitHeight: row.implicitHeight + 8
+
+            activeFocusOnTab: true
+            Accessible.role: Accessible.RadioButton
+            Accessible.name: modelData.label
             Accessible.checkable: true
             Accessible.checked: selected
-            padding: 8
+            Accessible.onPressAction: ThemeManager.mode = modelData.value
+            Keys.onSpacePressed: ThemeManager.mode = modelData.value
+            Keys.onReturnPressed: ThemeManager.mode = modelData.value
 
-            onClicked: ThemeManager.mode = modelData.value
+            HoverHandler { id: hover; cursorShape: Qt.PointingHandCursor }
+            TapHandler { onTapped: ThemeManager.mode = mode.modelData.value }
 
-            background: Rectangle {
-                radius: 18
-                color: modeButton.hovered ? Theme.surfaceHoverColor : Theme.panelColor
-                border.width: modeButton.selected || modeButton.visualFocus ? 2 : 0
-                border.color: Theme.accentColor
-            }
+            Row {
+                id: row
 
-            contentItem: ColumnLayout {
-                spacing: 8
+                spacing: 9
 
+                // Le papier du mode : moitié-moitié pour « automatique »
                 Rectangle {
-                    Layout.fillWidth: true
-                    Layout.preferredHeight: 65
-                    radius: 12
-                    color: modeButton.previewDark ? "#110f19" : "#ece8fb"
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 14
+                    height: 14
+                    radius: 7
+                    color: mode.modelData.value === "light" ? "#fbfbf9" : "#131314"
+                    border.width: 1
+                    border.color: Theme.outlineColor
+                    clip: true
 
-                    Column {
-                        anchors.fill: parent
-                        anchors.margins: 8
-                        spacing: 6
-
-                        Rectangle {
-                            width: parent.width * 0.75
-                            height: 8
-                            radius: 4
-                            color: Theme.accentColor
-                        }
-
-                        Rectangle {
-                            width: parent.width
-                            height: 32
-                            radius: 10
-                            color: modeButton.previewDark ? "#393b4b" : "#ffffff"
-                        }
+                    Rectangle {
+                        visible: mode.modelData.value === "auto"
+                        width: parent.width / 2
+                        height: parent.height
+                        color: "#fbfbf9"
                     }
                 }
-
                 Text {
-                    Layout.alignment: Qt.AlignHCenter
-                    text: modeButton.text
-                    color: Theme.textColor
-                    font.pixelSize: 13
+                    text: mode.modelData.label
+                    color: mode.selected || hover.hovered || mode.activeFocus ? Theme.textColor : Theme.mutedTextColor
+                    font.pixelSize: 15
+                    Behavior on color { ColorAnimation { duration: Theme.motionFast } }
                 }
+            }
+
+            Rectangle {
+                anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
+                height: 1
+                visible: mode.selected
+                color: Theme.accentColor
             }
         }
     }
+
+    Item { Layout.fillWidth: true }
 }

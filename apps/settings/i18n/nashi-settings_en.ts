@@ -14,62 +14,62 @@
         <translation>Version, system information</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="42"/>
+        <location filename="../qml/AboutPage.qml" line="41"/>
         <source>Version %1 · KWin + Qt %2</source>
         <translation>Version %1 · KWin + Qt %2</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="51"/>
+        <location filename="../qml/AboutPage.qml" line="50"/>
         <source>Cet ordinateur</source>
         <translation>This computer</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="61"/>
+        <location filename="../qml/AboutPage.qml" line="60"/>
         <source>Système</source>
         <translation>System</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="62"/>
+        <location filename="../qml/AboutPage.qml" line="61"/>
         <source>Noyau</source>
         <translation>Kernel</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="63"/>
+        <location filename="../qml/AboutPage.qml" line="62"/>
         <source>Nom de la machine</source>
         <translation>Hostname</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="64"/>
+        <location filename="../qml/AboutPage.qml" line="63"/>
         <source>Utilisateur</source>
         <translation>User</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="65"/>
+        <location filename="../qml/AboutPage.qml" line="64"/>
         <source>Processeur</source>
         <translation>Processor</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="66"/>
+        <location filename="../qml/AboutPage.qml" line="65"/>
         <source>Mémoire</source>
         <translation>Memory</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="116"/>
+        <location filename="../qml/AboutPage.qml" line="115"/>
         <source>Premiers pas</source>
         <translation>Getting started</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="120"/>
+        <location filename="../qml/AboutPage.qml" line="119"/>
         <source>Assistant d’accueil</source>
         <translation>Welcome assistant</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="121"/>
+        <location filename="../qml/AboutPage.qml" line="120"/>
         <source>Apparence, fond d’écran, clavier et raccourcis utiles.</source>
         <translation>Appearance, wallpaper, keyboard and useful shortcuts.</translation>
     </message>
     <message>
-        <location filename="../qml/AboutPage.qml" line="124"/>
+        <location filename="../qml/AboutPage.qml" line="123"/>
         <source>Ouvrir</source>
         <translation>Open</translation>
     </message>
@@ -125,105 +125,111 @@
         <translation>The accounts service (AccountsService) is not responding: only locking is available.</translation>
     </message>
     <message>
-        <location filename="../qml/AccountPage.qml" line="88"/>
+        <location filename="../qml/AccountPage.qml" line="68"/>
+        <location filename="../qml/AccountPage.qml" line="101"/>
         <source>Changer la photo</source>
         <translation>Change picture</translation>
     </message>
     <message>
-        <location filename="../qml/AccountPage.qml" line="110"/>
-        <location filename="../qml/AccountPage.qml" line="190"/>
+        <location filename="../qml/AccountPage.qml" line="90"/>
+        <location filename="../qml/AccountPage.qml" line="180"/>
         <source>Administrateur</source>
         <translation>Administrator</translation>
     </message>
     <message>
-        <location filename="../qml/AccountPage.qml" line="110"/>
-        <location filename="../qml/AccountPage.qml" line="190"/>
+        <location filename="../qml/AccountPage.qml" line="90"/>
+        <location filename="../qml/AccountPage.qml" line="180"/>
         <source>Utilisateur standard</source>
         <translation>Standard user</translation>
     </message>
     <message>
-        <location filename="../qml/AccountPage.qml" line="121"/>
+        <location filename="../qml/AccountPage.qml" line="97"/>
+        <source>change la photo</source>
+        <translation>change the photo</translation>
+    </message>
+    <message>
+        <location filename="../qml/AccountPage.qml" line="111"/>
         <source>Votre compte</source>
         <translation>Your account</translation>
     </message>
     <message>
+        <location filename="../qml/AccountPage.qml" line="117"/>
         <location filename="../qml/AccountPage.qml" line="127"/>
-        <location filename="../qml/AccountPage.qml" line="137"/>
         <source>Nom complet</source>
         <translation>Full name</translation>
     </message>
     <message>
-        <location filename="../qml/AccountPage.qml" line="128"/>
+        <location filename="../qml/AccountPage.qml" line="118"/>
         <source>Affiché à la connexion et sur l’écran de verrouillage.</source>
         <translation>Shown at login and on the lock screen.</translation>
     </message>
     <message>
-        <location filename="../qml/AccountPage.qml" line="148"/>
+        <location filename="../qml/AccountPage.qml" line="138"/>
         <source>Mot de passe</source>
         <translation>Password</translation>
     </message>
     <message>
-        <location filename="../qml/AccountPage.qml" line="149"/>
+        <location filename="../qml/AccountPage.qml" line="139"/>
         <source>Le mot de passe d’un administrateur sera demandé.</source>
         <translation>An administrator password will be required.</translation>
     </message>
     <message>
-        <location filename="../qml/AccountPage.qml" line="152"/>
+        <location filename="../qml/AccountPage.qml" line="142"/>
         <source>Changer…</source>
         <translation>Change…</translation>
     </message>
     <message>
-        <location filename="../qml/AccountPage.qml" line="158"/>
+        <location filename="../qml/AccountPage.qml" line="148"/>
         <source>Verrouiller la session</source>
         <translation>Lock session</translation>
     </message>
     <message>
-        <location filename="../qml/AccountPage.qml" line="159"/>
+        <location filename="../qml/AccountPage.qml" line="149"/>
         <source>Revenir à l’écran de verrouillage.</source>
         <translation>Go back to the lock screen.</translation>
     </message>
     <message>
-        <location filename="../qml/AccountPage.qml" line="163"/>
+        <location filename="../qml/AccountPage.qml" line="153"/>
         <source>Verrouiller</source>
         <translation>Lock</translation>
     </message>
     <message>
-        <location filename="../qml/AccountPage.qml" line="172"/>
+        <location filename="../qml/AccountPage.qml" line="162"/>
         <source>Autres comptes</source>
         <translation>Other accounts</translation>
     </message>
     <message>
-        <location filename="../qml/AccountPage.qml" line="191"/>
+        <location filename="../qml/AccountPage.qml" line="181"/>
         <source> · désactivé</source>
         <translation> · disabled</translation>
     </message>
     <message>
-        <location filename="../qml/AccountPage.qml" line="200"/>
+        <location filename="../qml/AccountPage.qml" line="190"/>
         <source>Gérer</source>
         <translation>Manage</translation>
     </message>
     <message>
-        <location filename="../qml/AccountPage.qml" line="208"/>
+        <location filename="../qml/AccountPage.qml" line="198"/>
         <source>Ajouter un compte</source>
         <translation>Add an account</translation>
     </message>
     <message>
-        <location filename="../qml/AccountPage.qml" line="208"/>
+        <location filename="../qml/AccountPage.qml" line="198"/>
         <source>Aucun autre compte</source>
         <translation>No other accounts</translation>
     </message>
     <message>
-        <location filename="../qml/AccountPage.qml" line="209"/>
+        <location filename="../qml/AccountPage.qml" line="199"/>
         <source>Chaque personne retrouve ses fichiers et ses réglages.</source>
         <translation>Each person gets their own files and settings.</translation>
     </message>
     <message>
-        <location filename="../qml/AccountPage.qml" line="213"/>
+        <location filename="../qml/AccountPage.qml" line="203"/>
         <source>Ajouter…</source>
         <translation>Add…</translation>
     </message>
     <message>
-        <location filename="../qml/AccountPage.qml" line="223"/>
+        <location filename="../qml/AccountPage.qml" line="213"/>
         <source>Choisir une photo</source>
         <translation>Choose a picture</translation>
     </message>
@@ -626,8 +632,8 @@
     </message>
     <message>
         <location filename="../qml/AppearancePage.qml" line="73"/>
-        <source>Réappliquer</source>
-        <translation>Reapply</translation>
+        <source>réapplique</source>
+        <translation>reapply</translation>
     </message>
 </context>
 <context>
@@ -715,9 +721,6 @@
         <source>Le réglage audio n’a pas pu être appliqué.</source>
         <translation>The audio setting couldn&apos;t be applied.</translation>
     </message>
-</context>
-<context>
-    <name>AutoSpaces</name>
 </context>
 <context>
     <name>AutostartAppDialog</name>
@@ -942,52 +945,52 @@
         <translation>My devices</translation>
     </message>
     <message>
-        <location filename="../qml/BluetoothPage.qml" line="241"/>
+        <location filename="../qml/BluetoothPage.qml" line="240"/>
         <source>Aucun appareil appairé pour l&apos;instant.</source>
         <translation>No paired devices yet.</translation>
     </message>
     <message>
-        <location filename="../qml/BluetoothPage.qml" line="254"/>
+        <location filename="../qml/BluetoothPage.qml" line="253"/>
         <source>Oublier</source>
         <translation>Forget</translation>
     </message>
     <message>
-        <location filename="../qml/BluetoothPage.qml" line="260"/>
+        <location filename="../qml/BluetoothPage.qml" line="259"/>
         <source>Déconnecter</source>
         <translation>Disconnect</translation>
     </message>
     <message>
-        <location filename="../qml/BluetoothPage.qml" line="284"/>
+        <location filename="../qml/BluetoothPage.qml" line="283"/>
         <source>Appareils à proximité</source>
         <translation>Nearby devices</translation>
     </message>
     <message>
-        <location filename="../qml/BluetoothPage.qml" line="288"/>
+        <location filename="../qml/BluetoothPage.qml" line="287"/>
         <source>Arrêter la recherche</source>
         <translation>Stop searching</translation>
     </message>
     <message>
-        <location filename="../qml/BluetoothPage.qml" line="288"/>
+        <location filename="../qml/BluetoothPage.qml" line="287"/>
         <source>Rechercher</source>
         <translation>Search</translation>
     </message>
     <message>
-        <location filename="../qml/BluetoothPage.qml" line="312"/>
+        <location filename="../qml/BluetoothPage.qml" line="310"/>
         <source>Recherche… Mettez l&apos;appareil en mode appairage.</source>
         <translation>Searching… Put the device in pairing mode.</translation>
     </message>
     <message>
-        <location filename="../qml/BluetoothPage.qml" line="313"/>
+        <location filename="../qml/BluetoothPage.qml" line="311"/>
         <source>Lancez une recherche, puis mettez l&apos;appareil en mode appairage.</source>
         <translation>Start a search, then put the device in pairing mode.</translation>
     </message>
     <message>
-        <location filename="../qml/BluetoothPage.qml" line="329"/>
+        <location filename="../qml/BluetoothPage.qml" line="327"/>
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../qml/BluetoothPage.qml" line="329"/>
+        <location filename="../qml/BluetoothPage.qml" line="327"/>
         <source>Appairer</source>
         <translation>Pair</translation>
     </message>
@@ -1358,7 +1361,12 @@
 <context>
     <name>ErrorBanner</name>
     <message>
-        <location filename="../qml/ErrorBanner.qml" line="66"/>
+        <location filename="../qml/ErrorBanner.qml" line="56"/>
+        <source>compris</source>
+        <translation>got it</translation>
+    </message>
+    <message>
+        <location filename="../qml/ErrorBanner.qml" line="57"/>
         <source>Masquer le message</source>
         <translation>Hide message</translation>
     </message>
@@ -1961,18 +1969,18 @@
     <name>ModeChooser</name>
     <message>
         <location filename="../qml/ModeChooser.qml" line="13"/>
-        <source>Clair</source>
-        <translation>Light</translation>
+        <source>clair</source>
+        <translation>light</translation>
     </message>
     <message>
         <location filename="../qml/ModeChooser.qml" line="14"/>
-        <source>Sombre</source>
-        <translation>Dark</translation>
+        <source>sombre</source>
+        <translation>dark</translation>
     </message>
     <message>
         <location filename="../qml/ModeChooser.qml" line="15"/>
-        <source>Automatique</source>
-        <translation>Automatic</translation>
+        <source>automatique</source>
+        <translation>automatic</translation>
     </message>
 </context>
 <context>
@@ -2197,7 +2205,7 @@
     </message>
     <message>
         <location filename="../qml/NetworkPage.qml" line="76"/>
-        <location filename="../qml/NetworkPage.qml" line="200"/>
+        <location filename="../qml/NetworkPage.qml" line="196"/>
         <source>Connecté</source>
         <translation>Connected</translation>
     </message>
@@ -2217,57 +2225,57 @@
         <translation>Refresh</translation>
     </message>
     <message>
-        <location filename="../qml/NetworkPage.qml" line="122"/>
+        <location filename="../qml/NetworkPage.qml" line="121"/>
         <source>Recherche des réseaux…</source>
         <translation>Looking for networks…</translation>
     </message>
     <message>
-        <location filename="../qml/NetworkPage.qml" line="123"/>
+        <location filename="../qml/NetworkPage.qml" line="122"/>
         <source>Aucun réseau trouvé.</source>
         <translation>No networks found.</translation>
     </message>
     <message>
-        <location filename="../qml/NetworkPage.qml" line="198"/>
+        <location filename="../qml/NetworkPage.qml" line="194"/>
         <source>Connexion…</source>
         <translation>Connecting…</translation>
     </message>
     <message>
-        <location filename="../qml/NetworkPage.qml" line="202"/>
+        <location filename="../qml/NetworkPage.qml" line="198"/>
         <source>Enregistré</source>
         <translation>Saved</translation>
     </message>
     <message>
-        <location filename="../qml/NetworkPage.qml" line="204"/>
+        <location filename="../qml/NetworkPage.qml" line="200"/>
         <source>Protégé</source>
         <translation>Secured</translation>
     </message>
     <message>
-        <location filename="../qml/NetworkPage.qml" line="205"/>
+        <location filename="../qml/NetworkPage.qml" line="201"/>
         <source>Ouvert</source>
         <translation>Open</translation>
     </message>
     <message>
-        <location filename="../qml/NetworkPage.qml" line="223"/>
+        <location filename="../qml/NetworkPage.qml" line="219"/>
         <source>Oublier</source>
         <translation>Forget</translation>
     </message>
     <message>
-        <location filename="../qml/NetworkPage.qml" line="231"/>
+        <location filename="../qml/NetworkPage.qml" line="227"/>
         <source>Déconnecter</source>
         <translation>Disconnect</translation>
     </message>
     <message>
-        <location filename="../qml/NetworkPage.qml" line="231"/>
+        <location filename="../qml/NetworkPage.qml" line="227"/>
         <source>Se connecter</source>
         <translation>Connect</translation>
     </message>
     <message>
-        <location filename="../qml/NetworkPage.qml" line="278"/>
+        <location filename="../qml/NetworkPage.qml" line="274"/>
         <source>Mot de passe de « %1 »</source>
         <translation>Password for “%1”</translation>
     </message>
     <message>
-        <location filename="../qml/NetworkPage.qml" line="286"/>
+        <location filename="../qml/NetworkPage.qml" line="282"/>
         <source>Rejoindre</source>
         <translation>Join</translation>
     </message>
@@ -2417,27 +2425,6 @@
         <source>Afficher les nouvelles notifications à l’écran.</source>
         <translation>Show new notifications on screen.</translation>
     </message>
-</context>
-<context>
-    <name>Orbit</name>
-</context>
-<context>
-    <name>OrbitEnergy</name>
-</context>
-<context>
-    <name>OrbitLight</name>
-</context>
-<context>
-    <name>OrbitLinks</name>
-</context>
-<context>
-    <name>OrbitMood</name>
-</context>
-<context>
-    <name>OrbitSound</name>
-</context>
-<context>
-    <name>OrbitSpace</name>
 </context>
 <context>
     <name>PageHeader</name>
@@ -3339,9 +3326,9 @@ Sent by Nashi Settings</translation>
         <translation>Add a shortcut</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutRecorder.qml" line="35"/>
-        <source>Appuyez sur les touches…</source>
-        <translation>Press the keys…</translation>
+        <location filename="../qml/ShortcutRecorder.qml" line="38"/>
+        <source>appuie sur les touches…</source>
+        <translation>press the keys…</translation>
     </message>
 </context>
 <context>
@@ -3378,7 +3365,7 @@ Sent by Nashi Settings</translation>
     </message>
     <message>
         <location filename="../qml/ShortcutsPage.qml" line="132"/>
-        <location filename="../qml/ShortcutsPage.qml" line="263"/>
+        <location filename="../qml/ShortcutsPage.qml" line="251"/>
         <source>Retirer</source>
         <translation>Remove</translation>
     </message>
@@ -3418,47 +3405,47 @@ Sent by Nashi Settings</translation>
         <translation>Mute / unmute</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="208"/>
+        <location filename="../qml/ShortcutsPage.qml" line="196"/>
         <source>Fenêtres, bureaux, captures…</source>
         <translation>Windows, desktops, screenshots…</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="213"/>
+        <location filename="../qml/ShortcutsPage.qml" line="201"/>
         <source>Catégorie</source>
         <translation>Category</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="214"/>
+        <location filename="../qml/ShortcutsPage.qml" line="202"/>
         <source>Cliquez sur des touches pour les changer.</source>
         <translation>Click on keys to change them.</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="217"/>
+        <location filename="../qml/ShortcutsPage.qml" line="205"/>
         <source>Catégorie de raccourcis</source>
         <translation>Shortcut category</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="226"/>
+        <location filename="../qml/ShortcutsPage.qml" line="214"/>
         <source>Rechercher</source>
         <translation>Search</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="233"/>
+        <location filename="../qml/ShortcutsPage.qml" line="221"/>
         <source>Nom de l’action…</source>
         <translation>Action name…</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="234"/>
+        <location filename="../qml/ShortcutsPage.qml" line="222"/>
         <source>Rechercher un raccourci</source>
         <translation>Search for a shortcut</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="256"/>
+        <location filename="../qml/ShortcutsPage.qml" line="244"/>
         <source>Aucun</source>
         <translation>None</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="269"/>
+        <location filename="../qml/ShortcutsPage.qml" line="257"/>
         <source>Par défaut</source>
         <translation>Default</translation>
     </message>
@@ -3589,147 +3576,147 @@ Sent by Nashi Settings</translation>
         <translation>Startup applications</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="81"/>
+        <location filename="../qml/StartupPage.qml" line="80"/>
         <source>Retirer %1</source>
         <translation>Remove %1</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="86"/>
+        <location filename="../qml/StartupPage.qml" line="85"/>
         <source>Ouvrir %1 à la connexion</source>
         <translation>Open %1 at login</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="96"/>
+        <location filename="../qml/StartupPage.qml" line="95"/>
         <source>Ajouter</source>
         <translation>Add</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="96"/>
+        <location filename="../qml/StartupPage.qml" line="95"/>
         <source>Aucune application au démarrage</source>
         <translation>No startup applications</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="97"/>
+        <location filename="../qml/StartupPage.qml" line="96"/>
         <source>Une application installée, ou un script exécutable.</source>
         <translation>An installed application, or an executable script.</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="104"/>
+        <location filename="../qml/StartupPage.qml" line="103"/>
         <source>Application…</source>
         <translation>Application…</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="108"/>
+        <location filename="../qml/StartupPage.qml" line="107"/>
         <source>Script…</source>
         <translation>Script…</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="118"/>
+        <location filename="../qml/StartupPage.qml" line="117"/>
         <source>Les services du système (portefeuille, méthode de saisie…) démarrent toujours et ne sont pas listés.</source>
         <translation>System services (wallet, input method…) always start and are not listed.</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="124"/>
+        <location filename="../qml/StartupPage.qml" line="123"/>
         <source>Écran de connexion</source>
         <translation>Login screen</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="130"/>
+        <location filename="../qml/StartupPage.qml" line="129"/>
         <source>L’écran de connexion Nashi n’est pas installé (paquet nashi-greeter-git).</source>
         <translation>The Nashi login screen is not installed (nashi-greeter-git package).</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="153"/>
-        <location filename="../qml/StartupPage.qml" line="158"/>
+        <location filename="../qml/StartupPage.qml" line="152"/>
+        <location filename="../qml/StartupPage.qml" line="157"/>
         <source>Connexion automatique</source>
         <translation>Automatic login</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="141"/>
-        <location filename="../qml/StartupPage.qml" line="145"/>
+        <location filename="../qml/StartupPage.qml" line="140"/>
+        <location filename="../qml/StartupPage.qml" line="144"/>
         <source>Écran de chargement</source>
         <translation>Loading screen</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="142"/>
+        <location filename="../qml/StartupPage.qml" line="141"/>
         <source>Airi et son souffle, le temps que le bureau se charge.</source>
         <translation>Airi and her breath, while the desktop loads.</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="154"/>
+        <location filename="../qml/StartupPage.qml" line="153"/>
         <source>Ouvrir une session sans mot de passe au démarrage de l’ordinateur.</source>
         <translation>Log in without a password when the computer starts.</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="175"/>
+        <location filename="../qml/StartupPage.qml" line="174"/>
         <source>Compte</source>
         <translation>Account</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="178"/>
+        <location filename="../qml/StartupPage.qml" line="177"/>
         <source>Compte ouvert automatiquement</source>
         <translation>Account logged in automatically</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="189"/>
+        <location filename="../qml/StartupPage.qml" line="188"/>
         <source>Session</source>
         <translation>Session</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="192"/>
+        <location filename="../qml/StartupPage.qml" line="191"/>
         <source>Session ouverte automatiquement</source>
         <translation>Session opened automatically</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="202"/>
-        <location filename="../qml/StartupPage.qml" line="205"/>
+        <location filename="../qml/StartupPage.qml" line="201"/>
+        <location filename="../qml/StartupPage.qml" line="204"/>
         <source>Compte proposé</source>
         <translation>Suggested account</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="206"/>
+        <location filename="../qml/StartupPage.qml" line="205"/>
         <source>Le dernier utilisé</source>
         <translation>Last used</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="215"/>
-        <location filename="../qml/StartupPage.qml" line="218"/>
+        <location filename="../qml/StartupPage.qml" line="214"/>
+        <location filename="../qml/StartupPage.qml" line="217"/>
         <source>Session proposée</source>
         <translation>Suggested session</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="219"/>
+        <location filename="../qml/StartupPage.qml" line="218"/>
         <source>La dernière utilisée</source>
         <translation>Last used</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="228"/>
-        <location filename="../qml/StartupPage.qml" line="231"/>
+        <location filename="../qml/StartupPage.qml" line="227"/>
+        <location filename="../qml/StartupPage.qml" line="230"/>
         <source>Afficher l’horloge</source>
         <translation>Show the clock</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="247"/>
+        <location filename="../qml/StartupPage.qml" line="246"/>
         <source>Enregistrement…</source>
         <translation>Saving…</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="248"/>
+        <location filename="../qml/StartupPage.qml" line="247"/>
         <source>Le mot de passe d’un administrateur sera demandé pour enregistrer.</source>
         <translation>An administrator password will be required to save.</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="254"/>
+        <location filename="../qml/StartupPage.qml" line="253"/>
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="260"/>
+        <location filename="../qml/StartupPage.qml" line="259"/>
         <source>Appliquer</source>
         <translation>Apply</translation>
     </message>
     <message>
-        <location filename="../qml/StartupPage.qml" line="276"/>
+        <location filename="../qml/StartupPage.qml" line="275"/>
         <source>Choisir un script</source>
         <translation>Choose a script</translation>
     </message>
@@ -3954,9 +3941,6 @@ Sent by Nashi Settings</translation>
         <source>Fermer</source>
         <translation>Close</translation>
     </message>
-</context>
-<context>
-    <name>WallpaperSection</name>
 </context>
 <context>
     <name>Welcome</name>

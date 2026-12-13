@@ -31,7 +31,7 @@ ColumnLayout {
         text: qsTr("À connaître")
     }
 
-    NCard {
+    SettingsGroup {
         Layout.fillWidth: true
 
         spacing: 0
@@ -93,7 +93,7 @@ ColumnLayout {
                     text: known.modelData.keys
                     color: Theme.mutedTextColor
                     font.pixelSize: 12
-                    font.weight: Font.DemiBold
+                    font.weight: Font.Normal
                 }
             }
         }
@@ -139,7 +139,7 @@ ColumnLayout {
         text: qsTr("Touches multimédia")
     }
 
-    NCard {
+    SettingsGroup {
         Layout.fillWidth: true
 
         spacing: 0
@@ -177,28 +177,16 @@ ColumnLayout {
                     font.pixelSize: 13
                 }
 
-                Rectangle {
+                // Les touches, en pâle : pas de pastilles
+                Text {
+                    id: keyText
+
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
 
-                    width: keyText.implicitWidth + 20
-                    height: 28
-                    radius: 9
-
-                    color: Theme.panelCardColor
-                    border.width: 1
-                    border.color: Theme.hairlineColor
-
-                    Text {
-                        id: keyText
-
-                        anchors.centerIn: parent
-
-                        text: keyRow.modelData.keys
-                        color: Theme.mutedTextColor
-                        font.pixelSize: 12
-                        font.weight: Font.DemiBold
-                    }
+                    text: keyRow.modelData.keys
+                    color: Theme.mutedTextColor
+                    font.pixelSize: 12
                 }
             }
         }

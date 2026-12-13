@@ -6,6 +6,13 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Calme, the last corners of Settings.** Light, dark and automatic are
+  three words, each after a small dot of its paper; accents are small dots
+  with a thin ring and their name. The profile sits on the paper with a
+  light name and "change the photo" as a word; no card remains in any page.
+  Shortcut keys are plain pale text, the recorder is an underlined line,
+  errors are one sentence in red with "got it", screens in Display are
+  outlines.
 - **Apps in Calme, step 6: Settings.** The constellations are gone. The
   home is "Settings" in large light letters, one sentence, then the pages
   as rows under pale section words: the name on the left, what it sets in

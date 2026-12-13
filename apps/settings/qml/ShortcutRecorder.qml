@@ -20,11 +20,14 @@ Rectangle {
     implicitWidth: Math.max(150, label.implicitWidth + 32)
     implicitHeight: 38
 
-    radius: 14
+    // Calme : les touches, soulignées ; le trait s'allume quand on écoute
+    color: "transparent"
 
-    color: recording ? Theme.accentSoftColor : Theme.panelCardColor
-    border.width: recording ? 2 : 1
-    border.color: recording ? Theme.accentColor : Theme.hairlineColor
+    Rectangle {
+        anchors { left: parent.left; right: parent.right; bottom: parent.bottom; bottomMargin: 4 }
+        height: 1
+        color: recorder.recording ? Theme.accentColor : Theme.lineColor
+    }
 
     Text {
         id: label
@@ -32,15 +35,14 @@ Rectangle {
         anchors.centerIn: parent
 
         text: recorder.recording
-            ? qsTr("Appuyez sur les touches…")
+            ? qsTr("appuie sur les touches…")
             : recorder.displayed !== ""
                 ? recorder.displayed
                 : recorder.sequence === ""
                     ? recorder.placeholder
                     : ShortcutHelper.displayText(recorder.sequence)
-        color: recorder.recording ? Theme.accentTextColor : Theme.textColor
+        color: recorder.recording ? Theme.accentColor : Theme.textColor
         font.pixelSize: 13
-        font.weight: Font.DemiBold
     }
 
     MouseArea {

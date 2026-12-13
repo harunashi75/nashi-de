@@ -1,39 +1,64 @@
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Layouts
 
 import NashiKit
 
-// Couleur d'accent (Apparence, assistant d'accueil)
+// Couleur d'accent, en Calme : de petits points ; le choisi porte un
+// anneau fin, son nom s'écrit à côté en pâle.
 Row {
-    spacing: 8
+    id: chooser
+
+    spacing: 16
 
     Repeater {
         model: ThemeManager.palettes()
 
-        delegate: Button {
+        delegate: Item {
             id: swatch
 
             required property string modelData
             readonly property bool selected: ThemeManager.palette === modelData
-            implicitWidth: 35
-            implicitHeight: 35
-            text: Theme.accentNames[modelData]
+
+            width: 24
+            height: 24
+
+            activeFocusOnTab: true
+            Accessible.role: Accessible.RadioButton
+            Accessible.name: Theme.accentNames[modelData]
             Accessible.checkable: true
             Accessible.checked: selected
-            ToolTip.visible: hovered
-            ToolTip.delay: 400
-            ToolTip.text: text
+            Accessible.onPressAction: ThemeManager.palette = modelData
+            Keys.onSpacePressed: ThemeManager.palette = modelData
+            Keys.onReturnPressed: ThemeManager.palette = modelData
 
-            contentItem: Item {}
-            background: Rectangle {
-                radius: width / 2
-                color: Theme.accents[swatch.modelData]
-                border.width: swatch.selected || swatch.visualFocus ? 2 : 0
-                border.color: Theme.textColor
+            HoverHandler { id: hover; cursorShape: Qt.PointingHandCursor }
+            TapHandler { onTapped: ThemeManager.palette = swatch.modelData }
+
+            Rectangle {
+                anchors.centerIn: parent
+                width: 24
+                height: 24
+                radius: 12
+                color: "transparent"
+                border.width: 1
+                border.color: swatch.selected || swatch.activeFocus ? Theme.textColor
+                    : hover.hovered ? Theme.outlineColor : "transparent"
             }
-
-            onClicked: ThemeManager.palette = modelData
+            Rectangle {
+                anchors.centerIn: parent
+                width: 14
+                height: 14
+                radius: 7
+                color: Theme.accents[swatch.modelData]
+            }
         }
+    }
+
+    Text {
+        anchors.verticalCenter: parent.verticalCenter
+        leftPadding: 6
+        text: Theme.accentNames[ThemeManager.palette] ?? ""
+        color: Theme.subtleTextColor
+        font.pixelSize: Theme.fontSmall
     }
 }

@@ -3,7 +3,7 @@ import QtQuick.Effects
 
 import NashiKit
 
-// Photo de profil ronde ; à défaut, l'initiale sur un disque d'accent
+// Photo de profil ronde ; à défaut, l'initiale, légère, sur un voile
 Item {
     id: avatar
 
@@ -20,15 +20,17 @@ Item {
 
         visible: picture.status !== Image.Ready
         radius: width / 2
-        color: Theme.accentSoftColor
+        color: Theme.veilColor
+        border.width: 1
+        border.color: Theme.lineColor
 
         Text {
             anchors.centerIn: parent
 
             text: avatar.label.charAt(0).toUpperCase()
-            color: Theme.accentTextColor
+            color: Theme.textColor
             font.pixelSize: Math.round(avatar.size * 0.42)
-            font.weight: Font.Bold
+            font.weight: Font.Light
         }
     }
 

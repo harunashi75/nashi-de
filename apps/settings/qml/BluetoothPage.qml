@@ -156,8 +156,8 @@ ColumnLayout {
         Layout.fillWidth: true
         implicitHeight: 54
 
-        radius: 13
-        color: deviceMouse.containsMouse ? Theme.panelCardHoverColor : "transparent"
+        radius: Theme.radiusSmall
+        color: deviceMouse.containsMouse ? Theme.veilColor : "transparent"
 
         default property alias actions: actionRow.data
 
@@ -191,7 +191,7 @@ ColumnLayout {
                     text: row.modelData.name
                     color: Theme.textColor
                     font.pixelSize: 13
-                    font.weight: Font.DemiBold
+                    font.weight: Font.Normal
                     elide: Text.ElideRight
                 }
 
@@ -227,11 +227,10 @@ ColumnLayout {
         text: qsTr("Mes appareils")
     }
 
-    NCard {
+    SettingsGroup {
         Layout.fillWidth: true
 
         visible: BluetoothControl.bluetoothEnabled
-        padding: 8
         spacing: 2
 
         Text {
@@ -296,11 +295,10 @@ ColumnLayout {
         }
     }
 
-    NCard {
+    SettingsGroup {
         Layout.fillWidth: true
 
         visible: BluetoothControl.bluetoothEnabled
-        padding: 8
         spacing: 2
 
         Text {

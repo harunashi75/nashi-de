@@ -57,15 +57,14 @@ ColumnLayout {
                     Rectangle {
                         implicitWidth: 36
                         implicitHeight: 36
-                        radius: 12
-                        color: Theme.accentSoftColor
+                        color: "transparent"
 
                         NIcon {
                             anchors.centerIn: parent
                             name: entryRow.modelData.icon !== "" ? entryRow.modelData.icon
                                 : "application-x-executable-symbolic"
                             // Icône d'application en couleurs ; glyphe Nashi sinon
-                            tint: entryRow.modelData.icon !== "" ? "transparent" : Theme.accentTextColor
+                            tint: entryRow.modelData.icon !== "" ? "transparent" : Theme.mutedTextColor
                             size: 22
                         }
                     }

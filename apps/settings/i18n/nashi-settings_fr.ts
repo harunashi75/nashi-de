@@ -2,9 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fr" sourcelanguage="fr">
 <context>
-    <name>OrbitLinks</name>
-</context>
-<context>
     <name>UpdatesPage</name>
     <message numerus="yes">
         <location filename="../qml/UpdatesPage.qml" line="53"/>

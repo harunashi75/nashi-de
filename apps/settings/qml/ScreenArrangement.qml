@@ -49,10 +49,10 @@ Rectangle {
             height: modelData.height * arrangement.ratio
             z: drag.active ? 2 : chosen ? 1 : 0
 
-            radius: 9
-            color: chosen ? Theme.accentSoftColor : Theme.surfaceColor
-            border.width: chosen || activeFocus ? 2 : 1
-            border.color: chosen || activeFocus ? Theme.accentColor : Theme.hairlineColor
+            radius: Theme.radiusSmall
+            color: chosen ? Theme.veilColor : "transparent"
+            border.width: 1
+            border.color: chosen || activeFocus ? Theme.accentColor : Theme.outlineColor
             activeFocusOnTab: true
 
             Accessible.role: Accessible.Button

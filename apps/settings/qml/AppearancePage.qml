@@ -15,7 +15,7 @@ ColumnLayout {
     SectionLabel { text: qsTr("Mode") }
 
     SettingsGroup {
-        padding: 15
+        padding: 6
 
         ModeChooser {
             Layout.fillWidth: true
@@ -56,7 +56,7 @@ ColumnLayout {
     SectionLabel { text: qsTr("Couleur d’accent") }
 
     SettingsGroup {
-        padding: 15
+        padding: 6
 
         AccentChooser {}
     }
@@ -70,7 +70,7 @@ ColumnLayout {
         description: qsTr("Dolphin, Konsole, Kate… prennent le schéma NashiLight ou NashiDark à chaque changement de thème ; ce bouton le réapplique.")
 
         NButton {
-            text: qsTr("Réappliquer")
+            text: qsTr("réapplique")
             onClicked: ThemeManager.applyNashiThemeToApps()
         }
     }

@@ -106,11 +106,10 @@ ColumnLayout {
         }
     }
 
-    NCard {
+    SettingsGroup {
         Layout.fillWidth: true
 
         visible: WifiNetworks.available && NetworkControl.wifiEnabled
-        padding: 8
         spacing: 2
 
         Text {
@@ -144,9 +143,9 @@ ColumnLayout {
                     Layout.fillWidth: true
                     implicitHeight: 54
 
-                    radius: 13
+                    radius: Theme.radiusSmall
                     color: rowMouse.containsMouse || network.askingPassword
-                        ? Theme.panelCardHoverColor
+                        ? Theme.veilColor
                         : "transparent"
 
                     MouseArea {
@@ -185,11 +184,8 @@ ColumnLayout {
                                 Layout.fillWidth: true
 
                                 text: network.ssid
-                                color: Theme.textColor
-                                font.pixelSize: 13
-                                font.weight: network.modelData.active
-                                    ? Font.Bold
-                                    : Font.DemiBold
+                                color: network.modelData.active ? Theme.textColor : Theme.mutedTextColor
+                                font.pixelSize: 14
                                 elide: Text.ElideRight
                             }
 

@@ -38,44 +38,24 @@ ColumnLayout {
         wrapMode: Text.WordWrap
     }
 
-    // Profil (maquette : .ns-brand)
-    NCard {
+    // Profil, en Calme : la photo, le nom en grand et léger, une phrase ;
+    // « change la photo » est un mot, pas une pastille
+    SettingsGroup {
         Layout.fillWidth: true
 
         visible: AccountSettings.available
-        radius: 23
-        padding: 18
 
         RowLayout {
             spacing: 18
 
             Item {
-                implicitWidth: 72
-                implicitHeight: 72
+                implicitWidth: 60
+                implicitHeight: 60
 
                 Avatar {
                     anchors.fill: parent
                     user: page.me
-                    size: 72
-                }
-
-                // Pastille « changer la photo »
-                Rectangle {
-                    anchors.right: parent.right
-                    anchors.bottom: parent.bottom
-                    width: 26
-                    height: 26
-                    radius: 13
-                    color: pictureArea.containsMouse ? Qt.lighter(Theme.accentColor, 1.08) : Theme.accentColor
-                    border.width: 2
-                    border.color: Theme.cardColor
-
-                    NIcon {
-                        anchors.centerIn: parent
-                        name: "document-edit-symbolic"
-                        tint: Theme.inkColor
-                        size: 12
-                    }
+                    size: 60
                 }
 
                 MouseArea {
@@ -99,8 +79,8 @@ ColumnLayout {
                     textFormat: Text.PlainText
                     text: page.me.realName || page.me.userName || ""
                     color: Theme.textColor
-                    font.pixelSize: 20
-                    font.weight: Font.Bold
+                    font.pixelSize: 22
+                    font.weight: Font.Light
                     elide: Text.ElideRight
                 }
                 Text {
@@ -111,6 +91,16 @@ ColumnLayout {
                     color: Theme.mutedTextColor
                     font.pixelSize: 13
                     elide: Text.ElideRight
+                }
+                Text {
+                    topPadding: 4
+                    text: qsTr("change la photo")
+                    color: pictureArea.containsMouse || photoWordHover.hovered ? Theme.textColor : Theme.subtleTextColor
+                    font.pixelSize: Theme.fontSmall
+                    Accessible.role: Accessible.Button
+                    Accessible.name: qsTr("Changer la photo")
+                    HoverHandler { id: photoWordHover; cursorShape: Qt.PointingHandCursor }
+                    TapHandler { onTapped: pictureDialog.openFor("open", "") }
                 }
             }
         }

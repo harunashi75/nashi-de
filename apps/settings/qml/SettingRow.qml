@@ -53,24 +53,7 @@ Rectangle {
             sourceComponent: row.leading
         }
 
-        // Calme : plus de pastille d'icône ; iconName reste accepté
-        Rectangle {
-            visible: false
-
-            Layout.preferredWidth: 36
-            Layout.preferredHeight: 36
-
-            radius: 12
-            color: Theme.accentSoftColor
-
-            NIcon {
-                anchors.centerIn: parent
-
-                name: row.iconName
-                tint: Theme.accentTextColor
-                size: 18
-            }
-        }
+        // Calme : plus de pastille d'icône ; iconName reste accepté, sans effet
 
         ColumnLayout {
             id: texts

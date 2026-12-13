@@ -3,8 +3,9 @@ import QtQuick.Layouts
 
 import NashiKit
 
-// Bandeau d'erreur dans une page : apparaît avec show(message) et
-// s'efface seul au bout de 8 s (ou au clic sur ×).
+// Une erreur dans une page, en Calme : une phrase couleur danger, sans
+// boîte ; apparaît avec show(message), s'efface seule au bout de 8 s (ou
+// sur « compris »).
 Rectangle {
     id: banner
 
@@ -20,11 +21,7 @@ Rectangle {
 
     visible: message !== ""
 
-    radius: 16
-
-    color: Qt.rgba(1, 100 / 255, 124 / 255, Theme.darkMode ? 0.16 : 0.12)
-    border.width: 1
-    border.color: Qt.rgba(1, 100 / 255, 124 / 255, 0.35)
+    color: "transparent"
 
     Timer {
         id: hideTimer
@@ -40,29 +37,23 @@ Rectangle {
             left: parent.left
             right: parent.right
             verticalCenter: parent.verticalCenter
-            leftMargin: 14
-            rightMargin: 10
+            leftMargin: 0
+            rightMargin: 0
         }
 
-        spacing: 10
-
-        NIcon {
-            name: "messagebox_warning-symbolic"
-            tint: Theme.dangerColor
-            size: 16
-        }
+        spacing: 18
 
         Text {
             Layout.fillWidth: true
 
             text: banner.message
-            color: Theme.textColor
-            font.pixelSize: 12
+            color: Theme.dangerColor
+            font.pixelSize: 13
             wrapMode: Text.WordWrap
         }
 
         NWindowButton {
-            iconSource: "qrc:/qt/qml/NashiKit/icons/window-close.svg"
+            text: qsTr("compris")
             Accessible.name: qsTr("Masquer le message")
             onClicked: banner.message = ""
         }

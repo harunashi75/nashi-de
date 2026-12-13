@@ -15,16 +15,15 @@ ColumnLayout {
         subtitle: qsTr("Version, informations système")
     }
 
-    NCard {
+    SettingsGroup {
         Layout.fillWidth: true
-        radius: 23
 
         RowLayout {
             Layout.fillWidth: true
             spacing: 14
 
             NLogo {
-                size: 60
+                size: 44
             }
 
             ColumnLayout {
@@ -35,7 +34,7 @@ ColumnLayout {
                     text: "Nashi DE"
                     color: Theme.textColor
                     font.pixelSize: 24
-                    font.bold: true
+                    font.weight: Font.Light
                 }
 
                 Text {
@@ -51,7 +50,7 @@ ColumnLayout {
         text: qsTr("Cet ordinateur")
     }
 
-    NCard {
+    SettingsGroup {
         Layout.fillWidth: true
 
         spacing: 0
@@ -106,7 +105,7 @@ ColumnLayout {
                     text: infoRow.modelData.value
                     color: Theme.textColor
                     font.pixelSize: 13
-                    font.weight: Font.DemiBold
+                    font.weight: Font.Normal
                     elide: Text.ElideMiddle
                 }
             }

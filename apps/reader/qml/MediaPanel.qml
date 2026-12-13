@@ -6,7 +6,8 @@ import QtQuick.Layouts
 import NashiKit
 
 // Panneau latéral du lecteur : playlist, pistes audio, sous-titres,
-// vitesse et affichage. Sombre dans les deux thèmes, comme l'écran.
+// vitesse et affichage. Calme, et sombre dans les deux thèmes comme l'écran :
+// du papier sombre, des mots ; le choisi à l'encre, souligné de lumière.
 Rectangle {
     id: panel
 
@@ -17,28 +18,30 @@ Rectangle {
     readonly property bool typing: filter.activeFocus
 
     readonly property var tabs: [
-        { id: "playlist", text: qsTr("Playlist") },
-        { id: "audio", text: qsTr("Audio") },
-        { id: "subtitles", text: qsTr("Sous-titres") },
-        { id: "video", text: qsTr("Vidéo") }
+        { id: "playlist", text: qsTr("playlist") },
+        { id: "audio", text: qsTr("audio") },
+        { id: "subtitles", text: qsTr("sous-titres") },
+        { id: "video", text: qsTr("vidéo") }
     ]
-    readonly property color softText: "#bcbcc8"
+    readonly property color softText: "#8d8b86"
+    readonly property color inkText: "#ecebe8"
 
-    radius: 22
-    color: "#f4151519"
-    border.color: "#18ffffff"
+    radius: Theme.radiusMenu
+    color: "#f2131314"
+    border.color: "#2a2a2b"
 
     // Un clic dans le panneau ne doit ni mettre en pause ni plein écran
     TapHandler { gesturePolicy: TapHandler.ReleaseWithinBounds }
     WheelHandler { acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad; onWheel: event => event.accepted = true }
 
+    // Un mot qu'on touche ; « on » : à l'encre, souligné de lumière
     component Chip: AbstractButton {
         id: chip
 
         property bool on: false
 
-        implicitHeight: 32
-        implicitWidth: label.implicitWidth + 24
+        implicitHeight: 30
+        implicitWidth: label.implicitWidth + 4
         hoverEnabled: true
         focusPolicy: Qt.TabFocus
         Accessible.name: text
@@ -49,26 +52,27 @@ Rectangle {
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
             text: chip.text
-            color: chip.on ? Theme.inkColor : "#ffffff"
-            font.pixelSize: Theme.fontSmall
-            font.bold: chip.on
+            color: chip.on || chip.hovered || chip.visualFocus ? panel.inkText : panel.softText
+            font.pixelSize: Theme.fontSmall + 1
         }
-        background: Rectangle {
-            radius: height / 2
-            color: chip.on ? Theme.accentColor : chip.hovered ? "#32ffffff" : "#1affffff"
-            border.width: chip.visualFocus ? 2 : 0
-            border.color: Theme.accentColor
+        background: Item {
+            Rectangle {
+                anchors { left: parent.left; right: parent.right; bottom: parent.bottom; bottomMargin: 3 }
+                height: 1
+                visible: chip.on
+                color: Theme.accentColor
+            }
         }
     }
 
-    // Choix exclusif dans une liste
+    // Choix exclusif dans une liste : un point de lumière devant le choisi
     component Choice: AbstractButton {
         id: choice
 
         property bool on: false
 
         Layout.fillWidth: true
-        implicitHeight: 38
+        implicitHeight: 34
         hoverEnabled: true
         focusPolicy: Qt.TabFocus
         Accessible.name: text
@@ -77,45 +81,28 @@ Rectangle {
             spacing: 10
 
             Rectangle {
-                Layout.preferredWidth: 16
-                Layout.preferredHeight: 16
-                radius: 8
-                color: "transparent"
-                border.width: 2
-                border.color: choice.on ? Theme.accentColor : "#80ffffff"
-
-                Rectangle {
-                    anchors.centerIn: parent
-                    width: 8
-                    height: 8
-                    radius: 4
-                    color: Theme.accentColor
-                    visible: choice.on
-                }
+                Layout.preferredWidth: 6
+                Layout.preferredHeight: 6
+                radius: 3
+                color: choice.on ? Theme.accentColor : "transparent"
             }
             Text {
                 Layout.fillWidth: true
                 textFormat: Text.PlainText
                 elide: Text.ElideRight
                 text: choice.text
-                color: "#ffffff"
+                color: choice.on || choice.hovered || choice.visualFocus ? panel.inkText : panel.softText
                 font.pixelSize: Theme.fontBody
             }
         }
-        background: Rectangle {
-            radius: 12
-            color: choice.hovered ? "#22ffffff" : choice.on ? "#12ffffff" : "transparent"
-            border.width: choice.visualFocus ? 2 : 0
-            border.color: Theme.accentColor
-        }
+        background: Item {}
     }
 
     component Section: Text {
         Layout.fillWidth: true
-        Layout.topMargin: 6
-        color: panel.softText
+        Layout.topMargin: 10
+        color: "#64625e"
         font.pixelSize: Theme.fontSmall
-        font.bold: true
     }
 
     component Hint: Text {
@@ -174,7 +161,7 @@ Rectangle {
                     spacing: 6
 
                     Chip {
-                        text: qsTr("+ Ajouter")
+                        text: qsTr("ajoute")
                         onClicked: panel.host.openDialog()
                     }
                     Item { Layout.fillWidth: true }
@@ -241,9 +228,8 @@ Rectangle {
 
                         width: list.width
                         height: 40
-                        radius: 12
-                        color: playing ? Theme.withAlpha(Theme.accentColor, 0.22)
-                            : hot ? "#1effffff" : "transparent"
+                        radius: Theme.radiusSmall
+                        color: hot ? "#0cffffff" : "transparent"
 
                         HoverHandler { id: rowHover }
                         TapHandler {
@@ -261,8 +247,8 @@ Rectangle {
                             Text {
                                 Layout.preferredWidth: 22
                                 horizontalAlignment: Text.AlignRight
-                                text: row.playing ? "▸" : row.modelData.index + 1
-                                color: row.playing ? Theme.accentColor : panel.softText
+                                text: row.playing ? "•" : row.modelData.index + 1
+                                color: row.playing ? Theme.accentColor : "#64625e"
                                 font.pixelSize: Theme.fontSmall
                                 font.features: ({ "tnum": 1 })
                             }
@@ -271,9 +257,8 @@ Rectangle {
                                 textFormat: Text.PlainText
                                 elide: Text.ElideRight
                                 text: row.modelData.title
-                                color: "#ffffff"
+                                color: row.playing || row.hot ? panel.inkText : panel.softText
                                 font.pixelSize: Theme.fontBody
-                                font.bold: row.playing
                             }
                             Row {
                                 visible: row.hot
@@ -429,7 +414,7 @@ Rectangle {
                     }
                     Chip {
                         Layout.topMargin: 6
-                        text: qsTr("+ Ajouter un fichier…")
+                        text: qsTr("ajoute un fichier…")
                         onClicked: panel.host.openSubtitleDialog()
                     }
 
@@ -448,7 +433,7 @@ Rectangle {
                             Layout.fillWidth: true
                             horizontalAlignment: Text.AlignHCenter
                             text: (panel.host.subtitleDelay > 0 ? "+" : "") + (panel.host.subtitleDelay / 1000).toFixed(1) + " s"
-                            color: "#ffffff"
+                            color: panel.inkText
                             font.pixelSize: Theme.fontBody
                             font.features: ({ "tnum": 1 })
                         }
@@ -524,8 +509,8 @@ Rectangle {
 
                         Repeater {
                             model: [
-                                { id: "fit", text: qsTr("Ajusté") },
-                                { id: "fill", text: qsTr("Remplir") },
+                                { id: "fit", text: qsTr("ajusté") },
+                                { id: "fill", text: qsTr("remplir") },
                                 { id: "stretch", text: qsTr("Étiré") }
                             ]
 
@@ -563,18 +548,18 @@ Rectangle {
                         spacing: 6
 
                         Chip {
-                            text: panel.host.loopA >= 0 ? qsTr("Début : %1").arg(panel.host.format(panel.host.loopA)) : qsTr("Début ici")
+                            text: panel.host.loopA >= 0 ? qsTr("Début : %1").arg(panel.host.format(panel.host.loopA)) : qsTr("début ici")
                             on: panel.host.loopA >= 0
                             onClicked: panel.host.cycleLoop()
                         }
                         Chip {
-                            text: panel.host.loopB >= 0 ? qsTr("Fin : %1").arg(panel.host.format(panel.host.loopB)) : qsTr("Fin ici")
+                            text: panel.host.loopB >= 0 ? qsTr("Fin : %1").arg(panel.host.format(panel.host.loopB)) : qsTr("fin ici")
                             on: panel.host.loopB >= 0
                             enabled: panel.host.loopA >= 0
                             onClicked: panel.host.cycleLoop()
                         }
                         Chip {
-                            text: qsTr("Effacer")
+                            text: qsTr("efface")
                             enabled: panel.host.loopA >= 0
                             onClicked: panel.host.clearLoop()
                         }
@@ -604,7 +589,7 @@ Rectangle {
                                 wrapMode: Text.Wrap
                                 textFormat: Text.PlainText
                                 text: info.modelData.value
-                                color: "#ffffff"
+                                color: panel.inkText
                                 font.pixelSize: Theme.fontSmall
                             }
                         }

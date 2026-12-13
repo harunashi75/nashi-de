@@ -578,100 +578,100 @@
 <context>
     <name>MediaPanel</name>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="20"/>
-        <source>Playlist</source>
-        <translation>Playlist</translation>
-    </message>
-    <message>
-        <location filename="../qml/MediaPanel.qml" line="21"/>
-        <source>Audio</source>
-        <translation>Audio</translation>
-    </message>
-    <message>
-        <location filename="../qml/MediaPanel.qml" line="22"/>
-        <source>Sous-titres</source>
-        <translation>Subtitles</translation>
-    </message>
-    <message>
-        <location filename="../qml/MediaPanel.qml" line="23"/>
-        <source>Vidéo</source>
-        <translation>Video</translation>
-    </message>
-    <message>
-        <location filename="../qml/MediaPanel.qml" line="155"/>
+        <location filename="../qml/MediaPanel.qml" line="142"/>
         <source>Fermer le panneau (Échap)</source>
         <translation>Close the panel (Esc)</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="177"/>
-        <source>+ Ajouter</source>
-        <translation>+ Add</translation>
+        <location filename="../qml/MediaPanel.qml" line="21"/>
+        <source>playlist</source>
+        <translation>playlist</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="184"/>
+        <location filename="../qml/MediaPanel.qml" line="22"/>
+        <source>audio</source>
+        <translation>audio</translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaPanel.qml" line="23"/>
+        <source>sous-titres</source>
+        <translation>subtitles</translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaPanel.qml" line="24"/>
+        <source>vidéo</source>
+        <translation>video</translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaPanel.qml" line="164"/>
+        <source>ajoute</source>
+        <translation>add</translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaPanel.qml" line="171"/>
         <source>Lecture aléatoire : oui (S)</source>
         <translation>Shuffle: on (S)</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="184"/>
+        <location filename="../qml/MediaPanel.qml" line="171"/>
         <source>Lecture aléatoire : non (S)</source>
         <translation>Shuffle: off (S)</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="190"/>
+        <location filename="../qml/MediaPanel.qml" line="177"/>
         <source>Répéter : non (R)</source>
         <translation>Repeat: off (R)</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="191"/>
+        <location filename="../qml/MediaPanel.qml" line="178"/>
         <source>Répéter la playlist (R)</source>
         <translation>Repeat playlist (R)</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="191"/>
+        <location filename="../qml/MediaPanel.qml" line="178"/>
         <source>Répéter le média (R)</source>
         <translation>Repeat media (R)</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="197"/>
+        <location filename="../qml/MediaPanel.qml" line="184"/>
         <source>Vider la playlist</source>
         <translation>Clear the playlist</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="207"/>
-        <location filename="../qml/MediaPanel.qml" line="209"/>
+        <location filename="../qml/MediaPanel.qml" line="194"/>
+        <location filename="../qml/MediaPanel.qml" line="196"/>
         <source>Filtrer la playlist</source>
         <translation>Filter the playlist</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="288"/>
+        <location filename="../qml/MediaPanel.qml" line="273"/>
         <source>Monter</source>
         <translation>Move up</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="297"/>
+        <location filename="../qml/MediaPanel.qml" line="282"/>
         <source>Descendre</source>
         <translation>Move down</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="305"/>
+        <location filename="../qml/MediaPanel.qml" line="290"/>
         <source>Retirer de la playlist</source>
         <translation>Remove from the playlist</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="319"/>
+        <location filename="../qml/MediaPanel.qml" line="304"/>
         <source>La playlist est vide.
 Glissez des fichiers ici ou ajoutez-en.</source>
         <translation>The playlist is empty.
 Drop files here or add some.</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="320"/>
+        <location filename="../qml/MediaPanel.qml" line="305"/>
         <source>Aucun résultat</source>
         <translation>No results</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/MediaPanel.qml" line="329"/>
+        <location filename="../qml/MediaPanel.qml" line="314"/>
         <source>%n élément(s)</source>
         <translation>
             <numerusform>%n item</numerusform>
@@ -679,123 +679,123 @@ Drop files here or add some.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="351"/>
+        <location filename="../qml/MediaPanel.qml" line="336"/>
         <source>Piste audio (B)</source>
         <translation>Audio track (B)</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="354"/>
+        <location filename="../qml/MediaPanel.qml" line="339"/>
         <source>Ce média n’a qu’une seule piste audio.</source>
         <translation>This media has only one audio track.</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="354"/>
-        <location filename="../qml/MediaPanel.qml" line="614"/>
+        <location filename="../qml/MediaPanel.qml" line="339"/>
+        <location filename="../qml/MediaPanel.qml" line="599"/>
         <source>Aucun média.</source>
         <translation>No media.</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="369"/>
+        <location filename="../qml/MediaPanel.qml" line="354"/>
         <source>Sortie audio</source>
         <translation>Audio output</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="400"/>
+        <location filename="../qml/MediaPanel.qml" line="385"/>
         <source>Sous-titres (V)</source>
         <translation>Subtitles (V)</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="402"/>
+        <location filename="../qml/MediaPanel.qml" line="387"/>
         <source>Désactivés</source>
         <translation>Off</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="432"/>
-        <source>+ Ajouter un fichier…</source>
-        <translation>+ Add a file…</translation>
+        <location filename="../qml/MediaPanel.qml" line="417"/>
+        <source>ajoute un fichier…</source>
+        <translation>add a file…</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="436"/>
+        <location filename="../qml/MediaPanel.qml" line="512"/>
+        <source>ajusté</source>
+        <translation>fit</translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaPanel.qml" line="513"/>
+        <source>remplir</source>
+        <translation>fill</translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaPanel.qml" line="551"/>
+        <source>début ici</source>
+        <translation>start here</translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaPanel.qml" line="556"/>
+        <source>fin ici</source>
+        <translation>end here</translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaPanel.qml" line="562"/>
+        <source>efface</source>
+        <translation>clear</translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaPanel.qml" line="421"/>
         <source>Fichiers externes : synchronisation (G / H)</source>
         <translation>External files: sync (G / H)</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="444"/>
+        <location filename="../qml/MediaPanel.qml" line="429"/>
         <source>Plus tôt de 100 ms (G)</source>
         <translation>100 ms earlier (G)</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="458"/>
+        <location filename="../qml/MediaPanel.qml" line="443"/>
         <source>Plus tard de 100 ms (H)</source>
         <translation>100 ms later (H)</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="467"/>
+        <location filename="../qml/MediaPanel.qml" line="452"/>
         <source>Taille du texte</source>
         <translation>Text size</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="502"/>
+        <location filename="../qml/MediaPanel.qml" line="487"/>
         <source>Vitesse de lecture ([ et ])</source>
         <translation>Playback speed ([ and ])</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="520"/>
+        <location filename="../qml/MediaPanel.qml" line="505"/>
         <source>Affichage de l’image (A)</source>
         <translation>Picture display (A)</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="527"/>
-        <source>Ajusté</source>
-        <translation>Fit</translation>
-    </message>
-    <message>
-        <location filename="../qml/MediaPanel.qml" line="528"/>
-        <source>Remplir</source>
-        <translation>Fill</translation>
-    </message>
-    <message>
-        <location filename="../qml/MediaPanel.qml" line="529"/>
+        <location filename="../qml/MediaPanel.qml" line="514"/>
         <source>Étiré</source>
         <translation>Stretch</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="542"/>
+        <location filename="../qml/MediaPanel.qml" line="527"/>
         <source>Rotation (Ctrl+R)</source>
         <translation>Rotation (Ctrl+R)</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="560"/>
+        <location filename="../qml/MediaPanel.qml" line="545"/>
         <source>Répéter une portion (L)</source>
         <translation>Loop a section (L)</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="566"/>
+        <location filename="../qml/MediaPanel.qml" line="551"/>
         <source>Début : %1</source>
         <translation>Start: %1</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="566"/>
-        <source>Début ici</source>
-        <translation>Start here</translation>
-    </message>
-    <message>
-        <location filename="../qml/MediaPanel.qml" line="571"/>
+        <location filename="../qml/MediaPanel.qml" line="556"/>
         <source>Fin : %1</source>
         <translation>End: %1</translation>
     </message>
     <message>
-        <location filename="../qml/MediaPanel.qml" line="571"/>
-        <source>Fin ici</source>
-        <translation>End here</translation>
-    </message>
-    <message>
-        <location filename="../qml/MediaPanel.qml" line="577"/>
-        <source>Effacer</source>
-        <translation>Clear</translation>
-    </message>
-    <message>
-        <location filename="../qml/MediaPanel.qml" line="583"/>
+        <location filename="../qml/MediaPanel.qml" line="568"/>
         <source>Informations</source>
         <translation>Information</translation>
     </message>
@@ -1157,12 +1157,22 @@ Drop files here or add some.</translation>
 <context>
     <name>PdfSidebar</name>
     <message>
-        <location filename="../qml/PdfSidebar.qml" line="76"/>
+        <location filename="../qml/PdfSidebar.qml" line="48"/>
+        <source>pages</source>
+        <translation>pages</translation>
+    </message>
+    <message>
+        <location filename="../qml/PdfSidebar.qml" line="48"/>
+        <source>sommaire</source>
+        <translation>contents</translation>
+    </message>
+    <message>
+        <location filename="../qml/PdfSidebar.qml" line="99"/>
         <source>Page %1</source>
         <translation>Page %1</translation>
     </message>
     <message>
-        <location filename="../qml/PdfSidebar.qml" line="185"/>
+        <location filename="../qml/PdfSidebar.qml" line="203"/>
         <source>Ce document n’a pas de sommaire.</source>
         <translation>This document has no outline.</translation>
     </message>

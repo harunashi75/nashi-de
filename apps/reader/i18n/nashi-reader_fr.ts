@@ -4,7 +4,7 @@
 <context>
     <name>MediaPanel</name>
     <message numerus="yes">
-        <location filename="../qml/MediaPanel.qml" line="329"/>
+        <location filename="../qml/MediaPanel.qml" line="314"/>
         <source>%n élément(s)</source>
         <translation>
             <numerusform>%n élément</numerusform>

@@ -6,7 +6,9 @@ import QtQuick.Layouts
 import QtQuick.Pdf
 import NashiKit
 
-// Panneau latéral : miniatures des pages ou sommaire du document
+// Le côté du document, en Calme : deux mots (« pages », « sommaire »), les
+// pages en petit sur le papier, la courante soulignée d'un trait de lumière ;
+// le sommaire en lignes de texte.
 Rectangle {
     id: sidebar
 
@@ -17,8 +19,14 @@ Rectangle {
 
     signal pageRequested(int page)
 
-    radius: Theme.radiusMedium
-    color: Theme.veilColor
+    color: "transparent"
+
+    // Un trait fin le sépare de la page
+    Rectangle {
+        anchors { right: parent.right; top: parent.top; bottom: parent.bottom }
+        width: 1
+        color: Theme.lineColor
+    }
 
     PdfBookmarkModel {
         id: bookmarks
@@ -30,22 +38,37 @@ Rectangle {
         anchors.margins: 8
         spacing: 8
 
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: 6
+        Row {
+            Layout.leftMargin: 8
+            Layout.topMargin: 4
+            Layout.bottomMargin: 6
+            spacing: 22
 
             Repeater {
-                model: ["Pages", "Sommaire"]
+                model: [qsTr("pages"), qsTr("sommaire")]
 
-                delegate: NButton {
+                delegate: Text {
+                    id: tabWord
+
                     required property string modelData
                     required property int index
+                    readonly property bool on: sidebar.tab === index
 
-                    Layout.fillWidth: true
-                    implicitHeight: 32
                     text: modelData
-                    primary: sidebar.tab === index
-                    onClicked: sidebar.tab = index
+                    color: on || tabHover.hovered ? Theme.textColor : Theme.subtleTextColor
+                    font.pixelSize: Theme.fontSmall + 1
+                    Accessible.role: Accessible.PageTab
+                    Accessible.name: modelData
+
+                    HoverHandler { id: tabHover; cursorShape: Qt.PointingHandCursor }
+                    TapHandler { onTapped: sidebar.tab = tabWord.index }
+
+                    Rectangle {
+                        anchors { left: parent.left; right: parent.right; top: parent.bottom; topMargin: 3 }
+                        height: 1
+                        visible: tabWord.on
+                        color: Theme.accentColor
+                    }
                 }
             }
         }
@@ -84,6 +107,8 @@ Rectangle {
                         width: Math.min(120, thumbnail.availableWidth)
                         height: width * thumbnail.pageSize.height / Math.max(1, thumbnail.pageSize.width)
                         color: "white"
+                        opacity: thumbnail.index === sidebar.currentPage || thumbnail.hovered ? 1 : 0.6
+                        Behavior on opacity { NumberAnimation { duration: Theme.motionFast } }
 
                         PdfPageImage {
                             anchors.fill: parent
@@ -101,16 +126,12 @@ Rectangle {
                         width: parent.width
                         horizontalAlignment: Text.AlignHCenter
                         text: thumbnail.index + 1
-                        color: Theme.mutedTextColor
+                        color: thumbnail.index === sidebar.currentPage ? Theme.accentColor : Theme.subtleTextColor
                         font.pixelSize: Theme.fontCaption
                     }
                 }
 
-                background: Rectangle {
-                    radius: Theme.radiusMenuItem
-                    color: thumbnail.index === sidebar.currentPage ? Theme.accentSoftColor
-                        : thumbnail.hovered ? Theme.surfaceHoverColor : "transparent"
-                }
+                background: Item {}
             }
         }
 
@@ -148,7 +169,7 @@ Rectangle {
                     Text {
                         width: 14
                         text: entry.hasChildren ? (entry.expanded ? "▾" : "▸") : ""
-                        color: Theme.mutedTextColor
+                        color: Theme.subtleTextColor
                         font.pixelSize: Theme.fontBody
 
                         TapHandler {
@@ -162,15 +183,12 @@ Rectangle {
                         textFormat: Text.PlainText
                         text: entry.title
                         wrapMode: Text.Wrap
-                        color: Theme.textColor
-                        font.pixelSize: Theme.fontSmall
+                        color: entry.hovered ? Theme.textColor : Theme.mutedTextColor
+                        font.pixelSize: Theme.fontSmall + 1
                     }
                 }
 
-                background: Rectangle {
-                    radius: Theme.radiusMenuItem
-                    color: entry.hovered ? Theme.surfaceHoverColor : "transparent"
-                }
+                background: Item {}
 
                 onClicked: sidebar.pageRequested(page)
             }

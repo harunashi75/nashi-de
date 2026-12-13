@@ -6,6 +6,11 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Calme, the Reader's side panels.** The PDF side is two words ("pages",
+  "contents") with the pages small on the paper, the current one's number
+  in lilac, separated from the page by a thin line. The film panel is dark
+  paper with words instead of pills, a lilac dot before the chosen track,
+  pale line icons without bubbles, and the playing item in ink.
 - **Calme, the Terminal's settings.** No cards and no filled buttons: pale
   section words, fields and choices as underlined lines, switches as a thin
   line with a sliding dot (like everywhere else), and "save", "cancel",

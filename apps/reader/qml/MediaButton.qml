@@ -2,7 +2,8 @@ import QtQuick
 import QtQuick.Controls
 import NashiKit
 
-// Bouton rond des commandes de lecture, toujours clair sur fond sombre
+// Pictogramme au trait du lecteur (Calme) : pâle, l'encre monte au survol ;
+// ni bulle ni fond. Toujours sur fond sombre.
 AbstractButton {
     id: button
 
@@ -30,15 +31,11 @@ AbstractButton {
             visible: button.glyph !== ""
             anchors.centerIn: parent
             source: button.glyph !== "" ? "qrc:/nashi/media/" + button.glyph + ".svg" : ""
-            tint: button.active ? Theme.accentColor : "#ffffff"
+            tint: button.active ? Theme.accentColor
+                : button.hovered || button.visualFocus || button.highlighted ? "#ecebe8" : "#8d8b86"
             size: button.glyphSize
         }
     }
 
-    background: Rectangle {
-        radius: height / 2
-        color: button.hovered ? "#35ffffff" : button.highlighted ? "#20ffffff" : "transparent"
-        border.width: button.visualFocus ? 2 : 0
-        border.color: Theme.accentColor
-    }
+    background: Item {}
 }

@@ -314,7 +314,7 @@ qt_add_qml_module(nashi-desktop
         ui/AskBar.qml
         ui/launcher/AppTile.qml
         ui/home/HomeView.qml
-        ui/home/HomeCard.qml
+        ui/home/HomePlanet.qml
         ui/LauncherWindow.qml
         ui/StatusPanelWindow.qml
         ui/CalendarPanel.qml

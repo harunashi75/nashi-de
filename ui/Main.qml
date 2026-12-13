@@ -96,6 +96,8 @@ Window {
 
     // Fond du bureau (couleurs : Theme, voir Theme.qml)
     DesktopBackground {
+        id: background
+
         anchors.fill: parent
     }
 
@@ -112,17 +114,16 @@ Window {
     // Widgets du bureau (couche Background, sous les fenêtres)
     // ============================================================
 
-    // Accueil (maquette Nashi Vision). L'heure et les cartes sont masquées
+    // Accueil : le moment présent en orbite. Il est masqué
     // par « Interface calme » (Réglages > Accessibilité), pas la barre.
     HomeView {
         anchors.fill: parent
         showContent: ThemeManager.desktopClock && !Theme.calmInterface
-        showBar: ThemeManager.bottomStyle === "bar"
         typeToAsk: ThemeManager.bottomStyle === "bar"
 
         bottomOffset: rootWindow.askOffset
+        animated: !background.covered
 
-        onAskRequested: text => rootWindow.openLauncher(text, rootWindow.primaryScreen)
         onAskTyped: text => rootWindow.typeAhead(text, rootWindow.primaryScreen)
         onNotificationsRequested: rootWindow.openNotificationsPanel(rootWindow.primaryScreen)
     }

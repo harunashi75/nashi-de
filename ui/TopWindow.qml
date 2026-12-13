@@ -297,7 +297,7 @@ Window {
             anchors.centerIn: parent
             width: Math.max(0, Math.min(spaceRow.implicitWidth,
                 bar.width - 2 * (statusButtons.width + topWindow.visionPad + 16)))
-            height: 36
+            height: 46
             contentWidth: spaceRow.implicitWidth
             contentHeight: height
             clip: true
@@ -323,6 +323,9 @@ Window {
                 id: spaceRow
 
                 spacing: 6
+                // La place du nom au survol, aux deux bouts
+                leftPadding: 18
+                rightPadding: 18
 
                 Repeater {
                     id: spaceRepeater
@@ -332,6 +335,7 @@ Window {
                     delegate: SpaceTab {
                         required property int index
 
+                        order: index
                         current: index === WorkspaceControl.currentIndex
                         text: WorkspaceControl.names[index] ?? qsTr("Espace %1").arg(index + 1)
                         Accessible.checkable: true
@@ -341,6 +345,7 @@ Window {
                 }
 
                 SpaceTab {
+                    planet: false
                     text: "+"
                     Accessible.name: qsTr("Nouvel espace")
                     onClicked: WorkspaceControl.create("")
@@ -622,46 +627,62 @@ Window {
         }
     }
 
+    // Un espace de travail : une petite planète. Son nom reste dessous s'il
+    // en a un, sinon il apparaît au survol.
     component SpaceTab: Button {
         id: tab
 
         property bool current: false
+        // Faux pour « + », un simple signe
+        property bool planet: true
+        property int order: 0
 
-        implicitHeight: 36
-        implicitWidth: label.implicitWidth + (current ? 14 : 0) + 32
+        readonly property bool named:
+            !/^(desktop|bureau|workspace|espace)\s*\d*$/i.test(text)
+        readonly property color tone:
+            Theme.hue(1, [0, -0.14, 0.18, -0.3, 0.38, 0.08][order % 6])
+
+        implicitHeight: 46
+        implicitWidth: planet && named ? Math.max(40, label.implicitWidth + 18) : 40
         padding: 0
         hoverEnabled: true
 
         contentItem: Item {
-            Row {
-                anchors.centerIn: parent
-                spacing: 8
+            Rectangle {
+                visible: tab.planet
+                x: (parent.width - width) / 2
+                y: 16 - height / 2
+                width: tab.current ? 28 : 24
+                height: width
+                radius: width / 2
+                color: "transparent"
+                border.width: tab.visualFocus ? 2 : tab.current ? 1 : 0
+                border.color: tab.visualFocus ? Theme.accentColor : tab.tone
+            }
+            Rectangle {
+                visible: tab.planet
+                x: (parent.width - width) / 2
+                y: 16 - height / 2
+                width: tab.current ? 17 : tab.hovered ? 15 : 12
+                height: width
+                radius: width / 2
+                color: tab.tone
+                opacity: tab.current || tab.hovered ? 1 : 0.6
+                Behavior on width { NumberAnimation { duration: Theme.motionSlow } }
+            }
+            Text {
+                id: label
 
-                Rectangle {
-                    anchors.verticalCenter: parent.verticalCenter
-                    visible: tab.current
-                    width: 6
-                    height: 6
-                    radius: 3
-                    color: Theme.accentColor
-                }
-                Text {
-                    id: label
-
-                    anchors.verticalCenter: parent.verticalCenter
-                    textFormat: Text.PlainText
-                    text: tab.text
-                    color: tab.current || tab.hovered ? Theme.textColor : Theme.mutedTextColor
-                    font { family: "Ubuntu"; pixelSize: 14 }
-                }
+                x: (parent.width - width) / 2
+                y: tab.planet ? 32 : (parent.height - height) / 2 - 7
+                visible: !tab.planet || tab.named || tab.hovered || tab.visualFocus
+                textFormat: Text.PlainText
+                text: tab.text
+                color: tab.current || tab.hovered ? Theme.textColor : Theme.mutedTextColor
+                font { family: "Ubuntu"; pixelSize: tab.planet ? 11 : 17 }
             }
         }
 
-        background: Rectangle {
-            radius: height / 2
-            color: tab.current ? Theme.surfaceHoverColor : "transparent"
-            border.width: tab.visualFocus ? 2 : 0
-            border.color: Theme.accentColor
-        }
+        background: null
     }
 }

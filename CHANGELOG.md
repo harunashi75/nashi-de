@@ -6,6 +6,13 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **The desktop is the present moment in orbit**: the time is the star in the
+  middle; the window to resume, the music, downloads, notifications and the
+  next appointment circle around it, and an appointment comes closer to the
+  time as it approaches. With nothing going on, only the time remains.
+- **Workspaces are little planets** in the top panel, with their name under
+  them when they have one.
+- **The desktop right-click menu opens as a constellation** under the pointer.
 - **Volume, brightness and microphone keys** raise a horizon at the bottom of
   the screen, with Airi listening and stars that move with the sound (the
   traditional panel keeps the classic pill).

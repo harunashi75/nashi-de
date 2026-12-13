@@ -26,23 +26,29 @@
 <context>
     <name>HomeView</name>
     <message numerus="yes">
-        <location filename="../ui/home/HomeView.qml" line="78"/>
         <source>%n notification(s) à lire.</source>
-        <translation>
+        <translation type="vanished">
             <numerusform>%n notification à lire.</numerusform>
             <numerusform>%n notifications à lire.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/home/HomeView.qml" line="93"/>
         <source>Dans %n jour(s)</source>
-        <translation>
+        <translation type="vanished">
             <numerusform>Dans %n jour</numerusform>
             <numerusform>Dans %n jours</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/home/HomeView.qml" line="208"/>
+        <location filename="../ui/home/HomeView.qml" line="110"/>
+        <source>dans %n jour(s)</source>
+        <translation>
+            <numerusform>dans %n jour</numerusform>
+            <numerusform>dans %n jours</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../ui/home/HomeView.qml" line="509"/>
         <source>%n notification(s)</source>
         <translation>
             <numerusform>%n notification</numerusform>

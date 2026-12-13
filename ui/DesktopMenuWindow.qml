@@ -2,12 +2,14 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Window
+import QtQuick.Shapes
 
 import org.kde.layershell 1.0 as LayerShell
 import NashiUI
 import NashiKit
 
-// Menu du clic droit sur le bureau (maquette Nashi DE 1.1 : #contextmenu).
+// Menu du clic droit sur le bureau : une constellation qui s'ouvre sous le
+// curseur, une étoile par choix.
 //
 // Calque plein écran sur la couche "Overlay", affiché seulement quand
 // le menu est ouvert ; un clic en dehors ou Échap le ferme, un autre
@@ -24,9 +26,14 @@ Window {
     // « Actualiser le bureau » : relire la liste des applications
     signal refreshRequested()
 
+    // Déploiement de la constellation, de 0 à 1
+    property real born: 0
+
     function openAt(x, y) {
         menuX = x
         menuY = y
+        born = 0
+        unfold.restart()
         opened = true
         keyCatcher.forceActiveFocus()
     }
@@ -35,49 +42,47 @@ Window {
         opened = false
     }
 
-    // Entrées de la maquette (#contextmenu) : texte, icône, action
+    // Les choix, dans le sens des aiguilles d'une montre depuis le haut
     readonly property var entries: [
         {
             text: qsTr("Ouvrir les fichiers"),
-            icon: "system-file-manager-symbolic",
+            tone: "#9fd0ff",
             run: function() { AppLauncher.launchFirstAvailable(["org.nashi.Files", "org.kde.dolphin", "org.gnome.Nautilus"]) }
         },
         {
             text: qsTr("Ouvrir le terminal"),
-            icon: "utilities-terminal-symbolic",
+            tone: "#b39dff",
             run: function() { AppLauncher.launchFirstAvailable(["org.nashi.Terminal", "org.kde.konsole", "org.gnome.Console"]) }
         },
         {
             text: qsTr("Capture d’écran"),
-            iconSource: "qrc:/qt/qml/NashiKit/icons/app-shot.svg",
+            tone: "#f59ad8",
             run: function() { AppLauncher.launch("org.nashi.Shot") }
-        },
-        { separator: true },
-        {
-            text: qsTr("Actualiser le bureau"),
-            icon: "view-refresh-symbolic",
-            run: function() { menuWindow.refreshRequested() }
         },
         {
             text: qsTr("Afficher le bureau"),
-            icon: "user-desktop-symbolic",
+            tone: "#8ff0c8",
             run: function() { AppLauncher.showDesktop() }
-        },
-        { separator: true },
-        {
-            text: qsTr("Personnaliser"),
-            iconSource: "qrc:/qt/qml/NashiKit/icons/settings-appearance.svg",
-            run: function() { AppLauncher.openSettings("appearance") }
-        },
-        {
-            text: qsTr("Réglages d’affichage"),
-            icon: "video-display-symbolic",
-            run: function() { AppLauncher.openSettings("display") }
         },
         {
             text: qsTr("Réglages"),
-            icon: "preferences-system-symbolic",
+            tone: "#b39dff",
             run: function() { AppLauncher.openSettings("") }
+        },
+        {
+            text: qsTr("Réglages d’affichage"),
+            tone: "#94bfff",
+            run: function() { AppLauncher.openSettings("display") }
+        },
+        {
+            text: qsTr("Personnaliser"),
+            tone: "#ffd08a",
+            run: function() { AppLauncher.openSettings("appearance") }
+        },
+        {
+            text: qsTr("Actualiser le bureau"),
+            tone: "#8fe6f5",
+            run: function() { menuWindow.refreshRequested() }
         }
     ]
 
@@ -102,11 +107,8 @@ Window {
     onVisibleChanged: current = -1
 
     function move(step) {
-        let next = current
-        do
-            next = (next + step + entries.length) % entries.length
-        while (entries[next].separator)
-        current = next
+        current = current < 0 ? (step > 0 ? 0 : entries.length - 1)
+                              : (current + step + entries.length) % entries.length
     }
 
     function activate() {
@@ -117,6 +119,16 @@ Window {
         entry.run()
     }
 
+    NumberAnimation {
+        id: unfold
+        target: menuWindow
+        property: "born"
+        from: 0
+        to: 1
+        duration: Theme.reduceMotion ? 0 : 420
+        easing.type: Easing.OutCubic
+    }
+
     Item {
         id: keyCatcher
 
@@ -124,9 +136,21 @@ Window {
 
         Keys.onEscapePressed: menuWindow.close()
         Keys.onUpPressed: menuWindow.move(-1)
+        Keys.onLeftPressed: menuWindow.move(-1)
         Keys.onDownPressed: menuWindow.move(1)
+        Keys.onRightPressed: menuWindow.move(1)
+        Keys.onTabPressed: menuWindow.move(1)
+        Keys.onBacktabPressed: menuWindow.move(-1)
         Keys.onReturnPressed: menuWindow.activate()
         Keys.onEnterPressed: menuWindow.activate()
+        Keys.onSpacePressed: menuWindow.activate()
+    }
+
+    // Le bureau s'efface un peu derrière la constellation
+    Rectangle {
+        anchors.fill: parent
+        color: Theme.flowLight ? "#e4e0f5" : "#06050c"
+        opacity: menuWindow.born * 0.6
     }
 
     // Clic dehors : ferme ; clic droit : déplace le menu
@@ -143,138 +167,143 @@ Window {
         }
     }
 
-    Rectangle {
-        id: menu
+    Item {
+        id: constellation
 
-        width: WindowMetrics.MenuWidth
-        height: column.implicitHeight + 2 * WindowMetrics.MenuPadding
+        // Loin des bords, pour que les noms tiennent dans l'écran
+        x: Math.max(300, Math.min(menuWindow.menuX, menuWindow.width - 300))
+        y: Math.max(160, Math.min(menuWindow.menuY, menuWindow.height - 160))
 
-        x: Math.min(menuWindow.menuX, menuWindow.width - width - 12)
-        y: Math.min(menuWindow.menuY, menuWindow.height - height - 12)
+        readonly property real reach: 112 * menuWindow.born
+        function angle(index) {
+            return -Math.PI / 2 + (index + 0.5) * Math.PI * 2 / menuWindow.entries.length
+        }
 
-        radius: Theme.radiusMenu
-
-        color: Theme.controlColor
-        border.color: Theme.withAlpha(Theme.textColor, 0.12)
-        border.width: 1
-
-        opacity: menuWindow.opened ? 1 : 0
-        scale: menuWindow.opened ? 1 : 0.96
-        transformOrigin: Item.TopLeft
-
-        Behavior on opacity {
-            NumberAnimation {
-                duration: 140 * Theme.motionScale
+        Shape {
+            id: halo
+            x: -width / 2
+            y: -height / 2
+            width: 400
+            height: 400
+            opacity: menuWindow.born
+            ShapePath {
+                strokeWidth: -1
+                fillGradient: RadialGradient {
+                    centerX: 200
+                    centerY: 200
+                    focalX: centerX
+                    focalY: centerY
+                    centerRadius: 200
+                    GradientStop { position: 0; color: Theme.withAlpha(Theme.accentColor, 0.22) }
+                    GradientStop { position: 1; color: Theme.withAlpha(Theme.accentColor, 0) }
+                }
+                PathRectangle { width: halo.width; height: halo.height }
             }
         }
 
-        Behavior on scale {
-            NumberAnimation {
-                duration: 140 * Theme.motionScale
-                easing.type: Easing.OutCubic
+        // Le fil qui relie les étoiles
+        Repeater {
+            model: menuWindow.entries.length
+
+            delegate: Rectangle {
+                required property int index
+                readonly property real fromX: Math.cos(constellation.angle(index)) * constellation.reach
+                readonly property real fromY: Math.sin(constellation.angle(index)) * constellation.reach
+                readonly property real dx: Math.cos(constellation.angle(index + 1)) * constellation.reach - fromX
+                readonly property real dy: Math.sin(constellation.angle(index + 1)) * constellation.reach - fromY
+
+                x: fromX
+                y: fromY
+                width: Math.hypot(dx, dy)
+                height: 1
+                antialiasing: true
+                transformOrigin: Item.Left
+                rotation: Math.atan2(dy, dx) * 180 / Math.PI
+                color: Theme.withAlpha(Theme.accentColor, 0.3)
             }
         }
 
-        // Les clics dans le menu ne le ferment pas
-        MouseArea {
-            anchors.fill: parent
-            acceptedButtons: Qt.LeftButton | Qt.RightButton
+        Rectangle {
+            x: -4
+            y: -4
+            width: 8
+            height: 8
+            radius: 4
+            color: Theme.accentTextColor
         }
 
-        Column {
-            id: column
+        Repeater {
+            model: menuWindow.entries
 
-            anchors {
-                left: parent.left
-                right: parent.right
-                top: parent.top
-                margins: WindowMetrics.MenuPadding
-            }
+            delegate: Item {
+                id: entry
 
-            Repeater {
-                model: menuWindow.entries
+                required property var modelData
+                required property int index
 
-                delegate: Item {
-                    id: entry
+                readonly property bool toRight: Math.cos(constellation.angle(index)) > 0
+                readonly property bool over: star.containsMouse || name.containsMouse
+                    || menuWindow.current === index
+                readonly property color tone: modelData.tone
 
-                    required property var modelData
-                    required property int index
+                function choose() {
+                    menuWindow.close()
+                    modelData.run()
+                }
 
-                    width: column.width
-                    height: modelData.separator ? 9 : WindowMetrics.MenuItemHeight
+                x: Math.cos(constellation.angle(index)) * constellation.reach
+                y: Math.sin(constellation.angle(index)) * constellation.reach
+                opacity: menuWindow.born
 
-                    Accessible.role: modelData.separator
-                        ? Accessible.Separator : Accessible.MenuItem
-                    Accessible.name: modelData.text || ""
-                    Accessible.focused: menuWindow.current === index
-                    Accessible.onPressAction: {
-                        menuWindow.close()
-                        modelData.run()
-                    }
+                Accessible.role: Accessible.MenuItem
+                Accessible.name: modelData.text
+                Accessible.focused: menuWindow.current === index
+                Accessible.onPressAction: entry.choose()
 
-                    Rectangle {
-                        visible: entry.modelData.separator === true
+                Rectangle {
+                    x: -width / 2
+                    y: -height / 2
+                    width: entry.over ? 40 : 24
+                    height: width
+                    radius: width / 2
+                    color: Theme.withAlpha(entry.tone, entry.over ? 0.35 : 0.18)
+                    Behavior on width { NumberAnimation { duration: Theme.motionSlow } }
+                }
+                Rectangle {
+                    x: -width / 2
+                    y: -height / 2
+                    width: entry.over ? 18 : 12
+                    height: width
+                    radius: width / 2
+                    color: entry.tone
+                    Behavior on width { NumberAnimation { duration: Theme.motionSlow } }
+                }
+                // Des MouseArea : le clic ne passe pas au fond, qui fermerait
+                // le menu avant le choix
+                MouseArea {
+                    id: star
+                    x: -18
+                    y: -18
+                    width: 36
+                    height: 36
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: entry.choose()
+                }
+                Text {
+                    x: entry.toRight ? 18 : -18 - width
+                    y: -height / 2
+                    text: entry.modelData.text
+                    color: entry.over ? Theme.textColor : Theme.withAlpha(Theme.textColor, 0.82)
+                    font { family: "Ubuntu"; pixelSize: 14 }
 
-                        anchors.centerIn: parent
-
-                        width: parent.width - 20
-                        height: 1
-
-                        color: Theme.hairlineColor
-                    }
-
-                    Rectangle {
-                        visible: entry.modelData.separator !== true
-
+                    MouseArea {
+                        id: name
                         anchors.fill: parent
-
-                        radius: WindowMetrics.MenuItemRadius
-
-                        color: entryMouse.containsMouse || menuWindow.current === entry.index
-                            ? Theme.surfaceColor
-                            : "transparent"
-
-                        Row {
-                            anchors.left: parent.left
-                            anchors.leftMargin: 12
-                            anchors.verticalCenter: parent.verticalCenter
-
-                            spacing: 11
-
-                            NIcon {
-                                anchors.verticalCenter: parent.verticalCenter
-
-                                name: entry.modelData.icon || ""
-                                source: entry.modelData.iconSource || ""
-                                tint: entryMouse.containsMouse
-                                    ? Theme.accentTextColor
-                                    : Theme.textColor
-                                size: 18
-                                horizontalPadding: 0
-                            }
-
-                            Text {
-                                anchors.verticalCenter: parent.verticalCenter
-
-                                text: entry.modelData.text || ""
-                                color: Theme.textColor
-                                font.pixelSize: WindowMetrics.MenuFontSize
-                            }
-                        }
-
-                        MouseArea {
-                            id: entryMouse
-
-                            anchors.fill: parent
-
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-
-                            onClicked: {
-                                menuWindow.close()
-                                entry.modelData.run()
-                            }
-                        }
+                        anchors.margins: -6
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: entry.choose()
                     }
                 }
             }

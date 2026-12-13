@@ -6,6 +6,12 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Apps in Calme, step 6: Torrent.** The side panel and the buttons are
+  gone. "Transfers" in large light letters, one sentence with the speeds and
+  the folder, an underlined line to paste a magnet link, the filters as four
+  words. Each transfer is a row: its name, its state in pale on the right,
+  and a thin lilac line under it for the progress. Hovering gives its verbs:
+  pause, resume, open the folder, remove.
 - **Apps in Calme, step 6: Notes.** No cards, no buttons. "Notes" in large
   light letters, one sentence ("3 notes"), then one row per note: its title,
   the start of its text very pale, and on the right when it changed and how

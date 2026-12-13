@@ -1,9 +1,10 @@
 import QtQuick
-import QtQuick.Layouts
 import NashiKit
 
-// Un transfert (maquette 1.3.5 : nom, pause, retrait, barre, état)
-Rectangle {
+// Un transfert, en Calme (comme une rangée de Lieux) : le nom à gauche, son
+// état en pâle à droite, un trait de lumière fin dessous pour l'avancement.
+// Au survol, l'état laisse la place aux verbes.
+Item {
     id: row
 
     required property var session
@@ -32,90 +33,118 @@ Rectangle {
         if (status === "error")
             return error
         if (status === "metadata")
-            return qsTr("Recherche des informations…") + " · " + qsTr("%n pair(s)", "", peers)
+            return qsTr("cherche ses informations") + " · " + qsTr("%n pair(s)", "", peers)
         const percent = qsTr("%1 %").arg(Math.floor(progress * 100))
         if (status === "checking")
-            return qsTr("Vérification") + " · " + percent
-        const amount = finished ? session.formatSize(size)
-            : qsTr("%1 sur %2").arg(session.formatSize(done)).arg(session.formatSize(size))
-        const parts = [status === "done" ? qsTr("Terminé")
-            : status === "paused" ? qsTr("En pause")
-            : status === "seeding" ? qsTr("En partage") : qsTr("En cours")]
-        if (!finished)
-            parts.push(percent)
-        parts.push(amount)
+            return qsTr("se vérifie") + " · " + percent
+        if (finished)
+            return (status === "seeding" ? qsTr("partagé") + " · ↑ " + session.formatSize(upRate) + "/s · "
+                : qsTr("terminé") + " · ") + session.formatSize(size)
+        const parts = [status === "paused" ? qsTr("en pause") : percent,
+            qsTr("%1 sur %2").arg(session.formatSize(done)).arg(session.formatSize(size))]
         if (status === "downloading") {
             parts.push("↓ " + session.formatSize(downRate) + "/s")
             parts.push(qsTr("%n pair(s)", "", peers))
         }
-        if (status === "seeding")
-            parts.push("↑ " + session.formatSize(upRate) + "/s")
         return parts.join(" · ")
     }
 
+    readonly property var verbs: {
+        const words = []
+        if (finished)
+            words.push(qsTr("ouvre le dossier"))
+        if (paused || status === "error") {
+            if (!finished || session.seedAfter)
+                words.push(qsTr("reprends"))
+        } else if (!finished || status === "seeding") {
+            words.push(qsTr("suspends"))
+        }
+        words.push(qsTr("retire"))
+        return words
+    }
+
+    function act(word) {
+        if (word === qsTr("ouvre le dossier"))
+            session.openFolder(torrentId)
+        else if (word === qsTr("reprends"))
+            session.setPaused(torrentId, false)
+        else if (word === qsTr("suspends"))
+            session.setPaused(torrentId, true)
+        else if (word === qsTr("retire"))
+            removeRequested(torrentId, name)
+    }
+
     visible: matches
-    height: matches ? content.implicitHeight + 28 : 0
-    radius: 18
-    color: Theme.veilColor
+    implicitHeight: matches ? 50 : 0
 
-    ColumnLayout {
-        id: content
+    HoverHandler { id: hover }
 
-        anchors { left: parent.left; right: parent.right; top: parent.top; margins: 14 }
-        spacing: 8
+    Text {
+        id: label
 
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: 6
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        width: Math.min(implicitWidth, parent.width - (hover.hovered ? verbRow.width : info.width) - 40)
+        textFormat: Text.PlainText
+        text: row.name
+        elide: Text.ElideMiddle
+        color: row.finished && !hover.hovered ? Theme.mutedTextColor : Theme.textColor
+        font.pixelSize: 17
+    }
 
-            Text {
-                Layout.fillWidth: true
-                textFormat: Text.PlainText
-                text: row.name
-                color: Theme.textColor
-                font.pixelSize: 13
-                font.weight: Font.DemiBold
-                elide: Text.ElideMiddle
-            }
-            NButton {
-                visible: row.finished
-                text: qsTr("Dossier")
-                onClicked: row.session.openFolder(row.torrentId)
-            }
-            NButton {
-                text: row.paused || row.status === "error" ? "▶" : "Ⅱ"
-                Accessible.name: row.paused ? qsTr("Reprendre %1").arg(row.name)
-                    : qsTr("Suspendre %1").arg(row.name)
-                // Terminé : rien à reprendre, sauf pour partager
-                enabled: !row.finished || row.session.seedAfter
-                onClicked: row.session.setPaused(row.torrentId, !(row.paused || row.status === "error"))
-            }
-            NButton {
-                text: "×"
-                Accessible.name: qsTr("Retirer %1").arg(row.name)
-                onClicked: row.removeRequested(row.torrentId, row.name)
+    Text {
+        id: info
+
+        anchors.right: parent.right
+        anchors.baseline: label.baseline
+        width: Math.min(implicitWidth, parent.width * 0.55)
+        visible: !hover.hovered
+        horizontalAlignment: Text.AlignRight
+        textFormat: Text.PlainText
+        elide: Text.ElideRight
+        text: row.detail
+        color: row.status === "error" ? Theme.dangerColor : Theme.subtleTextColor
+        font.pixelSize: Theme.fontSmall
+    }
+
+    Row {
+        id: verbRow
+
+        anchors.right: parent.right
+        anchors.baseline: label.baseline
+        visible: hover.hovered
+        spacing: 18
+
+        Repeater {
+            model: row.verbs
+
+            delegate: Text {
+                required property string modelData
+
+                text: modelData
+                color: verbHover.hovered ? Theme.textColor : Theme.mutedTextColor
+                font.pixelSize: Theme.fontSmall
+                Accessible.role: Accessible.Button
+                Accessible.name: modelData + " " + row.name
+                HoverHandler { id: verbHover; cursorShape: Qt.PointingHandCursor }
+                TapHandler { onTapped: row.act(modelData) }
             }
         }
-        Rectangle {
-            Layout.fillWidth: true
-            height: 8
-            radius: 4
-            color: Theme.surfaceHoverColor
+    }
 
-            Rectangle {
-                width: parent.width * Math.max(0, Math.min(1, row.progress))
-                height: parent.height
-                radius: 4
-                color: row.status === "error" ? Theme.dangerColor : Theme.accentColor
-            }
-        }
-        Text {
-            Layout.fillWidth: true
-            textFormat: Text.PlainText
-            text: row.detail
-            color: Theme.mutedTextColor
-            font.pixelSize: Theme.fontSmall
-            wrapMode: Text.Wrap
+    // L'avancement : un trait fin, lumière tant que ça descend
+    Rectangle {
+        anchors.left: parent.left
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: 6
+        width: parent.width * Math.max(0, Math.min(1, row.progress))
+        height: 1
+        visible: !row.finished || row.status === "error"
+        color: row.status === "error" ? Theme.dangerColor
+            : row.paused ? Theme.subtleTextColor : Theme.accentColor
+        Behavior on width {
+            enabled: !Theme.reduceMotion
+            NumberAnimation { duration: Theme.motionSlow }
         }
     }
 }

@@ -45,76 +45,71 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="160"/>
+        <source>Tout reprendre</source>
+        <translation>Resume all</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="161"/>
         <source>Tout suspendre</source>
         <translation>Pause all</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="162"/>
+        <location filename="../qml/Main.qml" line="163"/>
         <source>Dossier des téléchargements…</source>
         <translation>Download folder…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="166"/>
+        <location filename="../qml/Main.qml" line="167"/>
         <source>Partager après le téléchargement</source>
         <translation>Keep sharing after download</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="189"/>
-        <source>＋ Torrent</source>
-        <translation>＋ Torrent</translation>
+        <location filename="../qml/Main.qml" line="211"/>
+        <source>Transferts</source>
+        <translation>Transfers</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="196"/>
+        <location filename="../qml/Main.qml" line="230"/>
+        <source>Rien ne se télécharge. Colle un lien magnet, ou dépose un fichier .torrent.</source>
+        <translation>Nothing is downloading. Paste a magnet link, or drop a .torrent file.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="236"/>
+        <source>dans %1</source>
+        <translation>in %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="263"/>
+        <source>colle un lien magnet, puis Entrée</source>
+        <translation>paste a magnet link, then Enter</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="284"/>
+        <source>tous</source>
+        <translation>all</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="285"/>
+        <source>en cours</source>
+        <translation>active</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="286"/>
+        <source>en pause</source>
+        <translation>paused</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="287"/>
+        <source>terminés</source>
+        <translation>done</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="254"/>
         <source>Lien magnet</source>
         <translation>Magnet link</translation>
     </message>
-    <message>
-        <location filename="../qml/Main.qml" line="201"/>
-        <source>Ajouter</source>
-        <translation>Add</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="237"/>
-        <source>TRANSFERTS</source>
-        <translation>TRANSFERS</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="244"/>
-        <source>Tous</source>
-        <translation>All</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="245"/>
-        <source>En cours</source>
-        <translation>Active</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="246"/>
-        <source>En pause</source>
-        <translation>Paused</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="247"/>
-        <source>Terminés</source>
-        <translation>Finished</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="260"/>
-        <source>▶ Tout reprendre</source>
-        <translation>▶ Resume all</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="265"/>
-        <source>Ⅱ Tout suspendre</source>
-        <translation>Ⅱ Pause all</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="334"/>
-        <source>Aucun transfert. Colle un lien magnet ou dépose un fichier .torrent.</source>
-        <translation>No transfers. Paste a magnet link or drop a .torrent file.</translation>
-    </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="343"/>
+        <location filename="../qml/Main.qml" line="231"/>
         <source>%n transfert(s)</source>
         <translation>
             <numerusform>%n transfer</numerusform>
@@ -124,61 +119,12 @@
 </context>
 <context>
     <name>OrbitView</name>
-    <message>
-        <source>La distance, c’est ce qu’il reste. Touche une comète pour la geler, lance-la dans le trou noir pour la retirer.</source>
-        <translation type="vanished">Distance is what remains. Tap a comet to freeze it, throw it into the black hole to remove it.</translation>
-    </message>
-    <message>
-        <source>Aucun transfert. Colle un lien magnet, ou dépose un fichier .torrent.</source>
-        <translation type="vanished">No transfer. Paste a magnet link, or drop a .torrent file.</translation>
-    </message>
-    <message>
-        <source>Colle un lien magnet, ou « tout en pause »</source>
-        <translation type="vanished">Paste a magnet link, or “pause all”</translation>
-    </message>
-    <message>
-        <source>ouvrir un torrent…</source>
-        <translation type="vanished">open a torrent…</translation>
-    </message>
-    <message>
-        <source>tout en pause</source>
-        <translation type="vanished">pause all</translation>
-    </message>
-    <message>
-        <source>reprendre</source>
-        <translation type="vanished">resume</translation>
-    </message>
-    <message>
-        <source>toi</source>
-        <translation type="vanished">you</translation>
-    </message>
-    <message>
-        <source>arrivé</source>
-        <translation type="vanished">arrived</translation>
-    </message>
-    <message>
-        <source>je cherche…</source>
-        <translation type="vanished">looking…</translation>
-    </message>
-    <message>
-        <source>gelé · %1 %</source>
-        <translation type="vanished">frozen · %1%</translation>
-    </message>
-    <message>
-        <source>%1 % · %2/s</source>
-        <translation type="vanished">%1% · %2/s</translation>
-    </message>
 </context>
 <context>
     <name>TorrentRow</name>
-    <message>
-        <location filename="../qml/TorrentRow.qml" line="35"/>
-        <source>Recherche des informations…</source>
-        <translation>Fetching information…</translation>
-    </message>
     <message numerus="yes">
-        <location filename="../qml/TorrentRow.qml" line="35"/>
-        <location filename="../qml/TorrentRow.qml" line="49"/>
+        <location filename="../qml/TorrentRow.qml" line="36"/>
+        <location filename="../qml/TorrentRow.qml" line="47"/>
         <source>%n pair(s)</source>
         <translation>
             <numerusform>%n peer</numerusform>
@@ -187,58 +133,62 @@
     </message>
     <message>
         <location filename="../qml/TorrentRow.qml" line="36"/>
+        <source>cherche ses informations</source>
+        <translation>looking for its details</translation>
+    </message>
+    <message>
+        <location filename="../qml/TorrentRow.qml" line="37"/>
         <source>%1 %</source>
         <translation>%1%</translation>
     </message>
     <message>
-        <location filename="../qml/TorrentRow.qml" line="38"/>
-        <source>Vérification</source>
-        <translation>Checking</translation>
-    </message>
-    <message>
-        <location filename="../qml/TorrentRow.qml" line="40"/>
-        <source>%1 sur %2</source>
-        <translation>%1 of %2</translation>
+        <location filename="../qml/TorrentRow.qml" line="39"/>
+        <source>se vérifie</source>
+        <translation>checking</translation>
     </message>
     <message>
         <location filename="../qml/TorrentRow.qml" line="41"/>
-        <source>Terminé</source>
-        <translation>Finished</translation>
+        <source>partagé</source>
+        <translation>shared</translation>
     </message>
     <message>
         <location filename="../qml/TorrentRow.qml" line="42"/>
-        <source>En pause</source>
-        <translation>Paused</translation>
+        <source>terminé</source>
+        <translation>done</translation>
     </message>
     <message>
         <location filename="../qml/TorrentRow.qml" line="43"/>
-        <source>En partage</source>
-        <translation>Sharing</translation>
+        <source>en pause</source>
+        <translation>paused</translation>
     </message>
     <message>
-        <location filename="../qml/TorrentRow.qml" line="43"/>
-        <source>En cours</source>
-        <translation>Active</translation>
+        <location filename="../qml/TorrentRow.qml" line="55"/>
+        <location filename="../qml/TorrentRow.qml" line="67"/>
+        <source>ouvre le dossier</source>
+        <translation>open the folder</translation>
     </message>
     <message>
-        <location filename="../qml/TorrentRow.qml" line="82"/>
-        <source>Dossier</source>
-        <translation>Folder</translation>
+        <location filename="../qml/TorrentRow.qml" line="58"/>
+        <location filename="../qml/TorrentRow.qml" line="69"/>
+        <source>reprends</source>
+        <translation>resume</translation>
     </message>
     <message>
-        <location filename="../qml/TorrentRow.qml" line="87"/>
-        <source>Reprendre %1</source>
-        <translation>Resume %1</translation>
+        <location filename="../qml/TorrentRow.qml" line="60"/>
+        <location filename="../qml/TorrentRow.qml" line="71"/>
+        <source>suspends</source>
+        <translation>pause</translation>
     </message>
     <message>
-        <location filename="../qml/TorrentRow.qml" line="88"/>
-        <source>Suspendre %1</source>
-        <translation>Pause %1</translation>
+        <location filename="../qml/TorrentRow.qml" line="62"/>
+        <location filename="../qml/TorrentRow.qml" line="73"/>
+        <source>retire</source>
+        <translation>remove</translation>
     </message>
     <message>
-        <location filename="../qml/TorrentRow.qml" line="95"/>
-        <source>Retirer %1</source>
-        <translation>Remove %1</translation>
+        <location filename="../qml/TorrentRow.qml" line="44"/>
+        <source>%1 sur %2</source>
+        <translation>%1 of %2</translation>
     </message>
 </context>
 <context>

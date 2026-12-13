@@ -217,7 +217,4 @@
         <translation>Could not export: %1</translation>
     </message>
 </context>
-<context>
-    <name>OrbitView</name>
-</context>
 </TS>

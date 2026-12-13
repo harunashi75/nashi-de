@@ -157,6 +157,7 @@ NWindow {
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
 
         NMenuItem { text: qsTr("Ouvrir un torrent…"); onTriggered: torrentDialog.openFor("openMany", "") }
+        NMenuItem { text: qsTr("Tout reprendre"); onTriggered: window.session.resumeAll() }
         NMenuItem { text: qsTr("Tout suspendre"); onTriggered: window.session.pauseAll() }
         NMenuItem {
             text: qsTr("Dossier des téléchargements…")
@@ -175,176 +176,150 @@ NWindow {
         onActivated: torrentDialog.openFor("openMany", "")
     }
 
+    component Word: Text {
+        id: word
+
+        signal clicked()
+        property bool on: false
+
+        color: on || wordHover.hovered ? Theme.textColor : Theme.subtleTextColor
+        font.pixelSize: Theme.fontSmall + 1
+        Accessible.role: Accessible.Button
+        Accessible.name: text
+
+        HoverHandler { id: wordHover; cursorShape: Qt.PointingHandCursor }
+        TapHandler { onTapped: word.clicked() }
+
+        Rectangle {
+            anchors { left: parent.left; right: parent.right; top: parent.bottom; topMargin: 3 }
+            height: 1
+            visible: word.on
+            color: Theme.accentColor
+        }
+    }
+
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: window.contentMargin
-        anchors.topMargin: WindowMetrics.ContentTopMargin
-        spacing: 10
+        anchors.leftMargin: window.width < 700 ? 28 : 56
+        anchors.rightMargin: window.width < 700 ? 28 : 56
+        anchors.topMargin: 24
+        anchors.bottomMargin: 18
+        spacing: 0
 
-        RowLayout {
+        Text {
+            Layout.bottomMargin: 4
+            text: qsTr("Transferts")
+            color: Theme.textColor
+            font.pixelSize: 30
+            font.weight: Font.Light
+        }
+
+        // Une phrase : ce qui se passe
+        Text {
             Layout.fillWidth: true
-            spacing: 8
+            Layout.bottomMargin: 22
+            textFormat: Text.PlainText
+            elide: Text.ElideRight
+            color: window.problem !== "" ? Theme.dangerColor : Theme.mutedTextColor
+            font.pixelSize: Theme.fontBody
+            text: {
+                if (window.problem !== "")
+                    return window.problem
+                const s = window.session
+                if (s.count === 0)
+                    return qsTr("Rien ne se télécharge. Colle un lien magnet, ou dépose un fichier .torrent.")
+                let words = qsTr("%n transfert(s)", "", s.count)
+                if (s.downloadRate > 0)
+                    words += " · ↓ " + s.formatSize(s.downloadRate) + "/s"
+                if (s.uploadRate > 0)
+                    words += " · ↑ " + s.formatSize(s.uploadRate) + "/s"
+                return words + " · " + qsTr("dans %1").arg(s.savePath)
+            }
+        }
 
-            NButton {
-                text: qsTr("＋ Torrent")
-                primary: true
-                onClicked: torrentDialog.openFor("openMany", "")
+        // Coller un lien : une ligne soulignée, rien de plus
+        TextInput {
+            id: magnet
+
+            Layout.fillWidth: true
+            Layout.maximumWidth: 560
+            Layout.bottomMargin: 26
+            Layout.preferredHeight: implicitHeight
+            clip: true
+            color: Theme.textColor
+            selectionColor: Theme.withAlpha(Theme.accentColor, 0.35)
+            selectedTextColor: Theme.textColor
+            font.pixelSize: 13
+            selectByMouse: true
+            Accessible.name: qsTr("Lien magnet")
+            onAccepted: {
+                if (text.trim() !== "" && window.add(text))
+                    clear()
             }
-            NTextField {
-                id: magnet
-                Layout.fillWidth: true
-                placeholderText: qsTr("Lien magnet")
-                onAccepted: addButton.clicked()
+
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                visible: magnet.text === ""
+                text: qsTr("colle un lien magnet, puis Entrée")
+                color: Theme.subtleTextColor
+                font: magnet.font
             }
-            NButton {
-                id: addButton
-                text: qsTr("Ajouter")
-                enabled: magnet.text.trim() !== ""
-                onClicked: {
-                    if (window.add(magnet.text))
-                        magnet.clear()
+        }
+        Rectangle {
+            Layout.preferredWidth: magnet.width
+            Layout.topMargin: -21
+            Layout.bottomMargin: 20
+            implicitHeight: 1
+            color: magnet.activeFocus ? Theme.withAlpha(Theme.textColor, 0.3) : Theme.lineColor
+        }
+
+        // Les filtres, en mots
+        Row {
+            Layout.bottomMargin: 10
+            visible: window.session.count > 0
+            spacing: 22
+
+            Repeater {
+                model: [
+                    { value: "all", text: qsTr("tous") },
+                    { value: "active", text: qsTr("en cours") },
+                    { value: "paused", text: qsTr("en pause") },
+                    { value: "done", text: qsTr("terminés") }
+                ]
+                delegate: Word {
+                    required property var modelData
+                    text: modelData.text
+                    on: window.filter === modelData.value
+                    onClicked: window.filter = modelData.value
                 }
             }
         }
 
-        Text {
-            Layout.fillWidth: true
-            visible: window.problem !== ""
-            textFormat: Text.PlainText
-            text: window.problem
-            color: Theme.dangerColor
-            font.pixelSize: Theme.fontSmall
-            wrapMode: Text.Wrap
-        }
+        ListView {
+            id: list
 
-        RowLayout {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            spacing: 10
+            Layout.maximumWidth: 840
+            clip: true
+            leftMargin: 0
+            // Les lignes filtrées ne laissent pas de trou : hauteur nulle
+            spacing: 0
+            boundsBehavior: Flickable.StopAtBounds
+            model: window.session
+            ScrollBar.vertical: NScrollBar {}
 
-            Rectangle {
-                Layout.preferredWidth: 165
-                Layout.fillHeight: true
-                radius: 22
-                color: Theme.veilColor
-
-                ColumnLayout {
-                    anchors.fill: parent
-                    anchors.margins: 10
-                    spacing: 6
-
-                    Text {
-                        text: qsTr("TRANSFERTS")
-                        color: Theme.mutedTextColor
-                        font.pixelSize: 11
-                        leftPadding: 6
-                    }
-                    Repeater {
-                        model: [
-                            { value: "all", text: qsTr("Tous") },
-                            { value: "active", text: qsTr("En cours") },
-                            { value: "paused", text: qsTr("En pause") },
-                            { value: "done", text: qsTr("Terminés") }
-                        ]
-                        NButton {
-                            required property var modelData
-                            Layout.fillWidth: true
-                            text: modelData.text
-                            primary: window.filter === modelData.value
-                            onClicked: window.filter = modelData.value
-                        }
-                    }
-                    Item { Layout.fillHeight: true }
-                    NButton {
-                        Layout.fillWidth: true
-                        text: qsTr("▶ Tout reprendre")
-                        onClicked: window.session.resumeAll()
-                    }
-                    NButton {
-                        Layout.fillWidth: true
-                        text: qsTr("Ⅱ Tout suspendre")
-                        onClicked: window.session.pauseAll()
-                    }
+            delegate: TorrentRow {
+                width: ListView.view.width - 16
+                height: implicitHeight
+                session: window.session
+                filter: window.filter
+                onRemoveRequested: (id, name) => {
+                    window.removeId = id
+                    window.removeName = name
+                    removal.open()
                 }
             }
-
-            ListView {
-                id: list
-
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                clip: true
-                // L'espacement est dans la délégation : les lignes filtrées
-                // ne doivent pas laisser de trou
-                spacing: 0
-                boundsBehavior: Flickable.StopAtBounds
-                model: window.session
-                ScrollBar.vertical: NScrollBar {}
-
-                delegate: Item {
-                    id: slot
-
-                    required property int torrentId
-                    required property string name
-                    required property string status
-                    required property bool paused
-                    required property bool finished
-                    required property real progress
-                    required property real size
-                    required property real done
-                    required property real downRate
-                    required property real upRate
-                    required property int peers
-                    required property string error
-
-                    width: list.width - 10
-                    height: line.matches ? line.height + 9 : 0
-
-                    TorrentRow {
-                        id: line
-                        width: parent.width
-                        session: window.session
-                        filter: window.filter
-                        torrentId: slot.torrentId
-                        name: slot.name
-                        status: slot.status
-                        paused: slot.paused
-                        finished: slot.finished
-                        progress: slot.progress
-                        size: slot.size
-                        done: slot.done
-                        downRate: slot.downRate
-                        upRate: slot.upRate
-                        peers: slot.peers
-                        error: slot.error
-                        onRemoveRequested: (id, name) => {
-                            window.removeId = id
-                            window.removeName = name
-                            removal.open()
-                        }
-                    }
-                }
-
-                Text {
-                    anchors.centerIn: parent
-                    width: parent.width - 40
-                    visible: window.session.count === 0
-                    horizontalAlignment: Text.AlignHCenter
-                    wrapMode: Text.Wrap
-                    text: qsTr("Aucun transfert. Colle un lien magnet ou dépose un fichier .torrent.")
-                    color: Theme.mutedTextColor
-                    font.pixelSize: 13
-                }
-            }
-        }
-
-        Text {
-            Layout.fillWidth: true
-            text: qsTr("%n transfert(s)", "", window.session.count)
-                + " · ↓ " + window.session.formatSize(window.session.downloadRate) + "/s"
-                + " · ↑ " + window.session.formatSize(window.session.uploadRate) + "/s"
-            color: Theme.mutedTextColor
-            font.pixelSize: Theme.fontSmall
         }
     }
 

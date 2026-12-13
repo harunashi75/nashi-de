@@ -43,11 +43,6 @@ ColumnLayout {
                 const keys = (component, action) => GlobalShortcuts.keysFor(component, action)
                 const nashi = action => keys("nashi-desktop", action)
                 const kwin = action => keys("kwin", action)
-                // Montrer « Maj+1 », pas sa forme symbole (Méta+!)
-                const spaces = all => {
-                    const first = all.split(" ou ").find(key => /\+1$/.test(key))
-                    return first ? first + " … 9" : ""
-                }
                 return [
                     { action: qsTr("Barre « Demande »"), keys: keys("plasmashell", "activate application launcher") },
                     { action: qsTr("Verrouiller"), keys: keys("ksmserver", "Lock Session") },

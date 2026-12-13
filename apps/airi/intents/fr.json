@@ -10,6 +10,10 @@
   "the": "le|la|les|mon|ma|mes|un|une|du|de la"
  },
  "vocabulary": [
+  "activite",
+  "activites",
+  "range",
+  "renomme",
   "disques",
   "torrents",
   "ejecte",
@@ -175,8 +179,36 @@
      "pattern": "(?:prepare|preparer|ouvre|installe) +(?:mon|l'|un )? ?(?:espace|environnement) de travail"
   },
   {
-   "kind": "newspace",
-   "pattern": "(?:nouvel|nouveau) espace(?: +(?P<value>.+))?",
+   "kind": "activity.list",
+   "pattern": "(?:(?:montre|affiche|liste)[- ](?:moi )?)?(?:mes|les) activites|activites"
+  },
+  {
+   "kind": "activity.new",
+   "pattern": "(?:nouvelle|commence[rz]?|cree[rz]?|demarre[rz]?) +(?:une +)?(?:nouvelle +)?activite(?: +(?P<value>.+))?",
+   "raw": true
+  },
+  {
+   "kind": "activity.leave",
+   "pattern": "(?:range[rz]?|rangeons)(?: +(?:l'|mon |cette )?activite)?(?: en cours)?|(?:quitte|ferme|termine|arrete)[rz]? +(?:l'|mon |cette )?activite(?: en cours)?|j'ai (?:fini|termine)"
+  },
+  {
+   "kind": "activity.rename",
+   "pattern": "renomme[rz]? +(?:l'|mon |cette )?activite +(?:en +)?(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "activity.forget",
+   "pattern": "(?:oublie|supprime|efface)[rz]? +(?:l'|mon |cette )?activite +(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "activity.open",
+   "pattern": "(?:reprends?|reprendre|rouvre|ouvre|retourne (?:a|sur|dans)|va (?:a|sur|dans)|passe (?:a|sur)) +(?:l'|mon |a l')?activite +(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "activity.open",
+   "pattern": "activite +(?P<value>.+)",
    "raw": true
   },
   {
@@ -358,11 +390,6 @@
   {
    "kind": "session.poweroff",
    "pattern": "(?:eteins|eteindre|arrete|arreter) +(?:{the} +|l')?(?:ordinateur|pc)"
-  },
-  {
-   "kind": "space.goto",
-   "pattern": "(?:va|aller|{set}) +(?:(?:a|sur|dans) +)?(?:l')?espace +(?P<value>.+)",
-   "raw": true
   },
   {
    "kind": "folder.open",

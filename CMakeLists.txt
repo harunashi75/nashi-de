@@ -195,6 +195,8 @@ add_library(nashi-core STATIC
     src/core/settingscapabilities.cpp
     src/core/webcapabilities.h
     src/core/webcapabilities.cpp
+    src/core/activities.h
+    src/core/activities.cpp
 )
 target_include_directories(nashi-core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src/core)
 target_compile_features(nashi-core PUBLIC cxx_std_20)

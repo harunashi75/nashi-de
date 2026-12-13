@@ -44,9 +44,22 @@ private slots:
         QTest::newRow("écran") << u"écran"_s << u"panel.display:"_s;
         QTest::newRow("notifications") << u"notifications"_s << u"panel.notifications:"_s;
         QTest::newRow("réglages") << u"réglages"_s << u"panel.settings:"_s;
-        QTest::newRow("espace") << u"Nouvel espace Lecture"_s << u"newspace:Lecture"_s;
-        QTest::newRow("espace sans nom") << u"nouvel espace"_s << u"newspace:"_s;
-        QTest::newRow("espace anglais") << u"new space Music"_s << u"newspace:Music"_s;
+        // Les activités remplacent les espaces
+        QTest::newRow("activité") << u"Nouvelle activité Lecture"_s << u"activity.new:Lecture"_s;
+        QTest::newRow("activité sans nom") << u"nouvelle activité"_s << u"activity.new:"_s;
+        QTest::newRow("activité anglais") << u"new activity Music"_s << u"activity.new:Music"_s;
+        QTest::newRow("activités") << u"mes activités"_s << u"activity.list:"_s;
+        QTest::newRow("activités anglais") << u"show my activities"_s << u"activity.list:"_s;
+        QTest::newRow("ranger") << u"range"_s << u"activity.leave:"_s;
+        QTest::newRow("ranger l'activité") << u"range l’activité"_s << u"activity.leave:"_s;
+        QTest::newRow("ranger anglais") << u"put away the activity"_s << u"activity.leave:"_s;
+        QTest::newRow("reprendre") << u"reprends l'activité Lecture"_s << u"activity.open:Lecture"_s;
+        QTest::newRow("activité nommée") << u"activité Lecture"_s << u"activity.open:Lecture"_s;
+        QTest::newRow("reprendre anglais") << u"resume activity Music"_s << u"activity.open:Music"_s;
+        QTest::newRow("renommer") << u"renomme l'activité en Thèse"_s << u"activity.rename:Thèse"_s;
+        QTest::newRow("oublier") << u"oublie l'activité Lecture"_s << u"activity.forget:Lecture"_s;
+        QTest::newRow("reprendre la musique") << u"reprends la musique"_s << u"playpause:"_s;
+        QTest::newRow("plus d'espaces") << u"nouvel espace Lecture"_s << QString();
         QTest::newRow("page") << u"page 3"_s << u"pdfpage:3"_s;
         QTest::newRow("page collée") << u"Page12"_s << u"pdfpage:12"_s;
         QTest::newRow("recherche PDF") << u"cherche « Budget » dans le rapport"_s << u"pdfsearch:Budget"_s;

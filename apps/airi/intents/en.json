@@ -5,6 +5,10 @@
   "enfind": "find|look for|search for"
  },
  "vocabulary": [
+  "activity",
+  "activities",
+  "resume",
+  "rename",
   "disks",
   "torrents",
   "eject",
@@ -146,8 +150,36 @@
      "pattern": "(?:prepare|set up|open) +(?:my )?(?:work ?space|work environment)"
   },
   {
-   "kind": "newspace",
-   "pattern": "new space(?: +(?P<value>.+))?",
+   "kind": "activity.list",
+   "pattern": "(?:(?:show|list)(?: me)? +)?(?:my |the )?activities"
+  },
+  {
+   "kind": "activity.new",
+   "pattern": "(?:new|(?:start|create|begin)(?: a)?(?: new)?) +activity(?: +(?P<value>.+))?",
+   "raw": true
+  },
+  {
+   "kind": "activity.leave",
+   "pattern": "(?:put away|close|leave|end|finish|stop) +(?:the |this |my )?(?:current )?activity|tidy up|put (?:it|this) away|i'?m done"
+  },
+  {
+   "kind": "activity.rename",
+   "pattern": "rename +(?:the |this |my )?activity +(?:to +|as +)?(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "activity.forget",
+   "pattern": "(?:forget|delete|remove) +(?:the |my )?activity +(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "activity.open",
+   "pattern": "(?:resume|reopen|open|continue|go back to|switch to|go to) +(?:the |my )?activity +(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "activity.open",
+   "pattern": "activity +(?P<value>.+)",
    "raw": true
   },
   {
@@ -321,11 +353,6 @@
   {
    "kind": "session.poweroff",
    "pattern": "(?:shut ?down|power off)(?: +(?:the |my )?computer)?"
-  },
-  {
-   "kind": "space.goto",
-   "pattern": "(?:go to|switch to) +(?:the +)?(?:work)?space +(?P<value>.+)",
-   "raw": true
   },
   {
    "kind": "folder.open",

@@ -31,6 +31,12 @@ nothing is on screen.
 - **Airi**, a small local assistant in English and French, is a light in that
   line: it breathes, grows when you write and turns warm when something is
   waiting. No language model and nothing sent online;
+- **activities instead of workspaces**: "new activity Thesis" starts one, and
+  what you open belongs to it. "put away" closes its windows and keeps them;
+  "resume activity Thesis" (or just typing "thes") brings everything back:
+  Nashi apps with their files, the terminal in its folder, Nashi Web pages,
+  other apps relaunched. The rest screen offers to pick up where you left off,
+  even after a session ended in the middle;
 - **a control only while you need it**: volume, brightness and the microphone
   show one slider in the middle of the screen, then fade;
 - **Nashi Spatial** (on by default, can be turned off in Settings › Windows): windows become

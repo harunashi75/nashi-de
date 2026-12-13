@@ -30,9 +30,20 @@
     </message>
 </context>
 <context>
+    <name>Core::Activities</name>
+    <message numerus="yes">
+        <location filename="../src/core/activities.cpp" line="488"/>
+        <source>%n fenêtre(s)</source>
+        <translation type="unfinished">
+            <numerusform>%n fenêtre</numerusform>
+            <numerusform>%n fenêtres</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>EdgeWindow</name>
     <message numerus="yes">
-        <location filename="../ui/EdgeWindow.qml" line="117"/>
+        <location filename="../ui/EdgeWindow.qml" line="126"/>
         <source>%n notification(s)</source>
         <translation type="unfinished">
             <numerusform>%n notification</numerusform>

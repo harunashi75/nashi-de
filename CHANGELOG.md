@@ -17,6 +17,16 @@ What changed in each version of Nashi OS. The version number is set in
   "notifications" what is waiting, "background" the apps in the background and
   their menus, "clipboard" what was copied; a protected Wi-Fi asks for its
   password in the line.
+- **Activities replace workspaces** (Calme, step 2). An activity is what you
+  are working on: "new activity Thesis" starts one and what you open belongs
+  to it; it is kept as you work. "put away" closes its windows and remembers
+  them; "resume activity Thesis", or typing the start of its name, brings them
+  back: Nashi apps with their arguments (the open file, the terminal's
+  folder), Nashi Web pages, other apps from their desktop file. "activities"
+  lists them; "rename activity to …" and "forget activity …" (which asks
+  first) complete it. The rest screen offers to resume the last one, also
+  after a session that ended in the middle, and the top edge shows the
+  current one. "new space" and "go to space" are gone.
 - **Removed**: the dock, the launcher, Pulse, the top panel, workspaces and
   automatic workspaces, Airi's robot, the desktop menu and the Nashi Flow
   wallpaper. They are kept, unbuilt, in `old/`.

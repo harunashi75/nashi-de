@@ -39,11 +39,20 @@ voix et un LLM local facultatif. L'ancien bureau est dans `old/`.
 - [ ] **[T]** Dans la ligne : « apps », « notifications », « arrière-plan »
       (menus des applications), « presse-papiers », mot de passe d'un Wi-Fi
       protégé, Meta pour ouvrir la ligne
-- [ ] **[+]** Réglages : retirer les pages du dock, du panneau et des espaces ;
-      accueil (Welcome) à revoir pour Calme
-- [ ] **[+]** Connexion, verrouillage, démarrage : garder l'univers ou passer
-      au calme
-- [ ] **[+]** Étape 2 : les activités, à la place des espaces
+- [x] **[+]** Réglages : plus de dock, de panneau ni d'espaces (page « Bureau »
+      réduite à la ligne qui se cache)
+- [ ] **[+]** Connexion, verrouillage, démarrage et accueil en Calme, avec un
+      avatar d'Airi léger et vivant : maquette `design/calme/ecrans.html` à
+      approuver, puis portage
+- [ ] **[T]** Étape 2, les activités, à la place des espaces : « nouvelle
+      activité Thèse », « range », « reprends l'activité Thèse » (ou taper
+      « thè »), « activités », « renomme l'activité en … », « oublie
+      l'activité … ». Vérifier sur une vraie session : apps Nashi relancées
+      avec leurs fichiers, terminal dans son dossier, pages de Nashi Web,
+      apps tierces relancées, proposition de reprise sur l'écran de repos
+      (aussi après une session coupée), nom de l'activité dans le bord du haut
+- [ ] **[+]** Activités, ensuite : que chaque app Nashi garde son état exact
+      (onglets, position dans le fichier) ; fenêtres remises à leur place
 
 ### Installation et connexion
 

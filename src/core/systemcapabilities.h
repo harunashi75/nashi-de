@@ -16,11 +16,10 @@ class NetworkControl;
 class PowerControl;
 class ThemeManager;
 class WifiNetworks;
-class WorkspaceControl;
 
 namespace Core {
 
-// Les capacités du bureau : son, écran, réseau, thème, session, espaces,
+// Les capacités du bureau : son, écran, réseau, thème, session,
 // dossiers, applications, fenêtres (Spatial), capture. Elles agissent par les
 // mêmes contrôles que le reste du bureau.
 class SystemCapabilities
@@ -35,7 +34,6 @@ public:
         MediaControl *media = nullptr;
         NetworkControl *network = nullptr;
         PowerControl *power = nullptr;
-        WorkspaceControl *spaces = nullptr;
         WifiNetworks *wifi = nullptr;
         ThemeManager *theme = nullptr;
         // Les fenêtres, connues du TaskManager du bureau : nombre de fenêtres
@@ -72,7 +70,6 @@ private:
     QVariantList answerAudio(const Intent &intent) const;
     QVariantList answerDisplay(const Intent &intent) const;
     QVariantList answerTheme(const Intent &intent) const;
-    QVariantList answerSpaces(const Intent &intent) const;
     QVariantList answerClock(const Intent &intent) const;
     QVariantList answerNetwork(const Intent &intent) const;
     QVariantList answerMedia(const Intent &intent) const;
@@ -85,7 +82,6 @@ private:
     ActionResult theme(const Intent &intent);
     ActionResult media(const Intent &intent);
     ActionResult session(const Intent &intent);
-    ActionResult spaces(const Intent &intent);
     ActionResult files(const Intent &intent);
     ActionResult apps(const Intent &intent);
     ActionResult capture(const Intent &intent);

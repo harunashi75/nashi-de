@@ -7,7 +7,6 @@
 #include "controls/networkcontrol.h"
 #include "controls/powercontrol.h"
 #include "controls/wifinetworks.h"
-#include "controls/workspacecontrol.h"
 #include "launchersearch.h"
 #include "thememanager.h"
 
@@ -125,8 +124,6 @@ void SystemCapabilities::registerIn(NashiCore &core)
         &SystemCapabilities::answerTheme);
     add(u"system.media"_s, tr("Lecture"), { u"playpause"_s, u"media."_s, u"cinema"_s, u"subtitles"_s },
         &SystemCapabilities::media, &SystemCapabilities::answerMedia);
-    add(u"system.spaces"_s, tr("Espaces"), { u"newspace"_s, u"space.goto"_s }, &SystemCapabilities::spaces,
-        &SystemCapabilities::answerSpaces);
     add(u"system.files"_s, tr("Fichiers et dossiers"),
         { u"folder.open"_s, u"file.open"_s, u"file.path"_s, u"files.find"_s, u"terminal.open"_s, u"terminal.path"_s }, &SystemCapabilities::files);
     add(u"system.apps"_s, tr("Applications"), { u"app.open"_s, u"app.id"_s, u"app.close"_s, u"app.close.id"_s },
@@ -416,23 +413,6 @@ ActionResult SystemCapabilities::session(const Intent &intent)
     return { tr("À tout de suite !") };
 }
 
-ActionResult SystemCapabilities::spaces(const Intent &intent)
-{
-    if (intent.kind == "newspace"_L1) {
-        m_controls.spaces->create(intent.value);
-        return { tr("Espace créé.") };
-    }
-    const QStringList names = m_controls.spaces->names();
-    const QString wanted = IntentEngine::fold(intent.value);
-    for (int i = 0; i < names.size(); ++i) {
-        if (IntentEngine::fold(names.at(i)).startsWith(wanted)) {
-            m_controls.spaces->activate(i);
-            return { tr("Direction « %1 ».").arg(names.at(i)) };
-        }
-    }
-    return failure(tr("Je ne trouve pas d’espace « %1 ».").arg(intent.value));
-}
-
 ActionResult SystemCapabilities::files(const Intent &intent)
 {
     const QString kind = intent.kind;
@@ -522,14 +502,6 @@ QVariantList SystemCapabilities::answerTheme(const Intent &intent) const
         { u"sky"_s, tr("Ciel") }, { u"sun"_s, tr("Soleil") },
     };
     return { row(u"action-run"_s, tr("Changer l’accent : %1").arg(names.value(intent.value, intent.value)),
-                 tr("Demande"), intent.kind, intent.value) };
-}
-
-QVariantList SystemCapabilities::answerSpaces(const Intent &intent) const
-{
-    if (intent.kind != "newspace"_L1)
-        return {};
-    return { row(u"action-run"_s, intent.value.isEmpty() ? tr("Créer un espace") : tr("Créer l’espace « %1 »").arg(intent.value),
                  tr("Demande"), intent.kind, intent.value) };
 }
 

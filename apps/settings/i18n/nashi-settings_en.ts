@@ -3971,108 +3971,108 @@ Sent by Nashi Settings</translation>
         <translation>Nashi shortcuts work everywhere, even when an app has keyboard focus.</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="108"/>
+        <location filename="../qml/ShortcutsPage.qml" line="103"/>
         <source>Ouvrir le lanceur</source>
         <translation>Open the launcher</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="111"/>
+        <location filename="../qml/ShortcutsPage.qml" line="106"/>
         <source>Toujours avec %1. Ajoutez un raccourci personnel si vous le souhaitez.</source>
         <translation>Always with %1. Add a personal shortcut if you like.</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="112"/>
+        <location filename="../qml/ShortcutsPage.qml" line="107"/>
         <source>Ajoutez un raccourci personnel si vous le souhaitez.</source>
         <translation>Add a personal shortcut if you like.</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="126"/>
+        <location filename="../qml/ShortcutsPage.qml" line="121"/>
         <source>« %1 » est déjà utilisé par : %2.</source>
         <translation>“%1” is already used by: %2.</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="137"/>
-        <location filename="../qml/ShortcutsPage.qml" line="268"/>
+        <location filename="../qml/ShortcutsPage.qml" line="132"/>
+        <location filename="../qml/ShortcutsPage.qml" line="263"/>
         <source>Retirer</source>
         <translation>Remove</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="144"/>
+        <location filename="../qml/ShortcutsPage.qml" line="139"/>
         <source>Touches multimédia</source>
         <translation>Media keys</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="154"/>
+        <location filename="../qml/ShortcutsPage.qml" line="149"/>
         <source>Volume +  /  Volume −</source>
         <translation>Volume +  /  Volume −</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="154"/>
+        <location filename="../qml/ShortcutsPage.qml" line="149"/>
         <source>Monter / baisser le son de 5 %</source>
         <translation>Raise / lower volume by 5%</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="155"/>
+        <location filename="../qml/ShortcutsPage.qml" line="150"/>
         <source>Maj + Volume +  /  −</source>
         <translation>Shift + Volume +  /  −</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="155"/>
+        <location filename="../qml/ShortcutsPage.qml" line="150"/>
         <source>Par pas de 1 %</source>
         <translation>In 1% steps</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="156"/>
+        <location filename="../qml/ShortcutsPage.qml" line="151"/>
         <source>Muet</source>
         <translation>Mute</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="156"/>
+        <location filename="../qml/ShortcutsPage.qml" line="151"/>
         <source>Couper / rétablir le son</source>
         <translation>Mute / unmute</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="213"/>
+        <location filename="../qml/ShortcutsPage.qml" line="208"/>
         <source>Fenêtres, bureaux, captures…</source>
         <translation>Windows, desktops, screenshots…</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="218"/>
+        <location filename="../qml/ShortcutsPage.qml" line="213"/>
         <source>Catégorie</source>
         <translation>Category</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="219"/>
+        <location filename="../qml/ShortcutsPage.qml" line="214"/>
         <source>Cliquez sur des touches pour les changer.</source>
         <translation>Click on keys to change them.</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="222"/>
+        <location filename="../qml/ShortcutsPage.qml" line="217"/>
         <source>Catégorie de raccourcis</source>
         <translation>Shortcut category</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="231"/>
+        <location filename="../qml/ShortcutsPage.qml" line="226"/>
         <source>Rechercher</source>
         <translation>Search</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="238"/>
+        <location filename="../qml/ShortcutsPage.qml" line="233"/>
         <source>Nom de l’action…</source>
         <translation>Action name…</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="239"/>
+        <location filename="../qml/ShortcutsPage.qml" line="234"/>
         <source>Rechercher un raccourci</source>
         <translation>Search for a shortcut</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="261"/>
+        <location filename="../qml/ShortcutsPage.qml" line="256"/>
         <source>Aucun</source>
         <translation>None</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="274"/>
+        <location filename="../qml/ShortcutsPage.qml" line="269"/>
         <source>Par défaut</source>
         <translation>Default</translation>
     </message>
@@ -4082,7 +4082,7 @@ Sent by Nashi Settings</translation>
         <translation>Good to know</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="52"/>
+        <location filename="../qml/ShortcutsPage.qml" line="47"/>
         <source>Barre « Demande »</source>
         <translation>Ask bar</translation>
     </message>
@@ -4091,47 +4091,47 @@ Sent by Nashi Settings</translation>
         <translation type="vanished">Pulse</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="53"/>
+        <location filename="../qml/ShortcutsPage.qml" line="48"/>
         <source>Verrouiller</source>
         <translation>Lock</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="54"/>
+        <location filename="../qml/ShortcutsPage.qml" line="49"/>
         <source>Presse-papiers</source>
         <translation>Clipboard</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="55"/>
+        <location filename="../qml/ShortcutsPage.qml" line="50"/>
         <source>Terminal</source>
         <translation>Terminal</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="56"/>
+        <location filename="../qml/ShortcutsPage.qml" line="51"/>
         <source>Fichiers</source>
         <translation>Files</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="57"/>
+        <location filename="../qml/ShortcutsPage.qml" line="52"/>
         <source>Réglages</source>
         <translation>Settings</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="58"/>
+        <location filename="../qml/ShortcutsPage.qml" line="53"/>
         <source>Fermer la fenêtre</source>
         <translation>Close window</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="59"/>
+        <location filename="../qml/ShortcutsPage.qml" line="54"/>
         <source>Maximiser (Focus sous Spatial)</source>
         <translation>Maximize (Focus in Spatial)</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="60"/>
+        <location filename="../qml/ShortcutsPage.qml" line="55"/>
         <source>Réduire</source>
         <translation>Minimize</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="61"/>
+        <location filename="../qml/ShortcutsPage.qml" line="56"/>
         <source>Changer de fenêtre</source>
         <translation>Switch window</translation>
     </message>
@@ -4144,32 +4144,32 @@ Sent by Nashi Settings</translation>
         <translation type="vanished">Send window to a space</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="62"/>
+        <location filename="../qml/ShortcutsPage.qml" line="57"/>
         <source>Capturer une zone</source>
         <translation>Capture an area</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="63"/>
+        <location filename="../qml/ShortcutsPage.qml" line="58"/>
         <source>Activer Spatial</source>
         <translation>Turn on Spatial</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="64"/>
+        <location filename="../qml/ShortcutsPage.qml" line="59"/>
         <source>Spatial : Focus</source>
         <translation>Spatial: Focus</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="65"/>
+        <location filename="../qml/ShortcutsPage.qml" line="60"/>
         <source>Spatial : plus de place</source>
         <translation>Spatial: more room</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="66"/>
+        <location filename="../qml/ShortcutsPage.qml" line="61"/>
         <source>Spatial : moins de place</source>
         <translation>Spatial: less room</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="67"/>
+        <location filename="../qml/ShortcutsPage.qml" line="62"/>
         <source>Spatial : verrouiller la disposition</source>
         <translation>Spatial: lock the layout</translation>
     </message>

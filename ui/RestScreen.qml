@@ -145,6 +145,50 @@ Item {
             }
         }
 
+        // Une activité rangée, ou coupée par la fin de la session : la reprendre
+        Row {
+            anchors.horizontalCenter: parent.horizontalCenter
+            visible: Activities.proposal !== "" && Activities.current === ""
+            spacing: 18 * rest.k
+            height: visible ? implicitHeight : 0
+
+            Text {
+                text: qsTr("Tu reprends « %1 » ?").arg(Activities.proposal)
+                color: Calme.soft
+                font { family: Calme.font; pixelSize: 17 * rest.k }
+            }
+
+            Text {
+                text: qsTr("oui")
+                color: Calme.light
+                font { family: Calme.font; pixelSize: 17 * rest.k }
+                Accessible.role: Accessible.Button
+                Accessible.name: qsTr("Reprendre « %1 »").arg(Activities.proposal)
+
+                MouseArea {
+                    anchors.fill: parent
+                    anchors.margins: -8
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: Activities.resume(Activities.proposal)
+                }
+            }
+
+            Text {
+                text: qsTr("plus tard")
+                color: Calme.faint
+                font { family: Calme.font; pixelSize: 17 * rest.k }
+                Accessible.role: Accessible.Button
+                Accessible.name: text
+
+                MouseArea {
+                    anchors.fill: parent
+                    anchors.margins: -8
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: Activities.later()
+                }
+            }
+        }
+
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
             visible: text !== ""

@@ -110,6 +110,15 @@ Window {
                     ? "h:mm" : "HH:mm")
                 color: Calme.ink
             }
+            // L'activité en cours : la toucher montre les activités (et « ranger »)
+            Dot { visible: Activities.current !== "" }
+            Part {
+                visible: Activities.current !== ""
+                action: true
+                text: Activities.current
+                color: Calme.light
+                onClicked: edge.askRequested(qsTr("activités"))
+            }
             Dot { visible: edge.unread > 0 }
             Part {
                 visible: edge.unread > 0

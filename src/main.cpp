@@ -41,6 +41,7 @@
 #include "core/permissions.h"
 #include "core/systemcapabilities.h"
 #include "core/webcapabilities.h"
+#include "core/activities.h"
 #include "desktopcapabilities.h"
 #include "devicecapabilities.h"
 #include "udisksclient.h"
@@ -248,7 +249,6 @@ int main(int argc, char *argv[])
         .media = &mediaControl,
         .network = &networkControl,
         .power = &powerControl,
-        .spaces = &workspaceControl,
         .wifi = &wifiNetworks,
         .theme = &preferences,
         .countWindows = [&taskManager](const QString &id) { return taskManager.Count(id); },
@@ -318,6 +318,15 @@ int main(int argc, char *argv[])
     // Le Web (nashi-web) : sites, recherches et navigation
     Core::WebCapabilities webCapabilities;
     webCapabilities.registerIn(core);
+    // Les activités remplacent les espaces : ce sur quoi on travaille, rangé
+    // et repris tel quel
+    Core::Activities activities(Core::Activities::defaultPath(), {
+        .windows = [&taskManager] { return taskManager.windows(); },
+        .launchApp = [&appLauncher](const QString &id) { appLauncher.launch(id); },
+        .closeWindow = [&taskManager](const QString &id) { taskManager.closeWindow(id); },
+    });
+    activities.registerIn(core);
+    QObject::connect(&taskManager, &TaskManager::windowsChanged, &activities, &Core::Activities::windowsChanged);
     // Les autres programmes : leurs demandes sensibles attendent l'accord de
     // l'utilisateur (PermissionPrompt.qml), une fois ou pour toujours
     Core::PermissionStore permissionStore(Core::PermissionStore::defaultPath());
@@ -473,6 +482,7 @@ int main(int argc, char *argv[])
     AppRemoteSingleton::setInstance(&appRemote);
     AiriRemoteSingleton::setInstance(&airiRemote);
     NashiCoreSingleton::setInstance(&core);
+    ActivitiesSingleton::setInstance(&activities);
     PermissionsSingleton::setInstance(&permissions);
     ReminderListSingleton::setInstance(&reminderList);
     BusyProcessSingleton::setInstance(&busyProcess);

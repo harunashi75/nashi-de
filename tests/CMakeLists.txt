@@ -431,6 +431,11 @@ add_executable(tst_web tst_web.cpp)
 target_link_libraries(tst_web PRIVATE nashi-core nashi-weblogic Qt6::Test)
 add_test(NAME web COMMAND tst_web)
 
+# Les activités, avec un bureau imité
+add_executable(tst_activities tst_activities.cpp)
+target_link_libraries(tst_activities PRIVATE nashi-core Qt6::Test)
+add_test(NAME activities COMMAND tst_activities)
+
 # Permissions de Nashi Core : mémoire, appelant, questions et D-Bus
 add_executable(tst_permissions tst_permissions.cpp)
 target_link_libraries(tst_permissions PRIVATE nashi-core Qt6::Test Qt6::DBus)

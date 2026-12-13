@@ -13,6 +13,7 @@
 // sa propre instance de toute classe constructible par défaut, au lieu
 // d'utiliser celle de main().
 
+#include "core/activities.h"
 #include "core/nashicore.h"
 #include "core/permissions.h"
 #include "homeinfo.h"
@@ -61,6 +62,14 @@ struct NashiCoreSingleton : QmlSingleton<Core::NashiCore>
     QML_FOREIGN(Core::NashiCore)
     QML_SINGLETON
     QML_NAMED_ELEMENT(NashiCore)
+};
+
+struct ActivitiesSingleton : QmlSingleton<Core::Activities>
+{
+    Q_GADGET
+    QML_FOREIGN(Core::Activities)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(Activities)
 };
 
 struct PermissionsSingleton : QmlSingleton<Core::Permissions>

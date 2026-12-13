@@ -76,6 +76,7 @@ NWindow {
             return
         editing = false
         confirming = false
+        search.forceActiveFocus()
     }
 
     function removeNote() {
@@ -95,7 +96,7 @@ NWindow {
         exportDialog.open()
     }
 
-    title: "Nashi Notes"
+    title: editing ? (titleField.text !== "" ? qsTr("%1 — Notes").arg(titleField.text) : qsTr("Notes")) : qsTr("Notes")
     iconSource: "qrc:/nashi/icons/org.nashi.Notes.svg"
     glyphSource: "qrc:/qt/qml/NashiKit/icons/app-notes.svg"
     width: 850
@@ -166,9 +167,10 @@ NWindow {
         // Un appui sur le bouton ne ferme pas : son clic s'en charge
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
 
-        NMenuItem { text: "+ " + qsTr("Nouvelle note"); onTriggered: window.create() }
-        NMenuItem { text: qsTr("Toutes les notes"); onTriggered: window.home() }
+        NMenuItem { text: qsTr("Nouvelle note"); onTriggered: window.create() }
+        NMenuItem { text: qsTr("Toutes les notes"); enabled: window.editing; onTriggered: window.home() }
         NMenuItem { text: qsTr("Exporter la note (.txt)"); enabled: window.editing; onTriggered: window.askExport() }
+        NMenuItem { text: qsTr("Effacer la note"); enabled: window.editing; onTriggered: window.confirming = true }
     }
 
     NDialog {
@@ -210,276 +212,416 @@ NWindow {
         }
     }
 
-    component Muted: Text {
-        textFormat: Text.PlainText
-        color: Theme.mutedTextColor
-        font.pixelSize: Theme.fontCaption
+    // « aujourd'hui, 14:05 », « hier », « 3 mars »
+    function when(ms) {
+        const d = new Date(ms)
+        const now = new Date()
+        const day = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime()
+        const days = Math.round((day(now) - day(d)) / 86400000)
+        if (days === 0)
+            return qsTr("aujourd’hui, %1").arg(Qt.formatTime(d, "HH:mm"))
+        if (days === 1)
+            return qsTr("hier")
+        if (days < 7)
+            return qsTr("il y a %n jour(s)", "", days)
+        return d.getFullYear() === now.getFullYear() ? Qt.formatDate(d, "d MMMM") : Qt.formatDate(d, "d MMMM yyyy")
+    }
+
+    function wordCount(text) {
+        const t = text.trim()
+        return t ? t.split(/\s+/).length : 0
+    }
+
+    // Le clic droit sur une note : son nom, puis ses verbes
+    Popup {
+        id: noteMenu
+
+        property var note: null
+
+        function show(note, x, y, source) {
+            this.note = note
+            const at = source.mapToItem(window.contentItem, x, y)
+            this.x = Math.min(at.x, window.contentItem.width - width - 8)
+            this.y = Math.min(at.y, window.contentItem.height - implicitHeight - 8)
+            open()
+        }
+
+        parent: window.contentItem
+        width: 200
+        padding: 8
+        focus: true
+        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+
+        background: Rectangle {
+            radius: Theme.radiusMenu
+            color: Theme.panelColor
+            border.color: Theme.lineColor
+        }
+
+        contentItem: Column {
+            spacing: 0
+
+            Text {
+                width: parent.width
+                leftPadding: 8
+                rightPadding: 8
+                bottomPadding: 6
+                textFormat: Text.PlainText
+                elide: Text.ElideRight
+                text: noteMenu.note ? (noteMenu.note.title || qsTr("Sans titre")) : ""
+                color: Theme.subtleTextColor
+                font.pixelSize: Theme.fontSmall
+            }
+            NMenuItem {
+                width: parent.width
+                text: qsTr("ouvre")
+                onClicked: { noteMenu.close(); window.openNote(noteMenu.note) }
+            }
+            NMenuItem {
+                width: parent.width
+                text: qsTr("efface")
+                onClicked: {
+                    noteMenu.close()
+                    window.forget(noteMenu.note)
+                }
+            }
+        }
+    }
+
+    // Effacer depuis la liste : sans question, mais rattrapable un instant
+    property var forgotten: null
+
+    function forget(note) {
+        if (!note || !store.remove(note.id))
+            return
+        forgotten = note
+        forgetTimer.restart()
+    }
+
+    function unforget() {
+        if (!forgotten)
+            return
+        store.save("", forgotten.title, forgotten.text)
+        forgotten = null
+    }
+
+    Timer {
+        id: forgetTimer
+        interval: 8000
+        onTriggered: window.forgotten = null
+    }
+
+    Shortcut {
+        sequences: [StandardKey.Undo]
+        enabled: window.shortcutsEnabled && !window.editing && window.forgotten !== null
+        onActivated: window.unforget()
     }
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: window.contentMargin
-        anchors.topMargin: WindowMetrics.ContentTopMargin
-        spacing: 12
+        anchors.leftMargin: window.width < 700 ? 28 : 56
+        anchors.rightMargin: window.width < 700 ? 28 : 56
+        anchors.topMargin: 24
+        anchors.bottomMargin: 18
+        spacing: 0
 
+        // Le fil, en grand : « Notes », puis le titre de la note ouverte
+        Row {
+            Layout.fillWidth: true
+            Layout.bottomMargin: 4
+
+            Text {
+                id: rootCrumb
+
+                textFormat: Text.PlainText
+                text: qsTr("Notes")
+                color: !window.editing ? Theme.textColor
+                    : rootHover.hovered ? Theme.mutedTextColor : Theme.subtleTextColor
+                font.pixelSize: 30
+                font.weight: Font.Light
+                Behavior on color { ColorAnimation { duration: Theme.motionNormal } }
+
+                HoverHandler { id: rootHover; enabled: window.editing; cursorShape: Qt.PointingHandCursor }
+                TapHandler { enabled: window.editing; onTapped: window.home() }
+            }
+            Text {
+                visible: window.editing
+                anchors.baseline: rootCrumb.baseline
+                text: "  ›  "
+                color: Theme.subtleTextColor
+                font.pixelSize: 18
+            }
+            // Le titre de la note : on l'écrit directement dans le fil
+            TextInput {
+                id: titleField
+
+                visible: window.editing
+                anchors.baseline: rootCrumb.baseline
+                width: Math.max(160, Math.min(contentWidth + 8, parent.parent.width - rootCrumb.width - 60))
+                clip: true
+                color: Theme.textColor
+                selectionColor: Theme.withAlpha(Theme.accentColor, 0.35)
+                selectedTextColor: Theme.textColor
+                font.pixelSize: 30
+                font.weight: Font.Light
+                selectByMouse: true
+                Accessible.name: qsTr("Titre")
+                onTextChanged: window.edited()
+                onAccepted: body.forceActiveFocus()
+                KeyNavigation.tab: body
+
+                Text {
+                    visible: titleField.text === ""
+                    text: qsTr("sans titre")
+                    color: Theme.subtleTextColor
+                    font: titleField.font
+                }
+            }
+        }
+
+        // Une phrase : combien de notes, ou l'état de celle qu'on écrit
         Text {
             Layout.fillWidth: true
-            visible: text !== ""
+            Layout.bottomMargin: search.text !== "" && !window.editing ? 6 : 26
             textFormat: Text.PlainText
-            text: window.store.error
-            color: Theme.dangerColor
-            font.pixelSize: Theme.fontSmall
-            wrapMode: Text.Wrap
+            elide: Text.ElideRight
+            color: Theme.mutedTextColor
+            font.pixelSize: Theme.fontBody
+            text: {
+                if (window.store.error !== "")
+                    return window.store.error
+                if (window.editing) {
+                    const state = window.dirty ? qsTr("en cours d’écriture")
+                        : window.noteId !== "" ? qsTr("enregistrée") : qsTr("pas encore écrite")
+                    return state + " · " + qsTr("%n mot(s)", "", window.words)
+                }
+                if (window.results.length === 0 && search.text.trim() === "")
+                    return qsTr("Aucune note. Ctrl+N en commence une.")
+                return qsTr("%n note(s)", "", window.results.length)
+            }
         }
 
-        // Accueil (maquette : #homeView)
-        ColumnLayout {
+        // Taper filtre les notes ; Échap remet tout
+        TextInput {
+            id: search
+
+            Layout.fillWidth: true
+            Layout.bottomMargin: text !== "" ? 12 : 0
+            // Toujours là pour recevoir la frappe, invisible tant qu'elle est vide
+            Layout.preferredHeight: text !== "" ? implicitHeight : 0
+            opacity: text !== "" ? 1 : 0
+            visible: !window.editing
+            focus: !window.editing
+            color: Theme.accentColor
+            font.pixelSize: Theme.fontSmall + 1
+            Accessible.name: qsTr("Rechercher une note")
+            Keys.onEscapePressed: text = ""
+            Keys.onReturnPressed: if (window.results.length > 0) window.openNote(window.results[0])
+            Keys.onDownPressed: list.forceActiveFocus()
+        }
+
+        // Accueil : les notes, en rangées
+        ListView {
+            id: list
+
             Layout.fillWidth: true
             Layout.fillHeight: true
+            Layout.maximumWidth: 840
             visible: !window.editing
-            spacing: 12
+            clip: true
+            leftMargin: 8
+            boundsBehavior: Flickable.StopAtBounds
+            model: window.results
+            keyNavigationEnabled: true
+            ScrollBar.vertical: NScrollBar {}
 
-            RowLayout {
-                spacing: 8
+            delegate: Item {
+                id: row
 
-                NTextField {
-                    id: search
-                    Layout.fillWidth: true
-                    placeholderText: qsTr("Rechercher une note…")
-                    Accessible.name: qsTr("Rechercher une note")
+                required property var modelData
+                required property int index
+                readonly property bool hovered: rowHover.hovered
+
+                width: ListView.view.width - 24
+                height: 48
+
+                activeFocusOnTab: true
+                Accessible.role: Accessible.Button
+                Accessible.name: modelData.title || qsTr("Sans titre")
+                Accessible.onPressAction: window.openNote(modelData)
+                Keys.onReturnPressed: window.openNote(modelData)
+                Keys.onEnterPressed: window.openNote(modelData)
+                Keys.onDeletePressed: window.forget(modelData)
+
+                HoverHandler { id: rowHover }
+                TapHandler { onTapped: window.openNote(row.modelData) }
+                TapHandler {
+                    acceptedButtons: Qt.RightButton
+                    onTapped: eventPoint => noteMenu.show(row.modelData, eventPoint.position.x, eventPoint.position.y, row)
                 }
-                NButton { text: "+ " + qsTr("Nouvelle note"); primary: true; onClicked: window.create() }
-            }
 
-            RowLayout {
-                Layout.leftMargin: 5
-                Layout.rightMargin: 5
-
-                Column {
-                    Layout.fillWidth: true
-                    spacing: 4
-
-                    Text {
-                        text: qsTr("Mes notes")
-                        color: Theme.textColor
-                        font.pixelSize: 27
-                        font.bold: true
-                    }
-                    Muted { text: qsTr("Vos idées, à votre rythme."); font.pixelSize: 13 }
+                Rectangle {
+                    anchors.fill: parent
+                    anchors.leftMargin: -8
+                    anchors.rightMargin: -8
+                    radius: Theme.radiusSmall
+                    color: row.ListView.isCurrentItem && list.activeFocus ? Theme.veilColor : "transparent"
                 }
-                Muted {
-                    Layout.alignment: Qt.AlignBottom
-                    text: qsTr("%n note(s)", "", window.results.length)
+
+                Text {
+                    id: label
+
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: Math.min(implicitWidth, parent.width - info.width - 40)
+                    textFormat: Text.PlainText
+                    elide: Text.ElideRight
+                    text: row.modelData.title || qsTr("Sans titre")
+                    color: row.modelData.title ? Theme.textColor : Theme.mutedTextColor
+                    font.pixelSize: 17
                 }
-            }
 
-            GridView {
-                id: grid
+                // Le début du texte, très pâle, tant qu'il reste de la place
+                Text {
+                    anchors.left: label.right
+                    anchors.leftMargin: 14
+                    anchors.right: info.left
+                    anchors.rightMargin: 24
+                    anchors.baseline: label.baseline
+                    textFormat: Text.PlainText
+                    elide: Text.ElideRight
+                    maximumLineCount: 1
+                    text: row.modelData.text.slice(0, 200).replace(/\s+/g, " ")
+                    color: Theme.subtleTextColor
+                    font.pixelSize: Theme.fontSmall
+                    visible: !row.hovered
+                }
 
-                readonly property int columns: Math.max(1, Math.floor(width / 205))
+                Text {
+                    id: info
 
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                clip: true
-                cellWidth: Math.floor(width / columns)
-                cellHeight: 155
-                boundsBehavior: Flickable.StopAtBounds
-                model: window.results
-                ScrollBar.vertical: NScrollBar {}
+                    anchors.right: parent.right
+                    anchors.baseline: label.baseline
+                    visible: !row.hovered
+                    textFormat: Text.PlainText
+                    text: window.when(row.modelData.updated) + " · " + qsTr("%n mot(s)", "", window.wordCount(row.modelData.text))
+                    color: Theme.subtleTextColor
+                    font.pixelSize: Theme.fontSmall
+                }
 
-                delegate: Item {
-                    id: cell
+                // Au survol : les verbes de la note
+                Row {
+                    anchors.right: parent.right
+                    anchors.baseline: label.baseline
+                    visible: row.hovered
+                    spacing: 18
 
-                    required property var modelData
+                    Repeater {
+                        model: [qsTr("ouvre"), qsTr("efface")]
 
-                    width: grid.cellWidth
-                    height: grid.cellHeight
+                        delegate: Text {
+                            required property string modelData
 
-                    Rectangle {
-                        anchors.fill: parent
-                        anchors.margins: 5
-                        radius: 23
-                        color: cardMouse.containsMouse ? Theme.veilHoverColor : Theme.veilColor
-                        border.width: activeFocus ? 2 : 0
-                        border.color: Theme.accentColor
-
-                        activeFocusOnTab: true
-                        Accessible.role: Accessible.Button
-                        Accessible.name: cell.modelData.title || qsTr("Sans titre")
-                        Accessible.onPressAction: window.openNote(cell.modelData)
-                        Keys.onSpacePressed: window.openNote(cell.modelData)
-                        Keys.onReturnPressed: window.openNote(cell.modelData)
-                        Keys.onEnterPressed: window.openNote(cell.modelData)
-
-                        ColumnLayout {
-                            anchors.fill: parent
-                            anchors.margins: 17
-                            spacing: 9
-
-                            Text {
-                                Layout.fillWidth: true
-                                textFormat: Text.PlainText
-                                text: cell.modelData.title || qsTr("Sans titre")
-                                color: Theme.textColor
-                                font.pixelSize: 16
-                                font.bold: true
-                                elide: Text.ElideRight
+                            text: modelData
+                            color: verbHover.hovered ? Theme.textColor : Theme.mutedTextColor
+                            font.pixelSize: Theme.fontSmall
+                            HoverHandler { id: verbHover; cursorShape: Qt.PointingHandCursor }
+                            TapHandler {
+                                onTapped: modelData === qsTr("efface")
+                                    ? window.forget(row.modelData) : window.openNote(row.modelData)
                             }
-                            Muted {
-                                Layout.fillWidth: true
-                                Layout.fillHeight: true
-                                // Un extrait suffit : la carte n'a que trois lignes
-                                text: cell.modelData.text.slice(0, 300) || qsTr("Note vide")
-                                font.pixelSize: 13
-                                wrapMode: Text.Wrap
-                                maximumLineCount: 3
-                                elide: Text.ElideRight
-                                clip: true
-                            }
-                            Muted { text: Qt.formatDate(new Date(cell.modelData.updated), "yyyy-MM-dd") }
-                        }
-
-                        MouseArea {
-                            id: cardMouse
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: window.openNote(cell.modelData)
                         }
                     }
                 }
+            }
 
-                Muted {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    y: 35
-                    visible: grid.count === 0
-                    text: search.text.trim() ? qsTr("Aucune note trouvée.") : qsTr("Créez votre première note.")
-                    font.pixelSize: 13
-                }
+            Text {
+                anchors.horizontalCenter: parent.horizontalCenter
+                y: 20
+                visible: list.count === 0 && search.text.trim() !== ""
+                text: qsTr("Rien ne correspond.")
+                color: Theme.mutedTextColor
+                font.pixelSize: 13
             }
         }
 
-        // Éditeur (maquette : .notes-editor)
-        ColumnLayout {
+        // Une note : le texte seul, en colonne de lecture
+        Flickable {
+            id: paper
+
             Layout.fillWidth: true
             Layout.fillHeight: true
             visible: window.editing
-            spacing: 10
+            clip: true
+            boundsBehavior: Flickable.StopAtBounds
+            ScrollBar.vertical: NScrollBar {}
 
-            RowLayout {
-                spacing: 8
+            TextArea.flickable: TextArea {
+                id: body
 
-                NButton { text: "← " + qsTr("Notes"); onClicked: window.home() }
-                Item { Layout.fillWidth: true }
-                NButton { text: "↓"; Accessible.name: qsTr("Exporter"); onClicked: window.askExport() }
-                NButton { text: qsTr("Supprimer"); onClicked: window.confirming = true }
+                leftPadding: 0
+                rightPadding: Math.max(10, paper.width - 680)
+                topPadding: 0
+                bottomPadding: 40
+                background: null
+                textFormat: TextEdit.PlainText
+                wrapMode: TextEdit.Wrap
+                placeholderText: qsTr("Écris ici…")
+                placeholderTextColor: Theme.subtleTextColor
+                color: Theme.textColor
+                selectionColor: Theme.withAlpha(Theme.accentColor, 0.35)
+                selectedTextColor: Theme.textColor
+                selectByMouse: true
+                font.pixelSize: 16
+                Accessible.name: qsTr("Contenu de la note")
+                onTextChanged: window.edited()
             }
+        }
 
-            Rectangle {
-                Layout.fillWidth: true
-                implicitHeight: 62
-                visible: window.confirming
-                radius: 18
-                color: Theme.veilColor
+        // Effacer la note ouverte : une phrase, deux mots
+        Row {
+            Layout.topMargin: 10
+            visible: window.editing && window.confirming
+            spacing: 18
 
-                RowLayout {
-                    anchors.fill: parent
-                    anchors.margins: 12
-                    spacing: 8
-
-                    Text {
-                        Layout.fillWidth: true
-                        text: qsTr("Supprimer cette note ?")
-                        color: Theme.textColor
-                        font.pixelSize: 13
-                        elide: Text.ElideRight
-                    }
-                    NButton { text: qsTr("Annuler"); onClicked: window.confirming = false }
-                    NButton { text: qsTr("Supprimer"); primary: true; onClicked: window.removeNote() }
-                }
+            Text {
+                text: qsTr("Effacer cette note ?")
+                color: Theme.textColor
+                font.pixelSize: Theme.fontSmall
             }
+            Repeater {
+                model: [qsTr("efface"), qsTr("garde")]
 
-            Rectangle {
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                radius: 24
-                color: Theme.veilColor
+                delegate: Text {
+                    required property string modelData
 
-                ColumnLayout {
-                    anchors.fill: parent
-                    anchors.margins: 18
-                    spacing: 8
-
-                    TextField {
-                        id: titleField
-
-                        Layout.fillWidth: true
-                        padding: 0
-                        background: null
-                        placeholderText: qsTr("Titre de la note")
-                        placeholderTextColor: Theme.mutedTextColor
-                        color: Theme.textColor
-                        selectionColor: Theme.accentColor
-                        selectedTextColor: Theme.inkColor
-                        font.pixelSize: 24
-                        font.weight: Font.DemiBold
-                        Accessible.name: qsTr("Titre")
-                        onTextChanged: window.edited()
-                        onAccepted: body.forceActiveFocus()
-                        KeyNavigation.tab: body
-                    }
-
-                    Rectangle {
-                        Layout.fillWidth: true
-                        implicitHeight: 1
-                        color: Theme.borderColor
-                    }
-
-                    Flickable {
-                        id: paper
-
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
-                        clip: true
-                        boundsBehavior: Flickable.StopAtBounds
-                        ScrollBar.vertical: NScrollBar {}
-
-                        TextArea.flickable: TextArea {
-                            id: body
-
-                            padding: 0
-                            topPadding: 4
-                            rightPadding: 10
-                            background: null
-                            textFormat: TextEdit.PlainText
-                            wrapMode: TextEdit.Wrap
-                            placeholderText: qsTr("Écrivez ici…")
-                            placeholderTextColor: Theme.mutedTextColor
-                            color: Theme.textColor
-                            selectionColor: Theme.accentColor
-                            selectedTextColor: Theme.inkColor
-                            selectByMouse: true
-                            font.pixelSize: 15
-                            Accessible.name: qsTr("Contenu de la note")
-                            onTextChanged: window.edited()
-                        }
+                    text: modelData
+                    color: confirmHover.hovered ? Theme.textColor : Theme.mutedTextColor
+                    font.pixelSize: Theme.fontSmall
+                    HoverHandler { id: confirmHover; cursorShape: Qt.PointingHandCursor }
+                    TapHandler {
+                        onTapped: modelData === qsTr("garde") ? window.confirming = false : window.removeNote()
                     }
                 }
             }
+        }
 
-            RowLayout {
-                Layout.leftMargin: 5
-                Layout.rightMargin: 5
+        // Une note effacée depuis la liste : on peut la rattraper
+        Row {
+            Layout.topMargin: 10
+            visible: !window.editing && window.forgotten !== null
+            spacing: 18
 
-                Muted {
-                    Layout.fillWidth: true
-                    text: window.dirty ? qsTr("Modifications en cours…")
-                        : window.noteId !== "" ? qsTr("Enregistré localement") : qsTr("Sauvegarde locale")
-                }
-                Muted {
-                    text: qsTr("%n mot(s)", "", window.words) + " · "
-                        + qsTr("%n caractère(s)", "", body.length)
-                }
+            Text {
+                text: qsTr("« %1 » est effacée.").arg(window.forgotten ? (window.forgotten.title || qsTr("Sans titre")) : "")
+                color: Theme.mutedTextColor
+                font.pixelSize: Theme.fontSmall
+            }
+            Text {
+                text: qsTr("rattrape")
+                color: undoHover.hovered ? Theme.textColor : Theme.accentColor
+                font.pixelSize: Theme.fontSmall
+                HoverHandler { id: undoHover; cursorShape: Qt.PointingHandCursor }
+                TapHandler { onTapped: window.unforget() }
             }
         }
     }

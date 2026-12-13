@@ -6,6 +6,15 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Apps in Calme, step 6: Notes.** No cards, no buttons. "Notes" in large
+  light letters, one sentence ("3 notes"), then one row per note: its title,
+  the start of its text very pale, and on the right when it changed and how
+  many words. Hovering a row gives its verbs, open and delete; typing filters,
+  Enter opens the first. Deleting from the list asks nothing and can be
+  undone for a few seconds (Ctrl+Z or "undo"). An open note is written
+  straight into the trail ("Notes › Trip to Tokyo") above a plain reading
+  column, with its state and word count in one line. Export and delete are
+  under "menu".
 - **Apps in Calme, step 6: the Editor.** No tabs, no side panel, no status
   bar: the text sits alone on the paper. At the top, in the middle, one line
   says "budget.py · its folder · saved" (or "modified", "never saved", and

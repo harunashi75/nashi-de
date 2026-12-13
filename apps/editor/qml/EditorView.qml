@@ -5,9 +5,11 @@ import QtQuick.Controls
 import NashiKit
 import NashiEditor
 
-// Un document ouvert : numéros de ligne, texte coloré (maquette :
-// .ed-surface, .ed-gutter, .ed-codewrap). Chaque onglet garde ainsi
-// son historique d'annulation, son curseur et son défilement.
+// Un document ouvert, posé sur le papier (maquette Calme : .code, .ln). Les
+// numéros de ligne ne se montrent que sous le pointeur, sauf celui de la
+// ligne courante ; la ligne courante porte un voile léger sur toute sa
+// largeur. Chaque document garde son historique d'annulation, son curseur et
+// son défilement.
 Rectangle {
     id: view
 
@@ -22,7 +24,7 @@ Rectangle {
     property double diskTime: -1
     // "" ou "changed" / "deleted" : le fichier a bougé sur le disque
     property string conflict: ""
-    property int fontSize: 13
+    property int fontSize: 14
     property bool wrap: false
     property bool showMinimap: false
 
@@ -33,6 +35,34 @@ Rectangle {
     readonly property var position: backend.lineInfo(edit.textDocument, edit.cursorPosition)
     // Au-delà, pas de coloration pour rester fluide
     readonly property bool large: edit.length > 2000000
+    readonly property bool hovered: hover.hovered
+
+    // Clic droit sur une ligne : la fenêtre montre « ligne N » et ses verbes
+    signal lineMenuRequested(int line, real x, real y)
+
+    // Le texte de la ligne n, sans son retour
+    function lineText(n) {
+        const start = backend.lineStart(edit.textDocument, n)
+        const count = backend.blockCount(edit.textDocument)
+        const end = n < count ? backend.lineStart(edit.textDocument, n + 1) - 1 : edit.length
+        return edit.getText(start, end)
+    }
+
+    function copyLine(n) {
+        const start = edit.selectionStart, end = edit.selectionEnd, cursor = edit.cursorPosition
+        const first = backend.lineStart(edit.textDocument, n)
+        edit.select(first, first + lineText(n).length)
+        edit.copy()
+        if (start !== end)
+            edit.select(start, end)
+        else
+            edit.cursorPosition = cursor
+    }
+
+    function commentLine(n) {
+        edit.cursorPosition = backend.lineStart(edit.textDocument, n)
+        toggleComment()
+    }
 
     // Renvoie un message d'erreur, vide si réussi
     function load(filePath) {
@@ -111,10 +141,12 @@ Rectangle {
     }
 
     // Ctrl+/ : commente ou décommente les lignes sélectionnées
+    readonly property var commentTokens: ({ "C / C++": "//", "JavaScript": "//", "QML": "//", "Rust": "//",
+        "Python": "#", "Shell": "#", "CMake": "#", "Configuration": "#" })
+    readonly property bool canComment: commentTokens[language] !== undefined
+
     function toggleComment() {
-        const tokens = { "C / C++": "//", "JavaScript": "//", "QML": "//", "Rust": "//",
-            "Python": "#", "Shell": "#", "CMake": "#", "Configuration": "#" }
-        const token = tokens[language]
+        const token = commentTokens[language]
         if (!token)
             return
         const range = backend.toggleComment(edit.textDocument, edit.selectionStart, edit.selectionEnd, token)
@@ -158,6 +190,18 @@ Rectangle {
     color: "transparent"
     clip: true
 
+    HoverHandler { id: hover }
+
+    // Ligne courante : un voile léger, numéro compris (maquette : .ln.cur)
+    Rectangle {
+        x: 0
+        y: edit.cursorRectangle.y - flick.contentY
+        width: parent.width
+        height: edit.cursorRectangle.height
+        visible: edit.selectionStart === edit.selectionEnd
+        color: Theme.withAlpha(Theme.textColor, Theme.darkMode ? 0.045 : 0.05)
+    }
+
     CodeHighlighter {
         document: edit.textDocument
         language: view.language
@@ -165,13 +209,14 @@ Rectangle {
         enabled: !view.large
     }
 
-    // Numéros de ligne (maquette : .ed-gutter)
+    // Numéros de ligne, transparents tant que le pointeur n'est pas sur le
+    // texte (maquette : .ln i)
     Item {
         id: gutter
 
         readonly property int digits: Math.max(2, String(edit.length >= 0 ? view.backend.blockCount(edit.textDocument) : 0).length)
 
-        width: digits * numberMetrics.advanceWidth + 26
+        width: Math.max(70, digits * numberMetrics.advanceWidth + 30)
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         clip: true
@@ -192,14 +237,16 @@ Rectangle {
                 required property var modelData
 
                 x: 0
-                width: gutter.width - 12
+                width: gutter.width - 22
                 y: modelData.y + edit.topPadding - flick.contentY
                 height: modelData.height
                 horizontalAlignment: Text.AlignRight
                 verticalAlignment: Text.AlignTop
                 text: modelData.number
                 font: edit.font
-                color: modelData.number === view.position.line ? Theme.textColor : Theme.subtleTextColor
+                color: modelData.number === view.position.line ? Theme.mutedTextColor
+                    : view.hovered ? Theme.subtleTextColor : "transparent"
+                Behavior on color { ColorAnimation { duration: Theme.motionNormal } }
             }
         }
     }
@@ -284,7 +331,7 @@ Rectangle {
         TextArea.flickable: TextArea {
             id: edit
 
-            topPadding: 14
+            topPadding: 20
             bottomPadding: 14
             leftPadding: 4
             rightPadding: 16
@@ -302,15 +349,12 @@ Rectangle {
             Accessible.name: qsTr("Texte de %1").arg(view.name)
             Keys.onPressed: event => view.handleKey(event)
 
-            // Ligne courante, sous le texte
-            Rectangle {
-                z: -1
-                x: 0
-                y: edit.cursorRectangle.y
-                width: Math.max(edit.width, flick.width)
-                height: edit.cursorRectangle.height
-                visible: edit.selectionStart === edit.selectionEnd
-                color: Theme.withAlpha(Theme.textColor, Theme.darkMode ? 0.05 : 0.06)
+            // Pas le menu de Qt : la ligne et ses verbes
+            ContextMenu.menu: null
+            ContextMenu.onRequested: position => {
+                const line = view.backend.lineInfo(edit.textDocument, edit.positionAt(position.x, position.y)).line
+                const at = edit.mapToItem(view, position.x, position.y)
+                view.lineMenuRequested(line, at.x, at.y)
             }
         }
     }

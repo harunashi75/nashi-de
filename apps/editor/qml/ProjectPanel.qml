@@ -6,8 +6,9 @@ import QtQuick.Layouts
 import NashiKit
 import NashiEditor
 
-// Explorateur de projet (maquette : .ed-project). Avec un dossier :
-// son arborescence ; sans dossier : les fichiers ouverts.
+// Le dossier à côté du texte, en Calme : des noms, sans icônes ni pastilles ;
+// celui qu'on lit à l'encre, les autres pâles. Avec un dossier : son
+// arborescence ; sans dossier : les fichiers ouverts.
 Rectangle {
     id: panel
 
@@ -81,7 +82,6 @@ Rectangle {
         id: entry
 
         property string label
-        property string glyph
         property int depth: 0
         property bool current: false
         property bool marked: false
@@ -104,37 +104,31 @@ Rectangle {
                 visible: entry.inTree
                 Layout.preferredWidth: 8
                 text: entry.chevron
-                color: Theme.mutedTextColor
+                color: Theme.subtleTextColor
                 font.pixelSize: 10
-            }
-            NIcon {
-                source: "qrc:/qt/qml/NashiKit/icons/" + entry.glyph + ".svg"
-                tint: Theme.accentTextColor
-                size: 15
             }
             Text {
                 Layout.fillWidth: true
                 textFormat: Text.PlainText
                 text: entry.label
                 elide: Text.ElideRight
-                color: Theme.textColor
+                color: entry.current || entry.hovered ? Theme.textColor : Theme.mutedTextColor
                 font.pixelSize: 13
-                font.weight: entry.current ? Font.DemiBold : Font.Normal
+                Behavior on color { ColorAnimation { duration: Theme.motionFast } }
             }
             Text {
                 visible: entry.marked
-                text: "●"
-                color: Theme.accentTextColor
-                font.pixelSize: 9
+                text: "•"
+                color: Theme.mutedTextColor
+                font.pixelSize: 12
             }
         }
 
         background: Rectangle {
-            radius: 9
-            color: entry.current ? Theme.accentSoftColor
-                : entry.hovered ? Theme.surfaceColor : "transparent"
-            border.width: entry.visualFocus ? 2 : 0
-            border.color: Theme.accentTextColor
+            radius: 6
+            color: entry.current ? Theme.withAlpha(Theme.textColor, 0.045) : "transparent"
+            border.width: entry.visualFocus ? 1 : 0
+            border.color: Theme.lineColor
         }
     }
 
@@ -155,11 +149,10 @@ Rectangle {
             Text {
                 Layout.fillWidth: true
                 textFormat: Text.PlainText
-                text: panel.root === "" ? qsTr("EXPLORATEUR") : panel.backend.fileName(panel.root).toUpperCase() || "/"
+                text: panel.root === "" ? qsTr("aucun dossier") : panel.backend.fileName(panel.root) || "/"
                 elide: Text.ElideRight
-                color: Theme.mutedTextColor
+                color: Theme.subtleTextColor
                 font.pixelSize: Theme.fontSmall
-                font.weight: Font.DemiBold
                 ToolTip.visible: panel.root !== "" && titleMouse.containsMouse
                 ToolTip.text: panel.backend.displayPath(panel.root)
 
@@ -170,41 +163,34 @@ Rectangle {
                     acceptedButtons: Qt.NoButton
                 }
             }
-            ToolButton {
+            Text {
                 visible: panel.root !== ""
                 opacity: parent.actions
-                text: "⟳"
-                font.pixelSize: 14
-                implicitWidth: 28
-                implicitHeight: 28
+                text: qsTr("relis")
+                color: relireMouse.containsMouse ? Theme.textColor : Theme.subtleTextColor
+                font.pixelSize: Theme.fontSmall
+                Accessible.role: Accessible.Button
                 Accessible.name: qsTr("Relire le dossier")
-                ToolTip.visible: hovered
-                ToolTip.text: qsTr("Relire le dossier")
-                onClicked: panel.refresh()
-                contentItem: Text { text: parent.text; color: Theme.mutedTextColor; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; font: parent.font }
-                background: Rectangle { radius: 10; color: parent.hovered ? Theme.surfaceHoverColor : "transparent" }
+                MouseArea { id: relireMouse; anchors.fill: parent; anchors.margins: -5; hoverEnabled: true; onClicked: panel.refresh() }
             }
-            ToolButton {
+            Text {
+                Layout.leftMargin: 12
+                Layout.rightMargin: 6
                 visible: panel.root !== ""
                 opacity: parent.actions
-                text: qsTr("×")
-                font.pixelSize: 15
-                implicitWidth: 28
-                implicitHeight: 28
+                text: qsTr("ferme")
+                color: fermerMouse.containsMouse ? Theme.textColor : Theme.subtleTextColor
+                font.pixelSize: Theme.fontSmall
+                Accessible.role: Accessible.Button
                 Accessible.name: qsTr("Fermer le dossier")
-                ToolTip.visible: hovered
-                ToolTip.text: qsTr("Fermer le dossier")
-                onClicked: panel.closeFolder()
-                contentItem: Text { text: parent.text; color: Theme.mutedTextColor; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; font: parent.font }
-                background: Rectangle { radius: 10; color: parent.hovered ? Theme.surfaceHoverColor : "transparent" }
+                MouseArea { id: fermerMouse; anchors.fill: parent; anchors.margins: -5; hoverEnabled: true; onClicked: panel.closeFolder() }
             }
         }
 
         Entry {
             Layout.fillWidth: true
             visible: panel.root === ""
-            label: qsTr("+ Ouvrir un dossier")
-            glyph: "place-folder"
+            label: qsTr("ouvre un dossier…")
             onClicked: panel.chooseFolder()
         }
 
@@ -212,10 +198,9 @@ Rectangle {
             Layout.leftMargin: 4
             Layout.topMargin: 6
             visible: panel.root === ""
-            text: qsTr("FICHIERS OUVERTS")
+            text: qsTr("ouverts")
             color: Theme.subtleTextColor
-            font.pixelSize: Theme.fontCaption
-            font.weight: Font.DemiBold
+            font.pixelSize: Theme.fontSmall
         }
 
         // Fichiers ouverts
@@ -234,7 +219,6 @@ Rectangle {
                 required property int index
 
                 label: modelData.name
-                glyph: "file-text"
                 current: index === panel.currentDocument
                 marked: modelData.dirty
                 ToolTip.visible: hovered && modelData.path !== ""
@@ -262,7 +246,6 @@ Rectangle {
 
                 label: modelData.name
                 depth: modelData.depth
-                glyph: modelData.isDir ? "place-folder" : "file-text"
                 chevron: modelData.isDir ? (modelData.expanded ? "▾" : "▸") : ""
                 inTree: true
                 current: !modelData.isDir && modelData.path === panel.currentPath
@@ -273,7 +256,7 @@ Rectangle {
                 anchors.horizontalCenter: parent.horizontalCenter
                 y: 12
                 visible: tree.count === 0
-                text: qsTr("Dossier vide")
+                text: qsTr("rien ici")
                 color: Theme.mutedTextColor
                 font.pixelSize: Theme.fontSmall
             }

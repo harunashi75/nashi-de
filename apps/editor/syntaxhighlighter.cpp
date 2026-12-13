@@ -33,18 +33,19 @@ SyntaxHighlighter::SyntaxHighlighter(QTextDocument *document)
 
 QColor SyntaxHighlighter::color(Kind kind, bool dark)
 {
+    // Calme : les mots du langage en lilas (la lumière), les chaînes et les
+    // nombres chauds, les commentaires pâles et penchés ; le reste à l'encre
     switch (kind) {
     case Keyword:
     case Heading:
-        return QColor(dark ? "#c5a5ff" : "#7446a5");
-    case String:
-        return QColor(dark ? "#a8d6a1" : "#28723b");
-    case Number:
-        return QColor(dark ? "#f2bd8e" : "#a24c14");
-    case Comment:
-        return QColor(dark ? "#929aaf" : "#6b7180");
     case Tag:
-        return QColor(dark ? "#8fc9ed" : "#176a9b");
+        return QColor(dark ? "#b7a8ff" : "#6c55d9");
+    case String:
+        return QColor(dark ? "#e6b980" : "#b8752a");
+    case Number:
+        return QColor(dark ? "#d8c4a4" : "#8f6a3c");
+    case Comment:
+        return QColor(dark ? "#6a6863" : "#a19e97");
     case Emphasis:
         break;
     }
@@ -78,6 +79,8 @@ void SyntaxHighlighter::updateFormats()
             format.setForeground(c);
         if (kind == Heading || kind == Emphasis)
             format.setFontWeight(QFont::Bold);
+        if (kind == Comment)
+            format.setFontItalic(true);
         m_formats[kind] = format;
     }
 }

@@ -6,6 +6,18 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Apps in Calme, step 6: the Editor.** No tabs, no side panel, no status
+  bar: the text sits alone on the paper. At the top, in the middle, one line
+  says "budget.py · its folder · saved" (or "modified", "never saved", and
+  how many files are open); touching it lists the open files and those of
+  the folder (Ctrl+P). Line numbers stay hidden until the pointer is over
+  the text, except the current line's, and the current line carries a light
+  veil across its whole width. Keywords are lilac, strings warm, comments
+  pale and slanted. Right-click names the line ("line 12") then gives its
+  verbs: copy the line, comment, paste. Find and replace is a line at the
+  bottom; the line, column and language show in a corner under the pointer.
+  The folder alongside is still there, under "menu" or Ctrl+B, now plain
+  names without icons.
 - **Apps in Calme, step 6: the Web.** The floating buttons over the page are
   gone. At the top, in the middle, a pale line says where you are
   ("youtube.com · the title"); touch it, or press Ctrl+L, and it becomes the

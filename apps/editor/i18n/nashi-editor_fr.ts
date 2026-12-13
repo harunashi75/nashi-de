@@ -4,11 +4,19 @@
 <context>
     <name>Main</name>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="235"/>
+        <location filename="../qml/Main.qml" line="238"/>
         <source>%n occurrence(s) remplacée(s).</source>
         <translation>
             <numerusform>%n occurrence remplacée.</numerusform>
             <numerusform>%n occurrences remplacées.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/Main.qml" line="446"/>
+        <source>%n ouvert(s)</source>
+        <translation>
+            <numerusform>%n ouvert</numerusform>
+            <numerusform>%n ouverts</numerusform>
         </translation>
     </message>
 </context>

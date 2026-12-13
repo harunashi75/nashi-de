@@ -259,6 +259,41 @@ QList<Activities::Item> Activities::snapshot() const
     return items;
 }
 
+Activities::Item Activities::itemFor(const QString &internalId) const
+{
+    for (const QVariant &entry : m_sources.windows()) {
+        const QVariantMap window = entry.toMap();
+        if (window.value(u"internalId"_s).toString() != internalId)
+            continue;
+        QString app = window.value(u"desktopFileName"_s).toString();
+        if (app.isEmpty())
+            app = window.value(u"resourceClass"_s).toString();
+        if (app.isEmpty() || app.startsWith("nashi-desktop"_L1) || app == "org.nashi.desktop"_L1)
+            return {};
+        // Nashi Web : la page au premier plan
+        if (app == Web) {
+            for (const QVariant &candidate : m_sources.pages()) {
+                const QVariantMap page = candidate.toMap();
+                if (page.value(u"active"_s).toBool())
+                    return { u"web"_s, Web, page.value(u"title"_s).toString(), {}, {}, page.value(u"url"_s).toString() };
+            }
+            return {};
+        }
+        Item item { u"app"_s, app, window.value(u"title"_s).toString(), {}, {}, {} };
+        if (app.startsWith("org.nashi."_L1)) {
+            const Process process = m_sources.process(window.value(u"pid"_s).toLongLong());
+            if (!process.argv.isEmpty()) {
+                item.program = process.argv.first();
+                item.arguments = process.argv.mid(1);
+                if (app == Terminal && !process.childDirectory.isEmpty())
+                    item.arguments = { u"--workdir"_s, process.childDirectory };
+            }
+        }
+        return item;
+    }
+    return {};
+}
+
 QStringList Activities::matching(const QString &text) const
 {
     const QString wanted = IntentEngine::fold(text.simplified());

@@ -44,6 +44,13 @@ nothing is on screen.
   notification text or what you type; it stays on the computer, is erased
   after 90 days, pauses with "don't remember anything" and forgets with
   "forget the last hour";
+- **objects and verbs**: "this" is what you have in front of you — the file
+  open in the window you just used, the Nashi Web page, else what you just
+  downloaded or copied. Typing "this" shows it and only the verbs that fit:
+  "compress this", "send this to lea@example.com", "print this", "rename this
+  to budget" (the extension stays), "move this to Documents", "where is this",
+  "note this", "trash this" (after a yes). Renaming, moving and the trash undo
+  with "undo";
 - **a control only while you need it**: volume, brightness and the microphone
   show one slider in the middle of the screen, then fade;
 - **Nashi Spatial** (on by default, can be turned off in Settings › Windows): windows become

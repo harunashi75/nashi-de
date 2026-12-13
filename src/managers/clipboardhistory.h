@@ -20,6 +20,8 @@ public:
     bool available() const;
     bool paused() const;
     void setPaused(bool paused);
+    // Le dernier texte copié, en entier (vide s'il n'y en a pas)
+    QString latest() const { return m_entries.isEmpty() ? QString() : m_entries.first().text; }
 
     Q_INVOKABLE void restore(int id);
     Q_INVOKABLE void remove(int id);

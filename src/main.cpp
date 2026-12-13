@@ -2,6 +2,7 @@
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
 #include <QIcon>
+#include <QDesktopServices>
 #include <QProcess>
 #include <QDBusConnection>
 #include <QDir>
@@ -43,6 +44,7 @@
 #include "core/webcapabilities.h"
 #include "core/activities.h"
 #include "core/memory.h"
+#include "core/objects.h"
 #include "desktopcapabilities.h"
 #include "devicecapabilities.h"
 #include "udisksclient.h"
@@ -420,6 +422,47 @@ int main(int argc, char *argv[])
 
     ClipboardHistory clipboardHistory(nashiSession, &app);
     ShortcutManager shortcutManager(clipboardHistory.available());
+    // Les objets et les verbes : « ça », c'est la dernière chose qu'on avait
+    // devant soi (fichier de la fenêtre au premier plan, page de Nashi Web,
+    // téléchargement récent ou texte copié). « compresse ça », « range ça
+    // dans Documents »…
+    QString lastActiveWindow;
+    QObject::connect(&taskManager, &TaskManager::windowsChanged, &app, [&taskManager, &lastActiveWindow] {
+        for (const QVariant &entry : taskManager.windows()) {
+            const QVariantMap window = entry.toMap();
+            if (!window.value(QStringLiteral("active")).toBool())
+                continue;
+            const QString app = window.value(QStringLiteral("desktopFileName")).toString();
+            // La barre et le bureau ne sont pas « ça »
+            if (!app.startsWith(QLatin1String("nashi-desktop")) && app != QLatin1String("org.nashi.desktop"))
+                lastActiveWindow = window.value(QStringLiteral("internalId")).toString();
+        }
+    });
+    Core::Objects objects({
+        .active = [&activities, &lastActiveWindow] {
+            return lastActiveWindow.isEmpty() ? Core::Activities::Item {} : activities.itemFor(lastActiveWindow);
+        },
+        .recentDownload = [&memory] {
+            const QDateTime since = QDateTime::currentDateTime().addSecs(-15 * 60);
+            const QList<Core::Memory::Entry> &entries = memory.entries();
+            for (auto it = entries.crbegin(); it != entries.crend(); ++it) {
+                if (it->kind == QLatin1String("download") && it->last >= since)
+                    return it->target;
+            }
+            return QString();
+        },
+        .clipboard = [&clipboardHistory] { return clipboardHistory.latest(); },
+        .appName = [](const QString &id) {
+            const KService::Ptr service = KService::serviceByDesktopName(id);
+            return service ? service->name() : id;
+        },
+        .run = [](const QString &program, const QStringList &arguments) {
+            return QProcess::startDetached(program, arguments);
+        },
+        .copyText = [&appLauncher](const QString &text) { appLauncher.copyText(text); },
+        .openPath = [](const QString &path) { return QDesktopServices::openUrl(QUrl::fromLocalFile(path)); },
+    });
+    objects.registerIn(core);
     // Réglages de Spatial, depuis un raccourci ou un menu
     const auto spatialMessage = [&notificationManager](const QString &message) {
         notificationManager.addNotification(QStringLiteral("Nashi"), QStringLiteral("Nashi Spatial"),

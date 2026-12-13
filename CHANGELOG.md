@@ -26,6 +26,16 @@ What changed in each version of Nashi OS. The version number is set in
   entries older than 90 days are erased. "don't remember anything" pauses it
   (the top edge says so), "resume memory" turns it back on, "forget the last
   hour / today / everything" erases after a yes.
+- **Objects and verbs** (Calme, step 4). In the line, "this" (« ça ») is what
+  you have in front of you: the file open in the last window you used (Nashi
+  apps, the terminal's folder), the Nashi Web page, else a download from the
+  last 15 minutes or the last copied text. Typing "this" shows it and only the
+  verbs that fit it: compress, send (by email, with an optional address),
+  print, copy the path or address, rename (keeping the extension), move to a
+  folder ("move this to Documents"), show in its folder, make a note, search
+  the web for a text, move to the trash after a yes. Rename, move and trash
+  undo with "undo". Each row keeps the thing it was shown for, so it cannot
+  change between the question and the yes.
 - **Login, lock, boot and welcome in Calme**, with a calm, living Airi: a
   breathing light with two eyes that blinks, follows the pointer, looks down
   at the line while you type, sulks at a wrong password and smiles when you

@@ -68,6 +68,35 @@ private slots:
         QTest::newRow("pause") << u"ne retiens rien"_s << u"memory.pause:"_s;
         QTest::newRow("reprendre la mémoire") << u"reprends la mémoire"_s << u"memory.resume:"_s;
         QTest::newRow("mémoire vive") << u"mémoire"_s << u"system:"_s;
+        // Les objets : « ça »
+        QTest::newRow("ça") << u"ça"_s << u"object.show:"_s;
+        QTest::newRow("c'est quoi ça") << u"c'est quoi ça"_s << u"object.show:"_s;
+        QTest::newRow("ça va n'est pas un objet") << u"ça va"_s << QString();
+        QTest::newRow("compresser") << u"compresse ça"_s << u"object.compress:"_s;
+        QTest::newRow("compresser-le") << u"compresse-le"_s << u"object.compress:"_s;
+        QTest::newRow("envoyer à") << u"envoie ça à lea@exemple.fr"_s << u"object.send:lea@exemple.fr"_s;
+        QTest::newRow("envoyer") << u"envoie ça"_s << u"object.send:"_s;
+        QTest::newRow("imprimer") << u"imprime ce fichier"_s << u"object.print:"_s;
+        QTest::newRow("copier") << u"copie le chemin de ça"_s << u"object.copy:"_s;
+        QTest::newRow("renommer ça") << u"renomme ça en Budget 2027"_s << u"object.rename:Budget 2027"_s;
+        QTest::newRow("renommer-le") << u"renomme-le en Thèse"_s << u"object.rename:Thèse"_s;
+        QTest::newRow("renommer sans nom") << u"renomme ça"_s << u"object.rename:"_s;
+        QTest::newRow("ranger") << u"range ça dans Documents"_s << u"object.move:Documents"_s;
+        QTest::newRow("ranger mes photos") << u"range ça dans mes Photos"_s << u"object.move:Photos"_s;
+        QTest::newRow("corbeille") << u"mets ça à la corbeille"_s << u"object.trash:"_s;
+        QTest::newRow("corbeille, pas un dossier") << u"mets ça dans la corbeille"_s << u"object.trash:"_s;
+        QTest::newRow("supprimer") << u"supprime ce fichier"_s << u"object.trash:"_s;
+        QTest::newRow("où est") << u"où est ça ?"_s << u"object.reveal:"_s;
+        QTest::newRow("son dossier") << u"montre ça dans son dossier"_s << u"object.reveal:"_s;
+        QTest::newRow("noter") << u"note ça"_s << u"object.note:"_s;
+        QTest::newRow("chercher") << u"cherche ça sur le web"_s << u"object.search:"_s;
+        QTest::newRow("ranger l'activité reste") << u"range"_s << u"activity.leave:"_s;
+        QTest::newRow("objet anglais") << u"compress this"_s << u"object.compress:"_s;
+        QTest::newRow("envoyer anglais") << u"send it to bob@example.com"_s << u"object.send:bob@example.com"_s;
+        QTest::newRow("renommer anglais") << u"rename this to report"_s << u"object.rename:report"_s;
+        QTest::newRow("ranger anglais") << u"move this to Documents"_s << u"object.move:Documents"_s;
+        QTest::newRow("corbeille anglais") << u"trash this"_s << u"object.trash:"_s;
+        QTest::newRow("c'est quoi anglais") << u"what's this"_s << u"object.show:"_s;
         QTest::newRow("plus d'espaces") << u"nouvel espace Lecture"_s << QString();
         QTest::newRow("page") << u"page 3"_s << u"pdfpage:3"_s;
         QTest::newRow("page collée") << u"Page12"_s << u"pdfpage:12"_s;
@@ -182,6 +211,8 @@ private slots:
         QTest::newRow("détresse, anglais") << u"I want to die"_s << u"talk.crisis:"_s;
         QTest::newRow("recherche, pas détresse") << u"cherche suicide squad"_s << u"files.find:suicide squad"_s;
         QTest::newRow("pas compris") << u"que penses-tu de la pluie"_s << QString();
+        QTest::newRow("note normale") << u"ajoute une note acheter du pain"_s << u"note.add:acheter du pain"_s;
+        QTest::newRow("recherche normale") << u"cherche chats sur le web"_s << u"web.search:chats"_s;
         QTest::newRow("commande shell") << u"rm -rf ~"_s << QString();
         QTest::newRow("trop long") << QString(u"ouvre "_s + QString(300, u'a')) << QString();
     }

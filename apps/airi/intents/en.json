@@ -2,7 +2,8 @@
  "words": {
   "enopen": "open|launch|start|run",
   "enset": "set|turn|put|switch",
-  "enfind": "find|look for|search for"
+  "enfind": "find|look for|search for",
+  "enit": "this|that|it|this file|this document|this folder|this image|this photo|this page|this link|this pdf|this text|this site"
  },
  "vocabulary": [
   "memory",
@@ -217,6 +218,65 @@
    "kind": "memory.find",
    "pattern": "what was (?:the|that) +(?P<value>.+)",
    "raw": true
+  },
+  {
+   "kind": "object.trash",
+   "pattern": "(?:move|put|send|throw) +{enit} +(?:to|in|into) +(?:the +)?(?:trash|bin|recycle bin)|(?:trash|delete|bin|remove) +{enit}"
+  },
+  {
+   "kind": "object.compress",
+   "pattern": "(?:compress|zip|archive) +{enit}|make +an +archive +(?:of|from) +{enit}"
+  },
+  {
+   "kind": "object.send",
+   "pattern": "(?:send|share|email|mail) +{enit} +(?:by (?:mail|email) +)?to +(?P<value>\\S+)(?: +by (?:mail|email))?",
+   "raw": true
+  },
+  {
+   "kind": "object.send",
+   "pattern": "(?:send|share|email|mail) +{enit}(?: +by (?:mail|email))?"
+  },
+  {
+   "kind": "object.print",
+   "pattern": "print +{enit}"
+  },
+  {
+   "kind": "object.copy",
+   "pattern": "copy +(?:the (?:path|address|link) (?:of|to) +)?{enit}"
+  },
+  {
+   "kind": "object.rename",
+   "pattern": "rename +{enit} +(?:to|as|into) +(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "object.rename",
+   "pattern": "rename +{enit}"
+  },
+  {
+   "kind": "object.move",
+   "pattern": "(?:move|put|file|store) +{enit} +(?:in|into|to) +(?:the folder +|my +|the +)?(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "object.move",
+   "pattern": "(?:move|file) +{enit}"
+  },
+  {
+   "kind": "object.reveal",
+   "pattern": "where +is +{enit}|show +{enit} +in +(?:its|the) +folder|(?:show|open) +(?:me +)?(?:the folder of|its folder|where) +{enit}?"
+  },
+  {
+   "kind": "object.note",
+   "pattern": "(?:note|keep|save) +{enit}(?: as a note)?|make +a +note +(?:of|from|with) +{enit}"
+  },
+  {
+   "kind": "object.search",
+   "pattern": "(?:search|look up|google) +{enit}(?: +(?:on|in) +(?:the +)?(?:web|internet|google))?|search +(?:for|the web for) +{enit}"
+  },
+  {
+   "kind": "object.show",
+   "pattern": "{enit}|what(?: is|'s) +{enit}|what +can +i +do +with +{enit}"
   },
   {
    "kind": "pdfsearch",

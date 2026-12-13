@@ -7,7 +7,8 @@
   "on": "active|activer|allume|allumer",
   "off": "desactive|desactiver|coupe|couper|eteins|eteindre",
   "find": "cherche|chercher|trouve|trouver|recherche|rechercher",
-  "the": "le|la|les|mon|ma|mes|un|une|du|de la"
+  "the": "le|la|les|mon|ma|mes|un|une|du|de la",
+  "it": "ca|cela|ceci|ce fichier|ce document|ce dossier|cette image|cette photo|cette page|ce lien|ce pdf|ce texte|ce site|cette archive"
  },
  "vocabulary": [
   "memoire",
@@ -246,6 +247,80 @@
    "kind": "memory.find",
    "pattern": "c'etait quoi +(?P<value>.+)",
    "raw": true
+  },
+  {
+   "kind": "object.trash",
+   "pattern": "(?:mets?|mettre|jette[rz]?|envoie[rz]?|deplace[rz]?) +{it} +(?:a|dans) +la +corbeille|(?:jette|mets|envoie)-(?:le|la|les) +(?:a|dans) +la +corbeille|(?:jette[rz]?|supprime[rz]?|efface[rz]?|vire[rz]?) +{it}|(?:jette|supprime|efface|vire)-(?:le|la|les)"
+  },
+  {
+   "kind": "object.compress",
+   "pattern": "(?:compresse[rz]?|zippe[rz]?|archive[rz]?) +{it}|(?:compresse|zippe|archive)-(?:le|la|les)|(?:fais|cree)[rz]? +une +archive +(?:de|avec) +{it}"
+  },
+  {
+   "kind": "object.send",
+   "pattern": "(?:envoie[rz]?|partage[rz]?|transmets?|transmettre|mail(?:e[rz]?)?) +{it} +(?:par (?:mail|courriel|e-?mail) +)?(?:a|pour) +(?P<value>\\S+)(?: +par (?:mail|courriel|e-?mail))?",
+   "raw": true
+  },
+  {
+   "kind": "object.send",
+   "pattern": "(?:envoie|partage|transmets|maile)-(?:le|la|les) +(?:a|pour) +(?P<value>\\S+)",
+   "raw": true
+  },
+  {
+   "kind": "object.send",
+   "pattern": "(?:envoie[rz]?|partage[rz]?|transmets?|transmettre|mail(?:e[rz]?)?) +{it}(?: +par (?:mail|courriel|e-?mail))?|(?:envoie|partage|transmets|maile)-(?:le|la|les)"
+  },
+  {
+   "kind": "object.print",
+   "pattern": "imprime[rz]? +{it}|imprime-(?:le|la|les)"
+  },
+  {
+   "kind": "object.copy",
+   "pattern": "copie[rz]? +(?:le chemin (?:de|du) +|l'adresse (?:de|du) +|le lien (?:de|du) +)?{it}|copie-(?:le|la|les)"
+  },
+  {
+   "kind": "object.rename",
+   "pattern": "renomme[rz]? +{it} +(?:en|comme|par) +(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "object.rename",
+   "pattern": "renomme-(?:le|la|les) +(?:en|comme|par) +(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "object.rename",
+   "pattern": "renomme[rz]? +{it}|renomme-(?:le|la|les)"
+  },
+  {
+   "kind": "object.move",
+   "pattern": "(?:range[rz]?|deplace[rz]?|mets?|mettre|classe[rz]?|bouge[rz]?) +{it} +(?:dans|vers|sur|en) +(?:le dossier +|mes +|mon +|ma +|le +|la +|les +)?(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "object.move",
+   "pattern": "(?:range|deplace|mets|classe|bouge)-(?:le|la|les) +(?:dans|vers|sur) +(?:le dossier +|mes +|mon +|ma +|le +|la +|les +)?(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "object.move",
+   "pattern": "(?:range[rz]?|deplace[rz]?|classe[rz]?) +{it}|(?:range|deplace|classe)-(?:le|la|les)"
+  },
+  {
+   "kind": "object.reveal",
+   "pattern": "(?:ou est|ou se trouve|c'est ou) +{it}|(?:montre|ouvre)[rz]?(?:-moi| moi)? +(?:le dossier (?:de|du) +|son dossier|ou est +){it}?|montre[rz]? +{it} +dans +(?:son|le) +dossier"
+  },
+  {
+   "kind": "object.note",
+   "pattern": "(?:note[rz]?|garde[rz]?) +{it}|(?:note|garde)-(?:le|la|les)|(?:fais|cree)[rz]? +(?:en )?une note +(?:de|avec) +{it}|(?:fais|cree)[rz]? +en +une note"
+  },
+  {
+   "kind": "object.search",
+   "pattern": "(?:cherche[rz]?|recherche[rz]?|google) +{it}(?: +sur +(?:le +)?(?:web|internet|google))?|(?:cherche|recherche)-(?:le|la|les)"
+  },
+  {
+   "kind": "object.show",
+   "pattern": "{it}|c'est quoi +{it}|qu'est-ce que (?:c'est que )?{it}|que (?:faire|faire|je fais) (?:de|avec) +{it}|(?:qu'est-ce que je peux faire|que puis-je faire) (?:de|avec) +{it}"
   },
   {
    "kind": "pdfpage",

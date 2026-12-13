@@ -88,6 +88,9 @@ public:
 
     // Ce qui est ouvert maintenant, tel qu'une activité le garde
     QList<Item> snapshot() const;
+    // Ce que montre cette fenêtre (son fichier, sa page) ; « kind » vide si
+    // elle n'existe plus ou n'est pas une fenêtre d'activité
+    Item itemFor(const QString &internalId) const;
     // Les noms qui commencent par ce texte (sans accents ni majuscules)
     QStringList matching(const QString &text) const;
 

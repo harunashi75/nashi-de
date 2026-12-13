@@ -437,6 +437,11 @@ add_executable(tst_memory tst_memory.cpp)
 target_link_libraries(tst_memory PRIVATE nashi-core Qt6::Test)
 add_test(NAME memory COMMAND tst_memory)
 
+# Les objets et les verbes : « ça », renommer, ranger, corbeille
+add_executable(tst_objects tst_objects.cpp)
+target_link_libraries(tst_objects PRIVATE nashi-core Qt6::Test)
+add_test(NAME objects COMMAND tst_objects)
+
 # Permissions de Nashi Core : mémoire, appelant, questions et D-Bus
 add_executable(tst_permissions tst_permissions.cpp)
 target_link_libraries(tst_permissions PRIVATE nashi-core Qt6::Test Qt6::DBus)

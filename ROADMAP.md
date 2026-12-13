@@ -59,6 +59,13 @@ voix et un LLM local facultatif. L'ancien bureau est dans `old/`.
       « ne retiens rien » / « reprends la mémoire » (le bord du haut le dit),
       « oublie la dernière heure ». À vérifier après quelques jours de vraie
       utilisation : ce qui est retenu, les lignes qui rouvrent
+- [ ] **[T]** Étape 4, les objets et les verbes : taper « ça » (le fichier de
+      la dernière fenêtre, la page de Nashi Web, sinon un téléchargement
+      récent ou le dernier texte copié) ; « compresse ça », « envoie ça à
+      … », « imprime ça », « renomme ça en … », « range ça dans Documents »,
+      « où est ça », « note ça », « mets ça à la corbeille », puis « annule ».
+      À vérifier sur une vraie session : le fichier vu dans chaque app Nashi,
+      le courriel (xdg-email), l'impression
 - [ ] **[+]** Mémoire, ensuite : une page dans Réglages (pause, durée, tout
       oublier) ; les fichiers ouverts par les apps tierces (recently-used.xbel)
 - [ ] **[+]** Activités, ensuite : que chaque app Nashi garde son état exact

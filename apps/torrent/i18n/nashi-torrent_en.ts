@@ -118,9 +118,6 @@
     </message>
 </context>
 <context>
-    <name>OrbitView</name>
-</context>
-<context>
     <name>TorrentRow</name>
     <message numerus="yes">
         <location filename="../qml/TorrentRow.qml" line="36"/>

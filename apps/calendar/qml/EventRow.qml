@@ -1,20 +1,16 @@
 import QtQuick
-import QtQuick.Layouts
 import NashiKit
 
-// Un événement dans le panneau du jour ou l'agenda (maquette : .cal-item)
-Rectangle {
+// Un événement, en Calme : un point de sa couleur, l'heure en pâle, le titre
+// à l'encre ; la note dessous, plus pâle encore. Un voile au survol.
+Item {
     id: row
 
     required property var event
 
     signal activated()
 
-    implicitHeight: texts.implicitHeight + 20
-    radius: 15
-    color: Theme.veilColor
-    border.width: activeFocus || mouse.containsMouse ? 1 : 0
-    border.color: Theme.accentColor
+    implicitHeight: texts.implicitHeight + 16
 
     activeFocusOnTab: true
     Accessible.role: Accessible.Button
@@ -24,54 +20,67 @@ Rectangle {
     Keys.onReturnPressed: activated()
     Keys.onEnterPressed: activated()
 
+    HoverHandler { id: hover; cursorShape: Qt.PointingHandCursor }
+    TapHandler { onTapped: row.activated() }
+
     Rectangle {
-        x: 10
-        anchors.verticalCenter: parent.verticalCenter
-        width: 8
-        height: 30
-        radius: 4
+        anchors.fill: parent
+        anchors.leftMargin: -8
+        anchors.rightMargin: -8
+        radius: Theme.radiusSmall
+        color: hover.hovered || row.activeFocus ? Theme.veilColor : "transparent"
+        Behavior on color { ColorAnimation { duration: Theme.motionFast } }
+    }
+
+    Rectangle {
+        x: 0
+        y: 8 + (title.height - height) / 2
+        width: 6
+        height: 6
+        radius: 3
         color: row.event.color
     }
 
-    ColumnLayout {
+    Column {
         id: texts
 
-        anchors {
-            left: parent.left
-            right: parent.right
-            leftMargin: 26
-            rightMargin: 10
-            verticalCenter: parent.verticalCenter
+        anchors { left: parent.left; right: parent.right; leftMargin: 16; top: parent.top; topMargin: 8 }
+        spacing: 2
+
+        Row {
+            id: title
+
+            width: parent.width
+            spacing: 8
+
+            Text {
+                id: time
+
+                textFormat: Text.PlainText
+                text: row.event.time || qsTr("toute la journée")
+                color: Theme.subtleTextColor
+                font.pixelSize: 14
+            }
+            Text {
+                width: parent.width - time.width - parent.spacing
+                textFormat: Text.PlainText
+                text: row.event.title
+                color: Theme.textColor
+                font.pixelSize: 14
+                wrapMode: Text.Wrap
+            }
         }
-        spacing: 3
 
         Text {
-            Layout.fillWidth: true
+            width: parent.width
+            visible: text !== ""
             textFormat: Text.PlainText
-            text: row.event.title
-            color: Theme.textColor
-            font.pixelSize: 13
-            font.bold: true
-            wrapMode: Text.Wrap
-        }
-
-        Text {
-            Layout.fillWidth: true
-            textFormat: Text.PlainText
-            text: (row.event.time || qsTr("Toute la journée")) + (row.event.note ? " · " + row.event.note : "")
+            text: row.event.note || ""
             color: Theme.mutedTextColor
-            font.pixelSize: Theme.fontCaption
+            font.pixelSize: Theme.fontSmall
             wrapMode: Text.Wrap
             maximumLineCount: 3
             elide: Text.ElideRight
         }
-    }
-
-    MouseArea {
-        id: mouse
-        anchors.fill: parent
-        hoverEnabled: true
-        cursorShape: Qt.PointingHandCursor
-        onClicked: row.activated()
     }
 }

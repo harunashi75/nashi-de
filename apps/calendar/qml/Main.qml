@@ -61,7 +61,7 @@ NWindow {
     function newEvent() { eventDialog.openFor(null, key(chosen)) }
     function editEvent(event) { eventDialog.openFor(event, event.date) }
 
-    title: "Nashi Calendar"
+    title: qsTr("Calendrier")
     iconSource: "qrc:/nashi/icons/org.nashi.Calendar.svg"
     glyphSource: "qrc:/qt/qml/NashiKit/icons/app-calendar.svg"
     width: 1000
@@ -125,103 +125,129 @@ NWindow {
         onSaved: date => window.chosen = window.fromKey(date)
     }
 
-    component SideText: Text {
-        Layout.fillWidth: true
-        textFormat: Text.PlainText
-        color: Theme.mutedTextColor
-        font.pixelSize: Theme.fontSmall
-        wrapMode: Text.Wrap
+    component Word: Text {
+        id: word
+
+        signal clicked()
+        property bool on: false
+
+        color: on || wordHover.hovered ? Theme.textColor : Theme.subtleTextColor
+        font.pixelSize: Theme.fontSmall + 1
+        Accessible.role: Accessible.Button
+        Accessible.name: text
+
+        HoverHandler { id: wordHover; cursorShape: Qt.PointingHandCursor }
+        TapHandler { onTapped: word.clicked() }
+
+        Rectangle {
+            anchors { left: parent.left; right: parent.right; top: parent.bottom; topMargin: 3 }
+            height: 1
+            visible: word.on
+            color: Theme.accentColor
+        }
     }
+
+    function capital(text) { return text.charAt(0).toUpperCase() + text.slice(1) }
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: window.contentMargin
-        anchors.topMargin: WindowMetrics.ContentTopMargin
-        spacing: 10
+        anchors.leftMargin: window.width < 700 ? 28 : 56
+        anchors.rightMargin: window.width < 700 ? 28 : 56
+        anchors.topMargin: 24
+        anchors.bottomMargin: 18
+        spacing: 0
 
-        // Titre de la période et navigation (maquette : .cal-top)
-        Flow {
-            id: toolbar
-
+        // La période, en grand, et des mots pour s'y déplacer
+        RowLayout {
             Layout.fillWidth: true
-            spacing: 7
-
-            readonly property real controlsWidth: previous.width + todayButton.width + next.width
-                + switcher.width + addButton.width + 5 * spacing
+            Layout.bottomMargin: 4
+            spacing: 22
 
             Text {
-                width: Math.max(implicitWidth, toolbar.width - toolbar.controlsWidth - toolbar.spacing - 1)
-                height: 38
-                verticalAlignment: Text.AlignVCenter
+                id: period
+
+                Layout.fillWidth: true
                 elide: Text.ElideRight
                 color: Theme.textColor
-                font.pixelSize: window.compactWindow ? 20 : 24
-                font.bold: true
-                text: {
-                    const raw = window.view === "week"
-                        ? window.format(window.gridStart, qsTr("d MMM")) + " – "
-                            + window.format(window.addDays(window.gridStart, 6), qsTr("d MMM yyyy"))
-                        : window.format(window.chosen, qsTr("MMMM yyyy"))
-                    return raw.charAt(0).toUpperCase() + raw.slice(1)
-                }
+                font.pixelSize: window.compactWindow ? 24 : 30
+                font.weight: Font.Light
+                text: window.capital(window.view === "week"
+                    ? window.format(window.gridStart, qsTr("d MMM")) + " – "
+                        + window.format(window.addDays(window.gridStart, 6), qsTr("d MMM yyyy"))
+                    : window.format(window.chosen, qsTr("MMMM yyyy")))
             }
-
-            NButton { id: previous; text: "‹"; Accessible.name: qsTr("Précédent"); onClicked: window.move(-1) }
-            NButton { id: todayButton; text: qsTr("Aujourd’hui"); onClicked: window.goToday() }
-            NButton { id: next; text: "›"; Accessible.name: qsTr("Suivant"); onClicked: window.move(1) }
-            NSegmented {
-                id: switcher
-                width: 240
-                height: 38
-                options: [
-                    { value: "month", text: qsTr("Mois") },
-                    { value: "week", text: qsTr("Semaine") },
-                    { value: "agenda", text: qsTr("Agenda") }
-                ]
-                current: window.view
-                onActivated: value => window.view = value
+            Word { text: "‹"; font.pixelSize: 20; Accessible.name: qsTr("Précédent"); onClicked: window.move(-1) }
+            Word {
+                text: qsTr("aujourd’hui")
+                visible: window.key(window.chosen) !== window.key(window.today)
+                onClicked: window.goToday()
             }
-            NButton { id: addButton; text: qsTr("+ Événement"); primary: true; onClicked: window.newEvent() }
+            Word { text: "›"; font.pixelSize: 20; Accessible.name: qsTr("Suivant"); onClicked: window.move(1) }
         }
 
-        Text {
+        // Une phrase, puis les vues en mots
+        RowLayout {
             Layout.fillWidth: true
-            visible: text !== ""
-            textFormat: Text.PlainText
-            text: window.store.error
-            color: Theme.dangerColor
-            font.pixelSize: Theme.fontSmall
-            wrapMode: Text.Wrap
+            Layout.bottomMargin: 22
+            spacing: 22
+
+            Text {
+                Layout.fillWidth: true
+                textFormat: Text.PlainText
+                elide: Text.ElideRight
+                color: window.store.error !== "" ? Theme.dangerColor : Theme.mutedTextColor
+                font.pixelSize: Theme.fontBody
+                text: {
+                    if (window.store.error !== "")
+                        return window.store.error
+                    const n = window.eventsOn(window.today, window.store.revision).length
+                    return qsTr("Aujourd’hui, %1").arg(window.format(window.today, qsTr("dddd d MMMM")))
+                        + " · " + (n ? qsTr("%n événement(s)", "", n) : qsTr("rien de prévu"))
+                }
+            }
+            Repeater {
+                model: [
+                    { value: "month", text: qsTr("mois") },
+                    { value: "week", text: qsTr("semaine") },
+                    { value: "agenda", text: qsTr("agenda") }
+                ]
+                delegate: Word {
+                    required property var modelData
+                    text: modelData.text
+                    on: window.view === modelData.value
+                    onClicked: window.view = modelData.value
+                }
+            }
         }
 
         GridLayout {
             Layout.fillWidth: true
             Layout.fillHeight: true
             columns: window.compactWindow ? 1 : 2
-            columnSpacing: 10
-            rowSpacing: 10
+            columnSpacing: 40
+            rowSpacing: 18
 
-            // Grille du mois ou de la semaine
+            // Grille du mois ou de la semaine : des nombres sur le papier
             ColumnLayout {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 visible: window.view !== "agenda"
-                spacing: 5
+                spacing: 6
 
                 GridLayout {
                     Layout.fillWidth: true
                     columns: 7
-                    columnSpacing: 5
+                    columnSpacing: 4
                     uniformCellWidths: true
 
                     Repeater {
-                        model: [qsTr("Dim"), qsTr("Lun"), qsTr("Mar"), qsTr("Mer"), qsTr("Jeu"), qsTr("Ven"), qsTr("Sam")]
+                        model: [qsTr("dim"), qsTr("lun"), qsTr("mar"), qsTr("mer"), qsTr("jeu"), qsTr("ven"), qsTr("sam")]
                         delegate: Text {
                             required property string modelData
                             Layout.fillWidth: true
-                            horizontalAlignment: Text.AlignHCenter
+                            leftPadding: 8
                             text: modelData
-                            color: Theme.mutedTextColor
+                            color: Theme.subtleTextColor
                             font.pixelSize: Theme.fontSmall
                         }
                     }
@@ -231,15 +257,15 @@ NWindow {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     columns: 7
-                    columnSpacing: 5
-                    rowSpacing: 5
+                    columnSpacing: 4
+                    rowSpacing: 4
                     uniformCellWidths: true
                     uniformCellHeights: true
 
                     Repeater {
                         model: window.cellCount
 
-                        delegate: Rectangle {
+                        delegate: Item {
                             id: cell
 
                             required property int index
@@ -247,8 +273,9 @@ NWindow {
                             readonly property var events: window.eventsOn(day, window.store.revision)
                             readonly property bool selected: window.key(day) === window.key(window.chosen)
                             readonly property bool isToday: window.key(day) === window.key(window.today)
-                            // Autant de pastilles que la hauteur le permet
-                            readonly property int room: Math.max(0, Math.floor((height - 38) / 21))
+                            readonly property bool outside: window.view === "month" && day.getMonth() !== window.chosen.getMonth()
+                            // Autant de lignes que la hauteur le permet
+                            readonly property int room: Math.max(0, Math.floor((height - 32) / 17))
                             readonly property int shown: events.length <= room ? events.length
                                 : Math.max(0, room - 1)
 
@@ -256,11 +283,6 @@ NWindow {
                             Layout.fillHeight: true
                             Layout.preferredWidth: 1
                             Layout.preferredHeight: 1
-                            radius: window.compactWindow ? 11 : 16
-                            color: Theme.veilColor
-                            opacity: window.view === "month" && day.getMonth() !== window.chosen.getMonth() ? 0.55 : 1
-                            border.width: activeFocus ? 2 : selected || dayMouse.containsMouse ? 1 : 0
-                            border.color: Theme.accentColor
                             clip: true
 
                             activeFocusOnTab: true
@@ -272,29 +294,34 @@ NWindow {
                             Keys.onReturnPressed: window.chosen = day
                             Keys.onEnterPressed: window.chosen = day
 
-                            MouseArea {
-                                id: dayMouse
-                                anchors.fill: parent
-                                hoverEnabled: true
-                                onClicked: window.chosen = cell.day
-                                onDoubleClicked: window.newEvent()
+                            HoverHandler { id: dayHover }
+                            TapHandler {
+                                onTapped: {
+                                    if (tapCount === 2)
+                                        window.newEvent()
+                                    else
+                                        window.chosen = cell.day
+                                }
                             }
 
+                            // Le jour choisi : un voile ; le survol, un voile plus léger
                             Rectangle {
-                                x: 6
-                                y: 6
-                                width: 24
-                                height: 24
-                                radius: 12
-                                color: cell.isToday ? Theme.accentColor : "transparent"
+                                anchors.fill: parent
+                                radius: Theme.radiusSmall
+                                color: cell.selected ? Theme.veilColor
+                                    : dayHover.hovered ? Theme.withAlpha(Theme.textColor, 0.025) : "transparent"
+                                border.width: cell.activeFocus ? 1 : 0
+                                border.color: Theme.lineColor
+                            }
 
-                                Text {
-                                    anchors.centerIn: parent
-                                    text: cell.day.getDate()
-                                    color: cell.isToday ? Theme.inkColor : Theme.textColor
-                                    font.pixelSize: Theme.fontSmall
-                                    font.bold: true
-                                }
+                            Text {
+                                x: 8
+                                y: 6
+                                text: cell.day.getDate()
+                                color: cell.isToday ? Theme.accentColor
+                                    : cell.outside ? Theme.subtleTextColor : Theme.textColor
+                                font.pixelSize: 15
+                                font.weight: cell.isToday ? Font.Medium : Font.Light
                             }
 
                             // Cases trop basses : un simple point
@@ -302,66 +329,61 @@ NWindow {
                                 visible: cell.room === 0 && cell.events.length > 0
                                 anchors.right: parent.right
                                 anchors.top: parent.top
-                                anchors.margins: 7
-                                width: 6
-                                height: 6
-                                radius: 3
-                                color: Theme.accentColor
+                                anchors.margins: 10
+                                width: 5
+                                height: 5
+                                radius: 2.5
+                                color: cell.events.length ? cell.events[0].color : "transparent"
                             }
 
                             Column {
-                                id: chips
+                                id: lines
 
-                                x: 5
-                                y: 34
-                                width: parent.width - 10
-                                spacing: 3
+                                x: 8
+                                y: 30
+                                width: parent.width - 12
+                                spacing: 1
+                                opacity: cell.outside ? 0.5 : 1
 
                                 Repeater {
                                     model: cell.events.slice(0, cell.shown)
 
-                                    delegate: Rectangle {
-                                        id: chip
+                                    delegate: Item {
+                                        id: line
 
                                         required property var modelData
 
-                                        width: chips.width
-                                        height: 18
-                                        radius: 7
-                                        color: Qt.tint(Theme.surfaceColor, Theme.withAlpha(Qt.color(modelData.color), 0.22))
+                                        width: lines.width
+                                        height: 16
 
                                         Rectangle {
-                                            width: 3
-                                            height: parent.height
+                                            anchors.verticalCenter: parent.verticalCenter
+                                            width: 4
+                                            height: 4
                                             radius: 2
-                                            color: chip.modelData.color
+                                            color: line.modelData.color
                                         }
-
                                         Text {
                                             anchors.fill: parent
-                                            anchors.leftMargin: 7
-                                            anchors.rightMargin: 3
+                                            anchors.leftMargin: 9
                                             verticalAlignment: Text.AlignVCenter
                                             textFormat: Text.PlainText
-                                            text: (chip.modelData.time ? chip.modelData.time + " " : "") + chip.modelData.title
-                                            color: Theme.textColor
-                                            font.pixelSize: 10
+                                            text: (line.modelData.time ? line.modelData.time + " " : "") + line.modelData.title
+                                            color: lineHover.hovered ? Theme.textColor : Theme.mutedTextColor
+                                            font.pixelSize: 11
                                             elide: Text.ElideRight
                                         }
-
-                                        MouseArea {
-                                            anchors.fill: parent
-                                            cursorShape: Qt.PointingHandCursor
-                                            onClicked: window.editEvent(chip.modelData)
-                                        }
+                                        HoverHandler { id: lineHover; cursorShape: Qt.PointingHandCursor }
+                                        TapHandler { onTapped: window.editEvent(line.modelData) }
                                     }
                                 }
 
                                 Text {
                                     visible: cell.room > 0 && cell.events.length > cell.shown
-                                    text: "+" + (cell.events.length - cell.shown)
-                                    color: Theme.mutedTextColor
-                                    font.pixelSize: Theme.fontCaption
+                                    leftPadding: 9
+                                    text: qsTr("et %1 de plus").arg(cell.events.length - cell.shown)
+                                    color: Theme.subtleTextColor
+                                    font.pixelSize: 10
                                 }
                             }
                         }
@@ -369,7 +391,7 @@ NWindow {
                 }
             }
 
-            // Agenda du mois
+            // Agenda du mois : les jours, puis leurs événements
             ListView {
                 id: agenda
 
@@ -377,7 +399,8 @@ NWindow {
                 Layout.fillHeight: true
                 visible: window.view === "agenda"
                 clip: true
-                spacing: 6
+                spacing: 10
+                leftMargin: 8
                 boundsBehavior: Flickable.StopAtBounds
                 model: window.agendaDates
                 ScrollBar.vertical: NScrollBar {}
@@ -387,16 +410,14 @@ NWindow {
 
                     required property string modelData
 
-                    width: agenda.width - 10
-                    spacing: 6
+                    width: Math.min(agenda.width - 24, 640)
+                    spacing: 0
 
                     Text {
-                        topPadding: 8
-                        leftPadding: 5
-                        text: window.format(window.fromKey(group.modelData), qsTr("dddd d MMMM"))
-                        color: Theme.mutedTextColor
-                        font.pixelSize: 13
-                        font.bold: true
+                        bottomPadding: 4
+                        text: window.capital(window.format(window.fromKey(group.modelData), qsTr("dddd d MMMM")))
+                        color: window.key(window.today) === group.modelData ? Theme.accentColor : Theme.subtleTextColor
+                        font.pixelSize: Theme.fontSmall + 1
                     }
 
                     Repeater {
@@ -407,7 +428,6 @@ NWindow {
 
                             event: modelData
                             width: group.width
-                            color: Theme.veilColor
                             onActivated: window.editEvent(modelData)
                         }
                     }
@@ -415,69 +435,64 @@ NWindow {
 
                 Text {
                     visible: agenda.count === 0
-                    text: qsTr("Aucun événement ce mois-ci.")
+                    text: qsTr("Rien ce mois-ci.")
                     color: Theme.mutedTextColor
                     font.pixelSize: 13
                 }
             }
 
-            // Jour sélectionné (maquette : .cal-side)
-            Rectangle {
+            // Le jour choisi, à côté : son nom, ses événements, un mot pour ajouter
+            ColumnLayout {
                 Layout.fillWidth: window.compactWindow
                 Layout.fillHeight: !window.compactWindow
-                Layout.preferredWidth: 215
-                Layout.preferredHeight: window.compactWindow ? 145 : -1
-                radius: 22
-                color: Theme.veilColor
+                Layout.preferredWidth: 240
+                Layout.preferredHeight: window.compactWindow ? 150 : -1
+                spacing: 6
 
-                ColumnLayout {
-                    anchors.fill: parent
-                    anchors.margins: window.compactWindow ? 10 : 15
-                    spacing: 8
+                Text {
+                    Layout.fillWidth: true
+                    text: window.capital(window.format(window.chosen, qsTr("dddd d MMMM")))
+                    color: Theme.textColor
+                    font.pixelSize: window.compactWindow ? 16 : 20
+                    font.weight: Font.Light
+                    wrapMode: Text.Wrap
+                }
+
+                RowLayout {
+                    Layout.fillWidth: true
+                    Layout.bottomMargin: 8
+                    spacing: 18
 
                     Text {
                         Layout.fillWidth: true
-                        text: {
-                            const raw = window.format(window.chosen, qsTr("dddd d MMMM"))
-                            return raw.charAt(0).toUpperCase() + raw.slice(1)
-                        }
-                        color: Theme.textColor
-                        font.pixelSize: window.compactWindow ? 14 : 18
-                        font.bold: true
-                        wrapMode: Text.Wrap
-                    }
-
-                    SideText {
+                        textFormat: Text.PlainText
                         text: window.chosenEvents.length
                             ? qsTr("%n événement(s)", "", window.chosenEvents.length)
-                            : qsTr("Aucun événement prévu")
+                            : qsTr("rien de prévu")
+                        color: Theme.mutedTextColor
+                        font.pixelSize: Theme.fontSmall
                     }
+                    Word { text: qsTr("ajoute"); onClicked: window.newEvent() }
+                }
 
-                    NButton {
-                        visible: !window.compactWindow
-                        text: qsTr("+ Ajouter")
-                        primary: true
-                        onClicked: window.newEvent()
-                    }
+                ListView {
+                    id: daily
 
-                    ListView {
-                        id: daily
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    clip: true
+                    spacing: 2
+                    leftMargin: 8
+                    boundsBehavior: Flickable.StopAtBounds
+                    model: window.chosenEvents
+                    ScrollBar.vertical: NScrollBar {}
 
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
-                        clip: true
-                        spacing: 7
-                        boundsBehavior: Flickable.StopAtBounds
-                        model: window.chosenEvents
-                        ScrollBar.vertical: NScrollBar {}
+                    delegate: EventRow {
+                        required property var modelData
 
-                        delegate: EventRow {
-                            required property var modelData
-
-                            event: modelData
-                            width: daily.width
-                            onActivated: window.editEvent(modelData)
-                        }
+                        event: modelData
+                        width: daily.width - 16
+                        onActivated: window.editEvent(modelData)
                     }
                 }
             }

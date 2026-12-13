@@ -6,6 +6,12 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Apps in Calme, step 6: Calendar.** No boxes, no buttons. The month in
+  large light letters, with pale "‹ today ›" beside it; one sentence for
+  today; the views (month, week, agenda) as words. The grid is numbers on
+  the paper: today in lilac, the chosen day under a soft veil, events as
+  short lines with a dot of their colour. The chosen day sits beside the
+  grid as plain text, its events one line each, with "add" to plan one.
 - **Apps in Calme, step 6: Torrent.** The side panel and the buttons are
   gone. "Transfers" in large light letters, one sentence with the speeds and
   the folder, an underlined line to paste a magnet link, the filters as four

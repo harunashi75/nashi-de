@@ -17,27 +17,29 @@ lisible avec `git show 441ada2:ROADMAP.md`.
 
 ## Par où commencer
 
-1. ISO reconstruite sur le portable : session live, installation avec et sans
-   connexion automatique, déconnexion, ajout de `[nashi]`.
-2. Réglages › Démarrage avec le vrai `pkexec`, et KWallet à la connexion.
-3. Une semaine d'usage réel, en notant chaque retour dans le journal.
-4. Essais matériels : hibernation, écran branché à chaud, Bluetooth,
-   imprimante, Disques et USB sur un vrai support.
+1. Réglages › Démarrage avec le vrai `pkexec`, et KWallet à la connexion.
+2. Une semaine d'usage réel, en notant chaque retour dans le journal.
+3. Essais restants : Wi-Fi depuis l'écran de connexion, installation
+   `minimal`, Orca.
 
 ## À faire
 
 ### Installation et connexion
 
-- [ ] **[T]** ISO reconstruite sur le portable : session live, installation
-      complète avec et sans connexion automatique, déconnexion
-- [ ] **[T]** L'installateur ajoute `[nashi]` et initialise le trousseau de
-      pacman
+- [x] **[T]** ISO reconstruite sur le portable : session live, installation
+      complète avec et sans connexion automatique, déconnexion, Airi dans
+      l'installateur —
+      validé le 2026-12-12 sur le portable et le PC principal
+- [x] **[T]** L'installateur ajoute `[nashi]` et initialise le trousseau de
+      pacman —
+      validé le 2026-12-12 sur le portable et le PC principal
 - [ ] **[T]** Réglages › Démarrage : changer la connexion automatique, le fond
       et l'horloge avec le vrai `pkexec`, puis redémarrer
 - [ ] **[T]** Trousseau KWallet déverrouillé à la connexion (service PAM
       `nashi-greeter`)
 - [ ] **[T]** Wi-Fi depuis l'écran de connexion
-- [ ] **[T]** Écran de démarrage et d'arrêt au style de nuit
+- [x] **[T]** Écran de démarrage et d'arrêt dans l'univers —
+      validé le 2026-12-12 sur le portable et le PC principal
 - [ ] **[T]** Airi (robot Vision 4) : à droite de la barre, qui se rétrécit avec
       des fenêtres et se cache avec elle ; états écoute, réflexion, content ;
       endormie au verrouillage, qui fait la tête au mauvais mot de passe
@@ -119,16 +121,21 @@ lisible avec `git show 441ada2:ROADMAP.md`.
 ### Matériel
 
 - [x] **[T]** Hibernation — validé le 2026-12-11 sur le PC principal
-- [ ] **[T]** Écran branché et débranché à chaud, barre et dock sur plusieurs
-      écrans
-- [ ] **[T]** Appairage Bluetooth avec code
-- [ ] **[T]** Imprimante réelle avec un serveur CUPS : ajout, page de test,
-      impression d'un PDF
+- [x] **[T]** Écran branché et débranché à chaud, barre et dock sur plusieurs
+      écrans —
+      validé le 2026-12-12 sur le portable et le PC principal
+- [x] **[T]** Appairage Bluetooth avec code —
+      validé le 2026-12-12 sur le portable et le PC principal
+- [x] **[T]** Imprimante réelle avec un serveur CUPS : ajout, page de test,
+      impression d'un PDF —
+      validé le 2026-12-12 sur le portable et le PC principal
 - [x] **[T]** Clés USB : montage, éjection, montage automatique — validé le
       2026-12-11 sur le PC principal, avec un disque externe USB 3.0
-- [ ] **[T]** Nashi Disques et Nashi USB : écriture, formatage et
-      partitionnement sur un vrai support
-- [ ] **[T]** Gestes sur un pavé tactile
+- [x] **[T]** Nashi Disques et Nashi USB : écriture, formatage et
+      partitionnement sur un vrai support —
+      validé le 2026-12-12 sur le portable et le PC principal
+- [x] **[T]** Gestes sur un pavé tactile —
+      validé le 2026-12-12 sur le portable et le PC principal
 
 ### Airi
 

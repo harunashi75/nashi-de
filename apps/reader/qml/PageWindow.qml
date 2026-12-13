@@ -22,9 +22,11 @@ NWindow {
     property string fitMode: ""
     property bool sidebarOpen: false
     property bool passwordRefused: false
-    // Décoché : glisser fait défiler ; coché : glisser (clic gauche)
-    // sélectionne le texte et le clic droit continue de faire défiler
-    property bool textSelection: false
+    // Coché (par défaut) : glisser sélectionne le texte, et la phrase
+    // choisie reçoit ses verbes ; le clic droit et la molette font défiler.
+    // Décoché : glisser (clic gauche) fait défiler.
+    property bool textSelection: true
+    property bool searchOpen: false
     // La table interne de PdfMultiPageView, que Qt n'expose pas
     readonly property Flickable table: view ? Array.from(view.children).find(
         child => child.columnWidthProvider !== undefined) ?? null : null
@@ -89,6 +91,8 @@ NWindow {
         locked = false
         fitMode = ""
         searchField.text = ""
+        searchOpen = false
+        verbs.hide()
         const previous = pdf
         pdf = blankDocument
         if (previous !== blankDocument)
@@ -144,6 +148,7 @@ NWindow {
             return
         fitMode = ""
         view.renderScale = Math.max(0.2, Math.min(8, view.renderScale * factor))
+        corner.flash()
     }
 
     function actualZoom() {
@@ -153,9 +158,49 @@ NWindow {
         view.renderScale = actualSize
     }
 
+    function openSearch() {
+        if (!loaded)
+            return
+        searchOpen = true
+        searchField.forceActiveFocus()
+        searchField.selectAll()
+    }
+
+    function closeSearch() {
+        searchField.text = ""
+        searchOpen = false
+    }
+
+    // Les verbes de la phrase choisie
+    readonly property int shownPage: view ? view.currentPage + 1 : 1
+
+    function act(word) {
+        const text = view ? view.selectedText.trim() : ""
+        if (text === "")
+            return
+        if (word === qsTr("copie")) {
+            copySelection()
+            say(qsTr("Copié."))
+        } else if (word === qsTr("cite")) {
+            copyText(qsTr("« %1 » (%2, p. %3)").arg(text.replace(/\s+/g, " "))
+                .arg(fileName.replace(/\.pdf$/i, "")).arg(shownPage))
+            say(qsTr("Citation copiée : %1, p. %2.").arg(fileName.replace(/\.pdf$/i, "")).arg(shownPage))
+        } else if (word === qsTr("cherche")) {
+            searchOpen = true
+            searchFor(text.replace(/\s+/g, " ").slice(0, 80))
+        }
+    }
+
+    function say(text) {
+        notice = text
+        noticeIsError = false
+        dismissNotice.restart()
+    }
+
     // Recherche demandée de l'extérieur (barre « Demande ») : la première
     // occurrence est affichée une fois la recherche faite
     function searchFor(text) {
+        searchOpen = true
         searchField.text = text
         firstResult.restart()
     }
@@ -203,9 +248,12 @@ NWindow {
     // copySelectionToClipboard() de Qt ne regarde que la page au centre
     // de la vue : copier le texte retenu, quelle que soit sa page
     function copySelection() {
-        if (!view || view.selectedText === "")
-            return
-        clipboardProxy.text = view.selectedText
+        if (view && view.selectedText !== "")
+            copyText(view.selectedText)
+    }
+
+    function copyText(text) {
+        clipboardProxy.text = text
         clipboardProxy.selectAll()
         clipboardProxy.copy()
         clipboardProxy.clear()
@@ -358,11 +406,7 @@ NWindow {
     Shortcut { sequences: [StandardKey.Open]; onActivated: fileDialog.open() }
     Shortcut { sequences: [StandardKey.Print]; enabled: window.loaded; onActivated: printDialog.open() }
     Shortcut { sequences: [StandardKey.Quit, StandardKey.Close]; onActivated: window.close() }
-    Shortcut {
-        sequences: [StandardKey.Find]
-        enabled: window.loaded
-        onActivated: { searchField.forceActiveFocus(); searchField.selectAll() }
-    }
+    Shortcut { sequences: [StandardKey.Find]; enabled: window.loaded; onActivated: window.openSearch() }
     Shortcut { sequences: [StandardKey.FindNext]; onActivated: window.findNext(false) }
     Shortcut { sequences: [StandardKey.FindPrevious]; onActivated: window.findNext(true) }
     Shortcut { sequences: [StandardKey.Copy]; onActivated: window.copySelection() }
@@ -370,8 +414,8 @@ NWindow {
     Shortcut { sequences: [StandardKey.ZoomOut]; onActivated: window.zoom(1 / 1.2) }
     Shortcut { sequence: "Ctrl+0"; onActivated: window.actualZoom() }
     Shortcut { sequence: "F9"; onActivated: window.sidebarOpen = !window.sidebarOpen }
-    Shortcut { sequence: "PgDown"; onActivated: window.goToPage(window.view.currentPage + 1) }
-    Shortcut { sequence: "PgUp"; onActivated: window.goToPage(window.view.currentPage - 1) }
+    Shortcut { sequence: "PgDown"; onActivated: { window.goToPage(window.view.currentPage + 1); corner.flash() } }
+    Shortcut { sequence: "PgUp"; onActivated: { window.goToPage(window.view.currentPage - 1); corner.flash() } }
     Shortcut { sequence: "Ctrl+Home"; onActivated: window.goToPage(0) }
     Shortcut { sequence: "Ctrl+End"; onActivated: window.goToPage(window.pdf.pageCount - 1) }
     Shortcut { sequences: [StandardKey.Back]; onActivated: window.view?.back() }
@@ -388,13 +432,12 @@ NWindow {
         }
     ]
 
-
     component MenuEntry: NMenuItem {
         Layout.fillWidth: true
         onClicked: menu.close()
     }
 
-    // Menu de la maquette : « Ouvrir un PDF », puis la section Document
+    // Ce qui ne sert pas à chaque page : des mots, rangés sous « menu »
     Popup {
         id: menu
 
@@ -407,40 +450,45 @@ NWindow {
         background: Rectangle {
             radius: Theme.radiusMenu
             color: Theme.panelColor
-            border.color: Theme.withAlpha(Theme.textColor, 0.12)
+            border.color: Theme.lineColor
         }
 
         contentItem: ColumnLayout {
-            spacing: 4
-
-            NButton {
-                Layout.fillWidth: true
-                primary: true
-                text: qsTr("+ Ouvrir un PDF")
-                onClicked: { menu.close(); fileDialog.open() }
-            }
-
-            Text {
-                Layout.topMargin: 6
-                leftPadding: 8
-                text: qsTr("DOCUMENT")
-                color: Theme.mutedTextColor
-                font.pixelSize: Theme.fontCaption
-            }
+            spacing: 2
 
             Text {
                 Layout.fillWidth: true
+                Layout.bottomMargin: 6
                 leftPadding: 8
                 rightPadding: 8
                 textFormat: Text.PlainText
-                wrapMode: Text.WrapAnywhere
+                elide: Text.ElideMiddle
                 text: window.loaded
-                    ? window.fileName + "\n" + qsTr("%n page(s)", "", window.pdf.pageCount)
+                    ? window.fileName + " · " + qsTr("%n page(s)", "", window.pdf.pageCount)
                     : qsTr("Aucun fichier")
-                color: Theme.textColor
+                color: Theme.mutedTextColor
                 font.pixelSize: Theme.fontSmall
             }
 
+            MenuEntry {
+                text: qsTr("Ouvrir…")
+                onClicked: fileDialog.open()
+            }
+            MenuEntry {
+                enabled: window.loaded
+                text: qsTr("Chercher")
+                onClicked: window.openSearch()
+            }
+            MenuEntry {
+                enabled: window.loaded
+                text: qsTr("Les pages")
+                checkable: true
+                checked: window.sidebarOpen
+                onClicked: {
+                    window.sidebarOpen = !window.sidebarOpen
+                    checked = Qt.binding(() => window.sidebarOpen)
+                }
+            }
             MenuEntry {
                 enabled: window.loaded
                 text: qsTr("Ajuster à la largeur")
@@ -459,7 +507,6 @@ NWindow {
                 checked: window.fitMode === "page"
                 onClicked: {
                     window.setFit("page")
-                    // Le clic inverse la coche : rétablir la liaison
                     checked = Qt.binding(() => window.fitMode === "page")
                 }
             }
@@ -475,7 +522,7 @@ NWindow {
             }
             MenuEntry {
                 enabled: window.loaded
-                text: qsTr("Sélection de texte")
+                text: qsTr("Glisser sélectionne le texte")
                 checkable: true
                 checked: window.textSelection
                 onClicked: {
@@ -484,280 +531,260 @@ NWindow {
                 }
             }
             MenuEntry {
-                enabled: window.loaded && !!window.view && window.view.selectedText !== ""
-                text: qsTr("Copier la sélection")
-                onClicked: window.copySelection()
+                enabled: window.loaded
+                text: qsTr("Imprimer…")
+                onClicked: printDialog.open()
             }
         }
     }
 
-    ColumnLayout {
-        anchors {
-            fill: parent
-            leftMargin: 10
-            rightMargin: 10
-            bottomMargin: 10
-        }
-        spacing: 8
-        enabled: opacity > 0
+    // ============================================================
+    // La page, seule sur le papier
+    // ============================================================
 
-        // Barre d'outils du document
-        RowLayout {
-            Layout.fillWidth: true
-            visible: window.loaded
-            spacing: 6
+    Item {
+        id: surface
 
-            NButton {
-                text: "☰"
-                primary: window.sidebarOpen
-                Accessible.name: qsTr("Panneau des pages (F9)")
-                onClicked: window.sidebarOpen = !window.sidebarOpen
-            }
+        anchors.fill: parent
+        visible: window.loaded
 
-            NTextField {
-                id: pageField
-
-                function reset() {
-                    text = Qt.binding(() => window.view ? String(window.view.currentPage + 1) : "1")
-                }
-
-                Layout.preferredWidth: 58
-                horizontalAlignment: TextInput.AlignHCenter
-                inputMethodHints: Qt.ImhDigitsOnly
-                validator: IntValidator { bottom: 1; top: Math.max(1, window.pdf.pageCount) }
-                Accessible.name: qsTr("Page courante")
-                Component.onCompleted: reset()
-                onAccepted: window.goToPage(Number(text) - 1)
-                onEditingFinished: { reset(); focus = false }
-            }
-
-            Text {
-                text: "/ " + window.pdf.pageCount
-                color: Theme.mutedTextColor
-                font.pixelSize: Theme.fontSmall
-            }
-
-            Item { Layout.fillWidth: true }
-
-            NTextField {
-                id: searchField
-
-                Layout.fillWidth: true
-                Layout.maximumWidth: 220
-                placeholderText: qsTr("Rechercher")
-                Accessible.name: qsTr("Rechercher dans le document")
-                onAccepted: window.findNext(false)
-                Keys.onEscapePressed: { text = ""; focus = false }
-            }
-
-            Text {
-                visible: searchField.text !== ""
-                text: !window.view || window.view.searchModel.count === 0 ? "0"
-                    : (window.view.searchModel.currentResult + 1) + " / " + window.view.searchModel.count
-                color: Theme.mutedTextColor
-                font.pixelSize: Theme.fontSmall
-            }
-
-            NButton {
-                visible: searchField.text !== ""
-                text: "↑"
-                Accessible.name: qsTr("Résultat précédent")
-                onClicked: window.findNext(true)
-            }
-            NButton {
-                visible: searchField.text !== ""
-                text: "↓"
-                Accessible.name: qsTr("Résultat suivant")
-                onClicked: window.findNext(false)
-            }
-
-            Item { Layout.fillWidth: true }
-
-            NButton {
-                text: qsTr("Sélection")
-                primary: window.textSelection
-                Accessible.name: qsTr("Sélection de texte")
-                onClicked: window.textSelection = !window.textSelection
-            }
-
-            NButton {
-                text: "−"
-                Accessible.name: qsTr("Réduire le zoom")
-                onClicked: window.zoom(1 / 1.2)
-            }
-            Text {
-                Layout.preferredWidth: 42
-                horizontalAlignment: Text.AlignHCenter
-                text: window.view ? qsTr("%1 %").arg(Math.round(window.view.renderScale / window.actualSize * 100)) : ""
-                color: Theme.textColor
-                font.pixelSize: Theme.fontSmall
-            }
-            NButton {
-                text: "+"
-                Accessible.name: qsTr("Agrandir le zoom")
-                onClicked: window.zoom(1.2)
-            }
-            NButton {
-                text: qsTr("Imprimer")
-                onClicked: printDialog.open()
-            }
-        }
+        HoverHandler { id: surfaceHover }
 
         RowLayout {
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            visible: window.loaded
-            spacing: 8
+            anchors.fill: parent
+            spacing: 0
 
             PdfSidebar {
                 Layout.preferredWidth: 180
                 Layout.fillHeight: true
+                Layout.margins: 10
                 visible: window.sidebarOpen
                 document: window.pdf
                 currentPage: window.view ? window.view.currentPage : 0
                 onPageRequested: page => window.goToPage(page)
             }
 
-            Rectangle {
+            // La vue est recréée à chaque document : PdfMultiPageView
+            // garde sinon la mise en page du précédent
+            Loader {
+                id: viewLoader
+
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                radius: Theme.radiusMedium
-                color: Theme.veilColor
-                clip: true
+                active: window.loaded
 
-                // La vue est recréée à chaque document : PdfMultiPageView
-                // garde sinon la mise en page du précédent
-                Loader {
-                    id: viewLoader
+                // Glisser fait défiler, y compris sur la page, où la
+                // sélection de Qt capterait sinon le geste. Les clics
+                // (liens) passent toujours.
+                DragHandler {
+                    property point start
 
-                    anchors.fill: parent
-                    anchors.margins: 6
-                    active: window.loaded
-
-                    // Glisser fait défiler, y compris sur la page, où la
-                    // sélection de Qt capterait sinon le geste. Les clics
-                    // (liens) passent toujours.
-                    DragHandler {
-                        property point start
-
-                        enabled: window.table !== null
-                        target: null
-                        acceptedButtons: window.textSelection ? Qt.RightButton
-                            : Qt.LeftButton | Qt.RightButton
-                        acceptedDevices: PointerDevice.Mouse | PointerDevice.Stylus
-                            | PointerDevice.TouchPad
-                        grabPermissions: PointerHandler.CanTakeOverFromAnything
-                        onActiveChanged: {
-                            if (active)
-                                start = Qt.point(window.table.contentX, window.table.contentY)
-                            else if (window.table)
-                                window.table.returnToBounds()
-                        }
-                        onActiveTranslationChanged: {
-                            if (!active)
-                                return
-                            const table = window.table
-                            const maxY = table.originY + Math.max(0, table.contentHeight - table.height)
-                            table.contentY = Math.max(table.originY,
-                                Math.min(maxY, start.y - activeTranslation.y))
-                            if (!window.fitsWidth) {
-                                const maxX = table.originX + Math.max(0, table.contentWidth - table.width)
-                                table.contentX = Math.max(table.originX,
-                                    Math.min(maxX, start.x - activeTranslation.x))
-                            }
+                    enabled: window.table !== null
+                    target: null
+                    acceptedButtons: window.textSelection ? Qt.RightButton
+                        : Qt.LeftButton | Qt.RightButton
+                    acceptedDevices: PointerDevice.Mouse | PointerDevice.Stylus
+                        | PointerDevice.TouchPad
+                    grabPermissions: PointerHandler.CanTakeOverFromAnything
+                    onActiveChanged: {
+                        if (active) {
+                            verbs.hide()
+                            start = Qt.point(window.table.contentX, window.table.contentY)
+                        } else if (window.table) {
+                            window.table.returnToBounds()
                         }
                     }
-
-                    HoverHandler {
-                        cursorShape: window.textSelection ? Qt.IBeamCursor
-                            : Qt.OpenHandCursor
+                    onActiveTranslationChanged: {
+                        if (!active)
+                            return
+                        const table = window.table
+                        const maxY = table.originY + Math.max(0, table.contentHeight - table.height)
+                        table.contentY = Math.max(table.originY,
+                            Math.min(maxY, start.y - activeTranslation.y))
+                        if (!window.fitsWidth) {
+                            const maxX = table.originX + Math.max(0, table.contentWidth - table.width)
+                            table.contentX = Math.max(table.originX,
+                                Math.min(maxX, start.x - activeTranslation.x))
+                        }
                     }
+                }
 
-                    sourceComponent: PdfMultiPageView {
-                        document: window.pdf
-                        searchString: searchField.text
-                        onWidthChanged: Qt.callLater(window.applyFit)
-                        onHeightChanged: Qt.callLater(window.applyFit)
-                        // Un document s'ouvre en taille réelle
-                        Component.onCompleted: Qt.callLater(window.actualZoom)
+                // Où est le pointeur : les verbes se posent là où la
+                // sélection s'achève
+                PointHandler {
+                    id: pointer
+
+                    property point last
+
+                    acceptedButtons: Qt.LeftButton
+                    acceptedDevices: PointerDevice.Mouse | PointerDevice.Stylus
+                        | PointerDevice.TouchPad
+                    onPointChanged: if (active) last = point.position
+                    onActiveChanged: {
+                        if (active)
+                            verbs.hide()
+                        else
+                            settle.restart()
                     }
+                }
+
+                HoverHandler {
+                    cursorShape: window.textSelection ? Qt.IBeamCursor
+                        : Qt.OpenHandCursor
+                }
+
+                sourceComponent: PdfMultiPageView {
+                    document: window.pdf
+                    searchString: searchField.text
+                    onWidthChanged: Qt.callLater(window.applyFit)
+                    onHeightChanged: Qt.callLater(window.applyFit)
+                    onCurrentPageChanged: verbs.hide()
+                    // Un document s'ouvre en taille réelle
+                    Component.onCompleted: Qt.callLater(window.actualZoom)
                 }
             }
         }
 
+        // La sélection achevée reçoit ses verbes, près d'elle
+        Timer {
+            id: settle
+
+            interval: 120
+            onTriggered: {
+                if (!window.view || window.view.selectedText.trim() === "") {
+                    verbs.hide()
+                    return
+                }
+                const at = viewLoader.mapToItem(surface, pointer.last.x, pointer.last.y)
+                verbs.showAt(at.x - 40, at.y + 18)
+            }
+        }
+
+        ReaderVerbs {
+            id: verbs
+
+            words: [qsTr("copie"), qsTr("cite"), qsTr("cherche")]
+            onChosen: word => window.act(word)
+        }
+
+        // La recherche n'existe que demandée (Ctrl+F) : un trait, en haut
+        Row {
+            anchors {
+                top: parent.top
+                topMargin: 10
+                horizontalCenter: parent.horizontalCenter
+            }
+            spacing: 14
+            opacity: window.searchOpen ? 1 : 0
+            visible: opacity > 0
+
+            Behavior on opacity {
+                NumberAnimation { duration: Theme.motionNormal }
+            }
+
+            NTextField {
+                id: searchField
+
+                width: 260
+                placeholderText: qsTr("cherche dans le document")
+                Accessible.name: qsTr("Rechercher dans le document")
+                onAccepted: window.findNext(false)
+                Keys.onEscapePressed: window.closeSearch()
+                Keys.onUpPressed: window.findNext(true)
+                Keys.onDownPressed: window.findNext(false)
+            }
+
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                visible: searchField.text !== ""
+                text: !window.view || window.view.searchModel.count === 0 ? qsTr("rien")
+                    : qsTr("%1 sur %2 · ↑ ↓").arg(window.view.searchModel.currentResult + 1)
+                        .arg(window.view.searchModel.count)
+                color: Theme.mutedTextColor
+                font.pixelSize: Theme.fontSmall
+            }
+        }
+
+        // Où l'on en est, au survol
+        ReaderCorner {
+            id: corner
+
+            anchors {
+                right: parent.right
+                bottom: parent.bottom
+                rightMargin: 24
+                bottomMargin: 16
+            }
+            width: Math.min(implicitWidth, surface.width - 48)
+            hovered: surfaceHover.hovered && !verbs.shown
+            text: {
+                if (!window.view)
+                    return ""
+                const count = window.pdf.pageCount
+                let words = window.shownPage + " / " + count
+                const zoom = Math.round(window.view.renderScale / window.actualSize * 100)
+                if (zoom !== 100)
+                    words += " · " + zoom + " %"
+                if (count > 1)
+                    words += " · " + qsTr("défile, ou dis « page %1 »").arg(Math.ceil(count / 2))
+                return words
+            }
+        }
+
+        // Ce que le Lecteur vient de faire (copié, imprimé…)
         Text {
-            Layout.fillWidth: true
-            visible: window.notice !== ""
+            anchors {
+                left: parent.left
+                bottom: parent.bottom
+                leftMargin: 24
+                bottomMargin: 16
+            }
+            width: Math.min(implicitWidth, surface.width / 2)
+            opacity: window.notice !== "" ? 1 : 0
+            visible: opacity > 0
             textFormat: Text.PlainText
-            wrapMode: Text.Wrap
+            elide: Text.ElideRight
             text: window.notice
             color: window.noticeIsError ? Theme.dangerColor : Theme.mutedTextColor
             font.pixelSize: Theme.fontSmall
+
+            Behavior on opacity {
+                NumberAnimation { duration: Theme.motionNormal }
+            }
         }
+    }
 
-        // Accueil (maquette : titre « Lecteur PDF » et bandeau)
-        ColumnLayout {
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            Layout.margins: 12
-            visible: !window.loaded
-            spacing: 16
+    // Rien à lire : une phrase, et « ouvrir… »
+    Column {
+        anchors.centerIn: parent
+        anchors.verticalCenterOffset: -20
+        width: parent.width - 80
+        visible: !window.loaded && (window.failed || window.locked)
+        spacing: 18
 
-            Text {
-                text: qsTr("Lecteur PDF")
-                color: Theme.textColor
-                font.pixelSize: Theme.fontTitle
-                font.bold: true
-            }
-
-            Rectangle {
-                Layout.fillWidth: true
-                implicitHeight: hero.implicitHeight + 56
-                radius: Theme.radiusLarge
-                gradient: Gradient {
-                    orientation: Gradient.Horizontal
-                    GradientStop { position: 0; color: "#514269" }
-                    GradientStop { position: 1; color: "#34476d" }
-                }
-
-                Column {
-                    id: hero
-
-                    anchors {
-                        left: parent.left
-                        right: parent.right
-                        verticalCenter: parent.verticalCenter
-                        margins: 28
-                    }
-                    spacing: 12
-
-                    Text {
-                        width: parent.width
-                        wrapMode: Text.Wrap
-                        text: window.locked && !window.loaded ? qsTr("Ce document est protégé.")
-                            : window.failed ? qsTr("Impossible d’ouvrir ce document.")
-                            : qsTr("Vos documents, en toute simplicité.")
-                        color: "white"
-                        font.pixelSize: 19
-                        font.bold: true
-                    }
-                    Text {
-                        width: parent.width
-                        wrapMode: Text.Wrap
-                        textFormat: Text.PlainText
-                        text: window.failed ? window.fileName
-                            : qsTr("Ouvrez un PDF local pour commencer, ou déposez-le ici.")
-                        color: "#dddddd"
-                        font.pixelSize: Theme.fontBody
-                    }
-                    NButton {
-                        text: qsTr("Choisir un fichier")
-                        onClicked: fileDialog.open()
-                    }
-                }
-            }
-
-            Item { Layout.fillHeight: true }
+        Text {
+            width: parent.width
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.Wrap
+            text: window.locked ? qsTr("Ce document est protégé.")
+                : qsTr("Le Lecteur n’arrive pas à ouvrir ce document.")
+            color: Theme.textColor
+            font.pixelSize: 22
+            font.weight: Font.Light
+        }
+        Text {
+            width: parent.width
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.WrapAnywhere
+            textFormat: Text.PlainText
+            text: window.fileName
+            color: Theme.mutedTextColor
+            font.pixelSize: Theme.fontBody
+        }
+        NButton {
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: window.locked ? qsTr("mot de passe…") : qsTr("ouvrir…")
+            onClicked: window.locked ? passwordDialog.open() : fileDialog.open()
         }
     }
 

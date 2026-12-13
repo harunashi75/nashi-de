@@ -17,6 +17,8 @@ qt_add_qml_module(nashi-reader
     QML_FILES
         qml/Main.qml
         qml/ReaderWelcome.qml
+        qml/ReaderCorner.qml
+        qml/ReaderVerbs.qml
         qml/PageWindow.qml
         qml/PdfSidebar.qml
         qml/PdfOpenDialog.qml

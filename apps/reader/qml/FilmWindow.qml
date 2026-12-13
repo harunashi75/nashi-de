@@ -749,13 +749,8 @@ NWindow {
 
         visible: !window.ringShown
 
-        anchors {
-            fill: parent
-            margins: window.fullScreen ? 0 : 10
-            topMargin: 0
-        }
-        radius: window.fullScreen ? 0 : 22
-        color: window.fullScreen ? "#000000" : "#08090d"
+        anchors.fill: parent
+        color: window.fullScreen ? "#000000" : "#060606"
         clip: true
 
         VideoOutput {
@@ -819,7 +814,7 @@ NWindow {
             anchors {
                 horizontalCenter: parent.horizontalCenter
                 bottom: parent.bottom
-                bottomMargin: window.controlsShown ? controls.height + 40 : 36
+                bottomMargin: window.controlsShown ? controls.height + 64 : stage.height * 0.12
             }
             width: Math.min(parent.width - 48, implicitWidth)
             horizontalAlignment: Text.AlignHCenter
@@ -837,27 +832,22 @@ NWindow {
             }
         }
 
-        // Retour d'une action (volume, vitesse, piste…)
-        Rectangle {
+        // Retour d'une action (volume, vitesse, piste…) : quelques mots
+        // pâles dans le coin
+        Text {
+            id: message
+
             anchors {
                 left: parent.left
                 top: parent.top
-                margins: 18
+                leftMargin: 24
+                topMargin: window.fullScreen ? 24 : 16
             }
-            visible: message.text !== ""
-            width: message.implicitWidth + 28
-            height: message.implicitHeight + 16
-            radius: height / 2
-            color: "#d929292d"
-            border.color: "#16ffffff"
-
-            Text {
-                id: message
-
-                anchors.centerIn: parent
-                color: "#ffffff"
-                font.pixelSize: Theme.fontBody
-            }
+            visible: text !== ""
+            color: "#cfcdc8"
+            style: Text.Raised
+            styleColor: "#66000000"
+            font.pixelSize: Theme.fontBody
         }
 
         // ========================================================
@@ -887,13 +877,12 @@ NWindow {
                 right: parent.right
                 bottom: parent.bottom
             }
-            height: controls.height + 56
-            radius: stage.radius
+            // Juste assez d'ombre pour lire les mots sur une image claire
+            height: controls.height + 90
             opacity: controls.opacity
             gradient: Gradient {
                 GradientStop { position: 0; color: "transparent" }
-                GradientStop { position: 0.55; color: "#99000000" }
-                GradientStop { position: 1; color: "#bb000000" }
+                GradientStop { position: 1; color: "#88000000" }
             }
         }
 
@@ -927,11 +916,14 @@ NWindow {
         MediaControls {
             id: controls
 
+            // Comme la maquette : au milieu, à distance des bords
             anchors {
                 left: parent.left
                 right: parent.right
                 bottom: parent.bottom
-                margins: window.fullScreen ? 24 : 14
+                leftMargin: Math.max(24, stage.width * 0.12)
+                rightMargin: Math.max(24, stage.width * 0.12)
+                bottomMargin: window.fullScreen ? 56 : 36
             }
             opacity: window.controlsShown ? 1 : 0
             enabled: window.controlsShown
@@ -940,7 +932,7 @@ NWindow {
             playerSettings: settings
 
             Behavior on opacity {
-                NumberAnimation { duration: Theme.motionFast }
+                NumberAnimation { duration: Theme.motionSlow }
             }
         }
     }

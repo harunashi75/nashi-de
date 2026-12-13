@@ -3,24 +3,25 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import NashiKit
 
-// Accueil, et écran des morceaux sans image
+// Rien à voir : un morceau sans image (sa pochette, son titre), ou
+// l'invitation à ouvrir un film
 Column {
     id: welcome
 
-    // La fenêtre (Main.qml) : l'état et les actions du lecteur
+    // La fenêtre (FilmWindow.qml) : l'état et les actions du lecteur
     required property var host
     // Pochette du morceau (MPRIS)
     property url coverUrl
     // Taille de l'écran du lecteur
     property size area
 
-    spacing: 12
+    spacing: 14
 
     Image {
         id: cover
 
         // Place restante au-dessus des commandes, sous le titre
-        readonly property real side: Math.max(82, Math.min(360, welcome.area.width - 48, welcome.area.height - 220))
+        readonly property real side: Math.max(82, Math.min(360, welcome.area.width - 48, welcome.area.height - 240))
 
         anchors.horizontalCenter: parent.horizontalCenter
         width: side
@@ -30,21 +31,6 @@ Column {
         fillMode: Image.PreserveAspectFit
         mipmap: true
     }
-    Rectangle {
-        visible: !cover.visible
-        anchors.horizontalCenter: parent.horizontalCenter
-        width: 82
-        height: 82
-        radius: 30
-        color: "#0dffffff"
-
-        NIcon {
-            anchors.centerIn: parent
-            source: "qrc:/qt/qml/NashiKit/icons/" + (welcome.host.hasMedia ? "file-audio" : "app-media") + ".svg"
-            tint: Theme.accentColor
-            size: 40
-        }
-    }
     Text {
         width: parent.width
         horizontalAlignment: Text.AlignHCenter
@@ -52,10 +38,10 @@ Column {
         maximumLineCount: 2
         elide: Text.ElideRight
         textFormat: Text.PlainText
-        text: welcome.host.hasMedia ? welcome.host.trackTitle : qsTr("Lecteur")
-        color: "#ffffff"
-        font.pixelSize: Theme.fontTitle
-        font.bold: true
+        text: welcome.host.hasMedia ? welcome.host.trackTitle : qsTr("Ouvre un film ou un morceau.")
+        color: "#f2f1ee"
+        font.pixelSize: 22
+        font.weight: Font.Light
     }
     Text {
         width: parent.width
@@ -64,15 +50,14 @@ Column {
         textFormat: Text.PlainText
         text: welcome.host.notice !== "" ? welcome.host.notice
             : welcome.host.hasMedia ? welcome.host.artist || qsTr("Lecture audio")
-            : qsTr("Ouvrez une vidéo ou un fichier audio.")
-        color: "#bcbcc8"
+            : qsTr("Ou dépose-le ici.")
+        color: "#9d9b96"
         font.pixelSize: Theme.fontBody
     }
     NButton {
         anchors.horizontalCenter: parent.horizontalCenter
         visible: !welcome.host.hasMedia
-        primary: true
-        text: qsTr("+ Ouvrir un média")
+        text: qsTr("ouvrir…")
         onClicked: welcome.host.openDialog()
     }
 }

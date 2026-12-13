@@ -6,6 +6,16 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Apps in Calme, step 4, the Reader's surfaces.** No toolbars any more. A
+  page sits alone on the paper; its place ("47 / 212 · scroll, or say
+  'page 80'") shows in a corner only when the pointer is over it, and search
+  appears only with Ctrl+F. Selecting a sentence puts its verbs next to it:
+  copy, quote (with the file and page), find. An image is alone too, with
+  "12 / 48 · name · ← →" in the corner, a pale arrow on each edge, and its
+  verbs on a click: rotate, actual size, full screen. A film shows nothing
+  until the pointer moves; then its title and time, a thin line with a dot,
+  and a few words (− 10 s, pause, + 10 s, subtitles, sound). The rest is
+  under "menu".
 - **Apps in Calme, step 4: one Reader.** PDF, Photos and Media are now a
   single app, the Reader. Open a page, an image or a film, from Files, the
   line or a drop, and the Reader picks the right surface for it: a page in

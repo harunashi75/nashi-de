@@ -65,8 +65,9 @@ NWindow {
         if (images.length === 0)
             return
         reset()
+        verbs.hide()
         current = (index + images.length) % images.length
-        strip.positionViewAtIndex(current, ListView.Contain)
+        corner.flash()
     }
 
     function step(offset) {
@@ -82,6 +83,18 @@ NWindow {
     function turn() {
         if (hasImage)
             angle = (angle + 90) % 360
+    }
+
+    // Les verbes de l'image
+    function act(word) {
+        if (word === qsTr("pivote"))
+            turn()
+        else if (word === qsTr("taille réelle"))
+            zoomTo(1)
+        else if (word === qsTr("ajuste"))
+            zoomFactor = 0
+        else if (word === qsTr("plein écran") || word === qsTr("quitte le plein écran"))
+            toggleFullScreen()
     }
 
     // Le point « anchor » de la scène reste sous le curseur
@@ -152,7 +165,7 @@ NWindow {
     Shortcut { sequence: "F11"; onActivated: window.toggleFullScreen() }
     Shortcut {
         sequence: "Escape"
-        enabled: !fileDialog.visible && !menu.visible && window.visibility === Window.FullScreen
+        enabled: !fileDialog.visible && !menu.visible && !verbs.shown && window.visibility === Window.FullScreen
         onActivated: window.showNormal()
     }
 
@@ -166,7 +179,6 @@ NWindow {
             onClicked: window.toggleMenu(menuButton)
         }
     ]
-
 
     component MenuEntry: NMenuItem {
         Layout.fillWidth: true
@@ -185,11 +197,11 @@ NWindow {
         background: Rectangle {
             radius: Theme.radiusMenu
             color: Theme.panelColor
-            border.color: Theme.withAlpha(Theme.textColor, 0.12)
+            border.color: Theme.lineColor
         }
 
         contentItem: ColumnLayout {
-            spacing: 4
+            spacing: 2
 
             MenuEntry {
                 text: qsTr("Ouvrir des images")
@@ -200,265 +212,219 @@ NWindow {
                 text: qsTr("Réinitialiser la vue")
                 onClicked: window.reset()
             }
+            MenuEntry {
+                enabled: window.hasImage
+                text: window.fullScreen ? qsTr("Quitter le plein écran") : qsTr("Plein écran")
+                onClicked: window.toggleFullScreen()
+            }
         }
     }
 
-    ColumnLayout {
-        anchors {
-            fill: parent
-            leftMargin: 10
-            rightMargin: 10
-            bottomMargin: 10
-        }
-        spacing: 10
+    readonly property bool fullScreen: visibility === Window.FullScreen
 
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: 7
+    // Précédente et suivante : un trait pâle sur chaque bord, au survol
+    component Edge: AbstractButton {
+        id: edge
 
-            NButton {
-                primary: true
-                text: qsTr("+ Ouvrir")
-                onClicked: fileDialog.open()
-            }
-            Text {
-                Layout.fillWidth: true
-                textFormat: Text.PlainText
-                elide: Text.ElideMiddle
-                text: window.hasImage ? window.fileName : qsTr("Lecteur")
-                color: Theme.textColor
-                font.pixelSize: Theme.fontBody
-            }
-            NButton {
-                text: "↻"
-                enabled: window.hasImage
-                Accessible.name: qsTr("Pivoter (Ctrl+R)")
-                onClicked: window.turn()
-            }
-            NButton {
-                text: qsTr("Ajuster")
-                enabled: window.hasImage
-                onClicked: window.reset()
-            }
+        property string glyph
+
+        width: 56
+        height: parent.height * 0.6
+        anchors.verticalCenter: parent.verticalCenter
+        visible: window.images.length > 1
+        opacity: surfaceHover.hovered ? 1 : 0
+        focusPolicy: Qt.NoFocus
+
+        Behavior on opacity {
+            NumberAnimation { duration: Theme.motionSlow }
         }
 
-        // Scène, sombre dans les deux thèmes
-        Rectangle {
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            radius: Theme.radiusLarge
-            color: "#12111b"
-            clip: true
-
-            Flickable {
-                id: view
-
-                anchors.fill: parent
-                anchors.margins: 8
-                visible: window.hasImage
-                clip: true
-                boundsBehavior: Flickable.StopAtBounds
-                contentWidth: Math.max(width,
-                    (window.turned ? window.naturalHeight : window.naturalWidth) * window.shownScale)
-                contentHeight: Math.max(height,
-                    (window.turned ? window.naturalWidth : window.naturalHeight) * window.shownScale)
-
-                Item {
-                    width: view.contentWidth
-                    height: view.contentHeight
-
-                    Loader {
-                        id: photoLoader
-
-                        anchors.centerIn: parent
-                        width: window.naturalWidth * window.shownScale
-                        height: window.naturalHeight * window.shownScale
-                        rotation: window.angle
-                        active: window.hasImage
-                        sourceComponent: /\.gif$/i.test(window.source.toString()) ? animated : still
-                    }
-
-                    WheelHandler {
-                        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-                        onWheel: event => window.zoomTo(
-                            window.shownScale * Math.pow(1.25, event.angleDelta.y / 120),
-                            Qt.point(point.position.x - view.contentX, point.position.y - view.contentY))
-                    }
-
-                    // Double-clic : taille réelle, puis retour à l'ajustement
-                    TapHandler {
-                        onDoubleTapped: eventPoint => {
-                            if (window.zoomFactor > 0)
-                                window.zoomFactor = 0
-                            else
-                                window.zoomTo(1, Qt.point(eventPoint.position.x - view.contentX,
-                                    eventPoint.position.y - view.contentY))
-                        }
-                    }
-                }
-            }
-
-            Component {
-                id: still
-
-                Image {
-                    source: window.source
-                    asynchronous: true
-                    // Orientation EXIF des appareils photo
-                    autoTransform: true
-                    mipmap: true
-                }
-            }
-
-            Component {
-                id: animated
-
-                AnimatedImage {
-                    source: window.source
-                }
-            }
-
-            Text {
-                anchors.centerIn: parent
-                visible: window.hasImage && !!window.photo && window.photo.status === Image.Error
-                text: qsTr("Impossible d’afficher cette image.")
-                color: "#eeeeee"
-                font.pixelSize: Theme.fontBody
-            }
-
-            // Accueil
-            Column {
-                anchors.centerIn: parent
-                width: parent.width - 48
-                visible: !window.hasImage
-                spacing: 14
-
-                NIcon {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    source: "qrc:/qt/qml/NashiKit/icons/app-photos.svg"
-                    tint: Theme.accentColor
-                    size: 64
-                }
-                Text {
-                    width: parent.width
-                    horizontalAlignment: Text.AlignHCenter
-                    wrapMode: Text.Wrap
-                    text: qsTr("Vos images, simplement.")
-                    color: "#eeeeee"
-                    font.pixelSize: Theme.fontTitle
-                    font.bold: true
-                }
-                Text {
-                    width: parent.width
-                    horizontalAlignment: Text.AlignHCenter
-                    wrapMode: Text.Wrap
-                    text: window.notice !== "" ? window.notice : qsTr("Ouvrez ou déposez vos photos ici.")
-                    color: "#eeeeee"
-                    font.pixelSize: Theme.fontBody
-                }
-                NButton {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    primary: true
-                    text: qsTr("Choisir des images")
-                    onClicked: fileDialog.open()
-                }
-            }
+        contentItem: Text {
+            text: edge.glyph
+            horizontalAlignment: Text.AlignHCenter
+            verticalAlignment: Text.AlignVCenter
+            color: edge.hovered ? Theme.textColor : Theme.subtleTextColor
+            font.pixelSize: 22
+            font.weight: Font.Light
         }
+        background: null
+    }
 
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: 7
+    // ============================================================
+    // L'image, seule sur le papier
+    // ============================================================
 
-            NButton {
-                text: "‹"
-                enabled: window.images.length > 1
-                Accessible.name: qsTr("Image précédente")
-                onClicked: window.step(-1)
-            }
-            NButton {
-                text: "›"
-                enabled: window.images.length > 1
-                Accessible.name: qsTr("Image suivante")
-                onClicked: window.step(1)
-            }
-            Text {
-                Layout.fillWidth: true
-                elide: Text.ElideRight
-                text: !window.hasImage ? qsTr("Aucune image")
-                    : (window.current + 1) + " / " + window.images.length
-                        + (window.ready ? " · " + window.photo.implicitWidth + " × " + window.photo.implicitHeight : "")
-                color: Theme.mutedTextColor
-                font.pixelSize: Theme.fontSmall
-            }
-            NButton {
-                text: "−"
-                enabled: window.ready
-                Accessible.name: qsTr("Réduire le zoom")
-                onClicked: window.zoomTo(window.shownScale / 1.25)
-            }
-            Text {
-                Layout.preferredWidth: 42
-                horizontalAlignment: Text.AlignHCenter
-                text: window.ready ? Math.round(window.shownScale * 100) + " %" : "—"
-                color: Theme.mutedTextColor
-                font.pixelSize: Theme.fontSmall
-            }
-            NButton {
-                text: "+"
-                enabled: window.ready
-                Accessible.name: qsTr("Agrandir le zoom")
-                onClicked: window.zoomTo(window.shownScale * 1.25)
-            }
-        }
+    Item {
+        id: surface
 
-        // Bande de miniatures
-        ListView {
-            id: strip
+        anchors.fill: parent
 
-            Layout.fillWidth: true
-            Layout.preferredHeight: 56
-            visible: window.images.length > 0
-            orientation: ListView.Horizontal
-            spacing: 8
+        HoverHandler { id: surfaceHover }
+
+        Flickable {
+            id: view
+
+            anchors.fill: parent
+            anchors.margins: window.fullScreen ? 0 : 24
+            anchors.topMargin: window.fullScreen ? 0 : 8
+            visible: window.hasImage
             clip: true
             boundsBehavior: Flickable.StopAtBounds
-            model: window.images
+            contentWidth: Math.max(width,
+                (window.turned ? window.naturalHeight : window.naturalWidth) * window.shownScale)
+            contentHeight: Math.max(height,
+                (window.turned ? window.naturalWidth : window.naturalHeight) * window.shownScale)
+            onMovementStarted: verbs.hide()
 
-            // La molette fait défiler la bande de côté
-            WheelHandler {
-                acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-                onWheel: event => strip.contentX = Math.max(strip.originX, Math.min(
-                    strip.originX + Math.max(0, strip.contentWidth - strip.width),
-                    strip.contentX - event.angleDelta.y - event.angleDelta.x))
+            Item {
+                width: view.contentWidth
+                height: view.contentHeight
+
+                Loader {
+                    id: photoLoader
+
+                    anchors.centerIn: parent
+                    width: window.naturalWidth * window.shownScale
+                    height: window.naturalHeight * window.shownScale
+                    rotation: window.angle
+                    active: window.hasImage
+                    sourceComponent: /\.gif$/i.test(window.source.toString()) ? animated : still
+
+                    Behavior on rotation {
+                        RotationAnimation { duration: Theme.motionSlow; direction: RotationAnimation.Clockwise }
+                    }
+                }
+
+                WheelHandler {
+                    acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+                    onWheel: event => {
+                        verbs.hide()
+                        window.zoomTo(window.shownScale * Math.pow(1.25, event.angleDelta.y / 120),
+                            Qt.point(point.position.x - view.contentX, point.position.y - view.contentY))
+                    }
+                }
+
+                // Un clic : les verbes de l'image ; double-clic : taille
+                // réelle, puis retour à l'ajustement
+                TapHandler {
+                    onSingleTapped: eventPoint => {
+                        if (verbs.shown) {
+                            verbs.hide()
+                            return
+                        }
+                        if (!window.ready)
+                            return
+                        const at = view.contentItem.mapToItem(surface, eventPoint.position.x, eventPoint.position.y)
+                        verbs.showAt(at.x - 60, at.y + 14)
+                    }
+                    onDoubleTapped: eventPoint => {
+                        verbs.hide()
+                        if (window.zoomFactor > 0)
+                            window.zoomFactor = 0
+                        else
+                            window.zoomTo(1, Qt.point(eventPoint.position.x - view.contentX,
+                                eventPoint.position.y - view.contentY))
+                    }
+                }
             }
+        }
 
-            delegate: AbstractButton {
-                id: thumb
+        Component {
+            id: still
 
-                required property int index
-                required property url modelData
+            Image {
+                source: window.source
+                asynchronous: true
+                // Orientation EXIF des appareils photo
+                autoTransform: true
+                mipmap: true
+            }
+        }
 
-                width: 73
-                height: 56
-                padding: 4
-                Accessible.name: window.nameOf(modelData)
-                onClicked: window.show(index)
+        Component {
+            id: animated
 
-                contentItem: Image {
-                    source: thumb.modelData
-                    sourceSize: Qt.size(130, 96)
-                    fillMode: Image.PreserveAspectCrop
-                    clip: true
-                    asynchronous: true
-                    autoTransform: true
-                }
+            AnimatedImage {
+                source: window.source
+            }
+        }
 
-                background: Rectangle {
-                    radius: Theme.radiusMenuItem
-                    color: thumb.hovered ? Theme.veilHoverColor : Theme.veilColor
-                    border.width: thumb.index === window.current ? 2 : 0
-                    border.color: Theme.accentColor
-                }
+        Edge {
+            anchors.left: parent.left
+            glyph: "‹"
+            Accessible.name: qsTr("Image précédente")
+            onClicked: window.step(-1)
+        }
+        Edge {
+            anchors.right: parent.right
+            glyph: "›"
+            Accessible.name: qsTr("Image suivante")
+            onClicked: window.step(1)
+        }
+
+        ReaderVerbs {
+            id: verbs
+
+            words: [qsTr("pivote"),
+                window.zoomFactor > 0 ? qsTr("ajuste") : qsTr("taille réelle"),
+                window.fullScreen ? qsTr("quitte le plein écran") : qsTr("plein écran")]
+            onChosen: word => window.act(word)
+        }
+
+        Text {
+            anchors.centerIn: parent
+            visible: window.hasImage && !!window.photo && window.photo.status === Image.Error
+            text: qsTr("Impossible d’afficher cette image.")
+            color: Theme.mutedTextColor
+            font.pixelSize: Theme.fontBody
+        }
+
+        // Rien à montrer : une phrase, et « ouvrir… »
+        Column {
+            anchors.centerIn: parent
+            anchors.verticalCenterOffset: -20
+            width: parent.width - 80
+            visible: !window.hasImage
+            spacing: 18
+
+            Text {
+                width: parent.width
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.Wrap
+                text: window.notice !== "" ? window.notice : qsTr("Ouvre ou dépose tes images ici.")
+                color: Theme.textColor
+                font.pixelSize: 22
+                font.weight: Font.Light
+            }
+            NButton {
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: qsTr("ouvrir…")
+                onClicked: fileDialog.open()
+            }
+        }
+
+        // Où l'on en est, au survol : « 12 / 48 · Kyoto, mars · ← → »
+        ReaderCorner {
+            id: corner
+
+            anchors {
+                right: parent.right
+                bottom: parent.bottom
+                rightMargin: 24
+                bottomMargin: 16
+            }
+            width: Math.min(implicitWidth, surface.width - 48)
+            hovered: surfaceHover.hovered && window.hasImage && !verbs.shown
+            text: {
+                if (!window.hasImage)
+                    return ""
+                let words = (window.current + 1) + " / " + window.images.length
+                    + " · " + window.fileName.replace(/\.[^.]+$/, "")
+                if (window.ready && window.zoomFactor > 0)
+                    words += " · " + Math.round(window.shownScale * 100) + " %"
+                if (window.images.length > 1)
+                    words += " · ← →"
+                return words
             }
         }
     }

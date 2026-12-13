@@ -1,23 +1,24 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Controls
 import NashiKit
 
-// Plein écran : titre et sortie en haut
+// Plein écran : le titre, pâle, et un mot pour sortir
 Rectangle {
     id: topBar
 
-    // La fenêtre (Main.qml) : l'état et les actions du lecteur
+    // La fenêtre (FilmWindow.qml) : l'état et les actions du lecteur
     required property var host
 
-    height: 90
+    height: 80
     gradient: Gradient {
-        GradientStop { position: 0; color: "#bb000000" }
+        GradientStop { position: 0; color: "#77000000" }
         GradientStop { position: 1; color: "transparent" }
     }
 
     Behavior on opacity {
-        NumberAnimation { duration: Theme.motionFast }
+        NumberAnimation { duration: Theme.motionSlow }
     }
 
     TapHandler { gesturePolicy: TapHandler.ReleaseWithinBounds }
@@ -28,27 +29,34 @@ Rectangle {
             right: exitFullScreen.left
             top: parent.top
             margins: 24
-            rightMargin: 12
+            rightMargin: 16
         }
         textFormat: Text.PlainText
         elide: Text.ElideRight
         text: topBar.host.hasMedia ? topBar.host.trackTitle : qsTr("Lecteur")
-        color: "#ffffff"
-        font.pixelSize: Theme.fontTitle - 2
-        font.bold: true
+        color: "#cfcdc8"
+        font.pixelSize: Theme.fontBody + 2
     }
 
-    MediaButton {
+    AbstractButton {
         id: exitFullScreen
 
         anchors {
             right: parent.right
             top: parent.top
-            margins: 18
+            margins: 20
         }
         enabled: topBar.opacity > 0
-        glyph: "exit-fullscreen"
-        label: qsTr("Quitter le plein écran (Échap)")
+        padding: 4
+        text: qsTr("quitter le plein écran")
+        Accessible.name: qsTr("Quitter le plein écran (Échap)")
         onClicked: topBar.host.showNormal()
+
+        contentItem: Text {
+            text: exitFullScreen.text
+            color: exitFullScreen.hovered ? "#f2f1ee" : "#9d9b96"
+            font.pixelSize: Theme.fontBody
+        }
+        background: null
     }
 }

@@ -30,7 +30,7 @@ jobs:
             base-devel git cmake ninja python \
             qt6-base qt6-declarative qt6-tools qt6-shadertools qt6-svg qt6-webengine \
             qt6-multimedia qt6-multimedia-ffmpeg \
-            kconfig kcoreaddons kservice kio kglobalaccel kguiaddons \
+            kconfig kcoreaddons kservice kio kglobalaccel kguiaddons kidletime \
             kcolorscheme solid libkscreen layer-shell-qt \
             cups libarchive libvterm libpulse libtorrent-rasterbar boost \
             dbus polkit mesa
@@ -47,7 +47,7 @@ jobs:
         run: |
           # CMake saute sans erreur une application dont la bibliothèque
           # manque : la CI doit le voir avant la publication du paquet
-          for app in media pdf torrent web; do
+          for app in reader torrent web; do
             test -x "build/apps/$app/nashi-$app" || { echo "nashi-$app non compilé" >&2; exit 1; }
           done
 

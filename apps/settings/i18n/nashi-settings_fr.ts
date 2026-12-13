@@ -3,13 +3,6 @@
 <TS version="2.1" language="fr" sourcelanguage="fr">
 <context>
     <name>OrbitLinks</name>
-    <message numerus="yes">
-        <source>%n objet(s) près de toi</source>
-        <translation type="vanished">
-            <numerusform>%n objet près de toi</numerusform>
-            <numerusform>%n objets près de toi</numerusform>
-        </translation>
-    </message>
 </context>
 <context>
     <name>UpdatesPage</name>

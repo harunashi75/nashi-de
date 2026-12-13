@@ -1,35 +1,65 @@
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Window
 
 import NashiKit
 
-// Titre et sous-titre d'une page, au centre du ciel
+// En haut d'une page, en Calme (comme Lieux) : le fil en grand,
+// « Réglages › Son », puis une phrase. « Réglages » ramène à la liste.
 ColumnLayout {
+    id: header
+
     property string title: ""
     property string subtitle: ""
+    // La liste de tous les réglages : pas de fil, juste son nom
+    property bool home: false
 
     Layout.fillWidth: true
-    Layout.bottomMargin: 10
+    Layout.bottomMargin: 18
 
     spacing: 4
 
-    Text {
+    Flow {
         Layout.fillWidth: true
-        horizontalAlignment: Text.AlignHCenter
-        text: parent.title
-        color: Theme.textColor
-        font.pixelSize: 34
-        font.weight: Font.Light
-        wrapMode: Text.WordWrap
+        spacing: 0
+
+        Text {
+            id: root
+
+            visible: !header.home
+            text: qsTr("Réglages")
+            color: rootHover.hovered ? Theme.mutedTextColor : Theme.subtleTextColor
+            font.pixelSize: 30
+            font.weight: Font.Light
+            Accessible.role: Accessible.Button
+            Accessible.name: qsTr("Tous les réglages")
+            Behavior on color { ColorAnimation { duration: Theme.motionNormal } }
+
+            HoverHandler { id: rootHover; cursorShape: Qt.PointingHandCursor }
+            TapHandler { onTapped: header.Window.window.navigate("home") }
+        }
+        Text {
+            visible: !header.home
+            height: root.height
+            verticalAlignment: Text.AlignVCenter
+            text: "  ›  "
+            color: Theme.subtleTextColor
+            font.pixelSize: 18
+        }
+        Text {
+            text: header.title
+            color: Theme.textColor
+            font.pixelSize: 30
+            font.weight: Font.Light
+        }
     }
 
     Text {
         Layout.fillWidth: true
-        horizontalAlignment: Text.AlignHCenter
         visible: text !== ""
-        text: parent.subtitle
+        text: header.subtitle
         color: Theme.mutedTextColor
-        font.pixelSize: 13
+        font.pixelSize: Theme.fontBody
         wrapMode: Text.WordWrap
     }
 }

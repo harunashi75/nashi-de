@@ -92,21 +92,9 @@
         <translation>Windows become opaque: text reads better on a busy background.</translation>
     </message>
     <message>
-        <source>Interface calme</source>
-        <translation type="vanished">Calm interface</translation>
-    </message>
-    <message>
-        <source>Masque les widgets du bureau (l&apos;horloge) pour un écran épuré.</source>
-        <translation type="vanished">Hides desktop widgets (the clock) for a cleaner screen.</translation>
-    </message>
-    <message>
         <location filename="../qml/AccessibilityPage.qml" line="18"/>
         <source>Réduire la transparence</source>
         <translation>Reduce transparency</translation>
-    </message>
-    <message>
-        <source>Dock, panneaux et fenêtres deviennent opaques : le texte se lit mieux sur un fond chargé.</source>
-        <translation type="vanished">The dock, panels and windows become opaque: text is easier to read on a busy background.</translation>
     </message>
     <message>
         <location filename="../qml/AccessibilityPage.qml" line="30"/>
@@ -486,49 +474,9 @@
 <context>
     <name>AiriPage</name>
     <message>
-        <source>Robot sur le bureau</source>
-        <translation type="vanished">Robot on the desktop</translation>
-    </message>
-    <message>
-        <source>Airi se tient à côté de la barre « Demande » : elle écoute, réfléchit et se réjouit avec toi.</source>
-        <translation type="vanished">Airi stands next to the Ask bar: she listens, thinks and cheers with you.</translation>
-    </message>
-    <message>
         <location filename="../qml/AiriPage.qml" line="14"/>
         <source>Airi</source>
         <translation>Airi</translation>
-    </message>
-    <message>
-        <source>Demande-lui dans la barre : elle agit sur ton ordinateur, sans connexion.</source>
-        <translation type="vanished">Ask in the bar: Airi acts on your computer, offline.</translation>
-    </message>
-    <message>
-        <source>Dire les notifications</source>
-        <translation type="vanished">Say notifications</translation>
-    </message>
-    <message>
-        <source>Dans une bulle, à la place de la pastille en haut de l’écran.</source>
-        <translation type="vanished">In a bubble, instead of the pill at the top of the screen.</translation>
-    </message>
-    <message>
-        <source>Présence</source>
-        <translation type="vanished">Presence</translation>
-    </message>
-    <message>
-        <source>Ce qu’Airi dit d’elle-même : le chargeur, le réseau, un casque, un téléchargement fini. Rien en mode calme ni en plein écran.</source>
-        <translation type="vanished">What Airi says on her own: the charger, the network, a headset, a finished download. Nothing in quiet mode or full screen.</translation>
-    </message>
-    <message>
-        <source>Silencieuse</source>
-        <translation type="vanished">Silent</translation>
-    </message>
-    <message>
-        <source>Discrète</source>
-        <translation type="vanished">Discreet</translation>
-    </message>
-    <message>
-        <source>Bavarde</source>
-        <translation type="vanished">Chatty</translation>
     </message>
     <message>
         <location filename="../qml/AiriPage.qml" line="15"/>
@@ -770,26 +718,6 @@
 </context>
 <context>
     <name>AutoSpaces</name>
-    <message>
-        <source>Travail</source>
-        <translation type="vanished">Work</translation>
-    </message>
-    <message>
-        <source>Web</source>
-        <translation type="vanished">Web</translation>
-    </message>
-    <message>
-        <source>Média</source>
-        <translation type="vanished">Media</translation>
-    </message>
-    <message>
-        <source>Discussion</source>
-        <translation type="vanished">Chat</translation>
-    </message>
-    <message>
-        <source>Jeux</source>
-        <translation type="vanished">Games</translation>
-    </message>
 </context>
 <context>
     <name>AutostartAppDialog</name>
@@ -1191,154 +1119,6 @@
 <context>
     <name>DesktopPage</name>
     <message>
-        <source>Espaces automatiques</source>
-        <translation type="vanished">Automatic spaces</translation>
-    </message>
-    <message>
-        <source>Terminal et éditeurs dans « Travail », navigateur dans « Web »… Un espace créé ainsi disparaît une fois vide et quitté.</source>
-        <translation type="vanished">Terminal and editors go to “Work”, the browser to “Web”… A space created this way disappears once empty and left.</translation>
-    </message>
-    <message>
-        <source>Bureau et dock</source>
-        <translation type="vanished">Desktop and dock</translation>
-    </message>
-    <message>
-        <source>Accueil, barre du haut, barre « Demande » ou dock</source>
-        <translation type="vanished">Home screen, top bar, Ask bar or dock</translation>
-    </message>
-    <message>
-        <source>Accueil, panneau du haut, barre « Demande » ou dock</source>
-        <translation type="vanished">Home, top panel, “Ask” bar or dock</translation>
-    </message>
-    <message>
-        <source>En haut de l’écran</source>
-        <translation type="vanished">Top of the screen</translation>
-    </message>
-    <message>
-        <source>Meta+Maj+T pour passer de l’un à l’autre.</source>
-        <translation type="vanished">Meta+Shift+T to switch between them.</translation>
-    </message>
-    <message>
-        <source>Panneau Vision</source>
-        <translation type="vanished">Vision panel</translation>
-    </message>
-    <message>
-        <source>Barre classique</source>
-        <translation type="vanished">Classic bar</translation>
-    </message>
-    <message>
-        <source>En bas de l’écran</source>
-        <translation type="vanished">Bottom of the screen</translation>
-    </message>
-    <message>
-        <source>Meta+Maj+D pour passer de l’un à l’autre.</source>
-        <translation type="vanished">Meta+Shift+D switches between them.</translation>
-    </message>
-    <message>
-        <source>Barre « Demande »</source>
-        <translation type="vanished">Ask bar</translation>
-    </message>
-    <message>
-        <source>Dock</source>
-        <translation type="vanished">Dock</translation>
-    </message>
-    <message>
-        <source>Plein écran pour les fenêtres</source>
-        <translation type="vanished">Full screen for windows</translation>
-    </message>
-    <message>
-        <source>Une fenêtre maximisée cache les barres ; pointez au milieu du bord.</source>
-        <translation type="vanished">A maximized window hides the bars; point at the middle of the edge.</translation>
-    </message>
-    <message>
-        <source>Accueil du bureau</source>
-        <translation type="vanished">Desktop home</translation>
-    </message>
-    <message>
-        <source>L’heure, le salut et « En ce moment » sur le fond d’écran.</source>
-        <translation type="vanished">The time, a greeting and “Right now” on the wallpaper.</translation>
-    </message>
-    <message>
-        <source>Moniteur système dans la barre du haut</source>
-        <translation type="vanished">System monitor in the top bar</translation>
-    </message>
-    <message>
-        <source>Afficher l’usage du processeur et de la mémoire.</source>
-        <translation type="vanished">Show processor and memory usage.</translation>
-    </message>
-    <message>
-        <source>Taille du dock</source>
-        <translation type="vanished">Dock size</translation>
-    </message>
-    <message>
-        <source>Dimensions des boutons du dock.</source>
-        <translation type="vanished">Size of the dock buttons.</translation>
-    </message>
-    <message>
-        <source>%1 px</source>
-        <translation type="vanished">%1 px</translation>
-    </message>
-    <message>
-        <source>Visibilité du dock</source>
-        <translation type="vanished">Dock visibility</translation>
-    </message>
-    <message>
-        <source>Masquage automatique : approchez le pointeur du bord.</source>
-        <translation type="vanished">Auto-hide: move the pointer to the edge.</translation>
-    </message>
-    <message>
-        <source>Toujours visible</source>
-        <translation type="vanished">Always visible</translation>
-    </message>
-    <message>
-        <source>Masquage automatique</source>
-        <translation type="vanished">Auto-hide</translation>
-    </message>
-    <message>
-        <source>Éviter les fenêtres</source>
-        <translation type="vanished">Dodge windows</translation>
-    </message>
-    <message>
-        <source>Masqué</source>
-        <translation type="vanished">Hidden</translation>
-    </message>
-    <message>
-        <source>Position à l’écran</source>
-        <translation type="vanished">Position on screen</translation>
-    </message>
-    <message>
-        <source>Position du dock</source>
-        <translation type="vanished">Dock position</translation>
-    </message>
-    <message>
-        <source>En bas</source>
-        <translation type="vanished">Bottom</translation>
-    </message>
-    <message>
-        <source>À gauche</source>
-        <translation type="vanished">Left</translation>
-    </message>
-    <message>
-        <source>À droite</source>
-        <translation type="vanished">Right</translation>
-    </message>
-    <message>
-        <source>Mode panneau</source>
-        <translation type="vanished">Panel mode</translation>
-    </message>
-    <message>
-        <source>Étendre le dock sur tout le bord de l’écran.</source>
-        <translation type="vanished">Stretch the dock along the whole screen edge.</translation>
-    </message>
-    <message>
-        <source>Applications ouvertes</source>
-        <translation type="vanished">Open applications</translation>
-    </message>
-    <message>
-        <source>Afficher aussi les applications non épinglées.</source>
-        <translation type="vanished">Also show applications that aren&apos;t pinned.</translation>
-    </message>
-    <message>
         <location filename="../qml/DesktopPage.qml" line="12"/>
         <source>Bureau</source>
         <translation>Desktop</translation>
@@ -1454,22 +1234,6 @@
         <location filename="../qml/DisplayPage.qml" line="172"/>
         <source>Mise à l’échelle</source>
         <translation>Scale</translation>
-    </message>
-    <message>
-        <source>Plusieurs écrans</source>
-        <translation type="vanished">Multiple screens</translation>
-    </message>
-    <message>
-        <source>Barre et dock sur tous les écrans</source>
-        <translation type="vanished">Bar and dock on every screen</translation>
-    </message>
-    <message>
-        <source>Chaque écran a sa barre et son dock ; les panneaux s&apos;ouvrent sur l&apos;écran utilisé</source>
-        <translation type="vanished">Each screen has its own bar and dock; panels open on the screen in use</translation>
-    </message>
-    <message>
-        <source>Barre et dock sur l&apos;écran principal seulement ; le fond d&apos;écran reste sur tous les écrans</source>
-        <translation type="vanished">Bar and dock on the primary screen only; the wallpaper stays on every screen</translation>
     </message>
     <message>
         <location filename="../qml/DisplayPage.qml" line="181"/>
@@ -1947,12 +1711,9 @@
         <translation>Theme, colors, wallpaper</translation>
     </message>
     <message>
-        <source>Bureau et dock</source>
-        <translation type="vanished">Desktop and dock</translation>
-    </message>
-    <message>
-        <source>Accueil, barre « Demande » ou dock</source>
-        <translation type="vanished">Home screen, Ask bar or dock</translation>
+        <location filename="../qml/Main.qml" line="13"/>
+        <source>%1 — Réglages</source>
+        <translation>%1 — Settings</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="82"/>
@@ -2170,36 +1931,30 @@
         <translation>Version, system information</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="158"/>
-        <source>← Réglages</source>
-        <translation>← Settings</translation>
+        <location filename="../qml/Main.qml" line="184"/>
+        <source>Rechercher un réglage</source>
+        <translation>Search a setting</translation>
     </message>
     <message>
-        <source>← Constellations</source>
-        <translation type="vanished">← Constellations</translation>
+        <location filename="../qml/Main.qml" line="220"/>
+        <source>Rien ne correspond à « %1 ».</source>
+        <translation>Nothing matches “%1”.</translation>
     </message>
     <message>
-        <source>← Orbite</source>
-        <translation type="vanished">← Orbit</translation>
+        <location filename="../qml/Main.qml" line="221"/>
+        <source>Entrée ouvre le premier ; Échap remet tout.</source>
+        <translation>Enter opens the first; Escape shows everything again.</translation>
     </message>
     <message>
-        <source>Retour aux réglages</source>
-        <translation type="vanished">Back to settings</translation>
+        <location filename="../qml/Main.qml" line="222"/>
+        <source>Tape pour chercher. Nashi DE %1.</source>
+        <translation>Type to search. Nashi DE %1.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="170"/>
-        <source>Rechercher un réglage…</source>
-        <translation>Search settings…</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="237"/>
+        <location filename="../qml/Main.qml" line="13"/>
+        <location filename="../qml/Main.qml" line="219"/>
         <source>Réglages</source>
         <translation>Settings</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="238"/>
-        <source>Aucun réglage trouvé</source>
-        <translation>No settings found</translation>
     </message>
 </context>
 <context>
@@ -2665,310 +2420,36 @@
 </context>
 <context>
     <name>Orbit</name>
-    <message>
-        <source>Voilà, comme avant.</source>
-        <translation type="vanished">There, just as before.</translation>
-    </message>
-    <message>
-        <source>j’ai mal aux yeux</source>
-        <translation type="vanished">my eyes hurt</translation>
-    </message>
-    <message>
-        <source>J’adoucis la lumière et je réchauffe les couleurs.</source>
-        <translation type="vanished">I’m softening the light and warming the colors.</translation>
-    </message>
-    <message>
-        <source>je dois me concentrer</source>
-        <translation type="vanished">I need to concentrate</translation>
-    </message>
-    <message>
-        <source>Fenêtres rangées, notifications en silence, son discret.</source>
-        <translation type="vanished">Windows tidied, notifications silenced, sound turned low.</translation>
-    </message>
-    <message>
-        <source>je vais dormir</source>
-        <translation type="vanished">I’m going to sleep</translation>
-    </message>
-    <message>
-        <source>Tout se fait doux et silencieux. Bonne nuit.</source>
-        <translation type="vanished">Everything goes soft and quiet. Good night.</translation>
-    </message>
-    <message>
-        <source>je prends le train</source>
-        <translation type="vanished">I’m taking the train</translation>
-    </message>
-    <message>
-        <source>Je fais durer l’énergie le plus longtemps possible.</source>
-        <translation type="vanished">I’ll make the energy last as long as I can.</translation>
-    </message>
-    <message>
-        <source>fais la fête</source>
-        <translation type="vanished">let’s party</translation>
-    </message>
-    <message>
-        <source>C’est parti !</source>
-        <translation type="vanished">Here we go!</translation>
-    </message>
-    <message>
-        <source>bonjour, il fait sombre</source>
-        <translation type="vanished">good morning, it’s dark</translation>
-    </message>
-    <message>
-        <source>Bonjour ! J’ouvre les rideaux.</source>
-        <translation type="vanished">Good morning! Opening the curtains.</translation>
-    </message>
-    <message>
-        <source>Je n’ai pas encore compris. Essaie une des idées.</source>
-        <translation type="vanished">I didn’t get that yet. Try one of the ideas.</translation>
-    </message>
-    <message>
-        <source>Tout va bien.</source>
-        <translation type="vanished">All is well.</translation>
-    </message>
-    <message>
-        <source>Tout va bien, %1.</source>
-        <translation type="vanished">All is well, %1.</translation>
-    </message>
-    <message>
-        <source>Touche un astre, ou dis-moi ce que tu ressens.</source>
-        <translation type="vanished">Tap a star, or tell me how you feel.</translation>
-    </message>
-    <message>
-        <source>← Orbite</source>
-        <translation type="vanished">← Orbit</translation>
-    </message>
-    <message>
-        <source>En détail</source>
-        <translation type="vanished">In detail</translation>
-    </message>
-    <message>
-        <source>Dis-le avec tes mots…</source>
-        <translation type="vanished">Say it in your own words…</translation>
-    </message>
-    <message>
-        <source>remonter le temps</source>
-        <translation type="vanished">go back in time</translation>
-    </message>
-    <message>
-        <source>Avant : %1, %2</source>
-        <translation type="vanished">Before: %1, %2</translation>
-    </message>
-    <message>
-        <source>Tous les réglages</source>
-        <translation type="vanished">All settings</translation>
-    </message>
 </context>
 <context>
     <name>OrbitEnergy</name>
-    <message>
-        <source>au calme</source>
-        <translation type="vanished">calm</translation>
-    </message>
-    <message>
-        <source>à pleine puissance</source>
-        <translation type="vanished">full power</translation>
-    </message>
-    <message>
-        <source>en équilibre</source>
-        <translation type="vanished">balanced</translation>
-    </message>
-    <message>
-        <source>Sur secteur</source>
-        <translation type="vanished">Plugged in</translation>
-    </message>
-    <message>
-        <source>%1 h %2</source>
-        <translation type="vanished">%1 h %2</translation>
-    </message>
-    <message>
-        <source>Énergie</source>
-        <translation type="vanished">Energy</translation>
-    </message>
-    <message>
-        <source>Glisse à gauche pour durer, à droite pour la puissance.</source>
-        <translation type="vanished">Slide left to last longer, right for power.</translation>
-    </message>
-    <message>
-        <source>Cet ordinateur ne propose pas de modes de puissance.</source>
-        <translation type="vanished">This computer offers no power modes.</translation>
-    </message>
-    <message>
-        <source>sur secteur</source>
-        <translation type="vanished">plugged in</translation>
-    </message>
 </context>
 <context>
     <name>OrbitLight</name>
-    <message>
-        <source>Lumière</source>
-        <translation type="vanished">Light</translation>
-    </message>
-    <message>
-        <source>Déplace le soleil et la lune pour choisir quand la soirée commence et finit. Au centre, glisse : haut et bas pour la force, gauche et droite pour la chaleur. Un toucher allume la veilleuse.</source>
-        <translation type="vanished">Move the sun and the moon to choose when the evening starts and ends. In the middle, drag up and down for strength, left and right for warmth. A tap turns on night light.</translation>
-    </message>
-    <message>
-        <source>couleurs chaudes</source>
-        <translation type="vanished">warm colors</translation>
-    </message>
-    <message>
-        <source>couleurs franches</source>
-        <translation type="vanished">true colors</translation>
-    </message>
-    <message>
-        <source>%1 h</source>
-        <translation type="vanished">%1:00</translation>
-    </message>
-    <message>
-        <source>soirée %1 → %2 · %3 K</source>
-        <translation type="vanished">evening %1 → %2 · %3 K</translation>
-    </message>
-    <message>
-        <source>Veilleuse indisponible ici</source>
-        <translation type="vanished">Night light unavailable here</translation>
-    </message>
-    <message>
-        <source>Couleurs chaudes, tout de suite.</source>
-        <translation type="vanished">Warm colors, right away.</translation>
-    </message>
-    <message>
-        <source>La veilleuse reprend son rythme.</source>
-        <translation type="vanished">Night light is back to its schedule.</translation>
-    </message>
 </context>
 <context>
     <name>OrbitLinks</name>
-    <message>
-        <source>Liens</source>
-        <translation type="vanished">Links</translation>
-    </message>
-    <message>
-        <source>Approche un objet de toi pour le relier. Éloigne-le pour le libérer. Touche-toi pour couper le Bluetooth.</source>
-        <translation type="vanished">Bring an object close to connect it. Push it away to release it. Tap yourself to turn Bluetooth off.</translation>
-    </message>
-    <message>
-        <source>Le Bluetooth dort. Touche-toi pour le réveiller.</source>
-        <translation type="vanished">Bluetooth is asleep. Tap yourself to wake it.</translation>
-    </message>
-    <message>
-        <source>rien près de toi</source>
-        <translation type="vanished">nothing near you</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n objet(s) près de toi</source>
-        <translation type="vanished">
-            <numerusform>%n object near you</numerusform>
-            <numerusform>%n objects near you</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>hors ligne</source>
-        <translation type="vanished">offline</translation>
-    </message>
-    <message>
-        <source>toi</source>
-        <translation type="vanished">you</translation>
-    </message>
-    <message>
-        <source>Je relie %1.</source>
-        <translation type="vanished">Connecting %1.</translation>
-    </message>
-    <message>
-        <source>%1 est libre.</source>
-        <translation type="vanished">%1 is free.</translation>
-    </message>
 </context>
 <context>
     <name>OrbitMood</name>
-    <message>
-        <source>Ambiance</source>
-        <translation type="vanished">Mood</translation>
-    </message>
-    <message>
-        <source>Promène ton doigt : de gauche à droite la couleur, en haut le jour, en bas la nuit, au milieu selon l’heure.</source>
-        <translation type="vanished">Move your finger: left to right for the color, top for day, bottom for night, middle to follow the time.</translation>
-    </message>
-    <message>
-        <source>Jour</source>
-        <translation type="vanished">Day</translation>
-    </message>
-    <message>
-        <source>Nuit</source>
-        <translation type="vanished">Night</translation>
-    </message>
-    <message>
-        <source>Au fil des heures</source>
-        <translation type="vanished">Through the hours</translation>
-    </message>
-    <message>
-        <source>jour</source>
-        <translation type="vanished">day</translation>
-    </message>
-    <message>
-        <source>selon l’heure</source>
-        <translation type="vanished">by time of day</translation>
-    </message>
-    <message>
-        <source>nuit</source>
-        <translation type="vanished">night</translation>
-    </message>
 </context>
 <context>
     <name>OrbitSound</name>
-    <message>
-        <source>Son</source>
-        <translation type="vanished">Sound</translation>
-    </message>
-    <message>
-        <source>Étire l’onde pour monter le son, resserre-la pour le baisser. Touche le cœur pour le silence, ou une sortie pour y envoyer le son.</source>
-        <translation type="vanished">Stretch the wave to raise the volume, squeeze it to lower it. Tap the heart to mute, or an output to send sound there.</translation>
-    </message>
-    <message>
-        <source>Indisponible</source>
-        <translation type="vanished">Unavailable</translation>
-    </message>
-    <message>
-        <source>Silence</source>
-        <translation type="vanished">Muted</translation>
-    </message>
-    <message>
-        <source>silence</source>
-        <translation type="vanished">muted</translation>
-    </message>
 </context>
 <context>
     <name>OrbitSpace</name>
+</context>
+<context>
+    <name>PageHeader</name>
     <message>
-        <source>Libre</source>
-        <translation type="vanished">Free</translation>
+        <location filename="../qml/PageHeader.qml" line="30"/>
+        <source>Réglages</source>
+        <translation>Settings</translation>
     </message>
     <message>
-        <source>Harmonie</source>
-        <translation type="vanished">Harmony</translation>
-    </message>
-    <message>
-        <source>Immersion</source>
-        <translation type="vanished">Immersion</translation>
-    </message>
-    <message>
-        <source>Tes fenêtres restent où tu les poses.</source>
-        <translation type="vanished">Your windows stay where you put them.</translation>
-    </message>
-    <message>
-        <source>Les fenêtres se rangent toutes seules.</source>
-        <translation type="vanished">Windows arrange themselves.</translation>
-    </message>
-    <message>
-        <source>Les fenêtres se rangent et les barres s’effacent.</source>
-        <translation type="vanished">Windows arrange themselves and the bars fade away.</translation>
-    </message>
-    <message>
-        <source>Espace</source>
-        <translation type="vanished">Space</translation>
-    </message>
-    <message>
-        <source>Choisis la gravité de tes fenêtres. </source>
-        <translation type="vanished">Choose the gravity of your windows. </translation>
+        <location filename="../qml/PageHeader.qml" line="35"/>
+        <source>Tous les réglages</source>
+        <translation>All settings</translation>
     </message>
 </context>
 <context>
@@ -3326,26 +2807,6 @@
         <location filename="../qml/PowerPage.qml" line="282"/>
         <source>Juste après le verrouillage, on peut revenir sans mot de passe pendant ce délai.</source>
         <translation>Right after locking, you can return without a password during this delay.</translation>
-    </message>
-    <message>
-        <source>Fond de l’écran de verrouillage</source>
-        <translation type="vanished">Lock screen background</translation>
-    </message>
-    <message>
-        <source>Réglé dans KDE (couleur, image du jour…).</source>
-        <translation type="vanished">Set in KDE (color, picture of the day…).</translation>
-    </message>
-    <message>
-        <source>Fond par défaut de KDE.</source>
-        <translation type="vanished">KDE default background.</translation>
-    </message>
-    <message>
-        <source>Fond du bureau</source>
-        <translation type="vanished">Desktop wallpaper</translation>
-    </message>
-    <message>
-        <source>Image…</source>
-        <translation type="vanished">Image…</translation>
     </message>
     <message>
         <location filename="../qml/PowerPage.qml" line="298"/>
@@ -4012,10 +3473,6 @@ Sent by Nashi Settings</translation>
         <translation>Ask bar</translation>
     </message>
     <message>
-        <source>Pulse</source>
-        <translation type="vanished">Pulse</translation>
-    </message>
-    <message>
         <location filename="../qml/ShortcutsPage.qml" line="48"/>
         <source>Verrouiller</source>
         <translation>Lock</translation>
@@ -4059,14 +3516,6 @@ Sent by Nashi Settings</translation>
         <location filename="../qml/ShortcutsPage.qml" line="56"/>
         <source>Changer de fenêtre</source>
         <translation>Switch window</translation>
-    </message>
-    <message>
-        <source>Aller à un espace</source>
-        <translation type="vanished">Go to a space</translation>
-    </message>
-    <message>
-        <source>Envoyer la fenêtre dans un espace</source>
-        <translation type="vanished">Send window to a space</translation>
     </message>
     <message>
         <location filename="../qml/ShortcutsPage.qml" line="57"/>
@@ -4190,10 +3639,6 @@ Sent by Nashi Settings</translation>
         <translation>The Nashi login screen is not installed (nashi-greeter-git package).</translation>
     </message>
     <message>
-        <source>Fond Nashi.</source>
-        <translation type="vanished">Nashi background.</translation>
-    </message>
-    <message>
         <location filename="../qml/StartupPage.qml" line="153"/>
         <location filename="../qml/StartupPage.qml" line="158"/>
         <source>Connexion automatique</source>
@@ -4264,22 +3709,6 @@ Sent by Nashi Settings</translation>
         <translation>Show the clock</translation>
     </message>
     <message>
-        <source>Fond d’écran</source>
-        <translation type="vanished">Wallpaper</translation>
-    </message>
-    <message>
-        <source>Fond du bureau</source>
-        <translation type="vanished">Desktop wallpaper</translation>
-    </message>
-    <message>
-        <source>Image…</source>
-        <translation type="vanished">Image…</translation>
-    </message>
-    <message>
-        <source>Par défaut</source>
-        <translation type="vanished">Default</translation>
-    </message>
-    <message>
         <location filename="../qml/StartupPage.qml" line="247"/>
         <source>Enregistrement…</source>
         <translation>Saving…</translation>
@@ -4298,10 +3727,6 @@ Sent by Nashi Settings</translation>
         <location filename="../qml/StartupPage.qml" line="260"/>
         <source>Appliquer</source>
         <translation>Apply</translation>
-    </message>
-    <message>
-        <source>Fond de l’écran de connexion</source>
-        <translation type="vanished">Login screen background</translation>
     </message>
     <message>
         <location filename="../qml/StartupPage.qml" line="276"/>
@@ -4532,66 +3957,6 @@ Sent by Nashi Settings</translation>
 </context>
 <context>
     <name>WallpaperSection</name>
-    <message>
-        <source>Nashi Flow (animé)</source>
-        <translation type="vanished">Nashi Flow (animated)</translation>
-    </message>
-    <message>
-        <source>Selon le thème</source>
-        <translation type="vanished">Follow the theme</translation>
-    </message>
-    <message>
-        <source>Sombre</source>
-        <translation type="vanished">Dark</translation>
-    </message>
-    <message>
-        <source>Clair</source>
-        <translation type="vanished">Light</translation>
-    </message>
-    <message>
-        <source>Le ciel suit l’heure</source>
-        <translation type="vanished">The sky follows the time</translation>
-    </message>
-    <message>
-        <source>Aube, jour, soir et nuit. Il remplace alors le choix clair ou sombre.</source>
-        <translation type="vanished">Dawn, day, evening and night. It then replaces the light or dark choice.</translation>
-    </message>
-    <message>
-        <source>Fonds prédéfinis</source>
-        <translation type="vanished">Built-in backgrounds</translation>
-    </message>
-    <message>
-        <source>Océan</source>
-        <translation type="vanished">Ocean</translation>
-    </message>
-    <message>
-        <source>Crépuscule</source>
-        <translation type="vanished">Dusk</translation>
-    </message>
-    <message>
-        <source>Forêt</source>
-        <translation type="vanished">Forest</translation>
-    </message>
-    <message>
-        <source>Couleurs</source>
-        <translation type="vanished">Colors</translation>
-    </message>
-    <message>
-        <source>Images</source>
-        <translation type="vanished">Images</translation>
-    </message>
-    <message>
-        <source>Choisir une image…</source>
-        <translation type="vanished">Choose an image…</translation>
-    </message>
-    <message>
-        <source>Aucune image trouvée. Placez vos fonds dans Images/Wallpapers, ou choisissez un fichier.</source>
-        <translation type="vanished">No images found. Put your wallpapers in Pictures/Wallpapers, or choose a file.</translation>
-    </message>
-    <message>
-        <source>Choisir un fond d&apos;écran</source>
-        <translation type="vanished">Choose a wallpaper</translation>
-    </message>
 </context>
 <context>
     <name>Welcome</name>
@@ -4696,325 +4061,9 @@ Sent by Nashi Settings</translation>
         <translation>continue</translation>
     </message>
     <message>
-        <source>Nashi</source>
-        <translation type="vanished">Nashi</translation>
-    </message>
-    <message>
-        <source>Votre bureau est prêt. Quelques choix rapides pour le faire vôtre : chacun s&apos;applique tout de suite et reste modifiable dans Réglages.</source>
-        <translation type="vanished">Your desktop is ready. A few quick choices to make it yours: each one applies right away and can be changed later in Settings.</translation>
-    </message>
-    <message>
-        <source>Apparence</source>
-        <translation type="vanished">Appearance</translation>
-    </message>
-    <message>
-        <source>Clair, sombre, ou selon l&apos;heure ; puis la couleur des boutons et des sélections.</source>
-        <translation type="vanished">Light, dark, or based on the time of day; then the color of buttons and selections.</translation>
-    </message>
-    <message>
-        <source>Mode</source>
-        <translation type="vanished">Mode</translation>
-    </message>
-    <message>
-        <source>Couleur d’accent</source>
-        <translation type="vanished">Accent color</translation>
-    </message>
-    <message>
-        <source>Fond d’écran</source>
-        <translation type="vanished">Wallpaper</translation>
-    </message>
-    <message>
-        <source>Nashi Flow, un dégradé, une couleur ou l&apos;une de vos images.</source>
-        <translation type="vanished">Nashi Flow, a gradient, a color or one of your pictures.</translation>
-    </message>
-    <message>
-        <source>Bureau et clavier</source>
-        <translation type="vanished">Desktop and keyboard</translation>
-    </message>
-    <message>
-        <source>Votre disposition de clavier, et la barre « Demande » ou un dock.</source>
-        <translation type="vanished">Your keyboard layout, and the Ask bar or a dock.</translation>
-    </message>
-    <message>
-        <source>Disposition du clavier</source>
-        <translation type="vanished">Keyboard layout</translation>
-    </message>
-    <message>
-        <source>Registre des dispositions XKB indisponible.</source>
-        <translation type="vanished">XKB layout registry unavailable.</translation>
-    </message>
-    <message>
-        <source>Disposition système</source>
-        <translation type="vanished">System layout</translation>
-    </message>
-    <message>
-        <source>En haut de l’écran</source>
-        <translation type="vanished">Top of the screen</translation>
-    </message>
-    <message>
-        <source>Meta+Maj+T pour passer de l’un à l’autre.</source>
-        <translation type="vanished">Meta+Shift+T to switch between them.</translation>
-    </message>
-    <message>
-        <source>Panneau Vision</source>
-        <translation type="vanished">Vision panel</translation>
-    </message>
-    <message>
-        <source>Barre classique</source>
-        <translation type="vanished">Classic bar</translation>
-    </message>
-    <message>
-        <source>En bas de l’écran</source>
-        <translation type="vanished">Bottom of the screen</translation>
-    </message>
-    <message>
-        <source>Meta+Maj+D pour passer de l’un à l’autre.</source>
-        <translation type="vanished">Meta+Shift+D switches between them.</translation>
-    </message>
-    <message>
-        <source>Barre « Demande »</source>
-        <translation type="vanished">Ask bar</translation>
-    </message>
-    <message>
-        <source>Dock</source>
-        <translation type="vanished">Dock</translation>
-    </message>
-    <message>
-        <source>Position du dock</source>
-        <translation type="vanished">Dock position</translation>
-    </message>
-    <message>
-        <source>En bas</source>
-        <translation type="vanished">Bottom</translation>
-    </message>
-    <message>
-        <source>À gauche</source>
-        <translation type="vanished">Left</translation>
-    </message>
-    <message>
-        <source>À droite</source>
-        <translation type="vanished">Right</translation>
-    </message>
-    <message>
-        <source>Nashi Spatial</source>
-        <translation type="vanished">Nashi Spatial</translation>
-    </message>
-    <message>
-        <source>Salut</source>
-        <translation type="vanished">Hello</translation>
-    </message>
-    <message>
-        <source>Ambiance</source>
-        <translation type="vanished">Mood</translation>
-    </message>
-    <message>
-        <source>Fond</source>
-        <translation type="vanished">Wallpaper</translation>
-    </message>
-    <message>
-        <source>Bureau</source>
-        <translation type="vanished">Desktop</translation>
-    </message>
-    <message>
-        <source>Salut, moi c’est Airi !</source>
-        <translation type="vanished">Hi, I’m Airi!</translation>
-    </message>
-    <message>
-        <source>Salut %1, moi c’est Airi !</source>
-        <translation type="vanished">Hi %1, I’m Airi!</translation>
-    </message>
-    <message>
-        <source>Quelle ambiance te va ?</source>
-        <translation type="vanished">What mood suits you?</translation>
-    </message>
-    <message>
-        <source>Et derrière les fenêtres ?</source>
-        <translation type="vanished">And behind the windows?</translation>
-    </message>
-    <message>
-        <source>Comment on range ton bureau ?</source>
-        <translation type="vanished">How shall we arrange your desktop?</translation>
-    </message>
-    <message>
-        <source>C’est à toi !</source>
-        <translation type="vanished">It’s all yours!</translation>
-    </message>
-    <message>
-        <source>C’est à toi, %1 !</source>
-        <translation type="vanished">It’s all yours, %1!</translation>
-    </message>
-    <message>
-        <source>Ton bureau est prêt. Quatre petites questions pour le faire à ton image.</source>
-        <translation type="vanished">Your desktop is ready. A few quick questions to make it yours.</translation>
-    </message>
-    <message>
-        <source>Clair, sombre ou selon l’heure, puis ta couleur. Regarde, tout change en direct.</source>
-        <translation type="vanished">Light, dark or by time of day, then your color. Watch, everything changes live.</translation>
-    </message>
-    <message>
-        <source>Nashi Flow suit ta couleur. Une image à toi marche aussi.</source>
-        <translation type="vanished">Nashi Flow follows your color. A picture of yours works too.</translation>
-    </message>
-    <message>
-        <source>Touche un modèle pour l’essayer. Rien n’est définitif : tout se change dans Réglages.</source>
-        <translation type="vanished">Tap a layout to try it. Nothing is final: it all changes in Settings.</translation>
-    </message>
-    <message>
-        <source>Touche une phrase : je l’écris dans la barre « Demande », puis Entrée.</source>
-        <translation type="vanished">Tap a phrase: I type it into the Ask bar, then press Enter.</translation>
-    </message>
-    <message>
-        <source>Voici quelques gestes utiles pour commencer.</source>
-        <translation type="vanished">A few handy gestures to get started.</translation>
-    </message>
-    <message>
         <location filename="../qml/Welcome.qml" line="265"/>
         <source>ouvre le terminal</source>
         <translation>open the terminal</translation>
-    </message>
-    <message>
-        <source>accent soleil</source>
-        <translation type="vanished">accent sun</translation>
-    </message>
-    <message>
-        <source>15% de 80</source>
-        <translation type="vanished">15% of 80</translation>
-    </message>
-    <message>
-        <source>Fenêtres</source>
-        <translation type="vanished">Windows</translation>
-    </message>
-    <message>
-        <source>Presse-papiers</source>
-        <translation type="vanished">Clipboard</translation>
-    </message>
-    <message>
-        <source>3 doigts ↑</source>
-        <translation type="vanished">3 fingers ↑</translation>
-    </message>
-    <message>
-        <source>Un bureau qui écoute, se range et te ressemble.</source>
-        <translation type="vanished">A desktop that listens, tidies itself and feels like you.</translation>
-    </message>
-    <message>
-        <source>La barre « Demande »</source>
-        <translation type="vanished">The Ask bar</translation>
-    </message>
-    <message>
-        <source>Écris ce que tu veux : ouvrir, calculer, régler.</source>
-        <translation type="vanished">Type what you want: open, calculate, adjust.</translation>
-    </message>
-    <message>
-        <source>Les fenêtres se disposent toutes seules.</source>
-        <translation type="vanished">Windows arrange themselves.</translation>
-    </message>
-    <message>
-        <source>Airi</source>
-        <translation type="vanished">Airi</translation>
-    </message>
-    <message>
-        <source>Elle te dit tes notifications et connaît quelques tours.</source>
-        <translation type="vanished">She reads you your notifications and knows a few tricks.</translation>
-    </message>
-    <message>
-        <source>En haut</source>
-        <translation type="vanished">Top</translation>
-    </message>
-    <message>
-        <source>Les fenêtres se disposent toutes seules. Meta+Maj+E pour changer.</source>
-        <translation type="vanished">Windows arrange themselves. Meta+Shift+E to switch.</translation>
-    </message>
-    <message>
-        <source>Accueil sur le bureau</source>
-        <translation type="vanished">Home on the desktop</translation>
-    </message>
-    <message>
-        <source>L’heure, le salut et « En ce moment » sur le fond d’écran.</source>
-        <translation type="vanished">The time, a greeting and “Right now” on the wallpaper.</translation>
-    </message>
-    <message>
-        <source>C’est prêt</source>
-        <translation type="vanished">All set</translation>
-    </message>
-    <message>
-        <source>Quelques gestes utiles pour commencer.</source>
-        <translation type="vanished">A few useful moves to get started.</translation>
-    </message>
-    <message>
-        <source>Lanceur</source>
-        <translation type="vanished">Launcher</translation>
-    </message>
-    <message>
-        <source>Applications, fichiers, calculs et actions du système.</source>
-        <translation type="vanished">Apps, files, calculations and system actions.</translation>
-    </message>
-    <message>
-        <source>Méta</source>
-        <translation type="vanished">Meta</translation>
-    </message>
-    <message>
-        <source>Changer de fenêtre</source>
-        <translation type="vanished">Switch windows</translation>
-    </message>
-    <message>
-        <source>Alt + Tab</source>
-        <translation type="vanished">Alt + Tab</translation>
-    </message>
-    <message>
-        <source>Historique du presse-papiers</source>
-        <translation type="vanished">Clipboard history</translation>
-    </message>
-    <message>
-        <source>Méta + V</source>
-        <translation type="vanished">Meta + V</translation>
-    </message>
-    <message>
-        <source>Pavé tactile</source>
-        <translation type="vanished">Touchpad</translation>
-    </message>
-    <message>
-        <source>Trois doigts vers le haut : lanceur ; vers le bas : bureau. Quatre doigts vers le haut : vue d’ensemble.</source>
-        <translation type="vanished">Three fingers up: launcher; down: desktop. Four fingers up: overview.</translation>
-    </message>
-    <message>
-        <source>3 doigts</source>
-        <translation type="vanished">3 fingers</translation>
-    </message>
-    <message>
-        <source>Menu du bureau</source>
-        <translation type="vanished">Desktop menu</translation>
-    </message>
-    <message>
-        <source>Fichiers, terminal, capture d’écran, personnalisation.</source>
-        <translation type="vanished">Files, terminal, screenshot, personalization.</translation>
-    </message>
-    <message>
-        <source>Clic droit</source>
-        <translation type="vanished">Right click</translation>
-    </message>
-    <message>
-        <source>Passer</source>
-        <translation type="vanished">Skip</translation>
-    </message>
-    <message>
-        <source>Retour</source>
-        <translation type="vanished">Back</translation>
-    </message>
-    <message>
-        <source>Ouvrir les Réglages</source>
-        <translation type="vanished">Open Settings</translation>
-    </message>
-    <message>
-        <source>Commencer</source>
-        <translation type="vanished">Get started</translation>
-    </message>
-    <message>
-        <source>Terminer</source>
-        <translation type="vanished">Finish</translation>
-    </message>
-    <message>
-        <source>Suivant</source>
-        <translation type="vanished">Next</translation>
     </message>
 </context>
 <context>
@@ -5077,10 +4126,6 @@ Sent by Nashi Settings</translation>
         <location filename="../qml/WindowRuleDialog.qml" line="22"/>
         <source>Sans barre de titre</source>
         <translation>No title bar</translation>
-    </message>
-    <message>
-        <source>Ne pas montrer dans le dock</source>
-        <translation type="vanished">Don&apos;t show in the dock</translation>
     </message>
     <message>
         <location filename="../qml/WindowRuleDialog.qml" line="23"/>
@@ -5316,10 +4361,6 @@ Meta+T: draw your own tiling · Shift while dragging: drop into a tile</translat
         <translation>not in the window list</translation>
     </message>
     <message>
-        <source>La fenêtre s’écoule vers le dock au lieu de rétrécir.</source>
-        <translation type="vanished">The window flows into the dock instead of shrinking.</translation>
-    </message>
-    <message>
         <location filename="../qml/WindowsPage.qml" line="160"/>
         <location filename="../qml/WindowsPage.qml" line="164"/>
         <source>Fenêtres élastiques</source>
@@ -5377,10 +4418,6 @@ Meta+T: draw your own tiling · Shift while dragging: drop into a tile</translat
         <location filename="../qml/WindowsPage.qml" line="197"/>
         <source>sans barre de titre</source>
         <translation>no title bar</translation>
-    </message>
-    <message>
-        <source>hors du dock</source>
-        <translation type="vanished">not in the dock</translation>
     </message>
     <message>
         <location filename="../qml/WindowsPage.qml" line="206"/>

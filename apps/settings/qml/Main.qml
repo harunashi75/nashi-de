@@ -10,7 +10,7 @@ import NashiSettings
 NWindow {
     id: window
 
-    title: "Nashi Settings"
+    title: selectedPage ? qsTr("%1 — Réglages").arg(selectedPage.title) : qsTr("Réglages")
     iconSource: "qrc:/nashi/icons/org.nashi.Settings.svg"
     glyphSource: "qrc:/qt/qml/NashiKit/icons/app-settings.svg"
     width: 1080
@@ -136,94 +136,75 @@ NWindow {
         if (id === "home")
             search.forceActiveFocus()
         else
-            back.forceActiveFocus(Qt.OtherFocusReason)
+            contentLayout.forceActiveFocus(Qt.OtherFocusReason)
     }
 
-    ColumnLayout {
+    // Taper cherche un réglage, où qu'on soit ; Échap revient
+    Shortcut { sequences: [StandardKey.Find]; onActivated: search.forceActiveFocus() }
+    Shortcut {
+        sequence: "Escape"
+        enabled: search.text === "" && window.page !== "home" && !search.activeFocus
+        onActivated: window.navigate("home")
+    }
+
+    Item {
         id: contentLayout
 
         anchors.fill: parent
-        anchors.margins: window.contentMargin
-        anchors.topMargin: WindowMetrics.ContentTopMargin
-        spacing: 10
-
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: 8
-
-            NButton {
-                id: back
-
-                visible: search.text === "" && !!window.selectedPage
-                text: qsTr("← Réglages")
-                onClicked: window.navigate("home")
-            }
-
-            Item { Layout.fillWidth: true }
-
-            NTextField {
-                id: search
-
-                Layout.fillWidth: true
-                Layout.maximumWidth: 520
-                horizontalAlignment: TextInput.AlignHCenter
-                placeholderText: qsTr("Rechercher un réglage…")
-                Accessible.name: placeholderText
-                selectByMouse: true
-
-                onTextChanged: flick.contentY = 0
-                onAccepted: {
-                    if (text.trim() !== "" && window.results.length > 0)
-                        window.navigate(window.results[0].pages[0].id)
-                }
-                Keys.onEscapePressed: {
-                    if (text !== "")
-                        clear()
-                    else
-                        window.navigate("home")
-                }
-            }
-
-            Item { Layout.fillWidth: true }
-            // Contrepoids : la recherche reste au centre
-            Item { Layout.preferredWidth: back.visible ? back.width : 0 }
-        }
 
         Flickable {
             id: flick
 
-            Layout.fillWidth: true
-            Layout.fillHeight: true
+            anchors.fill: parent
+            anchors.topMargin: 24
             contentWidth: width
-            contentHeight: pageLoader.height + 12
+            contentHeight: column.height + 40
             clip: true
             boundsBehavior: Flickable.StopAtBounds
 
-            ScrollBar.vertical: NScrollBar {
-                parent: contentLayout.parent
-                visible: size < 1
-                x: contentLayout.x + flick.x + flick.width + 4
-                y: contentLayout.y + flick.y
-                height: flick.height
+            ScrollBar.vertical: NScrollBar {}
+
+            Column {
+                id: column
+
+                x: window.width < 700 ? 28 : 56
+                width: Math.min(flick.width - 2 * x, 760)
+                spacing: 0
+
+                // La recherche : invisible tant qu'on n'a rien tapé
+                TextInput {
+                    id: search
+
+                    width: parent.width
+                    height: text !== "" ? implicitHeight + 14 : 0
+                    opacity: text !== "" ? 1 : 0
+                    focus: window.page === "home"
+                    color: Theme.accentColor
+                    font.pixelSize: Theme.fontSmall + 1
+                    Accessible.name: qsTr("Rechercher un réglage")
+
+                    onTextChanged: flick.contentY = 0
+                    onAccepted: {
+                        if (text.trim() !== "" && window.results.length > 0)
+                            window.navigate(window.results[0].pages[0].id)
+                    }
+                    Keys.onEscapePressed: {
+                        if (text !== "")
+                            clear()
+                        else
+                            window.navigate("home")
+                    }
+                }
+
+                Loader {
+                    id: pageLoader
+
+                    width: parent.width
+                    sourceComponent: window.selectedPage && search.text === ""
+                        ? window.selectedPage.view : homePage
+                    onLoaded: flick.contentY = 0
+                }
             }
-
-            Loader {
-                id: pageLoader
-
-                y: 4
-                // Une colonne calme au milieu du ciel
-                width: Math.min(flick.width, 760)
-                x: (flick.width - width) / 2
-                sourceComponent: window.selectedPage && search.text === ""
-                    ? window.selectedPage.view : homePage
-                onLoaded: flick.contentY = 0
-            }
-        }
-
-        Text {
-            text: "Nashi DE " + SystemInfo.nashiVersion
-            color: Theme.mutedTextColor
-            font.pixelSize: 11
         }
     }
 
@@ -234,8 +215,11 @@ NWindow {
             spacing: 0
 
             PageHeader {
+                home: true
                 title: qsTr("Réglages")
-                subtitle: window.results.length === 0 ? qsTr("Aucun réglage trouvé") : ""
+                subtitle: window.results.length === 0 ? qsTr("Rien ne correspond à « %1 ».").arg(search.text)
+                    : search.text !== "" ? qsTr("Entrée ouvre le premier ; Échap remet tout.")
+                    : qsTr("Tape pour chercher. Nashi DE %1.").arg(SystemInfo.nashiVersion)
             }
 
             Repeater {
@@ -246,17 +230,66 @@ NWindow {
 
                     required property var modelData
                     Layout.fillWidth: true
-                    spacing: 4
+                    spacing: 0
 
                     SectionLabel {
-                        Layout.alignment: Qt.AlignHCenter
-                        text: group.modelData.title
+                        text: group.modelData.title.toLowerCase()
                     }
 
-                    Constellation {
-                        Layout.fillWidth: true
-                        pages: group.modelData.pages
-                        onChosen: id => window.navigate(id)
+                    Repeater {
+                        model: group.modelData.pages
+
+                        // Une page : son nom, ce qu'on y règle en pâle
+                        delegate: Item {
+                            id: entry
+
+                            required property var modelData
+
+                            Layout.fillWidth: true
+                            implicitHeight: 46
+
+                            activeFocusOnTab: true
+                            Accessible.role: Accessible.Button
+                            Accessible.name: modelData.title
+                            Accessible.description: modelData.summary
+                            Accessible.onPressAction: window.navigate(modelData.id)
+                            Keys.onReturnPressed: window.navigate(modelData.id)
+                            Keys.onEnterPressed: window.navigate(modelData.id)
+                            Keys.onSpacePressed: window.navigate(modelData.id)
+
+                            HoverHandler { id: entryHover; cursorShape: Qt.PointingHandCursor }
+                            TapHandler { onTapped: window.navigate(entry.modelData.id) }
+
+                            Rectangle {
+                                anchors.fill: parent
+                                anchors.leftMargin: -8
+                                anchors.rightMargin: -8
+                                radius: Theme.radiusSmall
+                                color: entryHover.hovered || entry.activeFocus ? Theme.veilColor : "transparent"
+                                Behavior on color { ColorAnimation { duration: Theme.motionFast } }
+                            }
+
+                            Text {
+                                id: name
+
+                                anchors.left: parent.left
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: entry.modelData.title
+                                color: Theme.textColor
+                                font.pixelSize: 17
+                            }
+                            Text {
+                                anchors.right: parent.right
+                                anchors.left: name.right
+                                anchors.leftMargin: 24
+                                anchors.baseline: name.baseline
+                                horizontalAlignment: Text.AlignRight
+                                elide: Text.ElideRight
+                                text: entry.modelData.summary
+                                color: entryHover.hovered ? Theme.mutedTextColor : Theme.subtleTextColor
+                                font.pixelSize: Theme.fontSmall
+                            }
+                        }
                     }
                 }
             }

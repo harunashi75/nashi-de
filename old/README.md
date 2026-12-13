@@ -80,3 +80,11 @@ le shell) et `apps/usb` (écriture d'image).
 | `apps/archive/` (`main.cpp`, `.desktop`, icône, `qml/`) | Nashi Archive, sa fenêtre de parcours et celle de création | On entre dans une archive comme dans un dossier ; « compresse » et « extrais ici » se font sous la rangée |
 | `apps/disks/` (`main.cpp`, `.desktop`, icône, `Main`, `DriveList`) | Disques, avec sa liste de disques | Les disques sont des lieux ; « partitions… » ouvre la vue d'un disque dans Lieux |
 | `apps/usb/` (`main.cpp`, `.desktop`, icône, `Main`, `ConfirmDialog`) | Clé USB | « grave une image » et « formate » sur une clé, ou « grave sur une clé » sur une ISO |
+
+Étape 6 : les apps qui restent sont repeintes en Calme (Web, Éditeur, Notes,
+Torrent, Calendrier, Terminal, Réglages). Seuls les Réglages laissent quelque
+chose ici.
+
+| Ici | Ce que c'était | Ce qui le remplace |
+|---|---|---|
+| `apps/settings/qml/Constellation.qml`, `NavItem.qml` | L'accueil des Réglages en constellations : une étoile ronde par page, reliées par des traits | Une rangée par page : son nom, ce qu'on y règle en pâle ; taper filtre |

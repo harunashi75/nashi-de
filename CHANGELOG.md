@@ -6,6 +6,13 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Apps in Calme, step 6: Settings.** The constellations are gone. The
+  home is "Settings" in large light letters, one sentence, then the pages
+  as rows under pale section words: the name on the left, what it sets in
+  pale on the right. Typing filters, Enter opens the first, Escape comes
+  back. A page starts with its trail ("Settings › Sound") and one sentence;
+  its rows sit straight on the paper, separated by a thin line, without
+  icon tiles or cards. The version moved into the home's sentence.
 - **Apps in Calme, step 6: Terminal.** No icon, no card, no status row, no
   key hints. At the top, in the middle, one pale line says where the shell
   is and what it is doing ("~ · bash · ready", "working"); "menu" on the

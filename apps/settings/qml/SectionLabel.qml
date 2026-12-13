@@ -3,14 +3,11 @@ import QtQuick.Layouts
 
 import NashiKit
 
-// Intertitre de section dans une page
+// Intertitre de section, en Calme : un mot pâle, en minuscules
 Text {
-    Layout.topMargin: 17
-    Layout.leftMargin: 6
+    Layout.topMargin: 26
+    Layout.bottomMargin: 4
 
-    color: Theme.accentTextColor
-    font.pixelSize: 11
-    font.weight: Font.DemiBold
-    font.capitalization: Font.AllUppercase
-    font.letterSpacing: 2.5
+    color: Theme.subtleTextColor
+    font.pixelSize: Theme.fontSmall + 1
 }

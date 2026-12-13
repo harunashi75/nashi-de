@@ -3,8 +3,8 @@ import QtQuick.Layouts
 
 import NashiKit
 
-// Ligne de réglage (maquette : .group .row) : titre et explication à
-// gauche, contrôle à droite (interrupteur, bouton…).
+// Ligne de réglage, en Calme : le nom à l'encre et son explication en pâle à
+// gauche, le contrôle à droite (interrupteur, mot…). Ni pastille ni icône.
 //
 //   SettingRow {
 //       title: qsTr("Sourdine")
@@ -25,9 +25,7 @@ Rectangle {
     default property alias control: controlSlot.data
 
     Layout.fillWidth: true
-    implicitHeight: Math.max(57, texts.implicitHeight + 24, controlSlot.implicitHeight + 12)
-
-    radius: 23
+    implicitHeight: Math.max(54, texts.implicitHeight + 24, controlSlot.implicitHeight + 12)
 
     color: "transparent"
 
@@ -36,17 +34,15 @@ Rectangle {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
-        anchors.leftMargin: 15
-        anchors.rightMargin: 15
         height: 1
-        color: Theme.hairlineColor
+        color: Theme.lineColor
     }
 
     RowLayout {
         anchors {
             fill: parent
-            leftMargin: 16
-            rightMargin: 16
+            leftMargin: 0
+            rightMargin: 0
         }
 
         spacing: 14
@@ -57,8 +53,9 @@ Rectangle {
             sourceComponent: row.leading
         }
 
+        // Calme : plus de pastille d'icône ; iconName reste accepté
         Rectangle {
-            visible: row.iconName !== ""
+            visible: false
 
             Layout.preferredWidth: 36
             Layout.preferredHeight: 36
@@ -87,8 +84,7 @@ Rectangle {
 
                 text: row.title
                 color: Theme.textColor
-                font.pixelSize: 14
-                font.weight: Font.DemiBold
+                font.pixelSize: 15
                 elide: Text.ElideRight
             }
 
@@ -97,7 +93,7 @@ Rectangle {
 
                 visible: text !== ""
                 text: row.description
-                color: Theme.mutedTextColor
+                color: Theme.subtleTextColor
                 font.pixelSize: 12
                 wrapMode: Text.WordWrap
             }

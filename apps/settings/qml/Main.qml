@@ -80,7 +80,7 @@ NWindow {
     readonly property var groups: [
         { title: qsTr("Personnalisation"), pages: [
             { id: "appearance", icon: "appearance", title: qsTr("Apparence"), summary: qsTr("Thème, couleurs, fond d’écran"), view: appearancePage },
-            { id: "desktop", icon: "desktop", title: qsTr("Bureau et dock"), summary: qsTr("Accueil, barre « Demande » ou dock"), view: desktopPage },
+            { id: "desktop", icon: "desktop", title: qsTr("Bureau"), summary: qsTr("L’écran de repos et la ligne d’intention"), view: desktopPage },
             { id: "windows", icon: "windows", title: qsTr("Fenêtres"), summary: qsTr("Spatial, Alt+Tab, mosaïque, effets, règles"), view: windowsPage }
         ] },
         { title: qsTr("Connectivité"), pages: [

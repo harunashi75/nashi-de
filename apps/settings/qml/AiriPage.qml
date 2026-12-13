@@ -12,7 +12,7 @@ ColumnLayout {
 
     PageHeader {
         title: qsTr("Airi")
-        subtitle: qsTr("Demande-lui dans la barre : elle agit sur ton ordinateur, sans connexion.")
+        subtitle: qsTr("Demande-lui dans la ligne : elle agit sur ton ordinateur, sans connexion.")
     }
 
     Text {
@@ -27,49 +27,6 @@ ColumnLayout {
 
     SettingsGroup {
         SettingRow {
-            title: qsTr("Robot sur le bureau")
-            description: qsTr("Airi se tient à côté de la barre « Demande » : elle écoute, réfléchit et se réjouit avec toi.")
-
-            NSwitch {
-                Accessible.name: qsTr("Robot sur le bureau")
-                checked: ThemeManager.airiAvatar
-                onToggled: value => ThemeManager.airiAvatar = value
-            }
-        }
-
-        SettingRow {
-            divider: true
-            title: qsTr("Dire les notifications")
-            description: qsTr("Dans une bulle, à la place de la pastille en haut de l’écran.")
-
-            NSwitch {
-                Accessible.name: qsTr("Dire les notifications")
-                enabled: ThemeManager.airiAvatar
-                checked: ThemeManager.airiNotifications
-                onToggled: value => ThemeManager.airiNotifications = value
-            }
-        }
-
-        SettingRow {
-            divider: true
-            title: qsTr("Présence")
-            description: qsTr("Ce qu’Airi dit d’elle-même : le chargeur, le réseau, un casque, un téléchargement fini. Rien en mode calme ni en plein écran.")
-
-            SettingCombo {
-                Accessible.name: qsTr("Présence")
-                enabled: ThemeManager.airiAvatar
-                model: [
-                    { id: "silent", label: qsTr("Silencieuse") },
-                    { id: "discreet", label: qsTr("Discrète") },
-                    { id: "chatty", label: qsTr("Bavarde") }
-                ]
-                selectedId: ThemeManager.airiPresence
-                onChosen: id => ThemeManager.airiPresence = id
-            }
-        }
-
-        SettingRow {
-            divider: true
             title: qsTr("Espace de travail")
             description: qsTr("Applications ouvertes par « prépare mon espace de travail », séparées par des virgules.")
 

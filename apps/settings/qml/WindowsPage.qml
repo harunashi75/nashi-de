@@ -146,7 +146,7 @@ ColumnLayout {
         SettingRow {
             divider: true
             title: qsTr("Réduire en lampe magique")
-            description: qsTr("La fenêtre s’écoule vers le dock au lieu de rétrécir.")
+            description: qsTr("La fenêtre s’écoule vers le bas de l’écran au lieu de rétrécir.")
 
             NSwitch {
                 Accessible.name: qsTr("Réduire en lampe magique")
@@ -194,7 +194,7 @@ ColumnLayout {
                 required property var modelData
                 readonly property var labels: ({
                     above: qsTr("premier plan"), maximize: qsTr("agrandie"), fullscreen: qsTr("plein écran"),
-                    noborder: qsTr("sans barre de titre"), skiptaskbar: qsTr("hors du dock")
+                    noborder: qsTr("sans barre de titre"), skiptaskbar: qsTr("hors de la liste des fenêtres")
                 })
 
                 divider: true

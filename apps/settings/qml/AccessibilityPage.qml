@@ -15,20 +15,8 @@ ColumnLayout {
 
     SettingsGroup {
         SettingRow {
-            title: qsTr("Interface calme")
-            description: qsTr("Masque les widgets du bureau (l'horloge) pour un écran épuré.")
-            iconName: "preferences-desktop-accessibility-symbolic"
-
-            NSwitch {
-                checked: ThemeManager.calmInterface
-                onToggled: (value) => ThemeManager.calmInterface = value
-            }
-        }
-
-        SettingRow {
-            divider: true
             title: qsTr("Réduire la transparence")
-            description: qsTr("Dock, panneaux et fenêtres deviennent opaques : le texte se lit mieux sur un fond chargé.")
+            description: qsTr("Les fenêtres deviennent opaques : le texte se lit mieux sur un fond chargé.")
             iconName: "preferences-desktop-accessibility-symbolic"
 
             NSwitch {

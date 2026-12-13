@@ -3583,122 +3583,118 @@
 <context>
     <name>ShortcutManager</name>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="118"/>
         <source>Ouvrir Pulse</source>
-        <translation>Open Pulse</translation>
+        <translation type="vanished">Open Pulse</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="126"/>
         <source>Basculer entre la barre « Demande » et le dock</source>
-        <translation>Switch between the Ask bar and the dock</translation>
+        <translation type="vanished">Switch between the Ask bar and the dock</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="135"/>
         <source>Basculer entre le panneau Vision et la barre classique du haut</source>
-        <translation>Switch between the Vision panel and the classic top bar</translation>
+        <translation type="vanished">Switch between the Vision panel and the classic top bar</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="190"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="163"/>
         <source>Afficher l’historique du presse-papiers</source>
         <translation>Show clipboard history</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="274"/>
         <source>Aller à l’espace %1</source>
-        <translation>Go to space %1</translation>
+        <translation type="vanished">Go to space %1</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="297"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="251"/>
         <source>Capturer l’écran</source>
         <translation>Capture the screen</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="298"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="252"/>
         <source>Capturer une zone</source>
         <translation>Capture an area</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="302"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="256"/>
         <source>Capturer la fenêtre active</source>
         <translation>Capture the active window</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="304"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="258"/>
         <source>Enregistrer l’écran sans ouvrir de fenêtre</source>
         <translation>Save the screen without opening a window</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="344"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="298"/>
         <source>Couper ou réactiver le micro</source>
         <translation>Mute or unmute the microphone</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="345"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="299"/>
         <source>Lire ou mettre en pause</source>
         <translation>Play or pause</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="346"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="300"/>
         <source>Piste suivante</source>
         <translation>Next track</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="347"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="301"/>
         <source>Piste précédente</source>
         <translation>Previous track</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="348"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="302"/>
         <source>Arrêter la lecture</source>
         <translation>Stop playback</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="355"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="309"/>
         <source>Multimédia</source>
         <translation>Multimedia</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="418"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="372"/>
         <source>Ouvrir le lanceur</source>
         <translation>Open the launcher</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="144"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="117"/>
         <source>Activer ou désactiver Nashi Spatial</source>
         <translation>Turn Nashi Spatial on or off</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="153"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="126"/>
         <source>Spatial : Focus sur la fenêtre active</source>
         <translation>Spatial: focus the active window</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="169"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="142"/>
         <source>Spatial : plus de place pour la fenêtre active</source>
         <translation>Spatial: more room for the active window</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="170"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="143"/>
         <source>Spatial : moins de place pour la fenêtre active</source>
         <translation>Spatial: less room for the active window</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="171"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="144"/>
         <source>Spatial : verrouiller ou libérer la disposition</source>
         <translation>Spatial: lock or unlock the layout</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="210"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="183"/>
         <source>Ouvrir le Terminal</source>
         <translation>Open Terminal</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="211"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="184"/>
         <source>Ouvrir les Fichiers</source>
         <translation>Open Files</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="212"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="185"/>
         <source>Ouvrir les Réglages</source>
         <translation>Open Settings</translation>
     </message>

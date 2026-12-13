@@ -61,10 +61,6 @@ ColumnLayout {
         AccentChooser {}
     }
 
-    WallpaperSection {
-        Layout.fillWidth: true
-    }
-
     // ============================================================
     // Hors maquette : apps KDE
     // ============================================================

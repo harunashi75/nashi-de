@@ -20,7 +20,7 @@ NDialog {
         { id: "maximize", title: qsTr("Ouvrir agrandie") },
         { id: "fullscreen", title: qsTr("Ouvrir en plein écran") },
         { id: "noborder", title: qsTr("Sans barre de titre") },
-        { id: "skiptaskbar", title: qsTr("Ne pas montrer dans le dock") }
+        { id: "skiptaskbar", title: qsTr("Ne pas montrer dans la liste des fenêtres") }
     ]
     property var chosen: ({})
     property string desktop: ""

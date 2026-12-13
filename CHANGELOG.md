@@ -6,6 +6,11 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Calme, the Terminal's settings.** No cards and no filled buttons: pale
+  section words, fields and choices as underlined lines, switches as a thin
+  line with a sliding dot (like everywhere else), and "save", "cancel",
+  "defaults" as words. The "processes still running" question uses words
+  too.
 - **Calme, the last corners of Settings.** Light, dark and automatic are
   three words, each after a small dot of its paper; accents are small dots
   with a thin ring and their name. The profile sits on the paper with a

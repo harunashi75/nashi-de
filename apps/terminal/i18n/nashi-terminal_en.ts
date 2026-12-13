@@ -12,7 +12,7 @@
 <context>
     <name>TerminalSettingsDialog</name>
     <message>
-        <location filename="../settingsdialog.cpp" line="62"/>
+        <location filename="../settingsdialog.cpp" line="64"/>
         <source>Réglages du terminal</source>
         <translation>Terminal settings</translation>
     </message>
@@ -129,18 +129,18 @@
     </message>
     <message>
         <location filename="../settingsdialog.cpp" line="212"/>
-        <source>Enregistrer</source>
-        <translation>Save</translation>
+        <source>enregistre</source>
+        <translation>save</translation>
     </message>
     <message>
         <location filename="../settingsdialog.cpp" line="213"/>
-        <source>Annuler</source>
-        <translation>Cancel</translation>
+        <source>annule</source>
+        <translation>cancel</translation>
     </message>
     <message>
         <location filename="../settingsdialog.cpp" line="221"/>
-        <source>Par défaut</source>
-        <translation>Defaults</translation>
+        <source>par défaut</source>
+        <translation>defaults</translation>
     </message>
     <message>
         <location filename="../settingsdialog.cpp" line="242"/>

@@ -95,26 +95,32 @@ QString styleSheet(bool dark, const QString &accent)
         QFrame#outputPanel QScrollBar::sub-line:vertical { height: 0; }
         QFrame#outputPanel QScrollBar::add-page:vertical,
         QFrame#outputPanel QScrollBar::sub-page:vertical { background: transparent; }
-        QFrame#dialogSurface { background: %1; border: 1px solid %7; border-radius: @card; }
-        QLabel#dialogTitle { font-size: 16px; font-weight: 600; }
+        QFrame#dialogSurface { background: %1; border: 1px solid %7; border-radius: @menu; }
+        QLabel#dialogTitle { font-size: 20px; font-weight: 300; }
         QLabel#dialogError { color: #e8928d; font-size: 12px; }
-        QDialog QLabel { font-size: 12px; }
-        QDialog QLabel#dialogTitle { font-size: 16px; }
-        QFrame#card { background: %2; border: 0; border-radius: @control; }
-        QDialog QLineEdit, QDialog QSpinBox { background: %1; color: %3; border: 1px solid transparent;
-            border-radius: @item; padding: 5px 10px; font-size: 12px; min-height: 18px;
-            selection-background-color: %5; selection-color: #1c1c1b; }
-        QDialog QSpinBox { padding: 0 6px; }
-        QDialog QLineEdit:focus, QDialog QSpinBox:focus { border-color: %5; }
-        QDialog QToolButton { background: %1; border-radius: @item; }
-        QDialog QToolButton:hover, QDialog QToolButton:pressed { background: %6; }
-        QDialog QPushButton { background: %2; color: %3; border: 2px solid transparent; border-radius: @control;
-            padding: 7px 16px; font-size: 13px; font-weight: 600; min-height: 16px; }
-        QDialog QPushButton:hover { background: %6; }
-        QDialog QPushButton:focus { border-color: %5; }
-        QDialog QPushButton#primary { background: %5; color: #1c1c1b; }
-        QDialog QPushButton#primary:focus { border-color: %3; }
-        QDialog QPushButton#destructive { background: #e8928d; color: #1c1c1b; }
+        QDialog QLabel { font-size: 13px; }
+        QDialog QLabel#dialogTitle { font-size: 20px; }
+        QFrame#section { background: transparent; border: 0; }
+        QLabel#sectionTitle { color: %4; font-size: 12px; }
+        QFrame#card { background: transparent; border: 0; }
+        QDialog QLineEdit, QDialog QSpinBox, QDialog QComboBox {
+            background: transparent; color: %3; border: 0; border-bottom: 1px solid %7; border-radius: 0;
+            padding: 4px 2px; font-size: 13px; min-height: 18px;
+            selection-background-color: @veil30; selection-color: %3; }
+        QDialog QLineEdit:focus, QDialog QSpinBox:focus, QDialog QComboBox:focus { border-bottom-color: @veil30; }
+        QDialog QComboBox::drop-down { border: 0; width: 16px; }
+        QDialog QComboBox::down-arrow { image: none; width: 0; }
+        QDialog QComboBox QAbstractItemView { background: %1; color: %3; border: 1px solid %7;
+            selection-background-color: @veil10; selection-color: %3; outline: 0; padding: 4px; }
+        QDialog QToolButton { background: transparent; color: %4; border: 0; font-size: 15px; }
+        QDialog QToolButton:hover, QDialog QToolButton:pressed { color: %3; }
+        QDialog QPushButton { background: transparent; color: %4; border: 0; padding: 4px 6px;
+            font-size: 13px; min-height: 16px; }
+        QDialog QPushButton:hover, QDialog QPushButton:focus { color: %3; }
+        QDialog QPushButton#primary { color: %5; }
+        QDialog QPushButton#primary:hover, QDialog QPushButton#primary:focus { color: %3; }
+        QDialog QPushButton#destructive { color: #e8928d; }
+        QDialog QPushButton#destructive:hover, QDialog QPushButton#destructive:focus { color: %3; }
         QMessageBox QLabel { font-size: 13px; padding: 6px; }
         QToolTip { background: %6; color: %3; border: 1px solid %7; border-radius: @item;
                    padding: 0 5px; font-size: 12px; }

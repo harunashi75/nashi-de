@@ -21,17 +21,18 @@
 
 namespace {
 
-// Interrupteur de la maquette (mêmes cotes que NSwitch)
+// Interrupteur Calme (comme NSwitch) : un trait fin, un point qui glisse
 class Switch final : public QCheckBox
 {
 public:
-    Switch(const QColor &accent, const QColor &off, const QColor &knob, QWidget *parent)
-        : QCheckBox(parent), m_accent(accent), m_off(off), m_knob(knob)
+    Switch(const QColor &ink, const QColor &soft, const QColor &line, QWidget *parent)
+        : QCheckBox(parent), m_ink(ink), m_soft(soft), m_line(line)
     {
         setCursor(Qt::PointingHandCursor);
+        setAttribute(Qt::WA_Hover);
     }
 
-    QSize sizeHint() const override { return {46, 27}; }
+    QSize sizeHint() const override { return {44, 32}; }
 
 protected:
     bool hitButton(const QPoint &position) const override { return rect().contains(position); }
@@ -40,24 +41,25 @@ protected:
     {
         QPainter painter(this);
         painter.setRenderHint(QPainter::Antialiasing);
-        painter.setPen(hasFocus() ? QPen(isChecked() ? QColor(QStringLiteral("#1c1c1b")) : m_accent, 2)
-                                  : QPen(Qt::NoPen));
-        painter.setBrush(isChecked() ? m_accent : m_off);
-        const QRectF track(1, 1, 44, 25);
-        painter.drawRoundedRect(track, 12.5, 12.5);
+        const qreal middle = height() / 2.0;
+        painter.fillRect(QRectF(4, middle - 0.5, width() - 8, 1), hasFocus() ? m_soft : m_line);
+        const qreal size = underMouse() ? 11 : 9;
+        const qreal x = isChecked() ? width() - 4 - size : 4;
         painter.setPen(Qt::NoPen);
-        painter.setBrush(isChecked() ? QColor(QStringLiteral("#1c1c1b")) : m_knob);
-        painter.drawEllipse(QRectF(isChecked() ? 22 : 3, 3, 21, 21));
+        painter.setBrush(isChecked() ? m_ink : m_soft);
+        painter.drawEllipse(QRectF(x, middle - size / 2, size, size));
     }
 
 private:
-    QColor m_accent, m_off, m_knob;
+    QColor m_ink, m_soft, m_line;
 };
 
 }
 
 bool TerminalSettingsDialog::edit(QWidget *parent, TerminalSettings &settings, const QColor &accent, bool dark)
 {
+    // Calme : l'accent ne sert plus ici (l'interrupteur est à l'encre)
+    Q_UNUSED(accent);
     QDialog dialog(parent);
     dialog.setWindowTitle(tr("Réglages du terminal"));
     TerminalStyle::frameless(dialog);
@@ -82,31 +84,29 @@ bool TerminalSettingsDialog::edit(QWidget *parent, TerminalSettings &settings, c
     scroll->setWidget(body);
     layout->addWidget(scroll, 1);
 
+    // Calme : pas de carte, un intertitre pâle puis les lignes sur le papier
     const auto card = [&dialog, bodyLayout](const QString &heading) {
         auto *frame = new QFrame(&dialog);
-        frame->setObjectName(QStringLiteral("card"));
+        frame->setObjectName(QStringLiteral("section"));
         auto *column = new QVBoxLayout(frame);
-        column->setContentsMargins(12, 12, 12, 12);
+        column->setContentsMargins(0, 14, 0, 4);
         column->setSpacing(8);
-        auto *caption = new QLabel(heading, frame);
-        caption->setObjectName(QStringLiteral("cardTitle"));
-        QFont bold = caption->font();
-        bold.setBold(true);
-        caption->setFont(bold);
+        auto *caption = new QLabel(heading.toLower(), frame);
+        caption->setObjectName(QStringLiteral("sectionTitle"));
         column->addWidget(caption);
         bodyLayout->addWidget(frame);
         return column;
     };
     // Une ligne « libellé + interrupteur »
-        const auto toggle = [&dialog, accent, dark](QVBoxLayout *column, const QString &text, bool value) {
+        const auto toggle = [&dialog, dark](QVBoxLayout *column, const QString &text, bool value) {
         auto *row = new QHBoxLayout;
         column->addLayout(row);
         auto *label = new QLabel(text, &dialog);
         label->setWordWrap(true);
         row->addWidget(label, 1);
-        auto *sw = new Switch(accent,
-            QColor(dark ? QStringLiteral("#131314") : QStringLiteral("#fbfbf9")),
-            QColor(dark ? QStringLiteral("#8d8b86") : QStringLiteral("#7a7873")), &dialog);
+        auto *sw = new Switch(QColor(dark ? QStringLiteral("#ecebe8") : QStringLiteral("#1c1c1b")),
+            QColor(dark ? QStringLiteral("#8d8b86") : QStringLiteral("#7a7873")),
+            QColor(dark ? QStringLiteral("#2a2a2b") : QStringLiteral("#dddbd6")), &dialog);
         sw->setAccessibleName(text);
         sw->setChecked(value);
         row->addWidget(sw);
@@ -209,8 +209,8 @@ bool TerminalSettingsDialog::edit(QWidget *parent, TerminalSettings &settings, c
     error->hide();
     layout->addWidget(error);
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Save | QDialogButtonBox::Cancel, &dialog);
-    buttons->button(QDialogButtonBox::Save)->setText(tr("Enregistrer"));
-    buttons->button(QDialogButtonBox::Cancel)->setText(tr("Annuler"));
+    buttons->button(QDialogButtonBox::Save)->setText(tr("enregistre"));
+    buttons->button(QDialogButtonBox::Cancel)->setText(tr("annule"));
     buttons->button(QDialogButtonBox::Save)->setObjectName(QStringLiteral("primary"));
     // Déjà habillé au calcul de sa taille : relire le style avec ce nom
     TerminalStyle::restyle(buttons->button(QDialogButtonBox::Save));
@@ -218,7 +218,7 @@ bool TerminalSettingsDialog::edit(QWidget *parent, TerminalSettings &settings, c
         button->setIcon({});
         button->setCursor(Qt::PointingHandCursor);
     }
-    auto *defaults = buttons->addButton(tr("Par défaut"), QDialogButtonBox::ResetRole);
+    auto *defaults = buttons->addButton(tr("par défaut"), QDialogButtonBox::ResetRole);
     defaults->setIcon({});
     defaults->setCursor(Qt::PointingHandCursor);
     QObject::connect(defaults, &QPushButton::clicked, &dialog, [=] {

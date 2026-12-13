@@ -4,82 +4,82 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="47"/>
+        <location filename="../qml/Main.qml" line="45"/>
         <source>Aucune image à ouvrir ici.</source>
         <translation>No images to open here.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="166"/>
+        <location filename="../qml/Main.qml" line="159"/>
         <source>Menu de Nashi Photos</source>
         <translation>Nashi Photos menu</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="203"/>
+        <location filename="../qml/Main.qml" line="189"/>
         <source>Ouvrir des images</source>
         <translation>Open images</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="208"/>
+        <location filename="../qml/Main.qml" line="194"/>
         <source>Réinitialiser la vue</source>
         <translation>Reset view</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="230"/>
+        <location filename="../qml/Main.qml" line="215"/>
         <source>+ Ouvrir</source>
         <translation>+ Open</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="244"/>
+        <location filename="../qml/Main.qml" line="229"/>
         <source>Pivoter (Ctrl+R)</source>
         <translation>Rotate (Ctrl+R)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="248"/>
+        <location filename="../qml/Main.qml" line="233"/>
         <source>Ajuster</source>
         <translation>Fit</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="333"/>
+        <location filename="../qml/Main.qml" line="318"/>
         <source>Impossible d’afficher cette image.</source>
         <translation>Could not display this image.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="355"/>
+        <location filename="../qml/Main.qml" line="340"/>
         <source>Vos images, simplement.</source>
         <translation>Your images, simply.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="364"/>
+        <location filename="../qml/Main.qml" line="349"/>
         <source>Ouvrez ou déposez vos photos ici.</source>
         <translation>Open or drop your photos here.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="371"/>
+        <location filename="../qml/Main.qml" line="356"/>
         <source>Choisir des images</source>
         <translation>Choose images</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="384"/>
+        <location filename="../qml/Main.qml" line="369"/>
         <source>Image précédente</source>
         <translation>Previous image</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="390"/>
+        <location filename="../qml/Main.qml" line="375"/>
         <source>Image suivante</source>
         <translation>Next image</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="396"/>
+        <location filename="../qml/Main.qml" line="381"/>
         <source>Aucune image</source>
         <translation>No image</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="405"/>
+        <location filename="../qml/Main.qml" line="390"/>
         <source>Réduire le zoom</source>
         <translation>Zoom out</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="418"/>
+        <location filename="../qml/Main.qml" line="403"/>
         <source>Agrandir le zoom</source>
         <translation>Zoom in</translation>
     </message>
@@ -87,30 +87,24 @@
 <context>
     <name>OrbitView</name>
     <message>
-        <location filename="../qml/OrbitView.qml" line="25"/>
         <source>Fais tourner la spirale pour remonter le temps, touche un souvenir pour y entrer.</source>
-        <translation>Spin the spiral to go back in time, tap a memory to step into it.</translation>
+        <translation type="vanished">Spin the spiral to go back in time, tap a memory to step into it.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="26"/>
         <source>Aucune image dans ton dossier Images. Touche « ouvrir » ou dépose des photos ici.</source>
-        <translation>No image in your Pictures folder. Tap “open” or drop photos here.</translation>
+        <translation type="vanished">No image in your Pictures folder. Tap “open” or drop photos here.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="27"/>
         <source>Retrouve : « décembre », « lac », « 2025 »</source>
-        <translation>Find: “December”, “lake”, “2025”</translation>
+        <translation type="vanished">Find: “December”, “lake”, “2025”</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="28"/>
-        <location filename="../qml/OrbitView.qml" line="40"/>
         <source>ouvrir…</source>
-        <translation>open…</translation>
+        <translation type="vanished">open…</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="47"/>
         <source>Aucun souvenir de ce nom.</source>
-        <translation>No memory by that name.</translation>
+        <translation type="vanished">No memory by that name.</translation>
     </message>
 </context>
 <context>

@@ -1,44 +1,53 @@
 import QtQuick
 
-// Bouton de la barre de titre, comme dans les apps GTK4 (libadwaita) :
-// pastille ronde translucide. « flat » : le hamburger, sans fond au repos.
-Rectangle {
+// Calme : en haut d'une fenêtre, un mot (« fermer », « menu ») ou, à
+// défaut, un pictogramme au trait. Jamais de pastille ; l'encre monte
+// au survol. « flat » : le bouton de menu des apps, écrit « menu ».
+Item {
     id: button
 
     property url iconSource: ""
+    property string text: ""
     property bool flat: false
 
     signal clicked()
 
+    // Le hamburger (flat) devient le mot « menu »
+    readonly property string shown: text !== "" ? text : flat ? qsTr("menu") : ""
+    readonly property bool word: shown !== ""
+    readonly property bool lit: mouse.containsMouse || activeFocus
+
     activeFocusOnTab: true
-    border.width: activeFocus ? 2 : 0
-    border.color: Theme.accentTextColor
     Keys.onSpacePressed: clicked()
     Keys.onReturnPressed: clicked()
 
     Accessible.role: Accessible.Button
+    Accessible.name: shown
     Accessible.onPressAction: button.clicked()
 
-    width: flat ? WindowMetrics.TitleMenuButtonSize : WindowMetrics.TitleButtonSize
-    height: width
-    radius: flat ? WindowMetrics.TitleMenuButtonRadius : width / 2
+    implicitWidth: word ? label.implicitWidth : WindowMetrics.TitleButtonSize
+    implicitHeight: WindowMetrics.TitleButtonSize
+    width: implicitWidth
+    height: implicitHeight
 
-    // Voiles de libadwaita sur la couleur du texte
-    color: Theme.withAlpha(Theme.textColor,
-        mouse.pressed ? 0.3 : mouse.containsMouse ? (flat ? 0.1 : 0.15) : flat ? 0 : 0.1)
+    Text {
+        id: label
 
-    Behavior on color {
-        ColorAnimation {
-            duration: 200 * Theme.motionScale
-        }
+        anchors.centerIn: parent
+        visible: button.word
+        text: button.shown
+        color: button.lit ? Theme.textColor : Theme.mutedTextColor
+        font.pixelSize: 13
+        font.underline: button.activeFocus
+
+        Behavior on color { ColorAnimation { duration: Theme.motionFast } }
     }
 
     NIcon {
-        id: icon
-
         anchors.centerIn: parent
+        visible: !button.word
         source: button.iconSource
-        tint: Theme.textColor
+        tint: button.lit ? Theme.textColor : Theme.mutedTextColor
         size: WindowMetrics.TitleGlyphSize
         horizontalPadding: 0
         Accessible.ignored: true
@@ -48,6 +57,7 @@ Rectangle {
         id: mouse
 
         anchors.fill: parent
+        anchors.margins: -6
 
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor

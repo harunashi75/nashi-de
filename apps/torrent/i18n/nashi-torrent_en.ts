@@ -4,117 +4,117 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="48"/>
+        <location filename="../qml/Main.qml" line="46"/>
         <source>Torrent</source>
         <translation>Torrent</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="71"/>
+        <location filename="../qml/Main.qml" line="69"/>
         <source>Ouvrir un torrent</source>
         <translation>Open a torrent</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="77"/>
+        <location filename="../qml/Main.qml" line="75"/>
         <source>Dossier des téléchargements</source>
         <translation>Download folder</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="86"/>
+        <location filename="../qml/Main.qml" line="84"/>
         <source>Ajouter ce torrent ?</source>
         <translation>Add this torrent?</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="109"/>
+        <location filename="../qml/Main.qml" line="107"/>
         <source>Retirer ce transfert ?</source>
         <translation>Remove this transfer?</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="136"/>
+        <location filename="../qml/Main.qml" line="134"/>
         <source>Supprimer aussi les fichiers téléchargés</source>
         <translation>Also delete the downloaded files</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="154"/>
+        <location filename="../qml/Main.qml" line="148"/>
         <source>Menu de Torrent</source>
         <translation>Torrent menu</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="178"/>
+        <location filename="../qml/Main.qml" line="159"/>
         <source>Ouvrir un torrent…</source>
         <translation>Open a torrent…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="179"/>
+        <location filename="../qml/Main.qml" line="160"/>
         <source>Tout suspendre</source>
         <translation>Pause all</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="181"/>
+        <location filename="../qml/Main.qml" line="162"/>
         <source>Dossier des téléchargements…</source>
         <translation>Download folder…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="185"/>
+        <location filename="../qml/Main.qml" line="166"/>
         <source>Partager après le téléchargement</source>
         <translation>Keep sharing after download</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="209"/>
+        <location filename="../qml/Main.qml" line="189"/>
         <source>＋ Torrent</source>
         <translation>＋ Torrent</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="216"/>
+        <location filename="../qml/Main.qml" line="196"/>
         <source>Lien magnet</source>
         <translation>Magnet link</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="221"/>
+        <location filename="../qml/Main.qml" line="201"/>
         <source>Ajouter</source>
         <translation>Add</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="257"/>
+        <location filename="../qml/Main.qml" line="237"/>
         <source>TRANSFERTS</source>
         <translation>TRANSFERS</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="264"/>
+        <location filename="../qml/Main.qml" line="244"/>
         <source>Tous</source>
         <translation>All</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="265"/>
+        <location filename="../qml/Main.qml" line="245"/>
         <source>En cours</source>
         <translation>Active</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="266"/>
+        <location filename="../qml/Main.qml" line="246"/>
         <source>En pause</source>
         <translation>Paused</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="267"/>
+        <location filename="../qml/Main.qml" line="247"/>
         <source>Terminés</source>
         <translation>Finished</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="280"/>
+        <location filename="../qml/Main.qml" line="260"/>
         <source>▶ Tout reprendre</source>
         <translation>▶ Resume all</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="285"/>
+        <location filename="../qml/Main.qml" line="265"/>
         <source>Ⅱ Tout suspendre</source>
         <translation>Ⅱ Pause all</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="354"/>
+        <location filename="../qml/Main.qml" line="334"/>
         <source>Aucun transfert. Colle un lien magnet ou dépose un fichier .torrent.</source>
         <translation>No transfers. Paste a magnet link or drop a .torrent file.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="363"/>
+        <location filename="../qml/Main.qml" line="343"/>
         <source>%n transfert(s)</source>
         <translation>
             <numerusform>%n transfer</numerusform>
@@ -125,62 +125,48 @@
 <context>
     <name>OrbitView</name>
     <message>
-        <location filename="../qml/OrbitView.qml" line="19"/>
         <source>La distance, c’est ce qu’il reste. Touche une comète pour la geler, lance-la dans le trou noir pour la retirer.</source>
-        <translation>Distance is what remains. Tap a comet to freeze it, throw it into the black hole to remove it.</translation>
+        <translation type="vanished">Distance is what remains. Tap a comet to freeze it, throw it into the black hole to remove it.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="20"/>
         <source>Aucun transfert. Colle un lien magnet, ou dépose un fichier .torrent.</source>
-        <translation>No transfer. Paste a magnet link, or drop a .torrent file.</translation>
+        <translation type="vanished">No transfer. Paste a magnet link, or drop a .torrent file.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="21"/>
         <source>Colle un lien magnet, ou « tout en pause »</source>
-        <translation>Paste a magnet link, or “pause all”</translation>
+        <translation type="vanished">Paste a magnet link, or “pause all”</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="22"/>
-        <location filename="../qml/OrbitView.qml" line="26"/>
         <source>ouvrir un torrent…</source>
-        <translation>open a torrent…</translation>
+        <translation type="vanished">open a torrent…</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="22"/>
-        <location filename="../qml/OrbitView.qml" line="28"/>
         <source>tout en pause</source>
-        <translation>pause all</translation>
+        <translation type="vanished">pause all</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="22"/>
-        <location filename="../qml/OrbitView.qml" line="30"/>
         <source>reprendre</source>
-        <translation>resume</translation>
+        <translation type="vanished">resume</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="44"/>
         <source>toi</source>
-        <translation>you</translation>
+        <translation type="vanished">you</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="195"/>
         <source>arrivé</source>
-        <translation>arrived</translation>
+        <translation type="vanished">arrived</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="196"/>
         <source>je cherche…</source>
-        <translation>looking…</translation>
+        <translation type="vanished">looking…</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="197"/>
         <source>gelé · %1 %</source>
-        <translation>frozen · %1%</translation>
+        <translation type="vanished">frozen · %1%</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="198"/>
         <source>%1 % · %2/s</source>
-        <translation>%1% · %2/s</translation>
+        <translation type="vanished">%1% · %2/s</translation>
     </message>
 </context>
 <context>

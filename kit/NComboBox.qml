@@ -3,22 +3,26 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 
-// Liste déroulante Nashi : pastille fermée, panneau arrondi ouvert.
-// L'option choisie est remplie d'accent, le survol prend la surface.
+// Liste déroulante, en Calme : le mot choisi sur un trait ; ouverte, une
+// courte liste de mots sur du papier, le choisi marqué d'un point de lumière.
 ComboBox {
     id: combo
 
     implicitHeight: Theme.controlHeight
-    leftPadding: 14
-    rightPadding: 34
-    font.pixelSize: 13
+    leftPadding: 2
+    rightPadding: 24
+    font.pixelSize: 14
     opacity: enabled ? 1 : Theme.disabledOpacity
 
-    background: Rectangle {
-        radius: Theme.radiusControl
-        color: combo.hovered || combo.popup.visible ? Theme.veilHoverColor : Theme.veilColor
-        border.width: combo.visualFocus ? 2 : 1
-        border.color: combo.visualFocus ? Theme.accentTextColor : Theme.outlineColor
+    background: Item {
+        Rectangle {
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: 4
+            height: 1
+            color: combo.visualFocus || combo.popup.visible ? Theme.mutedTextColor : Theme.lineColor
+        }
     }
 
     contentItem: Text {
@@ -31,10 +35,10 @@ ComboBox {
     }
 
     indicator: Text {
-        x: combo.width - width - 14
+        x: combo.width - width - 2
         anchors.verticalCenter: parent.verticalCenter
         text: "⌄"
-        color: Theme.mutedTextColor
+        color: combo.hovered ? Theme.textColor : Theme.subtleTextColor
         font.pixelSize: 15
     }
 
@@ -56,19 +60,23 @@ ComboBox {
         contentItem: Text {
             textFormat: Text.PlainText
             text: option.text
-            font.pixelSize: 13
-            font.weight: option.chosen ? Font.DemiBold : Font.Normal
-            color: option.chosen ? Theme.inkColor : Theme.textColor
+            font.pixelSize: 14
+            color: option.chosen || option.highlighted ? Theme.textColor : Theme.mutedTextColor
             verticalAlignment: Text.AlignVCenter
             elide: Text.ElideRight
         }
 
-        background: Rectangle {
-            radius: Theme.radiusMenuItem
-            color: option.chosen ? Theme.accentColor
-                : option.highlighted ? Theme.surfaceColor : "transparent"
-            border.width: option.chosen && option.highlighted ? 2 : 0
-            border.color: Theme.textColor
+        background: Item {
+            Rectangle {
+                anchors.right: parent.right
+                anchors.rightMargin: 6
+                anchors.verticalCenter: parent.verticalCenter
+                visible: option.chosen
+                width: 6
+                height: 6
+                radius: 3
+                color: Theme.accentTextColor
+            }
         }
     }
 
@@ -92,7 +100,7 @@ ComboBox {
         background: Rectangle {
             radius: Theme.radiusMenu
             color: Theme.panelColor
-            border.color: Theme.withAlpha(Theme.textColor, 0.14)
+            border.color: Theme.lineColor
         }
     }
 }

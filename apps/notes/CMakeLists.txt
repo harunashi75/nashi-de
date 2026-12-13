@@ -10,7 +10,6 @@ qt_add_qml_module(nashi-notes
     VERSION 1.0
     QML_FILES
         qml/Main.qml
-        qml/OrbitView.qml
 )
 
 qt_add_resources(nashi-notes "nashi_notes_icon"

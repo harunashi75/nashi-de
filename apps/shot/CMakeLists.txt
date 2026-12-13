@@ -9,7 +9,6 @@ qt_add_qml_module(nashi-shot
         shotview.h
     QML_FILES
         qml/Main.qml
-        qml/OrbitView.qml
         qml/CropArea.qml
 )
 

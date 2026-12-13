@@ -527,7 +527,7 @@ void TerminalWindow::updateMaximizeButton()
     const auto label = maximized ? tr("Restaurer") : tr("Agrandir");
     const auto icon = maximized ? QStringLiteral(":/qt/qml/NashiKit/icons/window-restore.svg")
                                 : QStringLiteral(":/qt/qml/NashiKit/icons/window-maximize.svg");
-    const QColor color(m_theme.dark() ? QStringLiteral("#f3f0ff") : QStringLiteral("#1a1530"));
+    const QColor color(m_theme.dark() ? QStringLiteral("#ecebe8") : QStringLiteral("#1c1c1b"));
     m_maximize->setIcon(QIcon(tintedGlyph(icon, color, WindowMetrics::TitleGlyphSize, devicePixelRatioF())));
     m_maximize->setToolTip(label);
     m_maximize->setAccessibleName(label);
@@ -1033,7 +1033,7 @@ void TerminalWindow::applyTheme()
     const bool dark = m_theme.dark();
     const QString accent = TerminalStyle::accent(m_theme.palette());
     const QColor accentColor(accent);
-    const QColor text(dark ? QStringLiteral("#f3f0ff") : QStringLiteral("#1a1530"));
+    const QColor text(dark ? QStringLiteral("#ecebe8") : QStringLiteral("#1c1c1b"));
     setStyleSheet(TerminalStyle::styleSheet(dark, accent));
     TerminalStyle::paintSky(m_surface, dark, accent);
 

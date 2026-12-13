@@ -13,8 +13,6 @@ NWindow {
     required property var startSources
 
     property string filter: "all"
-    // La scène Orbite, ou la vue d'origine
-    property bool classic: false
     property string problem: ""
     // Venus d'un navigateur ou du gestionnaire de fichiers : à confirmer
     property var pending: []
@@ -142,10 +140,6 @@ NWindow {
     }
 
     headerItems: [
-        NViewButton {
-            classic: window.classic
-            onClicked: window.classic = !window.classic
-        },
         NWindowButton {
             id: menuButton
 
@@ -156,19 +150,6 @@ NWindow {
         }
     ]
 
-    OrbitView {
-        anchors.fill: parent
-        visible: !window.classic
-        session: window.session
-        problem: window.problem
-        onAdd: source => window.add(source)
-        onBrowse: torrentDialog.openFor("openMany", "")
-        onRemoveRequested: (id, name) => {
-            window.removeId = id
-            window.removeName = name
-            removal.open()
-        }
-    }
 
     NMenu {
         id: appMenu
@@ -199,7 +180,6 @@ NWindow {
         anchors.margins: window.contentMargin
         anchors.topMargin: WindowMetrics.ContentTopMargin
         spacing: 10
-        visible: window.classic
 
         RowLayout {
             Layout.fillWidth: true

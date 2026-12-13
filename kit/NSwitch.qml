@@ -1,7 +1,8 @@
 import QtQuick
 import QtQuick.Controls
 
-// Allumer, c'est ramener la lune sur son astre : éteinte, elle tourne au loin
+// Interrupteur, en Calme (design/calme/ephemere.html) : un trait et un
+// point. Éteint, le point est à gauche et pâle ; allumé, à droite, à l'encre.
 Control {
     id: control
 
@@ -18,12 +19,9 @@ Control {
         }
         return ""
     }
-    // 0 éteint, 1 allumé
-    property real pull: checked ? 1 : 0
-    Behavior on pull { NumberAnimation { duration: Theme.motionNormal; easing.type: Easing.OutBack } }
 
     implicitWidth: 44
-    implicitHeight: 44
+    implicitHeight: 32
     padding: 0
     focusPolicy: Qt.StrongFocus
     hoverEnabled: true
@@ -44,48 +42,24 @@ Control {
     }
 
     background: Item {
-        // Halo
         Rectangle {
-            anchors.centerIn: parent
-            width: 44
-            height: 44
-            radius: 22
-            color: Theme.withAlpha(Theme.accentColor, 0.22)
-            opacity: control.pull
-            scale: control.hovered ? 1.12 : 1
+            anchors.verticalCenter: parent.verticalCenter
+            x: 4
+            width: parent.width - 8
+            height: 1
+            color: control.activeFocus ? Theme.mutedTextColor : Theme.lineColor
         }
-        // L'orbite
         Rectangle {
-            anchors.centerIn: parent
-            width: 36
-            height: 36
-            radius: 18
-            color: "transparent"
-            border.width: control.activeFocus ? 2 : 1
-            border.color: control.checked || control.activeFocus ? Theme.accentColor
-                : Theme.withAlpha(Theme.textColor, control.hovered ? 0.45 : 0.25)
-        }
-        // L'astre
-        Rectangle {
-            anchors.centerIn: parent
-            width: 12 + 12 * control.pull
+            anchors.verticalCenter: parent.verticalCenter
+            x: control.checked ? parent.width - 4 - width : 4
+            width: control.hovered ? 11 : 9
             height: width
             radius: width / 2
-            color: control.checked ? Theme.accentColor : "transparent"
-            border.width: 1.5
-            border.color: control.checked ? Theme.accentColor : Theme.withAlpha(Theme.textColor, 0.35)
-        }
-        // La lune
-        Rectangle {
-            readonly property real distance: 18 * (1 - control.pull)
+            color: control.checked ? Theme.textColor : Theme.mutedTextColor
 
-            x: parent.width / 2 - width / 2 + distance * 0.72
-            y: parent.height / 2 - height / 2 - distance * 0.72
-            width: 8
-            height: 8
-            radius: 4
-            color: Theme.mutedTextColor
-            opacity: Math.max(0, 1 - control.pull)
+            Behavior on x { NumberAnimation { duration: Theme.motionNormal; easing.type: Easing.OutCubic } }
+            Behavior on color { ColorAnimation { duration: Theme.motionNormal } }
+            Behavior on width { NumberAnimation { duration: Theme.motionFast } }
         }
     }
 }

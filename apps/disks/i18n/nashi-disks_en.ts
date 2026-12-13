@@ -205,122 +205,122 @@ Install udisks2 and start its service.</translation>
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="25"/>
+        <location filename="../qml/Main.qml" line="23"/>
         <source>ext4 (Linux)</source>
         <translation>ext4 (Linux)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="26"/>
+        <location filename="../qml/Main.qml" line="24"/>
         <source>FAT32 (clés, cartes, tous systèmes)</source>
         <translation>FAT32 (keys, cards, every system)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="27"/>
+        <location filename="../qml/Main.qml" line="25"/>
         <source>exFAT (gros fichiers, tous systèmes)</source>
         <translation>exFAT (large files, every system)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="28"/>
+        <location filename="../qml/Main.qml" line="26"/>
         <source>NTFS (Windows)</source>
         <translation>NTFS (Windows)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="29"/>
+        <location filename="../qml/Main.qml" line="27"/>
         <source>Btrfs</source>
         <translation>Btrfs</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="30"/>
+        <location filename="../qml/Main.qml" line="28"/>
         <source>XFS</source>
         <translation>XFS</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="31"/>
+        <location filename="../qml/Main.qml" line="29"/>
         <source>F2FS</source>
         <translation>F2FS</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="32"/>
+        <location filename="../qml/Main.qml" line="30"/>
         <source>Espace d’échange (swap)</source>
         <translation>Swap space</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="36"/>
+        <location filename="../qml/Main.qml" line="34"/>
         <source>Aucun (non formaté)</source>
         <translation>None (unformatted)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="50"/>
+        <location filename="../qml/Main.qml" line="48"/>
         <source>Disques</source>
         <translation>Disks</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="100"/>
+        <location filename="../qml/Main.qml" line="98"/>
         <source>Réparer %1</source>
         <translation>Repair %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="101"/>
+        <location filename="../qml/Main.qml" line="99"/>
         <source>Le volume sera démonté, puis réparé. Une réparation peut supprimer des fichiers corrompus.</source>
         <translation>The volume will be unmounted, then repaired. A repair can delete corrupted files.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="106"/>
+        <location filename="../qml/Main.qml" line="104"/>
         <source>Renommer le volume</source>
         <translation>Rename Volume</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="106"/>
+        <location filename="../qml/Main.qml" line="104"/>
         <source>Nouveau nom de %1</source>
         <translation>New name for %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="115"/>
+        <location filename="../qml/Main.qml" line="113"/>
         <source>Supprimer %1</source>
         <translation>Delete %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="116"/>
+        <location filename="../qml/Main.qml" line="114"/>
         <source>La partition (%1) sera supprimée avec toutes ses données. Cette action est irréversible.</source>
         <translation>The partition (%1) will be deleted with all its data. This cannot be undone.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="134"/>
+        <location filename="../qml/Main.qml" line="132"/>
         <source>Effacer %1</source>
         <translation>Erase %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="135"/>
+        <location filename="../qml/Main.qml" line="133"/>
         <source>Toutes les partitions et leurs données (%1) seront effacées. Cette action est irréversible.</source>
         <translation>All partitions and their data (%1) will be erased. This cannot be undone.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="137"/>
+        <location filename="../qml/Main.qml" line="135"/>
         <source>GPT (recommandé)</source>
         <translation>GPT (recommended)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="137"/>
+        <location filename="../qml/Main.qml" line="135"/>
         <source>MBR (anciens PC)</source>
         <translation>MBR (older PCs)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="152"/>
+        <location filename="../qml/Main.qml" line="146"/>
         <source>Menu de Disques</source>
         <translation>Disks menu</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="176"/>
+        <location filename="../qml/Main.qml" line="157"/>
         <source>Actualiser</source>
         <translation>Refresh</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="248"/>
+        <location filename="../qml/Main.qml" line="228"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="333"/>
+        <location filename="../qml/Main.qml" line="313"/>
         <source>Choisissez un disque.</source>
         <translation>Choose a disk.</translation>
     </message>
@@ -328,79 +328,64 @@ Install udisks2 and start its service.</translation>
 <context>
     <name>OrbitView</name>
     <message>
-        <location filename="../qml/OrbitView.qml" line="25"/>
         <source>Chaque disque est une planète, ses volumes des anneaux. Touche un volume pour voir ce qu’on peut en faire.</source>
-        <translation>Each disk is a planet and its volumes are rings. Tap a volume to see what you can do with it.</translation>
+        <translation type="vanished">Each disk is a planet and its volumes are rings. Tap a volume to see what you can do with it.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="26"/>
         <source>« qu’est-ce qui prend de la place ? »</source>
-        <translation>“what is taking up space?”</translation>
+        <translation type="vanished">“what is taking up space?”</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="36"/>
         <source>Ce disque signale une panne : sauvegarde-le.</source>
-        <translation>This disk reports a failure: back it up.</translation>
+        <translation type="vanished">This disk reports a failure: back it up.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="37"/>
         <source>En bonne santé, %1 °C.</source>
-        <translation>Healthy, %1 °C.</translation>
+        <translation type="vanished">Healthy, %1 °C.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="38"/>
         <source>Ce disque ne dit rien de sa santé.</source>
-        <translation>This disk says nothing about its health.</translation>
+        <translation type="vanished">This disk says nothing about its health.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="46"/>
         <source>Surtout « %1 » sur %2 : %3 occupés.</source>
-        <translation>Mostly “%1” on %2: %3 used.</translation>
+        <translation type="vanished">Mostly “%1” on %2: %3 used.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="48"/>
         <source>Je ne vois pas de volume monté.</source>
-        <translation>I don’t see any mounted volume.</translation>
+        <translation type="vanished">I don’t see any mounted volume.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="52"/>
         <source>libre</source>
-        <translation>free</translation>
+        <translation type="vanished">free</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="221"/>
         <source>monter</source>
-        <translation>mount</translation>
+        <translation type="vanished">mount</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="222"/>
         <source>ouvrir</source>
-        <translation>open</translation>
+        <translation type="vanished">open</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="223"/>
         <source>démonter</source>
-        <translation>unmount</translation>
+        <translation type="vanished">unmount</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="224"/>
         <source>vérifier</source>
-        <translation>check</translation>
+        <translation type="vanished">check</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="225"/>
         <source>formater…</source>
-        <translation>format…</translation>
+        <translation type="vanished">format…</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="226"/>
         <source>créer un volume…</source>
-        <translation>create a volume…</translation>
+        <translation type="vanished">create a volume…</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="227"/>
         <source>éjecter</source>
-        <translation>eject</translation>
+        <translation type="vanished">eject</translation>
     </message>
 </context>
 <context>

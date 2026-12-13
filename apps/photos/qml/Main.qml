@@ -12,8 +12,6 @@ NWindow {
 
     required property var initialImages
 
-    // Les souvenirs en spirale ; faux dès qu'on en ouvre un
-    property bool spiral: initialImages.length === 0
     property var images: []
     property int current: -1
     readonly property bool hasImage: current >= 0 && current < images.length
@@ -59,7 +57,6 @@ NWindow {
     function show(index) {
         if (images.length === 0)
             return
-        spiral = false
         reset()
         current = (index + images.length) % images.length
         strip.positionViewAtIndex(current, ListView.Contain)
@@ -154,10 +151,6 @@ NWindow {
     }
 
     headerItems: [
-        NViewButton {
-            classic: !window.spiral
-            onClicked: window.spiral = !window.spiral
-        },
         NWindowButton {
             id: menuButton
 
@@ -168,13 +161,6 @@ NWindow {
         }
     ]
 
-    OrbitView {
-        anchors.fill: parent
-        visible: window.spiral
-        library: folders
-        onOpened: url => window.open([url])
-        onBrowse: fileDialog.open()
-    }
 
     component MenuEntry: NMenuItem {
         Layout.fillWidth: true
@@ -219,7 +205,6 @@ NWindow {
             bottomMargin: 10
         }
         spacing: 10
-        visible: !window.spiral
 
         RowLayout {
             Layout.fillWidth: true

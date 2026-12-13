@@ -15,7 +15,6 @@ qt_add_qml_module(nashi-disks
     VERSION 1.0
     QML_FILES
         qml/Main.qml
-        qml/OrbitView.qml
         qml/DriveList.qml
         qml/DriveView.qml
         qml/VolumeBar.qml

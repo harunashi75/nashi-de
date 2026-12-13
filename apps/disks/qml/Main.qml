@@ -11,8 +11,6 @@ NWindow {
     required property var client
 
     property string selected: ""
-    // La scène Orbite, ou la vue d'origine
-    property bool classic: false
     property string notice: ""
     property string error: ""
 
@@ -140,10 +138,6 @@ NWindow {
     }
 
     headerItems: [
-        NViewButton {
-            classic: window.classic
-            onClicked: window.classic = !window.classic
-        },
         NWindowButton {
             id: menuButton
 
@@ -154,19 +148,6 @@ NWindow {
         }
     ]
 
-    OrbitView {
-        anchors.fill: parent
-        visible: !window.classic
-        client: window.client
-        selected: window.selected
-        message: window.error || window.notice
-        onSelect: path => {
-            window.dismissMessages()
-            window.selected = path
-        }
-        onVolumeAction: (action, volume) => window.handleVolume(action, volume)
-        onDriveAction: action => window.handleDrive(action)
-    }
 
     NMenu {
         id: appMenu
@@ -219,7 +200,6 @@ NWindow {
         anchors.margins: window.contentMargin
         anchors.topMargin: WindowMetrics.ContentTopMargin
         spacing: 12
-        visible: window.classic
 
         // Résultat de la dernière opération
         Rectangle {

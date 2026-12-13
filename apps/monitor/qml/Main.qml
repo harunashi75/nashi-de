@@ -13,8 +13,6 @@ NWindow {
     required property var processes
 
     property string page: "performance"
-    // La scène Orbite, ou la vue d'origine
-    property bool classic: false
     readonly property bool visibleToUser: visibility !== Window.Minimized && visible
 
     function refreshAll() {
@@ -36,13 +34,13 @@ NWindow {
     Binding {
         target: window.monitor
         property: "active"
-        value: window.classic && window.page === "performance" && window.visibleToUser
+        value: window.page === "performance" && window.visibleToUser
     }
 
     Binding {
         target: window.processes
         property: "active"
-        value: (!window.classic || window.page === "processes") && window.visibleToUser
+        value: window.page === "processes" && window.visibleToUser
     }
 
     Binding {
@@ -52,10 +50,6 @@ NWindow {
     }
 
     headerItems: [
-        NViewButton {
-            classic: window.classic
-            onClicked: window.classic = !window.classic
-        },
         NWindowButton {
             id: menuButton
 
@@ -67,11 +61,6 @@ NWindow {
         }
     ]
 
-    OrbitView {
-        anchors.fill: parent
-        visible: !window.classic
-        processes: window.processes
-    }
 
     NMenu {
         id: menu
@@ -128,7 +117,6 @@ NWindow {
         anchors.fill: parent
         anchors.margins: window.contentMargin
         spacing: 12
-        visible: window.classic
 
         NSegmented {
             Layout.alignment: Qt.AlignHCenter

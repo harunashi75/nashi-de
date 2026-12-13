@@ -7,7 +7,6 @@ qt_add_qml_module(nashi-photos
         photofolder.h photofolder.cpp
     QML_FILES
         qml/Main.qml
-        qml/OrbitView.qml
         qml/PhotoOpenDialog.qml
 )
 

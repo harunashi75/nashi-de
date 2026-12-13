@@ -11,9 +11,6 @@ NWindow {
 
     required property var calculator
 
-    // La scène Orbite, ou le clavier de touches
-    property bool classic: false
-    onClassicChanged: classic ? main.forceActiveFocus() : orbit.forceActiveFocus()
 
     // Disposition de la maquette : 4 colonnes, 6 rangées
     readonly property var keys: [
@@ -56,10 +53,6 @@ NWindow {
     visible: true
 
     headerItems: [
-        NViewButton {
-            classic: window.classic
-            onClicked: window.classic = !window.classic
-        },
         NWindowButton {
             id: menuButton
 
@@ -70,13 +63,6 @@ NWindow {
         }
     ]
 
-    OrbitView {
-        id: orbit
-
-        anchors.fill: parent
-        visible: !window.classic
-        calculator: window.calculator
-    }
 
     Popup {
         id: historyPopup
@@ -190,7 +176,6 @@ NWindow {
         }
         width: Math.min(480, parent.width - 2 * window.contentMargin)
         spacing: 10
-        visible: window.classic
         Keys.onPressed: event => {
             if (event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier))
                 return

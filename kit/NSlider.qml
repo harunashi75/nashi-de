@@ -1,72 +1,43 @@
 import QtQuick
 import QtQuick.Controls
 
-// Curseur Nashi : une traînée d’étoiles, et un astre qu’on pousse le long.
+// Curseur, en Calme : un trait, la part faite à l'encre, et un point.
 Slider {
     id: control
 
-    property color accent: Theme.accentColor
-    property color trackColor: Theme.withAlpha(Theme.textColor, 0.25)
+    property color accent: Theme.textColor
+    property color trackColor: Theme.lineColor
 
-    implicitHeight: 26
+    implicitHeight: 24
     opacity: enabled ? 1 : Theme.disabledOpacity
 
     background: Item {
         x: control.leftPadding
         y: control.topPadding + control.availableHeight / 2 - height / 2
         width: control.availableWidth
-        height: 8
+        height: 1
 
-        Repeater {
-            model: Math.max(0, Math.floor(parent.width / 9))
-
-            Rectangle {
-                required property int index
-
-                x: index * 9 + 3
-                anchors.verticalCenter: parent.verticalCenter
-                width: 3
-                height: 3
-                radius: 1.5
-                color: control.trackColor
-            }
+        Rectangle {
+            anchors.fill: parent
+            color: control.trackColor
         }
         Rectangle {
-            anchors.verticalCenter: parent.verticalCenter
             width: control.visualPosition * parent.width
-            height: 4
-            radius: 2
-            gradient: Gradient {
-                orientation: Gradient.Horizontal
-                GradientStop { position: 0; color: Theme.withAlpha(control.accent, 0) }
-                GradientStop { position: 1; color: control.accent }
-            }
+            height: 1
+            color: control.accent
         }
     }
 
-    handle: Item {
+    handle: Rectangle {
         x: control.leftPadding + control.visualPosition * (control.availableWidth - width)
         y: control.topPadding + control.availableHeight / 2 - height / 2
-        width: 22
-        height: 22
+        width: control.pressed || control.hovered ? 11 : 9
+        height: width
+        radius: width / 2
+        color: control.accent
+        border.width: control.visualFocus ? 1 : 0
+        border.color: Theme.accentTextColor
 
-        Rectangle {
-            anchors.centerIn: parent
-            width: control.pressed ? 34 : 26
-            height: width
-            radius: width / 2
-            color: Theme.withAlpha(control.accent, 0.28)
-
-            Behavior on width { NumberAnimation { duration: Theme.motionFast } }
-        }
-        Rectangle {
-            anchors.centerIn: parent
-            width: 14
-            height: 14
-            radius: 7
-            color: control.accent
-            border.width: control.visualFocus ? 2 : 0
-            border.color: Theme.textColor
-        }
+        Behavior on width { NumberAnimation { duration: Theme.motionFast } }
     }
 }

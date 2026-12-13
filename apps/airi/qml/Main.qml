@@ -13,8 +13,6 @@ NWindow {
 
     // Vide : conversation pas encore commencée
     property string sessionId: ""
-    // La scène Orbite, ou la vue d'origine
-    property bool classic: false
     // Fichier ou dossier en cours d'import
     property string importPath: ""
     property var preview: ({})
@@ -78,10 +76,6 @@ NWindow {
     Shortcut { sequences: [StandardKey.Find]; onActivated: search.forceActiveFocus() }
 
     headerItems: [
-        NViewButton {
-            classic: window.classic
-            onClicked: window.classic = !window.classic
-        },
         NWindowButton {
             id: menuButton
 
@@ -92,18 +86,6 @@ NWindow {
         }
     ]
 
-    OrbitView {
-        anchors.fill: parent
-        visible: !window.classic
-        assistant: window.assistant
-        facts: window.facts
-        messages: window.messages
-        onSpoke: text => {
-            const id = window.assistant.send(window.sessionId, text)
-            if (id !== "")
-                window.sessionId = id
-        }
-    }
 
     NMenu {
         id: appMenu
@@ -305,7 +287,6 @@ NWindow {
         anchors.margins: window.contentMargin
         anchors.topMargin: WindowMetrics.ContentTopMargin
         spacing: 12
-        visible: window.classic
 
         // Conversations
         ColumnLayout {

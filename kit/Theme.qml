@@ -76,11 +76,11 @@ QtObject {
     // ------------------------------------------------------------
 
     readonly property var accents: ({
-        lilac: "#c5b5ff",
-        mint: "#a8e6c4",
-        rose: "#ffb5c7",
-        sky: "#a9d4ff",
-        sun: "#f6d08b"
+        lilac: "#b7a8ff",
+        mint: "#8fd3c1",
+        rose: "#f0a3a3",
+        sky: "#9cc3f5",
+        sun: "#e6b980"
     })
 
     readonly property var accentNames: ({
@@ -134,14 +134,15 @@ QtObject {
     // Couleur dérivée de l'accent : décalage de teinte (en tours) et opacité
     function hue(alpha, shift) {
         const c = accentColor
-        return Qt.hsla((Math.max(0, c.hslHue) + (shift || 0) + 1) % 1, 0.9, darkMode ? 0.74 : 0.55, alpha)
+        return Qt.hsla((Math.max(0, c.hslHue) + (shift || 0) + 1) % 1, 0.45, darkMode ? 0.72 : 0.5, alpha)
     }
 
-    // Voile et liseré d'accent, posés sur le ciel : panneaux, cartes, bulles
-    readonly property color veilColor: withAlpha(accentColor, darkMode ? 0.06 : 0.12)
-    readonly property color veilHoverColor: withAlpha(accentColor, darkMode ? 0.24 : 0.32)
-    readonly property color lineColor: withAlpha(accentColor, darkMode ? 0.18 : 0.5)
-    readonly property color outlineColor: withAlpha(accentColor, darkMode ? 0.4 : 0.85)
+    // Calme : papier et encre. Le voile est à peine une teinte, le trait
+    // est celui qui sépare les lignes ; l'accent reste la lumière d'Airi.
+    readonly property color veilColor: darkMode ? Qt.rgba(1, 1, 1, 0.025) : Qt.rgba(0, 0, 0, 0.025)
+    readonly property color veilHoverColor: darkMode ? Qt.rgba(1, 1, 1, 0.06) : Qt.rgba(0, 0, 0, 0.05)
+    readonly property color lineColor: darkMode ? "#2a2a2b" : "#dddbd6"
+    readonly property color outlineColor: darkMode ? "#3d3d3e" : "#c9c7c1"
 
     readonly property color accentSoftColor: withAlpha(accentColor, darkMode ? 0.22 : 0.50)
     readonly property color accentSofterColor: withAlpha(accentColor, darkMode ? 0.10 : 0.24)
@@ -153,20 +154,20 @@ QtObject {
         darkMode ? accentColor : Qt.darker(accentColor, 2.0)
 
     // Encre posée sur l'accent (texte, icônes, coches)
-    readonly property color inkColor: "#1a1530"
+    readonly property color inkColor: "#151417"
 
     // ------------------------------------------------------------
     // Texte
     // ------------------------------------------------------------
 
     readonly property color textColor:
-        darkMode ? "#f3f0ff" : "#1a1530"
+        darkMode ? "#ecebe8" : "#1c1c1b"
 
     readonly property color mutedTextColor:
-        darkMode ? "#b7b2cc" : "#625e78"
+        darkMode ? "#8d8b86" : "#7a7873"
 
     readonly property color subtleTextColor:
-        darkMode ? "#8a86a0" : "#8a86a0"
+        darkMode ? "#64625e" : "#a19f99"
 
     // ------------------------------------------------------------
     // Surfaces
@@ -176,13 +177,13 @@ QtObject {
     // ------------------------------------------------------------
 
     readonly property color basePanelColor:
-        darkMode ? "#110f19" : "#f8f7ff"
+        darkMode ? "#131314" : "#fbfbf9"
 
     readonly property color surfaceColor:
-        darkMode ? "#1e1b2c" : "#ece8fb"
+        darkMode ? "#1b1b1c" : "#f1f0ec"
 
     readonly property color surfaceHoverColor:
-        darkMode ? "#2a2638" : "#e0daf6"
+        darkMode ? "#232324" : "#e8e6e1"
 
     // Légère transparence seulement, jamais de verre dépoli
     readonly property color glassColor:
@@ -195,14 +196,10 @@ QtObject {
         surfaceColor
 
     readonly property color borderColor:
-        darkMode
-            ? Qt.rgba(1, 1, 1, 0.08)
-            : Qt.rgba(37 / 255, 36 / 255, 58 / 255, 0.08)
+        lineColor
 
     readonly property color hairlineColor:
-        darkMode
-            ? Qt.rgba(1, 1, 1, 0.07)
-            : Qt.rgba(37 / 255, 36 / 255, 58 / 255, 0.10)
+        lineColor
 
     readonly property color surfaceTintColor:
         withAlpha(accentColor, darkMode ? 0.05 : 0.08)
@@ -217,7 +214,7 @@ QtObject {
     readonly property color windowColor: basePanelColor
 
     // Rouge doux (fermer, actions destructives)
-    readonly property color dangerColor: "#ff7b8e"
+    readonly property color dangerColor: darkMode ? "#e8928d" : "#b84a43"
 
     // Cartes et boutons posés sur un panneau
     readonly property color panelCardColor: surfaceColor
@@ -228,14 +225,14 @@ QtObject {
     readonly property color shadowColor: Qt.rgba(0, 0, 0, 0.30)
 
     // ------------------------------------------------------------
-    // Géométrie : tout est arrondi, boutons en pilule
+    // Géométrie (Calme) : des coins à peine adoucis, pas de pilules
     // ------------------------------------------------------------
 
-    readonly property int radiusSmall: 14
-    readonly property int radiusMedium: 20
-    readonly property int radiusLarge: 26
-    readonly property int radiusXLarge: 32
-    readonly property int radiusPill: 24
+    readonly property int radiusSmall: 6
+    readonly property int radiusMedium: 8
+    readonly property int radiusLarge: 10
+    readonly property int radiusXLarge: 14
+    readonly property int radiusPill: 8
 
     // Par usage : ce sont ceux à employer dans les composants
     readonly property int radiusCard: WindowMetrics.RadiusCard
@@ -245,7 +242,7 @@ QtObject {
     readonly property int controlHeight: WindowMetrics.ControlHeight
 
     // Texte
-    readonly property int fontTitle: 27
+    readonly property int fontTitle: 30
     readonly property int fontBody: 14
     readonly property int fontSmall: 12
     readonly property int fontCaption: 11

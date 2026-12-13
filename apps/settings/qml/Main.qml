@@ -20,9 +20,8 @@ NWindow {
     visible: true
 
     // Also set by --page for links from the shell.
-    // « orbit » : l’accueil ; « home » : la liste de tous les réglages
-    property string page: "orbit"
-    readonly property bool orbiting: page === "orbit"
+    // « home » : la liste de tous les réglages
+    property string page: "home"
     property var screenController: null
     property bool closeAfterScreenTest: false
 
@@ -134,30 +133,14 @@ NWindow {
         search.clear()
         page = id
         flick.contentY = 0
-        if (id === "orbit")
-            orbit.forceActiveFocus()
-        else if (id === "home")
+        if (id === "home")
             search.forceActiveFocus()
         else
             back.forceActiveFocus(Qt.OtherFocusReason)
     }
 
-    Orbit {
-        id: orbit
-
-        anchors.fill: parent
-        anchors.margins: window.contentMargin
-        anchors.topMargin: 6
-        visible: window.orbiting
-        focus: visible
-        groups: window.groups
-        onOpenPage: id => window.navigate(id)
-    }
-
     ColumnLayout {
         id: contentLayout
-
-        visible: !window.orbiting
 
         anchors.fill: parent
         anchors.margins: window.contentMargin
@@ -168,24 +151,22 @@ NWindow {
             Layout.fillWidth: true
             spacing: 8
 
-            OrbitPill {
+            NButton {
                 id: back
 
-                visible: search.text === ""
-                implicitHeight: 42
-                text: window.selectedPage ? qsTr("← Constellations") : qsTr("← Orbite")
-                Accessible.name: text
-                onClicked: window.navigate(window.selectedPage ? "home" : "orbit")
+                visible: search.text === "" && !!window.selectedPage
+                text: qsTr("← Réglages")
+                onClicked: window.navigate("home")
             }
 
             Item { Layout.fillWidth: true }
 
-            OrbitField {
+            NTextField {
                 id: search
 
                 Layout.fillWidth: true
                 Layout.maximumWidth: 520
-                implicitHeight: 42
+                horizontalAlignment: TextInput.AlignHCenter
                 placeholderText: qsTr("Rechercher un réglage…")
                 Accessible.name: placeholderText
                 selectByMouse: true
@@ -220,7 +201,7 @@ NWindow {
 
             ScrollBar.vertical: NScrollBar {
                 parent: contentLayout.parent
-                visible: !window.orbiting && size < 1
+                visible: size < 1
                 x: contentLayout.x + flick.x + flick.width + 4
                 y: contentLayout.y + flick.y
                 height: flick.height

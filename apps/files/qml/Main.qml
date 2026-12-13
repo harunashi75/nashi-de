@@ -16,7 +16,6 @@ NWindow {
     readonly property int sidebarWidth: compact ? 44 : 56
     property int activeIndex: 0
     // Les volets et la barre d'outils plutôt que les constellations
-    property bool classic: false
     property string statusText: initialError
     property bool statusIsError: initialError !== ""
     property FolderPane current: null
@@ -73,8 +72,6 @@ NWindow {
     }
 
     function status(message, error) {
-        if (!classic && message !== "")
-            orbit.say(message)
         statusText = message
         statusIsError = error
         dismissStatus.restart()
@@ -209,8 +206,8 @@ NWindow {
         }
     }
 
-    Shortcut { sequence: "Ctrl+L"; onActivated: window.classic ? toolbar.focusAddress() : orbit.focusAsk() }
-    Shortcut { sequence: "Ctrl+F"; onActivated: window.classic ? toolbar.focusSearch() : orbit.focusAsk() }
+    Shortcut { sequence: "Ctrl+L"; onActivated: toolbar.focusAddress() }
+    Shortcut { sequence: "Ctrl+F"; onActivated: toolbar.focusSearch() }
     function chooseSort(column, descending) {
         folderMenu.close()
         current?.setSort(column, descending)
@@ -291,14 +288,6 @@ NWindow {
     }
 
     headerItems: [
-        NViewButton {
-            classic: window.classic
-            onClicked: {
-                if (window.directory)
-                    window.directory.search = ""
-                window.classic = !window.classic
-            }
-        },
         NWindowButton {
             id: folderOptions
 
@@ -309,34 +298,12 @@ NWindow {
         }
     ]
 
-    OrbitView {
-        id: orbit
-
-        anchors.fill: parent
-        visible: !window.classic
-        host: window
-        onItemMenu: (file, name, isDirectory, x, y) => {
-            itemMenu.target = file
-            itemMenu.itemName = name
-            itemMenu.isDirectory = isDirectory
-            itemMenu.targets = [file]
-            itemMenu.source = window.directory
-            itemMenu.popup(orbit, x, y)
-        }
-        onBackgroundMenu: (x, y) => {
-            backgroundMenu.folder = window.directory.folder
-            backgroundMenu.inTrash = window.directory.inTrash
-            backgroundMenu.local = window.directory.local
-            backgroundMenu.popup(orbit, x, y)
-        }
-    }
 
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: window.contentMargin
         anchors.topMargin: WindowMetrics.ContentTopMargin
         spacing: 10
-        visible: window.classic
 
         Toolbar {
             id: toolbar

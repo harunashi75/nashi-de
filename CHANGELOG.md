@@ -6,6 +6,16 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Apps in Calme, step 1: paper and ink everywhere.** Every Nashi app now
+  shares the look of the Calme desktop: plain paper, ink text, thin lines and
+  one light (Airi's accent). The window shows only its title, centred and
+  quiet; "minimize · maximize · close" appear as words when the pointer
+  reaches the top, and the menu button is the word "menu". Buttons are words,
+  the main one underlined with light; fields, switches, sliders, lists and
+  menus are a line and a dot. The Orbit scenes, the starry sky behind the
+  windows and the "Classic view" switch are gone (kept in `old/`): each app
+  opens straight on its own view, and Settings opens on the list of all
+  settings. The Terminal takes the same colours, without stars.
 - **Calme, a minimalist desktop** (step 1, the shell). At rest the screen shows
   the time, the date and one line for what matters now. At work it shows only
   your windows: the top edge reveals the time, what is waiting and the state

@@ -37,3 +37,12 @@ Puis l'interface éphémère est devenue générée (maquette
 | les lignes « son », « bluetooth », « apparence »… de la barre (`src/core/settingscapabilities.cpp`) | Une liste de lignes par réglage | Une ligne qui ouvre le contrôle éphémère |
 
 L'historique de chaque fichier reste lisible avec `git log --follow old/<chemin>`.
+
+Le 2026-12-13, les applications sont passées en Calme (maquette
+`design/calme/apps.html`), étape 1 : le fond commun.
+
+| Ici | Ce que c'était | Ce qui le remplace |
+|---|---|---|
+| `apps/*/qml/OrbitView.qml` | La scène Orbite de chaque app (lunes, bulles, trous noirs) et son bouton « Vue classique » | La vue d'origine de l'app, repeinte en papier et encre |
+| `apps/settings/qml/Orbit*.qml` | L'accueil des Réglages en astres et constellations | La liste de tous les réglages, avec sa recherche |
+| `kit/NSky.qml`, `NScene`, `NOrb`, `NHold`, `NHole`, `NAstre`, `NHalo`, `NNight`, `NPowerHole`, `NPasswordOrbit`, `NWallpaper`, `NViewButton` | Le ciel étoilé derrière chaque fenêtre et les briques d'Orbite | Une fenêtre de papier : le titre seul, centré ; « réduire · agrandir · fermer » au survol |

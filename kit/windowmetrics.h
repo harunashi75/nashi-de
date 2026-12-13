@@ -15,7 +15,7 @@ namespace WindowMetrics
         ContentMargin = 22,
         CompactContentMargin = 18,
         ContentTopMargin = 6,
-        HeaderHeight = 56,
+        HeaderHeight = 42,
         TitleLeftMargin = 18,
         TitleRightMargin = 15,
         TitleIconSize = 20,
@@ -24,23 +24,23 @@ namespace WindowMetrics
         TitleButtonSpacing = 13,
         // Hamburger : bouton plat de libadwaita
         TitleMenuButtonSize = 34,
-        TitleMenuButtonRadius = 9,
+        TitleMenuButtonRadius = 4,
         TitleGlyphSize = 16,
 
         // Formes partagées avec le Terminal (maquette 1.3)
-        RadiusWindow = 26,
-        RadiusMenu = 20,
-        RadiusCard = 22,
-        RadiusControl = 16,
-        RadiusMenuItem = 14,
+        RadiusWindow = 10,
+        RadiusMenu = 8,
+        RadiusCard = 8,
+        RadiusControl = 6,
+        RadiusMenuItem = 4,
         ControlHeight = 38,
         // Menus : identiques dans les trois apps
-        MenuWidth = 240,
-        MenuPadding = 8,
-        MenuItemHeight = 34,
-        MenuItemRadius = 12,
+        MenuWidth = 200,
+        MenuPadding = 10,
+        MenuItemHeight = 30,
+        MenuItemRadius = 4,
         MenuSpacing = 0,
-        MenuFontSize = 13,
+        MenuFontSize = 14,
     };
     Q_ENUM_NS(Metric)
 }

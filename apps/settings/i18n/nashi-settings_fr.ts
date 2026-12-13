@@ -4,9 +4,8 @@
 <context>
     <name>OrbitLinks</name>
     <message numerus="yes">
-        <location filename="../qml/OrbitLinks.qml" line="39"/>
         <source>%n objet(s) près de toi</source>
-        <translation>
+        <translation type="vanished">
             <numerusform>%n objet près de toi</numerusform>
             <numerusform>%n objets près de toi</numerusform>
         </translation>

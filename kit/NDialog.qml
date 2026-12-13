@@ -3,7 +3,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 
-// Fenêtre de confirmation Nashi
+// Fenêtre de confirmation, en Calme : du papier au milieu, une question,
+// des mots pour répondre
 Dialog {
     id: dialog
 
@@ -12,32 +13,32 @@ Dialog {
     // Le fond assombri suit les coins arrondis de la fenêtre
     Overlay.modal: Rectangle {
         radius: Window.window && Window.window.visibility === Window.Windowed ? Theme.radiusLarge : 0
-        color: Qt.rgba(0, 0, 0, 0.4)
+        color: Theme.withAlpha(Theme.darkMode ? "#0c0c0d" : "#f3f2ef", 0.7)
     }
     topPadding: 12
 
     background: Rectangle {
-        radius: Theme.radiusCard
+        radius: Theme.radiusXLarge
         color: Theme.panelColor
-        border.color: Theme.borderColor
+        border.color: Theme.lineColor
     }
 
     header: Text {
         textFormat: Text.PlainText
         text: dialog.title
         color: Theme.textColor
-        font.pixelSize: 16
-        font.weight: Font.DemiBold
+        font.pixelSize: 18
+        font.weight: Font.Light
         elide: Text.ElideRight
-        leftPadding: 20
-        rightPadding: 20
-        topPadding: 18
+        leftPadding: 24
+        rightPadding: 24
+        topPadding: 22
     }
 
     footer: DialogButtonBox {
-        padding: 16
+        padding: 20
         topPadding: 0
-        spacing: 8
+        spacing: 22
         alignment: Qt.AlignRight
         background: Item {}
 
@@ -48,9 +49,9 @@ Dialog {
                 DialogButtonBox.buttonRole === DialogButtonBox.AcceptRole
                 || DialogButtonBox.buttonRole === DialogButtonBox.YesRole
 
-            implicitHeight: Theme.controlHeight
-            leftPadding: 18
-            rightPadding: 18
+            implicitHeight: 32
+            leftPadding: 0
+            rightPadding: 0
 
             // Les boutons standard de Qt arrivent en anglais quand qtbase
             // n'a pas de catalogue pour la langue : on les traduit ici
@@ -66,20 +67,23 @@ Dialog {
 
             contentItem: Text {
                 text: choice.label
-                color: choice.primary ? Theme.inkColor : Theme.textColor
-                font.pixelSize: 13
-                font.weight: Font.DemiBold
+                color: choice.primary || choice.hovered ? Theme.textColor : Theme.mutedTextColor
+                font.pixelSize: 14
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
             }
 
-            background: Rectangle {
-                radius: Theme.radiusControl
-                color: choice.primary
-                    ? (choice.hovered ? Qt.lighter(Theme.accentColor, 1.08) : Theme.accentColor)
-                    : (choice.hovered ? Theme.surfaceHoverColor : Theme.surfaceColor)
-                border.width: choice.visualFocus ? 2 : 0
-                border.color: Theme.textColor
+            // Le choix principal est souligné de lumière
+            background: Item {
+                Rectangle {
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.bottom: parent.bottom
+                    anchors.bottomMargin: 4
+                    height: 1
+                    color: choice.primary ? Theme.accentTextColor : Theme.textColor
+                    visible: choice.primary || choice.visualFocus
+                }
             }
         }
     }

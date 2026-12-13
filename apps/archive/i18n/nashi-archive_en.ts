@@ -225,80 +225,80 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="112"/>
+        <location filename="../qml/Main.qml" line="106"/>
         <source>Menu de Nashi Archive</source>
         <translation>Nashi Archive menu</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="131"/>
-        <location filename="../qml/Main.qml" line="335"/>
+        <location filename="../qml/Main.qml" line="117"/>
+        <location filename="../qml/Main.qml" line="320"/>
         <source>Ouvrir une archive…</source>
         <translation>Open an archive…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="132"/>
-        <location filename="../qml/Main.qml" line="336"/>
+        <location filename="../qml/Main.qml" line="118"/>
+        <location filename="../qml/Main.qml" line="321"/>
         <source>Nouvelle archive…</source>
         <translation>New archive…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="134"/>
+        <location filename="../qml/Main.qml" line="120"/>
         <source>Fermer l’archive</source>
         <translation>Close archive</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="143"/>
+        <location filename="../qml/Main.qml" line="129"/>
         <source>Ouvrir une archive</source>
         <translation>Open an Archive</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="158"/>
+        <location filename="../qml/Main.qml" line="144"/>
         <source>Fichiers à archiver</source>
         <translation>Files to Archive</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="168"/>
+        <location filename="../qml/Main.qml" line="154"/>
         <source>Dossier à archiver</source>
         <translation>Folder to Archive</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="181"/>
+        <location filename="../qml/Main.qml" line="167"/>
         <source>Archive protégée</source>
         <translation>Protected Archive</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="191"/>
+        <location filename="../qml/Main.qml" line="177"/>
         <source>Entrez le mot de passe de cette archive.</source>
         <translation>Enter the password for this archive.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="202"/>
-        <location filename="../qml/Main.qml" line="203"/>
+        <location filename="../qml/Main.qml" line="188"/>
+        <location filename="../qml/Main.qml" line="189"/>
         <source>Mot de passe</source>
         <translation>Password</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="243"/>
+        <location filename="../qml/Main.qml" line="228"/>
         <source>Afficher</source>
         <translation>Show</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="247"/>
+        <location filename="../qml/Main.qml" line="232"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="275"/>
+        <location filename="../qml/Main.qml" line="260"/>
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="318"/>
+        <location filename="../qml/Main.qml" line="303"/>
         <source>Archives</source>
         <translation>Archives</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="325"/>
+        <location filename="../qml/Main.qml" line="310"/>
         <source>Ouvrez une archive pour voir son contenu et l’extraire, ou glissez des fichiers ici pour en créer une.</source>
         <translation>Open an archive to see its contents and extract it, or drop files here to create one.</translation>
     </message>
@@ -306,75 +306,57 @@
 <context>
     <name>OrbitView</name>
     <message>
-        <location filename="../qml/OrbitView.qml" line="24"/>
         <source>Voici ce que le cocon contient. Fais-le éclore pour sortir les fichiers.</source>
-        <translation>This is what the cocoon holds. Hatch it to get the files out.</translation>
+        <translation type="vanished">This is what the cocoon holds. Hatch it to get the files out.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="25"/>
         <source>Touche le cocon pour le tisser. Touche un fichier pour le retirer.</source>
-        <translation>Tap the cocoon to weave it. Tap a file to take it out.</translation>
+        <translation type="vanished">Tap the cocoon to weave it. Tap a file to take it out.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="26"/>
         <source>Glisse des fichiers ici pour tisser un cocon, ou ouvres-en un.</source>
-        <translation>Drop files here to weave a cocoon, or open one.</translation>
+        <translation type="vanished">Drop files here to weave a cocoon, or open one.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="27"/>
         <source>« éclore », « fermer »</source>
-        <translation>“hatch”, “close”</translation>
+        <translation type="vanished">“hatch”, “close”</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="27"/>
         <source>Le nom du cocon, puis Entrée pour tisser</source>
-        <translation>Name the cocoon, then Enter to weave it</translation>
+        <translation type="vanished">Name the cocoon, then Enter to weave it</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="28"/>
-        <location filename="../qml/OrbitView.qml" line="40"/>
         <source>annuler</source>
-        <translation>cancel</translation>
+        <translation type="vanished">cancel</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="29"/>
-        <location filename="../qml/OrbitView.qml" line="42"/>
         <source>éclore ici</source>
-        <translation>hatch here</translation>
+        <translation type="vanished">hatch here</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="29"/>
-        <location filename="../qml/OrbitView.qml" line="44"/>
         <source>fermer</source>
-        <translation>close</translation>
+        <translation type="vanished">close</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="29"/>
-        <location filename="../qml/OrbitView.qml" line="46"/>
         <source>ouvrir…</source>
-        <translation>open…</translation>
+        <translation type="vanished">open…</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="29"/>
-        <location filename="../qml/OrbitView.qml" line="48"/>
         <source>ajouter…</source>
-        <translation>add…</translation>
+        <translation type="vanished">add…</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="97"/>
         <source>éclore</source>
-        <translation>hatch</translation>
+        <translation type="vanished">hatch</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="97"/>
         <source>tisser</source>
-        <translation>weave</translation>
+        <translation type="vanished">weave</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="97"/>
         <source>cocon
 vide</source>
-        <translation>empty
+        <translation type="vanished">empty
 cocoon</translation>
     </message>
 </context>

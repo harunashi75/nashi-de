@@ -1,20 +1,19 @@
 import QtQuick
 import QtQuick.Layouts
 
-// Carte Nashi (maquette Nashi DE 1.1 : .group) : surface unie, grands
-// coins. Les enfants s'empilent dans une colonne (ColumnLayout) avec
-// une marge intérieure.
+// Un groupe, en Calme : pas de carte, à peine un voile et un trait fin.
+// Les enfants s'empilent dans une colonne (ColumnLayout) avec une marge.
 Rectangle {
     id: card
 
     default property alias content: column.data
 
     property alias spacing: column.spacing
-    property int padding: 15
+    property int padding: 16
 
     implicitHeight: column.implicitHeight + 2 * padding
 
-    radius: Theme.radiusMedium
+    radius: Theme.radiusCard
 
     color: Theme.veilColor
     border.width: 1

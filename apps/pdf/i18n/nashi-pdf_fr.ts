@@ -4,7 +4,7 @@
 <context>
     <name>Main</name>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="451"/>
+        <location filename="../qml/Main.qml" line="434"/>
         <source>%n page(s)</source>
         <translation>
             <numerusform>%n page</numerusform>

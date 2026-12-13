@@ -16,8 +16,6 @@ NWindow {
 
     // Rassembler des fichiers pour une nouvelle archive
     property bool composing: false
-    // La scène Orbite, ou la vue d'origine
-    property bool classic: false
     property string notice: ""
     property string error: ""
     property url resultFolder: ""
@@ -100,10 +98,6 @@ NWindow {
     }
 
     headerItems: [
-        NViewButton {
-            classic: window.classic
-            onClicked: window.classic = !window.classic
-        },
         NWindowButton {
             id: menuButton
 
@@ -114,14 +108,6 @@ NWindow {
         }
     ]
 
-    OrbitView {
-        anchors.fill: parent
-        visible: !window.classic
-        session: window.session
-        message: window.error || window.notice
-        onOpenRequested: openDialog.openFor("open", "")
-        onAddRequested: addDialog.openFor("openMany", "")
-    }
 
     NMenu {
         id: appMenu
@@ -211,7 +197,6 @@ NWindow {
         anchors.margins: window.contentMargin
         anchors.topMargin: WindowMetrics.ContentTopMargin
         spacing: 12
-        visible: window.classic
 
         // Résultat de la dernière opération
         Rectangle {

@@ -4,42 +4,42 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="330"/>
+        <location filename="../qml/Main.qml" line="326"/>
         <source>Document protégé</source>
         <translation>Protected Document</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="342"/>
+        <location filename="../qml/Main.qml" line="338"/>
         <source>Mot de passe incorrect.</source>
         <translation>Wrong password.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="342"/>
+        <location filename="../qml/Main.qml" line="338"/>
         <source>Saisissez le mot de passe du document.</source>
         <translation>Enter the document password.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="352"/>
+        <location filename="../qml/Main.qml" line="348"/>
         <source>Mot de passe</source>
         <translation>Password</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="391"/>
+        <location filename="../qml/Main.qml" line="382"/>
         <source>Menu de Nashi PDF</source>
         <translation>Nashi PDF menu</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="432"/>
+        <location filename="../qml/Main.qml" line="415"/>
         <source>+ Ouvrir un PDF</source>
         <translation>+ Open a PDF</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="439"/>
+        <location filename="../qml/Main.qml" line="422"/>
         <source>DOCUMENT</source>
         <translation>DOCUMENT</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="451"/>
+        <location filename="../qml/Main.qml" line="434"/>
         <source>%n page(s)</source>
         <translation>
             <numerusform>%n page</numerusform>
@@ -47,123 +47,123 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="452"/>
+        <location filename="../qml/Main.qml" line="435"/>
         <source>Aucun fichier</source>
         <translation>No file</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="459"/>
+        <location filename="../qml/Main.qml" line="442"/>
         <source>Ajuster à la largeur</source>
         <translation>Fit width</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="470"/>
+        <location filename="../qml/Main.qml" line="453"/>
         <source>Page entière</source>
         <translation>Whole page</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="481"/>
+        <location filename="../qml/Main.qml" line="464"/>
         <source>Taille réelle</source>
         <translation>Actual size</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="486"/>
+        <location filename="../qml/Main.qml" line="469"/>
         <source>Pivoter d’un quart de tour</source>
         <translation>Rotate a quarter turn</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="491"/>
-        <location filename="../qml/Main.qml" line="594"/>
+        <location filename="../qml/Main.qml" line="474"/>
+        <location filename="../qml/Main.qml" line="575"/>
         <source>Sélection de texte</source>
         <translation>Text selection</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="501"/>
+        <location filename="../qml/Main.qml" line="484"/>
         <source>Copier la sélection</source>
         <translation>Copy selection</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="528"/>
+        <location filename="../qml/Main.qml" line="509"/>
         <source>Panneau des pages (F9)</source>
         <translation>Pages panel (F9)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="543"/>
+        <location filename="../qml/Main.qml" line="524"/>
         <source>Page courante</source>
         <translation>Current page</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="562"/>
+        <location filename="../qml/Main.qml" line="543"/>
         <source>Rechercher</source>
         <translation>Search</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="563"/>
+        <location filename="../qml/Main.qml" line="544"/>
         <source>Rechercher dans le document</source>
         <translation>Search the document</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="579"/>
+        <location filename="../qml/Main.qml" line="560"/>
         <source>Résultat précédent</source>
         <translation>Previous result</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="585"/>
+        <location filename="../qml/Main.qml" line="566"/>
         <source>Résultat suivant</source>
         <translation>Next result</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="592"/>
+        <location filename="../qml/Main.qml" line="573"/>
         <source>Sélection</source>
         <translation>Selection</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="600"/>
+        <location filename="../qml/Main.qml" line="581"/>
         <source>Réduire le zoom</source>
         <translation>Zoom out</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="606"/>
+        <location filename="../qml/Main.qml" line="587"/>
         <source>%1 %</source>
         <translation>%1%</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="612"/>
+        <location filename="../qml/Main.qml" line="593"/>
         <source>Agrandir le zoom</source>
         <translation>Zoom in</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="616"/>
+        <location filename="../qml/Main.qml" line="597"/>
         <source>Imprimer</source>
         <translation>Print</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="722"/>
+        <location filename="../qml/Main.qml" line="703"/>
         <source>Lecteur PDF</source>
         <translation>PDF Viewer</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="752"/>
+        <location filename="../qml/Main.qml" line="733"/>
         <source>Ce document est protégé.</source>
         <translation>This document is protected.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="753"/>
+        <location filename="../qml/Main.qml" line="734"/>
         <source>Impossible d’ouvrir ce document.</source>
         <translation>Could not open this document.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="754"/>
+        <location filename="../qml/Main.qml" line="735"/>
         <source>Vos documents, en toute simplicité.</source>
         <translation>Your documents, made simple.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="764"/>
+        <location filename="../qml/Main.qml" line="745"/>
         <source>Ouvrez un PDF local pour commencer, ou déposez-le ici.</source>
         <translation>Open a local PDF to begin, or drop it here.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="769"/>
+        <location filename="../qml/Main.qml" line="750"/>
         <source>Choisir un fichier</source>
         <translation>Choose a file</translation>
     </message>
@@ -171,19 +171,16 @@
 <context>
     <name>OrbitView</name>
     <message>
-        <location filename="../qml/OrbitView.qml" line="25"/>
         <source>Glisse l’horizon pour parcourir, touche la page du centre pour la lire, ☆ pour la retrouver.</source>
-        <translation>Drag the horizon to browse, tap the centre page to read it, ☆ to find it again.</translation>
+        <translation type="vanished">Drag the horizon to browse, tap the centre page to read it, ☆ to find it again.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="26"/>
         <source>Un numéro de page, ou des mots à chercher</source>
-        <translation>A page number, or words to search for</translation>
+        <translation type="vanished">A page number, or words to search for</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="163"/>
         <source>Étoile sur la page %1</source>
-        <translation>Star on page %1</translation>
+        <translation type="vanished">Star on page %1</translation>
     </message>
 </context>
 <context>

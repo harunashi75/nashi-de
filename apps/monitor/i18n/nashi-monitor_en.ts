@@ -313,47 +313,47 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="26"/>
+        <location filename="../qml/Main.qml" line="24"/>
         <source>Moniteur système</source>
         <translation>System Monitor</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="64"/>
+        <location filename="../qml/Main.qml" line="58"/>
         <source>Menu du Moniteur système</source>
         <translation>System Monitor menu</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="83"/>
+        <location filename="../qml/Main.qml" line="72"/>
         <source>Actualiser</source>
         <translation>Refresh</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="89"/>
+        <location filename="../qml/Main.qml" line="78"/>
         <source>Mise à jour toutes les 0,5 s</source>
         <translation>Update every 0.5 s</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="90"/>
+        <location filename="../qml/Main.qml" line="79"/>
         <source>Mise à jour toutes les secondes</source>
         <translation>Update every second</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="91"/>
+        <location filename="../qml/Main.qml" line="80"/>
         <source>Mise à jour toutes les 2 s</source>
         <translation>Update every 2 s</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="92"/>
+        <location filename="../qml/Main.qml" line="81"/>
         <source>Mise à jour toutes les 5 s</source>
         <translation>Update every 5 s</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="137"/>
+        <location filename="../qml/Main.qml" line="125"/>
         <source>Performances</source>
         <translation>Performance</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="138"/>
+        <location filename="../qml/Main.qml" line="126"/>
         <source>Processus</source>
         <translation>Processes</translation>
     </message>
@@ -501,97 +501,79 @@
 <context>
     <name>OrbitView</name>
     <message>
-        <location filename="../qml/OrbitView.qml" line="20"/>
         <source>Chaque programme est une cellule : sa taille, c’est la mémoire ; son battement, le processeur. Touche-en une, ou lance-la dehors pour l’arrêter.</source>
-        <translation>Each program is a cell: its size is memory, its beat is the processor. Tap one, or throw it out to stop it.</translation>
+        <translation type="vanished">Each program is a cell: its size is memory, its beat is the processor. Tap one, or throw it out to stop it.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="21"/>
         <source>Cherche un programme, ou « qui consomme ? »</source>
-        <translation>Search for a program, or “who is using it?”</translation>
+        <translation type="vanished">Search for a program, or “who is using it?”</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="22"/>
         <source>qui consomme ?</source>
-        <translation>who is using it?</translation>
+        <translation type="vanished">who is using it?</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="104"/>
         <source>%1 Go</source>
-        <translation>%1 GB</translation>
+        <translation type="vanished">%1 GB</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="105"/>
         <source>%1 Mo</source>
-        <translation>%1 MB</translation>
+        <translation type="vanished">%1 MB</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="110"/>
         <source>Impossible d’agir sur « %1 » (autre compte ou déjà terminé).</source>
-        <translation>Can’t act on “%1” (another account, or already gone).</translation>
+        <translation type="vanished">Can’t act on “%1” (another account, or already gone).</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="112"/>
         <source>%1 dort.</source>
-        <translation>%1 is asleep.</translation>
+        <translation type="vanished">%1 is asleep.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="113"/>
         <source>%1 se réveille.</source>
-        <translation>%1 is waking up.</translation>
+        <translation type="vanished">%1 is waking up.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="113"/>
         <source>J’ai demandé à %1 de s’arrêter.</source>
-        <translation>I asked %1 to stop.</translation>
+        <translation type="vanished">I asked %1 to stop.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="124"/>
         <source>C’est %1 qui travaille le plus : %2 % du processeur, %3.</source>
-        <translation>%1 is working hardest: %2% of the processor, %3.</translation>
+        <translation type="vanished">%1 is working hardest: %2% of the processor, %3.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="133"/>
         <source>Je ne vois pas ce programme.</source>
-        <translation>I don’t see that program.</translation>
+        <translation type="vanished">I don’t see that program.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/OrbitView.qml" line="263"/>
         <source>%1 · %2 % · %3 · %n processus</source>
-        <translation>
+        <translation type="vanished">
             <numerusform>%1 · %2% · %3 · %n process</numerusform>
             <numerusform>%1 · %2% · %3 · %n processes</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="278"/>
         <source>réveiller</source>
-        <translation>wake</translation>
+        <translation type="vanished">wake</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="278"/>
         <source>endormir</source>
-        <translation>suspend</translation>
+        <translation type="vanished">suspend</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="283"/>
         <source>arrêter</source>
-        <translation>stop</translation>
+        <translation type="vanished">stop</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="288"/>
         <source>La session en a besoin : je ne la touche pas.</source>
-        <translation>The session needs it: I leave it alone.</translation>
+        <translation type="vanished">The session needs it: I leave it alone.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="304"/>
         <source>maintiens pour arrêter</source>
-        <translation>hold to stop</translation>
+        <translation type="vanished">hold to stop</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="312"/>
         <source>laisser</source>
-        <translation>leave it</translation>
+        <translation type="vanished">leave it</translation>
     </message>
 </context>
 <context>

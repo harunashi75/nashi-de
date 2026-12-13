@@ -11,7 +11,6 @@ qt_add_qml_module(nashi-calculator
     QML_FILES
         qml/Main.qml
         qml/CalcKey.qml
-        qml/OrbitView.qml
 )
 
 qt_add_resources(nashi-calculator "nashi_calculator_icon"

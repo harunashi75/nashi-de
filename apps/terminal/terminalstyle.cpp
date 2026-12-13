@@ -18,22 +18,22 @@ namespace TerminalStyle {
 QString accent(const QString &palette)
 {
     return QHash<QString, QString> {
-        { QStringLiteral("lilac"), QStringLiteral("#c5b5ff") },
-        { QStringLiteral("mint"), QStringLiteral("#a8e6c4") },
-        { QStringLiteral("rose"), QStringLiteral("#ffb5c7") },
-        { QStringLiteral("sky"), QStringLiteral("#a9d4ff") },
-        { QStringLiteral("sun"), QStringLiteral("#f6d08b") },
-    }.value(palette, QStringLiteral("#c5b5ff"));
+        { QStringLiteral("lilac"), QStringLiteral("#b7a8ff") },
+        { QStringLiteral("mint"), QStringLiteral("#8fd3c1") },
+        { QStringLiteral("rose"), QStringLiteral("#f0a3a3") },
+        { QStringLiteral("sky"), QStringLiteral("#9cc3f5") },
+        { QStringLiteral("sun"), QStringLiteral("#e6b980") },
+    }.value(palette, QStringLiteral("#b7a8ff"));
 }
 
 QString styleSheet(bool dark, const QString &accent)
 {
-    const QString panel = dark ? QStringLiteral("#110f19") : QStringLiteral("#f8f7ff");
-    const QString surface = dark ? QStringLiteral("#1e1b2c") : QStringLiteral("#ece8fb");
-    const QString text = dark ? QStringLiteral("#f3f0ff") : QStringLiteral("#1a1530");
-    const QString muted = dark ? QStringLiteral("#b7b2cc") : QStringLiteral("#625e78");
-    const QString hover = dark ? QStringLiteral("#2a2638") : QStringLiteral("#e0daf6");
-    const QString border = dark ? QStringLiteral("#434454") : QStringLiteral("#ded9ec");
+    const QString panel = dark ? QStringLiteral("#131314") : QStringLiteral("#fbfbf9");
+    const QString surface = dark ? QStringLiteral("#1b1b1c") : QStringLiteral("#f1f0ec");
+    const QString text = dark ? QStringLiteral("#ecebe8") : QStringLiteral("#1c1c1b");
+    const QString muted = dark ? QStringLiteral("#8d8b86") : QStringLiteral("#7a7873");
+    const QString hover = dark ? QStringLiteral("#232324") : QStringLiteral("#e8e6e1");
+    const QString border = dark ? QStringLiteral("#2a2a2b") : QStringLiteral("#dddbd6");
     // Qt dessine des coins carrés dès que le rayon dépasse la moitié de la
     // hauteur : les min-height gardent les arrondis quelle que soit la police.
     QString style = QStringLiteral(R"(
@@ -43,7 +43,7 @@ QString styleSheet(bool dark, const QString &accent)
         QLabel#title { font-size: 14px; font-weight: 700; }
         QTabBar::tab { background: %2; color: %4; border: 1px solid transparent;
                        border-radius: @control; padding: 8px 14px; margin-right: 6px; min-height: 18px; }
-        QTabBar::tab:selected { background: %5; color: #1a1530; }
+        QTabBar::tab:selected { background: %5; color: #1c1c1b; }
         QTabBar::tab:hover:!selected { background: %6; }
         QLineEdit#terminalSearch { background: %2; color: %3; border: 1px solid %7;
                                    border-radius: @control; padding: 6px 10px; min-height: 20px; }
@@ -54,10 +54,10 @@ QString styleSheet(bool dark, const QString &accent)
         QFrame#outputPanel { background: @veil6; border: 1px solid @line; border-radius: @card; }
         QLineEdit#ask { background: %1; color: %3; border: 1px solid %7; border-radius: 19px;
                         padding: 0 16px; min-height: 36px; font-size: 13px;
-                        selection-background-color: %5; selection-color: #1a1530; }
+                        selection-background-color: %5; selection-color: #1c1c1b; }
         QLineEdit#ask:focus { border: 2px solid %5; }
         QLabel#proposal { color: %3; font-size: 13px; }
-        QPushButton#run { background: %5; color: #1a1530; border: 2px solid transparent; border-radius: @item;
+        QPushButton#run { background: %5; color: #1c1c1b; border: 2px solid transparent; border-radius: @item;
                           padding: 4px 14px; font-size: 12px; font-weight: 600; min-height: 18px; }
         QPushButton#run:focus { border-color: %3; }
         QPushButton#clear { background: %1; color: %3; border: 1px solid transparent; border-radius: @item;
@@ -68,7 +68,7 @@ QString styleSheet(bool dark, const QString &accent)
         QToolButton { background: %2; color: %3; border: 1px solid transparent; border-radius: 14px; font-size: 16px; }
         QToolButton:hover, QToolButton:pressed { background: %6; }
         QToolButton:focus { border-color: %5; }
-        QToolButton:checked { background: %5; color: #1a1530; }
+        QToolButton:checked { background: %5; color: #1c1c1b; }
         QToolButton[titleButton="true"] { background: @veil10; border-radius: 12px; padding: 0; }
         QToolButton[titleButton="true"]:hover { background: @veil15; }
         QToolButton[titleButton="true"]:pressed { background: @veil30; }
@@ -78,7 +78,7 @@ QString styleSheet(bool dark, const QString &accent)
         QTabBar QToolButton#closeTab { background: transparent; color: %4; border: 0; border-radius: 6px;
                                margin: 0 7px; font-size: 14px; }
         QToolButton#closeTab:hover, QToolButton#closeTab:pressed { background: %6; }
-        QTabBar QToolButton#closeTab[onSelected="true"] { color: #1a1530; }
+        QTabBar QToolButton#closeTab[onSelected="true"] { color: #1c1c1b; }
         QTabBar QToolButton#closeTab[onSelected="true"]:hover,
         QTabBar QToolButton#closeTab[onSelected="true"]:pressed { background: rgba(26, 21, 48, 40); }
         QFrame#terminalMenuPanel { background: %1; border: 1px solid %7; border-radius: @menu; }
@@ -100,13 +100,13 @@ QString styleSheet(bool dark, const QString &accent)
         QFrame#outputPanel QScrollBar::sub-page:vertical { background: transparent; }
         QFrame#dialogSurface { background: %1; border: 1px solid %7; border-radius: @card; }
         QLabel#dialogTitle { font-size: 16px; font-weight: 600; }
-        QLabel#dialogError { color: #ff7b8e; font-size: 12px; }
+        QLabel#dialogError { color: #e8928d; font-size: 12px; }
         QDialog QLabel { font-size: 12px; }
         QDialog QLabel#dialogTitle { font-size: 16px; }
         QFrame#card { background: %2; border: 0; border-radius: @control; }
         QDialog QLineEdit, QDialog QSpinBox { background: %1; color: %3; border: 1px solid transparent;
             border-radius: @item; padding: 5px 10px; font-size: 12px; min-height: 18px;
-            selection-background-color: %5; selection-color: #1a1530; }
+            selection-background-color: %5; selection-color: #1c1c1b; }
         QDialog QSpinBox { padding: 0 6px; }
         QDialog QLineEdit:focus, QDialog QSpinBox:focus { border-color: %5; }
         QDialog QToolButton { background: %1; border-radius: @item; }
@@ -115,9 +115,9 @@ QString styleSheet(bool dark, const QString &accent)
             padding: 7px 16px; font-size: 13px; font-weight: 600; min-height: 16px; }
         QDialog QPushButton:hover { background: %6; }
         QDialog QPushButton:focus { border-color: %5; }
-        QDialog QPushButton#primary { background: %5; color: #1a1530; }
+        QDialog QPushButton#primary { background: %5; color: #1c1c1b; }
         QDialog QPushButton#primary:focus { border-color: %3; }
-        QDialog QPushButton#destructive { background: #ff7b8e; color: #1a1530; }
+        QDialog QPushButton#destructive { background: #e8928d; color: #1c1c1b; }
         QMessageBox QLabel { font-size: 13px; padding: 6px; }
         QToolTip { background: %6; color: %3; border: 1px solid %7; border-radius: @item;
                    padding: 0 5px; font-size: 12px; }
@@ -129,7 +129,7 @@ QString styleSheet(bool dark, const QString &accent)
     };
     for (const auto &[name, radius] : shapes)
         style.replace(QLatin1String(name), QStringLiteral("%1px").arg(radius));
-    style.replace(QLatin1String("@night"), dark ? QStringLiteral("#07060d") : QStringLiteral("#ece9f8"));
+    style.replace(QLatin1String("@night"), dark ? QStringLiteral("#131314") : QStringLiteral("#fbfbf9"));
     const QColor tone(accent);
     const auto tinted = [&tone](int alpha) {
         return QStringLiteral("rgba(%1, %2, %3, %4)")
@@ -147,7 +147,7 @@ QString styleSheet(bool dark, const QString &accent)
 
 namespace {
 
-// Le ciel d'Orbite (kit/NSky.qml), immobile : le terminal reste au calme
+// Le fond du terminal : du papier uni (Calme)
 class SkySurface final : public QWidget
 {
 public:
@@ -161,30 +161,7 @@ protected:
         QPainter painter(this);
         style()->drawPrimitive(QStyle::PE_Widget, &option, &painter, this);
 
-        const QColor accent = property("skyAccent").value<QColor>();
-        const QColor text = property("skyText").value<QColor>();
-        painter.setRenderHint(QPainter::Antialiasing);
-        painter.setPen(Qt::NoPen);
-
-        QRadialGradient glow(rect().center(), qMax(width(), height()) * 0.48);
-        QColor core = accent;
-        core.setAlphaF(0.11);
-        glow.setColorAt(0, core);
-        core.setAlphaF(0);
-        glow.setColorAt(1, core);
-        painter.setBrush(glow);
-        painter.drawRect(rect());
-
-        for (int i = 0; i < 90; ++i) {
-            const double x = std::fmod(i * 0.61803398875, 1.0);
-            const double y = std::fmod(i * 0.75487766625, 1.0);
-            const double depth = std::fmod(i * 0.56984029099, 1.0);
-            QColor star = i % 3 == 0 ? accent : text;
-            star.setAlphaF(0.12 + 0.38 * std::abs(std::sin(depth + x * 9)));
-            painter.setBrush(star);
-            const double size = 1 + depth * 2;
-            painter.drawEllipse(QRectF(12 + x * (width() - 24), 12 + y * (height() - 24), size, size));
-        }
+        // Calme : du papier, sans étoiles ni lueur
     }
 };
 
@@ -198,7 +175,7 @@ QWidget *skySurface(QWidget *parent)
 void paintSky(QWidget *surface, bool dark, const QString &accent)
 {
     surface->setProperty("skyAccent", QColor(accent));
-    surface->setProperty("skyText", QColor(dark ? QStringLiteral("#f3f0ff") : QStringLiteral("#1a1530")));
+    surface->setProperty("skyText", QColor(dark ? QStringLiteral("#ecebe8") : QStringLiteral("#1c1c1b")));
     surface->update();
 }
 

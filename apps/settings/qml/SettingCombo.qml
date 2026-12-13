@@ -36,7 +36,7 @@ Item {
         Repeater {
             model: combo.bubbles ? combo.model : []
 
-            OrbitPill {
+            NPill {
                 required property var modelData
 
                 text: modelData.label

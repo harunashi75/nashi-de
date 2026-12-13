@@ -12,8 +12,6 @@ NWindow {
 
     required property url initialDocument
 
-    // Les pages en horizon ; faux quand on lit
-    property bool horizon: true
     property PdfDocument pdf: blankDocument
     readonly property bool loaded: window.pdf.status === PdfDocument.Ready
     readonly property bool failed: window.pdf.status === PdfDocument.Error
@@ -153,7 +151,6 @@ NWindow {
     // Recherche demandée de l'extérieur (barre « Demande ») : la première
     // occurrence est affichée une fois la recherche faite
     function searchFor(text) {
-        horizon = false
         searchField.text = text
         firstResult.restart()
     }
@@ -187,7 +184,6 @@ NWindow {
     }
 
     function read(page) {
-        horizon = false
         Qt.callLater(goToPage, page)
     }
 
@@ -378,11 +374,6 @@ NWindow {
     Shortcut { sequences: [StandardKey.Forward]; onActivated: window.view?.forward() }
 
     headerItems: [
-        NViewButton {
-            visible: window.loaded
-            classic: !window.horizon
-            onClicked: window.horizon = !window.horizon
-        },
         NWindowButton {
             id: menuButton
 
@@ -393,14 +384,6 @@ NWindow {
         }
     ]
 
-    OrbitView {
-        anchors.fill: parent
-        visible: window.horizon && window.loaded
-        document: window.pdf
-        readingPage: window.view ? window.view.currentPage : 0
-        onRead: page => window.read(page)
-        onSearched: text => window.searchFor(text)
-    }
 
     component MenuEntry: NMenuItem {
         Layout.fillWidth: true
@@ -512,8 +495,6 @@ NWindow {
             bottomMargin: 10
         }
         spacing: 8
-        // Gardée en place sous l'horizon : la vue de Qt a besoin de sa taille
-        opacity: window.horizon && window.loaded ? 0 : 1
         enabled: opacity > 0
 
         // Barre d'outils du document

@@ -18,7 +18,6 @@ NWindow {
     property date chosen: today
     property string view: "month"
     // La grille du calendrier plutôt que le fleuve du temps
-    property bool classic: false
 
     readonly property date monthStart: new Date(chosen.getFullYear(), chosen.getMonth(), 1, 12)
     readonly property date gridStart: sunday(view === "week" ? chosen : monthStart)
@@ -95,10 +94,6 @@ NWindow {
     Shortcut { sequence: "PgDown"; enabled: window.shortcutsEnabled; onActivated: window.move(1) }
 
     headerItems: [
-        NViewButton {
-            classic: window.classic
-            onClicked: window.classic = !window.classic
-        },
         NWindowButton {
             id: menuButton
 
@@ -109,13 +104,6 @@ NWindow {
         }
     ]
 
-    OrbitView {
-        anchors.fill: parent
-        visible: !window.classic
-        store: window.store
-        onEdited: event => window.editEvent(event)
-        onSaved: date => window.chosen = window.fromKey(date)
-    }
 
     NMenu {
         id: appMenu
@@ -150,7 +138,6 @@ NWindow {
         anchors.margins: window.contentMargin
         anchors.topMargin: WindowMetrics.ContentTopMargin
         spacing: 10
-        visible: window.classic
 
         // Titre de la période et navigation (maquette : .cal-top)
         Flow {

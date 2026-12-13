@@ -27,145 +27,144 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="30"/>
-        <location filename="../qml/Main.qml" line="335"/>
+        <location filename="../qml/Main.qml" line="28"/>
         <source>Prêt</source>
         <translation>Ready</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="68"/>
+        <location filename="../qml/Main.qml" line="66"/>
         <source>Capture copiée</source>
         <translation>Screenshot copied</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="74"/>
+        <location filename="../qml/Main.qml" line="72"/>
         <source>Capture enregistrée</source>
         <translation>Screenshot saved</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="74"/>
+        <location filename="../qml/Main.qml" line="72"/>
         <source>Enregistrement impossible</source>
         <translation>Could not save</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="98"/>
+        <location filename="../qml/Main.qml" line="96"/>
         <source>Glissez sur la zone à conserver (Échap pour annuler)</source>
         <translation>Drag over the area to keep (Esc to cancel)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="111"/>
-        <location filename="../qml/Main.qml" line="303"/>
+        <location filename="../qml/Main.qml" line="109"/>
+        <location filename="../qml/Main.qml" line="301"/>
         <source>Enregistrement impossible.</source>
         <translation>Could not save.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="113"/>
-        <location filename="../qml/Main.qml" line="301"/>
+        <location filename="../qml/Main.qml" line="111"/>
+        <location filename="../qml/Main.qml" line="299"/>
         <source>Enregistrée : %1</source>
         <translation>Saved: %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="120"/>
+        <location filename="../qml/Main.qml" line="118"/>
         <source>Image copiée</source>
         <translation>Image copied</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="191"/>
+        <location filename="../qml/Main.qml" line="189"/>
         <source>Capture annulée</source>
         <translation>Screenshot cancelled</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="195"/>
+        <location filename="../qml/Main.qml" line="193"/>
         <source>Capture impossible</source>
         <translation>Screenshot failed</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="230"/>
+        <location filename="../qml/Main.qml" line="228"/>
         <source>Choisir une zone — Nashi Shot</source>
         <translation>Choose an Area — Nashi Shot</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="232"/>
-        <location filename="../qml/Main.qml" line="276"/>
+        <location filename="../qml/Main.qml" line="230"/>
+        <location filename="../qml/Main.qml" line="274"/>
         <source>Sélection annulée : écran entier conservé</source>
         <translation>Selection cancelled: whole screen kept</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="268"/>
+        <location filename="../qml/Main.qml" line="266"/>
         <source>Glissez pour choisir la zone · Entrée : tout l’écran · Échap : annuler</source>
         <translation>Drag to choose the area · Enter: whole screen · Esc: cancel</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="293"/>
+        <location filename="../qml/Main.qml" line="291"/>
         <source>Enregistrer sous</source>
         <translation>Save As</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="310"/>
+        <location filename="../qml/Main.qml" line="308"/>
         <source>Chemin du fichier</source>
         <translation>File path</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="325"/>
+        <location filename="../qml/Main.qml" line="319"/>
         <source>Menu de Nashi Shot</source>
         <translation>Nashi Shot menu</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="366"/>
-        <location filename="../qml/Main.qml" line="400"/>
+        <location filename="../qml/Main.qml" line="345"/>
+        <location filename="../qml/Main.qml" line="378"/>
         <source>Nouvelle capture</source>
         <translation>New screenshot</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="372"/>
-        <location filename="../qml/Main.qml" line="432"/>
+        <location filename="../qml/Main.qml" line="351"/>
+        <location filename="../qml/Main.qml" line="410"/>
         <source>Enregistrer PNG</source>
         <translation>Save PNG</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="378"/>
+        <location filename="../qml/Main.qml" line="357"/>
         <source>Enregistrer sous…</source>
         <translation>Save As…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="408"/>
+        <location filename="../qml/Main.qml" line="386"/>
         <source>Tous les écrans</source>
         <translation>All screens</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="408"/>
+        <location filename="../qml/Main.qml" line="386"/>
         <source>Écran actuel</source>
         <translation>Current screen</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="408"/>
+        <location filename="../qml/Main.qml" line="386"/>
         <source>Fenêtre active</source>
         <translation>Active window</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="408"/>
+        <location filename="../qml/Main.qml" line="386"/>
         <source>Fenêtre (clic)</source>
         <translation>Window (click)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="408"/>
+        <location filename="../qml/Main.qml" line="386"/>
         <source>Zone</source>
         <translation>Area</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="409"/>
+        <location filename="../qml/Main.qml" line="387"/>
         <source>Que capturer</source>
         <translation>What to capture</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="415"/>
+        <location filename="../qml/Main.qml" line="393"/>
         <source>Sans délai</source>
         <translation>No delay</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="415"/>
-        <location filename="../qml/Main.qml" line="415"/>
-        <location filename="../qml/Main.qml" line="415"/>
+        <location filename="../qml/Main.qml" line="393"/>
+        <location filename="../qml/Main.qml" line="393"/>
+        <location filename="../qml/Main.qml" line="393"/>
         <source>%n seconde(s)</source>
         <translation>
             <numerusform>%n second</numerusform>
@@ -173,42 +172,42 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="416"/>
+        <location filename="../qml/Main.qml" line="394"/>
         <source>Délai</source>
         <translation>Delay</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="427"/>
+        <location filename="../qml/Main.qml" line="405"/>
         <source>Pointeur</source>
         <translation>Pointer</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="428"/>
+        <location filename="../qml/Main.qml" line="406"/>
         <source>Inclure le pointeur</source>
         <translation>Include the pointer</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="487"/>
+        <location filename="../qml/Main.qml" line="465"/>
         <source>Capturez votre écran.</source>
         <translation>Capture your screen.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="496"/>
+        <location filename="../qml/Main.qml" line="474"/>
         <source>Choisissez l’écran entier, une fenêtre ou une zone.</source>
         <translation>Choose the whole screen, a window or an area.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="516"/>
+        <location filename="../qml/Main.qml" line="494"/>
         <source>Recadrer</source>
         <translation>Crop</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="522"/>
+        <location filename="../qml/Main.qml" line="500"/>
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="527"/>
+        <location filename="../qml/Main.qml" line="505"/>
         <source>Copier</source>
         <translation>Copy</translation>
     </message>
@@ -216,78 +215,60 @@
 <context>
     <name>OrbitView</name>
     <message>
-        <location filename="../qml/OrbitView.qml" line="26"/>
         <source>Capture l’écran : entoure ensuite ce que tu veux garder, et lance-le vers une destination.</source>
-        <translation>Capture the screen, then circle what you want to keep and throw it to a destination.</translation>
+        <translation type="vanished">Capture the screen, then circle what you want to keep and throw it to a destination.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="27"/>
         <source>Lance-le vers une destination.</source>
-        <translation>Throw it to a destination.</translation>
+        <translation type="vanished">Throw it to a destination.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="28"/>
         <source>Entoure ce que tu veux garder. Il se détache et flotte.</source>
-        <translation>Circle what you want to keep. It comes loose and floats.</translation>
+        <translation type="vanished">Circle what you want to keep. It comes loose and floats.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="29"/>
         <source>« capture tout l’écran », « dans 5 s »</source>
-        <translation>“capture the whole screen”, “in 5 s”</translation>
+        <translation type="vanished">“capture the whole screen”, “in 5 s”</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="30"/>
         <source>tout l’écran</source>
-        <translation>whole screen</translation>
+        <translation type="vanished">whole screen</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="30"/>
         <source>une fenêtre</source>
-        <translation>a window</translation>
+        <translation type="vanished">a window</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="30"/>
         <source>une zone</source>
-        <translation>a region</translation>
+        <translation type="vanished">a region</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="31"/>
-        <location filename="../qml/OrbitView.qml" line="48"/>
         <source>recommencer</source>
-        <translation>start over</translation>
+        <translation type="vanished">start over</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="31"/>
-        <location filename="../qml/OrbitView.qml" line="32"/>
-        <location filename="../qml/OrbitView.qml" line="52"/>
         <source>nouvelle capture</source>
-        <translation>new capture</translation>
+        <translation type="vanished">new capture</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="32"/>
-        <location filename="../qml/OrbitView.qml" line="46"/>
         <source>tout garder</source>
-        <translation>keep it all</translation>
+        <translation type="vanished">keep it all</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="76"/>
         <source>capturer</source>
-        <translation>capture</translation>
+        <translation type="vanished">capture</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="136"/>
         <source>presse-papiers</source>
-        <translation>clipboard</translation>
+        <translation type="vanished">clipboard</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="145"/>
         <source>Images</source>
-        <translation>Pictures</translation>
+        <translation type="vanished">Pictures</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="154"/>
         <source>ailleurs…</source>
-        <translation>elsewhere…</translation>
+        <translation type="vanished">elsewhere…</translation>
     </message>
 </context>
 <context>

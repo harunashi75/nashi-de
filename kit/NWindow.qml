@@ -2,11 +2,11 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Window
 
-// Fenêtre d'app Nashi (maquette Nashi DE 1.1 : .window + .bar).
+// Fenêtre d'app Nashi, en Calme (design/calme/apps.html) : du papier.
 //
-// Sans décoration KWin : NWindow dessine sa propre barre de titre
-// (icône et titre à gauche, boutons ronds − □ × à droite), ses coins
-// arrondis (26 px) et un liseré discret. Glisser la barre
+// Sans décoration KWin : en haut, le titre seul, centré et discret ;
+// « réduire · agrandir · fermer » n'apparaissent qu'au survol. Coins
+// à peine adoucis, un trait fin. Glisser la barre
 // déplace la fenêtre, double-clic l'agrandit, les bords la
 // redimensionnent (via le compositeur : startSystemMove/Resize).
 //
@@ -27,8 +27,8 @@ Window {
     // Contenu : sous la barre de titre
     default property alias content: body.data
 
-    // Le ciel étoilé derrière toute la fenêtre, barre de titre comprise
-    property bool sky: true
+    // Le ciel étoilé d'Orbite : abandonné par Calme, gardé pour ne rien casser
+    property bool sky: false
 
     // Éléments en plus dans la barre, avant les boutons
     property alias headerItems: extraRow.data
@@ -62,6 +62,7 @@ Window {
     }
 
     minimumWidth: 480
+
     minimumHeight: 320
 
     // Infobulle partagée par tous les « ToolTip.text » de la fenêtre
@@ -122,12 +123,6 @@ Window {
             event.accepted = true
         }
 
-        Loader {
-            anchors.fill: parent
-            active: win.sky && win.chrome
-            sourceComponent: NSky { radius: win.cornerRadius }
-        }
-
         // ========================================================
         // Barre de titre
         // ========================================================
@@ -157,71 +152,63 @@ Window {
                 onDoubleTapped: win.toggleMaximized()
             }
 
-            Row {
-                anchors.left: parent.left
-                anchors.leftMargin: WindowMetrics.TitleLeftMargin
-                anchors.verticalCenter: parent.verticalCenter
+            HoverHandler { id: headerHover }
 
-                spacing: WindowMetrics.TitleIconSpacing
+            // Calme : le titre, centré et discret ; ni icône ni boutons ronds
+            Text {
+                anchors.centerIn: parent
+                width: Math.min(implicitWidth, parent.width - 2 * (windowWords.width + extraRow.width + 40))
 
-                NIcon {
-                    readonly property bool glyph: win.glyphSource.toString() !== ""
+                text: win.title
+                textFormat: Text.PlainText
+                elide: Text.ElideMiddle
+                color: win.active ? Theme.mutedTextColor : Theme.subtleTextColor
+                font.pixelSize: 13
 
-                    anchors.verticalCenter: parent.verticalCenter
-
-                    visible: glyph || win.iconName !== "" || win.iconSource.toString() !== ""
-                    name: glyph ? "" : win.iconName
-                    source: glyph ? win.glyphSource : win.iconSource
-                    tint: glyph || win.iconSource.toString() === "" ? Theme.accentTextColor : "transparent"
-                    size: glyph || win.iconSource.toString() !== "" ? WindowMetrics.TitleIconSize : 17
-                    horizontalPadding: 0
-                }
-
-                Text {
-                    anchors.verticalCenter: parent.verticalCenter
-
-                    text: win.title
-                    color: Theme.textColor
-                    font.pixelSize: 14
-                    font.weight: Font.Bold
-                }
+                Behavior on color { ColorAnimation { duration: Theme.motionNormal } }
             }
 
             Row {
-                anchors.right: parent.right
-                anchors.rightMargin: WindowMetrics.TitleRightMargin
+                id: extraRow
+
+                anchors.right: windowWords.visible ? windowWords.left : parent.right
+                anchors.rightMargin: windowWords.visible ? 22 : WindowMetrics.TitleRightMargin
                 anchors.verticalCenter: parent.verticalCenter
+                spacing: 18
+            }
 
-                spacing: WindowMetrics.TitleButtonSpacing
+            // Réduire, agrandir, fermer : des mots, seulement quand on survole le haut
+            Row {
+                id: windowWords
 
-                Row {
-                    id: extraRow
+                anchors.right: parent.right
+                anchors.rightMargin: WindowMetrics.TitleRightMargin + 4
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: 18
+                visible: !ThemeManager.managedWindows
+                opacity: headerHover.hovered || activeFocusItemInside ? 1 : 0
 
-                    anchors.verticalCenter: parent.verticalCenter
-                    spacing: 6
-                }
+                readonly property bool activeFocusItemInside: minimizeWord.activeFocus || maximizeWord.activeFocus || closeWord.activeFocus
+
+                Behavior on opacity { NumberAnimation { duration: Theme.motionNormal } }
 
                 NWindowButton {
-                    anchors.verticalCenter: parent.verticalCenter
-                    visible: !ThemeManager.managedWindows
-                    iconSource: "qrc:/qt/qml/NashiKit/icons/window-minimize.svg"
+                    id: minimizeWord
+                    text: qsTr("réduire")
                     Accessible.name: qsTr("Réduire")
                     onClicked: win.showMinimized()
                 }
 
                 NWindowButton {
-                    anchors.verticalCenter: parent.verticalCenter
-                    visible: !ThemeManager.managedWindows
-                    iconSource: win.maximized ? "qrc:/qt/qml/NashiKit/icons/window-restore.svg"
-                        : "qrc:/qt/qml/NashiKit/icons/window-maximize.svg"
+                    id: maximizeWord
+                    text: win.maximized ? qsTr("restaurer") : qsTr("agrandir")
                     Accessible.name: win.maximized ? qsTr("Restaurer") : qsTr("Agrandir")
                     onClicked: win.toggleMaximized()
                 }
 
                 NWindowButton {
-                    anchors.verticalCenter: parent.verticalCenter
-                    visible: !ThemeManager.managedWindows
-                    iconSource: "qrc:/qt/qml/NashiKit/icons/window-close.svg"
+                    id: closeWord
+                    text: qsTr("fermer")
                     Accessible.name: qsTr("Fermer")
                     onClicked: win.close()
                 }
@@ -252,9 +239,7 @@ Window {
             color: "transparent"
 
             border.width: win.maximized ? 0 : 1
-            border.color: win.active
-                ? Theme.withAlpha(Theme.accentColor, 0.35)
-                : Theme.borderColor
+            border.color: Theme.lineColor
 
             Behavior on border.color {
                 ColorAnimation {

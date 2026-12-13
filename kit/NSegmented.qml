@@ -1,7 +1,7 @@
 import QtQuick
 
-// Sélecteur segmenté : quelques choix exclusifs côte à côte, le choix
-// courant surligné par une pastille qui glisse.
+// Quelques choix exclusifs côte à côte, en Calme : des mots, le choisi à
+// l'encre et souligné d'un trait de lumière qui glisse.
 //
 //   NSegmented {
 //       options: [
@@ -48,25 +48,20 @@ Rectangle {
     Keys.onLeftPressed: step(-1)
     Keys.onRightPressed: step(1)
 
-    radius: height / 2
+    radius: 0
+    color: "transparent"
+    border.width: 0
 
-    color: Theme.veilColor
-    border.width: activeFocus ? 2 : 1
-    border.color: activeFocus ? Theme.accentTextColor : Theme.outlineColor
-
-    // Pastille du choix courant
+    // Le trait sous le choix courant
     Rectangle {
         visible: control.currentIndex >= 0
 
-        x: 4 + control.currentIndex * control.segmentWidth
-        y: 4
-        width: control.segmentWidth
-        height: control.height - 8
+        x: 4 + control.currentIndex * control.segmentWidth + control.segmentWidth * 0.2
+        y: control.height - 9
+        width: control.segmentWidth * 0.6
+        height: 1
 
-        radius: height / 2
-
-        // Choix courant : plein d'accent (maquette : button.active)
-        color: Theme.accentColor
+        color: control.activeFocus ? Theme.textColor : Theme.accentTextColor
 
         Behavior on x {
             NumberAnimation {
@@ -111,7 +106,7 @@ Rectangle {
                         visible: (segment.modelData.icon || "") !== ""
                         name: segment.modelData.icon || ""
                         tint: segment.selected
-                            ? Theme.inkColor
+                            ? Theme.textColor
                             : Theme.mutedTextColor
                         size: 15
                     }
@@ -121,12 +116,9 @@ Rectangle {
 
                         text: segment.modelData.text
                         color: segment.selected
-                            ? Theme.inkColor
-                            : Theme.textColor
-                        font.pixelSize: 13
-                        font.weight: segment.selected
-                            ? Font.DemiBold
-                            : Font.Normal
+                            ? Theme.textColor
+                            : Theme.mutedTextColor
+                        font.pixelSize: 14
                     }
                 }
 

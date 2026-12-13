@@ -12,53 +12,53 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="20"/>
+        <location filename="../qml/Main.qml" line="17"/>
         <source>Tout effacer</source>
         <translation>Clear all</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="23"/>
+        <location filename="../qml/Main.qml" line="20"/>
         <source>Effacer le dernier caractère</source>
         <translation>Delete last character</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="24"/>
+        <location filename="../qml/Main.qml" line="21"/>
         <source>Changer le signe</source>
         <translation>Change sign</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="35"/>
+        <location filename="../qml/Main.qml" line="32"/>
         <source>Virgule</source>
         <translation>Decimal point</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="68"/>
+        <location filename="../qml/Main.qml" line="61"/>
         <source>Menu de Nashi Calculator</source>
         <translation>Nashi Calculator menu</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="102"/>
-        <location filename="../qml/Main.qml" line="226"/>
+        <location filename="../qml/Main.qml" line="88"/>
+        <location filename="../qml/Main.qml" line="211"/>
         <source>Historique</source>
         <translation>History</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="110"/>
+        <location filename="../qml/Main.qml" line="96"/>
         <source>Aucun calcul récent</source>
         <translation>No recent calculations</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="175"/>
+        <location filename="../qml/Main.qml" line="161"/>
         <source>Effacer l’historique</source>
         <translation>Clear history</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="218"/>
+        <location filename="../qml/Main.qml" line="203"/>
         <source>Standard</source>
         <translation>Standard</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="311"/>
+        <location filename="../qml/Main.qml" line="296"/>
         <source>Clavier numérique · Entrée pour calculer</source>
         <translation>Number keys · Enter to calculate</translation>
     </message>
@@ -66,44 +66,36 @@
 <context>
     <name>OrbitView</name>
     <message>
-        <location filename="../qml/OrbitView.qml" line="20"/>
         <source>Pose un galet sur un autre pour les unir. Touche-le pour le reprendre, jette-le dans le trou noir pour l’oublier.</source>
-        <translation>Drop one pebble on another to combine them. Tap it to take it back, throw it into the black hole to forget it.</translation>
+        <translation type="vanished">Drop one pebble on another to combine them. Tap it to take it back, throw it into the black hole to forget it.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="21"/>
         <source>Écris un nombre ou un calcul : il devient un galet.</source>
-        <translation>Write a number or a sum: it becomes a pebble.</translation>
+        <translation type="vanished">Write a number or a sum: it becomes a pebble.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="22"/>
         <source>Un nombre ou un calcul : « 15 % de 80 »</source>
-        <translation>A number or a sum: “15% of 80”</translation>
+        <translation type="vanished">A number or a sum: “15% of 80”</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="23"/>
         <source>15 % de 80</source>
-        <translation>15% of 80</translation>
+        <translation type="vanished">15% of 80</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="28"/>
         <source>Ce calcul ne tient pas debout.</source>
-        <translation>That sum doesn’t add up.</translation>
+        <translation type="vanished">That sum doesn’t add up.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="36"/>
         <source>Diviser par zéro ? Même dans quarante ans, non.</source>
-        <translation>Divide by zero? Not even forty years from now.</translation>
+        <translation type="vanished">Divide by zero? Not even forty years from now.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="128"/>
         <source>Repris : %1</source>
-        <translation>Back again: %1</translation>
+        <translation type="vanished">Back again: %1</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="183"/>
         <source>tout oublier</source>
-        <translation>forget everything</translation>
+        <translation type="vanished">forget everything</translation>
     </message>
 </context>
 </TS>

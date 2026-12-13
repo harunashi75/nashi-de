@@ -40,13 +40,13 @@ protected:
     {
         QPainter painter(this);
         painter.setRenderHint(QPainter::Antialiasing);
-        painter.setPen(hasFocus() ? QPen(isChecked() ? QColor(QStringLiteral("#1a1530")) : m_accent, 2)
+        painter.setPen(hasFocus() ? QPen(isChecked() ? QColor(QStringLiteral("#1c1c1b")) : m_accent, 2)
                                   : QPen(Qt::NoPen));
         painter.setBrush(isChecked() ? m_accent : m_off);
         const QRectF track(1, 1, 44, 25);
         painter.drawRoundedRect(track, 12.5, 12.5);
         painter.setPen(Qt::NoPen);
-        painter.setBrush(isChecked() ? QColor(QStringLiteral("#1a1530")) : m_knob);
+        painter.setBrush(isChecked() ? QColor(QStringLiteral("#1c1c1b")) : m_knob);
         painter.drawEllipse(QRectF(isChecked() ? 22 : 3, 3, 21, 21));
     }
 
@@ -105,8 +105,8 @@ bool TerminalSettingsDialog::edit(QWidget *parent, TerminalSettings &settings, c
         label->setWordWrap(true);
         row->addWidget(label, 1);
         auto *sw = new Switch(accent,
-            QColor(dark ? QStringLiteral("#110f19") : QStringLiteral("#f8f7ff")),
-            QColor(dark ? QStringLiteral("#b7b2cc") : QStringLiteral("#625e78")), &dialog);
+            QColor(dark ? QStringLiteral("#131314") : QStringLiteral("#fbfbf9")),
+            QColor(dark ? QStringLiteral("#8d8b86") : QStringLiteral("#7a7873")), &dialog);
         sw->setAccessibleName(text);
         sw->setChecked(value);
         row->addWidget(sw);

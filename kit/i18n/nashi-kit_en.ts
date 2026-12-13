@@ -37,37 +37,37 @@
 <context>
     <name>NDialog</name>
     <message>
-        <location filename="../NDialog.qml" line="59"/>
+        <location filename="../NDialog.qml" line="60"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../NDialog.qml" line="59"/>
+        <location filename="../NDialog.qml" line="60"/>
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../NDialog.qml" line="59"/>
+        <location filename="../NDialog.qml" line="60"/>
         <source>Fermer</source>
         <translation>Close</translation>
     </message>
     <message>
-        <location filename="../NDialog.qml" line="60"/>
+        <location filename="../NDialog.qml" line="61"/>
         <source>Oui</source>
         <translation>Yes</translation>
     </message>
     <message>
-        <location filename="../NDialog.qml" line="60"/>
+        <location filename="../NDialog.qml" line="61"/>
         <source>Non</source>
         <translation>No</translation>
     </message>
     <message>
-        <location filename="../NDialog.qml" line="60"/>
+        <location filename="../NDialog.qml" line="61"/>
         <source>Ouvrir</source>
         <translation>Open</translation>
     </message>
     <message>
-        <location filename="../NDialog.qml" line="61"/>
+        <location filename="../NDialog.qml" line="62"/>
         <source>Enregistrer</source>
         <translation>Save</translation>
     </message>
@@ -193,32 +193,59 @@
 <context>
     <name>NViewButton</name>
     <message>
-        <location filename="../NViewButton.qml" line="10"/>
         <source>Vue classique</source>
-        <translation>Classic view</translation>
+        <translation type="vanished">Classic view</translation>
     </message>
 </context>
 <context>
     <name>NWindow</name>
     <message>
-        <location filename="../NWindow.qml" line="208"/>
+        <location filename="../NWindow.qml" line="197"/>
+        <source>réduire</source>
+        <translation>minimize</translation>
+    </message>
+    <message>
+        <location filename="../NWindow.qml" line="198"/>
         <source>Réduire</source>
         <translation>Minimize</translation>
     </message>
     <message>
-        <location filename="../NWindow.qml" line="217"/>
+        <location filename="../NWindow.qml" line="204"/>
+        <source>restaurer</source>
+        <translation>restore</translation>
+    </message>
+    <message>
+        <location filename="../NWindow.qml" line="204"/>
+        <source>agrandir</source>
+        <translation>maximize</translation>
+    </message>
+    <message>
+        <location filename="../NWindow.qml" line="205"/>
         <source>Restaurer</source>
         <translation>Restore</translation>
     </message>
     <message>
-        <location filename="../NWindow.qml" line="217"/>
+        <location filename="../NWindow.qml" line="205"/>
         <source>Agrandir</source>
         <translation>Maximize</translation>
     </message>
     <message>
-        <location filename="../NWindow.qml" line="225"/>
+        <location filename="../NWindow.qml" line="211"/>
+        <source>fermer</source>
+        <translation>close</translation>
+    </message>
+    <message>
+        <location filename="../NWindow.qml" line="212"/>
         <source>Fermer</source>
         <translation>Close</translation>
+    </message>
+</context>
+<context>
+    <name>NWindowButton</name>
+    <message>
+        <location filename="../NWindowButton.qml" line="16"/>
+        <source>menu</source>
+        <translation>menu</translation>
     </message>
 </context>
 </TS>

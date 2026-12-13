@@ -210,7 +210,7 @@ OutputView::OutputView(QWidget *parent)
     vterm_screen_enable_altscreen(m_screen, 1);
     vterm_screen_enable_reflow(m_screen, true);
     vterm_screen_set_damage_merge(m_screen, VTERM_DAMAGE_SCREEN);
-    setColors(true, QColor("#c5b5ff"));
+    setColors(true, QColor("#b7a8ff"));
     vterm_screen_reset(m_screen, 1);
     setFontSize(13);
 
@@ -235,8 +235,8 @@ void OutputView::setColors(bool dark, const QColor &accent)
         "#1a1530", "#a12d48", "#287447", "#8a6420", "#2f5d99", "#65519e", "#1f7466", "#625e78",
         "#4d4c63", "#c0405c", "#2f8a55", "#a07a2a", "#3d72b5", "#7a64b8", "#2a8c7c", "#8a899c",
     };
-    m_foreground = QColor(dark ? "#f3f0ff" : "#1a1530");
-    m_background = QColor(dark ? "#1e1b2c" : "#ece8fb");
+    m_foreground = QColor(dark ? "#ecebe8" : "#1c1c1b");
+    m_background = QColor(dark ? "#1b1b1c" : "#f1f0ec");
     m_accent = dark ? accent : accent.darker(185);
     const auto rgb = [](const QColor &color) {
         VTermColor value;

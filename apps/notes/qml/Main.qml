@@ -12,8 +12,6 @@ NWindow {
     required property var store
 
     property bool editing: false
-    // La liste en cartes plutôt que les pensées qui flottent
-    property bool classic: false
     // Vide tant qu'une nouvelle note n'a rien à enregistrer
     property string noteId: ""
     // Modifications pas encore écrites
@@ -141,8 +139,7 @@ NWindow {
         enabled: window.shortcutsEnabled
         onActivated: {
             window.home()
-            if (window.classic)
-                search.forceActiveFocus()
+            search.forceActiveFocus()
         }
     }
     Shortcut {
@@ -152,15 +149,6 @@ NWindow {
     }
 
     headerItems: [
-        NViewButton {
-            classic: window.classic
-            onClicked: {
-                if (window.flush()) {
-                    window.editing = false
-                    window.classic = !window.classic
-                }
-            }
-        },
         NWindowButton {
             id: menuButton
 
@@ -171,14 +159,6 @@ NWindow {
         }
     ]
 
-    OrbitView {
-        id: orbit
-
-        anchors.fill: parent
-        visible: !window.classic && !window.editing
-        store: window.store
-        onOpened: note => window.openNote(note)
-    }
 
     NMenu {
         id: appMenu
@@ -241,7 +221,6 @@ NWindow {
         anchors.margins: window.contentMargin
         anchors.topMargin: WindowMetrics.ContentTopMargin
         spacing: 12
-        visible: !orbit.visible
 
         Text {
             Layout.fillWidth: true

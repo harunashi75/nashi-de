@@ -18,7 +18,6 @@ qt_add_qml_module(nashi-monitor
     VERSION 1.0
     QML_FILES
         qml/Main.qml
-        qml/OrbitView.qml
         qml/Fmt.qml
         qml/Graph.qml
         qml/Stat.qml

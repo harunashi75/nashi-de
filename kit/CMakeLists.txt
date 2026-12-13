@@ -131,7 +131,6 @@ qt_add_qml_module(nashi-kit
         NIcon.qml
         NSlider.qml
         NWindow.qml
-        NSky.qml
         NWindowButton.qml
         NSwitch.qml
         NCard.qml
@@ -144,24 +143,13 @@ qt_add_qml_module(nashi-kit
         NComboBox.qml
         NDialog.qml
         NFileDialog.qml
-        NWallpaper.qml
-        NNight.qml
-        NHalo.qml
         NAiri.qml
         NAiriLight.qml
         NPasswordLine.qml
         NCalmMenu.qml
-        NScene.qml
-        NOrb.qml
         NPill.qml
-        NHold.qml
         NConstellation.qml
-        NHole.qml
-        NViewButton.qml
         NLogo.qml
-        NPasswordOrbit.qml
-        NAstre.qml
-        NPowerHole.qml
 )
 
 # Chargement des traductions, pour les main.cpp (kit/translations.h)

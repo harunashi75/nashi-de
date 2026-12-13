@@ -322,71 +322,71 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="63"/>
+        <location filename="../qml/Main.qml" line="61"/>
         <source>Importé : %1 conversation(s), %2 souvenir(s).</source>
         <translation>Imported: %1 conversation(s), %2 memory item(s).</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="90"/>
+        <location filename="../qml/Main.qml" line="84"/>
         <source>Menu d’Airi</source>
         <translation>Airi menu</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="113"/>
-        <location filename="../qml/Main.qml" line="319"/>
+        <location filename="../qml/Main.qml" line="95"/>
+        <location filename="../qml/Main.qml" line="300"/>
         <source>Nouvelle conversation</source>
         <translation>New conversation</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="114"/>
-        <location filename="../qml/Main.qml" line="232"/>
+        <location filename="../qml/Main.qml" line="96"/>
+        <location filename="../qml/Main.qml" line="214"/>
         <source>Souvenirs</source>
         <translation>Memories</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="116"/>
-        <location filename="../qml/Main.qml" line="212"/>
+        <location filename="../qml/Main.qml" line="98"/>
+        <location filename="../qml/Main.qml" line="194"/>
         <source>Renommer la conversation</source>
         <translation>Rename conversation</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="124"/>
+        <location filename="../qml/Main.qml" line="106"/>
         <source>Supprimer la conversation</source>
         <translation>Delete conversation</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="129"/>
+        <location filename="../qml/Main.qml" line="111"/>
         <source>Importer un export…</source>
         <translation>Import an export…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="136"/>
+        <location filename="../qml/Main.qml" line="118"/>
         <source>Reprendre un dossier Airi Mini…</source>
         <translation>Bring over an Airi Mini folder…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="143"/>
+        <location filename="../qml/Main.qml" line="125"/>
         <source>Exporter toutes mes données…</source>
         <translation>Export all my data…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="154"/>
+        <location filename="../qml/Main.qml" line="136"/>
         <source>Exporter mes données</source>
         <translation>Export my data</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="154"/>
-        <location filename="../qml/Main.qml" line="170"/>
+        <location filename="../qml/Main.qml" line="136"/>
+        <location filename="../qml/Main.qml" line="152"/>
         <source>Importer des données</source>
         <translation>Import data</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="160"/>
+        <location filename="../qml/Main.qml" line="142"/>
         <source>Données exportées dans %1</source>
         <translation>Data exported to %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="181"/>
+        <location filename="../qml/Main.qml" line="163"/>
         <source>Conversations nouvelles : %1 (déjà présentes : %2)
 Souvenirs nouveaux : %3
 Fichiers de profil : %4</source>
@@ -395,83 +395,83 @@ New memories: %3
 Profile files: %4</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="188"/>
+        <location filename="../qml/Main.qml" line="170"/>
         <source>Ajouter conversations et souvenirs</source>
         <translation>Add conversations and memories</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="195"/>
+        <location filename="../qml/Main.qml" line="177"/>
         <source>Tout importer et remplacer le profil</source>
         <translation>Import everything and replace the profile</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="200"/>
-        <location filename="../qml/Main.qml" line="484"/>
+        <location filename="../qml/Main.qml" line="182"/>
+        <location filename="../qml/Main.qml" line="465"/>
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="220"/>
+        <location filename="../qml/Main.qml" line="202"/>
         <source>Titre</source>
         <translation>Title</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="245"/>
+        <location filename="../qml/Main.qml" line="227"/>
         <source>Ce qu’Airi doit retenir…</source>
         <translation>What Airi should remember…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="246"/>
+        <location filename="../qml/Main.qml" line="228"/>
         <source>Nouveau souvenir</source>
         <translation>New memory</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="253"/>
+        <location filename="../qml/Main.qml" line="235"/>
         <source>Retenir</source>
         <translation>Remember</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="295"/>
+        <location filename="../qml/Main.qml" line="277"/>
         <source>Oublier</source>
         <translation>Forget</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="326"/>
+        <location filename="../qml/Main.qml" line="307"/>
         <source>Rechercher…</source>
         <translation>Search…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="327"/>
+        <location filename="../qml/Main.qml" line="308"/>
         <source>Rechercher une conversation</source>
         <translation>Search a conversation</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="450"/>
+        <location filename="../qml/Main.qml" line="431"/>
         <source>%1 est là. Demande-lui quelque chose, ou tape /aide.</source>
         <translation>%1 is here. Ask for something, or type /help.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="472"/>
+        <location filename="../qml/Main.qml" line="453"/>
         <source>Supprimer définitivement cette conversation ?</source>
         <translation>Permanently delete this conversation?</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="478"/>
+        <location filename="../qml/Main.qml" line="459"/>
         <source>Supprimer</source>
         <translation>Delete</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="495"/>
+        <location filename="../qml/Main.qml" line="476"/>
         <source>Écris à %1…</source>
         <translation>Write to %1…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="496"/>
+        <location filename="../qml/Main.qml" line="477"/>
         <source>Message</source>
         <translation>Message</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="500"/>
+        <location filename="../qml/Main.qml" line="481"/>
         <source>Envoyer</source>
         <translation>Send</translation>
     </message>
@@ -479,44 +479,36 @@ Profile files: %4</translation>
 <context>
     <name>OrbitView</name>
     <message>
-        <location filename="../qml/OrbitView.qml" line="24"/>
         <source>Ce qu’elle retient de toi gravite autour d’elle. Lance un souvenir dehors pour qu’elle l’oublie.</source>
-        <translation>What she remembers about you orbits around her. Throw a memory out and she forgets it.</translation>
+        <translation type="vanished">What she remembers about you orbits around her. Throw a memory out and she forgets it.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="25"/>
         <source>Écris-lui. « Retiens que… » ajoute un souvenir.</source>
-        <translation>Write to her. “Remember that…” adds a memory.</translation>
+        <translation type="vanished">Write to her. “Remember that…” adds a memory.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="26"/>
         <source>Écris à %1…</source>
-        <translation>Write to %1…</translation>
+        <translation type="vanished">Write to %1…</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="27"/>
         <source>qu’est-ce que j’ai prévu ?</source>
-        <translation>what do I have planned?</translation>
+        <translation type="vanished">what do I have planned?</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="33"/>
         <source>C’est retenu.</source>
-        <translation>I’ll remember that.</translation>
+        <translation type="vanished">I’ll remember that.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="98"/>
         <source>Je suis là.</source>
-        <translation>I’m here.</translation>
+        <translation type="vanished">I’m here.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="170"/>
         <source>Oublier « %1 »</source>
-        <translation>Forget “%1”</translation>
+        <translation type="vanished">Forget “%1”</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="177"/>
         <source>garder</source>
-        <translation>keep</translation>
+        <translation type="vanished">keep</translation>
     </message>
 </context>
 <context>

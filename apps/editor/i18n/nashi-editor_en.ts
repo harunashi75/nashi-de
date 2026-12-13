@@ -79,17 +79,17 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="56"/>
+        <location filename="../qml/Main.qml" line="54"/>
         <source>sans-titre</source>
         <translation>untitled</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="237"/>
+        <location filename="../qml/Main.qml" line="235"/>
         <source>Aucune occurrence.</source>
         <translation>No matches.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="237"/>
+        <location filename="../qml/Main.qml" line="235"/>
         <source>%n occurrence(s) remplacée(s).</source>
         <translation>
             <numerusform>%n match replaced.</numerusform>
@@ -97,302 +97,298 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="242"/>
+        <location filename="../qml/Main.qml" line="240"/>
         <source>Texte</source>
         <translation>Plain text</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="248"/>
+        <location filename="../qml/Main.qml" line="246"/>
         <source>Ouvre d&apos;abord un dossier pour chercher dans le projet.</source>
         <translation>Open a folder first to search the project.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="263"/>
+        <location filename="../qml/Main.qml" line="261"/>
         <source>ouvert</source>
         <translation>open</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="273"/>
+        <location filename="../qml/Main.qml" line="271"/>
         <source>actuel</source>
         <translation>current</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="280"/>
-        <location filename="../qml/Main.qml" line="485"/>
+        <location filename="../qml/Main.qml" line="278"/>
+        <location filename="../qml/Main.qml" line="436"/>
         <source>Nouveau fichier</source>
         <translation>New file</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="281"/>
-        <location filename="../qml/Main.qml" line="486"/>
+        <location filename="../qml/Main.qml" line="279"/>
+        <location filename="../qml/Main.qml" line="437"/>
         <source>Ouvrir un fichier…</source>
         <translation>Open a file…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="282"/>
-        <location filename="../qml/Main.qml" line="487"/>
+        <location filename="../qml/Main.qml" line="280"/>
+        <location filename="../qml/Main.qml" line="438"/>
         <source>Ouvrir un dossier…</source>
         <translation>Open a folder…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="283"/>
-        <location filename="../qml/Main.qml" line="488"/>
-        <location filename="../qml/Main.qml" line="598"/>
+        <location filename="../qml/Main.qml" line="281"/>
+        <location filename="../qml/Main.qml" line="439"/>
+        <location filename="../qml/Main.qml" line="549"/>
         <source>Enregistrer</source>
         <translation>Save</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="284"/>
+        <location filename="../qml/Main.qml" line="282"/>
         <source>Enregistrer sous…</source>
         <translation>Save as…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="284"/>
+        <location filename="../qml/Main.qml" line="282"/>
         <source>Ctrl+Maj+S</source>
         <translation>Ctrl+Shift+S</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="285"/>
+        <location filename="../qml/Main.qml" line="283"/>
         <source>Fermer l&apos;onglet</source>
         <translation>Close tab</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="286"/>
-        <location filename="../qml/Main.qml" line="926"/>
-        <location filename="../qml/Main.qml" line="927"/>
+        <location filename="../qml/Main.qml" line="284"/>
+        <location filename="../qml/Main.qml" line="876"/>
+        <location filename="../qml/Main.qml" line="877"/>
         <source>Rechercher</source>
         <translation>Find</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="287"/>
+        <location filename="../qml/Main.qml" line="285"/>
         <source>Rechercher dans le projet</source>
         <translation>Search the project</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="287"/>
+        <location filename="../qml/Main.qml" line="285"/>
         <source>Ctrl+Maj+F</source>
         <translation>Ctrl+Shift+F</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="288"/>
-        <location filename="../qml/Main.qml" line="971"/>
+        <location filename="../qml/Main.qml" line="286"/>
+        <location filename="../qml/Main.qml" line="921"/>
         <source>Remplacer</source>
         <translation>Replace</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="289"/>
+        <location filename="../qml/Main.qml" line="287"/>
         <source>Aller à la ligne…</source>
         <translation>Go to line…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="290"/>
+        <location filename="../qml/Main.qml" line="288"/>
         <source>Commenter / décommenter</source>
         <translation>Comment / uncomment</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="291"/>
+        <location filename="../qml/Main.qml" line="289"/>
         <source>Changer le langage…</source>
         <translation>Change language…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="292"/>
+        <location filename="../qml/Main.qml" line="290"/>
         <source>Afficher / masquer l&apos;explorateur</source>
         <translation>Show / hide the explorer</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="293"/>
+        <location filename="../qml/Main.qml" line="291"/>
         <source>Retour à la ligne automatique</source>
         <translation>Word wrap</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="294"/>
-        <location filename="../qml/Main.qml" line="497"/>
+        <location filename="../qml/Main.qml" line="292"/>
+        <location filename="../qml/Main.qml" line="448"/>
         <source>Minicarte</source>
         <translation>Minimap</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="295"/>
+        <location filename="../qml/Main.qml" line="293"/>
         <source>Afficher / masquer les fichiers cachés</source>
         <translation>Show / hide hidden files</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="296"/>
+        <location filename="../qml/Main.qml" line="294"/>
         <source>Fermer le dossier</source>
         <translation>Close folder</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="297"/>
+        <location filename="../qml/Main.qml" line="295"/>
         <source>Zoom avant</source>
         <translation>Zoom in</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="298"/>
+        <location filename="../qml/Main.qml" line="296"/>
         <source>Zoom arrière</source>
         <translation>Zoom out</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="299"/>
+        <location filename="../qml/Main.qml" line="297"/>
         <source>Zoom par défaut</source>
         <translation>Default zoom</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="307"/>
         <source>fichiers…</source>
-        <translation>files…</translation>
+        <translation type="vanished">files…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="309"/>
         <source>ouvrir…</source>
-        <translation>open…</translation>
+        <translation type="vanished">open…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="311"/>
         <source>commandes…</source>
-        <translation>commands…</translation>
+        <translation type="vanished">commands…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="327"/>
         <source>Je ne trouve pas « %1 » dans ce texte.</source>
-        <translation>I can’t find “%1” in this text.</translation>
+        <translation type="vanished">I can’t find “%1” in this text.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="461"/>
+        <location filename="../qml/Main.qml" line="424"/>
         <source>Menu de Nashi Editor</source>
         <translation>Nashi Editor menu</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="489"/>
+        <location filename="../qml/Main.qml" line="440"/>
         <source>Palette de commandes…</source>
         <translation>Command palette…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="491"/>
+        <location filename="../qml/Main.qml" line="442"/>
         <source>Retour à la ligne</source>
         <translation>Word wrap</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="503"/>
+        <location filename="../qml/Main.qml" line="454"/>
         <source>Fichiers cachés</source>
         <translation>Hidden files</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="559"/>
+        <location filename="../qml/Main.qml" line="510"/>
         <source>Enregistrer les modifications ?</source>
         <translation>Save Changes?</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="564"/>
+        <location filename="../qml/Main.qml" line="515"/>
         <source>« %1 » a des modifications qui ne sont pas enregistrées.</source>
         <translation>“%1” has unsaved changes.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="581"/>
+        <location filename="../qml/Main.qml" line="532"/>
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="588"/>
+        <location filename="../qml/Main.qml" line="539"/>
         <source>Ne pas enregistrer</source>
         <translation>Don’t save</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="616"/>
+        <location filename="../qml/Main.qml" line="567"/>
         <source>Aller à la ligne</source>
         <translation>Go to Line</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="636"/>
+        <location filename="../qml/Main.qml" line="587"/>
         <source>Numéro de ligne</source>
         <translation>Line number</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="831"/>
+        <location filename="../qml/Main.qml" line="781"/>
         <source>Fermer %1</source>
         <translation>Close %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="856"/>
+        <location filename="../qml/Main.qml" line="806"/>
         <source>Ce fichier a été supprimé ou déplacé. Enregistrer le recréera.</source>
         <translation>This file was deleted or moved. Saving will recreate it.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="857"/>
+        <location filename="../qml/Main.qml" line="807"/>
         <source>Ce fichier a été modifié par une autre application.</source>
         <translation>This file was changed by another application.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="864"/>
+        <location filename="../qml/Main.qml" line="814"/>
         <source>Recharger</source>
         <translation>Reload</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="872"/>
+        <location filename="../qml/Main.qml" line="822"/>
         <source>Garder ma version</source>
         <translation>Keep my version</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="872"/>
+        <location filename="../qml/Main.qml" line="822"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="916"/>
+        <location filename="../qml/Main.qml" line="866"/>
         <source>Afficher le remplacement</source>
         <translation>Show replace</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="943"/>
+        <location filename="../qml/Main.qml" line="893"/>
         <source>Aa</source>
         <translation>Aa</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="946"/>
+        <location filename="../qml/Main.qml" line="896"/>
         <source>Respecter la casse</source>
         <translation>Match case</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="948"/>
+        <location filename="../qml/Main.qml" line="898"/>
         <source>Précédent</source>
         <translation>Previous</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="949"/>
+        <location filename="../qml/Main.qml" line="899"/>
         <source>Suivant</source>
         <translation>Next</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="950"/>
+        <location filename="../qml/Main.qml" line="900"/>
         <source>×</source>
         <translation>×</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="950"/>
+        <location filename="../qml/Main.qml" line="900"/>
         <source>Fermer la recherche</source>
         <translation>Close search</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="966"/>
-        <location filename="../qml/Main.qml" line="967"/>
+        <location filename="../qml/Main.qml" line="916"/>
+        <location filename="../qml/Main.qml" line="917"/>
         <source>Remplacer par</source>
         <translation>Replace with</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="972"/>
+        <location filename="../qml/Main.qml" line="922"/>
         <source>Tout</source>
         <translation>All</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="972"/>
+        <location filename="../qml/Main.qml" line="922"/>
         <source>Tout remplacer</source>
         <translation>Replace all</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1021"/>
+        <location filename="../qml/Main.qml" line="970"/>
         <source>Ln %1, Col %2</source>
         <translation>Ln %1, Col %2</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1026"/>
+        <location filename="../qml/Main.qml" line="975"/>
         <source>sans coloration</source>
         <translation>no highlighting</translation>
     </message>
@@ -400,39 +396,32 @@
 <context>
     <name>OrbitView</name>
     <message>
-        <location filename="../qml/OrbitView.qml" line="24"/>
         <source>Ton texte, seul. Les autres fichiers sont des lunes ; en haut, tire le fil pour revenir en arrière.</source>
-        <translation>Your text, alone. Other files are moons; pull the thread at the top to go back.</translation>
+        <translation type="vanished">Your text, alone. Other files are moons; pull the thread at the top to go back.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="25"/>
         <source>« va à salut », « ligne 12 », « enregistre »… (Ctrl+L)</source>
-        <translation>“go to hello”, “line 12”, “save”… (Ctrl+L)</translation>
+        <translation type="vanished">“go to hello”, “line 12”, “save”… (Ctrl+L)</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="26"/>
         <source>ouvrir…</source>
-        <translation>open…</translation>
+        <translation type="vanished">open…</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="26"/>
         <source>fichiers…</source>
-        <translation>files…</translation>
+        <translation type="vanished">files…</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="26"/>
         <source>commandes…</source>
-        <translation>commands…</translation>
+        <translation type="vanished">commands…</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="101"/>
         <source>maintenant</source>
-        <translation>now</translation>
+        <translation type="vanished">now</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/OrbitView.qml" line="101"/>
         <source>%n pas en arrière</source>
-        <translation>
+        <translation type="vanished">
             <numerusform>%n step back</numerusform>
             <numerusform>%n steps back</numerusform>
         </translation>

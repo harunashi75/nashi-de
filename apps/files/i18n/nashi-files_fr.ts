@@ -61,7 +61,7 @@
 <context>
     <name>Main</name>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="603"/>
+        <location filename="../qml/Main.qml" line="570"/>
         <source>Déplacer %n élément(s) vers la corbeille ?</source>
         <translation>
             <numerusform>Déplacer %n élément vers la corbeille ?</numerusform>
@@ -69,22 +69,11 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="634"/>
+        <location filename="../qml/Main.qml" line="601"/>
         <source>Supprimer définitivement %n élément(s) ? Cette action est irréversible.</source>
         <translation>
             <numerusform>Supprimer définitivement %n élément ? Cette action est irréversible.</numerusform>
             <numerusform>Supprimer définitivement %n éléments ? Cette action est irréversible.</numerusform>
-        </translation>
-    </message>
-</context>
-<context>
-    <name>OrbitView</name>
-    <message numerus="yes">
-        <location filename="../qml/OrbitView.qml" line="320"/>
-        <source>%n autre(s) plus loin : cherche-les</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
 </context>

@@ -16,7 +16,6 @@ qt_add_qml_module(nashi-files
         fileproperties.h fileproperties.cpp
     QML_FILES
         qml/Main.qml
-        qml/OrbitView.qml
         qml/FolderPane.qml
         qml/FilesButton.qml
         qml/PropertiesDialog.qml

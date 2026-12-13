@@ -1,6 +1,7 @@
 import QtQuick
 
-// Bouton Nashi : pilule arrondie. `primary` : rempli d'accent.
+// Bouton Nashi, en Calme : un mot. L'encre monte au survol ; le bouton
+// principal est souligné de la lumière d'Airi. Pas de pilule, pas de fond.
 Rectangle {
     id: button
 
@@ -10,13 +11,15 @@ Rectangle {
 
     signal clicked()
 
-    implicitWidth: row.implicitWidth + 32
-    implicitHeight: 38
+    readonly property bool lit: mouse.containsMouse || activeFocus
+
+    implicitWidth: row.implicitWidth + 20
+    implicitHeight: 34
 
     radius: Theme.radiusControl
     opacity: enabled ? 1 : Theme.disabledOpacity
-    border.width: activeFocus ? 2 : primary ? 0 : 1
-    border.color: primary || activeFocus ? Theme.textColor : Theme.outlineColor
+    color: mouse.pressed ? Theme.veilHoverColor : "transparent"
+    border.width: 0
 
     activeFocusOnTab: true
     Accessible.role: Accessible.Button
@@ -26,20 +29,7 @@ Rectangle {
     Keys.onReturnPressed: clicked()
     Keys.onEnterPressed: clicked()
 
-    color: primary
-        ? (mouse.pressed
-            ? Qt.darker(Theme.accentColor, 1.12)
-            : mouse.containsMouse
-                ? Qt.lighter(Theme.accentColor, 1.08)
-                : Theme.accentColor)
-        // Une bulle au contour d’accent
-        : (mouse.containsMouse ? Theme.veilHoverColor : Theme.veilColor)
-
-    Behavior on color {
-        ColorAnimation {
-            duration: Theme.motionFast
-        }
-    }
+    Behavior on color { ColorAnimation { duration: Theme.motionFast } }
 
     Row {
         id: row
@@ -50,20 +40,35 @@ Rectangle {
         NIcon {
             anchors.verticalCenter: parent.verticalCenter
 
-            visible: button.iconName !== ""
+            visible: button.iconName !== "" && button.text === ""
             name: button.iconName
-            tint: button.primary ? "white" : Theme.accentColor
+            tint: button.lit ? Theme.textColor : Theme.mutedTextColor
             size: 16
         }
 
         Text {
+            id: label
+
             anchors.verticalCenter: parent.verticalCenter
 
             text: button.text
-            color: button.primary ? Theme.inkColor : Theme.textColor
-            font.pixelSize: 13
-            font.weight: Font.DemiBold
+            color: button.primary || button.lit ? Theme.textColor : Theme.mutedTextColor
+            font.pixelSize: 14
+
+            Behavior on color { ColorAnimation { duration: Theme.motionFast } }
         }
+    }
+
+    // Le trait sous le mot : lumière pour le principal, encre pour le focus
+    Rectangle {
+        anchors.horizontalCenter: row.horizontalCenter
+        y: row.y + row.height + 3
+        width: label.visible && button.text !== "" ? label.width : row.width
+        height: 1
+        color: button.primary ? Theme.accentTextColor : Theme.textColor
+        opacity: button.primary || button.activeFocus ? 1 : 0
+
+        Behavior on opacity { NumberAnimation { duration: Theme.motionFast } }
     }
 
     MouseArea {

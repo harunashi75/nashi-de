@@ -140,92 +140,92 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="27"/>
+        <location filename="../qml/Main.qml" line="25"/>
         <source>%1 min %2 s</source>
         <translation>%1 min %2 s</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="28"/>
+        <location filename="../qml/Main.qml" line="26"/>
         <source>%1 h %2 min</source>
         <translation>%1 h %2 min</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="31"/>
+        <location filename="../qml/Main.qml" line="29"/>
         <source>Clé USB</source>
         <translation>USB Key</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="43"/>
+        <location filename="../qml/Main.qml" line="41"/>
         <source>Choisir une image</source>
         <translation>Choose an Image</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="78"/>
+        <location filename="../qml/Main.qml" line="72"/>
         <source>Menu de Clé USB</source>
         <translation>USB Key menu</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="97"/>
+        <location filename="../qml/Main.qml" line="84"/>
         <source>Choisir une image…</source>
         <translation>Choose an image…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="101"/>
+        <location filename="../qml/Main.qml" line="88"/>
         <source>Actualiser</source>
         <translation>Refresh</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="128"/>
+        <location filename="../qml/Main.qml" line="114"/>
         <source>Écrire une image</source>
         <translation>Write an image</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="129"/>
+        <location filename="../qml/Main.qml" line="115"/>
         <source>Formater</source>
         <translation>Format</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="186"/>
+        <location filename="../qml/Main.qml" line="172"/>
         <source>%1 %</source>
         <translation>%1%</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="188"/>
+        <location filename="../qml/Main.qml" line="174"/>
         <source>%1 restantes</source>
         <translation>%1 left</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="193"/>
+        <location filename="../qml/Main.qml" line="179"/>
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="204"/>
+        <location filename="../qml/Main.qml" line="190"/>
         <source>Éjecter la clé</source>
         <translation>Eject the key</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="208"/>
+        <location filename="../qml/Main.qml" line="194"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="227"/>
+        <location filename="../qml/Main.qml" line="213"/>
         <source>Écrire l&apos;image sur la clé ?</source>
         <translation>Write the Image to the Key?</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="228"/>
+        <location filename="../qml/Main.qml" line="214"/>
         <source>Toutes les données de « %1 » (%2, %3) seront effacées et remplacées par %4.</source>
         <translation>All data on “%1” (%2, %3) will be erased and replaced by %4.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="245"/>
+        <location filename="../qml/Main.qml" line="231"/>
         <source>Formater la clé ?</source>
         <translation>Format the Key?</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="246"/>
+        <location filename="../qml/Main.qml" line="232"/>
         <source>Toutes les données de « %1 » (%2, %3) seront effacées.</source>
         <translation>All data on “%1” (%2, %3) will be erased.</translation>
     </message>
@@ -233,64 +233,52 @@
 <context>
     <name>OrbitView</name>
     <message>
-        <location filename="../qml/OrbitView.qml" line="22"/>
         <source>Branche une clé USB : elle apparaît ici toute seule.</source>
-        <translation>Plug in a USB stick: it appears here on its own.</translation>
+        <translation type="vanished">Plug in a USB stick: it appears here on its own.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="23"/>
         <source>Choisis une image : elle deviendra la graine.</source>
-        <translation>Choose an image: it becomes the seed.</translation>
+        <translation type="vanished">Choose an image: it becomes the seed.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="24"/>
         <source>Glisse la graine dans la clé.</source>
-        <translation>Drag the seed into the stick.</translation>
+        <translation type="vanished">Drag the seed into the stick.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="25"/>
         <source>Maintiens « planter » : tout ce que la clé contient sera effacé.</source>
-        <translation>Hold “plant”: everything on the stick will be erased.</translation>
+        <translation type="vanished">Hold “plant”: everything on the stick will be erased.</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="26"/>
         <source>« choisir une image », ou le chemin d’une ISO</source>
-        <translation>“choose an image”, or the path of an ISO</translation>
+        <translation type="vanished">“choose an image”, or the path of an ISO</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="27"/>
         <source>choisir une image…</source>
-        <translation>choose an image…</translation>
+        <translation type="vanished">choose an image…</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="163"/>
         <source>Clé USB</source>
-        <translation>USB stick</translation>
+        <translation type="vanished">USB stick</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="164"/>
         <source>trop petite</source>
-        <translation>too small</translation>
+        <translation type="vanished">too small</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="182"/>
         <source>planter</source>
-        <translation>plant</translation>
+        <translation type="vanished">plant</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="189"/>
         <source>reprendre la graine</source>
-        <translation>take the seed back</translation>
+        <translation type="vanished">take the seed back</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="195"/>
         <source>annuler</source>
-        <translation>cancel</translation>
+        <translation type="vanished">cancel</translation>
     </message>
     <message>
-        <location filename="../qml/OrbitView.qml" line="201"/>
         <source>éjecter la clé</source>
-        <translation>eject the stick</translation>
+        <translation type="vanished">eject the stick</translation>
     </message>
 </context>
 <context>

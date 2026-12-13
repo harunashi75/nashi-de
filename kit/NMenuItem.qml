@@ -1,45 +1,51 @@
 import QtQuick
 import QtQuick.Controls
 
+// Un verbe du menu : pâle au repos, à l'encre et un peu décalé au survol
 MenuItem {
     id: item
 
     implicitHeight: visible ? WindowMetrics.MenuItemHeight : 0
-    leftPadding: 12
-    rightPadding: 12
+    leftPadding: 0
+    rightPadding: 0
     hoverEnabled: true
 
+    readonly property bool lit: item.highlighted || item.hovered
+
     contentItem: Text {
-        rightPadding: item.checkable ? 22 : 0
+        leftPadding: item.lit ? 4 : 0
+        rightPadding: item.checkable || item.subMenu ? 22 : 0
         textFormat: Text.PlainText
-        text: item.text
-        color: Theme.textColor
+        text: item.text.replace("&", "")
+        color: item.lit ? Theme.textColor : Theme.mutedTextColor
         opacity: item.enabled ? 1 : Theme.disabledOpacity
         font.pixelSize: WindowMetrics.MenuFontSize
         elide: Text.ElideRight
         verticalAlignment: Text.AlignVCenter
+
+        Behavior on leftPadding { NumberAnimation { duration: Theme.motionFast } }
+        Behavior on color { ColorAnimation { duration: Theme.motionFast } }
     }
 
-    indicator: Text {
-        x: item.width - width - item.rightPadding
+    // Coché : un point de lumière plutôt qu'une coche
+    indicator: Rectangle {
+        x: item.width - width - 2
         anchors.verticalCenter: parent.verticalCenter
         visible: item.checkable && item.checked
-        text: "✓"
+        width: 6
+        height: 6
+        radius: 3
         color: Theme.accentTextColor
-        font.pixelSize: Theme.fontBody
     }
 
     arrow: Text {
-        x: item.width - width - item.rightPadding
+        x: item.width - width
         anchors.verticalCenter: parent.verticalCenter
         visible: item.subMenu
         text: "›"
-        color: Theme.textColor
-        font.pixelSize: Theme.fontBody + 4
+        color: Theme.subtleTextColor
+        font.pixelSize: Theme.fontBody + 2
     }
 
-    background: Rectangle {
-        radius: WindowMetrics.MenuItemRadius
-        color: item.highlighted || item.hovered ? Theme.surfaceColor : "transparent"
-    }
+    background: Item {}
 }

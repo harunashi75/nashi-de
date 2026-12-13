@@ -32,7 +32,7 @@ Rectangle {
         }
         textFormat: Text.PlainText
         elide: Text.ElideRight
-        text: topBar.host.hasMedia ? topBar.host.trackTitle : "Nashi Media"
+        text: topBar.host.hasMedia ? topBar.host.trackTitle : qsTr("Lecteur")
         color: "#ffffff"
         font.pixelSize: Theme.fontTitle - 2
         font.bold: true

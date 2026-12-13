@@ -52,7 +52,7 @@ Column {
         maximumLineCount: 2
         elide: Text.ElideRight
         textFormat: Text.PlainText
-        text: welcome.host.hasMedia ? welcome.host.trackTitle : "Nashi Media"
+        text: welcome.host.hasMedia ? welcome.host.trackTitle : qsTr("Lecteur")
         color: "#ffffff"
         font.pixelSize: Theme.fontTitle
         font.bold: true

@@ -16,8 +16,8 @@ public:
     Q_INVOKABLE void playPause();
     Q_INVOKABLE void next();
     Q_INVOKABLE void previous();
-    // Plein écran et sous-titres suivants, seulement pour Nashi Media (son
-    // interface org.nashi.Media) ; sans effet pour les autres lecteurs
+    // Plein écran et sous-titres suivants, seulement pour les films du
+    // Lecteur (son interface org.nashi.Media) ; sans effet pour les autres
     Q_INVOKABLE void toggleCinema();
     Q_INVOKABLE void cycleSubtitles();
     void stop();

@@ -5014,9 +5014,8 @@
         <translation>Notifications are back.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="394"/>
         <source>Aucune vidéo ouverte dans Nashi Media.</source>
-        <translation>No video is open in Nashi Media.</translation>
+        <translation type="vanished">No video is open in Nashi Media.</translation>
     </message>
     <message>
         <location filename="../src/core/systemcapabilities.cpp" line="399"/>
@@ -5190,15 +5189,19 @@
         <translation>Resume playback</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="565"/>
         <source>Aucune vidéo ouverte dans Nashi Media</source>
-        <translation>No video open in Nashi Media</translation>
+        <translation type="vanished">No video open in Nashi Media</translation>
     </message>
     <message>
         <location filename="../src/core/systemcapabilities.cpp" line="565"/>
         <location filename="../src/core/systemcapabilities.cpp" line="567"/>
         <source>Vidéo</source>
         <translation>Video</translation>
+    </message>
+    <message>
+        <location filename="../src/core/systemcapabilities.cpp" line="565"/>
+        <source>Aucun film ouvert dans le Lecteur</source>
+        <translation>No film open in the Reader</translation>
     </message>
     <message>
         <location filename="../src/core/systemcapabilities.cpp" line="566"/>
@@ -5324,6 +5327,11 @@
         <location filename="../src/core/settingscapabilities.cpp" line="116"/>
         <source>Veilleuse</source>
         <translation>Night light</translation>
+    </message>
+    <message>
+        <location filename="../src/core/systemcapabilities.cpp" line="394"/>
+        <source>Aucun film ouvert dans le Lecteur.</source>
+        <translation>No film open in the Reader.</translation>
     </message>
     <message>
         <location filename="../src/core/systemcapabilities.cpp" line="494"/>

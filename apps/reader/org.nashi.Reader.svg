@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Le Lecteur, en Calme : une feuille de papier, trois lignes d'encre, la lumière d'Airi -->
+  <rect x="12" y="12" width="104" height="104" rx="22" fill="#131314"/>
+  <rect x="12.5" y="12.5" width="103" height="103" rx="21.5" fill="none" stroke="#2a2a2b"/>
+  <path d="M38 48h52M38 64h52M38 80h30" stroke="#ecebe8" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="84" cy="80" r="5" fill="#b7a8ff"/>
+</svg>

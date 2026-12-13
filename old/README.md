@@ -58,3 +58,13 @@ Le 2026-12-13, les applications sont passées en Calme (maquette
 Nashi Shot reste, mais n'est plus une application (`NoDisplay`) : la ligne
 et les touches Impr l'appellent sans fenêtre, l'image est copiée et gardée
 dans Images.
+
+Étape 4 : PDF, Photos et Média deviennent une seule application, le Lecteur
+(`apps/reader`, `nashi-reader`). Leur cœur (dossiers, impression, sous-titres,
+MPRIS, fenêtres) y a déménagé ; seules leurs coquilles restent ici.
+
+| Ici | Ce que c'était | Ce qui le remplace |
+|---|---|---|
+| `apps/pdf/` (`main.cpp`, `.desktop`, icône) | Nashi PDF, son lanceur et son icône | Le Lecteur ouvre la page dans sa fenêtre |
+| `apps/photos/` (`main.cpp`, `.desktop`, icône) | Nashi Photos, son lanceur et son icône | Le Lecteur ouvre l'image dans sa fenêtre |
+| `apps/media/` (`main.cpp`, `.desktop`, icône) | Nashi Media, son lanceur et son icône | Le Lecteur ouvre le film ; les suivants rejoignent la même lecture |

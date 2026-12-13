@@ -622,7 +622,6 @@ add_subdirectory(apps/settings)
 add_subdirectory(apps/terminal)
 add_subdirectory(apps/files)
 add_subdirectory(apps/calendar)
-add_subdirectory(apps/photos)
 add_subdirectory(apps/shot)
 add_subdirectory(apps/splash)
 add_subdirectory(apps/notes)
@@ -653,20 +652,13 @@ else()
     message(STATUS "libtorrent ou Boost absent : nashi-torrent ne sera pas compilé")
 endif()
 
-# Lecteur PDF : seulement si le module Qt PDF est installé
-find_package(Qt6 OPTIONAL_COMPONENTS Pdf)
-if(Qt6Pdf_FOUND)
-    add_subdirectory(apps/pdf)
+# Le Lecteur (pages, images, films) : seulement si Qt PDF et Qt Multimedia
+# sont installés
+find_package(Qt6 OPTIONAL_COMPONENTS Pdf Multimedia)
+if(Qt6Pdf_FOUND AND Qt6Multimedia_FOUND)
+    add_subdirectory(apps/reader)
 else()
-    message(STATUS "Qt PDF absent : nashi-pdf ne sera pas compilé")
-endif()
-
-# Lecteur audio et vidéo : seulement si Qt Multimedia est installé
-find_package(Qt6 OPTIONAL_COMPONENTS Multimedia)
-if(Qt6Multimedia_FOUND)
-    add_subdirectory(apps/media)
-else()
-    message(STATUS "Qt Multimedia absent : nashi-media ne sera pas compilé")
+    message(STATUS "Qt PDF ou Qt Multimedia absent : nashi-reader ne sera pas compilé")
 endif()
 
 # Nashi Web : seulement si Qt WebEngine est installé

@@ -36,8 +36,8 @@ public:
 
     bool yes() const { return true; }
     bool no() const { return false; }
-    QString identity() const { return QStringLiteral("Nashi Media"); }
-    QString desktopEntry() const { return QStringLiteral("org.nashi.Media"); }
+    QString identity() const { return QStringLiteral("Lecteur"); }
+    QString desktopEntry() const { return QStringLiteral("org.nashi.Reader"); }
     QStringList schemes() const { return { QStringLiteral("file") }; }
     QStringList mimeTypes() const { return {}; }
 

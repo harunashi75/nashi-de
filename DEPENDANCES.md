@@ -32,9 +32,9 @@ KDE Frameworks 6.32.
 
 | Paquet | Sans lui |
 |---|---|
-| `qt6-webengine` (Qt PDF) | `nashi-pdf` n'est pas compilé (obligatoire dans le paquet Arch) |
+| `qt6-webengine` (Qt PDF) | `nashi-reader` (le Lecteur) n’est pas compilé (obligatoire dans le paquet Arch) |
 | `qt6-webengine` (Qt WebEngine) | `nashi-web` n'est pas compilé : pas de pages Web (obligatoire dans le paquet Arch) |
-| `qt6-multimedia` | `nashi-media` n'est pas compilé (obligatoire dans le paquet Arch) |
+| `qt6-multimedia` | `nashi-reader` (le Lecteur) n’est pas compilé (obligatoire dans le paquet Arch) |
 | `libtorrent-rasterbar` et `boost` (en-têtes, seulement à la compilation) | `nashi-torrent` n'est pas compilé (obligatoire dans le paquet Arch) |
 | `kcolorscheme` | seulement pour les tests (`tst_colorscheme`) |
 
@@ -79,12 +79,12 @@ Qt Test, fourni par `qt6-base`.
 | `udisks2` | pas de clés USB ni de disques amovibles dans Files ; **Nashi Disques** et **Nashi USB** ne montrent aucun disque |
 | `dosfstools`, `exfatprogs`, `ntfs-3g`, `xfsprogs`, `btrfs-progs`, `f2fs-tools` | Nashi Disques et Nashi USB ne proposent pas de formater dans le système de fichiers correspondant (ext4 vient de `e2fsprogs`, déjà présent) ; la liste vient d'UDisks, qui n'offre que ce qu'il sait créer |
 | `accountsservice` | Réglages › Compte vide |
-| `cups` (service démarré) | pas d'imprimantes ; `lp` et `lpstat` pour imprimer depuis `nashi-pdf` |
+| `cups` (service démarré) | pas d'imprimantes ; `lp` et `lpstat` pour imprimer depuis le Lecteur |
 | `kio-extras` | pas de partages SMB ni SFTP dans Files (corbeille et fichiers locaux viennent de `kio`) |
 | `kwallet-pam` | KWallet n'est pas déverrouillé à la connexion |
 | `fcitx5` ou `ibus` | pas de méthode de saisie |
 | `iio-sensor-proxy` | pas de rotation automatique (tiré par KWin) |
-| `qt6-multimedia-ffmpeg` | `nashi-media` ne lit rien |
+| `qt6-multimedia-ffmpeg` | le Lecteur ne lit aucun film |
 | `ttf-ubuntu-font-family` | police de remplacement à la place d'Ubuntu et Ubuntu Mono |
 
 Le curseur Bibata Modern Classic, les décorations Aurorae, les schémas de

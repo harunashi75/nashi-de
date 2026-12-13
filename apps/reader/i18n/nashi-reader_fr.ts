@@ -12,4 +12,15 @@
         </translation>
     </message>
 </context>
+<context>
+    <name>PageWindow</name>
+    <message numerus="yes">
+        <location filename="../qml/PageWindow.qml" line="438"/>
+        <source>%n page(s)</source>
+        <translation>
+            <numerusform>%n page</numerusform>
+            <numerusform>%n pages</numerusform>
+        </translation>
+    </message>
+</context>
 </TS>

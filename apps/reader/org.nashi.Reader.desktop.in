@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Reader
+Name[fr]=Lecteur
+GenericName=Document, Image and Media Viewer
+GenericName[fr]=Pages, images et films
+Comment=Open a page, an image or a film: the view adapts
+Comment[fr]=Ouvre une page, une image ou un film : la surface s'adapte
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-reader %F
+Icon=org.nashi.Reader
+Categories=Office;Graphics;AudioVideo;Viewer;Player;Qt;
+Keywords=pdf;document;photo;image;video;audio;music;movie;viewer;player;
+Keywords[fr]=pdf;document;photo;image;vidéo;audio;musique;film;lecteur;visionneuse;
+MimeType=application/pdf;image/png;image/jpeg;image/gif;image/webp;image/bmp;image/tiff;image/svg+xml;image/avif;image/heif;image/jxl;video/mp4;video/x-matroska;video/webm;video/quicktime;video/x-msvideo;video/mpeg;video/ogg;audio/mpeg;audio/flac;audio/ogg;audio/x-vorbis+ogg;audio/x-opus+ogg;audio/mp4;audio/aac;audio/x-wav;
+StartupWMClass=nashi-reader

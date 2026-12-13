@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import NashiKit
-import NashiPdf
+import NashiReader
 
 NDialog {
     id: dialog

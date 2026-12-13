@@ -93,11 +93,9 @@ void FavoritesManager::load()
         { "org.nashi.Files", "org.kde.dolphin", "org.gnome.Nautilus" },
         { "org.nashi.Browser", "firefox", "org.kde.falkon", "chromium" },
         { "org.nashi.Terminal", "org.kde.konsole", "org.gnome.Console" },
-        { "org.nashi.Media", "vlc", "org.kde.haruna" },
-        { "org.nashi.Photos", "org.kde.gwenview", "org.gnome.Loupe" },
-        { "org.nashi.PDF", "org.kde.okular", "org.gnome.Evince" },
+        // Le Lecteur : pages, images et films
+        { "org.nashi.Reader", "org.kde.okular", "org.gnome.Evince" },
         { "org.nashi.Notes", "org.kde.knotes" },
-        { "org.nashi.Calculator", "org.kde.kcalc", "org.gnome.Calculator" },
         { "org.nashi.Editor", "org.kde.kate", "org.gnome.TextEditor" },
         { "org.nashi.Calendar", "org.kde.korganizer", "org.gnome.Calendar" },
         { "org.nashi.Store", "org.kde.discover", "org.gnome.Software" },

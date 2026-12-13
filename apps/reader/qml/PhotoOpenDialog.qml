@@ -5,13 +5,13 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import NashiKit
-import NashiPdf
+import NashiReader
 
-// Sélecteur de fichiers Nashi : dossiers et documents PDF
+// Sélecteur de fichiers Nashi : dossiers et images
 NDialog {
     id: dialog
 
-    property url folder: StandardPaths.writableLocation(StandardPaths.HomeLocation)
+    property url folder: StandardPaths.writableLocation(StandardPaths.PicturesLocation)
     readonly property string path: folders.path(folder)
 
     signal fileChosen(url file)
@@ -19,6 +19,7 @@ NDialog {
     readonly property var places: [
         { name: qsTr("Accueil"), glyph: "home", url: StandardPaths.writableLocation(StandardPaths.HomeLocation) },
         { name: qsTr("Bureau"), glyph: "desktop", url: StandardPaths.writableLocation(StandardPaths.DesktopLocation) },
+        { name: qsTr("Images"), glyph: "pictures", url: StandardPaths.writableLocation(StandardPaths.PicturesLocation) },
         { name: qsTr("Documents"), glyph: "documents", url: StandardPaths.writableLocation(StandardPaths.DocumentsLocation) },
         { name: qsTr("Téléchargements"), glyph: "download", url: StandardPaths.writableLocation(StandardPaths.DownloadLocation) },
         // Racine : donne aussi accès aux clés USB (/run/media)
@@ -52,12 +53,12 @@ NDialog {
             activate(item.modelData.url, item.modelData.isDir)
     }
 
-    title: qsTr("Ouvrir un PDF")
+    title: qsTr("Ouvrir une image")
     modal: true
     focus: true
     onOpened: go(folder)
 
-    PdfFolder { id: folders }
+    PhotoFolder { id: folders }
 
     // Relu à chaque ouverture, changement de dossier ou de filtre
     function refresh() {
@@ -187,7 +188,7 @@ NDialog {
                         width: list.width
                         padding: 8
                         Accessible.name: modelData.name
-                        // Un clic ouvre un dossier ou sélectionne le document
+                        // Un clic ouvre un dossier ou sélectionne l’image
                         onClicked: {
                             list.currentIndex = index
                             if (modelData.isDir)
@@ -198,15 +199,33 @@ NDialog {
                         contentItem: Row {
                             spacing: 10
 
-                            NIcon {
+                            Item {
+                                width: 32
+                                height: 24
                                 anchors.verticalCenter: parent.verticalCenter
-                                source: "qrc:/qt/qml/NashiKit/icons/"
-                                    + (row.modelData.isDir ? "place-folder" : "app-pdf") + ".svg"
-                                tint: Theme.accentTextColor
-                                size: 18
+
+                                NIcon {
+                                    anchors.centerIn: parent
+                                    visible: thumbnail.status !== Image.Ready
+                                    source: "qrc:/qt/qml/NashiKit/icons/"
+                                        + (row.modelData.isDir ? "place-folder" : "app-photos") + ".svg"
+                                    tint: Theme.accentTextColor
+                                    size: 18
+                                }
+                                Image {
+                                    id: thumbnail
+
+                                    anchors.fill: parent
+                                    source: row.modelData.isDir ? "" : row.modelData.url
+                                    sourceSize: Qt.size(64, 48)
+                                    fillMode: Image.PreserveAspectCrop
+                                    clip: true
+                                    asynchronous: true
+                                    autoTransform: true
+                                }
                             }
                             Text {
-                                width: row.availableWidth - 28
+                                width: row.availableWidth - 42
                                 anchors.verticalCenter: parent.verticalCenter
                                 textFormat: Text.PlainText
                                 elide: Text.ElideMiddle
@@ -227,7 +246,7 @@ NDialog {
                 Text {
                     anchors.centerIn: parent
                     visible: list.count === 0
-                    text: qsTr("Aucun dossier ni PDF ici")
+                    text: qsTr("Aucun dossier ni image ici")
                     color: Theme.mutedTextColor
                     font.pixelSize: Theme.fontSmall
                 }

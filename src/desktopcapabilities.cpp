@@ -386,7 +386,7 @@ QVariantList DesktopCapabilities::answerPhotos(const Intent &) const
 {
     const QList<QFileInfo> pictures = latestPictures(5);
     if (pictures.isEmpty())
-        return { row(u"app-photos"_s, tr("Aucune photo dans Images"), tr("Photos"), u"app.id"_s, u"org.nashi.Photos"_s) };
+        return { row(u"app-photos"_s, tr("Aucune photo dans Images"), tr("Photos"), u"app.id"_s, u"org.nashi.Reader"_s) };
     QVariantList rows;
     for (const QFileInfo &picture : pictures)
         rows.append(row(u"app-photos"_s, picture.fileName(), picture.lastModified().toString(u"d MMM · HH:mm"_s),

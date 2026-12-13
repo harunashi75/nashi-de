@@ -3,8 +3,8 @@
 #include <QObject>
 #include <QString>
 
-// Pilote Nashi PDF ouvert, pour les demandes de la barre (« page 3 »,
-// « cherche budget dans le rapport »). Nashi PDF publie org.nashi.PDF sur
+// Pilote la page (PDF) ouverte dans le Lecteur, pour les demandes de la barre
+// (« page 3 », « cherche budget dans le rapport »). Le Lecteur publie org.nashi.PDF sur
 // D-Bus ; s'il y en a plusieurs d'ouverts, on s'adresse au premier.
 class AppRemote : public QObject
 {
@@ -19,7 +19,7 @@ public:
     QString pdfName() const { return m_pdfName; }
     int pdfPages() const { return m_pdfPages; }
 
-    // Cherche un Nashi PDF ouvert ; le résultat arrive par pdfChanged
+    // Cherche une page ouverte dans le Lecteur ; le résultat arrive par pdfChanged
     Q_INVOKABLE void refreshPdf();
     // Page de 1 à pdfPages
     Q_INVOKABLE void pdfGoToPage(int page);

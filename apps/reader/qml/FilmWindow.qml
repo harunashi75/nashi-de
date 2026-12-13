@@ -7,7 +7,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Window
 import NashiKit
-import NashiMedia
+import NashiReader
 
 // Maquette Nashi DE : écran sombre arrondi, commandes flottantes en
 // pastilles, « Ouvrir » et playlist dans le menu de l'app
@@ -129,6 +129,13 @@ NWindow {
 
     // Ajoute à la playlist et lit le premier fichier demandé
     function open(urls) {
+        // Pages et images : chacune dans sa propre surface
+        const others = ReaderFiles.others(urls, "film")
+        if (others.length > 0) {
+            ReaderFiles.route(others)
+            const kept = others.map(url => url.toString())
+            urls = Array.from(urls).filter(url => !kept.includes(url.toString()))
+        }
         if (urls.length === 0)
             return
         const subtitleFiles = urls.filter(url => folders.isSubtitle(url))
@@ -512,9 +519,8 @@ NWindow {
         menu.open()
     }
 
-    title: hasMedia ? trackTitle + " — Nashi Media" : "Nashi Media"
-    iconSource: "qrc:/nashi/icons/org.nashi.Media.svg"
-    glyphSource: "qrc:/qt/qml/NashiKit/icons/app-media.svg"
+    title: hasMedia ? qsTr("%1 — Lecteur").arg(trackTitle) : qsTr("Lecteur")
+    iconSource: "qrc:/nashi/icons/org.nashi.Reader.svg"
     width: 920
     height: 620
     minimumWidth: 480
@@ -724,7 +730,7 @@ NWindow {
 
             iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
             flat: true
-            Accessible.name: qsTr("Menu de Nashi Media")
+            Accessible.name: qsTr("Menu du Lecteur")
             onClicked: window.toggleMenu(menuButton)
         }
     ]

@@ -5,21 +5,25 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import NashiKit
-import NashiPhotos
+import NashiReader
 
-// Sélecteur de fichiers Nashi : dossiers et images
+// Sélecteur de fichiers Nashi : dossiers et médias
 NDialog {
     id: dialog
 
-    property url folder: StandardPaths.writableLocation(StandardPaths.PicturesLocation)
+    // Choix d'un fichier de sous-titres plutôt que d'un média
+    property bool subtitles: false
+    property url folder: StandardPaths.writableLocation(StandardPaths.MusicLocation)
     readonly property string path: folders.path(folder)
 
-    signal fileChosen(url file)
+    // Un fichier, ou un dossier entier à ajouter
+    signal chosen(url file)
 
     readonly property var places: [
         { name: qsTr("Accueil"), glyph: "home", url: StandardPaths.writableLocation(StandardPaths.HomeLocation) },
         { name: qsTr("Bureau"), glyph: "desktop", url: StandardPaths.writableLocation(StandardPaths.DesktopLocation) },
-        { name: qsTr("Images"), glyph: "pictures", url: StandardPaths.writableLocation(StandardPaths.PicturesLocation) },
+        { name: qsTr("Musique"), glyph: "music", url: StandardPaths.writableLocation(StandardPaths.MusicLocation) },
+        { name: qsTr("Vidéos"), glyph: "videos", url: StandardPaths.writableLocation(StandardPaths.MoviesLocation) },
         { name: qsTr("Documents"), glyph: "documents", url: StandardPaths.writableLocation(StandardPaths.DocumentsLocation) },
         { name: qsTr("Téléchargements"), glyph: "download", url: StandardPaths.writableLocation(StandardPaths.DownloadLocation) },
         // Racine : donne aussi accès aux clés USB (/run/media)
@@ -44,7 +48,7 @@ NDialog {
             return
         }
         close()
-        fileChosen(url)
+        chosen(url)
     }
 
     function activateCurrent() {
@@ -53,16 +57,16 @@ NDialog {
             activate(item.modelData.url, item.modelData.isDir)
     }
 
-    title: qsTr("Ouvrir une image")
+    title: subtitles ? qsTr("Ajouter des sous-titres") : qsTr("Ouvrir un média")
     modal: true
     focus: true
     onOpened: go(folder)
 
-    PhotoFolder { id: folders }
+    MediaFolder { id: folders }
 
     // Relu à chaque ouverture, changement de dossier ou de filtre
     function refresh() {
-        list.model = folders.entries(folder, filter.text)
+        list.model = folders.entries(folder, filter.text, subtitles)
         list.currentIndex = 0
     }
 
@@ -188,7 +192,7 @@ NDialog {
                         width: list.width
                         padding: 8
                         Accessible.name: modelData.name
-                        // Un clic ouvre un dossier ou sélectionne l’image
+                        // Un clic ouvre un dossier ou sélectionne le fichier
                         onClicked: {
                             list.currentIndex = index
                             if (modelData.isDir)
@@ -199,33 +203,17 @@ NDialog {
                         contentItem: Row {
                             spacing: 10
 
-                            Item {
-                                width: 32
-                                height: 24
+                            NIcon {
                                 anchors.verticalCenter: parent.verticalCenter
-
-                                NIcon {
-                                    anchors.centerIn: parent
-                                    visible: thumbnail.status !== Image.Ready
-                                    source: "qrc:/qt/qml/NashiKit/icons/"
-                                        + (row.modelData.isDir ? "place-folder" : "app-photos") + ".svg"
-                                    tint: Theme.accentTextColor
-                                    size: 18
-                                }
-                                Image {
-                                    id: thumbnail
-
-                                    anchors.fill: parent
-                                    source: row.modelData.isDir ? "" : row.modelData.url
-                                    sourceSize: Qt.size(64, 48)
-                                    fillMode: Image.PreserveAspectCrop
-                                    clip: true
-                                    asynchronous: true
-                                    autoTransform: true
-                                }
+                                source: "qrc:/qt/qml/NashiKit/icons/"
+                                    + (row.modelData.isDir ? "place-folder"
+                                        : row.modelData.isSubtitle ? "file-text"
+                                        : row.modelData.isAudio ? "file-audio" : "file-video") + ".svg"
+                                tint: Theme.accentTextColor
+                                size: 18
                             }
                             Text {
-                                width: row.availableWidth - 42
+                                width: row.availableWidth - 28
                                 anchors.verticalCenter: parent.verticalCenter
                                 textFormat: Text.PlainText
                                 elide: Text.ElideMiddle
@@ -246,7 +234,7 @@ NDialog {
                 Text {
                     anchors.centerIn: parent
                     visible: list.count === 0
-                    text: qsTr("Aucun dossier ni image ici")
+                    text: dialog.subtitles ? qsTr("Aucun dossier ni sous-titre ici") : qsTr("Aucun dossier ni média ici")
                     color: Theme.mutedTextColor
                     font.pixelSize: Theme.fontSmall
                 }
@@ -264,6 +252,14 @@ NDialog {
             anchors.rightMargin: 20
             spacing: 8
 
+            NButton {
+                visible: !dialog.subtitles
+                text: qsTr("Ajouter ce dossier")
+                onClicked: {
+                    dialog.close()
+                    dialog.chosen(dialog.folder)
+                }
+            }
             NButton {
                 text: qsTr("Annuler")
                 onClicked: dialog.close()

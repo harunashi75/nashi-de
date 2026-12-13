@@ -5,7 +5,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Pdf
 import NashiKit
-import NashiPdf
+import NashiReader
 
 NWindow {
     id: window
@@ -79,6 +79,11 @@ NWindow {
     function open(url) {
         if (url.toString() === "")
             return
+        // Une image ou un film : dans sa propre surface
+        if (ReaderFiles.others([url], "page").length > 0) {
+            ReaderFiles.route([url])
+            return
+        }
         passwordDialog.close()
         passwordRefused = false
         locked = false
@@ -252,9 +257,8 @@ NWindow {
         menu.open()
     }
 
-    title: loaded ? fileName + " — Nashi PDF" : "Nashi PDF"
-    iconSource: "qrc:/nashi/icons/org.nashi.PDF.svg"
-    glyphSource: "qrc:/qt/qml/NashiKit/icons/app-pdf.svg"
+    title: loaded ? qsTr("%1 — Lecteur").arg(fileName) : qsTr("Lecteur")
+    iconSource: "qrc:/nashi/icons/org.nashi.Reader.svg"
     width: 920
     height: 720
     minimumWidth: 620
@@ -379,7 +383,7 @@ NWindow {
 
             iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
             flat: true
-            Accessible.name: qsTr("Menu de Nashi PDF")
+            Accessible.name: qsTr("Menu du Lecteur")
             onClicked: window.toggleMenu(menuButton)
         }
     ]

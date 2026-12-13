@@ -391,7 +391,7 @@ ActionResult SystemCapabilities::media(const Intent &intent)
     const QString player = m_controls.media->player().value(u"name"_s).toString();
     if (kind == "cinema"_L1 || kind == "subtitles"_L1) {
         if (player != "nashi_media"_L1)
-            return failure(tr("Aucune vidéo ouverte dans Nashi Media."));
+            return failure(tr("Aucun film ouvert dans le Lecteur."));
         if (kind == "cinema"_L1)
             m_controls.media->toggleCinema();
         else
@@ -562,7 +562,7 @@ QVariantList SystemCapabilities::answerMedia(const Intent &intent) const
     if (intent.kind != "cinema"_L1 && intent.kind != "subtitles"_L1)
         return {};
     if (name != "nashi_media"_L1)
-        return { row(u"app-media"_s, tr("Aucune vidéo ouverte dans Nashi Media"), tr("Vidéo")) };
+        return { row(u"app-media"_s, tr("Aucun film ouvert dans le Lecteur"), tr("Vidéo")) };
     return { row(u"app-media"_s, intent.kind == "cinema"_L1 ? tr("Regarder en plein écran") : tr("Changer les sous-titres"),
                  title.isEmpty() ? tr("Vidéo") : title, intent.kind) };
 }

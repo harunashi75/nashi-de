@@ -5,7 +5,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Window
 import NashiKit
-import NashiPhotos
+import NashiReader
 
 NWindow {
     id: window
@@ -38,6 +38,13 @@ NWindow {
     }
 
     function open(urls) {
+        // Pages et films : chacun dans sa propre surface
+        const others = ReaderFiles.others(urls, "image")
+        if (others.length > 0) {
+            ReaderFiles.route(others)
+            const kept = others.map(url => url.toString())
+            urls = Array.from(urls).filter(url => !kept.includes(url.toString()))
+        }
         if (urls.length === 0)
             return
         const album = folders.album(urls)
@@ -110,9 +117,8 @@ NWindow {
         menu.open()
     }
 
-    title: hasImage ? fileName + " — Nashi Photos" : "Nashi Photos"
-    iconSource: "qrc:/nashi/icons/org.nashi.Photos.svg"
-    glyphSource: "qrc:/qt/qml/NashiKit/icons/app-photos.svg"
+    title: hasImage ? qsTr("%1 — Lecteur").arg(fileName) : qsTr("Lecteur")
+    iconSource: "qrc:/nashi/icons/org.nashi.Reader.svg"
     width: 920
     height: 720
     minimumWidth: 520
@@ -156,7 +162,7 @@ NWindow {
 
             iconSource: "qrc:/qt/qml/NashiKit/icons/window-menu.svg"
             flat: true
-            Accessible.name: qsTr("Menu de Nashi Photos")
+            Accessible.name: qsTr("Menu du Lecteur")
             onClicked: window.toggleMenu(menuButton)
         }
     ]
@@ -219,7 +225,7 @@ NWindow {
                 Layout.fillWidth: true
                 textFormat: Text.PlainText
                 elide: Text.ElideMiddle
-                text: window.hasImage ? window.fileName : "Nashi Photos"
+                text: window.hasImage ? window.fileName : qsTr("Lecteur")
                 color: Theme.textColor
                 font.pixelSize: Theme.fontBody
             }

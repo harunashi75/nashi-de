@@ -2,242 +2,354 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="en" sourcelanguage="fr">
 <context>
-    <name>Main</name>
+    <name>FilmWindow</name>
     <message>
-        <location filename="../qml/Main.qml" line="58"/>
+        <location filename="../qml/FilmWindow.qml" line="58"/>
         <source>Piste audio</source>
         <translation>Audio track</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="66"/>
+        <location filename="../qml/FilmWindow.qml" line="66"/>
         <source>(par défaut)</source>
         <translation>(default)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="85"/>
+        <location filename="../qml/FilmWindow.qml" line="85"/>
         <source>Sous-titres</source>
         <translation>Subtitles</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="97"/>
+        <location filename="../qml/FilmWindow.qml" line="97"/>
         <source>Fichier</source>
         <translation>File</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="98"/>
+        <location filename="../qml/FilmWindow.qml" line="98"/>
         <source>Titre</source>
         <translation>Title</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="99"/>
+        <location filename="../qml/FilmWindow.qml" line="99"/>
         <source>Artiste</source>
         <translation>Artist</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="100"/>
+        <location filename="../qml/FilmWindow.qml" line="100"/>
         <source>Album</source>
         <translation>Album</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="101"/>
+        <location filename="../qml/FilmWindow.qml" line="101"/>
         <source>Genre</source>
         <translation>Genre</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="102"/>
+        <location filename="../qml/FilmWindow.qml" line="102"/>
         <source>Durée</source>
         <translation>Duration</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="104"/>
+        <location filename="../qml/FilmWindow.qml" line="104"/>
         <source>Résolution</source>
         <translation>Resolution</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="106"/>
+        <location filename="../qml/FilmWindow.qml" line="106"/>
         <source>Images/s</source>
         <translation>Frames/s</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="107"/>
+        <location filename="../qml/FilmWindow.qml" line="107"/>
         <source>Format</source>
         <translation>Format</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="108"/>
+        <location filename="../qml/FilmWindow.qml" line="108"/>
         <source>Codec vidéo</source>
         <translation>Video codec</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="109"/>
+        <location filename="../qml/FilmWindow.qml" line="109"/>
         <source>Codec audio</source>
         <translation>Audio codec</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="111"/>
+        <location filename="../qml/FilmWindow.qml" line="111"/>
         <source>Débit audio</source>
         <translation>Audio bitrate</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="111"/>
+        <location filename="../qml/FilmWindow.qml" line="111"/>
         <source>%1 kb/s</source>
         <translation>%1 kb/s</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="144"/>
+        <location filename="../qml/FilmWindow.qml" line="151"/>
         <source>Aucun fichier audio ou vidéo à ouvrir ici.</source>
         <translation>No audio or video files to open here.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="237"/>
+        <location filename="../qml/FilmWindow.qml" line="244"/>
         <source>Lecture aléatoire</source>
         <translation>Shuffle</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="237"/>
+        <location filename="../qml/FilmWindow.qml" line="244"/>
         <source>Lecture dans l’ordre</source>
         <translation>Play in order</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="242"/>
+        <location filename="../qml/FilmWindow.qml" line="249"/>
         <source>Répétition désactivée</source>
         <translation>Repeat off</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="243"/>
+        <location filename="../qml/FilmWindow.qml" line="250"/>
         <source>Répéter la playlist</source>
         <translation>Repeat playlist</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="243"/>
+        <location filename="../qml/FilmWindow.qml" line="250"/>
         <source>Répéter le média</source>
         <translation>Repeat media</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="301"/>
+        <location filename="../qml/FilmWindow.qml" line="308"/>
         <source>Arrêt</source>
         <translation>Stopped</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="322"/>
+        <location filename="../qml/FilmWindow.qml" line="329"/>
         <source>Volume %1 %</source>
         <translation>Volume %1%</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="328"/>
+        <location filename="../qml/FilmWindow.qml" line="335"/>
         <source>Son coupé</source>
         <translation>Muted</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="328"/>
+        <location filename="../qml/FilmWindow.qml" line="335"/>
         <source>Son rétabli</source>
         <translation>Unmuted</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="333"/>
+        <location filename="../qml/FilmWindow.qml" line="340"/>
         <source>Vitesse %1×</source>
         <translation>Speed %1×</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="346"/>
+        <location filename="../qml/FilmWindow.qml" line="353"/>
         <source>Image ajustée</source>
         <translation>Picture fitted</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="346"/>
+        <location filename="../qml/FilmWindow.qml" line="353"/>
         <source>Image remplie</source>
         <translation>Picture filled</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="346"/>
+        <location filename="../qml/FilmWindow.qml" line="353"/>
         <source>Image étirée</source>
         <translation>Picture stretched</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="355"/>
+        <location filename="../qml/FilmWindow.qml" line="362"/>
         <source>Rotation %1°</source>
         <translation>Rotation %1°</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="362"/>
+        <location filename="../qml/FilmWindow.qml" line="369"/>
         <source>Début de la portion : %1</source>
         <translation>Loop start: %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="365"/>
+        <location filename="../qml/FilmWindow.qml" line="372"/>
         <source>La fin doit suivre le début</source>
         <translation>The end must come after the start</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="369"/>
+        <location filename="../qml/FilmWindow.qml" line="376"/>
         <source>Portion répétée : %1 → %2</source>
         <translation>Looping: %1 → %2</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="372"/>
+        <location filename="../qml/FilmWindow.qml" line="379"/>
         <source>Portion effacée</source>
         <translation>Loop cleared</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="386"/>
+        <location filename="../qml/FilmWindow.qml" line="393"/>
         <source>Audio : %1</source>
         <translation>Audio: %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="391"/>
+        <location filename="../qml/FilmWindow.qml" line="398"/>
         <source>Une seule piste audio</source>
         <translation>Only one audio track</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="399"/>
+        <location filename="../qml/FilmWindow.qml" line="406"/>
         <source>Sortie : %1</source>
         <translation>Output: %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="408"/>
-        <location filename="../qml/Main.qml" line="416"/>
+        <location filename="../qml/FilmWindow.qml" line="415"/>
+        <location filename="../qml/FilmWindow.qml" line="423"/>
         <source>Sous-titres : %1</source>
         <translation>Subtitles: %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="413"/>
+        <location filename="../qml/FilmWindow.qml" line="420"/>
         <source>Sous-titres illisibles</source>
         <translation>Unreadable subtitles</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="420"/>
+        <location filename="../qml/FilmWindow.qml" line="427"/>
         <source>Sous-titres désactivés</source>
         <translation>Subtitles off</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="437"/>
+        <location filename="../qml/FilmWindow.qml" line="444"/>
         <source>Décalage des sous-titres : %1 s</source>
         <translation>Subtitle delay: %1 s</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="558"/>
+        <location filename="../qml/FilmWindow.qml" line="522"/>
+        <source>%1 — Lecteur</source>
+        <translation>%1 — Reader</translation>
+    </message>
+    <message>
+        <location filename="../qml/FilmWindow.qml" line="522"/>
+        <source>Lecteur</source>
+        <translation>Reader</translation>
+    </message>
+    <message>
+        <location filename="../qml/FilmWindow.qml" line="564"/>
         <source>Impossible de lire ce fichier.</source>
         <translation>Could not play this file.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="641"/>
+        <location filename="../qml/FilmWindow.qml" line="647"/>
         <source>Ouvrir une adresse réseau</source>
         <translation>Open a Network Address</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="657"/>
+        <location filename="../qml/FilmWindow.qml" line="663"/>
         <source>https://… ou rtsp://… (flux, radio, vidéo)</source>
         <translation>https://… or rtsp://… (stream, radio, video)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="658"/>
+        <location filename="../qml/FilmWindow.qml" line="664"/>
         <source>Adresse du média</source>
         <translation>Media address</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="727"/>
-        <source>Menu de Nashi Media</source>
-        <translation>Nashi Media menu</translation>
+        <location filename="../qml/FilmWindow.qml" line="733"/>
+        <source>Menu du Lecteur</source>
+        <translation>Reader menu</translation>
+    </message>
+</context>
+<context>
+    <name>ImageWindow</name>
+    <message>
+        <location filename="../qml/ImageWindow.qml" line="52"/>
+        <source>Aucune image à ouvrir ici.</source>
+        <translation>No images to open here.</translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageWindow.qml" line="120"/>
+        <source>%1 — Lecteur</source>
+        <translation>%1 — Reader</translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageWindow.qml" line="120"/>
+        <location filename="../qml/ImageWindow.qml" line="228"/>
+        <source>Lecteur</source>
+        <translation>Reader</translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageWindow.qml" line="165"/>
+        <source>Menu du Lecteur</source>
+        <translation>Reader menu</translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageWindow.qml" line="195"/>
+        <source>Ouvrir des images</source>
+        <translation>Open images</translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageWindow.qml" line="200"/>
+        <source>Réinitialiser la vue</source>
+        <translation>Reset view</translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageWindow.qml" line="221"/>
+        <source>+ Ouvrir</source>
+        <translation>+ Open</translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageWindow.qml" line="235"/>
+        <source>Pivoter (Ctrl+R)</source>
+        <translation>Rotate (Ctrl+R)</translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageWindow.qml" line="239"/>
+        <source>Ajuster</source>
+        <translation>Fit</translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageWindow.qml" line="324"/>
+        <source>Impossible d’afficher cette image.</source>
+        <translation>Could not display this image.</translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageWindow.qml" line="346"/>
+        <source>Vos images, simplement.</source>
+        <translation>Your images, simply.</translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageWindow.qml" line="355"/>
+        <source>Ouvrez ou déposez vos photos ici.</source>
+        <translation>Open or drop your photos here.</translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageWindow.qml" line="362"/>
+        <source>Choisir des images</source>
+        <translation>Choose images</translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageWindow.qml" line="375"/>
+        <source>Image précédente</source>
+        <translation>Previous image</translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageWindow.qml" line="381"/>
+        <source>Image suivante</source>
+        <translation>Next image</translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageWindow.qml" line="387"/>
+        <source>Aucune image</source>
+        <translation>No image</translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageWindow.qml" line="396"/>
+        <source>Réduire le zoom</source>
+        <translation>Zoom out</translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageWindow.qml" line="409"/>
+        <source>Agrandir le zoom</source>
+        <translation>Zoom in</translation>
+    </message>
+</context>
+<context>
+    <name>Main</name>
+    <message>
+        <location filename="../qml/Main.qml" line="61"/>
+        <source>Le Lecteur ne sait pas ouvrir ça.</source>
+        <translation>The Reader can’t open that.</translation>
     </message>
 </context>
 <context>
@@ -712,6 +824,11 @@ Drop files here or add some.</translation>
 <context>
     <name>MediaTopBar</name>
     <message>
+        <location filename="../qml/MediaTopBar.qml" line="35"/>
+        <source>Lecteur</source>
+        <translation>Reader</translation>
+    </message>
+    <message>
         <location filename="../qml/MediaTopBar.qml" line="51"/>
         <source>Quitter le plein écran (Échap)</source>
         <translation>Exit full screen (Esc)</translation>
@@ -719,6 +836,11 @@ Drop files here or add some.</translation>
 </context>
 <context>
     <name>MediaWelcome</name>
+    <message>
+        <location filename="../qml/MediaWelcome.qml" line="55"/>
+        <source>Lecteur</source>
+        <translation>Reader</translation>
+    </message>
     <message>
         <location filename="../qml/MediaWelcome.qml" line="66"/>
         <source>Lecture audio</source>
@@ -744,48 +866,443 @@ Drop files here or add some.</translation>
     </message>
 </context>
 <context>
-    <name>OrbitView</name>
+    <name>PageWindow</name>
     <message>
-        <source>Touche le centre pour lire ou mettre en pause, tourne l’anneau pour avancer, glisse au centre vers le haut ou le bas pour le volume.</source>
-        <translation type="vanished">Tap the centre to play or pause, turn the ring to seek, drag up or down in the centre for the volume.</translation>
+        <location filename="../qml/PageWindow.qml" line="330"/>
+        <source>Document protégé</source>
+        <translation>Protected Document</translation>
     </message>
     <message>
-        <source>Touche le centre pour choisir un média, ou dépose-le ici.</source>
-        <translation type="vanished">Tap the centre to choose a file, or drop it here.</translation>
+        <location filename="../qml/PageWindow.qml" line="342"/>
+        <source>Mot de passe incorrect.</source>
+        <translation>Wrong password.</translation>
     </message>
     <message>
-        <source>« suivant », « pause », ou le nom d’un titre</source>
-        <translation type="vanished">“next”, “pause”, or a title</translation>
+        <location filename="../qml/PageWindow.qml" line="342"/>
+        <source>Saisissez le mot de passe du document.</source>
+        <translation>Enter the document password.</translation>
     </message>
     <message>
-        <source>ajouter…</source>
-        <translation type="vanished">add…</translation>
+        <location filename="../qml/PageWindow.qml" line="352"/>
+        <source>Mot de passe</source>
+        <translation>Password</translation>
     </message>
     <message>
-        <source>Rien de ce nom dans la liste.</source>
-        <translation type="vanished">Nothing by that name in the list.</translation>
+        <location filename="../qml/PageWindow.qml" line="260"/>
+        <source>%1 — Lecteur</source>
+        <translation>%1 — Reader</translation>
     </message>
     <message>
-        <source>Choisir</source>
-        <translation type="vanished">Choose</translation>
+        <location filename="../qml/PageWindow.qml" line="260"/>
+        <source>Lecteur</source>
+        <translation>Reader</translation>
+    </message>
+    <message>
+        <location filename="../qml/PageWindow.qml" line="386"/>
+        <source>Menu du Lecteur</source>
+        <translation>Reader menu</translation>
+    </message>
+    <message>
+        <location filename="../qml/PageWindow.qml" line="419"/>
+        <source>+ Ouvrir un PDF</source>
+        <translation>+ Open a PDF</translation>
+    </message>
+    <message>
+        <location filename="../qml/PageWindow.qml" line="426"/>
+        <source>DOCUMENT</source>
+        <translation>DOCUMENT</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/PageWindow.qml" line="438"/>
+        <source>%n page(s)</source>
+        <translation>
+            <numerusform>%n page</numerusform>
+            <numerusform>%n pages</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/PageWindow.qml" line="439"/>
+        <source>Aucun fichier</source>
+        <translation>No file</translation>
+    </message>
+    <message>
+        <location filename="../qml/PageWindow.qml" line="446"/>
+        <source>Ajuster à la largeur</source>
+        <translation>Fit width</translation>
+    </message>
+    <message>
+        <location filename="../qml/PageWindow.qml" line="457"/>
+        <source>Page entière</source>
+        <translation>Whole page</translation>
+    </message>
+    <message>
+        <location filename="../qml/PageWindow.qml" line="468"/>
+        <source>Taille réelle</source>
+        <translation>Actual size</translation>
+    </message>
+    <message>
+        <location filename="../qml/PageWindow.qml" line="473"/>
+        <source>Pivoter d’un quart de tour</source>
+        <translation>Rotate a quarter turn</translation>
+    </message>
+    <message>
+        <location filename="../qml/PageWindow.qml" line="478"/>
+        <location filename="../qml/PageWindow.qml" line="579"/>
+        <source>Sélection de texte</source>
+        <translation>Text selection</translation>
+    </message>
+    <message>
+        <location filename="../qml/PageWindow.qml" line="488"/>
+        <source>Copier la sélection</source>
+        <translation>Copy selection</translation>
+    </message>
+    <message>
+        <location filename="../qml/PageWindow.qml" line="513"/>
+        <source>Panneau des pages (F9)</source>
+        <translation>Pages panel (F9)</translation>
+    </message>
+    <message>
+        <location filename="../qml/PageWindow.qml" line="528"/>
+        <source>Page courante</source>
+        <translation>Current page</translation>
+    </message>
+    <message>
+        <location filename="../qml/PageWindow.qml" line="547"/>
+        <source>Rechercher</source>
+        <translation>Search</translation>
+    </message>
+    <message>
+        <location filename="../qml/PageWindow.qml" line="548"/>
+        <source>Rechercher dans le document</source>
+        <translation>Search the document</translation>
+    </message>
+    <message>
+        <location filename="../qml/PageWindow.qml" line="564"/>
+        <source>Résultat précédent</source>
+        <translation>Previous result</translation>
+    </message>
+    <message>
+        <location filename="../qml/PageWindow.qml" line="570"/>
+        <source>Résultat suivant</source>
+        <translation>Next result</translation>
+    </message>
+    <message>
+        <location filename="../qml/PageWindow.qml" line="577"/>
+        <source>Sélection</source>
+        <translation>Selection</translation>
+    </message>
+    <message>
+        <location filename="../qml/PageWindow.qml" line="585"/>
+        <source>Réduire le zoom</source>
+        <translation>Zoom out</translation>
+    </message>
+    <message>
+        <location filename="../qml/PageWindow.qml" line="591"/>
+        <source>%1 %</source>
+        <translation>%1%</translation>
+    </message>
+    <message>
+        <location filename="../qml/PageWindow.qml" line="597"/>
+        <source>Agrandir le zoom</source>
+        <translation>Zoom in</translation>
+    </message>
+    <message>
+        <location filename="../qml/PageWindow.qml" line="601"/>
+        <source>Imprimer</source>
+        <translation>Print</translation>
+    </message>
+    <message>
+        <location filename="../qml/PageWindow.qml" line="707"/>
+        <source>Lecteur PDF</source>
+        <translation>PDF Viewer</translation>
+    </message>
+    <message>
+        <location filename="../qml/PageWindow.qml" line="737"/>
+        <source>Ce document est protégé.</source>
+        <translation>This document is protected.</translation>
+    </message>
+    <message>
+        <location filename="../qml/PageWindow.qml" line="738"/>
+        <source>Impossible d’ouvrir ce document.</source>
+        <translation>Could not open this document.</translation>
+    </message>
+    <message>
+        <location filename="../qml/PageWindow.qml" line="739"/>
+        <source>Vos documents, en toute simplicité.</source>
+        <translation>Your documents, made simple.</translation>
+    </message>
+    <message>
+        <location filename="../qml/PageWindow.qml" line="749"/>
+        <source>Ouvrez un PDF local pour commencer, ou déposez-le ici.</source>
+        <translation>Open a local PDF to begin, or drop it here.</translation>
+    </message>
+    <message>
+        <location filename="../qml/PageWindow.qml" line="754"/>
+        <source>Choisir un fichier</source>
+        <translation>Choose a file</translation>
+    </message>
+</context>
+<context>
+    <name>PdfOpenDialog</name>
+    <message>
+        <location filename="../qml/PdfOpenDialog.qml" line="20"/>
+        <source>Accueil</source>
+        <translation>Home</translation>
+    </message>
+    <message>
+        <location filename="../qml/PdfOpenDialog.qml" line="21"/>
+        <source>Bureau</source>
+        <translation>Desktop</translation>
+    </message>
+    <message>
+        <location filename="../qml/PdfOpenDialog.qml" line="22"/>
+        <source>Documents</source>
+        <translation>Documents</translation>
+    </message>
+    <message>
+        <location filename="../qml/PdfOpenDialog.qml" line="23"/>
+        <source>Téléchargements</source>
+        <translation>Downloads</translation>
+    </message>
+    <message>
+        <location filename="../qml/PdfOpenDialog.qml" line="25"/>
+        <source>Ordinateur</source>
+        <translation>Computer</translation>
+    </message>
+    <message>
+        <location filename="../qml/PdfOpenDialog.qml" line="55"/>
+        <source>Ouvrir un PDF</source>
+        <translation>Open a PDF</translation>
+    </message>
+    <message>
+        <location filename="../qml/PdfOpenDialog.qml" line="131"/>
+        <source>Dossier parent</source>
+        <translation>Parent folder</translation>
+    </message>
+    <message>
+        <location filename="../qml/PdfOpenDialog.qml" line="148"/>
+        <source>Filtrer</source>
+        <translation>Filter</translation>
+    </message>
+    <message>
+        <location filename="../qml/PdfOpenDialog.qml" line="149"/>
+        <source>Filtrer par nom</source>
+        <translation>Filter by name</translation>
+    </message>
+    <message>
+        <location filename="../qml/PdfOpenDialog.qml" line="230"/>
+        <source>Aucun dossier ni PDF ici</source>
+        <translation>No folders or PDFs here</translation>
+    </message>
+    <message>
+        <location filename="../qml/PdfOpenDialog.qml" line="249"/>
+        <source>Annuler</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <location filename="../qml/PdfOpenDialog.qml" line="254"/>
+        <source>Ouvrir</source>
+        <translation>Open</translation>
+    </message>
+</context>
+<context>
+    <name>PdfPrintDialog</name>
+    <message>
+        <location filename="../qml/PdfPrintDialog.qml" line="20"/>
+        <location filename="../qml/PdfPrintDialog.qml" line="105"/>
+        <source>Imprimer</source>
+        <translation>Print</translation>
+    </message>
+    <message>
+        <location filename="../qml/PdfPrintDialog.qml" line="43"/>
+        <source>Les documents protégés par mot de passe ne peuvent pas être imprimés.</source>
+        <translation>Password-protected documents cannot be printed.</translation>
+    </message>
+    <message>
+        <location filename="../qml/PdfPrintDialog.qml" line="44"/>
+        <source>Aucune imprimante. Ajoutez-en une dans Réglages → Imprimantes.</source>
+        <translation>No printer. Add one in Settings → Printers.</translation>
+    </message>
+    <message>
+        <location filename="../qml/PdfPrintDialog.qml" line="50"/>
+        <location filename="../qml/PdfPrintDialog.qml" line="59"/>
+        <source>Imprimante</source>
+        <translation>Printer</translation>
+    </message>
+    <message>
+        <location filename="../qml/PdfPrintDialog.qml" line="63"/>
+        <source>Copies</source>
+        <translation>Copies</translation>
+    </message>
+    <message>
+        <location filename="../qml/PdfPrintDialog.qml" line="72"/>
+        <source>Nombre de copies</source>
+        <translation>Number of copies</translation>
+    </message>
+    <message>
+        <location filename="../qml/PdfPrintDialog.qml" line="76"/>
+        <source>Pages (vide : toutes)</source>
+        <translation>Pages (empty: all)</translation>
+    </message>
+    <message>
+        <location filename="../qml/PdfPrintDialog.qml" line="85"/>
+        <source>Pages à imprimer</source>
+        <translation>Pages to print</translation>
+    </message>
+    <message>
+        <location filename="../qml/PdfPrintDialog.qml" line="100"/>
+        <source>Annuler</source>
+        <translation>Cancel</translation>
+    </message>
+</context>
+<context>
+    <name>PdfPrinter</name>
+    <message>
+        <location filename="../pdfprinter.cpp" line="41"/>
+        <source>Impression impossible.</source>
+        <translation>Printing failed.</translation>
+    </message>
+    <message>
+        <location filename="../pdfprinter.cpp" line="54"/>
+        <source>Document envoyé à l’imprimante.</source>
+        <translation>Document sent to the printer.</translation>
+    </message>
+    <message>
+        <location filename="../pdfprinter.cpp" line="62"/>
+        <source>La commande « lp » de CUPS est introuvable.</source>
+        <translation>The CUPS “lp” command was not found.</translation>
+    </message>
+</context>
+<context>
+    <name>PdfSidebar</name>
+    <message>
+        <location filename="../qml/PdfSidebar.qml" line="76"/>
+        <source>Page %1</source>
+        <translation>Page %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/PdfSidebar.qml" line="185"/>
+        <source>Ce document n’a pas de sommaire.</source>
+        <translation>This document has no outline.</translation>
+    </message>
+</context>
+<context>
+    <name>PhotoOpenDialog</name>
+    <message>
+        <location filename="../qml/PhotoOpenDialog.qml" line="20"/>
+        <source>Accueil</source>
+        <translation>Home</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhotoOpenDialog.qml" line="21"/>
+        <source>Bureau</source>
+        <translation>Desktop</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhotoOpenDialog.qml" line="22"/>
+        <source>Images</source>
+        <translation>Pictures</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhotoOpenDialog.qml" line="23"/>
+        <source>Documents</source>
+        <translation>Documents</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhotoOpenDialog.qml" line="24"/>
+        <source>Téléchargements</source>
+        <translation>Downloads</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhotoOpenDialog.qml" line="26"/>
+        <source>Ordinateur</source>
+        <translation>Computer</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhotoOpenDialog.qml" line="56"/>
+        <source>Ouvrir une image</source>
+        <translation>Open an Image</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhotoOpenDialog.qml" line="132"/>
+        <source>Dossier parent</source>
+        <translation>Parent folder</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhotoOpenDialog.qml" line="149"/>
+        <source>Filtrer</source>
+        <translation>Filter</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhotoOpenDialog.qml" line="150"/>
+        <source>Filtrer par nom</source>
+        <translation>Filter by name</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhotoOpenDialog.qml" line="249"/>
+        <source>Aucun dossier ni image ici</source>
+        <translation>No folders or images here</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhotoOpenDialog.qml" line="268"/>
+        <source>Annuler</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhotoOpenDialog.qml" line="273"/>
+        <source>Ouvrir</source>
+        <translation>Open</translation>
+    </message>
+</context>
+<context>
+    <name>ReaderWelcome</name>
+    <message>
+        <location filename="../qml/ReaderWelcome.qml" line="13"/>
+        <source>Lecteur</source>
+        <translation>Reader</translation>
+    </message>
+    <message>
+        <location filename="../qml/ReaderWelcome.qml" line="30"/>
+        <source>Ouvre une page, une image ou un film.</source>
+        <translation>Open a page, an image or a film.</translation>
+    </message>
+    <message>
+        <location filename="../qml/ReaderWelcome.qml" line="40"/>
+        <source>Ou dépose-la ici. Dans la ligne : « ouvre thèse ».</source>
+        <translation>Or drop it here. In the line: “open thesis”.</translation>
+    </message>
+    <message>
+        <location filename="../qml/ReaderWelcome.qml" line="48"/>
+        <source>ouvrir…</source>
+        <translation>open…</translation>
+    </message>
+    <message>
+        <location filename="../qml/ReaderWelcome.qml" line="61"/>
+        <source>Ouvrir</source>
+        <translation>Open</translation>
     </message>
 </context>
 <context>
     <name>main</name>
     <message>
-        <location filename="../main.cpp" line="27"/>
-        <source>Lecteur audio et vidéo de Nashi</source>
-        <translation>Nashi audio and video player</translation>
+        <location filename="../main.cpp" line="26"/>
+        <source>Lecteur</source>
+        <translation>Reader</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="30"/>
-        <source>Fichiers ou dossiers à lire.</source>
-        <translation>Files or folders to play.</translation>
+        <location filename="../main.cpp" line="29"/>
+        <source>Lecteur de Nashi : pages, images et films</source>
+        <translation>Nashi’s Reader: pages, images and films</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="30"/>
-        <source>[médias…]</source>
-        <translation>[media…]</translation>
+        <location filename="../main.cpp" line="32"/>
+        <source>Ce qu&apos;il faut ouvrir : PDF, images, audio, vidéo ou dossiers.</source>
+        <translation>What to open: PDFs, images, audio, video or folders.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="33"/>
+        <source>[fichiers…]</source>
+        <translation>[files…]</translation>
     </message>
 </context>
 </TS>

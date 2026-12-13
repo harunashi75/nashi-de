@@ -115,18 +115,18 @@ add_test(NAME fileactions COMMAND tst_fileactions)
 set_tests_properties(fileactions PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 90)
 
 add_executable(tst_pdffolder tst_pdffolder.cpp
-    ${PROJECT_SOURCE_DIR}/apps/pdf/pdffolder.cpp
-    ${PROJECT_SOURCE_DIR}/apps/pdf/pdffolder.h
+    ${PROJECT_SOURCE_DIR}/apps/reader/pdffolder.cpp
+    ${PROJECT_SOURCE_DIR}/apps/reader/pdffolder.h
 )
-target_include_directories(tst_pdffolder PRIVATE ${PROJECT_SOURCE_DIR}/apps/pdf)
+target_include_directories(tst_pdffolder PRIVATE ${PROJECT_SOURCE_DIR}/apps/reader)
 target_link_libraries(tst_pdffolder PRIVATE Qt6::Test Qt6::Qml)
 add_test(NAME pdffolder COMMAND tst_pdffolder)
 
 add_executable(tst_photofolder tst_photofolder.cpp
-    ${PROJECT_SOURCE_DIR}/apps/photos/photofolder.cpp
-    ${PROJECT_SOURCE_DIR}/apps/photos/photofolder.h
+    ${PROJECT_SOURCE_DIR}/apps/reader/photofolder.cpp
+    ${PROJECT_SOURCE_DIR}/apps/reader/photofolder.h
 )
-target_include_directories(tst_photofolder PRIVATE ${PROJECT_SOURCE_DIR}/apps/photos)
+target_include_directories(tst_photofolder PRIVATE ${PROJECT_SOURCE_DIR}/apps/reader)
 target_link_libraries(tst_photofolder PRIVATE Qt6::Test Qt6::Gui Qt6::Qml)
 add_test(NAME photofolder COMMAND tst_photofolder)
 
@@ -146,20 +146,20 @@ target_link_libraries(tst_notes PRIVATE nashi-notes-store Qt6::Test)
 add_test(NAME notes COMMAND tst_notes)
 
 add_executable(tst_mediafolder tst_mediafolder.cpp
-    ${PROJECT_SOURCE_DIR}/apps/media/mediafolder.cpp
-    ${PROJECT_SOURCE_DIR}/apps/media/mediafolder.h
-    ${PROJECT_SOURCE_DIR}/apps/media/subtitlefile.cpp
-    ${PROJECT_SOURCE_DIR}/apps/media/subtitlefile.h
+    ${PROJECT_SOURCE_DIR}/apps/reader/mediafolder.cpp
+    ${PROJECT_SOURCE_DIR}/apps/reader/mediafolder.h
+    ${PROJECT_SOURCE_DIR}/apps/reader/subtitlefile.cpp
+    ${PROJECT_SOURCE_DIR}/apps/reader/subtitlefile.h
 )
-target_include_directories(tst_mediafolder PRIVATE ${PROJECT_SOURCE_DIR}/apps/media)
+target_include_directories(tst_mediafolder PRIVATE ${PROJECT_SOURCE_DIR}/apps/reader)
 target_link_libraries(tst_mediafolder PRIVATE Qt6::Test Qt6::Qml)
 add_test(NAME mediafolder COMMAND tst_mediafolder)
 
 add_executable(tst_subtitlefile tst_subtitlefile.cpp
-    ${PROJECT_SOURCE_DIR}/apps/media/subtitlefile.cpp
-    ${PROJECT_SOURCE_DIR}/apps/media/subtitlefile.h
+    ${PROJECT_SOURCE_DIR}/apps/reader/subtitlefile.cpp
+    ${PROJECT_SOURCE_DIR}/apps/reader/subtitlefile.h
 )
-target_include_directories(tst_subtitlefile PRIVATE ${PROJECT_SOURCE_DIR}/apps/media)
+target_include_directories(tst_subtitlefile PRIVATE ${PROJECT_SOURCE_DIR}/apps/reader)
 target_link_libraries(tst_subtitlefile PRIVATE Qt6::Test Qt6::Qml)
 add_test(NAME subtitlefile COMMAND tst_subtitlefile)
 

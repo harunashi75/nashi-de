@@ -25,7 +25,7 @@ depends=(
   # Liste des mises à jour : checkupdates a besoin de fakeroot, qui n'est
   # qu'optionnel pour pacman-contrib
   pacman-contrib fakeroot
-  # Obligatoires : sans eux à la compilation, nashi-media et nashi-pdf
+  # Obligatoires : sans eux à la compilation, le Lecteur (nashi-reader)
   # disparaissent du paquet
   qt6-multimedia qt6-multimedia-ffmpeg qt6-webengine
 )

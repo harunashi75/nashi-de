@@ -6,6 +6,13 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Apps in Calme, step 4: one Reader.** PDF, Photos and Media are now a
+  single app, the Reader. Open a page, an image or a film, from Files, the
+  line or a drop, and the Reader picks the right surface for it: a page in
+  its own window, the images of a folder together, films joining the
+  playback already open. Opened with nothing (or with something it cannot
+  read), it shows one sentence and "open…". The old launchers and icons are
+  kept in `old/`.
 - **Apps in Calme, step 3: three apps disappear into the line.** The
   Calculator and the Monitor are no longer apps. The line already calculates
   ("12 × 4,5", Enter copies); "cpu", "memory", "the machine" or "slow" show a

@@ -431,7 +431,7 @@
   },
   {
    "kind": "system",
-   "pattern": "cpu|lent|lente|ram|memoire|processus"
+   "pattern": "cpu|lent|lente|ram|memoire|processus|processeur|(?:la )?machine|moniteur|temperature"
   },
   {
    "kind": "panel.bluetooth",

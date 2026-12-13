@@ -20,6 +20,8 @@ NWindow {
     property int startDelay: 0
     property bool background: false
     property bool backgroundCopy: false
+    // Avec la copie : garder aussi l'image dans Images (la ligne de Calme)
+    property bool backgroundKeep: false
     property bool backgroundNotify: true
     property string backgroundOutput: ""
     property int pendingMode: 0
@@ -61,9 +63,11 @@ NWindow {
     // Sans fenêtre (-b) : copier ou enregistrer, prévenir, puis quitter
     function finishInBackground() {
         if (backgroundCopy) {
+            const kept = backgroundKeep ? shot.save() : ""
             shot.copyAndHold()
             if (backgroundNotify)
-                shot.notify(qsTr("Capture copiée"), sizeText())
+                shot.notify(kept !== "" ? qsTr("Capture copiée, et gardée dans Images.") : qsTr("Capture copiée"),
+                            kept !== "" ? kept : sizeText())
             return // reste actif tant que l'image est dans le presse-papiers
         }
         let path = backgroundOutput
@@ -256,15 +260,15 @@ NWindow {
             y: 60
             width: hint.implicitWidth + 32
             height: hint.implicitHeight + 18
-            radius: height / 2
-            color: "#dd110f19"
+            radius: 8
+            color: "#ee131314"
 
             Text {
                 id: hint
 
                 anchors.centerIn: parent
-                text: qsTr("Glissez pour choisir la zone · Entrée : tout l’écran · Échap : annuler")
-                color: "#eeeeee"
+                text: qsTr("Glisse sur une zone · Entrée pour tout l’écran · Échap")
+                color: "#ecebe8"
                 font.pixelSize: Theme.fontBody
             }
         }

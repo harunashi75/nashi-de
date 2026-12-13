@@ -1,5 +1,7 @@
 [Desktop Entry]
 Type=Application
+# Calme : plus une application, un outil de la ligne (« capture », « capture zone »)
+NoDisplay=true
 Name=Nashi Shot
 GenericName=Screenshot
 GenericName[fr]=Capture d'écran
@@ -17,14 +19,14 @@ Actions=Region;ActiveWindow;FullScreen;
 [Desktop Action Region]
 Name=Capture an Area
 Name[fr]=Capturer une zone
-Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-shot -r
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-shot -b -c -k -r
 
 [Desktop Action ActiveWindow]
 Name=Capture the Active Window
 Name[fr]=Capturer la fenêtre active
-Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-shot -a
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-shot -b -c -k -a
 
 [Desktop Action FullScreen]
 Name=Capture the Whole Screen
 Name[fr]=Capturer tout l'écran
-Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-shot -f
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-shot -b -c -k -f

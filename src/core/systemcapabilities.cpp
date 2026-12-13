@@ -482,14 +482,17 @@ ActionResult SystemCapabilities::apps(const Intent &intent)
 ActionResult SystemCapabilities::capture(const Intent &intent)
 {
     const QString value = intent.value;
-    const QStringList arguments = value == "region"_L1 ? QStringList { u"-r"_s }
-        : value == "window"_L1 ? QStringList { u"-u"_s } : QStringList { u"-b"_s, u"-f"_s };
+    // Calme : sans fenêtre ; l'image est copiée et gardée dans Images
+    const QStringList common { u"-b"_s, u"-c"_s, u"-k"_s };
+    const QStringList arguments = common + (value == "region"_L1 ? QStringList { u"-r"_s }
+        : value == "window"_L1 ? QStringList { u"-u"_s } : QStringList { u"-f"_s });
     const QString shot = QStandardPaths::findExecutable(u"nashi-shot"_s);
     if (shot.isEmpty())
         return failure(tr("Nashi Capture est introuvable."));
     // Laisse la barre se refermer : elle ne doit pas être dans l'image
     QTimer::singleShot(450, [shot, arguments] { QProcess::startDetached(shot, arguments); });
-    return { tr("Capture lancée."), {}, true };
+    return { value == "region"_L1 ? tr("Glisse sur une zone.") : value == "window"_L1 ? tr("Clique sur une fenêtre.")
+                                   : tr("Je capture l’écran."), {}, true };
 }
 
 namespace {

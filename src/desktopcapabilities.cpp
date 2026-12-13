@@ -3,6 +3,8 @@
 #include "applauncher.h"
 #include "controls/appremote.h"
 #include "controls/busyprocess.h"
+#include "core/controls.h"
+#include "systemstats.h"
 #include "homeinfo.h"
 #include "eventstore.h"
 #include "launchersearch.h"
@@ -65,6 +67,7 @@ bool DesktopCapabilities::isArchive(const QString &name)
 
 void DesktopCapabilities::registerIn(NashiCore &core)
 {
+    m_core = &core;
     Capability agenda;
     agenda.id = u"desktop.agenda"_s;
     agenda.title = tr("Agenda");
@@ -80,7 +83,31 @@ void DesktopCapabilities::registerIn(NashiCore &core)
     system.kinds = { u"system"_s };
     system.run = [this](const Intent &intent) { return runSystem(intent); };
     system.answer = [this](const Intent &intent) { return answerSystem(intent); };
+    // « cpu », « mémoire », « la machine » : un contrôle éphémère qui
+    // remplace Nashi Monitor (design/calme/apps.html)
+    system.controls = { { u"machine"_s, tr("La machine"), {} } };
+    system.control = [this](const QString &name) {
+        return name == "machine"_L1 ? machineParts() : QVariantList {};
+    };
+    // Mesurer seulement le temps qu'il est montré
+    system.prepare = [this](const Intent &intent) {
+        if (intent.kind != "control"_L1 || intent.value != "machine"_L1)
+            return;
+        m_sources.busy->setActive(true);
+        if (m_sources.stats)
+            m_sources.stats->setActive(true);
+        m_measuring.start();
+    };
     core.add(system);
+    m_measuring.setSingleShot(true);
+    m_measuring.setInterval(12000);
+    QObject::connect(&m_measuring, &QTimer::timeout, m_sources.busy, [this] {
+        m_sources.busy->setActive(false);
+        if (m_sources.stats)
+            m_sources.stats->setActive(false);
+    });
+    if (m_sources.stats)
+        core.watch(m_sources.stats, &SystemStats::updated);
 
     // Terminer un processus demande toujours un oui
     Capability process;
@@ -397,22 +424,50 @@ ActionResult DesktopCapabilities::runAgenda(const Intent &intent)
 
 QVariantList DesktopCapabilities::answerSystem(const Intent &) const
 {
-    const BusyProcess &busy = *m_sources.busy;
-    if (busy.name().isEmpty())
-        return { row(u"app-monitor"_s, tr("Mesure en cours…"), tr("Système")) };
-    QVariantList rows { row(u"app-monitor"_s,
-                            tr("%1 utilise le plus : %2 %").arg(busy.name()).arg(qRound(busy.cpu())),
-                            tr("Ouvrir le Moniteur"), u"app.id"_s, u"org.nashi.Monitor"_s) };
-    if (busy.canTerminate())
-        rows.append(row(u"action-warning"_s, tr("Terminer %1").arg(busy.name()), tr("Système"), u"process.terminate"_s));
-    return rows;
+    // Une seule ligne : elle ouvre le contrôle « la machine »
+    return m_core->answers(u"control"_s, u"machine"_s);
 }
 
-ActionResult DesktopCapabilities::runSystem(const Intent &intent)
+QVariantList DesktopCapabilities::machineParts() const
 {
-    // Pour Airi : seulement le titre du premier résultat
-    const QVariantList rows = answerSystem(intent);
-    return describe(rows.mid(0, 1));
+    using namespace Core::Controls;
+    const QLocale locale;
+    const BusyProcess &busy = *m_sources.busy;
+    const SystemStats *stats = m_sources.stats;
+    const bool measured = !busy.name().isEmpty();
+
+    // Un mot pour l'ensemble (« calme », « occupée »), puis quelques lignes ;
+    // « ferme » arrête le plus gourmand, après un oui
+    const double cpu = stats ? stats->cpu() : busy.cpu();
+    const QString mood = !measured ? tr("je mesure…") : cpu < 25 ? tr("calme") : cpu < 70 ? tr("occupée") : tr("à fond");
+    QVariantList actions;
+    if (measured && busy.canTerminate())
+        actions.append(action(tr("ferme %1").arg(busy.name()), u"process.terminate"_s));
+    QVariantList parts { info(u"state"_s, tr("La machine"), mood, actions) };
+    if (!measured)
+        return parts;
+
+    // Des valeurs à lire, pas des liens : rien ne se passe au clic
+    QVariantList rows;
+    const double giga = 1024.0 * 1024 * 1024;
+    if (stats) {
+        rows.append(item(tr("processeur"), tr("%1 %").arg(qRound(stats->cpu())), {}, {}, true));
+        if (stats->memoryTotal() > 0)
+            rows.append(item(tr("mémoire"), tr("%1 sur %2 Go")
+                .arg(locale.toString(stats->memoryUsed() / giga, 'f', 1), locale.toString(qRound(stats->memoryTotal() / giga))),
+                {}, {}, true));
+    }
+    rows.append(item(tr("le plus gourmand"), tr("%1 · %2 %").arg(busy.name()).arg(qRound(busy.cpu())), {}, {}, true));
+    if (stats && stats->gpuTemperature() > 0)
+        rows.append(item(tr("température"), tr("%1 °C").arg(qRound(stats->gpuTemperature())), {}, {}, true));
+    parts.append(list(u"details"_s, {}, rows));
+    return parts;
+}
+
+ActionResult DesktopCapabilities::runSystem(const Intent &)
+{
+    // Demandé à Airi : le contrôle apparaît, et elle le dit
+    return m_core->execute({ u"control"_s, u"machine"_s }, true);
 }
 
 QVariantList DesktopCapabilities::answerPdf(const Intent &intent) const

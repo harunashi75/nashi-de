@@ -410,12 +410,6 @@ Item {
         }
     }
 
-    // Mesure du processeur seulement pendant la réponse « cpu »
-    Binding {
-        target: BusyProcess
-        property: "active"
-        value: launcherRoot.visible && launcherRoot.intent !== null && launcherRoot.intent.kind === "system"
-    }
 
     function copyCalculation() {
         // Copie sans espaces de milliers, avec la virgule décimale

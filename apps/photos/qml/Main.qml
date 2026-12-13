@@ -330,7 +330,7 @@ NWindow {
                 NIcon {
                     anchors.horizontalCenter: parent.horizontalCenter
                     source: "qrc:/qt/qml/NashiKit/icons/app-photos.svg"
-                    tint: "#c5b5ff"
+                    tint: Theme.accentColor
                     size: 64
                 }
                 Text {

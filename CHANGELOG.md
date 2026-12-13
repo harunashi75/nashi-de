@@ -6,6 +6,14 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Apps in Calme, step 3: three apps disappear into the line.** The
+  Calculator and the Monitor are no longer apps. The line already calculates
+  ("12 × 4,5", Enter copies); "cpu", "memory", "the machine" or "slow" show a
+  short-lived control: one word for the whole ("calm", "busy"), the
+  processor, the memory, the hungriest program with "close" (after a yes) and
+  the temperature, measured only while it is shown. Screenshots never open a
+  window any more: "capture", "capture area", "capture window" and the Print
+  keys copy the image and keep it in Pictures, and Airi says so.
 - **Apps in Calme, step 2: switching and other apps' windows.** Alt+Tab is
   now "Switch": the screen dims and the open windows are a short list of
   words in the middle (the thing on the left, its app on the right, pale),

@@ -4,6 +4,7 @@
 
 #include <QCoreApplication>
 #include <QDate>
+#include <QTimer>
 
 class AppLauncher;
 class AppRemote;
@@ -11,6 +12,7 @@ class BusyProcess;
 class HomeInfo;
 class LauncherSearch;
 class NoteStore;
+class SystemStats;
 
 // Les capacités qui dépendent d'objets du bureau lui-même : l'agenda, le
 // processus le plus gourmand, le PDF ouvert, les archives trouvées. Le reste
@@ -24,6 +26,8 @@ public:
         AppLauncher *launcher = nullptr;
         AppRemote *pdf = nullptr;
         BusyProcess *busy = nullptr;
+        // Processeur, mémoire, température : le contrôle « la machine »
+        SystemStats *stats = nullptr;
         HomeInfo *home = nullptr;
         LauncherSearch *search = nullptr;
         NoteStore *notes = nullptr;
@@ -47,6 +51,7 @@ public:
 private:
     QVariantList answerAgenda(const Intent &intent) const;
     QVariantList answerSystem(const Intent &intent) const;
+    QVariantList machineParts() const;
     QVariantList answerPdf(const Intent &intent) const;
     QVariantList answerExtract(const Intent &intent) const;
     ActionResult runAgenda(const Intent &intent);
@@ -61,4 +66,7 @@ private:
     ActionResult runPhotos(const Intent &intent);
 
     Sources m_sources;
+    Core::NashiCore *m_core = nullptr;
+    // Arrête la mesure quand le contrôle « la machine » a disparu
+    QTimer m_measuring;
 };

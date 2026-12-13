@@ -33,10 +33,11 @@ int main(int argc, char *argv[])
     const QCommandLineOption region({ "r", "region" }, QCoreApplication::translate("main", "Capturer une zone."));
     const QCommandLineOption background({ "b", "background" }, QCoreApplication::translate("main", "Enregistrer sans ouvrir la fenêtre."));
     const QCommandLineOption copy({ "c", "clipboard" }, QCoreApplication::translate("main", "Avec -b : copier au lieu d'enregistrer."));
+    const QCommandLineOption keep({ "k", "keep" }, QCoreApplication::translate("main", "Avec -c : garder aussi l'image dans Images."));
     const QCommandLineOption quiet({ "n", "nonotify" }, QCoreApplication::translate("main", "Avec -b : sans notification."));
     const QCommandLineOption output({ "o", "output" }, QCoreApplication::translate("main", "Avec -b : fichier de sortie."), QCoreApplication::translate("main", "fichier"));
     const QCommandLineOption delay({ "d", "delay" }, QCoreApplication::translate("main", "Délai avant la capture, en millisecondes."), "ms");
-    parser.addOptions({ full, monitor, active, pick, region, background, copy, quiet, output, delay });
+    parser.addOptions({ full, monitor, active, pick, region, background, copy, keep, quiet, output, delay });
     parser.process(app);
 
     // Ordre du menu « Que capturer » ; -1 : ouvrir sans capturer
@@ -60,6 +61,7 @@ int main(int argc, char *argv[])
         { "startDelay", qBound(0, parser.value(delay).toInt(), 60000) },
         { "background", inBackground },
         { "backgroundCopy", parser.isSet(copy) },
+        { "backgroundKeep", parser.isSet(keep) },
         { "backgroundNotify", !parser.isSet(quiet) },
         { "backgroundOutput", parser.isSet(output)
                 ? QDir::current().absoluteFilePath(parser.value(output)) : QString() },

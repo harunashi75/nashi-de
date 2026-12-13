@@ -282,6 +282,7 @@ int main(int argc, char *argv[])
         .launcher = &appLauncher,
         .pdf = &appRemote,
         .busy = &busyProcess,
+        .stats = &systemStats,
         .home = &homeInfo,
         .search = &launcherSearch,
         .notes = &noteStore,

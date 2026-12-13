@@ -248,13 +248,16 @@ void ShortcutManager::registerScreenshotActions()
         QStringList arguments;
     };
     const Action actions[] = {
-        {"screenshot", tr("Capturer l’écran"), {QKeySequence(Qt::Key_Print)}, {QStringLiteral("-f")}},
+        // Calme : jamais de fenêtre ; copiée et gardée dans Images
+        {"screenshot", tr("Capturer l’écran"), {QKeySequence(Qt::Key_Print)},
+            {QStringLiteral("-b"), QStringLiteral("-c"), QStringLiteral("-k"), QStringLiteral("-f")}},
         {"screenshot-region", tr("Capturer une zone"),
             {QKeySequence(Qt::MetaModifier | Qt::ShiftModifier | Qt::Key_S),
                 QKeySequence(Qt::MetaModifier | Qt::ShiftModifier | Qt::Key_Print)},
-            {QStringLiteral("-r")}},
+            {QStringLiteral("-b"), QStringLiteral("-c"), QStringLiteral("-k"), QStringLiteral("-r")}},
         {"screenshot-window", tr("Capturer la fenêtre active"),
-            {QKeySequence(Qt::MetaModifier | Qt::Key_Print)}, {QStringLiteral("-a")}},
+            {QKeySequence(Qt::MetaModifier | Qt::Key_Print)},
+            {QStringLiteral("-b"), QStringLiteral("-c"), QStringLiteral("-k"), QStringLiteral("-a")}},
         {"screenshot-save", tr("Enregistrer l’écran sans ouvrir de fenêtre"),
             {QKeySequence(Qt::ShiftModifier | Qt::Key_Print)}, {QStringLiteral("-f"), QStringLiteral("-b")}},
     };

@@ -197,11 +197,10 @@ void AppLauncher::capture(const QString &mode)
         qWarning() << "Nashi: nashi-shot introuvable";
         return;
     }
-    // Enregistré sans fenêtre pour tout l'écran ; zone et fenêtre
-    // demandent un choix, donc l'application s'ouvre
-    QStringList arguments = mode == QStringLiteral("region") ? QStringList { QStringLiteral("-r") }
-        : mode == QStringLiteral("window") ? QStringList { QStringLiteral("-u") }
-        : QStringList { QStringLiteral("-b"), QStringLiteral("-f") };
+    // Calme : jamais de fenêtre ; copiée et gardée dans Images
+    QStringList arguments { QStringLiteral("-b"), QStringLiteral("-c"), QStringLiteral("-k") };
+    arguments << (mode == QStringLiteral("region") ? QStringLiteral("-r")
+        : mode == QStringLiteral("window") ? QStringLiteral("-u") : QStringLiteral("-f"));
     // Laisse la barre se refermer : elle ne doit pas être dans l'image
     QTimer::singleShot(450, this, [program, arguments] { QProcess::startDetached(program, arguments); });
 }

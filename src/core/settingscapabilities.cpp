@@ -42,8 +42,8 @@ constexpr int DiscoveryTime = 30 * 1000;
 const QHash<QString, QString> &accentColors()
 {
     static const QHash<QString, QString> colors {
-        { u"lilac"_s, u"#c5b5ff"_s }, { u"mint"_s, u"#a8e6c4"_s }, { u"rose"_s, u"#ffb5c7"_s },
-        { u"sky"_s, u"#a9d4ff"_s }, { u"sun"_s, u"#f6d08b"_s },
+        { u"lilac"_s, u"#b7a8ff"_s }, { u"mint"_s, u"#8fd3c1"_s }, { u"rose"_s, u"#f0a3a3"_s },
+        { u"sky"_s, u"#9cc3f5"_s }, { u"sun"_s, u"#e6b980"_s },
     };
     return colors;
 }
@@ -273,7 +273,7 @@ QVariantMap SystemCapabilities::accentPart() const
     QVariantList options;
     for (const QString &palette : theme->palettes())
         options.append(Core::Controls::option(names.value(palette, palette), u"accent"_s, palette,
-                                        theme->palette() == palette, accentColors().value(palette, u"#c5b5ff"_s)));
+                                        theme->palette() == palette, accentColors().value(palette, u"#b7a8ff"_s)));
     return Core::Controls::choice(u"accent"_s, tr("couleur"), options);
 }
 

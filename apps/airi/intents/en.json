@@ -378,7 +378,7 @@
   },
   {
    "kind": "system",
-   "pattern": "memory|process|slow"
+   "pattern": "cpu|ram|memory|process|slow|processor|(?:the )?machine|monitor|temperature"
   },
   {
    "kind": "panel.bluetooth",

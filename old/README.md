@@ -46,3 +46,15 @@ Le 2026-12-13, les applications sont passées en Calme (maquette
 | `apps/*/qml/OrbitView.qml` | La scène Orbite de chaque app (lunes, bulles, trous noirs) et son bouton « Vue classique » | La vue d'origine de l'app, repeinte en papier et encre |
 | `apps/settings/qml/Orbit*.qml` | L'accueil des Réglages en astres et constellations | La liste de tous les réglages, avec sa recherche |
 | `kit/NSky.qml`, `NScene`, `NOrb`, `NHold`, `NHole`, `NAstre`, `NHalo`, `NNight`, `NPowerHole`, `NPasswordOrbit`, `NWallpaper`, `NViewButton` | Le ciel étoilé derrière chaque fenêtre et les briques d'Orbite | Une fenêtre de papier : le titre seul, centré ; « réduire · agrandir · fermer » au survol |
+
+Étape 3 : trois applications disparaissent dans la ligne.
+
+| Ici | Ce que c'était | Ce qui le remplace |
+|---|---|---|
+| `apps/calculator/` | Nashi Calculator, son clavier et son historique | La ligne calcule (« 12 × 4,5 », Entrée copie) |
+| `apps/monitor/` (sauf la lecture de /proc, restée dans `apps/monitor`) | Nashi Monitor : graphiques, détails, liste des processus | « cpu », « mémoire », « la machine » : un contrôle éphémère, le plus gourmand et « ferme » |
+| `tests/tst_calculator.cpp` | Les tests de la calculatrice | Ceux du calcul de la ligne (`tst_launchersearch`) |
+
+Nashi Shot reste, mais n'est plus une application (`NoDisplay`) : la ligne
+et les touches Impr l'appellent sans fenêtre, l'image est copiée et gardée
+dans Images.

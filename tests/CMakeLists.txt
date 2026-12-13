@@ -486,9 +486,9 @@ target_compile_definitions(tst_askbar PRIVATE QUICK_TEST_SOURCE_DIR="${CMAKE_CUR
 add_test(NAME askbar COMMAND tst_askbar)
 set_tests_properties(askbar PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_CONTROLS_STYLE=Basic" TIMEOUT 120)
 
-add_executable(tst_starfield tst_starfield.cpp
-    ${PROJECT_SOURCE_DIR}/src/starfield.h ${PROJECT_SOURCE_DIR}/src/starfield.cpp)
-target_include_directories(tst_starfield PRIVATE ${PROJECT_SOURCE_DIR}/src)
-target_link_libraries(tst_starfield PRIVATE Qt6::Quick Qt6::Test)
-add_test(NAME starfield COMMAND tst_starfield)
-set_tests_properties(starfield PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(tst_aura tst_aura.cpp
+    ${PROJECT_SOURCE_DIR}/src/aura.h ${PROJECT_SOURCE_DIR}/src/aura.cpp)
+target_include_directories(tst_aura PRIVATE ${PROJECT_SOURCE_DIR}/src)
+target_link_libraries(tst_aura PRIVATE Qt6::Quick Qt6::Test)
+add_test(NAME aura COMMAND tst_aura)
+set_tests_properties(aura PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

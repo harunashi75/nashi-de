@@ -4,7 +4,7 @@ import NashiKit
 
 // Calme, au repos : l'heure, la date, et une seule ligne pour ce qui compte
 // maintenant (une notification, sinon le prochain rendez-vous). Rien d'autre.
-// Ce qu'on tape ici va à la ligne d'intention.
+// Ce qu'on tape ici va à la ligne d'intention. Derrière, Nashi Aura respire.
 Item {
     id: rest
 
@@ -15,6 +15,10 @@ Item {
 
     // Faux sur les écrans secondaires : seulement le fond
     property bool showContent: true
+    // L'écran de ce fond : ses fenêtres ouvertes font la concentration
+    property string screenName: ""
+    // Ce que fait le shell : « listening », « executing », « activity », ou « rest »
+    property string shellMood: "rest"
     property date now: new Date()
 
     readonly property var unread: NotificationManager.notifications.filter(n => !n.read)
@@ -53,6 +57,42 @@ Item {
         return parts.join(" · ")
     }
 
+    // ============================================================
+    // Nashi Aura
+    // ============================================================
+
+    // Une fenêtre ouverte sur cet écran : on travaille, l'aura se tait
+    readonly property bool working: TaskManager.windows.some(window => !window.minimized
+        && (rest.screenName === "" || window.screen === rest.screenName))
+    property bool night: false
+    readonly property string auraMood: IdleWatch.idle ? "ambient"
+        : shellMood !== "rest" ? shellMood
+        : working || ThemeManager.doNotDisturb ? "focus"
+        : "rest"
+
+    // Une notification : une petite pulsation là où elle s'écrit
+    function notify() {
+        if (ThemeManager.doNotDisturb)
+            return
+        const at = rest.showContent && nowLine.text !== ""
+            ? nowLine.mapToItem(rest, nowLine.width / 2, nowLine.height / 2)
+            : Qt.point(rest.width / 2, rest.height - Calme.lineBottom - 20)
+        aura.pulse(at.x / rest.width, at.y / rest.height)
+    }
+
+    function updateNight() {
+        const hour = new Date().getHours()
+        night = hour >= 22 || hour < 6
+    }
+
+    Timer {
+        interval: 60000
+        running: true
+        repeat: true
+        triggeredOnStart: true
+        onTriggered: rest.updateNight()
+    }
+
     focus: true
     Keys.onPressed: event => {
         const shortcut = event.modifiers & (Qt.ControlModifier | Qt.MetaModifier | Qt.AltModifier)
@@ -71,10 +111,16 @@ Item {
         onTriggered: rest.now = new Date()
     }
 
-    Rectangle {
+    Aura {
+        id: aura
+
         anchors.fill: parent
-        color: Calme.bg
-        Behavior on color { ColorAnimation { duration: Calme.slow } }
+        mood: rest.auraMood
+        night: rest.night
+        light: !Calme.dark
+        accent: Theme.accentColor
+        background: Calme.bg
+        still: Theme.reduceMotion
     }
 
     Column {

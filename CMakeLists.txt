@@ -32,6 +32,7 @@ find_package(KF6KIO REQUIRED)
 find_package(KF6GlobalAccel REQUIRED)
 find_package(KF6GuiAddons REQUIRED)
 find_package(KF6Screen REQUIRED)
+find_package(KF6IdleTime REQUIRED)
 
 # Dock, panneaux et lanceur : module QML org.kde.layershell, chargé
 # seulement au lancement. Cherché ici pour qu'un oubli bloque la
@@ -261,8 +262,10 @@ qt_add_executable(nashi-desktop
     src/qmlsingletons.h
     src/windowmask.h
 
-    src/starfield.h
-    src/starfield.cpp
+    src/aura.h
+    src/aura.cpp
+    src/idlewatch.h
+    src/idlewatch.cpp
 
     src/appfiltermodel.h
     src/appfiltermodel.cpp
@@ -362,6 +365,7 @@ target_link_libraries(nashi-desktop
         KF6::GlobalAccel
         KF6::GuiAddons
         KF6::Screen
+        KF6::IdleTime
 )
 
 # Catalogue du shell : interface, contrôles système et statistiques

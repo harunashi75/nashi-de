@@ -32,5 +32,6 @@ Window {
     RestScreen {
         anchors.fill: parent
         showContent: false
+        screenName: background.screenInfo ? background.screenInfo.name : ""
     }
 }

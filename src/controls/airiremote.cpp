@@ -13,11 +13,12 @@ AiriRemote::AiriRemote(QObject *parent)
 {
 }
 
-void AiriRemote::set(const QString &asked, const QString &reply, bool awaiting)
+void AiriRemote::set(const QString &asked, const QString &reply, bool awaiting, bool thinking)
 {
     m_asked = asked;
     m_reply = reply;
     m_awaiting = awaiting;
+    m_thinking = thinking;
     emit changed();
 }
 
@@ -30,7 +31,7 @@ void AiriRemote::clear()
 void AiriRemote::ask(const QString &text)
 {
     const quint64 generation = ++m_generation;
-    set(text, tr("Airi réfléchit…"), false);
+    set(text, tr("Airi réfléchit…"), false, true);
 
     auto message = QDBusMessage::createMethodCall(u"org.nashi.Airi"_s, u"/org/nashi/Airi"_s,
         u"org.nashi.Airi"_s, u"Ask"_s);

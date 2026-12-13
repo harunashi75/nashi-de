@@ -6,6 +6,18 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Nashi Aura.** The rest screen's background now breathes: a few soft
+  veils of light in the accent colour, painted tiny and enlarged so they
+  stay gentle. At rest it breathes slowly; an ephemeral control makes it
+  fade behind; with a window open on the screen it becomes almost
+  invisible; while you write in the line the light rises toward it, and
+  while Airi works light ripples leave the line; a notification is a small
+  pulse where it is written. From 22:00 to 6:00 its colours deepen and it
+  slows down, and after ten minutes without touching the computer the
+  ambient life comes back little by little. It follows the accent colour
+  and light mode, and stands still when animations are turned off. The
+  last pieces of Nashi Flow (its star field) move to `old/`. Needs
+  `kidletime`.
 - **Calme, the Terminal's menus.** The "menu" word and the right-click open
   the same quiet panel: what it is about in small pale type ("this
   terminal", "the selection"), then lowercase verbs, pale until hovered,

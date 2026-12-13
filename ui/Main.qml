@@ -75,7 +75,11 @@ Window {
         LayerShell.Window.KeyboardInteractivityOnDemand
 
     RestScreen {
+        id: rest
+
         anchors.fill: parent
+        screenName: rootWindow.primaryScreen ? rootWindow.primaryScreen.name : ""
+        shellMood: rootWindow.auraMood
 
         onAskTyped: text => ask.type(text)
         onAskRequested: text => ask.open(text)
@@ -110,6 +114,18 @@ Window {
         failed: failedTimer.running
     }
 
+    // Nashi Aura : Airi écoute pendant qu'on écrit dans la ligne, exécute
+    // pendant qu'elle travaille ; une surface éphémère la fait s'effacer
+    readonly property string auraMood: AiriRemote.thinking || executingTimer.running ? "executing"
+        : ask.opened ? "listening"
+        : ephemeral.shown || journalScreen.shown ? "activity"
+        : "rest"
+
+    Timer {
+        id: executingTimer
+        interval: 2400
+    }
+
     // Airi se réjouit d'une action réussie, s'éteint un instant sur un échec
     Timer {
         id: pleasedTimer
@@ -127,6 +143,7 @@ Window {
         target: NashiCore
 
         function onResponded(kind, ok, message) {
+            executingTimer.restart()
             if (ok)
                 pleasedTimer.restart()
             else
@@ -165,6 +182,7 @@ Window {
         target: NotificationManager
 
         function onNotificationAdded(notification) {
+            rest.notify()
             if (notification && notification.urgency === 2 && !ThemeManager.doNotDisturb)
                 ask.say((notification.summary || notification.appName)
                     + (notification.body ? " · " + notification.body : ""), true)

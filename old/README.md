@@ -88,3 +88,10 @@ chose ici.
 | Ici | Ce que c'était | Ce qui le remplace |
 |---|---|---|
 | `apps/settings/qml/Constellation.qml`, `NavItem.qml` | L'accueil des Réglages en constellations : une étoile ronde par page, reliées par des traits | Une rangée par page : son nom, ce qu'on y règle en pâle ; taper filtre |
+
+Puis Nashi Aura a remplacé ce qui restait de Nashi Flow (maquette
+`design/calme/aura.html`) :
+
+| Ici | Ce que c'était | Ce qui le remplace |
+|---|---|---|
+| `src/starfield.*`, `tests/tst_starfield.cpp` | Les étoiles de Nashi Flow, encore compilées sans être affichées | Nashi Aura (`src/aura.*`) : une lumière qui respire au fond de l'écran de repos |

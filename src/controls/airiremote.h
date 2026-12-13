@@ -13,6 +13,8 @@ class AiriRemote : public QObject
     Q_PROPERTY(QString reply READ reply NOTIFY changed)
     // Airi attend un « oui » ou un choix
     Q_PROPERTY(bool awaiting READ awaiting NOTIFY changed)
+    // Une demande est partie et Airi n'a pas encore répondu (Nashi Aura ondule)
+    Q_PROPERTY(bool thinking READ thinking NOTIFY changed)
 
 public:
     explicit AiriRemote(QObject *parent = nullptr);
@@ -20,6 +22,7 @@ public:
     QString asked() const { return m_asked; }
     QString reply() const { return m_reply; }
     bool awaiting() const { return m_awaiting; }
+    bool thinking() const { return m_thinking; }
 
     Q_INVOKABLE void ask(const QString &text);
     Q_INVOKABLE void clear();
@@ -30,10 +33,11 @@ signals:
     void opened();
 
 private:
-    void set(const QString &asked, const QString &reply, bool awaiting);
+    void set(const QString &asked, const QString &reply, bool awaiting, bool thinking = false);
 
     QString m_asked;
     QString m_reply;
     bool m_awaiting = false;
+    bool m_thinking = false;
     quint64 m_generation = 0;
 };

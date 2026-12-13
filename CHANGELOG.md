@@ -6,6 +6,16 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Apps in Calme, step 6: the Web.** The floating buttons over the page are
+  gone. At the top, in the middle, a pale line says where you are
+  ("youtube.com · the title"); touch it, or press Ctrl+L, and it becomes the
+  address, which you replace with an address, a site name or a search. A
+  thin lilac line shows loading. Right-click names what you touched ("this
+  link", the selected sentence, "this image", the site) then gives its verbs:
+  open, open beside, copy the link; copy, search; copy or save the image;
+  back, reload, copy the address. Ctrl+F finds in the page from a line at the
+  bottom. A pale "downloading" appears at the top right while a download
+  runs. Back, forward, zoom and full screen are under "menu".
 - **Apps in Calme, step 5: Places.** Files, Archive, Disks and USB Key are now
   one app, Places. Your folders, archives, keys and disks are all places: a
   large trail of where you are, one sentence, then rows with the name on the

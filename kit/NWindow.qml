@@ -33,6 +33,11 @@ Window {
     // Éléments en plus dans la barre, avant les boutons
     property alias headerItems: extraRow.data
 
+    // À la place du titre centré, si l'app en veut un à elle (l'adresse du
+    // Web, le fichier de l'Éditeur). Il reçoit la largeur libre au centre.
+    property Component titleComponent: null
+    readonly property real titleRoom: width - 2 * (windowWords.width + extraRow.width + 40)
+
     readonly property bool maximized:
         visibility === Window.Maximized
         || visibility === Window.FullScreen
@@ -155,9 +160,18 @@ Window {
             HoverHandler { id: headerHover }
 
             // Calme : le titre, centré et discret ; ni icône ni boutons ronds
+            Loader {
+                anchors.centerIn: parent
+                width: Math.max(0, win.titleRoom)
+                height: parent.height
+                active: win.titleComponent !== null
+                sourceComponent: win.titleComponent
+            }
+
             Text {
                 anchors.centerIn: parent
-                width: Math.min(implicitWidth, parent.width - 2 * (windowWords.width + extraRow.width + 40))
+                visible: win.titleComponent === null
+                width: Math.min(implicitWidth, win.titleRoom)
 
                 text: win.title
                 textFormat: Text.PlainText

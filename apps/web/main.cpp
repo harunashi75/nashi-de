@@ -89,6 +89,7 @@ int main(int argc, char *argv[])
 
     QQmlApplicationEngine engine;
     PageManager pages(&engine, profile);
+    pages.watchDownloads(&downloads);
     if (!pages.publish()) {
         qWarning("Nashi Web : service D-Bus indisponible.");
         return EXIT_FAILURE;

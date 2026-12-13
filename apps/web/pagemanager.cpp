@@ -1,4 +1,5 @@
 #include "pagemanager.h"
+#include "downloads.h"
 
 #include "weblogic.h"
 
@@ -86,6 +87,28 @@ QQuickWindow *PageManager::create(const QUrl &url, const QRect &geometry, bool a
     }
     emit pagesChanged();
     return window;
+}
+
+QUrl PageManager::addressFor(const QString &text) const
+{
+    const QUrl url = WebLogic::resolve(text.trimmed());
+    return url.isValid() && WebLogic::isOpenable(url) ? url : WebLogic::searchUrl(text);
+}
+
+QString PageManager::hostName(const QUrl &url) const
+{
+    return WebLogic::hostName(url);
+}
+
+void PageManager::watchDownloads(Downloads *downloads)
+{
+    m_downloads = downloads;
+    connect(downloads, &Downloads::activeChanged, this, &PageManager::downloadingChanged);
+}
+
+int PageManager::downloading() const
+{
+    return m_downloads ? m_downloads->active() : 0;
 }
 
 QString PageManager::Open(const QString &url)

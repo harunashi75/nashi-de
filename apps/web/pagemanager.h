@@ -8,6 +8,7 @@
 
 class QQuickWebEngineProfile;
 class QQuickWindow;
+class Downloads;
 
 // Nashi Web sur D-Bus (org.nashi.Web, /org/nashi/Web). Chaque page est une
 // fenêtre sans chrome ; Nashi Core les ouvre, les cherche et les ferme. « target »
@@ -17,6 +18,8 @@ class PageManager : public QObject
 {
     Q_OBJECT
     Q_CLASSINFO("D-Bus Interface", "org.nashi.Web")
+    // Téléchargements en cours, que la page montre dans son coin
+    Q_PROPERTY(int downloading READ downloading NOTIFY downloadingChanged SCRIPTABLE false)
 
 public:
     static constexpr auto Name = "org.nashi.Web";
@@ -33,9 +36,17 @@ public:
     // la page d'origine y charge la demande (request.openIn), ce qui garde le
     // lien entre les deux (window.opener)
     Q_INVOKABLE QObject *openPopup(const QRect &geometry, bool background);
+    // Ce qu'on tape dans l'adresse : un site nommé, une adresse, sinon une
+    // recherche
+    Q_INVOKABLE QUrl addressFor(const QString &text) const;
+    // « youtube.com » pour https://www.youtube.com/…
+    Q_INVOKABLE QString hostName(const QUrl &url) const;
+    void watchDownloads(Downloads *downloads);
+    int downloading() const;
 
 signals:
     void pagesChanged();
+    void downloadingChanged();
 
 public slots:
     // Ouvre l'adresse (http ou https seulement) dans une nouvelle page. Rend
@@ -60,4 +71,5 @@ private:
     QQuickWebEngineProfile *m_profile;
     QList<QPointer<QQuickWindow>> m_pages;
     int m_next = 1;
+    Downloads *m_downloads = nullptr;
 };

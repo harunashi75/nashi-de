@@ -124,7 +124,6 @@ qt_add_qml_module(nashi-kit
         icons/place-drive.svg
         icons/place-trash.svg
         icons/place-folder.svg
-        nashi-logo.svg
 
     QML_FILES
         Theme.qml

@@ -22,19 +22,13 @@ ColumnLayout {
             Layout.fillWidth: true
             spacing: 14
 
-            NLogo {
-                size: 44
-            }
-
             ColumnLayout {
                 Layout.fillWidth: true
-                spacing: 4
+                spacing: 6
 
-                Text {
-                    text: "Nashi DE"
-                    color: Theme.textColor
-                    font.pixelSize: 24
-                    font.weight: Font.Light
+                // Le logo est le nom : « nashi », le point du i en lumière
+                NLogo {
+                    size: 40
                 }
 
                 Text {

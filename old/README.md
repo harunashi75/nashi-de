@@ -95,3 +95,9 @@ Puis Nashi Aura a remplacé ce qui restait de Nashi Flow (maquette
 | Ici | Ce que c'était | Ce qui le remplace |
 |---|---|---|
 | `src/starfield.*`, `tests/tst_starfield.cpp` | Les étoiles de Nashi Flow, encore compilées sans être affichées | Nashi Aura (`src/aura.*`) : une lumière qui respire au fond de l'écran de repos |
+
+Puis le logo est passé en Calme : « le mot » (maquette `design/calme/aura.html`).
+
+| Ici | Ce que c'était | Ce qui le remplace |
+|---|---|---|
+| `kit/nashi-logo.svg` | Le fruit d'un seul trait sur un disque violet sombre, en dégradé | `kit/NLogo.qml` : « nashi » en lettres fines, le point du i est la lumière d'Airi, à la couleur d'accent |

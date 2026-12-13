@@ -6,6 +6,11 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **A Calme logo.** Nashi's logo is now the word itself: "nashi" in thin
+  letters, the dot of the i being Airi's light in the accent colour, with a
+  faint halo. It follows light and dark mode. It replaces the dark violet
+  disc in Settings › About (where it is now the title) and the "NASHI"
+  letters under Airi on the boot screen.
 - **Nashi Aura.** The rest screen's background now breathes: a few soft
   veils of light in the accent colour, painted tiny and enlarged so they
   stay gentle. At rest it breathes slowly; an ephemeral control makes it

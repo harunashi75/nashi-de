@@ -115,7 +115,24 @@ def text(content, size, color, spacing=0, weight=400):
             f'font-weight="{weight}" letter-spacing="{spacing}" fill="{color}">{content}</text>')
 
 
-render("name.png", 160, 24, text("NASHI", 12.5, FAINT, 6.2))
+# Le logo, « le mot » (design/calme/aura.html) : « nashi » en lettres fines,
+# le point du i en lumière. Avances d'Ubuntu Light (pour 1 em) : « nash »
+# 2,075, « ı » 0,237 ; le point est à 0,79 em au-dessus de la ligne de base.
+def wordmark(em, ink, light):
+    width = (2.075 + 0.237) * em
+    x0 = (NAME_W - width) / 2
+    baseline = NAME_H * 0.8
+    dot_x = x0 + (2.075 + 0.237 / 2) * em
+    dot_y = baseline - 0.79 * em
+    radius = 0.1 * em
+    return (f'<text x="{x0:.2f}" y="{baseline:.2f}" font-family="Ubuntu" font-weight="300" '
+            f'font-size="{em}" fill="{ink}">nash&#x131;</text>'
+            f'<circle cx="{dot_x:.2f}" cy="{dot_y:.2f}" r="{radius * 2.6:.2f}" fill="{light}" fill-opacity="0.12"/>'
+            f'<circle cx="{dot_x:.2f}" cy="{dot_y:.2f}" r="{radius:.2f}" fill="{light}"/>')
+
+
+NAME_W, NAME_H = 160, 40
+render("name.png", NAME_W, NAME_H, wordmark(26, SOFT, LIGHT))
 
 ENGLISH.mkdir(exist_ok=True)
 for theme, words in ((THEME, {

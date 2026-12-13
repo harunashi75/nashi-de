@@ -310,6 +310,21 @@
    "value": "lecture"
   },
   {
+   "kind": "journal.show",
+   "pattern": "what (?:did you do|have you done)(?: +for me)?(?: +(?P<value>.+?))?",
+   "raw": true
+  },
+  {
+   "kind": "journal.show",
+   "pattern": "(?:the |my |your )?(?:trust )?journal(?: +(?P<value>.+))?",
+   "raw": true
+  },
+  {
+   "kind": "journal.show",
+   "pattern": "who did what(?: +(?P<value>.+))?",
+   "raw": true
+  },
+  {
    "kind": "pdfsearch",
    "pattern": "search(?: for)? +(?:[«\\\"“] *)?(?P<value>.+?)(?: *[»\\\"”])? +in +(?:(?:the|my|this) )?(?:report|pdf|document)s?",
    "raw": true

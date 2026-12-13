@@ -437,6 +437,11 @@ add_executable(tst_memory tst_memory.cpp)
 target_link_libraries(tst_memory PRIVATE nashi-core Qt6::Test)
 add_test(NAME memory COMMAND tst_memory)
 
+# Le journal de confiance : qui, pourquoi, défaire, refus
+add_executable(tst_journal tst_journal.cpp)
+target_link_libraries(tst_journal PRIVATE nashi-core Qt6::Test)
+add_test(NAME journal COMMAND tst_journal)
+
 # Les objets et les verbes : « ça », renommer, ranger, corbeille
 add_executable(tst_objects tst_objects.cpp)
 target_link_libraries(tst_objects PRIVATE nashi-core Qt6::Test)

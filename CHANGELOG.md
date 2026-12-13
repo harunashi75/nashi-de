@@ -26,6 +26,16 @@ What changed in each version of Nashi OS. The version number is set in
   entries older than 90 days are erased. "don't remember anything" pauses it
   (the top edge says so), "resume memory" turns it back on, "forget the last
   hour / today / everything" erases after a yes.
+- **Trust journal** (Calme, step 6). Every action Nashi takes for you is
+  written down: the time, who did it (Airi for what you asked in the line,
+  another program by its name, Core when it refused) and why ("you asked for
+  it", "nothing sensitive: without asking you", "you allowed it", "you hadn't
+  allowed anything"). "what did you do?", "journal", "what did you do
+  yesterday" open it full screen, as in the mockup; "undo" on a line (or
+  Enter) undoes that very action, and "undo" in the line strikes out the
+  last one. Only what changes something is written, once even when one
+  request makes another; your own gestures in a control are not. It stays on
+  the computer, readable by you only, and forgets after 30 days.
 - **Ephemeral interface** (Calme, step 5). Settings no longer have panels or
   lists of rows: each capability of Nashi Core declares what it can adjust
   (a level, a switch, a choice, a list, a text with actions) and the desktop

@@ -30,6 +30,16 @@ Permissions::Permissions(NashiCore *core, PermissionStore *store, QObject *paren
     connect(&m_timeout, &QTimer::timeout, this, [this] { answer(Deny); });
 }
 
+// La demande d'un autre programme : le journal dit qui, et pourquoi c'est permis
+ActionResult Permissions::runAs(const Caller &caller, const QString &why, const Intent &intent, bool confirmed)
+{
+    const NashiCore::Origin before = m_core->origin();
+    m_core->setOrigin({ caller.name.isEmpty() ? tr("un programme") : caller.name, why });
+    const ActionResult result = m_core->execute(intent, confirmed);
+    m_core->setOrigin(before);
+    return result;
+}
+
 QVariantMap Permissions::refusal(const QString &message)
 {
     ActionResult result { message };
@@ -52,15 +62,17 @@ void Permissions::run(const Caller &caller, const Intent &intent, bool confirmed
     strict.corrected = true;
     const Capability *capability = m_core->find(intent.kind);
     if (!capability || !capability->needsConfirmation(strict)) {
-        done(NashiCore::toMap(m_core->execute(intent, false)));
+        done(NashiCore::toMap(runAs(caller, tr("rien de sensible : sans te demander"), intent, false)));
         return;
     }
     if (!caller.known()) {
+        m_core->refuse(tr("a refusé une demande d’un programme inconnu : %1").arg(withoutYesNo(m_core->confirmationFor(strict))),
+                       tr("je ne sais pas qui la faisait"));
         done(refusal(tr("Refusé : je ne sais pas quel programme le demande.")));
         return;
     }
     if (m_store->allowed(caller.program, capability->id)) {
-        done(NashiCore::toMap(m_core->execute(intent, true)));
+        done(NashiCore::toMap(runAs(caller, tr("tu l’avais autorisé pour toujours"), intent, true)));
         return;
     }
     m_queue.append({ caller, intent, capability->id, capability->title,
@@ -89,8 +101,12 @@ void Permissions::answer(int decision)
     if (decision == Once || decision == Always) {
         if (decision == Always)
             m_store->allow(request.caller.program, request.caller.name, request.capability, request.title);
-        result = NashiCore::toMap(m_core->execute(request.intent, true));
+        result = NashiCore::toMap(runAs(request.caller, decision == Always ? tr("tu l’as autorisé pour toujours")
+                                                                         : tr("tu l’as autorisé"),
+                                        request.intent, true));
     } else {
+        m_core->refuse(tr("a refusé à « %1 » : %2").arg(request.caller.name, request.question),
+                       tr("tu n’avais rien autorisé"));
         result = refusal(tr("Refusé : tu n’as pas autorisé « %1 » à le faire.").arg(request.caller.name));
     }
     show();

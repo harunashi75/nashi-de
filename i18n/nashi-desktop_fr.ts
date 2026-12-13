@@ -21,7 +21,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/AskBar.qml" line="645"/>
+        <location filename="../ui/AskBar.qml" line="651"/>
         <source>Airi : %n notification(s) en attente</source>
         <translation>
             <numerusform>Airi : %n notification en attente</numerusform>
@@ -37,6 +37,17 @@
         <translation>
             <numerusform>%n fenêtre</numerusform>
             <numerusform>%n fenêtres</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>Core::Journal</name>
+    <message numerus="yes">
+        <location filename="../src/core/journal.cpp" line="152"/>
+        <source>%n action(s) · %1</source>
+        <translation>
+            <numerusform>%n action · %1</numerusform>
+            <numerusform>%n actions · %1</numerusform>
         </translation>
     </message>
 </context>

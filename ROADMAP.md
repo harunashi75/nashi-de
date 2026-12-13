@@ -73,6 +73,11 @@ voix et un LLM local facultatif. L'ancien bureau est dans `old/`.
       « annule ». À vérifier sur une vraie session : le clavier dans le
       contrôle ouvert depuis la ligne (KWin et layer-shell), le Wi-Fi protégé
       qui passe à la ligne, le jumelage Bluetooth
+- [ ] **[T]** Étape 6, le journal de confiance : « qu'as-tu fait ? », « qu'as-tu
+      fait hier », « journal » ; « défaire » sur une ligne, Entrée, Échap. À
+      vérifier sur une vraie session : le clavier dans l'écran du journal
+      (couche Overlay, clavier exclusif), une demande d'un script par
+      `org.nashi.Core` (autorisée, refusée) qui s'y écrit
 - [ ] **[+]** Interface éphémère, ensuite : une app déclare ses propres
       contrôles par D-Bus (Nashi Media d'abord, avec la position de lecture)
 - [ ] **[+]** Mémoire, ensuite : une page dans Réglages (pause, durée, tout

@@ -67,7 +67,8 @@ Window {
     function request(kind, value) {
         if (!kind)
             return
-        NashiCore.request(kind, String(value ?? ""))
+        // Ton geste : il se défait, mais n'est pas écrit au journal
+        NashiCore.set(kind, String(value ?? ""))
         keep()
     }
 

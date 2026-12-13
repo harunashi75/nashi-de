@@ -488,7 +488,7 @@
         <translation>clipboard</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/AskBar.qml" line="645"/>
+        <location filename="../ui/AskBar.qml" line="651"/>
         <source>Airi : %n notification(s) en attente</source>
         <translation>
             <numerusform>Airi: %n notification waiting</numerusform>
@@ -496,43 +496,43 @@
         </translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="645"/>
+        <location filename="../ui/AskBar.qml" line="651"/>
         <source>Airi</source>
         <translation>Airi</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="688"/>
-        <location filename="../ui/AskBar.qml" line="695"/>
+        <location filename="../ui/AskBar.qml" line="694"/>
+        <location filename="../ui/AskBar.qml" line="701"/>
         <source>Mot de passe de « %1 »</source>
         <translation>Password for “%1”</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="695"/>
+        <location filename="../ui/AskBar.qml" line="701"/>
         <source>Demande…</source>
         <translation>Ask…</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="802"/>
+        <location filename="../ui/AskBar.qml" line="808"/>
         <source>copié</source>
         <translation>copied</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="802"/>
+        <location filename="../ui/AskBar.qml" line="808"/>
         <source>Entrée pour copier</source>
         <translation>Enter to copy</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="924"/>
+        <location filename="../ui/AskBar.qml" line="930"/>
         <source>Je cherche dans tes fichiers…</source>
         <translation>Looking in your files…</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="933"/>
+        <location filename="../ui/AskBar.qml" line="939"/>
         <source>Écris le mot de passe, puis Entrée. Échap pour renoncer.</source>
         <translation>Type the password, then Enter. Escape to give up.</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="944"/>
+        <location filename="../ui/AskBar.qml" line="950"/>
         <source>Je n’ai rien trouvé.</source>
         <translation>I found nothing.</translation>
     </message>
@@ -841,7 +841,7 @@
         <translation type="vanished">Extract %1 here</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="688"/>
+        <location filename="../ui/AskBar.qml" line="694"/>
         <source>Que veux-tu faire ?</source>
         <translation>What do you want to do?</translation>
     </message>
@@ -870,8 +870,8 @@
         <translation type="vanished">Recent app</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="774"/>
-        <location filename="../ui/AskBar.qml" line="839"/>
+        <location filename="../ui/AskBar.qml" line="780"/>
+        <location filename="../ui/AskBar.qml" line="845"/>
         <source>%1 : valider de nouveau pour confirmer</source>
         <translation>%1: validate again to confirm</translation>
     </message>
@@ -1036,7 +1036,7 @@
     </message>
     <message>
         <location filename="../ui/AskBar.qml" line="134"/>
-        <location filename="../ui/AskBar.qml" line="824"/>
+        <location filename="../ui/AskBar.qml" line="830"/>
         <source>ouvrir</source>
         <translation>open</translation>
     </message>
@@ -1476,6 +1476,58 @@
     </message>
 </context>
 <context>
+    <name>Core::Journal</name>
+    <message>
+        <location filename="../src/core/journal.cpp" line="29"/>
+        <location filename="../src/core/journal.cpp" line="119"/>
+        <source>aujourd’hui</source>
+        <translation>today</translation>
+    </message>
+    <message>
+        <location filename="../src/core/journal.cpp" line="135"/>
+        <source>Journal de confiance</source>
+        <translation>Trust journal</translation>
+    </message>
+    <message>
+        <location filename="../src/core/journal.cpp" line="142"/>
+        <source>Je ne situe pas « %1 »</source>
+        <translation>I can’t place “%1”</translation>
+    </message>
+    <message>
+        <location filename="../src/core/journal.cpp" line="143"/>
+        <source>Journal</source>
+        <translation>Journal</translation>
+    </message>
+    <message>
+        <location filename="../src/core/journal.cpp" line="151"/>
+        <source>Ce qui a été fait pour toi, %1</source>
+        <translation>What was done for you, %1</translation>
+    </message>
+    <message>
+        <location filename="../src/core/journal.cpp" line="152"/>
+        <source>rien</source>
+        <translation>nothing</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/core/journal.cpp" line="152"/>
+        <source>%n action(s) · %1</source>
+        <translation>
+            <numerusform>%n action · %1</numerusform>
+            <numerusform>%n actions · %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/core/journal.cpp" line="163"/>
+        <source>Je ne situe pas « %1 ». Dis par exemple « qu’as-tu fait hier ».</source>
+        <translation>I can’t place “%1”. Say for example “what did you do yesterday”.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/journal.cpp" line="171"/>
+        <source>Rien n’a été fait pour toi %1.</source>
+        <translation>Nothing was done for you %1.</translation>
+    </message>
+</context>
+<context>
     <name>Core::Memory</name>
     <message>
         <location filename="../src/core/memory.cpp" line="363"/>
@@ -1625,73 +1677,98 @@
 <context>
     <name>Core::NashiCore</name>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="197"/>
+        <location filename="../src/core/nashicore.cpp" line="253"/>
         <source>Tu veux bien que je le fasse ? (oui / non)</source>
         <translation>Do you want me to do it? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="303"/>
+        <location filename="../src/core/nashicore.cpp" line="361"/>
         <source>Pour ça, passe par la barre « Demande » : je ne sais pas encore le faire ici.</source>
         <translation>Use the ask bar for that: I can&apos;t do it here yet.</translation>
     </message>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="422"/>
+        <location filename="../src/core/nashicore.cpp" line="494"/>
         <source>D’accord, j’annule.</source>
         <translation>Okay, cancelled.</translation>
     </message>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="470"/>
+        <location filename="../src/core/nashicore.cpp" line="542"/>
         <source>Je ne sais pas à quoi tu fais référence.</source>
         <translation>I don&apos;t know what you&apos;re referring to.</translation>
     </message>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="27"/>
+        <location filename="../src/core/nashicore.cpp" line="29"/>
         <source>Contexte</source>
         <translation>Context</translation>
     </message>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="34"/>
+        <location filename="../src/core/nashicore.cpp" line="36"/>
         <source>Annuler : %1</source>
         <translation>Undo: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="34"/>
+        <location filename="../src/core/nashicore.cpp" line="36"/>
         <source>Rien à annuler</source>
         <translation>Nothing to undo</translation>
     </message>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="35"/>
+        <location filename="../src/core/nashicore.cpp" line="37"/>
         <source>Demande</source>
         <translation>Request</translation>
     </message>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="46"/>
+        <location filename="../src/core/nashicore.cpp" line="48"/>
         <source>Interface éphémère</source>
         <translation>Ephemeral interface</translation>
     </message>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="51"/>
+        <location filename="../src/core/nashicore.cpp" line="53"/>
         <source>Je ne sais pas régler « %1 ».</source>
         <translation>I don’t know how to adjust “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="151"/>
+        <location filename="../src/core/nashicore.cpp" line="76"/>
+        <source>Airi</source>
+        <translation>Airi</translation>
+    </message>
+    <message>
+        <location filename="../src/core/nashicore.cpp" line="76"/>
+        <source>tu l’avais demandé</source>
+        <translation>you asked for it</translation>
+    </message>
+    <message>
+        <location filename="../src/core/nashicore.cpp" line="96"/>
+        <source>Core</source>
+        <translation>Core</translation>
+    </message>
+    <message>
+        <location filename="../src/core/nashicore.cpp" line="115"/>
+        <source>Cette ligne ne se défait pas.</source>
+        <translation>This line can’t be undone.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/nashicore.cpp" line="125"/>
+        <source>C’est défait. %1</source>
+        <translation>Undone. %1</translation>
+    </message>
+    <message>
+        <location filename="../src/core/nashicore.cpp" line="207"/>
         <source>Ce réglage ne se glisse pas.</source>
         <translation>This setting can’t be dragged.</translation>
     </message>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="211"/>
+        <location filename="../src/core/nashicore.cpp" line="267"/>
         <source>Je n’ai rien à annuler.</source>
         <translation>I have nothing to undo.</translation>
     </message>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="219"/>
+        <location filename="../src/core/nashicore.cpp" line="277"/>
         <source>C’est annulé. %1</source>
         <translation>Undone. %1</translation>
     </message>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="401"/>
-        <location filename="../src/core/nashicore.cpp" line="434"/>
+        <location filename="../src/core/nashicore.cpp" line="473"/>
+        <location filename="../src/core/nashicore.cpp" line="506"/>
         <source>Je m’arrête là.</source>
         <translation>I&apos;ll stop there.</translation>
     </message>
@@ -2064,12 +2141,57 @@
 <context>
     <name>Core::Permissions</name>
     <message>
-        <location filename="../src/core/permissions.cpp" line="59"/>
+        <location filename="../src/core/permissions.cpp" line="37"/>
+        <source>un programme</source>
+        <translation>a program</translation>
+    </message>
+    <message>
+        <location filename="../src/core/permissions.cpp" line="65"/>
+        <source>rien de sensible : sans te demander</source>
+        <translation>nothing sensitive: without asking you</translation>
+    </message>
+    <message>
+        <location filename="../src/core/permissions.cpp" line="69"/>
+        <source>a refusé une demande d’un programme inconnu : %1</source>
+        <translation>refused a request from an unknown program: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/core/permissions.cpp" line="70"/>
+        <source>je ne sais pas qui la faisait</source>
+        <translation>I don’t know who made it</translation>
+    </message>
+    <message>
+        <location filename="../src/core/permissions.cpp" line="71"/>
         <source>Refusé : je ne sais pas quel programme le demande.</source>
         <translation>Refused: I can’t tell which program is asking.</translation>
     </message>
     <message>
-        <location filename="../src/core/permissions.cpp" line="94"/>
+        <location filename="../src/core/permissions.cpp" line="75"/>
+        <source>tu l’avais autorisé pour toujours</source>
+        <translation>you had always allowed it</translation>
+    </message>
+    <message>
+        <location filename="../src/core/permissions.cpp" line="104"/>
+        <source>tu l’as autorisé pour toujours</source>
+        <translation>you allowed it for good</translation>
+    </message>
+    <message>
+        <location filename="../src/core/permissions.cpp" line="105"/>
+        <source>tu l’as autorisé</source>
+        <translation>you allowed it</translation>
+    </message>
+    <message>
+        <location filename="../src/core/permissions.cpp" line="108"/>
+        <source>a refusé à « %1 » : %2</source>
+        <translation>refused “%1”: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/core/permissions.cpp" line="109"/>
+        <source>tu n’avais rien autorisé</source>
+        <translation>you hadn’t allowed anything</translation>
+    </message>
+    <message>
+        <location filename="../src/core/permissions.cpp" line="110"/>
         <source>Refusé : tu n’as pas autorisé « %1 » à le faire.</source>
         <translation>Refused: you did not allow “%1” to do this.</translation>
     </message>
@@ -3049,6 +3171,29 @@
     </message>
 </context>
 <context>
+    <name>JournalWindow</name>
+    <message>
+        <location filename="../ui/JournalWindow.qml" line="86"/>
+        <source>Ce qui a été fait pour toi, %1</source>
+        <translation>What was done for you, %1</translation>
+    </message>
+    <message>
+        <location filename="../ui/JournalWindow.qml" line="93"/>
+        <source>Rien encore. Ce que je ferai pour toi s’écrira ici, et chaque ligne se défera.</source>
+        <translation>Nothing yet. What I do for you will be written here, and each line can be undone.</translation>
+    </message>
+    <message>
+        <location filename="../ui/JournalWindow.qml" line="179"/>
+        <source>défaire</source>
+        <translation>undo</translation>
+    </message>
+    <message>
+        <location filename="../ui/JournalWindow.qml" line="208"/>
+        <source>↑ ↓ pour choisir · Entrée défait la ligne · Échap pour revenir</source>
+        <translation>↑ ↓ to choose · Enter undoes the line · Esc to go back</translation>
+    </message>
+</context>
+<context>
     <name>Launcher</name>
     <message>
         <source>Verrouiller l’écran</source>
@@ -3560,7 +3705,7 @@
         <translation type="vanished">The die says… %1!</translation>
     </message>
     <message>
-        <location filename="../ui/Main.qml" line="226"/>
+        <location filename="../ui/Main.qml" line="243"/>
         <source>presse-papiers</source>
         <translation>clipboard</translation>
     </message>
@@ -4128,37 +4273,37 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/main.cpp" line="399"/>
+        <location filename="../src/main.cpp" line="404"/>
         <source>Action de session interrompue</source>
         <translation>Session action interrupted</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="411"/>
+        <location filename="../src/main.cpp" line="416"/>
         <source>Rappel</source>
         <translation>Reminder</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="499"/>
+        <location filename="../src/main.cpp" line="504"/>
         <source>Spatial est activé</source>
         <translation>Spatial is on</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="499"/>
+        <location filename="../src/main.cpp" line="504"/>
         <source>Spatial est désactivé</source>
         <translation>Spatial is off</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="480"/>
+        <location filename="../src/main.cpp" line="485"/>
         <source>La disposition est verrouillée</source>
         <translation>The layout is locked</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="484"/>
+        <location filename="../src/main.cpp" line="489"/>
         <source>Disposition verrouillée</source>
         <translation>Layout locked</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="485"/>
+        <location filename="../src/main.cpp" line="490"/>
         <source>Disposition libérée</source>
         <translation>Layout unlocked</translation>
     </message>
@@ -6333,8 +6478,8 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../src/main.cpp" line="295"/>
         <location filename="../src/main.cpp" line="296"/>
+        <location filename="../src/main.cpp" line="297"/>
         <source>Disques</source>
         <translation>Disks</translation>
     </message>

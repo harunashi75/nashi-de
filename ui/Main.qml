@@ -134,6 +134,9 @@ Window {
             // Un réglage réussi montre son contrôle ; s'il vient du contrôle
             // déjà là, celui-ci reste simplement ouvert
             const control = ok ? NashiCore.controlFor(kind) : ""
+            // Le journal se montre en entier : rien à dire au-dessus de la ligne
+            if (ok && kind === "journal.show")
+                return
             if (control === "")
                 ask.say(message)
             else if (ephemeral.shown && ephemeral.handles(kind))
@@ -198,6 +201,20 @@ Window {
         LayerShell.Window.screen: rootWindow.layerScreen(rootWindow.primaryScreen)
 
         onPasswordRequested: ssid => ask.password(ssid)
+    }
+
+    // Le journal de confiance (« qu'as-tu fait ? »)
+    JournalWindow {
+        id: journalScreen
+
+        transientParent: null
+        screen: rootWindow.primaryScreen
+        LayerShell.Window.screen: rootWindow.layerScreen(rootWindow.primaryScreen)
+    }
+
+    Connections {
+        target: Journal
+        function onShown(from, to) { journalScreen.show(from, to) }
     }
 
     Connections {

@@ -15,6 +15,7 @@
 
 #include "core/activities.h"
 #include "core/memory.h"
+#include "core/journal.h"
 #include "core/nashicore.h"
 #include "core/permissions.h"
 #include "homeinfo.h"
@@ -79,6 +80,14 @@ struct MemorySingleton : QmlSingleton<Core::Memory>
     QML_FOREIGN(Core::Memory)
     QML_SINGLETON
     QML_NAMED_ELEMENT(Memory)
+};
+
+struct JournalSingleton : QmlSingleton<Core::Journal>
+{
+    Q_GADGET
+    QML_FOREIGN(Core::Journal)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(Journal)
 };
 
 struct PermissionsSingleton : QmlSingleton<Core::Permissions>

@@ -202,6 +202,8 @@ add_library(nashi-core STATIC
     src/core/memory.cpp
     src/core/objects.h
     src/core/objects.cpp
+    src/core/journal.h
+    src/core/journal.cpp
 )
 target_include_directories(nashi-core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src/core)
 target_compile_features(nashi-core PUBLIC cxx_std_20)
@@ -308,6 +310,7 @@ qt_add_qml_module(nashi-desktop
         ui/BackgroundWindow.qml
         ui/EdgeWindow.qml
         ui/EphemeralWindow.qml
+        ui/JournalWindow.qml
         ui/AskWindow.qml
         ui/AskBar.qml
         ui/PermissionPrompt.qml

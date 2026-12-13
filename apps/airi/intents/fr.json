@@ -359,6 +359,21 @@
    "value": "lumière"
   },
   {
+   "kind": "journal.show",
+   "pattern": "(?:qu'as[- ]tu|qu'est-ce que tu as|ce que tu as|qu'a fait airi|qu'est-ce qu'airi a) +fait(?: +pour moi)?(?: +(?P<value>.+?))?",
+   "raw": true
+  },
+  {
+   "kind": "journal.show",
+   "pattern": "(?:le |mon |ton )?journal(?: de confiance)?(?: +(?P<value>.+))?",
+   "raw": true
+  },
+  {
+   "kind": "journal.show",
+   "pattern": "qui a fait quoi(?: +(?P<value>.+))?",
+   "raw": true
+  },
+  {
    "kind": "pdfpage",
    "pattern": "page ?(?P<value>\\d{1,5})"
   },

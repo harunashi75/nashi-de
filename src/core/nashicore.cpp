@@ -2,6 +2,7 @@
 
 #include "controls.h"
 #include "intentengine.h"
+#include "journal.h"
 
 using namespace Qt::StringLiterals;
 
@@ -21,6 +22,7 @@ NashiCore::NashiCore(const IntentEngine *engine, QObject *parent)
     : QObject(parent)
     , m_engine(engine)
 {
+    resetOrigin();
     // Le contexte des demandes : « annule » défait la dernière action
     Capability context;
     context.id = u"core.context"_s;
@@ -67,6 +69,60 @@ NashiCore::NashiCore(const IntentEngine *engine, QObject *parent)
         } };
     };
     add(controls);
+}
+
+void NashiCore::resetOrigin()
+{
+    m_origin = { tr("Airi"), tr("tu l’avais demandé") };
+}
+
+// Ce qui ne fait que montrer ou répondre n'est pas écrit au journal
+bool NashiCore::reading(const QString &kind)
+{
+    static const QStringList kinds {
+        u"undo"_s, u"time"_s, u"agenda"_s, u"system"_s, u"wifi"_s, u"panel."_s, u"control"_s, u"journal."_s,
+        u"memory.when"_s, u"memory.find"_s, u"note.list"_s, u"note.find"_s, u"spatial.list"_s, u"web.list"_s,
+        u"photos.recent"_s, u"disks"_s, u"torrents"_s, u"activity.list"_s, u"object.show"_s, u"files.find"_s,
+        u"calculate"_s, u"pdfsearch"_s, u"pdfpage"_s,
+    };
+    return Capability::matchesAny(kinds, kind);
+}
+
+void NashiCore::refuse(const QString &what, const QString &why)
+{
+    if (!m_journal)
+        return;
+    Journal::Entry entry;
+    entry.who = tr("Core");
+    entry.what = what;
+    entry.why = why;
+    entry.refused = true;
+    m_journal->record(entry);
+}
+
+QVariantMap NashiCore::set(const QString &kind, const QString &value)
+{
+    m_direct = true;
+    const ActionResult result = execute({ kind, value }, false);
+    m_direct = false;
+    return toMap(result);
+}
+
+QVariantMap NashiCore::undoEntry(qint64 id)
+{
+    const Journal::Entry *found = m_journal ? m_journal->entry(id) : nullptr;
+    if (!found || found->undoKind.isEmpty() || found->undone || found->refused)
+        return toMap(ActionResult { tr("Cette ligne ne se défait pas."), {}, false, true });
+    const Intent back { found->undoKind, found->undoValue };
+    m_undoing = true;
+    const ActionResult result = execute(back, true);
+    m_undoing = false;
+    if (result.failed)
+        return toMap(result);
+    m_journal->markUndone(id);
+    m_undo.removeIf([id](const Undo &undo) { return undo.entry == id; });
+    touch();
+    return toMap(ActionResult { tr("C’est défait. %1").arg(result.message) });
 }
 
 QString NashiCore::controlName(const QString &name) const
@@ -216,6 +272,8 @@ ActionResult NashiCore::undo()
     touch();
     if (result.failed)
         return result;
+    if (m_journal && last.entry)
+        m_journal->markUndone(last.entry);
     return { tr("C’est annulé. %1").arg(result.message), {}, result.opened };
 }
 
@@ -310,11 +368,25 @@ ActionResult NashiCore::execute(const Intent &intent, bool confirmed)
         result.confirm = true;
         return result;
     }
+    ++m_depth;
     const ActionResult result = capability->run(intent);
+    --m_depth;
     if (!result.failed && intent.kind != "undo"_L1) {
         m_last = intent;
+        qint64 entry = 0;
+        // Une demande faite par une autre (« note ça » → note.add) n'est écrite qu'une fois
+        if (m_journal && m_depth == 0 && !m_undoing && !m_direct && !reading(intent.kind) && !result.confirm) {
+            Journal::Entry line;
+            line.who = m_origin.who;
+            line.why = m_origin.why;
+            line.what = result.message;
+            line.kind = intent.kind;
+            line.undoKind = result.undoKind;
+            line.undoValue = result.undoValue;
+            entry = m_journal->record(line);
+        }
         if (!m_undoing && !result.undoKind.isEmpty()) {
-            m_undo.append({ result.message, { result.undoKind, result.undoValue } });
+            m_undo.append({ result.message, { result.undoKind, result.undoValue }, entry });
             while (m_undo.size() > MaxUndo)
                 m_undo.removeFirst();
         }

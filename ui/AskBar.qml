@@ -357,6 +357,12 @@ Item {
             NashiCore.showControl(ui.slice(8))
             return
         }
+        // Le journal de confiance : son écran s'ouvre
+        if (ui.startsWith("journal:")) {
+            closeRequested()
+            NashiCore.request("journal.show", ui.slice(8))
+            return
+        }
         // Un Wi-Fi protégé : la ligne demande le mot de passe
         if (ui.startsWith("password:")) {
             askPassword(ui.slice(9))

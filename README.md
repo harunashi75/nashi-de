@@ -51,6 +51,11 @@ nothing is on screen.
   to budget" (the extension stays), "move this to Documents", "where is this",
   "note this", "trash this" (after a yes). Renaming, moving and the trash undo
   with "undo";
+- **a trust journal**: "what did you do?" opens what was done for you
+  today — when, by whom (Airi, another program, or Core refusing it) and
+  why ("you asked for it", "you allowed it"), each line undoable when it
+  can be. "what did you do yesterday" goes back; it stays on the computer
+  and forgets after 30 days. What you adjust yourself is not in it;
 - **a control only while you need it**, generated rather than drawn: each
   part of the system declares what it can adjust — a level, a switch, a
   choice, a list — and the desktop draws it in the middle of the screen, then

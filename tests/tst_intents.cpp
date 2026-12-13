@@ -106,6 +106,14 @@ private slots:
         QTest::newRow("veilleuse anglais") << u"night light"_s << u"control:veilleuse"_s;
         QTest::newRow("lecture anglais") << u"now playing"_s << u"control:lecture"_s;
         QTest::newRow("l'activité Lecture reste") << u"activité Lecture"_s << u"activity.open:Lecture"_s;
+        // Le journal de confiance
+        QTest::newRow("qu'as-tu fait") << u"qu'as-tu fait ?"_s << u"journal.show:"_s;
+        QTest::newRow("qu'as-tu fait hier") << u"Qu’as-tu fait hier"_s << u"journal.show:hier"_s;
+        QTest::newRow("journal") << u"journal"_s << u"journal.show:"_s;
+        QTest::newRow("journal de mardi") << u"le journal de mardi"_s << u"journal.show:de mardi"_s;
+        QTest::newRow("qui a fait quoi") << u"qui a fait quoi"_s << u"journal.show:"_s;
+        QTest::newRow("journal anglais") << u"what did you do yesterday"_s << u"journal.show:yesterday"_s;
+        QTest::newRow("historique reste la mémoire") << u"historique"_s << u"memory.when:"_s;
         QTest::newRow("plus d'espaces") << u"nouvel espace Lecture"_s << QString();
         QTest::newRow("page") << u"page 3"_s << u"pdfpage:3"_s;
         QTest::newRow("page collée") << u"Page12"_s << u"pdfpage:12"_s;
@@ -227,6 +235,7 @@ private slots:
         QTest::newRow("couper le micro") << u"coupe le micro"_s << u"mic.off:"_s;
         QTest::newRow("ouvrir le micro") << u"ouvre le micro"_s << u"mic.on:"_s;
         QTest::newRow("micro anglais") << u"mute the mic"_s << u"mic.off:"_s;
+        QTest::newRow("log out n'ouvre pas le journal") << u"log out"_s << QString();
         QTest::newRow("commande shell") << u"rm -rf ~"_s << QString();
         QTest::newRow("trop long") << QString(u"ouvre "_s + QString(300, u'a')) << QString();
     }

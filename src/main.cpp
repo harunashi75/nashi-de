@@ -45,6 +45,7 @@
 #include "core/activities.h"
 #include "core/memory.h"
 #include "core/objects.h"
+#include "core/journal.h"
 #include "nightlightsettings.h"
 #include "desktopcapabilities.h"
 #include "devicecapabilities.h"
@@ -348,6 +349,10 @@ int main(int argc, char *argv[])
         },
     });
     memory.registerIn(core);
+    // Le journal de confiance : ce qui a été fait pour toi, par qui, pourquoi
+    Core::Journal journal(Core::Journal::defaultPath());
+    core.setJournal(&journal);
+    journal.registerIn(core);
     QObject::connect(&taskManager, &TaskManager::windowsChanged, &memory, &Core::Memory::windowsChanged);
     QObject::connect(&activities, &Core::Activities::changed, &memory, &Core::Memory::windowsChanged);
     QObject::connect(&homeInfo, &HomeInfo::downloadFinished, &memory, [&memory](const QString &name) {
@@ -552,6 +557,7 @@ int main(int argc, char *argv[])
     NashiCoreSingleton::setInstance(&core);
     ActivitiesSingleton::setInstance(&activities);
     MemorySingleton::setInstance(&memory);
+    JournalSingleton::setInstance(&journal);
     PermissionsSingleton::setInstance(&permissions);
     ReminderListSingleton::setInstance(&reminderList);
     BusyProcessSingleton::setInstance(&busyProcess);

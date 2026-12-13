@@ -64,6 +64,7 @@ public:
 
     // Le résultat d'un refus
     static QVariantMap refusal(const QString &message);
+    ActionResult runAs(const Caller &caller, const QString &why, const Intent &intent, bool confirmed);
 
 signals:
     void changed();

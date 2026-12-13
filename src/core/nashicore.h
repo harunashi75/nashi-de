@@ -11,6 +11,8 @@ class IntentEngine;
 
 namespace Core {
 
+class Journal;
+
 // Nashi Core : le moteur central. Il reçoit les demandes de la barre
 // « Demande » et d'Airi, les rattache à une capacité enregistrée, vérifie ce
 // qu'elle exige (confirmation des actions sensibles), l'exécute, garde le
@@ -31,6 +33,22 @@ public:
     explicit NashiCore(const IntentEngine *engine, QObject *parent = nullptr);
 
     void add(const Capability &capability);
+
+    // Le journal de confiance (journal.h) : chaque action qui change quelque
+    // chose y est écrite, avec qui l'a faite et pourquoi
+    void setJournal(Journal *journal) { m_journal = journal; }
+    Journal *journal() const { return m_journal; }
+    // Qui agit, et pourquoi : Airi (« tu l'avais demandé ») par défaut ;
+    // Permissions le change le temps de la demande d'un autre programme
+    struct Origin {
+        QString who;
+        QString why;
+    };
+    Origin origin() const { return m_origin; }
+    void setOrigin(const Origin &origin) { m_origin = origin; }
+    void resetOrigin();
+    // Une demande refusée (Permissions) : écrite au journal, rien n'est fait
+    void refuse(const QString &what, const QString &why);
     const QList<Capability> &capabilities() const { return m_capabilities; }
     const Capability *find(const QString &kind) const;
     QString state() const { return m_pending.active() ? QStringLiteral("awaiting") : QStringLiteral("idle"); }
@@ -96,6 +114,12 @@ public:
     // d'avant le geste, que settle() termine
     Q_INVOKABLE QVariantMap adjust(const QString &kind, const QString &value);
     Q_INVOKABLE void settle() { m_gesture.clear(); }
+    // Un geste direct dans un contrôle (un interrupteur, un choix) : il se
+    // fait et se défait, mais n'est pas écrit au journal — c'est toi qui
+    // l'as fait, pas Nashi pour toi
+    Q_INVOKABLE QVariantMap set(const QString &kind, const QString &value = {});
+    // Défait une ligne précise du journal ; { message, failed }
+    Q_INVOKABLE QVariantMap undoEntry(qint64 id);
 
     static QVariantMap toMap(const ActionResult &result);
 
@@ -132,11 +156,17 @@ private:
     struct Undo {
         QString label;
         Intent intent;
+        qint64 entry = 0;   // sa ligne du journal
     };
     QList<Undo> m_undo;
     bool m_undoing = false;
     // Le geste en cours (adjust) : sa demande, déjà inscrite pour « annule »
     QString m_gesture;
+    Journal *m_journal = nullptr;
+    Origin m_origin;
+    bool m_direct = false;
+    int m_depth = 0;
+    static bool reading(const QString &kind);
     QString controlName(const QString &name) const;
 };
 

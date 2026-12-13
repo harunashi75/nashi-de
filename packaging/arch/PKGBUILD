@@ -82,7 +82,7 @@ package_nashi-de-git() {
   DESTDIR="$pkgdir" cmake --install build --component Unspecified
   # CMake saute sans erreur une application dont la bibliothèque manque
   local app
-  for app in media pdf torrent web; do
+  for app in reader torrent web; do
     [[ -x "$pkgdir/usr/bin/nashi-$app" ]] || { echo "nashi-$app absent du paquet" >&2; return 1; }
   done
 }

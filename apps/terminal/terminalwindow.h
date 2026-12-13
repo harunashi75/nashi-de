@@ -76,7 +76,7 @@ private:
     void updateWindowButtons();
     QWidget *m_surface = nullptr;
     QWidget *m_titleBar = nullptr;
-    QLabel *m_titleIcon = nullptr;
+    QLabel *m_title = nullptr;
     QWidget *m_content = nullptr;
     QToolButton *m_maximize = nullptr;
     QWidget *m_tabRow = nullptr;

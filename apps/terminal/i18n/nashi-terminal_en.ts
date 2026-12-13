@@ -151,285 +151,307 @@
 <context>
     <name>TerminalWindow</name>
     <message>
-        <location filename="../terminalwindow.cpp" line="187"/>
+        <location filename="../terminalwindow.cpp" line="185"/>
         <source>Menu du terminal</source>
         <translation>Terminal menu</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="195"/>
+        <location filename="../terminalwindow.cpp" line="185"/>
+        <source>menu</source>
+        <translation>menu</translation>
+    </message>
+    <message>
+        <location filename="../terminalwindow.cpp" line="193"/>
         <source>Réduire</source>
         <translation>Minimize</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="196"/>
-        <location filename="../terminalwindow.cpp" line="527"/>
+        <location filename="../terminalwindow.cpp" line="193"/>
+        <source>réduire</source>
+        <translation>minimize</translation>
+    </message>
+    <message>
+        <location filename="../terminalwindow.cpp" line="194"/>
+        <location filename="../terminalwindow.cpp" line="538"/>
         <source>Agrandir</source>
         <translation>Maximize</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="197"/>
+        <location filename="../terminalwindow.cpp" line="194"/>
+        <location filename="../terminalwindow.cpp" line="537"/>
+        <source>agrandir</source>
+        <translation>maximize</translation>
+    </message>
+    <message>
+        <location filename="../terminalwindow.cpp" line="195"/>
         <source>Fermer</source>
         <translation>Close</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="218"/>
+        <location filename="../terminalwindow.cpp" line="195"/>
+        <source>fermer</source>
+        <translation>close</translation>
+    </message>
+    <message>
+        <location filename="../terminalwindow.cpp" line="233"/>
         <source>Onglets du terminal</source>
         <translation>Terminal tabs</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="226"/>
-        <location filename="../terminalwindow.cpp" line="766"/>
-        <location filename="../terminalwindow.cpp" line="832"/>
+        <location filename="../terminalwindow.cpp" line="240"/>
+        <source>nouveau</source>
+        <translation>new</translation>
+    </message>
+    <message>
+        <location filename="../terminalwindow.cpp" line="243"/>
+        <location filename="../terminalwindow.cpp" line="771"/>
+        <location filename="../terminalwindow.cpp" line="844"/>
         <source>Nouvel onglet</source>
         <translation>New tab</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="227"/>
+        <location filename="../terminalwindow.cpp" line="244"/>
         <source>Nouvel onglet (Ctrl+Maj+T)</source>
         <translation>New tab (Ctrl+Shift+T)</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="253"/>
+        <location filename="../terminalwindow.cpp" line="269"/>
         <source>Rechercher dans la sortie</source>
         <translation>Search the output</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="254"/>
-        <source>Rechercher dans la sortie…</source>
-        <translation>Search the output…</translation>
-    </message>
-    <message>
-        <location filename="../terminalwindow.cpp" line="267"/>
+        <location filename="../terminalwindow.cpp" line="283"/>
         <source>Résultat précédent (Maj+F3)</source>
         <translation>Previous match (Shift+F3)</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="268"/>
+        <location filename="../terminalwindow.cpp" line="284"/>
         <source>Résultat suivant (F3)</source>
         <translation>Next match (F3)</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="269"/>
+        <location filename="../terminalwindow.cpp" line="285"/>
         <source>Fermer la recherche (Échap)</source>
         <translation>Close search (Esc)</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="295"/>
-        <source>Effacer</source>
-        <translation>Clear</translation>
-    </message>
-    <message>
-        <location filename="../terminalwindow.cpp" line="297"/>
-        <source>Effacer le défilement de cet onglet</source>
-        <translation>Clear this tab&apos;s scrollback</translation>
-    </message>
-    <message>
-        <location filename="../terminalwindow.cpp" line="303"/>
+        <location filename="../terminalwindow.cpp" line="312"/>
         <source>Résultats du terminal</source>
         <translation>Terminal output</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="318"/>
+        <location filename="../terminalwindow.cpp" line="326"/>
         <source>Ctrl+Maj+C Copier · Ctrl+Maj+V Coller</source>
         <translation>Ctrl+Shift+C Copy · Ctrl+Shift+V Paste</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="335"/>
-        <source>Lancer</source>
-        <translation>Run</translation>
+        <location filename="../terminalwindow.cpp" line="270"/>
+        <source>cherche dans la sortie</source>
+        <translation>search the output</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="337"/>
-        <source>Non</source>
-        <translation>No</translation>
+        <location filename="../terminalwindow.cpp" line="343"/>
+        <source>lance</source>
+        <translation>run</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="349"/>
-        <source>Dis ce que tu veux faire… (Ctrl+Maj+L)</source>
-        <translation>Say what you want to do… (Ctrl+Shift+L)</translation>
+        <location filename="../terminalwindow.cpp" line="345"/>
+        <source>non</source>
+        <translation>no</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="350"/>
+        <location filename="../terminalwindow.cpp" line="357"/>
+        <source>dis ce que tu veux faire</source>
+        <translation>say what you want to do</translation>
+    </message>
+    <message>
+        <location filename="../terminalwindow.cpp" line="358"/>
         <source>Demander une commande</source>
         <translation>Ask for a command</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="367"/>
+        <location filename="../terminalwindow.cpp" line="375"/>
         <source>Je ne connais pas encore cette demande.</source>
         <translation>I don’t know that request yet.</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="368"/>
+        <location filename="../terminalwindow.cpp" line="376"/>
         <source>Je propose :  ❯ %1</source>
         <translation>I suggest:  ❯ %1</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="379"/>
+        <location filename="../terminalwindow.cpp" line="387"/>
         <source>Une commande est en cours : attends qu’elle finisse.</source>
         <translation>A command is running: wait for it to finish.</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="513"/>
+        <location filename="../terminalwindow.cpp" line="523"/>
         <source>Des processus sont encore actifs. Fermer la fenêtre mettra fin à leurs sessions.</source>
         <translation>Processes are still running. Closing the window will end their sessions.</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="514"/>
+        <location filename="../terminalwindow.cpp" line="524"/>
         <source>Fermer la fenêtre</source>
         <translation>Close window</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="527"/>
+        <location filename="../terminalwindow.cpp" line="537"/>
+        <source>restaurer</source>
+        <translation>restore</translation>
+    </message>
+    <message>
+        <location filename="../terminalwindow.cpp" line="538"/>
         <source>Restaurer</source>
         <translation>Restore</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="584"/>
+        <location filename="../terminalwindow.cpp" line="589"/>
         <source>Impossible de démarrer le shell sélectionné. Vérifiez son chemin dans les réglages.</source>
         <translation>Couldn&apos;t start the selected shell. Check its path in the settings.</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="597"/>
+        <location filename="../terminalwindow.cpp" line="602"/>
         <source>Terminal %1</source>
         <translation>Terminal %1</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="605"/>
-        <location filename="../terminalwindow.cpp" line="702"/>
-        <location filename="../terminalwindow.cpp" line="772"/>
-        <location filename="../terminalwindow.cpp" line="833"/>
+        <location filename="../terminalwindow.cpp" line="610"/>
+        <location filename="../terminalwindow.cpp" line="707"/>
+        <location filename="../terminalwindow.cpp" line="777"/>
+        <location filename="../terminalwindow.cpp" line="845"/>
         <source>Fermer l’onglet</source>
         <translation>Close tab</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="677"/>
+        <location filename="../terminalwindow.cpp" line="682"/>
         <source>Processus en cours</source>
         <translation>Running processes</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="683"/>
+        <location filename="../terminalwindow.cpp" line="688"/>
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="701"/>
+        <location filename="../terminalwindow.cpp" line="706"/>
         <source>Des processus tournent dans cet onglet. Fermer l’onglet mettra fin à la session.</source>
         <translation>Processes are running in this tab. Closing the tab will end the session.</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="721"/>
+        <location filename="../terminalwindow.cpp" line="726"/>
         <source>Arrêter le processus au premier plan de cet onglet ?</source>
         <translation>Stop this tab&apos;s foreground process?</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="722"/>
+        <location filename="../terminalwindow.cpp" line="727"/>
         <source>Arrêter le processus</source>
         <translation>Stop process</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="781"/>
-        <location filename="../terminalwindow.cpp" line="829"/>
+        <location filename="../terminalwindow.cpp" line="786"/>
+        <location filename="../terminalwindow.cpp" line="841"/>
         <source>Rechercher…</source>
         <translation>Find…</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="782"/>
-        <location filename="../terminalwindow.cpp" line="829"/>
+        <location filename="../terminalwindow.cpp" line="787"/>
+        <location filename="../terminalwindow.cpp" line="841"/>
         <source>Ctrl+Maj+F</source>
         <translation>Ctrl+Shift+F</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="786"/>
+        <location filename="../terminalwindow.cpp" line="798"/>
         <source>Arrêter le processus…</source>
         <translation>Stop process…</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="796"/>
+        <location filename="../terminalwindow.cpp" line="808"/>
         <source>Réglages…</source>
         <translation>Settings…</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="823"/>
+        <location filename="../terminalwindow.cpp" line="835"/>
         <source>Copier</source>
         <translation>Copy</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="823"/>
+        <location filename="../terminalwindow.cpp" line="835"/>
         <source>Ctrl+Maj+C</source>
         <translation>Ctrl+Shift+C</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="825"/>
+        <location filename="../terminalwindow.cpp" line="837"/>
         <source>Coller</source>
         <translation>Paste</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="825"/>
+        <location filename="../terminalwindow.cpp" line="837"/>
         <source>Ctrl+Maj+V</source>
         <translation>Ctrl+Shift+V</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="827"/>
+        <location filename="../terminalwindow.cpp" line="839"/>
         <source>Tout sélectionner</source>
         <translation>Select all</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="830"/>
+        <location filename="../terminalwindow.cpp" line="890"/>
+        <source>indisponible</source>
+        <translation>unavailable</translation>
+    </message>
+    <message>
+        <location filename="../terminalwindow.cpp" line="891"/>
+        <source>terminé</source>
+        <translation>ended</translation>
+    </message>
+    <message>
+        <location filename="../terminalwindow.cpp" line="892"/>
+        <source>travaille</source>
+        <translation>working</translation>
+    </message>
+    <message>
+        <location filename="../terminalwindow.cpp" line="892"/>
+        <source>prêt</source>
+        <translation>ready</translation>
+    </message>
+    <message>
+        <location filename="../terminalwindow.cpp" line="948"/>
+        <source>rien</source>
+        <translation>nothing</translation>
+    </message>
+    <message>
+        <location filename="../terminalwindow.cpp" line="791"/>
+        <location filename="../terminalwindow.cpp" line="842"/>
         <source>Effacer l’affichage</source>
         <translation>Clear display</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="877"/>
-        <source>Session indisponible</source>
-        <translation>Session unavailable</translation>
-    </message>
-    <message>
-        <location filename="../terminalwindow.cpp" line="878"/>
-        <source>Session terminée</source>
-        <translation>Session ended</translation>
-    </message>
-    <message>
-        <location filename="../terminalwindow.cpp" line="879"/>
-        <source>Session locale · Commande en cours</source>
-        <translation>Local session · Command running</translation>
-    </message>
-    <message>
-        <location filename="../terminalwindow.cpp" line="880"/>
-        <source>Session locale · Prêt</source>
-        <translation>Local session · Ready</translation>
-    </message>
-    <message>
-        <location filename="../terminalwindow.cpp" line="920"/>
-        <source>Aucun résultat</source>
-        <translation>No results</translation>
-    </message>
-    <message>
-        <location filename="../terminalwindow.cpp" line="941"/>
+        <location filename="../terminalwindow.cpp" line="969"/>
         <source>Sonnerie du terminal</source>
         <translation>Terminal bell</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="983"/>
+        <location filename="../terminalwindow.cpp" line="1011"/>
         <source>Zoom</source>
         <translation>Zoom</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="996"/>
+        <location filename="../terminalwindow.cpp" line="1024"/>
         <source>Zoom arrière</source>
         <translation>Zoom out</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="998"/>
+        <location filename="../terminalwindow.cpp" line="1026"/>
         <source>Réinitialiser le zoom</source>
         <translation>Reset zoom</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="1000"/>
+        <location filename="../terminalwindow.cpp" line="1028"/>
         <source>Réinitialiser (Ctrl+0)</source>
         <translation>Reset (Ctrl+0)</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="1001"/>
+        <location filename="../terminalwindow.cpp" line="1029"/>
         <source>Zoom avant</source>
         <translation>Zoom in</translation>
     </message>

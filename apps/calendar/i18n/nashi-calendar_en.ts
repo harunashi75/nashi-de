@@ -325,7 +325,4 @@
         <translation>dddd, MMMM d</translation>
     </message>
 </context>
-<context>
-    <name>OrbitView</name>
-</context>
 </TS>

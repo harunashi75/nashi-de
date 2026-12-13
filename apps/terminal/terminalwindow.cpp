@@ -33,6 +33,7 @@
 #include <QScopedValueRollback>
 #include <QShortcut>
 #include <QSignalBlocker>
+#include <QStackedLayout>
 #include <QStackedWidget>
 #include <QTabBar>
 #include <QTimer>
@@ -104,7 +105,8 @@ TerminalWindow::TerminalWindow(const QString &directory, const QString &argument
     // Une seule carte : état en haut, sortie, puis pied discret
     auto *footer = new QWidget(m_output);
     buildFooter(footer);
-    m_output->layout()->addWidget(footer);
+    // Calme : ni nom d'onglet ni rappel des touches sous la sortie
+    footer->hide();
     buildAskBar(content, layout);
 
     new QShortcut(NewTab, this, [this] { newTab(); });
@@ -152,59 +154,72 @@ TerminalWindow::~TerminalWindow()
     }
 }
 
+// Calme : au centre, une ligne pâle (le dossier, le shell, son état) ; à
+// droite, « menu », et les mots de la fenêtre au survol du haut seulement
 void TerminalWindow::buildTitleBar(QWidget *parent)
 {
     m_titleBar = new QWidget(parent);
     m_titleBar->setFixedHeight(WindowMetrics::HeaderHeight);
     m_titleBar->setMouseTracking(true);
-    auto *row = new QHBoxLayout(m_titleBar);
-    row->setContentsMargins(WindowMetrics::TitleLeftMargin, 0, WindowMetrics::TitleRightMargin, 0);
-    row->setSpacing(WindowMetrics::TitleButtonSpacing);
+    auto *stack = new QStackedLayout(m_titleBar);
+    stack->setStackingMode(QStackedLayout::StackAll);
 
-    m_titleIcon = new QLabel(m_titleBar);
-    m_titleIcon->setFixedSize(WindowMetrics::TitleIconSize, WindowMetrics::TitleIconSize);
-    m_titleIcon->setAlignment(Qt::AlignCenter);
-    m_titleIcon->setAttribute(Qt::WA_TransparentForMouseEvents);
-    row->addWidget(m_titleIcon);
-    row->addSpacing(WindowMetrics::TitleIconSpacing - WindowMetrics::TitleButtonSpacing);
-    auto *title = new QLabel(windowTitle(), m_titleBar);
-    title->setObjectName(QStringLiteral("title"));
-    title->setAttribute(Qt::WA_TransparentForMouseEvents);
-    row->addWidget(title);
+    // Les mots, à droite
+    auto *wordsLayer = new QWidget(m_titleBar);
+    auto *row = new QHBoxLayout(wordsLayer);
+    row->setContentsMargins(WindowMetrics::TitleLeftMargin, 0, WindowMetrics::TitleRightMargin + 4, 0);
+    row->setSpacing(18);
     row->addStretch();
 
-    const auto addButton = [this, row](const QString &glyph, const QString &label) {
-        auto *button = new QToolButton(m_titleBar);
-        button->setText(glyph);
+    const auto addWord = [this, wordsLayer, row](const QString &word, const QString &label) {
+        auto *button = new QToolButton(wordsLayer);
+        button->setText(word);
         button->setAccessibleName(label);
         button->setCursor(Qt::PointingHandCursor);
         button->setProperty("titleButton", true);
-        button->setFixedSize(WindowMetrics::TitleButtonSize, WindowMetrics::TitleButtonSize);
+        button->setToolButtonStyle(Qt::ToolButtonTextOnly);
         row->addWidget(button);
         return button;
     };
 
-    m_menuButton = addButton({}, tr("Menu du terminal"));
+    m_menuButton = addWord(tr("menu"), tr("Menu du terminal"));
     m_menuButton->setObjectName(QStringLiteral("terminalMenu"));
     m_menuButton->setCheckable(true);
-    m_menuButton->setFixedSize(WindowMetrics::TitleMenuButtonSize, WindowMetrics::TitleMenuButtonSize);
     connect(m_menuButton, &QToolButton::clicked, this, &TerminalWindow::toggleMenu);
+    row->addSpacing(4);
 
     m_menu = new TerminalMenu(parent);
 
-    auto *minimize = addButton({}, tr("Réduire"));
-    m_maximize = addButton({}, tr("Agrandir"));
-    auto *close = addButton({}, tr("Fermer"));
+    auto *minimize = addWord(tr("réduire"), tr("Réduire"));
+    m_maximize = addWord(tr("agrandir"), tr("Agrandir"));
+    auto *close = addWord(tr("fermer"), tr("Fermer"));
     minimize->setObjectName(QStringLiteral("minimize"));
     close->setObjectName(QStringLiteral("close"));
     connect(minimize, &QToolButton::clicked, this, &QWidget::showMinimized);
     connect(m_maximize, &QToolButton::clicked, this, &TerminalWindow::toggleMaximized);
     connect(close, &QToolButton::clicked, this, &QWidget::close);
+
+    // Le titre, centré, par-dessus ; la souris passe au travers
+    auto *titleLayer = new QWidget(m_titleBar);
+    titleLayer->setAttribute(Qt::WA_TransparentForMouseEvents);
+    auto *centre = new QHBoxLayout(titleLayer);
+    centre->setContentsMargins(140, 0, 140, 0);
+    m_title = new QLabel(titleLayer);
+    m_title->setObjectName(QStringLiteral("title"));
+    m_title->setTextFormat(Qt::RichText);
+    m_title->setAlignment(Qt::AlignCenter);
+    centre->addWidget(m_title, 1);
+
+    stack->addWidget(wordsLayer);
+    stack->addWidget(titleLayer);
+    titleLayer->raise();
 }
 
 void TerminalWindow::updateWindowButtons()
 {
-    const bool shown = !m_theme.managedWindows();
+    // Les mots de la fenêtre : au survol du haut, et jamais quand le
+    // compositeur dispose les fenêtres
+    const bool shown = !m_theme.managedWindows() && m_titleBar->underMouse();
     for (const char *name : {"minimize", "close"})
         m_titleBar->findChild<QToolButton *>(QLatin1String(name))->setVisible(shown);
     m_maximize->setVisible(shown);
@@ -222,10 +237,11 @@ void TerminalWindow::buildTabBar(QWidget *parent, QVBoxLayout *layout)
     m_tabs->setUsesScrollButtons(true);
     row->addWidget(m_tabs, 1);
     auto *add = new QToolButton(parent);
-    add->setText(QStringLiteral("+"));
+    add->setText(tr("nouveau"));
+    add->setObjectName(QStringLiteral("word"));
+    add->setCursor(Qt::PointingHandCursor);
     add->setAccessibleName(tr("Nouvel onglet"));
     add->setToolTip(tr("Nouvel onglet (Ctrl+Maj+T)"));
-    add->setFixedSize(28, 28);
     row->addWidget(add);
     m_tabRow = new QWidget(parent);
     m_tabRow->setLayout(row);
@@ -251,7 +267,7 @@ void TerminalWindow::buildSearchBar(QWidget *parent, QVBoxLayout *layout)
     m_search = new QLineEdit(m_searchBar);
     m_search->setObjectName(QStringLiteral("terminalSearch"));
     m_search->setAccessibleName(tr("Rechercher dans la sortie"));
-    m_search->setPlaceholderText(tr("Rechercher dans la sortie…"));
+    m_search->setPlaceholderText(tr("cherche dans la sortie"));
     row->addWidget(m_search, 1);
     m_searchStatus = new QLabel(m_searchBar);
     row->addWidget(m_searchStatus);
@@ -280,29 +296,21 @@ void TerminalWindow::buildOutputPanel(QWidget *parent)
     m_output = new QFrame(parent);
     m_output->setObjectName(QStringLiteral("outputPanel"));
     auto *column = new QVBoxLayout(m_output);
-    column->setContentsMargins(18, 14, 18, 12);
-    column->setSpacing(7);
+    column->setContentsMargins(0, 0, 0, 0);
+    column->setSpacing(0);
 
-    auto *header = new QHBoxLayout;
-    header->setSpacing(7);
+    // L'état du shell monte dans la ligne du haut : ces deux-là restent
+    // cachés ; « efface » passe par le menu et le clic droit
     m_statusDot = new QLabel(m_output);
-    m_statusDot->setObjectName(QStringLiteral("statusDot"));
-    m_statusDot->setFixedSize(7, 7);
-    header->addWidget(m_statusDot);
+    m_statusDot->hide();
     m_status = new QLabel(m_output);
-    m_status->setObjectName(QStringLiteral("status"));
-    header->addWidget(m_status, 1);
-    m_clear = new QPushButton(tr("Effacer"), m_output);
-    m_clear->setObjectName(QStringLiteral("clear"));
-    m_clear->setToolTip(tr("Effacer le défilement de cet onglet"));
-    m_clear->setCursor(Qt::PointingHandCursor);
-    header->addWidget(m_clear);
-    column->addLayout(header);
+    m_status->hide();
+    m_clear = new QPushButton(m_output);
+    m_clear->hide();
 
     m_stack = new QStackedWidget(m_output);
     m_stack->setAccessibleName(tr("Résultats du terminal"));
     column->addWidget(m_stack, 1);
-    connect(m_clear, &QPushButton::clicked, this, &TerminalWindow::clearOutput);
 }
 
 void TerminalWindow::buildFooter(QWidget *parent)
@@ -332,10 +340,10 @@ void TerminalWindow::buildAskBar(QWidget *parent, QVBoxLayout *layout)
     m_proposalText->setTextFormat(Qt::PlainText);
     m_proposalText->setWordWrap(true);
     row->addWidget(m_proposalText, 1);
-    m_run = new QPushButton(tr("Lancer"), m_proposal);
+    m_run = new QPushButton(tr("lance"), m_proposal);
     m_run->setObjectName(QStringLiteral("run"));
-    auto *dismiss = new QPushButton(tr("Non"), m_proposal);
-    dismiss->setObjectName(QStringLiteral("clear"));
+    auto *dismiss = new QPushButton(tr("non"), m_proposal);
+    dismiss->setObjectName(QStringLiteral("word"));
     for (QPushButton *button : {m_run, dismiss}) {
         button->setCursor(Qt::PointingHandCursor);
         row->addWidget(button);
@@ -346,7 +354,7 @@ void TerminalWindow::buildAskBar(QWidget *parent, QVBoxLayout *layout)
     m_ask = new QLineEdit(parent);
     m_ask->setObjectName(QStringLiteral("ask"));
     m_ask->setAlignment(Qt::AlignCenter);
-    m_ask->setPlaceholderText(tr("Dis ce que tu veux faire… (Ctrl+Maj+L)"));
+    m_ask->setPlaceholderText(tr("dis ce que tu veux faire"));
     m_ask->setAccessibleName(tr("Demander une commande"));
     layout->addWidget(m_ask);
 
@@ -447,6 +455,8 @@ bool TerminalWindow::eventFilter(QObject *watched, QEvent *event)
     }
 
     if (watched == m_titleBar) {
+        if (event->type() == QEvent::Enter || event->type() == QEvent::Leave)
+            QTimer::singleShot(0, this, &TerminalWindow::updateWindowButtons);
         if (event->type() == QEvent::MouseButtonDblClick
             && static_cast<QMouseEvent *>(event)->button() == Qt::LeftButton) {
             toggleMaximized();
@@ -524,13 +534,8 @@ void TerminalWindow::closeEvent(QCloseEvent *event)
 void TerminalWindow::updateMaximizeButton()
 {
     const bool maximized = isMaximized();
-    const auto label = maximized ? tr("Restaurer") : tr("Agrandir");
-    const auto icon = maximized ? QStringLiteral(":/qt/qml/NashiKit/icons/window-restore.svg")
-                                : QStringLiteral(":/qt/qml/NashiKit/icons/window-maximize.svg");
-    const QColor color(m_theme.dark() ? QStringLiteral("#ecebe8") : QStringLiteral("#1c1c1b"));
-    m_maximize->setIcon(QIcon(tintedGlyph(icon, color, WindowMetrics::TitleGlyphSize, devicePixelRatioF())));
-    m_maximize->setToolTip(label);
-    m_maximize->setAccessibleName(label);
+    m_maximize->setText(maximized ? tr("restaurer") : tr("agrandir"));
+    m_maximize->setAccessibleName(maximized ? tr("Restaurer") : tr("Agrandir"));
 }
 
 void TerminalWindow::toggleMaximized()
@@ -783,6 +788,13 @@ void TerminalWindow::toggleMenu()
     search->setEnabled(m_current != nullptr);
     connect(search, &QPushButton::clicked, this, &TerminalWindow::showSearch);
 
+    auto *clear = m_menu->addItem(tr("Effacer l’affichage"));
+    clear->setEnabled(m_current && m_current->session->running() && !m_current->view->alternateScreen());
+    connect(clear, &QPushButton::clicked, this, [this] {
+        closeMenu();
+        clearOutput();
+    });
+
     auto *stop = m_menu->addItem(tr("Arrêter le processus…"));
     stop->setEnabled(m_current && m_current->session->busy());
     connect(stop, &QPushButton::clicked, this, [this] {
@@ -874,12 +886,28 @@ void TerminalWindow::refreshControls()
     const bool busy = running && session->busy();
     setBusy(busy);
 
-    const QString status = !session ? tr("Session indisponible")
-        : !running ? tr("Session terminée")
-        : busy ? tr("Session locale · Commande en cours")
-        : tr("Session locale · Prêt");
-    if (m_status->text() != status)
-        m_status->setText(status);
+    // « nashi_os · bash · prêt » : le dossier à l'encre douce, le reste pâle
+    const QString state = !session ? tr("indisponible")
+        : !running ? tr("terminé")
+        : busy ? tr("travaille") : tr("prêt");
+    QString place;
+    if (running) {
+        const QString path = session->currentDirectory();
+        place = path == QDir::homePath() ? QStringLiteral("~")
+            : path.isEmpty() ? QString() : QFileInfo(path).fileName();
+    }
+    const bool dark = m_theme.dark();
+    const QString soft = dark ? QStringLiteral("#8d8b86") : QStringLiteral("#7a7873");
+    const QString faint = dark ? QStringLiteral("#64625e") : QStringLiteral("#a19f99");
+    QStringList parts;
+    if (!place.isEmpty())
+        parts << QStringLiteral("<span style='color:%1'>%2</span>").arg(soft, place.toHtmlEscaped());
+    if (session)
+        parts << session->shellName().toHtmlEscaped();
+    parts << state;
+    const QString title = QStringLiteral("<span style='color:%1'>%2</span>").arg(faint, parts.join(QStringLiteral(" · ")));
+    if (m_title && m_title->text() != title)
+        m_title->setText(title);
 
     m_clear->setEnabled(running && !m_current->view->alternateScreen());
 
@@ -917,7 +945,7 @@ void TerminalWindow::findOutput(bool backwards, bool restart)
 {
     const QString text = m_search->text();
     const bool found = m_current && m_current->view->findText(text, backwards, restart);
-    m_searchStatus->setText(text.isEmpty() || found ? QString() : tr("Aucun résultat"));
+    m_searchStatus->setText(text.isEmpty() || found ? QString() : tr("rien"));
 }
 
 void TerminalWindow::notifyBell(TerminalPage *page)
@@ -1037,20 +1065,8 @@ void TerminalWindow::applyTheme()
     setStyleSheet(TerminalStyle::styleSheet(dark, accent));
     TerminalStyle::paintSky(m_surface, dark, accent);
 
-    const qreal ratio = devicePixelRatioF();
-    m_titleIcon->setPixmap(tintedGlyph(QStringLiteral(":/nashi/icons/glyph-terminal.svg"),
-        dark ? accentColor : accentColor.darker(200), WindowMetrics::TitleIconSize, ratio));
     updateMaximizeButton();
-    const std::pair<const char *, const char *> buttons[] = {
-        {"terminalMenu", "menu"}, {"minimize", "minimize"}, {"close", "close"},
-    };
-    for (const auto &[name, glyph] : buttons) {
-        auto *button = m_titleBar->findChild<QToolButton *>(QLatin1String(name));
-        button->setIconSize(QSize(WindowMetrics::TitleGlyphSize, WindowMetrics::TitleGlyphSize));
-        button->setIcon(QIcon(tintedGlyph(QStringLiteral(":/qt/qml/NashiKit/icons/window-%1.svg").arg(QLatin1String(glyph)),
-            QColor(text), WindowMetrics::TitleGlyphSize, ratio)));
-    }
-    m_maximize->setIconSize(QSize(WindowMetrics::TitleGlyphSize, WindowMetrics::TitleGlyphSize));
+    refreshControls();
     for (int i = 0; i < m_stack->count(); ++i)
         applyOutputColors(static_cast<TerminalPage *>(m_stack->widget(i)));
 }

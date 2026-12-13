@@ -6,6 +6,14 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Apps in Calme, step 6: Terminal.** No icon, no card, no status row, no
+  key hints. At the top, in the middle, one pale line says where the shell
+  is and what it is doing ("~ · bash · ready", "working"); "menu" on the
+  right, and the window's words only when the pointer is at the top. The
+  output sits straight on the paper. Tabs, when there are several, are
+  words with a thin underline; search and "say what you want to do" are
+  underlined lines, and a proposed command offers two words, "run" and
+  "no". "Clear the display" moved to the menu and the right-click.
 - **Apps in Calme, step 6: Calendar.** No boxes, no buttons. The month in
   large light letters, with pale "‹ today ›" beside it; one sentence for
   today; the views (month, week, agenda) as words. The grid is numbers on

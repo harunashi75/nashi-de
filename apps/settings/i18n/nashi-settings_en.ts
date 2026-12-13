@@ -1400,8 +1400,8 @@
     </message>
     <message>
         <location filename="../gesturesettings.cpp" line="35"/>
-        <source>Ouvrir le lanceur</source>
-        <translation>Open the launcher</translation>
+        <source>Ouvrir la ligne</source>
+        <translation>Open the line</translation>
     </message>
     <message>
         <location filename="../gesturesettings.cpp" line="36"/>
@@ -3314,8 +3314,8 @@ Sent by Nashi Settings</translation>
     <name>ShortcutHelper</name>
     <message>
         <location filename="../shortcuthelper.cpp" line="133"/>
-        <source>l’ouverture standard du lanceur</source>
-        <translation>the standard launcher shortcut</translation>
+        <source>l’ouverture standard de la ligne</source>
+        <translation>the standard shortcut for the line</translation>
     </message>
 </context>
 <context>
@@ -3345,8 +3345,8 @@ Sent by Nashi Settings</translation>
     </message>
     <message>
         <location filename="../qml/ShortcutsPage.qml" line="103"/>
-        <source>Ouvrir le lanceur</source>
-        <translation>Open the launcher</translation>
+        <source>Ouvrir la ligne</source>
+        <translation>Open the line</translation>
     </message>
     <message>
         <location filename="../qml/ShortcutsPage.qml" line="106"/>

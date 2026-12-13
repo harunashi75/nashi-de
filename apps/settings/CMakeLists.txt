@@ -57,8 +57,6 @@ qt_add_executable(nashi-settings
     welcomesettings.h
     welcomesettings.cpp
 
-    wallpaperlibrary.h
-    wallpaperlibrary.cpp
 
     shortcuthelper.h
     shortcuthelper.cpp

@@ -214,17 +214,6 @@ private:
     bool m_enabled = false;
 };
 
-class FakeFavoritesManager : public QObject
-{
-    Q_OBJECT
-    QML_NAMED_ELEMENT(FavoritesManager)
-    QML_SINGLETON
-
-public:
-    Q_INVOKABLE bool isFavorite(const QString &) const { return false; }
-    Q_INVOKABLE void toggleFavorite(const QString &id) { TestLog::add(QStringLiteral("FavoritesManager.toggleFavorite ") + id); }
-};
-
 class FakeTaskManager : public QObject
 {
     Q_OBJECT

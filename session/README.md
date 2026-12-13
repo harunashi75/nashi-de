@@ -116,15 +116,16 @@ Le shell lui-même :
   « Access denied ». Les commandes de fenêtre (réduire, restaurer,
   fermer) passent en JSON, sans raccourci global intermédiaire ;
 - fournit le serveur de notifications (`org.freedesktop.Notifications`) ;
-- affiche les icônes StatusNotifierItem dans la barre du haut ;
-- ouvre le lanceur avec **Meta** ou **Alt+F1** (voir ci-dessous) ;
+- garde les icônes StatusNotifierItem des applications : « arrière-plan »
+  dans la ligne les liste, avec leur menu ;
+- ouvre la ligne d'intention avec **Meta** ou **Alt+F1** (voir ci-dessous) ;
 - impose le style Qt « Basic » à sa propre interface (le style KDE
   ferait disparaître les icônes), sans changer l'environnement des
   autres applications.
 
-## Raccourci du lanceur
+## Raccourci de la ligne
 
-Le lanceur s'ouvre en appuyant sur **Meta** seule ou sur **Alt+F1**. Nashi
+La ligne d'intention s'ouvre en appuyant sur **Meta** seule ou sur **Alt+F1**. Nashi
 reprend pour cela l'action standard de KDE « Activate Application Launcher »
 (composant `plasmashell`) quand Plasma ne tourne pas : les touches choisies
 dans Plasma valent aussi pour Nashi, sans conflit entre les deux sessions.
@@ -186,8 +187,8 @@ Des touches déjà prises sont refusées : les retirer d’abord de l’autre ac
 ## Matériel et raccourcis
 
 **Nashi Shot** capture tous les écrans, l’écran actuel, la fenêtre active,
-une fenêtre désignée d’un clic ou une zone. Il s’ouvre depuis le lanceur,
-le menu du bureau ou au clavier :
+une fenêtre désignée d’un clic ou une zone. Il s’ouvre depuis la ligne
+(« capture ») ou au clavier :
 
 | Touches | Action |
 |---|---|
@@ -199,9 +200,8 @@ le menu du bureau ou au clavier :
 En ligne de commande : `nashi-shot --help`. Spectacle n’est plus
 nécessaire ; s’il reste installé, il garde ces touches.
 
-Les touches de luminosité passent par PowerDevil et le shell affiche le
-niveau reçu. Les touches multimédia pilotent le lecteur MPRIS actif. Les
-réglages rapides affichent le titre, l’artiste et les commandes disponibles.
+Les touches de luminosité passent par PowerDevil et le contrôle éphémère
+affiche le niveau reçu. Les touches multimédia pilotent le lecteur MPRIS actif.
 La touche de coupure du micro bascule la sourdine de l’entrée audio par
 défaut via `pactl` et affiche son état après confirmation.
 
@@ -211,8 +211,8 @@ code, le dialogue affiche le code à saisir sur le périphérique.
 
 ## Fichiers, terminal et presse-papiers
 
-**Nashi Files** et **Nashi Terminal** sont accessibles dans le lanceur et
-depuis le menu du bureau. Nashi Files affiche jusqu’à quatre dossiers à
+**Lieux** (les fichiers) et **Terminal** s'ouvrent depuis la ligne
+(« lieux », « terminal »). Lieux affiche jusqu’à quatre dossiers à
 la fois. La recherche et la barre de chemin agissent sur la vue
 sélectionnée. Dans le menu du dossier, **Ouvrir dans Nashi Terminal**
 démarre un shell dans ce dossier.
@@ -223,9 +223,9 @@ non monté l’ouvre après le montage. Son menu **⋯** permet de le démonter 
 d’éjecter le disque lorsque le matériel le permet. L’éjection démonte les
 volumes affichés du même disque avant de demander son retrait à UDisks.
 
-Le menu de Nashi Files contient **Monter les supports au branchement**.
+Le menu de Lieux contient **Monter les supports au branchement**.
 L’option est désactivée par défaut. Une fois activée dans la session Nashi,
-elle s’applique aux supports branchés ensuite, même lorsque Files est fermé.
+elle s’applique aux supports branchés ensuite, même lorsque Lieux est fermé.
 
 Le menu contextuel local propose **Compresser…** et **Extraire…** avec
 **Nashi Archive** (voir ci-dessous). Pour accéder à un partage, utiliser **Se connecter à un serveur…**
@@ -262,16 +262,15 @@ est vide.
   l’onglet et déclenche une notification du bureau.
 
 
-L’icône **Presse-papiers** de la barre du haut ouvre jusqu’à 25 textes
-récents de la session Nashi. Le raccourci est **Meta+V** s’il est libre. Sélectionner une
-entrée la replace dans le presse-papiers. Le panneau permet aussi de
-retirer une entrée, de vider tout l’historique ou de suspendre la capture.
+« presse-papiers » dans la ligne liste les derniers textes copiés dans la
+session Nashi (Nashi en garde 25). Le raccourci est **Meta+V** s’il est
+libre. Choisir une entrée la remet dans le presse-papiers.
 
 ## Archives
 
 Nashi Archive (`nashi-archive`) ouvre, extrait et crée des archives par
 libarchive, sans Ark : zip, tar (gz, bz2, xz, zst), 7z, iso, cpio et rar en
-lecture. Il se lance depuis Files (**Extraire…**, **Compresser…**) ou en
+lecture. Il se lance depuis Lieux (**Extraire…**, **Compresser…**) ou en
 ligne de commande :
 
 - `nashi-archive archive.zip` affiche le contenu, dossier par dossier ;
@@ -341,10 +340,7 @@ Elle n'est compilée que si `libtorrent-rasterbar` et `boost` sont installés.
 **Moniteur système** affiche l’usage du processeur, du GPU (pilotes qui
 publient `gpu_busy_percent`, comme AMD), de la mémoire et du disque,
 l’activité, les débits et l’espace occupé des disques USB branchés, et la liste de vos processus, que l’on peut rechercher, trier et
-arrêter. Dans **Nashi Settings → Bureau et dock**, l’option **Moniteur
-système dans la barre du haut** ajoute un indicateur du processeur et de
-la mémoire, ainsi que l’activité USB quand un disque USB est branché ;
-un clic ouvre l’application.
+arrêter. Sans l’ouvrir, « cpu » dans la ligne donne l’usage du moment.
 
 ## Énergie et verrouillage
 
@@ -471,9 +467,8 @@ KDE Frameworks (kiconthemes) de `breeze-icons`.
 
 ## Icônes d'applications
 
-La zone de notification de la barre du haut affiche les icônes
-StatusNotifierItem. Le clic gauche active l'application, le clic droit
-ouvre son menu et la flèche donne accès aux icônes en surplus ou passives.
+« arrière-plan » dans la ligne liste les applications qui publient une
+icône StatusNotifierItem ; en choisir une ouvre son menu.
 Les applications X11 qui publient encore des icônes XEmbed (anciennes
 applications GTK2, Wine…) passent par XWayland et le pont `xembedsniproxy`.
 Ce pont est facultatif : il vient de plasma-workspace, et sans lui ces

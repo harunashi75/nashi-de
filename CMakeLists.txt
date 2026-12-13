@@ -231,8 +231,6 @@ qt_add_executable(nashi-desktop
     src/homeinfo.h
     src/homeinfo.cpp
     # Mises à jour en attente, processus gourmand, journal d'activité
-    src/services/updatewatcher.h
-    src/services/updatewatcher.cpp
     src/services/activityfile.h
     src/controls/busyprocess.h
     src/controls/busyprocess.cpp
@@ -268,8 +266,6 @@ qt_add_executable(nashi-desktop
     src/appfiltermodel.h
     src/appfiltermodel.cpp
 
-    src/favoritesmanager.h
-    src/favoritesmanager.cpp
 
     src/managers/clipboardhistory.h
     src/managers/clipboardhistory.cpp

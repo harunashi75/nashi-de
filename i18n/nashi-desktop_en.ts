@@ -4636,8 +4636,8 @@
     </message>
     <message>
         <location filename="../src/services/shortcutmanager.cpp" line="375"/>
-        <source>Ouvrir le lanceur</source>
-        <translation>Open the launcher</translation>
+        <source>Ouvrir la ligne</source>
+        <translation>Open the line</translation>
     </message>
     <message>
         <location filename="../src/services/shortcutmanager.cpp" line="117"/>

@@ -24,7 +24,7 @@ namespace
 // Le lanceur s'ouvre avec les touches standard (Meta, Alt+F1).
 constexpr auto DefaultLauncherShortcut = "";
 
-// Action « Ouvrir le lanceur » de KDE (composant plasmashell) : Nashi la
+// Action « Ouvrir la ligne » de KDE (composant plasmashell) : Nashi la
 // reprend hors Plasma, avec les touches choisies par l'utilisateur.
 constexpr auto SystemLauncherComponent = "plasmashell";
 constexpr auto SystemLauncherAction = "activate application launcher";
@@ -372,7 +372,7 @@ void ShortcutManager::registerSystemLauncherAction()
 void ShortcutManager::registerLauncherAction()
 {
     m_launcherAction = new QAction(
-        tr("Ouvrir le lanceur"),
+        tr("Ouvrir la ligne"),
         this
     );
 

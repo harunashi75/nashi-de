@@ -360,13 +360,6 @@ target_include_directories(tst_activity PRIVATE ${PROJECT_SOURCE_DIR}/src)
 target_link_libraries(tst_activity PRIVATE Qt6::Core Qt6::Test)
 add_test(NAME activity COMMAND tst_activity)
 
-add_executable(tst_updatewatcher tst_updatewatcher.cpp
-    ${PROJECT_SOURCE_DIR}/src/services/updatewatcher.cpp
-    ${PROJECT_SOURCE_DIR}/src/services/updatewatcher.h)
-target_include_directories(tst_updatewatcher PRIVATE ${PROJECT_SOURCE_DIR}/src)
-target_link_libraries(tst_updatewatcher PRIVATE Qt6::Core Qt6::Test)
-add_test(NAME updatewatcher COMMAND tst_updatewatcher)
-
 add_executable(tst_busyprocess tst_busyprocess.cpp
     ${PROJECT_SOURCE_DIR}/src/controls/busyprocess.cpp
     ${PROJECT_SOURCE_DIR}/src/controls/busyprocess.h)

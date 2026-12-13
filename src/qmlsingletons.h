@@ -37,12 +37,10 @@
 #include "controls/powercontrol.h"
 #include "controls/wifinetworks.h"
 #include "controls/workspacecontrol.h"
-#include "favoritesmanager.h"
 #include "launchersearch.h"
 #include "managers/clipboardhistory.h"
 #include "managers/notificationmanager.h"
 #include "services/screenorder.h"
-#include "services/updatewatcher.h"
 #include "services/shortcutmanager.h"
 #include "services/trayservice.h"
 #include "systemstats.h"
@@ -138,22 +136,6 @@ struct AppFilterModelSingleton : QmlSingleton<AppFilterModel>
     QML_FOREIGN(AppFilterModel)
     QML_SINGLETON
     QML_NAMED_ELEMENT(AppFilterModel)
-};
-
-struct AppSearchModelSingleton : QmlSingleton<AppSearchModel>
-{
-    Q_GADGET
-    QML_FOREIGN(AppSearchModel)
-    QML_SINGLETON
-    QML_NAMED_ELEMENT(AppSearchModel)
-};
-
-struct FavoritesManagerSingleton : QmlSingleton<FavoritesManager>
-{
-    Q_GADGET
-    QML_FOREIGN(FavoritesManager)
-    QML_SINGLETON
-    QML_NAMED_ELEMENT(FavoritesManager)
 };
 
 struct TaskManagerSingleton : QmlSingleton<TaskManager>
@@ -262,14 +244,6 @@ struct BusyProcessSingleton : QmlSingleton<BusyProcess>
     QML_FOREIGN(BusyProcess)
     QML_SINGLETON
     QML_NAMED_ELEMENT(BusyProcess)
-};
-
-struct UpdateWatcherSingleton : QmlSingleton<UpdateWatcher>
-{
-    Q_GADGET
-    QML_FOREIGN(UpdateWatcher)
-    QML_SINGLETON
-    QML_NAMED_ELEMENT(UpdateWatcher)
 };
 
 struct SystemStatsSingleton : QmlSingleton<SystemStats>

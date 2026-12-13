@@ -32,7 +32,7 @@ struct Choice {
 
 const Choice Choices[] = {
     { "none", QT_TRANSLATE_NOOP("GestureSettings", "Rien") },
-    { "launcher", QT_TRANSLATE_NOOP("GestureSettings", "Ouvrir le lanceur") },
+    { "launcher", QT_TRANSLATE_NOOP("GestureSettings", "Ouvrir la ligne") },
     { "overview", QT_TRANSLATE_NOOP("GestureSettings", "Vue d'ensemble") },
     { "windows", QT_TRANSLATE_NOOP("GestureSettings", "Fenêtres du bureau") },
     { "grid", QT_TRANSLATE_NOOP("GestureSettings", "Tous les bureaux") },

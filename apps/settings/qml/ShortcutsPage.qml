@@ -100,7 +100,7 @@ ColumnLayout {
     }
 
     SettingRow {
-        title: qsTr("Ouvrir le lanceur")
+        title: qsTr("Ouvrir la ligne")
         description: {
             const keys = ShortcutHelper.systemLauncherKeys()
             return keys !== "" ? qsTr("Toujours avec %1. Ajoutez un raccourci personnel si vous le souhaitez.").arg(keys)

@@ -30,7 +30,6 @@
 #include "taskmanager.h"
 #include "thememanager.h"
 #include "appfiltermodel.h"
-#include "favoritesmanager.h"
 #include "translations.h"
 #include "managers/notificationmanager.h"
 #include "services/activityfile.h"
@@ -142,7 +141,6 @@ int main(int argc, char *argv[])
     screenOrder.load();
     AppListModel appListModel;
     AppFilterModel appFilterModel;
-    AppSearchModel appSearchModel;
     AudioControl audioControl(&app);
     NetworkControl networkControl(&app);
     WifiNetworks wifiNetworks(&app);
@@ -176,11 +174,6 @@ int main(int argc, char *argv[])
     AppRemote appRemote;
     AiriRemote airiRemote;
     BusyProcess busyProcess;
-    UpdateWatcher updateWatcher;
-    if (nashiSession) {
-        updateWatcher.start();
-        updateWatcher.watchDatabase();
-    }
 
     QObject::connect(
         &kwinBridge,
@@ -385,7 +378,6 @@ int main(int argc, char *argv[])
         QObject::connect(&workspaceControl, &WorkspaceControl::desktopsChanged, &app, keepOneSpace);
         keepOneSpace();
     }
-    FavoritesManager favoritesManager;
     NotificationManager notificationManager;
 
     // « Pendant ton absence » : l'écran de verrouillage lit ce journal
@@ -517,7 +509,6 @@ int main(int argc, char *argv[])
     QObject::connect(&shortcutManager, &ShortcutManager::mediaStopRequested, &mediaControl, &MediaControl::stop);
 
     appFilterModel.setSourceModel(&appListModel);
-    appSearchModel.setSourceModel(&appListModel);
 
     QQmlApplicationEngine engine;
 
@@ -536,7 +527,6 @@ int main(int argc, char *argv[])
     ScreenOrderSingleton::setInstance(&screenOrder);
     AppListModelSingleton::setInstance(&appListModel);
     AppFilterModelSingleton::setInstance(&appFilterModel);
-    AppSearchModelSingleton::setInstance(&appSearchModel);
     AudioControlSingleton::setInstance(&audioControl);
     NetworkControlSingleton::setInstance(&networkControl);
     WifiNetworksSingleton::setInstance(&wifiNetworks);
@@ -546,7 +536,6 @@ int main(int argc, char *argv[])
     PowerControlSingleton::setInstance(&powerControl);
     WorkspaceControlSingleton::setInstance(&workspaceControl);
     TaskManagerSingleton::setInstance(&taskManager);
-    FavoritesManagerSingleton::setInstance(&favoritesManager);
     ClipboardHistorySingleton::setInstance(&clipboardHistory);
     NotificationManagerSingleton::setInstance(&notificationManager);
     TrayServiceSingleton::setInstance(&trayService);
@@ -562,7 +551,6 @@ int main(int argc, char *argv[])
     PermissionsSingleton::setInstance(&permissions);
     ReminderListSingleton::setInstance(&reminderList);
     BusyProcessSingleton::setInstance(&busyProcess);
-    UpdateWatcherSingleton::setInstance(&updateWatcher);
 
     engine.loadFromModule("NashiUI", "Main");
 

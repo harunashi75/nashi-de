@@ -98,8 +98,8 @@ KWin scripts and a KWin effect bridge the shell to the compositor.
 | Files | Browse files, trash, USB keys, SMB and SFTP shares |
 | Terminal | Tabs, built on libvterm |
 | Settings | Appearance, displays, network, Bluetooth, sound, printers, accounts, updates |
-| Calendar, Calculator, Notes | Everyday tools |
-| Photos, PDF, Media | Viewers and player |
+| Calendar, Notes | Everyday tools; the line also calculates |
+| Reader | Photos, PDF, films and music in one app |
 | Editor | A code editor with a project panel |
 | Archive | Open, extract and create archives |
 | Disks, USB | Mount, format and partition disks; write an ISO to a key |
@@ -121,7 +121,7 @@ Nashi is translated to English and French; the language follows the system.
   <img src="docs/screenshots/settings.png" width="49%" alt="Settings">
 </p>
 <p>
-  <img src="docs/screenshots/media.png" width="49%" alt="Media">
+  <img src="docs/screenshots/reader.png" width="49%" alt="Reader">
   <img src="docs/screenshots/calendar.png" width="49%" alt="Calendar">
 </p>
 

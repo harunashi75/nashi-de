@@ -19,11 +19,10 @@ KDE Frameworks 6.32.
 | `python` | génération du thème d'icônes Nashi (`data/themes/icons/generate.py`) |
 | `qt6-base` (≥ 6.5) | Core, Gui, Widgets, DBus, Concurrent, Network |
 | `qt6-declarative` | Quick, QuickControls2, Qml |
-| `qt6-shadertools` | compilation du shader de Nashi Flow (inutile à l'exécution) |
 | `qt6-tools` | LinguistTools : compilation des traductions (`lrelease`, `lupdate`) |
 | `kconfig`, `kcoreaddons`, `kservice`, `kio`, `kglobalaccel`, `kguiaddons`, `solid` | KDE Frameworks |
 | `libkscreen` | écrans (shell et Réglages › Affichage) |
-| `layer-shell-qt` | dock, panneaux et lanceur ; module QML chargé au lancement, cherché par CMake pour qu'un oubli bloque la compilation |
+| `layer-shell-qt` | surfaces du shell Calme (la ligne, le bord du haut, l'écran de repos, le contrôle éphémère) ; module QML chargé au lancement, cherché par CMake pour qu'un oubli bloque la compilation |
 | `libcups` (paquet `cups` sur Arch) | Réglages › Imprimantes |
 | `libarchive` | les archives de Lieux (entrer, compresser, extraire) |
 | `libvterm` (≥ 0.3) | Nashi Terminal |
@@ -50,7 +49,7 @@ Qt Test, fourni par `qt6-base`.
 | `kwin` | compositeur ; lance `kwin_wayland`, KScreenLocker et `kglobalacceld`. Tire `kscreenlocker`, `breeze`, `aurorae`, `kirigami` (sélecteur Alt+Tab) et `libplasma` |
 | `kscreenlocker` | verrouillage (tiré par KWin) |
 | `kglobalacceld` | raccourcis globaux (tiré par KWin) |
-| `layer-shell-qt` | panneaux, dock et lanceur du shell (`import org.kde.layershell`), voir Compilation |
+| `layer-shell-qt` | surfaces du shell Calme (`import org.kde.layershell`), voir Compilation |
 | `qt6-wayland` | `QT_QPA_PLATFORM=wayland` (fourni par `qt6-base` sur Arch) |
 | `qt6-svg` | icônes SVG du thème Nashi et des applications |
 | `systemd` (logind, `locale1`, `timedate1`) | session, veille, extinction, Réglages › Langue |
@@ -59,7 +58,7 @@ Qt Test, fourni par `qt6-base`.
 | `kservice` et `kconfig` | `kbuildsycoca6` (Lieux, après un changement d'application par défaut) et `kreadconfig6` (méthode de saisie) |
 | `breeze-icons` | icônes absentes du thème Nashi (tiré par kiconthemes) |
 | `libpulse` (`pactl`) avec PipeWire ou PulseAudio | volume, micro, touches multimédia |
-| `pacman-contrib` et `fakeroot` | `checkupdates` : liste des mises à jour dans Réglages et Pulse (sans `fakeroot`, la recherche échoue) ; PackageKit sert de repli dans Réglages |
+| `pacman-contrib` et `fakeroot` | `checkupdates` : liste des mises à jour dans Réglages (sans `fakeroot`, la recherche échoue) ; PackageKit sert de repli dans Réglages |
 | `xdg-user-dirs` | dossiers personnels (Documents, Téléchargements, Images, Musique, Vidéos), créés à la connexion par son entrée « autostart » |
 
 ### Facultatives
@@ -106,7 +105,7 @@ perdant l'énergie et le partage d'écran par le portail KDE.
 ## Paquets d'une installation complète
 
     sudo pacman -S --needed cmake pkgconf python qt6-base qt6-declarative qt6-tools \
-        qt6-shadertools qt6-svg qt6-webengine qt6-multimedia qt6-multimedia-ffmpeg \
+        qt6-svg qt6-webengine qt6-multimedia qt6-multimedia-ffmpeg \
         kconfig kcoreaddons kservice kio kio-extras kglobalaccel kguiaddons \
         solid kcolorscheme libkscreen layer-shell-qt \
         kwin kscreenlocker polkit-kde-agent powerdevil \

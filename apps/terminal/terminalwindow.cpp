@@ -767,14 +767,15 @@ void TerminalWindow::toggleMenu()
     }
 
     m_menu->clear();
+    m_menu->addHeading(tr("ce terminal"));
 
-    auto *create = m_menu->addItem(tr("Nouvel onglet"));
+    auto *create = m_menu->addItem(tr("nouvel onglet"));
     create->setToolTip(NewTab.toString(QKeySequence::NativeText));
     connect(create, &QPushButton::clicked, this, [this] {
         closeMenu();
         newTab();
     });
-    auto *closeTab = m_menu->addItem(tr("Fermer l’onglet"));
+    auto *closeTab = m_menu->addItem(tr("ferme l’onglet"));
     closeTab->setToolTip(CloseTab.toString(QKeySequence::NativeText));
     closeTab->setEnabled(m_current != nullptr);
     connect(closeTab, &QPushButton::clicked, this, [this] {
@@ -783,19 +784,19 @@ void TerminalWindow::toggleMenu()
     });
 
     m_menu->addSeparator();
-    auto *search = m_menu->addItem(tr("Rechercher…"));
+    auto *search = m_menu->addItem(tr("cherche…"));
     search->setToolTip(tr("Ctrl+Maj+F"));
     search->setEnabled(m_current != nullptr);
     connect(search, &QPushButton::clicked, this, &TerminalWindow::showSearch);
 
-    auto *clear = m_menu->addItem(tr("Effacer l’affichage"));
+    auto *clear = m_menu->addItem(tr("efface l’affichage"));
     clear->setEnabled(m_current && m_current->session->running() && !m_current->view->alternateScreen());
     connect(clear, &QPushButton::clicked, this, [this] {
         closeMenu();
         clearOutput();
     });
 
-    auto *stop = m_menu->addItem(tr("Arrêter le processus…"));
+    auto *stop = m_menu->addItem(tr("arrête le processus…"));
     stop->setEnabled(m_current && m_current->session->busy());
     connect(stop, &QPushButton::clicked, this, [this] {
         closeMenu();
@@ -805,7 +806,7 @@ void TerminalWindow::toggleMenu()
     m_menu->addSeparator();
     addZoomRow();
     m_menu->addSeparator();
-    auto *settings = m_menu->addItem(tr("Réglages…"));
+    auto *settings = m_menu->addItem(tr("réglages…"));
     connect(settings, &QPushButton::clicked, this, &TerminalWindow::showSettings);
 
     // Aligné sous le bouton du menu, comme dans Lieux
@@ -822,27 +823,31 @@ void TerminalWindow::showContextMenu(const QPoint &globalPosition)
     m_menu->clear();
     OutputView *view = m_current->view;
 
-    const auto add = [this](const QString &label, const QString &shortcut, bool enabled, auto action) {
+    // Calme : la chose, puis seulement les verbes qui s'y appliquent
+    // (design/calme/apps.html, #ctx)
+    const bool selected = view->hasSelection();
+    m_menu->addHeading(selected ? tr("la sélection") : tr("ce terminal"));
+    const auto add = [this](const QString &label, const QString &shortcut, auto action) {
         auto *button = m_menu->addItem(label);
         button->setToolTip(shortcut);
-        button->setEnabled(enabled);
         connect(button, &QPushButton::clicked, this, [this, action] {
             closeMenu();
             focusInput();
             action();
         });
     };
-    add(tr("Copier"), tr("Ctrl+Maj+C"), view->hasSelection(),
-        [view] { view->copySelection(); });
-    add(tr("Coller"), tr("Ctrl+Maj+V"), !QApplication::clipboard()->text().isEmpty(),
-        [view] { view->paste(); });
-    add(tr("Tout sélectionner"), {}, true, [view] { view->selectAll(); });
+    if (selected)
+        add(tr("copie"), tr("Ctrl+Maj+C"), [view] { view->copySelection(); });
+    if (!QApplication::clipboard()->text().isEmpty())
+        add(tr("colle"), tr("Ctrl+Maj+V"), [view] { view->paste(); });
+    add(tr("sélectionne tout"), {}, [view] { view->selectAll(); });
     m_menu->addSeparator();
-    add(tr("Rechercher…"), tr("Ctrl+Maj+F"), true, [this] { showSearch(); });
-    add(tr("Effacer l’affichage"), {}, !view->alternateScreen(), [this] { clearOutput(); });
+    add(tr("cherche…"), tr("Ctrl+Maj+F"), [this] { showSearch(); });
+    if (!view->alternateScreen())
+        add(tr("efface l’affichage"), {}, [this] { clearOutput(); });
     m_menu->addSeparator();
-    add(tr("Nouvel onglet"), NewTab.toString(QKeySequence::NativeText), true, [this] { newTab(); });
-    add(tr("Fermer l’onglet"), CloseTab.toString(QKeySequence::NativeText), true,
+    add(tr("nouvel onglet"), NewTab.toString(QKeySequence::NativeText), [this] { newTab(); });
+    add(tr("ferme l’onglet"), CloseTab.toString(QKeySequence::NativeText),
         [this] { requestCloseTab(m_current); });
 
     m_menu->open(mapFromGlobal(globalPosition));
@@ -1008,8 +1013,8 @@ void TerminalWindow::addZoomRow()
     auto *layout = new QHBoxLayout(row);
     layout->setContentsMargins(0, 0, 0, 0);
     layout->setSpacing(WindowMetrics::MenuSpacing);
-    auto *label = new QLabel(tr("Zoom"), row);
-    label->setIndent(10);
+    auto *label = new QLabel(tr("taille"), row);
+    label->setObjectName(QStringLiteral("zoomLabel"));
     layout->addWidget(label, 1);
     const auto button = [row, layout](const QString &text, const QString &name) {
         auto *b = new QPushButton(text, row);
@@ -1022,12 +1027,12 @@ void TerminalWindow::addZoomRow()
         return b;
     };
     auto *minus = button(QStringLiteral("−"), tr("Zoom arrière"));
-    minus->setFixedWidth(30);
+    minus->setFixedWidth(22);
     auto *percent = button(QString(), tr("Réinitialiser le zoom"));
-    percent->setFixedWidth(60);
+    percent->setFixedWidth(48);
     percent->setToolTip(tr("Réinitialiser (Ctrl+0)"));
     auto *plus = button(QStringLiteral("+"), tr("Zoom avant"));
-    plus->setFixedWidth(30);
+    plus->setFixedWidth(22);
     const auto refresh = [this, percent, minus, plus] {
         const int size = m_settings.fontSize + m_zoom;
         percent->setText(QStringLiteral("%1 %").arg(qRound(size * 100.0 / m_settings.fontSize)));

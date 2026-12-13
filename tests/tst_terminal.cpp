@@ -292,7 +292,7 @@ void TerminalTest::tabsZoomAndProcessConfirmation()
     menu->click();
     QPushButton *stop = nullptr;
     for (auto *button : window.findChildren<QPushButton *>(QStringLiteral("menuItem"))) {
-        if (button->text() == QStringLiteral("Arrêter le processus…"))
+        if (button->text() == QStringLiteral("arrête le processus…"))
             stop = button;
     }
     QVERIFY(stop && stop->isEnabled());
@@ -320,7 +320,7 @@ void TerminalTest::savesSettings()
     menu->click();
     QPushButton *settings = nullptr;
     for (auto *button : window.findChildren<QPushButton *>(QStringLiteral("menuItem"))) {
-        if (button->text() == QStringLiteral("Réglages…"))
+        if (button->text() == QStringLiteral("réglages…"))
             settings = button;
     }
     QVERIFY(settings);

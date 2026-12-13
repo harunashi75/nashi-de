@@ -204,8 +204,6 @@
     </message>
     <message>
         <location filename="../terminalwindow.cpp" line="243"/>
-        <location filename="../terminalwindow.cpp" line="771"/>
-        <location filename="../terminalwindow.cpp" line="844"/>
         <source>Nouvel onglet</source>
         <translation>New tab</translation>
     </message>
@@ -317,8 +315,6 @@
     <message>
         <location filename="../terminalwindow.cpp" line="610"/>
         <location filename="../terminalwindow.cpp" line="707"/>
-        <location filename="../terminalwindow.cpp" line="777"/>
-        <location filename="../terminalwindow.cpp" line="845"/>
         <source>Fermer l’onglet</source>
         <translation>Close tab</translation>
     </message>
@@ -348,110 +344,133 @@
         <translation>Stop process</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="786"/>
-        <location filename="../terminalwindow.cpp" line="841"/>
-        <source>Rechercher…</source>
-        <translation>Find…</translation>
+        <location filename="../terminalwindow.cpp" line="770"/>
+        <location filename="../terminalwindow.cpp" line="829"/>
+        <source>ce terminal</source>
+        <translation>this terminal</translation>
+    </message>
+    <message>
+        <location filename="../terminalwindow.cpp" line="772"/>
+        <location filename="../terminalwindow.cpp" line="849"/>
+        <source>nouvel onglet</source>
+        <translation>new tab</translation>
+    </message>
+    <message>
+        <location filename="../terminalwindow.cpp" line="778"/>
+        <location filename="../terminalwindow.cpp" line="850"/>
+        <source>ferme l’onglet</source>
+        <translation>close the tab</translation>
     </message>
     <message>
         <location filename="../terminalwindow.cpp" line="787"/>
-        <location filename="../terminalwindow.cpp" line="841"/>
+        <location filename="../terminalwindow.cpp" line="845"/>
+        <source>cherche…</source>
+        <translation>find…</translation>
+    </message>
+    <message>
+        <location filename="../terminalwindow.cpp" line="792"/>
+        <location filename="../terminalwindow.cpp" line="847"/>
+        <source>efface l’affichage</source>
+        <translation>clear the display</translation>
+    </message>
+    <message>
+        <location filename="../terminalwindow.cpp" line="799"/>
+        <source>arrête le processus…</source>
+        <translation>stop the process…</translation>
+    </message>
+    <message>
+        <location filename="../terminalwindow.cpp" line="809"/>
+        <source>réglages…</source>
+        <translation>settings…</translation>
+    </message>
+    <message>
+        <location filename="../terminalwindow.cpp" line="829"/>
+        <source>la sélection</source>
+        <translation>the selection</translation>
+    </message>
+    <message>
+        <location filename="../terminalwindow.cpp" line="840"/>
+        <source>copie</source>
+        <translation>copy</translation>
+    </message>
+    <message>
+        <location filename="../terminalwindow.cpp" line="842"/>
+        <source>colle</source>
+        <translation>paste</translation>
+    </message>
+    <message>
+        <location filename="../terminalwindow.cpp" line="843"/>
+        <source>sélectionne tout</source>
+        <translation>select all</translation>
+    </message>
+    <message>
+        <location filename="../terminalwindow.cpp" line="1016"/>
+        <source>taille</source>
+        <translation>size</translation>
+    </message>
+    <message>
+        <location filename="../terminalwindow.cpp" line="788"/>
+        <location filename="../terminalwindow.cpp" line="845"/>
         <source>Ctrl+Maj+F</source>
         <translation>Ctrl+Shift+F</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="798"/>
-        <source>Arrêter le processus…</source>
-        <translation>Stop process…</translation>
-    </message>
-    <message>
-        <location filename="../terminalwindow.cpp" line="808"/>
-        <source>Réglages…</source>
-        <translation>Settings…</translation>
-    </message>
-    <message>
-        <location filename="../terminalwindow.cpp" line="835"/>
-        <source>Copier</source>
-        <translation>Copy</translation>
-    </message>
-    <message>
-        <location filename="../terminalwindow.cpp" line="835"/>
+        <location filename="../terminalwindow.cpp" line="840"/>
         <source>Ctrl+Maj+C</source>
         <translation>Ctrl+Shift+C</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="837"/>
-        <source>Coller</source>
-        <translation>Paste</translation>
-    </message>
-    <message>
-        <location filename="../terminalwindow.cpp" line="837"/>
+        <location filename="../terminalwindow.cpp" line="842"/>
         <source>Ctrl+Maj+V</source>
         <translation>Ctrl+Shift+V</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="839"/>
-        <source>Tout sélectionner</source>
-        <translation>Select all</translation>
-    </message>
-    <message>
-        <location filename="../terminalwindow.cpp" line="890"/>
+        <location filename="../terminalwindow.cpp" line="895"/>
         <source>indisponible</source>
         <translation>unavailable</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="891"/>
+        <location filename="../terminalwindow.cpp" line="896"/>
         <source>terminé</source>
         <translation>ended</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="892"/>
+        <location filename="../terminalwindow.cpp" line="897"/>
         <source>travaille</source>
         <translation>working</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="892"/>
+        <location filename="../terminalwindow.cpp" line="897"/>
         <source>prêt</source>
         <translation>ready</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="948"/>
+        <location filename="../terminalwindow.cpp" line="953"/>
         <source>rien</source>
         <translation>nothing</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="791"/>
-        <location filename="../terminalwindow.cpp" line="842"/>
-        <source>Effacer l’affichage</source>
-        <translation>Clear display</translation>
-    </message>
-    <message>
-        <location filename="../terminalwindow.cpp" line="969"/>
+        <location filename="../terminalwindow.cpp" line="974"/>
         <source>Sonnerie du terminal</source>
         <translation>Terminal bell</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="1011"/>
-        <source>Zoom</source>
-        <translation>Zoom</translation>
-    </message>
-    <message>
-        <location filename="../terminalwindow.cpp" line="1024"/>
+        <location filename="../terminalwindow.cpp" line="1029"/>
         <source>Zoom arrière</source>
         <translation>Zoom out</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="1026"/>
+        <location filename="../terminalwindow.cpp" line="1031"/>
         <source>Réinitialiser le zoom</source>
         <translation>Reset zoom</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="1028"/>
+        <location filename="../terminalwindow.cpp" line="1033"/>
         <source>Réinitialiser (Ctrl+0)</source>
         <translation>Reset (Ctrl+0)</translation>
     </message>
     <message>
-        <location filename="../terminalwindow.cpp" line="1029"/>
+        <location filename="../terminalwindow.cpp" line="1034"/>
         <source>Zoom avant</source>
         <translation>Zoom in</translation>
     </message>

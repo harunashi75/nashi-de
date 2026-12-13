@@ -2,6 +2,7 @@
 
 #include "windowmetrics.h"
 
+#include <QLabel>
 #include <QPushButton>
 #include <QScrollArea>
 #include <QVBoxLayout>
@@ -13,9 +14,9 @@ TerminalMenu::TerminalMenu(QWidget *parent)
     setFixedWidth(WindowMetrics::MenuWidth);
     hide();
     auto *layout = new QVBoxLayout(this);
-    // 1 px de bordure compris dans la marge
-    layout->setContentsMargins(WindowMetrics::MenuPadding - 1, WindowMetrics::MenuPadding - 1,
-        WindowMetrics::MenuPadding - 1, WindowMetrics::MenuPadding - 1);
+    // Comme le clic droit de la maquette : 8 px en haut et en bas, 16 sur
+    // les côtés, 1 px de bordure compris
+    layout->setContentsMargins(15, 7, 15, 7);
     auto *scroll = new QScrollArea(this);
     scroll->setObjectName(QStringLiteral("menuScroll"));
     scroll->setFrameShape(QFrame::NoFrame);
@@ -54,17 +55,19 @@ QPushButton *TerminalMenu::addItem(const QString &label)
     return button;
 }
 
+void TerminalMenu::addHeading(const QString &text)
+{
+    auto *heading = new QLabel(itemParent());
+    heading->setObjectName(QStringLiteral("menuHeading"));
+    heading->setTextFormat(Qt::PlainText);
+    heading->setText(heading->fontMetrics().elidedText(text, Qt::ElideRight, width() - 32));
+    heading->setContentsMargins(0, 2, 0, 6);
+    m_items->addWidget(heading);
+}
+
 void TerminalMenu::addSeparator()
 {
-    auto *line = new QFrame(itemParent());
-    line->setObjectName(QStringLiteral("menuSeparator"));
-    line->setFixedHeight(1);
-    auto *holder = new QVBoxLayout;
-    holder->setContentsMargins(10, 4, 10, 4);
-    holder->addWidget(line);
-    auto *wrapper = new QWidget(itemParent());
-    wrapper->setLayout(holder);
-    m_items->addWidget(wrapper);
+    m_items->addSpacing(8);
 }
 
 void TerminalMenu::addRow(QWidget *row)

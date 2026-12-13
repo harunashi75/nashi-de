@@ -62,20 +62,19 @@ NDialog {
             onAccepted: dialog.launch()
         }
 
-        Rectangle {
+        // Les applications en mots sur le papier : la choisie à l'encre,
+        // précédée d'un point de lumière
+        Item {
             Layout.fillWidth: true
             // La place restante dans la fenêtre
             implicitHeight: Math.max(80, Math.min(300, dialog.parent.height - 250))
-            radius: Theme.radiusControl
-            color: Theme.veilColor
 
             ListView {
                 id: list
 
                 anchors.fill: parent
-                anchors.margins: 6
                 clip: true
-                spacing: 2
+                spacing: 0
                 boundsBehavior: Flickable.StopAtBounds
                 model: dialog.matches
                 ScrollBar.vertical: NScrollBar {}
@@ -102,28 +101,32 @@ NDialog {
                     contentItem: Column {
                         Text {
                             visible: row.groupStart
-                            text: row.modelData.recommended ? qsTr("Recommandées") : qsTr("Autres applications")
-                            color: Theme.mutedTextColor
+                            text: row.modelData.recommended ? qsTr("recommandées") : qsTr("autres applications")
+                            color: Theme.subtleTextColor
                             font.pixelSize: Theme.fontSmall
-                            font.weight: Font.DemiBold
-                            leftPadding: 10
-                            topPadding: 4
+                            topPadding: row.index === 0 ? 0 : 10
                             bottomPadding: 4
                         }
-                        Rectangle {
+                        Item {
                             width: parent.width
-                            height: 36
-                            radius: Theme.radiusMenuItem
-                            color: row.selected ? Theme.accentColor
-                                : row.hovered ? Theme.surfaceHoverColor : "transparent"
-                            border.width: row.visualFocus ? 2 : 0
-                            border.color: Theme.textColor
+                            height: 34
+
+                            Rectangle {
+                                anchors.verticalCenter: parent.verticalCenter
+                                width: 5
+                                height: 5
+                                radius: 2.5
+                                color: Theme.accentTextColor
+                                visible: row.selected
+                            }
 
                             RowLayout {
                                 anchors.fill: parent
-                                anchors.leftMargin: 10
-                                anchors.rightMargin: 10
+                                anchors.leftMargin: row.hovered && !row.selected ? 18 : 14
+                                anchors.rightMargin: 4
                                 spacing: 10
+
+                                Behavior on anchors.leftMargin { NumberAnimation { duration: Theme.motionFast } }
 
                                 NIcon {
                                     name: row.modelData.icon
@@ -135,9 +138,13 @@ NDialog {
                                     Layout.fillWidth: true
                                     textFormat: Text.PlainText
                                     text: row.modelData.name
-                                    color: row.selected ? Theme.inkColor : Theme.textColor
+                                    color: row.selected || row.hovered || row.visualFocus
+                                        ? Theme.textColor : Theme.mutedTextColor
                                     font.pixelSize: 13
+                                    font.underline: row.visualFocus
                                     elide: Text.ElideRight
+
+                                    Behavior on color { ColorAnimation { duration: Theme.motionFast } }
                                 }
                             }
                         }
@@ -155,32 +162,22 @@ NDialog {
             }
         }
 
-        Rectangle {
+        RowLayout {
             Layout.fillWidth: true
-            implicitHeight: rememberRow.implicitHeight + 16
-            radius: Theme.radiusControl
-            color: Theme.veilColor
+            Layout.topMargin: 4
 
-            RowLayout {
-                id: rememberRow
+            Text {
+                Layout.fillWidth: true
+                text: qsTr("Toujours utiliser pour ce type de fichier")
+                color: Theme.mutedTextColor
+                font.pixelSize: 12
+                wrapMode: Text.WordWrap
+            }
+            NSwitch {
+                id: remember
 
-                anchors.fill: parent
-                anchors.leftMargin: 12
-                anchors.rightMargin: 12
-
-                Text {
-                    Layout.fillWidth: true
-                    text: qsTr("Toujours utiliser pour ce type de fichier")
-                    color: Theme.textColor
-                    font.pixelSize: 12
-                    wrapMode: Text.WordWrap
-                }
-                NSwitch {
-                    id: remember
-
-                    Accessible.name: qsTr("Toujours utiliser pour ce type de fichier")
-                    onToggled: value => checked = value
-                }
+                Accessible.name: qsTr("Toujours utiliser pour ce type de fichier")
+                onToggled: value => checked = value
             }
         }
     }

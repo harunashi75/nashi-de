@@ -6,6 +6,19 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Calme, the Terminal's menus.** The "menu" word and the right-click open
+  the same quiet panel: what it is about in small pale type ("this
+  terminal", "the selection"), then lowercase verbs, pale until hovered,
+  sliding a little into ink. No hover fill and no divider lines, only
+  space between groups; the zoom row is "size − 100 % +" in words. The
+  right-click lists only the verbs that apply (no greyed "copy" without a
+  selection).
+- **Calme, Places' last dialogs.** "Open with", "Properties" and the
+  transfer conflict lose their bold text and veiled cards: pale labels on
+  the paper, the file name in light type, the newer copy in lilac instead
+  of bold, applications as words with a lilac dot before the chosen one,
+  and the conflict's answers as lowercase verbs ("rename", "replace",
+  "skip", "cancel").
 - **Calme, Places' disk and key sheets.** The disk sheet has no cards any
   more: the name in light type, its details as pale labels, volumes drawn as
   thin outlines with the used part as a soft veil and the chosen one in lilac,

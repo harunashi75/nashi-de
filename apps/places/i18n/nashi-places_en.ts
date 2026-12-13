@@ -139,90 +139,90 @@
         <translation>“%1” already exists in “%2”.</translation>
     </message>
     <message>
-        <location filename="../qml/ConflictDialog.qml" line="102"/>
+        <location filename="../qml/ConflictDialog.qml" line="100"/>
         <source>Existant</source>
         <translation>Existing</translation>
     </message>
     <message>
-        <location filename="../qml/ConflictDialog.qml" line="103"/>
+        <location filename="../qml/ConflictDialog.qml" line="101"/>
         <source>Nouveau</source>
         <translation>New</translation>
     </message>
     <message>
-        <location filename="../qml/ConflictDialog.qml" line="125"/>
+        <location filename="../qml/ConflictDialog.qml" line="123"/>
         <source> · plus récent</source>
         <translation> · newer</translation>
     </message>
     <message>
-        <location filename="../qml/ConflictDialog.qml" line="142"/>
-        <location filename="../qml/ConflictDialog.qml" line="152"/>
+        <location filename="../qml/ConflictDialog.qml" line="139"/>
+        <location filename="../qml/ConflictDialog.qml" line="149"/>
         <source>Nouveau nom</source>
         <translation>New name</translation>
     </message>
     <message>
-        <location filename="../qml/ConflictDialog.qml" line="151"/>
+        <location filename="../qml/ConflictDialog.qml" line="148"/>
         <source>Nom</source>
         <translation>Name</translation>
     </message>
     <message>
-        <location filename="../qml/ConflictDialog.qml" line="177"/>
+        <location filename="../qml/ConflictDialog.qml" line="164"/>
         <source>Appliquer aux autres conflits</source>
         <translation>Apply to other conflicts</translation>
     </message>
     <message>
-        <location filename="../qml/ConflictDialog.qml" line="178"/>
+        <location filename="../qml/ConflictDialog.qml" line="165"/>
         <source>Appliquer aux autres erreurs</source>
         <translation>Apply to other errors</translation>
     </message>
     <message>
-        <location filename="../qml/ConflictDialog.qml" line="186"/>
+        <location filename="../qml/ConflictDialog.qml" line="173"/>
         <source>Appliquer à tous</source>
         <translation>Apply to all</translation>
     </message>
     <message>
-        <location filename="../qml/ConflictDialog.qml" line="203"/>
-        <source>Renommer tout</source>
-        <translation>Rename all</translation>
+        <location filename="../qml/ConflictDialog.qml" line="189"/>
+        <source>renomme tout</source>
+        <translation>rename all</translation>
     </message>
     <message>
-        <location filename="../qml/ConflictDialog.qml" line="203"/>
-        <source>Renommer</source>
-        <translation>Rename</translation>
+        <location filename="../qml/ConflictDialog.qml" line="189"/>
+        <source>renomme</source>
+        <translation>rename</translation>
     </message>
     <message>
-        <location filename="../qml/ConflictDialog.qml" line="208"/>
-        <source>Fusionner</source>
-        <translation>Merge</translation>
+        <location filename="../qml/ConflictDialog.qml" line="194"/>
+        <source>fusionne</source>
+        <translation>merge</translation>
     </message>
     <message>
-        <location filename="../qml/ConflictDialog.qml" line="208"/>
-        <source>Remplacer</source>
-        <translation>Replace</translation>
+        <location filename="../qml/ConflictDialog.qml" line="194"/>
+        <source>remplace</source>
+        <translation>replace</translation>
     </message>
     <message>
-        <location filename="../qml/ConflictDialog.qml" line="213"/>
-        <source>Reprendre</source>
-        <translation>Resume</translation>
+        <location filename="../qml/ConflictDialog.qml" line="199"/>
+        <source>reprends</source>
+        <translation>resume</translation>
     </message>
     <message>
-        <location filename="../qml/ConflictDialog.qml" line="218"/>
-        <source>Remplacer les caractères</source>
-        <translation>Replace characters</translation>
+        <location filename="../qml/ConflictDialog.qml" line="204"/>
+        <source>remplace les caractères</source>
+        <translation>replace the characters</translation>
     </message>
     <message>
-        <location filename="../qml/ConflictDialog.qml" line="224"/>
-        <source>Réessayer</source>
-        <translation>Retry</translation>
+        <location filename="../qml/ConflictDialog.qml" line="210"/>
+        <source>réessaie</source>
+        <translation>retry</translation>
     </message>
     <message>
-        <location filename="../qml/ConflictDialog.qml" line="231"/>
-        <source>Ignorer</source>
-        <translation>Skip</translation>
+        <location filename="../qml/ConflictDialog.qml" line="217"/>
+        <source>ignore</source>
+        <translation>skip</translation>
     </message>
     <message>
-        <location filename="../qml/ConflictDialog.qml" line="235"/>
-        <source>Annuler</source>
-        <translation>Cancel</translation>
+        <location filename="../qml/ConflictDialog.qml" line="221"/>
+        <source>annule</source>
+        <translation>cancel</translation>
     </message>
 </context>
 <context>
@@ -1639,23 +1639,23 @@
         <translation>Search for an application…</translation>
     </message>
     <message>
-        <location filename="../qml/OpenWithDialog.qml" line="105"/>
-        <source>Recommandées</source>
-        <translation>Recommended</translation>
+        <location filename="../qml/OpenWithDialog.qml" line="104"/>
+        <source>recommandées</source>
+        <translation>recommended</translation>
     </message>
     <message>
-        <location filename="../qml/OpenWithDialog.qml" line="105"/>
-        <source>Autres applications</source>
-        <translation>Other applications</translation>
+        <location filename="../qml/OpenWithDialog.qml" line="104"/>
+        <source>autres applications</source>
+        <translation>other applications</translation>
     </message>
     <message>
-        <location filename="../qml/OpenWithDialog.qml" line="151"/>
+        <location filename="../qml/OpenWithDialog.qml" line="158"/>
         <source>Aucune application</source>
         <translation>No applications</translation>
     </message>
     <message>
-        <location filename="../qml/OpenWithDialog.qml" line="173"/>
-        <location filename="../qml/OpenWithDialog.qml" line="181"/>
+        <location filename="../qml/OpenWithDialog.qml" line="171"/>
+        <location filename="../qml/OpenWithDialog.qml" line="179"/>
         <source>Toujours utiliser pour ce type de fichier</source>
         <translation>Always use for this file type</translation>
     </message>
@@ -1821,68 +1821,68 @@
         <translation>Properties</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesDialog.qml" line="158"/>
+        <location filename="../qml/PropertiesDialog.qml" line="147"/>
         <source>Type</source>
         <translation>Type</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesDialog.qml" line="159"/>
+        <location filename="../qml/PropertiesDialog.qml" line="148"/>
         <source>Cible</source>
         <translation>Target</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesDialog.qml" line="160"/>
+        <location filename="../qml/PropertiesDialog.qml" line="149"/>
         <source>Emplacement</source>
         <translation>Location</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesDialog.qml" line="161"/>
+        <location filename="../qml/PropertiesDialog.qml" line="150"/>
         <source>Taille</source>
         <translation>Size</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesDialog.qml" line="162"/>
+        <location filename="../qml/PropertiesDialog.qml" line="151"/>
         <source>Contenu</source>
         <translation>Contents</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesDialog.qml" line="163"/>
+        <location filename="../qml/PropertiesDialog.qml" line="152"/>
         <source>Espace disque</source>
         <translation>Disk space</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesDialog.qml" line="168"/>
+        <location filename="../qml/PropertiesDialog.qml" line="157"/>
         <source>Modifié</source>
         <translation>Modified</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesDialog.qml" line="169"/>
+        <location filename="../qml/PropertiesDialog.qml" line="158"/>
         <source>Consulté</source>
         <translation>Accessed</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesDialog.qml" line="170"/>
+        <location filename="../qml/PropertiesDialog.qml" line="159"/>
         <source>Créé</source>
         <translation>Created</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesDialog.qml" line="177"/>
+        <location filename="../qml/PropertiesDialog.qml" line="166"/>
         <source>Propriétaire (%1)</source>
         <translation>Owner (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesDialog.qml" line="182"/>
+        <location filename="../qml/PropertiesDialog.qml" line="171"/>
         <source>Groupe (%1)</source>
         <translation>Group (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesDialog.qml" line="187"/>
+        <location filename="../qml/PropertiesDialog.qml" line="176"/>
         <source>Autres</source>
         <translation>Others</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesDialog.qml" line="197"/>
-        <location filename="../qml/PropertiesDialog.qml" line="204"/>
+        <location filename="../qml/PropertiesDialog.qml" line="186"/>
+        <location filename="../qml/PropertiesDialog.qml" line="193"/>
         <source>Exécutable comme programme</source>
         <translation>Executable as program</translation>
     </message>

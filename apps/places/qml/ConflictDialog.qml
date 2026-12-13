@@ -80,19 +80,17 @@ NDialog {
         }
 
         // Comparaison des deux éléments
-        Rectangle {
+        // Comparaison sur le papier ; le plus récent en lumière, sans gras
+        Item {
             Layout.fillWidth: true
             visible: dialog.renameQuestion && !dialog.question.itself
                 && (dialog.question.destDate || dialog.question.sourceDate || dialog.question.destSize || dialog.question.sourceSize)
-            implicitHeight: comparison.implicitHeight + 20
-            radius: Theme.radiusControl
-            color: Theme.veilColor
+            implicitHeight: comparison.implicitHeight
 
             GridLayout {
                 id: comparison
 
                 anchors.fill: parent
-                anchors.margins: 10
                 columns: 2
                 columnSpacing: 14
                 rowSpacing: 6
@@ -115,7 +113,7 @@ NDialog {
                         Text {
                             Layout.preferredWidth: 62
                             text: entry.modelData.label
-                            color: Theme.mutedTextColor
+                            color: Theme.subtleTextColor
                             font.pixelSize: 12
                         }
                         Text {
@@ -123,9 +121,8 @@ NDialog {
                             textFormat: Text.PlainText
                             text: [entry.modelData.size, entry.modelData.date].filter(value => !!value).join(" · ")
                                 + (entry.modelData.newer ? qsTr(" · plus récent") : "")
-                            color: Theme.textColor
+                            color: entry.modelData.newer ? Theme.accentTextColor : Theme.mutedTextColor
                             font.pixelSize: 12
-                            font.weight: entry.modelData.newer ? Font.DemiBold : Font.Normal
                             elide: Text.ElideRight
                         }
                     }
@@ -140,7 +137,7 @@ NDialog {
 
             Text {
                 text: qsTr("Nouveau nom")
-                color: Theme.mutedTextColor
+                color: Theme.subtleTextColor
                 font.pixelSize: 12
             }
             NTextField {
@@ -157,82 +154,71 @@ NDialog {
             }
         }
 
-        Rectangle {
+        RowLayout {
             Layout.fillWidth: true
             visible: !!dialog.question.multiple
-            implicitHeight: allRow.implicitHeight + 16
-            radius: Theme.radiusControl
-            color: Theme.veilColor
+            spacing: 12
 
-            RowLayout {
-                id: allRow
+            Text {
+                Layout.fillWidth: true
+                text: dialog.renameQuestion ? qsTr("Appliquer aux autres conflits")
+                                            : qsTr("Appliquer aux autres erreurs")
+                color: Theme.mutedTextColor
+                font.pixelSize: 12
+                wrapMode: Text.WordWrap
+            }
+            NSwitch {
+                id: allSwitch
 
-                anchors.fill: parent
-                anchors.leftMargin: 10
-                anchors.rightMargin: 10
-                spacing: 12
-
-                Text {
-                    Layout.fillWidth: true
-                    text: dialog.renameQuestion ? qsTr("Appliquer aux autres conflits")
-                                                : qsTr("Appliquer aux autres erreurs")
-                    color: Theme.textColor
-                    font.pixelSize: 12
-                    wrapMode: Text.WordWrap
-                }
-                NSwitch {
-                    id: allSwitch
-
-                    Accessible.name: qsTr("Appliquer à tous")
-                    onToggled: value => checked = value
-                }
+                Accessible.name: qsTr("Appliquer à tous")
+                onToggled: value => checked = value
             }
         }
     }
 
     footer: Flow {
         padding: 16
-        topPadding: 0
-        spacing: 8
+        topPadding: 4
+        spacing: 18
         layoutDirection: Qt.RightToLeft
 
         NButton {
             visible: dialog.renameQuestion && !!dialog.question.canRename
             primary: true
             enabled: dialog.nameValid
-            text: dialog.applyToAll ? qsTr("Renommer tout") : qsTr("Renommer")
+            text: dialog.applyToAll ? qsTr("renomme tout") : qsTr("renomme")
             onClicked: dialog.answer("rename")
         }
         NButton {
             visible: dialog.renameQuestion && !!dialog.question.canOverwrite
-            text: dialog.folders ? qsTr("Fusionner") : qsTr("Remplacer")
+            text: dialog.folders ? qsTr("fusionne") : qsTr("remplace")
             onClicked: dialog.answer("overwrite")
         }
         NButton {
             visible: !!dialog.question.canResume
-            text: qsTr("Reprendre")
+            text: qsTr("reprends")
             onClicked: dialog.answer("resume")
         }
         NButton {
             visible: !!dialog.question.canReplaceChars
-            text: qsTr("Remplacer les caractères")
+            text: qsTr("remplace les caractères")
             onClicked: dialog.answer("replaceChars")
         }
         NButton {
             visible: !!dialog.question.canRetry
             primary: !dialog.renameQuestion
-            text: qsTr("Réessayer")
+            text: qsTr("réessaie")
             onClicked: dialog.answer("retry")
         }
         NButton {
             id: skipButton
 
             visible: !!dialog.question.canSkip
-            text: qsTr("Ignorer")
+            text: qsTr("ignore")
             onClicked: dialog.answer("skip")
         }
         NButton {
-            text: qsTr("Annuler")
+            text: qsTr("annule")
             onClicked: dialog.answer("cancel")
         }
     }

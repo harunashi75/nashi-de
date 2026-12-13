@@ -32,21 +32,11 @@ NDialog {
         onFailed: message => dialog.errorText = message
     }
 
-    component Card: Rectangle {
-        default property alias rows: column.data
-
+    // Un groupe de lignes sur le papier, sans carte : l'espace les sépare
+    component Card: ColumnLayout {
         Layout.fillWidth: true
-        implicitHeight: column.implicitHeight + 24
-        radius: Theme.radiusControl
-        color: Theme.veilColor
-
-        ColumnLayout {
-            id: column
-
-            anchors.fill: parent
-            anchors.margins: 12
-            spacing: 8
-        }
+        Layout.topMargin: 8
+        spacing: 8
     }
 
     component InfoRow: RowLayout {
@@ -63,7 +53,7 @@ NDialog {
             Layout.preferredWidth: 96
             Layout.alignment: Qt.AlignTop
             text: info.label
-            color: Theme.mutedTextColor
+            color: Theme.subtleTextColor
             font.pixelSize: 12
         }
         TextEdit {
@@ -74,8 +64,8 @@ NDialog {
             selectByMouse: true
             wrapMode: TextEdit.Wrap
             color: Theme.textColor
-            selectionColor: Theme.accentColor
-            selectedTextColor: Theme.inkColor
+            selectionColor: Theme.withAlpha(Theme.accentColor, 0.35)
+            selectedTextColor: Theme.textColor
             font.pixelSize: 12
             Accessible.name: info.label
         }
@@ -95,7 +85,7 @@ NDialog {
             Layout.fillWidth: true
             textFormat: Text.PlainText
             text: accessRow.label
-            color: Theme.textColor
+            color: Theme.mutedTextColor
             font.pixelSize: 12
             elide: Text.ElideRight
         }
@@ -139,15 +129,14 @@ NDialog {
                     name: properties.iconName
                     tint: "transparent"
                     horizontalPadding: 0
-                    size: 40
+                    size: 32
                 }
                 Text {
                     Layout.fillWidth: true
                     textFormat: Text.PlainText
                     text: properties.name
                     color: Theme.textColor
-                    font.pixelSize: 14
-                    font.weight: Font.DemiBold
+                    font.pixelSize: 17
                     wrapMode: Text.Wrap
                     maximumLineCount: 3
                     elide: Text.ElideRight
@@ -195,7 +184,7 @@ NDialog {
                     Text {
                         Layout.fillWidth: true
                         text: qsTr("Exécutable comme programme")
-                        color: Theme.textColor
+                        color: Theme.mutedTextColor
                         font.pixelSize: 12
                     }
                     NSwitch {

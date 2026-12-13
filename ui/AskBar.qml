@@ -2,114 +2,186 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Layouts
 import NashiUI
 import NashiKit
 
-// La barre « Demande » de la maquette Nashi Vision : la barre en pilule en
-// bas, les réponses au-dessus, que l'on parcourt aux flèches. « apps » y
-// montre toutes les applications par catégorie (clic droit : ouvrir,
-// épingler). Le dock a son propre lanceur (Launcher.qml).
+// Calme, la ligne d'intention : la seule chose toujours à l'écran. Un trait
+// fin, la lumière d'Airi, et ce qu'on écrit. Les réponses montent au-dessus
+// en simples lignes de texte, que l'on parcourt aux flèches. Nashi Core
+// compose les réponses des demandes comprises ; la ligne trouve aussi les
+// applications, les réglages, les fichiers et les calculs. « apps » montre
+// toutes les applications, « notifications » ce qui attend, « arrière-plan »
+// les applications de la zone de notification et leurs menus,
+// « presse-papiers » ce qui a été copié.
 Item {
     id: launcherRoot
 
     signal closeRequested()
-    // La barre a été touchée : la fenêtre doit lui donner le clavier
+    // La ligne a été touchée : la fenêtre doit lui donner le clavier
     signal activationRequested()
-    // Des fenêtres occupent l'écran et rien n'est demandé (maquette :
-    // body.inspace) : barre étroite et basse
-    property bool compact: false
-    // Suggestions au-dessus de la barre, sur l'accueil seulement
-    property bool chipsAllowed: true
-    readonly property bool chipsShown: chipsAllowed && !compact && !searching
-    readonly property bool menuOpen: appMenu.visible
+
+    // Ce que la fenêtre sait du reste du bureau, pour la lumière d'Airi
+    property int unread: 0
+    property bool pleased: false
+    property bool failed: false
+
+    readonly property bool menuOpen: false
     readonly property alias barItem: bar
-    // Les durées de la maquette, nulles si les animations sont coupées
-    readonly property bool animated: Theme.motionNormal > 0
-    readonly property var maquetteCurve: [0.2, 0.8, 0.2, 1, 1, 1]
     property int maximumHeight: 560
-    property var recentApps: []
     property var sections: []
     readonly property bool searching: searchInput.text.trim() !== ""
     // Résultats d'applications branchés seulement pendant une recherche :
     // vider le champ ne recrée pas toute la liste (lag à la réouverture)
     property bool listApps: false
-    // La barre seule reste à l'écran tant qu'on n'a rien demandé ; toutes
-    // les applications s'ouvrent en écrivant « apps », comme dans la maquette
     readonly property bool showAllApps: /^(apps|applications|toutes les apps|tout|menu|lanceur|launcher|all apps)$/.test(simplify(searchInput.text.trim()))
     readonly property bool panelShown: searching
 
     readonly property string query: searchInput.text.trim()
-    readonly property string calculation: searching ? LauncherSearch.calculate(query) : ""
-    // Ce qu'Airi comprend remplace les actions trouvées par mots-clés
-    // Devant un réglage dans la barre, seules les pages des Réglages restent
+    readonly property string calculation: searching && passwordFor === "" ? LauncherSearch.calculate(query) : ""
+    // Devant un réglage dans la ligne, seules les pages des Réglages restent
     // (ses lignes remplacent déjà les actions rapides)
-    readonly property var actionResults: !searching || forAiri || trickRows.length > 0 ? []
+    readonly property var actionResults: !searching || forAiri || listRows.length > 0 ? []
         : intent && intent.kind.startsWith("panel.")
             ? matchActions(query).filter(action => action.id.startsWith("settings:"))
             : matchActions(query)
-    // Action à confirmer d'un second clic (déconnexion, extinction…)
+    // Action à confirmer d'une seconde validation (déconnexion, extinction…)
     property string pendingAction: ""
     property bool copied: false
     // Demande comprise (« volume 30 », « cpu », « page 3 »…), ou null
     // (« annule » répond non à une question d'Airi, il ne défait rien)
     readonly property var intent: {
-        const parsed = searching ? IntentEngine.parse(query) : null
+        const parsed = searching && passwordFor === "" ? IntentEngine.parse(query) : null
         return parsed && parsed.kind === "undo" && AiriRemote.awaiting ? null : parsed
     }
-    // Ses réponses, une ligne chacune : glyph, title, subtitle, run(), confirm
-    // Ce que la barre ne sait pas faire elle-même mais qu'Airi comprend,
+    // Ce que la ligne ne sait pas faire elle-même mais qu'Airi comprend,
     // ou la réponse à une question d'Airi
-    readonly property bool forAiri: searching && intent === null && calculation === "" && (AiriRemote.awaiting || IntentEngine.understands(query))
-    readonly property var intentRows: trickRows.length > 0 ? trickRows
-        : intent ? buildIntentRows()
+    readonly property bool forAiri: searching && passwordFor === "" && listRows.length === 0 && intent === null
+        && calculation === "" && (AiriRemote.awaiting || IntentEngine.understands(query))
+    // Les réponses du haut, une ligne chacune : glyph, title, subtitle, run(), confirm
+    readonly property var intentRows: listRows.length > 0 ? listRows
+        : intent ? notificationRows().concat(buildIntentRows())
         : forAiri ? [row("action-run", airiTitle(query), "Airi", () => AiriRemote.ask(query))]
-        : searching && calculation === "" ? suggestionRows(false) : []
+        : searching && calculation === "" && passwordFor === "" ? suggestionRows(false) : []
     // Proposer de chercher sur le web : tout en bas, après les fichiers
-    readonly property var offerRows: searching && intent === null && !forAiri && calculation === "" && trickRows.length === 0
-        ? suggestionRows(true) : []
+    readonly property var offerRows: searching && intent === null && !forAiri && calculation === ""
+        && listRows.length === 0 && passwordFor === "" ? suggestionRows(true) : []
     // « extrais icones » cherche « icones » dans les fichiers
     readonly property string fileQuery: intent && intent.kind === "extract" ? intent.value : query
     // Pour « extrais », les archives sont dans les réponses, pas dans la liste
-    readonly property var fileResults: intent && intent.kind === "extract" ? [] : LauncherSearch.files
+    readonly property var fileResults: !searching || passwordFor !== "" || listRows.length > 0
+        || (intent && intent.kind === "extract") ? [] : LauncherSearch.files
 
     // Réponse choisie au clavier, dans l'ordre affiché : demande, calcul,
     // applications, actions, fichiers
     property int selected: 0
     readonly property int intentCount: intentRows.length
     readonly property int topCount: intentCount + (calculation !== "" ? 1 : 0)
-    readonly property int appCount: searching ? appResults.count : 0
-    readonly property var spaceResults: searching ? matchSpaces(query) : []
-    readonly property int spaceCount: spaceResults.length
-    readonly property int resultCount: topCount + appCount + spaceCount
-        + actionResults.length + fileResults.length + offerRows.length
+    readonly property int appCount: searching && listRows.length === 0 && passwordFor === "" ? appResults.count : 0
+    readonly property int resultCount: topCount + appCount + actionResults.length + fileResults.length + offerRows.length
 
-    // Les tours d'Airi : « /danse ». « / » seul les montre tous
-    readonly property var tricks: [
-        { name: "dance", words: ["danse", "dance"], title: qsTr("Danser") },
-        { name: "party", words: ["fete", "party"], title: qsTr("Faire la fête") },
-        { name: "spin", words: ["toupie", "spin"], title: qsTr("Faire la toupie") },
-        { name: "jump", words: ["saute", "jump"], title: qsTr("Sauter de joie") },
-        { name: "wave", words: ["coucou", "wave"], title: qsTr("Faire coucou") },
-        { name: "love", words: ["calin", "love"], title: qsTr("Un câlin") },
-        { name: "sleep", words: ["dodo", "sleep"], title: qsTr("Faire dodo") },
-        { name: "hide", words: ["cache", "hide"], title: qsTr("Jouer à cache-cache") },
-        { name: "coin", words: ["piece", "coin"], title: qsTr("Pile ou face") },
-        { name: "dice", words: ["de", "dice"], title: qsTr("Lancer un dé") }
-    ]
-    readonly property var trickRows: {
-        if (!searching || !query.startsWith("/") || !ThemeManager.airiAvatar || Theme.calmInterface)
+    // ============================================================
+    // Les listes de la ligne : notifications, arrière-plan,
+    // presse-papiers, et le menu d'une application en arrière-plan
+    // ============================================================
+
+    // Notifications non lues (NotificationManager.notifications), données
+    // par la fenêtre ; la ligne n'en dépend pas directement
+    property var notifications: []
+    // Le menu ouvert d'une application en arrière-plan
+    property bool trayMenu: false
+
+    readonly property string listName: {
+        if (!searching)
+            return ""
+        if (trayMenu)
+            return "menu"
+        const typed = simplify(query)
+        if (/^(arriere[- ]?plan|en arriere[- ]?plan|tray|background|zone de notification)$/.test(typed))
+            return "tray"
+        if (/^(presse[- ]?papiers?|clipboard|copies?|copie)$/.test(typed))
+            return "clipboard"
+        return ""
+    }
+    readonly property var listRows: listName === "tray" ? trayRows()
+        : listName === "menu" ? menuRows()
+        : listName === "clipboard" ? clipboardRows() : []
+
+    function notificationRows() {
+        if (!intent || intent.kind !== "panel.notifications")
             return []
-        const typed = simplify(query.slice(1))
-        const exact = trick => trick.words.includes(typed) ? 0 : 1
-        return tricks.filter(trick => trick.words.some(word => word.startsWith(typed)))
-            .sort((a, b) => exact(a) - exact(b))
-            .map(trick => row("action-run", trick.title, "/" + trick.words[0], () => {
-                airiTrick(trick.name)
+        const rows = notifications.slice().reverse().slice(0, 6).map(n => Object.assign(
+            row("shell-bell", n.summary || n.appName, n.appName, () => {
+                const actions = n.actions ?? []
+                if (actions.indexOf("default") % 2 === 0)
+                    NotificationManager.invokeAction(n.id, "default")
+                else
+                    NotificationManager.markAsRead(n.id)
+                closeRequested()
+            }), { keep: false }))
+        if (rows.length > 0)
+            rows.push(row("shell-bell-off", qsTr("Tout marquer comme lu"), "", () => {
+                NotificationManager.markAllAsRead()
                 closeRequested()
             }))
+        return rows
     }
-    signal airiTrick(string name)
+
+    function trayRows() {
+        const items = TrayService.items
+        if (items.length === 0)
+            return [row("shell-settings", qsTr("Rien ne tourne en arrière-plan"), "", () => closeRequested())]
+        return items.map(item => row("shell-settings", item.title || item.id,
+            item.isMenu ? qsTr("menu") : qsTr("ouvrir"), () => {
+                const point = Qt.point(launcherRoot.width / 2, launcherRoot.height)
+                if (item.isMenu) {
+                    TrayService.openMenu(item.id, point)
+                    trayMenu = true
+                } else {
+                    TrayService.activate(item.id, point)
+                    closeRequested()
+                }
+            }))
+    }
+
+    function menuRows() {
+        const rows = []
+        if (TrayService.menuHasParent)
+            rows.push(row("action-run", "←  " + qsTr("Retour"), "", () => TrayService.menuBack()))
+        TrayService.menu.forEach(entry => {
+            if (entry.separator || !entry.enabled || entry.label === "")
+                return
+            rows.push(Object.assign(row("action-run", entry.label, entry.submenu ? "›" : "", () => {
+                TrayService.selectMenuEntry(entry.id, entry.submenu, 0)
+                if (!entry.submenu) {
+                    trayMenu = false
+                    closeRequested()
+                }
+            }), { active: entry.toggle !== "" && entry.checked }))
+        })
+        return rows
+    }
+
+    function clipboardRows() {
+        const entries = ClipboardHistory.entries
+        if (entries.length === 0)
+            return [row("action-run", qsTr("Rien n’a été copié"), "", () => closeRequested())]
+        return entries.slice(0, 8).map(entry => row("action-run", entry.preview, qsTr("recopier"), () => {
+            ClipboardHistory.restore(entry.id)
+            closeRequested()
+        }))
+    }
+
+    // ============================================================
+    // Mot de passe d'un Wi-Fi : la ligne le demande elle-même
+    // ============================================================
+
+    property string passwordFor: ""
+
+    function askPassword(ssid) {
+        passwordFor = ssid
+        searchInput.text = ""
+        searchInput.forceActiveFocus()
+    }
 
     // Actions système et pages des Réglages, trouvées par mots-clés
     readonly property var systemActions: [
@@ -122,12 +194,11 @@ Item {
         { id: "theme", title: Theme.darkMode ? qsTr("Passer en mode clair") : qsTr("Passer en mode sombre"), subtitle: qsTr("Apparence"), glyph: Theme.darkMode ? "shell-sun" : "shell-moon", keywords: "theme mode sombre clair dark light apparence", available: true },
         { id: "dnd", title: ThemeManager.doNotDisturb ? qsTr("Désactiver le mode calme") : qsTr("Activer le mode calme"), subtitle: qsTr("Notifications"), glyph: "shell-bell-off", keywords: "calme ne pas deranger notifications silence dnd calm", available: true },
         { id: "bluetooth", title: BluetoothControl.bluetoothEnabled ? qsTr("Désactiver le Bluetooth") : qsTr("Activer le Bluetooth"), subtitle: qsTr("Réglages rapides"), glyph: BluetoothControl.bluetoothEnabled ? "shell-bluetooth" : "shell-bluetooth-off", keywords: "bluetooth casque appareils", available: BluetoothControl.bluetoothAvailable },
-        { id: "desktop", title: qsTr("Afficher le bureau"), subtitle: qsTr("Fenêtres"), glyph: "settings-desktop", keywords: "afficher bureau desktop masquer fenetres", available: true },
-        { id: "pulse", title: qsTr("Ouvrir Pulse"), subtitle: qsTr("Réglages rapides"), glyph: "shell-settings", keywords: "pulse reglages rapides wifi bluetooth volume", available: true },
+        { id: "desktop", title: qsTr("Revenir au repos"), subtitle: qsTr("Fenêtres"), glyph: "settings-desktop", keywords: "repos afficher bureau desktop masquer fenetres", available: true },
         { id: "nightlight", title: qsTr("Lumière nuit"), subtitle: qsTr("Affichage"), glyph: "shell-moon", keywords: "lumiere nuit veilleuse night light", available: NightLightSettings.available },
-        { id: "overview", title: qsTr("Vue d’ensemble"), subtitle: qsTr("Fenêtres et espaces de travail"), glyph: "shell-overview", keywords: "vue ensemble overview espaces travail bureaux fenetres", available: true },
-        { id: "settings:appearance", title: qsTr("Apparence"), subtitle: qsTr("Réglages"), glyph: "settings-appearance", keywords: "apparence theme couleurs accent fond ecran wallpaper", available: true },
-        { id: "settings:desktop", title: qsTr("Bureau et dock"), subtitle: qsTr("Réglages"), glyph: "settings-desktop", keywords: "bureau dock horloge", available: true },
+        { id: "tray", title: qsTr("En arrière-plan"), subtitle: qsTr("Applications"), glyph: "shell-settings", keywords: "arriere plan background tray zone notification discord steam", available: true },
+        { id: "clipboard", title: qsTr("Presse-papiers"), subtitle: qsTr("Ce qui a été copié"), glyph: "action-run", keywords: "presse papiers clipboard copie copier coller", available: true },
+        { id: "settings:appearance", title: qsTr("Apparence"), subtitle: qsTr("Réglages"), glyph: "settings-appearance", keywords: "apparence theme couleurs accent", available: true },
         { id: "settings:windows", title: qsTr("Fenêtres"), subtitle: qsTr("Réglages"), glyph: "settings-windows", keywords: "fenetres alt tab mosaique effets coin actif", available: true },
         { id: "settings:network", title: qsTr("Réseau"), subtitle: qsTr("Réglages"), glyph: "settings-network", keywords: "reseau wifi internet vpn ethernet", available: true },
         { id: "settings:bluetooth", title: qsTr("Bluetooth"), subtitle: qsTr("Réglages"), glyph: "settings-bluetooth", keywords: "bluetooth appareils casque", available: true },
@@ -146,7 +217,7 @@ Item {
         { id: "settings:about", title: qsTr("À propos"), subtitle: qsTr("Réglages"), glyph: "settings-about", keywords: "propos version systeme", available: true }
     ]
 
-    // Ce qu'Entrée va faire, dit avec les mots de la barre
+    // Ce qu'Entrée va faire, dit avec les mots de la ligne
     function airiTitle(text) {
         const titles = IntentEngine.requests(text).map(request => describe(request.kind, request.value))
         return titles.length > 0 && titles.every(title => title !== "") ? titles.join(" · ") : text
@@ -158,7 +229,7 @@ Item {
             "app.open": qsTr("Ouvrir %1"), "app.close": qsTr("Fermer %1"), "file.open": qsTr("Ouvrir le fichier %1"),
             "files.find": qsTr("Chercher « %1 »"), "terminal.open": qsTr("Ouvrir %1 dans le terminal"), "app.quit": qsTr("Arrêter les processus de %1"),
             "web.open": qsTr("Ouvrir %1"), "note.add": qsTr("Créer la note « %1 »"), "event.add": qsTr("Ajouter le rendez-vous « %1 »"), "web.search": qsTr("Chercher « %1 » sur le web"), "volume": qsTr("Volume à %1 %"),
-            "brightness": qsTr("Luminosité à %1 %"), "space.goto": qsTr("Aller à l’espace %1"),
+            "brightness": qsTr("Luminosité à %1 %"),
             "spatial.focus": qsTr("Agrandir %1"), "spatial.dormant": qsTr("Réduire %1"),
             "spatial.restore": qsTr("Ramener %1"), "spatial.larger": qsTr("Donner plus de place à %1"),
             "spatial.smaller": qsTr("Donner moins de place à %1"), "spatial.left": qsTr("%1 à gauche"),
@@ -208,34 +279,19 @@ Item {
         }).slice(0, 5)
     }
 
-    // Espaces dont le nom commence par un mot tapé, ou tous avec « espace »
-    function matchSpaces(text) {
-        const words = simplify(text).split(/\s+/).filter(word => word.length > 0)
-        if (words.length === 0 || WorkspaceControl.count < 2)
-            return []
-        const all = ["espace", "espaces", "space", "spaces", "bureau"].includes(words[0]) && words.length === 1
-        const found = []
-        WorkspaceControl.names.forEach((name, index) => {
-            const parts = simplify(name).split(/[\s’'-]+/)
-            if (all || words.every(word => parts.some(part => part.startsWith(word))))
-                found.push({ index: index, name: name, desktop: WorkspaceControl.desktopIds[index] })
-        })
-        return found.slice(0, 5)
-    }
-
-    function windowsIn(desktop) {
-        return TaskManager.windows.filter(window =>
-            !window.desktops.length || window.desktops.includes(desktop)).length
-    }
-
     function runAction(action) {
         if (action.confirm && pendingAction !== action.id) {
             pendingAction = action.id
             return
         }
         pendingAction = ""
-        closeRequested()
         const id = action.id
+        // Une liste de la ligne : elle remplace le texte
+        if (id === "tray" || id === "clipboard") {
+            prepare(id === "tray" ? qsTr("arrière-plan") : qsTr("presse-papiers"))
+            return
+        }
+        closeRequested()
         if (id.startsWith("settings:"))
             AppLauncher.openSettings(id.slice(9))
         else if (id === "lock")
@@ -258,10 +314,6 @@ Item {
             BluetoothControl.toggleBluetooth()
         else if (id === "desktop")
             AppLauncher.showDesktop()
-        else if (id === "overview")
-            AppLauncher.toggleOverview()
-        else if (id === "pulse")
-            pulseRequested()
         else if (id === "nightlight")
             NightLightSettings.setNow(!NightLightSettings.active)
     }
@@ -294,17 +346,20 @@ Item {
 
     function runCoreAnswer(answer) {
         const ui = answer.ui ?? ""
-        // Une autre réponse dans la barre : la demande remplace le texte
+        // Une autre réponse dans la ligne : la demande remplace le texte
         if (ui.startsWith("ask:")) {
             prepare(ui.slice(4))
             return
         }
-        // Un réglage change sur place : la barre reste ouverte
+        // Un Wi-Fi protégé : la ligne demande le mot de passe
+        if (ui.startsWith("password:")) {
+            askPassword(ui.slice(9))
+            return
+        }
+        // Un réglage change sur place : la ligne reste ouverte
         if (!answer.keep)
             closeRequested()
-        if (ui === "pulse")
-            pulseRequested()
-        else if (ui.startsWith("settings:"))
+        if (ui.startsWith("settings:"))
             AppLauncher.openSettings(ui.slice(9))
         else if (answer.kind !== "")
             NashiCore.request(answer.kind, answer.value, answer.confirm)
@@ -357,6 +412,14 @@ Item {
     }
 
     function activate(index) {
+        if (passwordFor !== "") {
+            if (query !== "") {
+                WifiNetworks.connectTo(passwordFor, searchInput.text)
+                passwordFor = ""
+                closeRequested()
+            }
+            return
+        }
         if (!searching || showAllApps || index < 0)
             return
         if (index < intentCount) {
@@ -373,12 +436,6 @@ Item {
             return
         }
         at -= appCount
-        if (at < spaceCount) {
-            WorkspaceControl.activate(spaceResults[at].index)
-            closeRequested()
-            return
-        }
-        at -= spaceCount
         if (at < actionResults.length) {
             runAction(actionResults[at])
             return
@@ -416,21 +473,11 @@ Item {
         onTriggered: LauncherSearch.searchFiles(launcherRoot.fileQuery)
     }
 
-    component SectionTitle: Text {
-        color: Theme.mutedTextColor
-        font.pixelSize: 12
-        font.weight: Font.DemiBold
-        leftPadding: 4
-        topPadding: 6
-        bottomPadding: 2
-    }
-
-    // Une réponse : icône, titre, détail à droite
-    component ResultRow: Rectangle {
+    // Une réponse : du texte, rien d'autre. La ligne choisie est à l'encre,
+    // les autres en retrait
+    component ResultRow: Item {
         id: row
 
-        property string glyph
-        property string iconName
         property string title
         property string subtitle
         property bool current: false
@@ -439,12 +486,8 @@ Item {
         property string swatch
 
         signal activated()
-        signal menuRequested(real x, real y)
 
-        height: 52
-        radius: 16
-        color: current ? Theme.surfaceHoverColor
-            : rowMouse.containsMouse ? Theme.surfaceColor : "transparent"
+        height: 36
         Accessible.role: Accessible.Button
         Accessible.name: title
         Accessible.focused: current
@@ -452,54 +495,40 @@ Item {
 
         onCurrentChanged: if (current) launcherRoot.reveal(row)
 
-        NIcon {
-            id: rowIcon
-
-            readonly property bool path: row.iconName.startsWith("/")
-
-            anchors.verticalCenter: parent.verticalCenter
-            x: 16
-            visible: row.swatch === ""
-            name: row.iconName !== "" && !path ? row.iconName : ""
-            source: row.iconName === "" ? "qrc:/qt/qml/NashiKit/icons/" + row.glyph + ".svg"
-                : path ? "file://" + row.iconName : ""
-            tint: row.iconName === "" || glyph !== "" ? Theme.accentTextColor : "transparent"
-            size: row.iconName === "" ? 20 : 28
-            width: 28
-        }
         Rectangle {
-            anchors.centerIn: rowIcon
+            id: swatchDot
+            anchors.verticalCenter: parent.verticalCenter
+            x: 2
             visible: row.swatch !== ""
-            width: 22
-            height: 22
-            radius: 11
+            width: visible ? 9 : 0
+            height: 9
+            radius: 4.5
             color: Theme.accents[row.swatch] ?? "transparent"
-            border.width: 1
-            border.color: Theme.hairlineColor
         }
         Text {
             anchors {
-                left: rowIcon.right
+                left: swatchDot.right
                 right: detail.left
-                leftMargin: 14
-                rightMargin: 12
+                leftMargin: row.swatch !== "" ? 10 : 0
+                rightMargin: 16
                 verticalCenter: parent.verticalCenter
             }
             textFormat: Text.PlainText
             elide: Text.ElideRight
             text: row.title
-            color: Theme.textColor
-            font { family: "Ubuntu"; pixelSize: 16 }
+            color: row.current || rowMouse.containsMouse ? Calme.ink : Calme.soft
+            font { family: Calme.font; pixelSize: 16 }
+            Behavior on color { ColorAnimation { duration: Calme.fast } }
         }
         Text {
             id: detail
-            anchors { right: parent.right; rightMargin: 16; verticalCenter: parent.verticalCenter }
+            anchors { right: parent.right; verticalCenter: parent.verticalCenter }
             width: Math.min(implicitWidth, row.width * 0.4)
             textFormat: Text.PlainText
             elide: Text.ElideMiddle
             text: row.active ? "✓  " + row.subtitle : row.subtitle
-            color: row.active ? Theme.accentTextColor : Theme.mutedTextColor
-            font { family: "Ubuntu"; pixelSize: 13 }
+            color: row.active ? Calme.light : Calme.faint
+            font { family: Calme.font; pixelSize: 13 }
         }
 
         MouseArea {
@@ -507,86 +536,44 @@ Item {
 
             anchors.fill: parent
             hoverEnabled: true
-            acceptedButtons: Qt.LeftButton | Qt.RightButton
             cursorShape: Qt.PointingHandCursor
-            onClicked: event => {
-                if (event.button === Qt.RightButton)
-                    row.menuRequested(event.x, event.y)
-                else
-                    row.activated()
-            }
+            onClicked: row.activated()
         }
-    }
-
-    // Application visée par le menu du clic droit
-    property string menuAppId: ""
-
-    function showMenu(tile: Item, desktopId: string, x: real, y: real) {
-        menuAppId = desktopId
-        const point = tile.mapToItem(launcherRoot, x, y)
-        appMenu.pinned = FavoritesManager.isFavorite(desktopId)
-        appMenu.popup(launcherRoot, point.x, point.y)
     }
 
     Connections {
         target: AppListModel
 
-        function onDataChanged() {
-            launcherRoot.recentApps = AppListModel.recentApplications()
-        }
-
         function onModelReset() {
             launcherRoot.sections = AppListModel.sections()
-            launcherRoot.recentApps = AppListModel.recentApplications()
         }
     }
 
-    width: 760
-    implicitHeight: bar.height + (panelShown ? panel.height + 14 : 0)
-        + (chipsShown ? 36 + 14 : 0)
-
-    signal pulseRequested()
-
-    // La barre reste en place ; le panneau des réponses monte au-dessus.
-    // Il disparaît d'un coup, comme dans la maquette.
-    property real shown: 0
-    onPanelShownChanged: {
-        rise.stop()
-        if (panelShown && animated)
-            rise.start()
-        else
-            shown = panelShown ? 1 : 0
-    }
-    NumberAnimation {
-        id: rise
-        target: launcherRoot
-        property: "shown"
-        from: 0
-        to: 1
-        duration: 350
-        easing.type: Easing.BezierSpline
-        easing.bezierCurve: launcherRoot.maquetteCurve
-    }
+    width: 640
+    implicitHeight: bar.height + (panelShown ? panel.height + 16 : 0)
 
     // Plus rien de demandé
     function reset() {
-        appMenu.close()
         searchInput.text = ""
         pendingAction = ""
+        passwordFor = ""
+        if (trayMenu) {
+            trayMenu = false
+            TrayService.closeMenu()
+        }
     }
 
-    // Remet la recherche à zéro, ou la remplit, et donne le focus au champ
     function type(text) {
         searchInput.insert(searchInput.length, text)
     }
 
+    // Remet la ligne à zéro, ou la remplit, et lui donne le clavier
     function prepare(text) {
-        appMenu.close()
         AiriRemote.clear()
         NightLightSettings.refresh()
-        recentApps = AppListModel.recentApplications()
         sections = AppListModel.sections()
-        browser.contentY = 0
+        passwordFor = ""
+        trayMenu = false
         searchInput.text = ""
         searchInput.text = text ?? ""
         LauncherSearch.searchFiles(launcherRoot.fileQuery)
@@ -596,71 +583,20 @@ Item {
     }
 
     // ============================================================
-    // La barre
+    // La ligne
     // ============================================================
 
-    // Suggestions
-    Row {
-        anchors { horizontalCenter: parent.horizontalCenter; bottom: bar.top; bottomMargin: 14 }
-        spacing: 8
-        visible: opacity > 0
-        opacity: launcherRoot.chipsShown ? 1 : 0
-        Behavior on opacity {
-            NumberAnimation { duration: Theme.motionFast }
-        }
-
-        Repeater {
-            model: [qsTr("photos"), qsTr("volume 30"),
-                NightLightSettings.available ? qsTr("lumière nuit") : "",
-                qsTr("verrouiller"), "12*8"].filter(chip => chip !== "")
-
-            PanelButton {
-                required property string modelData
-
-                implicitHeight: 36
-                text: modelData
-                enabled: launcherRoot.chipsShown
-                onClicked: {
-                    launcherRoot.activationRequested()
-                    launcherRoot.prepare(modelData)
-                }
-            }
-        }
-    }
-
-    Rectangle {
+    Item {
         id: bar
 
         anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom }
-        width: launcherRoot.compact ? Math.min(460, parent.width) : parent.width
-        height: launcherRoot.compact ? 52 : 64
-        radius: height / 2
-        color: Theme.basePanelColor
-        border.color: Theme.withAlpha(Theme.accentColor,
-            searchInput.activeFocus ? 0.55 : barHover.hovered ? 0.45 : 0.2)
-
-        // Maquette : transition de largeur .4s, de hauteur .3s
-        Behavior on width {
-            enabled: launcherRoot.animated
-            NumberAnimation {
-                duration: 400
-                easing.type: Easing.BezierSpline
-                easing.bezierCurve: launcherRoot.maquetteCurve
-            }
-        }
-        Behavior on height {
-            enabled: launcherRoot.animated
-            NumberAnimation { duration: 300; easing.type: Easing.InOutQuad }
-        }
-        Behavior on border.color {
-            ColorAnimation { duration: Theme.motionNormal }
-        }
+        width: Math.min(Calme.lineWidth, parent.width)
+        height: 46
 
         HoverHandler {
             id: barHover
             cursorShape: Qt.IBeamCursor
         }
-        // Vu aussi quand le clic tombe sur le champ
         TapHandler {
             onPressedChanged: {
                 if (pressed) {
@@ -670,79 +606,116 @@ Item {
             }
         }
 
+        // Le trait
         Rectangle {
-            id: dot
+            anchors.bottom: parent.bottom
+            width: parent.width
+            height: 1
+            color: searchInput.activeFocus || barHover.hovered ? Calme.soft : Calme.line
+            Behavior on color { ColorAnimation { duration: Calme.normal } }
+        }
+
+        // Airi : une lumière qui respire. Elle s'agrandit quand on écrit,
+        // se réchauffe quand quelque chose attend, s'éteint un instant
+        // quand une demande échoue
+        Rectangle {
+            id: airi
+
+            readonly property color tone: launcherRoot.unread > 0 ? Calme.warm : Calme.light
+
             anchors.verticalCenter: parent.verticalCenter
-            x: 26
-            width: 8
-            height: 8
-            radius: 4
-            color: Theme.accentColor
+            x: 6
+            width: 7
+            height: 7
+            radius: 3.5
+            color: tone
+            scale: launcherRoot.searching ? 1.6 : launcherRoot.pleased ? 1.4 : 1
+            opacity: launcherRoot.failed ? 0.15 : launcherRoot.searching ? 1 : breath
+            Behavior on scale { NumberAnimation { duration: Calme.normal; easing.type: Easing.OutCubic } }
+            Behavior on color { ColorAnimation { duration: Calme.slow } }
+
+            Accessible.role: Accessible.Indicator
+            Accessible.name: launcherRoot.unread > 0
+                ? qsTr("Airi : %n notification(s) en attente", "", launcherRoot.unread) : qsTr("Airi")
+
+            property real breath: 0.6
+            SequentialAnimation on breath {
+                running: !Theme.reduceMotion && !launcherRoot.searching && launcherRoot.visible
+                loops: Animation.Infinite
+                NumberAnimation { to: 1; duration: 2500; easing.type: Easing.InOutSine }
+                NumberAnimation { to: 0.35; duration: 2500; easing.type: Easing.InOutSine }
+            }
+
+            // Un halo très doux
+            Rectangle {
+                anchors.centerIn: parent
+                width: 22
+                height: 22
+                radius: 11
+                color: airi.tone
+                opacity: launcherRoot.searching ? 0.05 : 0.1
+                z: -1
+            }
         }
 
         TextInput {
             id: searchInput
 
             anchors {
-                left: dot.right
-                right: clearButton.left
-                leftMargin: 14
-                rightMargin: 10
+                left: parent.left
+                right: parent.right
+                leftMargin: 28
+                rightMargin: 4
                 verticalCenter: parent.verticalCenter
             }
             clip: true
-            // La barre a le focus d'emblée : taper suffit
+            // La ligne a le focus d'emblée : écrire suffit
             focus: true
             selectByMouse: true
-            color: Theme.textColor
-            selectionColor: Theme.accentColor
-            selectedTextColor: Theme.inkColor
-            font { family: "Ubuntu"; pixelSize: 19; weight: Font.Light }
+            echoMode: launcherRoot.passwordFor !== "" ? TextInput.Password : TextInput.Normal
+            color: Calme.ink
+            selectionColor: Calme.light
+            selectedTextColor: Calme.bg
+            font { family: Calme.font; pixelSize: 18; weight: Font.Light }
             Accessible.role: Accessible.EditableText
-            Accessible.name: qsTr("Que veux-tu faire ?")
+            Accessible.name: launcherRoot.passwordFor !== ""
+                ? qsTr("Mot de passe de « %1 »").arg(launcherRoot.passwordFor) : qsTr("Que veux-tu faire ?")
 
             Text {
                 anchors.fill: parent
-                visible: searchInput.text === ""
+                visible: searchInput.text === "" && (searchInput.activeFocus || launcherRoot.passwordFor !== "")
                 elide: Text.ElideRight
-                text: WorkspaceControl.count > 1
-                    ? qsTr("%1 · demande quelque chose").arg(WorkspaceControl.currentName)
-                    : qsTr("Demande. Nashi s’occupe du reste.")
-                color: Theme.subtleTextColor
+                text: launcherRoot.passwordFor !== ""
+                    ? qsTr("Mot de passe de « %1 »").arg(launcherRoot.passwordFor) : qsTr("Demande…")
+                color: Calme.faint
                 font: searchInput.font
             }
 
             onTextChanged: {
                 const typed = text.trim() !== ""
-                if (typed)
+                if (typed && launcherRoot.passwordFor === "")
                     AppFilterModel.searchText = text
-                launcherRoot.listApps = typed
+                launcherRoot.listApps = typed && launcherRoot.passwordFor === ""
                 launcherRoot.pendingAction = ""
                 launcherRoot.copied = false
                 launcherRoot.selected = 0
                 results.contentY = 0
-                fileTimer.restart()
+                if (launcherRoot.passwordFor === "")
+                    fileTimer.restart()
             }
 
             Keys.onUpPressed: launcherRoot.move(-1)
             Keys.onDownPressed: launcherRoot.move(1)
             Keys.onReturnPressed: launcherRoot.activate(launcherRoot.selected)
             Keys.onEnterPressed: launcherRoot.activate(launcherRoot.selected)
-            Keys.onEscapePressed: launcherRoot.closeRequested()
-        }
-
-        PanelButton {
-            id: clearButton
-
-            anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
-            visible: searchInput.text !== ""
-            width: visible ? 44 : 0
-            height: 44
-            text: "✕"
-            Accessible.name: qsTr("Effacer")
-            onClicked: {
-                searchInput.text = ""
-                searchInput.forceActiveFocus()
+            Keys.onEscapePressed: {
+                // Un menu d'arrière-plan : on revient à la liste
+                if (launcherRoot.trayMenu) {
+                    launcherRoot.trayMenu = false
+                    TrayService.closeMenu()
+                    return
+                }
+                launcherRoot.closeRequested()
             }
         }
     }
@@ -754,426 +727,219 @@ Item {
     Rectangle {
         id: panel
 
-        anchors { left: parent.left; right: parent.right; bottom: bar.top; bottomMargin: 14 }
-        height: column.implicitHeight + 32
+        anchors { left: parent.left; right: parent.right; bottom: bar.top; bottomMargin: 16 }
+        height: Math.min(launcherRoot.maximumHeight - bar.height - 16, column.implicitHeight + 28)
         visible: launcherRoot.panelShown
-        opacity: launcherRoot.shown
-        transform: Translate { y: (1 - launcherRoot.shown) * 14 }
-        radius: 28
-        color: Theme.basePanelColor
-        border.color: Theme.borderColor
+        radius: 12
+        color: Calme.paper
 
         // Les clics dans le panneau ne le ferment pas
         MouseArea {
             anchors.fill: parent
         }
-    }
 
-    ColumnLayout {
-        id: column
+        Flickable {
+            id: results
 
-        anchors {
-            left: panel.left
-            right: panel.right
-            top: panel.top
-            margins: 16
-        }
+            anchors { fill: parent; margins: 14; leftMargin: 22; rightMargin: 22 }
+            contentWidth: width
+            contentHeight: column.implicitHeight
+            clip: true
+            boundsBehavior: Flickable.StopAtBounds
 
-        spacing: 0
-        visible: launcherRoot.panelShown
-        opacity: launcherRoot.shown
-        transform: Translate { y: (1 - launcherRoot.shown) * 14 }
-
-        RowLayout {
-            id: heading
-            Layout.fillWidth: true
-            Layout.leftMargin: 6
-            Layout.bottomMargin: 10
-            spacing: 10
-
-            Text {
-                Layout.fillWidth: true
-                text: !launcherRoot.showAllApps ? qsTr("RÉPONSES")
-                    : qsTr("TOUTES LES APPS") + " · "
-                        + launcherRoot.sections.reduce((n, section) => n + section.apps.length, 0)
-                color: Theme.subtleTextColor
-                font { family: "Ubuntu"; pixelSize: 12; letterSpacing: 2.4 }
+            ScrollBar.vertical: NScrollBar {
+                width: 4
             }
-            PanelButton {
-                implicitHeight: 32
-                text: qsTr("Réglages")
-                onClicked: {
-                    launcherRoot.closeRequested()
-                    AppLauncher.openSettings("")
+
+            Column {
+                id: column
+
+                width: results.width - 12
+
+                Repeater {
+                    model: launcherRoot.showAllApps ? [] : launcherRoot.intentRows
+
+                    delegate: ResultRow {
+                        required property var modelData
+                        required property int index
+
+                        width: column.width
+                        title: launcherRoot.pendingAction === "intent:" + index
+                            ? qsTr("%1 : valider de nouveau pour confirmer").arg(modelData.title)
+                            : modelData.title
+                        subtitle: modelData.subtitle ?? ""
+                        active: modelData.active === true
+                        swatch: modelData.swatch ?? ""
+                        current: launcherRoot.selected === index
+                        onActivated: launcherRoot.runIntentRow(index)
+                    }
                 }
-            }
-        }
 
-        Flow {
-            id: recent
+                Text {
+                    width: column.width
+                    visible: AiriRemote.reply !== ""
+                        && (AiriRemote.asked === launcherRoot.query || AiriRemote.awaiting)
+                    topPadding: 8
+                    bottomPadding: 8
+                    textFormat: Text.PlainText
+                    wrapMode: Text.Wrap
+                    text: AiriRemote.reply
+                    color: Calme.ink
+                    font { family: Calme.font; pixelSize: 16 }
+                }
 
-            Layout.fillWidth: true
-            Layout.bottomMargin: visible ? 10 : 0
-            visible: launcherRoot.showAllApps && launcherRoot.recentApps.length > 0
-            spacing: 6
+                // Calcul (« 12*3 », « sqrt(2) »…) : Entrée pour copier
+                ResultRow {
+                    visible: launcherRoot.calculation !== "" && !launcherRoot.showAllApps
+                    width: column.width
+                    title: "= " + launcherRoot.calculation
+                    subtitle: launcherRoot.copied ? qsTr("copié") : qsTr("Entrée pour copier")
+                    current: visible && launcherRoot.selected === launcherRoot.intentCount
+                    onActivated: launcherRoot.copyCalculation()
+                }
 
-            Repeater {
-                model: launcherRoot.recentApps
+                Repeater {
+                    id: appResults
 
-                delegate: ShellButton {
-                    required property var modelData
+                    model: launcherRoot.listApps && launcherRoot.listRows.length === 0 && !launcherRoot.showAllApps ? AppFilterModel : null
 
-                    implicitHeight: 28
-                    implicitWidth: Math.min(140, implicitContentWidth + 28)
-                    text: modelData.name
-                    Accessible.description: qsTr("Application récente")
+                    delegate: ResultRow {
+                        required property string desktopId
+                        required property string appName
+                        required property int index
 
-                    contentItem: Text {
-                        text: modelData.name
-                        color: Theme.textColor
-                        font.pixelSize: 11
-                        elide: Text.ElideRight
-                        leftPadding: 18
-                        rightPadding: 8
-                        verticalAlignment: Text.AlignVCenter
+                        function launch() {
+                            AppLauncher.launch(desktopId)
+                            launcherRoot.closeRequested()
+                        }
 
-                        Rectangle {
-                            anchors.verticalCenter: parent.verticalCenter
-                            x: 6
-                            width: 6
-                            height: 6
-                            radius: 3
-                            color: Theme.accentColor
+                        width: column.width
+                        title: appName
+                        subtitle: qsTr("ouvrir")
+                        current: launcherRoot.selected === launcherRoot.topCount + index
+                        onActivated: launch()
+                    }
+                }
+
+                Repeater {
+                    model: launcherRoot.showAllApps ? [] : launcherRoot.actionResults
+
+                    delegate: ResultRow {
+                        required property var modelData
+                        required property int index
+
+                        width: column.width
+                        title: launcherRoot.pendingAction === modelData.id
+                            ? qsTr("%1 : valider de nouveau pour confirmer").arg(modelData.title)
+                            : modelData.title
+                        subtitle: modelData.subtitle
+                        current: launcherRoot.selected === launcherRoot.topCount + launcherRoot.appCount + index
+                        onActivated: launcherRoot.runAction(modelData)
+                    }
+                }
+
+                Repeater {
+                    model: launcherRoot.showAllApps ? [] : launcherRoot.fileResults
+
+                    delegate: ResultRow {
+                        required property var modelData
+                        required property int index
+
+                        width: column.width
+                        title: modelData.name
+                        subtitle: modelData.folder
+                        current: launcherRoot.selected === launcherRoot.topCount
+                            + launcherRoot.appCount + launcherRoot.actionResults.length + index
+                        onActivated: {
+                            AppLauncher.openFile(modelData.path)
+                            launcherRoot.closeRequested()
                         }
                     }
+                }
 
-                    onClicked: {
-                        AppLauncher.launch(modelData.desktopId)
-                        launcherRoot.closeRequested()
+                Repeater {
+                    model: launcherRoot.showAllApps ? [] : launcherRoot.offerRows
+
+                    delegate: ResultRow {
+                        required property var modelData
+                        required property int index
+
+                        width: column.width
+                        title: modelData.title
+                        subtitle: modelData.subtitle
+                        current: launcherRoot.selected === launcherRoot.topCount
+                            + launcherRoot.appCount + launcherRoot.actionResults.length
+                            + launcherRoot.fileResults.length + index
+                        onActivated: modelData.run()
                     }
                 }
-            }
-        }
 
-        // ========================================================
-        // Tuiles (maquette : .tiles, minmax(105px, 1fr))
-        // ========================================================
+                // « apps » : toutes les applications, par leur nom
+                Repeater {
+                    model: launcherRoot.showAllApps ? launcherRoot.sections : []
 
-        Item {
-            id: apps
+                    delegate: Column {
+                        id: section
 
-            readonly property int columns: Math.max(1, Math.floor((width + 10) / 115))
-            readonly property real cellWidth: width / columns
-            readonly property int cellHeight: 100
-            readonly property real availableHeight: Math.max(38, launcherRoot.maximumHeight
-                - bar.height - heading.height - keys.height
-                - (recent.visible ? recent.height + 10 : 0) - 70)
+                        required property var modelData
 
-            Layout.fillWidth: true
-            // En recherche, le panneau suit ses réponses (maquette)
-            Layout.preferredHeight: Math.min(450, availableHeight, launcherRoot.showAllApps
-                ? 450 : Math.max(52, resultColumn.implicitHeight))
+                        width: column.width
 
-            // Toutes les applications, par catégorie
-            Flickable {
-                id: browser
+                        Text {
+                            text: section.modelData.name.toUpperCase()
+                            color: Calme.faint
+                            topPadding: 10
+                            bottomPadding: 2
+                            font { family: Calme.font; pixelSize: 11; letterSpacing: 2.4 }
+                        }
 
-                anchors.fill: parent
-                visible: launcherRoot.showAllApps
-                contentWidth: width
-                contentHeight: sectionColumn.implicitHeight
-                clip: true
-                boundsBehavior: Flickable.StopAtBounds
+                        Repeater {
+                            model: section.modelData.apps
 
-                ScrollBar.vertical: NScrollBar {
-                    width: 6
-                }
+                            delegate: ResultRow {
+                                required property var modelData
 
-                Column {
-                    id: sectionColumn
-
-                    width: browser.width
-
-                    Repeater {
-                        // Les tuiles ne sont créées que si « apps » est demandé :
-                        // sinon elles retardent la première ouverture de la barre
-                        model: launcherRoot.showAllApps ? launcherRoot.sections : []
-
-                        delegate: Column {
-                            id: section
-
-                            required property var modelData
-
-                            width: sectionColumn.width
-
-                            Text {
-                                text: section.modelData.name
-                                color: Theme.mutedTextColor
-                                font.pixelSize: 12
-                                font.weight: Font.DemiBold
-                                leftPadding: 4
-                                topPadding: 4
-                                bottomPadding: 8
-                            }
-
-                            Grid {
-                                columns: apps.columns
-
-                                Repeater {
-                                    model: section.modelData.apps
-
-                                    delegate: AppTile {
-                                        id: sectionTile
-
-                                        required property var modelData
-
-                                        desktopId: modelData.desktopId
-                                        appName: modelData.name
-                                        appIcon: modelData.icon
-                                        width: apps.cellWidth
-                                        height: apps.cellHeight
-
-                                        onLaunched: launcherRoot.closeRequested()
-                                        onMenuRequested: (x, y) => launcherRoot.showMenu(sectionTile, desktopId, x, y)
-                                    }
+                                width: section.width
+                                title: modelData.name
+                                onActivated: {
+                                    AppLauncher.launch(modelData.desktopId)
+                                    launcherRoot.closeRequested()
                                 }
                             }
                         }
                     }
                 }
-            }
 
-            // Résultats de la recherche : calcul, applications, actions, fichiers
-            Flickable {
-                id: results
-
-                anchors.fill: parent
-                visible: launcherRoot.searching && !launcherRoot.showAllApps
-                contentWidth: width
-                contentHeight: resultColumn.implicitHeight
-                clip: true
-                boundsBehavior: Flickable.StopAtBounds
-
-                ScrollBar.vertical: NScrollBar {
-                    width: 6
+                Text {
+                    visible: LauncherSearch.searchingFiles && launcherRoot.fileResults.length === 0
+                        && launcherRoot.intent === null && launcherRoot.listRows.length === 0
+                        && !launcherRoot.showAllApps
+                    topPadding: 6
+                    text: qsTr("Je cherche dans tes fichiers…")
+                    color: Calme.faint
+                    font { family: Calme.font; pixelSize: 13 }
                 }
 
-                Column {
-                    id: resultColumn
+                Text {
+                    visible: launcherRoot.passwordFor !== ""
+                    topPadding: 4
+                    bottomPadding: 4
+                    text: qsTr("Écris le mot de passe, puis Entrée. Échap pour renoncer.")
+                    color: Calme.soft
+                    font { family: Calme.font; pixelSize: 14 }
+                }
 
-                    width: results.width - 10
-                    spacing: 2
-
-                    Repeater {
-                        model: launcherRoot.intentRows
-
-                        delegate: ResultRow {
-                            required property var modelData
-                            required property int index
-
-                            width: resultColumn.width
-                            glyph: modelData.glyph
-                            title: launcherRoot.pendingAction === "intent:" + index
-                                ? qsTr("%1 : valider de nouveau pour confirmer").arg(modelData.title)
-                                : modelData.title
-                            subtitle: modelData.subtitle
-                            active: modelData.active === true
-                            swatch: modelData.swatch ?? ""
-                            current: launcherRoot.selected === index
-                            onActivated: launcherRoot.runIntentRow(index)
-                        }
-                    }
-
-                    Text {
-                        width: resultColumn.width
-                        visible: AiriRemote.reply !== ""
-                            && (AiriRemote.asked === launcherRoot.query || AiriRemote.awaiting)
-                        leftPadding: 16
-                        rightPadding: 16
-                        topPadding: 8
-                        bottomPadding: 8
-                        textFormat: Text.PlainText
-                        wrapMode: Text.Wrap
-                        text: AiriRemote.reply
-                        color: Theme.textColor
-                        font { family: "Ubuntu"; pixelSize: 15 }
-                    }
-
-                    // Calcul (« 12*3 », « sqrt(2) »…) : clic ou Entrée pour copier
-                    ResultRow {
-                        visible: launcherRoot.calculation !== ""
-                        width: parent.width
-                        glyph: "app-calculator"
-                        title: "= " + launcherRoot.calculation
-                        subtitle: launcherRoot.copied ? qsTr("Copié dans le presse-papiers")
-                                                      : qsTr("Entrée pour copier le résultat")
-                        current: visible && launcherRoot.selected === launcherRoot.intentCount
-                        onActivated: launcherRoot.copyCalculation()
-                    }
-
-                    Repeater {
-                        id: appResults
-
-                        model: launcherRoot.listApps ? AppFilterModel : null
-
-                        delegate: ResultRow {
-                            id: appRow
-
-                            required property string desktopId
-                            required property string appName
-                            required property string appIcon
-                            required property int index
-
-                            function launch() {
-                                AppLauncher.launch(desktopId)
-                                launcherRoot.closeRequested()
-                            }
-
-                            width: resultColumn.width
-                            iconName: appIcon
-                            title: appName
-                            subtitle: qsTr("Application")
-                            current: launcherRoot.selected === launcherRoot.topCount + index
-                            onActivated: launch()
-                            onMenuRequested: (x, y) => launcherRoot.showMenu(appRow, desktopId, x, y)
-                        }
-                    }
-
-                    Repeater {
-                        model: launcherRoot.spaceResults
-
-                        delegate: ResultRow {
-                            required property var modelData
-                            required property int index
-
-                            width: resultColumn.width
-                            glyph: "shell-overview"
-                            title: modelData.name
-                            subtitle: (modelData.index === WorkspaceControl.currentIndex
-                                ? qsTr("Espace actuel") : qsTr("Espace"))
-                                + " · " + qsTr("%n fenêtre(s)", "", launcherRoot.windowsIn(modelData.desktop))
-                            current: launcherRoot.selected
-                                === launcherRoot.topCount + launcherRoot.appCount + index
-                            onActivated: {
-                                WorkspaceControl.activate(modelData.index)
-                                launcherRoot.closeRequested()
-                            }
-                        }
-                    }
-
-                    Repeater {
-                        model: launcherRoot.actionResults
-
-                        delegate: ResultRow {
-                            required property var modelData
-                            required property int index
-
-                            width: resultColumn.width
-                            glyph: modelData.glyph
-                            title: launcherRoot.pendingAction === modelData.id
-                                ? qsTr("%1 : valider de nouveau pour confirmer").arg(modelData.title)
-                                : modelData.title
-                            subtitle: modelData.subtitle
-                            current: launcherRoot.selected
-                                === launcherRoot.topCount + launcherRoot.appCount
-                                + launcherRoot.spaceCount + index
-                            onActivated: launcherRoot.runAction(modelData)
-                        }
-                    }
-
-                    Repeater {
-                        model: launcherRoot.fileResults
-
-                        delegate: ResultRow {
-                            required property var modelData
-                            required property int index
-
-                            width: resultColumn.width
-                            glyph: modelData.isDir ? "place-folder" : "file-text"
-                            title: modelData.name
-                            subtitle: modelData.folder
-                            current: launcherRoot.selected === launcherRoot.topCount
-                                + launcherRoot.appCount + launcherRoot.spaceCount
-                                + launcherRoot.actionResults.length + index
-                            onActivated: {
-                                AppLauncher.openFile(modelData.path)
-                                launcherRoot.closeRequested()
-                            }
-                        }
-                    }
-
-                    Repeater {
-                        model: launcherRoot.offerRows
-
-                        delegate: ResultRow {
-                            required property var modelData
-                            required property int index
-
-                            width: resultColumn.width
-                            glyph: modelData.glyph
-                            title: modelData.title
-                            subtitle: modelData.subtitle
-                            current: launcherRoot.selected === launcherRoot.topCount
-                                + launcherRoot.appCount + launcherRoot.spaceCount
-                                + launcherRoot.actionResults.length + launcherRoot.fileResults.length + index
-                            onActivated: modelData.run()
-                        }
-                    }
-
-                    Text {
-                        visible: LauncherSearch.searchingFiles && launcherRoot.fileResults.length === 0
-                            && launcherRoot.intent === null
-                        leftPadding: 16
-                        topPadding: 6
-                        text: qsTr("Recherche dans tes fichiers…")
-                        color: Theme.mutedTextColor
-                        font.pixelSize: 12
-                    }
+                Text {
+                    visible: launcherRoot.resultCount === 0 && !launcherRoot.showAllApps
+                        && !LauncherSearch.searchingFiles && launcherRoot.passwordFor === ""
+                        && !(AiriRemote.reply !== "" && AiriRemote.asked === launcherRoot.query)
+                    topPadding: 6
+                    bottomPadding: 6
+                    text: qsTr("Je n’ai rien trouvé.")
+                    color: Calme.faint
+                    font { family: Calme.font; pixelSize: 14 }
                 }
             }
-
-            Text {
-                anchors.centerIn: parent
-
-                visible: !launcherRoot.showAllApps
-                    ? launcherRoot.resultCount === 0 && !LauncherSearch.searchingFiles
-                    : launcherRoot.sections.length === 0
-
-                text: !launcherRoot.showAllApps ? qsTr("Aucun résultat") : qsTr("Aucune application")
-
-                color: Theme.mutedTextColor
-                font.pixelSize: 14
-            }
-        }
-
-        Text {
-            id: keys
-
-            Layout.topMargin: 10
-            Layout.leftMargin: 6
-            text: !launcherRoot.showAllApps ? qsTr("↑ ↓ choisir · Entrée exécuter · Échap fermer")
-                                            : qsTr("Écris ce que tu cherches · Échap fermer")
-            color: Theme.subtleTextColor
-            font { family: "Ubuntu"; pixelSize: 12 }
-        }
-    }
-
-    NMenu {
-        id: appMenu
-
-        property bool pinned: false
-
-        NMenuItem {
-            text: qsTr("Ouvrir")
-            onTriggered: {
-                AppLauncher.launch(launcherRoot.menuAppId)
-                launcherRoot.closeRequested()
-            }
-        }
-
-        NMenuItem {
-            text: appMenu.pinned ? qsTr("Retirer du dock") : qsTr("Épingler au dock")
-            onTriggered: FavoritesManager.toggleFavorite(launcherRoot.menuAppId)
         }
     }
 }

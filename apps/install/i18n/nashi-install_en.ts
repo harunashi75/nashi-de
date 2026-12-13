@@ -203,7 +203,7 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="142"/>
-        <location filename="../qml/Main.qml" line="741"/>
+        <location filename="../qml/Main.qml" line="735"/>
         <source>%1 · %2</source>
         <translation>%1 · %2</translation>
     </message>
@@ -233,12 +233,12 @@
         <translation>Configuring the system…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="922"/>
+        <location filename="../qml/Main.qml" line="905"/>
         <source>%1 %</source>
         <translation>%1%</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="986"/>
+        <location filename="../qml/Main.qml" line="969"/>
         <source>Maintiens pour effacer et installer</source>
         <translation>Hold to erase and install</translation>
     </message>
@@ -311,13 +311,13 @@
         <translation type="vanished">Choose the language for the installation and the system.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="371"/>
+        <location filename="../qml/Main.qml" line="365"/>
         <source>Rechercher une langue</source>
         <translation>Search for a language</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="50"/>
-        <location filename="../qml/Main.qml" line="737"/>
+        <location filename="../qml/Main.qml" line="731"/>
         <source>Clavier</source>
         <translation>Keyboard</translation>
     </message>
@@ -326,22 +326,22 @@
         <translation type="vanished">Your keyboard layout, for the login screen and your session.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="387"/>
+        <location filename="../qml/Main.qml" line="381"/>
         <source>Rechercher une disposition</source>
         <translation>Search for a layout</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="399"/>
+        <location filename="../qml/Main.qml" line="393"/>
         <source>Variante</source>
         <translation>Variant</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="412"/>
+        <location filename="../qml/Main.qml" line="406"/>
         <source>Variante du clavier</source>
         <translation>Keyboard variant</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="746"/>
+        <location filename="../qml/Main.qml" line="740"/>
         <source>Fuseau horaire</source>
         <translation>Time zone</translation>
     </message>
@@ -350,13 +350,13 @@
         <translation type="vanished">Search for a city near you.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="429"/>
+        <location filename="../qml/Main.qml" line="423"/>
         <source>Ex. Toronto, Paris</source>
         <translation>E.g. Toronto, Paris</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="51"/>
-        <location filename="../qml/Main.qml" line="759"/>
+        <location filename="../qml/Main.qml" line="753"/>
         <source>Disque</source>
         <translation>Disk</translation>
     </message>
@@ -365,32 +365,32 @@
         <translation type="vanished">Nashi OS will take the whole chosen disk: everything on it will be erased.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="512"/>
+        <location filename="../qml/Main.qml" line="506"/>
         <source>clé Nashi OS</source>
         <translation>Nashi OS key</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="514"/>
+        <location filename="../qml/Main.qml" line="508"/>
         <source>en cours d’utilisation</source>
         <translation>in use</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="516"/>
+        <location filename="../qml/Main.qml" line="510"/>
         <source>trop petit (20 Go au moins)</source>
         <translation>too small (20 GB at least)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="518"/>
+        <location filename="../qml/Main.qml" line="512"/>
         <source>amovible</source>
         <translation>removable</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="546"/>
+        <location filename="../qml/Main.qml" line="540"/>
         <source>Aucun disque trouvé.</source>
         <translation>No disk found.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="552"/>
+        <location filename="../qml/Main.qml" line="546"/>
         <source>Actualiser</source>
         <translation>Refresh</translation>
     </message>
@@ -403,57 +403,57 @@
         <translation type="vanished">It is used to log in and to administer the computer.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="576"/>
-        <location filename="../qml/Main.qml" line="581"/>
+        <location filename="../qml/Main.qml" line="570"/>
+        <location filename="../qml/Main.qml" line="575"/>
         <source>Nom complet</source>
         <translation>Full name</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="580"/>
+        <location filename="../qml/Main.qml" line="574"/>
         <source>Ex. Camille Martin</source>
         <translation>E.g. Camille Martin</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="600"/>
-        <location filename="../qml/Main.qml" line="604"/>
+        <location filename="../qml/Main.qml" line="594"/>
+        <location filename="../qml/Main.qml" line="598"/>
         <source>Nom d’utilisateur</source>
         <translation>User name</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="640"/>
-        <location filename="../qml/Main.qml" line="645"/>
+        <location filename="../qml/Main.qml" line="634"/>
+        <location filename="../qml/Main.qml" line="639"/>
         <source>Mot de passe</source>
         <translation>Password</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="653"/>
+        <location filename="../qml/Main.qml" line="647"/>
         <source>Confirmer</source>
         <translation>Confirm</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="658"/>
+        <location filename="../qml/Main.qml" line="652"/>
         <source>Confirmer le mot de passe</source>
         <translation>Confirm the password</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="666"/>
+        <location filename="../qml/Main.qml" line="660"/>
         <source>Les deux mots de passe sont différents.</source>
         <translation>The two passwords are different.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="618"/>
-        <location filename="../qml/Main.qml" line="622"/>
+        <location filename="../qml/Main.qml" line="612"/>
+        <location filename="../qml/Main.qml" line="616"/>
         <source>Nom de l’ordinateur</source>
         <translation>Computer name</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="679"/>
-        <location filename="../qml/Main.qml" line="694"/>
+        <location filename="../qml/Main.qml" line="673"/>
+        <location filename="../qml/Main.qml" line="688"/>
         <source>Ouvrir la session automatiquement</source>
         <translation>Log in automatically</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="685"/>
+        <location filename="../qml/Main.qml" line="679"/>
         <source>Sans mot de passe au démarrage. Le mot de passe reste demandé pour administrer l’ordinateur.</source>
         <translation>No password at startup. The password is still asked to administer the computer.</translation>
     </message>
@@ -467,7 +467,7 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="50"/>
-        <location filename="../qml/Main.qml" line="733"/>
+        <location filename="../qml/Main.qml" line="727"/>
         <source>Langue</source>
         <translation>Language</translation>
     </message>
@@ -497,22 +497,22 @@
         <translation>The Nashi OS key is incomplete: create it again from the image.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="750"/>
+        <location filename="../qml/Main.qml" line="744"/>
         <source>Compte</source>
         <translation>Account</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="752"/>
+        <location filename="../qml/Main.qml" line="746"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="755"/>
+        <location filename="../qml/Main.qml" line="749"/>
         <source>Ordinateur</source>
         <translation>Computer</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="778"/>
+        <location filename="../qml/Main.qml" line="772"/>
         <source>Tout le contenu de « %1 » sera effacé définitivement.</source>
         <translation>Everything on “%1” will be permanently erased.</translation>
     </message>
@@ -529,12 +529,12 @@
         <translation type="vanished">This takes a few minutes. Keep the computer plugged in.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="946"/>
+        <location filename="../qml/Main.qml" line="929"/>
         <source>Détail : %1</source>
         <translation>Detail: %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="956"/>
+        <location filename="../qml/Main.qml" line="939"/>
         <source>Le journal complet est dans %1.</source>
         <translation>The full log is in %1.</translation>
     </message>
@@ -547,12 +547,12 @@
         <translation type="vanished">Restart, then remove the key when the screen goes dark. Your account will be waiting at the login screen.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="970"/>
+        <location filename="../qml/Main.qml" line="953"/>
         <source>Retour</source>
         <translation>Back</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="980"/>
+        <location filename="../qml/Main.qml" line="963"/>
         <source>Suivant</source>
         <translation>Next</translation>
     </message>
@@ -561,7 +561,7 @@
         <translation type="vanished">Install</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1007"/>
+        <location filename="../qml/Main.qml" line="990"/>
         <source>Redémarrer</source>
         <translation>Restart</translation>
     </message>

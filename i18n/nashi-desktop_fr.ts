@@ -4,9 +4,8 @@
 <context>
     <name>AiriBubbleWindow</name>
     <message numerus="yes">
-        <location filename="../ui/AiriBubbleWindow.qml" line="108"/>
         <source>%n autres notifications</source>
-        <translation>
+        <translation type="vanished">
             <numerusform>%n autre notification</numerusform>
             <numerusform>%n autres notifications</numerusform>
         </translation>
@@ -15,11 +14,29 @@
 <context>
     <name>AskBar</name>
     <message numerus="yes">
-        <location filename="../ui/AskBar.qml" line="1054"/>
         <source>%n fenêtre(s)</source>
-        <translation>
+        <translation type="vanished">
             <numerusform>%n fenêtre</numerusform>
             <numerusform>%n fenêtres</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../ui/AskBar.qml" line="639"/>
+        <source>Airi : %n notification(s) en attente</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>EdgeWindow</name>
+    <message numerus="yes">
+        <location filename="../ui/EdgeWindow.qml" line="117"/>
+        <source>%n notification(s)</source>
+        <translation type="unfinished">
+            <numerusform>%n notification</numerusform>
+            <numerusform>%n notifications</numerusform>
         </translation>
     </message>
 </context>
@@ -40,17 +57,15 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/home/HomeView.qml" line="110"/>
         <source>dans %n jour(s)</source>
-        <translation>
+        <translation type="vanished">
             <numerusform>dans %n jour</numerusform>
             <numerusform>dans %n jours</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/home/HomeView.qml" line="509"/>
         <source>%n notification(s)</source>
-        <translation>
+        <translation type="vanished">
             <numerusform>%n notification</numerusform>
             <numerusform>%n notifications</numerusform>
         </translation>
@@ -66,9 +81,8 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/Launcher.qml" line="374"/>
         <source>%n app(s)</source>
-        <translation>
+        <translation type="vanished">
             <numerusform>%n app</numerusform>
             <numerusform>%n apps</numerusform>
         </translation>
@@ -77,9 +91,8 @@
 <context>
     <name>OverviewPanel</name>
     <message numerus="yes">
-        <location filename="../ui/OverviewPanel.qml" line="184"/>
         <source>%n fenêtre(s)</source>
-        <translation>
+        <translation type="vanished">
             <numerusform>%n fenêtre</numerusform>
             <numerusform>%n fenêtres</numerusform>
         </translation>
@@ -99,17 +112,15 @@
 <context>
     <name>PulsePanel</name>
     <message numerus="yes">
-        <location filename="../ui/PulsePanel.qml" line="143"/>
         <source>%n téléchargement(s) tourne(nt) en fond.</source>
-        <translation>
+        <translation type="vanished">
             <numerusform>Un téléchargement tourne en fond.</numerusform>
             <numerusform>%n téléchargements tournent en fond.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/PulsePanel.qml" line="903"/>
         <source>%n attend(ent) ton accord</source>
-        <translation>
+        <translation type="vanished">
             <numerusform>%n attend ton accord</numerusform>
             <numerusform>%n attendent ton accord</numerusform>
         </translation>
@@ -130,11 +141,29 @@
     </message>
 </context>
 <context>
+    <name>RestScreen</name>
+    <message numerus="yes">
+        <location filename="../ui/RestScreen.qml" line="29"/>
+        <source>dans %n jour(s)</source>
+        <translation type="unfinished">
+            <numerusform>dans %n jour</numerusform>
+            <numerusform>dans %n jours</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../ui/RestScreen.qml" line="119"/>
+        <source>et %n autre(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>WindowPicker</name>
     <message numerus="yes">
-        <location filename="../ui/WindowPicker.qml" line="256"/>
         <source>%n fenêtre(s)</source>
-        <translation>
+        <translation type="vanished">
             <numerusform>%n fenêtre</numerusform>
             <numerusform>%n fenêtres</numerusform>
         </translation>

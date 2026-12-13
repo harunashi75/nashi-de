@@ -15,7 +15,6 @@
 
 #include "controls/reminderlist.h"
 #include "applauncher.h"
-#include "autospaces.h"
 #include "homeinfo.h"
 #include "welcomestate.h"
 #include "services/screenorder.h"
@@ -332,46 +331,17 @@ int main(int argc, char *argv[])
     });
     if (!coreService.publish())
         qWarning("Nashi Core : service D-Bus indisponible.");
-    // Espaces automatiques, dans la session Nashi seulement : sous Plasma,
-    // les bureaux restent à Plasma
-    AutoSpaces autoSpaces([](const QString &application) {
-        KService::Ptr service = KService::serviceByDesktopName(application);
-        if (!service)
-            service = KService::serviceByDesktopName(application.toLower());
-        return service ? service->categories() : QStringList();
-    });
+    // Calme : un seul espace. Les espaces de travail ne sont plus montrés ;
+    // ceux qui restent d'avant sont retirés un à un (KWin garde leurs
+    // fenêtres sur l'espace qui reste). Sous Plasma, les bureaux restent à
+    // Plasma
     if (nashiSession) {
-        const QString group = QStringLiteral("autoSpaces/managed");
-        autoSpaces.setManaged(QSettings(QStringLiteral("Nashi"), QStringLiteral("NashiDesktop"))
-            .value(group).toMap());
-        QObject::connect(&autoSpaces, &AutoSpaces::managedChanged, &app, [&autoSpaces, group] {
-            QSettings(QStringLiteral("Nashi"), QStringLiteral("NashiDesktop"))
-                .setValue(group, autoSpaces.managed());
-        });
-
-        const auto followSetting = [&preferences, &autoSpaces] {
-            autoSpaces.setEnabled(preferences.autoSpaces());
+        const auto keepOneSpace = [&workspaceControl] {
+            if (workspaceControl.count() > 1)
+                workspaceControl.remove(workspaceControl.count() - 1);
         };
-        QObject::connect(&preferences, &ThemeManager::autoSpacesChanged, &app, followSetting);
-        followSetting();
-
-        const auto followSpaces = [&workspaceControl, &autoSpaces] {
-            autoSpaces.setSpaces(workspaceControl.desktopIds(), workspaceControl.names(),
-                workspaceControl.currentIndex());
-        };
-        QObject::connect(&workspaceControl, &WorkspaceControl::desktopsChanged, &app, followSpaces);
-        QObject::connect(&workspaceControl, &WorkspaceControl::namesChanged, &app, followSpaces);
-        QObject::connect(&workspaceControl, &WorkspaceControl::currentChanged, &app, followSpaces);
-        QObject::connect(&kwinBridge, &KWinBridge::windowsReceived, &autoSpaces, &AutoSpaces::setWindows);
-
-        QObject::connect(&autoSpaces, &AutoSpaces::createRequested, &workspaceControl, &WorkspaceControl::create);
-        QObject::connect(&autoSpaces, &AutoSpaces::renameRequested, &workspaceControl, &WorkspaceControl::rename);
-        QObject::connect(&autoSpaces, &AutoSpaces::removeRequested, &workspaceControl, &WorkspaceControl::remove);
-        QObject::connect(&autoSpaces, &AutoSpaces::moveRequested, &kwinBridge,
-            [&kwinBridge](const QString &window, const QString &desktop) {
-                kwinBridge.sendCommand(QStringLiteral("move"), window, desktop);
-                kwinBridge.sendCommand(QStringLiteral("restore"), window);
-            });
+        QObject::connect(&workspaceControl, &WorkspaceControl::desktopsChanged, &app, keepOneSpace);
+        keepOneSpace();
     }
     FavoritesManager favoritesManager;
     NotificationManager notificationManager;

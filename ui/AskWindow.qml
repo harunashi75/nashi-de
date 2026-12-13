@@ -5,23 +5,39 @@ import org.kde.layershell 1.0 as LayerShell
 import NashiUI
 import NashiKit
 
-// La barre « Demande » de la maquette Nashi Vision : une seule barre,
-// toujours là, au-dessus des fenêtres. Sur le bureau vide elle est large,
-// avec ses suggestions, et le script KWin lui donne le clavier : on écrit
-// sans cliquer. Avec des fenêtres elle se resserre en bas et réserve sa
-// place. Devant une fenêtre maximisée (ThemeManager.autoHideBars) elle se
-// cache et lui laisse tout l'écran ; elle revient quand le pointeur touche
-// le bord.
+// Calme : la ligne d'intention, la seule chose toujours là. Au repos, le
+// script KWin lui donne le clavier : on écrit sans cliquer. Avec des
+// fenêtres elle réserve sa place en bas. Devant une fenêtre maximisée
+// (ThemeManager.autoHideBars) elle se cache et lui laisse tout l'écran ;
+// elle revient quand le pointeur touche le bord. Au-dessus du trait, la
+// réponse de la dernière demande s'affiche quelques secondes.
 // La surface garde sa taille ; seule la zone qui reçoit le pointeur suit la
 // barre.
 Window {
     id: askWindow
 
     required property var screenInfo
-    property int bottomOffset: 28
+    property int bottomOffset: Calme.lineBottom
 
-    signal pulseRequested()
-    signal airiTrick(string name)
+    // La lumière d'Airi
+    property bool pleased: false
+    property bool failed: false
+
+    // La réponse de la dernière demande, puis plus rien
+    property string reply: ""
+    property bool replyWarm: false
+    function say(text, warm) {
+        if (!text)
+            return
+        reply = text
+        replyWarm = warm === true
+        replyTimer.restart()
+    }
+    Timer {
+        id: replyTimer
+        interval: 4500
+        onTriggered: askWindow.reply = ""
+    }
 
     // L'utilisateur demande quelque chose (Meta, clic ou frappe)
     property bool asking: false
@@ -88,11 +104,12 @@ Window {
         onTriggered: askWindow.revealed = askWindow.wanted || hover.hovered
     }
 
-    // Place du haut de l'écran, laissée à la barre du haut
-    readonly property int topReserved: Theme.desktopContentTop
+    // Le haut de l'écran reste au bord (EdgeWindow)
+    readonly property int topReserved: 34
     readonly property string screenName: screenInfo ? screenInfo.name : ""
 
     function open(text) {
+        reply = ""
         asking = true
         askBar.prepare(text)
         TaskManager.focusAsk(screenName)
@@ -123,7 +140,7 @@ Window {
     }
 
     visible: true
-    width: Math.min(760, screenInfo ? screenInfo.width - 32 : 760)
+    width: Math.min(640, screenInfo ? screenInfo.width - 32 : 640)
     // Masquable, la surface descend jusqu'au bord pour y sentir le pointeur
     height: Math.max(64, (screenInfo ? screenInfo.height : 600)
         - (autoHide ? 0 : bottomOffset) - topReserved)
@@ -138,7 +155,7 @@ Window {
     LayerShell.Window.margins.bottom: autoHide ? 0 : bottomOffset
     // Masquable, la surface touche le bord : l'écart du bas est à réserver
     LayerShell.Window.exclusionZone: !windowed || (autoHide && covered) ? 0
-        : autoHide ? 52 + bottomOffset : 52
+        : autoHide ? 50 + bottomOffset : 50
     LayerShell.Window.keyboardInteractivity:
         LayerShell.Window.KeyboardInteractivityOnDemand
 
@@ -151,12 +168,8 @@ Window {
     }
 
     readonly property rect inputRect: {
-        if (askBar.menuOpen)
-            return Qt.rect(0, 0, width, height)
-        const tall = askBar.panelShown || askBar.chipsShown
-            ? askBar.implicitHeight : askBar.barItem.height
-        const wide = askBar.panelShown || askBar.chipsShown
-            ? width : askBar.barItem.width
+        const tall = askBar.panelShown ? askBar.implicitHeight : askBar.barItem.height
+        const wide = askBar.panelShown ? width : askBar.barItem.width
         const left = Math.floor((width - wide) / 2)
         if (!autoHide)
             return Qt.rect(left, height - tall, Math.ceil(wide), Math.ceil(tall))
@@ -190,9 +203,10 @@ Window {
             : 0
         maximumHeight: askWindow.height - (askWindow.autoHide ? askWindow.bottomOffset : 0)
 
-        compact: askWindow.windowed && !searching
-        chipsAllowed: ThemeManager.desktopClock && !Theme.calmInterface
-            && !askWindow.windowed && askWindow.width >= 618
+        unread: NotificationManager.unreadCount
+        notifications: NotificationManager.notifications.filter(n => !n.read)
+        pleased: askWindow.pleased
+        failed: askWindow.failed
 
         onActivationRequested: {
             if (!askWindow.asking) {
@@ -201,7 +215,28 @@ Window {
             }
         }
         onCloseRequested: askWindow.close()
-        onPulseRequested: askWindow.pulseRequested()
-        onAiriTrick: name => askWindow.airiTrick(name)
+    }
+
+    // La réponse : une ligne au-dessus du trait, qui s'efface seule
+    Text {
+        anchors {
+            bottom: askBar.bottom
+            bottomMargin: askBar.barItem.height + 12
+        }
+        width: askBar.barItem.width - 28
+        x: (askWindow.width - askBar.barItem.width) / 2 + 28
+        horizontalAlignment: Text.AlignLeft
+        visible: opacity > 0
+        opacity: askWindow.reply !== "" && !askBar.panelShown ? 1 : 0
+        Behavior on opacity { NumberAnimation { duration: Calme.normal } }
+        textFormat: Text.PlainText
+        elide: Text.ElideRight
+        maximumLineCount: 2
+        wrapMode: Text.Wrap
+        text: askWindow.reply
+        color: askWindow.replyWarm ? Calme.warm : Calme.ink
+        font { family: Calme.font; pixelSize: 15 }
+        Accessible.role: Accessible.StaticText
+        Accessible.name: text
     }
 }

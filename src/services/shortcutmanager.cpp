@@ -109,37 +109,10 @@ ShortcutManager::ShortcutManager(bool clipboardHistoryAvailable, QObject *parent
         registerMediaActions();
         registerScreenshotActions();
         registerSystemLauncherAction();
-        registerSpaceActions();
         registerAppActions();
     }
 
     registerLauncherAction();
-
-    auto *pulse = new QAction(tr("Ouvrir Pulse"), this);
-    pulse->setObjectName(QStringLiteral("toggle-pulse"));
-    pulse->setProperty("componentName", QStringLiteral("nashi-desktop"));
-    pulse->setProperty("componentDisplayName", QStringLiteral("Nashi"));
-    pulse->setAutoRepeat(false);
-    connect(pulse, &QAction::triggered, this, &ShortcutManager::pulseRequested);
-    KGlobalAccel::self()->setGlobalShortcut(pulse, QKeySequence(Qt::AltModifier | Qt::Key_P));
-
-    auto *bottom = new QAction(tr("Basculer entre la barre « Demande » et le dock"), this);
-    bottom->setObjectName(QStringLiteral("toggle-bottom-style"));
-    bottom->setProperty("componentName", QStringLiteral("nashi-desktop"));
-    bottom->setProperty("componentDisplayName", QStringLiteral("Nashi"));
-    bottom->setAutoRepeat(false);
-    connect(bottom, &QAction::triggered, this, &ShortcutManager::bottomStyleToggleRequested);
-    KGlobalAccel::self()->setGlobalShortcut(bottom,
-        QKeySequence(Qt::MetaModifier | Qt::ShiftModifier | Qt::Key_D));
-
-    auto *top = new QAction(tr("Basculer entre le panneau Vision et la barre classique du haut"), this);
-    top->setObjectName(QStringLiteral("toggle-top-style"));
-    top->setProperty("componentName", QStringLiteral("nashi-desktop"));
-    top->setProperty("componentDisplayName", QStringLiteral("Nashi"));
-    top->setAutoRepeat(false);
-    connect(top, &QAction::triggered, this, &ShortcutManager::topStyleToggleRequested);
-    KGlobalAccel::self()->setGlobalShortcut(top,
-        QKeySequence(Qt::MetaModifier | Qt::ShiftModifier | Qt::Key_T));
 
     auto *spatial = new QAction(tr("Activer ou désactiver Nashi Spatial"), this);
     spatial->setObjectName(QStringLiteral("toggle-spatial"));
@@ -260,25 +233,6 @@ void ShortcutManager::applyNashiKeys()
         settings.setValue(QStringLiteral("shortcuts/keys"), NashiKeysVersion);
     else
         qWarning() << "Nashi Shortcuts: certaines touches n’ont pas pu être posées";
-}
-
-// Meta+1 à Meta+9 : aller à l'espace 1 à 9. Alt+chiffre, pris par les
-// navigateurs et les terminaux pour leurs onglets, resterait à eux.
-// Sous Plasma, Meta+chiffre sert déjà au gestionnaire de tâches.
-void ShortcutManager::registerSpaceActions()
-{
-    static const Qt::Key digits[] = {Qt::Key_1, Qt::Key_2, Qt::Key_3, Qt::Key_4, Qt::Key_5,
-        Qt::Key_6, Qt::Key_7, Qt::Key_8, Qt::Key_9};
-
-    for (int index = 0; index < 9; ++index) {
-        auto *action = new QAction(tr("Aller à l’espace %1").arg(index + 1), this);
-        action->setObjectName(QStringLiteral("go-to-space-%1").arg(index + 1));
-        action->setProperty("componentName", QStringLiteral("nashi-desktop"));
-        action->setProperty("componentDisplayName", QStringLiteral("Nashi"));
-        action->setAutoRepeat(false);
-        connect(action, &QAction::triggered, this, [this, index] { emit spaceRequested(index); });
-        KGlobalAccel::self()->setGlobalShortcut(action, QKeySequence(Qt::MetaModifier | digits[index]));
-    }
 }
 
 void ShortcutManager::registerScreenshotActions()

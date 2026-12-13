@@ -6,6 +6,20 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Calme, a minimalist desktop** (step 1, the shell). At rest the screen shows
+  the time, the date and one line for what matters now. At work it shows only
+  your windows: the top edge reveals the time, what is waiting and the state
+  of the computer when the pointer touches it. One thing is always there: a
+  thin line to ask, with Airi as a small light that breathes, grows when you
+  write and turns warm when something is waiting. Answers are plain lines of
+  text; a setting shows a single control for as long as you need it, then
+  fades. Notifications no longer pop up. "apps" lists the applications,
+  "notifications" what is waiting, "background" the apps in the background and
+  their menus, "clipboard" what was copied; a protected Wi-Fi asks for its
+  password in the line.
+- **Removed**: the dock, the launcher, Pulse, the top panel, workspaces and
+  automatic workspaces, Airi's robot, the desktop menu and the Nashi Flow
+  wallpaper. They are kept, unbuilt, in `old/`.
 - **The desktop is the present moment in orbit**: the time is the star in the
   middle; the window to resume, the music, downloads, notifications and the
   next appointment circle around it, and an appointment comes closer to the

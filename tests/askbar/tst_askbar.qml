@@ -19,18 +19,13 @@ Item {
 
         AskBar {
             anchors { bottom: parent.bottom; horizontalCenter: parent.horizontalCenter }
-            width: 760
+            width: 640
         }
     }
 
     SignalSpy {
         id: closed
         signalName: "closeRequested"
-    }
-
-    SignalSpy {
-        id: pulse
-        signalName: "pulseRequested"
     }
 
     TestCase {
@@ -52,8 +47,6 @@ Item {
             verify(bar)
             closed.target = bar
             closed.clear()
-            pulse.target = bar
-            pulse.clear()
             bar.prepare("")
         }
 
@@ -77,13 +70,12 @@ Item {
         function indexOfAction(id) {
             const at = bar.actionResults.findIndex(action => action.id === id)
             verify(at >= 0, "action " + id + " absente de " + JSON.stringify(bar.actionResults.map(a => a.id)))
-            return bar.topCount + bar.appCount + bar.spaceCount + at
+            return bar.topCount + bar.appCount + at
         }
 
-        function test_empty_bar_shows_only_suggestions() {
+        function test_empty_line_shows_nothing() {
             verify(!bar.searching)
             verify(!bar.panelShown)
-            verify(bar.chipsShown)
             compare(bar.resultCount, 0)
             // Entrée sur une barre vide ne fait rien
             enter()
@@ -94,7 +86,6 @@ Item {
         function test_core_answers_and_runs_a_request() {
             write("volume 30")
             verify(bar.panelShown)
-            verify(!bar.chipsShown)
             compare(bar.intent.kind, "volume")
             compare(bar.intentRows.length, 1)
             compare(bar.intentRows[0].title, "Volume à 30 %")
@@ -132,25 +123,6 @@ Item {
             keyClick(Qt.Key_Down)
             compare(bar.pendingAction, "")
             compare(TestLog.calls.length, 0)
-        }
-
-        function test_slash_commands_play_airi_tricks() {
-            const spy = createTemporaryQmlObject("import QtTest; SignalSpy { signalName: 'airiTrick' }", root)
-            spy.target = bar
-            write("/")
-            compare(bar.intentRows.length, bar.tricks.length)
-            // « /de » : le dé d'abord, puis ce qui commence pareil
-            write("/de")
-            compare(bar.intentRows[0].subtitle, "/de")
-            write("/danse")
-            compare(bar.intentRows.length, 1)
-            enter()
-            compare(spy.count, 1)
-            compare(spy.signalArguments[0][0], "dance")
-            compare(closed.count, 1)
-            // Les commandes d'Airi ne sont pas des tours
-            write("/souvenirs")
-            compare(bar.trickRows.length, 0)
         }
 
         function test_calculation_is_copied() {
@@ -214,38 +186,13 @@ Item {
                 choose(indexOfAction("bluetooth"))
                 compare(TestLog.last(), "BluetoothControl.toggleBluetooth")
             }
-            write("pulse")
-            if (bar.intent === null) {
-                choose(indexOfAction("pulse"))
-                compare(pulse.count, 1)
-            }
-        }
-
-        function test_workspaces_are_found_by_name() {
-            WorkspaceControl.names = ["Travail", "Web", "Média"]
-            WorkspaceControl.desktopIds = ["d1", "d2", "d3"]
-            write("média")
-            compare(bar.spaceResults.length, 1)
-            compare(bar.spaceResults[0].name, "Média")
-            choose(bar.topCount + bar.appCount)
-            compare(TestLog.last(), "WorkspaceControl.activate 2")
-            compare(closed.count, 1)
-        }
-
-        function test_workspaces_need_two_spaces() {
-            write("espaces")
-            compare(bar.spaceResults.length, 0)
-            WorkspaceControl.names = ["Travail", "Web"]
-            WorkspaceControl.desktopIds = ["d1", "d2"]
-            write("espaces")
-            compare(bar.spaceResults.length, 2)
         }
 
         function test_found_file_is_opened() {
             LauncherSearch.files = [{ path: "/home/moi/rapport.pdf", name: "rapport.pdf", folder: "/home/moi", isDir: false }]
             write("rapport")
             compare(bar.fileResults.length, 1)
-            choose(bar.topCount + bar.appCount + bar.spaceCount + bar.actionResults.length)
+            choose(bar.topCount + bar.appCount + bar.actionResults.length)
             compare(TestLog.last(), "AppLauncher.openFile /home/moi/rapport.pdf")
             compare(closed.count, 1)
         }
@@ -268,51 +215,25 @@ Item {
             compare(closed.count, 0)
         }
 
+        function test_tray_and_clipboard_are_offered_by_keywords() {
+            write("arrière")
+            verify(bar.actionResults.some(action => action.id === "tray"))
+            write("presse")
+            verify(bar.actionResults.some(action => action.id === "clipboard"))
+        }
+
+        function test_no_dock_pulse_or_spaces_any_more() {
+            write("pulse")
+            verify(!bar.actionResults.some(action => action.id === "pulse"))
+            write("vue ensemble")
+            verify(!bar.actionResults.some(action => action.id === "overview"))
+        }
+
         function test_escape_closes() {
             write("volume 30")
             keyClick(Qt.Key_Escape)
             compare(closed.count, 1)
             compare(TestLog.calls.length, 0)
-        }
-
-        function test_clear_button_empties_the_bar() {
-            write("volume 30")
-            const clear = findByName(bar, "Effacer")
-            verify(clear, "bouton Effacer introuvable")
-            mouseClick(clear)
-            compare(bar.query, "")
-            verify(!bar.panelShown)
-        }
-
-        function test_suggestion_chip_fills_the_bar() {
-            const chip = findByText(bar, "volume 30")
-            verify(chip, "suggestion « volume 30 » introuvable")
-            mouseClick(chip)
-            compare(bar.query, "volume 30")
-            compare(bar.intent.kind, "volume")
-        }
-
-        // Un élément visible par son nom accessible, ou par son texte
-        function findByName(item, name) {
-            if (item.visible && item.Accessible && item.Accessible.name === name && item.width > 0)
-                return item
-            for (let i = 0; i < item.children.length; ++i) {
-                const found = findByName(item.children[i], name)
-                if (found)
-                    return found
-            }
-            return null
-        }
-
-        function findByText(item, text) {
-            if (item.visible && item.text === text && item.width > 0 && item.clicked !== undefined)
-                return item
-            for (let i = 0; i < item.children.length; ++i) {
-                const found = findByText(item.children[i], text)
-                if (found)
-                    return found
-            }
-            return null
         }
     }
 }

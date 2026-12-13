@@ -24,6 +24,27 @@ lisible avec `git show 441ada2:ROADMAP.md`.
 
 ## À faire
 
+### Calme, le bureau minimaliste
+
+Maquette approuvée : `design/calme/index.html` (locale). Six ruptures, dans
+l'ordre : le shell, les activités, la mémoire, les objets et verbes, puis la
+voix et un LLM local facultatif. L'ancien bureau est dans `old/`.
+
+- [ ] **[T]** Étape 1, le shell : écran de repos (heure, date, une ligne),
+      ligne d'intention et lumière d'Airi (respire, grandit à l'écriture, se
+      réchauffe quand une notification attend), bord du haut au pointeur
+      (heure, notifications, batterie, réseau, « repos »), contrôle éphémère
+      (touches de volume, luminosité, micro ; « volume 30 »), réponse au-dessus
+      de la ligne, un seul espace au démarrage
+- [ ] **[T]** Dans la ligne : « apps », « notifications », « arrière-plan »
+      (menus des applications), « presse-papiers », mot de passe d'un Wi-Fi
+      protégé, Meta pour ouvrir la ligne
+- [ ] **[+]** Réglages : retirer les pages du dock, du panneau et des espaces ;
+      accueil (Welcome) à revoir pour Calme
+- [ ] **[+]** Connexion, verrouillage, démarrage : garder l'univers ou passer
+      au calme
+- [ ] **[+]** Étape 2 : les activités, à la place des espaces
+
 ### Installation et connexion
 
 - [x] **[T]** ISO reconstruite sur le portable : session live, installation

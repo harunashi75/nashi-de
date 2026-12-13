@@ -1,0 +1,156 @@
+import QtQuick
+import NashiUI
+import NashiKit
+
+// Calme, au repos : l'heure, la date, et une seule ligne pour ce qui compte
+// maintenant (une notification, sinon le prochain rendez-vous). Rien d'autre.
+// Ce qu'on tape ici va à la ligne d'intention.
+Item {
+    id: rest
+
+    // Frappe sur le bureau : elle continue dans la ligne d'intention
+    signal askTyped(string text)
+    // Une ligne touchée : la demande correspondante dans la ligne
+    signal askRequested(string text)
+
+    // Faux sur les écrans secondaires : seulement le fond
+    property bool showContent: true
+    property date now: new Date()
+
+    readonly property var unread: NotificationManager.notifications.filter(n => !n.read)
+    readonly property var latest: unread.length > 0 ? unread[unread.length - 1] : null
+    readonly property var event: HomeInfo.nextEvent
+    readonly property bool hasEvent: !!event.title
+
+    readonly property real k: Math.max(0.7, Math.min(1.3, width / 1600, height / 900))
+
+    function eventWhen() {
+        if (event.days > 1)
+            return qsTr("dans %n jour(s)", "", event.days)
+        if (event.days === 1)
+            return event.time ? qsTr("demain à %1").arg(event.time) : qsTr("demain")
+        if (event.minutes < 0)
+            return qsTr("aujourd’hui")
+        if (event.minutes === 0)
+            return qsTr("maintenant")
+        const hours = Math.floor(event.minutes / 60)
+        return hours > 0
+            ? qsTr("dans %1 h %2").arg(hours).arg(String(event.minutes % 60).padStart(2, "0"))
+            : qsTr("dans %1 min").arg(event.minutes)
+    }
+
+    // L'état de l'ordinateur, seulement quand il mérite d'être dit
+    readonly property string status: {
+        const parts = []
+        if (PowerControl.batteryAvailable) {
+            if (PowerControl.batteryCharging)
+                parts.push(qsTr("en charge, %1 %").arg(PowerControl.batteryPercent))
+            else if (PowerControl.batteryPercent <= 20)
+                parts.push(qsTr("batterie à %1 %, pense à brancher").arg(PowerControl.batteryPercent))
+        }
+        if (NetworkControl && NetworkControl.networkAvailable && !NetworkControl.networkConnected)
+            parts.push(qsTr("hors ligne"))
+        return parts.join(" · ")
+    }
+
+    focus: true
+    Keys.onPressed: event => {
+        const shortcut = event.modifiers & (Qt.ControlModifier | Qt.MetaModifier | Qt.AltModifier)
+        // AltGr (@, #, [ …) n'est pas un raccourci
+        if (shortcut || event.text <= " " || event.text === "\u007f")
+            return
+        rest.askTyped(event.text)
+        event.accepted = true
+    }
+
+    Timer {
+        interval: 1000
+        running: rest.showContent
+        repeat: true
+        triggeredOnStart: true
+        onTriggered: rest.now = new Date()
+    }
+
+    Rectangle {
+        anchors.fill: parent
+        color: Calme.bg
+        Behavior on color { ColorAnimation { duration: Calme.slow } }
+    }
+
+    Column {
+        anchors.centerIn: parent
+        anchors.verticalCenterOffset: -24 * rest.k
+        visible: rest.showContent
+        spacing: 6 * rest.k
+
+        Text {
+            anchors.horizontalCenter: parent.horizontalCenter
+            // 12 h si la langue le veut, mais sans AM / PM
+            text: Qt.formatTime(rest.now, Qt.locale().timeFormat(Locale.ShortFormat).toLowerCase().indexOf("a") >= 0
+                ? "h:mm" : "HH:mm")
+            color: Calme.ink
+            font { family: Calme.font; pixelSize: 128 * rest.k; weight: Font.ExtraLight; letterSpacing: -4 * rest.k }
+            Accessible.role: Accessible.StaticText
+            Accessible.name: text
+        }
+
+        Text {
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: rest.now.toLocaleDateString(Qt.locale(), "dddd d MMMM")
+            color: Calme.soft
+            font { family: Calme.font; pixelSize: 17 * rest.k }
+        }
+
+        Item { width: 1; height: 36 * rest.k }
+
+        // Ce qui compte maintenant : une ligne, au plus
+        Text {
+            id: nowLine
+
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: Math.min(implicitWidth, rest.width * 0.7)
+            horizontalAlignment: Text.AlignHCenter
+            elide: Text.ElideRight
+            textFormat: Text.StyledText
+            text: {
+                if (rest.latest) {
+                    const more = rest.unread.length > 1
+                        ? "<font color='%1'>  ·  %2</font>".arg(Calme.faint)
+                            .arg(qsTr("et %n autre(s)", "", rest.unread.length - 1))
+                        : ""
+                    return "<font color='%1'>%2</font>  %3%4".arg(Calme.ink)
+                        .arg(plain(rest.latest.summary || rest.latest.appName))
+                        .arg(plain(rest.latest.appName && rest.latest.summary ? rest.latest.appName : ""))
+                        .arg(more)
+                }
+                if (ThemeManager.doNotDisturb)
+                    return qsTr("Calme. Rien ne te dérangera.")
+                if (rest.hasEvent)
+                    return "<font color='%1'>%2</font>  %3".arg(Calme.ink)
+                        .arg(plain(rest.event.title)).arg(rest.eventWhen())
+                return ""
+            }
+            color: Calme.soft
+            font { family: Calme.font; pixelSize: 17 * rest.k }
+
+            function plain(text) {
+                return String(text ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+            }
+
+            MouseArea {
+                anchors.fill: parent
+                enabled: rest.latest !== null || rest.hasEvent
+                cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+                onClicked: rest.askRequested(rest.latest ? qsTr("notifications") : qsTr("agenda"))
+            }
+        }
+
+        Text {
+            anchors.horizontalCenter: parent.horizontalCenter
+            visible: text !== ""
+            text: rest.status
+            color: Calme.faint
+            font { family: Calme.font; pixelSize: 14 * rest.k }
+        }
+    }
+}

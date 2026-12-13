@@ -558,10 +558,10 @@ QVariantList SystemCapabilities::answerNetwork(const Intent &intent) const
             const bool active = network.value(u"active"_s).toBool();
             const bool direct = network.value(u"known"_s).toBool() || !network.value(u"secured"_s).toBool();
             const QString subtitle = active ? tr("Connecté") : direct ? tr("Se connecter") : tr("Mot de passe requis");
-            // Le mot de passe se tape dans Pulse
+            // Le mot de passe se tape dans la ligne d'intention
             rows.append(active ? row(u"shell-wifi"_s, ssid, subtitle)
                 : direct ? row(u"shell-wifi"_s, ssid, subtitle, u"wifi.connect"_s, ssid)
-                : row(u"shell-wifi"_s, ssid, subtitle, {}, {}, u"pulse"_s));
+                : row(u"shell-wifi"_s, ssid, subtitle, {}, {}, u"password:"_s + ssid));
         }
     }
     return rows;

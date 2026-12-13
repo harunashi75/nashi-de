@@ -50,7 +50,6 @@ ColumnLayout {
                 }
                 return [
                     { action: qsTr("Barre « Demande »"), keys: keys("plasmashell", "activate application launcher") },
-                    { action: qsTr("Pulse"), keys: nashi("toggle-pulse") },
                     { action: qsTr("Verrouiller"), keys: keys("ksmserver", "Lock Session") },
                     { action: qsTr("Presse-papiers"), keys: nashi("clipboard-history") },
                     { action: qsTr("Terminal"), keys: nashi("open-terminal") },
@@ -60,8 +59,6 @@ ColumnLayout {
                     { action: qsTr("Maximiser (Focus sous Spatial)"), keys: kwin("Window Maximize") },
                     { action: qsTr("Réduire"), keys: kwin("Window Minimize") },
                     { action: qsTr("Changer de fenêtre"), keys: kwin("Walk Through Windows") },
-                    { action: qsTr("Aller à un espace"), keys: spaces(nashi("go-to-space-1")) },
-                    { action: qsTr("Envoyer la fenêtre dans un espace"), keys: spaces(kwin("Window to Desktop 1")) },
                     { action: qsTr("Capturer une zone"), keys: nashi("screenshot-region") },
                     { action: qsTr("Activer Spatial"), keys: nashi("toggle-spatial") },
                     { action: qsTr("Spatial : Focus"), keys: nashi("spatial-focus") },

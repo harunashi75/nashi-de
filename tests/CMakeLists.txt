@@ -29,18 +29,6 @@ target_link_libraries(tst_windowbridge
 
 add_test(NAME windowbridge COMMAND tst_windowbridge)
 
-add_executable(tst_autospaces
-    tst_autospaces.cpp
-)
-
-target_link_libraries(tst_autospaces
-    PRIVATE
-        nashi-logic
-        Qt6::Test
-)
-
-add_test(NAME autospaces COMMAND tst_autospaces)
-
 add_executable(tst_spatiallogic
     tst_spatiallogic.cpp
 )
@@ -465,10 +453,9 @@ add_test(NAME notifications COMMAND dbus-run-session -- $<TARGET_FILE:tst_notifi
 find_package(Qt6 REQUIRED COMPONENTS QuickTest)
 set(askbar_ui
     ${PROJECT_SOURCE_DIR}/ui/AskBar.qml
-    ${PROJECT_SOURCE_DIR}/ui/ShellButton.qml
-    ${PROJECT_SOURCE_DIR}/ui/panel/PanelButton.qml
-    ${PROJECT_SOURCE_DIR}/ui/launcher/AppTile.qml
+    ${PROJECT_SOURCE_DIR}/ui/Calme.qml
 )
+set_source_files_properties(${PROJECT_SOURCE_DIR}/ui/Calme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 foreach(file IN LISTS askbar_ui)
     get_filename_component(name ${file} NAME)
     set_source_files_properties(${file} PROPERTIES QT_RESOURCE_ALIAS ${name})

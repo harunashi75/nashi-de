@@ -777,29 +777,24 @@
 <context>
     <name>AutoSpaces</name>
     <message>
-        <location filename="../../../src/autospaces.cpp" line="39"/>
         <source>Travail</source>
-        <translation>Work</translation>
+        <translation type="vanished">Work</translation>
     </message>
     <message>
-        <location filename="../../../src/autospaces.cpp" line="41"/>
         <source>Web</source>
-        <translation>Web</translation>
+        <translation type="vanished">Web</translation>
     </message>
     <message>
-        <location filename="../../../src/autospaces.cpp" line="43"/>
         <source>Média</source>
-        <translation>Media</translation>
+        <translation type="vanished">Media</translation>
     </message>
     <message>
-        <location filename="../../../src/autospaces.cpp" line="45"/>
         <source>Discussion</source>
-        <translation>Chat</translation>
+        <translation type="vanished">Chat</translation>
     </message>
     <message>
-        <location filename="../../../src/autospaces.cpp" line="47"/>
         <source>Jeux</source>
-        <translation>Games</translation>
+        <translation type="vanished">Games</translation>
     </message>
 </context>
 <context>
@@ -5084,32 +5079,32 @@ Sent by Nashi Settings</translation>
         <translation>Right click</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="787"/>
+        <location filename="../qml/Welcome.qml" line="774"/>
         <source>Passer</source>
         <translation>Skip</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="793"/>
+        <location filename="../qml/Welcome.qml" line="780"/>
         <source>Retour</source>
         <translation>Back</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="801"/>
+        <location filename="../qml/Welcome.qml" line="788"/>
         <source>Ouvrir les Réglages</source>
         <translation>Open Settings</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="810"/>
+        <location filename="../qml/Welcome.qml" line="797"/>
         <source>Commencer</source>
         <translation>Get started</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="811"/>
+        <location filename="../qml/Welcome.qml" line="798"/>
         <source>Terminer</source>
         <translation>Finish</translation>
     </message>
     <message>
-        <location filename="../qml/Welcome.qml" line="811"/>
+        <location filename="../qml/Welcome.qml" line="798"/>
         <source>Suivant</source>
         <translation>Next</translation>
     </message>

@@ -41,10 +41,6 @@ signals:
     void clipboardRequested();
     // Meta+Entrée, Meta+E, Meta+I : ouvrir une application Nashi
     void appRequested(const QString &desktopId);
-    void pulseRequested();
-    void bottomStyleToggleRequested();
-    void topStyleToggleRequested();
-    void spaceRequested(int index);
     void spatialToggleRequested();
     void spatialFocusRequested();
     // +1 : plus de place pour la fenêtre active, -1 : moins
@@ -75,7 +71,6 @@ private:
     void registerVolumeActions();
     void registerLauncherAction();
     void registerMediaActions();
-    void registerSpaceActions();
     void registerScreenshotActions();
     void registerSystemLauncherAction();
 

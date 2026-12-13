@@ -23,7 +23,6 @@ find_package(Qt6 REQUIRED COMPONENTS
     Concurrent
     Network
     LinguistTools
-    ShaderTools
 )
 
 find_package(KF6Config REQUIRED)
@@ -89,9 +88,6 @@ add_subdirectory(apps/disks)
 add_library(nashi-logic STATIC
     src/controls/controllogic.h
     src/controls/controllogic.cpp
-
-    src/autospaces.h
-    src/autospaces.cpp
 
     src/spatial/spatiallogic.h
     src/spatial/spatiallogic.cpp
@@ -290,65 +286,26 @@ qt_add_executable(nashi-desktop
     src/services/trayservice.cpp
 )
 
+# Calme : couleurs et mesures du shell, partagées par toutes ses surfaces
+# (déclaré avant le module, sinon ce n'est pas un singleton)
+set_source_files_properties(ui/Calme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
+
 qt_add_qml_module(nashi-desktop
     URI NashiUI
     VERSION 1.0
 
     QML_FILES
         ui/Main.qml
-        ui/DesktopBackground.qml
-        ui/Dock.qml
-        ui/DockWindow.qml
+        ui/Calme.qml
+        ui/RestScreen.qml
+        ui/BackgroundWindow.qml
+        ui/EdgeWindow.qml
+        ui/EphemeralWindow.qml
         ui/AskWindow.qml
-        ui/AiriWindow.qml
-        ui/AiriBubbleWindow.qml
-        ui/AiriCompanion.qml
-        ui/PickerWindow.qml
-        ui/PermissionPrompt.qml
-        ui/PopupsWindow.qml
-        ui/ToastWindow.qml
-        ui/SurfaceControls.qml
-        ui/DockItem.qml
-        ui/DockMenu.qml
-        ui/Launcher.qml
         ui/AskBar.qml
-        ui/launcher/AppTile.qml
-        ui/home/HomeView.qml
-        ui/home/HomePlanet.qml
-        ui/LauncherWindow.qml
-        ui/StatusPanelWindow.qml
-        ui/CalendarPanel.qml
-        ui/ClipboardPanel.qml
-        ui/SessionPanel.qml
-        ui/OverviewPanel.qml
-        ui/ShellButton.qml
-        ui/HardwareOsdWindow.qml
-        ui/DesktopMenuWindow.qml
-        ui/TopWindow.qml
-        ui/ScreenDesktop.qml
-        ui/TrayPopupWindow.qml
-        ui/panel/TrayButton.qml
-        ui/PanelToolTip.qml
-        ui/PulsePanel.qml
-        ui/panel/TrayConstellation.qml
+        ui/PermissionPrompt.qml
+        ui/SurfaceControls.qml
         ui/panel/PanelButton.qml
-        ui/panel/WifiList.qml
-        ui/panel/OutputList.qml
-        ui/WindowPicker.qml
-        ui/picker/WindowCard.qml
-        ui/picker/WindowCardButton.qml
-
-        ui/notifications/NotificationCenter.qml
-        ui/notifications/NotificationCard.qml
-        ui/notifications/NotificationPopup.qml
-        ui/notifications/NotificationActions.qml
-        ui/wallpaper/FlowWallpaper.qml
-)
-
-# Nashi Flow : le shader compilé, embarqué à côté de FlowWallpaper.qml
-qt_add_shaders(nashi-desktop "nashi_flow"
-    PREFIX "/qt/qml/NashiUI"
-    FILES ui/wallpaper/flow.frag
 )
 
 qt_add_resources(nashi-desktop "nashi_settings_icon"

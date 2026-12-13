@@ -15,28 +15,35 @@ Current version: **0.2.0** — see [CHANGELOG.md](CHANGELOG.md).
 
 ## What is in it
 
-**Nashi DE**, the desktop:
+**Nashi DE**, the desktop, is **Calme**: a minimalist desktop where almost
+nothing is on screen.
 
-- an **ask bar** to open apps, search files, calculate or just ask: "volume 30",
-  "agenda", "page 3", "note: buy coffee", "close everything except Firefox". The
-  answer shows up in the bar; "undo" takes back the last change, and anything
-  sensitive (shutting down, closing apps) asks first. A classic dock and
-  launcher are still there if you prefer;
-- **Airi**, a small local assistant next to the bar, in English and French. No
-  language model and nothing sent online;
-- a slim top panel (or a classic top bar) and **Pulse**, one screen for
-  switches, volume, what runs in the background and the session;
+- **At rest**, the time, the date and one line for what matters now (a
+  notification, or the next appointment);
+- **at work**, only your windows. Touch the top edge with the pointer to see
+  the time, what is waiting and the state of the computer;
+- **one line to ask**, always there: open apps, search files, calculate or just
+  ask: "volume 30", "agenda", "page 3", "note: buy coffee", "close everything
+  except Firefox". "apps" lists the applications, "notifications" what is
+  waiting, "background" the apps in the background, "clipboard" what was
+  copied. "undo" takes back the last change, and anything sensitive (shutting
+  down, closing apps) asks first;
+- **Airi**, a small local assistant in English and French, is a light in that
+  line: it breathes, grows when you write and turns warm when something is
+  waiting. No language model and nothing sent online;
+- **a control only while you need it**: volume, brightness and the microphone
+  show one slider in the middle of the screen, then fade;
 - **Nashi Spatial** (on by default, can be turned off in Settings › Windows): windows become
   surfaces that the desktop lays out on its own — one in focus, several side by
   side, the rest asleep — without title bars, and you can ask for a layout in
-  the bar ("put the terminal on the right");
-- named workspaces that can fill themselves (terminal and editor in "Work",
-  browser in "Web"), notifications with their action buttons, clipboard
-  history, an Alt+Tab switcher and touchpad gestures;
-- a lock screen with a "while you were away" summary, a login screen (on top of
-  `greetd`) and a boot splash.
+  the line ("put the terminal on the right");
+- an Alt+Tab switcher, touchpad gestures, a lock screen with a "while you were
+  away" summary, a login screen (on top of `greetd`) and a boot splash.
 
-Under the bar, **Nashi Core** knows what the system can do: the bar, Airi and
+The dock, the launcher, Pulse, the top panel and workspaces of earlier versions
+are kept, unbuilt, in [`old/`](old/README.md).
+
+Under the line, **Nashi Core** knows what the system can do: the line, Airi and
 other programs ask it over D-Bus (`org.nashi.Core`). A program that asks for
 something sensitive gets a prompt on the desktop (deny, allow once, always
 allow), and the answers are kept in Settings › Permissions.
@@ -44,8 +51,8 @@ allow), and the answers are kept in Settings › Permissions.
 KWin scripts and a KWin effect bridge the shell to the compositor.
 
 <p>
-  <img src="docs/screenshots/askbar.png" width="49%" alt="The ask bar answering &quot;agenda&quot;">
-  <img src="docs/screenshots/pulse.png" width="49%" alt="Pulse">
+  <img src="docs/screenshots/askbar.png" width="49%" alt="The line answering &quot;volume 30&quot;">
+  <img src="docs/screenshots/ephemeral.png" width="49%" alt="The volume control, shown only while it is needed">
 </p>
 
 **Apps**, all written for Nashi (no KDE or GNOME app is wrapped):
@@ -62,8 +69,8 @@ KWin scripts and a KWin effect bridge the shell to the compositor.
 | Disks, USB | Mount, format and partition disks; write an ISO to a key |
 | Monitor | Processor, memory and processes |
 | Torrent | Download magnet links and torrent files |
-| Web | Web pages without address bar or tabs, opened from the ask bar ("YouTube", "search Qt 6"); logins are kept, downloads are notified |
-| Airi | A local assistant behind the ask bar, in English and French; no language model, nothing sent online |
+| Web | Web pages without address bar or tabs, opened from the line ("YouTube", "search Qt 6"); logins are kept, downloads are notified |
+| Airi | A local assistant behind the line, in English and French; no language model, nothing sent online |
 | Shot | Screenshots of the screen, a window or an area |
 | Install | Installs Nashi OS on a disk, from the live key |
 

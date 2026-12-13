@@ -1948,9 +1948,13 @@
         <translation>I can’t do that.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="372"/>
         <source>Nashi Archives ne s’ouvre pas.</source>
-        <translation>Nashi Archives won’t open.</translation>
+        <translation type="vanished">Nashi Archives won’t open.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/objects.cpp" line="372"/>
+        <source>Lieux ne s’ouvre pas.</source>
+        <translation>Places does not open.</translation>
     </message>
     <message>
         <location filename="../src/core/objects.cpp" line="373"/>
@@ -2657,9 +2661,13 @@
         <translation>No disk to show</translation>
     </message>
     <message>
-        <location filename="../src/devicecapabilities.cpp" line="184"/>
         <source>Disques</source>
-        <translation>Disks</translation>
+        <translation type="vanished">Disks</translation>
+    </message>
+    <message>
+        <location filename="../src/devicecapabilities.cpp" line="184"/>
+        <source>Lieux</source>
+        <translation>Places</translation>
     </message>
     <message>
         <location filename="../src/devicecapabilities.cpp" line="192"/>
@@ -4572,6 +4580,11 @@
         <translation type="vanished">Go to space %1</translation>
     </message>
     <message>
+        <location filename="../src/services/shortcutmanager.cpp" line="184"/>
+        <source>Ouvrir Lieux</source>
+        <translation>Open Places</translation>
+    </message>
+    <message>
         <location filename="../src/services/shortcutmanager.cpp" line="252"/>
         <source>Capturer l’écran</source>
         <translation>Capture the screen</translation>
@@ -4657,9 +4670,8 @@
         <translation>Open Terminal</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="184"/>
         <source>Ouvrir les Fichiers</source>
-        <translation>Open Files</translation>
+        <translation type="vanished">Open Files</translation>
     </message>
     <message>
         <location filename="../src/services/shortcutmanager.cpp" line="185"/>
@@ -6565,10 +6577,14 @@
 <context>
     <name>main</name>
     <message>
+        <source>Disques</source>
+        <translation type="vanished">Disks</translation>
+    </message>
+    <message>
         <location filename="../src/main.cpp" line="297"/>
         <location filename="../src/main.cpp" line="298"/>
-        <source>Disques</source>
-        <translation>Disks</translation>
+        <source>Lieux</source>
+        <translation>Places</translation>
     </message>
 </context>
 </TS>

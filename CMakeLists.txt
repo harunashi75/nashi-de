@@ -80,7 +80,7 @@ add_subdirectory(style)
 
 # Avant le shell, qui reprend sa lecture de /proc
 add_subdirectory(apps/monitor)
-# Le shell et nashi-usb reprennent son client UDisks
+# Le shell et Lieux reprennent son client UDisks
 add_subdirectory(apps/disks)
 
 # Logique sans interface (contrôles système, pont KWin, fenêtres),
@@ -437,7 +437,7 @@ target_link_libraries(nashi-session-supervisor PRIVATE
 )
 target_compile_definitions(nashi-session-supervisor PRIVATE
     NASHI_BUILD_DIR="${CMAKE_CURRENT_BINARY_DIR}"
-    NASHI_FILES_BIN="${CMAKE_INSTALL_FULL_BINDIR}/nashi-files"
+    NASHI_PLACES_BIN="${CMAKE_INSTALL_FULL_BINDIR}/nashi-places"
 )
 
 # Scripts de session : les chemins installés y sont écrits ici.
@@ -620,14 +620,16 @@ install(FILES LICENSE
 
 add_subdirectory(apps/settings)
 add_subdirectory(apps/terminal)
-add_subdirectory(apps/files)
+# Lieux : dossiers, archives, clés et disques (Fichiers, Archives,
+# Disques et Clé USB réunis) ; les cœurs des trois derniers d'abord
+add_subdirectory(apps/archive)
+add_subdirectory(apps/usb)
+add_subdirectory(apps/places)
 add_subdirectory(apps/calendar)
 add_subdirectory(apps/shot)
 add_subdirectory(apps/splash)
 add_subdirectory(apps/notes)
-add_subdirectory(apps/archive)
 add_subdirectory(apps/editor)
-add_subdirectory(apps/usb)
 add_subdirectory(apps/install)
 add_subdirectory(apps/greeter)
 add_subdirectory(apps/airi)

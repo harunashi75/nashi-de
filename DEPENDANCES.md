@@ -25,7 +25,7 @@ KDE Frameworks 6.32.
 | `libkscreen` | écrans (shell et Réglages › Affichage) |
 | `layer-shell-qt` | dock, panneaux et lanceur ; module QML chargé au lancement, cherché par CMake pour qu'un oubli bloque la compilation |
 | `libcups` (paquet `cups` sur Arch) | Réglages › Imprimantes |
-| `libarchive` | Nashi Archive |
+| `libarchive` | les archives de Lieux (entrer, compresser, extraire) |
 | `libvterm` (≥ 0.3) | Nashi Terminal |
 
 ### Facultatives
@@ -56,7 +56,7 @@ Qt Test, fourni par `qt6-base`.
 | `systemd` (logind, `locale1`, `timedate1`) | session, veille, extinction, Réglages › Langue |
 | `dbus` | bus de session et système |
 | `polkit` et `polkit-kde-agent` | fenêtre de mot de passe : montage des disques, comptes, connexion, fuseau horaire. Sans agent, ces actions échouent |
-| `kservice` et `kconfig` | `kbuildsycoca6` (Files, après un changement d'application par défaut) et `kreadconfig6` (méthode de saisie) |
+| `kservice` et `kconfig` | `kbuildsycoca6` (Lieux, après un changement d'application par défaut) et `kreadconfig6` (méthode de saisie) |
 | `breeze-icons` | icônes absentes du thème Nashi (tiré par kiconthemes) |
 | `libpulse` (`pactl`) avec PipeWire ou PulseAudio | volume, micro, touches multimédia |
 | `pacman-contrib` et `fakeroot` | `checkupdates` : liste des mises à jour dans Réglages et Pulse (sans `fakeroot`, la recherche échoue) ; PackageKit sert de repli dans Réglages |
@@ -76,11 +76,11 @@ Qt Test, fourni par `qt6-base`.
 | `plymouth` | pas d'écran de démarrage et d'arrêt Nashi (`nashi-boot-splash enable`) |
 | `networkmanager` (`nmcli`) | pas de réseau ni de Wi-Fi dans le shell et Réglages ; VPN : modules `networkmanager-openvpn`, etc. |
 | `bluez` | pas de Bluetooth |
-| `udisks2` | pas de clés USB ni de disques amovibles dans Files ; **Nashi Disques** et **Nashi USB** ne montrent aucun disque |
-| `dosfstools`, `exfatprogs`, `ntfs-3g`, `xfsprogs`, `btrfs-progs`, `f2fs-tools` | Nashi Disques et Nashi USB ne proposent pas de formater dans le système de fichiers correspondant (ext4 vient de `e2fsprogs`, déjà présent) ; la liste vient d'UDisks, qui n'offre que ce qu'il sait créer |
+| `udisks2` | Lieux ne montre ni clé ni disque, et ne peut ni graver ni formater |
+| `dosfstools`, `exfatprogs`, `ntfs-3g`, `xfsprogs`, `btrfs-progs`, `f2fs-tools` | Lieux ne propose pas de formater dans le système de fichiers correspondant (ext4 vient de `e2fsprogs`, déjà présent) ; la liste vient d'UDisks, qui n'offre que ce qu'il sait créer |
 | `accountsservice` | Réglages › Compte vide |
 | `cups` (service démarré) | pas d'imprimantes ; `lp` et `lpstat` pour imprimer depuis le Lecteur |
-| `kio-extras` | pas de partages SMB ni SFTP dans Files (corbeille et fichiers locaux viennent de `kio`) |
+| `kio-extras` | pas de partages SMB ni SFTP dans Lieux (corbeille et fichiers locaux viennent de `kio`) |
 | `kwallet-pam` | KWallet n'est pas déverrouillé à la connexion |
 | `fcitx5` ou `ibus` | pas de méthode de saisie |
 | `iio-sensor-proxy` | pas de rotation automatique (tiré par KWin) |

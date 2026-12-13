@@ -181,7 +181,7 @@ void ShortcutManager::registerAppActions()
     };
     const App apps[] = {
         {"open-terminal", tr("Ouvrir le Terminal"), "org.nashi.Terminal"},
-        {"open-files", tr("Ouvrir les Fichiers"), "org.nashi.Files"},
+        {"open-files", tr("Ouvrir Lieux"), "org.nashi.Places"},
         {"open-settings", tr("Ouvrir les Réglages"), "org.nashi.Settings"},
     };
     for (const App &app : apps) {

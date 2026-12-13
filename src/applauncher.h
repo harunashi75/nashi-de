@@ -33,7 +33,7 @@ public:
     // « screen » (tout l'écran, enregistré), « region » ou « window »
     Q_INVOKABLE void capture(const QString &mode);
 
-    // Extrait une archive à côté d'elle (nashi-archive --extract-here)
+    // Extrait une archive à côté d'elle (nashi-places --extract-here)
     Q_INVOKABLE void extractArchive(const QString &path);
 
     // Copie un texte (résultat d'un calcul) dans le presse-papiers

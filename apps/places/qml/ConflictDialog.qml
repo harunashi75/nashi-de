@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import NashiKit
-import NashiFiles
+import NashiPlaces
 
 // Questions posées pendant un transfert : nom déjà pris ou élément en erreur.
 // Une réponse par question, toujours transmise à KIO, même avec Échap.

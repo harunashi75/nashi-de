@@ -368,8 +368,8 @@ ActionResult Objects::runRequest(const Intent &intent)
 
 ActionResult Objects::compress(const Thing &thing)
 {
-    if (!m_sources.run || !m_sources.run(u"nashi-archive"_s, { u"--compress"_s, thing.path }))
-        return failure(tr("Nashi Archives ne s’ouvre pas."));
+    if (!m_sources.run || !m_sources.run(u"nashi-places"_s, { u"--compress"_s, thing.path }))
+        return failure(tr("Lieux ne s’ouvre pas."));
     ActionResult result { tr("Je prépare l’archive de %1.").arg(thing.title) };
     result.opened = true;
     return result;

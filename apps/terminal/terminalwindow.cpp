@@ -796,7 +796,7 @@ void TerminalWindow::toggleMenu()
     auto *settings = m_menu->addItem(tr("Réglages…"));
     connect(settings, &QPushButton::clicked, this, &TerminalWindow::showSettings);
 
-    // Aligné sous le bouton du menu, comme dans Nashi Files
+    // Aligné sous le bouton du menu, comme dans Lieux
     const QPoint anchor = m_menuButton->mapTo(this, QPoint(m_menuButton->width(), m_menuButton->height() + 8));
     m_menu->open(anchor - QPoint(m_menu->width(), 0));
     create->setFocus();

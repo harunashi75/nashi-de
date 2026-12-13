@@ -68,3 +68,15 @@ MPRIS, fenêtres) y a déménagé ; seules leurs coquilles restent ici.
 | `apps/pdf/` (`main.cpp`, `.desktop`, icône) | Nashi PDF, son lanceur et son icône | Le Lecteur ouvre la page dans sa fenêtre |
 | `apps/photos/` (`main.cpp`, `.desktop`, icône) | Nashi Photos, son lanceur et son icône | Le Lecteur ouvre l'image dans sa fenêtre |
 | `apps/media/` (`main.cpp`, `.desktop`, icône) | Nashi Media, son lanceur et son icône | Le Lecteur ouvre le film ; les suivants rejoignent la même lecture |
+
+Étape 5 : Fichiers, Archives, Disques et Clé USB deviennent une seule
+application, Lieux (`apps/places`, `nashi-places`). Leurs cœurs restent des
+bibliothèques : `apps/archive` (libarchive), `apps/disks` (UDisks, aussi pour
+le shell) et `apps/usb` (écriture d'image).
+
+| Ici | Ce que c'était | Ce qui le remplace |
+|---|---|---|
+| `apps/files/` (`main.cpp`, `.desktop`, icône, `Main`, `FolderPane`, `Toolbar`, `PlaceList`, `StatusBar` et ses menus) | Nashi Files : volets côte à côte, grille, miniatures, barre d'outils et barre latérale | Une liste de rangées en Calme ; « ouvre à côté » ouvre une autre fenêtre ; Ctrl+L et « menu » pour le reste |
+| `apps/archive/` (`main.cpp`, `.desktop`, icône, `qml/`) | Nashi Archive, sa fenêtre de parcours et celle de création | On entre dans une archive comme dans un dossier ; « compresse » et « extrais ici » se font sous la rangée |
+| `apps/disks/` (`main.cpp`, `.desktop`, icône, `Main`, `DriveList`) | Disques, avec sa liste de disques | Les disques sont des lieux ; « partitions… » ouvre la vue d'un disque dans Lieux |
+| `apps/usb/` (`main.cpp`, `.desktop`, icône, `Main`, `ConfirmDialog`) | Clé USB | « grave une image » et « formate » sur une clé, ou « grave sur une clé » sur une ISO |

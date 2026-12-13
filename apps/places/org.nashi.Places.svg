@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Lieux, en Calme : du papier, trois rangées au trait, et la lumière sur la première -->
+  <rect x="12" y="12" width="104" height="104" rx="22" fill="#131314"/>
+  <rect x="12.5" y="12.5" width="103" height="103" rx="21.5" fill="none" stroke="#2a2a2b"/>
+  <path d="M36 50h56M36 66h56M36 82h56" stroke="#2a2a2b" stroke-width="3" stroke-linecap="round"/>
+  <path d="M36 44h30M36 60h22M36 76h36" stroke="#ecebe8" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="90" cy="44" r="5" fill="#b7a8ff"/>
+</svg>

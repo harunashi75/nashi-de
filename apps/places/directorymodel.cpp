@@ -36,7 +36,7 @@ QString folderIcon(const QString &path)
     }
     return QStringLiteral("folder");
 }
-enum Role { FileName = Qt::UserRole + 1, FileUrl, IsDirectory, IconName, SizeLabel, DateLabel, FilePreview };
+enum Role { FileName = Qt::UserRole + 1, FileUrl, IsDirectory, IconName, SizeLabel, DateLabel, FilePreview, ModifiedTime, ByteCount };
 const QLocale displayLocale(QLocale::French, QLocale::France);
 
 QString searchKey(const QString &text)
@@ -503,6 +503,10 @@ QVariant DirectoryModel::data(const QModelIndex &index, int role) const
         return entry.bytes < 0 ? QString() : displayLocale.formattedDataSize(entry.bytes);
     case DateLabel:
         return entry.modified.isValid() ? displayLocale.toString(entry.modified, QLocale::ShortFormat) : QString();
+    case ModifiedTime:
+        return entry.modified;
+    case ByteCount:
+        return entry.bytes;
     case FilePreview: {
         const auto *preview = m_previews.object(entry.url);
         return preview && preview->matches(entry) ? preview->image : QImage();
@@ -522,5 +526,7 @@ QHash<int, QByteArray> DirectoryModel::roleNames() const
         { SizeLabel, "sizeLabel" },
         { DateLabel, "dateLabel" },
         { FilePreview, "filePreview" },
+        { ModifiedTime, "modified" },
+        { ByteCount, "bytes" },
     };
 }

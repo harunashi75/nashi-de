@@ -146,9 +146,9 @@ QVariantList DeviceCapabilities::removableNamed(const QString &value) const
 QVariantList DeviceCapabilities::answerDisks() const
 {
     const QString open = u"app.id"_s;
-    const QString app = u"org.nashi.Disks"_s;
+    const QString app = u"org.nashi.Places"_s;
     QVariantList rows;
-    // La place d'abord : Entrée ouvre Disques, jamais une éjection
+    // La place d'abord : Entrée ouvre Lieux, jamais une éjection
     const QVariantList drives = m_sources.drives();
     for (const QVariant &entry : drives) {
         const QVariantMap drive = entry.toMap();
@@ -181,7 +181,7 @@ QVariantList DeviceCapabilities::answerDisks() const
             u"disk.eject"_s, key.value(u"path"_s).toString()));
     }
     if (rows.isEmpty())
-        rows.append(row(u"app-disks"_s, tr("Aucun disque à montrer"), tr("Disques"), open, app));
+        rows.append(row(u"app-disks"_s, tr("Aucun disque à montrer"), tr("Lieux"), open, app));
     return rows;
 }
 

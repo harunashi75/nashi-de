@@ -294,9 +294,9 @@ int main(int argc, char *argv[])
     const auto notifyDisks = [](const QString &message) {
         QDBusMessage notify = QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.Notifications"),
             QStringLiteral("/org/freedesktop/Notifications"), QStringLiteral("org.freedesktop.Notifications"), QStringLiteral("Notify"));
-        notify << QCoreApplication::translate("main", "Disques") << uint(0) << QStringLiteral("org.nashi.Disks")
-               << QCoreApplication::translate("main", "Disques") << message.toHtmlEscaped()
-               << QStringList() << QVariantMap { { QStringLiteral("desktop-entry"), QStringLiteral("org.nashi.Disks") } } << -1;
+        notify << QCoreApplication::translate("main", "Lieux") << uint(0) << QStringLiteral("org.nashi.Places")
+               << QCoreApplication::translate("main", "Lieux") << message.toHtmlEscaped()
+               << QStringList() << QVariantMap { { QStringLiteral("desktop-entry"), QStringLiteral("org.nashi.Places") } } << -1;
         QDBusConnection::sessionBus().asyncCall(notify);
     };
     QObject::connect(&disks, &UDisksClient::done, &app, notifyDisks);

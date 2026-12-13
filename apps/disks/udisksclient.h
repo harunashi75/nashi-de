@@ -60,7 +60,7 @@ public:
     Q_INVOKABLE QVariantMap drive(const QString &path) const;
     Q_INVOKABLE bool canFormat(const QString &filesystem) const;
 
-    // Pour nashi-usb : démonte tout ce qui est monté sur ce disque
+    // Pour la clé (Lieux) : démonte tout ce qui est monté sur ce disque
     void unmountAll(const QString &drive, const std::function<void()> &then);
 
 public slots:

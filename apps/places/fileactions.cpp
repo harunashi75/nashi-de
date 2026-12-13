@@ -243,7 +243,7 @@ void FileActions::autoMountNewDevices()
             callStorage(udi, QStringLiteral("Filesystem"), QStringLiteral("Mount"),
                         [](const QDBusMessage &reply) {
                 if (reply.type() == QDBusMessage::ErrorMessage)
-                    qWarning().noquote() << "Nashi Files:" << reply.errorMessage();
+                    qWarning().noquote() << "Lieux:" << reply.errorMessage();
             }, false);
         }
     }
@@ -968,33 +968,15 @@ bool FileActions::isArchive(const QUrl &url) const
 
 void FileActions::extractArchive(const QUrl &url)
 {
-    if (!isArchive(url))
-        return;
-    runArchive({QStringLiteral("--extract-here"), QStringLiteral("--"), url.toLocalFile()},
-               QFileInfo(url.toLocalFile()).absolutePath());
+    if (isArchive(url))
+        emit archiveRequested(QStringLiteral("extract"), {url});
 }
 
 void FileActions::compress(const QList<QUrl> &urls)
 {
     const auto sources = fileSources(urls, true);
-    if (sources.isEmpty())
-        return;
-    QStringList arguments {QStringLiteral("--compress"), QStringLiteral("--")};
-    for (const auto &url : sources)
-        arguments.append(url.toLocalFile());
-    runArchive(arguments, QFileInfo(sources.first().toLocalFile()).absolutePath());
-}
-
-void FileActions::runArchive(const QStringList &arguments, const QString &directory)
-{
-    // Nashi Archive : à côté de Files (installé ou dossier de compilation), sinon dans le PATH
-    const QDir here(QCoreApplication::applicationDirPath());
-    QString program = QStandardPaths::findExecutable(QStringLiteral("nashi-archive"),
-                                                     {here.absolutePath(), here.filePath(QStringLiteral("../archive"))});
-    if (program.isEmpty())
-        program = QStandardPaths::findExecutable(QStringLiteral("nashi-archive"));
-    if (program.isEmpty() || !QProcess::startDetached(program, arguments, directory))
-        emit failed(tr("Impossible d’ouvrir Nashi Archive."));
+    if (!sources.isEmpty())
+        emit archiveRequested(QStringLiteral("compress"), sources);
 }
 
 void FileActions::track(KJob *job, const QString &message)

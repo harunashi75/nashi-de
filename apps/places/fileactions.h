@@ -95,6 +95,8 @@ signals:
     void undoChanged();
     void failed(const QString &message);
     void finished(const QString &message);
+    // Lieux s'en charge lui-même, avec la progression sous la rangée
+    void archiveRequested(const QString &mode, const QList<QUrl> &urls);
 
 private:
     void refreshPlaces();
@@ -115,7 +117,6 @@ private:
     void updateCutClipboard(const QList<QUrl> &sources, quint64 revision);
     void recordTransfer(KIO::CopyJob *job);
     void setJobDelegate(KJob *job) const;
-    void runArchive(const QStringList &arguments, const QString &directory);
     static bool validName(const QString &name);
     void rememberApplication(const QUrl &url, const QString &application);
 

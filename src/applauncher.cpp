@@ -207,9 +207,9 @@ void AppLauncher::capture(const QString &mode)
 
 void AppLauncher::extractArchive(const QString &path)
 {
-    const QString program = QStandardPaths::findExecutable(QStringLiteral("nashi-archive"));
+    const QString program = QStandardPaths::findExecutable(QStringLiteral("nashi-places"));
     if (program.isEmpty() || path.isEmpty()) {
-        qWarning() << "Nashi: nashi-archive introuvable";
+        qWarning() << "Nashi: nashi-places introuvable";
         return;
     }
     QProcess::startDetached(program, { QStringLiteral("--extract-here"), path });

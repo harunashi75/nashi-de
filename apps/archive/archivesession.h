@@ -13,7 +13,7 @@
 #include <functional>
 #include <memory>
 
-// État de la fenêtre Nashi Archive : l'archive ouverte et son dossier
+// Une archive ouverte dans Lieux, et le dossier où l'on est dedans
 // courant, les fichiers rassemblés pour une nouvelle archive, et l'opération
 // en cours (extraction ou création), menée hors de l'interface.
 class ArchiveSession : public QObject

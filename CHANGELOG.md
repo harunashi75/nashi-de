@@ -6,6 +6,18 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Apps in Calme, step 5: Places.** Files, Archive, Disks and USB Key are now
+  one app, Places. Your folders, archives, keys and disks are all places: a
+  large trail of where you are, one sentence, then rows with the name on the
+  left and what it is on the right ("a page · yesterday", "a key · 14 GB
+  free"). Hovering a row swaps that for its verbs: read, rename, compress,
+  throw away; enter, extract here; eject, write an image, format;
+  partitions…. Right-click gives the same verbs and a few more. Typing
+  filters the place you are in, Backspace goes up. You walk into an archive
+  like a folder; compressing and extracting show a thin line under the row.
+  Throwing away goes to the trash without a question, and Ctrl+Z brings it
+  back. Split panes, the grid and thumbnails are gone; "open beside" opens a
+  second window.
 - **Apps in Calme, step 4, the Reader's surfaces.** No toolbars any more. A
   page sits alone on the paper; its place ("47 / 212 · scroll, or say
   'page 80'") shows in a corner only when the pointer is over it, and search

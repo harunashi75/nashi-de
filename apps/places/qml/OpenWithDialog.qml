@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import NashiKit
-import NashiFiles
+import NashiPlaces
 
 NDialog {
     id: dialog

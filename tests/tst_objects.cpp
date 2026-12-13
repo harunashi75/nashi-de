@@ -234,7 +234,7 @@ private slots:
         objects.registerIn(core);
 
         QVERIFY(core.request(u"object.compress"_s).value(u"opened"_s).toBool());
-        QCOMPARE(m_ran.last(), (QStringList { u"nashi-archive"_s, u"--compress"_s, pdf }));
+        QCOMPARE(m_ran.last(), (QStringList { u"nashi-places"_s, u"--compress"_s, pdf }));
         core.request(u"object.send"_s, u"lea@exemple.fr"_s);
         QCOMPARE(m_ran.last(), (QStringList { u"xdg-email"_s, u"--subject"_s, u"devis.pdf"_s, u"--attach"_s, pdf,
                                               u"lea@exemple.fr"_s }));

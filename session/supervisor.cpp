@@ -60,16 +60,16 @@ QString xembedProxyBinary()
     return proxy;
 }
 
-QString filesBinary(const QString &shell)
+QString placesBinary(const QString &shell)
 {
     const QString shellDir = QFileInfo(shell).canonicalPath();
-    const auto build = QStringLiteral(NASHI_BUILD_DIR "/apps/files/nashi-files");
+    const auto build = QStringLiteral(NASHI_BUILD_DIR "/apps/places/nashi-places");
     if (shellDir == QStringLiteral(NASHI_BUILD_DIR) && QFileInfo(build).isExecutable())
         return build;
-    const auto besideShell = QDir(shellDir).filePath(QStringLiteral("nashi-files"));
+    const auto besideShell = QDir(shellDir).filePath(QStringLiteral("nashi-places"));
     if (!shellDir.isEmpty() && QFileInfo(besideShell).isExecutable())
         return besideShell;
-    return QStringLiteral(NASHI_FILES_BIN);
+    return QStringLiteral(NASHI_PLACES_BIN);
 }
 }
 
@@ -118,7 +118,7 @@ int main(int argc, char *argv[])
                 startHelper(powerDevil, qEnvironmentVariable("NASHI_POWERDEVIL"));
             if (!qEnvironmentVariableIsEmpty("DISPLAY"))
                 startHelper(xembedProxy, xembedProxyBinary());
-            const auto files = filesBinary(shell.program());
+            const auto files = placesBinary(shell.program());
             if (QFileInfo(files).isExecutable())
                 startHelper(filesAutomount, files, {QStringLiteral("--platform"), QStringLiteral("offscreen"), QStringLiteral("--automount")});
         }

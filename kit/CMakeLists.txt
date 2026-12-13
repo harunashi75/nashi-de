@@ -148,6 +148,9 @@ qt_add_qml_module(nashi-kit
         NNight.qml
         NHalo.qml
         NAiri.qml
+        NAiriLight.qml
+        NPasswordLine.qml
+        NCalmMenu.qml
         NScene.qml
         NOrb.qml
         NPill.qml

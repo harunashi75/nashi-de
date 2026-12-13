@@ -141,15 +141,14 @@ private slots:
         QVERIFY(password->hasActiveFocus());
         grab(view, u"lock-repos"_s);
 
-        // Les icônes sont réellement dessinées, pas des cases vides
+        // Les mots des coins sont réellement dessinés
         QTRY_VERIFY([&] {
             const QImage screen = view.grabWindow();
-            const QRect area = access->mapRectToScene(access->boundingRect()).toRect()
-                                   .adjusted(8, 8, -8, -8);
+            const QRect area = access->mapRectToScene(access->boundingRect()).toRect();
             const QRgb background = screen.pixel(area.topLeft());
             for (int y = area.top(); y <= area.bottom(); ++y)
                 for (int x = area.left(); x <= area.right(); ++x)
-                    if (qAbs(qBlue(screen.pixel(x, y)) - qBlue(background)) > 60)
+                    if (qAbs(qBlue(screen.pixel(x, y)) - qBlue(background)) > 30)
                         return true;
             return false;
         }());

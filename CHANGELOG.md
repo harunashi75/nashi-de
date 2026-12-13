@@ -17,6 +17,18 @@ What changed in each version of Nashi OS. The version number is set in
   "notifications" what is waiting, "background" the apps in the background and
   their menus, "clipboard" what was copied; a protected Wi-Fi asks for its
   password in the line.
+- **Login, lock, boot and welcome in Calme**, with a calm, living Airi: a
+  breathing light with two eyes that blinks, follows the pointer, looks down
+  at the line while you type, sulks at a wrong password and smiles when you
+  get in. The login screen keeps only her, a greeting and the password line;
+  account, session, network, accessibility and power (hold to confirm) sit in
+  the corners. The lock screen shows her asleep above the time and the "while
+  you were away" summary; a key wakes her and the line. The boot screen
+  (Plymouth) closes a thin ring around her, and asks for the disk passphrase
+  in the same line; at shutdown she closes her eyes. After login she goes down
+  to become the light of the line. The welcome tour is four sentences: day or
+  night, her colour, the line. The login and lock background options are
+  gone from Settings.
 - **Activities replace workspaces** (Calme, step 2). An activity is what you
   are working on: "new activity Thesis" starts one and what you open belongs
   to it; it is kept as you work. "put away" closes its windows and remembers

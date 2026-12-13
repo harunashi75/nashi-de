@@ -15,9 +15,6 @@ ColumnLayout {
     readonly property var policy: PowerSettings.policy
     readonly property bool editingEnabled: PowerSettings.available && !PowerSettings.busy
     readonly property var lock: LockSettings.options
-    // Fond du bureau Nashi, s'il s'agit d'une image
-    readonly property string desktopWallpaper: /\.(png|jpe?g|webp|avif|jxl)$/i.test(ThemeManager.wallpaper)
-        ? ThemeManager.wallpaper : ""
 
     // Délai avant le verrouillage, en minutes (0 = jamais)
     function lockChoices(current) {
@@ -294,33 +291,6 @@ ColumnLayout {
 
         SettingRow {
             divider: true
-            title: qsTr("Fond de l’écran de verrouillage")
-            description: page.lock.otherWallpaper ? qsTr("Réglé dans KDE (couleur, image du jour…).")
-                : page.lock.wallpaper ? page.lock.wallpaper.split("/").pop()
-                : qsTr("Fond par défaut de KDE.")
-
-            Row {
-                spacing: 8
-
-                NButton {
-                    visible: page.desktopWallpaper !== "" && page.desktopWallpaper !== page.lock.wallpaper
-                    text: qsTr("Fond du bureau")
-                    onClicked: LockSettings.setWallpaper(page.desktopWallpaper)
-                }
-                NButton {
-                    text: qsTr("Image…")
-                    onClicked: lockWallpaperDialog.openFor("open", "")
-                }
-                NButton {
-                    visible: page.lock.wallpaper !== "" || page.lock.otherWallpaper === true
-                    text: qsTr("Par défaut")
-                    onClicked: LockSettings.setWallpaper("")
-                }
-            }
-        }
-
-        SettingRow {
-            divider: true
             title: qsTr("Verrouiller la session")
             iconName: "system-lock-screen-symbolic"
 
@@ -330,13 +300,5 @@ ColumnLayout {
                 onClicked: PowerControl.lock()
             }
         }
-    }
-
-    NFileDialog {
-        id: lockWallpaperDialog
-
-        title: qsTr("Fond de l’écran de verrouillage")
-        patterns: ["*.png", "*.jpg", "*.jpeg", "*.webp", "*.avif", "*.jxl"]
-        onChosenUrls: urls => LockSettings.setWallpaper(urls[0])
     }
 }

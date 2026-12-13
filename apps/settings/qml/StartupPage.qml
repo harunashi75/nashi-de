@@ -19,9 +19,6 @@ ColumnLayout {
     // Session Nashi par défaut pour la connexion automatique
     readonly property string defaultSession: LoginSettings.sessions.some(session => session.id === "nashi")
         ? "nashi" : (LoginSettings.sessions[0]?.id ?? "")
-    // Fond du bureau Nashi, s'il s'agit d'une image
-    readonly property string desktopWallpaper: /\.(png|jpe?g|webp)$/i.test(ThemeManager.wallpaper)
-        ? ThemeManager.wallpaper : ""
 
     spacing: 10
 
@@ -236,31 +233,6 @@ ColumnLayout {
                 onToggled: value => LoginSettings.set("showClock", value)
             }
         }
-
-        SettingRow {
-            divider: true
-            title: qsTr("Fond d’écran")
-            description: page.login.wallpaperName !== "" ? page.login.wallpaperName : qsTr("Fond Nashi.")
-
-            Row {
-                spacing: 8
-
-                NButton {
-                    visible: page.desktopWallpaper !== "" && page.desktopWallpaper !== page.login.wallpaper
-                    text: qsTr("Fond du bureau")
-                    onClicked: LoginSettings.set("wallpaper", page.desktopWallpaper)
-                }
-                NButton {
-                    text: qsTr("Image…")
-                    onClicked: loginWallpaperDialog.openFor("open", "")
-                }
-                NButton {
-                    visible: page.login.wallpaper !== ""
-                    text: qsTr("Par défaut")
-                    onClicked: LoginSettings.set("wallpaper", "")
-                }
-            }
-        }
     }
 
     // Un seul mot de passe pour tous les changements
@@ -294,14 +266,6 @@ ColumnLayout {
     Connections {
         target: LoginSettings
         function onFailed(message) { errorBanner.show(message) }
-    }
-
-    NFileDialog {
-        id: loginWallpaperDialog
-
-        title: qsTr("Fond de l’écran de connexion")
-        patterns: ["*.png", "*.jpg", "*.jpeg", "*.webp"]
-        onChosenUrls: urls => LoginSettings.set("wallpaper", urls[0])
     }
 
     AutostartAppDialog { id: appDialog }

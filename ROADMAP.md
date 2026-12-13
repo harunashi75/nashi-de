@@ -41,9 +41,12 @@ voix et un LLM local facultatif. L'ancien bureau est dans `old/`.
       protégé, Meta pour ouvrir la ligne
 - [x] **[+]** Réglages : plus de dock, de panneau ni d'espaces (page « Bureau »
       réduite à la ligne qui se cache)
-- [ ] **[+]** Connexion, verrouillage, démarrage et accueil en Calme, avec un
-      avatar d'Airi léger et vivant : maquette `design/calme/ecrans.html` à
-      approuver, puis portage
+- [ ] **[T]** Connexion, verrouillage, démarrage et accueil en Calme, avec Airi
+      légère et vivante (maquette `design/calme/ecrans.html` approuvée) :
+      vérifier sur une vraie machine la connexion (greetd), le verrouillage,
+      le démarrage et l'arrêt (reconstruire l'initramfs après
+      `sudo cmake --install build`), la phrase d'un disque chiffré, l'arrivée
+      sur le bureau et l'accueil (`nashi-settings --welcome`)
 - [ ] **[T]** Étape 2, les activités, à la place des espaces : « nouvelle
       activité Thèse », « range », « reprends l'activité Thèse » (ou taper
       « thè »), « activités », « renomme l'activité en … », « oublie

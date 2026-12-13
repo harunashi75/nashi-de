@@ -24,7 +24,6 @@ qt_add_qml_module(nashi-greeter
         ${PROJECT_SOURCE_DIR}/data/lockscreen/module/locksystem.cpp
     QML_FILES
         qml/Main.qml
-        qml/GreeterButton.qml
 )
 
 target_include_directories(nashi-greeter PRIVATE

@@ -1,129 +1,64 @@
-pragma ComponentBehavior: Bound
-
 import QtQuick
 import NashiKit
 
-// De la connexion jusqu'au bureau : on sort de l'hyperespace, le bureau se met
-// en orbite autour d'Airi, puis l'orbite s'ouvre sur lui. Le même univers que
-// l'écran de démarrage (data/plymouth) et la connexion.
+// De la connexion jusqu'au bureau, en Calme (maquette design/calme/ecrans.html,
+// « arrivée ») : Airi apparaît et sourit ; quand le bureau est prêt, elle
+// descend et devient la petite lumière de la ligne d'intention, pendant que
+// l'écran de repos apparaît derrière elle.
 Item {
     id: splash
 
-    // Le bureau est prêt : l'orbite s'ouvre et on s'efface
+    // Le bureau est prêt : Airi descend et l'écran s'efface
     property bool leaving: false
     readonly property bool animated: !Theme.reduceMotion
 
-    readonly property real centreX: width / 2
-    readonly property real centreY: height * 0.47
-    readonly property real radius: Math.max(86, Math.min(170, height * 0.23))
+    readonly property color bg: Theme.darkMode ? "#0c0c0d" : "#f3f2ef"
+    readonly property color ink: Theme.darkMode ? "#ecebe8" : "#1c1c1b"
+    readonly property color light: Theme.darkMode ? Theme.accentColor : Theme.accentTextColor
 
-    // Millisecondes depuis l'arrivée, qui règlent l'ordre des apparitions
-    property real clock: animated ? 0 : 4000
-    NumberAnimation on clock {
-        running: splash.animated
-        from: 0
-        to: 4000
-        duration: 4000
+    // Où vit la lumière d'Airi : au début de la ligne, en bas (ui/AskBar.qml)
+    readonly property real lineX: width / 2 - 280 + 9
+    readonly property real lineY: height - 30 - 20
+
+    property bool shown: false
+    property bool smiling: true
+    Component.onCompleted: shown = true
+    Timer {
+        interval: 1700
+        running: true
+        onTriggered: splash.smiling = false
     }
 
-    property real open: leaving ? 1 : 0
-    Behavior on open {
-        NumberAnimation { duration: 750; easing.type: Easing.InCubic }
-    }
-    opacity: 1 - open
-
-    // De 0 à 1 à partir de « start » millisecondes, en ralentissant
-    function step(start, length) {
-        const left = 1 - Math.max(0, Math.min(1, (clock - start) / length))
-        return 1 - left * left * left
-    }
-
-    NNight {
-        anchors.fill: parent
-        animated: splash.animated
-        // L'hyperespace ralentit
-        warp: 1 - splash.step(0, 1500)
-    }
-
-    Row {
-        x: Math.max(20, splash.width * 0.045)
-        y: 28
-        spacing: 12
-
-        Rectangle {
-            anchors.verticalCenter: parent.verticalCenter
-            width: 8
-            height: 8
-            radius: 4
-            color: "#c5b5ff"
-        }
-        Text {
-            text: "NASHI"
-            color: "#9c98b3"
-            font { family: "Ubuntu"; pixelSize: 13; letterSpacing: 4.5 }
-        }
-    }
-
-    // L'orbite, qui s'ouvre quand le bureau est là
     Rectangle {
-        readonly property real reach: splash.radius * (1 + splash.open * 5)
-
-        x: splash.centreX - reach
-        y: splash.centreY - reach
-        width: 2 * reach
-        height: width
-        radius: reach
-        opacity: splash.step(900, 600)
-        color: "transparent"
-        border.color: "#2ec5b5ff"
-    }
-
-    // Les morceaux du bureau arrivent l'un après l'autre
-    Repeater {
-        model: [
-            { text: qsTr("le ciel"), tone: "#8fd8ff", angle: -2.5 },
-            { text: qsTr("le dock"), tone: "#f6cf85", angle: -0.64 },
-            { text: qsTr("tes applis"), tone: "#9ff0c4", angle: 0.64 },
-            { text: "Airi", tone: "#ff9fd0", angle: 2.5 }
-        ]
-
-        delegate: NAstre {
-            id: part
-
-            required property var modelData
-            required property int index
-
-            readonly property real arrived: splash.step(1000 + index * 420, 1000)
-            readonly property real away: (splash.radius * 1.3 + (1 - arrived) * splash.width * 0.5)
-                                         * (1 + splash.open * 5)
-            readonly property real angle: modelData.angle + (1 - arrived) * 2
-
-            x: splash.centreX + Math.cos(angle) * away - width / 2
-            y: splash.centreY + Math.sin(angle) * away * 0.8 - radius
-            radius: 14
-            tone: modelData.tone
-            label: modelData.text
-            opacity: arrived
-            activeFocusOnTab: false
+        anchors.fill: parent
+        color: splash.bg
+        opacity: splash.leaving ? 0 : 1
+        Behavior on opacity {
+            SequentialAnimation {
+                PauseAnimation { duration: 400 }
+                NumberAnimation { duration: 1100; easing.type: Easing.InOutSine }
+            }
         }
     }
 
-    NAiri {
-        x: splash.centreX - width / 2
-        y: splash.centreY - height / 2
-        width: splash.radius * 1.05
-        opacity: splash.step(500, 800)
-        mood: splash.clock > 3200 ? "listening" : "idle"
-        animated: splash.animated
-    }
+    NAiriLight {
+        id: airi
 
-    Text {
-        x: splash.centreX - width / 2
-        y: splash.centreY + splash.radius + 74
-        opacity: splash.step(700, 800)
-        text: splash.leaving || splash.clock > 3200 ? qsTr("C’est prêt.")
-                                                    : qsTr("Te voilà. J’installe ton monde…")
-        color: "#b7b2cc"
-        font { family: "Ubuntu"; weight: Font.Light; pixelSize: 18 }
+        size: 72
+        animated: splash.animated
+        light: splash.light
+        ink: splash.ink
+        background: splash.bg
+        mood: splash.smiling ? "happy" : "idle"
+
+        x: (splash.leaving ? splash.lineX : splash.width / 2) - width / 2
+        y: (splash.leaving ? splash.lineY : splash.height / 2) - height / 2
+        scale: splash.leaving ? 0.1 : splash.shown ? 1 : 0.3
+        opacity: splash.shown ? 1 : 0
+
+        Behavior on x { NumberAnimation { duration: splash.animated ? 1400 : 0; easing.type: Easing.InOutCubic } }
+        Behavior on y { NumberAnimation { duration: splash.animated ? 1400 : 0; easing.type: Easing.InOutCubic } }
+        Behavior on scale { NumberAnimation { duration: splash.animated ? 1300 : 0; easing.type: Easing.InOutCubic } }
+        Behavior on opacity { NumberAnimation { duration: 1000 } }
     }
 }

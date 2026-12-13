@@ -15,6 +15,17 @@ Retiré le 2026-12-12, avec le passage au bureau Calme (étape 1 : le shell) :
 | `ui/notifications/`, `ui/PopupsWindow.qml`, `ui/ToastWindow.qml` | Les bulles de notification | Airi se réchauffe ; « notifications » dans la ligne |
 | `ui/HardwareOsdWindow.qml` | L'horizon du volume et de la luminosité | Le contrôle éphémère |
 | `ui/DesktopMenuWindow.qml`, `ui/WindowPicker.qml`, `ui/picker/`, `ui/OverviewPanel.qml`, `ui/ShellButton.qml` | Le menu-constellation, le choix de fenêtres du dock, la vue d'ensemble | Rien : Alt+Tab et la ligne suffisent |
-| `src/autospaces.*`, `tests/tst_autospaces.cpp` | Les espaces automatiques | Un seul espace ; les activités viendront |
+| `src/autospaces.*`, `tests/tst_autospaces.cpp` | Les espaces automatiques | Les activités (« nouvelle activité », « range », « reprends ») |
+
+Puis, le même jour, les écrans autour du bureau sont passés en Calme
+(maquette `design/calme/ecrans.html`) :
+
+| Ici | Ce que c'était | Ce qui le remplace |
+|---|---|---|
+| `greeter/` | La connexion : comptes en planètes, sessions en lunes, étoiles du mot de passe | Airi, un salut, la ligne du mot de passe ; compte, session, réseau, accessibilité et alimentation dans les coins |
+| `lockscreen/` | Le verrouillage dans le même univers | Airi endormie au-dessus de l'heure, « Pendant ton absence », la ligne au réveil |
+| `splash/` | Le chargement : l'hyperespace et l'orbite du bureau | Airi sourit puis descend devenir la lumière de la ligne |
+| `plymouth/` | Le démarrage : big bang, constellation, trou noir à l'arrêt | Airi s'éveille dans un anneau fin ; « À bientôt. » à l'arrêt |
+| `settings/Welcome.qml`, `settings/WallpaperSection.qml` | L'accueil en cinq étapes (fond, dock ou barre…) | Quatre phrases d'Airi : jour ou nuit, sa couleur, la ligne |
 
 L'historique de chaque fichier reste lisible avec `git log --follow old/<chemin>`.

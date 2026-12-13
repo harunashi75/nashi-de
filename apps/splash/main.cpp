@@ -30,7 +30,7 @@ const auto ReadyName = u"org.nashi.ShellReady"_s;
 constexpr int Shortest = 3600;
 constexpr int Longest = 20000;
 constexpr int Settle = 700;
-constexpr int Fade = 800;
+constexpr int Fade = 1600;
 
 }
 

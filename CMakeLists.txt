@@ -571,27 +571,12 @@ install(DIRECTORY data/lockscreen/org.nashi.shell
 )
 # Briques du kit communes avec l'écran de connexion, copiées à côté de lui
 set(NASHI_LOCK_QML
-    kit/NIcon.qml
-    kit/NNight.qml
-    kit/NHalo.qml
-    kit/NAiri.qml
-    kit/NLogo.qml
-    kit/nashi-logo.svg
-    kit/NPasswordOrbit.qml
-    kit/NAstre.qml
-    kit/NPowerHole.qml
+    kit/NAiriLight.qml
+    kit/NPasswordLine.qml
+    kit/NCalmMenu.qml
 )
 install(FILES ${NASHI_LOCK_QML}
     DESTINATION ${CMAKE_INSTALL_DATADIR}/plasma/shells/org.nashi.shell/contents/lockscreen
-)
-set(NASHI_LOCK_ICONS
-    kit/icons/settings-accessibility.svg
-    kit/icons/shell-wifi.svg
-    kit/icons/shell-offline.svg
-    kit/icons/shell-power.svg
-)
-install(FILES ${NASHI_LOCK_ICONS}
-    DESTINATION ${CMAKE_INSTALL_DATADIR}/plasma/shells/org.nashi.shell/contents/lockscreen/icons
 )
 add_subdirectory(data/lockscreen/module)
 
@@ -603,7 +588,7 @@ install(DIRECTORY data/plymouth/nashi
 # Le même en anglais : seuls les textes (des images) et le .plymouth changent
 install(DIRECTORY data/plymouth/nashi/
     DESTINATION ${CMAKE_INSTALL_DATADIR}/plymouth/themes/nashi-en
-    REGEX "(plymouth|wake\\.png|bye\\.png|disk\\.png)$" EXCLUDE
+    REGEX "(plymouth|ask\\.png|bye\\.png|disk\\.png)$" EXCLUDE
 )
 install(DIRECTORY data/plymouth/nashi-en/
     DESTINATION ${CMAKE_INSTALL_DATADIR}/plymouth/themes/nashi-en

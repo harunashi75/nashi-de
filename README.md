@@ -43,8 +43,13 @@ nothing is on screen.
   surfaces that the desktop lays out on its own — one in focus, several side by
   side, the rest asleep — without title bars, and you can ask for a layout in
   the line ("put the terminal on the right");
-- an Alt+Tab switcher, touchpad gestures, a lock screen with a "while you were
-  away" summary, a login screen (on top of `greetd`) and a boot splash.
+- **Airi, calm and alive, around the desktop**: a small breathing light with
+  two eyes wakes up with the boot screen, greets you at login (on top of
+  `greetd`), sleeps on the lock screen above the time and the "while you were
+  away" summary, sulks at a wrong password and smiles when you get in, then
+  goes down to become the light of the line. The first-launch welcome is four
+  of her sentences;
+- an Alt+Tab switcher and touchpad gestures.
 
 The dock, the launcher, Pulse, the top panel and workspaces of earlier versions
 are kept, unbuilt, in [`old/`](old/README.md).

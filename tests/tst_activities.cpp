@@ -135,6 +135,9 @@ private slots:
             Activities activities(path(), sources());
             activities.start(u"Lecture"_s);
             QCOMPARE(activities.current(), u"Lecture"_s);
+            // Le fichier n'est lisible que par l'utilisateur
+            QVERIFY(!(QFile::permissions(path())
+                & (QFileDevice::ReadGroup | QFileDevice::WriteGroup | QFileDevice::ReadOther | QFileDevice::WriteOther)));
             activities.leave();
             QVERIFY(activities.current().isEmpty());
             // Ranger ferme tout et propose de reprendre

@@ -647,6 +647,8 @@ void Activities::save() const
     QSaveFile file(m_path);
     if (!file.open(QIODevice::WriteOnly))
         return;
+    // Des chemins et des adresses : pour l'utilisateur seul
+    file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner);
     file.write(QJsonDocument(root).toJson());
     file.commit();
 }

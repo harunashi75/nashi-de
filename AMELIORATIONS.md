@@ -11,7 +11,7 @@ réglée et vérifiée est cochée avec sa date.
       le journal). Viser 4,5:1 pour ce qui se lit ou se clique, et garder la
       teinte très pâle pour les traits et le décor. Vérifier aussi les teintes
       équivalentes du kit.
-- [ ] **`activities.json` sans `0600`.** Il contient des chemins et des pages.
+- [x] (2026-12-14) **`activities.json` sans `0600`.** Il contient des chemins et des pages.
       L'aligner sur la mémoire et le journal (`src/core/activities.cpp`,
       écriture du fichier).
 - [ ] **« menu » qui flotte dans l'en-tête** quand Spatial est désactivé : les

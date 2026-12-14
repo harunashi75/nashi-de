@@ -12,6 +12,7 @@
 #include <QFileInfo>
 #include <QIcon>
 #include <QImage>
+#include <QRegularExpression>
 #include <QUrl>
 #include <QtEndian>
 #include <utility>
@@ -498,6 +499,63 @@ void TrayService::openMenu(const QString &itemId, const QPoint &position)
     m_menuTitle = item->presentation.value(QStringLiteral("title")).toString();
     m_menuStack = {0};
     readMenu(0);
+}
+
+int TrayService::quitEntry(const QVariantList &entries)
+{
+    // Les applications traduisent leur menu : la langue est la leur
+    static const QRegularExpression words(
+        QStringLiteral("\\b(quit|quitter|exit|beenden|salir|sair|esci|afsluiten|выход|выйти)\\b"
+                       "|終了|退出|結束|종료"),
+        QRegularExpression::CaseInsensitiveOption | QRegularExpression::UseUnicodePropertiesOption);
+    // Depuis le bas : « Quitter » ferme le menu, et un jeu récent de Steam
+    // peut avoir « Exit » dans son nom
+    for (qsizetype i = entries.size() - 1; i >= 0; --i) {
+        const auto entry = entries[i].toMap();
+        if (entry.value(QStringLiteral("enabled")).toBool()
+            && !entry.value(QStringLiteral("separator")).toBool()
+            && !entry.value(QStringLiteral("submenu")).toBool()
+            && words.match(entry.value(QStringLiteral("label")).toString()).hasMatch())
+            return entry.value(QStringLiteral("id")).toInt();
+    }
+    return -1;
+}
+
+void TrayService::quit(const QString &itemId)
+{
+    auto *item = m_items.value(itemId);
+    if (!item)
+        return;
+    const auto service = item->service();
+    const auto path = item->menuPath();
+    if (path.isEmpty()) {
+        emit quitMissing(itemId);
+        return;
+    }
+
+    auto about = QDBusMessage::createMethodCall(service, path, MenuInterface, QStringLiteral("AboutToShow"));
+    about << 0;
+    auto *shown = new QDBusPendingCallWatcher(m_bus.asyncCall(about, 500), this);
+    connect(shown, &QDBusPendingCallWatcher::finished, this, [this, shown, itemId, service, path]() {
+        shown->deleteLater();
+        auto layout = QDBusMessage::createMethodCall(service, path, MenuInterface, QStringLiteral("GetLayout"));
+        layout << 0 << 1 << QStringList{};
+        auto *watcher = new QDBusPendingCallWatcher(m_bus.asyncCall(layout, 1500), this);
+        connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, itemId, service, path]() {
+            const auto reply = watcher->reply();
+            watcher->deleteLater();
+            const auto args = reply.arguments();
+            const int id = reply.type() == QDBusMessage::ErrorMessage || args.size() < 2
+                ? -1 : quitEntry(menuEntries(args[1].value<QDBusArgument>()));
+            if (id < 0) {
+                emit quitMissing(itemId);
+                return;
+            }
+            auto event = QDBusMessage::createMethodCall(service, path, MenuInterface, QStringLiteral("Event"));
+            event << id << QStringLiteral("clicked") << QVariant::fromValue(QDBusVariant(0)) << 0u;
+            m_bus.asyncCall(event, 1500);
+        });
+    });
 }
 
 void TrayService::setMenuPath(TrayItem *item)

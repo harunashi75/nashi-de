@@ -1046,6 +1046,11 @@
         <translation>Back</translation>
     </message>
     <message>
+        <location filename="../ui/AskBar.qml" line="143"/>
+        <source>quitter</source>
+        <translation>quit</translation>
+    </message>
+    <message>
         <location filename="../ui/AskBar.qml" line="167"/>
         <source>Rien n’a été copié</source>
         <translation>Nothing has been copied</translation>

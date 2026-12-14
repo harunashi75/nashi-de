@@ -480,7 +480,9 @@ KDE Frameworks (kiconthemes) de `breeze-icons`.
 ## Icônes d'applications
 
 « arrière-plan » dans la ligne liste les applications qui publient une
-icône StatusNotifierItem ; en choisir une ouvre son menu.
+icône StatusNotifierItem ; en choisir une l'ouvre (ou ouvre son menu, quand
+l'icône n'est qu'un menu). « quitter », à côté, choisit l'entrée « Quitter »
+de son menu, et montre ce menu quand elle n'en a pas.
 Les applications X11 qui publient encore des icônes XEmbed (anciennes
 applications GTK2, Wine…) passent par XWayland et le pont `xembedsniproxy`.
 Ce pont est facultatif : il vient de plasma-workspace, et sans lui ces

@@ -130,7 +130,7 @@ Item {
         const items = TrayService.items
         if (items.length === 0)
             return [row("shell-settings", qsTr("Rien ne tourne en arrière-plan"), "", () => closeRequested())]
-        return items.map(item => row("shell-settings", item.title || item.id,
+        return items.map(item => Object.assign(row("shell-settings", item.title || item.id,
             item.isMenu ? qsTr("menu") : qsTr("ouvrir"), () => {
                 const point = Qt.point(launcherRoot.width / 2, launcherRoot.height)
                 if (item.isMenu) {
@@ -140,7 +140,19 @@ Item {
                     TrayService.activate(item.id, point)
                     closeRequested()
                 }
-            }))
+            }), { extra: qsTr("quitter"), runExtra: () => TrayService.quit(item.id) }))
+    }
+
+    // Pas de « Quitter » reconnu : le menu de l'application, à choisir à la main
+    Connections {
+        target: TrayService
+
+        function onQuitMissing(itemId) {
+            if (launcherRoot.listName !== "tray")
+                return
+            TrayService.openMenu(itemId, Qt.point(launcherRoot.width / 2, launcherRoot.height))
+            launcherRoot.trayMenu = true
+        }
     }
 
     function menuRows() {
@@ -490,8 +502,11 @@ Item {
         // Le choix en cours d'un réglage, et la couleur d'accent montrée
         property bool active: false
         property string swatch
+        // Un second mot, cliquable à part : « quitter »
+        property string extra
 
         signal activated()
+        signal extraActivated()
 
         height: 36
         Accessible.role: Accessible.Button
@@ -528,7 +543,11 @@ Item {
         }
         Text {
             id: detail
-            anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+            anchors {
+                right: extraWord.left
+                rightMargin: row.extra !== "" ? 20 : 0
+                verticalCenter: parent.verticalCenter
+            }
             width: Math.min(implicitWidth, row.width * 0.4)
             textFormat: Text.PlainText
             elide: Text.ElideMiddle
@@ -544,6 +563,29 @@ Item {
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
             onClicked: row.activated()
+        }
+
+        Text {
+            id: extraWord
+            anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+            width: row.extra !== "" ? implicitWidth : 0
+            textFormat: Text.PlainText
+            text: row.extra
+            color: extraMouse.containsMouse ? Calme.ink : Calme.faint
+            font { family: Calme.font; pixelSize: 13 }
+            Accessible.role: Accessible.Button
+            Accessible.name: row.extra + " " + row.title
+            Accessible.onPressAction: row.extraActivated()
+
+            MouseArea {
+                id: extraMouse
+
+                anchors { fill: parent; margins: -8 }
+                enabled: row.extra !== ""
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onClicked: row.extraActivated()
+            }
         }
     }
 
@@ -777,7 +819,9 @@ Item {
                         active: modelData.active === true
                         swatch: modelData.swatch ?? ""
                         current: launcherRoot.selected === index
+                        extra: modelData.extra ?? ""
                         onActivated: launcherRoot.runIntentRow(index)
+                        onExtraActivated: modelData.runExtra()
                     }
                 }
 

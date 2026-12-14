@@ -65,12 +65,18 @@ public:
     Q_INVOKABLE void selectMenuEntry(int id, bool hasChildren, uint timestamp);
     Q_INVOKABLE void menuBack();
     Q_INVOKABLE void closeMenu();
+    // Choisit « Quitter » dans le menu de l'application ; sans cette entrée,
+    // quitMissing() laisse l'interface montrer le menu
+    Q_INVOKABLE void quit(const QString &itemId);
+    // L'entrée « Quitter » d'un menu, dans la langue de l'application ; -1 sinon
+    static int quitEntry(const QVariantList &entries);
 
 signals:
     void itemsChanged();
     void menuChanged();
     void menuOpened();
     void menuClosed();
+    void quitMissing(const QString &itemId);
 
 private slots:
     void addItem(const QString &id);

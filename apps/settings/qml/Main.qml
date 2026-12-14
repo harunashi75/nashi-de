@@ -11,6 +11,7 @@ NWindow {
     id: window
 
     title: selectedPage ? qsTr("%1 — Réglages").arg(selectedPage.title) : qsTr("Réglages")
+    headerTitle: false
     iconSource: "qrc:/nashi/icons/org.nashi.Settings.svg"
     glyphSource: "qrc:/qt/qml/NashiKit/icons/app-settings.svg"
     width: 1080

@@ -97,6 +97,7 @@ NWindow {
     }
 
     title: editing ? (titleField.text !== "" ? qsTr("%1 — Notes").arg(titleField.text) : qsTr("Notes")) : qsTr("Notes")
+    headerTitle: false
     iconSource: "qrc:/nashi/icons/org.nashi.Notes.svg"
     glyphSource: "qrc:/qt/qml/NashiKit/icons/app-notes.svg"
     width: 850

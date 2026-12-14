@@ -44,6 +44,7 @@ NWindow {
     }
 
     title: qsTr("Torrent")
+    headerTitle: false
     iconSource: "qrc:/nashi/icons/org.nashi.Torrent.svg"
     glyphSource: "qrc:/qt/qml/NashiKit/icons/app-torrent.svg"
     width: 760

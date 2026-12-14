@@ -62,6 +62,7 @@ NWindow {
     function editEvent(event) { eventDialog.openFor(event, event.date) }
 
     title: qsTr("Calendrier")
+    headerTitle: false
     iconSource: "qrc:/nashi/icons/org.nashi.Calendar.svg"
     glyphSource: "qrc:/qt/qml/NashiKit/icons/app-calendar.svg"
     width: 1000

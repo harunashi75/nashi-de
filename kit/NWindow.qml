@@ -36,6 +36,9 @@ Window {
     // À la place du titre centré, si l'app en veut un à elle (l'adresse du
     // Web, le fichier de l'Éditeur). Il reçoit la largeur libre au centre.
     property Component titleComponent: null
+    // Faux quand la page s'annonce déjà en grand : l'en-tête ne le répète pas.
+    // « title » reste le nom de la fenêtre pour le bureau
+    property bool headerTitle: true
     readonly property real titleRoom: width - 2 * (windowWords.width + extraRow.width + 40)
 
     readonly property bool maximized:
@@ -170,7 +173,7 @@ Window {
 
             Text {
                 anchors.centerIn: parent
-                visible: win.titleComponent === null
+                visible: win.titleComponent === null && win.headerTitle
                 width: Math.min(implicitWidth, win.titleRoom)
 
                 text: win.title

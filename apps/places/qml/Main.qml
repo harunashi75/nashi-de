@@ -221,6 +221,7 @@ NWindow {
     }
 
     title: crumbs.length > 1 ? qsTr("%1 — Lieux").arg(crumbs[crumbs.length - 1].name) : qsTr("Lieux")
+    headerTitle: false
     iconSource: "qrc:/nashi/icons/org.nashi.Places.svg"
     width: 980
     height: 700

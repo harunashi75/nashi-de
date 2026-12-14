@@ -22,7 +22,7 @@ réglée et vérifiée est cochée avec sa date.
 
 - [x] (2026-12-14) **Réponse de la ligne** : boîte plus lourde que le reste, étiquette
       « Demande » presque illisible (`ui/AskBar.qml`).
-- [ ] **Titres en double** : « Réglages » dans l'en-tête et en grand titre,
+- [x] (2026-12-14) **Titres en double** : « Réglages » dans l'en-tête et en grand titre,
       « Documents — Lieux » et « Lieux › Documents », de même dans l'Agenda.
 - [ ] **Langues de l'installateur** : longue liste avec des codes bruts
       (`bhb_IN`). Mettre en tête les langues traduites (français, anglais) et

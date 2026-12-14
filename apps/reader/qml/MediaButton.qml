@@ -32,7 +32,7 @@ AbstractButton {
             anchors.centerIn: parent
             source: button.glyph !== "" ? "qrc:/nashi/media/" + button.glyph + ".svg" : ""
             tint: button.active ? Theme.accentColor
-                : button.hovered || button.visualFocus || button.highlighted ? "#ecebe8" : "#8d8b86"
+                : button.hovered || button.visualFocus || button.highlighted ? "#ecebe8" : "#9d9b95"
             size: button.glyphSize
         }
     }

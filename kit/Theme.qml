@@ -164,10 +164,10 @@ QtObject {
         darkMode ? "#ecebe8" : "#1c1c1b"
 
     readonly property color mutedTextColor:
-        darkMode ? "#8d8b86" : "#7a7873"
+        darkMode ? "#9d9b95" : "#5c5a55"
 
     readonly property color subtleTextColor:
-        darkMode ? "#64625e" : "#a19f99"
+        darkMode ? "#807e79" : "#6c6a65"
 
     // ------------------------------------------------------------
     // Surfaces

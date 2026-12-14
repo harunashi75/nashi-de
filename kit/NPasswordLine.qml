@@ -13,8 +13,8 @@ FocusScope {
     property bool busy: false
 
     property color ink: "#ecebe8"
-    property color soft: "#8d8b86"
-    property color faint: "#4a4946"
+    property color soft: "#9d9b95"
+    property color faint: "#807e79"
     property color lineColor: "#2a2a2b"
     property color badColor: "#e08a8a"
     property string fontFamily: "Ubuntu"

@@ -1,6 +1,6 @@
 [General]
-ActiveTextColor=122,120,115,255
-InactiveTextColor=185,183,177,255
+ActiveTextColor=92,90,85,255
+InactiveTextColor=108,106,101,255
 TitleAlignment=Center
 LeftButtons=
 RightButtons=IAX

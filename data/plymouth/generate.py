@@ -17,8 +17,8 @@ ENGLISH = THEME.parent / "nashi-en"
 
 BG = "#0c0c0d"
 INK = "#ecebe8"
-SOFT = "#8d8b86"
-FAINT = "#4a4946"
+SOFT = "#9d9b95"
+FAINT = "#807e79"
 LINE = "#2a2a2b"
 LIGHT = "#b7a8ff"
 

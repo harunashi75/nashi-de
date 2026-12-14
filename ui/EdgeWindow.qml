@@ -104,7 +104,7 @@ Window {
             }
             component Dot: Text {
                 text: "·"
-                color: Calme.faint
+                color: Calme.trace
                 font { family: Calme.font; pixelSize: 13 }
             }
 

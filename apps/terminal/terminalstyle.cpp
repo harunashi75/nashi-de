@@ -30,7 +30,7 @@ QString styleSheet(bool dark, const QString &accent)
 {
     const QString panel = dark ? QStringLiteral("#131314") : QStringLiteral("#fbfbf9");
     const QString text = dark ? QStringLiteral("#ecebe8") : QStringLiteral("#1c1c1b");
-    const QString muted = dark ? QStringLiteral("#8d8b86") : QStringLiteral("#7a7873");
+    const QString muted = dark ? QStringLiteral("#9d9b95") : QStringLiteral("#5c5a55");
     const QString hover = dark ? QStringLiteral("#232324") : QStringLiteral("#e8e6e1");
     const QString border = dark ? QStringLiteral("#2a2a2b") : QStringLiteral("#dddbd6");
     // Qt dessine des coins carrés dès que le rayon dépasse la moitié de la

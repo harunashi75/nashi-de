@@ -30,8 +30,8 @@ Item {
 
     readonly property color bg: "#0c0c0d"
     readonly property color ink: "#ecebe8"
-    readonly property color soft: contrast ? "#c9c7c2" : "#8d8b86"
-    readonly property color faint: contrast ? "#a19f99" : "#4a4946"
+    readonly property color soft: contrast ? "#c9c7c2" : "#9d9b95"
+    readonly property color faint: contrast ? "#a19f99" : "#807e79"
     readonly property color lineColor: contrast ? "#6a6965" : "#2a2a2b"
     readonly property color light: "#b7a8ff"
     readonly property color bad: "#e08a8a"

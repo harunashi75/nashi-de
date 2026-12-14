@@ -1,0 +1,63 @@
+# Ce qui est à améliorer
+
+Relevé le 2026-12-14 (code, doc, captures du README et tests), hors des essais
+**[T]** de [ROADMAP.md](ROADMAP.md). On avance une étape à la fois ; une ligne
+réglée et vérifiée est cochée avec sa date.
+
+## Étape 1 — Petites corrections
+
+- [x] (2026-12-14) **Contraste du texte pâle.** `faint` (`ui/Calme.qml`) donne 2,2:1 en
+      sombre et 1,8:1 en clair. Il sert aussi à des actions (« défaire » dans
+      le journal). Viser 4,5:1 pour ce qui se lit ou se clique, et garder la
+      teinte très pâle pour les traits et le décor. Vérifier aussi les teintes
+      équivalentes du kit.
+- [ ] **`activities.json` sans `0600`.** Il contient des chemins et des pages.
+      L'aligner sur la mémoire et le journal (`src/core/activities.cpp`,
+      écriture du fichier).
+- [ ] **« menu » qui flotte dans l'en-tête** quand Spatial est désactivé : les
+      mots cachés (réduire, agrandir, fermer) gardent leur place
+      (`kit/NWindow.qml`, `extraRow`). Refaire ensuite les captures du README.
+
+## Étape 2 — Finitions visuelles
+
+- [ ] **Réponse de la ligne** : boîte plus lourde que le reste, étiquette
+      « Demande » presque illisible (`ui/AskBar.qml`).
+- [ ] **Titres en double** : « Réglages » dans l'en-tête et en grand titre,
+      « Documents — Lieux » et « Lieux › Documents », de même dans l'Agenda.
+- [ ] **Langues de l'installateur** : longue liste avec des codes bruts
+      (`bhb_IN`). Mettre en tête les langues traduites (français, anglais) et
+      écarter les entrées sans nom lisible (`apps/install/installlogic.cpp`).
+
+## Étape 3 — Usage au quotidien
+
+- [ ] **Découvrir la ligne** : au repos, rien ne dit ce qu'on peut demander.
+      Une suggestion pâle et changeante dans la ligne vide.
+- [ ] **Vignettes dans Lieux**, au moins pour les images. Le code existe encore
+      (`apps/places/filethumbnail.cpp`), les lignes ne l'affichent plus.
+- [ ] **Agenda** : importer un `.ics` d'abord, CalDAV ensuite.
+
+## Étape 4 — Fond technique
+
+- [ ] **Dire ce que valent les permissions** : elles encadrent les demandes à
+      Nashi Core, mais un programme de la session peut agir sans lui. L'écrire
+      dans la doc et dans Réglages › Permissions.
+- [ ] **Sortir la logique du QML** dans les gros fichiers : Lieux, Éditeur,
+      la ligne.
+- [ ] **Une seule palette** pour le shell (`ui/Calme.qml`) et le kit.
+
+## Étape 5 — Gros chantiers, à décider un par un
+
+- [ ] **Installateur** : double démarrage.
+- [ ] **Retour en arrière** après une mauvaise mise à jour (instantanés).
+
+## Pour prendre de l'avance
+
+- [ ] **Comprendre au lieu de reconnaître** : aujourd'hui des règles écrites
+      (163 en français, 153 en anglais). Un petit modèle local qui traduit une
+      phrase libre vers les capacités de Core, les règles en secours.
+- [ ] **Proposer au bon moment**, discrètement (« ce PDF va avec l'activité
+      Thèse »).
+- [ ] **Dissoudre les apps** : chacune déclare ses verbes et ses contrôles à
+      Core.
+- [ ] **Reprendre exactement** : position, défilement, sélection.
+- [ ] **La voix**, puis la continuité entre appareils.

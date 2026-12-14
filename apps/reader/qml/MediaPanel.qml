@@ -23,7 +23,7 @@ Rectangle {
         { id: "subtitles", text: qsTr("sous-titres") },
         { id: "video", text: qsTr("vidéo") }
     ]
-    readonly property color softText: "#8d8b86"
+    readonly property color softText: "#9d9b95"
     readonly property color inkText: "#ecebe8"
 
     radius: Theme.radiusMenu

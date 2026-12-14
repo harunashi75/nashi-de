@@ -902,7 +902,7 @@ void TerminalWindow::refreshControls()
             : path.isEmpty() ? QString() : QFileInfo(path).fileName();
     }
     const bool dark = m_theme.dark();
-    const QString soft = dark ? QStringLiteral("#8d8b86") : QStringLiteral("#7a7873");
+    const QString soft = dark ? QStringLiteral("#9d9b95") : QStringLiteral("#5c5a55");
     const QString faint = dark ? QStringLiteral("#64625e") : QStringLiteral("#a19f99");
     QStringList parts;
     if (!place.isEmpty())

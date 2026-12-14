@@ -13,8 +13,10 @@ QtObject {
     // Ce qui se pose sur les fenêtres (réponses, contrôle éphémère)
     readonly property color paper: dark ? "#131314" : "#fbfbf9"
     readonly property color ink: dark ? "#ecebe8" : "#1c1c1b"
-    readonly property color soft: dark ? "#8d8b86" : "#7a7873"
-    readonly property color faint: dark ? "#4a4946" : "#b9b7b1"
+    readonly property color soft: dark ? "#9d9b95" : "#5c5a55"
+    readonly property color faint: dark ? "#807e79" : "#6c6a65"
+    // Ce qui ne se lit pas (points de séparation) : plus pâle que « faint »
+    readonly property color trace: dark ? "#4a4946" : "#b9b7b1"
     readonly property color line: dark ? "#2a2a2b" : "#dddbd6"
     // Airi
     readonly property color light: dark ? Theme.accentColor : Theme.accentTextColor

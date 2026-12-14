@@ -928,7 +928,7 @@ QPalette NashiStyle::standardPalette() const
     // NashiLight, pour les programmes lancés hors de la session Nashi
     QPalette palette;
     const QColor window(251, 251, 249), base(251, 251, 249), button(241, 240, 236), text(28, 28, 27);
-    const QColor muted(122, 120, 115), accent(226, 221, 245), ink(28, 28, 27);
+    const QColor muted(92, 90, 85), accent(226, 221, 245), ink(28, 28, 27);
     palette.setColor(QPalette::Window, window);
     palette.setColor(QPalette::WindowText, text);
     palette.setColor(QPalette::Base, base);

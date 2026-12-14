@@ -85,7 +85,7 @@ def generate_light_settings():
     """Réglages et description du thème clair, dérivés du thème sombre."""
     dark, light = ROOT / "decoration", ROOT / "decoration-light"
     rc = (dark / "Nashirc").read_text(encoding="utf-8")
-    rc = rc.replace("141,139,134,255", "122,120,115,255").replace("74,73,70,255", "185,183,177,255")
+    rc = rc.replace("157,155,149,255", "92,90,85,255").replace("128,126,121,255", "108,106,101,255")
     (light / "NashiLightrc").write_text(rc, encoding="utf-8")
     metadata = (dark / "metadata.desktop").read_text(encoding="utf-8")
     metadata = metadata.replace("Name=Nashi\n", "Name=Nashi Light\n", 1)

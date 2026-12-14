@@ -105,7 +105,7 @@ bool TerminalSettingsDialog::edit(QWidget *parent, TerminalSettings &settings, c
         label->setWordWrap(true);
         row->addWidget(label, 1);
         auto *sw = new Switch(QColor(dark ? QStringLiteral("#ecebe8") : QStringLiteral("#1c1c1b")),
-            QColor(dark ? QStringLiteral("#8d8b86") : QStringLiteral("#7a7873")),
+            QColor(dark ? QStringLiteral("#9d9b95") : QStringLiteral("#5c5a55")),
             QColor(dark ? QStringLiteral("#2a2a2b") : QStringLiteral("#dddbd6")), &dialog);
         sw->setAccessibleName(text);
         sw->setChecked(value);

@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import NashiKit
+import NashiPlaces
 
 // Une rangée de Lieux (design/calme/apps.html, .row) : le nom à gauche,
 // ce que c'est à droite, en pâle. Au survol, l'info laisse la place aux
@@ -20,6 +21,11 @@ Item {
     // -1 : rien en cours ; sinon 0…1, un trait de lumière sous la rangée
     property real progress: -1
     property bool renaming: false
+    // La place d'une vignette avant le nom, et l'image quand c'en est une
+    property bool gutter: false
+    property bool picture: false
+    property var preview
+    readonly property int nameOffset: gutter ? 48 : 0
 
     readonly property bool hovered: hover.hovered
 
@@ -66,7 +72,9 @@ Item {
             }
             const at = label.mapFromItem(row, eventPoint.position.x, eventPoint.position.y)
             const onName = label.visible && at.x >= 0 && at.x <= label.width && at.y >= -6 && at.y <= label.height + 6
-            if (onName && tap.point.modifiers === Qt.NoModifier)
+            // La vignette ouvre, comme le nom
+            const onPicture = frame.visible && frame.contains(frame.mapFromItem(row, eventPoint.position.x, eventPoint.position.y))
+            if ((onName || onPicture) && tap.point.modifiers === Qt.NoModifier)
                 row.opened()
             else
                 row.picked(tap.point.modifiers)
@@ -94,12 +102,48 @@ Item {
             NumberAnimation { duration: Theme.motionNormal; easing.type: Easing.OutCubic }
         }
 
+        Item {
+            id: frame
+
+            anchors.verticalCenter: parent.verticalCenter
+            width: 36
+            height: 36
+            visible: row.picture
+
+            // Rien n'est créé pour les autres rangées
+            Loader {
+                anchors.fill: parent
+                active: row.picture
+
+                sourceComponent: Item {
+                    Rectangle {
+                        anchors.fill: parent
+                        visible: !thumbnail.hasImage
+                        radius: Theme.radiusSmall
+                        color: Theme.veilColor
+                    }
+                    FileThumbnail {
+                        id: thumbnail
+
+                        anchors.fill: parent
+                        image: row.preview
+                    }
+                }
+            }
+
+            HoverHandler {
+                enabled: row.picture
+                cursorShape: Qt.PointingHandCursor
+            }
+        }
+
         Text {
             id: label
 
             anchors.left: parent.left
+            anchors.leftMargin: row.nameOffset
             anchors.verticalCenter: parent.verticalCenter
-            width: Math.min(implicitWidth, parent.width - (row.hovered ? words.width : info.width) - 30)
+            width: Math.min(implicitWidth, parent.width - row.nameOffset - (row.hovered ? words.width : info.width) - 30)
             visible: !row.renaming
             textFormat: Text.PlainText
             elide: Text.ElideMiddle
@@ -115,8 +159,9 @@ Item {
             id: field
 
             anchors.left: parent.left
+            anchors.leftMargin: row.nameOffset
             anchors.verticalCenter: parent.verticalCenter
-            width: Math.min(420, parent.width - 40)
+            width: Math.min(420, parent.width - row.nameOffset - 40)
             visible: row.renaming
             Accessible.name: qsTr("Nouveau nom")
             onAccepted: row.renamed(text)

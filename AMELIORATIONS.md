@@ -33,7 +33,7 @@ réglée et vérifiée est cochée avec sa date.
 
 - [x] (2026-12-14) **Découvrir la ligne** : au repos, rien ne dit ce qu'on peut demander.
       Une suggestion pâle et changeante dans la ligne vide.
-- [ ] **Vignettes dans Lieux**, au moins pour les images. Le code existe encore
+- [x] (2026-12-14) **Vignettes dans Lieux**, au moins pour les images. Le code existe encore
       (`apps/places/filethumbnail.cpp`), les lignes ne l'affichent plus.
 - [ ] **Agenda** : importer un `.ics` d'abord, CalDAV ensuite.
 

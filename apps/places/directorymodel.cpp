@@ -1,4 +1,5 @@
 #include "directorymodel.h"
+#include "placewords.h"
 #include "filelocation.h"
 
 #include <KIO/Job>
@@ -340,6 +341,14 @@ void DirectoryModel::refresh()
 
     if (entries == m_entries)
         return;
+    // Avant les rangées, pour qu'elles naissent à la bonne largeur
+    const bool pictures = local() && std::any_of(entries.cbegin(), entries.cend(), [](const Entry &entry) {
+        return !entry.directory && PlaceWords::kind(entry.name, false) == QLatin1String("image");
+    });
+    if (pictures != m_hasPictures) {
+        m_hasPictures = pictures;
+        emit picturesChanged();
+    }
     beginResetModel();
     m_entries = std::move(entries);
     m_rows.clear();
@@ -359,6 +368,8 @@ bool DirectoryModel::Preview::matches(const Entry &entry) const
 {
     return bytes == entry.bytes && modified == entry.modified;
 }
+
+bool DirectoryModel::hasPictures() const { return m_hasPictures; }
 
 int DirectoryModel::rowForUrl(const QUrl &url) const { return m_rows.value(url, -1); }
 

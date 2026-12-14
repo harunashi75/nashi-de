@@ -37,7 +37,7 @@ optdepends=(
   'xdg-desktop-portal-kde: screen sharing (pulls plasma-workspace)'
   'bluez: Bluetooth'
   'accountsservice: account page in Settings'
-  'kio-extras: SMB and SFTP in Files'
+  'kio-extras: SMB, SFTP and image thumbnails in Places'
   'kwallet-pam: unlock KWallet at login'
   'ttf-ubuntu-font-family: default fonts'
   'dosfstools: format FAT'

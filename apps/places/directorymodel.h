@@ -31,6 +31,9 @@ class DirectoryModel : public QAbstractListModel
     Q_PROPERTY(bool canGoUp READ canGoUp NOTIFY locationChanged)
     Q_PROPERTY(QString search READ search WRITE setSearch NOTIFY searchChanged)
     Q_PROPERTY(bool showHidden READ showHidden WRITE setShowHidden NOTIFY showHiddenChanged)
+    // Le dossier local montre au moins une image : les rangées gardent alors
+    // toutes la place d'une vignette, pour que les noms restent alignés
+    Q_PROPERTY(bool hasPictures READ hasPictures NOTIFY picturesChanged)
     Q_PROPERTY(SortColumn sortColumn READ sortColumn NOTIFY sortChanged)
     Q_PROPERTY(bool sortDescending READ sortDescending NOTIFY sortChanged)
 
@@ -52,6 +55,7 @@ public:
     QString search() const;
     void setSearch(const QString &text);
     bool showHidden() const;
+    bool hasPictures() const;
     void setShowHidden(bool show);
     SortColumn sortColumn() const;
     bool sortDescending() const;
@@ -81,6 +85,7 @@ signals:
     void locationChanged();
     void searchChanged();
     void showHiddenChanged();
+    void picturesChanged();
     void sortChanged();
     void failed(const QString &message);
 
@@ -115,6 +120,7 @@ private:
     QFileSystemModel m_files;
     KCoreDirLister m_lister;
     QList<Entry> m_entries;
+    bool m_hasPictures = false;
     QHash<QUrl, int> m_rows;
     QTimer m_refresh;
     QUrl m_folder;

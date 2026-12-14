@@ -1209,6 +1209,7 @@ NWindow {
                     required property bool isDirectory
                     required property var modified
                     required property var bytes
+                    required property var filePreview
 
                     readonly property string kind: PlaceWords.kind(fileName, isDirectory)
                     readonly property var thing: ({
@@ -1234,6 +1235,14 @@ NWindow {
                     dimmed: fileName.startsWith(".")
                     progress: window.progressFor(fileUrl)
                     renaming: window.renamingUrl === fileUrl.toString()
+                    gutter: directory.hasPictures
+                    picture: directory.hasPictures && kind === "image"
+                    preview: filePreview
+
+                    // La vignette n'est préparée que pour les rangées affichées
+                    Component.onCompleted: if (picture) directory.requestPreview(fileUrl)
+                    onPictureChanged: if (picture) directory.requestPreview(fileUrl)
+                    Component.onDestruction: directory.cancelPreviewRequest(fileUrl)
 
                     onOpened: window.open(thing)
                     onPicked: modifiers => window.pick(index, modifiers)

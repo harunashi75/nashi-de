@@ -2,6 +2,7 @@
 
 #include <QString>
 #include <QStringList>
+#include <QVariantList>
 
 // Lecture et écriture des fichiers de Nashi Editor, sans interface :
 // partagé avec les tests.
@@ -42,5 +43,25 @@ qint64 modifiedTime(const QString &path);
 // Langage déduit du nom de fichier, « Texte » si inconnu
 QString languageFor(const QString &fileName);
 QStringList languages();
+
+// Ce qui commente une ligne dans ce langage (« // », « # »), vide si rien
+QString commentToken(const QString &language);
+
+// Le retrait de la ligne suivante, après Entrée : celui de « before » (le
+// début de la ligne jusqu'au curseur), plus « unit » après { [ ( ou :
+QString newLineIndent(const QString &before, const QString &unit);
+
+// Correspondance floue de la palette : les lettres de « query » dans
+// l'ordre, les débuts de mot et les suites comptent davantage ; -1 si aucune
+double fuzzyScore(const QString &text, const QString &query);
+// Les positions des textes qui correspondent, les meilleurs d'abord (à
+// égalité, dans l'ordre donné), au plus « limit »
+QList<int> rank(const QStringList &texts, const QString &query, int limit);
+
+// Dossiers puis fichiers, triés, filtrés par nom : { name, path, isDir }
+QVariantList entries(const QString &folder, const QString &filter, bool showHidden);
+// L'arbre du projet à plat : { name, path, isDir, depth, expanded }, en
+// entrant dans les dossiers de « open »
+QVariantList tree(const QString &root, const QStringList &open, bool showHidden);
 
 } // namespace EditorIO

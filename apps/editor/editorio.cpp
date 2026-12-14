@@ -6,6 +6,9 @@
 #include <QDateTime>
 #include <QFile>
 #include <QFileInfo>
+#include <QVariantMap>
+#include <QSet>
+#include <QDir>
 #include <QHash>
 #include <QSaveFile>
 #include <QStringDecoder>
@@ -226,4 +229,123 @@ QString languageFor(const QString &fileName)
     return QStringLiteral("Texte");
 }
 
+QString commentToken(const QString &language)
+{
+    static const QHash<QString, QString> tokens {
+        { QStringLiteral("C / C++"), QStringLiteral("//") },
+        { QStringLiteral("JavaScript"), QStringLiteral("//") },
+        { QStringLiteral("QML"), QStringLiteral("//") },
+        { QStringLiteral("Rust"), QStringLiteral("//") },
+        { QStringLiteral("Python"), QStringLiteral("#") },
+        { QStringLiteral("Shell"), QStringLiteral("#") },
+        { QStringLiteral("CMake"), QStringLiteral("#") },
+        { QStringLiteral("Configuration"), QStringLiteral("#") },
+    };
+    return tokens.value(language);
+}
+
+QString newLineIndent(const QString &before, const QString &unit)
+{
+    qsizetype length = 0;
+    while (length < before.size() && (before.at(length) == u' ' || before.at(length) == u'\t'))
+        ++length;
+    QString indentation = before.left(length);
+    const QString trimmed = before.trimmed();
+    if (!trimmed.isEmpty() && QStringLiteral("{[(:").contains(trimmed.back()))
+        indentation += unit;
+    return indentation;
+}
+
+double fuzzyScore(const QString &text, const QString &query)
+{
+    const QString lower = text.toLower();
+    qsizetype at = 0;
+    int run = 0;
+    double total = 0;
+    for (const QChar c : query) {
+        const qsizetype found = lower.indexOf(c, at);
+        if (found < 0)
+            return -1;
+        run = found == at ? run + 1 : 0;
+        const bool wordStart = found == 0 || QStringLiteral("/ .-_").contains(lower.at(found - 1));
+        total += 1 + run * 2 + (wordStart ? 4 : 0);
+        at = found + 1;
+    }
+    return total - lower.size() * 0.01;
+}
+
+QList<int> rank(const QStringList &texts, const QString &query, int limit)
+{
+    QString compact = query.toLower();
+    compact.removeIf([](QChar c) { return c.isSpace(); });
+    QList<std::pair<double, int>> scored;
+    for (int i = 0; i < texts.size(); ++i) {
+        const double value = fuzzyScore(texts.at(i), compact);
+        if (value >= 0)
+            scored.append({ value, i });
+    }
+    std::stable_sort(scored.begin(), scored.end(), [](const auto &a, const auto &b) { return a.first > b.first; });
+    QList<int> result;
+    for (const auto &entry : std::as_const(scored)) {
+        if (result.size() >= limit)
+            break;
+        result.append(entry.second);
+    }
+    return result;
+}
+
+QVariantList entries(const QString &folder, const QString &filter, bool showHidden)
+{
+    QVariantList result;
+    // QDir("") désignerait le dossier courant
+    if (folder.isEmpty())
+        return result;
+
+    QDir::Filters filters = QDir::AllEntries | QDir::NoDotAndDotDot;
+    if (showHidden)
+        filters |= QDir::Hidden;
+    const auto found = QDir(folder).entryInfoList(filters,
+        QDir::DirsFirst | QDir::Name | QDir::IgnoreCase | QDir::LocaleAware);
+    for (const QFileInfo &info : found) {
+        const QString name = info.fileName();
+        if (!filter.isEmpty() && !name.contains(filter, Qt::CaseInsensitive))
+            continue;
+        result.append(QVariantMap {
+            { QStringLiteral("name"), name },
+            { QStringLiteral("path"), info.absoluteFilePath() },
+            { QStringLiteral("isDir"), info.isDir() },
+        });
+    }
+    return result;
+}
+
+namespace {
+
+void appendTree(QVariantList &rows, const QString &folder, int depth, const QSet<QString> &open, bool showHidden)
+{
+    // Un lien vers un dossier parent ne fait pas tourner en rond
+    if (depth > 32)
+        return;
+    for (const QVariant &value : entries(folder, {}, showHidden)) {
+        QVariantMap row = value.toMap();
+        const bool expanded = row.value(QStringLiteral("isDir")).toBool()
+            && open.contains(row.value(QStringLiteral("path")).toString());
+        row.insert(QStringLiteral("depth"), depth);
+        row.insert(QStringLiteral("expanded"), expanded);
+        rows.append(row);
+        if (expanded)
+            appendTree(rows, row.value(QStringLiteral("path")).toString(), depth + 1, open, showHidden);
+    }
+}
+
+}
+
+QVariantList tree(const QString &root, const QStringList &open, bool showHidden)
+{
+    QVariantList rows;
+    appendTree(rows, root, 0, QSet<QString>(open.cbegin(), open.cend()), showHidden);
+    return rows;
+}
+
 } // namespace EditorIO
+

@@ -4,6 +4,7 @@
 #include <QFile>
 #include <QGuiApplication>
 #include <QTemporaryDir>
+#include <QDir>
 #include <QTest>
 #include <QAbstractTextDocumentLayout>
 #include <QTextBlock>
@@ -162,6 +163,71 @@ private slots:
         QCOMPARE(colorAt(document, 1, 20), string);
         QCOMPARE(colorAt(document, 2, 4), string);
         QCOMPARE(colorAt(document, 3, 4), SyntaxHighlighter::color(SyntaxHighlighter::Keyword, true));
+    }
+
+    void commentsAndIndents()
+    {
+        QCOMPARE(EditorIO::commentToken(QStringLiteral("Python")), QStringLiteral("#"));
+        QCOMPARE(EditorIO::commentToken(QStringLiteral("QML")), QStringLiteral("//"));
+        QCOMPARE(EditorIO::commentToken(QStringLiteral("Texte")), QString());
+
+        const QString unit = QStringLiteral("    ");
+        QCOMPARE(EditorIO::newLineIndent(QStringLiteral("    x = 1"), unit), QStringLiteral("    "));
+        QCOMPARE(EditorIO::newLineIndent(QStringLiteral("\tif (a) {  "), unit), QStringLiteral("\t    "));
+        QCOMPARE(EditorIO::newLineIndent(QStringLiteral("def f():"), unit), QStringLiteral("    "));
+        QCOMPARE(EditorIO::newLineIndent(QStringLiteral("  items = ["), unit), QStringLiteral("      "));
+        QCOMPARE(EditorIO::newLineIndent(QString(), unit), QString());
+    }
+
+    void ranksPaletteEntries()
+    {
+        // Lettres dans l'ordre ; ni « mc » ni rien de manquant
+        QVERIFY(EditorIO::fuzzyScore(QStringLiteral("main.cpp"), QStringLiteral("mcp")) > 0);
+        QCOMPARE(EditorIO::fuzzyScore(QStringLiteral("main.cpp"), QStringLiteral("pm")), -1.0);
+        // Un début de mot vaut mieux qu'une lettre au milieu
+        QVERIFY(EditorIO::fuzzyScore(QStringLiteral("src/view.qml"), QStringLiteral("v"))
+                > EditorIO::fuzzyScore(QStringLiteral("src/move.qml"), QStringLiteral("v")));
+
+        const QStringList texts { QStringLiteral("README.md"), QStringLiteral("editorio.cpp src"),
+                                  QStringLiteral("editorbackend.cpp src"), QStringLiteral("Main.qml qml") };
+        // Les espaces de la requête sont ignorés, la casse aussi
+        QCOMPARE(EditorIO::rank(texts, QStringLiteral("Edit IO"), 10), QList<int>({ 1 }));
+        QCOMPARE(EditorIO::rank(texts, QStringLiteral("edit"), 10), QList<int>({ 1, 2 }));
+        QCOMPARE(EditorIO::rank(texts, QStringLiteral("e"), 2).size(), 2);
+        QVERIFY(EditorIO::rank(texts, QStringLiteral("zzz"), 10).isEmpty());
+    }
+
+    void buildsTheProjectTree()
+    {
+        QTemporaryDir dir;
+        QVERIFY(QDir(dir.path()).mkpath(QStringLiteral("src/deep")));
+        QVERIFY(QDir(dir.path()).mkpath(QStringLiteral("docs")));
+        for (const char *name : { "src/a.cpp", "src/deep/b.cpp", "README.md", ".hidden" }) {
+            QFile file(dir.filePath(QString::fromLatin1(name)));
+            QVERIFY(file.open(QIODevice::WriteOnly));
+        }
+        const auto names = [](const QVariantList &rows) {
+            QStringList result;
+            for (const QVariant &row : rows) {
+                const QVariantMap map = row.toMap();
+                result.append(QString(map.value(QStringLiteral("depth")).toInt(), u'>')
+                              + map.value(QStringLiteral("name")).toString()
+                              + (map.value(QStringLiteral("expanded")).toBool() ? QStringLiteral("/") : QString()));
+            }
+            return result;
+        };
+        // Fermé : dossiers d'abord, sans les fichiers cachés
+        QCOMPARE(names(EditorIO::tree(dir.path(), {}, false)),
+                 QStringList({ "docs", "src", "README.md" }));
+        // Les dossiers ouverts, même imbriqués ; un dossier ouvert dans un
+        // dossier fermé reste caché
+        const QString src = dir.filePath(QStringLiteral("src"));
+        const QString deep = dir.filePath(QStringLiteral("src/deep"));
+        QCOMPARE(names(EditorIO::tree(dir.path(), { src, deep }, false)),
+                 QStringList({ "docs", "src/", ">deep/", ">>b.cpp", ">a.cpp", "README.md" }));
+        QCOMPARE(names(EditorIO::tree(dir.path(), { deep }, true)),
+                 QStringList({ "docs", "src", ".hidden", "README.md" }));
+        QVERIFY(EditorIO::tree(QString(), {}, false).isEmpty());
     }
 };
 

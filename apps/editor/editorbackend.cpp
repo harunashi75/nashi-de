@@ -130,27 +130,27 @@ qint64 EditorBackend::modifiedTime(const QString &path) const
 
 QVariantList EditorBackend::entries(const QString &folder, const QString &filter, bool showHidden) const
 {
-    QVariantList result;
-    // QDir("") désignerait le dossier courant
-    if (folder.isEmpty())
-        return result;
+    return EditorIO::entries(folder, filter, showHidden);
+}
 
-    QDir::Filters filters = QDir::AllEntries | QDir::NoDotAndDotDot;
-    if (showHidden)
-        filters |= QDir::Hidden;
-    const auto found = QDir(folder).entryInfoList(filters,
-        QDir::DirsFirst | QDir::Name | QDir::IgnoreCase | QDir::LocaleAware);
-    for (const QFileInfo &info : found) {
-        const QString name = info.fileName();
-        if (!filter.isEmpty() && !name.contains(filter, Qt::CaseInsensitive))
-            continue;
-        result.append(QVariantMap {
-            { QStringLiteral("name"), name },
-            { QStringLiteral("path"), info.absoluteFilePath() },
-            { QStringLiteral("isDir"), info.isDir() },
-        });
-    }
-    return result;
+QVariantList EditorBackend::tree(const QString &root, const QStringList &open, bool showHidden) const
+{
+    return EditorIO::tree(root, open, showHidden);
+}
+
+QList<int> EditorBackend::rank(const QStringList &texts, const QString &query, int limit) const
+{
+    return EditorIO::rank(texts, query, limit);
+}
+
+QString EditorBackend::commentToken(const QString &language) const
+{
+    return EditorIO::commentToken(language);
+}
+
+QString EditorBackend::newLineIndent(const QString &before, const QString &unit) const
+{
+    return EditorIO::newLineIndent(before, unit);
 }
 
 QVariantList EditorBackend::projectFiles(const QString &folder, bool showHidden, int limit) const

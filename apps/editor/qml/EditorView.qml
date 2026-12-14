@@ -141,15 +141,13 @@ Rectangle {
     }
 
     // Ctrl+/ : commente ou décommente les lignes sélectionnées
-    readonly property var commentTokens: ({ "C / C++": "//", "JavaScript": "//", "QML": "//", "Rust": "//",
-        "Python": "#", "Shell": "#", "CMake": "#", "Configuration": "#" })
-    readonly property bool canComment: commentTokens[language] !== undefined
+    readonly property string commentToken: backend.commentToken(language)
+    readonly property bool canComment: commentToken !== ""
 
     function toggleComment() {
-        const token = commentTokens[language]
-        if (!token)
+        if (!canComment)
             return
-        const range = backend.toggleComment(edit.textDocument, edit.selectionStart, edit.selectionEnd, token)
+        const range = backend.toggleComment(edit.textDocument, edit.selectionStart, edit.selectionEnd, commentToken)
         if (edit.selectionStart !== edit.selectionEnd)
             edit.select(range.start, range.end)
     }
@@ -179,10 +177,7 @@ Rectangle {
                 && !(event.modifiers & (Qt.ControlModifier | Qt.AltModifier))) {
             edit.remove(edit.selectionStart, edit.selectionEnd)
             const before = backend.lineInfo(edit.textDocument, edit.cursorPosition).before
-            let indentation = before.match(/^[ \t]*/)[0]
-            if (/[{[(:]\s*$/.test(before))
-                indentation += unit
-            edit.insert(edit.cursorPosition, "\n" + indentation)
+            edit.insert(edit.cursorPosition, "\n" + backend.newLineIndent(before, unit))
             event.accepted = true
         }
     }

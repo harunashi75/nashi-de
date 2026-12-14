@@ -515,6 +515,7 @@ NWindow {
     Palette {
         id: palette
 
+        backend: backend
         onLineRequested: line => { if (window.view) window.view.goToLine(line) }
         onSearchRequested: query => {
             const found = backend.searchProject(settings.projectFolder, query, false, settings.showHidden, 200)

@@ -4,11 +4,14 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import NashiKit
+import NashiEditor
 
 // Palette unique, comme dans VS Code : Ctrl+P pour un fichier (« : »
 // pour une ligne), Ctrl+Maj+P ou « > » pour une commande.
 Popup {
     id: palette
+
+    required property EditorBackend backend
 
     // "files", "commands" ou "languages"
     property string mode: "files"
@@ -34,24 +37,6 @@ Popup {
         field.selectAll()
     }
 
-    // Correspondance floue : les lettres dans l'ordre, les débuts de mot
-    // et les suites comptent davantage. -1 si aucune.
-    function score(text, query) {
-        const t = text.toLowerCase()
-        let at = 0
-        let total = 0
-        let run = 0
-        for (const c of query) {
-            const found = t.indexOf(c, at)
-            if (found < 0)
-                return -1
-            run = found === at ? run + 1 : 0
-            total += 1 + run * 2 + (found === 0 || "/ .-_".includes(t[found - 1]) ? 4 : 0)
-            at = found + 1
-        }
-        return total - t.length * 0.01
-    }
-
     function refilter() {
         const query = field.text.trim().toLowerCase()
         if (palette.mode === "files" && query.startsWith(":")) {
@@ -66,14 +51,9 @@ Popup {
             palette.results = palette.items.slice(0, 60)
             return
         }
-        const scored = []
-        for (const item of palette.items) {
-            const value = palette.score(item.label + (item.detail ? " " + item.detail : ""), query.replace(/\s+/g, ""))
-            if (value >= 0)
-                scored.push({ item: item, value: value })
-        }
-        scored.sort((a, b) => b.value - a.value)
-        palette.results = scored.slice(0, 60).map(entry => entry.item)
+        // Correspondance floue : EditorIO::fuzzyScore
+        const texts = palette.items.map(item => item.label + (item.detail ? " " + item.detail : ""))
+        palette.results = backend.rank(texts, query, 60).map(index => palette.items[index])
     }
 
     function accept() {

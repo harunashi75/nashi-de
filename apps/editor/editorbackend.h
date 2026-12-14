@@ -38,6 +38,15 @@ public:
     // Dossiers puis fichiers, triés, filtrés par nom : { name, path, isDir }
     Q_INVOKABLE QVariantList entries(const QString &folder, const QString &filter,
         bool showHidden) const;
+    // L'arbre du projet à plat, en entrant dans les dossiers de « open » :
+    // { name, path, isDir, depth, expanded }
+    Q_INVOKABLE QVariantList tree(const QString &root, const QStringList &open, bool showHidden) const;
+    // Palette : les positions des textes qui correspondent, meilleurs d'abord
+    Q_INVOKABLE QList<int> rank(const QStringList &texts, const QString &query, int limit) const;
+    // « // » ou « # » selon le langage, vide s'il ne se commente pas
+    Q_INVOKABLE QString commentToken(const QString &language) const;
+    // Le retrait de la ligne qui suit « before » après Entrée
+    Q_INVOKABLE QString newLineIndent(const QString &before, const QString &unit) const;
     // Tous les fichiers du dossier (récursif, sans .git ni node_modules…),
     // au plus « limit » : { name, path, rel }
     Q_INVOKABLE QVariantList projectFiles(const QString &folder, bool showHidden, int limit) const;

@@ -28,46 +28,22 @@ Rectangle {
     signal chooseFolder()
     signal closeFolder()
 
-    function children(path, depth) {
-        return backend.entries(path, "", showHidden).map(entry => ({
-            name: entry.name, path: entry.path, isDir: entry.isDir, depth: depth, expanded: false
-        }))
+    // Les dossiers ouverts parmi les lignes montrées
+    function openFolders() {
+        return rows.filter(row => row.expanded).map(row => row.path)
     }
 
     // Relit le disque en gardant les dossiers ouverts
     function refresh() {
-        if (root === "") {
-            rows = []
-            return
-        }
-        const open = new Set(rows.filter(row => row.expanded).map(row => row.path))
-        const build = (path, depth) => {
-            let result = []
-            for (const row of children(path, depth)) {
-                result.push(row)
-                if (row.isDir && open.has(row.path)) {
-                    row.expanded = true
-                    result = result.concat(build(row.path, depth + 1))
-                }
-            }
-            return result
-        }
-        rows = build(root, 0)
+        rows = root === "" ? [] : backend.tree(root, openFolders(), showHidden)
     }
 
     function toggle(index) {
         const row = rows[index]
-        const next = rows.slice()
-        if (row.expanded) {
-            let end = index + 1
-            while (end < next.length && next[end].depth > row.depth)
-                ++end
-            next.splice(index + 1, end - index - 1)
-        } else {
-            next.splice(index + 1, 0, ...children(row.path, row.depth + 1))
-        }
-        next[index] = Object.assign({}, row, { expanded: !row.expanded })
-        rows = next
+        const open = openFolders().filter(path => path !== row.path)
+        if (!row.expanded)
+            open.push(row.path)
+        rows = backend.tree(root, open, showHidden)
     }
 
     onRootChanged: {

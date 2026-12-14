@@ -40,7 +40,7 @@ réglée et vérifiée est cochée avec sa date.
 
 ## Étape 4 — Fond technique
 
-- [ ] **Dire ce que valent les permissions** : elles encadrent les demandes à
+- [x] (2026-12-14) **Dire ce que valent les permissions** : elles encadrent les demandes à
       Nashi Core, mais un programme de la session peut agir sans lui. L'écrire
       dans la doc et dans Réglages › Permissions.
 - [ ] **Sortir la logique du QML** dans les gros fichiers : Lieux, Éditeur,

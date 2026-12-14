@@ -12,7 +12,7 @@ ColumnLayout {
 
     PageHeader {
         title: qsTr("Permissions")
-        subtitle: qsTr("Quand un programme qui n’est pas Nashi demande une action sensible (éteindre, fermer des applications…), Nashi te pose la question. Voici ceux que tu as toujours autorisés.")
+        subtitle: qsTr("Quand un programme qui n’est pas Nashi demande à Nashi une action sensible (éteindre, fermer des applications…), Nashi te pose la question. Voici ceux que tu as toujours autorisés.")
     }
 
     SettingsGroup {
@@ -50,6 +50,16 @@ ColumnLayout {
         wrapMode: Text.Wrap
         text: qsTr("Les composants de Nashi (barre « Demande », Airi) posent eux-mêmes leurs questions et n’apparaissent pas ici.")
         color: Theme.mutedTextColor
+        font.pixelSize: Theme.fontSmall
+    }
+
+    // Ce que ces permissions ne protègent pas, dit sans détour
+    Text {
+        Layout.fillWidth: true
+        Layout.topMargin: 8
+        wrapMode: Text.Wrap
+        text: qsTr("Ces permissions encadrent les demandes faites à Nashi, pas les programmes eux-mêmes. Un programme lancé dans ta session a les mêmes droits que toi : il peut agir sans rien demander à Nashi. N’installe que des programmes en qui tu as confiance.")
+        color: Theme.textColor
         font.pixelSize: Theme.fontSmall
     }
 }

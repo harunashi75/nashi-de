@@ -84,6 +84,11 @@ other programs ask it over D-Bus (`org.nashi.Core`). A program that asks for
 something sensitive gets a prompt on the desktop (deny, allow once, always
 allow), and the answers are kept in Settings › Permissions.
 
+These permissions cover requests made to Nashi Core. They are not a sandbox: a
+program running in your session has your rights, so it can act without asking
+Nashi (power off with `systemctl`, stop your programs, read your files, or edit
+the file where the permissions are kept). Only install programs you trust.
+
 KWin scripts and a KWin effect bridge the shell to the compositor.
 
 <p>

@@ -14,9 +14,9 @@ réglée et vérifiée est cochée avec sa date.
 - [x] (2026-12-14) **`activities.json` sans `0600`.** Il contient des chemins et des pages.
       L'aligner sur la mémoire et le journal (`src/core/activities.cpp`,
       écriture du fichier).
-- [ ] **« menu » qui flotte dans l'en-tête** quand Spatial est désactivé : les
+- [x] (2026-12-14) **« menu » qui flotte dans l'en-tête** quand Spatial est désactivé : les
       mots cachés (réduire, agrandir, fermer) gardent leur place
-      (`kit/NWindow.qml`, `extraRow`). Refaire ensuite les captures du README.
+      (`kit/NWindow.qml`, `extraRow`).
 
 ## Étape 2 — Finitions visuelles
 
@@ -27,6 +27,7 @@ réglée et vérifiée est cochée avec sa date.
 - [ ] **Langues de l'installateur** : longue liste avec des codes bruts
       (`bhb_IN`). Mettre en tête les langues traduites (français, anglais) et
       écarter les entrées sans nom lisible (`apps/install/installlogic.cpp`).
+- [ ] **Captures du README**, à refaire après les finitions ci-dessus.
 
 ## Étape 3 — Usage au quotidien
 

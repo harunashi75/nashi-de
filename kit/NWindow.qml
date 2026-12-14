@@ -30,7 +30,7 @@ Window {
     // Le ciel étoilé d'Orbite : abandonné par Calme, gardé pour ne rien casser
     property bool sky: false
 
-    // Éléments en plus dans la barre, avant les boutons
+    // Éléments en plus dans la barre, au bord droit
     property alias headerItems: extraRow.data
 
     // À la place du titre centré, si l'app en veut un à elle (l'adresse du
@@ -185,18 +185,20 @@ Window {
             Row {
                 id: extraRow
 
-                anchors.right: windowWords.visible ? windowWords.left : parent.right
-                anchors.rightMargin: windowWords.visible ? 22 : WindowMetrics.TitleRightMargin
+                anchors.right: parent.right
+                anchors.rightMargin: WindowMetrics.TitleRightMargin + 4
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 18
             }
 
-            // Réduire, agrandir, fermer : des mots, seulement quand on survole le haut
+            // Réduire, agrandir, fermer : des mots, seulement quand on survole le
+            // haut. À gauche des éléments de l'app, qui restent au bord : cachés,
+            // ils ne laissent pas un trou, et rien ne bouge quand ils paraissent
             Row {
                 id: windowWords
 
-                anchors.right: parent.right
-                anchors.rightMargin: WindowMetrics.TitleRightMargin + 4
+                anchors.right: extraRow.left
+                anchors.rightMargin: extraRow.width > 0 ? 22 : 0
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 18
                 visible: !ThemeManager.managedWindows

@@ -5,6 +5,9 @@ import QtQuick.Controls
 import NashiUI
 import NashiKit
 
+// Ce qui ne dépend pas du bureau (listes, mots-clés, titres des demandes)
+// est dans LineWords (src/linewords.cpp).
+//
 // Calme, la ligne d'intention : la seule chose toujours à l'écran. Un trait
 // fin, la lumière d'Airi, et ce qu'on écrit. Les réponses montent au-dessus
 // en simples lignes de texte, que l'on parcourt aux flèches. Nashi Core
@@ -38,7 +41,7 @@ Item {
     // Résultats d'applications branchés seulement pendant une recherche :
     // vider le champ ne recrée pas toute la liste (lag à la réouverture)
     property bool listApps: false
-    readonly property bool showAllApps: /^(apps|applications|toutes les apps|tout|menu|lanceur|launcher|all apps)$/.test(simplify(searchInput.text.trim()))
+    readonly property bool showAllApps: LineWords.listFor(searchInput.text) === "apps"
     readonly property bool panelShown: searching
 
     readonly property string query: searchInput.text.trim()
@@ -47,8 +50,8 @@ Item {
     // (ses lignes remplacent déjà les actions rapides)
     readonly property var actionResults: !searching || forAiri || listRows.length > 0 ? []
         : intent && intent.kind.startsWith("panel.")
-            ? matchActions(query).filter(action => action.id.startsWith("settings:"))
-            : matchActions(query)
+            ? LineWords.matchActions(query, systemActions).filter(action => action.id.startsWith("settings:"))
+            : LineWords.matchActions(query, systemActions)
     // Action à confirmer d'une seconde validation (déconnexion, extinction…)
     property string pendingAction: ""
     property bool copied: false
@@ -100,12 +103,8 @@ Item {
             return ""
         if (trayMenu)
             return "menu"
-        const typed = simplify(query)
-        if (/^(arriere[- ]?plan|en arriere[- ]?plan|tray|background|zone de notification)$/.test(typed))
-            return "tray"
-        if (/^(presse[- ]?papiers?|clipboard|copies?|copie)$/.test(typed))
-            return "clipboard"
-        return ""
+        const list = LineWords.listFor(query)
+        return list === "apps" ? "" : list
     }
     readonly property var listRows: listName === "tray" ? trayRows()
         : listName === "menu" ? menuRows()
@@ -236,64 +235,8 @@ Item {
 
     // Ce qu'Entrée va faire, dit avec les mots de la ligne
     function airiTitle(text) {
-        const titles = IntentEngine.requests(text).map(request => describe(request.kind, request.value))
+        const titles = IntentEngine.requests(text).map(request => LineWords.describe(request.kind, request.value))
         return titles.length > 0 && titles.every(title => title !== "") ? titles.join(" · ") : text
-    }
-
-    // Vide : la phrase tapée est plus claire (conversation, commande)
-    function describe(kind, value) {
-        const titles = {
-            "app.open": qsTr("Ouvrir %1"), "app.close": qsTr("Fermer %1"), "file.open": qsTr("Ouvrir le fichier %1"),
-            "files.find": qsTr("Chercher « %1 »"), "terminal.open": qsTr("Ouvrir %1 dans le terminal"), "app.quit": qsTr("Arrêter les processus de %1"),
-            "web.open": qsTr("Ouvrir %1"), "note.add": qsTr("Créer la note « %1 »"), "event.add": qsTr("Ajouter le rendez-vous « %1 »"), "web.search": qsTr("Chercher « %1 » sur le web"), "volume": qsTr("Volume à %1 %"),
-            "brightness": qsTr("Luminosité à %1 %"),
-            "spatial.focus": qsTr("Agrandir %1"), "spatial.dormant": qsTr("Réduire %1"),
-            "spatial.restore": qsTr("Ramener %1"), "spatial.larger": qsTr("Donner plus de place à %1"),
-            "spatial.smaller": qsTr("Donner moins de place à %1"), "spatial.left": qsTr("%1 à gauche"),
-            "spatial.right": qsTr("%1 à droite"), "spatial.hibernate": qsTr("Mettre %1 en hibernation")
-        }
-        if (titles[kind] !== undefined)
-            return titles[kind].arg(value)
-        const fixed = {
-            "folder.open": qsTr("Ouvrir le dossier"), "volume.up": qsTr("Monter le volume"),
-            "volume.down": qsTr("Baisser le volume"), "mute.on": qsTr("Couper le son"),
-            "mute.off": qsTr("Remettre le son"), "brightness.up": qsTr("Augmenter la luminosité"),
-            "brightness.down": qsTr("Baisser la luminosité"), "wifi.on": qsTr("Activer le Wi-Fi"),
-            "wifi.off": qsTr("Désactiver le Wi-Fi"), "bluetooth.on": qsTr("Activer le Bluetooth"),
-            "bluetooth.off": qsTr("Désactiver le Bluetooth"), "theme.dark": qsTr("Passer en mode sombre"),
-            "theme.light": qsTr("Passer en mode clair"), "dnd.on": qsTr("Activer le mode calme"),
-            "dnd.off": qsTr("Désactiver le mode calme"), "session.lock": qsTr("Verrouiller l’écran"),
-            "session.suspend": qsTr("Mettre en veille"), "session.reboot": qsTr("Redémarrer"),
-            "session.poweroff": qsTr("Éteindre"), "workspace.prepare": qsTr("Préparer mon espace de travail"),
-            "reminder": qsTr("Créer un rappel"), "reminder.list": qsTr("Voir mes rappels"),
-            "reminder.cancel": qsTr("Annuler le rappel"),
-            "disk.eject": qsTr("Éjecter la clé"), "torrents.pause": qsTr("Mettre les téléchargements en pause"),
-            "torrents.resume": qsTr("Reprendre les téléchargements"),
-            "app.closeall": qsTr("Tout fermer"), "web.back": qsTr("Page précédente"),
-            "web.forward": qsTr("Page suivante"), "web.reload": qsTr("Actualiser la page"), "web.close": qsTr("Fermer la page"), "spatial.on": qsTr("Activer Nashi Spatial"), "spatial.off": qsTr("Désactiver Nashi Spatial"),
-            "spatial.coexist": qsTr("Afficher les applications ensemble"),
-            "spatial.lock": qsTr("Verrouiller la disposition"),
-            "spatial.unlock": qsTr("Déverrouiller la disposition")
-        }
-        return fixed[kind] ?? ""
-    }
-
-    // Minuscules sans accents : « éteindre » trouve « Eteindre »
-    function simplify(text) {
-        return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    }
-
-    // Chaque mot tapé doit commencer un mot du titre ou des mots-clés
-    function matchActions(text) {
-        const words = simplify(text).split(/\s+/).filter(word => word.length > 0)
-        if (words.length === 0 || (words.length === 1 && words[0].length < 2))
-            return []
-        return systemActions.filter(action => {
-            if (!action.available)
-                return false
-            const haystack = simplify(action.title + " " + action.keywords).split(/[\s’'-]+/)
-            return words.every(word => haystack.some(candidate => candidate.startsWith(word)))
-        }).slice(0, 5)
     }
 
     function runAction(action) {

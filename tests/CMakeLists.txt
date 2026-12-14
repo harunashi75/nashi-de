@@ -168,6 +168,13 @@ target_link_libraries(tst_editor PRIVATE nashi-editor-core Qt6::Test)
 add_test(NAME editor COMMAND tst_editor)
 set_tests_properties(editor PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
+add_executable(tst_linewords tst_linewords.cpp
+    ${PROJECT_SOURCE_DIR}/src/linewords.cpp
+    ${PROJECT_SOURCE_DIR}/src/linewords.h)
+target_include_directories(tst_linewords PRIVATE ${PROJECT_SOURCE_DIR}/src)
+target_link_libraries(tst_linewords PRIVATE Qt6::Core Qt6::Test)
+add_test(NAME linewords COMMAND tst_linewords)
+
 add_executable(tst_launchersearch tst_launchersearch.cpp)
 target_link_libraries(tst_launchersearch PRIVATE nashi-logic Qt6::Test)
 add_test(NAME launchersearch COMMAND tst_launchersearch)

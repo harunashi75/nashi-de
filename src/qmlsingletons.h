@@ -38,6 +38,7 @@
 #include "controls/wifinetworks.h"
 #include "controls/workspacecontrol.h"
 #include "launchersearch.h"
+#include "linewords.h"
 #include "managers/clipboardhistory.h"
 #include "managers/notificationmanager.h"
 #include "services/screenorder.h"
@@ -46,6 +47,15 @@
 #include "taskmanager.h"
 
 #include <QtQml/qqmlregistration.h>
+
+// Sans état : Qt crée lui-même l'instance
+struct LineWordsForeign
+{
+    Q_GADGET
+    QML_FOREIGN(LineWords)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(LineWords)
+};
 
 struct IntentEngineSingleton : QmlSingleton<IntentEngine>
 {

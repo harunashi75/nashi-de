@@ -7,6 +7,7 @@
 
 #include "nashicore.h"
 #include "intentengine.h"
+#include "linewords.h"
 #include "qmlsingleton.h"
 
 #include <QAbstractListModel>
@@ -287,6 +288,15 @@ private:
     QList<App> m_all;
     QList<App> m_shown;
     QString m_search;
+};
+
+// La vraie LineWords
+struct LineWordsForeign
+{
+    Q_GADGET
+    QML_FOREIGN(LineWords)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(LineWords)
 };
 
 // Les vrais IntentEngine et NashiCore, créés par la mise en place du test

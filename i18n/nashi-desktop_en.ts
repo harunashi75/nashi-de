@@ -437,47 +437,6 @@
         <translation>About</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="229"/>
-        <location filename="../ui/AskBar.qml" line="231"/>
-        <source>Ouvrir %1</source>
-        <translation>Open %1</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="229"/>
-        <source>Fermer %1</source>
-        <translation>Close %1</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="229"/>
-        <source>Ouvrir le fichier %1</source>
-        <translation>Open file %1</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="231"/>
-        <source>Créer la note « %1 »</source>
-        <translation>Create the note “%1”</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="231"/>
-        <source>Ajouter le rendez-vous « %1 »</source>
-        <translation>Add the appointment “%1”</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="253"/>
-        <source>Éjecter la clé</source>
-        <translation>Eject the drive</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="253"/>
-        <source>Mettre les téléchargements en pause</source>
-        <translation>Pause downloads</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="254"/>
-        <source>Reprendre les téléchargements</source>
-        <translation>Resume downloads</translation>
-    </message>
-    <message>
         <location filename="../ui/AskBar.qml" line="291"/>
         <source>arrière-plan</source>
         <translation>background</translation>
@@ -619,11 +578,6 @@
         <translation type="vanished">lock</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="230"/>
-        <source>Chercher « %1 »</source>
-        <translation>Search for “%1”</translation>
-    </message>
-    <message>
         <source>Danser</source>
         <translation type="vanished">Dance</translation>
     </message>
@@ -664,73 +618,8 @@
         <translation type="vanished">Roll a die</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="231"/>
-        <source>Volume à %1 %</source>
-        <translation>Volume to %1%</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="232"/>
-        <source>Luminosité à %1 %</source>
-        <translation>Brightness to %1%</translation>
-    </message>
-    <message>
         <source>Aller à l’espace %1</source>
         <translation type="vanished">Go to space %1</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="241"/>
-        <source>Ouvrir le dossier</source>
-        <translation>Open the folder</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="241"/>
-        <source>Monter le volume</source>
-        <translation>Turn the volume up</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="242"/>
-        <source>Baisser le volume</source>
-        <translation>Turn the volume down</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="242"/>
-        <source>Couper le son</source>
-        <translation>Mute</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="243"/>
-        <source>Remettre le son</source>
-        <translation>Unmute</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="243"/>
-        <source>Augmenter la luminosité</source>
-        <translation>Increase brightness</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="244"/>
-        <source>Baisser la luminosité</source>
-        <translation>Lower brightness</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="250"/>
-        <source>Préparer mon espace de travail</source>
-        <translation>Set up my workspace</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="251"/>
-        <source>Créer un rappel</source>
-        <translation>Create a reminder</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="251"/>
-        <source>Voir mes rappels</source>
-        <translation>Show my reminders</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="252"/>
-        <source>Annuler le rappel</source>
-        <translation>Cancel the reminder</translation>
     </message>
     <message>
         <source>Demande</source>
@@ -803,16 +692,6 @@
     <message>
         <source>Pas de Wi-Fi sur cet ordinateur</source>
         <translation type="vanished">No Wi-Fi on this computer</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="245"/>
-        <source>Désactiver le Wi-Fi</source>
-        <translation>Turn off Wi-Fi</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="244"/>
-        <source>Activer le Wi-Fi</source>
-        <translation>Turn on Wi-Fi</translation>
     </message>
     <message>
         <source>Connecté</source>
@@ -1001,91 +880,6 @@
         <translation type="vanished">Pin to dock</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="233"/>
-        <source>Agrandir %1</source>
-        <translation>Maximize %1</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="233"/>
-        <source>Réduire %1</source>
-        <translation>Minimize %1</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="234"/>
-        <source>Ramener %1</source>
-        <translation>Bring back %1</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="234"/>
-        <source>Donner plus de place à %1</source>
-        <translation>Give %1 more room</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="235"/>
-        <source>Donner moins de place à %1</source>
-        <translation>Give %1 less room</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="235"/>
-        <source>%1 à gauche</source>
-        <translation>%1 on the left</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="236"/>
-        <source>%1 à droite</source>
-        <translation>%1 on the right</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="236"/>
-        <source>Mettre %1 en hibernation</source>
-        <translation>Hibernate %1</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="257"/>
-        <source>Afficher les applications ensemble</source>
-        <translation>Show apps together</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="258"/>
-        <source>Verrouiller la disposition</source>
-        <translation>Lock the layout</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="259"/>
-        <source>Déverrouiller la disposition</source>
-        <translation>Unlock the layout</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="256"/>
-        <source>Activer Nashi Spatial</source>
-        <translation>Turn on Nashi Spatial</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="256"/>
-        <source>Désactiver Nashi Spatial</source>
-        <translation>Turn off Nashi Spatial</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="230"/>
-        <source>Ouvrir %1 dans le terminal</source>
-        <translation>Open %1 in the terminal</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="230"/>
-        <source>Arrêter les processus de %1</source>
-        <translation>Stop the processes of %1</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="255"/>
-        <source>Tout fermer</source>
-        <translation>Close everything</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="231"/>
-        <source>Chercher « %1 » sur le web</source>
-        <translation>Search the web for “%1”</translation>
-    </message>
-    <message>
         <location filename="../ui/AskBar.qml" line="122"/>
         <source>Tout marquer comme lu</source>
         <translation>Mark all as read</translation>
@@ -1150,26 +944,6 @@
         <location filename="../ui/AskBar.qml" line="200"/>
         <source>Ce qui a été copié</source>
         <translation>What was copied</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="255"/>
-        <source>Page précédente</source>
-        <translation>Previous page</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="256"/>
-        <source>Page suivante</source>
-        <translation>Next page</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="256"/>
-        <source>Actualiser la page</source>
-        <translation>Reload the page</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="256"/>
-        <source>Fermer la page</source>
-        <translation>Close the page</translation>
     </message>
 </context>
 <context>
@@ -3789,6 +3563,295 @@
     <message>
         <source>Épingler au dock</source>
         <translation type="vanished">Pin to dock</translation>
+    </message>
+</context>
+<context>
+    <name>LineWords</name>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Ouvrir %1</source>
+        <translation>Open %1</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Fermer %1</source>
+        <translation>Close %1</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Ouvrir le fichier %1</source>
+        <translation>Open file %1</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Chercher « %1 »</source>
+        <translation>Search for “%1”</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Ouvrir %1 dans le terminal</source>
+        <translation>Open %1 in the terminal</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Arrêter les processus de %1</source>
+        <translation>Stop the processes of %1</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Créer la note « %1 »</source>
+        <translation>Create the note “%1”</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Ajouter le rendez-vous « %1 »</source>
+        <translation>Add the appointment “%1”</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Chercher « %1 » sur le web</source>
+        <translation>Search the web for “%1”</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Volume à %1 %</source>
+        <translation>Volume to %1%</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Luminosité à %1 %</source>
+        <translation>Brightness to %1%</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Agrandir %1</source>
+        <translation>Maximize %1</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Réduire %1</source>
+        <translation>Minimize %1</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Ramener %1</source>
+        <translation>Bring back %1</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Donner plus de place à %1</source>
+        <translation>Give %1 more room</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Donner moins de place à %1</source>
+        <translation>Give %1 less room</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>%1 à gauche</source>
+        <translation>%1 on the left</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>%1 à droite</source>
+        <translation>%1 on the right</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Mettre %1 en hibernation</source>
+        <translation>Hibernate %1</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Ouvrir le dossier</source>
+        <translation>Open the folder</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Monter le volume</source>
+        <translation>Turn the volume up</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Baisser le volume</source>
+        <translation>Turn the volume down</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Couper le son</source>
+        <translation>Mute</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Remettre le son</source>
+        <translation>Unmute</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Augmenter la luminosité</source>
+        <translation>Increase brightness</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Baisser la luminosité</source>
+        <translation>Lower brightness</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Activer le Wi-Fi</source>
+        <translation>Turn on Wi-Fi</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Désactiver le Wi-Fi</source>
+        <translation>Turn off Wi-Fi</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Activer le Bluetooth</source>
+        <translation>Turn on Bluetooth</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Désactiver le Bluetooth</source>
+        <translation>Turn off Bluetooth</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Passer en mode sombre</source>
+        <translation>Switch to dark mode</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Passer en mode clair</source>
+        <translation>Switch to light mode</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Activer le mode calme</source>
+        <translation>Turn on quiet mode</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Désactiver le mode calme</source>
+        <translation>Turn off quiet mode</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Verrouiller l’écran</source>
+        <translation>Lock screen</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Mettre en veille</source>
+        <translation>Sleep</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Redémarrer</source>
+        <translation>Restart</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Éteindre</source>
+        <translation>Shut down</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Préparer mon espace de travail</source>
+        <translation>Set up my workspace</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Créer un rappel</source>
+        <translation>Create a reminder</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Voir mes rappels</source>
+        <translation>Show my reminders</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Annuler le rappel</source>
+        <translation>Cancel the reminder</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Éjecter la clé</source>
+        <translation>Eject the drive</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Mettre les téléchargements en pause</source>
+        <translation>Pause downloads</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Reprendre les téléchargements</source>
+        <translation>Resume downloads</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Tout fermer</source>
+        <translation>Close everything</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Page précédente</source>
+        <translation>Previous page</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Page suivante</source>
+        <translation>Next page</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Actualiser la page</source>
+        <translation>Reload the page</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Fermer la page</source>
+        <translation>Close the page</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Activer Nashi Spatial</source>
+        <translation>Turn on Nashi Spatial</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Désactiver Nashi Spatial</source>
+        <translation>Turn off Nashi Spatial</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Afficher les applications ensemble</source>
+        <translation>Show apps together</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Verrouiller la disposition</source>
+        <translation>Lock the layout</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="1"/>
+        <source>Déverrouiller la disposition</source>
+        <translation>Unlock the layout</translation>
     </message>
 </context>
 <context>

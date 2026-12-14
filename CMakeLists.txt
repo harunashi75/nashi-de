@@ -132,6 +132,8 @@ add_library(nashi-logic STATIC
     # Recherche du lanceur : calculs et fichiers
     src/launchersearch.h
     src/launchersearch.cpp
+    src/linewords.h
+    src/linewords.cpp
 
     # Écran principal et ordre des écrans du shell
     src/services/screenorderlogic.h

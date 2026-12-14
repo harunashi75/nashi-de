@@ -83,6 +83,20 @@ Item {
             compare(closed.count, 0)
         }
 
+        // La ligne vide propose un exemple, qui laisse la place à la saisie
+        // et ne change pas derrière une autre fenêtre
+        function test_empty_line_suggests() {
+            verify(bar.hinting)
+            compare(bar.example, 0)
+            bar.nextExample()
+            compare(bar.example, 1)
+            for (let i = 1; i < bar.examples.length; ++i)
+                bar.nextExample()
+            compare(bar.example, 0)
+            write("vol")
+            verify(!bar.hinting)
+        }
+
         function test_core_answers_and_runs_a_request() {
             write("volume 30")
             verify(bar.panelShown)

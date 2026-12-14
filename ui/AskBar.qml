@@ -637,6 +637,35 @@ Item {
     }
 
     // ============================================================
+    // Des exemples, pour découvrir ce qu'on peut demander
+    // ============================================================
+
+    // Chacun doit être compris dans les deux langues (tst_intents les relit
+    // dans les traductions, grâce à « suggestion »)
+    readonly property var examples: [
+        qsTr("volume 30", "suggestion"),
+        qsTr("note : acheter du café", "suggestion"),
+        qsTr("12 × 4,5", "suggestion"),
+        qsTr("qu’est-ce que je faisais hier", "suggestion"),
+        qsTr("capture", "suggestion"),
+        qsTr("ajoute un rendez-vous demain à 14h dentiste", "suggestion"),
+        qsTr("la machine", "suggestion"),
+        qsTr("presse-papiers", "suggestion"),
+        qsTr("passe en mode sombre", "suggestion"),
+        qsTr("cherche des recettes sur le web", "suggestion"),
+        qsTr("apps", "suggestion")
+    ]
+    property int example: 0
+    // Au repos, ou quand la ligne a le clavier. Pas pendant qu'on travaille
+    // dans une autre fenêtre : rien ne doit bouger au coin de l'œil
+    readonly property bool hinting: !searching && searchInput.text === "" && passwordFor === ""
+        && (searchInput.activeFocus || !overWindows)
+
+    function nextExample() {
+        example = (example + 1) % examples.length
+    }
+
+    // ============================================================
     // La ligne
     // ============================================================
 
@@ -736,13 +765,37 @@ Item {
                 ? qsTr("Mot de passe de « %1 »").arg(launcherRoot.passwordFor) : qsTr("Que veux-tu faire ?")
 
             Text {
+                id: placeholder
+
                 anchors.fill: parent
-                visible: searchInput.text === "" && (searchInput.activeFocus || launcherRoot.passwordFor !== "")
+                visible: launcherRoot.hinting
+                    || (launcherRoot.passwordFor !== "" && searchInput.text === "")
                 elide: Text.ElideRight
+                textFormat: Text.PlainText
                 text: launcherRoot.passwordFor !== ""
-                    ? qsTr("Mot de passe de « %1 »").arg(launcherRoot.passwordFor) : qsTr("Demande…")
+                    ? qsTr("Mot de passe de « %1 »").arg(launcherRoot.passwordFor)
+                    : qsTr("« %1 »").arg(launcherRoot.examples[launcherRoot.example])
                 color: Calme.faint
                 font: searchInput.font
+
+                Timer {
+                    interval: 8000
+                    repeat: true
+                    running: launcherRoot.hinting && launcherRoot.visible
+                    onTriggered: change.restart()
+                    // Effacée en plein fondu, la suggestion revient entière
+                    onRunningChanged: if (!running) {
+                        change.stop()
+                        placeholder.opacity = 1
+                    }
+                }
+                SequentialAnimation {
+                    id: change
+
+                    NumberAnimation { target: placeholder; property: "opacity"; to: 0; duration: Calme.slow }
+                    ScriptAction { script: launcherRoot.nextExample() }
+                    NumberAnimation { target: placeholder; property: "opacity"; to: 1; duration: Calme.slow }
+                }
             }
 
             onTextChanged: {

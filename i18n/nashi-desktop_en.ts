@@ -507,9 +507,75 @@
         <translation>Password for “%1”</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="695"/>
-        <source>Demande…</source>
-        <translation>Ask…</translation>
+        <location filename="../ui/AskBar.qml" line="646"/>
+        <source>volume 30</source>
+        <comment>suggestion</comment>
+        <translation>volume 30</translation>
+    </message>
+    <message>
+        <location filename="../ui/AskBar.qml" line="647"/>
+        <source>note : acheter du café</source>
+        <comment>suggestion</comment>
+        <translation>note: buy coffee</translation>
+    </message>
+    <message>
+        <location filename="../ui/AskBar.qml" line="648"/>
+        <source>12 × 4,5</source>
+        <comment>suggestion</comment>
+        <translation>12 × 4.5</translation>
+    </message>
+    <message>
+        <location filename="../ui/AskBar.qml" line="649"/>
+        <source>qu’est-ce que je faisais hier</source>
+        <comment>suggestion</comment>
+        <translation>what was I doing yesterday</translation>
+    </message>
+    <message>
+        <location filename="../ui/AskBar.qml" line="650"/>
+        <source>capture</source>
+        <comment>suggestion</comment>
+        <translation>capture</translation>
+    </message>
+    <message>
+        <location filename="../ui/AskBar.qml" line="651"/>
+        <source>ajoute un rendez-vous demain à 14h dentiste</source>
+        <comment>suggestion</comment>
+        <translation>add an appointment tomorrow at 2pm dentist</translation>
+    </message>
+    <message>
+        <location filename="../ui/AskBar.qml" line="652"/>
+        <source>la machine</source>
+        <comment>suggestion</comment>
+        <translation>the machine</translation>
+    </message>
+    <message>
+        <location filename="../ui/AskBar.qml" line="653"/>
+        <source>presse-papiers</source>
+        <comment>suggestion</comment>
+        <translation>clipboard</translation>
+    </message>
+    <message>
+        <location filename="../ui/AskBar.qml" line="654"/>
+        <source>passe en mode sombre</source>
+        <comment>suggestion</comment>
+        <translation>switch to dark mode</translation>
+    </message>
+    <message>
+        <location filename="../ui/AskBar.qml" line="655"/>
+        <source>cherche des recettes sur le web</source>
+        <comment>suggestion</comment>
+        <translation>search the web for recipes</translation>
+    </message>
+    <message>
+        <location filename="../ui/AskBar.qml" line="656"/>
+        <source>apps</source>
+        <comment>suggestion</comment>
+        <translation>apps</translation>
+    </message>
+    <message>
+        <location filename="../ui/AskBar.qml" line="777"/>
+        <source>« %1 »</source>
+        <translation>“%1”</translation>
     </message>
     <message>
         <location filename="../ui/AskBar.qml" line="802"/>

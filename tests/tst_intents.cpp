@@ -2,7 +2,9 @@
 
 #include "intentengine.h"
 
+#include <QFile>
 #include <QTest>
+#include <QXmlStreamReader>
 
 using namespace Qt::StringLiterals;
 
@@ -22,6 +24,41 @@ class TestIntents : public QObject
     }
 
 private slots:
+    // Les exemples pâles de la ligne : chacun doit être compris, dans les
+    // deux langues (le calcul, « presse-papiers » et « apps » sont traités
+    // par la ligne elle-même)
+    void suggestions_of_the_line()
+    {
+        QFile file(QStringLiteral(NASHI_SOURCE_DIR "/i18n/nashi-desktop_en.ts"));
+        QVERIFY(file.open(QIODevice::ReadOnly));
+        const QStringList ownWords { u"12 × 4,5"_s, u"12 × 4.5"_s, u"presse-papiers"_s,
+                                     u"clipboard"_s, u"apps"_s };
+        QXmlStreamReader xml(&file);
+        QString source, comment;
+        int checked = 0;
+        while (!xml.atEnd()) {
+            if (!xml.readNextStartElement())
+                continue;
+            if (xml.name() == u"source") {
+                source = xml.readElementText();
+                comment.clear();
+            } else if (xml.name() == u"comment") {
+                comment = xml.readElementText();
+            } else if (xml.name() == u"translation" && comment == u"suggestion") {
+                for (const QString &phrase : { source, xml.readElementText() }) {
+                    QVERIFY2(!phrase.isEmpty(), qPrintable(source));
+                    if (!ownWords.contains(phrase))
+                        QVERIFY2(!analyze(phrase).isEmpty() || m_engine.understands(phrase),
+                                 qPrintable(phrase));
+                }
+                comment.clear();
+                ++checked;
+            }
+        }
+        QVERIFY(!xml.hasError());
+        QCOMPARE(checked, 11);
+    }
+
     // Ce que la barre « Demande » reconnaît pendant la frappe
     void parses_data()
     {

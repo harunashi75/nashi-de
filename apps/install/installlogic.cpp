@@ -56,6 +56,21 @@ void sortByLabel(QVariantList &choices)
     });
 }
 
+// Les langues traduites en tête : la variante principale de chacune, puis
+// les autres ; le reste du monde ensuite
+int localeRank(const QString &id)
+{
+    if (id == u"fr_FR.UTF-8")
+        return 0;
+    if (id == u"en_US.UTF-8")
+        return 1;
+    if (id.startsWith(u"fr_"))
+        return 2;
+    if (id.startsWith(u"en_"))
+        return 3;
+    return 4;
+}
+
 }
 
 QVariantList parseDisks(const QByteArray &lsblkJson, const QString &liveSource)
@@ -116,16 +131,25 @@ QVariantList parseSupportedLocales(const QByteArray &supported)
         // « C » et « POSIX » ne sont pas des langues à proposer
         if (locale.language() == QLocale::C && (name == u"C"_s || name == u"POSIX"_s))
             continue;
+        // Sans nom lisible (« bhb_IN »), rien à proposer
         QString label = locale.nativeLanguageName();
         if (label.isEmpty() || locale.language() == QLocale::C)
-            label = name;
-        else if (name.contains(u'_'))
-            label = u"%1 (%2)"_s.arg(label, locale.nativeTerritoryName());
+            continue;
+        // Le pays seulement si Qt connaît bien celui demandé : pour yi_US,
+        // il se rabat sur l'Ukraine
+        const QString territory = locale.nativeTerritoryName();
+        const QString asked = name.section(u'_', 1).section(u'@', 0, 0);
+        if (!asked.isEmpty() && !territory.isEmpty() && locale.name().section(u'_', 1) == asked)
+            label = u"%1 (%2)"_s.arg(label, territory);
         if (name.contains(u'@'))
             label += u" — %1"_s.arg(name.section(u'@', 1));
         locales.append(QVariantMap { { u"id"_s, id }, { u"label"_s, label } });
     }
     sortByLabel(locales);
+    std::stable_sort(locales.begin(), locales.end(), [](const QVariant &a, const QVariant &b) {
+        return localeRank(a.toMap().value(u"id"_s).toString())
+            < localeRank(b.toMap().value(u"id"_s).toString());
+    });
     return locales;
 }
 

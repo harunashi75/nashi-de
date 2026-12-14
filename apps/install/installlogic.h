@@ -23,8 +23,9 @@ inline constexpr qint64 MinimumDiskBytes = 20LL * 1024 * 1024 * 1024;
 QVariantList parseDisks(const QByteArray &lsblkJson, const QString &liveSource);
 
 // Langues proposées d'après /usr/share/i18n/SUPPORTED : locales UTF-8
-// seulement, { id: "fr_CA.UTF-8", label: "français (Canada)" }, triées
-// par libellé
+// seulement, { id: "fr_CA.UTF-8", label: "français (Canada)" }. Les
+// langues traduites (français, anglais) d'abord, puis les autres par
+// libellé ; celles que Qt ne sait pas nommer sont écartées
 QVariantList parseSupportedLocales(const QByteArray &supported);
 
 // Problème du nom d'utilisateur, vide s'il convient. `taken` : noms déjà

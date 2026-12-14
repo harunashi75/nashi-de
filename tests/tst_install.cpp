@@ -86,20 +86,26 @@ private slots:
 
     void locales()
     {
-        const QByteArray supported = "fr_CA.UTF-8 UTF-8\n"
-                                     "fr_CA ISO-8859-1\n"
+        const QByteArray supported = "af_ZA.UTF-8 UTF-8\n"
+                                     "bhb_IN.UTF-8 UTF-8\n"
+                                     "en_AU.UTF-8 UTF-8\n"
                                      "en_US.UTF-8 UTF-8\n"
+                                     "fr_CA.UTF-8 UTF-8\n"
+                                     "fr_CA ISO-8859-1\n"
+                                     "fr_FR.UTF-8 UTF-8\n"
                                      "fr_CA.UTF-8 UTF-8\n"
                                      "de_DE@euro ISO-8859-15\n"
                                      "C.UTF-8 UTF-8\n"
                                      "\n";
         const QVariantList locales = InstallLogic::parseSupportedLocales(supported);
-        QCOMPARE(locales.size(), 2);
-        // Triées par libellé : « American English » avant « français »
-        QCOMPARE(locales.at(0).toMap().value(u"id"_s).toString(), u"en_US.UTF-8"_s);
-        const QVariantMap french = locales.at(1).toMap();
-        QCOMPARE(french.value(u"id"_s).toString(), u"fr_CA.UTF-8"_s);
-        QCOMPARE(french.value(u"label"_s).toString(), u"français canadien (Canada)"_s);
+        QStringList ids;
+        for (const QVariant &entry : locales)
+            ids.append(entry.toMap().value(u"id"_s).toString());
+        // Les langues traduites d'abord ; « bhb_IN », sans nom, est écartée
+        QCOMPARE(ids, QStringList({ u"fr_FR.UTF-8"_s, u"en_US.UTF-8"_s, u"fr_CA.UTF-8"_s,
+                                    u"en_AU.UTF-8"_s, u"af_ZA.UTF-8"_s }));
+        QCOMPARE(locales.at(2).toMap().value(u"label"_s).toString(),
+                 u"français canadien (Canada)"_s);
     }
 
     void usernames_data()

@@ -24,7 +24,7 @@ réglée et vérifiée est cochée avec sa date.
       « Demande » presque illisible (`ui/AskBar.qml`).
 - [x] (2026-12-14) **Titres en double** : « Réglages » dans l'en-tête et en grand titre,
       « Documents — Lieux » et « Lieux › Documents », de même dans l'Agenda.
-- [ ] **Langues de l'installateur** : longue liste avec des codes bruts
+- [x] (2026-12-14) **Langues de l'installateur** : longue liste avec des codes bruts
       (`bhb_IN`). Mettre en tête les langues traduites (français, anglais) et
       écarter les entrées sans nom lisible (`apps/install/installlogic.cpp`).
 - [ ] **Captures du README**, à refaire après les finitions ci-dessus.

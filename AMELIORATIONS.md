@@ -27,7 +27,7 @@ réglée et vérifiée est cochée avec sa date.
 - [x] (2026-12-14) **Langues de l'installateur** : longue liste avec des codes bruts
       (`bhb_IN`). Mettre en tête les langues traduites (français, anglais) et
       écarter les entrées sans nom lisible (`apps/install/installlogic.cpp`).
-- [ ] **Captures du README**, à refaire après les finitions ci-dessus.
+- [x] (2026-12-14) **Captures du README**, à refaire après les finitions ci-dessus.
 
 ## Étape 3 — Usage au quotidien
 

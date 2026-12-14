@@ -34,7 +34,7 @@ NashiCore::NashiCore(const IntentEngine *engine, QObject *parent)
         return QVariantList { QVariantMap {
             { u"glyph"_s, u"action-run"_s },
             { u"title"_s, any ? tr("Annuler : %1").arg(lastUndoable()) : tr("Rien à annuler") },
-            { u"subtitle"_s, tr("Demande") },
+            { u"subtitle"_s, QString() },
             { u"kind"_s, any ? u"undo"_s : QString() },
             { u"value"_s, QString() },
             { u"ui"_s, QString() },

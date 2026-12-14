@@ -209,6 +209,7 @@ Window {
             : 0
         maximumHeight: askWindow.height - (askWindow.autoHide ? askWindow.bottomOffset : 0)
 
+        overWindows: askWindow.windowed
         unread: NotificationManager.unreadCount
         notifications: NotificationManager.notifications.filter(n => !n.read)
         pleased: askWindow.pleased

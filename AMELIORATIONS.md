@@ -20,7 +20,7 @@ réglée et vérifiée est cochée avec sa date.
 
 ## Étape 2 — Finitions visuelles
 
-- [ ] **Réponse de la ligne** : boîte plus lourde que le reste, étiquette
+- [x] (2026-12-14) **Réponse de la ligne** : boîte plus lourde que le reste, étiquette
       « Demande » presque illisible (`ui/AskBar.qml`).
 - [ ] **Titres en double** : « Réglages » dans l'en-tête et en grand titre,
       « Documents — Lieux » et « Lieux › Documents », de même dans l'Agenda.

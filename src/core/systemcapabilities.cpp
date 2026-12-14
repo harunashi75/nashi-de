@@ -511,14 +511,14 @@ QVariantList SystemCapabilities::answerAudio(const Intent &intent) const
 {
     if (intent.kind != "volume"_L1)
         return {};
-    return { row(u"action-run"_s, tr("Mettre le volume à %1 %").arg(intent.value), tr("Demande"), intent.kind, intent.value) };
+    return { row(u"action-run"_s, tr("Mettre le volume à %1 %").arg(intent.value), QString(), intent.kind, intent.value) };
 }
 
 QVariantList SystemCapabilities::answerDisplay(const Intent &intent) const
 {
     if (intent.kind != "brightness"_L1)
         return {};
-    return { row(u"action-run"_s, tr("Mettre la luminosité à %1 %").arg(intent.value), tr("Demande"), intent.kind, intent.value) };
+    return { row(u"action-run"_s, tr("Mettre la luminosité à %1 %").arg(intent.value), QString(), intent.kind, intent.value) };
 }
 
 QVariantList SystemCapabilities::answerTheme(const Intent &intent) const
@@ -530,7 +530,7 @@ QVariantList SystemCapabilities::answerTheme(const Intent &intent) const
         { u"sky"_s, tr("Ciel") }, { u"sun"_s, tr("Soleil") },
     };
     return { row(u"action-run"_s, tr("Changer l’accent : %1").arg(names.value(intent.value, intent.value)),
-                 tr("Demande"), intent.kind, intent.value) };
+                 QString(), intent.kind, intent.value) };
 }
 
 QVariantList SystemCapabilities::answerClock(const Intent &) const

@@ -28,6 +28,11 @@ Item {
     readonly property bool menuOpen: false
     readonly property alias barItem: bar
     property int maximumHeight: 560
+    // Des fenêtres sont derrière : la réponse a besoin d'un fond
+    property bool overWindows: false
+    // Sinon, et tant qu'elle reste courte, du texte nu au-dessus du trait
+    // (maquette). Une longue liste passerait sur l'heure : elle garde le fond
+    readonly property bool bare: !overWindows && panel.height <= 240
     property var sections: []
     readonly property bool searching: searchInput.text.trim() !== ""
     // Résultats d'applications branchés seulement pendant une recherche :
@@ -552,7 +557,8 @@ Item {
             textFormat: Text.PlainText
             elide: Text.ElideMiddle
             text: row.active ? "✓  " + row.subtitle : row.subtitle
-            color: row.active ? Calme.light : Calme.faint
+            // Sans fond, l'Aura est derrière : le gris pâle s'y perdrait
+            color: row.active ? Calme.light : launcherRoot.bare ? Calme.soft : Calme.faint
             font { family: Calme.font; pixelSize: 13 }
         }
 
@@ -775,11 +781,12 @@ Item {
     Rectangle {
         id: panel
 
-        anchors { left: parent.left; right: parent.right; bottom: bar.top; bottomMargin: 16 }
+        anchors { left: bar.left; right: bar.right; bottom: bar.top; bottomMargin: launcherRoot.bare ? 4 : 16 }
         height: Math.min(launcherRoot.maximumHeight - bar.height - 16, column.implicitHeight + 28)
         visible: launcherRoot.panelShown
         radius: 12
-        color: Calme.paper
+        color: launcherRoot.bare ? "transparent" : Calme.paper
+        Behavior on color { ColorAnimation { duration: Calme.fast } }
 
         // Les clics dans le panneau ne le ferment pas
         MouseArea {
@@ -789,7 +796,8 @@ Item {
         Flickable {
             id: results
 
-            anchors { fill: parent; margins: 14; leftMargin: 22; rightMargin: 22 }
+            // Le texte commence où commence la saisie
+            anchors { fill: parent; margins: 14; leftMargin: 28; rightMargin: 4 }
             contentWidth: width
             contentHeight: column.implicitHeight
             clip: true

@@ -4,9 +4,17 @@
 <context>
     <name>Main</name>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="205"/>
-        <location filename="../qml/Main.qml" line="291"/>
-        <location filename="../qml/Main.qml" line="470"/>
+        <location filename="../qml/Main.qml" line="174"/>
+        <source>%n événement(s) à ajouter ou mettre à jour.</source>
+        <translation>
+            <numerusform>%n événement à ajouter ou mettre à jour.</numerusform>
+            <numerusform>%n événements à ajouter ou mettre à jour.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/Main.qml" line="255"/>
+        <location filename="../qml/Main.qml" line="341"/>
+        <location filename="../qml/Main.qml" line="520"/>
         <source>%n événement(s)</source>
         <translation>
             <numerusform>%n événement</numerusform>

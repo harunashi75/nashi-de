@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QDate>
 #include <QJsonArray>
 #include <QObject>
 #include <QVariantList>
@@ -28,6 +29,10 @@ public:
     // Crée l'événement (id vide) ou le remplace
     Q_INVOKABLE bool save(const QVariantMap &event);
     Q_INVOKABLE bool remove(const QString &id);
+    // Événements d'un fichier importé, d'identifiant « série:occurrence ».
+    // Ceux d'une série déjà connue sont remplacés (à partir de `from` pour
+    // ceux que le fichier n'a plus) ; la couleur choisie ici est gardée
+    bool importEvents(const QVariantList &events, const QDate &from);
     Q_INVOKABLE void reload();
 
 signals:

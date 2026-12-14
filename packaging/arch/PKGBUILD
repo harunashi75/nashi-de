@@ -15,7 +15,7 @@ license=(GPL-3.0-or-later)
 options=(!debug)
 depends=(
   qt6-base qt6-declarative qt6-svg
-  kconfig kcoreaddons kservice kio kglobalaccel kguiaddons kidletime solid
+  kconfig kcoreaddons kcalendarcore kservice kio kglobalaccel kguiaddons kidletime solid
   libkscreen layer-shell-qt
   kwin kscreenlocker polkit-kde-agent
   cups libarchive libvterm libpulse

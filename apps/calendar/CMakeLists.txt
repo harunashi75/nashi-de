@@ -1,7 +1,7 @@
 # Stockage des événements, partagé avec les tests
-add_library(nashi-calendar-store STATIC eventstore.h eventstore.cpp)
+add_library(nashi-calendar-store STATIC eventstore.h eventstore.cpp icsimport.h icsimport.cpp)
 target_include_directories(nashi-calendar-store PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-target_link_libraries(nashi-calendar-store PUBLIC Qt6::Core Qt6::Gui)
+target_link_libraries(nashi-calendar-store PUBLIC Qt6::Core Qt6::Gui KF6::CalendarCore)
 
 qt_add_executable(nashi-calendar main.cpp)
 

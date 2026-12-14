@@ -10,6 +10,8 @@ NWindow {
     id: window
 
     required property var store
+    required property var importer
+    property url initialFile
 
     // Dates dans la langue du système ; leurs motifs sont traduits
     readonly property var uiLocale: Qt.locale()
@@ -27,7 +29,8 @@ NWindow {
     readonly property var chosenEvents: eventsOn(chosen, store.revision)
     readonly property var agendaDates: store.revision >= 0
         ? store.datesInMonth(key(chosen).slice(0, 7)) : []
-    readonly property bool shortcutsEnabled: !eventDialog.visible
+    readonly property bool shortcutsEnabled: !eventDialog.visible && !importDialog.visible
+        && !fileDialog.visible
 
     function noon(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12) }
     function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12) }
@@ -58,6 +61,12 @@ NWindow {
         chosen = today
     }
 
+    // Lire d'abord, annoncer, puis écrire si l'on valide
+    function importFile(url) {
+        importDialog.found = importer.read(url)
+        importDialog.open()
+    }
+
     function newEvent() { eventDialog.openFor(null, key(chosen)) }
     function editEvent(event) { eventDialog.openFor(event, event.date) }
 
@@ -70,6 +79,8 @@ NWindow {
     minimumWidth: 485
     minimumHeight: 480
     visible: true
+
+    Component.onCompleted: if (initialFile.toString() !== "") importFile(initialFile)
 
     onActiveChanged: {
         if (active) {
@@ -114,6 +125,7 @@ NWindow {
 
         NMenuItem { text: qsTr("+ Nouvel événement"); onTriggered: window.newEvent() }
         NMenuItem { text: qsTr("Aujourd’hui"); onTriggered: window.goToday() }
+        NMenuItem { text: qsTr("Importer un fichier .ics…"); onTriggered: fileDialog.open() }
         NMenuItem { text: qsTr("Vue mensuelle"); checkable: true; checked: window.view === "month"; onTriggered: window.view = "month" }
         NMenuItem { text: qsTr("Vue hebdomadaire"); checkable: true; checked: window.view === "week"; onTriggered: window.view = "week" }
         NMenuItem { text: qsTr("Agenda"); checkable: true; checked: window.view === "agenda"; onTriggered: window.view = "agenda" }
@@ -124,6 +136,43 @@ NWindow {
 
         store: window.store
         onSaved: date => window.chosen = window.fromKey(date)
+    }
+
+    NFileDialog {
+        id: fileDialog
+
+        title: qsTr("Importer un agenda")
+        patterns: ["*.ics"]
+        onChosenUrls: urls => window.importFile(urls[0])
+    }
+
+    NDialog {
+        id: importDialog
+
+        property var found: ({ error: "", count: 0 })
+
+        parent: Overlay.overlay
+        anchors.centerIn: Overlay.overlay
+        width: Math.min(window.width - 28, 400)
+        title: qsTr("Importer un agenda")
+        modal: true
+        standardButtons: found.error ? Dialog.Close : Dialog.Ok | Dialog.Cancel
+
+        // Le premier jour importé devient le jour choisi s'il est à venir
+        onAccepted: {
+            if (window.importer.apply() && found.first > window.key(window.today))
+                window.chosen = window.fromKey(found.first)
+        }
+
+        Text {
+            width: importDialog.availableWidth
+            textFormat: Text.PlainText
+            wrapMode: Text.Wrap
+            color: importDialog.found.error ? Theme.dangerColor : Theme.textColor
+            font.pixelSize: Theme.fontBody
+            text: importDialog.found.error
+                || qsTr("%n événement(s) à ajouter ou mettre à jour.", "", importDialog.found.count)
+        }
     }
 
     component Word: Text {

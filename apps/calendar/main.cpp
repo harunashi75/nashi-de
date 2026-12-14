@@ -1,11 +1,14 @@
 #include "eventstore.h"
+#include "icsimport.h"
 #include "translations.h"
 
+#include <QDir>
 #include <QGuiApplication>
 #include <QIcon>
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
 #include <QStandardPaths>
+#include <QUrl>
 
 #include <QtQml/qqmlextensionplugin.h>
 
@@ -25,8 +28,16 @@ int main(int argc, char *argv[])
     EventStore store(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
         + QStringLiteral("/events.json"));
 
+    IcsImport importer(&store);
+    // « nashi-calendar fichier.ics » : la fenêtre propose de l'importer
+    const QStringList arguments = app.arguments().mid(1);
+    const QUrl file = arguments.isEmpty() ? QUrl()
+        : QUrl::fromUserInput(arguments.first(), QDir::currentPath(), QUrl::AssumeLocalFile);
+
     QQmlApplicationEngine engine;
-    engine.setInitialProperties({ { QStringLiteral("store"), QVariant::fromValue(&store) } });
+    engine.setInitialProperties({ { QStringLiteral("store"), QVariant::fromValue(&store) },
+                                  { QStringLiteral("importer"), QVariant::fromValue(&importer) },
+                                  { QStringLiteral("initialFile"), file } });
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app,
         [&app] { app.exit(EXIT_FAILURE); }, Qt::QueuedConnection);
     engine.loadFromModule("NashiCalendar", "Main");

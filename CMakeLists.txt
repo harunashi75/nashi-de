@@ -27,6 +27,7 @@ find_package(Qt6 REQUIRED COMPONENTS
 
 find_package(KF6Config REQUIRED)
 find_package(KF6CoreAddons REQUIRED)
+find_package(KF6CalendarCore REQUIRED)
 find_package(KF6Service REQUIRED)
 find_package(KF6KIO REQUIRED)
 find_package(KF6GlobalAccel REQUIRED)

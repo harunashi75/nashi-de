@@ -26,7 +26,7 @@ SRC="$(cd "$(dirname "$0")/../.." && pwd)"
 # Liste de DEPENDANCES.md, section « Paquets d'une installation complète »
 COMMON="cmake pkgconf python git base-devel qt6-base qt6-declarative \
 qt6-svg qt6-webengine qt6-multimedia qt6-multimedia-ffmpeg \
-kconfig kcoreaddons kservice kio kio-extras kglobalaccel kguiaddons \
+kconfig kcoreaddons kcalendarcore kservice kio kio-extras kglobalaccel kguiaddons \
 solid kcolorscheme libkscreen layer-shell-qt \
 kwin kscreenlocker polkit-kde-agent xorg-xwayland pipewire pipewire-pulse \
 wireplumber libpulse networkmanager bluez udisks2 accountsservice cups \

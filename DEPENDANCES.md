@@ -20,7 +20,7 @@ KDE Frameworks 6.32.
 | `qt6-base` (≥ 6.5) | Core, Gui, Widgets, DBus, Concurrent, Network |
 | `qt6-declarative` | Quick, QuickControls2, Qml |
 | `qt6-tools` | LinguistTools : compilation des traductions (`lrelease`, `lupdate`) |
-| `kconfig`, `kcoreaddons`, `kservice`, `kio`, `kglobalaccel`, `kguiaddons`, `solid` | KDE Frameworks |
+| `kconfig`, `kcoreaddons`, `kcalendarcore`, `kservice`, `kio`, `kglobalaccel`, `kguiaddons`, `solid` | KDE Frameworks |
 | `libkscreen` | écrans (shell et Réglages › Affichage) |
 | `layer-shell-qt` | surfaces du shell Calme (la ligne, le bord du haut, l'écran de repos, le contrôle éphémère) ; module QML chargé au lancement, cherché par CMake pour qu'un oubli bloque la compilation |
 | `libcups` (paquet `cups` sur Arch) | Réglages › Imprimantes |
@@ -106,7 +106,7 @@ perdant l'énergie et le partage d'écran par le portail KDE.
 
     sudo pacman -S --needed cmake pkgconf python qt6-base qt6-declarative qt6-tools \
         qt6-svg qt6-webengine qt6-multimedia qt6-multimedia-ffmpeg \
-        kconfig kcoreaddons kservice kio kio-extras kglobalaccel kguiaddons \
+        kconfig kcoreaddons kcalendarcore kservice kio kio-extras kglobalaccel kguiaddons \
         solid kcolorscheme libkscreen layer-shell-qt \
         kwin kscreenlocker polkit-kde-agent powerdevil \
         xdg-desktop-portal-kde xorg-xwayland pipewire libpulse \

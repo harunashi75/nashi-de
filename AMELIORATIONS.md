@@ -35,7 +35,8 @@ réglée et vérifiée est cochée avec sa date.
       Une suggestion pâle et changeante dans la ligne vide.
 - [x] (2026-12-14) **Vignettes dans Lieux**, au moins pour les images. Le code existe encore
       (`apps/places/filethumbnail.cpp`), les lignes ne l'affichent plus.
-- [ ] **Agenda** : importer un `.ics` d'abord, CalDAV ensuite.
+- [x] (2026-12-14) **Agenda** : importer un `.ics`.
+- [ ] **Agenda** : CalDAV, ensuite.
 
 ## Étape 4 — Fond technique
 

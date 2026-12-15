@@ -811,11 +811,14 @@ NWindow {
             width: stage.width
             height: stage.height
 
+            // Rentré de 1 px : le noir reste sous le liseré de la fenêtre, sans
+            // frange au bord des coins
             Rectangle {
+                x: 1
                 y: -window.cornerRadius * 2
-                width: parent.width
-                height: parent.height + window.cornerRadius * 2
-                radius: window.cornerRadius
+                width: parent.width - 2
+                height: parent.height + window.cornerRadius * 2 - 1
+                radius: window.cornerRadius - 1
             }
         }
 

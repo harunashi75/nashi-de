@@ -22,6 +22,8 @@ qt_add_qml_module(nashi-kit
         thememanager.cpp
         colorscheme.h
         colorscheme.cpp
+        gtktheme.h
+        gtktheme.cpp
         shellask.h
         openfiles.h
         openfiles.cpp

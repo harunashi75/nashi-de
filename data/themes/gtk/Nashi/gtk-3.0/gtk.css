@@ -1,0 +1,301 @@
+@define-color theme_bg_color #131314;
+@define-color theme_fg_color #ecebe8;
+@define-color theme_base_color #0c0c0d;
+@define-color theme_text_color #ecebe8;
+@define-color theme_selected_bg_color #322f42;
+@define-color theme_selected_fg_color #ecebe8;
+@define-color theme_unfocused_bg_color #131314;
+@define-color theme_unfocused_fg_color #9d9b95;
+@define-color theme_unfocused_base_color #0c0c0d;
+@define-color theme_unfocused_text_color #9d9b95;
+@define-color theme_unfocused_selected_bg_color #322f42;
+@define-color theme_unfocused_selected_fg_color #ecebe8;
+@define-color insensitive_bg_color #131314;
+@define-color insensitive_fg_color #807e79;
+@define-color insensitive_base_color #0c0c0d;
+@define-color theme_hovering_selected_bg_color #322f42;
+@define-color borders #2a2a2b;
+@define-color unfocused_borders #2a2a2b;
+@define-color warning_color #e6b980;
+@define-color error_color #e8928d;
+@define-color success_color #b7a8ff;
+@define-color link_color #b7a8ff;
+@define-color visited_link_color #b7a8ff;
+@define-color content_view_bg #0c0c0d;
+@define-color accent_color #b7a8ff;
+@define-color accent_bg_color #322f42;
+@define-color accent_fg_color #ecebe8;
+@define-color destructive_color #e8928d;
+@define-color destructive_bg_color #e8928d;
+@define-color destructive_fg_color #151417;
+@define-color window_bg_color #131314;
+@define-color window_fg_color #ecebe8;
+@define-color view_bg_color #0c0c0d;
+@define-color view_fg_color #ecebe8;
+@define-color headerbar_bg_color #131314;
+@define-color headerbar_fg_color #9d9b95;
+@define-color headerbar_border_color #2a2a2b;
+@define-color headerbar_backdrop_color #131314;
+@define-color headerbar_shade_color transparent;
+@define-color headerbar_darker_shade_color transparent;
+@define-color card_bg_color #1b1b1c;
+@define-color card_fg_color #ecebe8;
+@define-color card_shade_color transparent;
+@define-color dialog_bg_color #131314;
+@define-color dialog_fg_color #ecebe8;
+@define-color popover_bg_color #131314;
+@define-color popover_fg_color #ecebe8;
+@define-color popover_shade_color transparent;
+@define-color sidebar_bg_color #131314;
+@define-color sidebar_fg_color #ecebe8;
+@define-color sidebar_backdrop_color #131314;
+@define-color sidebar_shade_color transparent;
+@define-color secondary_sidebar_bg_color #131314;
+@define-color secondary_sidebar_fg_color #ecebe8;
+@define-color secondary_sidebar_backdrop_color #131314;
+@define-color secondary_sidebar_shade_color transparent;
+@define-color thumbnail_bg_color #1b1b1c;
+@define-color thumbnail_fg_color #ecebe8;
+@define-color shade_color transparent;
+@define-color scrollbar_outline_color transparent;
+
+/* Nashi, Calme : papier et encre. Généré par data/themes/gtk/generate.py */
+
+* {
+  outline-color: alpha(#b7a8ff, 0.55);
+  outline-style: solid;
+  outline-width: 0;
+  outline-offset: -2px;
+  -gtk-icon-style: symbolic;
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+}
+
+*:focus-visible { outline-width: 1px; }
+
+window, .background, dialog, messagedialog {
+  background-color: @theme_bg_color;
+  color: @theme_fg_color;
+}
+
+window.csd, window.csd decoration, decoration {
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px #2a2a2b;
+  margin: 0;
+}
+
+label { color: inherit; }
+label.dim-label, .dim-label, label.subtitle, .caption { color: #9d9b95; }
+label:disabled, *:disabled { color: @insensitive_fg_color; }
+selection, *:selected, label selection { background-color: @theme_selected_bg_color; color: @theme_selected_fg_color; }
+separator, .sidebar separator { background-color: #2a2a2b; min-width: 1px; min-height: 1px; }
+
+/* Barre de titre : fine, fondue dans la fenêtre */
+headerbar, .titlebar {
+  background: @theme_bg_color;
+  color: #9d9b95;
+  border: none;
+  border-bottom: 1px solid #2a2a2b;
+  box-shadow: none;
+  min-height: 36px;
+  padding: 0 6px;
+}
+headerbar:backdrop, .titlebar:backdrop { color: #807e79; }
+headerbar .title, .titlebar .title { font-weight: normal; color: #9d9b95; }
+headerbar .subtitle { color: #807e79; }
+windowcontrols button, headerbar button.titlebutton, .titlebutton {
+  min-width: 22px; min-height: 22px; padding: 0; margin: 0 2px;
+  background: transparent; border: none; color: #807e79;
+}
+windowcontrols button:hover, headerbar button.titlebutton:hover { color: @theme_fg_color; background: transparent; }
+
+/* Boutons : un trait, pas d'aplat */
+button, .button {
+  background-image: none;
+  background-color: #1b1b1c;
+  color: @theme_fg_color;
+  border: 1px solid #2a2a2b;
+  border-radius: 6px;
+  padding: 4px 12px;
+  min-height: 24px;
+  min-width: 16px;
+  transition: none;
+}
+button:hover { background-color: #232324; border-color: #3d3d3e; }
+button:active, button:checked { background-color: @theme_selected_bg_color; border-color: #3d3d3e; color: @theme_fg_color; }
+button:disabled { color: @insensitive_fg_color; background-color: transparent; }
+button.flat, button.image-button.flat, toolbar button, .toolbar button, headerbar button {
+  background-color: transparent; border-color: transparent;
+}
+button.flat:hover, toolbar button:hover, headerbar button:hover { background-color: rgba(255, 255, 255, 0.06); }
+button.flat:checked, toolbar button:checked, headerbar button:checked { background-color: @theme_selected_bg_color; }
+button.suggested-action, button.default, button.text-button.suggested-action {
+  background-color: transparent; color: @theme_fg_color; border: 1px solid #b7a8ff;
+}
+button.suggested-action:hover, button.default:hover { background-color: alpha(#b7a8ff, 0.14); }
+button.destructive-action { background-color: transparent; color: #e8928d; border: 1px solid alpha(#e8928d, 0.6); }
+button.destructive-action:hover { background-color: alpha(#e8928d, 0.12); }
+button.circular, button.pill { border-radius: 6px; }
+.linked > button { border-radius: 0; }
+.linked > button:first-child { border-radius: 6px 0 0 6px; }
+.linked > button:last-child { border-radius: 0 6px 6px 0; }
+.linked > button:only-child { border-radius: 6px; }
+
+/* Champs */
+entry, spinbutton, .entry, textview text, searchbar entry {
+  background-color: #0c0c0d;
+  color: @theme_text_color;
+  border: 1px solid #2a2a2b;
+  border-radius: 6px;
+  padding: 3px 8px;
+  min-height: 24px;
+  caret-color: #b7a8ff;
+}
+entry:focus, spinbutton:focus-within { border-color: alpha(#b7a8ff, 0.8); }
+entry:disabled { color: @insensitive_fg_color; }
+entry selection, textview selection, text selection { background-color: @theme_selected_bg_color; color: @theme_selected_fg_color; }
+entry placeholder, entry .placeholder { color: #807e79; }
+spinbutton button { border-radius: 0; border: none; background: transparent; }
+textview, textview text { background-color: #0c0c0d; color: @theme_text_color; }
+
+combobox button.combo, dropdown > button, dropdown button.toggle { padding: 2px 10px; }
+combobox arrow, dropdown arrow { color: #9d9b95; }
+
+/* Cases, boutons radio, interrupteurs */
+check, radio {
+  background-color: #0c0c0d;
+  border: 1px solid #3d3d3e;
+  color: #151417;
+  min-width: 14px; min-height: 14px;
+  margin: 2px;
+  box-shadow: none;
+  -gtk-icon-source: none;
+}
+check { border-radius: 3px; }
+radio { border-radius: 9999px; }
+check:hover, radio:hover { border-color: #b7a8ff; }
+check:checked, radio:checked, check:indeterminate {
+  background-color: #b7a8ff;
+  border-color: #b7a8ff;
+  -gtk-icon-source: -gtk-icontheme("object-select-symbolic");
+}
+radio:checked { -gtk-icon-source: -gtk-icontheme("media-record-symbolic"); }
+check:disabled, radio:disabled { background-color: transparent; border-color: #2a2a2b; }
+switch {
+  background-color: #1b1b1c; border: 1px solid #3d3d3e; border-radius: 9999px;
+  min-width: 36px; min-height: 18px; color: transparent;
+}
+switch slider {
+  background-color: #9d9b95; border: none; border-radius: 9999px;
+  min-width: 14px; min-height: 14px; margin: 1px;
+}
+switch:checked { background-color: alpha(#b7a8ff, 0.30); border-color: #b7a8ff; }
+switch:checked slider { background-color: #b7a8ff; }
+
+/* Curseurs et progression : un trait fin */
+scale trough, progressbar trough {
+  background-color: #2a2a2b; border: none; border-radius: 9999px; min-height: 2px; min-width: 2px;
+}
+scale highlight, progressbar progress {
+  background-color: @theme_fg_color; border: none; border-radius: 9999px; min-height: 2px; min-width: 2px;
+}
+scale slider {
+  background-color: @theme_fg_color; border: none; border-radius: 9999px;
+  min-width: 12px; min-height: 12px; margin: -5px;
+}
+scale slider:hover { background-color: #b7a8ff; }
+progressbar { color: #9d9b95; font-size: 0.85em; }
+levelbar block.filled { background-color: @theme_fg_color; border: none; }
+levelbar block.empty { background-color: #2a2a2b; border: none; }
+
+/* Barres de défilement : fines, qui s'effacent */
+scrollbar { background: transparent; border: none; }
+scrollbar slider {
+  background-color: alpha(#9d9b95, 0.45); border-radius: 9999px; border: none;
+  min-width: 5px; min-height: 5px; margin: 2px;
+}
+scrollbar slider:hover { background-color: alpha(#9d9b95, 0.75); }
+scrollbar button { min-width: 0; min-height: 0; padding: 0; background: none; border: none; opacity: 0; }
+scrollbar trough { background: transparent; border: none; }
+scrollbar.overlay-indicator:not(.hovering) slider { min-width: 3px; min-height: 3px; }
+
+/* Listes et arbres : une ligne, un voile quand on la choisit */
+list, listview, columnview, treeview.view, iconview, .view, .content-view, .sidebar {
+  background-color: #0c0c0d;
+  color: @theme_text_color;
+}
+.sidebar, placessidebar, list.navigation-sidebar { background-color: @theme_bg_color; border: none; }
+row, listview > row {
+  background-color: transparent; border-radius: 6px; padding: 2px 4px;
+}
+row:hover, treeview.view:hover { background-color: rgba(255, 255, 255, 0.06); }
+row:selected, row:selected:hover, treeview.view:selected, treeview.view:selected:hover,
+iconview:selected, .view:selected, listview > row:selected, columnview > listview > row:selected {
+  background-color: @theme_selected_bg_color; color: @theme_selected_fg_color;
+}
+treeview.view { border-radius: 0; }
+treeview.view:selected { border-radius: 0; }
+treeview.view header button, columnview > header > button, treeview header button {
+  background: transparent; border: none; border-bottom: 1px solid #2a2a2b; border-radius: 0;
+  color: #9d9b95; font-weight: normal; padding: 4px 8px;
+}
+treeview.view.separator { color: #2a2a2b; }
+treeview.view:hover { border-radius: 0; }
+
+/* Onglets : des mots, un trait sous celui qu'on lit */
+notebook > header { background: transparent; border: none; box-shadow: none; }
+notebook > header > tabs > tab {
+  background: transparent; border: none; border-radius: 0; color: #9d9b95;
+  padding: 4px 12px; min-height: 24px; box-shadow: none;
+}
+notebook > header > tabs > tab:hover { color: @theme_fg_color; }
+notebook > header > tabs > tab:checked { color: @theme_fg_color; box-shadow: inset 0 -1px #b7a8ff; }
+notebook > header.top { border-bottom: 1px solid #2a2a2b; }
+notebook > stack, notebook { background-color: transparent; border: none; }
+
+/* Menus, bulles : papier, un trait, pas d'ombre, des mots */
+menu, .menu, .popup, popover.background {
+  background-color: #131314;
+  color: @theme_fg_color;
+  border: 1px solid #3d3d3e;
+  border-radius: 8px;
+  padding: 4px;
+  box-shadow: none;
+}
+menu, .menu, popover.menu contents { padding: 4px; }
+menuitem, modelbutton, popover.menu modelbutton {
+  background: transparent; border: none; border-radius: 4px; padding: 4px 10px; min-height: 22px; color: @theme_fg_color;
+}
+menuitem:hover, modelbutton:hover, popover.menu modelbutton:hover { background-color: rgba(255, 255, 255, 0.06); }
+menuitem:disabled, modelbutton:disabled { color: @insensitive_fg_color; }
+menuitem separator, menu separator, popover separator { background-color: transparent; min-height: 6px; }
+menubar, .menubar { background-color: @theme_bg_color; color: #9d9b95; border: none; box-shadow: none; }
+menubar > menuitem { padding: 4px 10px; }
+menubar > menuitem:hover { color: @theme_fg_color; background: transparent; }
+menuitem arrow, menuitem check, menuitem radio { color: #9d9b95; }
+
+tooltip, tooltip.background {
+  background-color: #131314; color: @theme_fg_color; border: 1px solid #3d3d3e; border-radius: 6px; box-shadow: none;
+}
+tooltip label { color: @theme_fg_color; }
+
+/* Barres d'outils, d'état, cadres */
+toolbar, .toolbar, actionbar, searchbar, statusbar {
+  background-color: @theme_bg_color; border: none; color: #9d9b95;
+}
+searchbar { border-bottom: 1px solid #2a2a2b; }
+actionbar { border-top: 1px solid #2a2a2b; }
+frame > border, .frame { border: 1px solid #2a2a2b; border-radius: 8px; }
+scrolledwindow viewport, scrolledwindow { border-color: #2a2a2b; }
+paned > separator { background-color: #2a2a2b; min-width: 1px; min-height: 1px; }
+expander arrow { color: #9d9b95; }
+
+/* Messages */
+infobar { background-color: #1b1b1c; border: 1px solid #2a2a2b; border-radius: 8px; color: @theme_fg_color; }
+infobar.error { border-color: alpha(#e8928d, 0.6); }
+infobar.warning { border-color: alpha(#e6b980, 0.6); }
+.error, label.error { color: #e8928d; }
+.warning { color: #e6b980; }
+.success { color: #b7a8ff; }
+.card, .boxed-list, list.boxed-list { background-color: #1b1b1c; border: 1px solid #2a2a2b; border-radius: 8px; box-shadow: none; }

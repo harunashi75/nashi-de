@@ -477,6 +477,19 @@ icônes qu'il n'a pas viennent de Breeze, puis d'Adwaita et de hicolor.
 Breeze reste installé de toute façon : KWin dépend du paquet `breeze` et
 KDE Frameworks (kiconthemes) de `breeze-icons`.
 
+### Applications GTK et Firefox
+
+Le thème GTK « Nashi » (nuit) et « NashiLight » (jour), dans
+`data/themes/gtk/` (regénéré par `generate.py`, couleurs de `kit/Theme.qml`),
+habille les applications GTK 3 et 4 comme le style Qt habille celles de KDE :
+papier et encre, traits fins, bouton principal cerclé de lumière. Il s'installe
+dans `share/themes`. Le shell le nomme dans `gtk-3.0/settings.ini`,
+`gtk-4.0/settings.ini` et `gsettings` au démarrage de la session et à chaque
+changement de thème, sans toucher aux autres réglages du fichier. Firefox en
+reprend les couleurs avec son thème « Système ». Les applications libadwaita
+(GNOME) dessinent leur propre style : elles n'en prennent que les couleurs
+(`~/.config/gtk-4.0/colors.css`, écrit par kde-gtk-config).
+
 ## Icônes d'applications
 
 « arrière-plan » dans la ligne liste les applications qui publient une

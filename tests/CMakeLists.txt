@@ -319,6 +319,14 @@ target_compile_definitions(tst_colorscheme PRIVATE NASHI_SOURCE_DIR="${PROJECT_S
 target_link_libraries(tst_colorscheme PRIVATE Qt6::Test Qt6::DBus KF6::ConfigCore)
 add_test(NAME colorscheme COMMAND tst_colorscheme)
 
+add_executable(tst_gtktheme tst_gtktheme.cpp
+    ${PROJECT_SOURCE_DIR}/kit/gtktheme.cpp
+    ${PROJECT_SOURCE_DIR}/kit/gtktheme.h
+)
+target_include_directories(tst_gtktheme PRIVATE ${PROJECT_SOURCE_DIR}/kit)
+target_link_libraries(tst_gtktheme PRIVATE Qt6::Test)
+add_test(NAME gtktheme COMMAND tst_gtktheme)
+
 find_package(KF6ColorScheme REQUIRED)
 add_executable(tst_nashistyle tst_nashistyle.cpp)
 target_compile_definitions(tst_nashistyle PRIVATE NASHI_SOURCE_DIR="${PROJECT_SOURCE_DIR}")

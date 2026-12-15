@@ -526,6 +526,11 @@ install(DIRECTORY data/themes/decoration-light/
     DESTINATION ${CMAKE_INSTALL_DATADIR}/aurorae/themes/NashiLight
 )
 
+# Thème GTK (applications GTK, Firefox) : Nashi la nuit, NashiLight le jour
+install(DIRECTORY data/themes/gtk/Nashi data/themes/gtk/NashiLight
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/themes
+)
+
 set(NASHI_AURORAE_LIBRARY "org.kde.kwin.aurorae")
 if(EXISTS "${QT6_INSTALL_PREFIX}/${QT6_INSTALL_PLUGINS}/org.kde.kdecoration3/org.kde.kwin.aurorae.v2.so")
     set(NASHI_AURORAE_LIBRARY "org.kde.kwin.aurorae.v2")

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=NashiLight
+Comment=Nashi, Calme : papier et encre
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=NashiLight
+MetacityTheme=NashiLight
+IconTheme=Nashi
+ButtonLayout=:minimize,maximize,close

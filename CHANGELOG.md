@@ -6,6 +6,11 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **GTK apps and Firefox in Calme.** A GTK theme (Nashi for night, NashiLight
+  for day) gives GTK 3 and 4 applications the same paper and ink as the Qt
+  style: thin lines, no shadows, soft selection, the main button ringed in
+  light. The shell sets it at start and when the theme changes.
+
 - **A simple table, without a spreadsheet app.** "new table" in the
   line opens a sheet in Documents: click and type, Enter goes down, Tab moves
   on, small calculations ("=a1*2", "=somme(a)"), a column title offers sort,

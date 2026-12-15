@@ -275,6 +275,7 @@ private:
     void reloadFromDisk();
     void saveSettings();
     void updateEffectiveTheme(bool applyToSystem = false);
+    void applyGtkTheme();
 };
 
 #endif // THEMEMANAGER_H

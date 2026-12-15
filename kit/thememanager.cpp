@@ -1,6 +1,7 @@
 #include "thememanager.h"
 
 #include "colorscheme.h"
+#include "gtktheme.h"
 
 #include <KConfig>
 #include <KConfigGroup>
@@ -854,12 +855,26 @@ void ThemeManager::updateEffectiveTheme(bool applyToSystem)
 void ThemeManager::themeAppsOnFirstStart()
 {
     const KConfig globals(QStringLiteral("kdeglobals"), KConfig::SimpleConfig);
-    if (globals.group(QStringLiteral("General")).readEntry("ColorScheme", QString()).isEmpty())
+    const bool schemed = !globals.group(QStringLiteral("General")).readEntry("ColorScheme", QString()).isEmpty();
+    const QString gtkConfig = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation);
+    if (!schemed)
         applyNashiThemeToApps();
+    else if (NashiGtkTheme::current(gtkConfig) != NashiGtkTheme::themeName(m_dark))
+        applyGtkTheme();
+}
+
+// Les applications GTK et Firefox : le thème GTK de Nashi, clair ou sombre
+void ThemeManager::applyGtkTheme()
+{
+    const QString config = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation);
+    NashiGtkTheme::apply(config, m_dark);
+    NashiGtkTheme::applyDesktopSettings(m_dark);
 }
 
 void ThemeManager::applyNashiThemeToApps()
 {
+    applyGtkTheme();
+
     const QString colorScheme =
         m_dark
             ? QStringLiteral("NashiDark")

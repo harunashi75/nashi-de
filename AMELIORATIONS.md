@@ -55,6 +55,45 @@ réglée et vérifiée est cochée avec sa date.
 - [ ] **Installateur** : double démarrage.
 - [ ] **Retour en arrière** après une mauvaise mise à jour (instantanés).
 
+## Étape 6 — Ménage et documentation
+
+Relevé le 2026-12-14 lors du compte-rendu du projet.
+
+- [x] (2026-12-14) **Supprimer `airi-native/`** : la migration est finie et tout
+      existe dans `~/Downloads/airi_mini` (à ne pas toucher). Les anciennes
+      conversations s'importent dans Airi depuis `airi_mini/data`.
+- [ ] **README** : il annonce encore l'essai de l'ISO, déjà fait, et ne dit rien
+      de « reprendre exactement » ni des nouvelles phrases.
+- [ ] **CHANGELOG** : ajouter les changements du 2026-12-14.
+- [ ] **ROADMAP** : trier les lignes « à essayer » **[T]** : retirer ce qui sert
+      déjà au quotidien, garder ce qui n'a vraiment pas été essayé.
+- [ ] **Retirer `old/`** (l'ancien bureau, non compilé) : l'historique Git le
+      garde. Mettre à jour le README et la ROADMAP qui le citent.
+- [ ] **Version 0.3.0**, une fois les points ci-dessus faits.
+
+## Étape 7 — Essais en vrai des nouveautés
+
+- [ ] **La ligne** : « met sur pause/play » sur YouTube, « ouvre le dossier … »,
+      « lance … via steam ».
+- [ ] **Reprendre une activité** : fichiers de l'Éditeur, dossier de Lieux, page
+      web redescendue.
+- [ ] **Rouvrir** : un PDF à sa page, une vidéo à sa position, un texte à sa
+      sélection.
+- [ ] **Étapes 2 et 3** : exemples pâles de la ligne, vignettes dans Lieux,
+      import d'un `.ics`.
+
+## Étape 8 — Solidité
+
+- [ ] **Gros fichiers** à découper : `apps/places/qml/Main.qml` (plus de 1 500
+      lignes), puis `systemcapabilities.cpp`, `AskBar.qml`.
+- [ ] **Tester les interfaces** des applications : les tests portent surtout sur
+      la logique.
+- [ ] **Après une mise à jour d'Arch** (Qt, KDE) : voir si Nashi doit être
+      recompilé, et recompiler le dépôt `[nashi]` sans attendre un envoi.
+- [ ] **Mesurer** la mémoire et le temps de démarrage du bureau.
+- [ ] **Accessibilité** : essai réel avec le lecteur d'écran Orca.
+- [ ] **Autre matériel** : essayer Nashi sur une troisième machine.
+
 ## Pour prendre de l'avance
 
 Cinq idées d'avenir, indépendantes, plus grosses et moins précises que les

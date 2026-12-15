@@ -166,13 +166,18 @@
   },
   {
    "kind": "table.export",
-   "pattern": "(?:exporte[rz]?)(?: +(?:ca|le +tableau))? +(?:en|au +format|vers) +(?P<value>excel|xlsx|pdf|csv)"
+   "pattern": "(?:exporte[rz]?)(?: +(?:ca|le +tableau|la +page))? +(?:en|au +format|vers) +(?P<value>excel|xlsx|pdf|csv|word|docx)"
   },
   {
    "kind": "table.count",
    "pattern": "combien +(?:y +a[- ]t[- ]il +)?(?:de +|d')(?P<value>.+?)(?: +(?:dans +le +tableau|y +a[- ]t[- ]il))?",
    "raw": true,
    "fallback": true
+  },
+  {
+   "kind": "page.new",
+   "pattern": "(?:(?:fais|cree|prepare)[- ](?:moi )?(?:une? )?(?:nouvelle? )?|ouvre +(?:une )?nouvelle? +|nouvelle? +)(?:page|lettre|document)(?: +(?:(?:des|de|du|pour|sur|a|au) +(?:les +|la +|le +)?|d')?(?P<value>.+))?",
+   "raw": true
   },
   {
    "kind": "table.new",

@@ -242,8 +242,13 @@ private slots:
         QTest::newRow("surfaces") << u"montre mes surfaces"_s << u"spatial.list:"_s;
         QTest::newRow("note avec deux-points") << u"note : acheter du café"_s << u"note.add:acheter du café"_s;
         QTest::newRow("ajoute une note") << u"ajoute une note appeler maman"_s << u"note.add:appeler maman"_s;
-        QTest::newRow("tableau nommé") << u"nouveau tableau des Armures"_s << u"table.new:Armures"_s;
+        QTest::newRow("tableau nommé") << u"nouveau tableau des Notes"_s << u"table.new:Notes"_s;
         QTest::newRow("tableau sans nom") << u"fais-moi un tableau"_s << u"table.new:"_s;
+        QTest::newRow("page neuve") << u"nouvelle page"_s << u"page.new:"_s;
+        QTest::newRow("page nommée") << u"nouvelle page lettre à Paul"_s << u"page.new:lettre à Paul"_s;
+        QTest::newRow("lettre") << u"nouvelle lettre"_s << u"page.new:"_s;
+        QTest::newRow("page, anglais") << u"new page"_s << u"page.new:"_s;
+        QTest::newRow("exporter en word") << u"exporte ça en word"_s << u"table.export:word"_s;
         QTest::newRow("trier") << u"trie par rareté"_s << u"table.sort:rareté"_s;
         QTest::newRow("colonne") << u"ajoute une colonne Prix"_s << u"table.column:Prix"_s;
         QTest::newRow("compter") << u"combien de rares"_s << u"table.count:rares"_s;

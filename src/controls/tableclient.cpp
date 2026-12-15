@@ -49,7 +49,8 @@ TableClient::State TableClient::current() const
             continue;
         latest = stamp;
         best = { service, name, properties.value(u"Columns"_s).toStringList(),
-                 properties.value(u"Rows"_s).toStringList() };
+                 properties.value(u"Rows"_s).toStringList(),
+                 properties.value(u"Kind"_s, u"table"_s).toString() };
     }
     return best;
 }

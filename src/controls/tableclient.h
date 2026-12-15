@@ -3,7 +3,7 @@
 #include <QString>
 #include <QStringList>
 
-// Le tableau ouvert dans le Lecteur, pour les demandes de la ligne (« trie
+// Le tableau (ou la page) ouvert dans le Lecteur, pour les demandes de la ligne (« trie
 // par rareté », « combien de rares »). Chaque Lecteur publie org.nashi.Table ;
 // on s'adresse à celui qu'on a touché en dernier.
 class TableClient
@@ -14,6 +14,7 @@ public:
         QString name;           // vide : aucun tableau ouvert
         QStringList columns;
         QStringList rows;       // cases séparées par des tabulations
+        QString kind = QStringLiteral("table"); // ou « page » : alors ni colonnes ni lignes
     };
 
     virtual ~TableClient() = default;

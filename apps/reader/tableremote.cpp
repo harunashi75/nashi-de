@@ -16,11 +16,19 @@ class TableAdaptor : public QDBusAbstractAdaptor
     // Ce que montre chaque ligne, les cases séparées par des tabulations
     Q_PROPERTY(QStringList Rows READ rows)
     Q_PROPERTY(qlonglong Stamp READ stamp)
+    // « table » ou « page »
+    Q_PROPERTY(QString Kind READ kind)
 
 public:
     explicit TableAdaptor(TableRemote *remote) : QDBusAbstractAdaptor(remote), m_remote(remote) {}
 
-    QString name() const { return m_remote->table() ? m_remote->table()->name() : QString(); }
+    QString name() const
+    {
+        if (m_remote->page())
+            return m_remote->page()->name();
+        return m_remote->table() ? m_remote->table()->name() : QString();
+    }
+    QString kind() const { return m_remote->page() ? QStringLiteral("page") : QStringLiteral("table"); }
     QStringList columns() const { return m_remote->table() ? m_remote->table()->columns() : QStringList(); }
     qlonglong stamp() const { return m_remote->stamp(); }
     QStringList rows() const
@@ -36,7 +44,9 @@ public:
 public slots:
     void Ask(const QString &verb, const QString &value)
     {
-        if (m_remote->table())
+        if (m_remote->page())
+            emit m_remote->pageAsked(m_remote->page(), verb, value);
+        else if (m_remote->table())
             emit m_remote->asked(m_remote->table(), verb, value);
     }
 
@@ -57,6 +67,14 @@ TableRemote::TableRemote(QObject *parent) : QObject(parent)
 void TableRemote::activated(TableDocument *table)
 {
     m_table = table;
+    m_lastIsPage = false;
+    m_stamp = QDateTime::currentMSecsSinceEpoch();
+}
+
+void TableRemote::activatedPage(PageDocument *page)
+{
+    m_page = page;
+    m_lastIsPage = true;
     m_stamp = QDateTime::currentMSecsSinceEpoch();
 }
 

@@ -35,12 +35,13 @@ voix et un LLM local facultatif. L'ancien bureau (`old/`) a été retiré le
 - [ ] **[+]** Mémoire, ensuite : une page dans Réglages (pause, durée, tout
       oublier) ; les fichiers ouverts par les apps tierces (recently-used.xbel)
 - [ ] **[+]** Activités, ensuite : fenêtres remises à leur place
-- [ ] **[T]** Tableau : « nouveau tableau des armures », saisie, tri, fichier
+- [ ] **[T]** Tableau : « nouveau tableau », saisie, tri, fichier
       rouvert depuis Lieux, puis dans LibreOffice
 - [ ] **[T]** Tableau depuis la ligne : « trie par rareté », « combien de
       rares », « filtre légendaires », « ajoute une colonne prix », « exporte ça
       en excel », « annule »
-- [ ] **[+]** La page (`.odt`), maquette `design/calme/atelier.html`
+- [ ] **[T]** La page (`.odt`) : « nouvelle page », titre, gras, liste, export
+      Word et PDF ; rouvrir un `.odt` fait dans LibreOffice
 
 ### Installation et connexion
 

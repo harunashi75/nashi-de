@@ -183,7 +183,9 @@ add_test(NAME subtitlefile COMMAND tst_subtitlefile)
 find_package(LibArchive REQUIRED)
 add_executable(tst_table tst_table.cpp
     ${PROJECT_SOURCE_DIR}/apps/reader/tableformula.cpp
+    ${PROJECT_SOURCE_DIR}/apps/reader/zipfile.cpp
     ${PROJECT_SOURCE_DIR}/apps/reader/odsfile.cpp
+    ${PROJECT_SOURCE_DIR}/apps/reader/officeexport.cpp
     ${PROJECT_SOURCE_DIR}/apps/reader/tabledocument.cpp
     ${PROJECT_SOURCE_DIR}/apps/reader/tabledocument.h
     ${PROJECT_SOURCE_DIR}/src/controls/tableclient.cpp
@@ -191,6 +193,18 @@ add_executable(tst_table tst_table.cpp
 target_include_directories(tst_table PRIVATE ${PROJECT_SOURCE_DIR}/apps/reader ${PROJECT_SOURCE_DIR}/src)
 target_link_libraries(tst_table PRIVATE Qt6::Test Qt6::Qml Qt6::DBus LibArchive::LibArchive)
 add_test(NAME table COMMAND tst_table)
+
+add_executable(tst_page tst_page.cpp
+    ${PROJECT_SOURCE_DIR}/apps/reader/zipfile.cpp
+    ${PROJECT_SOURCE_DIR}/apps/reader/odtfile.cpp
+    ${PROJECT_SOURCE_DIR}/apps/reader/officeexport.cpp
+    ${PROJECT_SOURCE_DIR}/apps/reader/pagedocument.cpp
+    ${PROJECT_SOURCE_DIR}/apps/reader/pagedocument.h
+)
+target_include_directories(tst_page PRIVATE ${PROJECT_SOURCE_DIR}/apps/reader)
+target_link_libraries(tst_page PRIVATE Qt6::Test Qt6::Quick Qt6::Qml LibArchive::LibArchive)
+add_test(NAME page COMMAND tst_page)
+set_tests_properties(page PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(tst_editor tst_editor.cpp)
 target_link_libraries(tst_editor PRIVATE nashi-editor-core Qt6::Test)

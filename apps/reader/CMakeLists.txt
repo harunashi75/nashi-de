@@ -15,7 +15,12 @@ qt_add_qml_module(nashi-reader
         mpris.h mpris.cpp
         subtitlefile.h subtitlefile.cpp
         tableformula.h tableformula.cpp
+        zipfile.h zipfile.cpp
         odsfile.h odsfile.cpp
+        odtfile.h odtfile.cpp
+        filenames.h
+        officeexport.h officeexport.cpp
+        pagedocument.h pagedocument.cpp
         tabledocument.h tabledocument.cpp
         tableclipboard.h
         tableremote.h tableremote.cpp
@@ -39,6 +44,7 @@ qt_add_qml_module(nashi-reader
         qml/MediaTopBar.qml
         qml/MediaWelcome.qml
         qml/TableWindow.qml
+        qml/TextWindow.qml
 )
 
 qt_add_resources(nashi-reader "nashi_reader_icon"
@@ -58,7 +64,7 @@ qt_add_resources(nashi-reader "nashi_media_glyphs"
         icons/close.svg icons/trash.svg icons/video.svg icons/up.svg icons/down.svg
 )
 
-# Les tableaux .ods sont des zip
+# Les tableaux .ods et les pages .odt sont des zip
 find_package(LibArchive REQUIRED)
 
 # Qt PDF pour les pages, Qt Multimedia pour les films ; les modules QML

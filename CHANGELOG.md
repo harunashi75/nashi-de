@@ -6,7 +6,7 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
-- **A simple table, without a spreadsheet app.** "new table armours" in the
+- **A simple table, without a spreadsheet app.** "new table" in the
   line opens a sheet in Documents: click and type, Enter goes down, Tab moves
   on, small calculations ("=a1*2", "=somme(a)"), a column title offers sort,
   rename and delete. It saves by itself in LibreOffice's open format (.ods);
@@ -15,6 +15,13 @@ What changed in each version of Nashi OS. The version number is set in
   "how many rare", "filter legendary", "export this to excel" (also PDF and
   CSV, made by LibreOffice next to the table); "undo" takes a sort or a new
   column back.
+- **A simple page, without a word processor.** "new page" (or "new letter")
+  in the line opens a sheet of paper: a title, text. Select a word to see its
+  verbs (title, text, bold, italic, list), or type "#", "##" and "-" at the
+  start of a line. It saves by itself as a LibreOffice text file (.odt), named
+  after its title; a file coming from elsewhere keeps its original next to it,
+  and one with images or tables opens read-only. "export to word" or "export
+  to pdf" makes a copy next to it.
 - **Documents are no longer opened as archives.** `.ods`, `.odt`, `.docx`,
   `.xlsx` and `.epub` files open in Places instead of showing their insides.
 

@@ -57,8 +57,8 @@ private slots:
     {
         QTemporaryDir folder;
         TableDocument table;
-        table.create(u"armures"_s, folder.path());
-        QCOMPARE(table.name(), u"Armures"_s);
+        table.create(u"notes"_s, folder.path());
+        QCOMPARE(table.name(), u"Notes"_s);
         QVERIFY(!QFile::exists(table.url().toLocalFile()));
         table.set(0, 0, u"Écailles"_s);
         table.set(0, 1, u"légendaire"_s);

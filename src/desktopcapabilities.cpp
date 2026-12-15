@@ -118,15 +118,21 @@ void DesktopCapabilities::registerIn(NashiCore &core)
     core.add(notes);
     core.watch(m_sources.notes, &NoteStore::changed);
 
-    // Un tableau neuf : le Lecteur ouvre sa surface, rien n'est écrit avant
-    // qu'on y tape
+    // Un tableau ou une page neufs : le Lecteur ouvre sa surface, rien n'est
+    // écrit avant qu'on y tape
     Capability tables;
     tables.id = u"desktop.tables"_s;
     tables.title = tr("Tableaux");
-    tables.kinds = { u"table.new"_s, u"table.sort"_s, u"table.column"_s, u"table.count"_s,
+    tables.kinds = { u"table.new"_s, u"page.new"_s, u"table.sort"_s, u"table.column"_s, u"table.count"_s,
                      u"table.filter"_s, u"table.export"_s, u"table.undo"_s };
     tables.answer = [this](const Intent &intent) { return answerTable(intent); };
     tables.run = [this](const Intent &intent) {
+        if (intent.kind == "page.new"_L1) {
+            const QString name = intent.value.simplified();
+            if (!QProcess::startDetached(u"nashi-reader"_s, { u"--new-page=%1"_s.arg(name) }))
+                return failure(tr("La page ne s’ouvre pas."));
+            return ActionResult { name.isEmpty() ? tr("Nouvelle page") : tr("Nouvelle page « %1 »").arg(name) };
+        }
         if (intent.kind != "table.new"_L1)
             return runTable(intent);
         const QString name = intent.value.simplified();
@@ -393,17 +399,23 @@ ActionResult DesktopCapabilities::runAgenda(const Intent &intent)
     return describe(answerAgenda(intent));
 }
 
-// Ce que la ligne propose pour le tableau ouvert ; « table.new » garde sa
-// ligne ordinaire
+// Ce que la ligne propose pour le tableau ou la page ouverts ; « table.new »
+// et « page.new » gardent leur ligne ordinaire
 QVariantList DesktopCapabilities::answerTable(const Intent &intent) const
 {
-    if (intent.kind == "table.new"_L1 || intent.kind == "table.undo"_L1)
+    if (intent.kind == "table.new"_L1 || intent.kind == "page.new"_L1 || intent.kind == "table.undo"_L1)
         return {};
-    const QString app = tr("Tableau");
     const TableClient::State table = m_sources.table->current();
+    const bool page = table.kind == "page"_L1;
+    const QString app = page ? tr("Page") : tr("Tableau");
     if (table.name.isEmpty())
         return { row(u"file-text"_s, tr("Aucun tableau ouvert"), app) };
     const QString value = intent.value.simplified();
+    // Une page s'exporte, le reste est affaire de tableau
+    if (page && intent.kind != "table.export"_L1)
+        return { row(u"file-text"_s, tr("%1 n’est pas un tableau").arg(table.name), app) };
+    if (!page && intent.kind == "table.export"_L1 && (value == "word"_L1 || value == "docx"_L1))
+        return { row(u"file-text"_s, tr("%1 est un tableau : excel, pdf ou csv").arg(table.name), app) };
     QString title;
     if (intent.kind == "table.sort"_L1) {
         const int column = TableClient::column(table.columns, value);
@@ -434,6 +446,10 @@ ActionResult DesktopCapabilities::runTable(const Intent &intent)
     if (table.name.isEmpty())
         return failure(tr("Aucun tableau ouvert."));
     const QString value = intent.value.simplified();
+    if (table.kind == "page"_L1 && intent.kind != "table.export"_L1 && intent.kind != "table.undo"_L1)
+        return failure(tr("%1 n’est pas un tableau.").arg(table.name));
+    if (table.kind != "page"_L1 && intent.kind == "table.export"_L1 && (value == "word"_L1 || value == "docx"_L1))
+        return failure(tr("%1 est un tableau : excel, pdf ou csv.").arg(table.name));
     TableClient &client = *m_sources.table;
     if (intent.kind == "table.undo"_L1) {
         // Le tableau qui a été changé, s'il est encore là

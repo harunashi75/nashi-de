@@ -60,9 +60,11 @@ QVariantList LineWords::matchActions(const QString &text, const QVariantList &ac
 
 QString LineWords::describe(const QString &kind, const QString &value)
 {
-    // Le nom d'un tableau neuf est facultatif
+    // Le nom d'un tableau ou d'une page neufs est facultatif
     if (kind == "table.new"_L1)
         return value.isEmpty() ? tr("Nouveau tableau") : tr("Nouveau tableau « %1 »").arg(value);
+    if (kind == "page.new"_L1)
+        return value.isEmpty() ? tr("Nouvelle page") : tr("Nouvelle page « %1 »").arg(value);
     // Avec la valeur de la demande
     static const QHash<QString, const char *> titled {
         { u"app.open"_s, QT_TR_NOOP("Ouvrir %1") },

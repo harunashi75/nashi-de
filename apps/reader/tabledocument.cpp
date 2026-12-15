@@ -1,6 +1,8 @@
 #include "tabledocument.h"
 
 #include "collation.h"
+#include "filenames.h"
+#include "officeexport.h"
 
 #include <QDir>
 #include <QFileInfo>
@@ -23,24 +25,6 @@ int rank(const QString &text)
 {
     static const QStringList ranks { u"commun"_s, u"rare"_s, u"épique"_s, u"légendaire"_s };
     return int(ranks.indexOf(text.trimmed().toLower()));
-}
-
-// Un nom de fichier libre : « Armures.ods », puis « Armures 2.ods »
-QString freePath(const QDir &folder, const QString &name, const QString &suffix = u"ods"_s)
-{
-    QString path = folder.filePath(name + u'.' + suffix);
-    for (int i = 2; QFileInfo::exists(path); ++i)
-        path = folder.filePath(u"%1 %2.%3"_s.arg(name).arg(i).arg(suffix));
-    return path;
-}
-
-QString cleanName(const QString &name)
-{
-    QString clean = name.simplified();
-    clean.replace(u'/', u'-');
-    while (clean.startsWith(u'.'))
-        clean.remove(0, 1);
-    return clean.left(80).trimmed();
 }
 
 }
@@ -89,7 +73,7 @@ bool TableDocument::open(const QUrl &url)
 void TableDocument::create(const QString &name, const QString &folder)
 {
     flush();
-    const QString wanted = cleanName(name);
+    const QString wanted = Filenames::clean(name);
     const QDir directory(folder.isEmpty()
         ? QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation) : folder);
     beginResetModel();
@@ -100,7 +84,7 @@ void TableDocument::create(const QString &name, const QString &folder)
     m_cells.reset();
     QString title = wanted.isEmpty() ? tr("Tableau") : wanted;
     title[0] = title.at(0).toUpper();
-    m_path = freePath(directory, title);
+    m_path = Filenames::freePath(directory, title, u"ods"_s);
     m_onDisk = false;
     m_history.clear();
     ++m_revision;
@@ -339,7 +323,7 @@ bool TableDocument::undo()
 
 bool TableDocument::rename(const QString &name)
 {
-    const QString wanted = cleanName(name);
+    const QString wanted = Filenames::clean(name);
     if (wanted.isEmpty() || wanted == this->name())
         return false;
     flush();
@@ -356,45 +340,13 @@ void TableDocument::exportAs(const QString &format)
     const QString wanted = format.toLower();
     const QString suffix = wanted == "pdf"_L1 || wanted == "csv"_L1 ? wanted : u"xlsx"_s;
     flush();
-    const QString office = QStandardPaths::findExecutable(u"soffice"_s);
-    if (office.isEmpty()) {
-        emit exported({}, tr("Il faut LibreOffice pour exporter."));
-        return;
-    }
     if (!m_onDisk) {
         emit exported({}, tr("Le tableau est encore vide."));
         return;
     }
-    // Dans un dossier à part : LibreOffice écraserait un fichier du même nom
-    auto *output = new QTemporaryDir;
-    auto *process = new QProcess(this);
-    const QString base = name();
-    const QDir folder = QFileInfo(m_path).dir();
-    const auto done = [this, output, process](const QString &file, const QString &error) {
+    Office::convert(this, m_path, suffix, [this](const QString &file, const QString &error) {
         emit exported(file, error);
-        delete output;
-        process->deleteLater();
-    };
-    connect(process, &QProcess::finished, this, [=] {
-        const QString made = QDir(output->path()).filePath(base + u'.' + suffix);
-        const QString target = freePath(folder, base, suffix);
-        // QFile::copy : le dossier temporaire peut être sur un autre disque
-        if (QFile::copy(made, target))
-            done(QFileInfo(target).fileName(), {});
-        else
-            done({}, tr("L’export a échoué."));
     });
-    connect(process, &QProcess::errorOccurred, this, [=](QProcess::ProcessError error) {
-        if (error == QProcess::FailedToStart)
-            done({}, tr("L’export a échoué."));
-    });
-    QString filter = suffix;
-    if (suffix == "csv"_L1)
-        filter = u"csv:Text - txt - csv (StarCalc):44,34,76"_s;
-    // Son propre profil : un LibreOffice déjà ouvert ferait échouer la demande
-    const QString profile = QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + u"/office"_s;
-    process->start(office, { u"-env:UserInstallation="_s + QUrl::fromLocalFile(profile).toString(),
-                             u"--headless"_s, u"--convert-to"_s, filter, u"--outdir"_s, output->path(), m_path });
 }
 
 void TableDocument::flush()
@@ -418,7 +370,7 @@ void TableDocument::save()
     // Un fichier venu d'ailleurs peut porter ce que le tableau ne montre pas :
     // son original reste à côté
     if (m_onDisk && !m_sheet.ours && info.exists()) {
-        const QString copy = freePath(info.dir(), tr("%1 (original)").arg(name()));
+        const QString copy = Filenames::freePath(info.dir(), tr("%1 (original)").arg(name()), u"ods"_s);
         if (!QFile::copy(m_path, copy)) {
             setState(Failed);
             return;

@@ -155,6 +155,20 @@ puis comprendre.
       - [ ] Étape 1 : retirer Lieux et le Lecteur du lanceur ; ils n'existent
             que par la ligne (« montre mes documents », « ouvre thèse »), les
             activités et les fichiers récents.
+            Comment on retrouve ses fichiers sans ouvrir Lieux (2026-12-15) :
+            - par le nom : « montre mes documents », « ouvre thèse », « les
+              fichiers de l'activité Thèse » ;
+            - par les récents : « mes derniers fichiers », proposés dans la
+              ligne comme les notes ;
+            - par l'activité : elle garde ses fichiers et dossiers, les
+              reprendre les ramène ;
+            - ligne vide : suggestions « récents » et dossiers (documents,
+              images, téléchargements) ;
+            - pour parcourir : « montre mes dossiers » ouvre Lieux à la racine
+              du dossier personnel. La navigation reste, on y entre par la
+              ligne et non par une icône.
+            À vérifier d'abord : ce que la ligne sait déjà dire pour les
+            dossiers (« ouvre mes téléchargements », « trouve mes PDF »).
       - [ ] Étape 2 : verbes de Lieux déclarés à Core : « nouveau dossier »,
             « renomme… », « déplace ça dans… », « copie ça dans… », « mets à
             la corbeille », « montre les récents », « trie par date ».

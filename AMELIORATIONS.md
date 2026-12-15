@@ -57,12 +57,33 @@ réglée et vérifiée est cochée avec sa date.
 
 ## Pour prendre de l'avance
 
+Cinq idées d'avenir, indépendantes, plus grosses et moins précises que les
+étapes ci-dessus. Ordre conseillé : reprendre exactement, dissoudre les apps,
+puis comprendre.
+
 - [ ] **Comprendre au lieu de reconnaître** : aujourd'hui des règles écrites
       (163 en français, 153 en anglais). Un petit modèle local qui traduit une
       phrase libre vers les capacités de Core, les règles en secours.
+      - *Exemple :* « il fait trop clair » baisse la luminosité sans que la
+        phrase soit prévue.
+      - *À savoir :* un modèle à télécharger, qui prend de la mémoire et peut
+        se tromper. Plus utile quand Core connaîtra plus d'actions.
 - [ ] **Proposer au bon moment**, discrètement (« ce PDF va avec l'activité
       Thèse »).
+      - *Exemple :* tu ouvres un PDF, Nashi propose de l'ajouter à l'activité,
+        sans que tu demandes rien.
+      - *À savoir :* le plus difficile est de ne pas devenir agaçant.
 - [ ] **Dissoudre les apps** : chacune déclare ses verbes et ses contrôles à
       Core.
+      - *Exemple :* « exporter », « mettre en pause » ou « nouvel onglet » se
+        demandent depuis la ligne, sans chercher dans les menus.
+      - *À savoir :* du travail dans chaque application, faisable une à la fois.
 - [ ] **Reprendre exactement** : position, défilement, sélection.
+      - *Exemple :* reprendre une activité rouvre le PDF à la bonne page et le
+        fichier à la bonne ligne, avec le texte sélectionné.
+      - *À savoir :* avance application par application ; le Lecteur et
+        l'Éditeur sont de bons premiers essais. Ni modèle ni nouveau service.
 - [ ] **La voix**, puis la continuité entre appareils.
+      - *Exemple :* parler à Airi au lieu de taper ; commencer sur une machine
+        et finir sur l'autre.
+      - *À savoir :* de loin le plus gros.

@@ -78,7 +78,72 @@ Rectangle {
         edit.textDocument.modified = false
         edit.cursorPosition = 0
         conflict = ""
+        restorePlace()
         return ""
+    }
+
+    // ---- Reprendre où l'on en était ----
+
+    // Rien n'est gardé tant que l'ancienne place n'est pas retrouvée
+    property bool placed: true
+    property int savedScroll: 0
+
+    function restorePlace() {
+        const place = Positions.caret(path)
+        placed = place.cursor === undefined
+        if (placed)
+            return
+        // Le fichier a pu raccourcir
+        const clamp = n => Math.max(0, Math.min(n, edit.length))
+        if (place.start !== place.end) {
+            if (place.cursor === place.start)
+                edit.select(clamp(place.end), clamp(place.start))
+            else
+                edit.select(clamp(place.start), clamp(place.end))
+        } else {
+            edit.cursorPosition = clamp(place.cursor)
+        }
+        savedScroll = place.scroll
+        // Le défilement, une fois le texte mis en page
+        scrollBack.restart()
+    }
+
+    function rememberPlace() {
+        if (placed && path !== "")
+            Positions.setCaret(path, edit.selectionStart, edit.selectionEnd, edit.cursorPosition,
+                               Math.round(flick.contentY))
+    }
+
+    // On va ailleurs : la place gardée ne doit plus s'imposer
+    function forgetRestore() {
+        scrollBack.stop()
+        placed = true
+    }
+
+    Timer {
+        id: scrollBack
+        interval: 100
+        onTriggered: {
+            flick.contentY = Math.max(0, Math.min(view.savedScroll, flick.contentHeight - flick.height))
+            view.placed = true
+        }
+    }
+
+    Timer {
+        id: keepPlace
+        interval: 1000
+        onTriggered: view.rememberPlace()
+    }
+
+    Connections {
+        target: edit
+        function onCursorPositionChanged() { keepPlace.restart() }
+        function onSelectionEndChanged() { keepPlace.restart() }
+    }
+
+    Connections {
+        target: flick
+        function onContentYChanged() { keepPlace.restart() }
     }
 
     function reload() {
@@ -87,6 +152,7 @@ Rectangle {
         const error = load(path)
         if (error !== "")
             return error
+        forgetRestore()
         edit.cursorPosition = Math.min(cursor, edit.length)
         flick.contentY = Math.min(top, Math.max(0, flick.contentHeight - flick.height))
         return ""
@@ -136,6 +202,7 @@ Rectangle {
     }
 
     function goToLine(line) {
+        forgetRestore()
         edit.cursorPosition = backend.lineStart(edit.textDocument, line)
         focusText()
     }

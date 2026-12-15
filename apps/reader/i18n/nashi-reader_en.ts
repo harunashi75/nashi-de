@@ -4,6 +4,10 @@
 <context>
     <name>FilmWindow</name>
     <message>
+        <source>Reprise à %1</source>
+        <translation>Resuming at %1</translation>
+    </message>
+    <message>
         <location filename="../qml/FilmWindow.qml" line="58"/>
         <source>Piste audio</source>
         <translation>Audio track</translation>

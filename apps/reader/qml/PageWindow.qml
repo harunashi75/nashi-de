@@ -87,6 +87,8 @@ NWindow {
             ReaderFiles.route([url])
             return
         }
+        rememberPage()
+        restored = false
         passwordDialog.close()
         passwordRefused = false
         locked = false
@@ -101,6 +103,36 @@ NWindow {
         pdf = documentComponent.createObject(window)
         pdf.source = url
     }
+
+    // La page où l'on en était : gardée seulement une fois retrouvée, sinon
+    // l'ouverture à la page 1 l'effacerait
+    property bool restored: false
+
+    function rememberPage() {
+        if (restored && loaded && view)
+            Positions.setPage(pdf.source, view.currentPage)
+    }
+
+    Timer {
+        id: resumePage
+        interval: 250
+        onTriggered: {
+            if (!window.view)
+                return
+            const page = Positions.page(window.pdf.source)
+            if (page > 0)
+                window.goToPage(page)
+            window.restored = true
+        }
+    }
+
+    Timer {
+        id: savePage
+        interval: 800
+        onTriggered: window.rememberPage()
+    }
+
+    onClosing: rememberPage()
 
     function applyFit() {
         if (!view || !loaded || fitMode === "")
@@ -639,9 +671,15 @@ NWindow {
                     searchString: searchField.text
                     onWidthChanged: Qt.callLater(window.applyFit)
                     onHeightChanged: Qt.callLater(window.applyFit)
-                    onCurrentPageChanged: verbs.hide()
+                    onCurrentPageChanged: {
+                        verbs.hide()
+                        savePage.restart()
+                    }
                     // Un document s'ouvre en taille réelle
-                    Component.onCompleted: Qt.callLater(window.actualZoom)
+                    Component.onCompleted: {
+                        Qt.callLater(window.actualZoom)
+                        resumePage.restart()
+                    }
                 }
             }
         }

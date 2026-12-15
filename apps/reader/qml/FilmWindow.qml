@@ -182,10 +182,39 @@ NWindow {
         fileDialog.open()
     }
 
+    // ---- Reprendre où l'on en était ----
+
+    // L'instant à retrouver dès que le fichier le permet
+    property real resumeAt: 0
+
+    function rememberPosition() {
+        if (resumeAt === 0 && player.source.toString() !== "")
+            Positions.setTime(player.source, player.position, player.duration)
+    }
+
+    function applyResume() {
+        if (resumeAt <= 0 || !player.seekable || player.duration <= 0)
+            return
+        const at = resumeAt
+        resumeAt = 0
+        seekTo(at)
+        osd(qsTr("Reprise à %1").arg(format(at)))
+    }
+
+    Timer {
+        interval: 5000
+        repeat: true
+        running: window.playing
+        onTriggered: window.rememberPosition()
+    }
+
+    onClosing: rememberPosition()
+
     // La liste boucle aux deux bouts
     function playAt(index) {
         if (playlist.length === 0)
             return
+        rememberPosition()
         notice = ""
         current = (index + playlist.length) % playlist.length
         if (shuffle && !played.includes(current))
@@ -194,6 +223,7 @@ NWindow {
         player.stop()
         // Rouvrir le même fichier le relit depuis le début
         player.source = ""
+        resumeAt = Positions.time(source)
         player.source = source
         clearLoop()
         subtitleDelay = 0
@@ -254,6 +284,8 @@ NWindow {
     }
 
     function clearPlaylist() {
+        rememberPosition()
+        resumeAt = 0
         player.stop()
         player.source = ""
         subs.clear()
@@ -567,9 +599,15 @@ NWindow {
         onErrorOccurred: (error, errorString) => window.notice = qsTr("Impossible de lire ce fichier.")
             + (errorString !== "" ? "\n" + errorString : "")
         onMediaStatusChanged: {
-            if (mediaStatus === MediaPlayer.EndOfMedia)
+            if (mediaStatus === MediaPlayer.EndOfMedia) {
+                // Fini : la prochaine fois, depuis le début
+                Positions.setTime(source, duration, duration)
                 Qt.callLater(window.advance)
+            }
         }
+        onSeekableChanged: Qt.callLater(window.applyResume)
+        onDurationChanged: Qt.callLater(window.applyResume)
+        onPlaybackStateChanged: if (playbackState === MediaPlayer.PausedState) window.rememberPosition()
         // Portion répétée
         onPositionChanged: {
             if (window.loopB >= 0 && position >= window.loopB)

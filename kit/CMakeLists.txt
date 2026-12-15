@@ -25,6 +25,8 @@ qt_add_qml_module(nashi-kit
         shellask.h
         openfiles.h
         openfiles.cpp
+        positions.h
+        positions.cpp
         filebrowser.h
         filebrowser.cpp
         windowmetrics.h

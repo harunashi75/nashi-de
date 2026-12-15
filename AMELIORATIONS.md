@@ -81,8 +81,12 @@ puis comprendre.
 - [ ] **Reprendre exactement** : position, défilement, sélection.
       - (2026-12-14) Fait : reprendre une activité rouvre les fichiers et le
         dossier montrés à ce moment-là (Lecteur, Éditeur, Lieux), plus ceux du
-        lancement. Reste : la page et la position (Lecteur), la ligne et la
-        sélection (Éditeur), la page web.
+        lancement.
+      - (2026-12-14) Fait : le Lecteur rouvre un PDF à sa page, et un film ou
+        un son de trois minutes et plus à sa position.
+      - (2026-12-14) Fait : l'Éditeur rouvre un fichier au même curseur, avec la
+        même sélection et le même défilement.
+      - Reste : la page web et son défilement.
       - *Exemple :* reprendre une activité rouvre le PDF à la bonne page et le
         fichier à la bonne ligne, avec le texte sélectionné.
       - *À savoir :* avance application par application ; le Lecteur et

@@ -129,6 +129,14 @@ target_include_directories(tst_pdffolder PRIVATE ${PROJECT_SOURCE_DIR}/apps/read
 target_link_libraries(tst_pdffolder PRIVATE Qt6::Test Qt6::Qml)
 add_test(NAME pdffolder COMMAND tst_pdffolder)
 
+add_executable(tst_positions tst_positions.cpp
+    ${PROJECT_SOURCE_DIR}/kit/positions.cpp
+    ${PROJECT_SOURCE_DIR}/kit/positions.h
+)
+target_include_directories(tst_positions PRIVATE ${PROJECT_SOURCE_DIR}/kit)
+target_link_libraries(tst_positions PRIVATE Qt6::Test Qt6::Qml)
+add_test(NAME positions COMMAND tst_positions)
+
 add_executable(tst_photofolder tst_photofolder.cpp
     ${PROJECT_SOURCE_DIR}/apps/reader/photofolder.cpp
     ${PROJECT_SOURCE_DIR}/apps/reader/photofolder.h

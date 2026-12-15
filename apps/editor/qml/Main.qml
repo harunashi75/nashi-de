@@ -98,6 +98,7 @@ NWindow {
 
     function removeView(index) {
         const v = views[index]
+        v.rememberPlace()
         const next = views.slice()
         next.splice(index, 1)
         views = next
@@ -324,6 +325,8 @@ NWindow {
     visible: true
 
     onClosing: close => {
+        for (const v of views)
+            v.rememberPlace()
         if (quitting)
             return
         if (views.some(v => v.dirty)) {

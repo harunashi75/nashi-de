@@ -45,7 +45,10 @@ réglée et vérifiée est cochée avec sa date.
       dans la doc et dans Réglages › Permissions.
 - [x] (2026-12-14) **Sortir la logique du QML** dans les gros fichiers : Lieux, Éditeur,
       la ligne.
-- [ ] **Une seule palette** pour le shell (`ui/Calme.qml`) et le kit.
+- [x] (2026-12-14) **Une seule palette** pour le shell (`ui/Calme.qml`) et le kit.
+      Les couleurs vivent dans `kit/Theme.qml` ; Calme n'en garde que les noms courts.
+      Restent à part : l'écran de connexion et l'écran verrouillé (toujours sombres, mode
+      contraste) et le Terminal (C++).
 
 ## Étape 5 — Gros chantiers, à décider un par un
 

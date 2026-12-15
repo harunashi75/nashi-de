@@ -4,24 +4,25 @@ import QtQuick
 import NashiKit
 
 // Calme : le langage du shell. Presque rien, du texte, une seule lumière
-// (Airi). Le fond, l'encre et les traits suivent le mode clair ou sombre ;
-// la lumière suit la couleur d'accent. Voir design/calme/index.html.
+// (Airi). Les couleurs sont celles du kit (Theme), sous les noms courts du
+// shell : une seule palette pour le bureau et les applications. Ici ne vit
+// que ce qui est propre au shell : la police, les durées, la ligne.
 QtObject {
     readonly property bool dark: Theme.darkMode
 
-    readonly property color bg: dark ? "#0c0c0d" : "#f3f2ef"
+    readonly property color bg: Theme.backgroundColor
     // Ce qui se pose sur les fenêtres (réponses, contrôle éphémère)
-    readonly property color paper: dark ? "#131314" : "#fbfbf9"
-    readonly property color ink: dark ? "#ecebe8" : "#1c1c1b"
-    readonly property color soft: dark ? "#9d9b95" : "#5c5a55"
-    readonly property color faint: dark ? "#807e79" : "#6c6a65"
+    readonly property color paper: Theme.basePanelColor
+    readonly property color ink: Theme.textColor
+    readonly property color soft: Theme.mutedTextColor
+    readonly property color faint: Theme.subtleTextColor
     // Ce qui ne se lit pas (points de séparation) : plus pâle que « faint »
-    readonly property color trace: dark ? "#4a4946" : "#b9b7b1"
-    readonly property color line: dark ? "#2a2a2b" : "#dddbd6"
+    readonly property color trace: Theme.traceColor
+    readonly property color line: Theme.lineColor
     // Airi
     readonly property color light: dark ? Theme.accentColor : Theme.accentTextColor
     // Airi a quelque chose pour toi
-    readonly property color warm: dark ? "#e6b980" : "#b8752a"
+    readonly property color warm: Theme.warmColor
 
     readonly property string font: "Ubuntu"
 

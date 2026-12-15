@@ -12,8 +12,8 @@ Item {
     property bool leaving: false
     readonly property bool animated: !Theme.reduceMotion
 
-    readonly property color bg: Theme.darkMode ? "#0c0c0d" : "#f3f2ef"
-    readonly property color ink: Theme.darkMode ? "#ecebe8" : "#1c1c1b"
+    readonly property color bg: Theme.backgroundColor
+    readonly property color ink: Theme.textColor
     readonly property color light: Theme.darkMode ? Theme.accentColor : Theme.accentTextColor
 
     // Où vit la lumière d'Airi : au début de la ligne, en bas (ui/AskBar.qml)

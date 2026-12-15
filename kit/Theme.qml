@@ -169,12 +169,24 @@ QtObject {
     readonly property color subtleTextColor:
         darkMode ? "#807e79" : "#6c6a65"
 
+    // Ce qui ne se lit pas (points de séparation) : plus pâle que subtle
+    readonly property color traceColor:
+        darkMode ? "#4a4946" : "#b9b7b1"
+
+    // Airi a quelque chose pour toi : une lueur chaude, hors accent
+    readonly property color warmColor:
+        darkMode ? "#e6b980" : "#b8752a"
+
     // ------------------------------------------------------------
     // Surfaces
     //
     // panel : barre, dock, panneaux, fenêtres
     // surface : boutons, tuiles, groupes posés sur un panneau
     // ------------------------------------------------------------
+
+    // Le fond : le bureau, l'écran de démarrage, le voile des dialogues
+    readonly property color backgroundColor:
+        darkMode ? "#0c0c0d" : "#f3f2ef"
 
     readonly property color basePanelColor:
         darkMode ? "#131314" : "#fbfbf9"

@@ -20,11 +20,11 @@ Window {
     height: 800
     color: bg
 
-    readonly property color bg: Theme.darkMode ? "#0c0c0d" : "#f3f2ef"
-    readonly property color ink: Theme.darkMode ? "#ecebe8" : "#1c1c1b"
-    readonly property color soft: Theme.darkMode ? "#9d9b95" : "#5c5a55"
-    readonly property color faint: Theme.darkMode ? "#807e79" : "#6c6a65"
-    readonly property color lineColor: Theme.darkMode ? "#2a2a2b" : "#dddbd6"
+    readonly property color bg: Theme.backgroundColor
+    readonly property color ink: Theme.textColor
+    readonly property color soft: Theme.mutedTextColor
+    readonly property color faint: Theme.subtleTextColor
+    readonly property color lineColor: Theme.lineColor
     readonly property color light: Theme.darkMode ? Theme.accentColor : Theme.accentTextColor
     readonly property bool animated: !Theme.reduceMotion
 

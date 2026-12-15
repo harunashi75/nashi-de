@@ -13,7 +13,7 @@ Dialog {
     // Le fond assombri suit les coins arrondis de la fenêtre
     Overlay.modal: Rectangle {
         radius: Window.window && Window.window.visibility === Window.Windowed ? Theme.radiusLarge : 0
-        color: Theme.withAlpha(Theme.darkMode ? "#0c0c0d" : "#f3f2ef", 0.7)
+        color: Theme.withAlpha(Theme.backgroundColor, 0.7)
     }
     topPadding: 12
 

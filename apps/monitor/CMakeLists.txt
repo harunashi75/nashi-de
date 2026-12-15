@@ -1,6 +1,6 @@
-# Lecture de /proc, partagée avec le shell et les tests. L'application
-# Nashi Monitor est partie dans old/apps/monitor (Calme) : « cpu » ou
-# « la machine » dans la ligne montre un contrôle éphémère.
+# Lecture de /proc, partagée avec le shell et les tests. Plus
+# d'application Nashi Monitor (Calme) : « cpu » ou « la machine » dans la
+# ligne montre un contrôle éphémère.
 add_library(nashi-monitor-logic STATIC
     processmodel.h processmodel.cpp
     resourcemonitor.h resourcemonitor.cpp

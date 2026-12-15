@@ -9,7 +9,7 @@ and comes with a live ISO and an installer for Arch Linux.
 Nashi is a personal project: one person, one test laptop. It works and it is
 used every day, but expect rough edges. Open an issue if you hit one.
 
-Current version: **0.2.0** — see [CHANGELOG.md](CHANGELOG.md).
+Current version: **0.3.0** — see [CHANGELOG.md](CHANGELOG.md).
 
 ![The Nashi desktop at rest: the time, the date and the next appointment](docs/screenshots/desktop.png)
 
@@ -26,17 +26,24 @@ nothing is on screen.
   ask: "volume 30", "agenda", "page 3", "note: buy coffee", "close everything
   except Firefox". "apps" lists the applications, "notifications" what is
   waiting, "background" the apps in the background, "clipboard" what was
-  copied. "undo" takes back the last change, and anything sensitive (shutting
-  down, closing apps) asks first;
+  copied. "open the folder projects", "open my projects folder in the
+  terminal", "pause the video" work too, and while the line is empty a pale
+  example shows what else can be asked. "undo" takes back the last change, and
+  anything sensitive (shutting down, closing apps) asks first;
 - **Airi**, a small local assistant in English and French, is a light in that
   line: it breathes, grows when you write and turns warm when something is
   waiting. No language model and nothing sent online;
 - **activities instead of workspaces**: "new activity Thesis" starts one, and
   what you open belongs to it. "put away" closes its windows and keeps them;
   "resume activity Thesis" (or just typing "thes") brings everything back:
-  Nashi apps with their files, the terminal in its folder, Nashi Web pages,
+  Nashi apps with what they were showing (files, the folder in Places), the
+  terminal in its folder, Nashi Web pages scrolled to where you left them,
   other apps relaunched. The rest screen offers to pick up where you left off,
   even after a session ended in the middle;
+- **exactly where you left it**: a PDF reopens at its page, a film or a
+  recording of three minutes or more at its position, a text file in the
+  Editor with the same cursor, selection and scroll, whether or not an
+  activity is involved. These places stay in a small file only you can read;
 - **a memory of your work**: "what was I doing tuesday afternoon", "my day
   yesterday", "find again the pdf from tuesday". Nashi remembers activities,
   files and folders opened in its apps, web pages, other apps and downloads,
@@ -76,9 +83,6 @@ nothing is on screen.
   of her sentences;
 - an Alt+Tab switcher and touchpad gestures.
 
-The dock, the launcher, Pulse, the top panel and workspaces of earlier versions
-are kept, unbuilt, in [`old/`](old/README.md).
-
 Under the line, **Nashi Core** knows what the system can do: the line, Airi and
 other programs ask it over D-Bus (`org.nashi.Core`). A program that asks for
 something sensitive gets a prompt on the desktop (deny, allow once, always
@@ -102,11 +106,11 @@ then rows; their verbs show on hover.
 
 | App | What it does |
 |---|---|
-| Places | Files, archives, USB keys and disks in one app: browse and filter by typing, trash, SMB and SFTP shares; enter an archive like a folder, compress and extract; mount, eject, check, format and partition disks; write an ISO to a key |
+| Places | Files, archives, USB keys and disks in one app: browse and filter by typing, trash, SMB and SFTP shares; enter an archive like a folder, compress and extract; mount, eject, check, format and partition disks; write an ISO to a key; thumbnails for images |
 | Terminal | Tabs, built on libvterm |
 | Settings | Appearance, displays, network, Bluetooth, sound, printers, accounts, permissions, updates |
 | Reader | Photos, PDF, films and music in one app |
-| Calendar, Notes | Everyday tools, also reachable from the line ("note: buy coffee", "agenda") |
+| Calendar, Notes | Everyday tools, also reachable from the line ("note: buy coffee", "agenda"); Calendar imports `.ics` files |
 | Editor | A code editor with a project panel |
 | Torrent | Download magnet links and torrent files |
 | Web | Web pages without address bar or tabs, opened from the line ("YouTube", "search Qt 6"); logins are kept, downloads are notified |
@@ -213,7 +217,7 @@ Run the tests with `ctest --test-dir build`. They run without a display,
 including the interface tests of the ask bar (`tests/askbar`).
 
 The version number lives in one place, `project()` in `CMakeLists.txt`; the
-packages add the number of commits to it (`0.2.0.r263.g…`).
+packages add the number of commits to it (`0.3.0.r348.g…`).
 
 ## Layout
 
@@ -231,10 +235,11 @@ packages add the number of commits to it (`0.2.0.r263.g…`).
 ## Status and plans
 
 [ROADMAP.md](ROADMAP.md) (in French) is the working list: what is left to do
-and to test on real hardware, then what is done. Next up: testing the new ISO
-on real hardware, accessibility with Orca, measuring startup and memory, and
-the last phase of Nashi Spatial (putting activities to sleep and bringing them
-back). [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
+and to test on real hardware, then what is done. [AMELIORATIONS.md](AMELIORATIONS.md)
+(in French) lists the current improvements, taken one at a time. Still ahead:
+accessibility with Orca, measuring startup and memory, and the last phase of
+Nashi Spatial (putting activities to sleep and bringing them back).
+[CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
 
 ## License
 

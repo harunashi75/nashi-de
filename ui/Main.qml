@@ -14,8 +14,7 @@ import NashiKit
 //  - un contrôle n'apparaît que le temps d'en avoir besoin (EphemeralWindow) ;
 //  - les notifications ne s'affichent pas : Airi se réchauffe, et l'écran
 //    de repos en montre une ligne.
-// L'ancien bureau (dock, lanceur, Pulse, panneau du haut, espaces) est dans
-// old/. Voir design/calme/index.html.
+// Voir design/calme/index.html.
 Window {
     id: rootWindow
 

@@ -1,6 +1,5 @@
 # Le cœur des archives (zip, tar, 7z…) par libarchive : lister, extraire,
-# créer. Lieux (apps/places) y entre comme dans un dossier ; l'interface de
-# l'ancienne app Archives est dans old/apps/archive.
+# créer. Lieux (apps/places) y entre comme dans un dossier.
 
 find_package(LibArchive REQUIRED)
 

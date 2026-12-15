@@ -17,9 +17,8 @@ lisible avec `git show 441ada2:ROADMAP.md`.
 
 ## Par où commencer
 
-1. Réglages › Démarrage avec le vrai `pkexec`, et KWallet à la connexion.
-2. Une semaine d'usage réel, en notant chaque retour dans le journal.
-3. Essais restants : Wi-Fi depuis l'écran de connexion, installation
+1. Une semaine d'usage réel, en notant chaque retour dans le journal.
+2. Essais restants : Airi, les actions en chaîne par Nashi Core, installation
    `minimal`, Orca.
 
 ## À faire
@@ -28,79 +27,23 @@ lisible avec `git show 441ada2:ROADMAP.md`.
 
 Maquette approuvée : `design/calme/index.html` (locale). Six ruptures, dans
 l'ordre : le shell, les activités, la mémoire, les objets et verbes, puis la
-voix et un LLM local facultatif. L'ancien bureau est dans `old/`.
+voix et un LLM local facultatif. L'ancien bureau (`old/`) a été retiré le
+2026-12-14 : il reste dans l'historique Git.
 
-- [ ] **[T]** Étape 1, le shell : écran de repos (heure, date, une ligne),
-      ligne d'intention et lumière d'Airi (respire, grandit à l'écriture, se
-      réchauffe quand une notification attend), bord du haut au pointeur
-      (heure, notifications, batterie, réseau, « repos »), contrôle éphémère
-      (touches de volume, luminosité, micro ; « volume 30 »), réponse au-dessus
-      de la ligne, un seul espace au démarrage
-- [ ] **[T]** Dans la ligne : « apps », « notifications », « arrière-plan »
-      (menus des applications), « presse-papiers », mot de passe d'un Wi-Fi
-      protégé, Meta pour ouvrir la ligne
-- [ ] **[T]** Connexion, verrouillage, démarrage et accueil en Calme, avec Airi
-      légère et vivante (maquette `design/calme/ecrans.html` approuvée) :
-      vérifier sur une vraie machine la connexion (greetd), le verrouillage,
-      le démarrage et l'arrêt (reconstruire l'initramfs après
-      `sudo cmake --install build`), la phrase d'un disque chiffré, l'arrivée
-      sur le bureau et l'accueil (`nashi-settings --welcome`)
-- [ ] **[T]** Étape 2, les activités, à la place des espaces : « nouvelle
-      activité Thèse », « range », « reprends l'activité Thèse » (ou taper
-      « thè »), « activités », « renomme l'activité en … », « oublie
-      l'activité … ». Vérifier sur une vraie session : apps Nashi relancées
-      avec leurs fichiers, terminal dans son dossier, pages de Nashi Web,
-      apps tierces relancées, proposition de reprise sur l'écran de repos
-      (aussi après une session coupée), nom de l'activité dans le bord du haut
-- [ ] **[T]** Étape 3, la mémoire : « qu'est-ce que je faisais mardi
-      après-midi », « ma journée d'hier », « retrouve le pdf de mardi »,
-      « ne retiens rien » / « reprends la mémoire » (le bord du haut le dit),
-      « oublie la dernière heure ». À vérifier après quelques jours de vraie
-      utilisation : ce qui est retenu, les lignes qui rouvrent
-- [ ] **[T]** Étape 4, les objets et les verbes : taper « ça » (le fichier de
-      la dernière fenêtre, la page de Nashi Web, sinon un téléchargement
-      récent ou le dernier texte copié) ; « compresse ça », « envoie ça à
-      … », « imprime ça », « renomme ça en … », « range ça dans Documents »,
-      « où est ça », « note ça », « mets ça à la corbeille », puis « annule ».
-      À vérifier sur une vraie session : le fichier vu dans chaque app Nashi,
-      le courriel (xdg-email), l'impression
-- [ ] **[T]** Étape 5, l'interface éphémère générée : « son », « bluetooth »,
-      « wifi », « thème », « accent », « notifications », « veilleuse »,
-      « micro », « ce qui joue » ; touches de volume, de luminosité et du
-      micro ; « allume la veilleuse », « coupe le micro » ; glisser puis
-      « annule ». À vérifier sur une vraie session : le clavier dans le
-      contrôle ouvert depuis la ligne (KWin et layer-shell), le Wi-Fi protégé
-      qui passe à la ligne, le jumelage Bluetooth
-- [ ] **[T]** Étape 6, le journal de confiance : « qu'as-tu fait ? », « qu'as-tu
-      fait hier », « journal » ; « défaire » sur une ligne, Entrée, Échap. À
-      vérifier sur une vraie session : le clavier dans l'écran du journal
-      (couche Overlay, clavier exclusif), une demande d'un script par
-      `org.nashi.Core` (autorisée, refusée) qui s'y écrit
 - [ ] **[+]** Interface éphémère, ensuite : une app déclare ses propres
       contrôles par D-Bus (le Lecteur d'abord, avec la position de lecture)
 - [ ] **[+]** Mémoire, ensuite : une page dans Réglages (pause, durée, tout
       oublier) ; les fichiers ouverts par les apps tierces (recently-used.xbel)
-- [ ] **[+]** Activités, ensuite : que chaque app Nashi garde son état exact
-      (onglets, position dans le fichier) ; fenêtres remises à leur place
+- [ ] **[+]** Activités, ensuite : fenêtres remises à leur place
 
 ### Installation et connexion
 
-- [ ] **[T]** Réglages › Démarrage : changer la connexion automatique, le fond
-      et l'horloge avec le vrai `pkexec`, puis redémarrer
-- [ ] **[T]** Trousseau KWallet déverrouillé à la connexion (service PAM
-      `nashi-greeter`)
-- [ ] **[T]** Wi-Fi depuis l'écran de connexion
 - [ ] **[T]** Installation `minimal`, sans `plasma-workspace`
 - [ ] **[+]** « Changer d'utilisateur » : greetd ne sait pas ouvrir une seconde
       session, à revoir avec Nashi Login Manager
 
 ### À essayer dans la session
 
-- [ ] **[T]** « Pendant ton absence » : verrouiller, recevoir une notification,
-      déverrouiller
-- [ ] **[T]** La ligne, demande par demande : volume, luminosité,
-      lumière nuit, agenda, « cpu », « wifi », Bluetooth, PDF, vidéo,
-      sous-titres, capture, vrai téléchargement
 - [ ] **[T]** Nashi Core, étape 4 : Spatial par Core. « active Spatial » /
       « désactive Spatial » (se défait par « annule ») ; « montre mes
       surfaces » liste les surfaces et leur état, un clic ramène la surface au
@@ -112,24 +55,7 @@ voix et un LLM local facultatif. L'ancien bureau est dans `old/`.
       Netflix et mets le focus dessus », « ferme Steam et Discord » ; une
       étape qui échoue arrête la suite ; la suite d'une question attend le oui.
       À suivre : Nashi Web (YouTube, Wikipédia…), voix, permissions
-- [ ] **[T]** Nashi Web, étape 1 : « YouTube » ou « ouvre Wikipédia » ouvre une page
-      sans barre d'adresse ni onglets (survol du haut : précédent, suivant,
-      actualiser, fermer) ; « recherche Qt 6 » ou une ligne « Rechercher … sur le
-      web » ; « page précédente », « actualise YouTube », « ferme la page »,
-      « mets YouTube à droite », « montre mes pages » ; téléchargements dans
-      Téléchargements ; Chromium isolé (permissions refusées). À suivre :
-      favoris, historique, navigation privée, fenêtre de permissions
-- [ ] **[T]** Apps natives comme capacités (Notes, Agenda, Photos) : « note : acheter
-      du café » (se défait par « annule »), « mes notes », « cherche dans mes notes
-      recette », « ajoute un rendez-vous demain à 14h dentiste » (se défait),
-      « mes dernières photos » ; réponses dans la ligne, sans ouvrir de fenêtre
-- [ ] **[T]** Permissions de Nashi Core : un autre programme qui demande une
-      action sensible par `org.nashi.Core` (éteindre, fermer une application)
-      fait apparaître la question du bureau (Refuser, Autoriser une fois,
-      Toujours autoriser) ; « Toujours » apparaît dans Réglages › Permissions
-      et se retire ; Airi et la ligne ne demandent rien de plus
 - [ ] **[T]** Réglages : modifier un raccourci, changer de méthode de saisie
-- [ ] **[T]** Usage réel de Nashi Notes et Nashi Editor
 - [ ] **[T]** Extinction avec des applications ouvertes, XWayland compris
 - [ ] **[T]** Mosaïque à la souris
 - [ ] **[T]** Partage d'écran dans OBS (Discord fonctionne)
@@ -175,6 +101,14 @@ mode traditionnel (Réglages › Fenêtres).
   connexion, verrouillage, Nashi Flow « nuit » — du 2026-12-08 au 2026-12-10
 - Barre « Demande » comme dans la maquette (une seule barre, qui se resserre
   devant les fenêtres), validée à l'usage le 2026-12-10
+
+### Validé à l'usage (2026-12-14)
+
+- Calme : écran de repos et ligne d'intention, bord du haut, connexion, verrouillage, « Pendant ton absence », démarrage, arrêt et accueil
+- Calme : activités, mémoire, objets et verbes, contrôle éphémère, journal de confiance
+- Nashi Web, Notes, Agenda, Photos et Éditeur ; la question de permission quand un autre programme demande une action sensible
+- Réglages › Démarrage avec `pkexec`, KWallet à la connexion, Wi-Fi depuis l'écran de connexion
+- Reprendre exactement : page des PDF, position des films, curseur dans l'Éditeur, défilement des pages reprises (compilé et testé, à confirmer à l'usage)
 
 ### Validé à l'usage (2026-12-11 et 2026-12-12)
 

@@ -2,10 +2,39 @@
 
 What changed in each version of Nashi OS. The version number is set in
 `CMakeLists.txt`; packages built from git add the number of commits to it
-(for example `0.2.0.r263.g23a4150`).
+(for example `0.3.0.r348.g23a4150`).
 
-## Unreleased
+## 0.3.0 — 2026-12-14
 
+The desktop becomes Calme: almost nothing on screen, one line to ask,
+activities instead of workspaces, and apps that reopen where you left them.
+
+- **Exactly where you left it.** A PDF reopens at its page, a film or a
+  recording of three minutes or more at its position, a text file with the
+  same cursor, selection and scroll. Resuming an activity now reopens what the
+  Reader, the Editor and Places were showing at that moment, not what they
+  were started with, and scrolls web pages back to where they were.
+- **More of what you say is understood.** "put the video on pause" and "play
+  the video" are now two requests (and no longer one toggle), "open the
+  folder projects" looks for that folder, "launch … via steam" keeps the name
+  of the game, and "lance-moi …" works in French.
+- **Discovering the line.** While it is empty, a pale example shows what can
+  be asked, and changes from time to time.
+- **Calendar imports `.ics` files**, repeating events included (one year back,
+  two years ahead). Importing the same file again updates it.
+- **Thumbnails in Places** for images.
+- **Easier to read.** Pale text has more contrast day and night, the answer
+  above the line is plain text without a label, window titles no longer repeat
+  the large title of the page, and "menu" stays at the right edge.
+- **Permissions say what they cover.** Settings and the documentation now
+  state that they apply to requests made to Nashi Core and are not a sandbox.
+- **Installer:** translated languages come first in the list, and entries
+  without a readable name are left out.
+- **Privacy:** the activities file can only be read by you.
+- **Background apps** can be quit from their list.
+- **The earlier desktop is gone from the source tree.** The `old/` folder
+  (dock, launcher, Pulse, top panel, the former apps), mentioned in the entries
+  below, is now only in the Git history.
 - **The machine, complete.** What Nashi Monitor showed now lives in the
   line. "cpu" or "the machine" opens the overview of the mockup (one word,
   then processor, memory, GPU, disks, network, the hungriest program and

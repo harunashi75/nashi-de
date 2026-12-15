@@ -1,6 +1,5 @@
 # Le client UDisks2 (D-Bus) : disques, volumes, monter, formater,
-# partitionner, éjecter. Servi au shell et à Lieux (apps/places) ; l'app
-# Disques d'avant est dans old/apps/disks.
+# partitionner, éjecter. Servi au shell et à Lieux (apps/places).
 
 add_library(nashi-disks-core STATIC
     udisksclient.h

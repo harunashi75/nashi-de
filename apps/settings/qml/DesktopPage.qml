@@ -3,8 +3,7 @@ import QtQuick.Layouts
 import NashiKit
 
 // Calme : il n'y a presque rien à régler sur le bureau. L'écran de repos et
-// la ligne d'intention sont toujours là ; l'ancien bureau (dock, panneaux,
-// espaces) est dans old/.
+// la ligne d'intention sont toujours là.
 ColumnLayout {
     spacing: 10
 

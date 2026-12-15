@@ -62,14 +62,14 @@ Relevé le 2026-12-14 lors du compte-rendu du projet.
 - [x] (2026-12-14) **Supprimer `airi-native/`** : la migration est finie et tout
       existe dans `~/Downloads/airi_mini` (à ne pas toucher). Les anciennes
       conversations s'importent dans Airi depuis `airi_mini/data`.
-- [ ] **README** : il annonce encore l'essai de l'ISO, déjà fait, et ne dit rien
+- [x] (2026-12-14) **README** : il annonce encore l'essai de l'ISO, déjà fait, et ne dit rien
       de « reprendre exactement » ni des nouvelles phrases.
-- [ ] **CHANGELOG** : ajouter les changements du 2026-12-14.
-- [ ] **ROADMAP** : trier les lignes « à essayer » **[T]** : retirer ce qui sert
+- [x] (2026-12-14) **CHANGELOG** : ajouter les changements du 2026-12-14.
+- [x] (2026-12-14) **ROADMAP** : trier les lignes « à essayer » **[T]** : retirer ce qui sert
       déjà au quotidien, garder ce qui n'a vraiment pas été essayé.
-- [ ] **Retirer `old/`** (l'ancien bureau, non compilé) : l'historique Git le
+- [x] (2026-12-14) **Retirer `old/`** (l'ancien bureau, non compilé) : l'historique Git le
       garde. Mettre à jour le README et la ROADMAP qui le citent.
-- [ ] **Version 0.3.0**, une fois les points ci-dessus faits.
+- [x] (2026-12-14) **Version 0.3.0**.
 
 ## Étape 7 — Essais en vrai des nouveautés
 

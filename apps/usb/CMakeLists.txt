@@ -1,7 +1,7 @@
 # Écrire une image (ISO…) sur une clé, ou formater une clé. L'écriture passe
 # par UDisks (OpenDevice) : pas besoin d'être root, polkit demande l'accord à
 # l'agent de la session. Lieux (apps/places) s'en sert pour « grave une
-# image » et « formate » ; l'app Clé USB d'avant est dans old/apps/usb.
+# image » et « formate ».
 
 add_library(nashi-usb-core STATIC
     imageio.h

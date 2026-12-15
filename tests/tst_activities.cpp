@@ -36,6 +36,7 @@ class TestActivities : public QObject
     QStringList m_closed;
     QStringList m_launched;
     QStringList m_opened;
+    QList<int> m_scrolls;
     QList<QStringList> m_runs;
 
     Activities::Sources sources()
@@ -55,7 +56,10 @@ class TestActivities : public QObject
                 return process;
             },
             .pages = [this] { return m_pages; },
-            .openPage = [this](const QString &url) { m_opened.append(url); },
+            .openPage = [this](const QString &url, int scroll) {
+                m_opened.append(url);
+                m_scrolls.append(scroll);
+            },
             .launchApp = [this](const QString &id) { m_launched.append(id); },
             .run = [this](const QString &program, const QStringList &arguments) {
                 m_runs.append(QStringList { program } + arguments);
@@ -80,7 +84,7 @@ class TestActivities : public QObject
             window(u"g"_s, u"org.nashi.Notes"_s, 12),
         };
         m_pages = {
-            QVariantMap { { u"title"_s, u"Qt"_s }, { u"url"_s, u"https://doc.qt.io/"_s } },
+            QVariantMap { { u"title"_s, u"Qt"_s }, { u"url"_s, u"https://doc.qt.io/"_s }, { u"scroll"_s, 1200 } },
             QVariantMap { { u"title"_s, u"Vide"_s }, { u"url"_s, u"about:blank"_s } },
         };
     }
@@ -94,6 +98,7 @@ private slots:
         m_closed.clear();
         m_launched.clear();
         m_opened.clear();
+        m_scrolls.clear();
         m_runs.clear();
         for (const QString &name : { u"nashi-editor"_s, u"nashi-terminal"_s }) {
             QFile program(m_dir.filePath(name));
@@ -156,6 +161,8 @@ private slots:
         QCOMPARE(m_runs.first(), (QStringList { m_editor, u"/home/haru/notes.md"_s }));
         QCOMPARE(m_launched, (QStringList { u"firefox"_s, u"org.nashi.Notes"_s }));
         QCOMPARE(m_opened, QStringList { u"https://doc.qt.io/"_s });
+        // Au même endroit dans la page, gardé d'une session à l'autre
+        QCOMPARE(m_scrolls, QList<int> { 1200 });
 
         // La session s'arrête au milieu : la suivante propose de reprendre
         Activities next(path(), sources());

@@ -20,6 +20,9 @@ NWindow {
     // Le profil partagé de Nashi Web (main.cpp), gardé sur disque
     property WebEngineProfile profile
     property url startUrl
+    // Le défilement : lu par PageManager, retrouvé à la reprise d'une activité
+    readonly property int scrollY: Math.round(view.scrollPosition.y)
+    property int restoreScroll: 0
 
     readonly property url url: view.url
     readonly property bool loading: view.loading
@@ -250,6 +253,20 @@ NWindow {
         onContextMenuRequested: request => {
             request.accepted = true
             thingMenu.show(request)
+        }
+
+        // La page grandit parfois après son chargement : quelques essais, et
+        // on arrête dès que la main reprend le défilement
+        onLoadingChanged: info => {
+            if (page.restoreScroll <= 0 || info.status !== WebEngineView.LoadSucceededStatus)
+                return
+            const target = page.restoreScroll
+            page.restoreScroll = 0
+            runJavaScript("(function(y){let n=0,stop=false;"
+                + "for(const e of ['wheel','keydown','mousedown','touchstart'])"
+                + "addEventListener(e,()=>{stop=true},{once:true,passive:true});"
+                + "const go=()=>{if(stop)return;scrollTo(scrollX,y);"
+                + "if(Math.abs(scrollY-y)>2&&++n<20)setTimeout(go,250)};go()})(" + target + ")")
         }
 
         onFindTextFinished: result => {

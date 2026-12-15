@@ -37,11 +37,11 @@ int PageManager::pageCount() const
     return count;
 }
 
-QString PageManager::open(const QUrl &url)
+QString PageManager::open(const QUrl &url, int scroll)
 {
     if (!WebLogic::isOpenable(url))
         return {};
-    QQuickWindow *window = create(url, {}, true);
+    QQuickWindow *window = create(url, {}, true, scroll);
     return window ? window->property("pageId").toString() : QString();
 }
 
@@ -50,7 +50,7 @@ QObject *PageManager::openPopup(const QRect &geometry, bool background)
     return create({}, geometry, !background);
 }
 
-QQuickWindow *PageManager::create(const QUrl &url, const QRect &geometry, bool activate)
+QQuickWindow *PageManager::create(const QUrl &url, const QRect &geometry, bool activate, int scroll)
 {
     QQmlComponent component(m_engine, u"NashiWeb"_s, u"Page"_s);
     const QString id = u"page-%1"_s.arg(m_next++);
@@ -59,6 +59,7 @@ QQuickWindow *PageManager::create(const QUrl &url, const QRect &geometry, bool a
         { u"manager"_s, QVariant::fromValue<QObject *>(this) },
         { u"profile"_s, QVariant::fromValue(m_profile) },
         { u"startUrl"_s, url },
+        { u"restoreScroll"_s, scroll },
     });
     auto *window = qobject_cast<QQuickWindow *>(object);
     if (!window) {
@@ -114,6 +115,11 @@ int PageManager::downloading() const
 QString PageManager::Open(const QString &url)
 {
     return open(QUrl(url));
+}
+
+QString PageManager::OpenAt(const QString &url, int scroll)
+{
+    return open(QUrl(url), scroll);
 }
 
 QString PageManager::Search(const QString &query)
@@ -178,6 +184,7 @@ QVariantList PageManager::Pages()
             { u"id"_s, page->property("pageId") },
             { u"title"_s, page->title() },
             { u"url"_s, page->property("url").toUrl().toString() },
+            { u"scroll"_s, page->property("scrollY") },
             { u"active"_s, page->isActive() },
         });
     }

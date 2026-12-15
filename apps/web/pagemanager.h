@@ -52,18 +52,20 @@ public slots:
     // Ouvre l'adresse (http ou https seulement) dans une nouvelle page. Rend
     // son identifiant, vide si l'adresse n'est pas permise
     QString Open(const QString &url);
+    // La même, redescendue jusqu'où on l'avait laissée (reprendre une activité)
+    QString OpenAt(const QString &url, int scroll);
     QString Search(const QString &query);
     // Faux si aucune page ne correspond
     bool Back(const QString &target);
     bool Forward(const QString &target);
     bool Reload(const QString &target);
     bool Close(const QString &target);
-    // Les pages : { id, title, url, active }
+    // Les pages : { id, title, url, scroll, active }
     QVariantList Pages();
 
 private:
-    QString open(const QUrl &url);
-    QQuickWindow *create(const QUrl &url, const QRect &geometry, bool activate);
+    QString open(const QUrl &url, int scroll = 0);
+    QQuickWindow *create(const QUrl &url, const QRect &geometry, bool activate, int scroll = 0);
     QQuickWindow *find(const QString &target) const;
     void prune();
 

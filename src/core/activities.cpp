@@ -124,6 +124,8 @@ QJsonObject toJson(const Activities::Item &item)
     }
     if (!item.url.isEmpty())
         object.insert(u"url"_s, item.url);
+    if (item.scroll > 0)
+        object.insert(u"scroll"_s, item.scroll);
     return object;
 }
 
@@ -137,6 +139,7 @@ Activities::Item itemFrom(const QJsonObject &object)
     for (const QJsonValue &argument : object.value(u"arguments"_s).toArray())
         item.arguments.append(argument.toString());
     item.url = object.value(u"url"_s).toString();
+    item.scroll = object.value(u"scroll"_s).toInt();
     return item;
 }
 
@@ -167,10 +170,12 @@ Activities::Activities(const QString &path, const Sources &sources, QObject *par
         };
     }
     if (!m_sources.openPage) {
-        m_sources.openPage = [](const QString &url) {
-            QDBusMessage call = webCall(u"Open"_s);
+        m_sources.openPage = [](const QString &url, int scroll) {
+            QDBusMessage call = webCall(scroll > 0 ? u"OpenAt"_s : u"Open"_s);
             call.setAutoStartService(true);
             call << url;
+            if (scroll > 0)
+                call << scroll;
             QDBusConnection::sessionBus().asyncCall(call, 5000);
         };
     }
@@ -261,7 +266,8 @@ QList<Activities::Item> Activities::snapshot() const
         const QString url = page.value(u"url"_s).toString();
         if (url.isEmpty() || url.startsWith("about:"_L1))
             continue;
-        items.append({ u"web"_s, Web, page.value(u"title"_s).toString(), {}, {}, url });
+        items.append({ u"web"_s, Web, page.value(u"title"_s).toString(), {}, {}, url,
+                       page.value(u"scroll"_s).toInt() });
     }
     return items;
 }
@@ -387,7 +393,7 @@ void Activities::restore(const Activity &activity)
 {
     for (const Item &item : activity.items) {
         if (item.kind == "web"_L1) {
-            m_sources.openPage(item.url);
+            m_sources.openPage(item.url, item.scroll);
             continue;
         }
         const QString program = item.program.isEmpty() ? QString() : nashiProgram(item.program);

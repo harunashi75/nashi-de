@@ -40,6 +40,7 @@ public:
         QString program;       // une app Nashi : relancée avec ses arguments
         QStringList arguments;
         QString url;           // une page de Nashi Web
+        int scroll = 0;        // … et jusqu'où on l'avait descendue
 
         bool operator==(const Item &) const = default;
     };
@@ -65,7 +66,7 @@ public:
         std::function<Process(qint64 pid)> process;
         // Les pages de Nashi Web : { title, url }
         std::function<QVariantList()> pages;
-        std::function<void(const QString &url)> openPage;
+        std::function<void(const QString &url, int scroll)> openPage;
         std::function<void(const QString &desktopId)> launchApp;
         std::function<bool(const QString &program, const QStringList &arguments)> run;
         std::function<void(const QString &internalId)> closeWindow;

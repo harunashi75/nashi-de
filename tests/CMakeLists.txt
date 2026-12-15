@@ -100,6 +100,13 @@ add_test(NAME session_supervisor
 set_tests_properties(session_supervisor PROPERTIES TIMEOUT 15)
 
 find_package(KF6Solid REQUIRED)
+add_executable(tst_placelogic tst_placelogic.cpp
+    ${PROJECT_SOURCE_DIR}/apps/places/placelogic.cpp
+    ${PROJECT_SOURCE_DIR}/apps/places/placelogic.h)
+target_include_directories(tst_placelogic PRIVATE ${PROJECT_SOURCE_DIR}/apps/places)
+target_link_libraries(tst_placelogic PRIVATE Qt6::Core Qt6::Qml Qt6::Test)
+add_test(NAME placelogic COMMAND tst_placelogic)
+
 add_executable(tst_fileactions tst_fileactions.cpp
     ${PROJECT_SOURCE_DIR}/apps/places/fileactions.cpp
     ${PROJECT_SOURCE_DIR}/apps/places/fileactions.h

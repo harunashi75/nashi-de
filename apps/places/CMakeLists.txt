@@ -13,6 +13,7 @@ qt_add_qml_module(nashi-places
     VERSION 1.0
     SOURCES
         placewords.h placewords.cpp
+        placelogic.h placelogic.cpp
         directorymodel.h directorymodel.cpp
         filelocation.h
         fileactions.h fileactions.cpp

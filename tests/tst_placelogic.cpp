@@ -1,0 +1,114 @@
+// Ce que Lieux calcule sans interface (apps/places/placelogic.cpp)
+
+#include "placelogic.h"
+
+#include <QTest>
+
+using namespace Qt::StringLiterals;
+
+class TestPlaceLogic : public QObject
+{
+    Q_OBJECT
+
+    static QVariantMap place(const QString &name, const QString &path)
+    {
+        return { { u"name"_s, name }, { u"url"_s, QUrl::fromLocalFile(path) } };
+    }
+
+    static QStringList names(const QVariantList &steps)
+    {
+        QStringList result;
+        for (const QVariant &step : steps)
+            result.append(step.toMap().value(u"name"_s).toString() + u'=' + step.toMap().value(u"url"_s).toUrl().toLocalFile());
+        return result;
+    }
+
+    static QList<int> rows(const QVariantMap &picked)
+    {
+        QList<int> result;
+        for (const QVariant &row : picked.value(u"rows"_s).toList())
+            result.append(row.toInt());
+        return result;
+    }
+
+private slots:
+    void addresses()
+    {
+        const QUrl photos = QUrl::fromLocalFile(u"/home/demo/Mes photos #1/"_s);
+        QCOMPARE(PlaceLogic::nameOf(photos), u"Mes photos #1"_s);
+        QCOMPARE(PlaceLogic::parentOf(photos), QUrl::fromLocalFile(u"/home/demo"_s));
+        QCOMPARE(PlaceLogic::parentOf(QUrl::fromLocalFile(u"/home"_s)), QUrl::fromLocalFile(u"/"_s));
+        QCOMPARE(PlaceLogic::parentOf(QUrl::fromLocalFile(u"/"_s)), QUrl::fromLocalFile(u"/"_s));
+        QCOMPARE(PlaceLogic::parentOf(QUrl(u"smb://nas/share/films"_s)), QUrl(u"smb://nas/share"_s));
+        QCOMPARE(PlaceLogic::pathOf(PlaceLogic::fileUrl(u"/tmp/été #2"_s)), u"/tmp/été #2"_s);
+    }
+
+    void places()
+    {
+        const QVariantList all { place(u"Racine"_s, u"/"_s), place(u"Dossier personnel"_s, u"/home/demo"_s),
+                                 place(u"Documents"_s, u"/home/demo/Documents"_s),
+                                 place(u"Clé"_s, u"/run/media/demo/KEY"_s), { QVariantMap { { u"name"_s, u"Réseau"_s },
+                                                                                         { u"url"_s, QUrl(u"smb://nas"_s) } } } };
+        // Le plus proche l'emporte ; « Documents2 » n'est pas dans « Documents »
+        QCOMPARE(PlaceLogic::placeFor(QUrl::fromLocalFile(u"/home/demo/Documents/Thèse"_s), all).value(u"name"_s).toString(), u"Documents"_s);
+        QCOMPARE(PlaceLogic::placeFor(QUrl::fromLocalFile(u"/home/demo/Documents2"_s), all).value(u"name"_s).toString(), u"Dossier personnel"_s);
+        QVERIFY(PlaceLogic::placeFor(QUrl::fromLocalFile(u"/home/demo/Documents/"_s), all).value(u"atRoot"_s).toBool());
+        QVERIFY(!PlaceLogic::placeFor(QUrl::fromLocalFile(u"/home/demo/Documents/a"_s), all).value(u"atRoot"_s).toBool());
+        QCOMPARE(PlaceLogic::placeFor(QUrl::fromLocalFile(u"/etc"_s), all).value(u"name"_s).toString(), u"Racine"_s);
+        QVERIFY(PlaceLogic::placeFor(QUrl(u"smb://nas/x"_s), all).isEmpty());
+
+        QCOMPARE(names(PlaceLogic::trail(QUrl::fromLocalFile(u"/home/demo/Documents/Thèse/chapitre 1"_s), all)),
+                 QStringList({ u"Documents=/home/demo/Documents"_s, u"Thèse=/home/demo/Documents/Thèse"_s,
+                               u"chapitre 1=/home/demo/Documents/Thèse/chapitre 1"_s }));
+        QCOMPARE(names(PlaceLogic::trail(QUrl::fromLocalFile(u"/etc/xdg"_s), all)),
+                 QStringList({ u"Racine=/"_s, u"etc=/etc"_s, u"xdg=/etc/xdg"_s }));
+        // Sans lieu connu, le fil part de la racine
+        QCOMPARE(names(PlaceLogic::trail(QUrl::fromLocalFile(u"/srv/a"_s), {})),
+                 QStringList({ u"srv=/srv"_s, u"a=/srv/a"_s }));
+    }
+
+    void filters()
+    {
+        QVERIFY(PlaceLogic::matches(u"Été 2026"_s, u"ete"_s));
+        QVERIFY(PlaceLogic::matches(u"thèse.pdf"_s, u"THESE"_s));
+        QVERIFY(PlaceLogic::matches(u"x"_s, QString()));
+        QVERIFY(!PlaceLogic::matches(u"budget"_s, u"photos"_s));
+    }
+
+    void drives()
+    {
+        const QVariantMap volumeA { { u"mounted"_s, true }, { u"total"_s, 100.0 }, { u"used"_s, 40.0 },
+                                    { u"hasFilesystem"_s, true }, { u"usage"_s, u"filesystem"_s } };
+        const QVariantMap volumeB { { u"mounted"_s, false }, { u"total"_s, 50.0 }, { u"used"_s, 0.0 },
+                                    { u"hasFilesystem"_s, true }, { u"hidden"_s, true }, { u"usage"_s, u"filesystem"_s } };
+        const QVariantMap swap { { u"hasFilesystem"_s, false }, { u"usage"_s, u"other"_s } };
+        QCOMPARE(PlaceLogic::driveFree({ { u"volumes"_s, QVariantList { volumeA, volumeB, swap } } }), 60.0);
+        QCOMPARE(PlaceLogic::driveFree({ { u"volumes"_s, QVariantList { volumeB } } }), -1.0);
+        QCOMPARE(PlaceLogic::driveFree({}), -1.0);
+        QCOMPARE(PlaceLogic::openableVolumes({ { u"volumes"_s, QVariantList { volumeA, volumeB, swap } } }),
+                 QVariantList { volumeA });
+    }
+
+    void selection()
+    {
+        // Un clic : la rangée seule, et elle devient l'ancre
+        QVariantMap picked = PlaceLogic::pick({ 1, 2 }, 1, 4, false, false);
+        QCOMPARE(rows(picked), QList<int>({ 4 }));
+        QCOMPARE(picked.value(u"anchor"_s).toInt(), 4);
+        // Ctrl : ajoute ou retire
+        QCOMPARE(rows(PlaceLogic::pick({ 1, 2 }, 1, 4, false, true)), QList<int>({ 1, 2, 4 }));
+        QCOMPARE(rows(PlaceLogic::pick({ 1, 2 }, 1, 2, false, true)), QList<int>({ 1 }));
+        // Maj : de l'ancre à la rangée, l'ancre ne bouge pas
+        picked = PlaceLogic::pick({ 5 }, 5, 2, true, false);
+        QCOMPARE(rows(picked), QList<int>({ 2, 3, 4, 5 }));
+        QCOMPARE(picked.value(u"anchor"_s).toInt(), 5);
+        // Ctrl+Maj : la plage s'ajoute à la sélection
+        QCOMPARE(rows(PlaceLogic::pick({ 9 }, 1, 3, true, true)), QList<int>({ 1, 2, 3, 9 }));
+        // Sans ancre, Maj part de la rangée
+        QCOMPARE(rows(PlaceLogic::pick({}, -1, 3, true, false)), QList<int>({ 3 }));
+    }
+};
+
+QTEST_GUILESS_MAIN(TestPlaceLogic)
+
+#include "tst_placelogic.moc"

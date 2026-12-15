@@ -56,55 +56,8 @@ NWindow {
         dismissNotice.restart()
     }
 
-    function fold(text) {
-        return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
-    }
-
-    function nameOf(url) {
-        const text = decodeURIComponent(url.toString().replace(/\/$/, ""))
-        return text.slice(text.lastIndexOf("/") + 1)
-    }
-
-    function parentOf(url) {
-        const text = url.toString().replace(/\/$/, "")
-        return text.slice(0, text.lastIndexOf("/")) || "file:///"
-    }
-
-    function pathOf(url) {
-        return decodeURIComponent(url.toString().replace(/^file:\/\//, ""))
-    }
-
-    // Une adresse file:// sûre pour un chemin (espaces, accents, #…)
-    function fileUrl(path) {
-        return "file://" + path.split("/").map(part => encodeURIComponent(part)).join("/")
-    }
-
-    // Pour comparer deux adresses, quel que soit leur encodage
-    function plain(url) {
-        return decodeURIComponent(url.toString()).replace(/\/$/, "")
-    }
-
-    // Ce qu'un disque a de libre : la somme de ses volumes ouverts
-    function driveFree(drive) {
-        let free = 0
-        let known = false
-        for (const volume of drive.volumes ?? []) {
-            if (volume.mounted && volume.total > 0) {
-                free += volume.total - volume.used
-                known = true
-            }
-        }
-        return known ? free : -1
-    }
-
     function isKey(drive) {
         return drive.removable === true
-    }
-
-    // Les volumes d'un disque où l'on peut entrer
-    function openableVolumes(drive) {
-        return (drive.volumes ?? []).filter(volume => volume.hasFilesystem && !volume.hidden
-            && volume.usage === "filesystem")
     }
 
     // Les lieux de tous les jours, sans les volumes que montre déjà la
@@ -116,32 +69,22 @@ NWindow {
         return icon.startsWith("folder-") || icon.startsWith("user-") || place.url.toString() === "file:///"
     })
 
-    readonly property var shownDrives: disks.drives.filter(drive => drive.kind !== "loop"
-        && (drive.mediaAvailable || isKey(drive)))
-
-    // Le lieu le plus proche qui contient `path` : un dossier de tous les
-    // jours, ou un volume monté
-    function placeFor(url) {
-        const text = plain(url)
-        let best = null
-        const consider = (name, base) => {
-            const root = plain(base)
-            if ((text === root || text.startsWith(root + "/") || root === "file://")
-                    && (!best || root.length > best.root.length))
-                best = { name: name, root: root }
-        }
-        for (const place of homePlaces) {
-            if (place.url.toString() !== FileActions.trashUrl.toString())
-                consider(place.name, place.url)
-        }
+    // Les lieux qui commencent un chemin : dossiers de tous les jours et
+    // volumes montés ; PlaceLogic y cherche le plus proche
+    readonly property var knownPlaces: {
+        const places = homePlaces.filter(place => place.url.toString() !== FileActions.trashUrl.toString())
+            .map(place => ({ name: place.name, url: place.url }))
         for (const drive of disks.drives) {
             for (const volume of drive.volumes ?? []) {
                 if (volume.mounted && volume.mountPoint && volume.mountPoint !== "/")
-                    consider(volume.label || drive.name, fileUrl(volume.mountPoint))
+                    places.push({ name: volume.label || drive.name, url: PlaceLogic.fileUrl(volume.mountPoint) })
             }
         }
-        return best
+        return places
     }
+
+    readonly property var shownDrives: disks.drives.filter(drive => drive.kind !== "loop"
+        && (drive.mediaAvailable || isKey(drive)))
 
     // ============================================================
     // Où l'on est
@@ -154,29 +97,19 @@ NWindow {
             const drive = disks.drive(drivePath)
             trail.push({ name: drive.name || qsTr("Disque"), go: () => window.enterDrive(drivePath) })
         } else if (level === "folder" || level === "archive") {
-            const folder = level === "archive" ? parentOf(archiveUrl) : directory.folder.toString()
+            const folder = level === "archive" ? PlaceLogic.parentOf(archiveUrl) : directory.folder.toString()
             if (directory.inTrash && level === "folder") {
                 trail.push({ name: qsTr("Corbeille"), go: () => window.openFolder(FileActions.trashUrl) })
             } else if (folder.startsWith("file://")) {
-                const place = placeFor(folder)
-                let base = "file://"
-                if (place) {
-                    base = place.root
-                    const root = fileUrl(place.root.slice(7) || "/")
-                    trail.push({ name: place.name, go: () => window.openFolder(root) })
-                }
-                const rest = plain(folder).slice(base.length).split("/").filter(part => part !== "")
-                let walked = base.slice(7)
-                for (const part of rest) {
-                    walked += "/" + part
-                    const target = fileUrl(walked)
-                    trail.push({ name: part, go: () => window.openFolder(target) })
+                for (const step of PlaceLogic.trail(folder, knownPlaces)) {
+                    const target = step.url
+                    trail.push({ name: step.name, go: () => window.openFolder(target) })
                 }
             } else {
                 trail.push({ name: directory.title || folder, go: () => window.openFolder(folder) })
             }
             if (level === "archive") {
-                trail.push({ name: nameOf(archiveUrl), go: () => browse.enter("") })
+                trail.push({ name: PlaceLogic.nameOf(archiveUrl), go: () => browse.enter("") })
                 const inner = browse.folder.split("/").filter(part => part !== "")
                 for (let i = 0; i < inner.length; ++i) {
                     const path = inner.slice(0, i + 1).join("/")
@@ -270,7 +203,7 @@ NWindow {
     // Un disque : droit dans son volume s'il n'en a qu'un, sinon ses volumes
     function enterDrive(path) {
         const drive = disks.drive(path)
-        const volumes = openableVolumes(drive)
+        const volumes = PlaceLogic.openableVolumes(drive)
         if (volumes.length === 1) {
             enterVolume(volumes[0])
             return
@@ -283,7 +216,7 @@ NWindow {
 
     function enterVolume(volume) {
         if (volume.mounted && volume.mountPoint) {
-            openFolder(fileUrl(volume.mountPoint))
+            openFolder(PlaceLogic.fileUrl(volume.mountPoint))
             return
         }
         pendingMount = volume.path
@@ -300,10 +233,9 @@ NWindow {
             if (browse.folder !== "")
                 browse.up()
             else
-                openFolder(parentOf(archiveUrl))
+                openFolder(PlaceLogic.parentOf(archiveUrl))
         } else if (level === "folder") {
-            const place = placeFor(directory.folder)
-            if (directory.inTrash || (place && plain(directory.folder) === place.root))
+            if (directory.inTrash || PlaceLogic.placeFor(directory.folder, knownPlaces).atRoot)
                 goRoot()
             else if (directory.canGoUp)
                 directory.goUp()
@@ -346,7 +278,7 @@ NWindow {
             }
             for (const drive of shownDrives) {
                 const key = isKey(drive)
-                const free = driveFree(drive)
+                const free = PlaceLogic.driveFree(drive)
                 rows.push({
                     type: "drive", kind: key ? "clé" : "disque", place: true,
                     name: drive.name || (key ? qsTr("Clé USB") : qsTr("Disque")), path: drive.path,
@@ -358,7 +290,7 @@ NWindow {
             }
         } else if (level === "drive") {
             const drive = disks.drive(drivePath)
-            for (const volume of openableVolumes(drive)) {
+            for (const volume of PlaceLogic.openableVolumes(drive)) {
                 rows.push({
                     type: "volume", kind: "volume", place: true, volume: volume,
                     name: volume.label || volume.device,
@@ -379,8 +311,7 @@ NWindow {
             }
         }
         if (filter !== "") {
-            const wanted = fold(filter)
-            rows = rows.filter(row => fold(row.name).includes(wanted))
+            rows = rows.filter(row => PlaceLogic.matches(row.name, filter))
         }
         return rows
     }
@@ -504,7 +435,7 @@ NWindow {
             FileActions.compress(urls)
         } else if (word === qsTr("extrais ici")) {
             if (thing.type === "entry")
-                browse.extract(parentOf(archiveUrl), [thing.path], false)
+                browse.extract(PlaceLogic.parentOf(archiveUrl), [thing.path], false)
             else
                 startExtract(thing.url)
         } else if (word === qsTr("copie")) {
@@ -528,7 +459,7 @@ NWindow {
             if (!usb.hasImage)
                 keySheet.chooseImage()
         } else if (word === qsTr("grave sur une clé")) {
-            usb.chooseImage(pathOf(thing.url))
+            usb.chooseImage(PlaceLogic.pathOf(thing.url))
             openSheet("write", "")
         } else if (word === qsTr("formate")) {
             openSheet("format", thing.path)
@@ -572,11 +503,11 @@ NWindow {
             return
         const job = jobComponent.createObject(window)
         job.stage(urls)
-        const folder = parentOf(urls[0])
+        const folder = PlaceLogic.parentOf(urls[0])
         const name = PlaceWords.freeName(folder, job.suggestedName(), ".zip")
         track(urls[0].toString(), job)
         job.createArchive(folder, name, "zip")
-        say(qsTr("Je compresse %1…").arg(urls.length === 1 ? nameOf(urls[0]) : qsTr("%n chose(s)", "", urls.length)))
+        say(qsTr("Je compresse %1…").arg(urls.length === 1 ? PlaceLogic.nameOf(urls[0]) : qsTr("%n chose(s)", "", urls.length)))
     }
 
     function startExtract(url) {
@@ -588,7 +519,7 @@ NWindow {
         })
         job.passwordRequested.connect(() => passwordDialog.ask(job))
         job.open(url)
-        say(qsTr("J’extrais %1…").arg(nameOf(url)))
+        say(qsTr("J’extrais %1…").arg(PlaceLogic.nameOf(url)))
     }
 
     Component {
@@ -660,7 +591,7 @@ NWindow {
                     for (const volume of drive.volumes ?? []) {
                         if (volume.path === window.pendingMount && volume.mounted && volume.mountPoint) {
                             window.pendingMount = ""
-                            window.openFolder(window.fileUrl(volume.mountPoint))
+                            window.openFolder(PlaceLogic.fileUrl(volume.mountPoint))
                             return
                         }
                     }
@@ -698,7 +629,7 @@ NWindow {
                 startExtract(initialJobFiles[0])
         } else if (initialThing !== "") {
             openFolder(initialFolder)
-            const thing = fileUrl(initialThing)
+            const thing = PlaceLogic.fileUrl(initialThing)
             if (PlaceWords.isArchive(initialThing)) {
                 enterArchive(thing)
             } else if (PlaceWords.kind(initialThing, false) === "disque") {
@@ -719,21 +650,10 @@ NWindow {
     function pick(row, modifiers) {
         const extend = (modifiers & Qt.ShiftModifier) !== 0
         const toggle = (modifiers & Qt.ControlModifier) !== 0
-        const selection = new Set(toggle ? selectedRows : [])
-        if (extend) {
-            if (anchorRow < 0)
-                anchorRow = row
-            for (let i = Math.min(anchorRow, row); i <= Math.max(anchorRow, row); ++i)
-                selection.add(i)
-        } else {
-            anchorRow = row
-            if (toggle && selection.has(row))
-                selection.delete(row)
-            else
-                selection.add(row)
-        }
+        const picked = PlaceLogic.pick(Array.from(selectedRows), anchorRow, row, extend, toggle)
+        anchorRow = picked.anchor
         cursorRow = row
-        selectedRows = selection
+        selectedRows = new Set(picked.rows)
         surface.forceActiveFocus()
     }
 
@@ -819,7 +739,7 @@ NWindow {
     Shortcut {
         sequence: "Shift+Delete"
         enabled: window.level === "folder" && window.selectedUrls.length > 0 && !FileActions.busy && !window.typingElsewhere
-        onActivated: deleteDialog.ask(window.selectedUrls, window.selectedUrls.length === 1 ? window.nameOf(window.selectedUrls[0]) : "")
+        onActivated: deleteDialog.ask(window.selectedUrls, window.selectedUrls.length === 1 ? PlaceLogic.nameOf(window.selectedUrls[0]) : "")
     }
     Shortcut {
         sequences: [StandardKey.Undo]

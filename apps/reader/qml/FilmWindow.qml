@@ -4,6 +4,7 @@ import QtCore
 import QtMultimedia
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Effects
 import QtQuick.Layouts
 import QtQuick.Window
 import NashiKit
@@ -793,6 +794,30 @@ NWindow {
         anchors.fill: parent
         color: window.fullScreen ? "#000000" : "#060606"
         clip: true
+
+        // Les coins du bas suivent les arrondis de la fenêtre ; le haut,
+        // sous la barre de titre, reste droit
+        layer.enabled: window.cornerRadius > 0
+        layer.effect: MultiEffect {
+            maskEnabled: true
+            maskSource: cornerMask
+        }
+
+        Item {
+            id: cornerMask
+
+            visible: false
+            layer.enabled: true
+            width: stage.width
+            height: stage.height
+
+            Rectangle {
+                y: -window.cornerRadius * 2
+                width: parent.width
+                height: parent.height + window.cornerRadius * 2
+                radius: window.cornerRadius
+            }
+        }
 
         VideoOutput {
             id: video

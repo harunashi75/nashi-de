@@ -14,6 +14,9 @@ public:
     QVariantMap player() const { return m_player; }
 
     Q_INVOKABLE void playPause();
+    // Sans bascule : « mets sur pause » ne relance pas ce qui est arrêté
+    Q_INVOKABLE void play();
+    Q_INVOKABLE void pause();
     Q_INVOKABLE void next();
     Q_INVOKABLE void previous();
     // Plein écran et sous-titres suivants, seulement pour les films du

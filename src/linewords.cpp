@@ -86,6 +86,8 @@ QString LineWords::describe(const QString &kind, const QString &value)
     // Sans valeur
     static const QHash<QString, const char *> fixed {
         { u"folder.open"_s, QT_TR_NOOP("Ouvrir le dossier") },
+        { u"media.pause"_s, QT_TR_NOOP("Mettre en pause") },
+        { u"media.play"_s, QT_TR_NOOP("Reprendre la lecture") },
         { u"volume.up"_s, QT_TR_NOOP("Monter le volume") },
         { u"volume.down"_s, QT_TR_NOOP("Baisser le volume") },
         { u"mute.on"_s, QT_TR_NOOP("Couper le son") },

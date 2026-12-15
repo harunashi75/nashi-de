@@ -105,6 +105,8 @@ void MediaControl::selectPlayer(const QMap<QString, QVariantMap> &players)
             {QStringLiteral("artist"), metadata.value(QStringLiteral("xesam:artist")).toStringList().join(QStringLiteral(", "))},
             {QStringLiteral("playing"), playing},
             {QStringLiteral("canPlayPause"), control && properties.value(playing ? QStringLiteral("CanPause") : QStringLiteral("CanPlay")).toBool()},
+            {QStringLiteral("canPlay"), control && properties.value(QStringLiteral("CanPlay")).toBool()},
+            {QStringLiteral("canPause"), control && properties.value(QStringLiteral("CanPause")).toBool()},
             {QStringLiteral("canNext"), control && properties.value(QStringLiteral("CanGoNext")).toBool()},
             {QStringLiteral("canPrevious"), control && properties.value(QStringLiteral("CanGoPrevious")).toBool()},
             {QStringLiteral("canStop"), control && priority(properties) != 0},
@@ -135,6 +137,8 @@ void MediaControl::toggleCinema() { callNashi(QStringLiteral("ToggleFullscreen")
 void MediaControl::cycleSubtitles() { callNashi(QStringLiteral("CycleSubtitles")); }
 
 void MediaControl::playPause() { call(QStringLiteral("PlayPause"), QStringLiteral("canPlayPause")); }
+void MediaControl::play() { call(QStringLiteral("Play"), QStringLiteral("canPlay")); }
+void MediaControl::pause() { call(QStringLiteral("Pause"), QStringLiteral("canPause")); }
 void MediaControl::next() { call(QStringLiteral("Next"), QStringLiteral("canNext")); }
 void MediaControl::previous() { call(QStringLiteral("Previous"), QStringLiteral("canPrevious")); }
 void MediaControl::stop() { call(QStringLiteral("Stop"), QStringLiteral("canStop")); }

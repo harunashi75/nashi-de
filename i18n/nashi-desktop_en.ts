@@ -3568,6 +3568,14 @@
 <context>
     <name>LineWords</name>
     <message>
+        <source>Mettre en pause</source>
+        <translation>Pause</translation>
+    </message>
+    <message>
+        <source>Reprendre la lecture</source>
+        <translation>Resume playback</translation>
+    </message>
+    <message>
         <location filename="../src/linewords.cpp" line="1"/>
         <location filename="../src/linewords.cpp" line="1"/>
         <source>Ouvrir %1</source>

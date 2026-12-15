@@ -1,6 +1,6 @@
 {
  "words": {
-  "open": "ouvre|ouvrir|ouvres|lance|lancer|demarre|demarrer",
+  "open": "ouvre-moi|lance-moi|demarre-moi|ouvre moi|lance moi|demarre moi|ouvre|ouvrir|ouvres|lance|lancer|demarre|demarrer",
   "set": "mets|met|mettre|regle|regler|passe|passer",
   "up": "monte|monter|augmente|augmenter",
   "down": "baisse|baisser|diminue|diminuer",
@@ -414,7 +414,27 @@
   },
   {
    "kind": "playpause",
-   "pattern": "pause|lecture|reprends?|reprendre|reprends? la (?:musique|lecture)|mets? (?:la |en )?pause|(?:mets?|lance) la musique"
+   "pattern": "(?:mets?|mettre) +(?:(?:(?:la|le|ma|mon|cette) +)?(?:video|musique|music|chanson|lecture)(?: +youtube)?(?:/(?:video|musique|music))? +)?(?:sur +)?pause/play"
+  },
+  {
+   "kind": "media.pause",
+   "pattern": "(?:mets?|mettre) +(?:(?:(?:la|le|ma|mon|cette) +)?(?:video|musique|music|chanson|lecture)(?: +youtube)? +)?(?:(?:sur|en|la) +)?pause(?: +(?:(?:la|le|ma|mon|cette) +)?(?:video|musique|music|chanson|lecture)(?: +youtube)?)?"
+  },
+  {
+   "kind": "media.pause",
+   "pattern": "(?:pause|stoppe) +(?:(?:la|le|ma|mon|cette) +)?(?:video|musique|music|chanson|lecture)(?: +youtube)?"
+  },
+  {
+   "kind": "media.play",
+   "pattern": "(?:mets?|mettre|remets?) +(?:(?:(?:la|le|ma|mon|cette) +)?(?:video|musique|music|chanson|lecture)(?: +youtube)? +)?(?:sur +)?play(?: +(?:(?:la|le|ma|mon|cette) +)?(?:video|musique|music|chanson|lecture)(?: +youtube)?)?"
+  },
+  {
+   "kind": "media.play",
+   "pattern": "(?:relance[rz]?|reprends?|lance) +(?:(?:la|ma) +)?video(?: +youtube)?"
+  },
+  {
+   "kind": "playpause",
+   "pattern": "pause|lecture|reprends?|reprendre|reprends? la (?:musique|lecture)|(?:mets?|lance) la musique"
   },
   {
    "kind": "media.next",
@@ -646,6 +666,11 @@
    "raw": true
   },
   {
+   "kind": "folder.open",
+   "pattern": "{open} +(?:(?:{the}) +)?(?:dossier|repertoire) +(?P<value>.+)",
+   "raw": true
+  },
+  {
      "kind": "file.open",
      "pattern": "{open} +(?:{the} +)?fichier +(?P<value>.+)",
      "raw": true
@@ -770,6 +795,11 @@
    "pattern": "{find} +(?:(?:{the}) +)?(?:fichiers? +)?(?P<value>.+)",
    "raw": true,
    "fallback": true
+  },
+  {
+   "kind": "app.open",
+   "pattern": "{open} +(?:(?:{the}) +)?(?P<value>.+?) +(?:via|sur|avec) +steam",
+   "raw": true
   },
   {
    "kind": "app.open",

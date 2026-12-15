@@ -362,7 +362,23 @@
   },
   {
    "kind": "playpause",
-   "pattern": "play|resume|play (?:the )?music|pause (?:the )?music"
+   "pattern": "(?:put +)?(?:(?:the|my|this) +)?(?:youtube +)?(?:video|music|song|movie) +on +pause/play"
+  },
+  {
+   "kind": "media.pause",
+   "pattern": "pause(?: +(?:(?:the|my|this) +)?(?:youtube +)?(?:video|music|song|movie))?"
+  },
+  {
+   "kind": "media.pause",
+   "pattern": "put +(?:(?:(?:the|my|this) +)?(?:youtube +)?(?:video|music|song|movie) +)?on +pause"
+  },
+  {
+   "kind": "media.play",
+   "pattern": "(?:play|resume|unpause) +(?:(?:the|my|this) +)?(?:youtube +)?(?:video|movie)"
+  },
+  {
+   "kind": "playpause",
+   "pattern": "play|resume|play (?:the )?music"
   },
   {
    "kind": "media.next",
@@ -585,6 +601,16 @@
    "raw": true
   },
   {
+   "kind": "folder.open",
+   "pattern": "{enopen} +(?:(?:the|my) +)?(?:folder|directory) +(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "folder.open",
+   "pattern": "{enopen} +(?:(?:the|my) +)(?P<value>.+?) +(?:folder|directory)",
+   "raw": true
+  },
+  {
      "kind": "file.open",
      "pattern": "{enopen} +(?:(?:the|my) +)?file +(?P<value>.+)",
      "raw": true
@@ -709,6 +735,11 @@
    "pattern": "{enfind} +(?:(?:my|the) +)?(?:files? +)?(?P<value>.+)",
    "raw": true,
    "fallback": true
+  },
+  {
+   "kind": "app.open",
+   "pattern": "{enopen} +(?:(?:the|my) +)?(?P<value>.+?) +(?:via|on|through|with) +steam",
+   "raw": true
   },
   {
    "kind": "app.open",

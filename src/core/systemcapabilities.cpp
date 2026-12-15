@@ -126,7 +126,7 @@ void SystemCapabilities::registerIn(NashiCore &core)
     add(u"system.media"_s, tr("Lecture"), { u"playpause"_s, u"media."_s, u"cinema"_s, u"subtitles"_s },
         &SystemCapabilities::media, &SystemCapabilities::answerMedia);
     add(u"system.files"_s, tr("Fichiers et dossiers"),
-        { u"folder.open"_s, u"file.open"_s, u"file.path"_s, u"files.find"_s, u"terminal.open"_s, u"terminal.path"_s }, &SystemCapabilities::files);
+        { u"folder.open"_s, u"folder.path"_s, u"file.open"_s, u"file.path"_s, u"files.find"_s, u"terminal.open"_s, u"terminal.path"_s }, &SystemCapabilities::files);
     add(u"system.apps"_s, tr("Applications"), { u"app.open"_s, u"app.id"_s, u"app.close"_s, u"app.close.id"_s },
         &SystemCapabilities::apps);
     add(u"system.spatial"_s, tr("Nashi Spatial"), { u"spatial.on"_s, u"spatial.off"_s, u"spatial.list"_s },
@@ -404,6 +404,12 @@ ActionResult SystemCapabilities::media(const Intent &intent)
     if (kind == "playpause"_L1) {
         m_controls.media->playPause();
         result.undoKind = u"playpause"_s;
+    } else if (kind == "media.pause"_L1) {
+        m_controls.media->pause();
+        result.undoKind = u"media.play"_s;
+    } else if (kind == "media.play"_L1) {
+        m_controls.media->play();
+        result.undoKind = u"media.pause"_s;
     } else if (kind == "media.next"_L1) {
         m_controls.media->next();
         result.undoKind = u"media.previous"_s;
@@ -442,18 +448,10 @@ ActionResult SystemCapabilities::files(const Intent &intent)
 {
     const QString kind = intent.kind;
     const QString value = intent.value;
-    if (kind == "folder.open"_L1) {
-        const auto location = value == "downloads"_L1 ? QStandardPaths::DownloadLocation
-            : value == "documents"_L1 ? QStandardPaths::DocumentsLocation
-            : value == "pictures"_L1 ? QStandardPaths::PicturesLocation
-            : value == "music"_L1 ? QStandardPaths::MusicLocation
-            : value == "videos"_L1 ? QStandardPaths::MoviesLocation
-            : value == "desktop"_L1 ? QStandardPaths::DesktopLocation : QStandardPaths::HomeLocation;
-        const QString path = QStandardPaths::writableLocation(location);
-        if (!QDesktopServices::openUrl(QUrl::fromLocalFile(path)))
-            return failure(tr("Impossible d’ouvrir %1.").arg(homeRelative(path)));
-        return { tr("J’ouvre %1.").arg(homeRelative(path)), {}, true };
-    }
+    if (kind == "folder.open"_L1)
+        return openFolder(value);
+    if (kind == "folder.path"_L1)
+        return showFolder(value);
     if (kind == "terminal.open"_L1)
         return openTerminal(value);
     if (kind == "terminal.path"_L1)
@@ -840,7 +838,9 @@ QStringList findFolders(const QString &folded)
     return found;
 }
 
-ActionResult SystemCapabilities::openTerminal(const QString &name)
+// Le dossier demandé par son nom ou son chemin ; plusieurs : on demande lequel
+ActionResult SystemCapabilities::withFolder(const QString &name, const QString &choiceKind,
+    ActionResult (SystemCapabilities::*then)(const QString &))
 {
     const QString wanted = name.trimmed();
     const QString folded = IntentEngine::fold(wanted);
@@ -856,14 +856,31 @@ ActionResult SystemCapabilities::openTerminal(const QString &name)
             return failure(tr("Je ne trouve pas de dossier « %1 ».").arg(wanted));
         if (found.size() > 1) {
             ActionResult result { tr("Plusieurs dossiers correspondent. Lequel ?") };
-            result.choiceKind = u"terminal.path"_s;
+            result.choiceKind = choiceKind;
             for (const QString &candidate : found)
                 result.choices.append({ candidate, homeRelative(candidate) });
             return result;
         }
         path = found.first();
     }
-    return startTerminal(path);
+    return (this->*then)(path);
+}
+
+ActionResult SystemCapabilities::openTerminal(const QString &name)
+{
+    return withFolder(name, u"terminal.path"_s, &SystemCapabilities::startTerminal);
+}
+
+ActionResult SystemCapabilities::openFolder(const QString &name)
+{
+    return withFolder(name, u"folder.path"_s, &SystemCapabilities::showFolder);
+}
+
+ActionResult SystemCapabilities::showFolder(const QString &path)
+{
+    if (!QDesktopServices::openUrl(QUrl::fromLocalFile(path)))
+        return failure(tr("Impossible d’ouvrir %1.").arg(homeRelative(path)));
+    return { tr("J’ouvre %1.").arg(homeRelative(path)), {}, true };
 }
 
 ActionResult SystemCapabilities::startTerminal(const QString &path)

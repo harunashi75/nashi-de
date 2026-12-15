@@ -116,6 +116,10 @@ private:
     ActionResult openFile(const QString &name);
     ActionResult openPath(const QString &path);
     ActionResult openTerminal(const QString &name);
+    ActionResult openFolder(const QString &name);
+    ActionResult showFolder(const QString &path);
+    ActionResult withFolder(const QString &name, const QString &choiceKind,
+        ActionResult (SystemCapabilities::*then)(const QString &));
     ActionResult startTerminal(const QString &path);
     ActionResult closeApplication(const QString &name);
     QList<QPair<QString, QString>> windowsByTitle(const QString &name) const;

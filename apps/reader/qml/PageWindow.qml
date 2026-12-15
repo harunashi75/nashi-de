@@ -11,6 +11,7 @@ NWindow {
     id: window
 
     required property url initialDocument
+    readonly property var openItems: pdf && pdf.source.toString() !== "" ? [pdf.source] : []
 
     property PdfDocument pdf: blankDocument
     readonly property bool loaded: window.pdf.status === PdfDocument.Ready

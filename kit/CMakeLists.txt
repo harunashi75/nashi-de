@@ -23,6 +23,8 @@ qt_add_qml_module(nashi-kit
         colorscheme.h
         colorscheme.cpp
         shellask.h
+        openfiles.h
+        openfiles.cpp
         filebrowser.h
         filebrowser.cpp
         windowmetrics.h

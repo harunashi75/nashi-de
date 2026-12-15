@@ -79,6 +79,10 @@ puis comprendre.
         demandent depuis la ligne, sans chercher dans les menus.
       - *À savoir :* du travail dans chaque application, faisable une à la fois.
 - [ ] **Reprendre exactement** : position, défilement, sélection.
+      - (2026-12-14) Fait : reprendre une activité rouvre les fichiers et le
+        dossier montrés à ce moment-là (Lecteur, Éditeur, Lieux), plus ceux du
+        lancement. Reste : la page et la position (Lecteur), la ligne et la
+        sélection (Éditeur), la page web.
       - *Exemple :* reprendre une activité rouvre le PDF à la bonne page et le
         fichier à la bonne ligne, avec le texte sélectionné.
       - *À savoir :* avance application par application ; le Lecteur et

@@ -444,6 +444,13 @@ add_executable(tst_web tst_web.cpp)
 target_link_libraries(tst_web PRIVATE nashi-core nashi-weblogic Qt6::Test)
 add_test(NAME web COMMAND tst_web)
 
+# Ce qu'une app dit montrer, pour reprendre une activité
+add_executable(tst_openstate tst_openstate.cpp
+    ${PROJECT_SOURCE_DIR}/kit/openfiles.h ${PROJECT_SOURCE_DIR}/kit/openfiles.cpp)
+target_include_directories(tst_openstate PRIVATE ${PROJECT_SOURCE_DIR}/kit)
+target_link_libraries(tst_openstate PRIVATE Qt6::Test Qt6::Qml)
+add_test(NAME openstate COMMAND tst_openstate)
+
 # Les activités, avec un bureau imité
 add_executable(tst_activities tst_activities.cpp)
 target_link_libraries(tst_activities PRIVATE nashi-core Qt6::Test)

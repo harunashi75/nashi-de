@@ -1,4 +1,5 @@
 #include "activities.h"
+#include "openstate.h"
 
 #include "intentengine.h"
 
@@ -70,6 +71,12 @@ Activities::Process readProcess(qint64 pid)
             if (!part.isEmpty())
                 process.argv.append(QString::fromLocal8Bit(part));
         }
+    }
+    // Une app Nashi dit ce qu'elle montre : cela remplace ses arguments du lancement
+    if (!process.argv.isEmpty()) {
+        const auto open = Nashi::OpenState::read(pid, QFileInfo(process.argv.first()).fileName());
+        if (open)
+            process.argv = QStringList { process.argv.first() } + *open;
     }
     const QString children = readFile(base + u"/task/%1/children"_s.arg(pid)).simplified();
     if (!children.isEmpty()) {

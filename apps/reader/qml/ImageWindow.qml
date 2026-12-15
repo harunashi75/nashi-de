@@ -11,6 +11,7 @@ NWindow {
     id: window
 
     required property var initialImages
+    readonly property var openItems: hasImage ? [source] : []
 
     property var images: []
     property int current: -1

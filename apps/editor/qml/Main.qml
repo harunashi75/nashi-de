@@ -175,6 +175,11 @@ NWindow {
             return
         settings.openFiles = JSON.stringify(views.filter(v => v.path !== "").map(v => v.path))
         settings.currentFile = view ? view.path : ""
+        // Pour « reprendre » l'activité : l'onglet actif en dernier, il
+        // sera de nouveau devant
+        const current = view ? view.path : ""
+        const paths = views.map(v => v.path).filter(path => path !== "" && path !== current)
+        OpenFiles.set(current !== "" ? paths.concat([current]) : paths)
     }
     property bool sessionReady: false
 

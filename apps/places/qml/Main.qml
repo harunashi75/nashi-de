@@ -24,6 +24,11 @@ NWindow {
 
     // « root », « folder », « archive » ou « drive »
     property string level: "root"
+    // Où l'on est, pour « reprendre » l'activité (la corbeille ne se
+    // rouvre pas depuis une adresse)
+    readonly property var shown: level === "folder" && !directory.inTrash ? [directory.folder]
+        : level === "archive" ? [archiveUrl] : []
+    onShownChanged: OpenFiles.set(shown)
     // « » ou une page avancée : « disk » (partitions) ou « key » (clé)
     property string sheet: ""
     property string drivePath: ""

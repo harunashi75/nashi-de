@@ -18,6 +18,10 @@ QtObject {
     // le ramasse-miettes JS la fermerait.
     property var windows: []
 
+    // Ce qui est ouvert, pour « reprendre » l'activité
+    readonly property var shown: windows.reduce((all, window) => all.concat(window.openItems ?? []), [])
+    onShownChanged: OpenFiles.set(shown)
+
     function keep(window) {
         windows = windows.concat([window])
         window.closing.connect(() => windows = windows.filter(w => w !== window))

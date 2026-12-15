@@ -15,6 +15,9 @@ NWindow {
     id: window
 
     required property var initialMedia
+    // La liste de lecture, à partir de ce qui joue
+    readonly property var openItems: hasMedia
+        ? Array.from(playlist).slice(current).concat(Array.from(playlist).slice(0, current)) : []
 
     // L'anneau de temps plutôt que l'écran du lecteur ; une vidéo garde l'écran
     readonly property bool ringShown: false

@@ -146,6 +146,21 @@ puis comprendre.
       - *Exemple :* « exporter », « mettre en pause » ou « nouvel onglet » se
         demandent depuis la ligne, sans chercher dans les menus.
       - *À savoir :* du travail dans chaque application, faisable une à la fois.
+      - **Ce que deviennent Lieux et le Lecteur (décidé le 2026-12-15) :** ils
+        ne disparaissent pas, ils deviennent des *surfaces*. On ne lance plus
+        l'app, on dit ce qu'on veut et la surface apparaît. Le tableau et la
+        page sont déjà faits comme ça. Le Lecteur reste l'endroit où
+        s'affichent PDF, images, films, tableaux et pages ; Lieux reste
+        l'endroit où sont les fichiers et dossiers. Pas de fusion.
+      - [ ] Étape 1 : retirer Lieux et le Lecteur du lanceur ; ils n'existent
+            que par la ligne (« montre mes documents », « ouvre thèse »), les
+            activités et les fichiers récents.
+      - [ ] Étape 2 : verbes de Lieux déclarés à Core : « nouveau dossier »,
+            « renomme… », « déplace ça dans… », « copie ça dans… », « mets à
+            la corbeille », « montre les récents », « trie par date ».
+      - [ ] Étape 3 : verbes du Lecteur hors tableau et page : PDF (« va à la
+            page 12 », « cherche… »), film (« pause », « sous-titres »), image
+            (« fais pivoter », « exporte en… »). Une surface à la fois.
 - [x] (2026-12-14) **Reprendre exactement** : position, défilement, sélection.
       - (2026-12-14) Fait : reprendre une activité rouvre les fichiers et le
         dossier montrés à ce moment-là (Lecteur, Éditeur, Lieux), plus ceux du

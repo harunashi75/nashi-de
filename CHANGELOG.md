@@ -4,6 +4,20 @@ What changed in each version of Nashi OS. The version number is set in
 `CMakeLists.txt`; packages built from git add the number of commits to it
 (for example `0.3.0.r348.g23a4150`).
 
+## Unreleased
+
+- **A simple table, without a spreadsheet app.** "new table armours" in the
+  line opens a sheet in Documents: click and type, Enter goes down, Tab moves
+  on, small calculations ("=a1*2", "=somme(a)"), a column title offers sort,
+  rename and delete. It saves by itself in LibreOffice's open format (.ods);
+  a file coming from elsewhere keeps its original next to it.
+- **The open table from the line.** "sort by rarity", "add a column price",
+  "how many rare", "filter legendary", "export this to excel" (also PDF and
+  CSV, made by LibreOffice next to the table); "undo" takes a sort or a new
+  column back.
+- **Documents are no longer opened as archives.** `.ods`, `.odt`, `.docx`,
+  `.xlsx` and `.epub` files open in Places instead of showing their insides.
+
 ## 0.3.0 — 2026-12-14
 
 The desktop becomes Calme: almost nothing on screen, one line to ask,

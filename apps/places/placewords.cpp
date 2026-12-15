@@ -40,7 +40,9 @@ bool PlaceWords::isArchive(const QString &name)
 {
     const auto type = mimeOf(name);
     // Une image ISO est un disque à graver, pas une archive où entrer
-    return type.name() != QStringLiteral("application/x-cd-image") && isOneOf(type, archiveTypes);
+    // Le type exact : un .ods, un .odt, un .docx ou un .epub « héritent » du
+    // zip, mais ce sont des documents, à ouvrir et non à parcourir
+    return archiveTypes.contains(type.name());
 }
 
 QString PlaceWords::kind(const QString &name, bool directory)

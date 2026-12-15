@@ -175,6 +175,7 @@ int main(int argc, char *argv[])
         QDBusConnection::ExportScriptableSlots);
 
     AppRemote appRemote;
+    TableClient tableClient;
     AiriRemote airiRemote;
     BusyProcess busyProcess;
 
@@ -280,6 +281,7 @@ int main(int argc, char *argv[])
         .home = &homeInfo,
         .search = &launcherSearch,
         .notes = &noteStore,
+        .table = &tableClient,
     });
     desktopCapabilities.registerIn(core);
     MachineCapabilities machineCapabilities({ .busy = &busyProcess, .resources = &resourceMonitor });

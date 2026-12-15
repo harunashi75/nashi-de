@@ -22,6 +22,8 @@ QString fileKind(const QString &path)
     const QMimeType type = mimes.mimeTypeForFile(path);
     if (type.inherits(u"application/pdf"_s))
         return u"page"_s;
+    if (type.inherits(u"application/vnd.oasis.opendocument.spreadsheet"_s))
+        return u"table"_s;
     const QString name = type.name();
     if (name.startsWith("image/"_L1))
         return u"image"_s;
@@ -71,7 +73,7 @@ QList<QUrl> ReaderFiles::others(const QList<QUrl> &urls, const QString &wanted)
 
 QStringList ReaderFiles::patterns()
 {
-    return { u"*.pdf"_s, u"*.png"_s, u"*.jpg"_s, u"*.jpeg"_s, u"*.gif"_s, u"*.webp"_s, u"*.bmp"_s, u"*.tif"_s,
+    return { u"*.pdf"_s, u"*.ods"_s, u"*.png"_s, u"*.jpg"_s, u"*.jpeg"_s, u"*.gif"_s, u"*.webp"_s, u"*.bmp"_s, u"*.tif"_s,
              u"*.tiff"_s, u"*.svg"_s, u"*.avif"_s, u"*.heic"_s, u"*.heif"_s, u"*.jxl"_s, u"*.mp4"_s, u"*.mkv"_s,
              u"*.webm"_s, u"*.mov"_s, u"*.avi"_s, u"*.mpg"_s, u"*.mpeg"_s, u"*.ogv"_s, u"*.mp3"_s, u"*.flac"_s,
              u"*.ogg"_s, u"*.opus"_s, u"*.m4a"_s, u"*.aac"_s, u"*.wav"_s };

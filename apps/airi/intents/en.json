@@ -118,6 +118,40 @@
    "raw": true
   },
   {
+   "kind": "table.sort",
+   "pattern": "sort(?: +(?:the +table|the +rows|this))? +by +(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "table.column",
+   "pattern": "(?:add|create) +(?:a +)?column(?: +(?P<value>.+))?",
+   "raw": true
+  },
+  {
+   "kind": "table.filter",
+   "pattern": "(?:filter(?: +by)?|show +(?:me +)?only) +(?:(?:the|on) +)?(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "table.filter",
+   "pattern": "(?:clear|remove) +the +filter|show +(?:me +)?all +rows"
+  },
+  {
+   "kind": "table.export",
+   "pattern": "export(?: +(?:this|the +table))? +(?:to|as|in) +(?P<value>excel|xlsx|pdf|csv)"
+  },
+  {
+   "kind": "table.count",
+   "pattern": "how many +(?P<value>.+?)(?: +(?:are there|in the table))?",
+   "raw": true,
+   "fallback": true
+  },
+  {
+   "kind": "table.new",
+   "pattern": "(?:(?:make|create|open) +(?:me +)?(?:a )?(?:new )?|new )(?:table|spreadsheet)(?: +(?:of +|for +)?(?:the +)?(?P<value>.+))?",
+   "raw": true
+  },
+  {
    "kind": "note.add",
    "pattern": "(?:notes? *[:\\-] *|(?:add|create|take|write) +(?:a +)?note +(?:[:\\-] *)?)(?P<value>.+)",
    "raw": true

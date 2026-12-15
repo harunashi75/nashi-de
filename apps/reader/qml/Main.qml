@@ -11,6 +11,8 @@ QtObject {
     id: reader
 
     required property var initialFiles
+    // « nouveau tableau des armures » : son nom, ou null
+    property var newTable: null
 
     property var film: null
     property var welcome: null
@@ -29,11 +31,13 @@ QtObject {
     }
 
     function open(urls) {
-        const pages = [], images = [], films = []
+        const pages = [], tables = [], images = [], films = []
         for (const url of urls) {
             const kind = ReaderFiles.kind(url)
             if (kind === "page")
                 pages.push(url)
+            else if (kind === "table")
+                tables.push(url)
             else if (kind === "image")
                 images.push(url)
             else if (kind === "film")
@@ -41,6 +45,8 @@ QtObject {
         }
         for (const page of pages)
             keep(pageComponent.createObject(null, { initialDocument: page }))
+        for (const table of tables)
+            keep(tableComponent.createObject(null, { initialDocument: table }))
         if (images.length > 0)
             keep(imageComponent.createObject(null, { initialImages: images }))
         if (films.length > 0) {
@@ -52,7 +58,7 @@ QtObject {
                 film = keep(filmComponent.createObject(null, { initialMedia: films }))
             }
         }
-        const opened = pages.length + images.length + films.length > 0
+        const opened = pages.length + tables.length + images.length + films.length > 0
         if (opened && welcome)
             welcome.close()
         else if (!opened)
@@ -68,6 +74,7 @@ QtObject {
     }
 
     property Component pageComponent: Component { PageWindow {} }
+    property Component tableComponent: Component { TableWindow {} }
     property Component imageComponent: Component { ImageWindow {} }
     property Component filmComponent: Component {
         FilmWindow {
@@ -86,7 +93,9 @@ QtObject {
     }
 
     Component.onCompleted: {
-        if (initialFiles.length > 0)
+        if (newTable !== null)
+            keep(tableComponent.createObject(null, { initialName: newTable }))
+        else if (initialFiles.length > 0)
             open(initialFiles)
         else
             showWelcome(false)

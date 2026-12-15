@@ -18,6 +18,7 @@ const QSet<QString> BarKinds {
     u"agenda"_s, u"system"_s, u"wifi"_s, u"undo"_s,
     u"spatial.list"_s, u"web.list"_s, u"note.list"_s, u"note.find"_s, u"photos.recent"_s,
     u"panel.bluetooth"_s, u"panel.appearance"_s, u"panel.accent"_s, u"panel.sound"_s, u"panel.display"_s,
+    u"table.sort"_s, u"table.column"_s, u"table.count"_s, u"table.filter"_s, u"table.export"_s,
     u"panel.notifications"_s, u"panel.settings"_s, u"disks"_s, u"torrents"_s,
     u"activity.list"_s, u"activity.new"_s, u"activity.open"_s, u"activity.leave"_s, u"activity.rename"_s,
     u"activity.forget"_s, u"memory.when"_s, u"memory.find"_s, u"memory.forget"_s, u"memory.pause"_s,

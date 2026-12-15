@@ -83,7 +83,7 @@ bool NashiCore::reading(const QString &kind)
         u"undo"_s, u"time"_s, u"agenda"_s, u"system"_s, u"wifi"_s, u"panel."_s, u"control"_s, u"journal."_s,
         u"memory.when"_s, u"memory.find"_s, u"note.list"_s, u"note.find"_s, u"spatial.list"_s, u"web.list"_s,
         u"photos.recent"_s, u"disks"_s, u"torrents"_s, u"activity.list"_s, u"object.show"_s, u"files.find"_s,
-        u"calculate"_s, u"pdfsearch"_s, u"pdfpage"_s,
+        u"calculate"_s, u"pdfsearch"_s, u"pdfpage"_s, u"table.count"_s, u"table.filter"_s,
     };
     return Capability::matchesAny(kinds, kind);
 }

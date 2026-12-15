@@ -94,6 +94,28 @@ Relevé le 2026-12-14 lors du compte-rendu du projet.
 - [ ] **Accessibilité** : essai réel avec le lecteur d'écran Orca.
 - [ ] **Autre matériel** : essayer Nashi sur une troisième machine.
 
+## Le tableau et la page — à reprendre ici
+
+Une page et un tableau simples, pas une suite bureautique : des surfaces du
+Lecteur, sans nouvelle app, enregistrées aux formats libres de LibreOffice.
+Maquette approuvée le 2026-12-14 : `design/calme/atelier.html` (locale).
+
+- [x] (2026-12-14) **Le tableau (`.ods`)** : « nouveau tableau des armures »,
+      saisie, tri, renommer et supprimer une colonne. Essayé dans la session :
+      « ça fonctionne super bien ».
+- [x] (2026-12-14) **Lieux ouvre les documents** au lieu d'entrer dedans comme
+      dans une archive (`.ods`, `.odt`, `.docx`, `.xlsx`, `.epub`).
+- [ ] **Le tableau depuis la ligne** : codé, à essayer après réinstallation et
+      reconnexion. « trie par rareté », « combien de rares », « filtre
+      légendaires », « montre tout », « ajoute une colonne prix », « exporte ça
+      en excel », « annule ». Revoir à l'écran le total et les flèches sous un
+      filtre.
+- [ ] **La page (`.odt`)** : la suite. Comme dans la maquette : titre,
+      sous-titre, gras, italique, liste (verbes sur la sélection, « # » et
+      « - » en début de ligne), tout se garde seul, « nouvelle page » dans la
+      ligne, export PDF et Word. Comme pour le tableau, garder l'original d'un
+      fichier venu d'ailleurs.
+
 ## Pour prendre de l'avance
 
 Cinq idées d'avenir, indépendantes, plus grosses et moins précises que les

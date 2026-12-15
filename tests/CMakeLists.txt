@@ -102,7 +102,9 @@ set_tests_properties(session_supervisor PROPERTIES TIMEOUT 15)
 find_package(KF6Solid REQUIRED)
 add_executable(tst_placelogic tst_placelogic.cpp
     ${PROJECT_SOURCE_DIR}/apps/places/placelogic.cpp
-    ${PROJECT_SOURCE_DIR}/apps/places/placelogic.h)
+    ${PROJECT_SOURCE_DIR}/apps/places/placelogic.h
+    ${PROJECT_SOURCE_DIR}/apps/places/placewords.cpp
+    ${PROJECT_SOURCE_DIR}/apps/places/placewords.h)
 target_include_directories(tst_placelogic PRIVATE ${PROJECT_SOURCE_DIR}/apps/places)
 target_link_libraries(tst_placelogic PRIVATE Qt6::Core Qt6::Qml Qt6::Test)
 add_test(NAME placelogic COMMAND tst_placelogic)
@@ -177,6 +179,18 @@ add_executable(tst_subtitlefile tst_subtitlefile.cpp
 target_include_directories(tst_subtitlefile PRIVATE ${PROJECT_SOURCE_DIR}/apps/reader)
 target_link_libraries(tst_subtitlefile PRIVATE Qt6::Test Qt6::Qml)
 add_test(NAME subtitlefile COMMAND tst_subtitlefile)
+
+find_package(LibArchive REQUIRED)
+add_executable(tst_table tst_table.cpp
+    ${PROJECT_SOURCE_DIR}/apps/reader/tableformula.cpp
+    ${PROJECT_SOURCE_DIR}/apps/reader/odsfile.cpp
+    ${PROJECT_SOURCE_DIR}/apps/reader/tabledocument.cpp
+    ${PROJECT_SOURCE_DIR}/apps/reader/tabledocument.h
+    ${PROJECT_SOURCE_DIR}/src/controls/tableclient.cpp
+)
+target_include_directories(tst_table PRIVATE ${PROJECT_SOURCE_DIR}/apps/reader ${PROJECT_SOURCE_DIR}/src)
+target_link_libraries(tst_table PRIVATE Qt6::Test Qt6::Qml Qt6::DBus LibArchive::LibArchive)
+add_test(NAME table COMMAND tst_table)
 
 add_executable(tst_editor tst_editor.cpp)
 target_link_libraries(tst_editor PRIVATE nashi-editor-core Qt6::Test)

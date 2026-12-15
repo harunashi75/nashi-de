@@ -43,6 +43,7 @@ optdepends=(
   'dosfstools: format FAT'
   'exfatprogs: format exFAT'
   'ntfs-3g: format NTFS'
+  'libreoffice-fresh: export tables to Excel, PDF or CSV'
 )
 provides=(nashi-de)
 conflicts=(nashi-de)

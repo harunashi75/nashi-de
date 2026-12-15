@@ -24,7 +24,7 @@ KDE Frameworks 6.32.
 | `libkscreen` | écrans (shell et Réglages › Affichage) |
 | `layer-shell-qt` | surfaces du shell Calme (la ligne, le bord du haut, l'écran de repos, le contrôle éphémère) ; module QML chargé au lancement, cherché par CMake pour qu'un oubli bloque la compilation |
 | `libcups` (paquet `cups` sur Arch) | Réglages › Imprimantes |
-| `libarchive` | les archives de Lieux (entrer, compresser, extraire) |
+| `libarchive` | les archives de Lieux (entrer, compresser, extraire) ; la lecture des tableaux `.ods` du Lecteur |
 | `libvterm` (≥ 0.3) | Nashi Terminal |
 
 ### Facultatives
@@ -75,6 +75,7 @@ Qt Test, fourni par `qt6-base`.
 | `plymouth` | pas d'écran de démarrage et d'arrêt Nashi (`nashi-boot-splash enable`) |
 | `networkmanager` (`nmcli`) | pas de réseau ni de Wi-Fi dans le shell et Réglages ; VPN : modules `networkmanager-openvpn`, etc. |
 | `bluez` | pas de Bluetooth |
+| `libreoffice-fresh` ou `-still` | le tableau du Lecteur ne s’exporte pas (Excel, PDF, CSV) |
 | `udisks2` | Lieux ne montre ni clé ni disque, et ne peut ni graver ni formater |
 | `dosfstools`, `exfatprogs`, `ntfs-3g`, `xfsprogs`, `btrfs-progs`, `f2fs-tools` | Lieux ne propose pas de formater dans le système de fichiers correspondant (ext4 vient de `e2fsprogs`, déjà présent) ; la liste vient d'UDisks, qui n'offre que ce qu'il sait créer |
 | `accountsservice` | Réglages › Compte vide |

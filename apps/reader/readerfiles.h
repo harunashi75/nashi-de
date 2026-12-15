@@ -17,7 +17,7 @@ class ReaderFiles : public QObject
 public:
     explicit ReaderFiles(QObject *parent = nullptr);
 
-    // « page », « image », « film », ou "" pour ce que le Lecteur ne sait pas
+    // « page », « table », « image », « film », ou "" pour ce que le Lecteur ne sait pas
     // lire. Un dossier prend la nature de ce qu'il contient le plus.
     Q_INVOKABLE static QString kind(const QUrl &url);
 

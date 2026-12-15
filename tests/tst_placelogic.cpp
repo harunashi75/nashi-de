@@ -1,6 +1,7 @@
 // Ce que Lieux calcule sans interface (apps/places/placelogic.cpp)
 
 #include "placelogic.h"
+#include "placewords.h"
 
 #include <QTest>
 
@@ -32,6 +33,15 @@ class TestPlaceLogic : public QObject
     }
 
 private slots:
+    // Un document au format zip s'ouvre, il ne se parcourt pas
+    void documentsAreNotArchives()
+    {
+        for (const auto &name : { u"a.ods"_s, u"a.odt"_s, u"a.docx"_s, u"a.xlsx"_s, u"a.epub"_s, u"a.jar"_s })
+            QVERIFY2(!PlaceWords::isArchive(name), qPrintable(name));
+        for (const auto &name : { u"a.zip"_s, u"a.7z"_s, u"a.tar.gz"_s, u"a.tar.xz"_s, u"a.rar"_s })
+            QVERIFY2(PlaceWords::isArchive(name), qPrintable(name));
+    }
+
     void addresses()
     {
         const QUrl photos = QUrl::fromLocalFile(u"/home/demo/Mes photos #1/"_s);

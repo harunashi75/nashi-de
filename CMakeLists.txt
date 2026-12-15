@@ -239,6 +239,8 @@ qt_add_executable(nashi-desktop
     src/controls/busyprocess.cpp
     src/controls/appremote.h
     src/controls/appremote.cpp
+    src/controls/tableclient.h
+    src/controls/tableclient.cpp
     src/controls/airiremote.h
     src/controls/airiremote.cpp
     src/controls/reminderlist.h
@@ -550,6 +552,10 @@ install(FILES
 # Menu des applications (XDG_MENU_PREFIX=nashi-, voir session/startnashi.in)
 install(FILES data/menus/nashi-applications.menu
     DESTINATION ${NASHI_DATA_DIR}/xdg/config/menus
+)
+# Applications par défaut de la session (nashi-mimeapps.list)
+install(FILES data/mimeapps/nashi-mimeapps.list
+    DESTINATION ${NASHI_DATA_DIR}/xdg/config
 )
 install(DIRECTORY data/desktop-directories
     DESTINATION ${NASHI_DATA_DIR}/xdg/data

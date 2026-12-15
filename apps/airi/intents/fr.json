@@ -146,6 +146,40 @@
    "raw": true
   },
   {
+   "kind": "table.sort",
+   "pattern": "(?:trie[rz]?|classe[rz]?)(?: +(?:le +tableau|les +lignes|ca))? +par +(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "table.column",
+   "pattern": "(?:ajoute|cree)[rz]? +(?:une +)?colonne(?: +(?P<value>.+))?",
+   "raw": true
+  },
+  {
+   "kind": "table.filter",
+   "pattern": "(?:filtre[rz]?|montre(?:[- ]moi)? +(?:seulement|que)) +(?:(?:les|sur) +)?(?P<value>.+)",
+   "raw": true
+  },
+  {
+   "kind": "table.filter",
+   "pattern": "(?:enleve|retire|efface)[rz]? +le +filtre|montre(?:[- ]moi)? +tout(?:es les lignes)?"
+  },
+  {
+   "kind": "table.export",
+   "pattern": "(?:exporte[rz]?)(?: +(?:ca|le +tableau))? +(?:en|au +format|vers) +(?P<value>excel|xlsx|pdf|csv)"
+  },
+  {
+   "kind": "table.count",
+   "pattern": "combien +(?:y +a[- ]t[- ]il +)?(?:de +|d')(?P<value>.+?)(?: +(?:dans +le +tableau|y +a[- ]t[- ]il))?",
+   "raw": true,
+   "fallback": true
+  },
+  {
+   "kind": "table.new",
+   "pattern": "(?:(?:fais|cree|ouvre|prepare)[- ](?:moi )?(?:un )?(?:nouveau )?|nouveau )tableau(?: +(?:(?:des|de|pour) +(?:les +)?|d')?(?P<value>.+))?",
+   "raw": true
+  },
+  {
    "kind": "note.add",
    "pattern": "(?:notes? *[:\\-] *|(?:ajoute|cree|prends?|ecris|fais) +(?:moi +)?(?:une +)?note +(?:[:\\-] *)?)(?P<value>.+)",
    "raw": true

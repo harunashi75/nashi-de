@@ -242,6 +242,13 @@ private slots:
         QTest::newRow("surfaces") << u"montre mes surfaces"_s << u"spatial.list:"_s;
         QTest::newRow("note avec deux-points") << u"note : acheter du café"_s << u"note.add:acheter du café"_s;
         QTest::newRow("ajoute une note") << u"ajoute une note appeler maman"_s << u"note.add:appeler maman"_s;
+        QTest::newRow("tableau nommé") << u"nouveau tableau des Armures"_s << u"table.new:Armures"_s;
+        QTest::newRow("tableau sans nom") << u"fais-moi un tableau"_s << u"table.new:"_s;
+        QTest::newRow("trier") << u"trie par rareté"_s << u"table.sort:rareté"_s;
+        QTest::newRow("colonne") << u"ajoute une colonne Prix"_s << u"table.column:Prix"_s;
+        QTest::newRow("compter") << u"combien de rares"_s << u"table.count:rares"_s;
+        QTest::newRow("filtrer") << u"filtre les légendaires"_s << u"table.filter:légendaires"_s;
+        QTest::newRow("exporter") << u"exporte ça en excel"_s << u"table.export:excel"_s;
         QTest::newRow("mes notes") << u"mes notes"_s << u"note.list:"_s;
         QTest::newRow("cherche dans mes notes") << u"cherche dans mes notes recette"_s << u"note.find:recette"_s;
         QTest::newRow("rendez-vous") << u"ajoute un rendez-vous demain à 14h dentiste"_s << u"event.add:demain à 14h dentiste"_s;

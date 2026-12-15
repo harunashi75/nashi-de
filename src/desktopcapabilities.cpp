@@ -8,6 +8,7 @@
 #include "launchersearch.h"
 #include "notestore.h"
 
+#include <QProcess>
 #include <QDateTime>
 #include <QDir>
 #include <QDirIterator>
@@ -116,6 +117,24 @@ void DesktopCapabilities::registerIn(NashiCore &core)
     notes.answer = [this](const Intent &intent) { return answerNotes(intent); };
     core.add(notes);
     core.watch(m_sources.notes, &NoteStore::changed);
+
+    // Un tableau neuf : le Lecteur ouvre sa surface, rien n'est écrit avant
+    // qu'on y tape
+    Capability tables;
+    tables.id = u"desktop.tables"_s;
+    tables.title = tr("Tableaux");
+    tables.kinds = { u"table.new"_s, u"table.sort"_s, u"table.column"_s, u"table.count"_s,
+                     u"table.filter"_s, u"table.export"_s, u"table.undo"_s };
+    tables.answer = [this](const Intent &intent) { return answerTable(intent); };
+    tables.run = [this](const Intent &intent) {
+        if (intent.kind != "table.new"_L1)
+            return runTable(intent);
+        const QString name = intent.value.simplified();
+        if (!QProcess::startDetached(u"nashi-reader"_s, { u"--new-table=%1"_s.arg(name) }))
+            return failure(tr("Le tableau ne s’ouvre pas."));
+        return ActionResult { name.isEmpty() ? tr("Nouveau tableau") : tr("Nouveau tableau « %1 »").arg(name) };
+    };
+    core.add(tables);
 
     Capability events;
     events.id = u"desktop.events"_s;
@@ -372,6 +391,79 @@ QVariantList DesktopCapabilities::answerAgenda(const Intent &) const
 ActionResult DesktopCapabilities::runAgenda(const Intent &intent)
 {
     return describe(answerAgenda(intent));
+}
+
+// Ce que la ligne propose pour le tableau ouvert ; « table.new » garde sa
+// ligne ordinaire
+QVariantList DesktopCapabilities::answerTable(const Intent &intent) const
+{
+    if (intent.kind == "table.new"_L1 || intent.kind == "table.undo"_L1)
+        return {};
+    const QString app = tr("Tableau");
+    const TableClient::State table = m_sources.table->current();
+    if (table.name.isEmpty())
+        return { row(u"file-text"_s, tr("Aucun tableau ouvert"), app) };
+    const QString value = intent.value.simplified();
+    QString title;
+    if (intent.kind == "table.sort"_L1) {
+        const int column = TableClient::column(table.columns, value);
+        if (column < 0)
+            return { row(u"file-text"_s, tr("Pas de colonne « %1 » dans %2").arg(value, table.name), app) };
+        title = tr("Trier %1 par %2").arg(table.name, table.columns.at(column));
+    } else if (intent.kind == "table.column"_L1) {
+        title = value.isEmpty() ? tr("Ajouter une colonne à %1").arg(table.name)
+                                : tr("Ajouter la colonne « %1 » à %2").arg(value, table.name);
+    } else if (intent.kind == "table.count"_L1) {
+        // La réponse est dans la ligne elle-même ; Entrée montre les lignes
+        const bool all = TableClient::column({ u"lignes"_s, u"rows"_s }, value) >= 0;
+        const int found = all ? int(table.rows.size()) : TableClient::count(table.rows, value);
+        return { row(u"file-text"_s, tr("%1 dans %2 · « %3 »").arg(found).arg(table.name, value), app,
+                     u"table.filter"_s, all ? QString() : value) };
+    } else if (intent.kind == "table.filter"_L1) {
+        title = value.isEmpty() ? tr("Montrer toutes les lignes de %1").arg(table.name)
+                                : tr("Ne montrer que « %1 » dans %2").arg(value, table.name);
+    } else {
+        title = tr("Exporter %1 en %2").arg(table.name, value);
+    }
+    return { row(u"file-text"_s, title, app, intent.kind, value) };
+}
+
+ActionResult DesktopCapabilities::runTable(const Intent &intent)
+{
+    const TableClient::State table = m_sources.table->current();
+    if (table.name.isEmpty())
+        return failure(tr("Aucun tableau ouvert."));
+    const QString value = intent.value.simplified();
+    TableClient &client = *m_sources.table;
+    if (intent.kind == "table.undo"_L1) {
+        // Le tableau qui a été changé, s'il est encore là
+        client.ask(value.isEmpty() ? table.service : value, u"undo"_s, {});
+        return { tr("Annulé.") };
+    }
+    if (intent.kind == "table.count"_L1)
+        return { answerTable(intent).value(0).toMap().value(u"title"_s).toString() };
+    if (intent.kind == "table.filter"_L1) {
+        client.ask(table.service, u"filter"_s, value);
+        return { value.isEmpty() ? tr("Toutes les lignes.") : tr("Seulement « %1 ».").arg(value) };
+    }
+    if (intent.kind == "table.export"_L1) {
+        client.ask(table.service, u"export"_s, value);
+        return { tr("J’exporte %1.").arg(table.name) };
+    }
+    ActionResult result;
+    if (intent.kind == "table.sort"_L1) {
+        const int column = TableClient::column(table.columns, value);
+        if (column < 0)
+            return failure(tr("Pas de colonne « %1 ».").arg(value));
+        client.ask(table.service, u"sort"_s, QString::number(column));
+        result.message = tr("Trié par %1.").arg(table.columns.at(column));
+    } else {
+        client.ask(table.service, u"column"_s, value);
+        result.message = tr("Colonne ajoutée à %1.").arg(table.name);
+    }
+    result.undoKind = u"table.undo"_s;
+    result.undoValue = table.service;
+    return result;
 }
 
 QVariantList DesktopCapabilities::answerPdf(const Intent &intent) const

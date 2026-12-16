@@ -11,7 +11,7 @@ qt_add_qml_module(nashi-atelier
         odsfile.h odsfile.cpp
         odtfile.h odtfile.cpp
         filenames.h
-        officeexport.h officeexport.cpp
+        exportcopy.h exportcopy.cpp
         pagedocument.h pagedocument.cpp
         tabledocument.h tabledocument.cpp
         tableclipboard.h

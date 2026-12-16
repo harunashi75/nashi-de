@@ -1,4 +1,4 @@
-#include "officeexport.h"
+#include "exportcopy.h"
 
 #include "filenames.h"
 
@@ -10,13 +10,13 @@
 
 using namespace Qt::StringLiterals;
 
-namespace Office {
+namespace ExportCopy {
 
 void convert(QObject *parent, const QString &path, const QString &suffix,
              const std::function<void(const QString &, const QString &)> &report)
 {
-    const QString office = QStandardPaths::findExecutable(u"soffice"_s);
-    if (office.isEmpty()) {
+    const QString soffice = QStandardPaths::findExecutable(u"soffice"_s);
+    if (soffice.isEmpty()) {
         report({}, QObject::tr("Il faut LibreOffice pour exporter."));
         return;
     }
@@ -47,8 +47,8 @@ void convert(QObject *parent, const QString &path, const QString &suffix,
     if (suffix == "csv"_L1)
         filter = u"csv:Text - txt - csv (StarCalc):44,34,76"_s;
     // Son propre profil : un LibreOffice déjà ouvert ferait échouer la demande
-    const QString profile = QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + u"/office"_s;
-    process->start(office, { u"-env:UserInstallation="_s + QUrl::fromLocalFile(profile).toString(),
+    const QString profile = QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + u"/export"_s;
+    process->start(soffice, { u"-env:UserInstallation="_s + QUrl::fromLocalFile(profile).toString(),
                              u"--headless"_s, u"--convert-to"_s, filter, u"--outdir"_s, output->path(), path });
 }
 

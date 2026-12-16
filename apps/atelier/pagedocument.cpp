@@ -1,7 +1,7 @@
 #include "pagedocument.h"
 
 #include "filenames.h"
-#include "officeexport.h"
+#include "exportcopy.h"
 
 #include <QDir>
 #include <QFileInfo>
@@ -478,7 +478,7 @@ void PageDocument::exportAs(const QString &format)
         emit exported({}, tr("La page est encore vide."));
         return;
     }
-    Office::convert(this, m_path, suffix, [this](const QString &file, const QString &error) {
+    ExportCopy::convert(this, m_path, suffix, [this](const QString &file, const QString &error) {
         emit exported(file, error);
     });
 }

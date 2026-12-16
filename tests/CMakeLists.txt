@@ -185,7 +185,7 @@ add_executable(tst_table tst_table.cpp
     ${PROJECT_SOURCE_DIR}/apps/atelier/tableformula.cpp
     ${PROJECT_SOURCE_DIR}/apps/atelier/zipfile.cpp
     ${PROJECT_SOURCE_DIR}/apps/atelier/odsfile.cpp
-    ${PROJECT_SOURCE_DIR}/apps/atelier/officeexport.cpp
+    ${PROJECT_SOURCE_DIR}/apps/atelier/exportcopy.cpp
     ${PROJECT_SOURCE_DIR}/apps/atelier/tabledocument.cpp
     ${PROJECT_SOURCE_DIR}/apps/atelier/tabledocument.h
     ${PROJECT_SOURCE_DIR}/src/controls/tableclient.cpp
@@ -197,7 +197,7 @@ add_test(NAME table COMMAND tst_table)
 add_executable(tst_page tst_page.cpp
     ${PROJECT_SOURCE_DIR}/apps/atelier/zipfile.cpp
     ${PROJECT_SOURCE_DIR}/apps/atelier/odtfile.cpp
-    ${PROJECT_SOURCE_DIR}/apps/atelier/officeexport.cpp
+    ${PROJECT_SOURCE_DIR}/apps/atelier/exportcopy.cpp
     ${PROJECT_SOURCE_DIR}/apps/atelier/pagedocument.cpp
     ${PROJECT_SOURCE_DIR}/apps/atelier/pagedocument.h
 )

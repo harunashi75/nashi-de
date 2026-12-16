@@ -233,6 +233,11 @@ packages add the number of commits to it (`0.3.0.r348.g…`).
 | `tests/` | Qt Test and Qt Quick Test suites |
 | `i18n/` and `apps/*/i18n/` | Translation catalogs |
 
+## How it is built
+
+[ARCHITECTURE.md](ARCHITECTURE.md) explains how the pieces fit: Airi understands, Core
+validates and executes, Calme presents; where each part lives in the code.
+
 ## Status and plans
 
 [ROADMAP.md](ROADMAP.md) (in French) is the working list: what is left to do

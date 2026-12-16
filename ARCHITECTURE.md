@@ -1,0 +1,179 @@
+# Architecture
+
+How Nashi OS is put together, and where to look. This describes what the code
+does today; ideas for later are in [ROADMAP.md](ROADMAP.md) and
+[AMELIORATIONS.md](AMELIORATIONS.md).
+
+## The idea in one line
+
+**Airi understands, Core validates and executes, Calme presents.**
+
+- **Airi** turns a sentence into a *request* ("volume.set" 30). It has no
+  language model: rules, dictionaries and typo tolerance.
+- **Nashi Core** is the only thing that acts. A request runs only if a
+  registered *capability* handles it. No sentence is ever run as a command.
+- **Calme** is the shell: it shows the answer, asks for confirmation, draws
+  temporary controls. It decides nothing.
+
+The same action goes through the same code whether it comes from the line,
+Airi, an app or another program.
+
+## Processes
+
+| Process | What it is | Where |
+|---|---|---|
+| `nashi-desktop` | The shell (Calme), Nashi Core, Nashi Spatial and the KWin bridge, in one process | `src/`, `ui/` |
+| `nashi-airi` | Airi as a D-Bus service (`org.nashi.Airi`) | `apps/airi/` |
+| surfaces and apps | One process each: Places, Reader, Atelier, Editor, Terminal, Web, Settings… | `apps/` |
+| KWin | The compositor, with a Nashi script and a transition effect | `kwin/` |
+| session supervisor | Starts the shell and restarts it if it stops | `session/` |
+| greeter | The login screen, on greetd | `apps/greeter/`, `session/login/` |
+
+Nashi runs on KWin and Wayland **without the Plasma desktop**.
+
+## Layers
+
+```
+ you ─ the line · voice · a surface · a shortcut · an app
+        │
+   Airi (intent engine)      sentence → request
+        │
+   Nashi Core                request → capability → action
+        │                    permissions · confirmation · journal · undo
+   capabilities              system · desktop · machine · devices · web · settings
+        │
+   Calme (ui/)               answers · confirmations · ephemeral controls
+```
+
+### Nashi Core — `src/core/`
+
+- `nashicore` receives a request, finds the capability that handles it
+  (`capability.h`), asks for a yes when it is *sensitive* (shutting down,
+  closing apps), runs it, remembers it for "undo" and announces the result.
+- A **capability** is a plain struct: the request kinds it handles, which of
+  them are sensitive, a `run` function, and optionally how to answer in the
+  line and which temporary controls it can show. Modules register theirs; nothing
+  else executes.
+- `coreservice` publishes Core on D-Bus (`org.nashi.Core`) for Airi, Nashi Web
+  and other programs. Nashi's own components are *trusted* and ask their own
+  questions; any other program goes through `permissions`: the user answers in
+  the desktop, once or "always" (`permissionstore`, also editable in
+  Settings › Permissions). Conversation calls (`Ask`, `Answer`, `Resolve`) are
+  refused to them.
+- `journal` records what Nashi did, who asked and why, with undo when
+  possible. `activities` replaces workspaces. `memory` is the 90-day record of
+  what you worked on. `objects` resolves "this" and its verbs. All of it stays
+  on the computer, in files only you can read.
+
+### Capabilities
+
+Each module registers its capabilities in Core at startup (`src/main.cpp`):
+
+| Module | About |
+|---|---|
+| `src/core/systemcapabilities` | the system: session, apps and windows, bulk actions, and the controls (sound, display, power, Bluetooth, network…) |
+| `src/core/settingscapabilities` | settings, shown as ephemeral controls |
+| `src/desktopcapabilities` | agenda, notes, PDF, calculator, tables and pages, photos |
+| `src/machinecapabilities` | the machine (CPU, memory) and its busy processes |
+| `src/devicecapabilities` | disks, keys, torrents |
+| `src/core/webcapabilities` | Nashi Web pages: open, navigate, close |
+
+Adding a verb means adding a kind to a capability, a pattern to the
+dictionaries in `apps/airi/intents/{fr,en}.json`, and a test.
+
+### Airi — `apps/airi/`
+
+- `intents/` is the intent engine, a small static library (`nashi-intents`):
+  normalisation, regular expressions and synonyms read from the dictionaries,
+  tolerance to typos. The line uses it directly; the Airi service uses the same
+  code.
+- `airiservice` exposes it on D-Bus. Only the desktop may hand it a sentence,
+  otherwise another program could make it answer "yes" for the user.
+- A local language model, if one comes, would sit *behind* this engine as an
+  optional fallback. Nothing depends on it.
+
+### Calme — `ui/`
+
+QML. `Calme.qml` holds the shell's language (a font, durations, the line);
+the colours come from the kit. `AskBar.qml` is the line, `EphemeralWindow.qml`
+draws the temporary controls from the few forms a capability declares
+(`src/core/controls.h`: level, switch, choice, list, info), `RestScreen.qml` is
+the screen at rest, `PermissionPrompt.qml` and `JournalWindow.qml` show
+permissions and the journal.
+
+### Nashi Spatial and the KWin bridge — `src/spatial/`, `kwin/`
+
+`kwin/nashi-bridge` is a script inside KWin that sends the windows to the
+desktop (`org.nashi.Desktop`, `/KWinBridge`, only KWin may call it) and places
+them when asked. `spatiallogic` decides the layout without talking to KWin;
+`spatialcontroller` connects it to the bridge. `kwin/effects/nashi-morph` is
+the surface transition, loaded only with Spatial.
+
+## The kit — `kit/`
+
+`NashiKit` is a static QML module every app and the shell link. It holds the
+palette and metrics (`Theme.qml`), the shared components (`N*.qml`: window,
+button, text field, dialog, file dialog, menus…, and `NCorner`/`NVerbs` used by
+the surfaces), the file browser, the translations loader, `aura` (Airi's light),
+and two small services:
+
+- `openfiles`: an app says what it shows; the shell reads it to resume
+  activities.
+- `positions`: where you were in a PDF, a film, a text file.
+
+`style/` is a Qt style plugin so third-party Qt apps match Calme; `kit/gtktheme`
+does the same for GTK 3 and 4 and Firefox.
+
+## Surfaces and apps — `apps/`
+
+Three surfaces answer three intentions, and share the kit and Core:
+
+| Surface | Intention | |
+|---|---|---|
+| Places (`apps/places`) | find | files, folders, archives, disks, keys |
+| Reader (`apps/reader`) | consult | PDF, images, films, music |
+| Atelier (`apps/atelier`) | create | pages (`.odt`) and tables (`.ods`) |
+
+They are reached from the line, activities and recent files, not a launcher
+(this is being finished: see AMELIORATIONS.md). The Reader hands any `.odt` or
+`.ods` to the Atelier. The Atelier publishes the table or page you touched last
+(`org.nashi.Table`) so the line can sort, filter or export it.
+
+Other apps: Editor, Terminal (its own, without Konsole), Web, Settings, Notes,
+Calendar, Shot, Torrent, Install. `archive`, `disks`, `usb` and `monitor` are
+libraries that Places and the line use, not apps.
+
+Each app has its own `CMakeLists.txt`, its translations in `i18n/` and a
+`.desktop` file. Logic that can be tested without a screen lives in plain C++
+classes (`placelogic`, `linewords`, `tabledocument`…), the QML only draws.
+
+## Session — `session/`
+
+`startnashi` and `nashi-session-run` prepare the environment; the supervisor
+starts the shell and restarts it if it stops. A Wayland session
+entry makes "Nashi DE" appear in greetd's list.
+
+## Tests — `tests/`
+
+`cmake --build build && ctest --test-dir build`. Most tests are logic tests
+(Qt Test). Core's permissions run on a private D-Bus; the line is tested in
+QML with fake desktop objects (`tests/askbar/`). Tests must never touch the real
+session's configuration, shortcuts or notifications.
+
+## Rules the code follows
+
+- **One implementation per action**, behind a capability.
+- **Nothing runs from free text.** Only a registered capability executes.
+- **No model required.** Simple requests never load one.
+- **Private by default.** Nothing leaves the computer; activity data is local,
+  readable only by you, and expires.
+- **Sensitive actions ask first**, and what Nashi did for you is in the journal.
+- **Complexity appears when needed.** Surfaces appear on demand; no permanent
+  toolbar.
+
+## Known limits
+
+- Core runs inside `nashi-desktop`. If the shell stops, so does Core.
+- The intent engine is rule-based: a sentence nobody wrote a rule for is not
+  understood.
+- Nashi is a personal project tested on one laptop and one desktop PC.

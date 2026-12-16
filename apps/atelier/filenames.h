@@ -4,7 +4,7 @@
 #include <QFileInfo>
 #include <QString>
 
-// Les noms de fichiers que le Lecteur crée : tableaux et pages
+// Les noms de fichiers que l'Atelier crée : tableaux et pages
 namespace Filenames {
 
 // Un nom de fichier libre : « Notes.ods », puis « Notes 2.ods »

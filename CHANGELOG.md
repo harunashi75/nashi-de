@@ -6,6 +6,12 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Atelier: three surfaces, three intentions.** Places finds, the Reader
+  shows, the Atelier creates. Pages and tables leave the Reader for their own
+  surface (`nashi-atelier`); "new page" and "new table" open it, `.odt` and
+  `.ods` files open in it, and the Reader hands them over if it gets one.
+  Nothing else changes in how they work.
+
 - **GTK apps and Firefox in Calme.** A GTK theme (Nashi for night, NashiLight
   for day) gives GTK 3 and 4 applications the same paper and ink as the Qt
   style: thin lines, no shadows, soft selection, the main button ringed in

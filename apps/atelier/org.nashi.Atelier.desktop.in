@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Atelier
+Name[fr]=Atelier
+GenericName=Pages and Tables
+GenericName[fr]=Pages et tableaux
+Comment=Write a page, structure a table: create
+Comment[fr]=Écrire une page, structurer un tableau : créer
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-atelier %F
+Icon=org.nashi.Atelier
+Categories=Office;WordProcessor;Spreadsheet;Qt;
+Keywords=page;document;text;writer;table;spreadsheet;budget;odt;ods;
+Keywords[fr]=page;document;texte;lettre;tableau;budget;calcul;odt;ods;atelier;
+MimeType=application/vnd.oasis.opendocument.text;application/vnd.oasis.opendocument.spreadsheet;
+StartupWMClass=nashi-atelier

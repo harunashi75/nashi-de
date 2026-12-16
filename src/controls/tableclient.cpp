@@ -38,7 +38,7 @@ TableClient::State TableClient::current() const
         auto message = QDBusMessage::createMethodCall(service, u"/org/nashi/Table"_s,
             u"org.freedesktop.DBus.Properties"_s, u"GetAll"_s);
         message << u"org.nashi.Table"_s;
-        // Un Lecteur figé ne doit pas figer le bureau
+        // Un Atelier figé ne doit pas figer le bureau
         const QDBusMessage reply = bus.call(message, QDBus::Block, 500);
         if (reply.type() != QDBusMessage::ReplyMessage || reply.arguments().isEmpty())
             continue;

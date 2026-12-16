@@ -1,5 +1,6 @@
 # Le Lecteur (Calme) : Nashi PDF, Photos et Media en une application.
-# Une page, une image ou un film : chacun dans sa surface.
+# Une page, une image ou un film : chacun dans sa surface. Les pages
+# .odt et les tableaux .ods se créent dans l'Atelier.
 qt_add_executable(nashi-reader main.cpp)
 
 qt_add_qml_module(nashi-reader
@@ -14,21 +15,9 @@ qt_add_qml_module(nashi-reader
         mediafolder.h mediafolder.cpp
         mpris.h mpris.cpp
         subtitlefile.h subtitlefile.cpp
-        tableformula.h tableformula.cpp
-        zipfile.h zipfile.cpp
-        odsfile.h odsfile.cpp
-        odtfile.h odtfile.cpp
-        filenames.h
-        officeexport.h officeexport.cpp
-        pagedocument.h pagedocument.cpp
-        tabledocument.h tabledocument.cpp
-        tableclipboard.h
-        tableremote.h tableremote.cpp
     QML_FILES
         qml/Main.qml
         qml/ReaderWelcome.qml
-        qml/ReaderCorner.qml
-        qml/ReaderVerbs.qml
         qml/PageWindow.qml
         qml/PdfSidebar.qml
         qml/PdfOpenDialog.qml
@@ -43,8 +32,6 @@ qt_add_qml_module(nashi-reader
         qml/MediaPanel.qml
         qml/MediaTopBar.qml
         qml/MediaWelcome.qml
-        qml/TableWindow.qml
-        qml/TextWindow.qml
 )
 
 qt_add_resources(nashi-reader "nashi_reader_icon"
@@ -64,13 +51,10 @@ qt_add_resources(nashi-reader "nashi_media_glyphs"
         icons/close.svg icons/trash.svg icons/video.svg icons/up.svg icons/down.svg
 )
 
-# Les tableaux .ods et les pages .odt sont des zip
-find_package(LibArchive REQUIRED)
-
 # Qt PDF pour les pages, Qt Multimedia pour les films ; les modules QML
 # QtQuick.Pdf et QtMultimedia sont chargés à l'exécution
 target_link_libraries(nashi-reader PRIVATE
-    nashi-kitplugin Qt6::Quick Qt6::QuickControls2 Qt6::DBus Qt6::Pdf Qt6::Multimedia LibArchive::LibArchive
+    nashi-kitplugin Qt6::Quick Qt6::QuickControls2 Qt6::DBus Qt6::Pdf Qt6::Multimedia
 )
 
 nashi_add_translations(nashi-reader)

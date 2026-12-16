@@ -17,8 +17,8 @@ class ReaderFiles : public QObject
 public:
     explicit ReaderFiles(QObject *parent = nullptr);
 
-    // « page », « table », « image », « film », ou "" pour ce que le Lecteur ne sait pas
-    // lire. Un dossier prend la nature de ce qu'il contient le plus.
+    // « page », « image », « film », « atelier » (une page .odt ou un tableau
+    // .ods, que l'Atelier ouvre), ou "" pour ce que le Lecteur ne sait pas lire. Un dossier prend la nature de ce qu'il contient le plus.
     Q_INVOKABLE static QString kind(const QUrl &url);
 
     // Ce qui n'est pas de cette nature, dans l'ordre
@@ -29,6 +29,10 @@ public:
 
     // Demande d'ouvrir ces fichiers, chacun dans la bonne surface
     Q_INVOKABLE void route(const QList<QUrl> &urls);
+
+    // Les pages .odt et tableaux .ods vont à l'Atelier : on les crée et on
+    // les modifie là-bas
+    Q_INVOKABLE static bool toAtelier(const QList<QUrl> &urls);
 
 signals:
     void openRequested(const QList<QUrl> &urls);

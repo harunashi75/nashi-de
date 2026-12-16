@@ -363,7 +363,7 @@ NWindow {
             onClicked: window.step(1)
         }
 
-        ReaderVerbs {
+        NVerbs {
             id: verbs
 
             words: [qsTr("pivote"),
@@ -405,7 +405,7 @@ NWindow {
         }
 
         // Où l'on en est, au survol : « 12 / 48 · Kyoto, mars · ← → »
-        ReaderCorner {
+        NCorner {
             id: corner
 
             anchors {

@@ -1,4 +1,6 @@
-# Dans la session Nashi, un tableau .ods s’ouvre dans sa surface ; un choix
-# personnel (~/.config/mimeapps.list) passe avant
+# Dans la session Nashi, un tableau .ods ou une page .odt s’ouvre dans sa
+# surface de l’Atelier ; un choix personnel (~/.config/mimeapps.list) passe
+# avant
 [Default Applications]
-application/vnd.oasis.opendocument.spreadsheet=org.nashi.Reader.desktop
+application/vnd.oasis.opendocument.spreadsheet=org.nashi.Atelier.desktop
+application/vnd.oasis.opendocument.text=org.nashi.Atelier.desktop

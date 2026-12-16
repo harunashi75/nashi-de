@@ -157,6 +157,8 @@ qt_add_qml_module(nashi-kit
         NPill.qml
         NConstellation.qml
         NLogo.qml
+        NCorner.qml
+        NVerbs.qml
 )
 
 # Chargement des traductions, pour les main.cpp (kit/translations.h)

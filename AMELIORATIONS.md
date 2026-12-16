@@ -94,11 +94,28 @@ Relevé le 2026-12-14 lors du compte-rendu du projet.
 - [ ] **Accessibilité** : essai réel avec le lecteur d'écran Orca.
 - [ ] **Autre matériel** : essayer Nashi sur une troisième machine.
 
-## Le tableau et la page — à reprendre ici
+## L'Atelier : la page et le tableau — à reprendre ici
 
-Une page et un tableau simples, pas une suite bureautique : des surfaces du
-Lecteur, sans nouvelle app, enregistrées aux formats libres de LibreOffice.
-Maquette approuvée le 2026-12-14 : `design/calme/atelier.html` (locale).
+Une page et un tableau simples, pas une suite bureautique, enregistrés aux
+formats libres de LibreOffice. Maquette approuvée le 2026-12-14 :
+`design/calme/atelier.html` (locale).
+
+**Trois surfaces, trois intentions (décidé le 2026-12-15)** : Lieux *retrouve*,
+le Lecteur *consulte*, l'Atelier *crée*. On les présente comme des surfaces,
+pas des apps : on y arrive par la ligne, pas par une icône. Le but est que
+aucune des trois n'en fasse trop. Word, Excel et « Office » ne servent pas de
+modèle ; leurs formats restent un export.
+
+- [x] (2026-12-15) **L'Atelier sort du Lecteur** : la page et le tableau
+      passent dans `apps/atelier` (`nashi-atelier`), tels quels. « nouvelle
+      page » et « nouveau tableau » l'ouvrent ; les `.odt` et `.ods` s'y
+      ouvrent ; le Lecteur les lui passe s'il en reçoit un. Le coin pâle et
+      les verbes sont maintenant dans le kit (`NCorner`, `NVerbs`).
+      À essayer : « nouvelle page », « nouveau tableau », ouvrir un `.ods`
+      depuis Lieux, « trie par… » sur un tableau ouvert, et reprendre une
+      activité qui avait une page ouverte.
+- [ ] **Les notes dans l'Atelier ?** Nashi Note reste à part pour l'instant ;
+      à décider s'il devient le troisième point de départ (« note »).
 
 - [x] (2026-12-14) **Le tableau (`.ods`)** : « nouveau tableau »,
       saisie, tri, renommer et supprimer une colonne. Essayé dans la session :
@@ -150,9 +167,10 @@ puis comprendre.
         ne disparaissent pas, ils deviennent des *surfaces*. On ne lance plus
         l'app, on dit ce qu'on veut et la surface apparaît. Le tableau et la
         page sont déjà faits comme ça. Le Lecteur reste l'endroit où
-        s'affichent PDF, images, films, tableaux et pages ; Lieux reste
-        l'endroit où sont les fichiers et dossiers. Pas de fusion.
-      - [ ] Étape 1 : retirer Lieux et le Lecteur du lanceur ; ils n'existent
+        s'affichent PDF, images et films ; Lieux reste l'endroit où sont les
+        fichiers et dossiers ; l'Atelier, celui où l'on crée pages et
+        tableaux (2026-12-15). Pas de fusion.
+      - [ ] Étape 1 : retirer Lieux, le Lecteur et l'Atelier du lanceur ; ils n'existent
             que par la ligne (« montre mes documents », « ouvre thèse »), les
             activités et les fichiers récents.
             Comment on retrouve ses fichiers sans ouvrir Lieux (2026-12-15) :

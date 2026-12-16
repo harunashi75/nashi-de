@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import NashiKit
-import NashiReader
+import NashiAtelier
 
 // Le tableau (design/calme/atelier.html) : un titre, des lignes, rien
 // d'autre. On clique une case et on écrit ; Entrée descend, Tab avance, et
@@ -600,7 +600,7 @@ NWindow {
             }
         }
 
-        ReaderVerbs {
+        NVerbs {
             id: verbs
 
             property int column: 0
@@ -637,7 +637,7 @@ NWindow {
             font.pixelSize: Theme.fontSmall
         }
 
-        ReaderCorner {
+        NCorner {
             anchors {
                 right: parent.right
                 bottom: parent.bottom

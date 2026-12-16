@@ -109,7 +109,8 @@ then rows; their verbs show on hover.
 | Places | Files, archives, USB keys and disks in one app: browse and filter by typing, trash, SMB and SFTP shares; enter an archive like a folder, compress and extract; mount, eject, check, format and partition disks; write an ISO to a key; thumbnails for images |
 | Terminal | Tabs, built on libvterm |
 | Settings | Appearance, displays, network, Bluetooth, sound, printers, accounts, permissions, updates |
-| Reader | Photos, PDF, films and music in one app; simple tables (`.ods`) and pages (`.odt`), created from the line: "new table", "new page" |
+| Reader | Photos, PDF, films and music in one app: it shows, it doesn't create |
+| Atelier | Simple pages (`.odt`) and tables (`.ods`), created from the line: "new page", "new table"; saved by themselves, exported to Word, Excel or PDF |
 | Calendar, Notes | Everyday tools, also reachable from the line ("note: buy coffee", "agenda"); Calendar imports `.ics` files |
 | Editor | A code editor with a project panel |
 | Torrent | Download magnet links and torrent files |

@@ -26,19 +26,11 @@ int main(int argc, char *argv[])
     app.setApplicationDisplayName(QCoreApplication::translate("main", "Lecteur"));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QCoreApplication::translate("main", "Lecteur de Nashi : pages, tableaux, images et films"));
+    parser.setApplicationDescription(QCoreApplication::translate("main", "Lecteur de Nashi : pages, images et films"));
     parser.addHelpOption();
     parser.addPositionalArgument(QStringLiteral("fichiers"),
         QCoreApplication::translate("main", "Ce qu'il faut ouvrir : PDF, images, audio, vidéo ou dossiers."),
         QCoreApplication::translate("main", "[fichiers…]"));
-    const QCommandLineOption newTable(QStringLiteral("new-table"),
-        QCoreApplication::translate("main", "Ouvrir un tableau neuf de ce nom."),
-        QCoreApplication::translate("main", "nom"));
-    parser.addOption(newTable);
-    const QCommandLineOption newPage(QStringLiteral("new-page"),
-        QCoreApplication::translate("main", "Ouvrir une page neuve de ce nom."),
-        QCoreApplication::translate("main", "nom"));
-    parser.addOption(newPage);
     parser.process(app);
 
     QList<QUrl> files;
@@ -47,10 +39,6 @@ int main(int argc, char *argv[])
 
     QQmlApplicationEngine engine;
     QVariantMap properties { { QStringLiteral("initialFiles"), QVariant::fromValue(files) } };
-    if (parser.isSet(newTable))
-        properties.insert(QStringLiteral("newTable"), parser.value(newTable));
-    if (parser.isSet(newPage))
-        properties.insert(QStringLiteral("newPage"), parser.value(newPage));
     engine.setInitialProperties(properties);
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app,
         [&app] { app.exit(EXIT_FAILURE); }, Qt::QueuedConnection);

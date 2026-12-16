@@ -3,8 +3,8 @@
 #include <QString>
 #include <QStringList>
 
-// Le tableau (ou la page) ouvert dans le Lecteur, pour les demandes de la ligne (« trie
-// par rareté », « combien de rares »). Chaque Lecteur publie org.nashi.Table ;
+// Le tableau (ou la page) ouvert dans l'Atelier, pour les demandes de la ligne (« trie
+// par rareté », « combien de rares »). Chaque Atelier publie org.nashi.Table ;
 // on s'adresse à celui qu'on a touché en dernier.
 class TableClient
 {

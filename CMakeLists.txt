@@ -677,6 +677,9 @@ else()
     message(STATUS "Qt PDF ou Qt Multimedia absent : nashi-reader ne sera pas compilé")
 endif()
 
+# L'Atelier : les pages (.odt) et les tableaux (.ods)
+add_subdirectory(apps/atelier)
+
 # Nashi Web : seulement si Qt WebEngine est installé
 find_package(Qt6 OPTIONAL_COMPONENTS WebEngineQuick)
 if(Qt6WebEngineQuick_FOUND)

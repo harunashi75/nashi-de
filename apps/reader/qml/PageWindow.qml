@@ -699,7 +699,7 @@ NWindow {
             }
         }
 
-        ReaderVerbs {
+        NVerbs {
             id: verbs
 
             words: [qsTr("copie"), qsTr("cite"), qsTr("cherche")]
@@ -745,7 +745,7 @@ NWindow {
         }
 
         // Où l'on en est, au survol
-        ReaderCorner {
+        NCorner {
             id: corner
 
             anchors {

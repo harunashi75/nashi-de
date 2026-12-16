@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import NashiKit
-import NashiReader
+import NashiAtelier
 
 // La page (design/calme/atelier.html) : du papier et un curseur. Un titre,
 // du texte ; on sélectionne un mot pour voir ses verbes, ou on tape « # »,
@@ -212,7 +212,7 @@ NWindow {
             }
         }
 
-        ReaderVerbs {
+        NVerbs {
             id: verbs
 
             words: [qsTr("titre"), qsTr("texte"), qsTr("gras"), qsTr("italique"), qsTr("liste")]
@@ -233,7 +233,7 @@ NWindow {
             font.pixelSize: Theme.fontSmall
         }
 
-        ReaderCorner {
+        NCorner {
             anchors {
                 right: parent.right
                 bottom: parent.bottom

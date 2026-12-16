@@ -24,7 +24,7 @@ KDE Frameworks 6.32.
 | `libkscreen` | écrans (shell et Réglages › Affichage) |
 | `layer-shell-qt` | surfaces du shell Calme (la ligne, le bord du haut, l'écran de repos, le contrôle éphémère) ; module QML chargé au lancement, cherché par CMake pour qu'un oubli bloque la compilation |
 | `libcups` (paquet `cups` sur Arch) | Réglages › Imprimantes |
-| `libarchive` | les archives de Lieux (entrer, compresser, extraire) ; la lecture des tableaux `.ods` du Lecteur |
+| `libarchive` | les archives de Lieux (entrer, compresser, extraire) ; les pages `.odt` et tableaux `.ods` de l’Atelier |
 | `libvterm` (≥ 0.3) | Nashi Terminal |
 
 ### Facultatives

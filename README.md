@@ -238,6 +238,11 @@ packages add the number of commits to it (`0.3.0.r348.g…`).
 [ARCHITECTURE.md](ARCHITECTURE.md) explains how the pieces fit: Airi understands, Core
 validates and executes, Calme presents; where each part lives in the code.
 
+## Security
+
+[SECURITY.md](SECURITY.md) says what Nashi protects, what it does not (permissions are
+not a sandbox), and how to report a problem.
+
 ## Status and plans
 
 [ROADMAP.md](ROADMAP.md) (in French) is the working list: what is left to do

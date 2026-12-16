@@ -245,9 +245,10 @@ not a sandbox), and how to report a problem.
 
 ## Status and plans
 
-[ROADMAP.md](ROADMAP.md) (in French) is the working list: what is left to do
-and to test on real hardware, then what is done. [AMELIORATIONS.md](AMELIORATIONS.md)
-(in French) lists the current improvements, taken one at a time. Still ahead:
+[ROADMAP.md](ROADMAP.md) (in French) gives the direction and the things still
+to try on real hardware. [AMELIORATIONS.md](AMELIORATIONS.md) (in French) is
+the one list of what is left to build. Done work lives in the
+[CHANGELOG](CHANGELOG.md). Still ahead:
 accessibility with Orca, measuring startup and memory, and the last phase of
 Nashi Spatial (putting activities to sleep and bringing them back).
 [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.

@@ -126,6 +126,12 @@ QJsonObject toJson(const Activities::Item &item)
         object.insert(u"url"_s, item.url);
     if (item.scroll > 0)
         object.insert(u"scroll"_s, item.scroll);
+    if (item.rect.isValid())
+        object.insert(u"place"_s, QJsonArray { item.rect.x(), item.rect.y(), item.rect.width(), item.rect.height() });
+    if (item.maximized)
+        object.insert(u"maximized"_s, true);
+    if (item.minimized)
+        object.insert(u"minimized"_s, true);
     return object;
 }
 
@@ -140,7 +146,28 @@ Activities::Item itemFrom(const QJsonObject &object)
         item.arguments.append(argument.toString());
     item.url = object.value(u"url"_s).toString();
     item.scroll = object.value(u"scroll"_s).toInt();
+    const QJsonArray place = object.value(u"place"_s).toArray();
+    if (place.size() == 4)
+        item.rect = QRect(place.at(0).toInt(), place.at(1).toInt(), place.at(2).toInt(), place.at(3).toInt());
+    item.maximized = object.value(u"maximized"_s).toBool();
+    item.minimized = object.value(u"minimized"_s).toBool();
     return item;
+}
+
+// La place d'une fenêtre, telle que le pont KWin la décrit
+void setPlace(Activities::Item *item, const QVariantMap &window)
+{
+    const QRect rect(window.value(u"x"_s).toInt(), window.value(u"y"_s).toInt(),
+                     window.value(u"width"_s).toInt(), window.value(u"height"_s).toInt());
+    item->rect = rect.isValid() ? rect : QRect();
+    item->maximized = window.value(u"maximized"_s).toBool();
+    item->minimized = window.value(u"minimized"_s).toBool();
+}
+
+QString appOf(const QVariantMap &window)
+{
+    const QString app = window.value(u"desktopFileName"_s).toString();
+    return app.isEmpty() ? window.value(u"resourceClass"_s).toString() : app;
 }
 
 }
@@ -188,6 +215,8 @@ Activities::Activities(const QString &path, const Sources &sources, QObject *par
     }
     if (!m_sources.closeWindow)
         m_sources.closeWindow = [](const QString &) {};
+    if (!m_sources.place)
+        m_sources.place = [](const QString &, const Item &) {};
 
     m_keepTimer.setSingleShot(true);
     m_keepTimer.setInterval(KeepDelay);
@@ -240,6 +269,7 @@ QList<Activities::Item> Activities::snapshot() const
         if (app.isEmpty() || app == Web || app.startsWith("nashi-desktop"_L1) || app == "org.nashi.desktop"_L1)
             continue;
         Item item { u"app"_s, app, window.value(u"title"_s).toString(), {}, {}, {} };
+        setPlace(&item, window);
         if (app.startsWith("org.nashi."_L1)) {
             // Une app Nashi : une fois par processus, avec ses fichiers
             const qint64 pid = window.value(u"pid"_s).toLongLong();
@@ -261,13 +291,25 @@ QList<Activities::Item> Activities::snapshot() const
         }
         items.append(item);
     }
+    // Les fenêtres de Nashi Web, pour la place de chaque page (par son titre)
+    QList<QVariantMap> webWindows;
+    for (const QVariant &entry : m_sources.windows()) {
+        if (appOf(entry.toMap()) == Web)
+            webWindows.append(entry.toMap());
+    }
     for (const QVariant &entry : m_sources.pages()) {
         const QVariantMap page = entry.toMap();
         const QString url = page.value(u"url"_s).toString();
         if (url.isEmpty() || url.startsWith("about:"_L1))
             continue;
-        items.append({ u"web"_s, Web, page.value(u"title"_s).toString(), {}, {}, url,
-                       page.value(u"scroll"_s).toInt() });
+        Item item { u"web"_s, Web, page.value(u"title"_s).toString(), {}, {}, url, page.value(u"scroll"_s).toInt() };
+        for (qsizetype i = 0; i < webWindows.size(); ++i) {
+            if (webWindows.at(i).value(u"title"_s).toString() == item.title) {
+                setPlace(&item, webWindows.takeAt(i));
+                break;
+            }
+        }
+        items.append(item);
     }
     return items;
 }
@@ -353,8 +395,58 @@ void Activities::later()
 
 void Activities::windowsChanged()
 {
+    placeArrivals();
     if (!m_current.isEmpty())
         m_keepTimer.start();
+}
+
+void Activities::placeArrivals()
+{
+    if (m_toPlace.isEmpty())
+        return;
+    // Ce qui n'est pas revenu à temps n'attend plus
+    if (!m_quietUntil.isValid() || QDateTime::currentDateTime() >= m_quietUntil) {
+        m_toPlace.clear();
+        m_known.clear();
+        return;
+    }
+    for (const QVariant &entry : m_sources.windows()) {
+        const QVariantMap window = entry.toMap();
+        const QString id = window.value(u"internalId"_s).toString();
+        if (id.isEmpty() || m_known.contains(id))
+            continue;
+        const QString app = appOf(window);
+        // La même app ; une app Nashi avec les mêmes fichiers, une page avec
+        // le même titre si possible, sinon la première de cette app
+        qsizetype chosen = -1;
+        for (qsizetype i = 0; i < m_toPlace.size(); ++i) {
+            const Item &item = m_toPlace.at(i);
+            if (item.app != app)
+                continue;
+            bool same = item.kind == "web"_L1 && item.title == window.value(u"title"_s).toString();
+            if (!item.program.isEmpty()) {
+                const Process process = m_sources.process(window.value(u"pid"_s).toLongLong());
+                same = process.argv.mid(1) == item.arguments;
+            }
+            if (same) {
+                chosen = i;
+                break;
+            }
+            if (chosen < 0)
+                chosen = i;
+        }
+        if (chosen < 0)
+            continue;
+        // Une page encore sans titre attendra le sien, si une autre page l'attend
+        m_known.insert(id);
+        Item place = m_toPlace.takeAt(chosen);
+        // Un écran débranché depuis : la fenêtre reste où elle arrive
+        const QRect area(window.value(u"areaX"_s).toInt(), window.value(u"areaY"_s).toInt(),
+                         window.value(u"areaWidth"_s).toInt(), window.value(u"areaHeight"_s).toInt());
+        if (area.isValid() && place.rect.isValid() && !area.intersects(place.rect))
+            place.rect = {};
+        m_sources.place(id, place);
+    }
 }
 
 void Activities::keep()
@@ -391,6 +483,15 @@ void Activities::closeAll()
 
 void Activities::restore(const Activity &activity)
 {
+    // Les fenêtres déjà là ne sont pas celles qui reviennent
+    m_known.clear();
+    for (const QVariant &entry : m_sources.windows())
+        m_known.insert(entry.toMap().value(u"internalId"_s).toString());
+    m_toPlace.clear();
+    for (const Item &item : activity.items) {
+        if (item.rect.isValid() || item.maximized || item.minimized)
+            m_toPlace.append(item);
+    }
     for (const Item &item : activity.items) {
         if (item.kind == "web"_L1) {
             m_sources.openPage(item.url, item.scroll);

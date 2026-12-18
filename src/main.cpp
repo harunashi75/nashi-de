@@ -342,6 +342,21 @@ int main(int argc, char *argv[])
         .windows = [&taskManager] { return taskManager.windows(); },
         .launchApp = [&appLauncher](const QString &id) { appLauncher.launch(id); },
         .closeWindow = [&taskManager](const QString &id) { taskManager.closeWindow(id); },
+        // Une fenêtre revenue avec l'activité : réduite si elle l'était ; sa
+        // position et sa taille seulement sans Nashi Spatial, qui dispose
+        // lui-même les fenêtres
+        .place = [&taskManager, &kwinBridge, &preferences](const QString &id, const Core::Activities::Item &place) {
+            if (place.minimized) {
+                taskManager.minimizeWindow(id);
+                return;
+            }
+            if (preferences.spatial())
+                return;
+            if (place.maximized)
+                kwinBridge.sendCommand(QStringLiteral("maximize"), id);
+            else if (place.rect.isValid())
+                kwinBridge.placeWindow(id, place.rect);
+        },
     });
     activities.registerIn(core);
     QObject::connect(&taskManager, &TaskManager::windowsChanged, &activities, &Core::Activities::windowsChanged);

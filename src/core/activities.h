@@ -4,6 +4,8 @@
 
 #include <QDateTime>
 #include <QObject>
+#include <QRect>
+#include <QSet>
 #include <QStringList>
 #include <QTimer>
 #include <QVariantList>
@@ -41,6 +43,10 @@ public:
         QStringList arguments;
         QString url;           // une page de Nashi Web
         int scroll = 0;        // … et jusqu'où on l'avait descendue
+        // Sa place : position et taille (cadre compris), agrandie, réduite
+        QRect rect;
+        bool maximized = false;
+        bool minimized = false;
 
         bool operator==(const Item &) const = default;
     };
@@ -70,6 +76,10 @@ public:
         std::function<void(const QString &desktopId)> launchApp;
         std::function<bool(const QString &program, const QStringList &arguments)> run;
         std::function<void(const QString &internalId)> closeWindow;
+        // Remet une fenêtre revenue à la place qu'elle avait (Item::rect,
+        // maximized, minimized) ; le bureau décide de ce qu'il en fait
+        // (Nashi Spatial dispose lui-même les fenêtres)
+        std::function<void(const QString &internalId, const Item &place)> place;
     };
 
     Activities(const QString &path, const Sources &sources, QObject *parent = nullptr);
@@ -121,6 +131,8 @@ private:
     void keep();
     void closeAll();
     void restore(const Activity &activity);
+    // Les fenêtres arrivées depuis la reprise reprennent leur place
+    void placeArrivals();
     void load();
     void save() const;
 
@@ -133,6 +145,9 @@ private:
     // Juste après une reprise, les fenêtres arrivent une à une : on attend
     // qu'elles soient là avant de garder quoi que ce soit
     QDateTime m_quietUntil;
+    // Ce qui attend encore sa fenêtre, et les fenêtres déjà là à la reprise
+    QList<Item> m_toPlace;
+    QSet<QString> m_known;
 };
 
 }

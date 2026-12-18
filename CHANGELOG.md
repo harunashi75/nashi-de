@@ -6,6 +6,13 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Activities put windows back in place.** An activity now keeps each
+  window's position and size, and whether it was maximized or minimized.
+  When you resume it, each window goes back there as it reopens (a window
+  already open is left alone, and a place on a screen that is no longer there
+  is ignored). With Nashi Spatial, which arranges windows itself, only
+  minimized windows are restored as such.
+
 - **Settings › Memory.** Pause what Nashi remembers, choose how long it keeps
   it (a week, a month, three months, a year) and forget everything, with a
   second click to confirm. The page asks Nashi Core, like the line would.

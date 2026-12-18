@@ -40,7 +40,11 @@ vivre la vision, en dernier ce qui ajoute des couches.
       fichiers ouverts par les apps tierces (`recently-used.xbel`). Fait ; à
       essayer dans la vraie session (Réglages › Mémoire, puis « qu'est-ce que
       je faisais hier » après avoir ouvert un fichier dans une autre app).
-- [ ] **Activités** : remettre les fenêtres à leur place.
+- [x] **Activités** : remettre les fenêtres à leur place. Fait : chaque
+      fenêtre garde sa position, sa taille, agrandie ou réduite ; à la reprise,
+      elle la retrouve en arrivant. Avec Nashi Spatial (par défaut), seul
+      « réduite » est rendu : Spatial dispose lui-même le reste. À essayer
+      sans Spatial dans la vraie session.
 - [ ] **Reprendre une activité** : fichiers de l'Éditeur, dossier de Lieux, page
       web redescendue.
 - [x] **La ligne** : « ouvre le dossier … », « lance … via steam » et « met sur

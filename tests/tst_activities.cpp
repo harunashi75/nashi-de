@@ -6,6 +6,8 @@
 #include "nashicore.h"
 
 #include <QFile>
+#include <QHash>
+#include <QRect>
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
@@ -38,6 +40,8 @@ class TestActivities : public QObject
     QStringList m_opened;
     QList<int> m_scrolls;
     QList<QStringList> m_runs;
+    // Les places rendues : identifiant de fenêtre -> place
+    QHash<QString, Activities::Item> m_placed;
 
     Activities::Sources sources()
     {
@@ -66,6 +70,7 @@ class TestActivities : public QObject
                 return true;
             },
             .closeWindow = [this](const QString &id) { m_closed.append(id); },
+            .place = [this](const QString &id, const Activities::Item &place) { m_placed.insert(id, place); },
         };
     }
 
@@ -100,6 +105,7 @@ private slots:
         m_opened.clear();
         m_scrolls.clear();
         m_runs.clear();
+        m_placed.clear();
         for (const QString &name : { u"nashi-editor"_s, u"nashi-terminal"_s }) {
             QFile program(m_dir.filePath(name));
             QVERIFY(program.open(QIODevice::WriteOnly));
@@ -170,6 +176,88 @@ private slots:
         QCOMPARE(next.proposal(), u"Lecture"_s);
         next.later();
         QVERIFY(next.proposal().isEmpty());
+    }
+
+    void windowsGoBackToTheirPlace()
+    {
+        const auto placed = [](QVariantMap window, const QRect &rect, bool maximized = false, bool minimized = false) {
+            window.insert(u"x"_s, rect.x());
+            window.insert(u"y"_s, rect.y());
+            window.insert(u"width"_s, rect.width());
+            window.insert(u"height"_s, rect.height());
+            window.insert(u"maximized"_s, maximized);
+            window.insert(u"minimized"_s, minimized);
+            window.insert(u"areaX"_s, 0);
+            window.insert(u"areaY"_s, 0);
+            window.insert(u"areaWidth"_s, 1920);
+            window.insert(u"areaHeight"_s, 1080);
+            return window;
+        };
+        m_windows = {
+            placed(window(u"a"_s, u"org.nashi.Editor"_s, 10, u"notes.md"_s), { 100, 50, 800, 600 }),
+            placed(window(u"d"_s, u"firefox"_s, 20), { 0, 0, 1920, 1080 }, true),
+            placed(window(u"c"_s, u"org.nashi.Terminal"_s, 11), { 900, 500, 600, 400 }, false, true),
+            placed(window(u"f"_s, u"org.nashi.Web"_s, 30, u"Qt"_s), { 300, 200, 1000, 700 }),
+        };
+        m_pages = { QVariantMap { { u"title"_s, u"Qt"_s }, { u"url"_s, u"https://doc.qt.io/"_s } } };
+
+        {
+            Activities activities(path(), sources());
+            activities.start(u"Thèse"_s);
+            activities.leave();
+        }
+        // Gardée sur disque avec les places, puis reprise dans une autre session
+        Activities activities(path(), sources());
+        const auto kept = activities.activities().first().items;
+        QCOMPARE(kept.size(), 4);
+        QCOMPARE(kept.at(0).rect, QRect(100, 50, 800, 600));
+        QVERIFY(kept.at(1).maximized);
+        QVERIFY(kept.at(2).minimized);
+        QCOMPARE(kept.at(3).rect, QRect(300, 200, 1000, 700));
+
+        // Une fenêtre restée ouverte n'est pas déplacée
+        m_windows = { placed(window(u"old"_s, u"firefox"_s, 40), { 10, 10, 400, 300 }) };
+        m_pages.clear();
+        activities.resume(u"Thèse"_s);
+        // Elles reviennent une à une, avec d'autres identifiants
+        m_windows += placed(window(u"a2"_s, u"org.nashi.Editor"_s, 10, u"notes.md"_s), { 0, 0, 640, 480 });
+        activities.windowsChanged();
+        m_windows += placed(window(u"d2"_s, u"firefox"_s, 21), { 0, 0, 640, 480 });
+        m_windows += placed(window(u"c2"_s, u"org.nashi.Terminal"_s, 11), { 0, 0, 640, 480 });
+        m_windows += placed(window(u"f2"_s, u"org.nashi.Web"_s, 31, u"Qt"_s), { 0, 0, 640, 480 });
+        activities.windowsChanged();
+        QVERIFY(!m_placed.contains(u"old"_s));
+        QCOMPARE(m_placed.value(u"a2"_s).rect, QRect(100, 50, 800, 600));
+        QVERIFY(m_placed.value(u"d2"_s).maximized);
+        QVERIFY(m_placed.value(u"c2"_s).minimized);
+        QCOMPARE(m_placed.value(u"f2"_s).rect, QRect(300, 200, 1000, 700));
+        // Une fois chacune : revoir les fenêtres ne les replace pas
+        m_placed.clear();
+        activities.windowsChanged();
+        QVERIFY(m_placed.isEmpty());
+    }
+
+    void offScreenPlaceIsDropped()
+    {
+        QVariantMap editor = window(u"a"_s, u"org.nashi.Editor"_s, 10, u"notes.md"_s);
+        editor.insert(u"x"_s, 3000);
+        editor.insert(u"y"_s, 100);
+        editor.insert(u"width"_s, 800);
+        editor.insert(u"height"_s, 600);
+        m_windows = { editor };
+        Activities activities(path(), sources());
+        activities.start(u"Deux écrans"_s);
+        activities.leave();
+        m_windows.clear();
+        activities.resume(u"Deux écrans"_s);
+        // L'écran de droite n'est plus là : la fenêtre reste où elle arrive
+        QVariantMap back = window(u"a2"_s, u"org.nashi.Editor"_s, 10, u"notes.md"_s);
+        back.insert(u"areaWidth"_s, 1920);
+        back.insert(u"areaHeight"_s, 1080);
+        m_windows = { back };
+        activities.windowsChanged();
+        QVERIFY(m_placed.contains(u"a2"_s));
+        QVERIFY(!m_placed.value(u"a2"_s).rect.isValid());
     }
 
     void switchingKeepsTheFirst()

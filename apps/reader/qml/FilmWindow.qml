@@ -651,6 +651,40 @@ NWindow {
         onSubtitlesCycleRequested: window.cycleSubtitles()
     }
 
+    // Le contrôle éphémère du bureau (« lecture ») : la position dans le film,
+    // et deux sauts. Le bureau les ajoute à la lecture en cours.
+    AppControls {
+        name: "lecture"
+        title: qsTr("Lecture")
+        active: window.active
+        parts: window.hasMedia && player.duration > 0 && player.seekable ? [
+            {
+                type: "level",
+                id: "position",
+                label: qsTr("Position"),
+                value: Math.round(100 * player.position / player.duration),
+                text: window.format(player.position) + " / " + window.format(player.duration),
+                set: "seek"
+            },
+            {
+                type: "info",
+                id: "jump",
+                label: qsTr("saut"),
+                text: qsTr("encore %1").arg(window.format(player.duration - player.position)),
+                actions: [
+                    { label: qsTr("− 10 s"), kind: "jump", value: "-10000" },
+                    { label: qsTr("+ 10 s"), kind: "jump", value: "10000" }
+                ]
+            }
+        ] : []
+        onActivated: (kind, value) => {
+            if (kind === "seek")
+                window.seekTo(Math.round(player.duration * Number(value) / 100))
+            else if (kind === "jump")
+                window.jump(Number(value))
+        }
+    }
+
     Timer {
         id: idle
 

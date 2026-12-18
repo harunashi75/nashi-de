@@ -6,6 +6,14 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Ephemeral interface declared by apps.** An app now declares its own
+  controls over D-Bus (`AppControls` in the kit, `org.nashi.Controls`) with
+  the same forms as Core's capabilities (level, switch, choice, list, info);
+  the desktop draws them in the middle of the screen and sends each gesture
+  back to that app only. The Reader goes first: «lecture» gains the position
+  in the film with ±10 s jumps, and a new «page» control moves through the
+  open document. Controls only exist while the app has something to show.
+
 - **Settings › Web, and Airi's presence.** A new Web page for Nashi Web: the
   search engine (DuckDuckGo, Qwant, Ecosia, Startpage, Brave, Google; it also
   serves the line), keeping logins or forgetting everything on close, and

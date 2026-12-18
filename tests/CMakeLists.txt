@@ -580,3 +580,14 @@ target_include_directories(tst_sky PRIVATE ${PROJECT_SOURCE_DIR}/kit)
 target_link_libraries(tst_sky PRIVATE Qt6::Quick Qt6::Test)
 add_test(NAME sky COMMAND tst_sky)
 set_tests_properties(sky PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(tst_appcontrols tst_appcontrols.cpp
+    ${PROJECT_SOURCE_DIR}/kit/appcontrols.cpp
+    ${PROJECT_SOURCE_DIR}/kit/appcontrols.h
+    ${PROJECT_SOURCE_DIR}/src/controls/appcontrolsclient.cpp
+    ${PROJECT_SOURCE_DIR}/src/controls/appcontrolsclient.h
+)
+target_include_directories(tst_appcontrols PRIVATE ${PROJECT_SOURCE_DIR}/kit ${PROJECT_SOURCE_DIR}/src)
+target_compile_features(tst_appcontrols PRIVATE cxx_std_20)
+target_link_libraries(tst_appcontrols PRIVATE Qt6::Test Qt6::Qml Qt6::DBus)
+add_test(NAME appcontrols COMMAND tst_appcontrols)

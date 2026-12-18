@@ -1,6 +1,7 @@
 #include "desktopcapabilities.h"
 
 #include "applauncher.h"
+#include "controls/appcontrolsclient.h"
 #include "controls/appremote.h"
 #include "core/controls.h"
 #include "homeinfo.h"
@@ -85,6 +86,8 @@ void DesktopCapabilities::registerIn(NashiCore &core)
     pdf.prepare = [this](const Intent &) { m_sources.pdf->refreshPdf(); };
     core.add(pdf);
     core.watch(m_sources.pdf, &AppRemote::pdfChanged);
+
+    registerAppControls(core);
 
     Capability extract;
     extract.id = u"desktop.archive"_s;
@@ -480,6 +483,82 @@ ActionResult DesktopCapabilities::runTable(const Intent &intent)
     result.undoKind = u"table.undo"_s;
     result.undoValue = table.service;
     return result;
+}
+
+namespace {
+
+// Les gestes d'une app reviennent à elle seule : chaque « kind » qu'elle
+// déclare devient une demande qui porte son nom, son instance et le kind.
+// « control » (ouvrir un autre contrôle du bureau) reste tel quel
+QVariantMap localized(QVariantMap part, const AppControlsClient::Entry &entry)
+{
+    const auto local = [&entry](const QString &kind) {
+        return kind.isEmpty() || kind == "control"_L1 ? kind : AppControlsClient::kind(entry, kind);
+    };
+    for (const QString &key : { u"set"_s, u"setOn"_s, u"setOff"_s }) {
+        if (part.contains(key))
+            part.insert(key, local(part.value(key).toString()));
+    }
+    for (const QString &list : { u"options"_s, u"items"_s, u"actions"_s }) {
+        if (!part.contains(list))
+            continue;
+        QVariantList rows;
+        for (const QVariant &row : part.value(list).toList()) {
+            QVariantMap map = row.toMap();
+            map.insert(u"kind"_s, local(map.value(u"kind"_s).toString()));
+            // Une action de l'interface (« password:… ») n'est pas à une app
+            map.remove(u"ui"_s);
+            rows.append(map);
+        }
+        part.insert(list, rows);
+    }
+    return part;
+}
+
+}
+
+void DesktopCapabilities::registerAppControls(NashiCore &core)
+{
+    if (!m_sources.appControls)
+        return;
+    publishAppControls();
+    QObject::connect(m_sources.appControls, &AppControlsClient::changed, m_sources.appControls, [this] { publishAppControls(); });
+    core.watch(m_sources.appControls, &AppControlsClient::changed);
+}
+
+void DesktopCapabilities::publishAppControls()
+{
+    AppControlsClient &client = *m_sources.appControls;
+    Capability apps;
+    apps.id = u"desktop.appcontrols"_s;
+    apps.title = tr("Contrôles des applications");
+    apps.kinds = { QString::fromLatin1(AppControlsClient::KindPrefix) };
+    QStringList seen;
+    for (const AppControlsClient::Entry &entry : client.entries()) {
+        if (seen.contains(entry.name))
+            continue;
+        seen.append(entry.name);
+        apps.controls.append({ entry.name, entry.title.isEmpty() ? entry.name : entry.title,
+                               { QString::fromLatin1(AppControlsClient::KindPrefix) + entry.name + u'.' } });
+    }
+    apps.control = [&client](const QString &name) {
+        const AppControlsClient::Entry entry = client.entry(name);
+        QVariantList parts;
+        for (const QVariant &part : entry.parts)
+            parts.append(localized(part.toMap(), entry));
+        return parts;
+    };
+    apps.run = [&client](const Intent &intent) {
+        const auto [service, kind] = AppControlsClient::split(intent.kind);
+        if (service.isEmpty() || kind.isEmpty())
+            return failure(tr("Ce réglage n’existe plus."));
+        client.activate(service, kind, intent.value);
+        return ActionResult { tr("C’est fait.") };
+    };
+    // Une app peut avoir déclaré quelque chose depuis : relire avant de montrer
+    apps.prepare = [&client](const Intent &) { client.refresh(); };
+    apps.prepareAnyControl = true;
+    m_core->add(apps);
 }
 
 QVariantList DesktopCapabilities::answerPdf(const Intent &intent) const

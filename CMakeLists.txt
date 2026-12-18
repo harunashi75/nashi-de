@@ -237,6 +237,8 @@ qt_add_executable(nashi-desktop
     src/services/activityfile.h
     src/controls/busyprocess.h
     src/controls/busyprocess.cpp
+    src/controls/appcontrolsclient.h
+    src/controls/appcontrolsclient.cpp
     src/controls/appremote.h
     src/controls/appremote.cpp
     src/controls/tableclient.h

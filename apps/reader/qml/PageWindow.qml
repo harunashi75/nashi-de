@@ -266,6 +266,41 @@ NWindow {
         }
     }
 
+    // Le contrôle éphémère du bureau (« page ») : où l'on en est dans le
+    // document, et la page d'avant ou d'après
+    AppControls {
+        name: "page"
+        title: qsTr("Page")
+        active: window.active
+        parts: window.loaded && window.view && window.pdf.pageCount > 1 ? [
+            {
+                type: "level",
+                id: "position",
+                label: qsTr("Page"),
+                value: Math.round(100 * window.view.currentPage / (window.pdf.pageCount - 1)),
+                text: qsTr("%1 sur %2").arg(window.view.currentPage + 1).arg(window.pdf.pageCount),
+                set: "page"
+            },
+            {
+                type: "info",
+                id: "turn",
+                label: qsTr("tourner"),
+                text: window.fileName,
+                actions: [
+                    { label: qsTr("précédente"), kind: "turn", value: "-1" },
+                    { label: qsTr("suivante"), kind: "turn", value: "1" }
+                ]
+            }
+        ] : []
+        onActivated: (kind, value) => {
+            const last = window.pdf.pageCount - 1
+            if (kind === "page")
+                window.goToPage(Math.round(last * Number(value) / 100))
+            else if (kind === "turn")
+                window.goToPage(Math.max(0, Math.min(last, window.view.currentPage + Number(value))))
+        }
+    }
+
     function read(page) {
         Qt.callLater(goToPage, page)
     }

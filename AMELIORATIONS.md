@@ -32,8 +32,10 @@ vivre la vision, en dernier ce qui ajoute des couches.
 
 ## 3. Calme : la ligne, Core, les activités
 
-- [ ] **Interface éphémère** : une app déclare ses propres contrôles par D-Bus
-      (le Lecteur d'abord, avec la position de lecture).
+- [x] **Interface éphémère** : une app déclare ses propres contrôles par D-Bus
+      (le Lecteur d'abord, avec la position de lecture). Fait : `AppControls`
+      (kit) et `AppControlsClient` ; à essayer sur la machine : « lecture »
+      pendant un film, « page » dans un PDF.
 - [ ] **Mémoire** : une page dans Réglages (pause, durée, tout oublier) ; les
       fichiers ouverts par les apps tierces (`recently-used.xbel`).
 - [ ] **Activités** : remettre les fenêtres à leur place.

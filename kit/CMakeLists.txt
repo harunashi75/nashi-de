@@ -36,6 +36,8 @@ qt_add_qml_module(nashi-kit
         aura.cpp
         sky.h
         sky.cpp
+        appcontrols.h
+        appcontrols.cpp
 
     RESOURCES
         icons/settings-back.svg

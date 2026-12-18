@@ -182,19 +182,25 @@ QVariantList NashiCore::controlList() const
     return list;
 }
 
+void NashiCore::prepareControl(const QString &name) const
+{
+    for (const Capability &capability : m_capabilities) {
+        if (!capability.prepare)
+            continue;
+        bool declares = capability.prepareAnyControl;
+        for (const Capability::Control &declared : capability.controls)
+            declares = declares || declared.name == name;
+        if (declares)
+            capability.prepare({ u"control"_s, name });
+    }
+}
+
 bool NashiCore::showControl(const QString &name)
 {
     const QString found = controlName(name);
     if (found.isEmpty() || control(found).value(u"parts"_s).toList().isEmpty())
         return false;
-    for (const Capability &capability : m_capabilities) {
-        if (!capability.prepare)
-            continue;
-        for (const Capability::Control &declared : capability.controls) {
-            if (declared.name == found)
-                capability.prepare({ u"control"_s, found });
-        }
-    }
+    prepareControl(found);
     emit controlRequested(found);
     return true;
 }

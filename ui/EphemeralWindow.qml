@@ -37,6 +37,9 @@ Window {
 
     function show(controlName, keyboard) {
         name = controlName
+        // Demandé par la ligne ou Airi : showControl l'a déjà préparé
+        if (keyboard !== true)
+            NashiCore.prepareControl(controlName)
         interactive = keyboard === true
         shown = true
         hideTimer.restart()

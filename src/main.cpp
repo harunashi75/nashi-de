@@ -55,6 +55,7 @@
 #include "spatial/spatialcontroller.h"
 #include "sessionprotocol.h"
 #include "services/trayservice.h"
+#include "controls/appcontrolsclient.h"
 #include "qmlsingletons.h"
 
 #include <QtQml/qqmlextensionplugin.h>
@@ -175,6 +176,7 @@ int main(int argc, char *argv[])
         QDBusConnection::ExportScriptableSlots);
 
     AppRemote appRemote;
+    AppControlsClient appControls;
     TableClient tableClient;
     AiriRemote airiRemote;
     BusyProcess busyProcess;
@@ -278,6 +280,7 @@ int main(int argc, char *argv[])
     DesktopCapabilities desktopCapabilities({
         .launcher = &appLauncher,
         .pdf = &appRemote,
+        .appControls = &appControls,
         .home = &homeInfo,
         .search = &launcherSearch,
         .notes = &noteStore,

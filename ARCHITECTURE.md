@@ -99,7 +99,11 @@ the colours come from the kit. `AskBar.qml` is the line, `EphemeralWindow.qml`
 draws the temporary controls from the few forms a capability declares
 (`src/core/controls.h`: level, switch, choice, list, info), `RestScreen.qml` is
 the screen at rest, `PermissionPrompt.qml` and `JournalWindow.qml` show
-permissions and the journal.
+permissions and the journal. Apps declare controls too: `AppControls` (kit)
+publishes them as JSON on D-Bus (`org.nashi.Controls.*`), `AppControlsClient`
+reads them, and the `desktop.appcontrols` capability turns each gesture into
+a request carrying the app's instance, so it can only reach the app that
+declared it.
 
 ### Nashi Spatial and the KWin bridge — `src/spatial/`, `kwin/`
 

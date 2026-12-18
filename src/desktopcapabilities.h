@@ -8,6 +8,7 @@
 #include <QTimer>
 
 class AppLauncher;
+class AppControlsClient;
 class AppRemote;
 class TableClient;
 class HomeInfo;
@@ -25,6 +26,8 @@ public:
     struct Sources {
         AppLauncher *launcher = nullptr;
         AppRemote *pdf = nullptr;
+        // Les contrôles que les apps déclarent (nul : aucun)
+        AppControlsClient *appControls = nullptr;
         HomeInfo *home = nullptr;
         LauncherSearch *search = nullptr;
         NoteStore *notes = nullptr;
@@ -47,6 +50,9 @@ public:
     static EventDraft parseEvent(const QString &text, const QDate &today);
 
 private:
+    void registerAppControls(Core::NashiCore &core);
+    // Les contrôles des apps, à jour : la capacité est réenregistrée
+    void publishAppControls();
     QVariantList answerAgenda(const Intent &intent) const;
     QVariantList answerPdf(const Intent &intent) const;
     QVariantList answerExtract(const Intent &intent) const;

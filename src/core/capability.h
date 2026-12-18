@@ -53,6 +53,9 @@ struct Capability {
     // Les parties d'un contrôle, dans l'ordre où les dessiner ; « prepare »
     // reçoit { « control », nom } quand il apparaît
     std::function<QVariantList(const QString &name)> control;
+    // « prepare » reçoit aussi les contrôles que la capacité ne déclare pas
+    // encore : elle va voir s'ils existent (les contrôles des apps)
+    bool prepareAnyControl = false;
 
     static bool matches(const QString &pattern, const QString &kind)
     {

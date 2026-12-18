@@ -109,6 +109,10 @@ public:
     // Le montrer (barre, Airi, D-Bus) : ce qu'il faut est cherché, puis le
     // bureau le dessine (controlRequested)
     Q_INVOKABLE bool showControl(const QString &name);
+    // Ce que le contrôle demande avant d'être lu (appareils, réseaux, apps) ;
+    // showControl s'en charge, le bureau seul l'appelle quand un réglage
+    // réussi montre son contrôle
+    Q_INVOKABLE void prepareControl(const QString &name) const;
     // Un geste continu (glisser un niveau) : chaque valeur s'applique tout
     // de suite, sans qu'Airi le dise ; « annule » revient à la valeur
     // d'avant le geste, que settle() termine

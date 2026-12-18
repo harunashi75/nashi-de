@@ -15,6 +15,11 @@ does today; ideas for later are in [ROADMAP.md](ROADMAP.md) and
 - **Calme** is the shell: it shows the answer, asks for confirmation, draws
   temporary controls. It decides nothing.
 
+In other words, Airi is Nashi's assistant (the part that understands) and Core
+is its action engine (the part that does). Airi has no power of her own over
+the system: remove her and the line, apps and programs still reach Core;
+remove Core and she can understand but nothing happens.
+
 The same action goes through the same code whether it comes from the line,
 Airi, an app or another program.
 

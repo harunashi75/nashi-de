@@ -83,6 +83,17 @@ nothing is on screen.
   of her sentences;
 - an Alt+Tab switcher and touchpad gestures.
 
+**Airi and Core, in short.** Airi is Nashi's assistant: she is the part that
+listens. She reads what you write or say ("lower the volume, I'm on a call"),
+works out what you mean and turns it into a precise request. She is a small
+local assistant built on rules and dictionaries, not a language model, and she
+sends nothing online. **Nashi Core** is the engine that acts: it checks the
+request, asks you first when it is sensitive, does it, and writes it in the
+journal. Airi never touches the system herself; everything she wants done goes
+through Core, exactly like a request from the line or from another program. So
+you can read Airi as the understanding and Core as the doing, and neither is
+useful without the other.
+
 Under the line, **Nashi Core** knows what the system can do: the line, Airi and
 other programs ask it over D-Bus (`org.nashi.Core`). A program that asks for
 something sensitive gets a prompt on the desktop (deny, allow once, always

@@ -75,9 +75,10 @@ bureau. Elle est la voix et la présence, avec un visage plutôt qu'une simple
 fenêtre de discussion (choix pris avec Vision 4 et le bureau en orbite). Core
 est le moteur qui exécute les actions.
 
-- [ ] **Doc** : expliquer qu'Airi est l'IA de Nashi et Core son moteur
+- [x] **Doc** : expliquer qu'Airi est l'IA de Nashi et Core son moteur
       d'actions, pour qu'un lecteur extérieur ne se demande pas « à quoi sert
-      Airi ».
+      Airi ». Fait dans le README et ARCHITECTURE.md (Airi = qui comprend, sans
+      modèle de langage ; Core = qui agit).
 - [ ] **Redonner de la présence à Airi dans Calme** : elle a perdu en visuel
       et en présence avec le passage à Calme. Trouver comment la montrer sans
       casser le calme (au repos, dans la ligne, à l'écran de connexion).

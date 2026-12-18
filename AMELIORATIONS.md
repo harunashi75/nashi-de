@@ -79,9 +79,6 @@ est le moteur qui exécute les actions.
       d'actions, pour qu'un lecteur extérieur ne se demande pas « à quoi sert
       Airi ». Fait dans le README et ARCHITECTURE.md (Airi = qui comprend, sans
       modèle de langage ; Core = qui agit).
-- [ ] **Redonner de la présence à Airi dans Calme** : elle a perdu en visuel
-      et en présence avec le passage à Calme. Trouver comment la montrer sans
-      casser le calme (au repos, dans la ligne, à l'écran de connexion).
 - [ ] **Voix locale** (phase 4).
 - [ ] **Validation** (phase 5).
 - [ ] **`llama.cpp` en extension facultative** (phase 6). Garder Airi sobre :

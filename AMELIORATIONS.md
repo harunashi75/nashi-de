@@ -47,8 +47,6 @@ vivre la vision, en dernier ce qui ajoute des couches.
       en MPRIS (`org.mpris.MediaPlayer2.chromium.instance<pid>`), vérifié le
       2026-12-18 avec une page audio et `Pause` par D-Bus. (Une note précédente
       disait le contraire : l'essai était faux, la page ne s'était pas ouverte.)
-- [ ] **Nashi Web** (YouTube, Wikipédia…) : suite de Core. Ouvrir, chercher,
-      naviguer et fermer les pages existent déjà ; à préciser ce qui manque.
 - [ ] **Dissoudre les apps** : chacune déclare ses verbes et ses contrôles à
       Core. Lieux, le Lecteur et l'Atelier deviennent des *surfaces* qu'on
       atteint par la ligne, sans fusion.

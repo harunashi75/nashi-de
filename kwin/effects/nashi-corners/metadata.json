@@ -1,0 +1,9 @@
+{
+    "KPlugin": {
+        "Id": "nashi-corners",
+        "Name": "Nashi Corners",
+        "Description": "Coins arrondis pour les fenêtres sans décoration (applications tierces, Nashi Spatial)",
+        "License": "GPL-2.0-or-later",
+        "EnabledByDefault": false
+    }
+}

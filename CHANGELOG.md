@@ -6,6 +6,13 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Rounded corners for third-party apps.** A C++ KWin effect,
+  `nashi-corners`, gives windows without a title bar (Nashi Spatial removes
+  them) the same 10 px corners as Nashi's own apps; KWin 6.8 does the
+  clipping. Not in full screen or maximized; decorated windows keep their
+  decoration's corners. Enabled by the session. Being a C++ plugin, it must
+  be rebuilt whenever KWin is updated.
+
 - **Activities put windows back in place.** An activity now keeps each
   window's position and size, and whether it was maximized or minimized.
   When you resume it, each window goes back there as it reopens (a window

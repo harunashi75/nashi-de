@@ -46,7 +46,7 @@ Qt Test, fourni par `qt6-base`.
 
 | Paquet | Rôle |
 |---|---|
-| `kwin` | compositeur ; lance `kwin_wayland`, KScreenLocker et `kglobalacceld`. Tire `kscreenlocker`, `breeze`, `aurorae`, `kirigami` (sélecteur Alt+Tab) et `libplasma` |
+| `kwin` | compositeur ; lance `kwin_wayland`, KScreenLocker et `kglobalacceld`. Ses en-têtes compilent l'effet `nashi-corners`, à recompiler à chaque nouvelle version de KWin. Tire `kscreenlocker`, `breeze`, `aurorae`, `kirigami` (sélecteur Alt+Tab) et `libplasma` |
 | `kscreenlocker` | verrouillage (tiré par KWin) |
 | `kglobalacceld` | raccourcis globaux (tiré par KWin) |
 | `layer-shell-qt` | surfaces du shell Calme (`import org.kde.layershell`), voir Compilation |

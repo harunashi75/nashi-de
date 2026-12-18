@@ -5,3 +5,5 @@ LayoutName=nashi
 # Gestes du pavé tactile de Nashi (modifiables dans Réglages › Clavier et souris)
 [Plugins]
 nashi-gesturesEnabled=true
+# Coins arrondis des applications tierces (effet C++ kwin/effects/nashi-corners)
+nashi-cornersEnabled=true

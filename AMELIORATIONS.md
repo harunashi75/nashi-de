@@ -12,9 +12,16 @@ vivre la vision, en dernier ce qui ajoute des couches.
 
 - [ ] **Nashi Spatial, phase 4 : hibernation et restauration des activités.**
       Le plus gros morceau ; Spatial perd de son intérêt sans elle.
-- [ ] **Coins arrondis pour les applications tierces** : un effet KWin en C++.
+- [x] **Coins arrondis pour les applications tierces** : un effet KWin en C++
+      (`kwin/effects/nashi-corners`, activé par la session). Il donne le rayon
+      des fenêtres Nashi (10 px) aux fenêtres sans décoration, pas en plein
+      écran ni agrandies ; KWin 6.8 fait le découpage. Vérifié dans un KWin
+      imbriqué (coins ronds avec, carrés sans et une fois agrandie). À
+      recompiler après chaque mise à jour de KWin (voir ci-dessous).
 - [ ] **Après une mise à jour d'Arch** (Qt, KDE) : voir si Nashi doit être
       recompilé, et recompiler le dépôt `[nashi]` sans attendre un envoi.
+      L'effet `nashi-corners` est lié à la version exacte de KWin : c'est lui
+      qui l'exige le plus.
 - [ ] **Retour en arrière** après une mauvaise mise à jour (instantanés).
 - [ ] **Gros fichiers à découper** : `apps/places/qml/Main.qml` (plus de 1 500
       lignes), puis `systemcapabilities.cpp` et `AskBar.qml`.

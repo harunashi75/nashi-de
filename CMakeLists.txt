@@ -579,6 +579,15 @@ install(DIRECTORY kwin/nashi-bridge
 )
 
 # Transitions des surfaces de Nashi Spatial
+# Les coins arrondis des applications tierces : un effet C++, compilé
+# seulement si les en-têtes de KWin sont là (paquet kwin)
+find_package(KWin CONFIG QUIET)
+if(KWin_FOUND)
+    add_subdirectory(kwin/effects/nashi-corners)
+else()
+    message(STATUS "KWin introuvable : l'effet nashi-corners n'est pas compilé")
+endif()
+
 install(DIRECTORY kwin/effects/nashi-morph
     DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/effects
 )

@@ -22,7 +22,6 @@ vivre la vision, en dernier ce qui ajoute des couches.
       recompilé, et recompiler le dépôt `[nashi]` sans attendre un envoi.
       L'effet `nashi-corners` est lié à la version exacte de KWin : c'est lui
       qui l'exige le plus.
-- [ ] **Retour en arrière** après une mauvaise mise à jour (instantanés).
 - [ ] **Gros fichiers à découper** : `apps/places/qml/Main.qml` (plus de 1 500
       lignes), puis `systemcapabilities.cpp` et `AskBar.qml`.
 - [ ] **Points de friction KWin / KF6** : écrire une page (versions testées,

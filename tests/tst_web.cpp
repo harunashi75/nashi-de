@@ -5,6 +5,8 @@
 #include "webcapabilities.h"
 #include "weblogic.h"
 
+#include <QSettings>
+#include <QTemporaryDir>
 #include <QTest>
 
 using namespace Qt::StringLiterals;
@@ -16,7 +18,53 @@ class TestWeb : public QObject
 
     IntentEngine m_engine;
 
+    QTemporaryDir m_config;
+
 private slots:
+    // Les réglages vont dans un dossier jetable, jamais dans ceux de l'utilisateur
+    void initTestCase()
+    {
+        QSettings::setPath(QSettings::NativeFormat, QSettings::UserScope, m_config.path());
+        QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, m_config.path());
+    }
+
+    void searchEngineDefaultsToTheFirst()
+    {
+        QCOMPARE(WebLogic::searchEngine(), u"duckduckgo"_s);
+        QVERIFY(WebLogic::keepLogins());
+        QVERIFY(WebLogic::searchUrl(u"chat"_s).toString().startsWith(u"https://duckduckgo.com/"_s));
+    }
+
+    void searchEngineIsChosenAndRemembered()
+    {
+        WebLogic::setSearchEngine(u"qwant"_s);
+        QCOMPARE(WebLogic::searchEngine(), u"qwant"_s);
+        QCOMPARE(QString::fromLatin1(WebLogic::searchUrl(u"un chat"_s).toEncoded()), u"https://www.qwant.com/?q=un%20chat"_s);
+        // Un identifiant inconnu ne change rien
+        WebLogic::setSearchEngine(u"inconnu"_s);
+        QCOMPARE(WebLogic::searchEngine(), u"qwant"_s);
+        // Une valeur abîmée dans le fichier retombe sur le défaut
+        QSettings(u"Nashi"_s, u"NashiWeb"_s).setValue(u"search/engine"_s, u"???"_s);
+        QCOMPARE(WebLogic::searchEngine(), u"duckduckgo"_s);
+        WebLogic::setSearchEngine(u"duckduckgo"_s);
+    }
+
+    void everyEngineTakesTheSearch()
+    {
+        for (const auto &engine : WebLogic::searchEngines()) {
+            QVERIFY2(engine.url.contains(u"%1"_s), qPrintable(engine.id));
+            QVERIFY(WebLogic::searchUrl(u"a"_s, engine.id).isValid());
+        }
+    }
+
+    void keepLoginsIsRemembered()
+    {
+        WebLogic::setKeepLogins(false);
+        QVERIFY(!WebLogic::keepLogins());
+        WebLogic::setKeepLogins(true);
+        QVERIFY(WebLogic::keepLogins());
+    }
+
     void addresses_data()
     {
         QTest::addColumn<QString>("text");

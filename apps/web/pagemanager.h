@@ -62,6 +62,9 @@ public slots:
     bool Close(const QString &target);
     // Les pages : { id, title, url, scroll, active }
     QVariantList Pages();
+    // Ferme toutes les pages et arrête le service (Réglages › Web, avant d'effacer
+    // les données)
+    void Quit();
 
 private:
     QString open(const QUrl &url, int scroll = 0);

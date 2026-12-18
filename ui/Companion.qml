@@ -6,14 +6,16 @@ import NashiKit
 // la ligne l'écrit un instant au-dessus d'elle, puis l'efface. Un appareil
 // Bluetooth ou une clé USB qu'on branche ou qu'on retire, le chargeur, une
 // batterie qui baisse, le réseau perdu ou retrouvé, un téléchargement fini.
-// Jamais insistante : rien en mode silencieux ni en mode calme, et deux mots
-// ne se suivent pas à moins de six secondes.
+// Jamais insistante : rien en mode silencieuse (Réglages › Airi) ni en mode
+// calme, et deux mots ne se suivent pas à moins de six secondes. Bavarde, elle
+// salue aussi, remarque qu'il se fait tard et propose une pause.
 Item {
     id: companion
 
     // Où la ligne écrit (AskWindow.say)
     required property var line
 
+    readonly property bool chatty: ThemeManager.airiPresence === "chatty"
     readonly property bool allowed: ThemeManager.airiPresence !== "silent" && !ThemeManager.doNotDisturb
     // Ce que la machine dit à l'ouverture de la session n'est pas une nouvelle
     property bool settled: false
@@ -28,10 +30,42 @@ Item {
         return true
     }
 
+    function greeting() {
+        const hour = new Date().getHours()
+        const hello = hour < 5 ? qsTr("Encore debout, %1 ?") : hour < 12 ? qsTr("Bonjour, %1 !")
+            : hour < 18 ? qsTr("Coucou, %1 !") : qsTr("Bonsoir, %1.")
+        return hello.arg(HomeInfo.firstName)
+    }
+
     Timer {
         interval: 6000
         running: true
-        onTriggered: companion.settled = true
+        onTriggered: {
+            companion.settled = true
+            if (companion.chatty)
+                companion.speak(companion.greeting())
+        }
+    }
+
+    // ── Le temps qui passe (bavarde seulement) ───────────
+    property double startedAt: Date.now()
+    property string lateNight: ""
+
+    Timer {
+        interval: 60000
+        running: companion.chatty
+        repeat: true
+        onTriggered: {
+            const now = new Date()
+            // Une fois par nuit
+            if (now.getHours() < 4 && companion.lateNight !== now.toDateString()
+                    && companion.speak(qsTr("Il se fait tard. Pense à dormir un peu.")))
+                companion.lateNight = now.toDateString()
+            // Une pause proposée toutes les deux heures
+            if (now.getTime() - companion.startedAt > 2 * 3600 * 1000
+                    && companion.speak(qsTr("Et si on soufflait deux minutes ?")))
+                companion.startedAt = now.getTime()
+        }
     }
 
     // ── Bluetooth ────────────────────────────────────────

@@ -1,4 +1,7 @@
 #include "pagemanager.h"
+
+#include <QCoreApplication>
+#include <QTimer>
 #include "downloads.h"
 
 #include "weblogic.h"
@@ -189,4 +192,9 @@ QVariantList PageManager::Pages()
         });
     }
     return list;
+}
+
+void PageManager::Quit()
+{
+    QTimer::singleShot(0, qApp, &QCoreApplication::quit);
 }

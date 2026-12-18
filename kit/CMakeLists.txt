@@ -45,6 +45,7 @@ qt_add_qml_module(nashi-kit
         icons/settings-accessibility.svg
         icons/settings-desktop.svg
         icons/settings-network.svg
+        icons/settings-web.svg
         icons/settings-bluetooth.svg
         icons/settings-display.svg
         icons/settings-printers.svg

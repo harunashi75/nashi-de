@@ -6,6 +6,13 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Settings › Web, and Airi's presence.** A new Web page for Nashi Web: the
+  search engine (DuckDuckGo, Qwant, Ecosia, Startpage, Brave, Google; it also
+  serves the line), keeping logins or forgetting everything on close, and
+  erasing cookies, logins and cache. Settings › Airi gets the presence
+  setting: silent says nothing, discreet notices devices, battery, network and
+  downloads, chatty also greets, notes the late hour and suggests a break.
+
 - **Calme Horizon.** Airi on the line is a small light with two eyes: she
   floats, blinks, follows the pointer (on the line and on the desktop) and
   grows when you write. A soft glow surrounds her and turns warm when

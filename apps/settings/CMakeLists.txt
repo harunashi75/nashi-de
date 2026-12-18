@@ -34,6 +34,9 @@ qt_add_executable(nashi-settings
     audiosettings.h
     audiosettings.cpp
 
+    websettings.h
+    websettings.cpp
+
     inputsettings.h
     inputsettings.cpp
 
@@ -90,6 +93,7 @@ qt_add_qml_module(nashi-settings
         qml/DesktopPage.qml
         qml/NotificationsPage.qml
         qml/AiriPage.qml
+        qml/WebPage.qml
         qml/PermissionsPage.qml
         qml/KeyboardPage.qml
         qml/AccountPage.qml
@@ -141,6 +145,7 @@ target_link_libraries(nashi-settings
     PRIVATE
         nashi-logic
         nashi-airi-logic
+        nashi-weblogic
         nashi-permissions
         nashi-kitplugin
         Qt6::Core

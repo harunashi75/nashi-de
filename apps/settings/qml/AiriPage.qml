@@ -27,6 +27,23 @@ ColumnLayout {
 
     SettingsGroup {
         SettingRow {
+            title: qsTr("Présence")
+            description: qsTr("Ce qu’Airi remarque et dit dans la ligne : un appareil branché, la batterie, le réseau, un téléchargement fini. Silencieuse ne dit rien ; bavarde salue aussi, remarque qu’il se fait tard et propose une pause.")
+
+            SettingCombo {
+                Accessible.name: qsTr("Présence d’Airi")
+                model: [
+                    { id: "silent", label: qsTr("Silencieuse") },
+                    { id: "discreet", label: qsTr("Discrète") },
+                    { id: "chatty", label: qsTr("Bavarde") }
+                ]
+                selectedId: ThemeManager.airiPresence
+                onChosen: id => ThemeManager.airiPresence = id
+            }
+        }
+
+        SettingRow {
+            divider: true
             title: qsTr("Espace de travail")
             description: qsTr("Applications ouvertes par « prépare mon espace de travail », séparées par des virgules.")
 

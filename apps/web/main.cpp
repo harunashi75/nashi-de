@@ -79,7 +79,9 @@ int main(int argc, char *argv[])
     // cookies, connexions et cache survivent à l'arrêt du service. Le profil
     // par défaut de Qt WebEngine est privé et oubliait tout.
     auto *profile = new QQuickWebEngineProfile(u"nashi-web"_s, &app);
-    profile->setPersistentCookiesPolicy(QQuickWebEngineProfile::AllowPersistentCookies);
+    // Réglages › Web : on peut préférer tout oublier à chaque fois
+    profile->setPersistentCookiesPolicy(WebLogic::keepLogins() ? QQuickWebEngineProfile::AllowPersistentCookies
+                                                                : QQuickWebEngineProfile::NoPersistentCookies);
     profile->setHttpCacheType(QQuickWebEngineProfile::DiskHttpCache);
 
     // Les téléchargements vont dans le dossier Téléchargements, montrés par

@@ -2,6 +2,7 @@
 
 #include <QHash>
 #include <QRegularExpression>
+#include <QSettings>
 
 using namespace Qt::StringLiterals;
 
@@ -87,9 +88,73 @@ QUrl resolve(const QString &text)
     return address.isValid() ? address : knownSite(text);
 }
 
+QList<SearchEngine> searchEngines()
+{
+    return {
+        { u"duckduckgo"_s, u"DuckDuckGo"_s, u"https://duckduckgo.com/?q=%1"_s },
+        { u"qwant"_s, u"Qwant"_s, u"https://www.qwant.com/?q=%1"_s },
+        { u"ecosia"_s, u"Ecosia"_s, u"https://www.ecosia.org/search?q=%1"_s },
+        { u"startpage"_s, u"Startpage"_s, u"https://www.startpage.com/do/search?q=%1"_s },
+        { u"brave"_s, u"Brave Search"_s, u"https://search.brave.com/search?q=%1"_s },
+        { u"google"_s, u"Google"_s, u"https://www.google.com/search?q=%1"_s },
+    };
+}
+
+namespace {
+
+QSettings webSettings()
+{
+    return QSettings(u"Nashi"_s, u"NashiWeb"_s);
+}
+
+}
+
+QString searchEngine()
+{
+    const QString id = webSettings().value(u"search/engine"_s).toString();
+    const auto engines = searchEngines();
+    for (const SearchEngine &engine : engines) {
+        if (engine.id == id)
+            return id;
+    }
+    return engines.first().id;
+}
+
+void setSearchEngine(const QString &id)
+{
+    const auto engines = searchEngines();
+    for (const SearchEngine &engine : engines) {
+        if (engine.id == id) {
+            webSettings().setValue(u"search/engine"_s, id);
+            return;
+        }
+    }
+}
+
+bool keepLogins()
+{
+    return webSettings().value(u"privacy/keepLogins"_s, true).toBool();
+}
+
+void setKeepLogins(bool keep)
+{
+    webSettings().setValue(u"privacy/keepLogins"_s, keep);
+}
+
+QUrl searchUrl(const QString &query, const QString &engine)
+{
+    const auto engines = searchEngines();
+    QString pattern = engines.first().url;
+    for (const SearchEngine &candidate : engines) {
+        if (candidate.id == engine)
+            pattern = candidate.url;
+    }
+    return QUrl(pattern.arg(QString::fromLatin1(QUrl::toPercentEncoding(query.simplified()))));
+}
+
 QUrl searchUrl(const QString &query)
 {
-    return QUrl(QString::fromLatin1(SearchTemplate).arg(QString::fromLatin1(QUrl::toPercentEncoding(query.simplified()))));
+    return searchUrl(query, searchEngine());
 }
 
 bool isOpenable(const QUrl &url)

@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Shapes
 import NashiUI
 import NashiKit
 
@@ -27,10 +28,18 @@ Item {
     property int unread: 0
     property bool pleased: false
     property bool failed: false
+    // L'écart de la ligne au bas de l'écran (le regard d'Airi en a besoin)
+    property int bottomOffset: Calme.lineBottom
 
     readonly property bool menuOpen: false
     readonly property alias barItem: bar
     property int maximumHeight: 560
+
+    Binding {
+        target: Calme
+        property: "typing"
+        value: launcherRoot.searching
+    }
     // Des fenêtres sont derrière : la réponse a besoin d'un fond
     property bool overWindows: false
     // Sinon, et tant qu'elle reste courte, du texte nu au-dessus du trait
@@ -641,46 +650,126 @@ Item {
             Behavior on color { ColorAnimation { duration: Calme.normal } }
         }
 
-        // Airi : une lumière qui respire. Elle s'agrandit quand on écrit,
-        // se réchauffe quand quelque chose attend, s'éteint un instant
-        // quand une demande échoue
-        Rectangle {
+        // Airi : une petite lumière à deux yeux (Calme Horizon). Elle flotte,
+        // cligne, suit le pointeur et regarde la ligne quand on écrit ; elle
+        // grossit à l'écoute, se réchauffe quand quelque chose attend, s'éteint
+        // un instant quand une demande échoue
+        Item {
             id: airi
 
-            readonly property color tone: launcherRoot.unread > 0 ? Calme.warm : Calme.light
+            readonly property bool warmNow: launcherRoot.unread > 0
+            readonly property color tone: warmNow ? Calme.warm : Calme.light
+            // Regard, de -2 à 2 px : le pointeur (sur la ligne, ou sur le fond du
+            // bureau), la ligne quand on écrit
+            // Le centre d'Airi sur l'écran : la ligne est centrée, à lineBottom du bas
+            readonly property point screenCenter: Qt.point(
+                (Screen.width - bar.width) / 2 + x + width / 2,
+                Screen.height - launcherRoot.bottomOffset - bar.height / 2)
+            readonly property real lookX: launcherRoot.searching ? 2
+                : barHover.hovered ? clampLook(barHover.point.position.x - (x + width / 2))
+                : Calme.pointerKnown ? clampLook(Calme.pointer.x - screenCenter.x) : 0
+            readonly property real lookY: launcherRoot.searching ? 1
+                : barHover.hovered ? clampLook(barHover.point.position.y - (y + height / 2))
+                : Calme.pointerKnown ? clampLook(Calme.pointer.y - screenCenter.y) : 0
+            function clampLook(d) { return Math.max(-2, Math.min(2, d / 120)) }
+            property bool blinking: false
+            property real drift: 0
 
             anchors.verticalCenter: parent.verticalCenter
-            x: 6
-            width: 7
-            height: 7
-            radius: 3.5
-            color: tone
+            anchors.verticalCenterOffset: -3 + drift
+            x: -2
+            width: 20
+            height: 20
             scale: launcherRoot.searching ? 1.6 : launcherRoot.pleased ? 1.4 : 1
-            opacity: launcherRoot.failed ? 0.15 : launcherRoot.searching ? 1 : breath
+            opacity: launcherRoot.failed ? 0.15 : 1
             Behavior on scale { NumberAnimation { duration: Calme.normal; easing.type: Easing.OutCubic } }
-            Behavior on color { ColorAnimation { duration: Calme.slow } }
+            Behavior on opacity { NumberAnimation { duration: Calme.normal } }
 
             Accessible.role: Accessible.Indicator
             Accessible.name: launcherRoot.unread > 0
                 ? qsTr("Airi : %n notification(s) en attente", "", launcherRoot.unread) : qsTr("Airi")
 
-            property real breath: 0.6
-            SequentialAnimation on breath {
-                running: !Theme.reduceMotion && !launcherRoot.searching && launcherRoot.visible
+            SequentialAnimation on drift {
+                running: !Theme.reduceMotion && launcherRoot.visible
                 loops: Animation.Infinite
-                NumberAnimation { to: 1; duration: 2500; easing.type: Easing.InOutSine }
-                NumberAnimation { to: 0.35; duration: 2500; easing.type: Easing.InOutSine }
+                NumberAnimation { from: 1; to: -2; duration: 2750; easing.type: Easing.InOutSine }
+                NumberAnimation { from: -2; to: 1; duration: 2750; easing.type: Easing.InOutSine }
+            }
+            Timer {
+                interval: 4300
+                running: !Theme.reduceMotion && launcherRoot.visible
+                repeat: true
+                onTriggered: {
+                    airi.blinking = true
+                    unblink.restart()
+                }
+            }
+            Timer {
+                id: unblink
+                interval: 140
+                onTriggered: airi.blinking = false
             }
 
-            // Un halo très doux
-            Rectangle {
+            // Le halo : une lueur qui s'estompe (le box-shadow flou de la maquette)
+            Shape {
+                id: halo
+
+                readonly property real reach: 30
                 anchors.centerIn: parent
-                width: 22
-                height: 22
-                radius: 11
-                color: airi.tone
-                opacity: launcherRoot.searching ? 0.05 : 0.1
+                width: reach * 2
+                height: reach * 2
+                preferredRendererType: Shape.CurveRenderer
                 z: -1
+
+                ShapePath {
+                    strokeWidth: -1
+                    fillGradient: RadialGradient {
+                        centerX: halo.reach
+                        centerY: halo.reach
+                        centerRadius: halo.reach
+                        focalX: halo.reach
+                        focalY: halo.reach
+                        GradientStop { position: 0; color: Qt.alpha(airi.tone, airi.warmNow ? 0.7 : 0.55) }
+                        GradientStop { position: 0.34; color: Qt.alpha(airi.tone, airi.warmNow ? 0.55 : 0.4) }
+                        GradientStop { position: 0.62; color: Qt.alpha(airi.tone, airi.warmNow ? 0.2 : 0.12) }
+                        GradientStop { position: 1; color: Qt.alpha(airi.tone, 0) }
+                    }
+                    PathAngleArc {
+                        centerX: halo.reach
+                        centerY: halo.reach
+                        radiusX: halo.reach
+                        radiusY: halo.reach
+                        sweepAngle: 360
+                    }
+                }
+            }
+
+            Rectangle {
+                anchors.fill: parent
+                radius: 10
+                gradient: Gradient {
+                    GradientStop { position: 0; color: Qt.tint(airi.tone, Qt.rgba(1, 1, 1, 0.85)) }
+                    GradientStop { position: 0.5; color: airi.warmNow ? "#f6dcba" : Qt.tint(airi.tone, Qt.rgba(1, 1, 1, 0.4)) }
+                    GradientStop { position: 1; color: airi.tone }
+                }
+            }
+
+            Repeater {
+                model: 2
+
+                Rectangle {
+                    required property int index
+
+                    x: (index === 0 ? 6 : 11.5) + airi.lookX
+                    y: 6 + airi.lookY + (airi.blinking ? 2 : 0)
+                    width: 2.5
+                    height: airi.blinking ? 1.5 : 6
+                    radius: 1.25
+                    color: "#1b1630"
+                    Behavior on x { NumberAnimation { duration: 250 } }
+                    Behavior on y { NumberAnimation { duration: 250 } }
+                    Behavior on height { NumberAnimation { duration: 100 } }
+                }
             }
         }
 

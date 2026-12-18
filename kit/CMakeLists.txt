@@ -34,6 +34,8 @@ qt_add_qml_module(nashi-kit
         windowmetrics.h
         aura.h
         aura.cpp
+        sky.h
+        sky.cpp
 
     RESOURCES
         icons/settings-back.svg
@@ -152,6 +154,7 @@ qt_add_qml_module(nashi-kit
         NFileDialog.qml
         NAiri.qml
         NAiriLight.qml
+        NSky.qml
         NPasswordLine.qml
         NCalmMenu.qml
         NPill.qml

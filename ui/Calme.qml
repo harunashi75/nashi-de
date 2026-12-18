@@ -2,6 +2,7 @@ pragma Singleton
 
 import QtQuick
 import NashiKit
+import NashiUI
 
 // Calme : le langage du shell. Presque rien, du texte, une seule lumière
 // (Airi). Les couleurs sont celles du kit (Theme), sous les noms courts du
@@ -34,4 +35,13 @@ QtObject {
     // La ligne d'intention : largeur et écart au bas de l'écran
     readonly property int lineWidth: 560
     readonly property int lineBottom: 30
+    // Au repos, la ligne monte pour laisser la place aux activités en dessous
+    readonly property int restLineBottom: Activities.list.length > 0 ? 84 : lineBottom
+    // On écrit dans la ligne : l'horizon et la lueur s'éclairent
+    property bool typing: false
+
+    // Où est le pointeur sur l'écran, quand le fond du bureau le voit : le
+    // regard d'Airi le suit. Faux dès qu'une fenêtre le recouvre.
+    property point pointer: Qt.point(0, 0)
+    property bool pointerKnown: false
 }

@@ -98,6 +98,14 @@ Item {
         color: root.bg
     }
 
+    // Le ciel de Calme Horizon, le même que sur le bureau
+    NSky {
+        anchors.fill: parent
+        running: root.viewVisible
+        still: root.contrast
+        accent: root.light
+    }
+
     // Réseau et alimentation : seulement si le module a pu être chargé
     Loader {
         id: system

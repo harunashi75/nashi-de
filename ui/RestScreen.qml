@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Shapes
 import NashiUI
 import NashiKit
 
@@ -76,7 +77,7 @@ Item {
             return
         const at = rest.showContent && nowLine.text !== ""
             ? nowLine.mapToItem(rest, nowLine.width / 2, nowLine.height / 2)
-            : Qt.point(rest.width / 2, rest.height - Calme.lineBottom - 20)
+            : Qt.point(rest.width / 2, rest.lineY - 20)
         aura.pulse(at.x / rest.width, at.y / rest.height)
     }
 
@@ -111,6 +112,13 @@ Item {
         onTriggered: rest.now = new Date()
     }
 
+    // Le regard d'Airi suit le pointeur sur tout l'écran du bureau
+    HoverHandler {
+        enabled: rest.showContent
+        onPointChanged: Calme.pointer = point.position
+        onHoveredChanged: Calme.pointerKnown = hovered
+    }
+
     Aura {
         id: aura
 
@@ -121,6 +129,130 @@ Item {
         accent: Theme.accentColor
         background: Calme.bg
         still: Theme.reduceMotion
+    }
+
+    // Le ciel (Calme Horizon) : le fond animé. Il ne vit qu'au repos, sans
+    // fenêtre ouverte ; sinon, ou quand la machine est inactive, il se fige
+    Sky {
+        anchors.fill: parent
+        running: !rest.working && !IdleWatch.idle && rest.shellMood === "rest"
+        still: Theme.reduceMotion
+        light: !Calme.dark
+        accent: Theme.accentColor
+    }
+
+    // L'horizon : un trait fin sous la ligne, et la lueur qui monte du bas.
+    // Ils s'éclairent quand on écrit
+    readonly property real lineY: rest.height - (rest.working ? Calme.lineBottom : Calme.restLineBottom)
+
+    Rectangle {
+        visible: rest.showContent
+        x: (rest.width - width) / 2
+        y: rest.lineY
+        width: Math.min(1100, rest.width * 0.92)
+        height: 1
+        opacity: Calme.typing ? 1 : 0.55
+        Behavior on opacity { NumberAnimation { duration: Calme.normal } }
+        Behavior on y { NumberAnimation { duration: Calme.normal; easing.type: Easing.OutCubic } }
+        gradient: Gradient {
+            orientation: Gradient.Horizontal
+            GradientStop { position: 0; color: Qt.alpha(Calme.light, 0) }
+            GradientStop { position: 0.5; color: Qt.alpha(Calme.light, 0.55) }
+            GradientStop { position: 1; color: Qt.alpha(Calme.light, 0) }
+        }
+    }
+
+    Shape {
+        id: glow
+
+        readonly property real halfWidth: Math.min(900, rest.width * 0.9) / 2
+        visible: rest.showContent
+        x: (rest.width - width) / 2
+        y: rest.height - 220
+        width: halfWidth * 2
+        height: 440
+        opacity: Calme.typing ? 1 : 0.45
+        Behavior on opacity { NumberAnimation { duration: Calme.slow } }
+        preferredRendererType: Shape.CurveRenderer
+
+        ShapePath {
+            strokeWidth: -1
+            fillGradient: RadialGradient {
+                centerX: glow.halfWidth
+                centerY: 220
+                centerRadius: 220
+                focalX: glow.halfWidth
+                focalY: 220
+                GradientStop { position: 0; color: Qt.alpha(Calme.light, 0.2) }
+                GradientStop { position: 1; color: Qt.alpha(Calme.light, 0) }
+            }
+            PathAngleArc {
+                centerX: glow.halfWidth
+                centerY: 220
+                radiusX: glow.halfWidth
+                radiusY: 220
+                sweepAngle: 360
+            }
+        }
+    }
+
+    // Les activités, en points sous la ligne : un clic reprend
+    Row {
+        anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 16 }
+        visible: rest.showContent && !rest.working
+        spacing: 48
+
+        Repeater {
+            model: Activities.list.slice(0, 3)
+
+            Item {
+                id: entry
+
+                required property var modelData
+                width: label.implicitWidth
+                height: column.implicitHeight
+
+                Column {
+                    id: column
+
+                    spacing: 5
+                    anchors.horizontalCenter: parent.horizontalCenter
+
+                    Rectangle {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        width: 7
+                        height: 7
+                        radius: 3.5
+                        color: Calme.light
+                        opacity: entryMouse.containsMouse ? 1 : 0.55
+                        scale: entryMouse.containsMouse ? 1.5 : 1
+                        Behavior on scale { NumberAnimation { duration: Calme.fast } }
+                        Behavior on opacity { NumberAnimation { duration: Calme.fast } }
+                    }
+                    Text {
+                        id: label
+
+                        text: entry.modelData.name
+                        color: entryMouse.containsMouse ? Calme.ink : Calme.soft
+                        font { family: Calme.font; pixelSize: 12 }
+                        Behavior on color { ColorAnimation { duration: Calme.fast } }
+                    }
+                }
+
+                Accessible.role: Accessible.Button
+                Accessible.name: qsTr("Reprendre « %1 »").arg(entry.modelData.name)
+
+                MouseArea {
+                    id: entryMouse
+
+                    anchors.fill: parent
+                    anchors.margins: -8
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: Activities.resume(entry.modelData.name)
+                }
+            }
+        }
     }
 
     Column {

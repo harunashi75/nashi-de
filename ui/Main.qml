@@ -113,6 +113,11 @@ Window {
         failed: failedTimer.running
     }
 
+    // Airi remarque l'appareil qu'on branche, la batterie, le réseau…
+    Companion {
+        line: ask
+    }
+
     // Nashi Aura : Airi écoute pendant qu'on écrit dans la ligne, exécute
     // pendant qu'elle travaille ; une surface éphémère la fait s'effacer
     readonly property string auraMood: AiriRemote.thinking || executingTimer.running ? "executing"

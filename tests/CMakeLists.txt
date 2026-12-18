@@ -567,3 +567,16 @@ target_include_directories(tst_aura PRIVATE ${PROJECT_SOURCE_DIR}/kit)
 target_link_libraries(tst_aura PRIVATE Qt6::Quick Qt6::Test)
 add_test(NAME aura COMMAND tst_aura)
 set_tests_properties(aura PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(tst_plugwatch tst_plugwatch.cpp
+    ${PROJECT_SOURCE_DIR}/src/plugwatch.h ${PROJECT_SOURCE_DIR}/src/plugwatch.cpp)
+target_include_directories(tst_plugwatch PRIVATE ${PROJECT_SOURCE_DIR}/src)
+target_link_libraries(tst_plugwatch PRIVATE Qt6::Core Qt6::Test)
+add_test(NAME plugwatch COMMAND tst_plugwatch)
+
+add_executable(tst_sky tst_sky.cpp
+    ${PROJECT_SOURCE_DIR}/kit/sky.h ${PROJECT_SOURCE_DIR}/kit/sky.cpp)
+target_include_directories(tst_sky PRIVATE ${PROJECT_SOURCE_DIR}/kit)
+target_link_libraries(tst_sky PRIVATE Qt6::Quick Qt6::Test)
+add_test(NAME sky COMMAND tst_sky)
+set_tests_properties(sky PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

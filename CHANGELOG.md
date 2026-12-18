@@ -6,6 +6,25 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Calme Horizon.** Airi on the line is a small light with two eyes: she
+  floats, blinks, follows the pointer (on the line and on the desktop) and
+  grows when you write. A soft glow surrounds her and turns warm when
+  something waits. A fine horizon runs under the line, a wide glow rises from
+  the bottom and both brighten while you type. At rest the line moves up and
+  the recent activities appear under it as dots (click to resume).
+- **A sky behind the aura.** Twinkling stars and the occasional shooting star
+  (`Sky`, in the kit), alive only at rest: still when windows are open, when
+  the machine is idle or with reduced motion. The login, lock, start-up and
+  installer screens get the same sky and horizon (`NSky`).
+- **Airi notices again.** A Bluetooth device or a USB stick plugged or
+  removed, the charger, a low battery, the network lost and back, a finished
+  download: the line writes one short sentence above itself, then clears it.
+  Nothing in silent or calm mode, nothing in the first six seconds, one
+  sentence at most every six seconds.
+- **Fixed: windows over the line.** The space the line reserves is now always
+  reserved. When every window was minimised it fell to zero, and a window
+  restored with Alt+Tab (Firefox, for one) was placed over the line.
+
 - **Atelier: three surfaces, three intentions.** Places finds, the Reader
   shows, the Atelier creates. Pages and tables leave the Reader for their own
   surface (`nashi-atelier`); "new page" and "new table" open it, `.odt` and

@@ -325,6 +325,11 @@ int main(int argc, char *argv[])
     });
     deviceCapabilities.registerIn(core);
     core.watch(&disks, &UDisksClient::drivesChanged);
+    // Une clé branchée ou retirée : la ligne le dit (Companion.qml)
+    PlugWatch plugWatch;
+    QObject::connect(&disks, &UDisksClient::drivesChanged, &plugWatch, [&] { plugWatch.update(disks.drives()); });
+    plugWatch.update(disks.drives());
+    PlugWatchSingleton::setInstance(&plugWatch);
     // Le Web (nashi-web) : sites, recherches et navigation
     Core::WebCapabilities webCapabilities;
     webCapabilities.registerIn(core);

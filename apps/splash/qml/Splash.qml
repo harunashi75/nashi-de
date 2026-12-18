@@ -41,6 +41,16 @@ Item {
         }
     }
 
+    // Le ciel de Calme Horizon : il s'efface avec le fond
+    NSky {
+        anchors.fill: parent
+        still: !splash.animated
+        light: !Theme.darkMode
+        accent: splash.light
+        opacity: splash.leaving ? 0 : 1
+        Behavior on opacity { NumberAnimation { duration: splash.animated ? 1100 : 0; easing.type: Easing.InOutSine } }
+    }
+
     NAiriLight {
         id: airi
 

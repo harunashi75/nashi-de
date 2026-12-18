@@ -18,6 +18,12 @@ Window {
 
     required property var screenInfo
     property int bottomOffset: Calme.lineBottom
+    // Au repos la ligne monte, au-dessus des activités ; devant des fenêtres,
+    // elle redescend. Elle monte dans la surface : la marge et la zone
+    // réservée à KWin ne bougent pas, les fenêtres gardent leur place.
+    readonly property real lift: windowed ? 0 : Calme.restLineBottom - Calme.lineBottom
+    property real liftShown: lift
+    Behavior on liftShown { NumberAnimation { duration: Calme.normal; easing.type: Easing.OutCubic } }
 
     // La lumière d'Airi
     property bool pleased: false
@@ -160,7 +166,10 @@ Window {
     LayerShell.Window.anchors: LayerShell.Window.AnchorBottom
     LayerShell.Window.margins.bottom: autoHide ? 0 : bottomOffset
     // Masquable, la surface touche le bord : l'écart du bas est à réserver
-    LayerShell.Window.exclusionZone: !windowed || (autoHide && covered) ? 0
+    // Toujours réservée, même sans fenêtre : une fenêtre qu'on remet (Alt+Tab)
+    // doit trouver tout de suite la bonne place, pas attendre que la ligne
+    // sache qu'elle est revenue
+    LayerShell.Window.exclusionZone: autoHide && covered ? 0
         : autoHide ? 50 + bottomOffset : 50
     LayerShell.Window.keyboardInteractivity:
         LayerShell.Window.KeyboardInteractivityOnDemand
@@ -178,11 +187,11 @@ Window {
         const wide = askBar.panelShown ? width : askBar.barItem.width
         const left = Math.floor((width - wide) / 2)
         if (!autoHide)
-            return Qt.rect(left, height - tall, Math.ceil(wide), Math.ceil(tall))
+            return Qt.rect(left, height - tall - liftShown, Math.ceil(wide), Math.ceil(tall))
         // Cachée : un liseré au bord. Visible : jusqu'au bord, pour que le
         // pointeur ne la perde pas dans l'écart du dessous.
         const depth = !revealed && reveal === 0 ? hiddenStrip
-            : Math.ceil(tall) + bottomOffset
+            : Math.ceil(tall) + bottomOffset + liftShown
         return Qt.rect(left, height - depth, Math.ceil(wide), depth)
     }
     onInputRectChanged: WindowMask.setInputRect(askWindow, inputRect)
@@ -205,15 +214,16 @@ Window {
         anchors.bottom: parent.bottom
         anchors.bottomMargin: askWindow.autoHide
             ? askWindow.bottomOffset
-                - (1 - askWindow.reveal) * (askWindow.bottomOffset + height)
-            : 0
-        maximumHeight: askWindow.height - (askWindow.autoHide ? askWindow.bottomOffset : 0)
+                - (1 - askWindow.reveal) * (askWindow.bottomOffset + height) + askWindow.liftShown
+            : askWindow.liftShown
+        maximumHeight: askWindow.height - askWindow.liftShown - (askWindow.autoHide ? askWindow.bottomOffset : 0)
 
         overWindows: askWindow.windowed
         unread: NotificationManager.unreadCount
         notifications: NotificationManager.notifications.filter(n => !n.read)
         pleased: askWindow.pleased
         failed: askWindow.failed
+        bottomOffset: askWindow.bottomOffset + askWindow.liftShown
 
         onActivationRequested: {
             if (!askWindow.asking) {

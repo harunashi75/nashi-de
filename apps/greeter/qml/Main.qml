@@ -94,6 +94,15 @@ Window {
         id: system
     }
 
+    // Le ciel de Calme Horizon, le même que sur le bureau
+    NSky {
+        anchors.fill: parent
+        still: window.contrast
+        accent: window.light
+        opacity: window.entering ? 0 : 1
+        Behavior on opacity { NumberAnimation { duration: 900; easing.type: Easing.InOutSine } }
+    }
+
     Item {
         id: scene
 

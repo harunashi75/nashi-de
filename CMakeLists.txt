@@ -269,6 +269,8 @@ qt_add_executable(nashi-desktop
 
     src/idlewatch.h
     src/idlewatch.cpp
+    src/plugwatch.h
+    src/plugwatch.cpp
 
     src/appfiltermodel.h
     src/appfiltermodel.cpp
@@ -311,6 +313,7 @@ qt_add_qml_module(nashi-desktop
         ui/Main.qml
         ui/Calme.qml
         ui/RestScreen.qml
+        ui/Companion.qml
         ui/BackgroundWindow.qml
         ui/EdgeWindow.qml
         ui/EphemeralWindow.qml
@@ -594,6 +597,7 @@ install(DIRECTORY data/lockscreen/org.nashi.shell
 # Briques du kit communes avec l'écran de connexion, copiées à côté de lui
 set(NASHI_LOCK_QML
     kit/NAiriLight.qml
+    kit/NSky.qml
     kit/NPasswordLine.qml
     kit/NCalmMenu.qml
 )

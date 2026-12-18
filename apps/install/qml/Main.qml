@@ -238,6 +238,14 @@ NWindow {
         still: Theme.reduceMotion
     }
 
+    // Le ciel de Calme Horizon, par-dessus l'aura
+    NSky {
+        anchors.fill: parent
+        light: !Theme.darkMode
+        accent: Theme.accentColor
+        still: Theme.reduceMotion
+    }
+
     // ============================================================
     // Les étapes, en mots : les passées se rouvrent d'un clic
     // ============================================================

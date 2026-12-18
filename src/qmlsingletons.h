@@ -41,6 +41,7 @@
 #include "linewords.h"
 #include "managers/clipboardhistory.h"
 #include "managers/notificationmanager.h"
+#include "plugwatch.h"
 #include "services/screenorder.h"
 #include "services/shortcutmanager.h"
 #include "services/trayservice.h"
@@ -294,4 +295,12 @@ struct ScreenOrderSingleton : QmlSingleton<ScreenOrder>
     QML_FOREIGN(ScreenOrder)
     QML_SINGLETON
     QML_NAMED_ELEMENT(ScreenOrder)
+};
+
+struct PlugWatchSingleton : QmlSingleton<PlugWatch>
+{
+    Q_GADGET
+    QML_FOREIGN(PlugWatch)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(PlugWatch)
 };

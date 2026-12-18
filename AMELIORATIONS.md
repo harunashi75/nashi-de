@@ -41,14 +41,14 @@ vivre la vision, en dernier ce qui ajoute des couches.
 - [ ] **Activités** : remettre les fenêtres à leur place.
 - [ ] **Reprendre une activité** : fichiers de l'Éditeur, dossier de Lieux, page
       web redescendue.
-- [x] **La ligne** : « ouvre le dossier … » et « lance … via steam » marchent
-      (a06d998, testés dans `tst_intents`), ainsi que « met sur pause/play » pour
-      tout lecteur MPRIS (Lecteur, navigateurs). Reste à Nashi Web, ci-dessous :
-      une page YouTube de Nashi Web ne se publie pas en MPRIS (essai hors
-      écran : aucun `org.mpris.MediaPlayer2.*`), donc la ligne ne peut pas la
-      mettre sur pause tant que Nashi Web ne le fait pas.
-- [ ] **Nashi Web** (YouTube, Wikipédia…) : suite de Core ; y compris publier la
-      lecture d'une page en MPRIS pour « mets sur pause ».
+- [x] **La ligne** : « ouvre le dossier … », « lance … via steam » et « met sur
+      pause/play » marchent (a06d998, testés dans `tst_intents`). La pause marche
+      aussi sur une page de Nashi Web : Qt WebEngine publie lui-même la lecture
+      en MPRIS (`org.mpris.MediaPlayer2.chromium.instance<pid>`), vérifié le
+      2026-12-18 avec une page audio et `Pause` par D-Bus. (Une note précédente
+      disait le contraire : l'essai était faux, la page ne s'était pas ouverte.)
+- [ ] **Nashi Web** (YouTube, Wikipédia…) : suite de Core. Ouvrir, chercher,
+      naviguer et fermer les pages existent déjà ; à préciser ce qui manque.
 - [ ] **Dissoudre les apps** : chacune déclare ses verbes et ses contrôles à
       Core. Lieux, le Lecteur et l'Atelier deviennent des *surfaces* qu'on
       atteint par la ligne, sans fusion.

@@ -45,8 +45,12 @@ vivre la vision, en dernier ce qui ajoute des couches.
       elle la retrouve en arrivant. Avec Nashi Spatial (par défaut), seul
       « réduite » est rendu : Spatial dispose lui-même le reste. À essayer
       sans Spatial dans la vraie session.
-- [ ] **Reprendre une activité** : fichiers de l'Éditeur, dossier de Lieux, page
-      web redescendue.
+- [x] **Reprendre une activité** : fichiers de l'Éditeur, dossier de Lieux, page
+      web redescendue. Déjà fait le 2026-12-14 : f606394 (les apps écrivent ce
+      qu'elles montrent, `kit/openfiles.h`) et ec580b8 (la page web redescend) ;
+      la page d'un PDF, l'instant d'un film et le curseur d'un texte reviennent
+      avec le fichier (`kit/positions.h`). Testé dans `tst_activities` et
+      `tst_openstate`.
 - [x] **La ligne** : « ouvre le dossier … », « lance … via steam » et « met sur
       pause/play » marchent (a06d998, testés dans `tst_intents`). La pause marche
       aussi sur une page de Nashi Web : Qt WebEngine publie lui-même la lecture

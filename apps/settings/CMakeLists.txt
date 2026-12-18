@@ -36,6 +36,8 @@ qt_add_executable(nashi-settings
 
     websettings.h
     websettings.cpp
+    memorysettings.h
+    memorysettings.cpp
 
     inputsettings.h
     inputsettings.cpp
@@ -94,6 +96,7 @@ qt_add_qml_module(nashi-settings
         qml/NotificationsPage.qml
         qml/AiriPage.qml
         qml/WebPage.qml
+        qml/MemoryPage.qml
         qml/PermissionsPage.qml
         qml/KeyboardPage.qml
         qml/AccountPage.qml

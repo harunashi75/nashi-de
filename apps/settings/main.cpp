@@ -55,6 +55,8 @@ int main(int argc, char *argv[])
 
     WebSettings webSettings;
     WebSettingsSingleton::setInstance(&webSettings);
+    MemorySettings memorySettings(MemorySettings::defaultPath());
+    MemorySettingsSingleton::setInstance(&memorySettings);
 
     // Le même fichier que le bureau (Nashi Core)
     PermissionSettings permissionSettings(Core::PermissionStore::defaultPath());

@@ -355,6 +355,8 @@ int main(int argc, char *argv[])
             return service ? service->name() : id;
         },
     });
+    // Les fichiers ouverts par les autres apps (GTK, KDE…)
+    memory.setRecentlyUsedPath(Core::Memory::defaultRecentlyUsedPath());
     memory.registerIn(core);
     // Le journal de confiance : ce qui a été fait pour toi, par qui, pourquoi
     Core::Journal journal(Core::Journal::defaultPath());
@@ -370,12 +372,15 @@ int main(int argc, char *argv[])
     // l'utilisateur (PermissionPrompt.qml), une fois ou pour toujours
     Core::PermissionStore permissionStore(Core::PermissionStore::defaultPath());
     Core::Permissions permissions(&core, &permissionStore);
-    // Airi pose elle-même ses questions : installée à côté du bureau, ou
-    // dans ce build
+    // Airi et Réglages posent eux-mêmes leurs questions : installés à côté
+    // du bureau, ou dans ce build
     Core::CoreService coreService(&core, &permissions, {
         QCoreApplication::applicationDirPath() + QStringLiteral("/nashi-airi"),
         QStringLiteral(NASHI_AIRI_BIN),
         QStringLiteral(NASHI_AIRI_BUILD_BIN),
+        QCoreApplication::applicationDirPath() + QStringLiteral("/nashi-settings"),
+        QStringLiteral(NASHI_SETTINGS_BIN),
+        QStringLiteral(NASHI_SETTINGS_BUILD_BIN),
     });
     if (!coreService.publish())
         qWarning("Nashi Core : service D-Bus indisponible.");

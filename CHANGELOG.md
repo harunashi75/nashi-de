@@ -6,6 +6,13 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Settings › Memory.** Pause what Nashi remembers, choose how long it keeps
+  it (a week, a month, three months, a year) and forget everything, with a
+  second click to confirm. The page asks Nashi Core, like the line would.
+  Files opened by other apps (GTK, KDE, Firefox…) now count too: Nashi reads
+  `recently-used.xbel`, with the time each file was opened, and never picks up
+  what was opened while memory was paused.
+
 - **Ephemeral interface declared by apps.** An app now declares its own
   controls over D-Bus (`AppControls` in the kit, `org.nashi.Controls`) with
   the same forms as Core's capabilities (level, switch, choice, list, info);

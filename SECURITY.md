@@ -28,7 +28,9 @@ repository are maintained. Fixes land there; there are no backports.
   asks Nashi Core for something sensitive gets a question in the desktop: once,
   always for that program and that capability, or no. The answers are listed
   and can be withdrawn in Settings › Permissions. Conversation calls to Core
-  (`Ask`, `Answer`, `Resolve`) are refused to them.
+  (`Ask`, `Answer`, `Resolve`) are refused to them. Nashi's own components
+  that ask their own questions (Airi, Settings) are recognised by their
+  executable and trusted.
 - **Airi only takes a sentence from the desktop.** Otherwise another program
   could make Airi say "yes" in the user's place.
 - **The window bridge is for KWin only.** The KWin script that reports and

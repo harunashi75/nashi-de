@@ -36,8 +36,10 @@ vivre la vision, en dernier ce qui ajoute des couches.
       (le Lecteur d'abord, avec la position de lecture). Fait : `AppControls`
       (kit) et `AppControlsClient` ; à essayer sur la machine : « lecture »
       pendant un film, « page » dans un PDF.
-- [ ] **Mémoire** : une page dans Réglages (pause, durée, tout oublier) ; les
-      fichiers ouverts par les apps tierces (`recently-used.xbel`).
+- [x] **Mémoire** : une page dans Réglages (pause, durée, tout oublier) ; les
+      fichiers ouverts par les apps tierces (`recently-used.xbel`). Fait ; à
+      essayer dans la vraie session (Réglages › Mémoire, puis « qu'est-ce que
+      je faisais hier » après avoir ouvert un fichier dans une autre app).
 - [ ] **Activités** : remettre les fenêtres à leur place.
 - [ ] **Reprendre une activité** : fichiers de l'Éditeur, dossier de Lieux, page
       web redescendue.

@@ -431,6 +431,9 @@ target_compile_definitions(nashi-desktop
         # Airi est de confiance pour Nashi Core : installée, ou dans ce build
         NASHI_AIRI_BIN="${CMAKE_INSTALL_FULL_BINDIR}/nashi-airi"
         NASHI_AIRI_BUILD_BIN="$<TARGET_FILE:nashi-airi>"
+        # Réglages aussi : la page Mémoire met en pause et oublie par Core
+        NASHI_SETTINGS_BIN="${CMAKE_INSTALL_FULL_BINDIR}/nashi-settings"
+        NASHI_SETTINGS_BUILD_BIN="$<TARGET_FILE:nashi-settings>"
 )
 
 add_executable(nashi-session-supervisor

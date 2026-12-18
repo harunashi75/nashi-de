@@ -9,6 +9,7 @@
 #include "airisettings.h"
 #include "permissionsettings.h"
 #include "websettings.h"
+#include "memorysettings.h"
 #include "controls/bluetoothcontrol.h"
 #include "controls/displaycontrol.h"
 #include "controls/networkcontrol.h"
@@ -31,6 +32,14 @@ struct WebSettingsSingleton : QmlSingleton<WebSettings>
     QML_FOREIGN(WebSettings)
     QML_SINGLETON
     QML_NAMED_ELEMENT(WebSettings)
+};
+
+struct MemorySettingsSingleton : QmlSingleton<MemorySettings>
+{
+    Q_GADGET
+    QML_FOREIGN(MemorySettings)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(MemorySettings)
 };
 
 struct PermissionSettingsSingleton : QmlSingleton<PermissionSettings>

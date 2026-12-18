@@ -13,6 +13,7 @@
 #include <QSaveFile>
 #include <QStandardPaths>
 #include <QUrl>
+#include <QXmlStreamReader>
 
 #include <algorithm>
 #include <optional>
@@ -117,6 +118,95 @@ Memory::Memory(const QString &path, const Sources &sources, QObject *parent)
     prune(now());
 }
 
+QString Memory::defaultRecentlyUsedPath()
+{
+    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + u"/recently-used.xbel"_s;
+}
+
+bool Memory::setKeepDays(int days)
+{
+    if (!isKeepDays(days))
+        return false;
+    if (days != m_keepDays) {
+        m_keepDays = days;
+        prune(now());
+        save();
+        emit changed();
+    }
+    return true;
+}
+
+void Memory::importRecentlyUsed()
+{
+    if (m_recentPath.isEmpty())
+        return;
+    const QFileInfo info(m_recentPath);
+    if (!info.exists() || info.lastModified() == m_recentModified)
+        return;
+    m_recentModified = info.lastModified();
+    const QDateTime when = now();
+    // En pause : ce qui a été ouvert pendant ce temps ne sera jamais repris
+    if (m_paused) {
+        m_recentSeen = when;
+        saveSoon();
+        return;
+    }
+    QFile file(m_recentPath);
+    if (!file.open(QIODevice::ReadOnly))
+        return;
+    const QDateTime oldest = when.addDays(-m_keepDays);
+    const QDateTime since = std::max(m_recentSeen, oldest);
+    QDateTime newest = m_recentSeen;
+    struct Seen {
+        QString path;
+        QDateTime at;
+    };
+    QList<Seen> found;
+    QXmlStreamReader xml(&file);
+    QString href;
+    QDateTime at;
+    while (!xml.atEnd()) {
+        xml.readNext();
+        const QString name = xml.name().toString();
+        if (xml.isStartElement() && name == "bookmark"_L1) {
+            href = xml.attributes().value(u"href"_s).toString();
+            at = QDateTime::fromString(xml.attributes().value(u"visited"_s).toString(), Qt::ISODate);
+            const QDateTime modified = QDateTime::fromString(xml.attributes().value(u"modified"_s).toString(), Qt::ISODate);
+            if (!at.isValid() || modified > at)
+                at = modified;
+        } else if (xml.isStartElement() && name == "application"_L1) {
+            // Chaque app y note quand elle a ouvert le fichier pour la dernière fois
+            const QDateTime modified = QDateTime::fromString(xml.attributes().value(u"modified"_s).toString(), Qt::ISODate);
+            if (modified > at)
+                at = modified;
+        } else if (xml.isEndElement() && name == "bookmark"_L1) {
+            const QUrl url(href);
+            if (url.isLocalFile() && at.isValid()) {
+                at = at.toLocalTime();
+                if (at > since && at <= when.addSecs(60))
+                    found.append({ url.toLocalFile(), at });
+            }
+            href.clear();
+            at = {};
+        }
+    }
+    std::sort(found.begin(), found.end(), [](const Seen &a, const Seen &b) { return a.at < b.at; });
+    for (const Seen &seen : std::as_const(found)) {
+        const QFileInfo target(seen.path);
+        newest = std::max(newest, seen.at);
+        // Ce qui n'existe plus ne se retrouverait pas
+        if (!target.exists())
+            continue;
+        see(target.isDir() ? u"folder"_s : u"file"_s, target.fileName(), target.absoluteFilePath(), seen.at,
+            seen.at.secsTo(when) < 5 * 60);
+    }
+    if (newest != m_recentSeen || !found.isEmpty()) {
+        m_recentSeen = newest;
+        saveSoon();
+        emit changed();
+    }
+}
+
 Memory::~Memory()
 {
     if (m_saveTimer.isActive())
@@ -148,7 +238,8 @@ void Memory::windowsChanged()
         m_sampleTimer.start();
 }
 
-void Memory::see(const QString &kind, const QString &title, const QString &target, const QDateTime &when)
+void Memory::see(const QString &kind, const QString &title, const QString &target, const QDateTime &when,
+                 bool now)
 {
     if (target.isEmpty())
         return;
@@ -164,12 +255,14 @@ void Memory::see(const QString &kind, const QString &title, const QString &targe
             return;
         }
     }
-    const QString activity = kind == "activity"_L1 ? QString() : m_sources.activity();
+    // L'activité en cours ne vaut que pour ce qui se passe maintenant
+    const QString activity = kind == "activity"_L1 || !now ? QString() : m_sources.activity();
     m_entries.append({ when, when, kind, title.isEmpty() ? target : title, target, activity });
 }
 
 void Memory::sample()
 {
+    importRecentlyUsed();
     if (m_paused)
         return;
     const QDateTime when = now();
@@ -254,7 +347,7 @@ int Memory::forget(const QDateTime &from, const QDateTime &to)
 
 void Memory::prune(const QDateTime &when)
 {
-    const QDateTime oldest = when.addDays(-KeepDays);
+    const QDateTime oldest = when.addDays(-m_keepDays);
     m_entries.removeIf([&oldest](const Entry &entry) { return entry.last < oldest; });
 }
 
@@ -483,6 +576,12 @@ ActionResult Memory::runRequest(const Intent &intent)
         sample();
         return { tr("Je retiens de nouveau ce sur quoi tu travailles.") };
     }
+    if (intent.kind == "memory.keep"_L1) {
+        const int days = intent.value.toInt();
+        if (!setKeepDays(days))
+            return failure(tr("Je garde 7, 30, 90 ou 365 jours, pas « %1 ».").arg(intent.value));
+        return { tr("Je garde ce que tu fais pendant %1 jours.").arg(days) };
+    }
     if (intent.kind == "memory.forget"_L1) {
         const QString asked = intent.value.simplified();
         static const QRegularExpression everything(uR"(^(?:tout|everything|all|tout l'historique|mon historique|my history|toute la memoire|the whole memory)$)"_s);
@@ -526,6 +625,10 @@ void Memory::load()
         return;
     const QJsonObject root = QJsonDocument::fromJson(file.readAll()).object();
     m_paused = root.value(u"paused"_s).toBool();
+    const int keep = root.value(u"keepDays"_s).toInt();
+    if (isKeepDays(keep))
+        m_keepDays = keep;
+    m_recentSeen = QDateTime::fromString(root.value(u"recentSeen"_s).toString(), Qt::ISODate);
     for (const QJsonValue &value : root.value(u"entries"_s).toArray()) {
         const QJsonObject object = value.toObject();
         Entry entry {
@@ -563,7 +666,9 @@ void Memory::save()
             object.insert(u"activity"_s, entry.activity);
         entries.append(object);
     }
-    const QJsonObject root { { u"paused"_s, m_paused }, { u"entries"_s, entries } };
+    QJsonObject root { { u"paused"_s, m_paused }, { u"keepDays"_s, m_keepDays }, { u"entries"_s, entries } };
+    if (m_recentSeen.isValid())
+        root.insert(u"recentSeen"_s, m_recentSeen.toString(Qt::ISODate));
     QDir().mkpath(QFileInfo(m_path).absolutePath());
     QSaveFile file(m_path);
     // Personne d'autre ne lit ce qu'on a fait

@@ -8,6 +8,7 @@
 #include <QFile>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QUrl>
 
 using namespace Qt::StringLiterals;
 using namespace Core;
@@ -152,6 +153,91 @@ private slots:
         m_now = m_now.addDays(Memory::KeepDays + 1);
         Memory later(path(), sources());
         QVERIFY(later.entries().isEmpty());
+    }
+
+    void keepDaysIsAChoice()
+    {
+        {
+            Memory memory(path(), sources());
+            memory.sample();
+            QCOMPARE(memory.keepDays(), Memory::KeepDays);
+            QVERIFY(!memory.setKeepDays(12));
+            QVERIFY(memory.setKeepDays(7));
+        }
+        // Relue avec sa durée ; huit jours plus tard, c'est oublié
+        m_now = m_now.addDays(8);
+        Memory later(path(), sources());
+        QCOMPARE(later.keepDays(), 7);
+        QVERIFY(later.entries().isEmpty());
+
+        // Par Core : « memory.keep »
+        IntentEngine engine;
+        NashiCore core(&engine);
+        later.registerIn(core);
+        QVERIFY(core.run({ u"memory.keep"_s, u"12"_s }).failed);
+        QCOMPARE(later.keepDays(), 7);
+        QVERIFY(!core.run({ u"memory.keep"_s, u"365"_s }).failed);
+        QCOMPARE(later.keepDays(), 365);
+    }
+
+    void recentlyUsedFromOtherApps()
+    {
+        const QString other = m_dir.filePath(u"photo.png"_s);
+        QFile image(other);
+        QVERIFY(image.open(QIODevice::WriteOnly));
+        image.close();
+        const QString xbel = m_dir.filePath(u"recently-used.xbel"_s);
+        const auto write = [&xbel](const QString &file, const QString &when) {
+            QFile list(xbel);
+            QVERIFY(list.open(QIODevice::WriteOnly));
+            list.write(QString(
+                u"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+                u"<xbel version=\"1.0\" xmlns:bookmark=\"http://www.freedesktop.org/standards/desktop-bookmarks\">\n"
+                u"  <bookmark href=\"%1\" added=\"2026-12-01T10:00:00Z\" modified=\"2026-12-01T10:00:00Z\" visited=\"2026-12-01T10:00:00Z\">\n"
+                u"    <info><metadata owner=\"http://freedesktop.org\"><bookmark:applications>\n"
+                u"      <bookmark:application name=\"GIMP\" exec=\"gimp %u\" modified=\"%2\" count=\"2\"/>\n"
+                u"    </bookmark:applications></metadata></info>\n"
+                u"  </bookmark>\n"
+                u"  <bookmark href=\"file:///nexiste/pas.txt\" added=\"%2\" modified=\"%2\" visited=\"%2\"/>\n"
+                u"  <bookmark href=\"https://example.org/\" added=\"%2\" modified=\"%2\" visited=\"%2\"/>\n"
+                u"</xbel>\n"_s)
+                .arg(QUrl::fromLocalFile(file).toString(), when).toUtf8());
+        };
+        const QDateTime opened = m_now.addSecs(-3600);
+        // Comme GTK l'écrit : en UTC, à la microseconde
+        write(other, opened.toUTC().toString(u"yyyy-MM-ddTHH:mm:ss.zzz004'Z'"_s));
+        // L'heure d'ouverture compte, pas celle de la lecture
+        m_items.clear();
+        {
+            Memory memory(path(), sources());
+            // Sans chemin, rien n'est lu
+            memory.sample();
+            QVERIFY(memory.entries().isEmpty());
+            memory.setRecentlyUsedPath(xbel);
+            memory.sample();
+            QCOMPARE(memory.entries().size(), 1);
+            QCOMPARE(memory.entries().first().target, other);
+            QCOMPARE(memory.entries().first().kind, u"file"_s);
+            QCOMPARE(memory.entries().first().first, opened);
+            QVERIFY(memory.entries().first().activity.isEmpty());
+        }
+        // Relue : déjà prise, elle ne revient pas deux fois
+        {
+            Memory memory(path(), sources());
+            memory.setRecentlyUsedPath(xbel);
+            memory.sample();
+            QCOMPARE(memory.entries().size(), 1);
+
+            // En pause, ce qui s'ouvre n'est jamais repris, même après
+            memory.setPaused(true);
+            QTest::qWait(1100);
+            write(other, m_now.addSecs(-60).toUTC().toString(Qt::ISODate));
+            memory.sample();
+            memory.setPaused(false);
+            memory.sample();
+            QCOMPARE(memory.entries().size(), 1);
+            QCOMPARE(memory.entries().first().last, opened);
+        }
     }
 
     void findsAndForgets()

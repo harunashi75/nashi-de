@@ -179,11 +179,10 @@ use the Install app that opens on its own. In its current form the installer:
   its free space or in place of one partition. Windows (or another Linux) stays
   in the systemd-boot menu. Shrinking a partition is not offered: shrink
   Windows from its Disk Management first;
-- uses ext4 (or btrfs) with systemd-boot, optionally encrypted with LUKS2 (a passphrase
+- uses ext4 with systemd-boot, optionally encrypted with LUKS2 (a passphrase
   asked at every startup);
 - offers a light version without plasma-workspace (no screen sharing);
-- lets you pick btrfs instead of ext4, or keep an existing ext4/xfs `/home`
-  partition without formatting it;
+- can keep an existing ext4/xfs `/home` partition without formatting it;
 - copies the live system, so it works offline;
 - asks for the language, keyboard, time zone, disk and your account.
 

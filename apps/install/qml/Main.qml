@@ -44,9 +44,8 @@ NWindow {
     property string passphraseConfirmation: ""
     // Version légère : sans plasma-workspace (ni PowerDevil, ni portail KDE)
     property bool light: false
-    // « plus de choix » de l'étape disque : système de fichiers, /home, légère
+    // « plus de choix » de l'étape disque : /home gardé, version légère
     property bool moreChoices: false
-    property string filesystem: "ext4"
     property string homePartition: ""
     property string fullName: ""
     property string username: ""
@@ -209,11 +208,9 @@ NWindow {
         return entry ? entry.path.replace("/dev/", "") : ""
     }
 
-    // « btrfs · /home gardé · légère » : ce qui change des choix proposés
+    // « /home gardé · légère » : ce qui change des choix proposés
     function choicesSummary() {
         const parts = []
-        if (filesystem !== "ext4")
-            parts.push(filesystem)
         if (selectedHome)
             parts.push(qsTr("/home gardé"))
         if (light)
@@ -275,7 +272,6 @@ NWindow {
             encrypt: window.encrypt,
             passphrase: window.encrypt ? window.passphrase : "",
             light: window.light,
-            filesystem: window.filesystem,
             homePartition: window.selectedHome ? window.selectedHome.path : "",
             hostname: window.hostname,
             username: window.username,
@@ -808,12 +804,12 @@ NWindow {
                     font.pixelSize: 12
                 }
 
-                // Le reste, à part : système de fichiers, /home, version légère
+                // Le reste, à part : /home gardé, version légère
                 NButton {
                     Layout.alignment: Qt.AlignHCenter
                     Layout.topMargin: 10
                     visible: !!window.selectedDisk && window.selectedDisk.usable
-                    text: window.filesystem !== "ext4" || window.selectedHome || window.light
+                    text: window.selectedHome || window.light
                         ? qsTr("plus de choix · %1").arg(window.choicesSummary())
                         : qsTr("plus de choix…")
                     onClicked: window.moreChoices = true
@@ -846,7 +842,7 @@ NWindow {
                 Item { Layout.fillHeight: true }
             }
 
-            // 3 bis. Plus de choix : système de fichiers, /home gardé, légère
+            // 3 bis. Plus de choix : /home gardé, version légère
             ColumnLayout {
                 anchors.fill: parent
                 visible: window.step === 3 && window.moreChoices
@@ -854,26 +850,6 @@ NWindow {
 
                 Text {
                     Layout.alignment: Qt.AlignHCenter
-                    text: qsTr("système de fichiers")
-                    color: Theme.subtleTextColor
-                    font.pixelSize: 13
-                }
-                PlaceChoice {
-                    chosen: window.filesystem === "ext4"
-                    title: qsTr("ext4")
-                    note: qsTr("le plus simple, éprouvé")
-                    onPicked: window.filesystem = "ext4"
-                }
-                PlaceChoice {
-                    chosen: window.filesystem === "btrfs"
-                    title: qsTr("btrfs")
-                    note: qsTr("compressé, prêt pour les instantanés")
-                    onPicked: window.filesystem = "btrfs"
-                }
-
-                Text {
-                    Layout.alignment: Qt.AlignHCenter
-                    Layout.topMargin: 18
                     text: qsTr("tes fichiers (/home)")
                     color: Theme.subtleTextColor
                     font.pixelSize: 13
@@ -1142,8 +1118,8 @@ NWindow {
                     Name { text: qsTr("fichiers") }
                     Value {
                         text: window.selectedHome
-                            ? qsTr("%1 · /home gardé sur %2").arg(window.filesystem).arg(window.partitionName(window.selectedHome))
-                            : window.filesystem
+                            ? qsTr("/home gardé sur %1").arg(window.partitionName(window.selectedHome))
+                            : qsTr("avec le système")
                     }
                     Name { text: qsTr("version") }
                     Value { text: window.light ? qsTr("légère · sans Plasma") : qsTr("complète") }

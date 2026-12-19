@@ -298,7 +298,6 @@ QByteArray configText(const QVariantMap &choices, const QString &passwordHash)
         { "PARTITION", choices.value(u"partition"_s).toString() },
         { "ENCRYPT", choices.value(u"encrypt"_s).toBool() ? u"1"_s : u"0"_s },
         { "LIGHT", choices.value(u"light"_s).toBool() ? u"1"_s : u"0"_s },
-        { "FILESYSTEM", choices.value(u"filesystem"_s, u"ext4"_s).toString() },
         { "HOME_PARTITION", choices.value(u"homePartition"_s).toString() },
     };
 

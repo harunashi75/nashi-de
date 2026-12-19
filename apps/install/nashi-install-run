@@ -19,9 +19,6 @@
 # ENCRYPT=1 : la partition du système est chiffrée (LUKS2) ; la phrase
 # secrète arrive sur l'entrée standard, jamais dans le fichier de réglages.
 #
-# FILESYSTEM=btrfs : la racine en btrfs, avec les sous-volumes @ (/), @home,
-# @log (/var/log) et @cache (/var/cache), compressés (zstd) ; ext4 par défaut.
-#
 # HOME_PARTITION : une partition ext4 ou xfs déjà là, gardée comme /home
 # sans être formatée (réinstallation, ou /home d'un autre Linux). Montée
 # après la copie du live, pour que rien du live n'y soit écrit ni effacé.
@@ -50,7 +47,6 @@
 #   PARTITION=/dev/nvme0n1p5   avec MODE=partition : celle à remplacer
 #   ENCRYPT=0                  1 : chiffrer (phrase secrète sur l'entrée)
 #   LIGHT=0                    1 : sans plasma-workspace
-#   FILESYSTEM=ext4            ext4 (défaut) ou btrfs
 #   HOME_PARTITION=            /dev/sdb1 : /home gardé (vide : dans la racine)
 #
 # Sortie, une ligne par évènement, lue par nashi-install :
@@ -145,7 +141,7 @@ trap cleanup EXIT
 
 declare -A config=()
 readonly -a required=(DISK HOSTNAME USERNAME PASSWORD_HASH LOCALE KEYMAP_LAYOUT TIMEZONE AUTOLOGIN)
-readonly -a optional=(FULLNAME KEYMAP_VARIANT MODE PARTITION ENCRYPT LIGHT FILESYSTEM HOME_PARTITION)
+readonly -a optional=(FULLNAME KEYMAP_VARIANT MODE PARTITION ENCRYPT LIGHT HOME_PARTITION)
 
 read_config() {
     local file=$1 line key value
@@ -180,13 +176,11 @@ read_config() {
     config[MODE]=${config[MODE]:-disk}
     config[ENCRYPT]=${config[ENCRYPT]:-0}
     config[LIGHT]=${config[LIGHT]:-0}
-    config[FILESYSTEM]=${config[FILESYSTEM]:-ext4}
     config[HOME_PARTITION]=${config[HOME_PARTITION]:-}
     config[PARTITION]=${config[PARTITION]:-}
     check MODE '^(disk|free|partition)$'
     check ENCRYPT '^[01]$'
     check LIGHT '^[01]$'
-    check FILESYSTEM '^(ext4|btrfs)$'
     check HOME_PARTITION '^(/dev/[A-Za-z0-9/_-]+)?$'
     check PARTITION '^(/dev/[A-Za-z0-9/_-]+)?$'
     if [[ ${config[MODE]} == partition && -z ${config[PARTITION]} ]]; then
@@ -236,10 +230,6 @@ check_system() {
     done
     if [[ ${config[ENCRYPT]} == 1 ]]; then
         command -v cryptsetup >/dev/null || fail tools "outil manquant : cryptsetup"
-    fi
-    if [[ ${config[FILESYSTEM]} == btrfs ]]; then
-        command -v mkfs.btrfs >/dev/null && command -v btrfs >/dev/null \
-            || fail tools "outil manquant : btrfs-progs"
     fi
     [[ -f /usr/share/zoneinfo/${config[TIMEZONE]} ]] || fail config "fuseau horaire inconnu : ${config[TIMEZONE]}"
 
@@ -430,43 +420,15 @@ format_disk() {
     if [[ ${config[ENCRYPT]} == 1 ]]; then
         encrypt_root
     fi
+    run mkfs.ext4 -F -q -L nashi-root "$root_device"
     run mkdir -p "$TARGET"
-    if [[ ${config[FILESYSTEM]} == btrfs ]]; then
-        format_btrfs
-    else
-        run mkfs.ext4 -F -q -L nashi-root "$root_device"
-        run mount "$root_device" "$TARGET"
-    fi
+    run mount "$root_device" "$TARGET"
     if [[ -n $shared_esp ]]; then
         run mkdir -p "$TARGET/efi"
         run mount -o fmask=0077,dmask=0077 "$shared_esp" "$TARGET/efi"
     fi
     run mkdir -p "$TARGET/boot"
     run mount -o fmask=0077,dmask=0077 "$boot_part" "$TARGET/boot"
-}
-
-# btrfs : un sous-volume par partie qui vit à son rythme. @ seul reviendra
-# en arrière avec un instantané ; /home, les journaux et le cache restent.
-# Avec un /home gardé, pas de @home.
-readonly BTRFS_OPTIONS=compress=zstd:1,noatime
-btrfs_subvolumes() {
-    printf '%s\n' "@:"
-    [[ -n ${config[HOME_PARTITION]} ]] || printf '%s\n' "@home:home"
-    printf '%s\n' "@log:var/log" "@cache:var/cache"
-}
-format_btrfs() {
-    run mkfs.btrfs -f -q -L nashi-root "$root_device"
-    run mount "$root_device" "$TARGET"
-    local entry
-    while IFS= read -r entry; do
-        run btrfs -q subvolume create "$TARGET/${entry%%:*}"
-    done < <(btrfs_subvolumes)
-    run umount "$TARGET"
-    local name dir
-    while IFS=: read -r name dir; do
-        run mkdir -p "$TARGET/$dir"
-        run mount -o "subvol=$name,$BTRFS_OPTIONS" "$root_device" "$TARGET/$dir"
-    done < <(btrfs_subvolumes)
 }
 
 # LUKS2 : la phrase secrète passe par un tube, jamais par la ligne de
@@ -831,11 +793,8 @@ root_options() {
         printf 'root=UUID=dummy'
         return 0
     fi
-    # btrfs : la racine est le sous-volume @
-    local flags=""
-    [[ ${config[FILESYSTEM]} == btrfs ]] && flags=" rootflags=subvol=@"
     if [[ ${config[ENCRYPT]} != 1 ]]; then
-        printf 'root=UUID=%s%s' "$(blkid -s UUID -o value "$root_part")" "$flags"
+        printf 'root=UUID=%s' "$(blkid -s UUID -o value "$root_part")"
         return 0
     fi
     local luks hooks
@@ -845,9 +804,9 @@ root_options() {
         for file in /etc/mkinitcpio.conf.d/*.conf; do [[ -f $file ]] && source "$file"; done
         echo " ${HOOKS[*]} "')
     if [[ $hooks == *" sd-encrypt "* ]]; then
-        printf 'rd.luks.name=%s=%s root=/dev/mapper/%s%s' "$luks" "$CRYPT_NAME" "$CRYPT_NAME" "$flags"
+        printf 'rd.luks.name=%s=%s root=/dev/mapper/%s' "$luks" "$CRYPT_NAME" "$CRYPT_NAME"
     else
-        printf 'cryptdevice=UUID=%s:%s root=/dev/mapper/%s%s' "$luks" "$CRYPT_NAME" "$CRYPT_NAME" "$flags"
+        printf 'cryptdevice=UUID=%s:%s root=/dev/mapper/%s' "$luks" "$CRYPT_NAME" "$CRYPT_NAME"
     fi
 }
 

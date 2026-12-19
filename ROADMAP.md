@@ -38,7 +38,6 @@ installable sur une Arch ordinaire.
 
 Elle contient les changements d'archnashi (zram, ufw, earlyoom, timers, codecs…).
 
-- [ ] **A1 [T] · S** Démarrer le live (UEFI) et installer sur le portable.
 - [ ] **A2 [T] · S** Après installation, vérifier : `zramctl` (zram actif),
       `sudo ufw status` (actif), `systemctl is-enabled fstrim.timer paccache.timer
       earlyoom`, `grep -E '^(Color|ParallelDownloads|VerbosePkgLists)' /etc/pacman.conf`,
@@ -234,10 +233,8 @@ Airi phases 1 à 3 (fondations natives, intelligence native, intégration systè
 
 ## G. Essais [T] à faire sur la machine
 
-- [ ] **[T]** Chemins dans la ligne (19 déc.) : `/home/haru/Downloads/archnashi`,
-      `~/Downloads`, « ouvre downloads/archnashi », `/home/downloads/archnashi`
-      (approximatif), un fichier ; « cherche rapport dans downloads », « trouve les
-      pdf dans ~/Documents ». Idée suivante : compléter le chemin à la frappe.
+- [ ] **[T]** « cherche rapport dans downloads », « trouve les pdf dans ~/Documents »
+      (les chemins seuls sont validés le 19 déc.). Idée : compléter le chemin à la frappe.
 
 Un essai réussi : retirer la ligne. Un essai raté reste ici avec ce qui a été observé.
 

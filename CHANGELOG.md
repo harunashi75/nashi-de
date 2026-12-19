@@ -6,6 +6,13 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Surfaces hibernate.** "Hibernate the terminal" closes it and keeps what
+  it showed (files, folder, web page and scroll, place); "bring the terminal
+  back", a click in "my surfaces" or "undo" brings it back as it was. Nashi
+  apps and Nashi Web pages can hibernate; a terminal still running a program
+  stays open. Hibernated surfaces belong to the current activity and survive
+  the end of the session.
+
 - **English is complete, and stays so.** The last 167 untranslated texts
   (Settings, desktop, Atelier, Reader) are in English, and a new test checks
   every catalog: placeholders kept, plural forms right for each language,

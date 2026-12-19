@@ -46,6 +46,13 @@ public:
         std::function<bool()> spatialEnabled;
         std::function<void(bool)> setSpatialEnabled;
         std::function<QVariantList()> windows;
+        // Nashi Spatial, hibernation (Activities) : endort la fenêtre d'une
+        // application (ou « window:<id> ») et rend un Hibernation ; « key »
+        // reçoit de quoi la réveiller. Les surfaces endormies { key, title,
+        // app, slept }, la plus récente d'abord, et en réveiller une
+        std::function<int(const QString &target, QString *key)> hibernate;
+        std::function<QVariantList()> asleep;
+        std::function<bool(const QString &key)> wake;
         // Ouvre Nashi Terminal dans ce dossier ; absent : lance nashi-terminal
         std::function<bool(const QString &)> startTerminal;
         // La veilleuse de KWin : -1 absente, 0 éteinte, 1 allumée ; l'allumer
@@ -59,6 +66,9 @@ public:
     // français ou par son identifiant (« réseau », « network », « wifi ») ;
     // vide si aucune
     static QString settingsPage(const QString &name);
+
+    // Ce que rend Controls::hibernate
+    enum Hibernation { NotOpen, Falling, Incompatible, Busy };
 
     explicit SystemCapabilities(const Controls &controls);
 
@@ -118,6 +128,12 @@ private:
     ActionResult launch(const QString &desktopId);
     ActionResult findFiles(const QString &query);
     ActionResult surface(QString action, const QString &value);
+    // L'hibernation : endormir la fenêtre d'une application (ou
+    // « window:<id> »), réveiller une surface par sa clé, et les surfaces
+    // endormies dont l'application ou le titre répond à ce nom
+    ActionResult hibernateSurface(const QString &target);
+    ActionResult wakeSurface(const QString &key);
+    QVariantList asleepMatching(const QString &name) const;
     ActionResult spatial(const Intent &intent);
     QVariantList answerSpatial(const Intent &intent) const;
     ActionResult openFile(const QString &name);

@@ -344,6 +344,63 @@ private slots:
         QCOMPARE(surfaces.last(), u"restore:ff"_s);
     }
 
+    // L'hibernation passe par la ligne : endormir, lister, réveiller, défaire
+    void surfaces_hibernate_and_wake()
+    {
+        NashiCore core(&m_engine);
+        QVariantList asleep;
+        QStringList woken;
+        int answer = SystemCapabilities::Falling;
+        SystemCapabilities::Controls controls;
+        controls.spatialEnabled = [] { return true; };
+        controls.setSpatialEnabled = [](bool) {};
+        controls.windows = [] {
+            return QVariantList { QVariantMap { { u"title"_s, u"Qt"_s }, { u"internalId"_s, u"w1"_s },
+                                                { u"desktopFileName"_s, u"org.nashi.Web"_s }, { u"spatial"_s, u"coexist"_s } } };
+        };
+        controls.hibernate = [&](const QString &target, QString *key) {
+            if (answer == SystemCapabilities::Falling) {
+                *key = u"k1"_s;
+                asleep.append(QVariantMap { { u"key"_s, u"k1"_s }, { u"title"_s, u"Qt"_s }, { u"app"_s, u"org.nashi.Web"_s } });
+            }
+            woken.append(u"sleep:"_s + target);
+            return answer;
+        };
+        controls.asleep = [&asleep] { return asleep; };
+        controls.wake = [&](const QString &key) {
+            woken.append(u"wake:"_s + key);
+            asleep.removeIf([&key](const QVariant &entry) { return entry.toMap().value(u"key"_s) == key; });
+            return true;
+        };
+        SystemCapabilities system(controls);
+        system.registerIn(core);
+
+        // Une page, par son titre
+        const ActionResult slept = core.run({ u"spatial.hibernate"_s, u"Qt"_s });
+        QVERIFY2(!slept.failed, qPrintable(slept.message));
+        QCOMPARE(woken, QStringList { u"sleep:window:w1"_s });
+        // Elle est dans la liste des surfaces, un clic la réveille
+        const QVariantList rows = core.answers(u"spatial.list"_s);
+        QCOMPARE(rows.last().toMap().value(u"kind"_s).toString(), u"spatial.restore.id"_s);
+        QCOMPARE(rows.last().toMap().value(u"value"_s).toString(), u"asleep:k1"_s);
+        // « Annule » la réveille
+        core.undo();
+        QCOMPARE(woken.last(), u"wake:k1"_s);
+        QVERIFY(asleep.isEmpty());
+
+        // « Ramène Qt » réveille ce qui dort sous ce nom
+        core.run({ u"spatial.hibernate"_s, u"Qt"_s });
+        QVERIFY(!core.run({ u"spatial.restore"_s, u"qt"_s }).failed);
+        QCOMPARE(woken.last(), u"wake:k1"_s);
+        QVERIFY(core.run({ u"spatial.restore.id"_s, u"asleep:k1"_s }).failed);
+
+        // Ce qui ne sait pas revenir, ou est occupé, reste ouvert : on le dit
+        answer = SystemCapabilities::Incompatible;
+        QVERIFY(core.run({ u"spatial.hibernate"_s, u"Qt"_s }).message.contains(u"de côté"_s));
+        answer = SystemCapabilities::Busy;
+        QVERIFY(core.run({ u"spatial.hibernate"_s, u"Qt"_s }).failed);
+    }
+
     // Les réglages dans la barre : des lignes, et rien sans le matériel
     void settings_panels_are_answered_without_hardware()
     {

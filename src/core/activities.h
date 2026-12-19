@@ -3,6 +3,7 @@
 #include "nashicore.h"
 
 #include <QDateTime>
+#include <QHash>
 #include <QObject>
 #include <QRect>
 #include <QSet>
@@ -23,6 +24,12 @@ namespace Core {
 // Ce qui est ouvert pendant une activité en fait partie : elle est gardée au
 // fil du travail, et une session coupée en plein milieu se reprend à la
 // connexion suivante.
+//
+// Nashi Spatial, phase 4 : une surface se met aussi en hibernation. Ce qu'elle
+// montre est gardé, son application se ferme (ses ressources sont libérées) et
+// elle revient plus tard telle quelle. Une surface endormie appartient à
+// l'activité en cours, ou à aucune ; elle ne revient pas avec la reprise de
+// l'activité, seulement quand on la réveille.
 class Activities : public QObject
 {
     Q_OBJECT
@@ -47,6 +54,10 @@ public:
         QRect rect;
         bool maximized = false;
         bool minimized = false;
+        // En hibernation : sa fenêtre est fermée, on la réveille à la demande
+        bool hibernated = false;
+        QString key;           // … son identifiant, et depuis quand elle dort
+        QDateTime slept;
 
         bool operator==(const Item &) const = default;
     };
@@ -68,6 +79,9 @@ public:
     struct Process {
         QStringList argv;
         QString childDirectory;
+        // Le premier enfant a lui-même des enfants (un programme tourne dans
+        // le shell d'un terminal), ou il y a plusieurs enfants (des onglets)
+        bool busy = false;
     };
 
     // Le lien avec le bureau ; les tests le remplacent
@@ -110,6 +124,19 @@ public:
     // Les noms qui commencent par ce texte (sans accents ni majuscules)
     QStringList matching(const QString &text) const;
 
+    // L'hibernation d'une fenêtre. Falling : elle se ferme et sera gardée
+    // une fois fermée (une app qui demande d'enregistrer peut refuser) ;
+    // Incompatible : son application ne sait pas revenir où elle en était ;
+    // Busy : un programme tourne encore dedans (un terminal)
+    enum class Sleep { NotFound, Falling, Incompatible, Busy };
+    // « key » reçoit l'identifiant qui la réveillera
+    Sleep hibernate(const QString &internalId, QString *key = nullptr);
+    // Les surfaces endormies de l'activité en cours (ou hors activité),
+    // la plus récente d'abord : { key, title, app, slept }
+    QVariantList asleep() const;
+    // Faux si elle ne dort pas (ou plus)
+    bool wake(const QString &key);
+
     void registerIn(NashiCore &core);
 
 public slots:
@@ -136,6 +163,16 @@ private:
     void keep();
     void closeAll();
     void restore(const Activity &activity);
+    // Relance ce que montrait une fenêtre
+    void bringBack(const Item &item);
+    // Ces fenêtres vont revenir : elles reprendront leur place
+    void expect(const QList<Item> &items);
+    // Les surfaces endormies là où l'on est (activité en cours, ou aucune)
+    QList<Item> sleeping() const;
+    // Garde ce qui est ouvert (live, l'activité seulement) et ce qui dort
+    void setSleeping(const QList<Item> &live, const QList<Item> &asleep);
+    // Les fenêtres en train de se fermer pour l'hibernation sont fermées
+    void fallAsleep();
     // Les fenêtres arrivées depuis la reprise reprennent leur place
     void placeArrivals();
     void load();
@@ -157,6 +194,16 @@ private:
     // Ce qui attend encore sa fenêtre, et les fenêtres déjà là à la reprise
     QList<Item> m_toPlace;
     QSet<QString> m_known;
+    QDateTime m_placeUntil;
+    // Hors activité, les surfaces endormies
+    QList<Item> m_loose;
+    // Fenêtres qui se ferment pour l'hibernation : ce qu'elles montraient, et
+    // jusqu'à quand on attend (passé ce délai, l'app a refusé de se fermer)
+    struct Falling {
+        Item item;
+        QDateTime until;
+    };
+    QHash<QString, Falling> m_falling;
 };
 
 }

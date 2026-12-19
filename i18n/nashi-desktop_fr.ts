@@ -32,7 +32,7 @@
 <context>
     <name>Core::Activities</name>
     <message numerus="yes">
-        <location filename="../src/core/activities.cpp" line="645"/>
+        <location filename="../src/core/activities.cpp" line="852"/>
         <source>%n fenêtre(s)</source>
         <translation>
             <numerusform>%n fenêtre</numerusform>

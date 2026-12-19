@@ -120,6 +120,12 @@ is a C++ effect that gives third-party windows without a title bar Nashi's
 rounded corners (KWin's own `Window::setBorderRadius` does the clipping); it is
 built against the installed KWin and must be rebuilt when KWin changes.
 
+Hibernation (phase 4) lives in `src/core/activities.cpp`, next to what an
+activity keeps: a hibernated surface is an activity item marked `hibernated`
+(what it showed and where), its window is closed, and waking it relaunches
+it the way resuming an activity does. Only Nashi apps alone in their process
+and Nashi Web pages can hibernate; a terminal with a running program cannot.
+
 ## The kit — `kit/`
 
 `NashiKit` is a static QML module every app and the shell link. It holds the

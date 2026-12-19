@@ -20,6 +20,7 @@
 #include <QSaveFile>
 #include <QSet>
 #include <QStandardPaths>
+#include <QUuid>
 
 #include <algorithm>
 
@@ -79,10 +80,12 @@ Activities::Process readProcess(qint64 pid)
         if (open)
             process.argv = QStringList { process.argv.first() } + *open;
     }
-    const QString children = readFile(base + u"/task/%1/children"_s.arg(pid)).simplified();
+    const QStringList children = readFile(base + u"/task/%1/children"_s.arg(pid)).split(u' ', Qt::SkipEmptyParts);
     if (!children.isEmpty()) {
-        const QString child = children.section(u' ', 0, 0);
+        const QString child = children.first();
         process.childDirectory = QFileInfo(u"/proc/%1/cwd"_s.arg(child)).symLinkTarget();
+        process.busy = children.size() > 1
+            || !readFile(u"/proc/%1/task/%1/children"_s.arg(child)).simplified().isEmpty();
     }
     return process;
 }
@@ -133,6 +136,11 @@ QJsonObject toJson(const Activities::Item &item)
         object.insert(u"maximized"_s, true);
     if (item.minimized)
         object.insert(u"minimized"_s, true);
+    if (item.hibernated) {
+        object.insert(u"hibernated"_s, true);
+        object.insert(u"key"_s, item.key);
+        object.insert(u"slept"_s, item.slept.toString(Qt::ISODate));
+    }
     return object;
 }
 
@@ -152,6 +160,13 @@ Activities::Item itemFrom(const QJsonObject &object)
         item.rect = QRect(place.at(0).toInt(), place.at(1).toInt(), place.at(2).toInt(), place.at(3).toInt());
     item.maximized = object.value(u"maximized"_s).toBool();
     item.minimized = object.value(u"minimized"_s).toBool();
+    item.hibernated = object.value(u"hibernated"_s).toBool();
+    if (item.hibernated) {
+        item.key = object.value(u"key"_s).toString();
+        if (item.key.isEmpty())
+            item.key = QUuid::createUuid().toString(QUuid::Id128).left(12);
+        item.slept = QDateTime::fromString(object.value(u"slept"_s).toString(), Qt::ISODate);
+    }
     return item;
 }
 
@@ -397,6 +412,7 @@ void Activities::later()
 
 void Activities::windowsChanged()
 {
+    fallAsleep();
     placeArrivals();
     if (!m_current.isEmpty())
         m_keepTimer.start();
@@ -407,7 +423,7 @@ void Activities::placeArrivals()
     if (m_toPlace.isEmpty())
         return;
     // Ce qui n'est pas revenu à temps n'attend plus
-    if (!m_quietUntil.isValid() || QDateTime::currentDateTime() >= m_quietUntil) {
+    if (!m_placeUntil.isValid() || QDateTime::currentDateTime() >= m_placeUntil) {
         m_toPlace.clear();
         m_known.clear();
         return;
@@ -462,9 +478,12 @@ void Activities::keep()
     Activity *activity = find(m_current);
     if (!activity)
         return;
-    const QList<Item> items = snapshot();
+    const QList<Item> live = snapshot();
     // Tout fermé d'un coup (fin de session) : on garde ce qu'il y avait
-    if (items.isEmpty() || items == activity->items)
+    if (live.isEmpty())
+        return;
+    const QList<Item> items = live + sleeping();
+    if (items == activity->items)
         return;
     activity->items = items;
     activity->updated = QDateTime::currentDateTime();
@@ -474,6 +493,8 @@ void Activities::keep()
 
 void Activities::closeAll()
 {
+    // Une fenêtre qui allait s'endormir est gardée avec l'activité, éveillée
+    m_falling.clear();
     for (const QVariant &entry : m_sources.windows()) {
         const QVariantMap window = entry.toMap();
         const QString app = window.value(u"desktopFileName"_s).toString();
@@ -490,21 +511,197 @@ void Activities::restore(const Activity &activity)
     for (const QVariant &entry : m_sources.windows())
         m_known.insert(entry.toMap().value(u"internalId"_s).toString());
     m_toPlace.clear();
+    // Les surfaces endormies restent endormies
+    QList<Item> awake;
     for (const Item &item : activity.items) {
+        if (!item.hibernated)
+            awake.append(item);
+    }
+    expect(awake);
+    for (const Item &item : std::as_const(awake))
+        bringBack(item);
+}
+
+void Activities::expect(const QList<Item> &items)
+{
+    for (const Item &item : items) {
         if (item.rect.isValid() || item.maximized || item.minimized)
             m_toPlace.append(item);
     }
-    for (const Item &item : activity.items) {
-        if (item.kind == "web"_L1) {
-            m_sources.openPage(item.url, item.scroll);
+    m_placeUntil = QDateTime::currentDateTime().addSecs(QuietSeconds);
+}
+
+void Activities::bringBack(const Item &item)
+{
+    if (item.kind == "web"_L1) {
+        m_sources.openPage(item.url, item.scroll);
+        return;
+    }
+    const QString program = item.program.isEmpty() ? QString() : nashiProgram(item.program);
+    if (!program.isEmpty() && m_sources.run(program, item.arguments))
+        return;
+    if (!item.app.isEmpty())
+        m_sources.launchApp(item.app);
+}
+
+Activities::Sleep Activities::hibernate(const QString &internalId, QString *key)
+{
+    const QVariantList windows = m_sources.windows();
+    QVariantMap window;
+    for (const QVariant &entry : windows) {
+        if (entry.toMap().value(u"internalId"_s).toString() == internalId) {
+            window = entry.toMap();
+            break;
+        }
+    }
+    const QString app = appOf(window);
+    if (internalId.isEmpty() || app.isEmpty() || app.startsWith("nashi-desktop"_L1) || app == "org.nashi.desktop"_L1)
+        return Sleep::NotFound;
+    if (m_falling.contains(internalId)) {
+        if (key)
+            *key = m_falling.value(internalId).item.key;
+        return Sleep::Falling;
+    }
+    const QString title = window.value(u"title"_s).toString();
+    Item item;
+    if (app == Web) {
+        // Une fenêtre par page : la sienne, par son titre
+        for (const QVariant &entry : m_sources.pages()) {
+            const QVariantMap page = entry.toMap();
+            if (page.value(u"title"_s).toString() != title)
+                continue;
+            const QString url = page.value(u"url"_s).toString();
+            if (url.isEmpty() || url.startsWith("about:"_L1))
+                return Sleep::Incompatible;
+            item = { u"web"_s, Web, title, {}, {}, url, page.value(u"scroll"_s).toInt() };
+            break;
+        }
+        if (item.kind.isEmpty())
+            return Sleep::Incompatible;
+    } else {
+        // Seules les apps Nashi reviennent où elles en étaient, et seulement
+        // si ce processus ne montre que cette fenêtre
+        if (!app.startsWith("org.nashi."_L1))
+            return Sleep::Incompatible;
+        const qint64 pid = window.value(u"pid"_s).toLongLong();
+        int shown = 0;
+        for (const QVariant &entry : windows)
+            shown += entry.toMap().value(u"pid"_s).toLongLong() == pid ? 1 : 0;
+        if (pid <= 0 || shown > 1)
+            return Sleep::Incompatible;
+        const Process process = m_sources.process(pid);
+        if (process.argv.isEmpty() || nashiProgram(process.argv.first()).isEmpty())
+            return Sleep::Incompatible;
+        if (app == Terminal && process.busy)
+            return Sleep::Busy;
+        item = { u"app"_s, app, title, process.argv.first(), process.argv.mid(1) };
+        if (app == Terminal && !process.childDirectory.isEmpty())
+            item.arguments = { u"--workdir"_s, process.childDirectory };
+    }
+    setPlace(&item, window);
+    // Réveillée, elle revient sous les yeux
+    item.minimized = false;
+    item.hibernated = true;
+    item.key = QUuid::createUuid().toString(QUuid::Id128).left(12);
+    item.slept = QDateTime::currentDateTime();
+    // Le temps de répondre à une app qui demande d'enregistrer
+    m_falling.insert(internalId, { item, item.slept.addSecs(120) });
+    if (key)
+        *key = item.key;
+    m_sources.closeWindow(internalId);
+    return Sleep::Falling;
+}
+
+void Activities::fallAsleep()
+{
+    if (m_falling.isEmpty())
+        return;
+    QSet<QString> open;
+    for (const QVariant &entry : m_sources.windows())
+        open.insert(entry.toMap().value(u"internalId"_s).toString());
+    const QDateTime now = QDateTime::currentDateTime();
+    QList<Item> fell;
+    for (auto it = m_falling.begin(); it != m_falling.end();) {
+        if (open.contains(it.key())) {
+            // Toujours là bien après : l'app a refusé de se fermer
+            it = now > it->until ? m_falling.erase(it) : std::next(it);
             continue;
         }
-        const QString program = item.program.isEmpty() ? QString() : nashiProgram(item.program);
-        if (!program.isEmpty() && m_sources.run(program, item.arguments))
-            continue;
-        if (!item.app.isEmpty())
-            m_sources.launchApp(item.app);
+        if (now <= it->until)
+            fell.append(it->item);
+        it = m_falling.erase(it);
     }
+    if (fell.isEmpty())
+        return;
+    setSleeping(snapshot(), fell + sleeping());
+}
+
+QList<Activities::Item> Activities::sleeping() const
+{
+    if (m_current.isEmpty())
+        return m_loose;
+    QList<Item> items;
+    if (const Activity *activity = find(m_current)) {
+        for (const Item &item : activity->items) {
+            if (item.hibernated)
+                items.append(item);
+        }
+    }
+    return items;
+}
+
+void Activities::setSleeping(const QList<Item> &live, const QList<Item> &asleep)
+{
+    if (m_current.isEmpty()) {
+        m_loose = asleep;
+    } else if (Activity *activity = find(m_current)) {
+        activity->items = live + asleep;
+        activity->updated = QDateTime::currentDateTime();
+    }
+    save();
+    emit changed();
+}
+
+QVariantList Activities::asleep() const
+{
+    QList<Item> items = sleeping();
+    std::stable_sort(items.begin(), items.end(), [](const Item &a, const Item &b) { return a.slept > b.slept; });
+    QVariantList list;
+    for (const Item &item : std::as_const(items)) {
+        list.append(QVariantMap { { u"key"_s, item.key }, { u"title"_s, item.title }, { u"app"_s, item.app },
+                                  { u"slept"_s, item.slept } });
+    }
+    return list;
+}
+
+bool Activities::wake(const QString &key)
+{
+    QList<Item> asleep = sleeping();
+    const qsizetype at = key.isEmpty() ? -1
+        : std::distance(asleep.cbegin(), std::find_if(asleep.cbegin(), asleep.cend(),
+                                                      [&key](const Item &item) { return item.key == key; }));
+    if (at < 0 || at >= asleep.size())
+        return false;
+    Item item = asleep.takeAt(at);
+    item.hibernated = false;
+    item.key.clear();
+    item.slept = {};
+    // Ce qui est déjà là n'est pas ce qui revient
+    for (const QVariant &entry : m_sources.windows())
+        m_known.insert(entry.toMap().value(u"internalId"_s).toString());
+    expect({ item });
+    // Dans l'activité, elle compte de nouveau parmi ce qui est ouvert
+    QList<Item> live;
+    if (const Activity *activity = m_current.isEmpty() ? nullptr : find(m_current)) {
+        for (const Item &kept : activity->items) {
+            if (!kept.hibernated)
+                live.append(kept);
+        }
+        live.append(item);
+    }
+    setSleeping(live, asleep);
+    bringBack(item);
+    return true;
 }
 
 ActionResult Activities::doStart(const QString &requested)
@@ -526,7 +723,10 @@ ActionResult Activities::doStart(const QString &requested)
         closeAll();
     }
     const QDateTime now = QDateTime::currentDateTime();
-    m_activities.append({ name, day, number, now, now, {} });
+    // Les surfaces endormies hors activité en font partie, comme ce qui est ouvert
+    m_activities.append({ name, day, number, now, now, m_current.isEmpty() ? m_loose : QList<Item>() });
+    if (m_current.isEmpty())
+        m_loose.clear();
     m_current = name;
     m_proposal.clear();
     m_quietUntil = {};
@@ -542,12 +742,16 @@ ActionResult Activities::doResume(const QString &requested)
     const QStringList names = matching(requested);
     if (names.isEmpty())
         return failure(tr("Je ne connais pas d’activité « %1 ».").arg(requested.simplified()));
-    const Activity *activity = find(names.first());
+    Activity *activity = find(names.first());
     if (activity->name == m_current)
         return { tr("Tu es déjà dans « %1 ».").arg(m_current) };
     if (!m_current.isEmpty()) {
         keep();
         closeAll();
+    } else {
+        // Hors activité, ce qui est ouvert la rejoint : ce qui dort aussi
+        activity->items += m_loose;
+        m_loose.clear();
     }
     m_current = activity->name;
     m_proposal.clear();
@@ -607,6 +811,9 @@ ActionResult Activities::doForget(const QString &requested)
         return failure(names.isEmpty() ? tr("Je ne connais pas d’activité « %1 ».").arg(requested.simplified())
                                        : tr("Plusieurs activités commencent par « %1 ».").arg(requested.simplified()));
     const QString name = names.first();
+    // Les surfaces endormies de l'activité en cours restent, hors activité
+    if (m_current == name)
+        m_loose = sleeping();
     m_activities.removeIf([&name](const Activity &activity) { return activity.name == name; });
     if (m_current == name)
         m_current.clear();
@@ -733,6 +940,8 @@ void Activities::load()
     if (!file.open(QIODevice::ReadOnly))
         return;
     const QJsonObject root = QJsonDocument::fromJson(file.readAll()).object();
+    for (const QJsonValue &item : root.value(u"asleep"_s).toArray())
+        m_loose.append(itemFrom(item.toObject()));
     const QString current = root.value(u"current"_s).toString();
     m_current = current;
     for (const QJsonValue &value : root.value(u"activities"_s).toArray()) {
@@ -808,7 +1017,13 @@ void Activities::save() const
         }
         activities.append(object);
     }
-    const QJsonObject root { { u"current"_s, m_current }, { u"activities"_s, activities } };
+    QJsonObject root { { u"current"_s, m_current }, { u"activities"_s, activities } };
+    if (!m_loose.isEmpty()) {
+        QJsonArray asleep;
+        for (const Item &item : m_loose)
+            asleep.append(toJson(item));
+        root.insert(u"asleep"_s, asleep);
+    }
     QDir().mkpath(QFileInfo(m_path).absolutePath());
     QSaveFile file(m_path);
     if (!file.open(QIODevice::WriteOnly))

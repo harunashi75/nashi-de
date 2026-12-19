@@ -159,7 +159,7 @@ const QHash<QString, Template> &templates()
         { u"spatial.smaller"_s, { QT_TRANSLATE_NOOP("Core::Journal", "Réduire une fenêtre"), Value::None } },
         { u"spatial.lock"_s, { QT_TRANSLATE_NOOP("Core::Journal", "Fixer une fenêtre"), Value::None } },
         { u"spatial.unlock"_s, { QT_TRANSLATE_NOOP("Core::Journal", "Libérer une fenêtre"), Value::None } },
-        { u"spatial.hibernate"_s, { QT_TRANSLATE_NOOP("Core::Journal", "Endormir une fenêtre"), Value::None } },
+        { u"spatial.hibernate"_s, { QT_TRANSLATE_NOOP("Core::Journal", "Mettre une fenêtre en hibernation"), Value::None } },
         { u"spatial.dormant"_s, { QT_TRANSLATE_NOOP("Core::Journal", "Endormir une fenêtre"), Value::None } },
         { u"spatial.restore"_s, { QT_TRANSLATE_NOOP("Core::Journal", "Réveiller une fenêtre"), Value::None } },
         { u"spatial.coexist"_s, { QT_TRANSLATE_NOOP("Core::Journal", "Placer deux fenêtres côte à côte"), Value::None } },

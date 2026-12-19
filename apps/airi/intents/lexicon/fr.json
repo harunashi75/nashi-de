@@ -938,7 +938,8 @@
    "maximise {value}"
   ],
   "spatial.hibernate": [
-   "mets {value} en hibernation"
+   "mets {value} en hibernation",
+   "endors {value}"
   ],
   "spatial.dormant": [
    "mets {value} de côté",
@@ -947,7 +948,8 @@
   "spatial.restore": [
    "ramène {value}",
    "restaure {value}",
-   "réaffiche {value}"
+   "réaffiche {value}",
+   "réveille {value}"
   ],
   "spatial.left": [
    "mets {value} à gauche",

@@ -681,8 +681,33 @@ ActionResult SystemCapabilities::surface(QString action, const QString &value)
     const bool chosen = action.endsWith(".id"_L1);
     if (chosen)
         action.chop(3);
-    if (action == "hibernate"_L1)
-        return failure(tr("Je ne sais pas encore mettre une application en hibernation."));
+    // Une surface endormie, choisie dans la liste ou par « annule »
+    if (chosen && action == "restore"_L1 && value.startsWith("asleep:"_L1))
+        return wakeSurface(value.mid(7));
+    // « ramène X » : X dort et n'a pas de fenêtre de côté à ramener
+    if (!chosen && action == "restore"_L1 && !value.isEmpty()) {
+        const QVariantList asleep = asleepMatching(value);
+        bool aside = false;
+        for (const KService::Ptr &service : matching(value)) {
+            for (const QVariant &entry : m_controls.windows ? m_controls.windows() : QVariantList()) {
+                const QVariantMap window = entry.toMap();
+                aside = aside || (window.value(u"minimized"_s).toBool()
+                                  && window.value(u"desktopFileName"_s).toString() == service->desktopEntryName());
+            }
+        }
+        if (asleep.size() == 1 && !aside)
+            return wakeSurface(asleep.first().toMap().value(u"key"_s).toString());
+        if (asleep.size() > 1 && !aside) {
+            ActionResult result { tr("Plusieurs surfaces en hibernation correspondent. Laquelle ?") };
+            result.choiceKind = u"spatial.restore.id"_s;
+            for (const QVariant &entry : asleep.mid(0, 6)) {
+                const QVariantMap surface = entry.toMap();
+                result.choices.append({ u"asleep:"_s + surface.value(u"key"_s).toString(),
+                                        surface.value(u"title"_s).toString() });
+            }
+            return result;
+        }
+    }
 
     QString desktopId = chosen ? value : QString();
     if (!chosen && !value.isEmpty()) {
@@ -717,6 +742,8 @@ ActionResult SystemCapabilities::surface(QString action, const QString &value)
             desktopId = running.first()->desktopEntryName();
     }
 
+    if (action == "hibernate"_L1)
+        return hibernateSurface(desktopId);
     if (!m_controls.surfaceAction)
         return failure(tr("Le bureau Nashi ne répond pas : je ne vois pas les fenêtres."));
     switch (m_controls.surfaceAction(action, desktopId)) {
@@ -749,6 +776,72 @@ ActionResult SystemCapabilities::surface(QString action, const QString &value)
     }
 }
 
+ActionResult SystemCapabilities::hibernateSurface(const QString &target)
+{
+    if (!m_controls.hibernate)
+        return failure(tr("Je ne sais pas mettre une application en hibernation ici."));
+    // Son nom : celui de l'application, ou le titre d'une page
+    QString name;
+    if (target.startsWith("window:"_L1)) {
+        for (const QVariant &entry : m_controls.windows ? m_controls.windows() : QVariantList()) {
+            if (entry.toMap().value(u"internalId"_s).toString() == target.mid(7))
+                name = entry.toMap().value(u"title"_s).toString();
+        }
+    } else if (const KService::Ptr service = KService::serviceByDesktopName(target)) {
+        name = service->name();
+    }
+    if (name.isEmpty())
+        name = target;
+    QString key;
+    switch (m_controls.hibernate(target, &key)) {
+    case Falling: {
+        ActionResult result { tr("%1 se met en hibernation. Dis « ramène %1 » quand tu en as besoin : tout reviendra comme avant.").arg(name) };
+        result.undoKind = u"spatial.restore.id"_s;
+        result.undoValue = u"asleep:"_s + key;
+        return result;
+    }
+    case Incompatible:
+        return failure(tr("%1 ne sait pas revenir là où tu en étais. Dis plutôt « mets %1 de côté ».").arg(name));
+    case Busy:
+        return failure(tr("Un programme tourne encore dans %1 : je le laisse ouvert.").arg(name));
+    default:
+        return failure(tr("Je ne vois pas cette application parmi les applications ouvertes."));
+    }
+}
+
+ActionResult SystemCapabilities::wakeSurface(const QString &key)
+{
+    QString title;
+    for (const QVariant &entry : m_controls.asleep ? m_controls.asleep() : QVariantList()) {
+        if (entry.toMap().value(u"key"_s).toString() == key)
+            title = entry.toMap().value(u"title"_s).toString();
+    }
+    if (title.isEmpty() || !m_controls.wake || !m_controls.wake(key))
+        return failure(tr("Cette surface n’est plus en hibernation."));
+    ActionResult result { tr("Je ramène « %1 ».").arg(title) };
+    result.opened = true;
+    return result;
+}
+
+QVariantList SystemCapabilities::asleepMatching(const QString &name) const
+{
+    QVariantList found;
+    const QString wanted = IntentEngine::fold(name.simplified());
+    if (!m_controls.asleep || wanted.size() < 2)
+        return found;
+    QStringList apps;
+    for (const KService::Ptr &service : matching(name))
+        apps.append(service->desktopEntryName());
+    for (const QVariant &entry : m_controls.asleep()) {
+        const QVariantMap surface = entry.toMap();
+        const QString app = surface.value(u"app"_s).toString();
+        if (apps.contains(app, Qt::CaseInsensitive)
+            || IntentEngine::fold(surface.value(u"title"_s).toString()).contains(wanted))
+            found.append(surface);
+    }
+    return found;
+}
+
 ActionResult SystemCapabilities::spatial(const Intent &intent)
 {
     if (!m_controls.spatialEnabled || !m_controls.setSpatialEnabled)
@@ -778,8 +871,16 @@ QVariantList SystemCapabilities::answerSpatial(const Intent &intent) const
         return {};
     if (!m_controls.spatialEnabled || !m_controls.windows)
         return {};
+    // Les surfaces en hibernation, à la fin ; un clic les réveille
+    QVariantList asleep;
+    for (const QVariant &entry : m_controls.asleep ? m_controls.asleep() : QVariantList()) {
+        const QVariantMap surface = entry.toMap();
+        asleep.append(row(u"action-run"_s, surface.value(u"title"_s).toString(), tr("En hibernation"),
+                          u"spatial.restore.id"_s, u"asleep:"_s + surface.value(u"key"_s).toString()));
+    }
     if (!m_controls.spatialEnabled())
-        return { row(u"action-run"_s, tr("Nashi Spatial est désactivé"), tr("Activer Spatial"), u"spatial.on"_s) };
+        return QVariantList { row(u"action-run"_s, tr("Nashi Spatial est désactivé"), tr("Activer Spatial"), u"spatial.on"_s) }
+            + asleep;
     // Au premier plan d'abord, puis en coexistence, puis de côté
     const QStringList order { u"focus"_s, u"coexist"_s, u"dormant"_s };
     QVariantList windows;
@@ -791,7 +892,7 @@ QVariantList SystemCapabilities::answerSpatial(const Intent &intent) const
         return order.indexOf(a.toMap().value(u"spatial"_s).toString())
             < order.indexOf(b.toMap().value(u"spatial"_s).toString());
     });
-    if (windows.isEmpty())
+    if (windows.isEmpty() && asleep.isEmpty())
         return { row(u"action-run"_s, tr("Aucune surface affichée"), tr("Nashi Spatial")) };
     const QHash<QString, QString> states {
         { u"focus"_s, tr("Au premier plan") }, { u"coexist"_s, tr("En coexistence") }, { u"dormant"_s, tr("De côté") },
@@ -806,7 +907,7 @@ QVariantList SystemCapabilities::answerSpatial(const Intent &intent) const
         rows.append(row(u"action-run"_s, title.isEmpty() ? id : title, states.value(state),
                         id.isEmpty() ? QString() : u"spatial.focus.id"_s, id));
     }
-    return rows;
+    return rows + asleep;
 }
 
 QString standardFolder(const QString &folded)

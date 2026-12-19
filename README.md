@@ -74,7 +74,9 @@ nothing is on screen.
 - **Nashi Spatial** (on by default, can be turned off in Settings › Windows): windows become
   surfaces that the desktop lays out on its own — one in focus, several side by
   side, the rest asleep — without title bars, and you can ask for a layout in
-  the line ("put the terminal on the right");
+  the line ("put the terminal on the right"). "Hibernate the terminal" closes
+  it and keeps what it showed; "bring the terminal back" reopens it as it was
+  (Nashi apps and Nashi Web pages);
 - **Airi, calm and alive, around the desktop**: a small breathing light with
   two eyes wakes up with the boot screen, greets you at login (on top of
   `greetd`), sleeps on the lock screen above the time and the "while you were
@@ -278,8 +280,7 @@ not a sandbox), and how to report a problem.
 [ROADMAP.md](ROADMAP.md) (in French) is the one list of what is left to build and
 to try on real hardware. Done work lives in the
 [CHANGELOG](CHANGELOG.md). Still ahead:
-accessibility with Orca, measuring startup and memory, and the last phase of
-Nashi Spatial (putting activities to sleep and bringing them back).
+accessibility with Orca and measuring startup and memory.
 [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
 
 ## License

@@ -938,7 +938,8 @@
   ],
   "spatial.hibernate": [
    "hibernate {value}",
-   "put {value} into hibernation"
+   "put {value} into hibernation",
+   "put {value} to sleep"
   ],
   "spatial.dormant": [
    "put {value} aside",
@@ -947,7 +948,9 @@
   ],
   "spatial.restore": [
    "restore {value}",
-   "show {value} again"
+   "show {value} again",
+   "bring {value} back",
+   "wake {value} up"
   ],
   "spatial.left": [
    "put {value} on the left",

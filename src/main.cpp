@@ -252,6 +252,28 @@ int main(int argc, char *argv[])
     // Nashi Core : les demandes de la barre « Demande » et d'Airi y passent,
     // et org.nashi.Core les offre aux autres composants
     Core::NashiCore core(&intentEngine);
+    // Les activités remplacent les espaces : ce sur quoi on travaille, rangé
+    // et repris tel quel
+    Core::Activities activities(Core::Activities::defaultPath(), {
+        .windows = [&taskManager] { return taskManager.windows(); },
+        .launchApp = [&appLauncher](const QString &id) { appLauncher.launch(id); },
+        .closeWindow = [&taskManager](const QString &id) { taskManager.closeWindow(id); },
+        // Une fenêtre revenue avec l'activité : réduite si elle l'était ; sa
+        // position et sa taille seulement sans Nashi Spatial, qui dispose
+        // lui-même les fenêtres
+        .place = [&taskManager, &kwinBridge, &preferences](const QString &id, const Core::Activities::Item &place) {
+            if (place.minimized) {
+                taskManager.minimizeWindow(id);
+                return;
+            }
+            if (preferences.spatial())
+                return;
+            if (place.maximized)
+                kwinBridge.sendCommand(QStringLiteral("maximize"), id);
+            else if (place.rect.isValid())
+                kwinBridge.placeWindow(id, place.rect);
+        },
+    });
     // La veilleuse de KWin, pour son contrôle éphémère (Réglages a la sienne)
     NightLightSettings nightLight;
     Core::SystemCapabilities systemCapabilities({
@@ -271,6 +293,21 @@ int main(int argc, char *argv[])
         .spatialEnabled = [&preferences] { return preferences.spatial(); },
         .setSpatialEnabled = [&preferences](bool on) { preferences.setSpatial(on); },
         .windows = [&taskManager] { return taskManager.windows(); },
+        // Nashi Spatial, hibernation : les activités gardent ce qui dort
+        .hibernate = [&taskManager, &activities](const QString &target, QString *key) {
+            switch (activities.hibernate(taskManager.windowForApp(target), key)) {
+            case Core::Activities::Sleep::Falling:
+                return int(Core::SystemCapabilities::Falling);
+            case Core::Activities::Sleep::Incompatible:
+                return int(Core::SystemCapabilities::Incompatible);
+            case Core::Activities::Sleep::Busy:
+                return int(Core::SystemCapabilities::Busy);
+            default:
+                return int(Core::SystemCapabilities::NotOpen);
+            }
+        },
+        .asleep = [&activities] { return activities.asleep(); },
+        .wake = [&activities](const QString &key) { return activities.wake(key); },
         .nightLight = [&nightLight] { return nightLight.available() ? (nightLight.active() ? 1 : 0) : -1; },
         .setNightLight = [&nightLight](bool on) { nightLight.setNow(on); },
         .openSettings = [&appLauncher](const QString &page) { appLauncher.openSettings(page); },
@@ -343,28 +380,6 @@ int main(int argc, char *argv[])
     // Le Web (nashi-web) : sites, recherches et navigation
     Core::WebCapabilities webCapabilities;
     webCapabilities.registerIn(core);
-    // Les activités remplacent les espaces : ce sur quoi on travaille, rangé
-    // et repris tel quel
-    Core::Activities activities(Core::Activities::defaultPath(), {
-        .windows = [&taskManager] { return taskManager.windows(); },
-        .launchApp = [&appLauncher](const QString &id) { appLauncher.launch(id); },
-        .closeWindow = [&taskManager](const QString &id) { taskManager.closeWindow(id); },
-        // Une fenêtre revenue avec l'activité : réduite si elle l'était ; sa
-        // position et sa taille seulement sans Nashi Spatial, qui dispose
-        // lui-même les fenêtres
-        .place = [&taskManager, &kwinBridge, &preferences](const QString &id, const Core::Activities::Item &place) {
-            if (place.minimized) {
-                taskManager.minimizeWindow(id);
-                return;
-            }
-            if (preferences.spatial())
-                return;
-            if (place.maximized)
-                kwinBridge.sendCommand(QStringLiteral("maximize"), id);
-            else if (place.rect.isValid())
-                kwinBridge.placeWindow(id, place.rect);
-        },
-    });
     activities.registerIn(core);
     QObject::connect(&taskManager, &TaskManager::windowsChanged, &activities, &Core::Activities::windowsChanged);
     // La mémoire : ce sur quoi on a travaillé, et quand (« qu'est-ce que je

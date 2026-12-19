@@ -195,8 +195,15 @@ Base : `design/nashi-os-multilangues.pdf`, corrigé après la lecture du code.
 
 ### B6. Fiabilité avant d'ouvrir au public
 
-- [ ] **B6.2 · L** **Nashi Spatial phase 4** : hibernation et restauration des activités.
-      Sans elle, Spatial perd de son intérêt.
+- [x] **B6.2 · L** **Nashi Spatial phase 4** (2026-12-19) : « mets Terminal en
+      hibernation » ferme la fenêtre et garde ce qu'elle montrait (fichiers, dossier,
+      page et défilement, place) ; « ramène Terminal », un clic dans « mes surfaces » ou
+      « annule » la réveillent telle quelle. Seules les apps Nashi seules dans leur
+      processus et les pages de Nashi Web s'endorment ; les autres : « mets-le de côté ».
+      Un terminal où un programme tourne reste ouvert ; une app qui demande
+      d'enregistrer et qu'on garde ne dort pas. Ce qui dort appartient à l'activité en
+      cours, ne revient pas avec sa reprise, et reste d'une session à l'autre. Testé :
+      `tst_activities`, `tst_core`. Reste : l'essayer (G).
 - [ ] **B6.3 · M** **Page « points de friction KWin / KF6 »** : versions testées, API non
       publiques utilisées, ce qui casserait.
 - [ ] **B6.4 [T] · M** Après une mise à jour d'Arch : la CI doit recompiler et publier
@@ -334,6 +341,9 @@ Un essai réussi : retirer la ligne. Un essai raté reste ici avec ce qui a ét�
 - [ ] **[T]** Mémoire : Réglages › Mémoire, puis « qu'est-ce que je faisais hier » après avoir
       ouvert un fichier dans une autre app.
 - [ ] **[T]** Activités sans Spatial : chaque fenêtre retrouve sa place.
+- [ ] **[T]** Hibernation (B6.2) : « mets Terminal en hibernation », « mes surfaces »,
+      « ramène Terminal » ; une page de Nashi Web ; l'Atelier avec un texte non enregistré ;
+      ranger puis reprendre l'activité ; fermer la session et revenir.
 - [ ] **[T]** Réglages : modifier un raccourci, changer de méthode de saisie.
 - [ ] **[T]** Extinction avec des applications ouvertes, XWayland compris.
 - [ ] **[T]** Mosaïque à la souris.

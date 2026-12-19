@@ -58,6 +58,14 @@ class TestActivities : public QObject
                 }
                 if (pid == 12)
                     process.argv = { u"/usr/bin/sh"_s, u"-c"_s, u"rm -rf ~"_s };
+                // Un terminal où un programme tourne encore
+                if (pid == 13) {
+                    process.argv = { m_dir.filePath(u"nashi-terminal"_s) };
+                    process.busy = true;
+                }
+                // Un éditeur seul dans son processus
+                if (pid == 14)
+                    process.argv = { m_editor, u"/home/haru/thèse.md"_s };
                 return process;
             },
             .pages = [this] { return m_pages; },
@@ -352,6 +360,100 @@ private slots:
         Activities activities(path(), sources());
         QCOMPARE(activities.activities().first().name, u"Activité du 3 mars"_s);
         QVERIFY(!activities.activities().first().day.isValid());
+    }
+
+    // Nashi Spatial, phase 4 : une surface s'endort, son app se ferme, elle revient telle quelle
+    void hibernation()
+    {
+        openDesk();
+        m_windows += window(u"busy"_s, u"org.nashi.Terminal"_s, 13);
+        m_windows += window(u"h"_s, u"org.nashi.Editor"_s, 14, u"thèse.md"_s);
+        QString webKey;
+        QString terminalKey;
+        {
+            Activities activities(path(), sources());
+            using Sleep = Activities::Sleep;
+            // Ce qui ne saurait pas revenir où on en était reste ouvert
+            QCOMPARE(activities.hibernate(u"d"_s), Sleep::Incompatible);   // une autre app
+            QCOMPARE(activities.hibernate(u"a"_s), Sleep::Incompatible);   // deux fenêtres, un processus
+            QCOMPARE(activities.hibernate(u"g"_s), Sleep::Incompatible);   // pas une vraie app Nashi
+            QCOMPARE(activities.hibernate(u"busy"_s), Sleep::Busy);
+            QCOMPARE(activities.hibernate(u"inconnue"_s), Sleep::NotFound);
+            QVERIFY(m_closed.isEmpty());
+
+            // Une page et un terminal : leur fenêtre se ferme
+            QCOMPARE(activities.hibernate(u"f"_s, &webKey), Sleep::Falling);
+            QCOMPARE(activities.hibernate(u"c"_s, &terminalKey), Sleep::Falling);
+            QCOMPARE(m_closed, (QStringList { u"f"_s, u"c"_s }));
+            QVERIFY(!webKey.isEmpty() && webKey != terminalKey);
+            // Gardées une fois fermées seulement
+            QVERIFY(activities.asleep().isEmpty());
+            m_windows.removeIf([](const QVariant &entry) {
+                const QString id = entry.toMap().value(u"internalId"_s).toString();
+                return id == "f"_L1 || id == "c"_L1;
+            });
+            activities.windowsChanged();
+            QCOMPARE(activities.asleep().size(), 2);
+
+            // Une app qui demande d'enregistrer et qu'on garde ouverte ne dort pas
+            QCOMPARE(activities.hibernate(u"h"_s), Sleep::Falling);
+            activities.windowsChanged();
+            QCOMPARE(activities.asleep().size(), 2);
+        }
+
+        // Gardées d'une session à l'autre
+        Activities activities(path(), sources());
+        const QVariantList asleep = activities.asleep();
+        QCOMPARE(asleep.size(), 2);
+        QStringList titles;
+        for (const QVariant &entry : asleep)
+            titles.append(entry.toMap().value(u"title"_s).toString());
+        QVERIFY(titles.contains(u"Qt"_s));
+
+        // Réveillées : la page au même endroit, le terminal dans son dossier
+        QVERIFY(activities.wake(webKey));
+        QCOMPARE(m_opened, QStringList { u"https://doc.qt.io/"_s });
+        QCOMPARE(m_scrolls, QList<int> { 1200 });
+        QVERIFY(activities.wake(terminalKey));
+        QCOMPARE(m_runs.last(),
+                 (QStringList { m_dir.filePath(u"nashi-terminal"_s), u"--workdir"_s, u"/home/haru/projets"_s }));
+        QVERIFY(activities.asleep().isEmpty());
+        QVERIFY(!activities.wake(webKey));
+    }
+
+    void hibernationBelongsToTheActivity()
+    {
+        openDesk();
+        Activities activities(path(), sources());
+        // Hors activité, puis une activité commence : ce qui dort la rejoint
+        activities.hibernate(u"f"_s);
+        m_windows.removeIf([](const QVariant &entry) { return entry.toMap().value(u"internalId"_s) == u"f"_s; });
+        m_pages.removeFirst();
+        activities.windowsChanged();
+        QCOMPARE(activities.asleep().size(), 1);
+        activities.start(u"Thèse"_s);
+        QCOMPARE(activities.asleep().size(), 1);
+
+        // Rangée : ce qui dort part avec elle
+        activities.leave();
+        QVERIFY(activities.asleep().isEmpty());
+        const auto items = activities.activities().first().items;
+        QCOMPARE(std::count_if(items.cbegin(), items.cend(), [](const Activities::Item &item) { return item.hibernated; }), 1);
+
+        // Reprise : ce qui était ouvert revient, ce qui dort reste endormi
+        m_windows.clear();
+        m_pages.clear();
+        m_opened.clear();
+        activities.resume(u"Thèse"_s);
+        QVERIFY(m_opened.isEmpty());
+        QCOMPARE(activities.asleep().size(), 1);
+
+        // Réveillée dans l'activité, elle compte de nouveau parmi ce qui est ouvert
+        QVERIFY(activities.wake(activities.asleep().first().toMap().value(u"key"_s).toString()));
+        QCOMPARE(m_opened, QStringList { u"https://doc.qt.io/"_s });
+        const auto after = activities.activities().first().items;
+        QVERIFY(std::none_of(after.cbegin(), after.cend(), [](const Activities::Item &item) { return item.hibernated; }));
+        QCOMPARE(after.last().url, u"https://doc.qt.io/"_s);
     }
 
     void coreRequests()

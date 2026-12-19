@@ -19,13 +19,13 @@ Lu : `apps/install/nashi-install-run`, `installer.cpp`, `packaging/iso/*`,
 | Sujet | Constat |
 |---|---|
 | Disque | Efface un **disque entier** (EFI 1 Gio + ext4). Pas de double démarrage, pas de choix de partition. Disque minimum 20 Go. |
-| Démarrage | **UEFI seulement** : l'installateur échoue avec `notuefi` en BIOS, alors que l'ISO propose un mode BIOS (`bios.syslinux`). |
+| Démarrage | **UEFI seulement**. En BIOS, l'ISO démarre mais l'installateur s'arrête avec un message clair (`notuefi`, traduit dans `Main.qml`). Ce n'est pas un bogue : choix assumé, à documenter. |
 | Chargeur | systemd-boot ; une entrée Nashi et une de secours. Aucun autre système détecté dans le menu. |
 | Chiffrement | **Aucun** (pas de LUKS). |
 | Secure Boot | **Non géré** (README : « Secure Boot must be off »). |
 | Sauvegarde et retour arrière | Aucun instantané (retiré le 18 déc., choix assumé : ext4 simple). |
 | Swap | **Confirmé absent** : ni partition, ni fichier, ni zram dans le script. |
-| Microcode | **Bogue confirmé** : `amd-ucode` et `intel-ucode` sont dans l'ISO, mais les entrées de démarrage (`nashi.conf`, lignes ~455 et ~459) n'ont que `initramfs-linux*.img`, sans `initrd /amd-ucode.img` ni `/intel-ucode.img`. Les correctifs du processeur ne sont pas chargés. |
+| Microcode | **Fausse alerte (corrigé le 2026-12-19)** : je l'avais noté comme bogue. L'initramfs embarque le microcode par le hook `microcode` de mkinitcpio (réglage par défaut d'Arch). L'installateur vérifie maintenant que ce hook est actif et ajoute `initrd /*-ucode.img` aux entrées sinon. À confirmer par un vrai démarrage : `dmesg \| grep microcode`. |
 | Hors ligne | Oui : copie du système live (`airootfs.sfs`), sans Internet. Bon point. |
 | Journal et erreurs | Bon : étapes, progression, codes d'erreur, `--dry-run`, vérifications avant d'effacer. |
 | Essai | Testé sur 2 machines (portable + PC principal). Aucun essai VM voulu. |
@@ -68,8 +68,8 @@ son ordinateur et arrive sur Calme sans aide.
    - Double démarrage : redimensionner / choisir une partition, laisser l'autre système dans le menu de démarrage.
    - Installation `minimal` finie et essayée.
    - Chiffrement LUKS (au moins en option).
-   - Mode BIOS ou message clair qu'il n'est pas géré (et retirer `bios.syslinux` de l'ISO s'il ne l'est pas).
-   - Swap (zram par défaut) et microcode ajouté aux entrées de démarrage (bogue confirmé).
+   - Mode BIOS : géré par un message clair pour l'instant ; à décider (le gérer, ou le dire sur la page de téléchargement).
+   - Swap (zram par défaut) (zram ajouté le 2026-12-19).
 2. **Matériel.**
    - NVIDIA : choisir une politique (paquet `nvidia-open`, détecté à l'installation, ou documenté « non géré »).
    - Essais sur au moins 5 machines : Intel, AMD, NVIDIA, portable, tour, Wi-Fi.
@@ -111,7 +111,38 @@ reprendre après le palier 1, sauf Spatial phase 4 si l'on veut que l'argument p
 
 1. Trancher les décisions ouvertes : source des traductions, langue d'Airi, Weblate, NVIDIA, LUKS dans le palier 1.
 2. Vérifier le nom et le domaine.
-3. Corriger ce qui est un bogue plutôt qu'une absence : microcode absent des entrées de démarrage (confirmé), `bios.syslinux` incohérent avec l'installateur.
+3. Corriger ce qui est un bogue plutôt qu'une absence : (microcode : fausse alerte, voir plus haut) ; `bios.syslinux` incohérent avec l'installateur.
 4. Regénérer l'ISO et la publier (même en alpha privée) avec somme de contrôle.
 5. Plan d'essai matériel sur 5 machines (qui prête quoi).
 6. Chantier installateur : double démarrage et LUKS.
+
+## Intégration d'archnashi (2026-12-19)
+
+Le script `~/Downloads/archnashi` (post-installation d'Arch avec Plasma) a servi de liste
+de contrôle. Repris dans Nashi :
+
+| archnashi | Dans Nashi |
+|---|---|
+| Couleur, listes détaillées, téléchargements parallèles, multilib | `configure_pacman` (multilib était déjà là) |
+| `MAKEFLAGS=-j$(nproc)` | `/etc/makepkg.conf.d/99-nashi.conf` |
+| Microcode AMD/Intel | paquets déjà dans l'ISO ; chargement vérifié à l'installation |
+| PipeWire (jack, alsa-plugins, ucm-conf, sof-firmware) | ISO : `pipewire-jack`, `alsa-plugins`, `alsa-ucm-conf` ajoutés |
+| GStreamer + codecs (`gst-libav`, `gst-plugin-va`…) | ISO |
+| `fwupd`, `power-profiles-daemon`, portails GTK, `fastfetch` | ISO |
+| Hunspell en/fr, `7zip`, `unrar`, `fuse3`, `bash-completion` | ISO |
+| Polices (`ttf-dejavu`, `ttf-liberation`) | ISO ; `noto-fonts` déjà là ; CJK et Nerd Font : au chantier multilingue |
+| `paccache.timer` | activé à l'installation |
+| `reflector.timer` | **non repris** : il réécrit la liste de miroirs, à configurer avec soin |
+| `ufw` + `earlyoom` | ISO ; `ufw` activé (entrant refusé), `earlyoom` activé |
+| `vm.swappiness=10` | **remplacé** par zram + `vm.swappiness=180` (sans swap disque, 10 n'a pas de sens) |
+| `fstrim.timer` | activé (absent d'archnashi) |
+| Pilotes AMD / Intel (Mesa, Vulkan) | déjà dans l'ISO (`mesa`, `vulkan-radeon`, `vulkan-intel`), pas de détection nécessaire ; `vulkan-icd-loader` et `vulkan-mesa-layers` ajoutés |
+| NVIDIA | manuel dans archnashi, **non géré** ici non plus (palier 1 : décider) |
+| `yay` (AUR) | **non repris** : compilé depuis l'AUR, impossible hors ligne ; à proposer plus tard (centre de logiciels) |
+| Apps KDE (konsole, kate, dolphin…) | **volontairement non reprises** : Nashi a les siennes |
+| Pack « courant » (LibreOffice, Discord, VLC…), jeux (Steam, Lutris, Wine…), développement | **non repris dans l'ISO** (poids, choix de l'utilisateur) : candidats au centre de logiciels ou à des « extras » installables depuis la ligne |
+| `snapper` | écarté (Nashi reste en ext4 simple, décision du 18 déc.) |
+| `GTK_USE_PORTAL=1` | non repris : `kit/gtktheme` et la session gèrent les portails ; à vérifier sur une vraie session |
+
+Rien de ceci n'est encore essayé sur une vraie installation : il faut regénérer l'ISO
+(`packaging/build-iso.sh`) et installer sur le portable.

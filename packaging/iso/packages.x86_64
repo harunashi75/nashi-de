@@ -61,6 +61,38 @@ accountsservice
 pacman-contrib
 ttf-ubuntu-font-family
 
+# Complété d'après archnashi (post-installation d'Arch) : audio (JACK, UCM,
+# plugins), GStreamer et ses codecs, portails GTK, firmware (fwupd), profils
+# d'énergie, correcteurs orthographiques, archives, polices usuelles, zram,
+# pare-feu et earlyoom. Les réglages sont dans nashi-install-run.
+pipewire-jack
+alsa-plugins
+alsa-ucm-conf
+gstreamer
+gst-plugins-base
+gst-plugins-good
+gst-plugins-bad
+gst-plugin-pipewire
+gst-plugin-va
+gst-libav
+xdg-desktop-portal-gtk
+fwupd
+power-profiles-daemon
+hunspell-en_us
+hunspell-fr-comprehensive
+7zip
+unrar
+fuse3
+bash-completion
+ttf-dejavu
+ttf-liberation
+vulkan-icd-loader
+vulkan-mesa-layers
+zram-generator
+ufw
+earlyoom
+fastfetch
+
 # Son, graphisme, polices, connexion
 pipewire
 pipewire-alsa

@@ -330,6 +330,11 @@ configure_pacman() {
     in_target pacman-key --populate archlinux nashi
     # Commenté dans le pacman.conf d'Arch
     run sed -i '/^#\[multilib\]$/,/^#Include/ s/^#//' "$TARGET/etc/pacman.conf"
+    # Comme archnashi : couleur, listes détaillées, téléchargements parallèles
+    run sed -i -e 's/^#Color$/Color/' -e 's/^#VerbosePkgLists$/VerbosePkgLists/' \
+        -e 's/^#\(ParallelDownloads.*\)/\1/' "$TARGET/etc/pacman.conf"
+    # Compilation multithread (AUR, paquets locaux), sans toucher makepkg.conf
+    write "$TARGET/etc/makepkg.conf.d/99-nashi.conf" 'MAKEFLAGS="-j$(nproc)"'
     if (( dry_run )); then
         log "(essai) ajouter [nashi] à $TARGET/etc/pacman.conf"
     elif ! grep -q '^\[nashi\]' "$TARGET/etc/pacman.conf"; then
@@ -391,6 +396,20 @@ XKBVARIANT=$variant"
     # Services : réseau, Bluetooth, impression ; l'écran de
     # connexion (nashi-login) l'est déjà dans l'image
     in_target systemctl enable NetworkManager.service bluetooth.service cups.service systemd-timesyncd.service
+    # Entretien : disque SSD, cache de pacman, mémoire saturée (earlyoom)
+    in_target systemctl enable fstrim.timer paccache.timer earlyoom.service
+
+    # Mémoire : zram (swap compressé en RAM), sans partition de swap
+    write "$TARGET/etc/systemd/zram-generator.conf" "[zram0]
+zram-size = min(ram / 2, 4096)
+compression-algorithm = zstd"
+    write "$TARGET/etc/sysctl.d/99-nashi-zram.conf" "vm.swappiness = 180
+vm.page-cluster = 0"
+
+    # Pare-feu : tout entrant refusé (valeur par défaut d'ufw), sortant libre.
+    # ufw enable ne marche pas dans un chroot : on écrit son état à la main.
+    run sed -i 's/^ENABLED=.*/ENABLED=yes/' "$TARGET/etc/ufw/ufw.conf"
+    in_target systemctl enable ufw.service
 }
 
 create_user() {
@@ -444,6 +463,26 @@ install_boot() {
     in_target mkinitcpio -P
     in_target bootctl install --esp-path=/boot
 
+    # Écran de démarrage Nashi, si l'image contient Plymouth
+    if (( dry_run )) || [[ -x $TARGET/usr/bin/plymouthd ]]; then
+        in_target nashi-boot-splash enable
+    fi
+
+    # Microcode du processeur : l'initramfs l'embarque si le hook
+    # « microcode » de mkinitcpio est actif (réglage par défaut d'Arch).
+    # Sinon, le chargeur le donne au noyau avant l'initramfs.
+    local ucode=""
+    if (( ! dry_run )) && ! grep -qsE '^[[:space:]]*HOOKS=.*\bmicrocode\b' \
+            "$TARGET/etc/mkinitcpio.conf" "$TARGET"/etc/mkinitcpio.conf.d/*.conf; then
+        log "hook microcode absent de mkinitcpio : microcode chargé par le chargeur"
+        local image
+        for image in intel-ucode amd-ucode; do
+            if [[ -f $TARGET/boot/$image.img ]]; then
+                ucode+="initrd  /$image.img"$'\n'
+            fi
+        done
+    fi
+
     local uuid=dummy
     (( dry_run )) || uuid=$(blkid -s UUID -o value "$(partition 2)")
     write "$TARGET/boot/loader/loader.conf" "default nashi.conf
@@ -452,17 +491,12 @@ console-mode max
 editor no"
     write "$TARGET/boot/loader/entries/nashi.conf" "title   Nashi OS
 linux   /vmlinuz-linux
-initrd  /initramfs-linux.img
+${ucode}initrd  /initramfs-linux.img
 options root=UUID=$uuid rw quiet"
     write "$TARGET/boot/loader/entries/nashi-fallback.conf" "title   Nashi OS (secours)
 linux   /vmlinuz-linux
-initrd  /initramfs-linux-fallback.img
+${ucode}initrd  /initramfs-linux-fallback.img
 options root=UUID=$uuid rw"
-
-    # Écran de démarrage Nashi, si l'image contient Plymouth
-    if (( dry_run )) || [[ -x $TARGET/usr/bin/plymouthd ]]; then
-        in_target nashi-boot-splash enable
-    fi
 }
 
 # Écrit un fichier de la cible (dossiers créés au besoin)

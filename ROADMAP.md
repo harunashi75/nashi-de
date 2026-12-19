@@ -38,10 +38,6 @@ installable sur une Arch ordinaire.
 
 Elle contient les changements d'archnashi (zram, ufw, earlyoom, timers, codecs…).
 
-- [ ] **A2 [T] · S** Après installation, vérifier : `zramctl` (zram actif),
-      `sudo ufw status` (actif), `systemctl is-enabled fstrim.timer paccache.timer
-      earlyoom`, `grep -E '^(Color|ParallelDownloads|VerbosePkgLists)' /etc/pacman.conf`,
-      `cat /etc/makepkg.conf.d/99-nashi.conf`, `dmesg | grep -i microcode`.
 - [ ] **A3 [T] · S** Son (PipeWire + JACK), vidéo (codecs GStreamer), Bluetooth, Wi-Fi,
       impression, `fwupdmgr get-devices`, `powerprofilesctl`.
 - [ ] **A4 [T] · S** Ufw : vérifier que ça ne gêne ni le Torrent (connexions entrantes),

@@ -256,8 +256,11 @@ private slots:
         choices.insert(u"mode"_s, u"partition"_s);
         choices.insert(u"partition"_s, u"/dev/nvme0n1p5"_s);
         choices.insert(u"encrypt"_s, true);
+        choices.insert(u"passphrase"_s, u"phrase tres secrete"_s);
         const QByteArray shared = InstallLogic::configText(choices, u"$y$hash"_s);
         QVERIFY(shared.contains("MODE=partition\nPARTITION=/dev/nvme0n1p5\nENCRYPT=1\n"));
+        // La phrase secrète passe par l'entrée standard, jamais par ce fichier
+        QVERIFY(!shared.contains("tres secrete"));
 
         // Une ligne de plus glissée dans un nom : refusé
         choices.insert(u"fullName"_s, u"Haru\nDISK=/dev/sda"_s);

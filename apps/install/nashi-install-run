@@ -556,18 +556,7 @@ XKBVARIANT=$variant"
     # Racine chiffrée : le crochet qui la déchiffre, juste avant
     # « filesystems » (sd-encrypt avec l'initramfs systemd, sinon encrypt)
     if [[ ${config[ENCRYPT]} == 1 ]]; then
-        write "$TARGET/etc/mkinitcpio.conf.d/nashi-encrypt.conf" '# Écrit par nashi-install-run : déchiffrer la racine au démarrage
-if [[ " ${HOOKS[*]} " != *" sd-encrypt "* && " ${HOOKS[*]} " != *" encrypt "* ]]; then
-    nashi_crypt=encrypt
-    [[ " ${HOOKS[*]} " == *" systemd "* ]] && nashi_crypt=sd-encrypt
-    nashi_hooks=()
-    for nashi_hook in "${HOOKS[@]}"; do
-        [[ $nashi_hook == filesystems ]] && nashi_hooks+=("$nashi_crypt")
-        nashi_hooks+=("$nashi_hook")
-    done
-    HOOKS=("${nashi_hooks[@]}")
-    unset nashi_hooks nashi_hook nashi_crypt
-fi'
+        write "$TARGET/etc/mkinitcpio.conf.d/nashi-encrypt.conf" "$(encrypt_hook_conf)"
     fi
 
     # Services : réseau, Bluetooth, impression ; l'écran de
@@ -690,6 +679,25 @@ options $root_options rw"
     if (( dry_run )) || [[ -x $TARGET/usr/bin/plymouthd ]]; then
         in_target nashi-boot-splash enable
     fi
+}
+
+# Fichier de mkinitcpio.conf.d (du bash, lu par mkinitcpio) : le crochet qui
+# déchiffre la racine, juste avant « filesystems »
+encrypt_hook_conf() {
+    cat <<'CONF'
+# Écrit par nashi-install-run : déchiffrer la racine au démarrage
+if [[ " ${HOOKS[*]} " != *" sd-encrypt "* && " ${HOOKS[*]} " != *" encrypt "* ]]; then
+    nashi_crypt=encrypt
+    [[ " ${HOOKS[*]} " == *" systemd "* ]] && nashi_crypt=sd-encrypt
+    nashi_hooks=()
+    for nashi_hook in "${HOOKS[@]}"; do
+        [[ $nashi_hook == filesystems ]] && nashi_hooks+=("$nashi_crypt")
+        nashi_hooks+=("$nashi_hook")
+    done
+    HOOKS=("${nashi_hooks[@]}")
+    unset nashi_hooks nashi_hook nashi_crypt
+fi
+CONF
 }
 
 # Où est la racine, pour le noyau

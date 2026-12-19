@@ -6,6 +6,11 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Encrypted install.** The disk step has an "encrypt the system" switch:
+  the root partition becomes LUKS2 and its passphrase, typed twice, is asked
+  at every startup. The passphrase reaches the installer through its standard
+  input and is never written to the configuration file.
+
 - **Install next to another system.** On a GPT disk, the installer now offers
   the free space (the default when there are 21 GB), one partition to replace,
   or the whole disk. The other system's EFI partition is kept and Windows

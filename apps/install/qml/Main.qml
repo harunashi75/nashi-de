@@ -38,6 +38,10 @@ NWindow {
     // ou « partition » (à la place de celle-ci)
     property string mode: "disk"
     property string partition: ""
+    // Chiffrement de la partition du système : une phrase secrète au démarrage
+    property bool encrypt: false
+    property string passphrase: ""
+    property string passphraseConfirmation: ""
     property string fullName: ""
     property string username: ""
     property bool usernameEdited: false
@@ -129,6 +133,8 @@ NWindow {
     readonly property string usernameProblem: Installer.usernameProblem(username)
     readonly property string hostnameProblem: Installer.hostnameProblem(hostname)
     readonly property bool passwordsMatch: password !== "" && password === confirmation
+    readonly property bool passphraseReady: !encrypt
+        || (passphrase !== "" && passphrase === passphraseConfirmation)
 
     readonly property bool canContinue: {
         switch (step) {
@@ -138,6 +144,7 @@ NWindow {
         case 3: return !!selectedDisk && selectedDisk.usable
                     && (mode === "disk" || (mode === "free" && selectedDisk.freeUsable)
                         || (mode === "partition" && !!selectedPartition && selectedPartition.usable))
+                    && passphraseReady
         case 4: return usernameProblem === "" && hostnameProblem === "" && passwordsMatch
         default: return true
         }
@@ -228,6 +235,8 @@ NWindow {
             disk: window.disk,
             mode: window.mode,
             partition: window.mode === "partition" ? window.partition : "",
+            encrypt: window.encrypt,
+            passphrase: window.encrypt ? window.passphrase : "",
             hostname: window.hostname,
             username: window.username,
             fullName: window.fullName,
@@ -684,6 +693,80 @@ NWindow {
                     }
                 }
 
+                // Chiffrer : une phrase secrète, demandée à chaque démarrage
+                RowLayout {
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.topMargin: 16
+                    visible: !!window.selectedDisk && window.selectedDisk.usable
+                    spacing: 14
+
+                    Text {
+                        text: qsTr("chiffrer le système")
+                        color: Theme.mutedTextColor
+                        font.pixelSize: 14
+                    }
+                    NSwitch {
+                        checked: window.encrypt
+                        Accessible.name: qsTr("Chiffrer le système")
+                        onToggled: value => window.encrypt = value
+                    }
+                }
+
+                GridLayout {
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.topMargin: 4
+                    visible: window.encrypt && !!window.selectedDisk && window.selectedDisk.usable
+                    columns: 2
+                    columnSpacing: 22
+                    rowSpacing: 4
+
+                    Text {
+                        Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                        text: qsTr("phrase secrète")
+                        color: Theme.subtleTextColor
+                        font.pixelSize: 13
+                    }
+                    NTextField {
+                        Layout.preferredWidth: 280
+                        echoMode: TextInput.Password
+                        text: window.passphrase
+                        Accessible.name: qsTr("Phrase secrète du chiffrement")
+                        onTextEdited: window.passphrase = text
+                        onActiveFocusChanged: window.secretTyping = activeFocus
+                    }
+                    Text {
+                        Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                        text: qsTr("encore")
+                        color: Theme.subtleTextColor
+                        font.pixelSize: 13
+                    }
+                    NTextField {
+                        Layout.preferredWidth: 280
+                        echoMode: TextInput.Password
+                        text: window.passphraseConfirmation
+                        Accessible.name: qsTr("Confirmer la phrase secrète")
+                        onTextEdited: window.passphraseConfirmation = text
+                        onActiveFocusChanged: window.secretTyping = activeFocus
+                    }
+                }
+
+                Text {
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.topMargin: 4
+                    Layout.maximumWidth: 460
+                    visible: window.encrypt && !!window.selectedDisk && window.selectedDisk.usable
+                    horizontalAlignment: Text.AlignHCenter
+                    wrapMode: Text.WordWrap
+                    text: window.passphraseConfirmation !== "" && window.passphrase !== window.passphraseConfirmation
+                        ? qsTr("Les deux phrases sont différentes.")
+                        : window.passphrase !== "" && window.passphrase.length < 8
+                            ? qsTr("Courte : 8 caractères ou plus la rendent difficile à deviner.")
+                            : qsTr("Demandée à chaque démarrage, avant tout le reste. Perdue, tes fichiers le sont aussi : je ne peux pas la retrouver.")
+                    color: window.passphraseConfirmation !== "" && window.passphrase !== window.passphraseConfirmation
+                        ? Theme.dangerColor : Theme.subtleTextColor
+                    font.pixelSize: 12
+                }
+
                 Text {
                     Layout.alignment: Qt.AlignHCenter
                     Layout.topMargin: 4
@@ -898,6 +981,8 @@ NWindow {
                     Value { text: window.diskLabel(window.selectedDisk) }
                     Name { text: qsTr("place") }
                     Value { text: window.placeLabel() }
+                    Name { text: qsTr("chiffrement") }
+                    Value { text: window.encrypt ? qsTr("oui · phrase secrète au démarrage") : qsTr("non") }
                 }
 
                 Text {

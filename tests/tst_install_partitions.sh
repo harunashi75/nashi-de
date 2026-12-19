@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Partitionnement de nashi-install-run à côté d'un autre système, sur des
 # fichiers image (sgdisk sait les lire sans root). Rien n'est monté ni
-# formaté : seule la table de partitions est vérifiée.
+# formaté : seule la table de partitions est vérifiée. Puis le crochet de
+# mkinitcpio qui déchiffre la racine.
 #
 #   tst_install_partitions.sh <nashi-install-run>
 #
@@ -139,6 +140,36 @@ if grep -q "^error nospace" <<<"$out" && [[ $(table "$image") == "$before" ]]; t
     ok "partition trop petite : refusée, rien n'est supprimé"
 else
     ko "partition trop petite : $out"; table "$image"
+fi
+
+# 6. Chiffrement : le crochet qui déchiffre, avant « filesystems »
+hooks_after() {
+    (
+        # shellcheck source=/dev/null
+        source "$script"
+        trap - EXIT
+        HOOKS=("$@")
+        eval "$(encrypt_hook_conf)"
+        echo "${HOOKS[*]}"
+    )
+}
+got=$(hooks_after base systemd autodetect microcode modconf kms keyboard sd-vconsole block filesystems fsck)
+if [[ $got == "base systemd autodetect microcode modconf kms keyboard sd-vconsole block sd-encrypt filesystems fsck" ]]; then
+    ok "chiffrement : sd-encrypt avec l'initramfs systemd"
+else
+    ko "chiffrement (systemd) : $got"
+fi
+got=$(hooks_after base udev autodetect microcode modconf kms keyboard keymap consolefont block filesystems fsck)
+if [[ $got == "base udev autodetect microcode modconf kms keyboard keymap consolefont block encrypt filesystems fsck" ]]; then
+    ok "chiffrement : encrypt avec l'initramfs busybox"
+else
+    ko "chiffrement (busybox) : $got"
+fi
+got=$(hooks_after base systemd block sd-encrypt filesystems)
+if [[ $got == "base systemd block sd-encrypt filesystems" ]]; then
+    ok "chiffrement : pas de second crochet s'il y est déjà"
+else
+    ko "chiffrement (déjà là) : $got"
 fi
 
 exit $(( failures > 0 ))

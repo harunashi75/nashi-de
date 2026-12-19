@@ -247,6 +247,13 @@ void Installer::start(const QVariantMap &choices)
     m_errorDetail.clear();
     m_pending.clear();
 
+    if (choices.value(u"encrypt"_s).toBool()
+        && (choices.value(u"passphrase"_s).toString().isEmpty()
+            || choices.value(u"passphrase"_s).toString().contains(u'\n'))) {
+        fail(u"config"_s);
+        return;
+    }
+
     const QString hash = Nashi::hashPassword(choices.value(u"password"_s).toString());
     if (hash.isEmpty()) {
         fail(u"password"_s);
@@ -285,6 +292,16 @@ void Installer::start(const QVariantMap &choices)
             return;
         }
         emit stateChanged();
+    });
+
+    // La phrase secrète du chiffrement passe par l'entrée standard : jamais
+    // dans le fichier de réglages ni sur la ligne de commande
+    const QByteArray passphrase = choices.value(u"encrypt"_s).toBool()
+        ? choices.value(u"passphrase"_s).toString().toUtf8() : QByteArray();
+    connect(m_process, &QProcess::started, this, [this, passphrase] {
+        if (!passphrase.isEmpty())
+            m_process->write(passphrase + '\n');
+        m_process->closeWriteChannel();
     });
 
     m_running = true;

@@ -57,8 +57,14 @@ Elle contient les changements d'archnashi (zram, ufw, earlyoom, timers, codecs�
       Reste : **redimensionner** une partition (Windows : la réduire d'abord depuis
       « Gestion des disques ») ; l'horloge de Windows (heure locale) contre l'UTC de
       Linux.
-- [ ] **B1.2 · M** **Chiffrement du disque (LUKS)** en option, avec la phrase de passe
-      demandée au démarrage.
+- [~] **B1.2 [T] · M** **Chiffrement du disque (LUKS)** : fait le 2026-12-19, à essayer sur
+      le portable. Interrupteur « chiffrer le système » à l'étape disque, phrase secrète
+      tapée deux fois ; la racine est en LUKS2 (`/boot` reste en clair), la phrase passe
+      par l'entrée standard, jamais par la config. Le crochet `sd-encrypt` (ou `encrypt`)
+      est ajouté avant `filesystems` par `/etc/mkinitcpio.conf.d/nashi-encrypt.conf`, et
+      l'entrée de démarrage reçoit `rd.luks.name=` (ou `cryptdevice=`). Testé :
+      crochets (`tests/tst_install_partitions.sh`), phrase absente de la config.
+      Reste : vérifier sur une vraie machine que la phrase est demandée par le splash.
 - [ ] **B1.3 · M** **Installation `minimal`**, sans `plasma-workspace` : voir ce qui manque,
       puis l'essayer.
 - [ ] **B1.4 [D]** **BIOS** : le gérer, ou l'écrire sur la page de téléchargement

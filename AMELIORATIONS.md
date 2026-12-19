@@ -17,11 +17,12 @@ vivre la vision, en dernier ce qui ajoute des couches.
       des fenêtres Nashi (10 px) aux fenêtres sans décoration, pas en plein
       écran ni agrandies ; KWin 6.8 fait le découpage. Vérifié dans un KWin
       imbriqué (coins ronds avec, carrés sans et une fois agrandie). À
-      recompiler après chaque mise à jour de KWin (voir ci-dessous).
-- [ ] **Après une mise à jour d'Arch** (Qt, KDE) : voir si Nashi doit être
-      recompilé, et recompiler le dépôt `[nashi]` sans attendre un envoi.
-      L'effet `nashi-corners` est lié à la version exacte de KWin : c'est lui
-      qui l'exige le plus.
+      recompiler après chaque mise à jour de KWin : la CI le fait (ci-dessous).
+- [x] **Après une mise à jour d'Arch** (Qt, KDE) : la CI compare toutes les
+      3 heures les versions d'Arch (`packaging/built-against.sh` : KWin exact,
+      Qt mineur, libtorrent, libvterm) à celles du dépôt `[nashi]` publié
+      (`built-against.txt`), et recompile et republie seulement si l'une a
+      changé ou si `main` n'est pas publié. À vérifier au premier tour.
 - [ ] **Gros fichiers à découper** : `apps/places/qml/Main.qml` (plus de 1 500
       lignes), puis `systemcapabilities.cpp` et `AskBar.qml`.
 - [ ] **Points de friction KWin / KF6** : écrire une page (versions testées,

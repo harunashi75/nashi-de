@@ -7,9 +7,12 @@ on:
   push:
     branches: [main]
   pull_request:
-  # Chaque lundi : recompiler contre le Qt et les KDE Frameworks du moment
   schedule:
+    # Chaque lundi : recompiler contre le Qt et les KDE Frameworks du moment
     - cron: '0 6 * * 1'
+    # Toutes les 3 heures : recompiler seulement si Arch a changé une version
+    # dont Nashi dépend (packaging/built-against.sh), KWin surtout
+    - cron: '30 */3 * * *'
   workflow_dispatch:
 
 concurrency:
@@ -18,7 +21,43 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Sur la vérification des 3 heures : comparer les versions d'Arch à celles
+  # contre lesquelles le dépôt [nashi] publié a été compilé
+  check:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    outputs:
+      rebuild: ${{ steps.compare.outputs.rebuild }}
+    steps:
+      - uses: actions/checkout@v7
+        if: github.event.schedule == '30 */3 * * *'
+
+      - name: Versions
+        id: compare
+        env:
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}/releases/download/repo
+        run: |
+          if [ "${{ github.event.schedule }}" != '30 */3 * * *' ]; then
+            echo rebuild=true >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          pacman -Sy --noconfirm
+          # Le commit aussi : un envoi annulé en attente (même groupe de
+          # concurrence) ou une publication ratée est ainsi rattrapé
+          { packaging/built-against.sh --repo; echo "commit $GITHUB_SHA"; } > arch.txt
+          # Absent (premier envoi) : on recompile
+          curl -fsSL "$REPO_URL/built-against.txt" > published.txt || : > published.txt
+          if cmp -s arch.txt published.txt; then
+            echo "Rien n'a changé dans Arch : pas de recompilation."
+            echo rebuild=false >> "$GITHUB_OUTPUT"
+          else
+            diff published.txt arch.txt || true
+            echo rebuild=true >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: check
+    if: needs.check.outputs.rebuild == 'true'
     runs-on: ubuntu-latest
     container: archlinux:latest
     timeout-minutes: 60
@@ -60,6 +99,8 @@ jobs:
           ctest --test-dir build --output-on-failure --timeout 120
 
   scripts:
+    needs: check
+    if: needs.check.outputs.rebuild == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -72,6 +113,7 @@ jobs:
             bash -n "$file"
           done
           sh -n apps/greeter/nashi-greeter-session.in
+          sh -n packaging/built-against.sh
 
       - name: PKGBUILD
         run: |
@@ -134,10 +176,15 @@ jobs:
           cp -L nashi.db nashi.db.sig nashi.files nashi.files.sig upload/
           # La clé publique, pour les systèmes qui ajoutent [nashi] à la main
           cp "$GITHUB_WORKSPACE/packaging/keyring/nashi.gpg" upload/
+          # Les versions d'Arch de cette compilation (paquets installés par
+          # makepkg -s) et le commit, que la vérification des 3 heures compare
+          { "$GITHUB_WORKSPACE/packaging/built-against.sh"; echo "commit $GITHUB_SHA"; } > upload/built-against.txt
           # Les paquets d'abord, la base ensuite, les anciens en dernier
           gh release upload repo upload/*.pkg.tar.zst upload/*.pkg.tar.zst.sig upload/nashi.gpg --clobber
           gh release upload repo upload/nashi.db upload/nashi.db.sig \
             upload/nashi.files upload/nashi.files.sig --clobber
+          # En dernier : une publication ratée sera retentée au prochain tour
+          gh release upload repo upload/built-against.txt --clobber
           gh release view repo --json assets --jq '.assets[].name' |
             while read -r name; do
               [ -e "upload/$name" ] || gh release delete-asset repo "$name" --yes

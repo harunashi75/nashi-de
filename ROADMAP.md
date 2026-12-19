@@ -1,104 +1,302 @@
-# Feuille de route Nashi DE
+# Feuille de route Nashi OS
 
-Objectif : un environnement de bureau basé sur Qt 6, KDE Frameworks 6 et KWin,
-qui s'installe et fonctionne **sans le bureau Plasma**.
+Mise à jour le **2026-12-19**. C'est **la liste complète et unique** de ce qu'il reste à
+faire : chaque point a un numéro, qu'on cite dans les commits (« A2 », « B5.3 »).
 
-## Comment suivre
+**Objectif** : que Nashi OS devienne une vraie distribution, que des inconnus
+installent et utilisent (modèles : EndeavourOS, Garuda, CachyOS). Nashi DE reste
+installable sur une Arch ordinaire.
 
-- Ce fichier donne la **direction** et les **essais** à faire à l'usage.
-- Ce qu'il reste à **construire** est dans [AMELIORATIONS.md](AMELIORATIONS.md),
-  la seule liste de travail.
-- Le **bilan complet** (structure, fait, reste, ménage, risques) est dans
-  [docs/ETAT-DES-LIEUX.md](docs/ETAT-DES-LIEUX.md).
-- Ce qui est **fait** est dans le [CHANGELOG](CHANGELOG.md) et dans Git. La
-  feuille de route d'avant le ménage du 2026-12-16 (avec « Fait » et le
-  journal) : `git show e80668f:ROADMAP.md`.
-- Un essai réussi : retirer la ligne. Un essai raté reste ici, avec une note
-  sur ce qui a été observé.
+## Comment lire et suivre
 
-## Direction
+- `[ ]` à faire · `[~]` en cours · `[x]` fait (une ligne faite et validée est retirée,
+  sa trace reste dans le [CHANGELOG](CHANGELOG.md) et dans Git).
+- **Taille** : **S** (une séance), **M** (quelques séances), **L** (un gros chantier).
+- **[T]** = à essayer sur la vraie machine (fait mais pas validé).
+- **[D]** = décision à prendre avant de coder.
+- Contexte : [docs/ETAT-DES-LIEUX.md](docs/ETAT-DES-LIEUX.md) (le projet tel qu'il est),
+  [docs/VERS-UNE-DISTRO.md](docs/VERS-UNE-DISTRO.md) (l'audit et les trois paliers),
+  [ARCHITECTURE.md](ARCHITECTURE.md), [DEPENDANCES.md](DEPENDANCES.md).
+- L'ancienne liste d'améliorations est remplacée par ce fichier
+  (`git show 2a00314:AMELIORATIONS.md`).
 
-- **Calme** : un bureau minimaliste. Une ligne d'intention, des activités, de
-  la mémoire, des objets et des verbes, des contrôles éphémères.
-- **Nashi Core** : le moteur d'actions. La ligne et Airi passent par lui.
-- **Nashi Spatial** : les fenêtres deviennent des surfaces que le bureau
-  dispose seul (Focus, Coexistence, Dormant, puis Hibernation). Toujours un
-  mode traditionnel (Réglages › Fenêtres).
-- **Airi** : l'IA compagnon de Nashi, voix et présence. Aucune IA distante
-  obligatoire.
-- **Surfaces** : Lieux retrouve, le Lecteur consulte, l'Atelier crée. On y
-  arrive par la ligne, pas par une icône.
+## Vue d'ensemble
 
-## Par où commencer
+| Étape | But | Critère de sortie |
+|---|---|---|
+| **A** | Valider l'ISO du 19 déc. | L'installation tient sur le portable |
+| **B** | **Palier 1** : installable par un inconnu (alpha publique) | Quelqu'un d'autre installe sans aide |
+| **C** | **Palier 2** : utilisable au quotidien (bêta) | Une semaine d'usage sans retour au terminal |
+| **D** | **Palier 3** : 1.0 | Versions datées, doc complète, contributeurs |
+| **E** | La vision (Airi, voix, surfaces) | Après le palier 1, au rythme voulu |
+| **F** | Ménage et dette | En continu |
+| **G** | Essais **[T]** | À chaque session sur la machine |
 
-1. Une semaine d'usage réel, en notant chaque retour ici.
-2. Les essais ci-dessous, puis la fiabilité (voir AMELIORATIONS.md, section 1).
+---
 
-## Essais à faire
+## A. Valider l'ISO du 19 décembre (tout de suite)
 
-Repères : **[T]** à essayer (peut-être déjà fonctionnel).
+Elle contient les changements d'archnashi (zram, ufw, earlyoom, timers, codecs…).
+
+- [ ] **A1 [T] · S** Démarrer le live (UEFI) et installer sur le portable.
+- [ ] **A2 [T] · S** Après installation, vérifier : `zramctl` (zram actif),
+      `sudo ufw status` (actif), `systemctl is-enabled fstrim.timer paccache.timer
+      earlyoom`, `grep -E '^(Color|ParallelDownloads|VerbosePkgLists)' /etc/pacman.conf`,
+      `cat /etc/makepkg.conf.d/99-nashi.conf`, `dmesg | grep -i microcode`.
+- [ ] **A3 [T] · S** Son (PipeWire + JACK), vidéo (codecs GStreamer), Bluetooth, Wi-Fi,
+      impression, `fwupdmgr get-devices`, `powerprofilesctl`.
+- [ ] **A4 [T] · S** Ufw : vérifier que ça ne gêne ni le Torrent (connexions entrantes),
+      ni le partage SMB/SFTP de Lieux, ni Discord/Steam. Ouvrir ce qu'il faut.
+- [ ] **A5 · S** Retirer l'ancienne ISO du 12 déc. de `packaging/out/iso` (1,8 Go).
+- [ ] **A6 · S** Pousser les commits locaux (`git push`) et vérifier la CI.
+
+## B. Palier 1 : installable par un inconnu
+
+### B1. Installateur
+
+- [ ] **B1.1 · L** **Double démarrage** : choisir une partition ou redimensionner,
+      laisser l'autre système dans le menu de systemd-boot. *Aujourd'hui : disque entier.*
+- [ ] **B1.2 · M** **Chiffrement du disque (LUKS)** en option, avec la phrase de passe
+      demandée au démarrage.
+- [ ] **B1.3 · M** **Installation `minimal`**, sans `plasma-workspace` : voir ce qui manque,
+      puis l'essayer.
+- [ ] **B1.4 [D]** **BIOS** : le gérer, ou l'écrire sur la page de téléchargement
+      (aujourd'hui : message clair `notuefi`).
+- [ ] **B1.5 [D]** **NVIDIA** : politique (détection + `nvidia-open` à l'installation, ou
+      « non géré » dit noir sur blanc).
+- [ ] **B1.6 · M** **Choix du disque et des partitions** plus fin (garder `/home`,
+      choisir le système de fichiers ? ext4 reste le défaut).
+- [ ] **B1.7 · S** « Changer d'utilisateur » : greetd n'ouvre pas de seconde session ;
+      à revoir avec Nashi Login Manager.
+
+### B2. Matériel
+
+- [ ] **B2.1 [T] · L** Essais sur **5 machines** au moins : Intel, AMD, NVIDIA, portable,
+      tour, Wi-Fi (faire la liste de qui prête quoi).
+- [ ] **B2.2 · M** Un tableau « matériel testé » dans le README (machine, ce qui marche).
+- [ ] **B2.3 [T] · S** Écrans HiDPI, deux écrans, veille et réveil, batterie.
+
+### B3. Distribution
+
+- [ ] **B3.1 · M** **Publier l'ISO** en release GitHub avec somme SHA256 et signature
+      (clé de `~/.local/share/nashi-signing`).
+- [ ] **B3.2 · M** La **CI construit l'ISO** (au moins à chaque version).
+- [ ] **B3.3 · M** **Canal `testing`** du dépôt `[nashi]` avant `stable` (un paquet ne
+      va aux utilisateurs qu'après un essai).
+- [ ] **B3.4 · S** Rythme : **une ISO datée par trimestre** au début.
+- [ ] **B3.5 · S** Retirer « There is no download yet » du README quand c'est prêt.
+
+### B4. Visage public
+
+- [ ] **B4.1 [D] · S** **Nom** : vérifier « Nashi OS » (marque, collisions, domaine) et
+      réserver le domaine.
+- [ ] **B4.2 · M** **Page web** (GitHub Pages au début) : captures, téléchargement,
+      installation.
+- [ ] **B4.3 · M** **Guide d'installation** et FAQ (UEFI, Secure Boot, clé USB, dépannage).
+- [ ] **B4.4 · S** Modèles de signalement de bogue, `CONTRIBUTING.md`, code de conduite.
+- [ ] **B4.5 · S** Un endroit pour parler (Discord, forum ou Matrix).
+- [ ] **B4.6 [D]** Politique des paquets non libres (firmware, codecs, NVIDIA).
+
+### B5. Multilingue (version réduite pour le palier 1)
+
+Base : `design/nashi-os-multilangues.pdf`, corrigé après la lecture du code.
+
+- [ ] **B5.1 [D]** Langue **source** du code : rester sur le **français** (recommandé,
+      zéro travail) ou passer à l'anglais (≈ 2 900 chaînes à réécrire).
+- [ ] **B5.2 [D]** **Langue d'Airi** séparée de celle de l'interface, ou une seule au début.
+- [ ] **B5.3 [D]** **Weblate** (service externe) ou `.ts` dans git et pull requests (recommandé).
+- [ ] **B5.4 · M** **Mécanique de langue** : un réglage `language` dans Core (distinct de
+      `LANG`), propagé aux apps par D-Bus, rechargement à chaud (`reloadTranslations`
+      existe déjà pour l'installateur, plus `QQmlEngine::retranslate()`).
+- [ ] **B5.5 · M** **Journal** : stocker un identifiant + paramètres au lieu du texte
+      traduit (`what`, `why` dans `journal.json`), lecture compatible des anciens fichiers.
+      Même chose pour les noms d'activités par défaut (« Activité du … »).
+- [ ] **B5.6 · L** **Airi** : un dictionnaire par langue (`apps/airi/intents/<code>.json`),
+      réponses et voix comprises ; marquer les langues « interface seulement ».
+- [ ] **B5.7 · L** **Langues** du palier 1 : espagnol, allemand, italien, portugais,
+      puis japonais, chinois… (14 visées, 5 ou 6 d'abord). Relecture humaine à chaque fois.
+- [ ] **B5.8 · M** **Polices** : `noto-fonts-cjk` (≈ 100 Mo), `noto-fonts-extra`, Nerd Font.
+- [ ] **B5.9 · M** **Installateur** : la langue dès le démarrage du live, polices et
+      méthodes de saisie installées selon la langue, préférences transmises.
+- [ ] **B5.10 · M** **Tests** : traductions manquantes, `%1` cohérents, pluriels, textes
+      longs, repli sur l'anglais, hors ligne (dans Qt Test et la CI).
+- [ ] **B5.11 · S** Retirer « Nashi Pulse » de la liste du PDF (il n'existe plus).
+
+### B6. Fiabilité avant d'ouvrir au public
+
+- [ ] **B6.1 · S** **Test `appcontrols`** en échec (`tests/tst_appcontrols.cpp` lignes 48
+      et 82) : recompiler `build/` et trancher entre environnement et vrai bogue.
+- [ ] **B6.2 · L** **Nashi Spatial phase 4** : hibernation et restauration des activités.
+      Sans elle, Spatial perd de son intérêt.
+- [ ] **B6.3 · M** **Page « points de friction KWin / KF6 »** : versions testées, API non
+      publiques utilisées, ce qui casserait.
+- [ ] **B6.4 [T] · M** Après une mise à jour d'Arch : la CI doit recompiler et publier
+      (à vérifier au premier tour réel).
+- [ ] **B6.5 [T] · M** Essai d'une mise à jour réelle sur une installation (Réglages ›
+      Mises à jour, `pacman -Syu`, retour de session).
+
+---
+
+## C. Palier 2 : utilisable au quotidien
+
+- [ ] **C1 · L** **Centre de logiciels** : Flatpak d'abord, dans l'esprit de Calme
+      (« installe Firefox » par la ligne). Candidat aussi pour l'AUR et des « extras »
+      (LibreOffice, VLC, Steam, outils de dev).
+- [ ] **C2 · M** **Pilotes graphiques** détectés à l'installation (NVIDIA selon B1.5).
+- [ ] **C3 · L** **Secure Boot** (shim ou clés propres).
+- [ ] **C4 · M** **Retour arrière d'une mise à jour qui casse** (sans instantanés : cache
+      de paquets, `downgrade`, avertissement avant une mise à jour risquée).
+- [ ] **C5 [T] · M** **Accessibilité** : essai réel avec Orca ; clavier seul partout.
+- [ ] **C6 · L** **RTL** (arabe, hébreu) : `LayoutMirroring` dans NashiKit, puis chaque
+      écran de Calme. *Aujourd'hui : un seul `layoutDirection` dans tout le code.*
+- [ ] **C7 · M** **Paquets de langue** `nashi-lang-<code>` : charger les `.qm` depuis
+      `/usr/share/nashi/i18n/` au lieu de les embarquer, anglais embarqué en secours.
+- [ ] **C8 · M** **Langues** suivantes (au rythme des relecteurs) ; « langue et région »
+      comme surface éphémère de la ligne.
+- [ ] **C9 · S** `reflector.timer` : liste de miroirs automatique, configurée avec soin.
+- [ ] **C10 · M** **Agenda CalDAV**.
+- [ ] **C11 [D] · S** Les **notes dans l'Atelier ?** (Nashi Note reste à part pour l'instant ;
+      décider s'il devient le troisième point de départ).
+- [ ] **C12 · M** Méthodes de saisie internationales : fcitx5 par défaut, installation
+      selon la langue ; vérifier avec XWayland.
+
+## D. Palier 3 : 1.0
+
+- [ ] **D1 · M** Documentation complète (utilisateur, contributeur, architecture à jour).
+- [ ] **D2 · M** Politique de sécurité active (`SECURITY.md` existe) et processus de
+      correctifs.
+- [ ] **D3 · L** Quelques contributeurs ; gouvernance minimale (qui décide, plan de relève).
+- [ ] **D4 · M** Versions datées régulières, notes de version publiques.
+- [ ] **D5 [T] · M** Mesurer la mémoire et le démarrage du bureau complet.
+- [ ] **D6 [T] · M** Essai sur une troisième machine, puis d'autres (voir B2).
+
+---
+
+## E. La vision (après le palier 1)
+
+### E1. Surfaces et apps
+
+- [ ] **E1.1 · M** **Dissoudre les apps, étape 1** : retirer Lieux, le Lecteur et l'Atelier
+      du lanceur ; ils n'existent que par la ligne (« montre mes documents », « ouvre
+      thèse »), les activités et les fichiers récents. Vérifier d'abord ce que la ligne
+      sait déjà dire pour les dossiers.
+- [ ] **E1.2 · M** **Étape 2** : verbes de Lieux déclarés à Core (« nouveau dossier »,
+      « renomme… », « déplace ça dans… », « copie ça dans… », « mets à la corbeille »,
+      « montre les récents », « trie par date »).
+- [ ] **E1.3 · L** **Étape 3** : verbes du Lecteur (PDF : « va à la page 12 », « cherche… » ;
+      film : « pause », « sous-titres » ; image : « fais pivoter », « exporte en… »).
+      Une surface à la fois.
+
+### E2. Airi
+
+Airi phases 1 à 3 (fondations natives, intelligence native, intégration système) sont faites.
+
+- [ ] **E2.1 · L** **Voix locale** (phase 4) : reconnaissance, synthèse, micro, activation
+      facultative.
+- [ ] **E2.2 · M** **Validation** (phase 5) : T01 à T09 du PDF `airi-native.pdf` (intentions,
+      commandes système, multilingue, ambiguës, sécurité, RAM/CPU, anciennes données,
+      installation réelle, sans Internet ni GGUF).
+- [ ] **E2.3 · L** **`llama.cpp` facultatif** (phase 6) : gestionnaire de modèles GGUF,
+      chargement à la demande. Airi reste sobre : jamais bavarde, jamais obligatoire.
+- [ ] **E2.4 · L** **Comprendre au lieu de reconnaître** : un petit modèle local traduit une
+      phrase libre vers les capacités de Core, les règles (163 FR, 153 EN) en secours.
+- [ ] **E2.5 · M** **Proposer au bon moment**, discrètement (« ce PDF va avec l'activité
+      Thèse »). Le plus difficile est de ne pas devenir agaçant.
+- [ ] **E2.6 [T] · M** Reprise de ses vraies données, démarrage à la demande, page Airi de
+      Réglages, relire ses phrases à l'usage.
+
+### E3. Plus tard
+
+- [ ] **E3.1 · L** La voix partout, puis la **continuité entre appareils**. De loin le plus gros.
+
+---
+
+## F. Ménage et dette technique
+
+- [ ] **F1 · M** **Découper les gros fichiers** : `apps/places/qml/Main.qml` (1 571 lignes),
+      `src/core/systemcapabilities.cpp` (1 134), `ui/AskBar.qml` (1 088), puis
+      `terminalwindow.cpp` (1 077) et `FilmWindow.qml` (1 053).
+- [ ] **F2 · M** Settings est monolithique (13 800 lignes) : l'organiser en modules.
+- [ ] **F3 · S** `design/` : trier les maquettes (garder `calme`, ranger les anciennes
+      générations : Flow v1.3, Vision 4, Réglages Orbite, `orbite/`, `calme-horizon/`).
+      Local seulement, jamais publié.
+- [ ] **F4 · S** `tools/test/` : documenter ou retirer `check-session.sh` et `install-arch.sh`.
+- [ ] **F5 · S** `session/README.md` : vérifier les mots « lanceur » et la clé `launcher`
+      (vocabulaire KDE, pas l'ancien lanceur d'apps).
+- [ ] **F6 · S** `DEPENDANCES.md` : revérifier les versions (Plasma, KDE Frameworks).
+- [ ] **F7 · S** Docs : garder la convention des langues (anglais pour README,
+      ARCHITECTURE, CHANGELOG, SECURITY ; français pour le travail du mainteneur).
+- [ ] **F8 · S** Supprimer `build/` périmé de temps en temps (≈ 940 Mo).
+- [ ] **F9 · M** Core tourne dans `nashi-desktop` : si le shell tombe, Core aussi. Voir si
+      un processus à part vaut le coût.
+- [ ] **F10 · S** Phases d'Airi : elles sont dans `design/airi-native.pdf` ; en citer le
+      résumé dans ARCHITECTURE.md.
+
+---
+
+## G. Essais [T] à faire sur la machine
+
+Un essai réussi : retirer la ligne. Un essai raté reste ici avec ce qui a été observé.
 
 ### Calme et l'Atelier
-
-- [ ] **[T]** L'Atelier (`nashi-atelier`) : « nouvelle page » et « nouveau
-      tableau » l'ouvrent ; un `.odt` ou un `.ods` ouvert depuis Lieux ou le
-      Lecteur y arrive ; rien d'écrit avant qu'on tape
-- [ ] **[T]** Tableau : « nouveau tableau », saisie, tri, fichier
-      rouvert depuis Lieux, puis dans LibreOffice
-- [ ] **[T]** Tableau depuis la ligne : « trie par rareté », « combien de
-      rares », « filtre légendaires », « ajoute une colonne prix », « exporte ça
-      en excel », « annule »
-- [ ] **[T]** La page (`.odt`) : « nouvelle page », titre, gras, liste, export
-      Word et PDF ; rouvrir un `.odt` fait dans LibreOffice
-
-### Installation
-
-- [ ] **[T]** Installation `minimal`, sans `plasma-workspace`
+- [ ] **[T]** L'Atelier (`nashi-atelier`) : « nouvelle page » et « nouveau tableau » l'ouvrent ;
+      un `.odt` ou un `.ods` ouvert depuis Lieux ou le Lecteur y arrive ; rien d'écrit avant
+      qu'on tape.
+- [ ] **[T]** Tableau : « nouveau tableau », saisie, tri, fichier rouvert depuis Lieux, puis
+      dans LibreOffice.
+- [ ] **[T]** Tableau depuis la ligne : « trie par rareté », « combien de rares », « filtre
+      légendaires », « ajoute une colonne prix », « exporte ça en excel », « annule ».
+- [ ] **[T]** La page (`.odt`) : « nouvelle page », titre, gras, liste, export Word et PDF ;
+      rouvrir un `.odt` fait dans LibreOffice.
+- [ ] **[T]** Interfaces des applications : les parcourir une à une dans la vraie session.
 
 ### Dans la session
+- [ ] **[T]** Core, étape 4 : Spatial par Core (« active/désactive Spatial », « montre mes
+      surfaces », « réduis X », « agrandis X », « verrouille la disposition », « ouvre downloads
+      dans le terminal »), tout se défait par « annule ».
+- [ ] **[T]** Core, étape 5 : enchaîner plusieurs actions (« ferme tout et garde Netflix »,
+      « ferme Discord et arrête ses processus », « ouvre Netflix et mets le focus dessus »,
+      « ferme Steam et Discord ») ; une étape qui échoue arrête la suite.
+- [ ] **[T]** Interface éphémère déclarée par une app : « lecture » pendant un film, « page »
+      dans un PDF.
+- [ ] **[T]** Mémoire : Réglages › Mémoire, puis « qu'est-ce que je faisais hier » après avoir
+      ouvert un fichier dans une autre app.
+- [ ] **[T]** Activités sans Spatial : chaque fenêtre retrouve sa place.
+- [ ] **[T]** Réglages : modifier un raccourci, changer de méthode de saisie.
+- [ ] **[T]** Extinction avec des applications ouvertes, XWayland compris.
+- [ ] **[T]** Mosaïque à la souris.
+- [ ] **[T]** Partage d'écran dans OBS (Discord fonctionne).
+- [ ] **[T]** XWayland avec fcitx5 ; sélecteur de fichiers d'un Flatpak.
+- [ ] **[T]** Coins arrondis des apps tierces après une vraie mise à jour de KWin.
 
-- [ ] **[T]** Nashi Core, étape 4 : Spatial par Core. « active Spatial » /
-      « désactive Spatial » (se défait par « annule ») ; « montre mes
-      surfaces » liste les surfaces et leur état, un clic ramène la surface au
-      premier plan ; « réduis X », « agrandis X », « verrouille la disposition »
-      se défont par « annule » ; « ouvre downloads dans le terminal »
-- [ ] **[T]** Nashi Core, étape 5 : enchaîner plusieurs actions. « ferme tout et
-      garde Netflix » (liste ce qui sera fermé, demande un oui), « ferme
-      Discord et arrête ses processus » (le processus et ses enfants), « ouvre
-      Netflix et mets le focus dessus », « ferme Steam et Discord » ; une
-      étape qui échoue arrête la suite ; la suite d'une question attend le oui
-- [ ] **[T]** Réglages : modifier un raccourci, changer de méthode de saisie
-- [ ] **[T]** Extinction avec des applications ouvertes, XWayland compris
-- [ ] **[T]** Mosaïque à la souris
-- [ ] **[T]** Partage d'écran dans OBS (Discord fonctionne)
-- [ ] **[T]** XWayland avec fcitx5 ; sélecteur de fichiers d'un Flatpak
+### Installation (voir A et B1)
+- [ ] **[T]** Installation `minimal`, sans `plasma-workspace`.
 
-### Airi
+---
 
-- [ ] **[T]** Reprise de ses vraies données et usage dans la session
-- [ ] **[T]** Démarrage à la demande après installation
-- [ ] **[T]** Page Airi des Réglages et rappels
-- [ ] **[T]** Relire ses phrases à l'usage et les ajuster
+## Direction (rappel)
 
-### Qualité
+- **Calme** : un bureau minimaliste. Une ligne d'intention, des activités, de la mémoire,
+  des objets et des verbes, des contrôles éphémères.
+- **Nashi Core** : le moteur d'actions. La ligne et Airi passent par lui.
+- **Nashi Spatial** : les fenêtres deviennent des surfaces que le bureau dispose seul
+  (Focus, Coexistence, Dormant, puis Hibernation). Toujours un mode traditionnel.
+- **Airi** : l'IA compagnon de Nashi, voix et présence. Aucune IA distante obligatoire.
+- **Surfaces** : Lieux retrouve, le Lecteur consulte, l'Atelier crée. On y arrive par la
+  ligne, pas par une icône.
 
-- [ ] **[T]** Accessibilité : essai réel avec Orca
-- [ ] **[T]** Mesurer la mémoire et le démarrage du bureau complet
-- [ ] **[T]** Autre matériel : essayer Nashi sur une troisième machine
-- [ ] **[T]** Interfaces des applications : les parcourir une à une dans la
-      vraie session (Calme dans chaque app)
+## Décisions prises
 
-## Décisions
-
-- **Composants conservés** : KWin, KDE Frameworks, KScreenLocker, PowerDevil,
-  libkscreen et l'agent polkit. Les réécrire coûterait très cher ; certains
-  peuvent tirer des paquets Plasma. Les dépendances sont dans
-  [DEPENDANCES.md](DEPENDANCES.md).
-- **Configuration partagée avec Plasma** (énergie, écrans, verrouillage) :
-  assumée. La séparer demanderait un `XDG_CONFIG_HOME` propre à Nashi, que
-  subiraient aussi les applications tierces (`session/README.md`).
+- **Composants conservés** : KWin, KDE Frameworks, KScreenLocker, PowerDevil, libkscreen et
+  l'agent polkit. Les réécrire coûterait très cher. Voir [DEPENDANCES.md](DEPENDANCES.md).
+- **Configuration partagée avec Plasma** (énergie, écrans, verrouillage) : assumée.
 - **Nashi DE reste installable sur une Arch ordinaire**, Nashi OS vient par-dessus.
-- **Surfaces, pas apps** (2026-12-15) : Lieux, le Lecteur et l'Atelier ne
-  fusionnent pas ; ils deviennent des surfaces que la ligne fait apparaître.
-- **Airi est la mascotte et l'IA de Nashi** (Vision 4, bureau en orbite) ;
-  Core est son moteur d'actions.
+- **Surfaces, pas apps** (2026-12-15) : Lieux, le Lecteur et l'Atelier ne fusionnent pas.
+- **Airi est la mascotte et l'IA de Nashi** ; Core est son moteur d'actions.
+- **ext4 simple, pas d'instantanés** (2026-12-18).
+- **UEFI seulement** pour l'installateur (message clair en BIOS), à revoir en B1.4.
+- **zram, pas de swap disque** (2026-12-19), `vm.swappiness=180`.
+- **Les extras (jeux, bureautique, développement) ne sont pas dans l'ISO** : ils iront dans
+  le centre de logiciels (C1).
+- **Les phases 1 à 3 d'Airi sont faites** (fondations natives, intelligence native,
+  intégration système).

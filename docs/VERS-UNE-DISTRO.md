@@ -7,7 +7,7 @@ identité forte et une installation qui marche). Pas Ubuntu, Fedora ou Mint, qui
 équipes salariées, des miroirs et des années de correctifs de sécurité.
 
 Voir aussi : [ETAT-DES-LIEUX.md](ETAT-DES-LIEUX.md) (le projet tel qu'il est),
-[AMELIORATIONS.md](../AMELIORATIONS.md) (la liste de travail).
+[ROADMAP.md](../ROADMAP.md) (la liste de travail).
 
 ## Partie B : audit des trous (ce qui est vérifié dans le code)
 

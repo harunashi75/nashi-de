@@ -1,8 +1,7 @@
 # Architecture
 
 How Nashi OS is put together, and where to look. This describes what the code
-does today; ideas for later are in [ROADMAP.md](ROADMAP.md) and
-[AMELIORATIONS.md](AMELIORATIONS.md).
+does today; ideas for later are in [ROADMAP.md](ROADMAP.md).
 
 ## The idea in one line
 
@@ -147,7 +146,7 @@ Three surfaces answer three intentions, and share the kit and Core:
 | Atelier (`apps/atelier`) | create | pages (`.odt`) and tables (`.ods`) |
 
 They are reached from the line, activities and recent files, not a launcher
-(this is being finished: see AMELIORATIONS.md). The Reader hands any `.odt` or
+(this is being finished: see ROADMAP.md, E1). The Reader hands any `.odt` or
 `.ods` to the Atelier. The Atelier publishes the table or page you touched last
 (`org.nashi.Table`) so the line can sort, filter or export it.
 

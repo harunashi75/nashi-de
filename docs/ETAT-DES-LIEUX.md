@@ -2,7 +2,7 @@
 
 Aide-mémoire du projet, établi le **2026-12-19** (version 0.3.0 + « Unreleased »).
 Photo à un instant donné : ce qui reste à construire vit dans
-[AMELIORATIONS.md](../AMELIORATIONS.md), les essais dans [ROADMAP.md](../ROADMAP.md),
+[ROADMAP.md](../ROADMAP.md) (la liste complète, points numérotés),
 ce qui est fait dans le [CHANGELOG](../CHANGELOG.md).
 
 ## 1. En un coup d'œil

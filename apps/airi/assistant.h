@@ -50,6 +50,10 @@ public:
     Q_INVOKABLE QVariantMap previewImport(const QString &path);
     Q_INVOKABLE QVariantMap importFrom(const QString &path, bool includeProfile);
 
+    // La langue de Nashi a changé (QLocale::setDefault) : Airi comprend et
+    // répond dans la nouvelle
+    void followLanguage();
+
 signals:
     void changed();
 

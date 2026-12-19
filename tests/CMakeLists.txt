@@ -613,3 +613,10 @@ add_test(NAME powerpolicy COMMAND tst_powerpolicy)
 add_executable(tst_appnames tst_appnames.cpp)
 target_link_libraries(tst_appnames PRIVATE nashi-core Qt6::Test)
 add_test(NAME appnames COMMAND tst_appnames)
+
+# La langue de Nashi : réglage, annonce de Nashi Core, retraduction à chaud
+# (bus privé, configuration jetable)
+add_executable(tst_language tst_language.cpp)
+target_link_libraries(tst_language PRIVATE nashi-core nashi-kit Qt6::Quick Qt6::DBus Qt6::Test)
+add_test(NAME language COMMAND dbus-run-session -- $<TARGET_FILE:tst_language>)
+set_tests_properties(language PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LANG=fr_FR.UTF-8")

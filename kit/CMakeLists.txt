@@ -168,8 +168,9 @@ qt_add_qml_module(nashi-kit
         NVerbs.qml
 )
 
-# Chargement des traductions, pour les main.cpp (kit/translations.h)
-target_sources(nashi-kit PRIVATE translations.h translations.cpp)
+# Chargement des traductions, pour les main.cpp (kit/translations.h), et la
+# langue de Nashi (kit/language.h)
+target_sources(nashi-kit PRIVATE translations.h translations.cpp language.h language.cpp)
 target_include_directories(nashi-kit PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
 # Catalogue nashi-kit, embarqué sous :/i18n

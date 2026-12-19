@@ -1,5 +1,6 @@
 #include "coreservice.h"
 
+#include "language.h"
 #include "permissions.h"
 
 #include <QDBusConnection>
@@ -85,6 +86,28 @@ QVariantMap CoreService::Answer(bool yes)
 QVariantList CoreService::Capabilities()
 {
     return m_core->describeCapabilities();
+}
+
+QString CoreService::Language()
+{
+    return Nashi::interfaceLanguage();
+}
+
+QStringList CoreService::Languages()
+{
+    return Nashi::interfaceLanguages();
+}
+
+bool CoreService::SetLanguage(const QString &code)
+{
+    // Rien de sensible : la langue des fenêtres de Nashi, que l'utilisateur
+    // remet d'un geste. Aucune question, quel que soit l'appelant.
+    if (code == Nashi::interfaceLanguage())
+        return true;
+    if (!Nashi::writeInterfaceLanguage(code))
+        return false;
+    emit LanguageChanged(code);
+    return true;
 }
 
 }

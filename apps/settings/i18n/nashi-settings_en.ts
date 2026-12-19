@@ -3755,147 +3755,158 @@ Sent by Nashi Settings</translation>
     </message>
     <message>
         <location filename="../qml/RegionPage.qml" line="62"/>
-        <location filename="../qml/RegionPage.qml" line="67"/>
+        <location filename="../qml/RegionPage.qml" line="66"/>
+        <source>Langue de Nashi</source>
+        <translation>Nashi language</translation>
+    </message>
+    <message>
+        <location filename="../qml/RegionPage.qml" line="63"/>
+        <source>Les fenêtres de Nashi changent tout de suite ; le reste du système garde sa langue.</source>
+        <translation>Nashi windows switch right away; the rest of the system keeps its language.</translation>
+    </message>
+    <message>
+        <location filename="../qml/RegionPage.qml" line="75"/>
+        <location filename="../qml/RegionPage.qml" line="80"/>
         <source>Langue système</source>
         <translation>System language</translation>
     </message>
     <message>
-        <location filename="../qml/RegionPage.qml" line="63"/>
+        <location filename="../qml/RegionPage.qml" line="76"/>
         <source>Le changement s’applique aux nouvelles sessions.</source>
         <translation>The change applies to new sessions.</translation>
     </message>
     <message>
-        <location filename="../qml/RegionPage.qml" line="64"/>
+        <location filename="../qml/RegionPage.qml" line="77"/>
         <source>Service de langue système indisponible.</source>
         <translation>System language service unavailable.</translation>
     </message>
     <message>
-        <location filename="../qml/RegionPage.qml" line="77"/>
-        <location filename="../qml/RegionPage.qml" line="81"/>
+        <location filename="../qml/RegionPage.qml" line="90"/>
+        <location filename="../qml/RegionPage.qml" line="94"/>
         <source>Formats régionaux</source>
         <translation>Regional formats</translation>
     </message>
     <message>
-        <location filename="../qml/RegionPage.qml" line="78"/>
+        <location filename="../qml/RegionPage.qml" line="91"/>
         <source>Dates, nombres, monnaie et unités.</source>
         <translation>Dates, numbers, currency and units.</translation>
     </message>
     <message>
-        <location filename="../qml/RegionPage.qml" line="83"/>
+        <location filename="../qml/RegionPage.qml" line="96"/>
         <source>Suivre la langue système</source>
         <translation>Follow the system language</translation>
     </message>
     <message>
-        <location filename="../qml/RegionPage.qml" line="84"/>
+        <location filename="../qml/RegionPage.qml" line="97"/>
         <source>Formats personnalisés</source>
         <translation>Custom formats</translation>
     </message>
     <message>
-        <location filename="../qml/RegionPage.qml" line="92"/>
+        <location filename="../qml/RegionPage.qml" line="105"/>
         <source>Date et heure</source>
         <translation>Date and time</translation>
     </message>
     <message>
-        <location filename="../qml/RegionPage.qml" line="96"/>
+        <location filename="../qml/RegionPage.qml" line="109"/>
         <source>Horloge</source>
         <translation>Clock</translation>
     </message>
     <message>
-        <location filename="../qml/RegionPage.qml" line="98"/>
+        <location filename="../qml/RegionPage.qml" line="111"/>
         <source>Service de réglage de l’heure indisponible.</source>
         <translation>Time settings service unavailable.</translation>
     </message>
     <message>
-        <location filename="../qml/RegionPage.qml" line="103"/>
-        <location filename="../qml/RegionPage.qml" line="120"/>
+        <location filename="../qml/RegionPage.qml" line="116"/>
+        <location filename="../qml/RegionPage.qml" line="133"/>
         <source>Fuseau horaire</source>
         <translation>Time zone</translation>
     </message>
     <message>
-        <location filename="../qml/RegionPage.qml" line="104"/>
+        <location filename="../qml/RegionPage.qml" line="117"/>
         <source>Recherchez une ville ou un fuseau.</source>
         <translation>Search for a city or a time zone.</translation>
     </message>
     <message>
-        <location filename="../qml/RegionPage.qml" line="114"/>
+        <location filename="../qml/RegionPage.qml" line="127"/>
         <source>Ex. Toronto</source>
         <translation>E.g. Toronto</translation>
     </message>
     <message>
-        <location filename="../qml/RegionPage.qml" line="115"/>
+        <location filename="../qml/RegionPage.qml" line="128"/>
         <source>Rechercher un fuseau horaire</source>
         <translation>Search for a time zone</translation>
     </message>
     <message>
-        <location filename="../qml/RegionPage.qml" line="129"/>
+        <location filename="../qml/RegionPage.qml" line="142"/>
         <source>Sélectionner un fuseau</source>
         <translation>Select a time zone</translation>
     </message>
     <message>
-        <location filename="../qml/RegionPage.qml" line="137"/>
-        <location filename="../qml/RegionPage.qml" line="142"/>
+        <location filename="../qml/RegionPage.qml" line="150"/>
+        <location filename="../qml/RegionPage.qml" line="155"/>
         <source>Heure automatique</source>
         <translation>Automatic time</translation>
     </message>
     <message>
-        <location filename="../qml/RegionPage.qml" line="138"/>
+        <location filename="../qml/RegionPage.qml" line="151"/>
         <source>Service de synchronisation indisponible.</source>
         <translation>Sync service unavailable.</translation>
     </message>
     <message>
-        <location filename="../qml/RegionPage.qml" line="139"/>
+        <location filename="../qml/RegionPage.qml" line="152"/>
         <source>Synchronisée</source>
         <translation>Synchronized</translation>
     </message>
     <message>
-        <location filename="../qml/RegionPage.qml" line="139"/>
+        <location filename="../qml/RegionPage.qml" line="152"/>
         <source>Synchronisation en attente</source>
         <translation>Waiting to synchronize</translation>
     </message>
     <message>
-        <location filename="../qml/RegionPage.qml" line="152"/>
+        <location filename="../qml/RegionPage.qml" line="165"/>
         <source>Réglage manuel</source>
         <translation>Manual setting</translation>
     </message>
     <message>
-        <location filename="../qml/RegionPage.qml" line="155"/>
+        <location filename="../qml/RegionPage.qml" line="168"/>
         <source>Modifier</source>
         <translation>Edit</translation>
     </message>
     <message>
-        <location filename="../qml/RegionPage.qml" line="168"/>
-        <location filename="../qml/RegionPage.qml" line="171"/>
+        <location filename="../qml/RegionPage.qml" line="181"/>
+        <location filename="../qml/RegionPage.qml" line="184"/>
         <source>Date</source>
         <translation>Date</translation>
     </message>
     <message>
-        <location filename="../qml/RegionPage.qml" line="169"/>
+        <location filename="../qml/RegionPage.qml" line="182"/>
         <source>AAAA-MM-JJ</source>
         <translation>YYYY-MM-DD</translation>
     </message>
     <message>
-        <location filename="../qml/RegionPage.qml" line="176"/>
-        <location filename="../qml/RegionPage.qml" line="179"/>
+        <location filename="../qml/RegionPage.qml" line="189"/>
+        <location filename="../qml/RegionPage.qml" line="192"/>
         <source>Heure locale</source>
         <translation>Local time</translation>
     </message>
     <message>
-        <location filename="../qml/RegionPage.qml" line="177"/>
+        <location filename="../qml/RegionPage.qml" line="190"/>
         <source>HH:MM:SS</source>
         <translation>HH:MM:SS</translation>
     </message>
     <message>
-        <location filename="../qml/RegionPage.qml" line="190"/>
+        <location filename="../qml/RegionPage.qml" line="203"/>
         <source>Modification de l’horloge système</source>
         <translation>System clock change</translation>
     </message>
     <message>
-        <location filename="../qml/RegionPage.qml" line="193"/>
+        <location filename="../qml/RegionPage.qml" line="206"/>
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../qml/RegionPage.qml" line="195"/>
+        <location filename="../qml/RegionPage.qml" line="208"/>
         <source>Appliquer</source>
         <translation>Apply</translation>
     </message>
@@ -3903,12 +3914,22 @@ Sent by Nashi Settings</translation>
 <context>
     <name>RegionSettings</name>
     <message>
-        <location filename="../regionsettings.cpp" line="211"/>
+        <location filename="../regionsettings.cpp" line="178"/>
+        <source>Comme le système</source>
+        <translation>Same as the system</translation>
+    </message>
+    <message>
+        <location filename="../regionsettings.cpp" line="194"/>
+        <source>Impossible de changer la langue de Nashi.</source>
+        <translation>Could not change the Nashi language.</translation>
+    </message>
+    <message>
+        <location filename="../regionsettings.cpp" line="245"/>
         <source>Saisissez une date et une heure valides pour ce fuseau horaire.</source>
         <translation>Enter a valid date and time for this time zone.</translation>
     </message>
     <message>
-        <location filename="../regionsettings.cpp" line="241"/>
+        <location filename="../regionsettings.cpp" line="275"/>
         <source>Impossible d’appliquer le réglage système.</source>
         <translation>Couldn&apos;t apply the system setting.</translation>
     </message>

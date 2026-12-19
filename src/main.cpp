@@ -31,6 +31,7 @@
 #include "taskmanager.h"
 #include "thememanager.h"
 #include "appfiltermodel.h"
+#include "language.h"
 #include "translations.h"
 #include "managers/notificationmanager.h"
 #include "services/activityfile.h"
@@ -142,6 +143,9 @@ int main(int argc, char *argv[])
     AppLauncher appLauncher;
     LauncherSearch launcherSearch;
     IntentEngine intentEngine;
+    // Réglages › Région : la barre « Demande » comprend aussi la nouvelle langue
+    QObject::connect(Nashi::LanguageNotifier::instance(), &Nashi::LanguageNotifier::changed,
+                     &intentEngine, [&intentEngine] { intentEngine.loadLanguage(QLocale()); });
     ScreenOrder screenOrder;
     screenOrder.load();
     AppListModel appListModel;

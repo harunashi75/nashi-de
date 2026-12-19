@@ -6,6 +6,13 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Change Nashi's language without logging out.** Settings › Region has a
+  "Nashi language" choice, separate from the system language: every open
+  Nashi window (desktop, Airi, Settings, the apps) switches at once, dates
+  included, and Airi understands and answers in it. Programs from elsewhere
+  keep the system language. Nashi Core owns the setting
+  (`org.nashi.Core.SetLanguage`, `LanguageChanged`).
+
 - **Airi learns from you, and a language is one file.** When she does not
   understand a sentence she shows everyday actions, in your language, and
   you pick one or say it another way: she remembers it (Settings › Airi

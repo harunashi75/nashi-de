@@ -54,19 +54,11 @@ IntentEngine::IntentEngine(QObject *parent)
     load(u":/nashi/intents/fr.json"_s);
     load(u":/nashi/intents/en.json"_s);
 
-    // Les lexiques : le français et l'anglais, puis la langue du système
-    // (« ja_JP », sinon « ja ») si on en a un
-    QStringList languages { u"fr"_s, u"en"_s };
-    const QLocale system;
-    for (const QString &name : { system.name(), QLocale::languageToCode(system.language()) }) {
-        if (!languages.contains(name))
-            languages.append(name);
-    }
-    for (const QString &language : std::as_const(languages)) {
-        const QString path = u":/nashi/intents/lexicon/"_s + language + u".json"_s;
-        if (QFile::exists(path))
-            loadLexicon(path);
-    }
+    // Les lexiques : le français et l'anglais, puis la langue de Nashi
+    // (QLocale::setDefault, sinon celle du système) si on en a un
+    loadLanguage(QLocale(QLocale::French));
+    loadLanguage(QLocale(QLocale::English));
+    loadLanguage(QLocale());
 
     connect(&m_learnedWatcher, &QFileSystemWatcher::fileChanged, this, &IntentEngine::reloadLearned);
     connect(&m_learnedWatcher, &QFileSystemWatcher::directoryChanged, this, &IntentEngine::reloadLearned);
@@ -101,6 +93,20 @@ void IntentEngine::reloadLearned()
         m_learnedWatcher.addPath(directory);
 }
 
+void IntentEngine::loadLanguage(const QLocale &locale)
+{
+    // Le plus précis d'abord : ja_JP, sinon ja
+    for (const QString &name : { locale.name(), QLocale::languageToCode(locale.language()) }) {
+        const QString path = u":/nashi/intents/lexicon/"_s + name + u".json"_s;
+        if (m_lexicons.contains(path))
+            return;
+        if (QFile::exists(path)) {
+            loadLexicon(path);
+            return;
+        }
+    }
+}
+
 // Un lexique : { "phrases": { "volume.up": ["monte le son", …], "app.open": ["ouvre {value}"] } }
 // {value} : le reste de la phrase ; {number} : un nombre. Une phrase est
 // reconnue en entier, sans tenir compte des accents ni de la casse.
@@ -115,6 +121,7 @@ void IntentEngine::loadLexicon(const QString &path)
         qWarning() << "Airi : lexique illisible" << path << error.errorString();
         return;
     }
+    m_lexicons.insert(path);
     // Comme les règles de volume et de luminosité des dictionnaires
     static const QHash<QString, std::pair<int, int>> limits {
         { u"volume"_s, { 0, 100 } }, { u"brightness"_s, { 5, 100 } } };

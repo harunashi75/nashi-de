@@ -1388,7 +1388,7 @@
 <context>
     <name>Core::CoreService</name>
     <message>
-        <location filename="../src/core/coreservice.cpp" line="73"/>
+        <location filename="../src/core/coreservice.cpp" line="74"/>
         <source>Réservé aux composants de Nashi : utilise Run.</source>
         <translation>Reserved for Nashi components: use Run.</translation>
     </message>
@@ -5145,37 +5145,37 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/main.cpp" line="432"/>
+        <location filename="../src/main.cpp" line="436"/>
         <source>Action de session interrompue</source>
         <translation>Session action interrupted</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="448"/>
+        <location filename="../src/main.cpp" line="452"/>
         <source>Rappel</source>
         <translation>Reminder</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="543"/>
+        <location filename="../src/main.cpp" line="547"/>
         <source>Spatial est activé</source>
         <translation>Spatial is on</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="543"/>
+        <location filename="../src/main.cpp" line="547"/>
         <source>Spatial est désactivé</source>
         <translation>Spatial is off</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="524"/>
+        <location filename="../src/main.cpp" line="528"/>
         <source>La disposition est verrouillée</source>
         <translation>The layout is locked</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="528"/>
+        <location filename="../src/main.cpp" line="532"/>
         <source>Disposition verrouillée</source>
         <translation>Layout locked</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="529"/>
+        <location filename="../src/main.cpp" line="533"/>
         <source>Disposition libérée</source>
         <translation>Layout unlocked</translation>
     </message>
@@ -7393,8 +7393,8 @@
         <translation type="vanished">Disks</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="300"/>
-        <location filename="../src/main.cpp" line="301"/>
+        <location filename="../src/main.cpp" line="304"/>
+        <location filename="../src/main.cpp" line="305"/>
         <source>Lieux</source>
         <translation>Places</translation>
     </message>

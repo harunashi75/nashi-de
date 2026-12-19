@@ -49,9 +49,16 @@ public slots:
     QVariantMap Answer(bool yes);
     // Ce que Nashi sait faire : { id, title, kinds, sensitive }
     QVariantList Capabilities();
+    // La langue de Nashi (kit/language.h) : un code, vide pour suivre le
+    // système. SetLanguage l'écrit et l'annonce : les applications Nashi
+    // se retraduisent sans relancer. Faux pour une langue sans catalogue
+    QString Language();
+    QStringList Languages();
+    bool SetLanguage(const QString &code);
 
 signals:
     Q_SCRIPTABLE void Responded(const QString &kind, bool ok, const QString &message);
+    Q_SCRIPTABLE void LanguageChanged(const QString &code);
 
 private:
     // Qui appelle ; un appel venu de l'intérieur du bureau est de confiance

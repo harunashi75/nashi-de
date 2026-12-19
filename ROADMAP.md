@@ -133,9 +133,14 @@ Base : `design/nashi-os-multilangues.pdf`, corrigé après la lecture du code.
       service externe. Fait : guide [docs/TRANSLATING.md](docs/TRANSLATING.md),
       `tools/i18n/check-catalogs.sh` (la CI échoue si un catalogue ne suit pas le code, et
       liste ce qui reste à traduire dans le résumé), tous les catalogues régénérés.
-- [ ] **B5.4 · M** **Mécanique de langue** : un réglage `language` dans Core (distinct de
-      `LANG`), propagé aux apps par D-Bus, rechargement à chaud (`reloadTranslations`
-      existe déjà pour l'installateur, plus `QQmlEngine::retranslate()`).
+- [x] **B5.4 · M** **Mécanique de langue** (2026-12-19) : la langue de Nashi
+      (`kit/language.h`, clé `language` de `NashiDesktop.conf`, vide = celle du système),
+      distincte de `LANG`. Nashi Core la porte (`org.nashi.Core.Language`, `SetLanguage`,
+      signal `LanguageChanged`) ; `loadTranslations()` l'applique (langue choisie, pays du
+      système) puis suit le signal : traductions rechargées et QML retraduit dans chaque
+      app, sans code par app ; Airi charge le lexique et la voix de la langue. Réglages ›
+      Région › « Langue de Nashi ». `tst_language` sur un bus privé. Reste à essayer dans
+      une vraie session.
 - [ ] **B5.5 · M** **Journal** : stocker un identifiant + paramètres au lieu du texte
       traduit (`what`, `why` dans `journal.json`), lecture compatible des anciens fichiers.
       Même chose pour les noms d'activités par défaut (« Activité du … »).

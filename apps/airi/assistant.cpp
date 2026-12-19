@@ -689,3 +689,9 @@ QVariantMap Assistant::importFrom(const QString &path, bool includeProfile)
     finish(ok);
     return ok ? report.toVariantMap() : QVariantMap { { u"error"_s, m_store.error() } };
 }
+
+void Assistant::followLanguage()
+{
+    m_engine.loadLanguage(QLocale());
+    m_voice = Voice();
+}

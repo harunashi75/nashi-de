@@ -1,6 +1,7 @@
 #include "airiservice.h"
 #include "assistant.h"
 #include "coreclient.h"
+#include "language.h"
 #include "translations.h"
 
 #include <QDBusConnection>
@@ -68,6 +69,8 @@ int main(int argc, char *argv[])
 
     CoreClient actions;
     Assistant assistant(directory, &actions);
+    QObject::connect(Nashi::LanguageNotifier::instance(), &Nashi::LanguageNotifier::changed,
+                     &assistant, &Assistant::followLanguage);
     // Seul le bureau lui confie des phrases (installé, ou dans ce build)
     AiriService dbus(&assistant, { QCoreApplication::applicationDirPath() + u"/nashi-desktop"_s,
                                    QStringLiteral(NASHI_DESKTOP_BIN), QStringLiteral(NASHI_DESKTOP_BUILD_BIN) });

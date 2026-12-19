@@ -45,6 +45,12 @@ To see what is left in every catalog:
 4. Open a pull request. Please ask a native speaker to read it over: machine
    translation alone is not accepted.
 
+Once built, the language shows up by itself in Settings › Region › "Nashi
+language" (it is listed because `nashi-kit_<lang>.qm` exists). That choice is
+separate from the system `LANG`: Nashi windows switch at once, without
+logging out, and everything else keeps the system language. To try a
+catalog, pick it there and watch the open windows change.
+
 Airi's own words are translated in the same catalogs. What she
 *understands* is a separate small file, described next.
 

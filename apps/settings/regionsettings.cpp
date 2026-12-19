@@ -2,6 +2,9 @@
 
 #include "settingscommand.h"
 
+#include "language.h"
+#include "translations.h"
+
 #include <QDateTime>
 #include <QDBusConnection>
 #include <QDBusMessage>
@@ -67,6 +70,10 @@ RegionSettings::RegionSettings(QObject *parent)
             loadLocales(fallback.output);
         });
     });
+
+    // Changée ici ou ailleurs : le libellé « Comme le système » se retraduit aussi
+    connect(Nashi::LanguageNotifier::instance(), &Nashi::LanguageNotifier::changed,
+            this, &RegionSettings::nashiLanguageChanged);
 
     auto bus = QDBusConnection::systemBus();
     bus.connect(localeService, objectPath(localeService), properties, u"PropertiesChanged"_s, this, SLOT(refreshLocale()));
@@ -159,6 +166,33 @@ void RegionSettings::setLanguage(const QString &value)
     locale.insert(u"LANG"_s, value);
     locale.remove(u"LANGUAGE"_s);
     writeLocale(locale);
+}
+
+QString RegionSettings::nashiLanguage() const
+{
+    return Nashi::interfaceLanguage();
+}
+
+QVariantList RegionSettings::nashiLanguages() const
+{
+    QVariantList result { choice(QString(), tr("Comme le système")) };
+    for (const QString &code : Nashi::interfaceLanguages()) {
+        // Chaque langue dans sa propre langue : on la retrouve même sans la lire
+        QString name = QLocale(code).nativeLanguageName();
+        if (!name.isEmpty())
+            name[0] = name[0].toUpper();
+        result.append(choice(code, name.isEmpty() ? code : name));
+    }
+    return result;
+}
+
+void RegionSettings::setNashiLanguage(const QString &code)
+{
+    if (code == Nashi::interfaceLanguage())
+        return;
+    if (!Nashi::setLanguage(code))
+        emit failed(tr("Impossible de changer la langue de Nashi."));
+    emit nashiLanguageChanged();
 }
 
 void RegionSettings::setRegion(const QString &value)

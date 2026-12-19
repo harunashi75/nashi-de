@@ -59,6 +59,19 @@ ColumnLayout {
 
     SettingsGroup {
         SettingRow {
+            title: qsTr("Langue de Nashi")
+            description: qsTr("Les fenêtres de Nashi changent tout de suite ; le reste du système garde sa langue.")
+
+            SettingCombo {
+                Accessible.name: qsTr("Langue de Nashi")
+                model: RegionSettings.nashiLanguages
+                selectedId: RegionSettings.nashiLanguage
+                onChosen: id => RegionSettings.setNashiLanguage(id)
+            }
+        }
+
+        SettingRow {
+            divider: true
             title: qsTr("Langue système")
             description: RegionSettings.localeAvailable ? qsTr("Le changement s’applique aux nouvelles sessions.")
                 : qsTr("Service de langue système indisponible.")

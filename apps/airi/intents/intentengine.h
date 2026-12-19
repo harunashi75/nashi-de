@@ -3,6 +3,7 @@
 #include <QFileSystemWatcher>
 #include <QHash>
 #include <QList>
+#include <QLocale>
 #include <QObject>
 #include <QRegularExpression>
 #include <QStringList>
@@ -30,6 +31,10 @@ public:
     // dire (lexicon/<langue>.json). Chargés au démarrage : le français,
     // l'anglais et la langue du système. Public pour les tests.
     void loadLexicon(const QString &path);
+    // Le lexique d'une langue (« ja_JP », sinon « ja »), s'il existe et
+    // n'est pas déjà chargé : la langue de Nashi vient de changer. Les
+    // autres restent, comprendre plus ne gêne pas.
+    void loadLanguage(const QLocale &locale);
 
     // Ce qu'Airi a appris de l'utilisateur (learned.json) : relu à chaque
     // changement du fichier. Sans appel, rien n'est appris.
@@ -92,6 +97,8 @@ private:
     // Phrase entière d'un lexique, sans trou → action
     QHash<QString, QString> m_exact;
     QSet<QString> m_kinds;
+    // Lexiques déjà chargés (chemins)
+    QSet<QString> m_lexicons;
     QString m_learnedFile;
     QFileSystemWatcher m_learnedWatcher;
 };

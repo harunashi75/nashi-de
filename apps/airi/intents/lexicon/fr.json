@@ -1,0 +1,429 @@
+{
+ "language": "fr",
+ "phrases": {
+  "volume.up": [
+   "monte le son",
+   "monte le volume",
+   "augmente le volume",
+   "augmente le son",
+   "plus fort",
+   "un peu plus fort",
+   "mets plus de son",
+   "mets le son plus fort",
+   "le son est trop bas",
+   "je n'entends pas bien",
+   "j'entends rien",
+   "volume plus haut"
+  ],
+  "volume.down": [
+   "baisse le son",
+   "baisse le volume",
+   "diminue le volume",
+   "diminue le son",
+   "moins fort",
+   "un peu moins fort",
+   "mets moins de son",
+   "mets le son moins fort",
+   "c'est trop fort",
+   "le son est trop fort",
+   "volume plus bas"
+  ],
+  "volume": [
+   "mets le volume à {number}",
+   "volume à {number}",
+   "volume {number}",
+   "règle le volume à {number}",
+   "mets le son à {number}",
+   "son à {number}",
+   "le volume à {number}"
+  ],
+  "mute.on": [
+   "coupe le son",
+   "mets en sourdine",
+   "mets en muet",
+   "muet",
+   "sourdine",
+   "silence",
+   "fais silence",
+   "plus de son",
+   "désactive le son",
+   "coupe le volume"
+  ],
+  "mute.off": [
+   "remets le son",
+   "rétablis le son",
+   "réactive le son",
+   "active le son",
+   "enlève la sourdine",
+   "enlève le mode muet",
+   "sors du mode muet",
+   "rends le son",
+   "remets le volume"
+  ],
+  "mic.off": [
+   "coupe le micro",
+   "coupe le microphone",
+   "désactive le micro",
+   "mets le micro en sourdine",
+   "mute le micro",
+   "éteins le micro",
+   "ferme le micro"
+  ],
+  "mic.on": [
+   "remets le micro",
+   "réactive le micro",
+   "active le micro",
+   "allume le micro",
+   "rends le micro",
+   "rallume le micro"
+  ],
+  "brightness.up": [
+   "augmente la luminosité",
+   "monte la luminosité",
+   "plus de luminosité",
+   "plus lumineux",
+   "éclaire plus l'écran",
+   "écran plus lumineux",
+   "mets plus de lumière",
+   "c'est trop sombre",
+   "l'écran est trop sombre",
+   "luminosité plus haute",
+   "éclaircis l'écran"
+  ],
+  "brightness.down": [
+   "baisse la luminosité",
+   "diminue la luminosité",
+   "moins de luminosité",
+   "moins lumineux",
+   "écran moins lumineux",
+   "mets moins de lumière",
+   "c'est trop lumineux",
+   "l'écran est trop lumineux",
+   "assombris l'écran",
+   "luminosité plus basse",
+   "baisse la lumière"
+  ],
+  "brightness": [
+   "mets la luminosité à {number}",
+   "luminosité à {number}",
+   "luminosité {number}",
+   "règle la luminosité à {number}",
+   "écran à {number}",
+   "la luminosité à {number}"
+  ],
+  "wifi.on": [
+   "active le wifi",
+   "allume le wifi",
+   "mets le wifi",
+   "remets le wifi",
+   "connecte-moi au wifi",
+   "active le wi-fi",
+   "allume le wi-fi",
+   "réactive le wifi",
+   "rallume le wifi"
+  ],
+  "wifi.off": [
+   "coupe le wifi",
+   "désactive le wifi",
+   "éteins le wifi",
+   "ferme le wifi",
+   "déconnecte le wifi",
+   "coupe le wi-fi",
+   "désactive le wi-fi",
+   "éteins le wi-fi"
+  ],
+  "bluetooth.on": [
+   "active le bluetooth",
+   "allume le bluetooth",
+   "mets le bluetooth",
+   "remets le bluetooth",
+   "réactive le bluetooth",
+   "rallume le bluetooth"
+  ],
+  "bluetooth.off": [
+   "coupe le bluetooth",
+   "désactive le bluetooth",
+   "éteins le bluetooth",
+   "ferme le bluetooth"
+  ],
+  "theme.dark": [
+   "mets le thème sombre",
+   "thème sombre",
+   "mode sombre",
+   "active le mode sombre",
+   "passe en mode sombre",
+   "mets le mode sombre",
+   "passe en sombre",
+   "mets en sombre",
+   "mode nuit",
+   "mets le thème noir"
+  ],
+  "theme.light": [
+   "mets le thème clair",
+   "thème clair",
+   "mode clair",
+   "active le mode clair",
+   "passe en mode clair",
+   "mets le mode clair",
+   "passe en clair",
+   "mets en clair",
+   "mode jour"
+  ],
+  "dnd.on": [
+   "ne pas déranger",
+   "active ne pas déranger",
+   "mode ne pas déranger",
+   "pas de notifications",
+   "coupe les notifications",
+   "désactive les notifications",
+   "silence les notifications",
+   "mets en silencieux",
+   "ne me dérange pas",
+   "laisse-moi tranquille"
+  ],
+  "dnd.off": [
+   "désactive ne pas déranger",
+   "arrête ne pas déranger",
+   "remets les notifications",
+   "réactive les notifications",
+   "active les notifications",
+   "sors du mode ne pas déranger",
+   "je peux être dérangé"
+  ],
+  "nightlight.on": [
+   "active la veilleuse",
+   "allume la veilleuse",
+   "mets la veilleuse",
+   "lumière chaude",
+   "écran plus chaud",
+   "active le filtre de lumière bleue",
+   "réduis la lumière bleue",
+   "mode nuit pour les yeux"
+  ],
+  "nightlight.off": [
+   "désactive la veilleuse",
+   "éteins la veilleuse",
+   "enlève la veilleuse",
+   "arrête la veilleuse",
+   "lumière normale",
+   "désactive le filtre de lumière bleue"
+  ],
+  "session.lock": [
+   "verrouille",
+   "verrouille l'écran",
+   "verrouille la session",
+   "verrouille l'ordinateur",
+   "verrouille le pc",
+   "bloque l'écran",
+   "bloque la session",
+   "verrouille mon écran",
+   "verrouille mon pc"
+  ],
+  "session.suspend": [
+   "mets en veille",
+   "mets l'ordinateur en veille",
+   "mets le pc en veille",
+   "veille",
+   "endors l'ordinateur",
+   "endors le pc",
+   "passe en veille",
+   "suspends l'ordinateur",
+   "suspends le pc"
+  ],
+  "session.reboot": [
+   "redémarre",
+   "redémarre l'ordinateur",
+   "redémarre le pc",
+   "reboot",
+   "relance l'ordinateur",
+   "relance le pc",
+   "redémarre la machine"
+  ],
+  "session.poweroff": [
+   "éteins l'ordinateur",
+   "éteins le pc",
+   "éteins la machine",
+   "arrête l'ordinateur",
+   "arrête le pc",
+   "arrête la machine",
+   "shutdown",
+   "coupe l'ordinateur",
+   "éteins tout"
+  ],
+  "playpause": [
+   "pause",
+   "lecture",
+   "mets en pause",
+   "mets sur pause",
+   "reprends",
+   "reprends la lecture",
+   "reprends la musique",
+   "lance la musique",
+   "joue la musique",
+   "arrête la musique un instant",
+   "mets la musique en pause",
+   "play"
+  ],
+  "media.next": [
+   "suivant",
+   "piste suivante",
+   "morceau suivant",
+   "chanson suivante",
+   "titre suivant",
+   "passe au morceau suivant",
+   "passe la chanson",
+   "chanson d'après",
+   "passe au suivant",
+   "skip"
+  ],
+  "media.previous": [
+   "précédent",
+   "piste précédente",
+   "morceau précédent",
+   "chanson précédente",
+   "titre précédent",
+   "reviens au morceau précédent",
+   "chanson d'avant",
+   "reviens en arrière"
+  ],
+  "panel.settings": [
+   "réglages",
+   "paramètres",
+   "préférences",
+   "ouvre les réglages",
+   "ouvre les paramètres",
+   "ouvre les préférences",
+   "va dans les réglages",
+   "va dans les paramètres",
+   "montre les réglages"
+  ],
+  "panel.sound": [
+   "réglages du son",
+   "paramètres du son",
+   "réglages audio",
+   "paramètres audio",
+   "ouvre les réglages du son",
+   "ouvre les réglages audio",
+   "montre les réglages du son"
+  ],
+  "panel.display": [
+   "réglages de l'écran",
+   "paramètres de l'écran",
+   "réglages d'affichage",
+   "paramètres d'affichage",
+   "ouvre les réglages de l'écran",
+   "ouvre les réglages d'affichage",
+   "résolution de l'écran"
+  ],
+  "panel.bluetooth": [
+   "réglages bluetooth",
+   "paramètres bluetooth",
+   "ouvre les réglages bluetooth",
+   "appareils bluetooth",
+   "montre les appareils bluetooth",
+   "ouvre bluetooth"
+  ],
+  "panel.appearance": [
+   "réglages d'apparence",
+   "paramètres d'apparence",
+   "apparence",
+   "ouvre l'apparence",
+   "ouvre les réglages d'apparence",
+   "personnalise l'apparence",
+   "change l'apparence"
+  ],
+  "app.open": [
+   "ouvre {value}",
+   "lance {value}",
+   "démarre {value}",
+   "ouvre-moi {value}",
+   "lance-moi {value}",
+   "va sur {value}",
+   "ouvrir {value}",
+   "lancer {value}"
+  ],
+  "app.close": [
+   "ferme {value}",
+   "quitte {value}",
+   "arrête {value}",
+   "termine {value}",
+   "fermer {value}",
+   "ferme-moi {value}"
+  ],
+  "web.search": [
+   "cherche {value} sur le web",
+   "recherche {value} sur le web",
+   "cherche {value} sur internet",
+   "recherche {value} sur internet",
+   "google {value}",
+   "trouve {value} sur internet"
+  ],
+  "files.find": [
+   "trouve mes fichiers {value}",
+   "cherche mes fichiers {value}",
+   "trouve les fichiers {value}",
+   "cherche les fichiers {value}",
+   "où sont mes fichiers {value}"
+  ],
+  "time": [
+   "quelle heure est-il",
+   "quelle heure il est",
+   "il est quelle heure",
+   "l'heure",
+   "donne-moi l'heure",
+   "dis-moi l'heure",
+   "c'est quelle heure",
+   "il est quelle heure maintenant",
+   "heure actuelle"
+  ],
+  "undo": [
+   "annule",
+   "annule ça",
+   "annule ça s'il te plaît",
+   "défais",
+   "défais ça",
+   "reviens en arrière sur ça",
+   "remets comme avant",
+   "annule la dernière action",
+   "oublie ce que je viens de demander"
+  ],
+  "disks": [
+   "mes disques",
+   "montre mes disques",
+   "affiche mes disques",
+   "liste mes disques",
+   "mes clés usb",
+   "combien de place il me reste",
+   "espace disque",
+   "espace libre",
+   "combien d'espace libre",
+   "quelle place libre"
+  ],
+  "torrents": [
+   "mes torrents",
+   "montre mes torrents",
+   "liste mes torrents",
+   "affiche mes torrents",
+   "mes téléchargements torrent",
+   "quels torrents sont en cours"
+  ],
+  "note.list": [
+   "mes notes",
+   "montre mes notes",
+   "liste mes notes",
+   "affiche mes notes",
+   "ouvre mes notes",
+   "quelles notes j'ai",
+   "j'ai quelles notes"
+  ],
+  "reminder.list": [
+   "mes rappels",
+   "montre mes rappels",
+   "liste mes rappels",
+   "affiche mes rappels",
+   "quels rappels j'ai",
+   "j'ai quoi comme rappels",
+   "quels sont mes rappels"
+  ]
+ }
+}

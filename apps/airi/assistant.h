@@ -64,6 +64,15 @@ private:
     Voice::Character character();
     // Noter, lister ou annuler un rappel
     QString remind(const Intent &intent);
+    // Retenir qu'une phrase veut dire cette demande ; faux si elle n'est pas retenable
+    bool learn(const QString &phrase, const Intent &intent);
+    // Une demande qui agit : pas la conversation, pas « encore », pas un rappel
+    static bool learnable(const Intent &intent);
+    // La réponse d'Airi à une phrase pas comprise, quand elle propose de l'apprendre
+    QString offerToLearn(const QString &session, const QString &text, const Voice::Character &self);
+    // L'utilisateur répond à cette offre : { réponse, vrai } ; faux si ce n'en est pas une réponse
+    std::pair<QString, bool> learnFrom(const QString &session, const QString &phrase, const QString &text,
+        const QString &folded, const Voice::Character &self);
     // Faux et message dans *error si la commande est refusée
     bool command(QJsonObject &session, const QString &text, QString *answer, QString *error);
 
@@ -73,6 +82,8 @@ private:
         QList<Intent> confirm;
         QList<std::pair<QString, QString>> choices;
         QString choiceKind;
+        // Une phrase pas comprise : Airi attend ce que l'utilisateur voulait dire
+        QString teach;
     };
 
     QString m_directory;

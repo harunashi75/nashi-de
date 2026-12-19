@@ -89,6 +89,9 @@ jobs:
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           tools/i18n/check-catalogs.sh build
 
+      - name: Lexiques d'Airi
+        run: python3 tools/i18n/check-lexicon.py
+
       - name: Applications facultatives compilées
         run: |
           # CMake saute sans erreur une application dont la bibliothèque

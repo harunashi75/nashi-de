@@ -127,7 +127,8 @@ Base : `design/nashi-os-multilangues.pdf`, corrigé après la lecture du code.
 
 - [x] **B5.1 [D]** Langue **source** du code : décidé le 2026-12-19, on reste en
       **français**.
-- [ ] **B5.2 [D]** **Langue d'Airi** séparée de celle de l'interface, ou une seule au début.
+- [x] **B5.2 [D]** Décidé le 2026-12-19 : **une seule langue**, celle de l'interface. Airi
+      la comprend si elle a un lexique (B5.6) ; sinon elle apprend de l'utilisateur.
 - [x] **B5.3 [D]** Décidé le 2026-12-19 : **`.ts` dans git et pull requests**, pas de
       service externe. Fait : guide [docs/TRANSLATING.md](docs/TRANSLATING.md),
       `tools/i18n/check-catalogs.sh` (la CI échoue si un catalogue ne suit pas le code, et
@@ -138,8 +139,18 @@ Base : `design/nashi-os-multilangues.pdf`, corrigé après la lecture du code.
 - [ ] **B5.5 · M** **Journal** : stocker un identifiant + paramètres au lieu du texte
       traduit (`what`, `why` dans `journal.json`), lecture compatible des anciens fichiers.
       Même chose pour les noms d'activités par défaut (« Activité du … »).
-- [ ] **B5.6 · L** **Airi** : un dictionnaire par langue (`apps/airi/intents/<code>.json`),
-      réponses et voix comprises ; marquer les langues « interface seulement ».
+- [~] **B5.6 [T] · L** **Airi, trois niveaux** (2026-12-19) : (1) un **lexique par langue**
+      (`apps/airi/intents/lexicon/<code>.json`, actions en clés, phrases en listes ; fr et en
+      complets, 42 actions, 340 phrases chacun ; tout fichier ajouté est chargé, sans code ;
+      `tools/i18n/check-lexicon.py` mesure la couverture, la CI l'affiche) ; (2) les noms
+      viennent du système (`.desktop`, catalogues d'interface) : **pas encore fait** ; (3) Airi
+      **apprend** : phrase pas comprise → liste d'actions (traduite) ou même demande redite,
+      retenue dans `learned.json`, vue et oubliée dans Réglages › Airi, comprise aussi par
+      la barre du bureau. Testé : `tst_intents`, `tst_airi`.
+      Reste : brancher les noms d'applications et de pages de Réglages traduits (niveau 2) ;
+      passer le reste des règles (regex fr/en, ≈ 120 actions) au lexique ; ses réponses
+      (`voice/`) dans les catalogues `.ts` ; la langue du système sans lexique : le dire
+      dans Réglages › Airi ; l'essayer en vrai (japonais, espagnol…) avec un locuteur.
 - [ ] **B5.7 · L** **Langues** du palier 1 : espagnol, allemand, italien, portugais,
       puis japonais, chinois… (14 visées, 5 ou 6 d'abord). Relecture humaine à chaque fois.
 - [ ] **B5.8 · M** **Polices** : `noto-fonts-cjk` (≈ 100 Mo), `noto-fonts-extra`, Nerd Font.
@@ -147,8 +158,8 @@ Base : `design/nashi-os-multilangues.pdf`, corrigé après la lecture du code.
       méthodes de saisie installées selon la langue, préférences transmises.
 - [ ] **B5.10 · M** **Tests** : traductions manquantes, `%1` cohérents, pluriels, textes
       longs, repli sur l'anglais, hors ligne (dans Qt Test et la CI).
-- [ ] **B5.12 · M** **Catalogues anglais en retard** : 181 chaînes non traduites
-      (Réglages 105, bureau 34, Atelier 31, Lecteur 11). Les catalogues sont à jour et la
+- [ ] **B5.12 · M** **Catalogues anglais en retard** : 173 chaînes non traduites
+      (Réglages 97, bureau 34, Atelier 31, Lecteur 11). Les catalogues sont à jour et la
       CI le vérifie (B5.3) ; reste à traduire (`tools/i18n/check-catalogs.sh` les liste).
 - [ ] **B5.11 · S** Retirer « Nashi Pulse » de la liste du PDF (il n'existe plus).
 

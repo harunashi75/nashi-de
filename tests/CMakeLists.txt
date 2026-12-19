@@ -450,6 +450,7 @@ add_test(NAME tray COMMAND tst_tray)
 add_executable(tst_intents tst_intents.cpp)
 target_link_libraries(tst_intents PRIVATE nashi-intents Qt6::Test)
 target_compile_definitions(tst_intents PRIVATE NASHI_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
+target_include_directories(tst_intents PRIVATE ${PROJECT_SOURCE_DIR}/apps/airi/intents)
 add_test(NAME intents COMMAND tst_intents)
 
 # Ces tests lisent et écrivent les mêmes fichiers de configuration (le mode

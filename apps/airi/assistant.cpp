@@ -1,6 +1,7 @@
 #include "assistant.h"
 
 #include "reminders.h"
+#include "learnedphrases.h"
 
 #include <QDir>
 #include <QFile>
@@ -54,6 +55,74 @@ Assistant::Assistant(const QString &directory, Actions *actions, QObject *parent
     , m_store(directory)
     , m_actions(actions)
 {
+    // Ce qu'Airi a appris de toi : le même fichier pour le bureau et Réglages
+    m_engine.setLearnedFile(directory + u"/learned.json"_s);
+}
+
+bool Assistant::learnable(const Intent &intent)
+{
+    return !intent.kind.isEmpty() && intent.value != "@previous"_L1 && intent.kind != "greet"_L1
+        && intent.kind != "thanks"_L1 && !intent.kind.startsWith("talk."_L1)
+        && !intent.kind.startsWith("reminder"_L1) && !intent.kind.startsWith("again"_L1)
+        && intent.kind != "workspace.prepare"_L1 && intent.kind != "undo"_L1
+        // Ça se demande en toutes lettres, ça ne se devine pas
+        && intent.kind != "session.reboot"_L1 && intent.kind != "session.poweroff"_L1;
+}
+
+bool Assistant::learn(const QString &phrase, const Intent &intent)
+{
+    if (!learnable(intent))
+        return false;
+    const bool ok = LearnedPhrases(m_directory + u"/learned.json"_s)
+        .add({ phrase, intent.kind, intent.value });
+    if (ok)
+        m_engine.reloadLearned();
+    return ok;
+}
+
+QString Assistant::offerToLearn(const QString &session, const QString &text, const Voice::Character &self)
+{
+    m_pending = { session, {}, {}, {}, text.simplified() };
+    QStringList lines { m_voice.say(u"unknown"_s, self) + u' '
+        + tr("Redis-le autrement, ou choisis ce que tu voulais : je m’en souviendrai.") };
+    const auto choices = LearnedPhrases::choices();
+    for (int i = 0; i < choices.size(); ++i)
+        lines.append(u"%1. %2"_s.arg(QString::number(i + 1), choices.at(i).label));
+    return lines.join(u'\n');
+}
+
+std::pair<QString, bool> Assistant::learnFrom(const QString &session, const QString &phrase, const QString &text,
+    const QString &folded, const Voice::Character &self)
+{
+    static const QStringList nothing { u"non"_s, u"no"_s, u"rien"_s, u"nothing"_s, u"annule"_s, u"cancel"_s };
+    if (nothing.contains(folded))
+        return { m_voice.say(u"cancelled"_s, self), true };
+
+    // Un numéro de la liste
+    bool number = false;
+    const int index = folded.toInt(&number) - 1;
+    const auto choices = LearnedPhrases::choices();
+    Intent chosen;
+    QString label;
+    if (number && index >= 0 && index < choices.size()) {
+        chosen = { choices.at(index).kind, choices.at(index).value };
+        label = choices.at(index).label;
+    } else if (!number) {
+        // Ou la même demande, dite autrement : celle-là, Airi la comprend
+        const QList<Intent> understood = m_engine.analyze(text);
+        if (understood.size() != 1 || !learnable(understood.first()))
+            return { {}, false };
+        chosen = understood.first();
+        label = text.simplified();
+    } else {
+        return { {}, false };
+    }
+
+    bool failed = false;
+    QString answer = perform(session, chosen, &failed);
+    if (!failed && learn(phrase, chosen))
+        answer += u'\n' + tr("Je retiens : « %1 » veut dire « %2 ».").arg(phrase, label);
+    return { answer, true };
 }
 
 bool Assistant::finish(bool ok)
@@ -169,11 +238,19 @@ QString Assistant::reply(const QString &session, const QString &text)
         }
     }
 
+    if (!pending.teach.isEmpty()) {
+        const auto [answer, handled] = learnFrom(session, pending.teach, text, folded, self);
+        if (handled)
+            return answer;
+    }
+
     QList<Intent> intents = m_engine.analyze(text);
     if (intents.isEmpty()) {
         static const QStringList greetings { u"bonjour"_s, u"salut"_s, u"coucou"_s, u"bonsoir"_s, u"hello"_s, u"hi"_s };
         if (greetings.contains(folded.section(u' ', 0, 0)))
             intents = { { u"greet"_s, {} } };
+        else if (m_actions && LearnedPhrases::acceptable(text))
+            return offerToLearn(session, text, self);
         else
             return m_voice.say(u"unknown"_s, self) + u' '
                 + tr("Essaie « ouvre le terminal » ou « mets le volume à 30 », ou tape /aide.");

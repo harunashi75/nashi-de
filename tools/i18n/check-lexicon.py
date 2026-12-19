@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Lexiques d'Airi (apps/airi/intents/lexicon/<langue>.json) : ce que chaque
+langue couvre par rapport au français, la référence.
+
+    tools/i18n/check-lexicon.py
+
+Échoue si un lexique est mal formé : JSON illisible, action inconnue du
+français, trou ({value}, {number}) qui ne correspond pas à celui du
+français. Affiche, sans échouer, les actions qu'une langue n'a pas encore.
+Dans GitHub Actions, le tableau va aussi dans le résumé de la tâche.
+"""
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[2]
+folder = root / "apps/airi/intents/lexicon"
+reference = "fr"
+holes = re.compile(r"\{[a-z]+\}")
+known_holes = {"{value}", "{number}"}
+
+
+def load(path):
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        phrases = data["phrases"]
+        assert isinstance(phrases, dict)
+        return phrases
+    except (OSError, ValueError, KeyError, AssertionError) as error:
+        print(f"ERREUR {path.name} : illisible ({error})")
+        return None
+
+
+def holes_of(phrases):
+    """Les trous qu'une action attend : l'union de ceux de ses phrases."""
+    return {key: {h for p in value for h in holes.findall(p)} for key, value in phrases.items()}
+
+
+lexicons = {}
+failed = False
+for path in sorted(folder.glob("*.json")):
+    phrases = load(path)
+    if phrases is None:
+        failed = True
+        continue
+    lexicons[path.stem] = phrases
+
+if reference not in lexicons:
+    sys.exit(f"Le lexique de référence ({reference}.json) manque ou est illisible.")
+
+ref = lexicons[reference]
+ref_holes = holes_of(ref)
+rows = []
+for language, phrases in lexicons.items():
+    problems = []
+    for key, value in phrases.items():
+        if key not in ref:
+            problems.append(f"action inconnue du français : {key}")
+            continue
+        if not isinstance(value, list) or not all(isinstance(p, str) and p.strip() for p in value):
+            problems.append(f"{key} : une liste de phrases non vides est attendue")
+            continue
+        unknown = {h for p in value for h in holes.findall(p)} - known_holes
+        if unknown:
+            problems.append(f"{key} : trou inconnu {sorted(unknown)}")
+        for phrase in value:
+            found = set(holes.findall(phrase))
+            if ref_holes[key] and found != ref_holes[key]:
+                problems.append(f"{key} : « {phrase} » doit contenir {sorted(ref_holes[key])}")
+            if not ref_holes[key] and found:
+                problems.append(f"{key} : « {phrase} » ne devrait pas avoir de trou")
+    for message in problems:
+        print(f"ERREUR {language}.json : {message}")
+        failed = True
+    covered = sum(1 for key in ref if phrases.get(key))
+    missing = [key for key in ref if not phrases.get(key)]
+    count = sum(len(v) for v in phrases.values() if isinstance(v, list))
+    rows.append((language, covered, len(ref), count, missing))
+
+table = ["| Langue | Actions couvertes | Phrases |", "|---|---:|---:|"]
+for language, covered, total, count, missing in rows:
+    table.append(f"| `{language}` | {covered}/{total} ({100 * covered // total} %) | {count} |")
+print("\n".join(table))
+for language, covered, total, count, missing in rows:
+    if missing and language != reference:
+        print(f"\n{language} : il manque {', '.join(missing)}")
+
+summary = os.environ.get("GITHUB_STEP_SUMMARY")
+if summary:
+    with open(summary, "a", encoding="utf-8") as out:
+        out.write("### Lexiques d'Airi\n" + "\n".join(table) + "\n")
+
+sys.exit(1 if failed else 0)

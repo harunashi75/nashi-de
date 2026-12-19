@@ -1,5 +1,7 @@
 #pragma once
 
+#include <QFileSystemWatcher>
+#include <QHash>
 #include <QList>
 #include <QObject>
 #include <QRegularExpression>
@@ -23,6 +25,17 @@ class IntentEngine : public QObject
 
 public:
     explicit IntentEngine(QObject *parent = nullptr);
+
+    // Le lexique d'une langue : des clés d'actions et leurs façons de les
+    // dire (lexicon/<langue>.json). Chargés au démarrage : le français,
+    // l'anglais et la langue du système. Public pour les tests.
+    void loadLexicon(const QString &path);
+
+    // Ce qu'Airi a appris de l'utilisateur (learned.json) : relu à chaque
+    // changement du fichier. Sans appel, rien n'est appris.
+    void setLearnedFile(const QString &path);
+    // Relire le fichier tout de suite (Airi vient d'y écrire)
+    void reloadLearned();
 
     // Pour la barre « Demande », pendant la frappe : une seule demande
     // parmi celles qu'elle sait afficher, sans correction. { kind,
@@ -74,4 +87,11 @@ private:
     QStringList m_connectors;
     QStringList m_vocabulary;
     QHash<QString, QHash<QString, QString>> m_maps;
+    // Phrase apprise (sans accents ni majuscules) → demande
+    QHash<QString, Intent> m_learned;
+    // Phrase entière d'un lexique, sans trou → action
+    QHash<QString, QString> m_exact;
+    QSet<QString> m_kinds;
+    QString m_learnedFile;
+    QFileSystemWatcher m_learnedWatcher;
 };

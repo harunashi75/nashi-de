@@ -1,6 +1,7 @@
 #pragma once
 
 #include "airistore.h"
+#include "learnedphrases.h"
 #include "reminders.h"
 
 #include <QObject>
@@ -15,6 +16,8 @@ class AiriSettings : public QObject
     Q_PROPERTY(QStringList facts READ facts NOTIFY changed)
     // Du plus proche au plus lointain : { text, time, stamp }
     Q_PROPERTY(QVariantList reminders READ reminders NOTIFY changed)
+    // Ce qu'Airi a appris de toi : { phrase, action }
+    Q_PROPERTY(QVariantList learned READ learned NOTIFY changed)
     Q_PROPERTY(QString workspaceApps READ workspaceApps NOTIFY changed)
     Q_PROPERTY(QString error READ error NOTIFY changed)
 
@@ -23,6 +26,7 @@ public:
 
     QStringList facts() const { return m_facts; }
     QVariantList reminders() const { return m_upcoming; }
+    QVariantList learned() const { return m_learned; }
     QString workspaceApps() const { return m_workspace; }
     QString error() const { return m_error; }
 
@@ -31,6 +35,7 @@ public:
     Q_INVOKABLE bool addFact(const QString &fact);
     Q_INVOKABLE void removeFact(const QString &fact);
     Q_INVOKABLE void cancelReminder(const QString &text, qint64 stamp);
+    Q_INVOKABLE void forgetLearned(const QString &phrase);
     // Noms séparés par des virgules ; vide : Editor et Terminal
     Q_INVOKABLE void setWorkspaceApps(const QString &apps);
     Q_INVOKABLE void openHistory();
@@ -45,6 +50,8 @@ private:
     Reminders m_reminders;
     QStringList m_facts;
     QVariantList m_upcoming;
+    QVariantList m_learned;
+    LearnedPhrases m_phrases;
     QString m_workspace;
     QString m_error;
 };

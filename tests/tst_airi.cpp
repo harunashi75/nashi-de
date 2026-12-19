@@ -1,10 +1,13 @@
 #include "airiservice.h"
 #include "assistant.h"
+#include "learnedphrases.h"
 #include "reminders.h"
 
 #include <QDir>
 #include <QFile>
+#include <QJsonArray>
 #include <QJsonDocument>
+#include <QJsonObject>
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
@@ -91,6 +94,70 @@ private slots:
         // Supprimée avec sa copie de secours
         QVERIFY(airi.remove(id));
         QVERIFY(QDir(dir.path() + u"/sessions"_s).isEmpty());
+    }
+
+    // Une phrase pas comprise : Airi propose, l'utilisateur choisit ou la redit
+    // autrement, et elle s'en souvient (sans qu'aucune langue soit écrite)
+    void learnsWhatTheUserMeans()
+    {
+        QTemporaryDir dir;
+        FakeActions actions;
+        {
+            Assistant airi(dir.path(), &actions);
+            // Pas comprise : une liste d'actions, rien n'est fait
+            const QString id = airi.send({}, u"flûbzorg de la lumière"_s);
+            QVERIFY(actions.done.isEmpty());
+            const QJsonArray messages = QJsonArray::fromVariantList(airi.messages(id));
+            const QString offer = messages.last().toObject().value(u"content"_s).toString();
+            QVERIFY(offer.contains(u"1. "_s));
+            QVERIFY(offer.contains(u"Baisser la luminosité"_s));
+
+            // Le choix d'un numéro : l'action est faite et la phrase retenue
+            const int number = offer.section(u"Baisser la luminosité"_s, 0, 0).trimmed().section(u'\n', -1).section(u'.', 0, 0).toInt();
+            QVERIFY(number > 0);
+            airi.send(id, QString::number(number));
+            QCOMPARE(actions.done, (QStringList { u"brightness.down:"_s }));
+            actions.done.clear();
+            // Elle comprend maintenant, sans rien demander
+            airi.send(id, u"flûbzorg de la lumière"_s);
+            QCOMPARE(actions.done, (QStringList { u"brightness.down:"_s }));
+            actions.done.clear();
+
+            // Redite autrement : la demande part et la première phrase est retenue
+            airi.send(id, u"quelque chose de bizarre"_s);
+            QVERIFY(actions.done.isEmpty());
+            airi.send(id, u"monte le volume"_s);
+            QCOMPARE(actions.done, (QStringList { u"volume.up:"_s }));
+            actions.done.clear();
+            airi.send(id, u"quelque chose de bizarre"_s);
+            QCOMPARE(actions.done, (QStringList { u"volume.up:"_s }));
+            actions.done.clear();
+
+            // « non » : rien n'est retenu
+            airi.send(id, u"un truc encore plus bizarre"_s);
+            airi.send(id, u"non"_s);
+            airi.send(id, u"un truc encore plus bizarre"_s);
+            QVERIFY(actions.done.isEmpty());
+        }
+        // Gardé d'une session à l'autre, dans le fichier personnel
+        {
+            Assistant airi(dir.path(), &actions);
+            airi.send({}, u"flûbzorg de la lumière"_s);
+            QCOMPARE(actions.done, (QStringList { u"brightness.down:"_s }));
+        }
+        QVERIFY(QFile::exists(dir.filePath(u"learned.json"_s)));
+    }
+
+    // Éteindre ne se devine pas : redémarrer et éteindre ne s'apprennent pas
+    void doesNotLearnPowerOff()
+    {
+        QTemporaryDir dir;
+        FakeActions actions;
+        Assistant airi(dir.path(), &actions);
+        const QString id = airi.send({}, u"bidule inconnu"_s);
+        airi.send(id, u"éteins l'ordinateur"_s);
+        airi.send(id, u"non"_s);
+        QVERIFY(LearnedPhrases(dir.filePath(u"learned.json"_s)).list().isEmpty());
     }
 
     void sequences()

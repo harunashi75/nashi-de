@@ -1,0 +1,429 @@
+{
+ "language": "en",
+ "phrases": {
+  "volume.up": [
+   "turn the volume up",
+   "turn up the volume",
+   "volume up",
+   "raise the volume",
+   "increase the volume",
+   "louder",
+   "a bit louder",
+   "make it louder",
+   "turn it up",
+   "it's too quiet",
+   "the sound is too low",
+   "I can't hear anything",
+   "more volume"
+  ],
+  "volume.down": [
+   "turn the volume down",
+   "turn down the volume",
+   "volume down",
+   "lower the volume",
+   "decrease the volume",
+   "quieter",
+   "a bit quieter",
+   "make it quieter",
+   "turn it down",
+   "it's too loud",
+   "the sound is too loud",
+   "less volume"
+  ],
+  "volume": [
+   "set the volume to {number}",
+   "volume to {number}",
+   "volume {number}",
+   "put the volume at {number}",
+   "set the sound to {number}",
+   "sound at {number}",
+   "make the volume {number}"
+  ],
+  "mute.on": [
+   "mute the sound",
+   "mute",
+   "mute the volume",
+   "silence",
+   "turn the sound off",
+   "turn off the sound",
+   "no sound",
+   "sound off",
+   "kill the sound",
+   "mute everything"
+  ],
+  "mute.off": [
+   "unmute",
+   "unmute the sound",
+   "turn the sound back on",
+   "turn on the sound",
+   "sound on",
+   "restore the sound",
+   "bring the sound back",
+   "unmute the volume"
+  ],
+  "mic.off": [
+   "mute the mic",
+   "mute the microphone",
+   "turn off the mic",
+   "turn off the microphone",
+   "disable the mic",
+   "disable the microphone",
+   "switch off the mic",
+   "mic off"
+  ],
+  "mic.on": [
+   "unmute the mic",
+   "unmute the microphone",
+   "turn on the mic",
+   "turn on the microphone",
+   "enable the mic",
+   "enable the microphone",
+   "switch on the mic",
+   "mic on"
+  ],
+  "brightness.up": [
+   "increase the brightness",
+   "raise the brightness",
+   "turn up the brightness",
+   "brightness up",
+   "make the screen brighter",
+   "brighter",
+   "brighten the screen",
+   "it's too dark",
+   "the screen is too dark",
+   "more brightness",
+   "turn the screen brighter"
+  ],
+  "brightness.down": [
+   "decrease the brightness",
+   "lower the brightness",
+   "turn down the brightness",
+   "brightness down",
+   "make the screen dimmer",
+   "dimmer",
+   "dim the screen",
+   "it's too bright",
+   "the screen is too bright",
+   "less brightness",
+   "darken the screen"
+  ],
+  "brightness": [
+   "set the brightness to {number}",
+   "brightness to {number}",
+   "brightness {number}",
+   "put the brightness at {number}",
+   "screen to {number}",
+   "make the brightness {number}"
+  ],
+  "wifi.on": [
+   "turn on the wifi",
+   "turn on wifi",
+   "enable the wifi",
+   "enable wifi",
+   "switch on the wifi",
+   "wifi on",
+   "connect to wifi",
+   "turn the wifi back on",
+   "turn on the wi-fi",
+   "enable wi-fi"
+  ],
+  "wifi.off": [
+   "turn off the wifi",
+   "turn off wifi",
+   "disable the wifi",
+   "disable wifi",
+   "switch off the wifi",
+   "wifi off",
+   "disconnect the wifi",
+   "turn off the wi-fi",
+   "disable wi-fi"
+  ],
+  "bluetooth.on": [
+   "turn on bluetooth",
+   "turn on the bluetooth",
+   "enable bluetooth",
+   "enable the bluetooth",
+   "switch on bluetooth",
+   "bluetooth on",
+   "turn bluetooth back on"
+  ],
+  "bluetooth.off": [
+   "turn off bluetooth",
+   "turn off the bluetooth",
+   "disable bluetooth",
+   "disable the bluetooth",
+   "switch off bluetooth",
+   "bluetooth off"
+  ],
+  "theme.dark": [
+   "dark theme",
+   "dark mode",
+   "use the dark theme",
+   "use dark mode",
+   "switch to dark mode",
+   "switch to the dark theme",
+   "turn on dark mode",
+   "enable dark mode",
+   "go dark",
+   "night mode"
+  ],
+  "theme.light": [
+   "light theme",
+   "light mode",
+   "use the light theme",
+   "use light mode",
+   "switch to light mode",
+   "switch to the light theme",
+   "turn on light mode",
+   "enable light mode",
+   "go light",
+   "day mode"
+  ],
+  "dnd.on": [
+   "do not disturb",
+   "turn on do not disturb",
+   "enable do not disturb",
+   "do not disturb mode",
+   "no notifications",
+   "turn off notifications",
+   "disable notifications",
+   "silence notifications",
+   "don't disturb me",
+   "leave me alone"
+  ],
+  "dnd.off": [
+   "turn off do not disturb",
+   "disable do not disturb",
+   "stop do not disturb",
+   "turn notifications back on",
+   "enable notifications",
+   "turn on notifications",
+   "bring the notifications back",
+   "you can disturb me"
+  ],
+  "nightlight.on": [
+   "turn on the night light",
+   "enable the night light",
+   "night light on",
+   "warmer screen",
+   "make the screen warmer",
+   "warm light",
+   "turn on the blue light filter",
+   "reduce the blue light",
+   "enable the blue light filter"
+  ],
+  "nightlight.off": [
+   "turn off the night light",
+   "disable the night light",
+   "night light off",
+   "normal light",
+   "turn off the blue light filter",
+   "disable the blue light filter",
+   "remove the night light"
+  ],
+  "session.lock": [
+   "lock",
+   "lock the screen",
+   "lock the session",
+   "lock the computer",
+   "lock my screen",
+   "lock my computer",
+   "lock my pc",
+   "lock the pc"
+  ],
+  "session.suspend": [
+   "sleep",
+   "put the computer to sleep",
+   "put the pc to sleep",
+   "suspend",
+   "suspend the computer",
+   "suspend the pc",
+   "go to sleep",
+   "put it to sleep"
+  ],
+  "session.reboot": [
+   "restart",
+   "reboot",
+   "restart the computer",
+   "restart the pc",
+   "reboot the computer",
+   "reboot the pc",
+   "restart the machine"
+  ],
+  "session.poweroff": [
+   "shut down",
+   "shutdown",
+   "shut down the computer",
+   "shut down the pc",
+   "power off",
+   "power off the computer",
+   "turn off the computer",
+   "turn off the pc",
+   "turn off the machine",
+   "switch off the computer"
+  ],
+  "playpause": [
+   "pause",
+   "play",
+   "pause the music",
+   "play the music",
+   "resume",
+   "resume playback",
+   "resume the music",
+   "start the music",
+   "put the music on pause",
+   "toggle playback"
+  ],
+  "media.next": [
+   "next",
+   "next track",
+   "next song",
+   "skip",
+   "skip this song",
+   "skip the song",
+   "play the next song",
+   "go to the next track",
+   "next one"
+  ],
+  "media.previous": [
+   "previous",
+   "previous track",
+   "previous song",
+   "go back a song",
+   "play the previous song",
+   "go to the previous track",
+   "last song",
+   "last track"
+  ],
+  "panel.settings": [
+   "settings",
+   "preferences",
+   "open settings",
+   "open the settings",
+   "open preferences",
+   "go to settings",
+   "go to the settings",
+   "show the settings"
+  ],
+  "panel.sound": [
+   "sound settings",
+   "audio settings",
+   "open sound settings",
+   "open the sound settings",
+   "open audio settings",
+   "show the sound settings"
+  ],
+  "panel.display": [
+   "display settings",
+   "screen settings",
+   "open display settings",
+   "open the display settings",
+   "open screen settings",
+   "screen resolution"
+  ],
+  "panel.bluetooth": [
+   "bluetooth settings",
+   "open bluetooth settings",
+   "open the bluetooth settings",
+   "bluetooth devices",
+   "show bluetooth devices",
+   "open bluetooth"
+  ],
+  "panel.appearance": [
+   "appearance settings",
+   "appearance",
+   "open appearance",
+   "open the appearance settings",
+   "customize the appearance",
+   "change the appearance"
+  ],
+  "app.open": [
+   "open {value}",
+   "launch {value}",
+   "start {value}",
+   "run {value}",
+   "open up {value}",
+   "fire up {value}",
+   "take me to {value}"
+  ],
+  "app.close": [
+   "close {value}",
+   "quit {value}",
+   "exit {value}",
+   "stop {value}",
+   "shut {value}",
+   "kill {value}"
+  ],
+  "web.search": [
+   "search the web for {value}",
+   "search the web {value}",
+   "search for {value} on the web",
+   "search for {value} online",
+   "search online for {value}",
+   "look up {value} online",
+   "google {value}"
+  ],
+  "files.find": [
+   "find my files {value}",
+   "find the files {value}",
+   "where are my files {value}",
+   "look for my files {value}"
+  ],
+  "time": [
+   "what time is it",
+   "what's the time",
+   "tell me the time",
+   "the time",
+   "give me the time",
+   "what is the time",
+   "time please",
+   "current time"
+  ],
+  "undo": [
+   "undo",
+   "undo that",
+   "cancel that",
+   "take it back",
+   "revert that",
+   "put it back",
+   "undo the last thing",
+   "undo the last action"
+  ],
+  "disks": [
+   "my disks",
+   "show my disks",
+   "list my disks",
+   "display my disks",
+   "my usb keys",
+   "how much space is left",
+   "disk space",
+   "free space",
+   "how much free space",
+   "how much storage is left"
+  ],
+  "torrents": [
+   "my torrents",
+   "show my torrents",
+   "list my torrents",
+   "display my torrents",
+   "what torrents are running",
+   "which torrents are running"
+  ],
+  "note.list": [
+   "my notes",
+   "show my notes",
+   "list my notes",
+   "display my notes",
+   "open my notes",
+   "what notes do I have"
+  ],
+  "reminder.list": [
+   "my reminders",
+   "show my reminders",
+   "list my reminders",
+   "display my reminders",
+   "what reminders do I have",
+   "what are my reminders"
+  ]
+ }
+}

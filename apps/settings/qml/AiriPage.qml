@@ -101,6 +101,36 @@ ColumnLayout {
         }
     }
 
+    SectionLabel { text: qsTr("Ce que tu lui as appris") }
+
+    SettingsGroup {
+        SettingRow {
+            visible: AiriSettings.learned.length === 0
+            title: qsTr("Rien pour l’instant")
+            description: qsTr("Quand Airi ne comprend pas une phrase, elle te demande ce que tu voulais. Elle retient ta réponse, dans ta langue, et la comprend ensuite.")
+        }
+
+        Repeater {
+            model: AiriSettings.learned
+
+            SettingRow {
+                id: learnedRow
+
+                required property var modelData
+                required property int index
+
+                title: "« " + modelData.phrase + " »"
+                description: modelData.action
+                divider: index > 0
+
+                NButton {
+                    text: qsTr("Oublier")
+                    onClicked: AiriSettings.forgetLearned(learnedRow.modelData.phrase)
+                }
+            }
+        }
+    }
+
     SectionLabel { text: qsTr("Souvenirs") }
 
     SettingsGroup {

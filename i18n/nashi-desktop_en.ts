@@ -5150,32 +5150,32 @@
         <translation>Session action interrupted</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="444"/>
+        <location filename="../src/main.cpp" line="448"/>
         <source>Rappel</source>
         <translation>Reminder</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="539"/>
+        <location filename="../src/main.cpp" line="543"/>
         <source>Spatial est activé</source>
         <translation>Spatial is on</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="539"/>
+        <location filename="../src/main.cpp" line="543"/>
         <source>Spatial est désactivé</source>
         <translation>Spatial is off</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="520"/>
+        <location filename="../src/main.cpp" line="524"/>
         <source>La disposition est verrouillée</source>
         <translation>The layout is locked</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="524"/>
+        <location filename="../src/main.cpp" line="528"/>
         <source>Disposition verrouillée</source>
         <translation>Layout locked</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="525"/>
+        <location filename="../src/main.cpp" line="529"/>
         <source>Disposition libérée</source>
         <translation>Layout unlocked</translation>
     </message>

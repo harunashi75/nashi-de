@@ -659,6 +659,8 @@ install(FILES LICENSE
 # Apps Nashi (même thème que le shell, via NashiKit)
 # ============================================================
 
+# Avant Réglages, qui ajoute le texte du moteur d'Airi à son catalogue
+add_subdirectory(apps/airi)
 add_subdirectory(apps/settings)
 add_subdirectory(apps/terminal)
 # Lieux : dossiers, archives, clés et disques (Fichiers, Archives,
@@ -673,7 +675,6 @@ add_subdirectory(apps/notes)
 add_subdirectory(apps/editor)
 add_subdirectory(apps/install)
 add_subdirectory(apps/greeter)
-add_subdirectory(apps/airi)
 
 # Torrents : seulement si libtorrent est installé, avec les en-têtes de
 # Boost que les siens incluent

@@ -11,6 +11,7 @@ AiriSettings::AiriSettings(const QString &directory, QObject *parent)
     : QObject(parent)
     , m_store(directory)
     , m_reminders(directory)
+    , m_phrases(directory + u"/learned.json"_s)
 {
     refresh();
 }
@@ -32,6 +33,17 @@ void AiriSettings::reload(const QString &error)
         });
     }
     m_workspace = m_store.workspaceApps().join(u", "_s);
+    m_learned.clear();
+    const QList<LearnedPhrases::Entry> learned = m_phrases.list();
+    if (!m_phrases.error().isEmpty() && m_error.isEmpty())
+        m_error = m_phrases.error();
+    for (const LearnedPhrases::Entry &entry : learned) {
+        QString action = LearnedPhrases::label(entry.kind, entry.value);
+        // Une action que la liste ne propose pas (apprise en la redisant) : son nom technique
+        if (action.isEmpty())
+            action = entry.value.isEmpty() ? entry.kind : entry.kind + u" · "_s + entry.value;
+        m_learned.append(QVariantMap { { u"phrase"_s, entry.phrase }, { u"action"_s, action } });
+    }
     emit changed();
 }
 
@@ -59,6 +71,13 @@ void AiriSettings::cancelReminder(const QString &text, qint64 stamp)
 {
     const bool ok = m_reminders.remove({ QDateTime::fromSecsSinceEpoch(stamp), text });
     reload(ok ? QString() : m_reminders.error());
+}
+
+void AiriSettings::forgetLearned(const QString &phrase)
+{
+    // Par sa phrase : la liste a pu changer depuis son affichage
+    const bool ok = m_phrases.remove(phrase);
+    reload(ok ? QString() : m_phrases.error());
 }
 
 void AiriSettings::setWorkspaceApps(const QString &apps)

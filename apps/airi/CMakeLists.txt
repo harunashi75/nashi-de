@@ -1,12 +1,17 @@
 # Moteur d'intentions, partagé avec la barre « Demande » du bureau
-add_library(nashi-intents STATIC intents/intentengine.h intents/intentengine.cpp)
+add_library(nashi-intents STATIC intents/intentengine.h intents/intentengine.cpp
+    intents/learnedphrases.h intents/learnedphrases.cpp)
 target_include_directories(nashi-intents PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/intents)
 target_compile_features(nashi-intents PUBLIC cxx_std_20)
 target_link_libraries(nashi-intents PUBLIC Qt6::Core)
+# Un lexique par langue (intents/lexicon/<langue>.json) : en ajouter un
+# suffit, sans code (docs/TRANSLATING.md)
+file(GLOB NASHI_LEXICONS CONFIGURE_DEPENDS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/intents/lexicon/*.json)
 qt_add_resources(nashi-intents "nashi_intents"
     PREFIX "/nashi/intents"
     BASE intents
-    FILES intents/fr.json intents/en.json
+    FILES intents/fr.json intents/en.json ${NASHI_LEXICONS}
 )
 
 # Rappels, notés par Airi et affichés par le bureau
@@ -51,7 +56,7 @@ target_compile_definitions(nashi-airi PRIVATE
     NASHI_DESKTOP_BUILD_BIN="$<TARGET_FILE:nashi-desktop>"
 )
 
-nashi_add_translations(nashi-airi nashi-airi-logic nashi-reminders)
+nashi_add_translations(nashi-airi nashi-airi-logic nashi-reminders nashi-intents)
 
 configure_file(org.nashi.Airi.desktop.in org.nashi.Airi.desktop @ONLY)
 # Démarrage à la demande, par D-Bus et systemd --user

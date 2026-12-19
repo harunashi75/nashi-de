@@ -1,11 +1,16 @@
 #include "intentengine.h"
 
+#include "learnedphrases.h"
+
 #include <QDebug>
 #include <QFile>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QLocale>
 #include <QSet>
+#include <QFileInfo>
+#include <QDir>
 
 using namespace Qt::StringLiterals;
 
@@ -48,6 +53,109 @@ IntentEngine::IntentEngine(QObject *parent)
     initResources();
     load(u":/nashi/intents/fr.json"_s);
     load(u":/nashi/intents/en.json"_s);
+
+    // Les lexiques : le français et l'anglais, puis la langue du système
+    // (« ja_JP », sinon « ja ») si on en a un
+    QStringList languages { u"fr"_s, u"en"_s };
+    const QLocale system;
+    for (const QString &name : { system.name(), QLocale::languageToCode(system.language()) }) {
+        if (!languages.contains(name))
+            languages.append(name);
+    }
+    for (const QString &language : std::as_const(languages)) {
+        const QString path = u":/nashi/intents/lexicon/"_s + language + u".json"_s;
+        if (QFile::exists(path))
+            loadLexicon(path);
+    }
+
+    connect(&m_learnedWatcher, &QFileSystemWatcher::fileChanged, this, &IntentEngine::reloadLearned);
+    connect(&m_learnedWatcher, &QFileSystemWatcher::directoryChanged, this, &IntentEngine::reloadLearned);
+}
+
+void IntentEngine::setLearnedFile(const QString &path)
+{
+    if (!m_learnedWatcher.files().isEmpty())
+        m_learnedWatcher.removePaths(m_learnedWatcher.files());
+    if (!m_learnedWatcher.directories().isEmpty())
+        m_learnedWatcher.removePaths(m_learnedWatcher.directories());
+    m_learnedFile = path;
+    reloadLearned();
+}
+
+void IntentEngine::reloadLearned()
+{
+    m_learned.clear();
+    if (m_learnedFile.isEmpty())
+        return;
+    for (const LearnedPhrases::Entry &entry : LearnedPhrases(m_learnedFile).list()) {
+        // Une action que le moteur ne connaît pas (fichier modifié à la main) est ignorée
+        if (m_kinds.contains(entry.kind))
+            m_learned.insert(fold(entry.phrase.simplified()), { entry.kind, entry.value, false });
+    }
+    // Le fichier est remplacé à chaque écriture : le surveiller à nouveau.
+    // S'il n'existe pas encore, son dossier prévient de sa création.
+    const QString directory = QFileInfo(m_learnedFile).absolutePath();
+    if (QFileInfo::exists(m_learnedFile))
+        m_learnedWatcher.addPath(m_learnedFile);
+    if (QDir().mkpath(directory) && !m_learnedWatcher.directories().contains(directory))
+        m_learnedWatcher.addPath(directory);
+}
+
+// Un lexique : { "phrases": { "volume.up": ["monte le son", …], "app.open": ["ouvre {value}"] } }
+// {value} : le reste de la phrase ; {number} : un nombre. Une phrase est
+// reconnue en entier, sans tenir compte des accents ni de la casse.
+void IntentEngine::loadLexicon(const QString &path)
+{
+    QFile file(path);
+    QJsonParseError error;
+    const QJsonObject lexicon = file.open(QIODevice::ReadOnly)
+        ? QJsonDocument::fromJson(file.readAll(), &error).object() : QJsonObject();
+    const QJsonObject phrases = lexicon.value("phrases"_L1).toObject();
+    if (phrases.isEmpty()) {
+        qWarning() << "Airi : lexique illisible" << path << error.errorString();
+        return;
+    }
+    // Comme les règles de volume et de luminosité des dictionnaires
+    static const QHash<QString, std::pair<int, int>> limits {
+        { u"volume"_s, { 0, 100 } }, { u"brightness"_s, { 5, 100 } } };
+
+    for (auto entry = phrases.begin(); entry != phrases.end(); ++entry) {
+        for (const QJsonValue &value : entry.value().toArray()) {
+            QString phrase = fold(value.toString().simplified());
+            if (phrase.isEmpty() || phrase.size() > MaxLength)
+                continue;
+            QString pattern = QRegularExpression::escape(phrase);
+            pattern.replace(u"\\ "_s, u" "_s).replace(u' ', u"\\s+"_s);
+            pattern.replace(u"\\{value\\}"_s, u"(?P<value>.+)"_s)
+                   .replace(u"\\{number\\}"_s, u"(?P<value>\\d{1,3}) ?%?"_s);
+            // Les mots, pour corriger une faute de frappe (pas pour les écritures
+            // sans espaces, où un mot d'une lettre de plus ou de moins change le sens)
+            for (const QString &word : phrase.split(u' ', Qt::SkipEmptyParts)) {
+                if (word.size() >= 4 && word.at(0).unicode() < 0x2E80 && !word.contains(u'{'))
+                    m_vocabulary.append(word);
+            }
+            // Une phrase entière, sans trou : plus précise que n'importe quel motif
+            // (« ferme le bluetooth » n'est pas « ferme <une application> »)
+            if (!phrase.contains(u'{')) {
+                m_exact.insert(phrase, entry.key());
+                m_kinds.insert(entry.key());
+                continue;
+            }
+            Rule rule;
+            rule.kind = entry.key();
+            rule.pattern = QRegularExpression(u"^(?:"_s + pattern + u")$"_s,
+                QRegularExpression::UseUnicodePropertiesOption);
+            if (!rule.pattern.isValid())
+                continue;
+            if (limits.contains(rule.kind)) {
+                rule.minimum = limits.value(rule.kind).first;
+                rule.maximum = limits.value(rule.kind).second;
+            }
+            rule.fallback = true;
+            m_kinds.insert(rule.kind);
+            m_rules.append(rule);
+        }
+    }
 }
 
 QString IntentEngine::fold(const QString &text)
@@ -136,6 +244,7 @@ void IntentEngine::load(const QString &path)
             qWarning() << "Airi : motif invalide" << rule.kind << rule.pattern.errorString();
             continue;
         }
+        m_kinds.insert(rule.kind);
         m_rules.append(rule);
     }
 }
@@ -146,7 +255,7 @@ QString IntentEngine::strip(const QString &text) const
     QString result = text.trimmed();
     for (bool changed = true; changed;) {
         changed = false;
-        while (!result.isEmpty() && u".?! ,;"_s.contains(result.back())) {
+        while (!result.isEmpty() && u".?! ,;。！？、，"_s.contains(result.back())) {
             result.chop(1);
             changed = true;
         }
@@ -166,6 +275,19 @@ QString IntentEngine::strip(const QString &text) const
 bool IntentEngine::match(const QString &text, Intent *intent) const
 {
     const QString folded = fold(text);
+    // Ce que l'utilisateur lui a appris passe avant tout, puis les phrases
+    // entières des lexiques
+    const QString whole = fold(text.simplified());
+    const auto learned = m_learned.constFind(whole);
+    if (learned != m_learned.cend()) {
+        *intent = learned.value();
+        return true;
+    }
+    const auto exact = m_exact.constFind(whole);
+    if (exact != m_exact.cend()) {
+        *intent = { exact.value(), {}, false };
+        return true;
+    }
     for (const bool fallback : { false, true }) {
         for (const Rule &rule : m_rules) {
             if (rule.fallback != fallback)

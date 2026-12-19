@@ -437,6 +437,10 @@ int main(int argc, char *argv[])
         &app
     );
 
+    // Ce qu'Airi a appris de toi, compris aussi par la barre « Demande »
+    intentEngine.setLearnedFile(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)
+        + QStringLiteral("/Nashi/nashi-airi/learned.json"));
+
     // Les rappels notés par Airi
     ReminderList reminderList(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)
         + QStringLiteral("/Nashi/nashi-airi"));

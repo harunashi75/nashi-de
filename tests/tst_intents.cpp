@@ -2,7 +2,14 @@
 
 #include "intentengine.h"
 
+#include "learnedphrases.h"
+
+#include <QDir>
 #include <QFile>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QTemporaryDir>
 #include <QTest>
 #include <QXmlStreamReader>
 
@@ -24,6 +31,135 @@ class TestIntents : public QObject
     }
 
 private slots:
+    // Chaque phrase du lexique du français et de l'anglais (la référence des
+    // autres langues) est comprise comme son action. Un conflit avec une règle
+    // des dictionnaires se voit ici.
+    void lexicons_are_understood_data()
+    {
+        QTest::addColumn<QString>("phrase");
+        QTest::addColumn<QString>("kind");
+        for (const QString &language : { u"fr"_s, u"en"_s }) {
+            QFile file(QStringLiteral(NASHI_SOURCE_DIR "/apps/airi/intents/lexicon/") + language + u".json"_s);
+            QVERIFY(file.open(QIODevice::ReadOnly));
+            const QJsonObject phrases = QJsonDocument::fromJson(file.readAll()).object().value(u"phrases"_s).toObject();
+            QVERIFY(!phrases.isEmpty());
+            for (auto entry = phrases.begin(); entry != phrases.end(); ++entry) {
+                for (const QJsonValue &phrase : entry.value().toArray()) {
+                    QTest::newRow(qPrintable(language + u':' + phrase.toString()))
+                        << phrase.toString() << entry.key();
+                }
+            }
+        }
+    }
+    void lexicons_are_understood()
+    {
+        QFETCH(QString, phrase);
+        QFETCH(QString, kind);
+        const QString asked = QString(phrase).replace(u"{number}"_s, u"42"_s).replace(u"{value}"_s, u"zorglub"_s);
+        const QList<Intent> intents = m_engine.analyze(asked);
+        QVERIFY2(intents.size() == 1, qPrintable(asked + u" : "_s + analyze(asked)));
+        QCOMPARE(intents.first().kind, kind);
+        if (phrase.contains(u"{number}"_s))
+            QCOMPARE(intents.first().value, u"42"_s);
+        else if (phrase.contains(u"{value}"_s))
+            QVERIFY2(intents.first().value.contains(u"zorglub"_s), qPrintable(asked + u" : "_s + analyze(asked)));
+    }
+
+    // Une langue de plus, sans code : un lexique suffit, même sans espaces
+    void a_new_language_needs_only_a_lexicon()
+    {
+        QTemporaryDir directory;
+        QFile file(directory.filePath(u"ja.json"_s));
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        file.write(QJsonDocument(QJsonObject { { u"phrases"_s, QJsonObject {
+            { u"volume.up"_s, QJsonArray { u"音量を上げて"_s, u"もっと大きく"_s } },
+            { u"wifi.off"_s, QJsonArray { u"Wi-Fiを切って"_s } },
+            { u"app.open"_s, QJsonArray { u"{value}を開いて"_s } },
+            { u"volume"_s, QJsonArray { u"音量を{number}にして"_s } } } } }).toJson());
+        file.close();
+
+        IntentEngine engine;
+        QCOMPARE(engine.analyze(u"音量を上げて"_s).size(), 0);
+        engine.loadLexicon(file.fileName());
+        QCOMPARE(engine.analyze(u"音量を上げて"_s).value(0).kind, u"volume.up"_s);
+        QCOMPARE(engine.analyze(u"音量を上げて。"_s).value(0).kind, u"volume.up"_s);
+        QCOMPARE(engine.analyze(u"もっと大きく"_s).value(0).kind, u"volume.up"_s);
+        QCOMPARE(engine.analyze(u"Wi-Fiを切って"_s).value(0).kind, u"wifi.off"_s);
+        const Intent open = engine.analyze(u"ターミナルを開いて"_s).value(0);
+        QCOMPARE(open.kind, u"app.open"_s);
+        QCOMPARE(open.value, u"ターミナル"_s);
+        const Intent volume = engine.analyze(u"音量を30にして"_s).value(0);
+        QCOMPARE(volume.kind, u"volume"_s);
+        QCOMPARE(volume.value, u"30"_s);
+        // Ce qui n'est pas dans le lexique n'est pas deviné
+        QCOMPARE(engine.analyze(u"画面が暗すぎる"_s).size(), 0);
+    }
+
+    // Ce qu'Airi apprend : prioritaire, repris tout seul quand le fichier
+    // change, jamais une action qu'elle ne connaît pas
+    void learned_phrases()
+    {
+        QTemporaryDir directory;
+        const QString path = directory.filePath(u"airi/learned.json"_s);
+        IntentEngine engine;
+        engine.setLearnedFile(path);
+        QCOMPARE(engine.analyze(u"éclaire-moi ça"_s).size(), 0);
+
+        LearnedPhrases store(path);
+        QVERIFY(store.add({ u"Éclaire-moi ça"_s, u"brightness.up"_s, {} }));
+        QTRY_COMPARE(engine.analyze(u"éclaire-moi ça"_s).value(0).kind, u"brightness.up"_s);
+        // Sans tenir compte des accents ni de la casse, et une phrase poliment finie
+        QCOMPARE(engine.analyze(u"ECLAIRE-MOI CA !"_s).value(0).kind, u"brightness.up"_s);
+
+        // Réapprise : remplacée, pas doublée
+        QVERIFY(store.add({ u"éclaire-moi ça"_s, u"volume.up"_s, {} }));
+        QCOMPARE(store.list().size(), 1);
+        QTRY_COMPARE(engine.analyze(u"éclaire-moi ça"_s).value(0).kind, u"volume.up"_s);
+
+        // Une action inconnue (fichier modifié à la main) est ignorée
+        QVERIFY(store.add({ u"fais la danse"_s, u"rm.everything"_s, {} }));
+        QTRY_COMPARE(engine.analyze(u"éclaire-moi ça"_s).value(0).kind, u"volume.up"_s);
+        QCOMPARE(engine.analyze(u"fais la danse"_s).size(), 0);
+
+        QVERIFY(store.remove(u"ÉCLAIRE-MOI ÇA"_s));
+        QTRY_COMPARE(engine.analyze(u"éclaire-moi ça"_s).size(), 0);
+
+        // Une commande d'Airi ne se détourne pas, et une phrase trop longue non plus
+        QVERIFY(!store.add({ u"/oublie tout"_s, u"volume.up"_s, {} }));
+        QVERIFY(!store.add({ QString(LearnedPhrases::MaxPhraseLength + 1, u'a'), u"volume.up"_s, {} }));
+
+        // Un fichier illisible n'est pas écrasé
+        QFile broken(path);
+        QVERIFY(broken.open(QIODevice::WriteOnly | QIODevice::Truncate));
+        broken.write("pas du json");
+        broken.close();
+        QVERIFY(!store.add({ u"salut toi"_s, u"volume.up"_s, {} }));
+        QVERIFY(!store.error().isEmpty());
+        QFile again(path);
+        QVERIFY(again.open(QIODevice::ReadOnly));
+        QCOMPARE(again.readAll(), QByteArray("pas du json"));
+    }
+
+    // Toutes les actions proposées par Airi sont connues du moteur
+    void learnable_choices_exist()
+    {
+        const auto choices = LearnedPhrases::choices();
+        QVERIFY(choices.size() >= 20);
+        // Chaque action proposée est une action du moteur : l'apprendre la rend comprise
+        QTemporaryDir directory;
+        IntentEngine engine;
+        engine.setLearnedFile(directory.filePath(u"learned.json"_s));
+        LearnedPhrases store(directory.filePath(u"learned.json"_s));
+        int at = 0;
+        for (const auto &choice : choices) {
+            QVERIFY2(!choice.label.isEmpty(), qPrintable(choice.kind));
+            const QString phrase = u"mot-secret-%1"_s.arg(at++);
+            QVERIFY(store.add({ phrase, choice.kind, choice.value }));
+            engine.reloadLearned();
+            QCOMPARE(engine.analyze(phrase).value(0).kind, choice.kind);
+        }
+    }
+
     // Les exemples pâles de la ligne : chacun doit être compris, dans les
     // deux langues (le calcul, « presse-papiers » et « apps » sont traités
     // par la ligne elle-même)

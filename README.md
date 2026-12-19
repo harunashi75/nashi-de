@@ -141,7 +141,9 @@ Some tools no longer need a window and live in the line:
   in Pictures.
 
 Nashi is translated to English and French; the language follows the system.
-To translate it into your language, see [docs/TRANSLATING.md](docs/TRANSLATING.md).
+To translate it into your language, or to teach Airi to understand it, see
+[docs/TRANSLATING.md](docs/TRANSLATING.md). When Airi does not understand a
+sentence she asks what you meant and remembers it, in any language.
 
 <p>
   <img src="docs/screenshots/places.png" width="49%" alt="Places">

@@ -12,7 +12,8 @@ on an outside translation service is needed.
 | The desktop (shell, line, controls) | `i18n/nashi-desktop_<lang>.ts` |
 | Shared components | `kit/i18n/nashi-kit_<lang>.ts` |
 | Each app (Settings, Places, Reader…) | `apps/<app>/i18n/nashi-<app>_<lang>.ts` |
-| What Airi understands and says (French and English only, see below) | `apps/airi/intents/`, `apps/airi/voice/` |
+| What Airi understands | `apps/airi/intents/lexicon/<lang>.json` (see "Teaching Airi a language") |
+| What Airi says | the same `.ts` catalogs as the interface (her answers go through `tr()`) |
 
 The `.ts` files are Qt translation catalogs (XML). The `_fr.ts` catalogs
 only hold French plural forms: there is nothing to translate in them.
@@ -44,10 +45,52 @@ To see what is left in every catalog:
 4. Open a pull request. Please ask a native speaker to read it over: machine
    translation alone is not accepted.
 
-Airi is not open to new languages yet: it understands and speaks only
-French and English, and uses English with any other interface language.
-Adding a language to Airi needs code first (roadmap B5.6); the interface
-can be translated without waiting for it.
+Airi's own words are translated in the same catalogs. What she
+*understands* is a separate small file, described next.
+
+## Teaching Airi a language
+
+Airi has no language model: she recognizes phrases. For a new language she
+needs one JSON file, no code:
+
+    apps/airi/intents/lexicon/<lang>.json
+
+    { "language": "ja",
+      "phrases": {
+        "volume.up":   ["音量を上げて", "もっと大きく"],
+        "wifi.off":    ["Wi-Fiを切って"],
+        "volume":      ["音量を{number}にして"],
+        "app.open":    ["{value}を開いて"] } }
+
+- Each **key** is an action of the system (`volume.up`, `wifi.off`, `session.lock`…).
+  Keys are the same in every language; do not rename them.
+- Under each key, list **every way you would say it**: short, long,
+  polite, slangy, "it's too quiet" for `volume.up`. The more, the better.
+- `{value}` stands for the rest of the sentence (an app, a search…) and
+  `{number}` for a number. Use them exactly where the French file does.
+- A phrase is matched as a whole, ignoring capitals and accents. Words
+  are not split, so languages written without spaces work too.
+- Names of apps and Settings pages are **not** needed: Airi takes them from
+  the system and from the interface translation.
+
+The French file (`fr.json`) is the reference: every action there should be
+covered. To see what a language is missing:
+
+    tools/i18n/check-lexicon.py
+
+It lists the missing actions, and fails on malformed files (unknown action,
+wrong `{value}`). The CI runs it and shows the coverage of each language.
+Start with the actions that matter most and add the rest over time: a
+partly covered language works, and Airi asks about whatever she does not
+understand.
+
+### What if a sentence is not in the file?
+
+Airi says she did not understand, shows the list of everyday actions in the
+interface language, and the user picks one, or says it another way. She
+remembers the sentence in a personal file (`learned.json`) and understands it
+next time, even if the language has no lexicon at all. The user can see and
+remove these in Settings › Airi.
 
 ## Rules
 

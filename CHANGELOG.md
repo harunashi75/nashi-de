@@ -6,6 +6,15 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Airi learns from you, and a language is one file.** When she does not
+  understand a sentence she shows everyday actions, in your language, and
+  you pick one or say it another way: she remembers it (Settings › Airi
+  lists and forgets them) in any language, also in the shell's line. Her
+  vocabulary is now a lexicon per language
+  (`apps/airi/intents/lexicon/<lang>.json`, French and English complete):
+  adding a language needs no code, and a CI check reports each language's
+  coverage.
+
 - **Translations by pull request.** A guide for translators
   (`docs/TRANSLATING.md`), and a CI check that fails when a translation
   catalog falls behind the code and lists what is left to translate.

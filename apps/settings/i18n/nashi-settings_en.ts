@@ -571,31 +571,47 @@
     </message>
     <message>
         <location filename="../qml/AiriPage.qml" line="104"/>
+        <source>Ce que tu lui as appris</source>
+        <translation>What you taught her</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="109"/>
+        <source>Rien pour l’instant</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="110"/>
+        <source>Quand Airi ne comprend pas une phrase, elle te demande ce que tu voulais. Elle retient ta réponse, dans ta langue, et la comprend ensuite.</source>
+        <translation>When Airi doesn&apos;t understand a sentence, she asks what you meant. She remembers your answer, in your language, and understands it afterwards.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="134"/>
         <source>Souvenirs</source>
         <translation>Memories</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="108"/>
+        <location filename="../qml/AiriPage.qml" line="138"/>
         <source>Ajouter un souvenir</source>
         <translation>Add a memory</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="117"/>
+        <location filename="../qml/AiriPage.qml" line="147"/>
         <source>Ce qu’Airi doit retenir…</source>
         <translation>What Airi should remember…</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="118"/>
+        <location filename="../qml/AiriPage.qml" line="148"/>
         <source>Nouveau souvenir</source>
         <translation>New memory</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="125"/>
+        <location filename="../qml/AiriPage.qml" line="155"/>
         <source>Retenir</source>
         <translation>Remember</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="143"/>
+        <location filename="../qml/AiriPage.qml" line="127"/>
+        <location filename="../qml/AiriPage.qml" line="173"/>
         <source>Oublier</source>
         <translation>Forget</translation>
     </message>
@@ -603,7 +619,7 @@
 <context>
     <name>AiriSettings</name>
     <message>
-        <location filename="../airisettings.cpp" line="74"/>
+        <location filename="../airisettings.cpp" line="93"/>
         <source>Airi est introuvable.</source>
         <translation>Airi could not be found.</translation>
     </message>
@@ -1698,6 +1714,144 @@
     </message>
 </context>
 <context>
+    <name>LearnedPhrases</name>
+    <message>
+        <location filename="../../airi/intents/learnedphrases.cpp" line="26"/>
+        <source>Monter le volume</source>
+        <translation>Turn the volume up</translation>
+    </message>
+    <message>
+        <location filename="../../airi/intents/learnedphrases.cpp" line="27"/>
+        <source>Baisser le volume</source>
+        <translation>Turn the volume down</translation>
+    </message>
+    <message>
+        <location filename="../../airi/intents/learnedphrases.cpp" line="28"/>
+        <source>Couper le son</source>
+        <translation>Mute the sound</translation>
+    </message>
+    <message>
+        <location filename="../../airi/intents/learnedphrases.cpp" line="29"/>
+        <source>Remettre le son</source>
+        <translation>Unmute the sound</translation>
+    </message>
+    <message>
+        <location filename="../../airi/intents/learnedphrases.cpp" line="30"/>
+        <source>Augmenter la luminosité</source>
+        <translation>Increase the brightness</translation>
+    </message>
+    <message>
+        <location filename="../../airi/intents/learnedphrases.cpp" line="31"/>
+        <source>Baisser la luminosité</source>
+        <translation>Decrease the brightness</translation>
+    </message>
+    <message>
+        <location filename="../../airi/intents/learnedphrases.cpp" line="32"/>
+        <source>Activer le Wi-Fi</source>
+        <translation>Turn on Wi-Fi</translation>
+    </message>
+    <message>
+        <location filename="../../airi/intents/learnedphrases.cpp" line="33"/>
+        <source>Couper le Wi-Fi</source>
+        <translation>Turn off Wi-Fi</translation>
+    </message>
+    <message>
+        <location filename="../../airi/intents/learnedphrases.cpp" line="34"/>
+        <source>Activer le Bluetooth</source>
+        <translation>Turn on Bluetooth</translation>
+    </message>
+    <message>
+        <location filename="../../airi/intents/learnedphrases.cpp" line="35"/>
+        <source>Couper le Bluetooth</source>
+        <translation>Turn off Bluetooth</translation>
+    </message>
+    <message>
+        <location filename="../../airi/intents/learnedphrases.cpp" line="36"/>
+        <source>Thème sombre</source>
+        <translation>Dark theme</translation>
+    </message>
+    <message>
+        <location filename="../../airi/intents/learnedphrases.cpp" line="37"/>
+        <source>Thème clair</source>
+        <translation>Light theme</translation>
+    </message>
+    <message>
+        <location filename="../../airi/intents/learnedphrases.cpp" line="38"/>
+        <source>Ne pas déranger : activer</source>
+        <translation>Do not disturb: on</translation>
+    </message>
+    <message>
+        <location filename="../../airi/intents/learnedphrases.cpp" line="39"/>
+        <source>Ne pas déranger : arrêter</source>
+        <translation>Do not disturb: off</translation>
+    </message>
+    <message>
+        <location filename="../../airi/intents/learnedphrases.cpp" line="40"/>
+        <source>Veilleuse : activer</source>
+        <translation>Night light: on</translation>
+    </message>
+    <message>
+        <location filename="../../airi/intents/learnedphrases.cpp" line="41"/>
+        <source>Veilleuse : arrêter</source>
+        <translation>Night light: off</translation>
+    </message>
+    <message>
+        <location filename="../../airi/intents/learnedphrases.cpp" line="42"/>
+        <source>Réactiver le micro</source>
+        <translation>Unmute the mic</translation>
+    </message>
+    <message>
+        <location filename="../../airi/intents/learnedphrases.cpp" line="43"/>
+        <source>Couper le micro</source>
+        <translation>Mute the mic</translation>
+    </message>
+    <message>
+        <location filename="../../airi/intents/learnedphrases.cpp" line="44"/>
+        <source>Verrouiller la session</source>
+        <translation>Lock the session</translation>
+    </message>
+    <message>
+        <location filename="../../airi/intents/learnedphrases.cpp" line="45"/>
+        <source>Mettre en veille</source>
+        <translation>Put to sleep</translation>
+    </message>
+    <message>
+        <location filename="../../airi/intents/learnedphrases.cpp" line="46"/>
+        <source>Lecture ou pause</source>
+        <translation>Play or pause</translation>
+    </message>
+    <message>
+        <location filename="../../airi/intents/learnedphrases.cpp" line="47"/>
+        <source>Piste suivante</source>
+        <translation>Next track</translation>
+    </message>
+    <message>
+        <location filename="../../airi/intents/learnedphrases.cpp" line="48"/>
+        <source>Piste précédente</source>
+        <translation>Previous track</translation>
+    </message>
+    <message>
+        <location filename="../../airi/intents/learnedphrases.cpp" line="49"/>
+        <source>Ouvrir les Réglages</source>
+        <translation>Open Settings</translation>
+    </message>
+    <message>
+        <location filename="../../airi/intents/learnedphrases.cpp" line="91"/>
+        <source>Impossible de lire ce qu’Airi a appris.</source>
+        <translation>Can&apos;t read what Airi has learned.</translation>
+    </message>
+    <message>
+        <location filename="../../airi/intents/learnedphrases.cpp" line="97"/>
+        <source>Le fichier de ce qu’Airi a appris est illisible.</source>
+        <translation>The file of what Airi has learned is unreadable.</translation>
+    </message>
+    <message>
+        <location filename="../../airi/intents/learnedphrases.cpp" line="121"/>
+        <source>Impossible d’enregistrer ce qu’Airi a appris.</source>
+        <translation>Can&apos;t save what Airi has learned.</translation>
+    </message>
+</context>
+<context>
     <name>LineWords</name>
     <message>
         <location filename="../../../src/linewords.cpp" line="65"/>
@@ -1833,37 +1987,37 @@
     <message>
         <location filename="../../../src/linewords.cpp" line="96"/>
         <source>Monter le volume</source>
-        <translation type="unfinished"></translation>
+        <translation>Turn the volume up</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="97"/>
         <source>Baisser le volume</source>
-        <translation type="unfinished"></translation>
+        <translation>Turn the volume down</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="98"/>
         <source>Couper le son</source>
-        <translation type="unfinished">Mute</translation>
+        <translation>Mute the sound</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="99"/>
         <source>Remettre le son</source>
-        <translation type="unfinished"></translation>
+        <translation>Unmute the sound</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="100"/>
         <source>Augmenter la luminosité</source>
-        <translation type="unfinished"></translation>
+        <translation>Increase the brightness</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="101"/>
         <source>Baisser la luminosité</source>
-        <translation type="unfinished"></translation>
+        <translation>Decrease the brightness</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="102"/>
         <source>Activer le Wi-Fi</source>
-        <translation type="unfinished"></translation>
+        <translation>Turn on Wi-Fi</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="103"/>
@@ -1873,7 +2027,7 @@
     <message>
         <location filename="../../../src/linewords.cpp" line="104"/>
         <source>Activer le Bluetooth</source>
-        <translation type="unfinished"></translation>
+        <translation>Turn on Bluetooth</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="105"/>
@@ -1908,7 +2062,7 @@
     <message>
         <location filename="../../../src/linewords.cpp" line="111"/>
         <source>Mettre en veille</source>
-        <translation type="unfinished">Sleep</translation>
+        <translation>Put to sleep</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="112"/>

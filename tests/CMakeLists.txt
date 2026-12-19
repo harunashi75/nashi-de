@@ -591,3 +591,8 @@ target_include_directories(tst_appcontrols PRIVATE ${PROJECT_SOURCE_DIR}/kit ${P
 target_compile_features(tst_appcontrols PRIVATE cxx_std_20)
 target_link_libraries(tst_appcontrols PRIVATE Qt6::Test Qt6::Qml Qt6::DBus)
 add_test(NAME appcontrols COMMAND tst_appcontrols)
+
+# Chemins tapés dans la ligne : « /home/downloads/archnashi », « downloads/x »
+add_executable(tst_pathresolve tst_pathresolve.cpp)
+target_link_libraries(tst_pathresolve PRIVATE nashi-core Qt6::Test)
+add_test(NAME pathresolve COMMAND tst_pathresolve)

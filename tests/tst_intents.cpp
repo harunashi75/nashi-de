@@ -227,6 +227,13 @@ private slots:
         QTest::newRow("sombre") << u"Passe en mode sombre."_s << u"theme.dark:"_s;
         QTest::newRow("clair, anglais") << u"switch to light mode"_s << u"theme.light:"_s;
         QTest::newRow("dossier") << u"Ouvre mes téléchargements."_s << u"folder.open:downloads"_s;
+        QTest::newRow("chemin seul") << u"/home/haru/Downloads/archnashi"_s << u"path.open:/home/haru/Downloads/archnashi"_s;
+        QTest::newRow("chemin avec ~") << u"~/Documents/thèse"_s << u"path.open:~/Documents/thèse"_s;
+        QTest::newRow("ouvre un chemin") << u"ouvre /home/haru/Downloads/archnashi"_s << u"path.open:/home/haru/Downloads/archnashi"_s;
+        QTest::newRow("open a path") << u"open ~/Downloads"_s << u"path.open:~/Downloads"_s;
+        QTest::newRow("chemin approximatif") << u"ouvre downloads/archnashi"_s << u"path.open:downloads/archnashi"_s;
+        QTest::newRow("chemin avec espaces") << u"/home/haru/Mes Documents/thèse"_s << u"path.open:/home/haru/Mes Documents/thèse"_s;
+        QTest::newRow("dossier nommé, inchangé") << u"ouvre le dossier archnashi"_s << u"folder.open:archnashi"_s;
         QTest::newRow("application Photos") << u"ouvre Photos"_s << u"app.open:Photos"_s;
         QTest::newRow("fichiers") << u"Trouve mes PDF."_s << u"files.find:PDF"_s;
         QTest::newRow("deux applications") << u"Ouvre Editor et Terminal."_s << u"app.open:Editor app.open:Terminal"_s;

@@ -710,6 +710,16 @@
    "raw": true
   },
   {
+   "kind": "path.open",
+   "pattern": "(?:{open} +)?(?P<value>(?:~|/).*)",
+   "raw": true
+  },
+  {
+   "kind": "path.open",
+   "pattern": "{open} +(?P<value>[^/\\s~][^/\\s]*(?:/[^/\\s]+)+/?)",
+   "raw": true
+  },
+  {
      "kind": "file.open",
      "pattern": "{open} +(?:{the} +)?fichier +(?P<value>.+)",
      "raw": true

@@ -8,6 +8,7 @@
 #include "controls/powercontrol.h"
 #include "controls/wifinetworks.h"
 #include "launchersearch.h"
+#include "pathresolve.h"
 #include "thememanager.h"
 
 #include <KApplicationTrader>
@@ -126,7 +127,7 @@ void SystemCapabilities::registerIn(NashiCore &core)
     add(u"system.media"_s, tr("Lecture"), { u"playpause"_s, u"media."_s, u"cinema"_s, u"subtitles"_s },
         &SystemCapabilities::media, &SystemCapabilities::answerMedia);
     add(u"system.files"_s, tr("Fichiers et dossiers"),
-        { u"folder.open"_s, u"folder.path"_s, u"file.open"_s, u"file.path"_s, u"files.find"_s, u"terminal.open"_s, u"terminal.path"_s }, &SystemCapabilities::files);
+        { u"folder.open"_s, u"folder.path"_s, u"path.open"_s, u"file.open"_s, u"file.path"_s, u"files.find"_s, u"terminal.open"_s, u"terminal.path"_s }, &SystemCapabilities::files);
     add(u"system.apps"_s, tr("Applications"), { u"app.open"_s, u"app.id"_s, u"app.close"_s, u"app.close.id"_s },
         &SystemCapabilities::apps);
     add(u"system.spatial"_s, tr("Nashi Spatial"), { u"spatial.on"_s, u"spatial.off"_s, u"spatial.list"_s },
@@ -452,6 +453,8 @@ ActionResult SystemCapabilities::files(const Intent &intent)
         return openFolder(value);
     if (kind == "folder.path"_L1)
         return showFolder(value);
+    if (kind == "path.open"_L1)
+        return openLocation(value);
     if (kind == "terminal.open"_L1)
         return openTerminal(value);
     if (kind == "terminal.path"_L1)
@@ -794,22 +797,9 @@ QVariantList SystemCapabilities::answerSpatial(const Intent &intent) const
     return rows;
 }
 
-// Les dossiers que tout le monde nomme : « downloads », « téléchargements »…
 QString standardFolder(const QString &folded)
 {
-    static const QHash<QString, QStandardPaths::StandardLocation> known {
-        { u"downloads"_s, QStandardPaths::DownloadLocation }, { u"download"_s, QStandardPaths::DownloadLocation },
-        { u"telechargements"_s, QStandardPaths::DownloadLocation },
-        { u"documents"_s, QStandardPaths::DocumentsLocation },
-        { u"pictures"_s, QStandardPaths::PicturesLocation }, { u"images"_s, QStandardPaths::PicturesLocation },
-        { u"photos"_s, QStandardPaths::PicturesLocation },
-        { u"music"_s, QStandardPaths::MusicLocation }, { u"musique"_s, QStandardPaths::MusicLocation },
-        { u"videos"_s, QStandardPaths::MoviesLocation },
-        { u"desktop"_s, QStandardPaths::DesktopLocation }, { u"bureau"_s, QStandardPaths::DesktopLocation },
-        { u"home"_s, QStandardPaths::HomeLocation }, { u"dossier personnel"_s, QStandardPaths::HomeLocation },
-        { u"maison"_s, QStandardPaths::HomeLocation },
-    };
-    return known.contains(folded) ? QStandardPaths::writableLocation(known.value(folded)) : QString();
+    return PathResolve::standardFolder(folded);
 }
 
 // Les dossiers du répertoire personnel qui portent ce nom, les moins profonds
@@ -845,10 +835,10 @@ ActionResult SystemCapabilities::withFolder(const QString &name, const QString &
     const QString wanted = name.trimmed();
     const QString folded = IntentEngine::fold(wanted);
     QString path = standardFolder(folded);
-    if (path.isEmpty() && (wanted.startsWith(u'/') || wanted.startsWith(u"~/"_s))) {
-        const QString expanded = wanted.startsWith(u'~') ? QDir::homePath() + wanted.mid(1) : wanted;
-        if (QFileInfo(expanded).isDir())
-            path = expanded;
+    if (path.isEmpty() && (wanted.contains(u'/') || wanted == u"~"_s)) {
+        const QString found = PathResolve::resolve(wanted, QDir::homePath());
+        if (QFileInfo(found).isDir())
+            path = found;
     }
     if (path.isEmpty()) {
         const QStringList found = findFolders(folded);
@@ -869,6 +859,16 @@ ActionResult SystemCapabilities::withFolder(const QString &name, const QString &
 ActionResult SystemCapabilities::openTerminal(const QString &name)
 {
     return withFolder(name, u"terminal.path"_s, &SystemCapabilities::startTerminal);
+}
+
+// Un chemin tapé dans la ligne : un dossier s'ouvre dans Lieux, un fichier
+// dans son application
+ActionResult SystemCapabilities::openLocation(const QString &text)
+{
+    const QString path = PathResolve::resolve(text, QDir::homePath());
+    if (path.isEmpty())
+        return failure(tr("Je ne trouve pas « %1 ».").arg(text.trimmed()));
+    return QFileInfo(path).isDir() ? showFolder(path) : openPath(path);
 }
 
 ActionResult SystemCapabilities::openFolder(const QString &name)
@@ -1118,14 +1118,45 @@ ActionResult SystemCapabilities::openPath(const QString &path)
     return { tr("J’ouvre %1.").arg(homeRelative(path)), {}, true };
 }
 
-ActionResult SystemCapabilities::findFiles(const QString &query)
+ActionResult SystemCapabilities::findFiles(const QString &text)
 {
     const QString recent = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)
         + u"/recently-used.xbel"_s;
-    const QStringList paths = LauncherSearch::findFiles(QDir::homePath(), recent, query, 8);
-    if (paths.isEmpty())
-        return failure(tr("Aucun fichier trouvé pour « %1 ».").arg(query));
-    QStringList lines { tr("Voici ce que j’ai trouvé :") };
+
+    // « rapport dans downloads », « les pdf dans ~/Documents/thèse » : chercher
+    // sous ce dossier seulement. Si ce qui suit « dans » n'est pas un dossier
+    // (« cherche notes dans la nuit »), c'est toute la phrase qu'on cherche.
+    QString query = text.trimmed();
+    QString root = QDir::homePath();
+    bool scoped = false;
+    static const QRegularExpression inFolder(
+        uR"(^(.+?)\s+(?:dans|in)\s+(?:(?:le|la|les|l'|mon|ma|mes|my|the)\s+)?(?:dossier\s+|folder\s+)?(.+)$)"_s,
+        QRegularExpression::CaseInsensitiveOption | QRegularExpression::UseUnicodePropertiesOption);
+    const QRegularExpressionMatch scope = inFolder.match(query);
+    if (scope.hasMatch()) {
+        const QString folder = PathResolve::resolve(scope.captured(2), QDir::homePath());
+        if (QFileInfo(folder).isDir()) {
+            root = folder;
+            query = scope.captured(1).trimmed();
+            scoped = true;
+            // « les pdf » : les fichiers s'appellent .pdf
+            static const QRegularExpression article(uR"(^(?:les|des|mes|my|the|all)\s+)"_s,
+                QRegularExpression::CaseInsensitiveOption);
+            query.remove(article);
+            static const QRegularExpression plural(u"^(pdf|png|jpe?g|gif|mp3|mp4|txt|zip|iso|csv|odt|docx?)s$"_s,
+                QRegularExpression::CaseInsensitiveOption);
+            if (plural.match(query).hasMatch())
+                query.chop(1);
+        }
+    }
+
+    const QStringList paths = LauncherSearch::findFiles(root, scoped ? QString() : recent, query, 8);
+    if (paths.isEmpty()) {
+        return failure(scoped ? tr("Aucun fichier trouvé pour « %1 » dans %2.").arg(query, homeRelative(root))
+                              : tr("Aucun fichier trouvé pour « %1 ».").arg(query));
+    }
+    QStringList lines { scoped ? tr("Voici ce que j’ai trouvé dans %1 :").arg(homeRelative(root))
+                               : tr("Voici ce que j’ai trouvé :") };
     for (const QString &path : paths)
         lines.append(homeRelative(path));
     return { lines.join(u'\n') };

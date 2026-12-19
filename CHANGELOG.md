@@ -6,6 +6,13 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Paths in the line.** Type `/home/you/Downloads/project`, `~/Documents`, or
+  "open downloads/project" and Nashi opens it: a folder in Places, a file in
+  its application. Capitals and accents don't matter, and an approximate path
+  such as `/home/downloads/project` is found by dropping its first elements.
+  "Search report in downloads" or "find pdf in ~/Documents/thesis" search only
+  under that folder.
+
 - **Rounded corners for third-party apps.** A C++ KWin effect,
   `nashi-corners`, gives windows without a title bar (Nashi Spatial removes
   them) the same 10 px corners as Nashi's own apps; KWin 6.8 does the

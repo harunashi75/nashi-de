@@ -323,8 +323,9 @@ private slots:
         QVERIFY(engine.understands(u"retiens ceci : code en C++"_s));
         QVERIFY(engine.understands(u"/rappels"_s));
         QVERIFY(engine.understands(u"bonjour"_s));
-        // Un chemin ou un mot quelconque reste une recherche
-        QVERIFY(!engine.understands(u"/home/haru"_s));
+        // Un chemin s'ouvre (Lieux pour un dossier) ; un mot quelconque reste une recherche
+        QVERIFY(engine.understands(u"/home/haru"_s));
+        QVERIFY(engine.understands(u"~/Downloads/archnashi"_s));
         QVERIFY(!engine.understands(u"rapport annuel"_s));
         const QVariantList requests = engine.requests(u"ferme le terminal"_s);
         QCOMPARE(requests.size(), 1);

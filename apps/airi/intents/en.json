@@ -650,6 +650,16 @@
    "raw": true
   },
   {
+   "kind": "path.open",
+   "pattern": "{enopen} +(?P<value>(?:~|/).*)",
+   "raw": true
+  },
+  {
+   "kind": "path.open",
+   "pattern": "{enopen} +(?P<value>[^/\\s~][^/\\s]*(?:/[^/\\s]+)+/?)",
+   "raw": true
+  },
+  {
      "kind": "file.open",
      "pattern": "{enopen} +(?:(?:the|my) +)?file +(?P<value>.+)",
      "raw": true

@@ -234,6 +234,11 @@ Airi phases 1 à 3 (fondations natives, intelligence native, intégration systè
 
 ## G. Essais [T] à faire sur la machine
 
+- [ ] **[T]** Chemins dans la ligne (19 déc.) : `/home/haru/Downloads/archnashi`,
+      `~/Downloads`, « ouvre downloads/archnashi », `/home/downloads/archnashi`
+      (approximatif), un fichier ; « cherche rapport dans downloads », « trouve les
+      pdf dans ~/Documents ». Idée suivante : compléter le chemin à la frappe.
+
 Un essai réussi : retirer la ligne. Un essai raté reste ici avec ce qui a été observé.
 
 ### Calme et l'Atelier

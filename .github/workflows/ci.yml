@@ -72,7 +72,7 @@ jobs:
             kconfig kcoreaddons kcalendarcore kservice kio kglobalaccel kguiaddons kidletime \
             kcolorscheme solid libkscreen layer-shell-qt \
             cups libarchive libvterm libpulse libtorrent-rasterbar boost \
-            dbus polkit mesa
+            dbus polkit mesa gptfdisk
 
       - uses: actions/checkout@v7
 

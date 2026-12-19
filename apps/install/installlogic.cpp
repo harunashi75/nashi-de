@@ -86,6 +86,39 @@ QVariantList parseDisks(const QByteArray &lsblkJson, const QString &liveSource)
             continue;
 
         const qint64 size = sizeOf(device);
+        const bool gpt = device.value(u"pttype"_s).toString() == u"gpt";
+        QString esp;
+        QVariantList partitions;
+        QList<std::pair<qint64, qint64>> extents;
+        const QJsonArray children = device.value(u"children"_s).toArray();
+        for (const QJsonValue &childValue : children) {
+            const QJsonObject child = childValue.toObject();
+            if (child.value(u"type"_s).toString() != u"part")
+                continue;
+            const qint64 partSize = sizeOf(child);
+            const QJsonValue start = child.value(u"start"_s);
+            if (!start.isNull() && !start.isUndefined())
+                extents.append({ start.isString() ? start.toString().toLongLong() : qint64(start.toDouble()), partSize });
+            const bool isEsp = child.value(u"parttype"_s).toString().toLower() == QLatin1String(EspType);
+            if (isEsp && esp.isEmpty())
+                esp = child.value(u"path"_s).toString();
+            const bool partMounted = anyChild(child, mounted);
+            const bool partLive = !liveSource.isEmpty() && anyChild(child, [&](const QJsonObject &entry) {
+                const QString kname = entry.value(u"kname"_s).toString();
+                return entry.value(u"path"_s).toString() == liveSource
+                    || (!kname.isEmpty() && u"/dev/"_s + kname == liveSource);
+            });
+            if (isEsp)
+                continue;
+            partitions.append(QVariantMap {
+                { u"path"_s, child.value(u"path"_s).toString() },
+                { u"size"_s, partSize },
+                { u"fstype"_s, child.value(u"fstype"_s).toString() },
+                { u"label"_s, child.value(u"label"_s).toString() },
+                { u"usable"_s, gpt && !partMounted && !partLive && partSize >= MinimumPlaceBytes },
+            });
+        }
+        const qint64 freeBytes = gpt ? largestFree(size, extents) : 0;
         // La clé live peut être une partition, le disque entier ou, avec
         // Ventoy, un périphérique virtuel (/dev/mapper/ventoy = /dev/dm-0)
         // posé sur la clé : comparer le chemin et le nom noyau
@@ -107,9 +140,31 @@ QVariantList parseDisks(const QByteArray &lsblkJson, const QString &liveSource)
             { u"inUse"_s, inUse },
             { u"tooSmall"_s, tooSmall },
             { u"usable"_s, !live && !inUse && !tooSmall },
+            { u"gpt"_s, gpt },
+            { u"esp"_s, esp },
+            { u"freeBytes"_s, freeBytes },
+            { u"freeUsable"_s, !live && !inUse && freeBytes >= MinimumPlaceBytes },
+            { u"partitions"_s, partitions },
         });
     }
     return disks;
+}
+
+qint64 largestFree(qint64 diskBytes, const QList<std::pair<qint64, qint64>> &partitions)
+{
+    constexpr qint64 Margin = 1024 * 1024;
+    QList<std::pair<qint64, qint64>> sorted;
+    for (const auto &[start, size] : partitions)
+        sorted.append({ start * 512, start * 512 + size });
+    std::sort(sorted.begin(), sorted.end());
+    qint64 largest = 0;
+    qint64 from = Margin;
+    for (const auto &[begin, end] : std::as_const(sorted)) {
+        largest = std::max(largest, begin - from);
+        from = std::max(from, end);
+    }
+    largest = std::max(largest, diskBytes - Margin - from);
+    return std::max<qint64>(0, largest);
 }
 
 QVariantList parseSupportedLocales(const QByteArray &supported)
@@ -235,6 +290,9 @@ QByteArray configText(const QVariantMap &choices, const QString &passwordHash)
         { "KEYMAP_VARIANT", choices.value(u"variant"_s).toString() },
         { "TIMEZONE", choices.value(u"timezone"_s).toString() },
         { "AUTOLOGIN", choices.value(u"autologin"_s).toBool() ? u"1"_s : u"0"_s },
+        { "MODE", choices.value(u"mode"_s, u"disk"_s).toString() },
+        { "PARTITION", choices.value(u"partition"_s).toString() },
+        { "ENCRYPT", choices.value(u"encrypt"_s).toBool() ? u"1"_s : u"0"_s },
     };
 
     QByteArray text;

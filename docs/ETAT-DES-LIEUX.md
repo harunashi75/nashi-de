@@ -14,7 +14,7 @@ ce qui est fait dans le [CHANGELOG](../CHANGELOG.md).
 | Code (C++/QML) | environ 99 500 lignes, dont 12 300 de tests |
 | Branche | `main` seule, arbre propre, 1 commit non poussé (au 19 déc.) |
 | Tests | 69 sur 69 passent (le 19 déc., après recompilation ; `appcontrols` échouait sur un `build/` périmé) |
-| Traductions | EN complètes, aucune entrée « unfinished » |
+| Traductions | EN **incomplètes** : ≈ 180 chaînes en retard (vu le 19 déc. avec `update_translations`, voir B5.12) |
 
 ## 2. Structure du projet
 

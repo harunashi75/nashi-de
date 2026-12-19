@@ -66,7 +66,8 @@ public:
     Q_INVOKABLE QString suggestHostname(const QString &username) const;
 
     // choices : disk, hostname, username, fullName, password, locale,
-    // layout, variant, timezone, autologin
+    // layout, variant, timezone, autologin, mode (disk, free, partition),
+    // partition, encrypt, passphrase
     Q_INVOKABLE void start(const QVariantMap &choices);
     Q_INVOKABLE void reboot();
 

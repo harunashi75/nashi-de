@@ -175,15 +175,25 @@ void Installer::refreshDisks()
 
     QProcess lsblk;
     lsblk.start(u"lsblk"_s, { u"-J"_s, u"-b"_s,
-        u"-o"_s, u"NAME,KNAME,PATH,TYPE,SIZE,MODEL,TRAN,RM,MOUNTPOINTS"_s });
+        u"-o"_s, u"NAME,KNAME,PATH,TYPE,SIZE,MODEL,TRAN,RM,MOUNTPOINTS,START,PTTYPE,PARTTYPE,FSTYPE,LABEL"_s });
     lsblk.waitForFinished(5000);
     m_disks = InstallLogic::parseDisks(lsblk.readAllStandardOutput(), liveSource);
 
-    // Taille lisible dans la langue choisie
+    // Tailles lisibles dans la langue choisie
+    const auto readable = [](qint64 bytes) {
+        return QLocale().formattedDataSize(bytes, 0, QLocale::DataSizeSIFormat);
+    };
     for (QVariant &entry : m_disks) {
         QVariantMap disk = entry.toMap();
-        disk.insert(u"sizeLabel"_s, QLocale().formattedDataSize(disk.value(u"size"_s).toLongLong(), 0,
-                                                                QLocale::DataSizeSIFormat));
+        disk.insert(u"sizeLabel"_s, readable(disk.value(u"size"_s).toLongLong()));
+        disk.insert(u"freeLabel"_s, readable(disk.value(u"freeBytes"_s).toLongLong()));
+        QVariantList partitions = disk.value(u"partitions"_s).toList();
+        for (QVariant &value : partitions) {
+            QVariantMap partition = value.toMap();
+            partition.insert(u"sizeLabel"_s, readable(partition.value(u"size"_s).toLongLong()));
+            value = partition;
+        }
+        disk.insert(u"partitions"_s, partitions);
         entry = disk;
     }
     emit disksChanged();

@@ -73,6 +73,72 @@ private slots:
         QVERIFY(!key2.value(u"usable"_s).toBool());
     }
 
+    // À côté d'un autre système : espace libre, partitions remplaçables
+    void dualBoot()
+    {
+        constexpr qint64 GiB = 1024LL * 1024 * 1024;
+        // 500 Gio : EFI 100 Mio, réservé Microsoft 16 Mio, Windows 200 Gio,
+        // une partition Linux de 100 Gio, puis 150 Gio libres environ
+        const QByteArray json = QStringLiteral(R"({"blockdevices": [
+            {"name":"nvme0n1","path":"/dev/nvme0n1","type":"disk","size":%1,"pttype":"gpt",
+             "model":"SSD","tran":"nvme","rm":false,"mountpoints":[null],
+             "children":[
+                {"name":"nvme0n1p1","path":"/dev/nvme0n1p1","type":"part","size":104857600,"start":2048,
+                 "parttype":"C12A7328-F81F-11D2-BA4B-00A0C93EC93B","fstype":"vfat","mountpoints":[null]},
+                {"name":"nvme0n1p2","path":"/dev/nvme0n1p2","type":"part","size":16777216,"start":206848,
+                 "parttype":"e3c9e316-0b5c-4db8-817d-f92df00215ae","mountpoints":[null]},
+                {"name":"nvme0n1p3","path":"/dev/nvme0n1p3","type":"part","size":%2,"start":239616,
+                 "parttype":"ebd0a0a2-b9e5-4433-87c0-68b6b72699c7","fstype":"ntfs","label":"Windows","mountpoints":[null]},
+                {"name":"nvme0n1p4","path":"/dev/nvme0n1p4","type":"part","size":%3,"start":%4,
+                 "parttype":"0fc63daf-8483-4772-8e79-3d69d8477de4","fstype":"ext4","mountpoints":[null]}
+             ]},
+            {"name":"sda","path":"/dev/sda","type":"disk","size":256060514304,"pttype":"dos",
+             "model":"Old","tran":"sata","rm":false,"mountpoints":[null],
+             "children":[{"name":"sda1","path":"/dev/sda1","type":"part","size":100000000000,"start":2048,
+                          "fstype":"ntfs","mountpoints":[null]}]}
+        ]})").arg(500 * GiB).arg(200 * GiB).arg(100 * GiB).arg(239616 + 200 * GiB / 512).toUtf8();
+
+        const QVariantList disks = InstallLogic::parseDisks(json, {});
+        QCOMPARE(disks.size(), 2);
+        const QVariantMap ssd = disks.at(0).toMap();
+        QVERIFY(ssd.value(u"gpt"_s).toBool());
+        QCOMPARE(ssd.value(u"esp"_s).toString(), u"/dev/nvme0n1p1"_s);
+        const qint64 free = ssd.value(u"freeBytes"_s).toLongLong();
+        // Ce qui suit la partition Linux, moins le Mio de la table de secours
+        const qint64 expected = 500 * GiB - (239616LL * 512 + 300 * GiB) - 1024 * 1024;
+        QCOMPARE(free, expected);
+        QVERIFY(ssd.value(u"freeUsable"_s).toBool());
+
+        // La partition EFI n'est jamais proposée ; la petite réservée n'est pas utilisable
+        const QVariantList partitions = ssd.value(u"partitions"_s).toList();
+        QCOMPARE(partitions.size(), 3);
+        QVERIFY(!partitions.at(0).toMap().value(u"usable"_s).toBool());
+        const QVariantMap windows = partitions.at(1).toMap();
+        QCOMPARE(windows.value(u"path"_s).toString(), u"/dev/nvme0n1p3"_s);
+        QCOMPARE(windows.value(u"fstype"_s).toString(), u"ntfs"_s);
+        QCOMPARE(windows.value(u"label"_s).toString(), u"Windows"_s);
+        QVERIFY(windows.value(u"usable"_s).toBool());
+        QVERIFY(partitions.at(2).toMap().value(u"usable"_s).toBool());
+
+        // MBR : sgdisk la convertirait, on ne propose que le disque entier
+        const QVariantMap old = disks.at(1).toMap();
+        QVERIFY(!old.value(u"gpt"_s).toBool());
+        QVERIFY(!old.value(u"freeUsable"_s).toBool());
+        QVERIFY(!old.value(u"partitions"_s).toList().first().toMap().value(u"usable"_s).toBool());
+        QVERIFY(old.value(u"usable"_s).toBool());
+    }
+
+    void largestFree()
+    {
+        constexpr qint64 MiB = 1024 * 1024;
+        // Disque vide : tout sauf 1 Mio de chaque côté
+        QCOMPARE(InstallLogic::largestFree(100 * MiB, {}), 98 * MiB);
+        // Un trou au milieu plus grand que la fin
+        QCOMPARE(InstallLogic::largestFree(100 * MiB, { { 2048, 10 * MiB }, { 2048 * 61, 30 * MiB } }), 50 * MiB);
+        // Plein
+        QCOMPARE(InstallLogic::largestFree(100 * MiB, { { 2048, 98 * MiB } }), 0);
+    }
+
     void liveUuid()
     {
         QCOMPARE(InstallLogic::liveSearchUuid(
@@ -179,9 +245,19 @@ private slots:
                                   "KEYMAP_LAYOUT=ca\n"
                                   "KEYMAP_VARIANT=fr\n"
                                   "TIMEZONE=America/Toronto\n"
-                                  "AUTOLOGIN=1\n"));
+                                  "AUTOLOGIN=1\n"
+                                  "MODE=disk\n"
+                                  "PARTITION=\n"
+                                  "ENCRYPT=0\n"));
         // Le mot de passe en clair n'est jamais écrit
         QVERIFY(!text.contains("secret"));
+
+        // À côté de Windows, chiffré
+        choices.insert(u"mode"_s, u"partition"_s);
+        choices.insert(u"partition"_s, u"/dev/nvme0n1p5"_s);
+        choices.insert(u"encrypt"_s, true);
+        const QByteArray shared = InstallLogic::configText(choices, u"$y$hash"_s);
+        QVERIFY(shared.contains("MODE=partition\nPARTITION=/dev/nvme0n1p5\nENCRYPT=1\n"));
 
         // Une ligne de plus glissée dans un nom : refusé
         choices.insert(u"fullName"_s, u"Haru\nDISK=/dev/sda"_s);

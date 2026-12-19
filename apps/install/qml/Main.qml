@@ -7,8 +7,8 @@ import QtQuick.Layouts
 import NashiKit
 import NashiInstall
 
-// nashi-install : installe Nashi OS sur un disque entier depuis la clé
-// live. En Calme (maquette design/calme/aura.html) : une question à la fois,
+// nashi-install : installe Nashi OS depuis la clé live, sur un disque
+// entier ou à côté d'un autre système. En Calme (maquette design/calme/aura.html) : une question à la fois,
 // des mots et des traits, la lumière d'Airi en haut et Nashi Aura derrière,
 // qui travaille pendant l'installation. Rien n'est écrit sur le disque avant
 // d'avoir maintenu « maintiens pour effacer et installer ».
@@ -34,6 +34,10 @@ NWindow {
     property string variant: ""
     property string timezone: Installer.defaultTimezone
     property string disk: ""
+    // Sur ce disque : « disk » (tout effacer), « free » (l'espace libre)
+    // ou « partition » (à la place de celle-ci)
+    property string mode: "disk"
+    property string partition: ""
     property string fullName: ""
     property string username: ""
     property bool usernameEdited: false
@@ -70,7 +74,9 @@ NWindow {
         case 0: return qsTr("Je t’accompagne pendant l’installation. Dans quelle langue on se parle ?")
         case 1: return qsTr("Ce sera aussi celui de l’écran de connexion.")
         case 2: return qsTr("Une ville proche suffit : je réglerai l’heure.")
-        case 3: return qsTr("Je prends tout le disque choisi : ce qu’il contient sera effacé.")
+        case 3: return mode === "free" ? qsTr("Je m’installe dans l’espace libre : le reste du disque n’est pas touché.")
+                     : mode === "partition" ? qsTr("Je prends la place de cette partition : elle sera effacée, pas le reste.")
+                     : qsTr("Je prends tout le disque choisi : ce qu’il contient sera effacé.")
         case 4: return secretTyping ? qsTr("Je ne regarde pas, promis.")
                                     : qsTr("Ton compte ouvre la session et administre l’ordinateur.")
         case 5: return qsTr("Relis bien. Rien n’a encore été modifié.")
@@ -116,6 +122,10 @@ NWindow {
     }
 
     readonly property var selectedDisk: Installer.disks.find(entry => entry.path === disk)
+    readonly property var selectedPartition: selectedDisk
+        ? selectedDisk.partitions.find(entry => entry.path === partition) : undefined
+    // Ce qui reste d'un autre système quand Nashi ne prend pas tout
+    readonly property bool sharing: mode !== "disk"
     readonly property string usernameProblem: Installer.usernameProblem(username)
     readonly property string hostnameProblem: Installer.hostnameProblem(hostname)
     readonly property bool passwordsMatch: password !== "" && password === confirmation
@@ -126,6 +136,8 @@ NWindow {
         case 1: return layout !== ""
         case 2: return timezone !== ""
         case 3: return !!selectedDisk && selectedDisk.usable
+                    && (mode === "disk" || (mode === "free" && selectedDisk.freeUsable)
+                        || (mode === "partition" && !!selectedPartition && selectedPartition.usable))
         case 4: return usernameProblem === "" && hostnameProblem === "" && passwordsMatch
         default: return true
         }
@@ -141,6 +153,37 @@ NWindow {
             return ""
         const name = entry.model !== "" ? entry.model : entry.path
         return qsTr("%1 · %2").arg(name).arg(entry.sizeLabel)
+    }
+
+    // Un disque choisi : l'espace libre d'abord s'il y en a assez, pour ne
+    // rien effacer sans le demander
+    function chooseDisk(entry) {
+        disk = entry.path
+        mode = entry.freeUsable ? "free" : "disk"
+        partition = ""
+    }
+
+    // « ntfs « Windows » · 200 Go »
+    function partitionLabel(entry) {
+        if (!entry)
+            return ""
+        let kind = entry.fstype
+        if (entry.label !== "")
+            kind = (kind + " " + qsTr("« %1 »").arg(entry.label)).trim()
+        return kind === "" ? entry.sizeLabel : qsTr("%1 · %2").arg(kind).arg(entry.sizeLabel)
+    }
+
+    // « nvme0n1p3 »
+    function partitionName(entry) {
+        return entry ? entry.path.replace("/dev/", "") : ""
+    }
+
+    function placeLabel() {
+        if (mode === "free")
+            return qsTr("espace libre · %1").arg(selectedDisk ? selectedDisk.freeLabel : "")
+        if (mode === "partition")
+            return qsTr("à la place de %1 · %2").arg(partitionName(selectedPartition)).arg(partitionLabel(selectedPartition))
+        return qsTr("tout le disque")
     }
 
     function stepLabel(id) {
@@ -166,6 +209,9 @@ NWindow {
         case "mounted": return qsTr("Ce disque est en cours d’utilisation : choisis-en un autre.")
         case "small": return qsTr("Ce disque est trop petit : il faut au moins 20 Go.")
         case "disk": return qsTr("Ce disque n’est plus disponible.")
+        case "notgpt": return qsTr("Ce disque utilise une ancienne table de partitions (MBR) : je ne peux m’y installer qu’en prenant tout le disque.")
+        case "nospace": return qsTr("Il n’y a pas assez de place : il faut au moins 21 Go. Rien n’a été modifié.")
+        case "partition": return qsTr("Cette partition n’est plus disponible : choisis-en une autre.")
         case "source":
         case "tools": return qsTr("La clé Nashi OS est incomplète : recrée-la à partir de l’image.")
         default: return qsTr("L’installation n’a pas abouti.")
@@ -180,6 +226,8 @@ NWindow {
         window.step = window.installStep
         Installer.start({
             disk: window.disk,
+            mode: window.mode,
+            partition: window.mode === "partition" ? window.partition : "",
             hostname: window.hostname,
             username: window.username,
             fullName: window.fullName,
@@ -453,8 +501,8 @@ NWindow {
                         Accessible.checkable: true
                         Accessible.checked: selected
 
-                        Keys.onSpacePressed: window.disk = modelData.path
-                        Keys.onReturnPressed: window.disk = modelData.path
+                        Keys.onSpacePressed: window.chooseDisk(modelData)
+                        Keys.onReturnPressed: window.chooseDisk(modelData)
 
                         Row {
                             id: diskLine
@@ -509,9 +557,140 @@ NWindow {
                         }
                         TapHandler {
                             enabled: diskRow.modelData.usable
-                            onTapped: window.disk = diskRow.modelData.path
+                            onTapped: window.chooseDisk(diskRow.modelData)
                         }
                     }
+                }
+
+                // Sur le disque choisi : où, exactement
+                component PlaceChoice: Item {
+                    id: choice
+
+                    property string title: ""
+                    property string note: ""
+                    property bool chosen: false
+                    property bool available: true
+                    readonly property bool lit: chosen || choiceHover.hovered || activeFocus
+                    signal picked()
+
+                    Layout.alignment: Qt.AlignHCenter
+                    implicitWidth: choiceLine.implicitWidth
+                    implicitHeight: 28
+                    activeFocusOnTab: available
+
+                    Accessible.role: Accessible.RadioButton
+                    Accessible.name: title + " " + note
+                    Accessible.checkable: true
+                    Accessible.checked: chosen
+
+                    Keys.onSpacePressed: if (available) choice.picked()
+                    Keys.onReturnPressed: if (available) choice.picked()
+
+                    Row {
+                        id: choiceLine
+
+                        anchors.verticalCenter: parent.verticalCenter
+                        spacing: 10
+
+                        Rectangle {
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: 5
+                            height: 5
+                            radius: 2.5
+                            color: choice.chosen ? Theme.accentTextColor : "transparent"
+                        }
+                        Text {
+                            id: choiceTitle
+
+                            textFormat: Text.PlainText
+                            text: choice.title
+                            color: !choice.available ? Theme.subtleTextColor
+                                : choice.lit ? Theme.textColor : Theme.mutedTextColor
+                            font.pixelSize: 14
+                            font.underline: choice.activeFocus
+                        }
+                        Text {
+                            anchors.baseline: choiceTitle.baseline
+                            textFormat: Text.PlainText
+                            text: choice.note
+                            color: Theme.subtleTextColor
+                            font.pixelSize: 12
+                        }
+                    }
+
+                    HoverHandler {
+                        id: choiceHover
+                        enabled: choice.available
+                        cursorShape: Qt.PointingHandCursor
+                    }
+                    TapHandler {
+                        enabled: choice.available
+                        onTapped: choice.picked()
+                    }
+                }
+
+                Text {
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.topMargin: 18
+                    visible: !!window.selectedDisk && window.selectedDisk.usable
+                    text: qsTr("et sur ce disque ?")
+                    color: Theme.subtleTextColor
+                    font.pixelSize: 13
+                }
+
+                PlaceChoice {
+                    visible: !!window.selectedDisk && window.selectedDisk.usable && window.selectedDisk.gpt
+                    available: !!window.selectedDisk && window.selectedDisk.freeUsable
+                    chosen: window.mode === "free"
+                    title: qsTr("dans l’espace libre")
+                    note: !window.selectedDisk ? ""
+                        : window.selectedDisk.freeUsable
+                            ? qsTr("%1 · rien n’est effacé").arg(window.selectedDisk.freeLabel)
+                            : qsTr("%1 · pas assez (21 Go au moins)").arg(window.selectedDisk.freeLabel)
+                    onPicked: {
+                        window.mode = "free"
+                        window.partition = ""
+                    }
+                }
+
+                Repeater {
+                    model: window.selectedDisk && window.selectedDisk.usable && window.selectedDisk.gpt
+                        ? window.selectedDisk.partitions : []
+
+                    delegate: PlaceChoice {
+                        required property var modelData
+
+                        visible: modelData.usable || modelData.size >= 1000000000
+                        available: modelData.usable
+                        chosen: window.mode === "partition" && window.partition === modelData.path
+                        title: qsTr("à la place de %1").arg(window.partitionName(modelData))
+                        note: modelData.usable ? qsTr("%1 · effacée").arg(window.partitionLabel(modelData))
+                                               : qsTr("%1 · trop petite").arg(window.partitionLabel(modelData))
+                        onPicked: {
+                            window.mode = "partition"
+                            window.partition = modelData.path
+                        }
+                    }
+                }
+
+                PlaceChoice {
+                    visible: !!window.selectedDisk && window.selectedDisk.usable
+                    chosen: window.mode === "disk"
+                    title: qsTr("tout le disque")
+                    note: qsTr("tout est effacé")
+                    onPicked: {
+                        window.mode = "disk"
+                        window.partition = ""
+                    }
+                }
+
+                Text {
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.topMargin: 4
+                    visible: !!window.selectedDisk && window.selectedDisk.usable && !window.selectedDisk.gpt
+                    text: qsTr("Table de partitions ancienne (MBR) : seulement tout le disque.")
+                    color: Theme.subtleTextColor
+                    font.pixelSize: 12
                 }
 
                 Text {
@@ -717,6 +896,8 @@ NWindow {
                     Value { text: window.hostname }
                     Name { text: qsTr("disque") }
                     Value { text: window.diskLabel(window.selectedDisk) }
+                    Name { text: qsTr("place") }
+                    Value { text: window.placeLabel() }
                 }
 
                 Text {
@@ -724,9 +905,20 @@ NWindow {
                     Layout.topMargin: 26
                     horizontalAlignment: Text.AlignHCenter
                     textFormat: Text.StyledText
-                    text: qsTr("Tout le contenu de « %1 » sera %2.")
-                        .arg(window.plain(window.diskLabel(window.selectedDisk)))
-                        .arg("<font color='%1'>%2</font>".arg(Theme.dangerColor).arg(qsTr("effacé définitivement")))
+                    text: {
+                        const erased = "<font color='%1'>%2</font>".arg(Theme.dangerColor)
+                        if (window.mode === "free")
+                            return qsTr("Rien n’est effacé : je m’installe dans l’espace libre de « %1 ». Les autres systèmes restent au menu du démarrage.")
+                                .arg(window.plain(window.diskLabel(window.selectedDisk)))
+                        if (window.mode === "partition")
+                            return qsTr("La partition %1 (%2) sera %3. Le reste du disque est gardé.")
+                                .arg(window.plain(window.partitionName(window.selectedPartition)))
+                                .arg(window.plain(window.partitionLabel(window.selectedPartition)))
+                                .arg(erased.arg(qsTr("effacée définitivement")))
+                        return qsTr("Tout le contenu de « %1 » sera %2.")
+                            .arg(window.plain(window.diskLabel(window.selectedDisk)))
+                            .arg(erased.arg(qsTr("effacé définitivement")))
+                    }
                     color: Theme.mutedTextColor
                     font.pixelSize: 14
                     wrapMode: Text.WordWrap
@@ -853,7 +1045,8 @@ NWindow {
         HoldButton {
             anchors.verticalCenter: parent.verticalCenter
             visible: window.step === window.summaryStep
-            text: qsTr("maintiens pour effacer et installer")
+            text: window.mode === "free" ? qsTr("maintiens pour installer")
+                                         : qsTr("maintiens pour effacer et installer")
             onTriggered: window.install()
         }
 

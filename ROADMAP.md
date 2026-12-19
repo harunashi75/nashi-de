@@ -47,8 +47,16 @@ Elle contient les changements d'archnashi (zram, ufw, earlyoom, timers, codecs�
 
 ### B1. Installateur
 
-- [ ] **B1.1 · L** **Double démarrage** : choisir une partition ou redimensionner,
-      laisser l'autre système dans le menu de systemd-boot. *Aujourd'hui : disque entier.*
+- [~] **B1.1 [T] · L** **Double démarrage** : fait le 2026-12-19, à essayer sur une vraie
+      machine avec Windows (ou un autre Linux). L'installateur propose, sur un disque
+      GPT : « dans l'espace libre » (par défaut s'il y a 21 Go), « à la place de
+      <partition> » ou « tout le disque ». La partition EFI de l'autre système est
+      gardée (/efi), Nashi met son noyau sur une partition XBOOTLDR à lui (/boot) ;
+      Windows apparaît seul dans systemd-boot, GRUB/shim d'un autre Linux reçoit une
+      entrée. Testé sur images disque (`tests/tst_install_partitions.sh`).
+      Reste : **redimensionner** une partition (Windows : la réduire d'abord depuis
+      « Gestion des disques ») ; l'horloge de Windows (heure locale) contre l'UTC de
+      Linux.
 - [ ] **B1.2 · M** **Chiffrement du disque (LUKS)** en option, avec la phrase de passe
       demandée au démarrage.
 - [ ] **B1.3 · M** **Installation `minimal`**, sans `plasma-workspace` : voir ce qui manque,
@@ -113,6 +121,10 @@ Base : `design/nashi-os-multilangues.pdf`, corrigé après la lecture du code.
       méthodes de saisie installées selon la langue, préférences transmises.
 - [ ] **B5.10 · M** **Tests** : traductions manquantes, `%1` cohérents, pluriels, textes
       longs, repli sur l'anglais, hors ligne (dans Qt Test et la CI).
+- [ ] **B5.12 · M** **Catalogues anglais en retard** (vu le 2026-12-19 avec
+      `update_translations`) : ≈ 180 chaînes non traduites (Réglages 105, bureau 34,
+      Atelier 31, Lecteur 11). Lancer `cmake --build build --target update_translations`
+      après chaque changement de texte ; une vérification en CI.
 - [ ] **B5.11 · S** Retirer « Nashi Pulse » de la liste du PDF (il n'existe plus).
 
 ### B6. Fiabilité avant d'ouvrir au public

@@ -99,6 +99,12 @@ add_test(NAME session_supervisor
     COMMAND sh ${CMAKE_CURRENT_SOURCE_DIR}/tst_session_supervisor.sh $<TARGET_FILE:nashi-session-supervisor>)
 set_tests_properties(session_supervisor PROPERTIES TIMEOUT 15)
 
+# Installer à côté d'un autre système : la table de partitions, sur des
+# fichiers image (sauté sans sgdisk, paquet gptfdisk)
+add_test(NAME install_partitions
+    COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/tst_install_partitions.sh ${PROJECT_SOURCE_DIR}/apps/install/nashi-install-run)
+set_tests_properties(install_partitions PROPERTIES TIMEOUT 60 SKIP_RETURN_CODE 77)
+
 find_package(KF6Solid REQUIRED)
 add_executable(tst_placelogic tst_placelogic.cpp
     ${PROJECT_SOURCE_DIR}/apps/places/placelogic.cpp

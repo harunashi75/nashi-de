@@ -175,7 +175,11 @@ packages, a local pacman repository `[nashi]`, then the ISO in `packaging/out/is
 Write the ISO to a USB key, boot the computer from it in **UEFI** mode, and
 use the Install app that opens on its own. In its current form the installer:
 
-- erases a **whole disk** (no dual boot yet) and uses ext4 with systemd-boot;
+- installs on a **whole disk**, or **next to another system** on a GPT disk: in
+  its free space or in place of one partition. Windows (or another Linux) stays
+  in the systemd-boot menu. Shrinking a partition is not offered: shrink
+  Windows from its Disk Management first;
+- uses ext4 with systemd-boot;
 - copies the live system, so it works offline;
 - asks for the language, keyboard, time zone, disk and your account.
 

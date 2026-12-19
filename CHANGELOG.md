@@ -6,6 +6,13 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Install next to another system.** On a GPT disk, the installer now offers
+  the free space (the default when there are 21 GB), one partition to replace,
+  or the whole disk. The other system's EFI partition is kept and Windows
+  appears in the boot menu by itself; another Linux's GRUB gets an entry.
+  Nothing is erased in free-space mode, and a partition too small to hold
+  Nashi is refused before anything is written.
+
 - **Paths in the line.** Type `/home/you/Downloads/project`, `~/Documents`, or
   "open downloads/project" and Nashi opens it: a folder in Places, a file in
   its application. Capitals and accents don't matter, and an approximate path

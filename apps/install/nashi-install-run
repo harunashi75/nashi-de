@@ -1,13 +1,27 @@
 #!/usr/bin/env bash
-# nashi-install-run : installe Nashi OS sur un disque entier, depuis le
-# système live. Lancé en root par nashi-install (pkexec).
+# nashi-install-run : installe Nashi OS depuis le système live. Lancé en
+# root par nashi-install (pkexec).
 #
 #   nashi-install-run [--dry-run] <fichier de réglages>
 #
-# Le disque choisi est entièrement effacé : une partition EFI (1 Gio,
-# montée sur /boot) et une partition ext4 pour le reste. Le système est
-# la copie de celui du live (airootfs.sfs), sans Internet, puis tout ce
-# qui ne sert qu'au live est retiré. Démarrage UEFI par systemd-boot.
+# Trois façons de faire de la place (MODE) :
+#   disk       le disque est entièrement effacé : une partition EFI (1 Gio,
+#              montée sur /boot) et une partition ext4 pour le reste ;
+#   free       dans le plus grand espace libre d'un disque GPT, à côté d'un
+#              autre système ; rien d'autre n'est touché ;
+#   partition  à la place d'une partition (PARTITION), effacée.
+# À côté d'un autre système, sa partition EFI est gardée et montée sur /efi
+# (Windows y reste, et systemd-boot le trouve tout seul) ; Nashi met son
+# noyau sur une partition de démarrage à lui (XBOOTLDR, 1 Gio, sur /boot),
+# car l'EFI de Windows est souvent trop petite. Sans partition EFI sur le
+# disque, Nashi en crée une, comme sur un disque entier.
+#
+# ENCRYPT=1 : la partition du système est chiffrée (LUKS2) ; la phrase
+# secrète arrive sur l'entrée standard, jamais dans le fichier de réglages.
+#
+# Le système est la copie de celui du live (airootfs.sfs), sans Internet,
+# puis tout ce qui ne sert qu'au live est retiré. Démarrage UEFI par
+# systemd-boot.
 #
 # Réglages : une ligne CLÉ=valeur par réglage, toutes obligatoires sauf
 # KEYMAP_VARIANT et FULLNAME (vides permis) :
@@ -21,6 +35,9 @@
 #   KEYMAP_VARIANT=fr
 #   TIMEZONE=America/Toronto
 #   AUTOLOGIN=0                1 : ouvrir la session sans mot de passe
+#   MODE=disk                  disk (défaut), free ou partition
+#   PARTITION=/dev/nvme0n1p5   avec MODE=partition : celle à remplacer
+#   ENCRYPT=0                  1 : chiffrer (phrase secrète sur l'entrée)
 #
 # Sortie, une ligne par évènement, lue par nashi-install :
 #   step <étape>      check, partition, format, copy, system, user, boot, finish
@@ -53,9 +70,19 @@ fi
 readonly KERNEL=${NASHI_INSTALL_KERNEL:-/usr/lib/modules/$(uname -r)/vmlinuz}
 readonly TARGET=/mnt/nashi-install
 readonly MIN_DISK_BYTES=$((20 * 1024 * 1024 * 1024))
+readonly GIB=$((1024 * 1024 * 1024))
+readonly ESP_TYPE=c12a7328-f81f-11d2-ba4b-00a0c93ec93b
+readonly CRYPT_NAME=nashi-root
 
 dry_run=0
 current_step=check
+
+# Choisies par partition_disk et format_disk
+boot_part=""      # démarrage : EFI (créée par Nashi) ou XBOOTLDR, montée sur /boot
+root_part=""      # la partition du système
+root_device=""    # root_part, ou /dev/mapper/nashi-root une fois déchiffrée
+shared_esp=""     # partition EFI d'un autre système, gardée et montée sur /efi
+passphrase=""
 
 event() { printf '%s\n' "$*"; }
 log() { printf 'nashi-install: %s\n' "$*" >&2; }
@@ -85,6 +112,9 @@ cleanup() {
     if mountpoint -q "$TARGET"; then
         umount -R "$TARGET" || log "démontage de $TARGET impossible"
     fi
+    if [[ -e /dev/mapper/$CRYPT_NAME ]]; then
+        cryptsetup close "$CRYPT_NAME" || log "fermeture de $CRYPT_NAME impossible"
+    fi
 }
 
 on_error() {
@@ -101,7 +131,7 @@ trap cleanup EXIT
 
 declare -A config=()
 readonly -a required=(DISK HOSTNAME USERNAME PASSWORD_HASH LOCALE KEYMAP_LAYOUT TIMEZONE AUTOLOGIN)
-readonly -a optional=(FULLNAME KEYMAP_VARIANT)
+readonly -a optional=(FULLNAME KEYMAP_VARIANT MODE PARTITION ENCRYPT)
 
 read_config() {
     local file=$1 line key value
@@ -133,6 +163,15 @@ read_config() {
     check KEYMAP_VARIANT '^[A-Za-z0-9_-]*$'
     check TIMEZONE '^[A-Za-z0-9_+-]+(/[A-Za-z0-9_+-]+)*$'
     check AUTOLOGIN '^[01]$'
+    config[MODE]=${config[MODE]:-disk}
+    config[ENCRYPT]=${config[ENCRYPT]:-0}
+    config[PARTITION]=${config[PARTITION]:-}
+    check MODE '^(disk|free|partition)$'
+    check ENCRYPT '^[01]$'
+    check PARTITION '^(/dev/[A-Za-z0-9/_-]+)?$'
+    if [[ ${config[MODE]} == partition && -z ${config[PARTITION]} ]]; then
+        fail config "réglage manquant : PARTITION"
+    fi
     [[ ${config[FULLNAME]:-} != *[:$'\n']* ]] || fail config "nom complet invalide"
     [[ ${config[USERNAME]} != root ]] || fail config "nom d'utilisateur réservé : root"
 }
@@ -172,9 +211,12 @@ check_system() {
     [[ -d /sys/firmware/efi ]] || fail notuefi "l'ordinateur n'a pas démarré en UEFI"
     [[ -r $SOURCE ]] || fail source "image du système introuvable : $SOURCE"
     [[ -r $KERNEL ]] || fail source "noyau introuvable : $KERNEL"
-    for tool in sgdisk wipefs mkfs.fat mkfs.ext4 unsquashfs arch-chroot genfstab partprobe; do
+    for tool in sgdisk wipefs mkfs.fat mkfs.ext4 unsquashfs arch-chroot genfstab partprobe blockdev; do
         command -v "$tool" >/dev/null || fail tools "outil manquant : $tool"
     done
+    if [[ ${config[ENCRYPT]} == 1 ]]; then
+        command -v cryptsetup >/dev/null || fail tools "outil manquant : cryptsetup"
+    fi
     [[ -f /usr/share/zoneinfo/${config[TIMEZONE]} ]] || fail config "fuseau horaire inconnu : ${config[TIMEZONE]}"
 
     local disk=${config[DISK]}
@@ -205,6 +247,43 @@ check_system() {
     if mountpoint -q "$TARGET"; then
         fail mounted "$TARGET est déjà monté"
     fi
+
+    # À côté d'un autre système : GPT seulement (sgdisk convertirait une
+    # table MBR, et le système qui en démarre ne démarrerait plus)
+    if [[ ${config[MODE]} != disk ]]; then
+        [[ $(lsblk -dno PTTYPE "$disk") == gpt ]] || fail notgpt "$disk n'a pas de table GPT"
+    fi
+    if [[ ${config[MODE]} == partition ]]; then
+        local part=${config[PARTITION]}
+        [[ -b $part ]] || fail partition "$part n'existe pas"
+        lsblk -nrpo PATH,TYPE "$disk" | grep -qxF "$part part" || fail partition "$part n'est pas une partition de $disk"
+        [[ $(lsblk -no PARTTYPE "$part" | tr 'A-F' 'a-f') != "$ESP_TYPE" ]] \
+            || fail partition "$part est la partition EFI"
+        [[ $(partition "$(partition_number "$part")") == "$part" ]] || fail partition "numéro de $part illisible"
+    fi
+}
+
+# Numéro d'une partition : /dev/nvme0n1p5 → 5
+partition_number() {
+    local part=$1
+    printf '%s' "${part##*[!0-9]}"
+}
+
+# Partition EFI du disque, vide s'il n'y en a pas
+find_esp() {
+    lsblk -nrpo PATH,PARTTYPE "$1" | awk -v type="$ESP_TYPE" 'tolower($2) == type { print $1; exit }'
+}
+
+# Les deux premiers numéros de partition libres du disque
+free_numbers() {
+    local disk=$1 used n count=0
+    used=" $(sgdisk -p "$disk" | awk '$1 ~ /^[0-9]+$/ { print $1 }' | tr '\n' ' ') "
+    for (( n = 1; n <= 128 && count < 2; n++ )); do
+        if [[ $used != *" $n "* ]]; then
+            printf '%s\n' "$n"
+            count=$((count + 1))
+        fi
+    done
 }
 
 # Partition n de $DISK : /dev/sda2, /dev/nvme0n1p2, /dev/mmcblk0p2
@@ -225,25 +304,106 @@ partition_disk() {
     current_step=partition
     event "step partition"
     local disk=${config[DISK]}
-    run wipefs --all --force "$disk"
-    run sgdisk --zap-all "$disk"
-    run sgdisk \
-        --new=1:0:+1G --typecode=1:ef00 --change-name=1:NASHI_EFI \
-        --new=2:0:0 --typecode=2:8304 --change-name=2:nashi-root \
-        "$disk"
+    if [[ ${config[MODE]} == disk ]]; then
+        run wipefs --all --force "$disk"
+        run sgdisk --zap-all "$disk"
+        run sgdisk \
+            --new=1:0:+1G --typecode=1:ef00 --change-name=1:NASHI_EFI \
+            --new=2:0:0 --typecode=2:8304 --change-name=2:nashi-root \
+            "$disk"
+        boot_part=$(partition 1)
+        root_part=$(partition 2)
+    else
+        place_beside "$disk"
+    fi
     run partprobe "$disk"
     run udevadm settle
+}
+
+# À côté d'un autre système : la place est l'espace libre le plus grand, ou
+# celle de la partition remplacée. Démarrage (1 Gio) puis système (le reste)
+place_beside() {
+    local disk=$1 sector first last
+    sector=$(blockdev --getss "$disk" 2>/dev/null || echo 512)
+    local align=$((1024 * 1024 / sector)) boot_sectors=$((GIB / sector))
+
+    if [[ ${config[MODE]} == partition ]]; then
+        local part=${config[PARTITION]} number info
+        number=$(partition_number "$part")
+        info=$(sgdisk -i "$number" "$disk")
+        first=$(sed -n 's/^First sector: \([0-9]*\).*/\1/p' <<<"$info")
+        last=$(sed -n 's/^Last sector: \([0-9]*\).*/\1/p' <<<"$info")
+        [[ -n $first && -n $last ]] || fail partition "limites de $part illisibles"
+    else
+        first=$(sgdisk -F "$disk")
+        last=$(sgdisk -E "$disk")
+    fi
+    first=$(( (first + align - 1) / align * align ))
+    # Avant de toucher à quoi que ce soit, partition remplacée comprise
+    (( (last - first + 1) * sector >= MIN_DISK_BYTES + GIB )) \
+        || fail nospace "pas assez de place sur $disk (21 Go au moins)"
+    if [[ ${config[MODE]} == partition ]]; then
+        if [[ -b ${config[PARTITION]} ]]; then
+            run wipefs --all --force "${config[PARTITION]}"
+        fi
+        run sgdisk --delete="$(partition_number "${config[PARTITION]}")" "$disk"
+    fi
+
+    # La partition EFI de l'autre système est gardée ; sans elle, Nashi en
+    # crée une, montée sur /boot comme sur un disque entier
+    local boot_type=ef00 boot_name=NASHI_EFI
+    shared_esp=$(find_esp "$disk")
+    if [[ -n $shared_esp ]]; then
+        boot_type=ea00
+        boot_name=NASHI_BOOT
+    fi
+
+    local -a numbers
+    mapfile -t numbers < <(free_numbers "$disk")
+    (( ${#numbers[@]} == 2 )) || fail partition "plus de numéro de partition libre sur $disk"
+    if (( dry_run )) && [[ ${config[MODE]} == partition ]]; then
+        # L'essai n'a pas supprimé la partition : son numéro reste à prendre
+        numbers=("$(partition_number "${config[PARTITION]}")" "${numbers[0]}")
+    fi
+    local nb=${numbers[0]} nr=${numbers[1]}
+    run sgdisk \
+        --new="$nb:$first:$((first + boot_sectors - 1))" --typecode="$nb:$boot_type" --change-name="$nb:$boot_name" \
+        --new="$nr:$((first + boot_sectors)):$last" --typecode="$nr:8304" --change-name="$nr:nashi-root" \
+        "$disk"
+    boot_part=$(partition "$nb")
+    root_part=$(partition "$nr")
 }
 
 format_disk() {
     current_step=format
     event "step format"
-    run mkfs.fat -F 32 -n NASHI_EFI "$(partition 1)"
-    run mkfs.ext4 -F -q -L nashi-root "$(partition 2)"
+    local label=NASHI_EFI
+    [[ -n $shared_esp ]] && label=NASHI_BOOT
+    run mkfs.fat -F 32 -n "$label" "$boot_part"
+    root_device=$root_part
+    if [[ ${config[ENCRYPT]} == 1 ]]; then
+        encrypt_root
+    fi
+    run mkfs.ext4 -F -q -L nashi-root "$root_device"
     run mkdir -p "$TARGET"
-    run mount "$(partition 2)" "$TARGET"
+    run mount "$root_device" "$TARGET"
+    if [[ -n $shared_esp ]]; then
+        run mkdir -p "$TARGET/efi"
+        run mount -o fmask=0077,dmask=0077 "$shared_esp" "$TARGET/efi"
+    fi
     run mkdir -p "$TARGET/boot"
-    run mount -o fmask=0077,dmask=0077 "$(partition 1)" "$TARGET/boot"
+    run mount -o fmask=0077,dmask=0077 "$boot_part" "$TARGET/boot"
+}
+
+# LUKS2 : la phrase secrète passe par un tube, jamais par la ligne de
+# commande ni le journal (sans saut de ligne final, celui qu'on tapera)
+encrypt_root() {
+    log "cryptsetup luksFormat --type luks2 $root_part"
+    log "cryptsetup open $root_part $CRYPT_NAME"
+    root_device=/dev/mapper/$CRYPT_NAME
+    (( dry_run )) && return 0
+    printf '%s' "$passphrase" | cryptsetup luksFormat --type luks2 --batch-mode --key-file=- "$root_part" >&2
+    printf '%s' "$passphrase" | cryptsetup open --key-file=- "$root_part" "$CRYPT_NAME" >&2
 }
 
 # ---------------------------------------------------------------------
@@ -393,6 +553,23 @@ EndSection"
 XKBLAYOUT=$layout
 XKBVARIANT=$variant"
 
+    # Racine chiffrée : le crochet qui la déchiffre, juste avant
+    # « filesystems » (sd-encrypt avec l'initramfs systemd, sinon encrypt)
+    if [[ ${config[ENCRYPT]} == 1 ]]; then
+        write "$TARGET/etc/mkinitcpio.conf.d/nashi-encrypt.conf" '# Écrit par nashi-install-run : déchiffrer la racine au démarrage
+if [[ " ${HOOKS[*]} " != *" sd-encrypt "* && " ${HOOKS[*]} " != *" encrypt "* ]]; then
+    nashi_crypt=encrypt
+    [[ " ${HOOKS[*]} " == *" systemd "* ]] && nashi_crypt=sd-encrypt
+    nashi_hooks=()
+    for nashi_hook in "${HOOKS[@]}"; do
+        [[ $nashi_hook == filesystems ]] && nashi_hooks+=("$nashi_crypt")
+        nashi_hooks+=("$nashi_hook")
+    done
+    HOOKS=("${nashi_hooks[@]}")
+    unset nashi_hooks nashi_hook nashi_crypt
+fi'
+    fi
+
     # Services : réseau, Bluetooth, impression ; l'écran de
     # connexion (nashi-login) l'est déjà dans l'image
     in_target systemctl enable NetworkManager.service bluetooth.service cups.service systemd-timesyncd.service
@@ -461,7 +638,15 @@ install_boot() {
     current_step=boot
     event "step boot"
     in_target mkinitcpio -P
-    in_target bootctl install --esp-path=/boot
+
+    # À côté d'un autre système : son EFI sur /efi, Nashi sur /boot (XBOOTLDR)
+    local esp=/boot
+    if [[ -n $shared_esp ]]; then
+        esp=/efi
+        in_target bootctl install --esp-path=/efi --boot-path=/boot
+    else
+        in_target bootctl install --esp-path=/boot
+    fi
 
     # Microcode du processeur : l'initramfs l'embarque si le hook
     # « microcode » de mkinitcpio est actif (réglage par défaut d'Arch).
@@ -478,20 +663,26 @@ install_boot() {
         done
     fi
 
-    local uuid=dummy
-    (( dry_run )) || uuid=$(blkid -s UUID -o value "$(partition 2)")
-    write "$TARGET/boot/loader/loader.conf" "default nashi.conf
-timeout 3
+    local root_options
+    root_options=$(root_options)
+
+    # Un autre système sur la même partition EFI : le menu reste plus longtemps
+    local timeout=3
+    [[ -n $shared_esp ]] && timeout=5
+    write "$TARGET$esp/loader/loader.conf" "default nashi.conf
+timeout $timeout
 console-mode max
 editor no"
     write "$TARGET/boot/loader/entries/nashi.conf" "title   Nashi OS
 linux   /vmlinuz-linux
 ${ucode}initrd  /initramfs-linux.img
-options root=UUID=$uuid rw quiet"
+options $root_options rw quiet"
     write "$TARGET/boot/loader/entries/nashi-fallback.conf" "title   Nashi OS (secours)
 linux   /vmlinuz-linux
 ${ucode}initrd  /initramfs-linux-fallback.img
-options root=UUID=$uuid rw"
+options $root_options rw"
+
+    [[ -n $shared_esp ]] && add_other_loaders "$TARGET$esp"
 
     # Écran de démarrage Nashi, si l'image contient Plymouth. Après
     # l'écriture des entrées : le script modifie nashi.conf (« splash »)
@@ -499,6 +690,53 @@ options root=UUID=$uuid rw"
     if (( dry_run )) || [[ -x $TARGET/usr/bin/plymouthd ]]; then
         in_target nashi-boot-splash enable
     fi
+}
+
+# Où est la racine, pour le noyau
+root_options() {
+    if (( dry_run )); then
+        printf 'root=UUID=dummy'
+        return 0
+    fi
+    if [[ ${config[ENCRYPT]} != 1 ]]; then
+        printf 'root=UUID=%s' "$(blkid -s UUID -o value "$root_part")"
+        return 0
+    fi
+    local luks hooks
+    luks=$(blkid -s UUID -o value "$root_part")
+    # Les crochets tels que mkinitcpio les lit (conf.d compris)
+    hooks=$(arch-chroot "$TARGET" bash -c 'source /etc/mkinitcpio.conf
+        for file in /etc/mkinitcpio.conf.d/*.conf; do [[ -f $file ]] && source "$file"; done
+        echo " ${HOOKS[*]} "')
+    if [[ $hooks == *" sd-encrypt "* ]]; then
+        printf 'rd.luks.name=%s=%s root=/dev/mapper/%s' "$luks" "$CRYPT_NAME" "$CRYPT_NAME"
+    else
+        printf 'cryptdevice=UUID=%s:%s root=/dev/mapper/%s' "$luks" "$CRYPT_NAME" "$CRYPT_NAME"
+    fi
+}
+
+# Les autres Linux de la partition EFI (GRUB, shim) : une entrée chacun dans
+# le menu. Windows n'en a pas besoin, systemd-boot le trouve tout seul.
+add_other_loaders() {
+    local esp=$1 dir name loader file
+    for dir in "$esp"/EFI/*/; do
+        name=$(basename "$dir")
+        case ${name,,} in
+            microsoft | boot | systemd | linux) continue ;;
+        esac
+        [[ $name =~ ^[A-Za-z0-9._-]+$ ]] || continue
+        loader=""
+        for file in shimx64.efi grubx64.efi; do
+            if [[ -f $dir$file ]]; then
+                loader=$file
+                break
+            fi
+        done
+        [[ -n $loader ]] || continue
+        log "autre système trouvé : $name ($loader)"
+        write "$esp/loader/entries/other-${name,,}.conf" "title   ${name^}
+efi     /EFI/$name/$loader"
+    done
 }
 
 # Écrit un fichier de la cible (dossiers créés au besoin)
@@ -528,6 +766,11 @@ main() {
     [[ $# -eq 1 ]] || { echo "usage : $0 [--dry-run] <réglages>" >&2; exit 2; }
 
     read_config "$1"
+    # La phrase secrète du chiffrement : sur l'entrée standard, une ligne
+    if [[ ${config[ENCRYPT]} == 1 ]]; then
+        IFS= read -r passphrase || true
+        [[ -n $passphrase ]] || fail config "phrase secrète manquante"
+    fi
     check_system
     partition_disk
     format_disk
@@ -538,4 +781,7 @@ main() {
     finish
 }
 
-main "$@"
+# Lu par les tests (source), qui appellent les fonctions une à une
+if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
+    main "$@"
+fi

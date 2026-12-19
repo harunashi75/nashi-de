@@ -8,6 +8,8 @@ qui s'installe et fonctionne **sans le bureau Plasma**.
 - Ce fichier donne la **direction** et les **essais** à faire à l'usage.
 - Ce qu'il reste à **construire** est dans [AMELIORATIONS.md](AMELIORATIONS.md),
   la seule liste de travail.
+- Le **bilan complet** (structure, fait, reste, ménage, risques) est dans
+  [docs/ETAT-DES-LIEUX.md](docs/ETAT-DES-LIEUX.md).
 - Ce qui est **fait** est dans le [CHANGELOG](CHANGELOG.md) et dans Git. La
   feuille de route d'avant le ménage du 2026-12-16 (avec « Fait » et le
   journal) : `git show e80668f:ROADMAP.md`.
@@ -83,6 +85,8 @@ Repères : **[T]** à essayer (peut-être déjà fonctionnel).
 - [ ] **[T]** Accessibilité : essai réel avec Orca
 - [ ] **[T]** Mesurer la mémoire et le démarrage du bureau complet
 - [ ] **[T]** Autre matériel : essayer Nashi sur une troisième machine
+- [ ] **[T]** Interfaces des applications : les parcourir une à une dans la
+      vraie session (Calme dans chaque app)
 
 ## Décisions
 

@@ -1,8 +1,10 @@
 # Ce qui reste à faire
 
-Mis à jour le 2026-12-16. Tout ce qui était fait et validé a été retiré : il
+Mis à jour le 2026-12-19. Tout ce qui était fait et validé a été retiré : il
 reste dans l'historique Git (`git log -- AMELIORATIONS.md`). Les essais **[T]**
-sont dans [ROADMAP.md](ROADMAP.md). Une ligne réglée et vérifiée est retirée
+sont dans [ROADMAP.md](ROADMAP.md) (y compris ceux qui restent à faire sur la
+machine). Le bilan complet du projet est dans
+[docs/ETAT-DES-LIEUX.md](docs/ETAT-DES-LIEUX.md). Une ligne réglée et vérifiée est retirée
 d'ici, avec sa date dans le [CHANGELOG](CHANGELOG.md).
 
 Ordre conseillé : d'abord ce qui rend l'existant fiable, ensuite ce qui fait
@@ -33,7 +35,7 @@ vivre la vision, en dernier ce qui ajoute des couches.
 
 - [ ] **Installateur : double démarrage.**
 - [ ] **Installation `minimal`**, sans `plasma-workspace` : voir ce qu'il reste
-      à faire avant de l'essayer.
+      à faire avant de l'essayer (l'essai lui-même est dans la ROADMAP).
 - [ ] **« Changer d'utilisateur »** : greetd ne sait pas ouvrir une seconde
       session, à revoir avec Nashi Login Manager.
 
@@ -114,12 +116,3 @@ est le moteur qui exécute les actions.
 ## 6. Plus tard
 
 - [ ] **La voix**, puis la continuité entre appareils. De loin le plus gros.
-
-## Essais restants
-
-Hors de cette liste de construction, mais à ne pas perdre : le tableau depuis
-la ligne (« trie par rareté », « exporte ça en excel », « annule »), la page
-`.odt` (Entrée en fin de titre, puce vide, `Ctrl+B` / `Ctrl+I`, rouvrir un
-`.odt` fait dans LibreOffice), mesurer la mémoire et le démarrage, Orca, une
-troisième machine, tester les interfaces des applications. Le détail est dans
-[ROADMAP.md](ROADMAP.md).

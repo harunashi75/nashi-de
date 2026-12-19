@@ -1,6 +1,7 @@
 # Dépendances de Nashi DE
 
-Liste établie le 2026-12-06 à partir des `CMakeLists.txt`, des scripts de
+Liste établie le 2026-12-06, révisée le 2026-12-18 (effet `nashi-corners`,
+kidletime), à partir des `CMakeLists.txt`, des scripts de
 session (`session/`), des programmes lancés et des services D-Bus appelés
 par le code. Noms des paquets Arch ; versions vérifiées sur Plasma 6.8.3 et
 KDE Frameworks 6.32.

@@ -463,11 +463,6 @@ install_boot() {
     in_target mkinitcpio -P
     in_target bootctl install --esp-path=/boot
 
-    # Écran de démarrage Nashi, si l'image contient Plymouth
-    if (( dry_run )) || [[ -x $TARGET/usr/bin/plymouthd ]]; then
-        in_target nashi-boot-splash enable
-    fi
-
     # Microcode du processeur : l'initramfs l'embarque si le hook
     # « microcode » de mkinitcpio est actif (réglage par défaut d'Arch).
     # Sinon, le chargeur le donne au noyau avant l'initramfs.
@@ -497,6 +492,13 @@ options root=UUID=$uuid rw quiet"
 linux   /vmlinuz-linux
 ${ucode}initrd  /initramfs-linux-fallback.img
 options root=UUID=$uuid rw"
+
+    # Écran de démarrage Nashi, si l'image contient Plymouth. Après
+    # l'écriture des entrées : le script modifie nashi.conf (« splash »)
+    # et reconstruit l'initramfs.
+    if (( dry_run )) || [[ -x $TARGET/usr/bin/plymouthd ]]; then
+        in_target nashi-boot-splash enable
+    fi
 }
 
 # Écrit un fichier de la cible (dossiers créés au besoin)

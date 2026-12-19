@@ -80,7 +80,7 @@
 <context>
     <name>Main</name>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="495"/>
+        <location filename="../qml/Main.qml" line="432"/>
         <source>%n chose(s) à la corbeille. Ctrl+Z les rend.</source>
         <translation>
             <numerusform>%n chose à la corbeille. Ctrl+Z la rend.</numerusform>
@@ -88,7 +88,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="578"/>
+        <location filename="../qml/Main.qml" line="515"/>
         <source>%n chose(s)</source>
         <translation>
             <numerusform>%n chose</numerusform>
@@ -96,7 +96,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="1544"/>
+        <location filename="../qml/Main.qml" line="1479"/>
         <source>Supprimer définitivement %n élément(s) ? Cette action est irréversible.</source>
         <translation>
             <numerusform>Supprimer définitivement %n élément ? Cette action est irréversible.</numerusform>
@@ -107,7 +107,7 @@
 <context>
     <name>PlaceWords</name>
     <message numerus="yes">
-        <location filename="../placewords.cpp" line="133"/>
+        <location filename="../placewords.cpp" line="135"/>
         <source>%n chose(s)</source>
         <translation>
             <numerusform>%n chose</numerusform>

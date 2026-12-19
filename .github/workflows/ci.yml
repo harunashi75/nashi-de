@@ -82,6 +82,13 @@ jobs:
       - name: Compilation
         run: cmake --build build
 
+      - name: Catalogues de traduction
+        run: |
+          # Les .ts doivent suivre le texte du code (tools/i18n/check-catalogs.sh) ;
+          # ce qui reste à traduire va dans le résumé, sans faire échouer
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          tools/i18n/check-catalogs.sh build
+
       - name: Applications facultatives compilées
         run: |
           # CMake saute sans erreur une application dont la bibliothèque
@@ -108,7 +115,7 @@ jobs:
       - name: Syntaxe des scripts shell
         run: |
           for file in apps/install/nashi-install-run packaging/build-iso.sh \
-                      data/plymouth/nashi-boot-splash \
+                      data/plymouth/nashi-boot-splash tools/i18n/check-catalogs.sh \
                       packaging/iso/airootfs/usr/local/bin/*; do
             bash -n "$file"
           done

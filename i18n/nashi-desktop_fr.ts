@@ -21,7 +21,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/AskBar.qml" line="665"/>
+        <location filename="../ui/AskBar.qml" line="690"/>
         <source>Airi : %n notification(s) en attente</source>
         <translation>
             <numerusform>Airi : %n notification en attente</numerusform>
@@ -32,7 +32,7 @@
 <context>
     <name>Core::Activities</name>
     <message numerus="yes">
-        <location filename="../src/core/activities.cpp" line="536"/>
+        <location filename="../src/core/activities.cpp" line="637"/>
         <source>%n fenêtre(s)</source>
         <translation>
             <numerusform>%n fenêtre</numerusform>
@@ -165,7 +165,7 @@
 <context>
     <name>RestScreen</name>
     <message numerus="yes">
-        <location filename="../ui/RestScreen.qml" line="33"/>
+        <location filename="../ui/RestScreen.qml" line="34"/>
         <source>dans %n jour(s)</source>
         <translation>
             <numerusform>dans %n jour</numerusform>
@@ -173,7 +173,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/RestScreen.qml" line="165"/>
+        <location filename="../ui/RestScreen.qml" line="297"/>
         <source>et %n autre(s)</source>
         <translation>
             <numerusform>et %n autre</numerusform>

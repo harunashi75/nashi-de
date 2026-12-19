@@ -94,78 +94,78 @@
 <context>
     <name>Assistant</name>
     <message>
-        <location filename="../assistant.cpp" line="117"/>
+        <location filename="../assistant.cpp" line="123"/>
         <source>Je ne peux pas agir sur le système ici.</source>
         <translation>I can&apos;t act on the system here.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="173"/>
+        <location filename="../assistant.cpp" line="179"/>
         <source>Essaie « ouvre le terminal » ou « mets le volume à 30 », ou tape /aide.</source>
         <translation>Try “open the terminal” or “set the volume to 30”, or type /help.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="217"/>
-        <location filename="../assistant.cpp" line="234"/>
+        <location filename="../assistant.cpp" line="223"/>
+        <location filename="../assistant.cpp" line="240"/>
         <source>Je ne sais pas à quoi tu fais référence.</source>
         <translation>I don&apos;t know what you&apos;re referring to.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="263"/>
+        <location filename="../assistant.cpp" line="269"/>
         <source>Redémarrer l’ordinateur ? (oui / non)</source>
         <translation>Restart the computer? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="264"/>
+        <location filename="../assistant.cpp" line="270"/>
         <source>Éteindre l’ordinateur ? (oui / non)</source>
         <translation>Shut down the computer? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="265"/>
+        <location filename="../assistant.cpp" line="271"/>
         <source>Tu veux bien toucher à la session ? (oui / non)</source>
         <translation>Do you really want to act on the session? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="198"/>
+        <location filename="../assistant.cpp" line="204"/>
         <source>Je peux ouvrir tes applications et tes dossiers, régler le son, la luminosité ou le thème, chercher des fichiers, te faire des rappels et retenir ce que tu me confies. Tape /aide pour les commandes.</source>
         <translation>I can open your apps and folders, adjust sound, brightness or theme, search files, set reminders and remember what you tell me. Type /help for the commands.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="256"/>
+        <location filename="../assistant.cpp" line="262"/>
         <source>Fermer « %1 » ? (oui / non)</source>
         <translation>Close “%1”? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="296"/>
+        <location filename="../assistant.cpp" line="302"/>
         <source>Aucun rappel en attente.</source>
         <translation>No pending reminders.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="297"/>
+        <location filename="../assistant.cpp" line="303"/>
         <source>Tes rappels :</source>
         <translation>Your reminders:</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="306"/>
+        <location filename="../assistant.cpp" line="312"/>
         <source>Rappel annulé : %1</source>
         <translation>Reminder cancelled: %1</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="310"/>
+        <location filename="../assistant.cpp" line="316"/>
         <source>Dis-moi quand : « rappelle-moi dans 10 minutes de… » ou « rappelle-moi à 18h de… ».</source>
         <translation>Tell me when: “remind me to … in 10 minutes” or “remind me to … at 6pm”.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="312"/>
+        <location filename="../assistant.cpp" line="318"/>
         <source>Te rappeler quoi ?</source>
         <translation>Remind you of what?</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="315"/>
+        <location filename="../assistant.cpp" line="321"/>
         <source>C’est noté pour %1 : %2</source>
         <translation>Noted for %1: %2</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="331"/>
+        <location filename="../assistant.cpp" line="337"/>
         <source>Commandes disponibles :
 /retiens texte : enregistrer un souvenir
 /souvenirs [page] : consulter les souvenirs, dix par page
@@ -192,52 +192,52 @@
 /help: show this help</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="343"/>
+        <location filename="../assistant.cpp" line="349"/>
         <source>Tu peux aussi me le demander : « ouvre le terminal », « mets le volume à 30 », « passe en mode sombre », « trouve mes PDF », « ouvre mes téléchargements »…</source>
         <translation>You can also just ask: “open the terminal”, “set the volume to 30”, “switch to dark mode”, “find my PDF”, “open my downloads”…</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="352"/>
+        <location filename="../assistant.cpp" line="358"/>
         <source>Indique un numéro de page positif, par exemple /souvenirs 2.</source>
         <translation>Give a positive page number, for example /memories 2.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="357"/>
+        <location filename="../assistant.cpp" line="363"/>
         <source>Aucun souvenir enregistré.</source>
         <translation>No saved memory.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="362"/>
+        <location filename="../assistant.cpp" line="368"/>
         <source>Page inexistante. Choisis une page de 1 à %1.</source>
         <translation>No such page. Choose a page from 1 to %1.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="363"/>
+        <location filename="../assistant.cpp" line="369"/>
         <source>Souvenirs enregistrés (page %1/%2) :</source>
         <translation>Saved memories (page %1/%2):</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="373"/>
+        <location filename="../assistant.cpp" line="379"/>
         <source>Souvenir enregistré : %1</source>
         <translation>Memory saved: %1</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="379"/>
+        <location filename="../assistant.cpp" line="385"/>
         <source>Indique le numéro du souvenir (voir /souvenirs) ou son texte exact.</source>
         <translation>Give the memory&apos;s number (see /memories) or its exact text.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="388"/>
+        <location filename="../assistant.cpp" line="394"/>
         <source>Ce souvenir n’existe pas.</source>
         <translation>That memory does not exist.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="391"/>
+        <location filename="../assistant.cpp" line="397"/>
         <source>Souvenir supprimé : %1</source>
         <translation>Memory deleted: %1</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="403"/>
+        <location filename="../assistant.cpp" line="409"/>
         <source>Ton espace de travail : %1. Pour le changer : /travail editor, terminal</source>
         <translation>Your workspace: %1. To change it: /work editor, terminal</translation>
     </message>
@@ -246,67 +246,67 @@
         <translation type="vanished">Eight apps at most.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="409"/>
+        <location filename="../assistant.cpp" line="415"/>
         <source>Espace de travail enregistré : %1</source>
         <translation>Workspace saved: %1</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="417"/>
+        <location filename="../assistant.cpp" line="423"/>
         <source>Valeur limitée à %1 caractères.</source>
         <translation>Value limited to %1 characters.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="419"/>
+        <location filename="../assistant.cpp" line="425"/>
         <source>Activité mise à jour.</source>
         <translation>Activity updated.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="419"/>
+        <location filename="../assistant.cpp" line="425"/>
         <source>Ton de conversation mis à jour.</source>
         <translation>Conversation tone updated.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="433"/>
+        <location filename="../assistant.cpp" line="439"/>
         <source>Indique un nombre entre 0 et 1.</source>
         <translation>Give a number between 0 and 1.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="437"/>
+        <location filename="../assistant.cpp" line="443"/>
         <source>Indique un texte de 1 à 500 caractères.</source>
         <translation>Give a text of 1 to 500 characters.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="442"/>
+        <location filename="../assistant.cpp" line="448"/>
         <source>Limite de 50 éléments atteinte.</source>
         <translation>Limit of 50 items reached.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="449"/>
+        <location filename="../assistant.cpp" line="455"/>
         <source>Relation mise à jour selon ta demande.</source>
         <translation>Relationship updated as you asked.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="453"/>
+        <location filename="../assistant.cpp" line="459"/>
         <source>Commande inconnue. Tape /aide pour voir les commandes.</source>
         <translation>Unknown command. Type /help to see the commands.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="460"/>
+        <location filename="../assistant.cpp" line="466"/>
         <source>Le message doit contenir entre 1 et %1 caractères.</source>
         <translation>The message must be 1 to %1 characters long.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="529"/>
+        <location filename="../assistant.cpp" line="535"/>
         <source>Le titre doit contenir entre 1 et 120 caractères.</source>
         <translation>The title must be 1 to 120 characters long.</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="577"/>
+        <location filename="../assistant.cpp" line="583"/>
         <source>Sauvegarde impossible : %1</source>
         <translation>Could not save: %1</translation>
     </message>
     <message>
-        <location filename="../assistant.cpp" line="281"/>
+        <location filename="../assistant.cpp" line="287"/>
         <source>Je m’arrête là.</source>
         <translation>I&apos;ll stop there.</translation>
     </message>

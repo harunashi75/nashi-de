@@ -6,6 +6,10 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Translations by pull request.** A guide for translators
+  (`docs/TRANSLATING.md`), and a CI check that fails when a translation
+  catalog falls behind the code and lists what is left to translate.
+
 - **Keep your /home.** "More choices…" on the disk step lets you keep an
   existing ext4 or xfs partition as `/home` without formatting it (your
   folder is taken back if the account name matches). The light version

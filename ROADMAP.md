@@ -125,10 +125,13 @@ Elle contient les changements d'archnashi (zram, ufw, earlyoom, timers, codecs�
 
 Base : `design/nashi-os-multilangues.pdf`, corrigé après la lecture du code.
 
-- [ ] **B5.1 [D]** Langue **source** du code : rester sur le **français** (recommandé,
-      zéro travail) ou passer à l'anglais (≈ 2 900 chaînes à réécrire).
+- [x] **B5.1 [D]** Langue **source** du code : décidé le 2026-12-19, on reste en
+      **français**.
 - [ ] **B5.2 [D]** **Langue d'Airi** séparée de celle de l'interface, ou une seule au début.
-- [ ] **B5.3 [D]** **Weblate** (service externe) ou `.ts` dans git et pull requests (recommandé).
+- [x] **B5.3 [D]** Décidé le 2026-12-19 : **`.ts` dans git et pull requests**, pas de
+      service externe. Fait : guide [docs/TRANSLATING.md](docs/TRANSLATING.md),
+      `tools/i18n/check-catalogs.sh` (la CI échoue si un catalogue ne suit pas le code, et
+      liste ce qui reste à traduire dans le résumé), tous les catalogues régénérés.
 - [ ] **B5.4 · M** **Mécanique de langue** : un réglage `language` dans Core (distinct de
       `LANG`), propagé aux apps par D-Bus, rechargement à chaud (`reloadTranslations`
       existe déjà pour l'installateur, plus `QQmlEngine::retranslate()`).
@@ -144,10 +147,9 @@ Base : `design/nashi-os-multilangues.pdf`, corrigé après la lecture du code.
       méthodes de saisie installées selon la langue, préférences transmises.
 - [ ] **B5.10 · M** **Tests** : traductions manquantes, `%1` cohérents, pluriels, textes
       longs, repli sur l'anglais, hors ligne (dans Qt Test et la CI).
-- [ ] **B5.12 · M** **Catalogues anglais en retard** (vu le 2026-12-19 avec
-      `update_translations`) : ≈ 180 chaînes non traduites (Réglages 105, bureau 34,
-      Atelier 31, Lecteur 11). Lancer `cmake --build build --target update_translations`
-      après chaque changement de texte ; une vérification en CI.
+- [ ] **B5.12 · M** **Catalogues anglais en retard** : 181 chaînes non traduites
+      (Réglages 105, bureau 34, Atelier 31, Lecteur 11). Les catalogues sont à jour et la
+      CI le vérifie (B5.3) ; reste à traduire (`tools/i18n/check-catalogs.sh` les liste).
 - [ ] **B5.11 · S** Retirer « Nashi Pulse » de la liste du PDF (il n'existe plus).
 
 ### B6. Fiabilité avant d'ouvrir au public

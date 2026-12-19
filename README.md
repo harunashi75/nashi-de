@@ -141,6 +141,7 @@ Some tools no longer need a window and live in the line:
   in Pictures.
 
 Nashi is translated to English and French; the language follows the system.
+To translate it into your language, see [docs/TRANSLATING.md](docs/TRANSLATING.md).
 
 <p>
   <img src="docs/screenshots/places.png" width="49%" alt="Places">

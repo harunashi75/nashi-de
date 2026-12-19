@@ -9,52 +9,52 @@
         <translation>%1 — Notes</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="158"/>
+        <location filename="../qml/Main.qml" line="159"/>
         <source>Menu de Nashi Notes</source>
         <translation>Nashi Notes menu</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="170"/>
+        <location filename="../qml/Main.qml" line="171"/>
         <source>Nouvelle note</source>
         <translation>New note</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="171"/>
+        <location filename="../qml/Main.qml" line="172"/>
         <source>Toutes les notes</source>
         <translation>All notes</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="172"/>
+        <location filename="../qml/Main.qml" line="173"/>
         <source>Exporter la note (.txt)</source>
         <translation>Export note (.txt)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="173"/>
+        <location filename="../qml/Main.qml" line="174"/>
         <source>Effacer la note</source>
         <translation>Delete the note</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="182"/>
+        <location filename="../qml/Main.qml" line="183"/>
         <source>Exporter la note</source>
         <translation>Export Note</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="199"/>
+        <location filename="../qml/Main.qml" line="200"/>
         <source>Chemin du fichier</source>
         <translation>File path</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="222"/>
+        <location filename="../qml/Main.qml" line="223"/>
         <source>aujourd’hui, %1</source>
         <translation>today, %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="224"/>
+        <location filename="../qml/Main.qml" line="225"/>
         <source>hier</source>
         <translation>yesterday</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="226"/>
+        <location filename="../qml/Main.qml" line="227"/>
         <source>il y a %n jour(s)</source>
         <translation>
             <numerusform>%n day ago</numerusform>
@@ -62,82 +62,82 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="277"/>
-        <location filename="../qml/Main.qml" line="519"/>
+        <location filename="../qml/Main.qml" line="278"/>
+        <location filename="../qml/Main.qml" line="520"/>
         <source>ouvre</source>
         <translation>open</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="282"/>
-        <location filename="../qml/Main.qml" line="519"/>
-        <location filename="../qml/Main.qml" line="529"/>
-        <location filename="../qml/Main.qml" line="592"/>
+        <location filename="../qml/Main.qml" line="283"/>
+        <location filename="../qml/Main.qml" line="520"/>
+        <location filename="../qml/Main.qml" line="530"/>
+        <location filename="../qml/Main.qml" line="593"/>
         <source>efface</source>
         <translation>delete</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="375"/>
+        <location filename="../qml/Main.qml" line="376"/>
         <source>sans titre</source>
         <translation>untitled</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="394"/>
+        <location filename="../qml/Main.qml" line="395"/>
         <source>en cours d’écriture</source>
         <translation>being written</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="395"/>
+        <location filename="../qml/Main.qml" line="396"/>
         <source>enregistrée</source>
         <translation>saved</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="395"/>
+        <location filename="../qml/Main.qml" line="396"/>
         <source>pas encore écrite</source>
         <translation>not written yet</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="399"/>
+        <location filename="../qml/Main.qml" line="400"/>
         <source>Aucune note. Ctrl+N en commence une.</source>
         <translation>No notes. Ctrl+N starts one.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="541"/>
+        <location filename="../qml/Main.qml" line="542"/>
         <source>Rien ne correspond.</source>
         <translation>Nothing matches.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="568"/>
+        <location filename="../qml/Main.qml" line="569"/>
         <source>Écris ici…</source>
         <translation>Write here…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="587"/>
+        <location filename="../qml/Main.qml" line="588"/>
         <source>Effacer cette note ?</source>
         <translation>Delete this note?</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="592"/>
-        <location filename="../qml/Main.qml" line="602"/>
+        <location filename="../qml/Main.qml" line="593"/>
+        <location filename="../qml/Main.qml" line="603"/>
         <source>garde</source>
         <translation>keep</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="615"/>
+        <location filename="../qml/Main.qml" line="616"/>
         <source>« %1 » est effacée.</source>
         <translation>“%1” is deleted.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="620"/>
+        <location filename="../qml/Main.qml" line="621"/>
         <source>rattrape</source>
         <translation>undo</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="417"/>
+        <location filename="../qml/Main.qml" line="418"/>
         <source>Rechercher une note</source>
         <translation>Search notes</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="400"/>
+        <location filename="../qml/Main.qml" line="401"/>
         <source>%n note(s)</source>
         <translation>
             <numerusform>%n note</numerusform>
@@ -145,33 +145,33 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="271"/>
-        <location filename="../qml/Main.qml" line="450"/>
-        <location filename="../qml/Main.qml" line="478"/>
-        <location filename="../qml/Main.qml" line="615"/>
+        <location filename="../qml/Main.qml" line="272"/>
+        <location filename="../qml/Main.qml" line="451"/>
+        <location filename="../qml/Main.qml" line="479"/>
+        <location filename="../qml/Main.qml" line="616"/>
         <source>Sans titre</source>
         <translation>Untitled</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="99"/>
         <location filename="../qml/Main.qml" line="99"/>
-        <location filename="../qml/Main.qml" line="337"/>
+        <location filename="../qml/Main.qml" line="338"/>
         <source>Notes</source>
         <translation>Notes</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="368"/>
+        <location filename="../qml/Main.qml" line="369"/>
         <source>Titre</source>
         <translation>Title</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="575"/>
+        <location filename="../qml/Main.qml" line="576"/>
         <source>Contenu de la note</source>
         <translation>Note content</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="396"/>
-        <location filename="../qml/Main.qml" line="506"/>
+        <location filename="../qml/Main.qml" line="397"/>
+        <location filename="../qml/Main.qml" line="507"/>
         <source>%n mot(s)</source>
         <translation>
             <numerusform>%n word</numerusform>

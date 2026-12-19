@@ -15,7 +15,7 @@
 <context>
     <name>PageWindow</name>
     <message numerus="yes">
-        <location filename="../qml/PageWindow.qml" line="500"/>
+        <location filename="../qml/PageWindow.qml" line="535"/>
         <source>%n page(s)</source>
         <translation>
             <numerusform>%n page</numerusform>

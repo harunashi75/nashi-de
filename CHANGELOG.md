@@ -6,6 +6,13 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Light install.** A "light version" switch in the installer leaves out
+  plasma-workspace (with PowerDevil and the KDE portal). Without PowerDevil,
+  Nashi now handles the brightness keys, turns the screen off and suspends
+  after inactivity (same settings, Settings › Power) and sets the
+  power-profiles-daemon modes. Screen sharing through the KDE portal is not
+  available in that version.
+
 - **Encrypted install.** The disk step has an "encrypt the system" switch:
   the root partition becomes LUKS2 and its passphrase, typed twice, is asked
   at every startup. The passphrase reaches the installer through its standard

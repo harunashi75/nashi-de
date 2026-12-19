@@ -96,6 +96,18 @@ void DisplayControl::setBrightness(int level)
         sendBrightness();
 }
 
+void DisplayControl::stepBrightness(int step)
+{
+    if (!m_busy)
+        detectBacklight();
+    if (!m_brightnessAvailable)
+        return;
+    // Jamais tout noir avec les touches : 1 % reste visible
+    const int level = qBound(1, m_brightness + step, 100);
+    setBrightness(level);
+    emit brightnessIndicator(level);
+}
+
 void DisplayControl::sendBrightness()
 {
     const int level = m_pendingLevel;

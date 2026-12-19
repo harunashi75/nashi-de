@@ -65,8 +65,16 @@ Elle contient les changements d'archnashi (zram, ufw, earlyoom, timers, codecs�
       l'entrée de démarrage reçoit `rd.luks.name=` (ou `cryptdevice=`). Testé :
       crochets (`tests/tst_install_partitions.sh`), phrase absente de la config.
       Reste : vérifier sur une vraie machine que la phrase est demandée par le splash.
-- [ ] **B1.3 · M** **Installation `minimal`**, sans `plasma-workspace` : voir ce qui manque,
-      puis l'essayer.
+- [~] **B1.3 [T] · M** **Installation `minimal`** (« version légère »), sans
+      `plasma-workspace` : faite le 2026-12-19, à essayer sur le portable.
+      L'installateur propose « version légère » à l'étape disque : PowerDevil, le portail
+      KDE et `plasma-workspace` sont retirés (`pacman -Rns`). Ce qui manquait, Nashi le
+      fait lui-même quand PowerDevil n'est pas installé : touches de luminosité,
+      extinction de l'écran et veille après l'inactivité (mêmes réglages, powerdevilrc),
+      modes de puissance par power-profiles-daemon (page Énergie et profil
+      secteur/batterie). Le capot reste à logind. Testé : `tst_powerpolicy`,
+      `tst_install_partitions.sh`. Perdu : le partage d'écran (portail KDE),
+      l'atténuation de l'écran. Reste : l'essayer (`tools/test/check-session.sh`).
 - [ ] **B1.4 [D]** **BIOS** : le gérer, ou l'écrire sur la page de téléchargement
       (aujourd'hui : message clair `notuefi`).
 - [ ] **B1.5 [D]** **NVIDIA** : politique (détection + `nvidia-open` à l'installation, ou
@@ -282,7 +290,7 @@ Un essai réussi : retirer la ligne. Un essai raté reste ici avec ce qui a ét�
 - [ ] **[T]** Coins arrondis des apps tierces après une vraie mise à jour de KWin.
 
 ### Installation (voir A et B1)
-- [ ] **[T]** Installation `minimal`, sans `plasma-workspace`.
+- [ ] **[T]** Installation `minimal`, sans `plasma-workspace` (B1.3).
 
 ---
 

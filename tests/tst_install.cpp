@@ -248,7 +248,8 @@ private slots:
                                   "AUTOLOGIN=1\n"
                                   "MODE=disk\n"
                                   "PARTITION=\n"
-                                  "ENCRYPT=0\n"));
+                                  "ENCRYPT=0\n"
+                                  "LIGHT=0\n"));
         // Le mot de passe en clair n'est jamais écrit
         QVERIFY(!text.contains("secret"));
 
@@ -257,8 +258,9 @@ private slots:
         choices.insert(u"partition"_s, u"/dev/nvme0n1p5"_s);
         choices.insert(u"encrypt"_s, true);
         choices.insert(u"passphrase"_s, u"phrase tres secrete"_s);
+        choices.insert(u"light"_s, true);
         const QByteArray shared = InstallLogic::configText(choices, u"$y$hash"_s);
-        QVERIFY(shared.contains("MODE=partition\nPARTITION=/dev/nvme0n1p5\nENCRYPT=1\n"));
+        QVERIFY(shared.contains("MODE=partition\nPARTITION=/dev/nvme0n1p5\nENCRYPT=1\nLIGHT=1\n"));
         // La phrase secrète passe par l'entrée standard, jamais par ce fichier
         QVERIFY(!shared.contains("tres secrete"));
 

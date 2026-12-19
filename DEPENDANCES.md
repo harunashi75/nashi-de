@@ -67,7 +67,7 @@ Qt Test, fourni par `qt6-base`.
 | Paquet | Sans lui |
 |---|---|
 | `xorg-xwayland` | pas d'applications X11 ; `startnashi` lance KWin sans `--xwayland` |
-| `powerdevil` | pas de luminosité, de profils d'énergie, d'atténuation ni d'action du capot. **Tire `plasma-workspace`** |
+| `powerdevil` | Nashi prend le relais (touches de luminosité, écran éteint et veille après l'inactivité, modes de `power-profiles-daemon`) ; perdus : l'atténuation et l'action du capot (logind la garde). **Tire `plasma-workspace`** |
 | `xdg-desktop-portal` et `xdg-desktop-portal-kde` | pas de sélecteur de fichiers pour Firefox et les Flatpak, pas de partage d'écran. **`xdg-desktop-portal-kde` tire `plasma-workspace`** ; `xdg-desktop-portal-gtk` sert de repli |
 | `pipewire` | pas de partage d'écran |
 | `plasma-workspace` | pas de `xembedsniproxy` (icônes XEmbed des vieilles applications X11) ni de `plasma-integration` (`QT_QPA_PLATFORMTHEME=kde` : couleurs et dialogues KDE dans les applications tierces) |
@@ -101,8 +101,12 @@ couleurs, le style Qt et le thème d'icônes Nashi sont installés par Nashi.
   PowerDevil : ce sont des bibliothèques, pas le bureau.
 
 Une installation sans `plasma-desktop` est donc possible avec toutes les
-fonctions. Une installation sans `plasma-workspace` est possible aussi, en
-perdant l'énergie et le partage d'écran par le portail KDE.
+fonctions. Une installation sans `plasma-workspace` est possible aussi
+(« version légère » de l'installateur) : sans PowerDevil, Nashi prend les
+touches de luminosité, éteint l'écran et met en veille après l'inactivité
+(réglages de powerdevilrc, page Énergie) et choisit les modes de
+`power-profiles-daemon`. Restent perdus : le partage d'écran par le
+portail KDE et l'atténuation de l'écran.
 
 ## Paquets d'une installation complète
 

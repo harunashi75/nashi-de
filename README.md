@@ -181,6 +181,7 @@ use the Install app that opens on its own. In its current form the installer:
   Windows from its Disk Management first;
 - uses ext4 with systemd-boot, optionally encrypted with LUKS2 (a passphrase
   asked at every startup);
+- offers a light version without plasma-workspace (no screen sharing);
 - copies the live system, so it works offline;
 - asks for the language, keyboard, time zone, disk and your account.
 

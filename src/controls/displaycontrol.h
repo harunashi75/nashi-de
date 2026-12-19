@@ -30,6 +30,9 @@ public:
 
     int brightness() const;
     Q_INVOKABLE void setBrightness(int level);
+    // Touches de luminosité sans PowerDevil : monte ou baisse de `step` %
+    // et montre l'indicateur
+    void stepBrightness(int step);
 
     bool brightnessAvailable() const;
 

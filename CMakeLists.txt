@@ -125,6 +125,8 @@ add_library(nashi-logic STATIC
 
     src/controls/powercontrol.h
     src/controls/powercontrol.cpp
+    src/controls/powerpolicy.h
+    src/controls/powerpolicy.cpp
 
     src/controls/workspacecontrol.h
     src/controls/workspacecontrol.cpp
@@ -162,6 +164,8 @@ target_link_libraries(nashi-logic
         Qt6::DBus
     PRIVATE
         crypt
+        # powerpolicy : powerdevilrc
+        KF6::ConfigCore
 )
 
 # TaskManager est exposé au QML (qmlsingletons.h) : ses métadonnées
@@ -294,6 +298,8 @@ qt_add_executable(nashi-desktop
 
     src/services/shortcutmanager.h
     src/services/shortcutmanager.cpp
+    src/services/powerfallback.h
+    src/services/powerfallback.cpp
 
     src/services/screenorder.h
     src/services/screenorder.cpp
@@ -373,6 +379,7 @@ target_link_libraries(nashi-desktop
         KF6::GlobalAccel
         KF6::GuiAddons
         KF6::Screen
+        KF6::ScreenDpms
         KF6::IdleTime
 )
 

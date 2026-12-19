@@ -1,12 +1,16 @@
 #include "powersettings.h"
 
+#include "controls/powerpolicy.h"
+
 #include <KConfigGroup>
 #include <KSharedConfig>
 
+#include <QDBusArgument>
 #include <QDBusConnection>
 #include <QDBusMessage>
 #include <QDBusPendingReply>
 #include <QDBusServiceWatcher>
+#include <QDBusVariant>
 #include <QGuiApplication>
 
 using namespace Qt::StringLiterals;
@@ -18,6 +22,11 @@ const auto path = u"/org/kde/Solid/PowerManagement"_s;
 const auto performanceInterface = service + u".Actions.PowerProfile"_s;
 const auto performancePath = path + u"/Actions/PowerProfile"_s;
 const QStringList powerSources{u"AC"_s, u"Battery"_s, u"LowBattery"_s};
+
+// power-profiles-daemon, quand PowerDevil n'est pas là pour le relayer
+const auto profilesService = u"org.freedesktop.UPower.PowerProfiles"_s;
+const auto profilesPath = u"/org/freedesktop/UPower/PowerProfiles"_s;
+const auto propertiesInterface = u"org.freedesktop.DBus.Properties"_s;
 
 const auto displayGroup = u"Display"_s;
 const auto suspendGroup = u"SuspendAndShutdown"_s;
@@ -60,7 +69,12 @@ int displayTimeout(const KConfigGroup &group, const QString &enabled, const QStr
 
 PowerSettings::PowerSettings(QObject *parent)
     : QObject(parent)
+    , m_managedByNashi(!PowerPolicy::powerDevilInstalled())
 {
+    if (m_managedByNashi) {
+        QDBusConnection::systemBus().connect(profilesService, profilesPath, propertiesInterface,
+            u"PropertiesChanged"_s, this, SLOT(refreshPerformance()));
+    }
     auto bus = QDBusConnection::sessionBus();
     auto *watcher = new QDBusServiceWatcher(service, bus, QDBusServiceWatcher::WatchForOwnerChange, this);
     connect(watcher, &QDBusServiceWatcher::serviceOwnerChanged, this, &PowerSettings::refreshService);
@@ -92,6 +106,17 @@ PowerSettings::PowerSettings(QObject *parent)
 
 void PowerSettings::refreshService()
 {
+    if (m_managedByNashi) {
+        // Le capot reste à logind : pas de réglage ici
+        m_available = true;
+        m_lidPresent = false;
+        const auto config = u"powerdevilrc"_s;
+        setReportedProfile(PowerPolicy::source(u"/sys/class/power_supply"_s, PowerPolicy::lowBatteryPercent(config)));
+        refreshPolicy();
+        refreshPerformance();
+        return;
+    }
+
     const auto generation = ++m_serviceGeneration;
     auto *profile = new QDBusPendingCallWatcher(callPower(u"currentProfile"_s), this);
     connect(profile, &QDBusPendingCallWatcher::finished, this, [this, generation](QDBusPendingCallWatcher *call) {
@@ -127,8 +152,44 @@ void PowerSettings::setReportedProfile(const QString &profile)
     emit serviceChanged();
 }
 
+void PowerSettings::refreshProfilesDaemon()
+{
+    const auto generation = ++m_performanceGeneration;
+    auto message = QDBusMessage::createMethodCall(profilesService, profilesPath, propertiesInterface, u"GetAll"_s);
+    message << profilesService;
+    auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(message, 2000), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, generation](QDBusPendingCallWatcher *call) {
+        const QDBusPendingReply<QVariantMap> reply = *call;
+        call->deleteLater();
+        if (generation != m_performanceGeneration)
+            return;
+        QStringList choices;
+        if (reply.isValid()) {
+            // Profiles : aa{sv}, chaque entrée a sa clé « Profile »
+            const auto profiles = reply.value().value(u"Profiles"_s).value<QDBusArgument>();
+            profiles.beginArray();
+            while (!profiles.atEnd()) {
+                QVariantMap entry;
+                profiles >> entry;
+                const auto name = entry.value(u"Profile"_s).toString();
+                if (!name.isEmpty())
+                    choices.append(name);
+            }
+            profiles.endArray();
+        }
+        m_performanceChoices = choices;
+        m_activePerformance = reply.isValid() ? reply.value().value(u"ActiveProfile"_s).toString() : QString{};
+        emit performanceChanged();
+    });
+}
+
 void PowerSettings::refreshPerformance()
 {
+    if (m_managedByNashi) {
+        refreshProfilesDaemon();
+        return;
+    }
+
     const auto generation = ++m_performanceGeneration;
     auto *choices = new QDBusPendingCallWatcher(callPower(u"profileChoices"_s, {}, true), this);
     connect(choices, &QDBusPendingCallWatcher::finished, this, [this, generation](QDBusPendingCallWatcher *call) {
@@ -231,7 +292,14 @@ void PowerSettings::setActivePerformance(const QString &profile)
         return;
 
     setBusy(true);
-    auto *watcher = new QDBusPendingCallWatcher(callPower(u"setProfile"_s, {profile}, true), this);
+    const auto call = [&] {
+        if (!m_managedByNashi)
+            return callPower(u"setProfile"_s, {profile}, true);
+        auto message = QDBusMessage::createMethodCall(profilesService, profilesPath, propertiesInterface, u"Set"_s);
+        message << profilesService << u"ActiveProfile"_s << QVariant::fromValue(QDBusVariant(profile));
+        return QDBusConnection::systemBus().asyncCall(message, 3000);
+    }();
+    auto *watcher = new QDBusPendingCallWatcher(call, this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *call) {
         const QDBusPendingReply<> reply = *call;
         call->deleteLater();
@@ -269,6 +337,9 @@ void PowerSettings::save(const QString &section, const QVariantMap &entries)
         return;
     }
     refreshPolicy();
+    // Le bureau Nashi surveille le fichier : rien à prévenir
+    if (m_managedByNashi)
+        return;
     setBusy(true);
     auto *watcher = new QDBusPendingCallWatcher(callPower(u"refreshStatus"_s), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *call) {

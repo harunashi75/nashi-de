@@ -19,6 +19,10 @@
 # ENCRYPT=1 : la partition du système est chiffrée (LUKS2) ; la phrase
 # secrète arrive sur l'entrée standard, jamais dans le fichier de réglages.
 #
+# LIGHT=1 : installation légère, sans plasma-workspace (ni PowerDevil, ni le
+# portail KDE). Nashi gère alors lui-même l'écran et la veille ; le partage
+# d'écran par le portail KDE n'est plus là.
+#
 # Le système est la copie de celui du live (airootfs.sfs), sans Internet,
 # puis tout ce qui ne sert qu'au live est retiré. Démarrage UEFI par
 # systemd-boot.
@@ -38,6 +42,7 @@
 #   MODE=disk                  disk (défaut), free ou partition
 #   PARTITION=/dev/nvme0n1p5   avec MODE=partition : celle à remplacer
 #   ENCRYPT=0                  1 : chiffrer (phrase secrète sur l'entrée)
+#   LIGHT=0                    1 : sans plasma-workspace
 #
 # Sortie, une ligne par évènement, lue par nashi-install :
 #   step <étape>      check, partition, format, copy, system, user, boot, finish
@@ -131,7 +136,7 @@ trap cleanup EXIT
 
 declare -A config=()
 readonly -a required=(DISK HOSTNAME USERNAME PASSWORD_HASH LOCALE KEYMAP_LAYOUT TIMEZONE AUTOLOGIN)
-readonly -a optional=(FULLNAME KEYMAP_VARIANT MODE PARTITION ENCRYPT)
+readonly -a optional=(FULLNAME KEYMAP_VARIANT MODE PARTITION ENCRYPT LIGHT)
 
 read_config() {
     local file=$1 line key value
@@ -165,9 +170,11 @@ read_config() {
     check AUTOLOGIN '^[01]$'
     config[MODE]=${config[MODE]:-disk}
     config[ENCRYPT]=${config[ENCRYPT]:-0}
+    config[LIGHT]=${config[LIGHT]:-0}
     config[PARTITION]=${config[PARTITION]:-}
     check MODE '^(disk|free|partition)$'
     check ENCRYPT '^[01]$'
+    check LIGHT '^[01]$'
     check PARTITION '^(/dev/[A-Za-z0-9/_-]+)?$'
     if [[ ${config[MODE]} == partition && -z ${config[PARTITION]} ]]; then
         fail config "réglage manquant : PARTITION"
@@ -478,6 +485,29 @@ remove_live_parts() {
     # L'installateur lui-même : il ne sert plus une fois le système en place
     if (( dry_run )) || arch-chroot "$TARGET" pacman -Q nashi-install-git >/dev/null 2>&1; then
         in_target pacman -R --noconfirm nashi-install-git
+    fi
+
+    if [[ ${config[LIGHT]} == 1 ]]; then
+        remove_plasma
+    fi
+}
+
+# Installation légère : plasma-workspace n'arrive que par PowerDevil et le
+# portail KDE (DEPENDANCES.md). -s emporte ce qu'ils étaient seuls à tirer
+# (plasma-integration, kded, milou…). Sans Internet : retirer suffit. Un
+# paquet ajouté à l'ISO qui en dépendrait ne doit pas faire échouer
+# l'installation : le système reste alors complet, et le journal le dit.
+readonly -a PLASMA_PACKAGES=(powerdevil xdg-desktop-portal-kde plasma-workspace)
+remove_plasma() {
+    local present=() package
+    for package in "${PLASMA_PACKAGES[@]}"; do
+        if (( dry_run )) || arch-chroot "$TARGET" pacman -Q "$package" >/dev/null 2>&1; then
+            present+=("$package")
+        fi
+    done
+    (( ${#present[@]} )) || return 0
+    if ! in_target pacman -Rns --noconfirm "${present[@]}"; then
+        log "installation légère impossible : un autre paquet a besoin de ${present[*]}"
     fi
 }
 

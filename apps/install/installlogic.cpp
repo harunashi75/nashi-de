@@ -293,6 +293,7 @@ QByteArray configText(const QVariantMap &choices, const QString &passwordHash)
         { "MODE", choices.value(u"mode"_s, u"disk"_s).toString() },
         { "PARTITION", choices.value(u"partition"_s).toString() },
         { "ENCRYPT", choices.value(u"encrypt"_s).toBool() ? u"1"_s : u"0"_s },
+        { "LIGHT", choices.value(u"light"_s).toBool() ? u"1"_s : u"0"_s },
     };
 
     QByteArray text;

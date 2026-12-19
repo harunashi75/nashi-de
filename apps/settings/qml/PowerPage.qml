@@ -126,7 +126,8 @@ ColumnLayout {
     ErrorBanner { id: errorBanner }
 
     SettingsGroup {
-        visible: PowerControl.batteryAvailable || !PowerSettings.available || PowerSettings.performanceChoices.length > 0
+        visible: PowerControl.batteryAvailable || !PowerSettings.available || PowerSettings.managedByNashi
+            || PowerSettings.performanceChoices.length > 0
 
         SettingRow {
             visible: PowerControl.batteryAvailable
@@ -141,6 +142,12 @@ ColumnLayout {
         SettingRow {
             visible: !PowerSettings.available
             title: qsTr("Service PowerDevil indisponible")
+        }
+
+        SettingRow {
+            visible: PowerSettings.managedByNashi
+            title: qsTr("Énergie gérée par Nashi")
+            description: qsTr("Installation légère, sans PowerDevil : Nashi éteint l’écran et met en veille lui-même. Le capot suit le réglage du système (logind).")
         }
 
         SettingRow {
@@ -178,7 +185,12 @@ ColumnLayout {
             }
         }
 
-        DelayRow { title: qsTr("Atténuer l’écran après"); setting: "dim"; seconds: page.policy.dimDelay ?? -1 }
+        DelayRow {
+            visible: !PowerSettings.managedByNashi
+            title: qsTr("Atténuer l’écran après")
+            setting: "dim"
+            seconds: page.policy.dimDelay ?? -1
+        }
         DelayRow { title: qsTr("Éteindre l’écran après"); setting: "display"; seconds: page.policy.displayDelay ?? -1 }
 
         SettingRow {

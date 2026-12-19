@@ -491,81 +491,111 @@
     </message>
     <message>
         <location filename="../qml/AiriPage.qml" line="30"/>
+        <source>Présence</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="31"/>
+        <source>Ce qu’Airi remarque et dit dans la ligne : un appareil branché, la batterie, le réseau, un téléchargement fini. Silencieuse ne dit rien ; bavarde salue aussi, remarque qu’il se fait tard et propose une pause.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="34"/>
+        <source>Présence d’Airi</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="36"/>
+        <source>Silencieuse</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="37"/>
+        <source>Discrète</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="38"/>
+        <source>Bavarde</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="47"/>
         <source>Espace de travail</source>
         <translation>Workspace</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="31"/>
+        <location filename="../qml/AiriPage.qml" line="48"/>
         <source>Applications ouvertes par « prépare mon espace de travail », séparées par des virgules.</source>
         <translation>Apps opened by “set up my workspace”, separated by commas.</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="37"/>
+        <location filename="../qml/AiriPage.qml" line="54"/>
         <source>Applications de l’espace de travail</source>
         <translation>Workspace apps</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="46"/>
+        <location filename="../qml/AiriPage.qml" line="63"/>
         <source>Historique</source>
         <translation>History</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="47"/>
+        <location filename="../qml/AiriPage.qml" line="64"/>
         <source>Relire, renommer ou supprimer tes conversations, importer et exporter tes données.</source>
         <translation>Read, rename or delete your conversations, import and export your data.</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="51"/>
+        <location filename="../qml/AiriPage.qml" line="68"/>
         <source>Ouvrir</source>
         <translation>Open</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="57"/>
+        <location filename="../qml/AiriPage.qml" line="74"/>
         <source>Rappels</source>
         <translation>Reminders</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="62"/>
+        <location filename="../qml/AiriPage.qml" line="79"/>
         <source>Aucun rappel en attente</source>
         <translation>No pending reminders</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="63"/>
+        <location filename="../qml/AiriPage.qml" line="80"/>
         <source>Essaie « rappelle-moi dans 10 minutes de boire ».</source>
         <translation>Try “remind me to drink in 10 minutes”.</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="80"/>
+        <location filename="../qml/AiriPage.qml" line="97"/>
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="87"/>
+        <location filename="../qml/AiriPage.qml" line="104"/>
         <source>Souvenirs</source>
         <translation>Memories</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="91"/>
+        <location filename="../qml/AiriPage.qml" line="108"/>
         <source>Ajouter un souvenir</source>
         <translation>Add a memory</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="100"/>
+        <location filename="../qml/AiriPage.qml" line="117"/>
         <source>Ce qu’Airi doit retenir…</source>
         <translation>What Airi should remember…</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="101"/>
+        <location filename="../qml/AiriPage.qml" line="118"/>
         <source>Nouveau souvenir</source>
         <translation>New memory</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="108"/>
+        <location filename="../qml/AiriPage.qml" line="125"/>
         <source>Retenir</source>
         <translation>Remember</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="126"/>
+        <location filename="../qml/AiriPage.qml" line="143"/>
         <source>Oublier</source>
         <translation>Forget</translation>
     </message>
@@ -1122,23 +1152,23 @@
 <context>
     <name>DesktopPage</name>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="12"/>
+        <location filename="../qml/DesktopPage.qml" line="11"/>
         <source>Bureau</source>
         <translation>Desktop</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="13"/>
+        <location filename="../qml/DesktopPage.qml" line="12"/>
         <source>L’écran de repos et la ligne d’intention</source>
         <translation>The rest screen and the line</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="18"/>
-        <location filename="../qml/DesktopPage.qml" line="22"/>
+        <location filename="../qml/DesktopPage.qml" line="17"/>
+        <location filename="../qml/DesktopPage.qml" line="21"/>
         <source>La ligne se cache devant une fenêtre maximisée</source>
         <translation>The line hides behind a maximized window</translation>
     </message>
     <message>
-        <location filename="../qml/DesktopPage.qml" line="19"/>
+        <location filename="../qml/DesktopPage.qml" line="18"/>
         <source>La fenêtre prend tout l’écran ; la ligne revient quand le pointeur touche le bas.</source>
         <translation>The window takes the whole screen; the line comes back when the pointer touches the bottom.</translation>
     </message>
@@ -1668,6 +1698,315 @@
     </message>
 </context>
 <context>
+    <name>LineWords</name>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="65"/>
+        <source>Nouveau tableau</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="65"/>
+        <source>Nouveau tableau « %1 »</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="67"/>
+        <source>Nouvelle page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="67"/>
+        <source>Nouvelle page « %1 »</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="70"/>
+        <location filename="../../../src/linewords.cpp" line="76"/>
+        <source>Ouvrir %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="71"/>
+        <source>Fermer %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="72"/>
+        <source>Ouvrir le fichier %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="73"/>
+        <source>Chercher « %1 »</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="74"/>
+        <source>Ouvrir %1 dans le terminal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="75"/>
+        <source>Arrêter les processus de %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="77"/>
+        <source>Créer la note « %1 »</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="78"/>
+        <source>Ajouter le rendez-vous « %1 »</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="79"/>
+        <source>Chercher « %1 » sur le web</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="80"/>
+        <source>Volume à %1 %</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="81"/>
+        <source>Luminosité à %1 %</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="82"/>
+        <source>Agrandir %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="83"/>
+        <source>Réduire %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="84"/>
+        <source>Ramener %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="85"/>
+        <source>Donner plus de place à %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="86"/>
+        <source>Donner moins de place à %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="87"/>
+        <source>%1 à gauche</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="88"/>
+        <source>%1 à droite</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="89"/>
+        <source>Mettre %1 en hibernation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="93"/>
+        <source>Ouvrir le dossier</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="94"/>
+        <source>Mettre en pause</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="95"/>
+        <source>Reprendre la lecture</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="96"/>
+        <source>Monter le volume</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="97"/>
+        <source>Baisser le volume</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="98"/>
+        <source>Couper le son</source>
+        <translation type="unfinished">Mute</translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="99"/>
+        <source>Remettre le son</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="100"/>
+        <source>Augmenter la luminosité</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="101"/>
+        <source>Baisser la luminosité</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="102"/>
+        <source>Activer le Wi-Fi</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="103"/>
+        <source>Désactiver le Wi-Fi</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="104"/>
+        <source>Activer le Bluetooth</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="105"/>
+        <source>Désactiver le Bluetooth</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="106"/>
+        <source>Passer en mode sombre</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="107"/>
+        <source>Passer en mode clair</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="108"/>
+        <source>Activer le mode calme</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="109"/>
+        <source>Désactiver le mode calme</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="110"/>
+        <source>Verrouiller l’écran</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="111"/>
+        <source>Mettre en veille</source>
+        <translation type="unfinished">Sleep</translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="112"/>
+        <source>Redémarrer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="113"/>
+        <source>Éteindre</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="114"/>
+        <source>Préparer mon espace de travail</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="115"/>
+        <source>Créer un rappel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="116"/>
+        <source>Voir mes rappels</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="117"/>
+        <source>Annuler le rappel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="118"/>
+        <source>Éjecter la clé</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="119"/>
+        <source>Mettre les téléchargements en pause</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="120"/>
+        <source>Reprendre les téléchargements</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="121"/>
+        <source>Tout fermer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="122"/>
+        <source>Page précédente</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="123"/>
+        <source>Page suivante</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="124"/>
+        <source>Actualiser la page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="125"/>
+        <source>Fermer la page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="126"/>
+        <source>Activer Nashi Spatial</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="127"/>
+        <source>Désactiver Nashi Spatial</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="128"/>
+        <source>Afficher les applications ensemble</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="129"/>
+        <source>Verrouiller la disposition</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="130"/>
+        <source>Déverrouiller la disposition</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>LoginSettings</name>
     <message>
         <location filename="../loginsettings.cpp" line="34"/>
@@ -1769,200 +2108,337 @@
         <translation>Devices and connection</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="90"/>
+        <location filename="../qml/Main.qml" line="89"/>
+        <source>Web</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="89"/>
+        <source>Nashi Web : moteur de recherche, connexions, données</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="91"/>
         <source>Matériel</source>
         <translation>Hardware</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="91"/>
+        <location filename="../qml/Main.qml" line="92"/>
         <source>Affichage</source>
         <translation>Display</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="91"/>
+        <location filename="../qml/Main.qml" line="92"/>
         <source>Résolution, échelle, écrans, luminosité, veilleuse</source>
         <translation>Resolution, scale, screens, brightness, night light</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="92"/>
+        <location filename="../qml/Main.qml" line="93"/>
         <source>Son</source>
         <translation>Sound</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="92"/>
+        <location filename="../qml/Main.qml" line="93"/>
         <source>Sorties, entrées, micro et volume</source>
         <translation>Outputs, inputs, microphone and volume</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="93"/>
+        <location filename="../qml/Main.qml" line="94"/>
         <source>Imprimantes</source>
         <translation>Printers</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="93"/>
+        <location filename="../qml/Main.qml" line="94"/>
         <source>Imprimante par défaut, file d’impression</source>
         <translation>Default printer, print queue</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="95"/>
+        <location filename="../qml/Main.qml" line="96"/>
         <source>Système</source>
         <translation>System</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="96"/>
+        <location filename="../qml/Main.qml" line="97"/>
         <source>Langue, région et heure</source>
         <translation>Language, region and time</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="96"/>
+        <location filename="../qml/Main.qml" line="97"/>
         <source>Langue, formats, date, fuseau et synchronisation</source>
         <translation>Language, formats, date, time zone and sync</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="97"/>
+        <location filename="../qml/Main.qml" line="98"/>
         <source>Airi</source>
         <translation>Airi</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="97"/>
+        <location filename="../qml/Main.qml" line="98"/>
         <source>Souvenirs, rappels, espace de travail</source>
         <translation>Memories, reminders, workspace</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="98"/>
+        <location filename="../qml/Main.qml" line="99"/>
         <source>Notifications</source>
         <translation>Notifications</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="98"/>
+        <location filename="../qml/Main.qml" line="99"/>
         <source>Ne pas déranger, alertes</source>
         <translation>Do not disturb, alerts</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="99"/>
+        <location filename="../qml/Main.qml" line="100"/>
         <source>Énergie</source>
         <translation>Power</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="99"/>
+        <location filename="../qml/Main.qml" line="100"/>
         <source>Veille, délais, capot, batterie et profils</source>
         <translation>Sleep, delays, lid, battery and profiles</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="100"/>
+        <location filename="../qml/Main.qml" line="101"/>
         <source>Clavier et souris</source>
         <translation>Keyboard and mouse</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="100"/>
+        <location filename="../qml/Main.qml" line="101"/>
         <source>Disposition, vitesse, pavé tactile, gestes</source>
         <translation>Layout, speed, touchpad, gestures</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="101"/>
+        <location filename="../qml/Main.qml" line="102"/>
         <source>Raccourcis</source>
         <translation>Shortcuts</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="101"/>
+        <location filename="../qml/Main.qml" line="102"/>
         <source>Lanceur, fenêtres, captures</source>
         <translation>Launcher, windows, screenshots</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="102"/>
+        <location filename="../qml/Main.qml" line="103"/>
         <source>Compte</source>
         <translation>Account</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="102"/>
+        <location filename="../qml/Main.qml" line="103"/>
         <source>Profil, mot de passe, autres comptes</source>
         <translation>Profile, password, other accounts</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="103"/>
+        <location filename="../qml/Main.qml" line="104"/>
         <source>Accessibilité</source>
         <translation>Accessibility</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="103"/>
+        <location filename="../qml/Main.qml" line="104"/>
         <source>Confort visuel et animations</source>
         <translation>Visual comfort and animations</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="104"/>
+        <location filename="../qml/Main.qml" line="105"/>
         <source>Démarrage</source>
         <translation>Startup</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="104"/>
+        <location filename="../qml/Main.qml" line="105"/>
         <source>Applications au démarrage, écran de connexion</source>
         <translation>Startup apps, login screen</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="105"/>
+        <location filename="../qml/Main.qml" line="106"/>
         <source>Applications par défaut</source>
         <translation>Default applications</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="105"/>
+        <location filename="../qml/Main.qml" line="106"/>
         <source>Navigateur, courrier, documents et médias</source>
         <translation>Browser, email, documents and media</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="106"/>
+        <location filename="../qml/Main.qml" line="107"/>
+        <source>Mémoire</source>
+        <translation type="unfinished">Memory</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="107"/>
+        <source>Ce dont Nashi se souvient : pause, durée, tout oublier</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="108"/>
         <source>Permissions</source>
         <translation>Permissions</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="106"/>
+        <location filename="../qml/Main.qml" line="108"/>
         <source>Ce que les autres programmes peuvent demander</source>
         <translation>What other programs may ask for</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="107"/>
+        <location filename="../qml/Main.qml" line="109"/>
         <source>Mises à jour</source>
         <translation>Updates</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="107"/>
+        <location filename="../qml/Main.qml" line="109"/>
         <source>Dépôts et mises à jour système</source>
         <translation>Repositories and system updates</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="108"/>
+        <location filename="../qml/Main.qml" line="110"/>
         <source>À propos</source>
         <translation>About</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="108"/>
+        <location filename="../qml/Main.qml" line="110"/>
         <source>Version, informations système</source>
         <translation>Version, system information</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="185"/>
+        <location filename="../qml/Main.qml" line="187"/>
         <source>Rechercher un réglage</source>
         <translation>Search a setting</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="221"/>
+        <location filename="../qml/Main.qml" line="223"/>
         <source>Rien ne correspond à « %1 ».</source>
         <translation>Nothing matches “%1”.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="222"/>
+        <location filename="../qml/Main.qml" line="224"/>
         <source>Entrée ouvre le premier ; Échap remet tout.</source>
         <translation>Enter opens the first; Escape shows everything again.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="223"/>
+        <location filename="../qml/Main.qml" line="225"/>
         <source>Tape pour chercher. Nashi DE %1.</source>
         <translation>Type to search. Nashi DE %1.</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="13"/>
-        <location filename="../qml/Main.qml" line="220"/>
+        <location filename="../qml/Main.qml" line="222"/>
         <source>Réglages</source>
         <translation>Settings</translation>
+    </message>
+</context>
+<context>
+    <name>MemoryPage</name>
+    <message>
+        <location filename="../qml/MemoryPage.qml" line="40"/>
+        <source>Mémoire</source>
+        <translation type="unfinished">Memory</translation>
+    </message>
+    <message>
+        <location filename="../qml/MemoryPage.qml" line="41"/>
+        <source>Ce sur quoi tu as travaillé, et quand : activités, fichiers et dossiers, pages web, apps, téléchargements. Ni ce que tu tapes, ni le titre des fenêtres. Tout reste sur cet ordinateur.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MemoryPage.qml" line="46"/>
+        <location filename="../qml/MemoryPage.qml" line="52"/>
+        <source>Retenir ce que je fais</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MemoryPage.qml" line="48"/>
+        <source>En pause : rien n’est retenu, même plus tard. Comme « ne retiens rien » dans la ligne.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MemoryPage.qml" line="49"/>
+        <source>Pour « qu’est-ce que je faisais mardi ? » ou « retrouve le pdf d’hier » dans la ligne.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MemoryPage.qml" line="60"/>
+        <source>Garder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MemoryPage.qml" line="61"/>
+        <source>Ce qui est plus ancien s’oublie de lui-même.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MemoryPage.qml" line="64"/>
+        <source>Durée de la mémoire</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MemoryPage.qml" line="72"/>
+        <source>Ce qui est retenu</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MemoryPage.qml" line="77"/>
+        <source>Rien pour l’instant</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MemoryPage.qml" line="78"/>
+        <source>Une chose retenue</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MemoryPage.qml" line="79"/>
+        <source>%1 choses retenues</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MemoryPage.qml" line="81"/>
+        <source>C’est fait : tout est oublié.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MemoryPage.qml" line="83"/>
+        <source>Depuis le %1. Les fichiers ouverts par les autres apps en font partie.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MemoryPage.qml" line="84"/>
+        <source>Les fichiers ouverts par les autres apps en font partie.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MemoryPage.qml" line="87"/>
+        <source>Vraiment tout oublier ?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MemoryPage.qml" line="87"/>
+        <source>Tout oublier</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>MemorySettings</name>
+    <message>
+        <location filename="../memorysettings.cpp" line="37"/>
+        <source>Une semaine</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../memorysettings.cpp" line="38"/>
+        <source>Un mois</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../memorysettings.cpp" line="39"/>
+        <source>Trois mois</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../memorysettings.cpp" line="40"/>
+        <source>Un an</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../memorysettings.cpp" line="84"/>
+        <source>Le bureau Nashi ne répond pas : la mémoire vit dans sa session.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -2612,7 +3088,7 @@
     </message>
     <message>
         <location filename="../qml/PowerPage.qml" line="72"/>
-        <location filename="../qml/PowerPage.qml" line="294"/>
+        <location filename="../qml/PowerPage.qml" line="306"/>
         <source>Verrouiller la session</source>
         <translation>Lock session</translation>
     </message>
@@ -2662,150 +3138,160 @@
         <translation>Sleep, delays, lid, battery and profiles</translation>
     </message>
     <message>
-        <location filename="../qml/PowerPage.qml" line="133"/>
+        <location filename="../qml/PowerPage.qml" line="134"/>
         <source>Batterie</source>
         <translation>Battery</translation>
     </message>
     <message>
-        <location filename="../qml/PowerPage.qml" line="136"/>
+        <location filename="../qml/PowerPage.qml" line="137"/>
         <source> · en charge</source>
         <translation> · charging</translation>
     </message>
     <message>
-        <location filename="../qml/PowerPage.qml" line="137"/>
+        <location filename="../qml/PowerPage.qml" line="138"/>
         <source>Niveau indisponible</source>
         <translation>Level unavailable</translation>
     </message>
     <message>
-        <location filename="../qml/PowerPage.qml" line="143"/>
+        <location filename="../qml/PowerPage.qml" line="144"/>
         <source>Service PowerDevil indisponible</source>
         <translation>PowerDevil service unavailable</translation>
     </message>
     <message>
         <location filename="../qml/PowerPage.qml" line="149"/>
-        <location filename="../qml/PowerPage.qml" line="152"/>
+        <source>Énergie gérée par Nashi</source>
+        <translation>Power managed by Nashi</translation>
+    </message>
+    <message>
+        <location filename="../qml/PowerPage.qml" line="150"/>
+        <source>Installation légère, sans PowerDevil : Nashi éteint l’écran et met en veille lui-même. Le capot suit le réglage du système (logind).</source>
+        <translation>Light install, without PowerDevil: Nashi turns off the screen and suspends by itself. The lid follows the system setting (logind).</translation>
+    </message>
+    <message>
+        <location filename="../qml/PowerPage.qml" line="156"/>
+        <location filename="../qml/PowerPage.qml" line="159"/>
         <source>Mode de puissance actuel</source>
         <translation>Current power mode</translation>
     </message>
     <message>
-        <location filename="../qml/PowerPage.qml" line="156"/>
+        <location filename="../qml/PowerPage.qml" line="163"/>
         <source>Sélectionner un mode</source>
         <translation>Select a mode</translation>
     </message>
     <message>
-        <location filename="../qml/PowerPage.qml" line="162"/>
+        <location filename="../qml/PowerPage.qml" line="169"/>
         <source>Comportement par profil</source>
         <translation>Behavior per profile</translation>
     </message>
     <message>
-        <location filename="../qml/PowerPage.qml" line="166"/>
         <location filename="../qml/PowerPage.qml" line="173"/>
+        <location filename="../qml/PowerPage.qml" line="180"/>
         <source>Profil à modifier</source>
         <translation>Profile to edit</translation>
     </message>
     <message>
-        <location filename="../qml/PowerPage.qml" line="169"/>
+        <location filename="../qml/PowerPage.qml" line="176"/>
         <source>Profil actif · %1</source>
         <translation>Active profile · %1</translation>
     </message>
     <message>
-        <location filename="../qml/PowerPage.qml" line="181"/>
+        <location filename="../qml/PowerPage.qml" line="190"/>
         <source>Atténuer l’écran après</source>
         <translation>Dim the screen after</translation>
     </message>
     <message>
-        <location filename="../qml/PowerPage.qml" line="182"/>
+        <location filename="../qml/PowerPage.qml" line="194"/>
         <source>Éteindre l’écran après</source>
         <translation>Turn off the screen after</translation>
     </message>
     <message>
-        <location filename="../qml/PowerPage.qml" line="186"/>
-        <location filename="../qml/PowerPage.qml" line="189"/>
+        <location filename="../qml/PowerPage.qml" line="198"/>
+        <location filename="../qml/PowerPage.qml" line="201"/>
         <source>Action après inactivité</source>
         <translation>Action after inactivity</translation>
     </message>
     <message>
-        <location filename="../qml/PowerPage.qml" line="199"/>
+        <location filename="../qml/PowerPage.qml" line="211"/>
         <source>Délai avant l’action</source>
         <translation>Delay before the action</translation>
     </message>
     <message>
-        <location filename="../qml/PowerPage.qml" line="208"/>
-        <location filename="../qml/PowerPage.qml" line="212"/>
+        <location filename="../qml/PowerPage.qml" line="220"/>
+        <location filename="../qml/PowerPage.qml" line="224"/>
         <source>À la fermeture du capot</source>
         <translation>When the lid is closed</translation>
     </message>
     <message>
-        <location filename="../qml/PowerPage.qml" line="209"/>
+        <location filename="../qml/PowerPage.qml" line="221"/>
         <source>La session Nashi se verrouille à la fermeture.</source>
         <translation>The Nashi session locks when the lid closes.</translation>
     </message>
     <message>
-        <location filename="../qml/PowerPage.qml" line="223"/>
+        <location filename="../qml/PowerPage.qml" line="235"/>
         <source>Ignorer l’action si un écran externe est actif</source>
         <translation>Ignore the action when an external screen is on</translation>
     </message>
     <message>
-        <location filename="../qml/PowerPage.qml" line="226"/>
+        <location filename="../qml/PowerPage.qml" line="238"/>
         <source>Ignorer l’action du capot avec un écran externe</source>
         <translation>Ignore the lid action with an external screen</translation>
     </message>
     <message>
-        <location filename="../qml/PowerPage.qml" line="236"/>
-        <location filename="../qml/PowerPage.qml" line="239"/>
+        <location filename="../qml/PowerPage.qml" line="248"/>
+        <location filename="../qml/PowerPage.qml" line="251"/>
         <source>Mode de puissance à l’activation du profil</source>
         <translation>Power mode when the profile activates</translation>
     </message>
     <message>
-        <location filename="../qml/PowerPage.qml" line="248"/>
+        <location filename="../qml/PowerPage.qml" line="260"/>
         <source>Verrouillage</source>
         <translation>Locking</translation>
     </message>
     <message>
-        <location filename="../qml/PowerPage.qml" line="252"/>
-        <location filename="../qml/PowerPage.qml" line="258"/>
+        <location filename="../qml/PowerPage.qml" line="264"/>
+        <location filename="../qml/PowerPage.qml" line="270"/>
         <source>Verrouiller automatiquement</source>
         <translation>Lock automatically</translation>
     </message>
     <message>
-        <location filename="../qml/PowerPage.qml" line="253"/>
+        <location filename="../qml/PowerPage.qml" line="265"/>
         <source>Après ce délai d’inactivité.</source>
         <translation>After this idle time.</translation>
     </message>
     <message>
-        <location filename="../qml/PowerPage.qml" line="254"/>
+        <location filename="../qml/PowerPage.qml" line="266"/>
         <source>Service de verrouillage indisponible.</source>
         <translation>Locking service unavailable.</translation>
     </message>
     <message>
-        <location filename="../qml/PowerPage.qml" line="267"/>
-        <location filename="../qml/PowerPage.qml" line="271"/>
+        <location filename="../qml/PowerPage.qml" line="279"/>
+        <location filename="../qml/PowerPage.qml" line="283"/>
         <source>Verrouiller à la mise en veille</source>
         <translation>Lock on sleep</translation>
     </message>
     <message>
-        <location filename="../qml/PowerPage.qml" line="268"/>
+        <location filename="../qml/PowerPage.qml" line="280"/>
         <source>La session est verrouillée au réveil.</source>
         <translation>The session is locked on wake-up.</translation>
     </message>
     <message>
-        <location filename="../qml/PowerPage.qml" line="279"/>
-        <location filename="../qml/PowerPage.qml" line="285"/>
+        <location filename="../qml/PowerPage.qml" line="291"/>
+        <location filename="../qml/PowerPage.qml" line="297"/>
         <source>Demander le mot de passe</source>
         <translation>Ask for the password</translation>
     </message>
     <message>
-        <location filename="../qml/PowerPage.qml" line="281"/>
+        <location filename="../qml/PowerPage.qml" line="293"/>
         <source>Un clic ou une touche suffit pour revenir à la session.</source>
         <translation>A click or a key press is enough to return to the session.</translation>
     </message>
     <message>
-        <location filename="../qml/PowerPage.qml" line="282"/>
+        <location filename="../qml/PowerPage.qml" line="294"/>
         <source>Juste après le verrouillage, on peut revenir sans mot de passe pendant ce délai.</source>
         <translation>Right after locking, you can return without a password during this delay.</translation>
     </message>
     <message>
-        <location filename="../qml/PowerPage.qml" line="298"/>
+        <location filename="../qml/PowerPage.qml" line="310"/>
         <source>Verrouiller</source>
         <translation>Lock</translation>
     </message>
@@ -2813,22 +3299,22 @@
 <context>
     <name>PowerSettings</name>
     <message>
-        <location filename="../powersettings.cpp" line="239"/>
+        <location filename="../powersettings.cpp" line="307"/>
         <source>Impossible de changer le mode de puissance.</source>
         <translation>Couldn&apos;t change the power mode.</translation>
     </message>
     <message>
-        <location filename="../powersettings.cpp" line="255"/>
+        <location filename="../powersettings.cpp" line="323"/>
         <source>Ce réglage d’énergie est verrouillé.</source>
         <translation>This power setting is locked.</translation>
     </message>
     <message>
-        <location filename="../powersettings.cpp" line="268"/>
+        <location filename="../powersettings.cpp" line="336"/>
         <source>Impossible d’enregistrer le profil d’énergie.</source>
         <translation>Couldn&apos;t save the power profile.</translation>
     </message>
     <message>
-        <location filename="../powersettings.cpp" line="278"/>
+        <location filename="../powersettings.cpp" line="349"/>
         <source>Le profil a été enregistré. PowerDevil n’a pas confirmé son rechargement.</source>
         <translation>The profile was saved. PowerDevil didn&apos;t confirm reloading it.</translation>
     </message>
@@ -3952,6 +4438,71 @@ Sent by Nashi Settings</translation>
     </message>
 </context>
 <context>
+    <name>WebPage</name>
+    <message>
+        <location filename="../qml/WebPage.qml" line="27"/>
+        <source>Web</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebPage.qml" line="28"/>
+        <source>Nashi Web, le navigateur de Nashi OS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebPage.qml" line="31"/>
+        <source>Recherche</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebPage.qml" line="35"/>
+        <location filename="../qml/WebPage.qml" line="39"/>
+        <source>Moteur de recherche</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebPage.qml" line="36"/>
+        <source>Pour ce que tu tapes dans une page, et pour « cherche … sur le web » dans la ligne.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebPage.qml" line="47"/>
+        <source>Vie privée</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebPage.qml" line="51"/>
+        <location filename="../qml/WebPage.qml" line="55"/>
+        <source>Garder mes connexions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebPage.qml" line="52"/>
+        <source>Cookies et sessions restent d’une fois sur l’autre. Éteint, Nashi Web oublie tout à sa fermeture ; s’applique à la prochaine ouverture.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebPage.qml" line="63"/>
+        <source>Effacer les données</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebPage.qml" line="65"/>
+        <source>C’est fait : cookies, connexions et cache sont effacés.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebPage.qml" line="66"/>
+        <source>Cookies, connexions et cache. Les pages ouvertes de Nashi Web se ferment.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebPage.qml" line="69"/>
+        <source>Effacer</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Welcome</name>
     <message>
         <location filename="../qml/Welcome.qml" line="16"/>
@@ -4467,12 +5018,12 @@ Meta+T: draw your own tiling · Shift while dragging: drop into a tile</translat
         <translation>Welcome to Nashi</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="79"/>
+        <location filename="../main.cpp" line="84"/>
         <source>Page affichée à l’ouverture.</source>
         <translation>Page shown at startup.</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="83"/>
+        <location filename="../main.cpp" line="88"/>
         <source>Assistant au premier lancement.</source>
         <translation>First-run assistant.</translation>
     </message>

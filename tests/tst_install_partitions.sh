@@ -2,7 +2,7 @@
 # Partitionnement de nashi-install-run à côté d'un autre système, sur des
 # fichiers image (sgdisk sait les lire sans root). Rien n'est monté ni
 # formaté : seule la table de partitions est vérifiée. Puis le crochet de
-# mkinitcpio qui déchiffre la racine.
+# mkinitcpio qui déchiffre la racine, et la version légère.
 #
 #   tst_install_partitions.sh <nashi-install-run>
 #
@@ -170,6 +170,25 @@ if [[ $got == "base systemd block sd-encrypt filesystems" ]]; then
     ok "chiffrement : pas de second crochet s'il y est déjà"
 else
     ko "chiffrement (déjà là) : $got"
+fi
+
+# 7. Version légère : PowerDevil, le portail KDE et plasma-workspace retirés
+#    ensemble (-s : ce qu'ils étaient seuls à tirer part avec eux)
+light() {
+    (
+        # shellcheck source=/dev/null
+        source "$script"
+        trap - EXIT
+        dry_run=1
+        config[LIGHT]=$1
+        if [[ $1 == 1 ]]; then remove_plasma; fi
+    ) 2>&1
+}
+got=$(light 1)
+if [[ $got == *"(essai) arch-chroot /mnt/nashi-install pacman -Rns --noconfirm powerdevil xdg-desktop-portal-kde plasma-workspace"* ]]; then
+    ok "légère : plasma-workspace retiré"
+else
+    ko "légère : $got"
 fi
 
 exit $(( failures > 0 ))

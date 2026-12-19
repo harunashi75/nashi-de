@@ -32,7 +32,8 @@ depends=(
 makedepends=(git cmake python qt6-tools boost)
 optdepends=(
   'plymouth: boot and shutdown screen (nashi-boot-splash enable)'
-  'powerdevil: brightness and power profiles (pulls plasma-workspace)'
+  'powerdevil: KDE power management (pulls plasma-workspace); without it Nashi handles brightness keys, screen off and suspend'
+  'power-profiles-daemon: power modes in Settings'
   'xdg-desktop-portal-gtk: file chooser for third-party apps'
   'xdg-desktop-portal-kde: screen sharing (pulls plasma-workspace)'
   'bluez: Bluetooth'

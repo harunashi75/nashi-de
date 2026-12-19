@@ -67,7 +67,7 @@ public:
 
     // choices : disk, hostname, username, fullName, password, locale,
     // layout, variant, timezone, autologin, mode (disk, free, partition),
-    // partition, encrypt, passphrase
+    // partition, encrypt, passphrase, light (sans plasma-workspace)
     Q_INVOKABLE void start(const QVariantMap &choices);
     Q_INVOKABLE void reboot();
 

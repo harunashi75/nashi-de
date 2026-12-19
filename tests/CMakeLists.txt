@@ -602,3 +602,8 @@ add_test(NAME appcontrols COMMAND tst_appcontrols)
 add_executable(tst_pathresolve tst_pathresolve.cpp)
 target_link_libraries(tst_pathresolve PRIVATE nashi-core Qt6::Test)
 add_test(NAME pathresolve COMMAND tst_pathresolve)
+
+# Énergie sans PowerDevil : secteur ou batterie, réglages de powerdevilrc
+add_executable(tst_powerpolicy tst_powerpolicy.cpp)
+target_link_libraries(tst_powerpolicy PRIVATE nashi-logic Qt6::Test)
+add_test(NAME powerpolicy COMMAND tst_powerpolicy)

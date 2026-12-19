@@ -56,6 +56,8 @@ signals:
     void mediaNextRequested();
     void mediaPreviousRequested();
     void mediaStopRequested();
+    // Touches de luminosité, quand PowerDevil n'est pas installé (en %)
+    void brightnessStepRequested(int step);
 
     // Options de nashi-shot
     void screenshotRequested(const QStringList &arguments);
@@ -73,6 +75,7 @@ private:
     void registerMediaActions();
     void registerScreenshotActions();
     void registerSystemLauncherAction();
+    void registerBrightnessActions();
 
     void registerVolumeAction(
         const QString &name,

@@ -1,5 +1,7 @@
 #include "shortcutmanager.h"
 
+#include "controls/powerpolicy.h"
+
 #include <KGlobalAccel>
 #include <KGlobalShortcutInfo>
 
@@ -110,6 +112,9 @@ ShortcutManager::ShortcutManager(bool clipboardHistoryAvailable, QObject *parent
         registerScreenshotActions();
         registerSystemLauncherAction();
         registerAppActions();
+        // Sans PowerDevil, les touches de luminosité n'ont plus personne
+        if (!PowerPolicy::powerDevilInstalled())
+            registerBrightnessActions();
     }
 
     registerLauncherAction();
@@ -347,6 +352,33 @@ void ShortcutManager::registerVolumeActions()
         QStringLiteral("Mute"),
         QKeySequence(Qt::Key_VolumeMute)
     );
+}
+
+void ShortcutManager::registerBrightnessActions()
+{
+    // Mêmes actions que PowerDevil (composant org_kde_powerdevil) : les
+    // touches choisies sous Plasma restent valables, et rien n'est pris
+    // à PowerDevil s'il est installé plus tard (il les reprend).
+    struct Action {
+        const char *id;
+        QKeySequence key;
+        int step;
+    };
+    const Action actions[] = {
+        {"Increase Screen Brightness", QKeySequence(Qt::Key_MonBrightnessUp), 5},
+        {"Decrease Screen Brightness", QKeySequence(Qt::Key_MonBrightnessDown), -5},
+        {"Increase Screen Brightness Small", QKeySequence(Qt::ShiftModifier | Qt::Key_MonBrightnessUp), 1},
+        {"Decrease Screen Brightness Small", QKeySequence(Qt::ShiftModifier | Qt::Key_MonBrightnessDown), -1},
+    };
+    for (const auto &shortcut : actions) {
+        auto *action = new QAction(QString::fromLatin1(shortcut.id), this);
+        action->setObjectName(QString::fromLatin1(shortcut.id));
+        action->setProperty("componentName", QStringLiteral("org_kde_powerdevil"));
+        action->setProperty("componentDisplayName", QStringLiteral("Power Management"));
+        connect(action, &QAction::triggered, this, [this, step = shortcut.step] { emit brightnessStepRequested(step); });
+        if (!KGlobalAccel::self()->setGlobalShortcut(action, QList<QKeySequence>{shortcut.key}))
+            qWarning() << "Nashi Shortcuts: impossible de réserver" << shortcut.id;
+    }
 }
 
 void ShortcutManager::registerSystemLauncherAction()

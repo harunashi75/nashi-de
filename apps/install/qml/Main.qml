@@ -42,6 +42,8 @@ NWindow {
     property bool encrypt: false
     property string passphrase: ""
     property string passphraseConfirmation: ""
+    // Version légère : sans plasma-workspace (ni PowerDevil, ni portail KDE)
+    property bool light: false
     property string fullName: ""
     property string username: ""
     property bool usernameEdited: false
@@ -237,6 +239,7 @@ NWindow {
             partition: window.mode === "partition" ? window.partition : "",
             encrypt: window.encrypt,
             passphrase: window.encrypt ? window.passphrase : "",
+            light: window.light,
             hostname: window.hostname,
             username: window.username,
             fullName: window.fullName,
@@ -767,6 +770,37 @@ NWindow {
                     font.pixelSize: 12
                 }
 
+                // Légère : sans les morceaux de Plasma que Nashi peut remplacer
+                RowLayout {
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.topMargin: 10
+                    visible: !!window.selectedDisk && window.selectedDisk.usable
+                    spacing: 14
+
+                    Text {
+                        text: qsTr("version légère")
+                        color: Theme.mutedTextColor
+                        font.pixelSize: 14
+                    }
+                    NSwitch {
+                        checked: window.light
+                        Accessible.name: qsTr("Version légère, sans Plasma")
+                        onToggled: value => window.light = value
+                    }
+                }
+
+                Text {
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.topMargin: 4
+                    Layout.maximumWidth: 460
+                    visible: window.light && !!window.selectedDisk && window.selectedDisk.usable
+                    horizontalAlignment: Text.AlignHCenter
+                    wrapMode: Text.WordWrap
+                    text: qsTr("Sans Plasma : je gère moi-même l’écran et la veille. Le partage d’écran (appels, OBS) n’y est pas.")
+                    color: Theme.subtleTextColor
+                    font.pixelSize: 12
+                }
+
                 Text {
                     Layout.alignment: Qt.AlignHCenter
                     Layout.topMargin: 4
@@ -983,6 +1017,8 @@ NWindow {
                     Value { text: window.placeLabel() }
                     Name { text: qsTr("chiffrement") }
                     Value { text: window.encrypt ? qsTr("oui · phrase secrète au démarrage") : qsTr("non") }
+                    Name { text: qsTr("version") }
+                    Value { text: window.light ? qsTr("légère · sans Plasma") : qsTr("complète") }
                 }
 
                 Text {

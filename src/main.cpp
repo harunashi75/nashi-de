@@ -1,3 +1,4 @@
+#include <memory>
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
@@ -35,6 +36,7 @@
 #include "services/activityfile.h"
 #include "services/notificationservice.h"
 #include "services/shortcutmanager.h"
+#include "services/powerfallback.h"
 #include "services/kwinbridge.h"
 #include "core/coreservice.h"
 #include "core/nashicore.h"
@@ -460,6 +462,13 @@ int main(int argc, char *argv[])
 
     ClipboardHistory clipboardHistory(nashiSession, &app);
     ShortcutManager shortcutManager(clipboardHistory.available());
+    QObject::connect(&shortcutManager, &ShortcutManager::brightnessStepRequested,
+        &displayControl, &DisplayControl::stepBrightness);
+    // Installation légère : pas de PowerDevil, Nashi éteint l'écran et met
+    // en veille lui-même, avec les réglages de la page Énergie
+    std::unique_ptr<PowerFallback> powerFallback;
+    if (nashiSession && !PowerPolicy::powerDevilInstalled())
+        powerFallback = std::make_unique<PowerFallback>();
     // Les objets et les verbes : « ça », c'est la dernière chose qu'on avait
     // devant soi (fichier de la fenêtre au premier plan, page de Nashi Web,
     // téléchargement récent ou texte copié). « compresse ça », « range ça

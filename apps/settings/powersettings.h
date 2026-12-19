@@ -14,6 +14,9 @@ class PowerSettings : public QObject
     Q_PROPERTY(QString activeProfile READ activeProfile NOTIFY serviceChanged)
     Q_PROPERTY(QVariantMap policy READ policy NOTIFY policyChanged)
     Q_PROPERTY(bool available READ available NOTIFY serviceChanged)
+    // Sans PowerDevil (installation légère) : le bureau Nashi applique ces
+    // réglages, et les modes viennent de power-profiles-daemon
+    Q_PROPERTY(bool managedByNashi READ managedByNashi CONSTANT)
     Q_PROPERTY(bool lidPresent READ lidPresent NOTIFY serviceChanged)
     Q_PROPERTY(bool canHibernate READ canHibernate NOTIFY serviceChanged)
     Q_PROPERTY(QStringList performanceChoices READ performanceChoices NOTIFY performanceChanged)
@@ -27,6 +30,7 @@ public:
     QString activeProfile() const { return m_activeProfile; }
     QVariantMap policy() const { return m_policy; }
     bool available() const { return m_available; }
+    bool managedByNashi() const { return m_managedByNashi; }
     bool lidPresent() const { return m_lidPresent; }
     bool canHibernate() const { return m_canHibernate; }
     QStringList performanceChoices() const { return m_performanceChoices; }
@@ -55,6 +59,7 @@ private slots:
 
 private:
     void save(const QString &group, const QVariantMap &entries);
+    void refreshProfilesDaemon();
     void setBusy(bool busy);
 
     QString m_editedProfile = QStringLiteral("AC");
@@ -65,6 +70,7 @@ private:
     quint64 m_serviceGeneration = 0;
     quint64 m_performanceGeneration = 0;
     bool m_available = false;
+    bool m_managedByNashi = false;
     bool m_lidPresent = false;
     bool m_canHibernate = false;
     bool m_profileSelected = false;

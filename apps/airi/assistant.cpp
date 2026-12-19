@@ -37,7 +37,13 @@ QString asCommand(const QString &text)
         if (head == "oublie ceci"_L1 || head == "forget this"_L1)
             return u"/oublie "_s + rest;
     }
-    return text.startsWith(u'/') ? text : QString();
+    if (IntentEngine::isCommand(text))
+        return text;
+    // « /inconnue » : une commande qui n'existe pas, on le dit. Mais
+    // « /home/haru/Downloads » ou « /home » sont des chemins, que la ligne ouvre
+    const QString word = text.section(u' ', 0, 0);
+    const bool singleWord = text.startsWith(u'/') && word.indexOf(u'/', 1) < 0;
+    return singleWord && !QFileInfo::exists(text.trimmed()) ? text : QString();
 }
 
 }

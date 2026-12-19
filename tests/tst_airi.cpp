@@ -316,6 +316,23 @@ private slots:
         QCOMPARE(actions.done, QStringList { u"app.close:terminal"_s });
     }
 
+    // « /home/haru/Downloads » n'est pas une commande : c'est un chemin à ouvrir
+    void aPathIsNotACommand()
+    {
+        QTemporaryDir dir;
+        FakeActions actions;
+        Assistant airi(dir.path(), &actions);
+        const QString id = airi.send({}, u"/home/haru/Downloads"_s);
+        QVERIFY2(!id.isEmpty(), qPrintable(airi.error()));
+        QCOMPARE(actions.done, QStringList { u"path.open:/home/haru/Downloads"_s });
+        actions.done.clear();
+        // Un dossier d'un seul mot est aussi un chemin ; une commande inconnue est refusée
+        QVERIFY(!airi.send({}, u"/tmp"_s).isEmpty());
+        QVERIFY(airi.send({}, u"/inconnue"_s).isEmpty());
+        // Une vraie commande reste une commande
+        QVERIFY(!airi.send({}, u"/aide"_s).isEmpty());
+    }
+
     // Ce que la barre « Demande » confie à Airi
     void fromTheAskBar()
     {

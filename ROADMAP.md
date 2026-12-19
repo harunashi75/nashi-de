@@ -42,8 +42,6 @@ Elle contient les changements d'archnashi (zram, ufw, earlyoom, timers, codecs�
       impression, `fwupdmgr get-devices`, `powerprofilesctl`.
 - [ ] **A4 [T] · S** Ufw : vérifier que ça ne gêne ni le Torrent (connexions entrantes),
       ni le partage SMB/SFTP de Lieux, ni Discord/Steam. Ouvrir ce qu'il faut.
-- [ ] **A5 · S** Retirer l'ancienne ISO du 12 déc. de `packaging/out/iso` (1,8 Go).
-- [ ] **A6 · S** Pousser les commits locaux (`git push`) et vérifier la CI.
 
 ## B. Palier 1 : installable par un inconnu
 

@@ -608,3 +608,8 @@ add_test(NAME pathresolve COMMAND tst_pathresolve)
 add_executable(tst_powerpolicy tst_powerpolicy.cpp)
 target_link_libraries(tst_powerpolicy PRIVATE nashi-logic Qt6::Test)
 add_test(NAME powerpolicy COMMAND tst_powerpolicy)
+
+# Retrouver une application par son nom d'origine ou ses mots-clés (.desktop)
+add_executable(tst_appnames tst_appnames.cpp)
+target_link_libraries(tst_appnames PRIVATE nashi-core Qt6::Test)
+add_test(NAME appnames COMMAND tst_appnames)

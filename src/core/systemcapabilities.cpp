@@ -1,5 +1,7 @@
 #include "systemcapabilities.h"
 
+#include "appnames.h"
+
 #include "controls/audiocontrol.h"
 #include "controls/bluetoothcontrol.h"
 #include "controls/displaycontrol.h"
@@ -61,7 +63,7 @@ KService::List matching(const QString &name)
             && (!service->noDisplay() || service->desktopEntryName() == "org.nashi.Airi"_L1);
     });
 
-    KService::List exact, nashi, containing, close;
+    KService::List exact, nashi, containing, close, elsewhere;
     for (const KService::Ptr &service : services) {
         const QString label = IntentEngine::fold(service->name());
         const QString id = IntentEngine::fold(service->desktopEntryName());
@@ -76,7 +78,17 @@ KService::List matching(const QString &name)
             close.append(service);
     }
 
-    for (const KService::List &found : { exact, nashi, containing, close }) {
+    for (const KService::List &found : { exact, nashi, containing }) {
+        if (!found.isEmpty())
+            return found;
+    }
+    // Pas dans la langue du menu : son nom d'origine et ses mots-clés, lus
+    // dans le fichier .desktop (toutes les langues y sont)
+    for (const KService::Ptr &service : services) {
+        if (!service->entryPath().isEmpty() && AppNames::matches(service->entryPath(), wanted))
+            elsewhere.append(service);
+    }
+    for (const KService::List &found : { elsewhere, close }) {
         if (!found.isEmpty())
             return found;
     }

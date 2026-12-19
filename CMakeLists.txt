@@ -201,6 +201,8 @@ add_library(nashi-core STATIC
     src/core/permissions.cpp
     src/core/systemcapabilities.h
     src/core/systemcapabilities.cpp
+    src/core/appnames.h
+    src/core/appnames.cpp
     src/pathresolve.h
     src/pathresolve.cpp
     src/core/settingscapabilities.cpp

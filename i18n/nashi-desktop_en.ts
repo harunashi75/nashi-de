@@ -5525,37 +5525,37 @@
 <context>
     <name>SystemCapabilities</name>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="108"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="120"/>
         <location filename="../src/core/settingscapabilities.cpp" line="98"/>
         <location filename="../src/core/settingscapabilities.cpp" line="113"/>
         <source>Son</source>
         <translation>Sound</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="110"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="122"/>
         <source>Luminosité</source>
         <translation>Brightness</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="112"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="124"/>
         <source>Réseau</source>
         <translation>Network</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="114"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="126"/>
         <location filename="../src/core/settingscapabilities.cpp" line="96"/>
         <location filename="../src/core/settingscapabilities.cpp" line="117"/>
         <source>Bluetooth</source>
         <translation>Bluetooth</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="124"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="136"/>
         <source>Thème et notifications</source>
         <translation>Theme and notifications</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="127"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="559"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="139"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="571"/>
         <location filename="../src/core/settingscapabilities.cpp" line="122"/>
         <source>Lecture</source>
         <translation>Playback</translation>
@@ -5565,263 +5565,263 @@
         <translation type="vanished">Spaces</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="129"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="141"/>
         <source>Fichiers et dossiers</source>
         <translation>Files and folders</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="131"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="143"/>
         <source>Applications</source>
         <translation>Applications</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="135"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="147"/>
         <source>Fenêtres (Nashi Spatial)</source>
         <translation>Windows (Nashi Spatial)</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="136"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="584"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="148"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="596"/>
         <source>Capture</source>
         <translation>Screenshot</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="138"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="150"/>
         <source>Heure</source>
         <translation>Time</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="139"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="151"/>
         <source>Sortie audio</source>
         <translation>Audio output</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="162"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="174"/>
         <source>Session</source>
         <translation>Session</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="167"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="179"/>
         <source>Redémarrer l’ordinateur ? (oui / non)</source>
         <translation>Restart the computer? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="168"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="180"/>
         <source>Éteindre l’ordinateur ? (oui / non)</source>
         <translation>Shut down the computer? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="169"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="181"/>
         <source>Tu veux bien toucher à la session ? (oui / non)</source>
         <translation>Do you really want to act on the session? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="198"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="210"/>
         <source>Fermer « %1 » ? (oui / non)</source>
         <translation>Close “%1”? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="209"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="221"/>
         <source>Sortie audio changée.</source>
         <translation>Audio output changed.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="213"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="225"/>
         <source>Je ne trouve pas de micro.</source>
         <translation>I can’t find a microphone.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="217"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="229"/>
         <source>Micro ouvert.</source>
         <translation>Microphone on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="217"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="229"/>
         <source>Micro coupé.</source>
         <translation>Microphone muted.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="226"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="238"/>
         <source>Son coupé.</source>
         <translation>Sound muted.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="226"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="238"/>
         <source>Son réactivé.</source>
         <translation>Sound back on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="236"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="248"/>
         <source>Volume à %1 %.</source>
         <translation>Volume at %1%.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="245"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="257"/>
         <source>La veilleuse n’est pas disponible ici.</source>
         <translation>Night light isn’t available here.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="249"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="261"/>
         <source>Veilleuse allumée.</source>
         <translation>Night light on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="249"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="261"/>
         <source>Veilleuse éteinte.</source>
         <translation>Night light off.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="258"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="270"/>
         <source>Je ne peux pas régler la luminosité de cet écran.</source>
         <translation>I can&apos;t change this screen&apos;s brightness.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="264"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="276"/>
         <source>Luminosité à %1 %.</source>
         <translation>Brightness at %1%.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="274"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="286"/>
         <source>Il n’y a pas de Wi-Fi sur cet ordinateur.</source>
         <translation>This computer has no Wi-Fi.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="276"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="288"/>
         <source>Le Wi-Fi est activé.</source>
         <translation>Wi-Fi is on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="276"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="288"/>
         <source>Le Wi-Fi est désactivé.</source>
         <translation>Wi-Fi is off.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="279"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="291"/>
         <source>Je ne peux pas me connecter à un réseau ici.</source>
         <translation>I can&apos;t connect to a network here.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="281"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="293"/>
         <source>Connexion à « %1 ».</source>
         <translation>Connecting to “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="286"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="298"/>
         <source>Wi-Fi activé.</source>
         <translation>Wi-Fi turned on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="286"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="298"/>
         <source>Wi-Fi désactivé.</source>
         <translation>Wi-Fi turned off.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="295"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="307"/>
         <source>Il n’y a pas de Bluetooth disponible.</source>
         <translation>No Bluetooth available.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="300"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="312"/>
         <source>Je connecte l’appareil.</source>
         <translation>Connecting the device.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="304"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="316"/>
         <source>Je déconnecte l’appareil.</source>
         <translation>Disconnecting the device.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="308"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="320"/>
         <source>Je lance le jumelage.</source>
         <translation>Starting to pair.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="312"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="324"/>
         <source>Code confirmé.</source>
         <translation>Code confirmed.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="316"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="328"/>
         <source>Jumelage annulé.</source>
         <translation>Pairing cancelled.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="321"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="333"/>
         <source>Je cherche les appareils.</source>
         <translation>Looking for devices.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="324"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="336"/>
         <source>Je ne sais pas faire ça avec le Bluetooth.</source>
         <translation>I can’t do that with Bluetooth.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="328"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="340"/>
         <source>Bluetooth activé.</source>
         <translation>Bluetooth turned on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="328"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="340"/>
         <source>Bluetooth désactivé.</source>
         <translation>Bluetooth turned off.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="340"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="352"/>
         <source>Le thème suit l’heure.</source>
         <translation>The theme follows the time of day.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="348"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="360"/>
         <source>Les notifications s’annoncent.</source>
         <translation>Notifications are announced.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="348"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="360"/>
         <source>Les notifications restent dans le centre.</source>
         <translation>Notifications stay in the notification centre.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="353"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="365"/>
         <source>Je te dirai les notifications.</source>
         <translation>I’ll tell you about notifications.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="353"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="365"/>
         <source>Je laisse les notifications en haut de l’écran.</source>
         <translation>I’ll leave notifications at the top of the screen.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="356"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="368"/>
         <source>Je ne connais pas ce thème.</source>
         <translation>I don’t know that theme.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="358"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="370"/>
         <source>Je ne sais pas régler ça.</source>
         <translation>I can’t change that.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="366"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="378"/>
         <source>Mode sombre activé.</source>
         <translation>Dark mode on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="366"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="378"/>
         <source>Mode clair activé.</source>
         <translation>Light mode on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="375"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="387"/>
         <source>Couleur d’accent changée.</source>
         <translation>Accent colour changed.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="383"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="395"/>
         <source>Je ne laisse plus rien te déranger.</source>
         <translation>Nothing will disturb you now.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="383"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="395"/>
         <source>Les notifications reviennent.</source>
         <translation>Notifications are back.</translation>
     </message>
@@ -5830,34 +5830,34 @@
         <translation type="vanished">No video is open in Nashi Media.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="400"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="404"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="712"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="412"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="416"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="724"/>
         <source>C’est fait.</source>
         <translation>Done.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="403"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="415"/>
         <source>Aucun lecteur en cours.</source>
         <translation>No active player.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="432"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="444"/>
         <source>Le système ne me permet pas de le faire.</source>
         <translation>The system won&apos;t let me do that.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="435"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="447"/>
         <source>Session verrouillée.</source>
         <translation>Session locked.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="439"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="451"/>
         <source>Mise en veille.</source>
         <translation>Going to sleep.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="445"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="457"/>
         <source>À tout de suite !</source>
         <translation>See you in a moment!</translation>
     </message>
@@ -5874,20 +5874,20 @@
         <translation type="vanished">I can&apos;t find a space called “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="882"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="1115"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="894"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1127"/>
         <source>Impossible d’ouvrir %1.</source>
         <translation>Could not open %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="601"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="883"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="1118"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="613"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="895"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1130"/>
         <source>J’ouvre %1.</source>
         <translation>Opening %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="492"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="504"/>
         <source>Nashi Capture est introuvable.</source>
         <translation>Nashi Shot was not found.</translation>
     </message>
@@ -5896,7 +5896,7 @@
         <translation type="vanished">Screenshot started.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="515"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="527"/>
         <source>Mettre le volume à %1 %</source>
         <translation>Set the volume to %1%</translation>
     </message>
@@ -5905,37 +5905,37 @@
         <translation type="vanished">Request</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="522"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="534"/>
         <source>Mettre la luminosité à %1 %</source>
         <translation>Set the brightness to %1%</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="530"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="542"/>
         <source>Lilas</source>
         <translation>Lilac</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="530"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="542"/>
         <source>Menthe</source>
         <translation>Mint</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="530"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="542"/>
         <source>Rose</source>
         <translation>Rose</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="531"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="543"/>
         <source>Ciel</source>
         <translation>Sky</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="531"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="543"/>
         <source>Soleil</source>
         <translation>Sun</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="533"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="545"/>
         <source>Changer l’accent : %1</source>
         <translation>Change the accent: %1</translation>
     </message>
@@ -5948,12 +5948,12 @@
         <translation type="vanished">Create the “%1” space</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="540"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="552"/>
         <source>Il est %1</source>
         <translation>It is %1</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="541"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="553"/>
         <source>dddd d MMMM</source>
         <translation>dddd, MMMM d</translation>
     </message>
@@ -5983,17 +5983,17 @@
         <translation type="vanished">Password required</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="559"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="571"/>
         <source>Aucun lecteur en cours</source>
         <translation>No player running</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="560"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="572"/>
         <source>Mettre en pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="560"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="572"/>
         <source>Reprendre la lecture</source>
         <translation>Resume playback</translation>
     </message>
@@ -6002,278 +6002,278 @@
         <translation type="vanished">No video open in Nashi Media</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="566"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="568"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="578"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="580"/>
         <source>Vidéo</source>
         <translation>Video</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="566"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="578"/>
         <source>Aucun film ouvert dans le Lecteur</source>
         <translation>No film open in the Reader</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="567"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="579"/>
         <source>Regarder en plein écran</source>
         <translation>Watch in full screen</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="567"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="579"/>
         <source>Changer les sous-titres</source>
         <translation>Change subtitles</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="574"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="586"/>
         <source>Capturer l’écran maintenant</source>
         <translation>Capture the screen now</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="575"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="587"/>
         <source>Capturer une zone</source>
         <translation>Capture an area</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="576"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="588"/>
         <source>Capturer une fenêtre</source>
         <translation>Capture a window</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="591"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="603"/>
         <source>Il est %1, nous sommes %2.</source>
         <translation>It&apos;s %1, %2.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="599"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="611"/>
         <source>Je ne trouve plus cette application.</source>
         <translation>I can&apos;t find that application any more.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="608"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="620"/>
         <source>Je ne trouve pas d’application « %1 ».</source>
         <translation>I can&apos;t find an application called “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="611"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="651"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="688"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="698"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="623"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="663"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="700"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="710"/>
         <source>Plusieurs applications correspondent. Laquelle ?</source>
         <translation>Several applications match. Which one?</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="648"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="696"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="1055"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="660"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="708"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1067"/>
         <source>Je ne vois pas « %1 » parmi les applications ouvertes.</source>
         <translation>I don’t see “%1” among the open apps.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="661"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="673"/>
         <source>Je n’ai pas pu la fermer.</source>
         <translation>I could not close it.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="663"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="1035"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="675"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1047"/>
         <source>Je ferme %1.</source>
         <translation>Closing %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="673"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="685"/>
         <source>Je ne sais pas encore mettre une application en hibernation.</source>
         <translation>I can’t hibernate an application yet.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="709"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="1026"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="721"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1038"/>
         <source>Le bureau Nashi ne répond pas : je ne vois pas les fenêtres.</source>
         <translation>The Nashi desktop is not answering: I cannot see the windows.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="732"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="744"/>
         <source>Pour ça, active Nashi Spatial (Meta+Maj+E).</source>
         <translation>For that, turn on Nashi Spatial (Meta+Shift+E).</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="734"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="746"/>
         <source>Je ne peux pas : disposition verrouillée, limite atteinte ou fenêtre non disposée.</source>
         <translation>I can’t: the layout is locked, the limit is reached or the window isn’t arranged.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="736"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="748"/>
         <source>Je ne vois pas cette application parmi les applications ouvertes.</source>
         <translation>I don’t see that application among the open ones.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="870"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="882"/>
         <source>Je ne trouve pas « %1 ».</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1098"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="1156"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1110"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1168"/>
         <source>Aucun fichier trouvé pour « %1 ».</source>
         <translation>No file found for “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1101"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1113"/>
         <source>Plusieurs fichiers correspondent. Lequel ?</source>
         <translation>Several files match. Which one?</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1117"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1129"/>
         <source>%1 est un programme : je t’ouvre seulement son dossier.</source>
         <translation>%1 is a program: I only opened its folder.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1155"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1167"/>
         <source>Aucun fichier trouvé pour « %1 » dans %2.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1158"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1170"/>
         <source>Voici ce que j’ai trouvé dans %1 :</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1159"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1171"/>
         <source>Voici ce que j’ai trouvé :</source>
         <translation>Here&apos;s what I found:</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="133"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="783"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="145"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="795"/>
         <source>Nashi Spatial</source>
         <translation>Nashi Spatial</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="115"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="127"/>
         <location filename="../src/core/settingscapabilities.cpp" line="116"/>
         <source>Veilleuse</source>
         <translation>Night light</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="395"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="407"/>
         <source>Aucun film ouvert dans le Lecteur.</source>
         <translation>No film open in the Reader.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="495"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="507"/>
         <source>Glisse sur une zone.</source>
         <translation>Drag over an area.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="495"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="507"/>
         <source>Clique sur une fenêtre.</source>
         <translation>Click a window.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="496"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="508"/>
         <source>Je capture l’écran.</source>
         <translation>Capturing the screen.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="743"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="755"/>
         <source>Je ne peux pas régler Nashi Spatial ici.</source>
         <translation>I can&apos;t adjust Nashi Spatial here.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="756"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="768"/>
         <source>Nashi Spatial est déjà activé.</source>
         <translation>Nashi Spatial is already on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="756"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="768"/>
         <source>Nashi Spatial est déjà désactivé.</source>
         <translation>Nashi Spatial is already off.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="758"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="770"/>
         <source>Nashi Spatial est activé.</source>
         <translation>Nashi Spatial is on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="758"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="770"/>
         <source>Nashi Spatial est désactivé.</source>
         <translation>Nashi Spatial is off.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="770"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="782"/>
         <source>Nashi Spatial est désactivé</source>
         <translation>Nashi Spatial is off</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="770"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="782"/>
         <source>Activer Spatial</source>
         <translation>Turn on Spatial</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="783"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="795"/>
         <source>Aucune surface affichée</source>
         <translation>No surface shown</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="785"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="797"/>
         <source>Au premier plan</source>
         <translation>In front</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="785"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="797"/>
         <source>En coexistence</source>
         <translation>Side by side</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="785"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="797"/>
         <source>De côté</source>
         <translation>Set aside</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="846"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="858"/>
         <source>Je ne trouve pas de dossier « %1 ».</source>
         <translation>I can&apos;t find a folder “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="848"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="860"/>
         <source>Plusieurs dossiers correspondent. Lequel ?</source>
         <translation>Several folders match. Which one?</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="892"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="904"/>
         <source>Nashi Terminal est introuvable.</source>
         <translation>Nashi Terminal can&apos;t be found.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="893"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="905"/>
         <source>J’ouvre le terminal dans %1.</source>
         <translation>Opening the terminal in %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="178"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="190"/>
         <source>Fermer plusieurs applications</source>
         <translation>Close several applications</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="183"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="195"/>
         <source>Arrêter tous les processus de « %1 » ? (oui / non)</source>
         <translation>Stop all processes of “%1”? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="187"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="199"/>
         <source>Fermer %1 ? (oui / non)</source>
         <translation>Close %1? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1029"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1041"/>
         <source>Il n’y a rien à fermer.</source>
         <translation>There is nothing to close.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1070"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1082"/>
         <source>Je ne peux pas arrêter ces processus.</source>
         <translation>I can&apos;t stop these processes.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1080"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1092"/>
         <source>J’arrête les processus de %1.</source>
         <translation>Stopping the processes of %1.</translation>
     </message>

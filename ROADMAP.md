@@ -143,12 +143,14 @@ Base : `design/nashi-os-multilangues.pdf`, corrigé après la lecture du code.
       (`apps/airi/intents/lexicon/<code>.json`, actions en clés, phrases en listes ; fr et en
       complets, 42 actions, 340 phrases chacun ; tout fichier ajouté est chargé, sans code ;
       `tools/i18n/check-lexicon.py` mesure la couverture, la CI l'affiche) ; (2) les noms
-      viennent du système (`.desktop`, catalogues d'interface) : **pas encore fait** ; (3) Airi
+      d'applications viennent du système : « ouvre {nom} » retrouve une appli par son nom
+      dans la langue du menu, son nom d'origine ou les mots-clés (toutes langues) de son
+      `.desktop` (`src/core/appnames.cpp`, `tst_appnames`) ; les pages de Réglages passent
+      par les clés `panel.*` du lexique (pas de « page par son nom » général) ; (3) Airi
       **apprend** : phrase pas comprise → liste d'actions (traduite) ou même demande redite,
       retenue dans `learned.json`, vue et oubliée dans Réglages › Airi, comprise aussi par
       la barre du bureau. Testé : `tst_intents`, `tst_airi`.
-      Reste : brancher les noms d'applications et de pages de Réglages traduits (niveau 2) ;
-      passer le reste des règles (regex fr/en, ≈ 120 actions) au lexique ; ses réponses
+      Reste : une page de Réglages par son nom traduit (`--page` existe) ; passer le reste des règles (regex fr/en, ≈ 120 actions) au lexique ; ses réponses
       (`voice/`) dans les catalogues `.ts` ; la langue du système sans lexique : le dire
       dans Réglages › Airi ; l'essayer en vrai (japonais, espagnol…) avec un locuteur.
 - [ ] **B5.7 · L** **Langues** du palier 1 : espagnol, allemand, italien, portugais,

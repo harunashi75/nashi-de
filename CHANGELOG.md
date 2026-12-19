@@ -13,7 +13,8 @@ What changed in each version of Nashi OS. The version number is set in
   vocabulary is now a lexicon per language
   (`apps/airi/intents/lexicon/<lang>.json`, French and English complete):
   adding a language needs no code, and a CI check reports each language's
-  coverage.
+  coverage. "Open {name}" now also finds an application by its original
+  name or by the keywords in its `.desktop` file, in any language.
 
 - **Translations by pull request.** A guide for translators
   (`docs/TRANSLATING.md`), and a CI check that fails when a translation

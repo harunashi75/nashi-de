@@ -70,8 +70,11 @@ needs one JSON file, no code:
   `{number}` for a number. Use them exactly where the French file does.
 - A phrase is matched as a whole, ignoring capitals and accents. Words
   are not split, so languages written without spaces work too.
-- Names of apps and Settings pages are **not** needed: Airi takes them from
-  the system and from the interface translation.
+- Names of apps are **not** needed: "open {value}" finds an application by
+  its name in the menu language, by its original name, or by the keywords
+  of its `.desktop` file, which already carry the translations of its
+  authors. Settings panels (sound, display, Bluetooth…) have their own
+  keys (`panel.sound`…): write how you ask for them.
 
 The French file (`fr.json`) is the reference: every action there should be
 covered. To see what a language is missing:

@@ -110,12 +110,16 @@ QVariantList parseDisks(const QByteArray &lsblkJson, const QString &liveSource)
             });
             if (isEsp)
                 continue;
+            const QString fstype = child.value(u"fstype"_s).toString();
             partitions.append(QVariantMap {
                 { u"path"_s, child.value(u"path"_s).toString() },
                 { u"size"_s, partSize },
                 { u"fstype"_s, child.value(u"fstype"_s).toString() },
                 { u"label"_s, child.value(u"label"_s).toString() },
                 { u"usable"_s, gpt && !partMounted && !partLive && partSize >= MinimumPlaceBytes },
+                // Un /home d'avant, gardé tel quel (ext4 ou xfs, sans sous-volumes)
+                { u"homeUsable"_s, !partMounted && !partLive
+                    && (fstype == u"ext4"_s || fstype == u"xfs"_s) },
             });
         }
         const qint64 freeBytes = gpt ? largestFree(size, extents) : 0;
@@ -294,6 +298,8 @@ QByteArray configText(const QVariantMap &choices, const QString &passwordHash)
         { "PARTITION", choices.value(u"partition"_s).toString() },
         { "ENCRYPT", choices.value(u"encrypt"_s).toBool() ? u"1"_s : u"0"_s },
         { "LIGHT", choices.value(u"light"_s).toBool() ? u"1"_s : u"0"_s },
+        { "FILESYSTEM", choices.value(u"filesystem"_s, u"ext4"_s).toString() },
+        { "HOME_PARTITION", choices.value(u"homePartition"_s).toString() },
     };
 
     QByteArray text;

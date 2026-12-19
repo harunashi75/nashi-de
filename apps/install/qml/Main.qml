@@ -44,6 +44,10 @@ NWindow {
     property string passphraseConfirmation: ""
     // Version légère : sans plasma-workspace (ni PowerDevil, ni portail KDE)
     property bool light: false
+    // « plus de choix » de l'étape disque : système de fichiers, /home, légère
+    property bool moreChoices: false
+    property string filesystem: "ext4"
+    property string homePartition: ""
     property string fullName: ""
     property string username: ""
     property bool usernameEdited: false
@@ -67,7 +71,7 @@ NWindow {
         case 0: return qsTr("Bonjour. Moi, c’est Airi.")
         case 1: return qsTr("Quel clavier as-tu sous les doigts ?")
         case 2: return qsTr("Tu es où dans le monde ?")
-        case 3: return qsTr("Où est-ce que je m’installe ?")
+        case 3: return moreChoices ? qsTr("Encore quelques choix.") : qsTr("Où est-ce que je m’installe ?")
         case 4: return fullName.trim() === "" ? qsTr("Et toi, comment tu t’appelles ?")
                                               : qsTr("Enchantée, %1.").arg(fullName.trim().split(" ")[0])
         case 5: return qsTr("On y va ?")
@@ -82,7 +86,8 @@ NWindow {
                 : qsTr("Cet ordinateur a démarré la clé en mode BIOS, et je ne m’installe qu’en UEFI. Redémarre et choisis l’entrée « UEFI » de la clé dans le menu de démarrage (souvent F12, F11 ou Échap), ou active l’UEFI dans les réglages du microprogramme. Tu peux continuer d’essayer Nashi OS sans l’installer.")
         case 1: return qsTr("Ce sera aussi celui de l’écran de connexion.")
         case 2: return qsTr("Une ville proche suffit : je réglerai l’heure.")
-        case 3: return mode === "free" ? qsTr("Je m’installe dans l’espace libre : le reste du disque n’est pas touché.")
+        case 3: return moreChoices ? qsTr("Rien d’obligatoire : ce qui est proposé convient presque toujours.")
+                     : mode === "free" ? qsTr("Je m’installe dans l’espace libre : le reste du disque n’est pas touché.")
                      : mode === "partition" ? qsTr("Je prends la place de cette partition : elle sera effacée, pas le reste.")
                      : qsTr("Je prends tout le disque choisi : ce qu’il contient sera effacé.")
         case 4: return secretTyping ? qsTr("Je ne regarde pas, promis.")
@@ -130,6 +135,21 @@ NWindow {
     }
 
     readonly property var selectedDisk: Installer.disks.find(entry => entry.path === disk)
+    // Un /home d'avant, ext4 ou xfs, qu'on peut garder : ni sur le disque
+    // effacé, ni à la place de la partition remplacée
+    readonly property var homeChoices: {
+        const list = []
+        for (const entry of Installer.disks) {
+            if (entry.live || (mode === "disk" && entry.path === disk))
+                continue
+            for (const part of entry.partitions) {
+                if (part.homeUsable && !(mode === "partition" && part.path === partition))
+                    list.push(part)
+            }
+        }
+        return list
+    }
+    readonly property var selectedHome: homeChoices.find(entry => entry.path === homePartition)
     readonly property var selectedPartition: selectedDisk
         ? selectedDisk.partitions.find(entry => entry.path === partition) : undefined
     // Ce qui reste d'un autre système quand Nashi ne prend pas tout
@@ -189,6 +209,18 @@ NWindow {
         return entry ? entry.path.replace("/dev/", "") : ""
     }
 
+    // « btrfs · /home gardé · légère » : ce qui change des choix proposés
+    function choicesSummary() {
+        const parts = []
+        if (filesystem !== "ext4")
+            parts.push(filesystem)
+        if (selectedHome)
+            parts.push(qsTr("/home gardé"))
+        if (light)
+            parts.push(qsTr("légère"))
+        return parts.join(" · ")
+    }
+
     function placeLabel() {
         if (mode === "free")
             return qsTr("espace libre · %1").arg(selectedDisk ? selectedDisk.freeLabel : "")
@@ -223,6 +255,7 @@ NWindow {
         case "notgpt": return qsTr("Ce disque utilise une ancienne table de partitions (MBR) : je ne peux m’y installer qu’en prenant tout le disque.")
         case "nospace": return qsTr("Il n’y a pas assez de place : il faut au moins 21 Go. Rien n’a été modifié.")
         case "partition": return qsTr("Cette partition n’est plus disponible : choisis-en une autre.")
+        case "home": return qsTr("Le /home à garder n’est plus utilisable : choisis-en un autre, ou aucun.")
         case "source":
         case "tools": return qsTr("La clé Nashi OS est incomplète : recrée-la à partir de l’image.")
         default: return qsTr("L’installation n’a pas abouti.")
@@ -242,6 +275,8 @@ NWindow {
             encrypt: window.encrypt,
             passphrase: window.encrypt ? window.passphrase : "",
             light: window.light,
+            filesystem: window.filesystem,
+            homePartition: window.selectedHome ? window.selectedHome.path : "",
             hostname: window.hostname,
             username: window.username,
             fullName: window.fullName,
@@ -256,6 +291,7 @@ NWindow {
 
     onStepChanged: {
         secretTyping = false
+        moreChoices = false
         if (step > 0 && step < installStep)
             cheer.restart()
         if (step === 0)
@@ -492,7 +528,7 @@ NWindow {
             // 3. Disque : des mots, la lumière devant le choisi
             ColumnLayout {
                 anchors.fill: parent
-                visible: window.step === 3
+                visible: window.step === 3 && !window.moreChoices
                 spacing: 4
 
                 Repeater {
@@ -772,35 +808,15 @@ NWindow {
                     font.pixelSize: 12
                 }
 
-                // Légère : sans les morceaux de Plasma que Nashi peut remplacer
-                RowLayout {
+                // Le reste, à part : système de fichiers, /home, version légère
+                NButton {
                     Layout.alignment: Qt.AlignHCenter
                     Layout.topMargin: 10
                     visible: !!window.selectedDisk && window.selectedDisk.usable
-                    spacing: 14
-
-                    Text {
-                        text: qsTr("version légère")
-                        color: Theme.mutedTextColor
-                        font.pixelSize: 14
-                    }
-                    NSwitch {
-                        checked: window.light
-                        Accessible.name: qsTr("Version légère, sans Plasma")
-                        onToggled: value => window.light = value
-                    }
-                }
-
-                Text {
-                    Layout.alignment: Qt.AlignHCenter
-                    Layout.topMargin: 4
-                    Layout.maximumWidth: 460
-                    visible: window.light && !!window.selectedDisk && window.selectedDisk.usable
-                    horizontalAlignment: Text.AlignHCenter
-                    wrapMode: Text.WordWrap
-                    text: qsTr("Sans Plasma : je gère moi-même l’écran et la veille. Le partage d’écran (appels, OBS) n’y est pas.")
-                    color: Theme.subtleTextColor
-                    font.pixelSize: 12
+                    text: window.filesystem !== "ext4" || window.selectedHome || window.light
+                        ? qsTr("plus de choix · %1").arg(window.choicesSummary())
+                        : qsTr("plus de choix…")
+                    onClicked: window.moreChoices = true
                 }
 
                 Text {
@@ -825,6 +841,110 @@ NWindow {
                     Layout.topMargin: 10
                     text: qsTr("actualise")
                     onClicked: Installer.refreshDisks()
+                }
+
+                Item { Layout.fillHeight: true }
+            }
+
+            // 3 bis. Plus de choix : système de fichiers, /home gardé, légère
+            ColumnLayout {
+                anchors.fill: parent
+                visible: window.step === 3 && window.moreChoices
+                spacing: 4
+
+                Text {
+                    Layout.alignment: Qt.AlignHCenter
+                    text: qsTr("système de fichiers")
+                    color: Theme.subtleTextColor
+                    font.pixelSize: 13
+                }
+                PlaceChoice {
+                    chosen: window.filesystem === "ext4"
+                    title: qsTr("ext4")
+                    note: qsTr("le plus simple, éprouvé")
+                    onPicked: window.filesystem = "ext4"
+                }
+                PlaceChoice {
+                    chosen: window.filesystem === "btrfs"
+                    title: qsTr("btrfs")
+                    note: qsTr("compressé, prêt pour les instantanés")
+                    onPicked: window.filesystem = "btrfs"
+                }
+
+                Text {
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.topMargin: 18
+                    text: qsTr("tes fichiers (/home)")
+                    color: Theme.subtleTextColor
+                    font.pixelSize: 13
+                }
+                PlaceChoice {
+                    chosen: !window.selectedHome
+                    title: qsTr("avec le système")
+                    note: qsTr("nouveaux")
+                    onPicked: window.homePartition = ""
+                }
+                Repeater {
+                    model: window.homeChoices
+
+                    delegate: PlaceChoice {
+                        required property var modelData
+
+                        chosen: window.homePartition === modelData.path
+                        title: qsTr("garder %1").arg(window.partitionName(modelData))
+                        note: qsTr("%1 · rien n’y est effacé").arg(window.partitionLabel(modelData))
+                        onPicked: window.homePartition = modelData.path
+                    }
+                }
+                Text {
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.maximumWidth: 460
+                    visible: !!window.selectedHome
+                    horizontalAlignment: Text.AlignHCenter
+                    wrapMode: Text.WordWrap
+                    text: window.encrypt
+                        ? qsTr("Ton dossier y est repris s’il porte le même nom de compte. Ce /home-là n’est pas chiffré.")
+                        : qsTr("Ton dossier y est repris s’il porte le même nom de compte.")
+                    color: Theme.subtleTextColor
+                    font.pixelSize: 12
+                }
+
+                // Légère : sans les morceaux de Plasma que Nashi peut remplacer
+                RowLayout {
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.topMargin: 18
+                    spacing: 14
+
+                    Text {
+                        text: qsTr("version légère")
+                        color: Theme.mutedTextColor
+                        font.pixelSize: 14
+                    }
+                    NSwitch {
+                        checked: window.light
+                        Accessible.name: qsTr("Version légère, sans Plasma")
+                        onToggled: value => window.light = value
+                    }
+                }
+
+                Text {
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.topMargin: 4
+                    Layout.maximumWidth: 460
+                    visible: window.light
+                    horizontalAlignment: Text.AlignHCenter
+                    wrapMode: Text.WordWrap
+                    text: qsTr("Sans Plasma : je gère moi-même l’écran et la veille. Le partage d’écran (appels, OBS) n’y est pas.")
+                    color: Theme.subtleTextColor
+                    font.pixelSize: 12
+                }
+
+                NButton {
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.topMargin: 14
+                    primary: true
+                    text: qsTr("c’est bon")
+                    onClicked: window.moreChoices = false
                 }
 
                 Item { Layout.fillHeight: true }
@@ -1019,6 +1139,12 @@ NWindow {
                     Value { text: window.placeLabel() }
                     Name { text: qsTr("chiffrement") }
                     Value { text: window.encrypt ? qsTr("oui · phrase secrète au démarrage") : qsTr("non") }
+                    Name { text: qsTr("fichiers") }
+                    Value {
+                        text: window.selectedHome
+                            ? qsTr("%1 · /home gardé sur %2").arg(window.filesystem).arg(window.partitionName(window.selectedHome))
+                            : window.filesystem
+                    }
                     Name { text: qsTr("version") }
                     Value { text: window.light ? qsTr("légère · sans Plasma") : qsTr("complète") }
                 }

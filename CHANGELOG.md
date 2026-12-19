@@ -6,6 +6,12 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **More choices in the installer.** "More choices…" on the disk step offers
+  btrfs instead of ext4 (subvolumes `@`, `@home`, `@log`, `@cache`, zstd
+  compression), keeping an existing ext4 or xfs partition as `/home` without
+  formatting it (your folder is taken back if the account name matches), and
+  the light version.
+
 - **BIOS computers are told right away.** Nashi OS installs in UEFI mode
   only; on a computer started in BIOS mode, the installer now says so on its
   first page, with how to switch, instead of failing after every question.

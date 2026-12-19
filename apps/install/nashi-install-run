@@ -19,6 +19,13 @@
 # ENCRYPT=1 : la partition du système est chiffrée (LUKS2) ; la phrase
 # secrète arrive sur l'entrée standard, jamais dans le fichier de réglages.
 #
+# FILESYSTEM=btrfs : la racine en btrfs, avec les sous-volumes @ (/), @home,
+# @log (/var/log) et @cache (/var/cache), compressés (zstd) ; ext4 par défaut.
+#
+# HOME_PARTITION : une partition ext4 ou xfs déjà là, gardée comme /home
+# sans être formatée (réinstallation, ou /home d'un autre Linux). Montée
+# après la copie du live, pour que rien du live n'y soit écrit ni effacé.
+#
 # LIGHT=1 : installation légère, sans plasma-workspace (ni PowerDevil, ni le
 # portail KDE). Nashi gère alors lui-même l'écran et la veille ; le partage
 # d'écran par le portail KDE n'est plus là.
@@ -43,6 +50,8 @@
 #   PARTITION=/dev/nvme0n1p5   avec MODE=partition : celle à remplacer
 #   ENCRYPT=0                  1 : chiffrer (phrase secrète sur l'entrée)
 #   LIGHT=0                    1 : sans plasma-workspace
+#   FILESYSTEM=ext4            ext4 (défaut) ou btrfs
+#   HOME_PARTITION=            /dev/sdb1 : /home gardé (vide : dans la racine)
 #
 # Sortie, une ligne par évènement, lue par nashi-install :
 #   step <étape>      check, partition, format, copy, system, user, boot, finish
@@ -136,7 +145,7 @@ trap cleanup EXIT
 
 declare -A config=()
 readonly -a required=(DISK HOSTNAME USERNAME PASSWORD_HASH LOCALE KEYMAP_LAYOUT TIMEZONE AUTOLOGIN)
-readonly -a optional=(FULLNAME KEYMAP_VARIANT MODE PARTITION ENCRYPT LIGHT)
+readonly -a optional=(FULLNAME KEYMAP_VARIANT MODE PARTITION ENCRYPT LIGHT FILESYSTEM HOME_PARTITION)
 
 read_config() {
     local file=$1 line key value
@@ -171,10 +180,14 @@ read_config() {
     config[MODE]=${config[MODE]:-disk}
     config[ENCRYPT]=${config[ENCRYPT]:-0}
     config[LIGHT]=${config[LIGHT]:-0}
+    config[FILESYSTEM]=${config[FILESYSTEM]:-ext4}
+    config[HOME_PARTITION]=${config[HOME_PARTITION]:-}
     config[PARTITION]=${config[PARTITION]:-}
     check MODE '^(disk|free|partition)$'
     check ENCRYPT '^[01]$'
     check LIGHT '^[01]$'
+    check FILESYSTEM '^(ext4|btrfs)$'
+    check HOME_PARTITION '^(/dev/[A-Za-z0-9/_-]+)?$'
     check PARTITION '^(/dev/[A-Za-z0-9/_-]+)?$'
     if [[ ${config[MODE]} == partition && -z ${config[PARTITION]} ]]; then
         fail config "réglage manquant : PARTITION"
@@ -224,6 +237,10 @@ check_system() {
     if [[ ${config[ENCRYPT]} == 1 ]]; then
         command -v cryptsetup >/dev/null || fail tools "outil manquant : cryptsetup"
     fi
+    if [[ ${config[FILESYSTEM]} == btrfs ]]; then
+        command -v mkfs.btrfs >/dev/null && command -v btrfs >/dev/null \
+            || fail tools "outil manquant : btrfs-progs"
+    fi
     [[ -f /usr/share/zoneinfo/${config[TIMEZONE]} ]] || fail config "fuseau horaire inconnu : ${config[TIMEZONE]}"
 
     local disk=${config[DISK]}
@@ -267,6 +284,28 @@ check_system() {
         [[ $(lsblk -no PARTTYPE "$part" | tr 'A-F' 'a-f') != "$ESP_TYPE" ]] \
             || fail partition "$part est la partition EFI"
         [[ $(partition "$(partition_number "$part")") == "$part" ]] || fail partition "numéro de $part illisible"
+    fi
+    check_home "$medium"
+}
+
+# Le /home gardé : une partition ext4 ou xfs, libre, qui ne sera ni effacée
+# ni remplacée par l'installation
+check_home() {
+    local home=${config[HOME_PARTITION]} medium=$1
+    [[ -n $home ]] || return 0
+    [[ -b $home && $(lsblk -dno TYPE "$home") == part ]] || fail home "$home n'est pas une partition"
+    local fstype
+    fstype=$(lsblk -dno FSTYPE "$home")
+    [[ $fstype == ext4 || $fstype == xfs ]] || fail home "$home n'est pas en ext4 ni en xfs ($fstype)"
+    if lsblk -nro MOUNTPOINTS "$home" | grep -q .; then
+        fail mounted "$home est en cours d'utilisation"
+    fi
+    [[ $home != "${config[PARTITION]}" ]] || fail home "$home est la partition remplacée"
+    if [[ ${config[MODE]} == disk ]] && lsblk -nrpo PATH "${config[DISK]}" | grep -qxF "$home"; then
+        fail home "$home est sur le disque effacé"
+    fi
+    if [[ -n $medium ]] && [[ $(readlink -f "$medium") == "$(readlink -f "$home")" ]]; then
+        fail home "$home est la clé live"
     fi
 }
 
@@ -391,15 +430,43 @@ format_disk() {
     if [[ ${config[ENCRYPT]} == 1 ]]; then
         encrypt_root
     fi
-    run mkfs.ext4 -F -q -L nashi-root "$root_device"
     run mkdir -p "$TARGET"
-    run mount "$root_device" "$TARGET"
+    if [[ ${config[FILESYSTEM]} == btrfs ]]; then
+        format_btrfs
+    else
+        run mkfs.ext4 -F -q -L nashi-root "$root_device"
+        run mount "$root_device" "$TARGET"
+    fi
     if [[ -n $shared_esp ]]; then
         run mkdir -p "$TARGET/efi"
         run mount -o fmask=0077,dmask=0077 "$shared_esp" "$TARGET/efi"
     fi
     run mkdir -p "$TARGET/boot"
     run mount -o fmask=0077,dmask=0077 "$boot_part" "$TARGET/boot"
+}
+
+# btrfs : un sous-volume par partie qui vit à son rythme. @ seul reviendra
+# en arrière avec un instantané ; /home, les journaux et le cache restent.
+# Avec un /home gardé, pas de @home.
+readonly BTRFS_OPTIONS=compress=zstd:1,noatime
+btrfs_subvolumes() {
+    printf '%s\n' "@:"
+    [[ -n ${config[HOME_PARTITION]} ]] || printf '%s\n' "@home:home"
+    printf '%s\n' "@log:var/log" "@cache:var/cache"
+}
+format_btrfs() {
+    run mkfs.btrfs -f -q -L nashi-root "$root_device"
+    run mount "$root_device" "$TARGET"
+    local entry
+    while IFS= read -r entry; do
+        run btrfs -q subvolume create "$TARGET/${entry%%:*}"
+    done < <(btrfs_subvolumes)
+    run umount "$TARGET"
+    local name dir
+    while IFS=: read -r name dir; do
+        run mkdir -p "$TARGET/$dir"
+        run mount -o "subvol=$name,$BTRFS_OPTIONS" "$root_device" "$TARGET/$dir"
+    done < <(btrfs_subvolumes)
 }
 
 # LUKS2 : la phrase secrète passe par un tube, jamais par la ligne de
@@ -539,6 +606,7 @@ configure_system() {
     event "step system"
     remove_live_parts
     configure_pacman
+    mount_home
 
     local hostname=${config[HOSTNAME]} locale=${config[LOCALE]}
     local layout=${config[KEYMAP_LAYOUT]} variant=${config[KEYMAP_VARIANT]:-}
@@ -608,12 +676,36 @@ vm.page-cluster = 0"
     in_target systemctl enable ufw.service
 }
 
+# Le /home gardé, maintenant que le live a fini d'écrire et d'effacer dans
+# celui de la copie ; genfstab l'écrit ensuite dans fstab
+mount_home() {
+    local home=${config[HOME_PARTITION]}
+    [[ -n $home ]] || return 0
+    run mount "$home" "$TARGET/home"
+}
+
 create_user() {
     current_step=user
     event "step user"
     local user=${config[USERNAME]}
-    in_target useradd --create-home --groups wheel --shell /bin/bash \
-        --comment "${config[FULLNAME]:-}" "$user"
+    # Un /home gardé peut déjà avoir le dossier de ce compte : il reste tel
+    # quel (sans /etc/skel), et devient à lui s'il appartenait à un autre
+    # numéro d'utilisateur
+    local kept=0
+    [[ -d $TARGET/home/$user ]] && (( ! dry_run )) && kept=1
+    if (( kept )); then
+        in_target useradd --no-create-home --home-dir "/home/$user" --groups wheel \
+            --shell /bin/bash --comment "${config[FULLNAME]:-}" "$user"
+        local uid owner
+        uid=$(arch-chroot "$TARGET" id -u "$user")
+        owner=$(stat -c %u "$TARGET/home/$user")
+        if [[ $owner != "$uid" ]]; then
+            in_target chown -R "$user:$user" "/home/$user"
+        fi
+    else
+        in_target useradd --create-home --groups wheel --shell /bin/bash \
+            --comment "${config[FULLNAME]:-}" "$user"
+    fi
     # Le mot de passe chiffré ne va pas dans le journal
     if (( dry_run )); then
         log "(essai) arch-chroot $TARGET usermod --password *** $user"
@@ -627,12 +719,15 @@ create_user() {
     run chmod 0440 "$TARGET/etc/sudoers.d/10-wheel"
 
     # Clavier de la session (KWin le lit dans kxkbrc)
+    # (dans un /home gardé, le clavier choisi avant reste)
     local home="$TARGET/home/$user"
-    write "$home/.config/kxkbrc" "[Layout]
+    if (( ! kept )) || [[ ! -e $home/.config/kxkbrc ]]; then
+        write "$home/.config/kxkbrc" "[Layout]
 LayoutList=${config[KEYMAP_LAYOUT]}
 VariantList=${config[KEYMAP_VARIANT]:-}
 Use=true"
-    in_target chown -R "$user:$user" "/home/$user/.config"
+        in_target chown -R "$user:$user" "/home/$user/.config"
+    fi
 
     if [[ ${config[AUTOLOGIN]} == 1 ]]; then
         # initial_session : une fois par démarrage ; après une
@@ -736,8 +831,11 @@ root_options() {
         printf 'root=UUID=dummy'
         return 0
     fi
+    # btrfs : la racine est le sous-volume @
+    local flags=""
+    [[ ${config[FILESYSTEM]} == btrfs ]] && flags=" rootflags=subvol=@"
     if [[ ${config[ENCRYPT]} != 1 ]]; then
-        printf 'root=UUID=%s' "$(blkid -s UUID -o value "$root_part")"
+        printf 'root=UUID=%s%s' "$(blkid -s UUID -o value "$root_part")" "$flags"
         return 0
     fi
     local luks hooks
@@ -747,9 +845,9 @@ root_options() {
         for file in /etc/mkinitcpio.conf.d/*.conf; do [[ -f $file ]] && source "$file"; done
         echo " ${HOOKS[*]} "')
     if [[ $hooks == *" sd-encrypt "* ]]; then
-        printf 'rd.luks.name=%s=%s root=/dev/mapper/%s' "$luks" "$CRYPT_NAME" "$CRYPT_NAME"
+        printf 'rd.luks.name=%s=%s root=/dev/mapper/%s%s' "$luks" "$CRYPT_NAME" "$CRYPT_NAME" "$flags"
     else
-        printf 'cryptdevice=UUID=%s:%s root=/dev/mapper/%s' "$luks" "$CRYPT_NAME" "$CRYPT_NAME"
+        printf 'cryptdevice=UUID=%s:%s root=/dev/mapper/%s%s' "$luks" "$CRYPT_NAME" "$CRYPT_NAME" "$flags"
     fi
 }
 

@@ -2,7 +2,7 @@
 # Partitionnement de nashi-install-run à côté d'un autre système, sur des
 # fichiers image (sgdisk sait les lire sans root). Rien n'est monté ni
 # formaté : seule la table de partitions est vérifiée. Puis le crochet de
-# mkinitcpio qui déchiffre la racine, et la version légère.
+# mkinitcpio qui déchiffre la racine, la version légère et btrfs.
 #
 #   tst_install_partitions.sh <nashi-install-run>
 #
@@ -189,6 +189,37 @@ if [[ $got == *"(essai) arch-chroot /mnt/nashi-install pacman -Rns --noconfirm p
     ok "légère : plasma-workspace retiré"
 else
     ko "légère : $got"
+fi
+
+# 8. btrfs : les sous-volumes, montés dans l'ordre (@ d'abord) ; pas de
+#    @home quand un /home est gardé
+btrfs_log() {
+    (
+        # shellcheck source=/dev/null
+        source "$script"
+        trap - EXIT
+        dry_run=1
+        root_device=/dev/vda2
+        config[FILESYSTEM]=btrfs
+        config[HOME_PARTITION]=$1
+        format_btrfs
+    ) 2>&1 | sed -n 's/^nashi-install: (essai) //p' | grep '^mount -o'
+}
+want="mount -o subvol=@,compress=zstd:1,noatime /dev/vda2 /mnt/nashi-install/
+mount -o subvol=@home,compress=zstd:1,noatime /dev/vda2 /mnt/nashi-install/home
+mount -o subvol=@log,compress=zstd:1,noatime /dev/vda2 /mnt/nashi-install/var/log
+mount -o subvol=@cache,compress=zstd:1,noatime /dev/vda2 /mnt/nashi-install/var/cache"
+got=$(btrfs_log "")
+if [[ $got == "$want" ]]; then
+    ok "btrfs : @, @home, @log et @cache montés dans l'ordre"
+else
+    ko "btrfs : $got"
+fi
+got=$(btrfs_log /dev/sdb1)
+if [[ $got != *"@home"* && $got == *"subvol=@,"* ]]; then
+    ok "btrfs : pas de @home quand /home est gardé"
+else
+    ko "btrfs avec /home gardé : $got"
 fi
 
 exit $(( failures > 0 ))

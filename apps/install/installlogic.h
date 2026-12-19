@@ -63,7 +63,8 @@ qint64 largestFree(qint64 diskBytes, const QList<std::pair<qint64, qint64>> &par
 
 // Fichier de réglages de nashi-install-run. Clés : disk, hostname,
 // username, fullName, locale, layout, variant, timezone, autologin, mode
-// (« disk », « free » ou « partition »), partition, encrypt, light ;
+// (« disk », « free » ou « partition »), partition, encrypt, light,
+// filesystem (« ext4 » ou « btrfs »), homePartition (/home gardé) ;
 // `passwordHash` à part. Vide si une valeur contient un saut de ligne.
 QByteArray configText(const QVariantMap &choices, const QString &passwordHash);
 

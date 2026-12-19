@@ -84,8 +84,14 @@ Elle contient les changements d'archnashi (zram, ufw, earlyoom, timers, codecs�
       carte marche avec le pilote libre (nouveau, dans le noyau et Mesa) ; qui veut le
       pilote NVIDIA l'installe lui-même (wiki d'Arch). Écrit dans le README. Pas de
       carte NVIDIA pour essayer : à revoir plus tard si quelqu'un s'en occupe.
-- [ ] **B1.6 · M** **Choix du disque et des partitions** plus fin (garder `/home`,
-      choisir le système de fichiers ? ext4 reste le défaut).
+- [~] **B1.6 [T] · M** **Choix plus fin** : fait le 2026-12-19, à essayer sur le portable.
+      À l'étape disque, « plus de choix… » ouvre : le système de fichiers (ext4 par
+      défaut, ou btrfs avec les sous-volumes `@`, `@home`, `@log`, `@cache`, compressés
+      en zstd, `rootflags=subvol=@`), le **/home à garder** (une partition ext4 ou xfs
+      d'avant, jamais formatée, montée après la copie du live ; le dossier du même
+      compte est repris, sans /etc/skel) et la version légère (B1.3). Testé :
+      `tst_install`, sous-volumes à blanc (`tst_install_partitions.sh`).
+      Reste : l'essayer en btrfs, et avec un /home gardé ; les instantanés (C4).
 - [ ] **B1.7 · S** « Changer d'utilisateur » : greetd n'ouvre pas de seconde session ;
       à revoir avec Nashi Login Manager.
 

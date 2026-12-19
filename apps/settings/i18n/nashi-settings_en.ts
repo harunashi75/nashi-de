@@ -492,32 +492,32 @@
     <message>
         <location filename="../qml/AiriPage.qml" line="30"/>
         <source>Présence</source>
-        <translation type="unfinished"></translation>
+        <translation>Presence</translation>
     </message>
     <message>
         <location filename="../qml/AiriPage.qml" line="31"/>
         <source>Ce qu’Airi remarque et dit dans la ligne : un appareil branché, la batterie, le réseau, un téléchargement fini. Silencieuse ne dit rien ; bavarde salue aussi, remarque qu’il se fait tard et propose une pause.</source>
-        <translation type="unfinished"></translation>
+        <translation>What Airi notices and says in the line: a device plugged in, the battery, the network, a finished download. Silent says nothing; chatty also says hello, notices when it’s getting late and suggests a break.</translation>
     </message>
     <message>
         <location filename="../qml/AiriPage.qml" line="34"/>
         <source>Présence d’Airi</source>
-        <translation type="unfinished"></translation>
+        <translation>Airi’s presence</translation>
     </message>
     <message>
         <location filename="../qml/AiriPage.qml" line="36"/>
         <source>Silencieuse</source>
-        <translation type="unfinished"></translation>
+        <translation>Silent</translation>
     </message>
     <message>
         <location filename="../qml/AiriPage.qml" line="37"/>
         <source>Discrète</source>
-        <translation type="unfinished"></translation>
+        <translation>Discreet</translation>
     </message>
     <message>
         <location filename="../qml/AiriPage.qml" line="38"/>
         <source>Bavarde</source>
-        <translation type="unfinished"></translation>
+        <translation>Chatty</translation>
     </message>
     <message>
         <location filename="../qml/AiriPage.qml" line="47"/>
@@ -1866,133 +1866,133 @@
     <message>
         <location filename="../../../src/linewords.cpp" line="65"/>
         <source>Nouveau tableau</source>
-        <translation type="unfinished"></translation>
+        <translation>New table</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="65"/>
         <source>Nouveau tableau « %1 »</source>
-        <translation type="unfinished"></translation>
+        <translation>New table “%1”</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="67"/>
         <source>Nouvelle page</source>
-        <translation type="unfinished"></translation>
+        <translation>New page</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="67"/>
         <source>Nouvelle page « %1 »</source>
-        <translation type="unfinished"></translation>
+        <translation>New page “%1”</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="70"/>
         <location filename="../../../src/linewords.cpp" line="76"/>
         <source>Ouvrir %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Open %1</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="71"/>
         <source>Fermer %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Close %1</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="72"/>
         <source>Ouvrir le fichier %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Open the file %1</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="73"/>
         <source>Chercher « %1 »</source>
-        <translation type="unfinished"></translation>
+        <translation>Search for “%1”</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="74"/>
         <source>Ouvrir %1 dans le terminal</source>
-        <translation type="unfinished"></translation>
+        <translation>Open %1 in the terminal</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="75"/>
         <source>Arrêter les processus de %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Stop the processes of %1</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="77"/>
         <source>Créer la note « %1 »</source>
-        <translation type="unfinished"></translation>
+        <translation>Create the note “%1”</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="78"/>
         <source>Ajouter le rendez-vous « %1 »</source>
-        <translation type="unfinished"></translation>
+        <translation>Add the appointment “%1”</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="79"/>
         <source>Chercher « %1 » sur le web</source>
-        <translation type="unfinished"></translation>
+        <translation>Search the web for “%1”</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="80"/>
         <source>Volume à %1 %</source>
-        <translation type="unfinished"></translation>
+        <translation>Volume at %1%</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="81"/>
         <source>Luminosité à %1 %</source>
-        <translation type="unfinished"></translation>
+        <translation>Brightness at %1%</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="82"/>
         <source>Agrandir %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Enlarge %1</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="83"/>
         <source>Réduire %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Minimize %1</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="84"/>
         <source>Ramener %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Bring back %1</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="85"/>
         <source>Donner plus de place à %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Give more room to %1</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="86"/>
         <source>Donner moins de place à %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Give less room to %1</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="87"/>
         <source>%1 à gauche</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 on the left</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="88"/>
         <source>%1 à droite</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 on the right</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="89"/>
         <source>Mettre %1 en hibernation</source>
-        <translation type="unfinished"></translation>
+        <translation>Hibernate %1</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="93"/>
         <source>Ouvrir le dossier</source>
-        <translation type="unfinished"></translation>
+        <translation>Open the folder</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="94"/>
         <source>Mettre en pause</source>
-        <translation type="unfinished"></translation>
+        <translation>Pause</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="95"/>
         <source>Reprendre la lecture</source>
-        <translation type="unfinished"></translation>
+        <translation>Resume playback</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="96"/>
@@ -2032,7 +2032,7 @@
     <message>
         <location filename="../../../src/linewords.cpp" line="103"/>
         <source>Désactiver le Wi-Fi</source>
-        <translation type="unfinished"></translation>
+        <translation>Turn Wi-Fi off</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="104"/>
@@ -2042,32 +2042,32 @@
     <message>
         <location filename="../../../src/linewords.cpp" line="105"/>
         <source>Désactiver le Bluetooth</source>
-        <translation type="unfinished"></translation>
+        <translation>Turn Bluetooth off</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="106"/>
         <source>Passer en mode sombre</source>
-        <translation type="unfinished"></translation>
+        <translation>Switch to dark mode</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="107"/>
         <source>Passer en mode clair</source>
-        <translation type="unfinished"></translation>
+        <translation>Switch to light mode</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="108"/>
         <source>Activer le mode calme</source>
-        <translation type="unfinished"></translation>
+        <translation>Turn on calm mode</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="109"/>
         <source>Désactiver le mode calme</source>
-        <translation type="unfinished"></translation>
+        <translation>Turn off calm mode</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="110"/>
         <source>Verrouiller l’écran</source>
-        <translation type="unfinished"></translation>
+        <translation>Lock the screen</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="111"/>
@@ -2077,97 +2077,97 @@
     <message>
         <location filename="../../../src/linewords.cpp" line="112"/>
         <source>Redémarrer</source>
-        <translation type="unfinished"></translation>
+        <translation>Restart</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="113"/>
         <source>Éteindre</source>
-        <translation type="unfinished"></translation>
+        <translation>Shut down</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="114"/>
         <source>Préparer mon espace de travail</source>
-        <translation type="unfinished"></translation>
+        <translation>Prepare my workspace</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="115"/>
         <source>Créer un rappel</source>
-        <translation type="unfinished"></translation>
+        <translation>Create a reminder</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="116"/>
         <source>Voir mes rappels</source>
-        <translation type="unfinished"></translation>
+        <translation>See my reminders</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="117"/>
         <source>Annuler le rappel</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancel the reminder</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="118"/>
         <source>Éjecter la clé</source>
-        <translation type="unfinished"></translation>
+        <translation>Eject the drive</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="119"/>
         <source>Mettre les téléchargements en pause</source>
-        <translation type="unfinished"></translation>
+        <translation>Pause downloads</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="120"/>
         <source>Reprendre les téléchargements</source>
-        <translation type="unfinished"></translation>
+        <translation>Resume downloads</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="121"/>
         <source>Tout fermer</source>
-        <translation type="unfinished"></translation>
+        <translation>Close everything</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="122"/>
         <source>Page précédente</source>
-        <translation type="unfinished"></translation>
+        <translation>Previous page</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="123"/>
         <source>Page suivante</source>
-        <translation type="unfinished"></translation>
+        <translation>Next page</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="124"/>
         <source>Actualiser la page</source>
-        <translation type="unfinished"></translation>
+        <translation>Reload the page</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="125"/>
         <source>Fermer la page</source>
-        <translation type="unfinished"></translation>
+        <translation>Close the page</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="126"/>
         <source>Activer Nashi Spatial</source>
-        <translation type="unfinished"></translation>
+        <translation>Turn Nashi Spatial on</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="127"/>
         <source>Désactiver Nashi Spatial</source>
-        <translation type="unfinished"></translation>
+        <translation>Turn Nashi Spatial off</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="128"/>
         <source>Afficher les applications ensemble</source>
-        <translation type="unfinished"></translation>
+        <translation>Show the applications together</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="129"/>
         <source>Verrouiller la disposition</source>
-        <translation type="unfinished"></translation>
+        <translation>Lock the layout</translation>
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="130"/>
         <source>Déverrouiller la disposition</source>
-        <translation type="unfinished"></translation>
+        <translation>Unlock the layout</translation>
     </message>
 </context>
 <context>
@@ -2279,7 +2279,7 @@
     <message>
         <location filename="../qml/Main.qml" line="89"/>
         <source>Nashi Web : moteur de recherche, connexions, données</source>
-        <translation type="unfinished"></translation>
+        <translation>Nashi Web: search engine, logins, data</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="91"/>
@@ -2429,7 +2429,7 @@
     <message>
         <location filename="../qml/Main.qml" line="107"/>
         <source>Ce dont Nashi se souvient : pause, durée, tout oublier</source>
-        <translation type="unfinished"></translation>
+        <translation>What Nashi remembers: pause, duration, forget everything</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="108"/>
@@ -2498,43 +2498,43 @@
     <message>
         <location filename="../qml/MemoryPage.qml" line="41"/>
         <source>Ce sur quoi tu as travaillé, et quand : activités, fichiers et dossiers, pages web, apps, téléchargements. Ni ce que tu tapes, ni le titre des fenêtres. Tout reste sur cet ordinateur.</source>
-        <translation type="unfinished"></translation>
+        <translation>What you worked on, and when: activities, files and folders, web pages, apps, downloads. Not what you type, not window titles. Everything stays on this computer.</translation>
     </message>
     <message>
         <location filename="../qml/MemoryPage.qml" line="46"/>
         <location filename="../qml/MemoryPage.qml" line="52"/>
         <source>Retenir ce que je fais</source>
-        <translation type="unfinished"></translation>
+        <translation>Remember what I do</translation>
     </message>
     <message>
         <location filename="../qml/MemoryPage.qml" line="48"/>
         <source>En pause : rien n’est retenu, même plus tard. Comme « ne retiens rien » dans la ligne.</source>
-        <translation type="unfinished"></translation>
+        <translation>Paused: nothing is remembered, not even later. Like “don’t remember anything” in the line.</translation>
     </message>
     <message>
         <location filename="../qml/MemoryPage.qml" line="49"/>
         <source>Pour « qu’est-ce que je faisais mardi ? » ou « retrouve le pdf d’hier » dans la ligne.</source>
-        <translation type="unfinished"></translation>
+        <translation>For “what was I doing on Tuesday?” or “find yesterday’s pdf” in the line.</translation>
     </message>
     <message>
         <location filename="../qml/MemoryPage.qml" line="60"/>
         <source>Garder</source>
-        <translation type="unfinished"></translation>
+        <translation>Keep</translation>
     </message>
     <message>
         <location filename="../qml/MemoryPage.qml" line="61"/>
         <source>Ce qui est plus ancien s’oublie de lui-même.</source>
-        <translation type="unfinished"></translation>
+        <translation>Anything older is forgotten on its own.</translation>
     </message>
     <message>
         <location filename="../qml/MemoryPage.qml" line="64"/>
         <source>Durée de la mémoire</source>
-        <translation type="unfinished"></translation>
+        <translation>Memory duration</translation>
     </message>
     <message>
         <location filename="../qml/MemoryPage.qml" line="72"/>
         <source>Ce qui est retenu</source>
-        <translation type="unfinished"></translation>
+        <translation>What is remembered</translation>
     </message>
     <message>
         <location filename="../qml/MemoryPage.qml" line="77"/>
@@ -2544,37 +2544,37 @@
     <message>
         <location filename="../qml/MemoryPage.qml" line="78"/>
         <source>Une chose retenue</source>
-        <translation type="unfinished"></translation>
+        <translation>One thing remembered</translation>
     </message>
     <message>
         <location filename="../qml/MemoryPage.qml" line="79"/>
         <source>%1 choses retenues</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 things remembered</translation>
     </message>
     <message>
         <location filename="../qml/MemoryPage.qml" line="81"/>
         <source>C’est fait : tout est oublié.</source>
-        <translation type="unfinished"></translation>
+        <translation>Done: everything is forgotten.</translation>
     </message>
     <message>
         <location filename="../qml/MemoryPage.qml" line="83"/>
         <source>Depuis le %1. Les fichiers ouverts par les autres apps en font partie.</source>
-        <translation type="unfinished"></translation>
+        <translation>Since %1. Files opened by other apps are included.</translation>
     </message>
     <message>
         <location filename="../qml/MemoryPage.qml" line="84"/>
         <source>Les fichiers ouverts par les autres apps en font partie.</source>
-        <translation type="unfinished"></translation>
+        <translation>Files opened by other apps are included.</translation>
     </message>
     <message>
         <location filename="../qml/MemoryPage.qml" line="87"/>
         <source>Vraiment tout oublier ?</source>
-        <translation type="unfinished"></translation>
+        <translation>Really forget everything?</translation>
     </message>
     <message>
         <location filename="../qml/MemoryPage.qml" line="87"/>
         <source>Tout oublier</source>
-        <translation type="unfinished"></translation>
+        <translation>Forget everything</translation>
     </message>
 </context>
 <context>
@@ -2582,27 +2582,27 @@
     <message>
         <location filename="../memorysettings.cpp" line="37"/>
         <source>Une semaine</source>
-        <translation type="unfinished"></translation>
+        <translation>One week</translation>
     </message>
     <message>
         <location filename="../memorysettings.cpp" line="38"/>
         <source>Un mois</source>
-        <translation type="unfinished"></translation>
+        <translation>One month</translation>
     </message>
     <message>
         <location filename="../memorysettings.cpp" line="39"/>
         <source>Trois mois</source>
-        <translation type="unfinished"></translation>
+        <translation>Three months</translation>
     </message>
     <message>
         <location filename="../memorysettings.cpp" line="40"/>
         <source>Un an</source>
-        <translation type="unfinished"></translation>
+        <translation>One year</translation>
     </message>
     <message>
         <location filename="../memorysettings.cpp" line="84"/>
         <source>Le bureau Nashi ne répond pas : la mémoire vit dans sa session.</source>
-        <translation type="unfinished"></translation>
+        <translation>The Nashi desktop isn’t responding: the memory lives in its session.</translation>
     </message>
 </context>
 <context>
@@ -4632,59 +4632,59 @@ Sent by Nashi Settings</translation>
     <message>
         <location filename="../qml/WebPage.qml" line="28"/>
         <source>Nashi Web, le navigateur de Nashi OS</source>
-        <translation type="unfinished"></translation>
+        <translation>Nashi Web, the Nashi OS browser</translation>
     </message>
     <message>
         <location filename="../qml/WebPage.qml" line="31"/>
         <source>Recherche</source>
-        <translation type="unfinished"></translation>
+        <translation>Search</translation>
     </message>
     <message>
         <location filename="../qml/WebPage.qml" line="35"/>
         <location filename="../qml/WebPage.qml" line="39"/>
         <source>Moteur de recherche</source>
-        <translation type="unfinished"></translation>
+        <translation>Search engine</translation>
     </message>
     <message>
         <location filename="../qml/WebPage.qml" line="36"/>
         <source>Pour ce que tu tapes dans une page, et pour « cherche … sur le web » dans la ligne.</source>
-        <translation type="unfinished"></translation>
+        <translation>For what you type in a page, and for “search … on the web” in the line.</translation>
     </message>
     <message>
         <location filename="../qml/WebPage.qml" line="47"/>
         <source>Vie privée</source>
-        <translation type="unfinished"></translation>
+        <translation>Privacy</translation>
     </message>
     <message>
         <location filename="../qml/WebPage.qml" line="51"/>
         <location filename="../qml/WebPage.qml" line="55"/>
         <source>Garder mes connexions</source>
-        <translation type="unfinished"></translation>
+        <translation>Keep my logins</translation>
     </message>
     <message>
         <location filename="../qml/WebPage.qml" line="52"/>
         <source>Cookies et sessions restent d’une fois sur l’autre. Éteint, Nashi Web oublie tout à sa fermeture ; s’applique à la prochaine ouverture.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cookies and sessions stay from one time to the next. When off, Nashi Web forgets everything when it closes; applies the next time it opens.</translation>
     </message>
     <message>
         <location filename="../qml/WebPage.qml" line="63"/>
         <source>Effacer les données</source>
-        <translation type="unfinished"></translation>
+        <translation>Clear data</translation>
     </message>
     <message>
         <location filename="../qml/WebPage.qml" line="65"/>
         <source>C’est fait : cookies, connexions et cache sont effacés.</source>
-        <translation type="unfinished"></translation>
+        <translation>Done: cookies, logins and cache are cleared.</translation>
     </message>
     <message>
         <location filename="../qml/WebPage.qml" line="66"/>
         <source>Cookies, connexions et cache. Les pages ouvertes de Nashi Web se ferment.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cookies, logins and cache. Open Nashi Web pages will close.</translation>
     </message>
     <message>
         <location filename="../qml/WebPage.qml" line="69"/>
         <source>Effacer</source>
-        <translation type="unfinished"></translation>
+        <translation>Clear</translation>
     </message>
 </context>
 <context>

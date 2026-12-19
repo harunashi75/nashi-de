@@ -1100,82 +1100,82 @@
     <message>
         <location filename="../ui/Companion.qml" line="35"/>
         <source>Encore debout, %1 ?</source>
-        <translation type="unfinished">Still up, %1?</translation>
+        <translation>Still up, %1?</translation>
     </message>
     <message>
         <location filename="../ui/Companion.qml" line="35"/>
         <source>Bonjour, %1 !</source>
-        <translation type="unfinished">Good morning, %1!</translation>
+        <translation>Hello, %1!</translation>
     </message>
     <message>
         <location filename="../ui/Companion.qml" line="36"/>
         <source>Coucou, %1 !</source>
-        <translation type="unfinished">Hi there, %1!</translation>
+        <translation>Hi, %1!</translation>
     </message>
     <message>
         <location filename="../ui/Companion.qml" line="36"/>
         <source>Bonsoir, %1.</source>
-        <translation type="unfinished">Good evening, %1.</translation>
+        <translation>Good evening, %1.</translation>
     </message>
     <message>
         <location filename="../ui/Companion.qml" line="62"/>
         <source>Il se fait tard. Pense à dormir un peu.</source>
-        <translation type="unfinished"></translation>
+        <translation>It’s getting late. Think about getting some sleep.</translation>
     </message>
     <message>
         <location filename="../ui/Companion.qml" line="66"/>
         <source>Et si on soufflait deux minutes ?</source>
-        <translation type="unfinished">How about a two-minute break?</translation>
+        <translation>How about a two-minute break?</translation>
     </message>
     <message>
         <location filename="../ui/Companion.qml" line="83"/>
         <source>%1 est connecté.</source>
-        <translation type="unfinished">%1 is connected.</translation>
+        <translation>%1 is connected.</translation>
     </message>
     <message>
         <location filename="../ui/Companion.qml" line="87"/>
         <source>%1 s’est déconnecté.</source>
-        <translation type="unfinished">%1 disconnected.</translation>
+        <translation>%1 disconnected.</translation>
     </message>
     <message>
         <location filename="../ui/Companion.qml" line="107"/>
         <source>%1 est branché.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 is plugged in.</translation>
     </message>
     <message>
         <location filename="../ui/Companion.qml" line="111"/>
         <source>%1 a été retiré.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 was removed.</translation>
     </message>
     <message>
         <location filename="../ui/Companion.qml" line="125"/>
         <source>Branché. Batterie à %1 %.</source>
-        <translation type="unfinished"></translation>
+        <translation>Plugged in. Battery at %1%.</translation>
     </message>
     <message>
         <location filename="../ui/Companion.qml" line="127"/>
         <source>Sur batterie. Il reste %1 %.</source>
-        <translation type="unfinished"></translation>
+        <translation>On battery. %1% left.</translation>
     </message>
     <message>
         <location filename="../ui/Companion.qml" line="133"/>
         <source>Il ne reste que %1 % de batterie. Tu me branches ?</source>
-        <translation type="unfinished"></translation>
+        <translation>Only %1% battery left. Can you plug me in?</translation>
     </message>
     <message>
         <location filename="../ui/Companion.qml" line="146"/>
         <source>Le réseau est revenu.</source>
-        <translation type="unfinished"></translation>
+        <translation>The network is back.</translation>
     </message>
     <message>
         <location filename="../ui/Companion.qml" line="156"/>
         <source>Je ne vois plus le réseau.</source>
-        <translation type="unfinished">I can’t see the network any more.</translation>
+        <translation>I can’t see the network any more.</translation>
     </message>
     <message>
         <location filename="../ui/Companion.qml" line="164"/>
         <source>« %1 » est téléchargé.</source>
-        <translation type="unfinished">“%1” has finished downloading.</translation>
+        <translation>“%1” has downloaded.</translation>
     </message>
 </context>
 <context>
@@ -2179,12 +2179,12 @@
     <message>
         <location filename="../src/core/memory.cpp" line="582"/>
         <source>Je garde 7, 30, 90 ou 365 jours, pas « %1 ».</source>
-        <translation type="unfinished"></translation>
+        <translation>I keep 7, 30, 90 or 365 days, not “%1”.</translation>
     </message>
     <message>
         <location filename="../src/core/memory.cpp" line="583"/>
         <source>Je garde ce que tu fais pendant %1 jours.</source>
-        <translation type="unfinished"></translation>
+        <translation>I keep what you do for %1 days.</translation>
     </message>
     <message>
         <location filename="../src/core/memory.cpp" line="590"/>
@@ -2811,17 +2811,17 @@
     <message>
         <location filename="../src/desktopcapabilities.cpp" line="136"/>
         <source>La page ne s’ouvre pas.</source>
-        <translation type="unfinished"></translation>
+        <translation>The page won’t open.</translation>
     </message>
     <message>
         <location filename="../src/desktopcapabilities.cpp" line="137"/>
         <source>Nouvelle page</source>
-        <translation type="unfinished"></translation>
+        <translation>New page</translation>
     </message>
     <message>
         <location filename="../src/desktopcapabilities.cpp" line="137"/>
         <source>Nouvelle page « %1 »</source>
-        <translation type="unfinished"></translation>
+        <translation>New page “%1”</translation>
     </message>
     <message>
         <location filename="../src/desktopcapabilities.cpp" line="143"/>
@@ -2903,7 +2903,7 @@
     <message>
         <location filename="../src/desktopcapabilities.cpp" line="413"/>
         <source>Page</source>
-        <translation type="unfinished"></translation>
+        <translation>Page</translation>
     </message>
     <message>
         <location filename="../src/desktopcapabilities.cpp" line="415"/>
@@ -2913,12 +2913,12 @@
     <message>
         <location filename="../src/desktopcapabilities.cpp" line="419"/>
         <source>%1 n’est pas un tableau</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 is not a table</translation>
     </message>
     <message>
         <location filename="../src/desktopcapabilities.cpp" line="421"/>
         <source>%1 est un tableau : excel, pdf ou csv</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 is a table: excel, pdf or csv</translation>
     </message>
     <message>
         <location filename="../src/desktopcapabilities.cpp" line="426"/>
@@ -2968,12 +2968,12 @@
     <message>
         <location filename="../src/desktopcapabilities.cpp" line="453"/>
         <source>%1 n’est pas un tableau.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 is not a table.</translation>
     </message>
     <message>
         <location filename="../src/desktopcapabilities.cpp" line="455"/>
         <source>%1 est un tableau : excel, pdf ou csv.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 is a table: excel, pdf or csv.</translation>
     </message>
     <message>
         <location filename="../src/desktopcapabilities.cpp" line="460"/>
@@ -3013,17 +3013,17 @@
     <message>
         <location filename="../src/desktopcapabilities.cpp" line="534"/>
         <source>Contrôles des applications</source>
-        <translation type="unfinished"></translation>
+        <translation>Application controls</translation>
     </message>
     <message>
         <location filename="../src/desktopcapabilities.cpp" line="554"/>
         <source>Ce réglage n’existe plus.</source>
-        <translation type="unfinished"></translation>
+        <translation>This setting no longer exists.</translation>
     </message>
     <message>
         <location filename="../src/desktopcapabilities.cpp" line="556"/>
         <source>C’est fait.</source>
-        <translation type="unfinished">Done.</translation>
+        <translation>Done.</translation>
     </message>
     <message>
         <location filename="../src/desktopcapabilities.cpp" line="317"/>
@@ -4444,12 +4444,12 @@
     <message>
         <location filename="../src/linewords.cpp" line="67"/>
         <source>Nouvelle page</source>
-        <translation type="unfinished"></translation>
+        <translation>New page</translation>
     </message>
     <message>
         <location filename="../src/linewords.cpp" line="67"/>
         <source>Nouvelle page « %1 »</source>
-        <translation type="unfinished"></translation>
+        <translation>New page “%1”</translation>
     </message>
     <message>
         <location filename="../src/linewords.cpp" line="71"/>
@@ -6710,7 +6710,7 @@
     <message>
         <location filename="../src/core/systemcapabilities.cpp" line="882"/>
         <source>Je ne trouve pas « %1 ».</source>
-        <translation type="unfinished"></translation>
+        <translation>I can’t find “%1”.</translation>
     </message>
     <message>
         <location filename="../src/core/systemcapabilities.cpp" line="1110"/>
@@ -6731,12 +6731,12 @@
     <message>
         <location filename="../src/core/systemcapabilities.cpp" line="1167"/>
         <source>Aucun fichier trouvé pour « %1 » dans %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>No file found for “%1” in %2.</translation>
     </message>
     <message>
         <location filename="../src/core/systemcapabilities.cpp" line="1170"/>
         <source>Voici ce que j’ai trouvé dans %1 :</source>
-        <translation type="unfinished"></translation>
+        <translation>Here is what I found in %1:</translation>
     </message>
     <message>
         <location filename="../src/core/systemcapabilities.cpp" line="1171"/>

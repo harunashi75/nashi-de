@@ -151,3 +151,9 @@ update the catalogs and commit the `.ts` files with your change:
 The CI runs `tools/i18n/check-catalogs.sh`: it fails when a catalog is out of
 date with the code, and lists what is left to translate in the job summary
 (without failing).
+
+`tests/tst_translations` (run by `ctest` and the CI) checks every catalog:
+the same `%1` as the French text, the right number of plural forms for the
+language, no empty text, no text more than three times longer than the
+original. English must stay complete: a new French text needs its English
+translation in the same commit.

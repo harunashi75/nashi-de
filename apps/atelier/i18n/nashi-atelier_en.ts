@@ -6,17 +6,17 @@
     <message>
         <location filename="../pagedocument.cpp" line="166"/>
         <source>Page</source>
-        <translation type="unfinished"></translation>
+        <translation>Page</translation>
     </message>
     <message>
         <location filename="../pagedocument.cpp" line="433"/>
         <source>%1 (original)</source>
-        <translation type="unfinished">%1 (original)</translation>
+        <translation>%1 (original)</translation>
     </message>
     <message>
         <location filename="../pagedocument.cpp" line="478"/>
         <source>La page est encore vide.</source>
-        <translation type="unfinished"></translation>
+        <translation>The page is still empty.</translation>
     </message>
 </context>
 <context>
@@ -24,97 +24,97 @@
     <message>
         <location filename="../qml/PageWindow.qml" line="42"/>
         <source>%1 créé à côté</source>
-        <translation type="unfinished">%1 created alongside</translation>
+        <translation>%1 created next to it</translation>
     </message>
     <message>
         <location filename="../qml/PageWindow.qml" line="54"/>
         <source>Export en cours…</source>
-        <translation type="unfinished">Exporting…</translation>
+        <translation>Exporting…</translation>
     </message>
     <message>
         <location filename="../qml/PageWindow.qml" line="58"/>
         <source>Rien à annuler.</source>
-        <translation type="unfinished">Nothing to undo.</translation>
+        <translation>Nothing to undo.</translation>
     </message>
     <message>
         <location filename="../qml/PageWindow.qml" line="95"/>
         <source>gardé</source>
-        <translation type="unfinished">saved</translation>
+        <translation>saved</translation>
     </message>
     <message>
         <location filename="../qml/PageWindow.qml" line="97"/>
         <source>a plus que du texte : lecture seule</source>
-        <translation type="unfinished"></translation>
+        <translation>has more than text: read only</translation>
     </message>
     <message>
         <location filename="../qml/PageWindow.qml" line="101"/>
         <source>non enregistré</source>
-        <translation type="unfinished">not saved</translation>
+        <translation>not saved</translation>
     </message>
     <message>
         <location filename="../qml/PageWindow.qml" line="103"/>
         <source>modifié ailleurs : rouvre-la</source>
-        <translation type="unfinished"></translation>
+        <translation>changed elsewhere: reopen it</translation>
     </message>
     <message>
         <location filename="../qml/PageWindow.qml" line="105"/>
         <source>nouvelle</source>
-        <translation type="unfinished"></translation>
+        <translation>new</translation>
     </message>
     <message>
         <location filename="../qml/PageWindow.qml" line="117"/>
         <source>Cette page ne se lit pas.</source>
-        <translation type="unfinished"></translation>
+        <translation>This page can’t be read.</translation>
     </message>
     <message>
         <location filename="../qml/PageWindow.qml" line="169"/>
         <source>Page</source>
-        <translation type="unfinished"></translation>
+        <translation>Page</translation>
     </message>
     <message>
         <location filename="../qml/PageWindow.qml" line="188"/>
         <source>Un titre</source>
-        <translation type="unfinished"></translation>
+        <translation>A title</translation>
     </message>
     <message>
         <location filename="../qml/PageWindow.qml" line="199"/>
         <source>Écris…</source>
-        <translation type="unfinished"></translation>
+        <translation>Write…</translation>
     </message>
     <message>
         <location filename="../qml/PageWindow.qml" line="218"/>
         <source>titre</source>
-        <translation type="unfinished"></translation>
+        <translation>title</translation>
     </message>
     <message>
         <location filename="../qml/PageWindow.qml" line="218"/>
         <source>texte</source>
-        <translation type="unfinished"></translation>
+        <translation>text</translation>
     </message>
     <message>
         <location filename="../qml/PageWindow.qml" line="218"/>
         <source>gras</source>
-        <translation type="unfinished"></translation>
+        <translation>bold</translation>
     </message>
     <message>
         <location filename="../qml/PageWindow.qml" line="218"/>
         <source>italique</source>
-        <translation type="unfinished"></translation>
+        <translation>italic</translation>
     </message>
     <message>
         <location filename="../qml/PageWindow.qml" line="218"/>
         <source>liste</source>
-        <translation type="unfinished"></translation>
+        <translation>list</translation>
     </message>
     <message>
         <location filename="../qml/PageWindow.qml" line="244"/>
         <source>1 mot</source>
-        <translation type="unfinished"></translation>
+        <translation>1 word</translation>
     </message>
     <message>
         <location filename="../qml/PageWindow.qml" line="244"/>
         <source>%1 mots</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 words</translation>
     </message>
 </context>
 <context>
@@ -122,13 +122,13 @@
     <message>
         <location filename="../exportcopy.cpp" line="20"/>
         <source>Il faut LibreOffice pour exporter.</source>
-        <translation type="unfinished">Exporting needs LibreOffice.</translation>
+        <translation>LibreOffice is needed to export.</translation>
     </message>
     <message>
         <location filename="../exportcopy.cpp" line="40"/>
         <location filename="../exportcopy.cpp" line="44"/>
         <source>L’export a échoué.</source>
-        <translation type="unfinished">The export failed.</translation>
+        <translation>The export failed.</translation>
     </message>
 </context>
 <context>
@@ -334,38 +334,38 @@
     <message>
         <location filename="../main.cpp" line="27"/>
         <source>Atelier</source>
-        <translation type="unfinished"></translation>
+        <translation>Atelier</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="30"/>
         <source>Atelier de Nashi : pages et tableaux</source>
-        <translation type="unfinished"></translation>
+        <translation>Nashi’s Atelier: pages and tables</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="33"/>
         <source>Les pages (.odt) et tableaux (.ods) à ouvrir.</source>
-        <translation type="unfinished"></translation>
+        <translation>The pages (.odt) and tables (.ods) to open.</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="34"/>
         <source>[fichiers…]</source>
-        <translation type="unfinished"></translation>
+        <translation>[files…]</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="36"/>
         <source>Ouvrir un tableau neuf de ce nom.</source>
-        <translation type="unfinished"></translation>
+        <translation>Open a new table with this name.</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="37"/>
         <location filename="../main.cpp" line="41"/>
         <source>nom</source>
-        <translation type="unfinished">name</translation>
+        <translation>name</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="40"/>
         <source>Ouvrir une page neuve de ce nom.</source>
-        <translation type="unfinished"></translation>
+        <translation>Open a new page with this name.</translation>
     </message>
 </context>
 </TS>

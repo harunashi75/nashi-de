@@ -182,12 +182,16 @@ Base : `design/nashi-os-multilangues.pdf`, corrigé après la lecture du code.
       (`INPUT_METHOD`, `tst_install`, `tst_install_partitions.sh`). fcitx5 et ses méthodes
       sont dans l'ISO pour tous (≈ 100 Mo installés), activables dans Réglages › Clavier.
       Reste à essayer sur le portable, avec l'ISO reconstruite.
-- [ ] **B5.10 · M** **Tests** : traductions manquantes, `%1` cohérents, pluriels, textes
-      longs, repli sur l'anglais, hors ligne (dans Qt Test et la CI).
-- [ ] **B5.12 · M** **Catalogues anglais en retard** : 173 chaînes non traduites
-      (Réglages 97, bureau 34, Atelier 31, Lecteur 11). Les catalogues sont à jour et la
-      CI le vérifie (B5.3) ; reste à traduire (`tools/i18n/check-catalogs.sh` les liste).
-- [ ] **B5.11 · S** Retirer « Nashi Pulse » de la liste du PDF (il n'existe plus).
+- [x] **B5.10 · M** **Tests** (2026-12-19) : `tests/tst_translations.cpp`, dans ctest donc
+      dans la CI. Chaque catalogue garde les `%1` du français, le bon nombre de formes de
+      pluriel pour sa langue, aucun texte vide ni trois fois plus long que l'original
+      (au-delà du double : signalé) ; l'anglais est complet ; une langue sans catalogue
+      retombe sur l'anglais ; les pluriels suivent la règle de chaque langue (0 au
+      singulier en français) ; les catalogues sont dans les binaires (hors ligne).
+- [x] **B5.12 · M** **Catalogues anglais en retard** (2026-12-19) : les 167 chaînes
+      restantes traduites (Réglages, bureau, Atelier, Lecteur) ; B5.10 garde l'anglais complet.
+- [x] **B5.11 · S** Retirer « Nashi Pulse » de la liste du PDF (2026-12-19, copie locale
+      dans design/, non publiée).
 
 ### B6. Fiabilité avant d'ouvrir au public
 

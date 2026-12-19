@@ -237,32 +237,32 @@
     <message>
         <location filename="../qml/FilmWindow.qml" line="658"/>
         <source>Lecture</source>
-        <translation type="unfinished"></translation>
+        <translation>Playback</translation>
     </message>
     <message>
         <location filename="../qml/FilmWindow.qml" line="664"/>
         <source>Position</source>
-        <translation type="unfinished"></translation>
+        <translation>Position</translation>
     </message>
     <message>
         <location filename="../qml/FilmWindow.qml" line="672"/>
         <source>saut</source>
-        <translation type="unfinished"></translation>
+        <translation>skip</translation>
     </message>
     <message>
         <location filename="../qml/FilmWindow.qml" line="673"/>
         <source>encore %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 left</translation>
     </message>
     <message>
         <location filename="../qml/FilmWindow.qml" line="675"/>
         <source>− 10 s</source>
-        <translation type="unfinished">− 10 s</translation>
+        <translation>− 10 s</translation>
     </message>
     <message>
         <location filename="../qml/FilmWindow.qml" line="676"/>
         <source>+ 10 s</source>
-        <translation type="unfinished">+ 10 s</translation>
+        <translation>+ 10 s</translation>
     </message>
     <message>
         <location filename="../qml/FilmWindow.qml" line="723"/>
@@ -948,27 +948,27 @@ Drop files here or add some.</translation>
         <location filename="../qml/PageWindow.qml" line="273"/>
         <location filename="../qml/PageWindow.qml" line="279"/>
         <source>Page</source>
-        <translation type="unfinished"></translation>
+        <translation>Page</translation>
     </message>
     <message>
         <location filename="../qml/PageWindow.qml" line="281"/>
         <source>%1 sur %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 of %2</translation>
     </message>
     <message>
         <location filename="../qml/PageWindow.qml" line="287"/>
         <source>tourner</source>
-        <translation type="unfinished"></translation>
+        <translation>rotate</translation>
     </message>
     <message>
         <location filename="../qml/PageWindow.qml" line="290"/>
         <source>précédente</source>
-        <translation type="unfinished"></translation>
+        <translation>previous</translation>
     </message>
     <message>
         <location filename="../qml/PageWindow.qml" line="291"/>
         <source>suivante</source>
-        <translation type="unfinished"></translation>
+        <translation>next</translation>
     </message>
     <message>
         <location filename="../qml/PageWindow.qml" line="376"/>

@@ -620,3 +620,14 @@ add_executable(tst_language tst_language.cpp)
 target_link_libraries(tst_language PRIVATE nashi-core nashi-kit Qt6::Quick Qt6::DBus Qt6::Test)
 add_test(NAME language COMMAND dbus-run-session -- $<TARGET_FILE:tst_language>)
 set_tests_properties(language PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LANG=fr_FR.UTF-8")
+
+# Les traductions : %1 et pluriels de chaque catalogue, anglais complet,
+# repli sur l'anglais, catalogues dans le programme (sans bus de session)
+add_executable(tst_translations tst_translations.cpp)
+target_link_libraries(tst_translations PRIVATE nashi-kit Qt6::Test)
+target_compile_definitions(tst_translations PRIVATE NASHI_SOURCE_DIR="${PROJECT_SOURCE_DIR}"
+    NASHI_BINARY_DIR="${PROJECT_BINARY_DIR}")
+add_dependencies(tst_translations nashi-desktop)
+add_test(NAME translations COMMAND tst_translations)
+set_tests_properties(translations PROPERTIES ENVIRONMENT
+    "DBUS_SESSION_BUS_ADDRESS=unix:path=/dev/null;XDG_CONFIG_HOME=${CMAKE_CURRENT_BINARY_DIR}/translations-config")

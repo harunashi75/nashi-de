@@ -6,6 +6,11 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **English is complete, and stays so.** The last 167 untranslated texts
+  (Settings, desktop, Atelier, Reader) are in English, and a new test checks
+  every catalog: placeholders kept, plural forms right for each language,
+  nothing empty or far too long, English complete, fallback to English.
+
 - **Every language from the first screen.** Choosing a language on the
   installer's first page switches the whole live session to it. Chinese,
   Japanese and Korean text displays everywhere (`noto-fonts-cjk`), terminal

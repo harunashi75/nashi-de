@@ -104,6 +104,11 @@ void Nashi::reloadTranslations(QCoreApplication &app, const QString &catalog)
     install(app, catalog);
 }
 
+void Nashi::ignoreLanguageChanges(QCoreApplication &app)
+{
+    delete app.findChild<Follower *>(QString(), Qt::FindDirectChildrenOnly);
+}
+
 void Nashi::retranslate()
 {
     // Chaque fenêtre QML connaît son moteur ; une fenêtre sans moteur

@@ -253,7 +253,8 @@ private slots:
                                   "PARTITION=\n"
                                   "ENCRYPT=0\n"
                                   "LIGHT=0\n"
-                                  "HOME_PARTITION=\n"));
+                                  "HOME_PARTITION=\n"
+                                  "INPUT_METHOD=\n"));
         // Le mot de passe en clair n'est jamais écrit
         QVERIFY(!text.contains("secret"));
 
@@ -270,9 +271,23 @@ private slots:
         // La phrase secrète passe par l'entrée standard, jamais par ce fichier
         QVERIFY(!shared.contains("tres secrete"));
 
+        // Japonais : fcitx5 avec Mozc
+        choices.insert(u"locale"_s, u"ja_JP.UTF-8"_s);
+        QVERIFY(InstallLogic::configText(choices, u"$y$hash"_s).endsWith("INPUT_METHOD=mozc\n"));
+
         // Une ligne de plus glissée dans un nom : refusé
         choices.insert(u"fullName"_s, u"Haru\nDISK=/dev/sda"_s);
         QVERIFY(InstallLogic::configText(choices, u"$y$hash"_s).isEmpty());
+    }
+
+    void inputMethods()
+    {
+        QCOMPARE(InstallLogic::inputMethodFor(u"ja_JP.UTF-8"_s), u"mozc"_s);
+        QCOMPARE(InstallLogic::inputMethodFor(u"ko_KR.UTF-8"_s), u"hangul"_s);
+        QCOMPARE(InstallLogic::inputMethodFor(u"zh_CN.UTF-8"_s), u"pinyin"_s);
+        QCOMPARE(InstallLogic::inputMethodFor(u"zh_TW.UTF-8"_s), u"chewing"_s);
+        QCOMPARE(InstallLogic::inputMethodFor(u"fr_CA.UTF-8"_s), QString());
+        QCOMPARE(InstallLogic::inputMethodFor(QString()), QString());
     }
 
     void events()

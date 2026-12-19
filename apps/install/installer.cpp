@@ -3,6 +3,7 @@
 #include "installlogic.h"
 #include "services/passwordhash.h"
 #include "services/xkbregistry.h"
+#include "language.h"
 #include "translations.h"
 
 #include <QCoreApplication>
@@ -137,6 +138,21 @@ void Installer::setLanguage(const QString &locale)
     if (QQmlEngine *engine = qmlEngine(this))
         engine->retranslate();
     emit languageChanged();
+    // Dans le live, tout Nashi passe dans cette langue dès maintenant
+    // (bureau, Airi, Réglages) ; une langue sans catalogue : l'anglais
+    if (QFileInfo::exists(u"/run/archiso"_s))
+        followInLive(locale);
+}
+
+void Installer::followInLive(const QString &locale)
+{
+    const QString code = QLocale::languageToCode(QLocale(localeName(locale)).language(), QLocale::ISO639Part1);
+    const QString language = Nashi::interfaceLanguages().contains(code) ? code : QString();
+    if (language == Nashi::interfaceLanguage())
+        return;
+    // Par Nashi Core, qui l'annonce aux autres programmes ; l'installateur
+    // ne suit pas l'annonce (main.cpp) : il garde sa locale (fr_CA)
+    Nashi::setLanguage(language);
 }
 
 QString Installer::layoutForLanguage(const QString &locale) const

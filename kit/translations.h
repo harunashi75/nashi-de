@@ -27,6 +27,10 @@ void loadTranslations(QCoreApplication &app, const QString &catalog);
 // retranslate().
 void reloadTranslations(QCoreApplication &app, const QString &catalog);
 
+// Ne plus suivre la langue annoncée par Nashi Core : pour un programme qui
+// choisit la sienne (nashi-install)
+void ignoreLanguageChanges(QCoreApplication &app);
+
 // Retraduit le QML de toutes les fenêtres ouvertes
 void retranslate();
 

@@ -191,4 +191,31 @@ else
     ko "légère : $got"
 fi
 
+# 8. Japonais : fcitx5 lancé par KWin, Mozc après la disposition du clavier
+input_method() {
+    (
+        # shellcheck source=/dev/null
+        source "$script"
+        trap - EXIT
+        dry_run=1
+        config[INPUT_METHOD]=$1
+        config[KEYMAP_LAYOUT]=jp
+        config[KEYMAP_VARIANT]=
+        configure_input_method haru 0
+    ) 2>&1
+}
+got=$(input_method mozc)
+if [[ $got == *"kwriteconfig6 --file /home/haru/.config/kwinrc --group Wayland --key InputMethod /usr/share/applications/org.fcitx.Fcitx5.desktop"* \
+      && $got == *"écrire /mnt/nashi-install/home/haru/.config/fcitx5/profile"* ]]; then
+    ok "saisie : fcitx5 et Mozc"
+else
+    ko "saisie : $got"
+fi
+got=$(input_method "")
+if [[ -z $got ]]; then
+    ok "saisie : rien hors japonais, chinois, coréen"
+else
+    ko "saisie sans méthode : $got"
+fi
+
 exit $(( failures > 0 ))

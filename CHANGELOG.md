@@ -6,6 +6,13 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Every language from the first screen.** Choosing a language on the
+  installer's first page switches the whole live session to it. Chinese,
+  Japanese and Korean text displays everywhere (`noto-fonts-cjk`), terminal
+  prompt symbols have a fallback font, and installing in Japanese, Chinese
+  or Korean sets up typing in that language (fcitx5 with Mozc, pinyin,
+  chewing or hangul).
+
 - **Airi's whole vocabulary is per language.** Everything she understood
   only through French and English patterns (activities, notes, the object
   under your eyes, Nashi Spatial, conversation…) is now in the lexicons, so

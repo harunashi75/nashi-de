@@ -83,10 +83,12 @@ Qt Test, fourni par `qt6-base`.
 | `cups` (service démarré) | pas d'imprimantes ; `lp` et `lpstat` pour imprimer depuis le Lecteur |
 | `kio-extras` | pas de partages SMB ni SFTP ni de vignettes d’images dans Lieux (corbeille et fichiers locaux viennent de `kio`) |
 | `kwallet-pam` | KWallet n'est pas déverrouillé à la connexion |
-| `fcitx5` ou `ibus` | pas de méthode de saisie |
+| `fcitx5` ou `ibus` | pas de méthode de saisie ; Nashi OS installe fcitx5 avec Mozc, pinyin, chewing et hangul, activé par l'installateur pour le japonais, le chinois et le coréen |
 | `iio-sensor-proxy` | pas de rotation automatique (tiré par KWin) |
 | `qt6-multimedia-ffmpeg` | le Lecteur ne lit aucun film |
 | `ttf-ubuntu-font-family` | police de remplacement à la place d'Ubuntu et Ubuntu Mono |
+| `noto-fonts-cjk` | chinois, japonais et coréen en carrés vides (Nashi OS l'installe toujours, ≈ 300 Mo) |
+| `ttf-nerd-fonts-symbols-mono` | symboles des invites (starship, powerline) en carrés dans Nashi Terminal |
 
 Le curseur Bibata Modern Classic, les décorations Aurorae, les schémas de
 couleurs, le style Qt et le thème d'icônes Nashi sont installés par Nashi.

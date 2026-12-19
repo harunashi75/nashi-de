@@ -68,6 +68,10 @@ qint64 largestFree(qint64 diskBytes, const QList<std::pair<qint64, qint64>> &par
 // `passwordHash` à part. Vide si une valeur contient un saut de ligne.
 QByteArray configText(const QVariantMap &choices, const QString &passwordHash);
 
+// La méthode de saisie d'une langue (« ja_JP.UTF-8 » → « mozc ») : fcitx5
+// pour le japonais, le chinois et le coréen ; vide pour les autres
+QString inputMethodFor(const QString &locale);
+
 // Une ligne de nashi-install-run
 struct Event {
     enum Type { Unknown, Step, Progress, Error, Done };

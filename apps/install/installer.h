@@ -81,6 +81,9 @@ signals:
     void stateChanged();
 
 private:
+    // Dans le live : la langue de Nashi suit celle choisie ici
+    void followInLive(const QString &locale);
+
     void readOutput();
     void fail(const QString &code, const QString &detail = {});
 

@@ -281,6 +281,22 @@ QSet<QString> passwdNames(const QByteArray &passwd)
     return names;
 }
 
+QString inputMethodFor(const QString &locale)
+{
+    const QString name = locale.section(u'.', 0, 0);
+    const QString language = name.section(u'_', 0, 0);
+    if (language == "ja"_L1)
+        return u"mozc"_s;
+    if (language == "ko"_L1)
+        return u"hangul"_s;
+    if (language == "zh"_L1) {
+        // Taïwan et Hong Kong écrivent en zhuyin (chewing), le reste en pinyin
+        const QString territory = name.section(u'_', 1);
+        return territory == "TW"_L1 || territory == "HK"_L1 ? u"chewing"_s : u"pinyin"_s;
+    }
+    return {};
+}
+
 QByteArray configText(const QVariantMap &choices, const QString &passwordHash)
 {
     const std::pair<const char *, QString> lines[] = {
@@ -299,6 +315,7 @@ QByteArray configText(const QVariantMap &choices, const QString &passwordHash)
         { "ENCRYPT", choices.value(u"encrypt"_s).toBool() ? u"1"_s : u"0"_s },
         { "LIGHT", choices.value(u"light"_s).toBool() ? u"1"_s : u"0"_s },
         { "HOME_PARTITION", choices.value(u"homePartition"_s).toString() },
+        { "INPUT_METHOD", inputMethodFor(choices.value(u"locale"_s).toString()) },
     };
 
     QByteArray text;

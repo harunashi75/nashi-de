@@ -47,6 +47,8 @@
 #   PARTITION=/dev/nvme0n1p5   avec MODE=partition : celle à remplacer
 #   ENCRYPT=0                  1 : chiffrer (phrase secrète sur l'entrée)
 #   LIGHT=0                    1 : sans plasma-workspace
+#   INPUT_METHOD=              mozc, pinyin, chewing, hangul : fcitx5 avec
+#                              cette méthode (japonais, chinois, coréen)
 #   HOME_PARTITION=            /dev/sdb1 : /home gardé (vide : dans la racine)
 #
 # Sortie, une ligne par évènement, lue par nashi-install :
@@ -141,7 +143,7 @@ trap cleanup EXIT
 
 declare -A config=()
 readonly -a required=(DISK HOSTNAME USERNAME PASSWORD_HASH LOCALE KEYMAP_LAYOUT TIMEZONE AUTOLOGIN)
-readonly -a optional=(FULLNAME KEYMAP_VARIANT MODE PARTITION ENCRYPT LIGHT HOME_PARTITION)
+readonly -a optional=(FULLNAME KEYMAP_VARIANT MODE PARTITION ENCRYPT LIGHT HOME_PARTITION INPUT_METHOD)
 
 read_config() {
     local file=$1 line key value
@@ -178,6 +180,8 @@ read_config() {
     config[LIGHT]=${config[LIGHT]:-0}
     config[HOME_PARTITION]=${config[HOME_PARTITION]:-}
     config[PARTITION]=${config[PARTITION]:-}
+    config[INPUT_METHOD]=${config[INPUT_METHOD]:-}
+    check INPUT_METHOD '^(mozc|pinyin|chewing|hangul)?$'
     check MODE '^(disk|free|partition)$'
     check ENCRYPT '^[01]$'
     check LIGHT '^[01]$'
@@ -691,6 +695,8 @@ Use=true"
         in_target chown -R "$user:$user" "/home/$user/.config"
     fi
 
+    configure_input_method "$user" "$kept"
+
     if [[ ${config[AUTOLOGIN]} == 1 ]]; then
         # initial_session : une fois par démarrage ; après une
         # déconnexion, l'écran de connexion revient
@@ -708,6 +714,40 @@ user = \"greeter\"
 command = \"/usr/bin/startnashi\"
 user = \"$user\""
     fi
+}
+
+# Japonais, chinois, coréen : fcitx5 lancé par KWin (comme Réglages ›
+# Clavier › Méthode de saisie), avec la méthode de la langue après la
+# disposition du clavier. Un /home gardé garde ses réglages.
+configure_input_method() {
+    local user=$1 kept=$2 method=${config[INPUT_METHOD]:-}
+    [[ -n $method ]] || return 0
+    local home="$TARGET/home/$user"
+    local keyboard=keyboard-${config[KEYMAP_LAYOUT]}
+    [[ -n ${config[KEYMAP_VARIANT]:-} ]] && keyboard+=-${config[KEYMAP_VARIANT]}
+
+    if (( ! kept )) || [[ ! -e $home/.config/kwinrc ]] || ! grep -q '^InputMethod' "$home/.config/kwinrc"; then
+        in_target kwriteconfig6 --file "/home/$user/.config/kwinrc" --group Wayland \
+            --key InputMethod /usr/share/applications/org.fcitx.Fcitx5.desktop
+    fi
+    if (( ! kept )) || [[ ! -e $home/.config/fcitx5/profile ]]; then
+        write "$home/.config/fcitx5/profile" "[Groups/0]
+Name=Default
+Default Layout=${config[KEYMAP_LAYOUT]}
+DefaultIM=$method
+
+[Groups/0/Items/0]
+Name=$keyboard
+Layout=
+
+[Groups/0/Items/1]
+Name=$method
+Layout=
+
+[GroupOrder]
+0=Default"
+    fi
+    in_target chown -R "$user:$user" "/home/$user/.config"
 }
 
 install_boot() {

@@ -12,42 +12,42 @@
 <context>
     <name>Installer</name>
     <message>
-        <location filename="../installer.cpp" line="169"/>
+        <location filename="../installer.cpp" line="185"/>
         <source>Par défaut</source>
         <translation>Default</translation>
     </message>
     <message>
-        <location filename="../installer.cpp" line="217"/>
+        <location filename="../installer.cpp" line="233"/>
         <source>32 caractères au plus.</source>
         <translation>32 characters at most.</translation>
     </message>
     <message>
-        <location filename="../installer.cpp" line="215"/>
+        <location filename="../installer.cpp" line="231"/>
         <source>Choisis un nom d’utilisateur.</source>
         <translation>Choose a username.</translation>
     </message>
     <message>
-        <location filename="../installer.cpp" line="219"/>
+        <location filename="../installer.cpp" line="235"/>
         <source>Commence par une lettre minuscule.</source>
         <translation>Start with a lowercase letter.</translation>
     </message>
     <message>
-        <location filename="../installer.cpp" line="221"/>
+        <location filename="../installer.cpp" line="237"/>
         <source>Lettres minuscules sans accent, chiffres, « - » et « _ » seulement.</source>
         <translation>Only unaccented lowercase letters, digits, “-” and “_”.</translation>
     </message>
     <message>
-        <location filename="../installer.cpp" line="223"/>
+        <location filename="../installer.cpp" line="239"/>
         <source>Ce nom est réservé par le système.</source>
         <translation>This name is reserved by the system.</translation>
     </message>
     <message>
-        <location filename="../installer.cpp" line="231"/>
+        <location filename="../installer.cpp" line="247"/>
         <source>Choisis un nom pour l’ordinateur.</source>
         <translation>Choose a name for the computer.</translation>
     </message>
     <message>
-        <location filename="../installer.cpp" line="233"/>
+        <location filename="../installer.cpp" line="249"/>
         <source>Lettres minuscules sans accent, chiffres et « - » seulement, sans « - » au début ni à la fin.</source>
         <translation>Only unaccented lowercase letters, digits and “-”, with no “-” at the start or end.</translation>
     </message>

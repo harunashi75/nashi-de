@@ -130,7 +130,7 @@ de contrôle. Repris dans Nashi :
 | GStreamer + codecs (`gst-libav`, `gst-plugin-va`…) | ISO |
 | `fwupd`, `power-profiles-daemon`, portails GTK, `fastfetch` | ISO |
 | Hunspell en/fr, `7zip`, `unrar`, `fuse3`, `bash-completion` | ISO |
-| Polices (`ttf-dejavu`, `ttf-liberation`) | ISO ; `noto-fonts` déjà là ; CJK et Nerd Font : au chantier multilingue |
+| Polices (`ttf-dejavu`, `ttf-liberation`) | ISO ; `noto-fonts` déjà là ; `noto-fonts-cjk` et `ttf-nerd-fonts-symbols-mono` ajoutés (B5.8) ; `noto-fonts-extra` non repris (graisses en plus, pas de langues) |
 | `paccache.timer` | activé à l'installation |
 | `reflector.timer` | **non repris** : il réécrit la liste de miroirs, à configurer avec soin |
 | `ufw` + `earlyoom` | ISO ; `ufw` activé (entrant refusé), `earlyoom` activé |

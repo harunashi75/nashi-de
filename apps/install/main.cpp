@@ -19,6 +19,9 @@ int main(int argc, char *argv[])
     app.setWindowIcon(QIcon(QStringLiteral(":/nashi/icons/org.nashi.Install.svg")));
     QQuickStyle::setStyle(QStringLiteral("Basic"));
     Nashi::loadTranslations(app, QStringLiteral("nashi-install"));
+    // Sa langue est celle choisie sur sa première page (Installer::setLanguage),
+    // qu'il annonce lui-même au reste du live
+    Nashi::ignoreLanguageChanges(app);
 
     QQmlApplicationEngine engine;
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app,

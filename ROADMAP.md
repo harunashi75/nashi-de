@@ -169,9 +169,19 @@ Base : `design/nashi-os-multilangues.pdf`, corrigé après la lecture du code.
       Essai par un locuteur d'une autre langue : avec chaque langue de B5.7.
 - [ ] **B5.7 · L** **Langues** du palier 1 : espagnol, allemand, italien, portugais,
       puis japonais, chinois… (14 visées, 5 ou 6 d'abord). Relecture humaine à chaque fois.
-- [ ] **B5.8 · M** **Polices** : `noto-fonts-cjk` (≈ 100 Mo), `noto-fonts-extra`, Nerd Font.
-- [ ] **B5.9 · M** **Installateur** : la langue dès le démarrage du live, polices et
-      méthodes de saisie installées selon la langue, préférences transmises.
+- [x] **B5.8 · M** **Polices** (2026-12-19) : `noto-fonts-cjk` dans l'ISO et toujours
+      gardé (+189 Mo d'ISO, +300 Mo installé, comme Fedora et Ubuntu : un nom japonais
+      s'affiche quelle que soit la langue) ; `ttf-nerd-fonts-symbols-mono` en repli pour les
+      invites du terminal ; `noto-fonts-extra` non repris (graisses en plus, pas de langues).
+- [x] **B5.9 · M** **Installateur** (2026-12-19) : le live s'ouvre sur l'installateur, dont la
+      première page est la langue ; la choisir passe **tout le live** dans cette langue
+      (langue de Nashi par Core, B5.4 ; l'anglais si Nashi n'a pas de catalogue).
+      L'installé reçoit la langue (`locale.conf`), le clavier (`kxkbrc`, console, X11) et,
+      pour le japonais, le chinois et le coréen, **fcitx5** lancé par KWin avec Mozc,
+      pinyin, chewing (zh_TW, zh_HK) ou hangul après la disposition du clavier
+      (`INPUT_METHOD`, `tst_install`, `tst_install_partitions.sh`). fcitx5 et ses méthodes
+      sont dans l'ISO pour tous (≈ 100 Mo installés), activables dans Réglages › Clavier.
+      Reste à essayer sur le portable, avec l'ISO reconstruite.
 - [ ] **B5.10 · M** **Tests** : traductions manquantes, `%1` cohérents, pluriels, textes
       longs, repli sur l'anglais, hors ligne (dans Qt Test et la CI).
 - [ ] **B5.12 · M** **Catalogues anglais en retard** : 173 chaînes non traduites

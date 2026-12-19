@@ -127,6 +127,13 @@ private slots:
         QVERIFY(followed.wait(3000));
         QCOMPARE(window->property("place").toString(), u"Bureau"_s);
         QCOMPARE(QLocale().language(), QLocale::French);
+
+        // Un programme qui garde sa langue (nashi-install) n'écoute plus
+        Nashi::ignoreLanguageChanges(*QCoreApplication::instance());
+        QVERIFY(Nashi::setLanguage(u"en"_s));
+        QVERIFY(!followed.wait(500));
+        QCOMPARE(window->property("place").toString(), u"Bureau"_s);
+        QCOMPARE(service.Language(), u"en"_s);
     }
 
     void airi_learns_the_new_language()

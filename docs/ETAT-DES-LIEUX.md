@@ -13,7 +13,7 @@ ce qui est fait dans le [CHANGELOG](../CHANGELOG.md).
 | Historique | 370 commits en 3 semaines (26 nov → 18 déc), 67 le seul 6 déc |
 | Code (C++/QML) | environ 99 500 lignes, dont 12 300 de tests |
 | Branche | `main` seule, arbre propre, 1 commit non poussé (au 19 déc.) |
-| Tests | 68 sur 69 passent (`appcontrols` échoue, voir §6) |
+| Tests | 69 sur 69 passent (le 19 déc., après recompilation ; `appcontrols` échouait sur un `build/` périmé) |
 | Traductions | EN complètes, aucune entrée « unfinished » |
 
 ## 2. Structure du projet

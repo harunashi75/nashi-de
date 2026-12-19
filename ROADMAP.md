@@ -124,8 +124,6 @@ Base : `design/nashi-os-multilangues.pdf`, corrigé après la lecture du code.
 
 ### B6. Fiabilité avant d'ouvrir au public
 
-- [ ] **B6.1 · S** **Test `appcontrols`** en échec (`tests/tst_appcontrols.cpp` lignes 48
-      et 82) : recompiler `build/` et trancher entre environnement et vrai bogue.
 - [ ] **B6.2 · L** **Nashi Spatial phase 4** : hibernation et restauration des activités.
       Sans elle, Spatial perd de son intérêt.
 - [ ] **B6.3 · M** **Page « points de friction KWin / KF6 »** : versions testées, API non

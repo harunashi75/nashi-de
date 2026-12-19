@@ -188,6 +188,15 @@ use the Install app that opens on its own. In its current form the installer:
 Everything the installer does is previewed in the final summary before
 anything is written. Secure Boot must be off.
 
+**UEFI only.** The live key also starts on BIOS computers, so you can try
+Nashi OS there, but the installer says on its first page that it needs a
+UEFI start, and how to get one.
+
+**NVIDIA cards** work with the free driver (nouveau, in the kernel and
+Mesa). The NVIDIA driver is not set up by Nashi OS: as on Arch Linux, install
+it yourself following the
+[Arch wiki](https://wiki.archlinux.org/title/NVIDIA).
+
 <img src="docs/screenshots/installer.png" width="60%" alt="Installer">
 
 ### On an existing Arch system

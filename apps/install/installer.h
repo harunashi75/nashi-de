@@ -31,6 +31,8 @@ class Installer : public QObject
     Q_PROPERTY(QString errorCode READ errorCode NOTIFY stateChanged)
     Q_PROPERTY(QString errorDetail READ errorDetail NOTIFY stateChanged)
     Q_PROPERTY(QString logPath READ logPath CONSTANT)
+    // Démarré en UEFI ? Nashi OS ne s'installe pas en BIOS (le live, si)
+    Q_PROPERTY(bool uefi READ uefi CONSTANT)
 
 public:
     explicit Installer(QObject *parent = nullptr);
@@ -49,6 +51,7 @@ public:
     QString errorCode() const { return m_errorCode; }
     QString errorDetail() const { return m_errorDetail; }
     QString logPath() const;
+    bool uefi() const;
 
     // Langue de l'installateur et du système installé (« fr_CA.UTF-8 »)
     Q_INVOKABLE void setLanguage(const QString &locale);

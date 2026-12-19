@@ -6,6 +6,12 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **BIOS computers are told right away.** Nashi OS installs in UEFI mode
+  only; on a computer started in BIOS mode, the installer now says so on its
+  first page, with how to switch, instead of failing after every question.
+  NVIDIA cards use the free driver; the NVIDIA driver is left to the user,
+  as on Arch Linux.
+
 - **Light install.** A "light version" switch in the installer leaves out
   plasma-workspace (with PowerDevil and the KDE portal). Without PowerDevil,
   Nashi now handles the brightness keys, turns the screen off and suspends

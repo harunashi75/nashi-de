@@ -77,7 +77,9 @@ NWindow {
     }
     readonly property string detail: {
         switch (step) {
-        case 0: return qsTr("Je t’accompagne pendant l’installation. Dans quelle langue on se parle ?")
+        case 0: return Installer.uefi
+                ? qsTr("Je t’accompagne pendant l’installation. Dans quelle langue on se parle ?")
+                : qsTr("Cet ordinateur a démarré la clé en mode BIOS, et je ne m’installe qu’en UEFI. Redémarre et choisis l’entrée « UEFI » de la clé dans le menu de démarrage (souvent F12, F11 ou Échap), ou active l’UEFI dans les réglages du microprogramme. Tu peux continuer d’essayer Nashi OS sans l’installer.")
         case 1: return qsTr("Ce sera aussi celui de l’écran de connexion.")
         case 2: return qsTr("Une ville proche suffit : je réglerai l’heure.")
         case 3: return mode === "free" ? qsTr("Je m’installe dans l’espace libre : le reste du disque n’est pas touché.")
@@ -140,7 +142,7 @@ NWindow {
 
     readonly property bool canContinue: {
         switch (step) {
-        case 0: return Installer.language !== ""
+        case 0: return Installer.language !== "" && Installer.uefi
         case 1: return layout !== ""
         case 2: return timezone !== ""
         case 3: return !!selectedDisk && selectedDisk.usable

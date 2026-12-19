@@ -19,7 +19,7 @@ Lu : `apps/install/nashi-install-run`, `installer.cpp`, `packaging/iso/*`,
 | Sujet | Constat |
 |---|---|
 | Disque | Efface un **disque entier** (EFI 1 Gio + ext4). Pas de double démarrage, pas de choix de partition. Disque minimum 20 Go. |
-| Démarrage | **UEFI seulement**. En BIOS, l'ISO démarre mais l'installateur s'arrête avec un message clair (`notuefi`, traduit dans `Main.qml`). Ce n'est pas un bogue : choix assumé, à documenter. |
+| Démarrage | **UEFI seulement**. En BIOS, l'ISO démarre mais l'installateur le dit dès sa première page et ne va pas plus loin (le script garde sa vérification `notuefi`). Choix assumé (B1.4), écrit dans le README. |
 | Chargeur | systemd-boot ; une entrée Nashi et une de secours. Aucun autre système détecté dans le menu. |
 | Chiffrement | **Aucun** (pas de LUKS). |
 | Secure Boot | **Non géré** (README : « Secure Boot must be off »). |
@@ -68,10 +68,10 @@ son ordinateur et arrive sur Calme sans aide.
    - Double démarrage : redimensionner / choisir une partition, laisser l'autre système dans le menu de démarrage.
    - Installation `minimal` finie et essayée.
    - Chiffrement LUKS (au moins en option).
-   - Mode BIOS : géré par un message clair pour l'instant ; à décider (le gérer, ou le dire sur la page de téléchargement).
+   - Mode BIOS : décidé, UEFI seulement ; l'installateur le dit dès sa première page (B1.4).
    - Swap (zram par défaut) (zram ajouté le 2026-12-19).
 2. **Matériel.**
-   - NVIDIA : choisir une politique (paquet `nvidia-open`, détecté à l'installation, ou documenté « non géré »).
+   - NVIDIA : décidé, non géré, comme sur Arch (pilote libre par défaut ; le pilote NVIDIA à installer soi-même) (B1.5).
    - Essais sur au moins 5 machines : Intel, AMD, NVIDIA, portable, tour, Wi-Fi.
 3. **Distribution.**
    - ISO à jour, publiée en release GitHub avec SHA256 et signature.
@@ -137,7 +137,7 @@ de contrôle. Repris dans Nashi :
 | `vm.swappiness=10` | **remplacé** par zram + `vm.swappiness=180` (sans swap disque, 10 n'a pas de sens) |
 | `fstrim.timer` | activé (absent d'archnashi) |
 | Pilotes AMD / Intel (Mesa, Vulkan) | déjà dans l'ISO (`mesa`, `vulkan-radeon`, `vulkan-intel`), pas de détection nécessaire ; `vulkan-icd-loader` et `vulkan-mesa-layers` ajoutés |
-| NVIDIA | manuel dans archnashi, **non géré** ici non plus (palier 1 : décider) |
+| NVIDIA | manuel dans archnashi, **non géré** ici non plus (décidé, B1.5) |
 | `yay` (AUR) | **non repris** : compilé depuis l'AUR, impossible hors ligne ; à proposer plus tard (centre de logiciels) |
 | Apps KDE (konsole, kate, dolphin…) | **volontairement non reprises** : Nashi a les siennes |
 | Pack « courant » (LibreOffice, Discord, VLC…), jeux (Steam, Lutris, Wine…), développement | **non repris dans l'ISO** (poids, choix de l'utilisateur) : candidats au centre de logiciels ou à des « extras » installables depuis la ligne |

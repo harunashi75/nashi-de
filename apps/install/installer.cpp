@@ -97,6 +97,15 @@ Installer::Installer(QObject *parent)
     refreshDisks();
 }
 
+bool Installer::uefi() const
+{
+    // NASHI_INSTALL_FIRMWARE=bios : voir l'écran du mode BIOS sur une
+    // machine UEFI (essais de l'interface)
+    if (qEnvironmentVariable("NASHI_INSTALL_FIRMWARE") == u"bios"_s)
+        return false;
+    return QFileInfo::exists(u"/sys/firmware/efi"_s);
+}
+
 Installer::~Installer()
 {
     // Ne pas laisser une installation orpheline si la fenêtre se ferme

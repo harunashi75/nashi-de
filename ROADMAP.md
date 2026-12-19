@@ -75,10 +75,15 @@ Elle contient les changements d'archnashi (zram, ufw, earlyoom, timers, codecs�
       secteur/batterie). Le capot reste à logind. Testé : `tst_powerpolicy`,
       `tst_install_partitions.sh`. Perdu : le partage d'écran (portail KDE),
       l'atténuation de l'écran. Reste : l'essayer (`tools/test/check-session.sh`).
-- [ ] **B1.4 [D]** **BIOS** : le gérer, ou l'écrire sur la page de téléchargement
-      (aujourd'hui : message clair `notuefi`).
-- [ ] **B1.5 [D]** **NVIDIA** : politique (détection + `nvidia-open` à l'installation, ou
-      « non géré » dit noir sur blanc).
+- [x] **B1.4 [D]** **BIOS** : décidé le 2026-12-19, **UEFI seulement**. L'ISO démarre
+      aussi en BIOS (syslinux) pour essayer Nashi, mais l'installateur le dit dès sa
+      première page (« suivant » bloqué, comment passer en UEFI), au lieu d'échouer
+      après les six questions. Écrit dans le README ; à reprendre sur la page de
+      téléchargement (B4).
+- [x] **B1.5 [D]** **NVIDIA** : décidé le 2026-12-19, **non géré**, comme sur Arch : la
+      carte marche avec le pilote libre (nouveau, dans le noyau et Mesa) ; qui veut le
+      pilote NVIDIA l'installe lui-même (wiki d'Arch). Écrit dans le README. Pas de
+      carte NVIDIA pour essayer : à revoir plus tard si quelqu'un s'en occupe.
 - [ ] **B1.6 · M** **Choix du disque et des partitions** plus fin (garder `/home`,
       choisir le système de fichiers ? ext4 reste le défaut).
 - [ ] **B1.7 · S** « Changer d'utilisateur » : greetd n'ouvre pas de seconde session ;
@@ -159,7 +164,7 @@ Base : `design/nashi-os-multilangues.pdf`, corrigé après la lecture du code.
 - [ ] **C1 · L** **Centre de logiciels** : Flatpak d'abord, dans l'esprit de Calme
       (« installe Firefox » par la ligne). Candidat aussi pour l'AUR et des « extras »
       (LibreOffice, VLC, Steam, outils de dev).
-- [ ] **C2 · M** **Pilotes graphiques** détectés à l'installation (NVIDIA selon B1.5).
+- [ ] **C2 · M** **Pilotes graphiques** détectés à l'installation (NVIDIA : non géré, B1.5).
 - [ ] **C3 · L** **Secure Boot** (shim ou clés propres).
 - [ ] **C4 · M** **Retour arrière d'une mise à jour qui casse** (sans instantanés : cache
       de paquets, `downgrade`, avertissement avant une mise à jour risquée).

@@ -32,7 +32,7 @@
 <context>
     <name>Core::Activities</name>
     <message numerus="yes">
-        <location filename="../src/core/activities.cpp" line="637"/>
+        <location filename="../src/core/activities.cpp" line="645"/>
         <source>%n fenêtre(s)</source>
         <translation>
             <numerusform>%n fenêtre</numerusform>
@@ -43,7 +43,7 @@
 <context>
     <name>Core::Journal</name>
     <message numerus="yes">
-        <location filename="../src/core/journal.cpp" line="152"/>
+        <location filename="../src/core/journal.cpp" line="167"/>
         <source>%n action(s) · %1</source>
         <translation>
             <numerusform>%n action · %1</numerusform>

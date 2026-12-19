@@ -53,6 +53,11 @@ public:
 
     struct Activity {
         QString name;
+        // Nommée par Nashi (« Activité du 19 décembre », « … (2) ») : le
+        // jour et le numéro, le nom se refait dans la langue de l'écran.
+        // Jour invalide : nommée par l'utilisateur
+        QDate day;
+        int number = 0;
         QDateTime created;
         QDateTime updated;
         QList<Item> items;
@@ -135,6 +140,10 @@ private:
     void placeArrivals();
     void load();
     void save() const;
+    // Le nom d'une activité nommée par Nashi, dans la langue du moment
+    static QString automaticName(const QDate &day, int number);
+    // La langue a changé : les noms donnés par Nashi suivent
+    void retitle();
 
     QString m_path;
     Sources m_sources;

@@ -1,5 +1,6 @@
 #include "journal.h"
 
+#include "language.h"
 #include "memory.h"
 
 #include <QDir>
@@ -26,11 +27,15 @@ Journal::Journal(const QString &path, std::function<QDateTime()> now, QObject *p
     : QObject(parent)
     , m_path(path)
     , m_now(std::move(now))
-    , m_heading(tr("aujourd’hui"))
 {
     m_saveTimer.setSingleShot(true);
     m_saveTimer.setInterval(SaveDelayMs);
     connect(&m_saveTimer, &QTimer::timeout, this, &Journal::save);
+    // L'écran se retraduit avec la langue de Nashi ; le fichier ne change pas
+    connect(Nashi::LanguageNotifier::instance(), &Nashi::LanguageNotifier::changed, this, [this] {
+        ++m_revision;
+        emit changed();
+    });
     load();
 }
 
@@ -57,6 +62,8 @@ const Journal::Entry *Journal::entry(qint64 id) const
 qint64 Journal::record(Entry entry)
 {
     entry.id = m_next++;
+    if (entry.language.isEmpty())
+        entry.language = currentLanguage();
     if (!entry.time.isValid())
         entry.time = now();
     m_entries.append(entry);
@@ -99,15 +106,23 @@ QVariantList Journal::between(const QDateTime &from, const QDateTime &to) const
         list.append(QVariantMap {
             { u"id"_s, entry.id },
             { u"time"_s, entry.time.toString(u"HH:mm"_s) },
-            { u"who"_s, entry.who },
-            { u"what"_s, entry.what },
-            { u"why"_s, entry.why },
+            { u"who"_s, whoText(entry) },
+            { u"what"_s, whatText(entry) },
+            { u"why"_s, whyText(entry) },
             { u"undoable"_s, !entry.undoKind.isEmpty() && !entry.undone && !entry.refused },
             { u"undone"_s, entry.undone },
             { u"refused"_s, entry.refused },
         });
     }
     return list;
+}
+
+QString Journal::heading() const
+{
+    // Recalculé : dans la langue de l'écran, même après un changement
+    QDateTime from, to;
+    QString label;
+    return span(m_headingRequest, &from, &to, &label) ? label : tr("aujourd’hui");
 }
 
 // « hier », « mardi », « ce matin » : comme la mémoire ; rien : aujourd'hui
@@ -164,7 +179,7 @@ void Journal::registerIn(NashiCore &core)
             result.failed = true;
             return result;
         }
-        m_heading = label;
+        m_headingRequest = intent.value;
         emit shown(from, to);
         const QVariantList list = between(from, to);
         if (list.isEmpty())
@@ -203,6 +218,9 @@ void Journal::load()
         entry.what = object.value(u"what"_s).toString();
         entry.why = object.value(u"why"_s).toString();
         entry.kind = object.value(u"kind"_s).toString();
+        entry.value = object.value(u"value"_s).toString();
+        entry.subject = object.value(u"subject"_s).toString();
+        entry.language = object.value(u"language"_s).toString();
         entry.undoKind = object.value(u"undoKind"_s).toString();
         entry.undoValue = object.value(u"undoValue"_s).toString();
         entry.undone = object.value(u"undone"_s).toBool();
@@ -233,6 +251,12 @@ void Journal::save()
         };
         if (!entry.why.isEmpty())
             object.insert(u"why"_s, entry.why);
+        if (!entry.value.isEmpty())
+            object.insert(u"value"_s, entry.value);
+        if (!entry.subject.isEmpty())
+            object.insert(u"subject"_s, entry.subject);
+        if (!entry.language.isEmpty())
+            object.insert(u"language"_s, entry.language);
         if (!entry.undoKind.isEmpty()) {
             object.insert(u"undoKind"_s, entry.undoKind);
             object.insert(u"undoValue"_s, entry.undoValue);

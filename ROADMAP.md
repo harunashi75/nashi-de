@@ -141,9 +141,13 @@ Base : `design/nashi-os-multilangues.pdf`, corrigé après la lecture du code.
       app, sans code par app ; Airi charge le lexique et la voix de la langue. Réglages ›
       Région › « Langue de Nashi ». `tst_language` sur un bus privé. Reste à essayer dans
       une vraie session.
-- [ ] **B5.5 · M** **Journal** : stocker un identifiant + paramètres au lieu du texte
-      traduit (`what`, `why` dans `journal.json`), lecture compatible des anciens fichiers.
-      Même chose pour les noms d'activités par défaut (« Activité du … »).
+- [x] **B5.5 · M** **Journal** (2026-12-19) : `who` et `why` sont des identifiants
+      (`@airi`, `@asked`…, `Journal::Who`/`Why`) traduits à l'affichage ; chaque ligne garde
+      la demande (`kind`, `value`), son texte et sa `language` : dans la même langue le
+      texte d'origine, dans une autre la demande redite (`src/core/journaltexts.cpp`,
+      ~110 actions ; sinon le texte d'origine). Les anciens fichiers se lisent tels quels.
+      Activités nommées par Nashi : `day` + `number`, le nom se refait dans la langue de
+      l'écran (le nom reste écrit pour les versions d'avant) ; renommée, elle garde ton nom.
 - [~] **B5.6 [T] · L** **Airi, trois niveaux** (2026-12-19) : (1) un **lexique par langue**
       (`apps/airi/intents/lexicon/<code>.json`, actions en clés, phrases en listes ; fr et en
       complets, 42 actions, 340 phrases chacun ; tout fichier ajouté est chargé, sans code ;

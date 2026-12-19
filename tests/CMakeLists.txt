@@ -504,7 +504,7 @@ add_test(NAME openstate COMMAND tst_openstate)
 
 # Les activités, avec un bureau imité
 add_executable(tst_activities tst_activities.cpp)
-target_link_libraries(tst_activities PRIVATE nashi-core Qt6::Test)
+target_link_libraries(tst_activities PRIVATE nashi-core nashi-kit Qt6::Test)
 add_test(NAME activities COMMAND tst_activities)
 
 # La mémoire, avec une horloge et un bureau imités

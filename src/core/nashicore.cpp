@@ -73,7 +73,7 @@ NashiCore::NashiCore(const IntentEngine *engine, QObject *parent)
 
 void NashiCore::resetOrigin()
 {
-    m_origin = { tr("Airi"), tr("tu l’avais demandé") };
+    m_origin = { Journal::Who::Airi, Journal::Why::Asked };
 }
 
 // Ce qui ne fait que montrer ou répondre n'est pas écrit au journal
@@ -88,13 +88,16 @@ bool NashiCore::reading(const QString &kind)
     return Capability::matchesAny(kinds, kind);
 }
 
-void NashiCore::refuse(const QString &what, const QString &why)
+void NashiCore::refuse(const Intent &intent, const QString &program, const QString &why, const QString &text)
 {
     if (!m_journal)
         return;
     Journal::Entry entry;
-    entry.who = tr("Core");
-    entry.what = what;
+    entry.who = Journal::Who::Core;
+    entry.subject = program;
+    entry.what = text;
+    entry.kind = intent.kind;
+    entry.value = intent.value;
     entry.why = why;
     entry.refused = true;
     m_journal->record(entry);
@@ -387,6 +390,7 @@ ActionResult NashiCore::execute(const Intent &intent, bool confirmed)
             line.why = m_origin.why;
             line.what = result.message;
             line.kind = intent.kind;
+            line.value = intent.value;
             line.undoKind = result.undoKind;
             line.undoValue = result.undoValue;
             entry = m_journal->record(line);

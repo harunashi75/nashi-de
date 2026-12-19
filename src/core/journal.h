@@ -27,13 +27,38 @@ class Journal : public QObject
     Q_PROPERTY(int revision READ revision NOTIFY changed)
 
 public:
+    // Qui a agi : un identifiant, sinon le nom d'un programme (jamais
+    // traduit). Écrit tel quel, traduit à l'affichage
+    struct Who {
+        static inline const QString Airi = QStringLiteral("@airi");
+        static inline const QString Core = QStringLiteral("@core");
+        static inline const QString Program = QStringLiteral("@program");   // sans nom
+    };
+    // Pourquoi
+    struct Why {
+        static inline const QString Asked = QStringLiteral("@asked");                 // tu l'avais demandé
+        static inline const QString Harmless = QStringLiteral("@harmless");           // rien de sensible
+        static inline const QString AllowedBefore = QStringLiteral("@allowed-before"); // autorisé pour toujours, avant
+        static inline const QString AllowedAlways = QStringLiteral("@allowed-always"); // à l'instant, pour toujours
+        static inline const QString AllowedOnce = QStringLiteral("@allowed-once");
+        static inline const QString UnknownCaller = QStringLiteral("@unknown-caller");
+        static inline const QString NotAllowed = QStringLiteral("@not-allowed");
+    };
+
+    // Une ligne. Le texte de « what » est celui du moment, dans la langue
+    // « language » : montré tel quel dans cette langue ; dans une autre, la
+    // demande (kind, value) est décrite dans la langue de l'écran. Les
+    // fichiers d'avant (textes traduits, sans langue) se lisent tels quels.
     struct Entry {
         qint64 id = 0;
         QDateTime time;
-        QString who;        // « Airi », « Core », le nom d'un programme
-        QString what;       // ce qui a été fait, ou refusé
-        QString why;        // « tu l'avais demandé », « tu l'as autorisé »…
+        QString who;        // Who, ou le nom d'un programme
+        QString what;       // ce qui a été fait, ou refusé, dans « language »
+        QString why;        // Why
         QString kind;       // la demande faite
+        QString value;      // et sa valeur
+        QString subject;    // refusée : le programme qui la faisait
+        QString language;   // « fr », « en »… ; vide : fichier d'avant
         QString undoKind;   // comment la défaire, vide si impossible
         QString undoValue;
         bool undone = false;
@@ -44,6 +69,15 @@ public:
     ~Journal() override;
 
     static QString defaultPath();
+    // La langue des textes écrits maintenant (QLocale par défaut : celle de Nashi)
+    static QString currentLanguage();
+    // Ce que montre l'écran, dans la langue du moment
+    static QString whoText(const Entry &entry);
+    static QString whyText(const Entry &entry);
+    static QString whatText(const Entry &entry);
+    // Une demande en quelques mots (« Monter le volume », « Ouvrir
+    // Firefox ») ; vide si on ne sait pas la dire sans son texte
+    static QString describe(const QString &kind, const QString &value);
     static constexpr int KeepDays = 30;
 
     int revision() const { return m_revision; }
@@ -59,7 +93,7 @@ public:
     // aujourd'hui
     Q_INVOKABLE QVariantList between(const QDateTime &from = {}, const QDateTime &to = {}) const;
     // « aujourd'hui », « hier », « mardi » : le titre de l'écran
-    Q_INVOKABLE QString heading() const { return m_heading; }
+    Q_INVOKABLE QString heading() const;
 
     // « qu'as-tu fait ? » : journal.show, avec une période facultative
     void registerIn(NashiCore &core);
@@ -82,7 +116,8 @@ private:
     QList<Entry> m_entries;
     qint64 m_next = 1;
     int m_revision = 0;
-    QString m_heading;
+    // La période demandée en dernier (« hier »), pour le titre
+    QString m_headingRequest;
     QTimer m_saveTimer;
 };
 

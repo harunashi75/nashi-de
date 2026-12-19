@@ -3,6 +3,7 @@
 
 #include "activities.h"
 #include "intentengine.h"
+#include "language.h"
 #include "nashicore.h"
 
 #include <QFile>
@@ -298,6 +299,59 @@ private slots:
         activities.leave();
         activities.start({});
         QVERIFY(activities.current().endsWith(u"(2)"_s));
+    }
+
+    void unnamedActivityFollowsTheLanguage()
+    {
+        QLocale::setDefault(QLocale(QLocale::French, QLocale::France));
+        const QString french = u"Activité du %1"_s.arg(QLocale().toString(QDate::currentDate(), u"d MMMM"_s));
+        {
+            Activities activities(path(), sources());
+            activities.start({});
+            activities.leave();
+            activities.start({});
+            QCOMPARE(activities.current(), french + u" (2)"_s);
+
+            // La langue change : le nom donné par Nashi suit (ici sans
+            // catalogue : le mois change de langue), l'activité en cours aussi
+            QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
+            emit Nashi::LanguageNotifier::instance()->changed();
+            const QString english = u"Activité du %1"_s.arg(QLocale().toString(QDate::currentDate(), u"d MMMM"_s));
+            QVERIFY(english != french);
+            QCOMPARE(activities.activities().first().name, english);
+            QCOMPARE(activities.current(), english + u" (2)"_s);
+        }
+
+        // Relu dans une autre langue : le jour et le numéro, pas le texte
+        QLocale::setDefault(QLocale(QLocale::French, QLocale::France));
+        Activities again(path(), sources());
+        QCOMPARE(again.activities().size(), 2);
+        QCOMPARE(again.activities().first().name, french);
+        QCOMPARE(again.activities().last().name, french + u" (2)"_s);
+
+        // Renommée par toi : ton nom ne bouge plus
+        IntentEngine engine;
+        NashiCore core(&engine);
+        again.registerIn(core);
+        again.resume(french);
+        QVERIFY(core.run({ u"activity.rename"_s, u"Thèse"_s }).message.contains(u"Thèse"_s));
+        QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
+        emit Nashi::LanguageNotifier::instance()->changed();
+        QLocale::setDefault(QLocale(QLocale::French, QLocale::France));
+        QCOMPARE(again.activities().first().name, u"Thèse"_s);
+    }
+
+    void namesFromOlderVersionsStay()
+    {
+        // Un fichier d'avant : le nom seul, gardé tel quel
+        QFile file(path());
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        file.write(R"({"current":"","activities":[{"name":"Activité du 3 mars","created":"2026-03-03T10:00:00",)"
+                   R"("updated":"2026-03-03T10:00:00","items":[]}]})");
+        file.close();
+        Activities activities(path(), sources());
+        QCOMPARE(activities.activities().first().name, u"Activité du 3 mars"_s);
+        QVERIFY(!activities.activities().first().day.isValid());
     }
 
     void coreRequests()

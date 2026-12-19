@@ -2,6 +2,7 @@
 #include "openstate.h"
 
 #include "intentengine.h"
+#include "language.h"
 
 #include <QDBusArgument>
 #include <QDBusConnection>
@@ -221,6 +222,7 @@ Activities::Activities(const QString &path, const Sources &sources, QObject *par
     m_keepTimer.setSingleShot(true);
     m_keepTimer.setInterval(KeepDelay);
     connect(&m_keepTimer, &QTimer::timeout, this, &Activities::keep);
+    connect(Nashi::LanguageNotifier::instance(), &Nashi::LanguageNotifier::changed, this, &Activities::retitle);
 
     load();
     // La session s'est terminée au milieu d'une activité : ses fenêtres ne
@@ -510,18 +512,21 @@ ActionResult Activities::doStart(const QString &requested)
     QString name = requested.simplified();
     if (!name.isEmpty() && find(name))
         return doResume(name);
+    QDate day;
+    int number = 0;
     if (name.isEmpty()) {
-        const QString base = tr("Activité du %1").arg(QLocale().toString(QDate::currentDate(), tr("d MMMM")));
-        name = base;
-        for (int i = 2; find(name); ++i)
-            name = u"%1 (%2)"_s.arg(base).arg(i);
+        day = QDate::currentDate();
+        number = 1;
+        while (find(automaticName(day, number)))
+            ++number;
+        name = automaticName(day, number);
     }
     if (!m_current.isEmpty()) {
         keep();
         closeAll();
     }
     const QDateTime now = QDateTime::currentDateTime();
-    m_activities.append({ name, now, now, {} });
+    m_activities.append({ name, day, number, now, now, {} });
     m_current = name;
     m_proposal.clear();
     m_quietUntil = {};
@@ -586,6 +591,9 @@ ActionResult Activities::doRename(const QString &requested)
         return failure(tr("Tu n’es dans aucune activité."));
     const QString old = activity->name;
     activity->name = name;
+    // Son nom est désormais le tien : il ne change plus avec la langue
+    activity->day = {};
+    activity->number = 0;
     m_current = name;
     save();
     emit changed();
@@ -725,11 +733,21 @@ void Activities::load()
     if (!file.open(QIODevice::ReadOnly))
         return;
     const QJsonObject root = QJsonDocument::fromJson(file.readAll()).object();
-    m_current = root.value(u"current"_s).toString();
+    const QString current = root.value(u"current"_s).toString();
+    m_current = current;
     for (const QJsonValue &value : root.value(u"activities"_s).toArray()) {
         const QJsonObject object = value.toObject();
         Activity activity;
         activity.name = object.value(u"name"_s).toString().simplified();
+        // Nommée par Nashi : le nom écrit était dans la langue d'alors
+        activity.day = QDate::fromString(object.value(u"day"_s).toString(), Qt::ISODate);
+        if (activity.day.isValid()) {
+            activity.number = std::max(1, object.value(u"number"_s).toInt(1));
+            const QString written = activity.name;
+            activity.name = automaticName(activity.day, activity.number);
+            if (!written.isEmpty() && written == current)
+                m_current = activity.name;
+        }
         if (activity.name.isEmpty() || find(activity.name))
             continue;
         activity.created = QDateTime::fromString(object.value(u"created"_s).toString(), Qt::ISODate);
@@ -742,6 +760,34 @@ void Activities::load()
         m_current.clear();
 }
 
+QString Activities::automaticName(const QDate &day, int number)
+{
+    const QString base = tr("Activité du %1").arg(QLocale().toString(day, tr("d MMMM")));
+    return number > 1 ? u"%1 (%2)"_s.arg(base).arg(number) : base;
+}
+
+void Activities::retitle()
+{
+    bool renamed = false;
+    for (Activity &activity : m_activities) {
+        if (!activity.day.isValid())
+            continue;
+        const QString old = activity.name;
+        activity.name = automaticName(activity.day, activity.number);
+        if (activity.name == old)
+            continue;
+        renamed = true;
+        if (m_current == old)
+            m_current = activity.name;
+        if (m_proposal == old)
+            m_proposal = activity.name;
+    }
+    if (!renamed)
+        return;
+    save();
+    emit changed();
+}
+
 void Activities::save() const
 {
     QJsonArray activities;
@@ -749,12 +795,18 @@ void Activities::save() const
         QJsonArray items;
         for (const Item &item : activity.items)
             items.append(toJson(item));
-        activities.append(QJsonObject {
+        QJsonObject object {
             { u"name"_s, activity.name },
             { u"created"_s, activity.created.toString(Qt::ISODate) },
             { u"updated"_s, activity.updated.toString(Qt::ISODate) },
             { u"items"_s, items },
-        });
+        };
+        // Le nom reste écrit, pour une version qui ne connaît pas « day »
+        if (activity.day.isValid()) {
+            object.insert(u"day"_s, activity.day.toString(Qt::ISODate));
+            object.insert(u"number"_s, activity.number);
+        }
+        activities.append(object);
     }
     const QJsonObject root { { u"current"_s, m_current }, { u"activities"_s, activities } };
     QDir().mkpath(QFileInfo(m_path).absolutePath());

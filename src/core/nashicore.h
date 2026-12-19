@@ -39,7 +39,9 @@ public:
     void setJournal(Journal *journal) { m_journal = journal; }
     Journal *journal() const { return m_journal; }
     // Qui agit, et pourquoi : Airi (« tu l'avais demandé ») par défaut ;
-    // Permissions le change le temps de la demande d'un autre programme
+    // Permissions le change le temps de la demande d'un autre programme.
+    // Des identifiants (Journal::Who, Journal::Why) ou le nom d'un
+    // programme : le journal les traduit en les montrant.
     struct Origin {
         QString who;
         QString why;
@@ -47,8 +49,10 @@ public:
     Origin origin() const { return m_origin; }
     void setOrigin(const Origin &origin) { m_origin = origin; }
     void resetOrigin();
-    // Une demande refusée (Permissions) : écrite au journal, rien n'est fait
-    void refuse(const QString &what, const QString &why);
+    // Une demande refusée (Permissions) : écrite au journal, rien n'est
+    // fait. « program » : son nom, vide s'il est inconnu ; « why » : un
+    // Journal::Why ; « text » : la ligne telle qu'écrite maintenant
+    void refuse(const Intent &intent, const QString &program, const QString &why, const QString &text);
     const QList<Capability> &capabilities() const { return m_capabilities; }
     const Capability *find(const QString &kind) const;
     QString state() const { return m_pending.active() ? QStringLiteral("awaiting") : QStringLiteral("idle"); }

@@ -6,6 +6,14 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **The trust journal and activities follow the language.** The journal
+  now stores who acted and why as identifiers, and each request with its
+  original text and language: in another language a line is told again in
+  that language ("Turn the volume up", "Open Firefox"), and the original
+  sentence comes back with the original language. Activities named by Nashi
+  ("Activité du 19 décembre") keep their day and number and are renamed
+  with the language. Older files are read as before.
+
 - **Change Nashi's language without logging out.** Settings › Region has a
   "Nashi language" choice, separate from the system language: every open
   Nashi window (desktop, Airi, Settings, the apps) switches at once, dates

@@ -93,6 +93,16 @@ void IntentEngine::reloadLearned()
         m_learnedWatcher.addPath(directory);
 }
 
+bool IntentEngine::hasLexicon(const QLocale &locale)
+{
+    initResources();
+    for (const QString &name : { locale.name(), QLocale::languageToCode(locale.language()) }) {
+        if (QFile::exists(u":/nashi/intents/lexicon/"_s + name + u".json"_s))
+            return true;
+    }
+    return false;
+}
+
 void IntentEngine::loadLanguage(const QLocale &locale)
 {
     // Le plus précis d'abord : ja_JP, sinon ja
@@ -127,6 +137,12 @@ void IntentEngine::loadLexicon(const QString &path)
         { u"volume"_s, { 0, 100 } }, { u"brightness"_s, { 5, 100 } } };
 
     for (auto entry = phrases.begin(); entry != phrases.end(); ++entry) {
+        // « capture:region » : l'action capture, avec la valeur region
+        const QString key = entry.key();
+        const QString kind = key.section(u':', 0, 0);
+        const QString fixed = key.contains(u':') ? key.section(u':', 1) : QString();
+        if (kind.isEmpty())
+            continue;
         for (const QJsonValue &value : entry.value().toArray()) {
             QString phrase = fold(value.toString().simplified());
             if (phrase.isEmpty() || phrase.size() > MaxLength)
@@ -141,15 +157,27 @@ void IntentEngine::loadLexicon(const QString &path)
                 if (word.size() >= 4 && word.at(0).unicode() < 0x2E80 && !word.contains(u'{'))
                     m_vocabulary.append(word);
             }
+            m_kinds.insert(kind);
+            // Un appel à l'aide se cherche dans toute la phrase, avant le reste
+            if (m_urgentKinds.contains(kind) && !phrase.contains(u'{')) {
+                Rule rule;
+                rule.kind = kind;
+                rule.urgent = true;
+                rule.pattern = QRegularExpression(u"^(?:.*(?:^|\\W)"_s + pattern + u"(?:\\W|$).*)$"_s,
+                    QRegularExpression::UseUnicodePropertiesOption);
+                if (rule.pattern.isValid())
+                    m_rules.append(rule);
+            }
             // Une phrase entière, sans trou : plus précise que n'importe quel motif
             // (« ferme le bluetooth » n'est pas « ferme <une application> »)
             if (!phrase.contains(u'{')) {
-                m_exact.insert(phrase, entry.key());
-                m_kinds.insert(entry.key());
+                m_exact.insert(phrase, key);
                 continue;
             }
             Rule rule;
-            rule.kind = entry.key();
+            rule.kind = kind;
+            rule.value = fixed;
+            rule.raw = m_rawKinds.contains(kind);
             rule.pattern = QRegularExpression(u"^(?:"_s + pattern + u")$"_s,
                 QRegularExpression::UseUnicodePropertiesOption);
             if (!rule.pattern.isValid())
@@ -159,7 +187,6 @@ void IntentEngine::loadLexicon(const QString &path)
                 rule.maximum = limits.value(rule.kind).second;
             }
             rule.fallback = true;
-            m_kinds.insert(rule.kind);
             m_rules.append(rule);
         }
     }
@@ -252,6 +279,10 @@ void IntentEngine::load(const QString &path)
             continue;
         }
         m_kinds.insert(rule.kind);
+        if (rule.raw)
+            m_rawKinds.insert(rule.kind);
+        if (rule.urgent)
+            m_urgentKinds.insert(rule.kind);
         m_rules.append(rule);
     }
 }
@@ -292,10 +323,17 @@ bool IntentEngine::match(const QString &text, Intent *intent) const
     }
     const auto exact = m_exact.constFind(whole);
     if (exact != m_exact.cend()) {
-        *intent = { exact.value(), {}, false };
+        const QString &key = exact.value();
+        *intent = { key.section(u':', 0, 0), key.contains(u':') ? key.section(u':', 1) : QString(), false };
         return true;
     }
+    // D'abord les règles précises, dans l'ordre ; puis les attrape-tout,
+    // où la plus précise gagne : celle qui reconnaît le plus de texte
+    // autour de la valeur (« ouvre les réglages {value} » plutôt que
+    // « ouvre {value} »)
     for (const bool fallback : { false, true }) {
+        Intent best;
+        qsizetype bestLiteral = -1;
         for (const Rule &rule : m_rules) {
             if (rule.fallback != fallback)
                 continue;
@@ -303,11 +341,13 @@ bool IntentEngine::match(const QString &text, Intent *intent) const
             if (!found.hasMatch())
                 continue;
             QString value = rule.value;
+            qsizetype literal = found.capturedLength();
             const int group = rule.pattern.namedCaptureGroups().indexOf(u"value"_s);
             if (group >= 0 && found.capturedStart(group) >= 0) {
                 // Les positions sont les mêmes dans le texte d'origine
                 value = (rule.raw ? text : folded)
                     .mid(found.capturedStart(group), found.capturedLength(group)).trimmed();
+                literal -= found.capturedLength(group);
             }
             if (!rule.map.isEmpty()) {
                 value = m_maps.value(rule.map).value(fold(value));
@@ -325,7 +365,17 @@ bool IntentEngine::match(const QString &text, Intent *intent) const
                 if (plural.match(value).hasMatch())
                     value.chop(1);
             }
-            *intent = { rule.kind, value, false };
+            if (!fallback) {
+                *intent = { rule.kind, value, false };
+                return true;
+            }
+            if (literal > bestLiteral) {
+                bestLiteral = literal;
+                best = { rule.kind, value, false };
+            }
+        }
+        if (bestLiteral >= 0) {
+            *intent = best;
             return true;
         }
     }

@@ -575,43 +575,53 @@
         <translation>What you taught her</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="109"/>
-        <source>Rien pour l’instant</source>
-        <translation type="unfinished"></translation>
+        <location filename="../qml/AiriPage.qml" line="110"/>
+        <source>Airi ne connaît pas encore cette langue : %1</source>
+        <translation>Airi doesn’t know this language yet: %1</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="110"/>
+        <location filename="../qml/AiriPage.qml" line="111"/>
+        <source>Elle comprend le français et l’anglais. Dans ta langue, elle apprend tes phrases une à une : quand elle ne comprend pas, choisis ce que tu voulais. Un lexique de cette langue peut être ajouté à Nashi, sans code.</source>
+        <translation>She understands French and English. In your language she learns your sentences one by one: when she doesn’t understand, pick what you meant. A lexicon for this language can be added to Nashi, without code.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="117"/>
+        <source>Rien pour l’instant</source>
+        <translation>Nothing yet</translation>
+    </message>
+    <message>
+        <location filename="../qml/AiriPage.qml" line="118"/>
         <source>Quand Airi ne comprend pas une phrase, elle te demande ce que tu voulais. Elle retient ta réponse, dans ta langue, et la comprend ensuite.</source>
         <translation>When Airi doesn&apos;t understand a sentence, she asks what you meant. She remembers your answer, in your language, and understands it afterwards.</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="134"/>
+        <location filename="../qml/AiriPage.qml" line="142"/>
         <source>Souvenirs</source>
         <translation>Memories</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="138"/>
+        <location filename="../qml/AiriPage.qml" line="146"/>
         <source>Ajouter un souvenir</source>
         <translation>Add a memory</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="147"/>
+        <location filename="../qml/AiriPage.qml" line="155"/>
         <source>Ce qu’Airi doit retenir…</source>
         <translation>What Airi should remember…</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="148"/>
+        <location filename="../qml/AiriPage.qml" line="156"/>
         <source>Nouveau souvenir</source>
         <translation>New memory</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="155"/>
+        <location filename="../qml/AiriPage.qml" line="163"/>
         <source>Retenir</source>
         <translation>Remember</translation>
     </message>
     <message>
-        <location filename="../qml/AiriPage.qml" line="127"/>
-        <location filename="../qml/AiriPage.qml" line="173"/>
+        <location filename="../qml/AiriPage.qml" line="135"/>
+        <location filename="../qml/AiriPage.qml" line="181"/>
         <source>Oublier</source>
         <translation>Forget</translation>
     </message>
@@ -619,7 +629,7 @@
 <context>
     <name>AiriSettings</name>
     <message>
-        <location filename="../airisettings.cpp" line="93"/>
+        <location filename="../airisettings.cpp" line="106"/>
         <source>Airi est introuvable.</source>
         <translation>Airi could not be found.</translation>
     </message>
@@ -2264,7 +2274,7 @@
     <message>
         <location filename="../qml/Main.qml" line="89"/>
         <source>Web</source>
-        <translation type="unfinished"></translation>
+        <translation>Web</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="89"/>
@@ -2414,7 +2424,7 @@
     <message>
         <location filename="../qml/Main.qml" line="107"/>
         <source>Mémoire</source>
-        <translation type="unfinished">Memory</translation>
+        <translation>Memory</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="107"/>
@@ -2483,7 +2493,7 @@
     <message>
         <location filename="../qml/MemoryPage.qml" line="40"/>
         <source>Mémoire</source>
-        <translation type="unfinished">Memory</translation>
+        <translation>Memory</translation>
     </message>
     <message>
         <location filename="../qml/MemoryPage.qml" line="41"/>
@@ -2529,7 +2539,7 @@
     <message>
         <location filename="../qml/MemoryPage.qml" line="77"/>
         <source>Rien pour l’instant</source>
-        <translation type="unfinished"></translation>
+        <translation>Nothing yet</translation>
     </message>
     <message>
         <location filename="../qml/MemoryPage.qml" line="78"/>
@@ -4617,7 +4627,7 @@ Sent by Nashi Settings</translation>
     <message>
         <location filename="../qml/WebPage.qml" line="27"/>
         <source>Web</source>
-        <translation type="unfinished"></translation>
+        <translation>Web</translation>
     </message>
     <message>
         <location filename="../qml/WebPage.qml" line="28"/>

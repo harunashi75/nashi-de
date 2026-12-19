@@ -273,6 +273,7 @@ int main(int argc, char *argv[])
         .windows = [&taskManager] { return taskManager.windows(); },
         .nightLight = [&nightLight] { return nightLight.available() ? (nightLight.active() ? 1 : 0) : -1; },
         .setNightLight = [&nightLight](bool on) { nightLight.setNow(on); },
+        .openSettings = [&appLauncher](const QString &page) { appLauncher.openSettings(page); },
     });
     systemCapabilities.registerIn(core);
     core.watch(&nightLight, &NightLightSettings::stateChanged);

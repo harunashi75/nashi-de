@@ -265,7 +265,6 @@
   "playpause": [
    "pause",
    "play",
-   "pause the music",
    "play the music",
    "resume",
    "resume playback",
@@ -424,6 +423,648 @@
    "display my reminders",
    "what reminders do I have",
    "what are my reminders"
+  ],
+  "disk.eject": [
+   "eject {value}"
+  ],
+  "disk.eject:": [
+   "eject the usb stick",
+   "eject the drive",
+   "eject the disk",
+   "unmount the disk"
+  ],
+  "torrents.pause": [
+   "pause the torrents",
+   "pause my torrents",
+   "pause the downloads",
+   "stop the torrents"
+  ],
+  "torrents.resume": [
+   "resume the torrents",
+   "resume my torrents",
+   "resume the downloads",
+   "restart the torrents"
+  ],
+  "table.sort": [
+   "sort by {value}",
+   "sort the table by {value}",
+   "order by {value}",
+   "sort the rows by {value}"
+  ],
+  "table.column": [
+   "add a column {value}",
+   "create a column {value}"
+  ],
+  "table.column:": [
+   "add a column"
+  ],
+  "table.filter": [
+   "filter on {value}",
+   "show only {value}",
+   "keep only {value}"
+  ],
+  "table.filter:": [
+   "remove the filter",
+   "clear the filter",
+   "show everything",
+   "show all rows"
+  ],
+  "table.export": [
+   "export the table to {value}",
+   "export to {value}",
+   "export as {value}"
+  ],
+  "table.count": [
+   "how many {value} in the table",
+   "count the {value}"
+  ],
+  "table.new": [
+   "create a table of {value}",
+   "new table of {value}"
+  ],
+  "table.new:": [
+   "new table",
+   "create a table",
+   "make a table",
+   "make me a table"
+  ],
+  "page.new": [
+   "create a page about {value}",
+   "new page about {value}"
+  ],
+  "page.new:": [
+   "new page",
+   "create a page",
+   "make a page",
+   "new letter",
+   "write a letter",
+   "new document"
+  ],
+  "note.add": [
+   "note: {value}",
+   "note that {value}",
+   "take a note {value}",
+   "add a note {value}",
+   "write a note {value}"
+  ],
+  "note.find": [
+   "search my notes for {value}",
+   "find in my notes {value}"
+  ],
+  "event.add": [
+   "add an appointment {value}",
+   "add an event {value}",
+   "create an appointment {value}",
+   "schedule {value}",
+   "put an appointment {value}"
+  ],
+  "reminder": [
+   "remind me {value}",
+   "remind me to {value}",
+   "don't let me forget {value}"
+  ],
+  "reminder.cancel": [
+   "cancel reminder {number}",
+   "delete reminder {number}",
+   "remove reminder {number}"
+  ],
+  "photos.recent": [
+   "my latest photos",
+   "show my latest photos",
+   "recent photos",
+   "my recent photos",
+   "latest pictures"
+  ],
+  "workspace.prepare": [
+   "prepare my workspace",
+   "set up my workspace",
+   "prepare the workspace",
+   "open my work environment"
+  ],
+  "activity.list": [
+   "my activities",
+   "show my activities",
+   "list the activities",
+   "which activities",
+   "activities"
+  ],
+  "activity.new": [
+   "new activity {value}",
+   "create the activity {value}"
+  ],
+  "activity.new:": [
+   "new activity",
+   "start an activity",
+   "create an activity",
+   "start a new activity"
+  ],
+  "activity.leave": [
+   "put the activity away",
+   "leave the activity",
+   "close the activity",
+   "end the activity",
+   "tidy everything away",
+   "stop the current activity"
+  ],
+  "activity.rename": [
+   "rename the activity to {value}",
+   "rename this activity to {value}",
+   "call this activity {value}"
+  ],
+  "activity.forget": [
+   "forget the activity {value}",
+   "delete the activity {value}",
+   "remove the activity {value}"
+  ],
+  "activity.open": [
+   "resume the activity {value}",
+   "reopen the activity {value}",
+   "go back to the activity {value}",
+   "switch to the activity {value}"
+  ],
+  "memory.pause": [
+   "don't remember anything",
+   "pause the memory",
+   "private mode",
+   "stop remembering",
+   "pause memory"
+  ],
+  "memory.resume": [
+   "resume the memory",
+   "turn the memory back on",
+   "you can remember again",
+   "remember again",
+   "end private mode"
+  ],
+  "memory.when": [
+   "what was I doing {value}",
+   "what did I do {value}"
+  ],
+  "memory.when:": [
+   "what was I doing",
+   "what did I do",
+   "my day",
+   "my history"
+  ],
+  "memory.find": [
+   "find again {value}",
+   "what was {value}"
+  ],
+  "object.trash": [
+   "move this to the trash",
+   "trash this",
+   "trash it",
+   "throw it away",
+   "delete this",
+   "put this in the trash"
+  ],
+  "object.compress": [
+   "compress this",
+   "zip this",
+   "compress it",
+   "make an archive of this",
+   "archive this"
+  ],
+  "object.send": [
+   "send this to {value}",
+   "share this with {value}"
+  ],
+  "object.send:": [
+   "send this",
+   "share this",
+   "send it",
+   "send this by email"
+  ],
+  "object.print": [
+   "print this",
+   "print it",
+   "print this document",
+   "print this page"
+  ],
+  "object.copy": [
+   "copy this",
+   "copy it",
+   "copy the path",
+   "copy the link",
+   "copy the address"
+  ],
+  "object.rename": [
+   "rename this to {value}",
+   "rename it to {value}"
+  ],
+  "object.rename:": [
+   "rename this",
+   "rename it"
+  ],
+  "object.move": [
+   "move this to {value}",
+   "put this in {value}",
+   "file this in {value}"
+  ],
+  "object.move:": [
+   "move this",
+   "file this away",
+   "move it"
+  ],
+  "object.reveal": [
+   "where is this file",
+   "show me where it is",
+   "open its folder",
+   "show its folder",
+   "where is this"
+  ],
+  "object.note": [
+   "note this",
+   "keep this",
+   "note it",
+   "keep it",
+   "make a note of this"
+  ],
+  "object.search": [
+   "search this",
+   "look this up",
+   "search this on the web",
+   "look it up"
+  ],
+  "object.show": [
+   "what is this",
+   "what's this",
+   "what can I do with this",
+   "what to do with this"
+  ],
+  "control:veilleuse": [
+   "the night light",
+   "night light",
+   "nightlight"
+  ],
+  "control:micro": [
+   "the mic",
+   "the microphone",
+   "microphone"
+  ],
+  "control:lecture": [
+   "the player",
+   "now playing",
+   "what's playing"
+  ],
+  "control:lumière": [
+   "the light",
+   "light"
+  ],
+  "control:processeur": [
+   "the processor",
+   "processor",
+   "the cpu cores"
+  ],
+  "control:mémoire": [
+   "the memory",
+   "the ram",
+   "ram"
+  ],
+  "control:gpu": [
+   "the graphics card",
+   "the gpu",
+   "gpu"
+  ],
+  "control:programmes": [
+   "the programs",
+   "the processes",
+   "running programs",
+   "what's using the cpu",
+   "what's slowing everything down"
+  ],
+  "control:débit": [
+   "the network traffic",
+   "the bandwidth",
+   "the network speed",
+   "network activity"
+  ],
+  "control:disques": [
+   "disk activity",
+   "the busy disks",
+   "the disk usage"
+  ],
+  "journal.show": [
+   "what did you do {value}",
+   "what have you done {value}"
+  ],
+  "journal.show:": [
+   "what did you do",
+   "what did you do for me",
+   "what have you done",
+   "the journal",
+   "the trust journal",
+   "who did what"
+  ],
+  "pdfsearch": [
+   "search for {value} in the pdf",
+   "search for {value} in the report"
+  ],
+  "extract": [
+   "extract {value}",
+   "unzip {value}",
+   "decompress {value}"
+  ],
+  "capture:screen": [
+   "screenshot",
+   "take a screenshot",
+   "capture the screen",
+   "screenshot the screen"
+  ],
+  "capture:window": [
+   "screenshot the window",
+   "capture the window",
+   "take a screenshot of the window"
+  ],
+  "capture:region": [
+   "screenshot a region",
+   "capture an area",
+   "take a screenshot of an area"
+  ],
+  "cinema": [
+   "full screen",
+   "cinema mode",
+   "go full screen"
+  ],
+  "subtitles": [
+   "subtitles",
+   "the subtitles",
+   "turn on subtitles",
+   "show subtitles"
+  ],
+  "media.pause": [
+   "pause the video",
+   "pause the song",
+   "put the video on pause"
+  ],
+  "media.play": [
+   "play the video",
+   "resume the video",
+   "play the music again",
+   "start playback",
+   "hit play"
+  ],
+  "agenda": [
+   "agenda",
+   "my agenda",
+   "my appointments",
+   "what do I have today"
+  ],
+  "system": [
+   "the machine",
+   "the system monitor",
+   "the temperature",
+   "it's slow",
+   "the computer is slow"
+  ],
+  "panel.accent": [
+   "accent color",
+   "change the accent color",
+   "change the accent",
+   "the colors"
+  ],
+  "panel.notifications": [
+   "notifications",
+   "my notifications",
+   "the notifications"
+  ],
+  "wifi": [
+   "wi-fi",
+   "the wi-fi",
+   "the network",
+   "internet",
+   "the networks"
+  ],
+  "web.open": [
+   "open the website {value}",
+   "go to the website {value}",
+   "open the site {value}"
+  ],
+  "web.back": [
+   "previous page",
+   "go back to the previous page",
+   "go back a page"
+  ],
+  "web.forward": [
+   "next page",
+   "go to the next page",
+   "go forward a page"
+  ],
+  "web.reload": [
+   "reload the page",
+   "refresh the page",
+   "reload",
+   "refresh"
+  ],
+  "web.close": [
+   "close the page",
+   "close this page"
+  ],
+  "web.list": [
+   "my pages",
+   "show my pages",
+   "which pages are open",
+   "list the web pages"
+  ],
+  "terminal.open": [
+   "open {value} in the terminal",
+   "open the terminal in {value}",
+   "open a terminal in {value}"
+  ],
+  "folder.open": [
+   "open the folder {value}",
+   "open the directory {value}"
+  ],
+  "file.open": [
+   "open the file {value}"
+  ],
+  "app.closeall": [
+   "close everything",
+   "close all applications",
+   "close all windows",
+   "quit everything"
+  ],
+  "app.quit": [
+   "kill the processes of {value}",
+   "stop the processes of {value}",
+   "kill the process of {value}"
+  ],
+  "app.quit:@previous": [
+   "kill it",
+   "stop its processes",
+   "kill its processes"
+  ],
+  "spatial.on": [
+   "turn on spatial",
+   "turn on nashi spatial",
+   "enable nashi spatial",
+   "start spatial"
+  ],
+  "spatial.off": [
+   "turn off spatial",
+   "turn off nashi spatial",
+   "disable nashi spatial",
+   "stop spatial"
+  ],
+  "spatial.list": [
+   "my surfaces",
+   "show my surfaces",
+   "spatial status",
+   "what is spatial showing"
+  ],
+  "spatial.coexist": [
+   "put the windows side by side",
+   "show the apps together",
+   "tile the windows",
+   "put my windows together"
+  ],
+  "spatial.lock": [
+   "lock the layout",
+   "freeze the layout"
+  ],
+  "spatial.unlock": [
+   "unlock the layout",
+   "unfreeze the layout"
+  ],
+  "spatial.focus:@previous": [
+   "focus on it",
+   "give it the focus",
+   "focus on that"
+  ],
+  "spatial.focus": [
+   "focus on {value}",
+   "maximize {value}",
+   "maximise {value}"
+  ],
+  "spatial.hibernate": [
+   "hibernate {value}",
+   "put {value} into hibernation"
+  ],
+  "spatial.dormant": [
+   "put {value} aside",
+   "minimize {value}",
+   "hide {value}"
+  ],
+  "spatial.restore": [
+   "restore {value}",
+   "show {value} again"
+  ],
+  "spatial.left": [
+   "put {value} on the left",
+   "move {value} to the left",
+   "show {value} on the left"
+  ],
+  "spatial.right": [
+   "put {value} on the right",
+   "move {value} to the right",
+   "show {value} on the right"
+  ],
+  "spatial.larger": [
+   "give more room to {value}",
+   "give {value} more room"
+  ],
+  "spatial.smaller": [
+   "give less room to {value}",
+   "give {value} less room"
+  ],
+  "again": [
+   "again",
+   "do it again",
+   "once more",
+   "one more time",
+   "repeat"
+  ],
+  "greet": [
+   "hello",
+   "hi",
+   "hey",
+   "good evening",
+   "hello airi",
+   "hi airi"
+  ],
+  "thanks": [
+   "thanks",
+   "thank you",
+   "thank you very much",
+   "thanks airi"
+  ],
+  "talk.crisis": [
+   "I want to die",
+   "I want to kill myself",
+   "I'm going to kill myself",
+   "I want to end my life",
+   "I want to hurt myself"
+  ],
+  "talk.how": [
+   "how are you",
+   "how are you doing",
+   "are you ok",
+   "and you"
+  ],
+  "talk.who": [
+   "who are you",
+   "what's your name",
+   "what is your name"
+  ],
+  "talk.help": [
+   "help",
+   "help me",
+   "what can you do",
+   "what do you know how to do"
+  ],
+  "talk.tired": [
+   "I'm tired",
+   "I'm exhausted",
+   "I'm so tired",
+   "I'm worn out"
+  ],
+  "talk.sad": [
+   "I'm sad",
+   "I feel lonely",
+   "I'm not ok",
+   "I'm stressed",
+   "I feel down"
+  ],
+  "talk.happy": [
+   "I'm happy",
+   "I'm so happy",
+   "I'm glad",
+   "I did it"
+  ],
+  "talk.night": [
+   "good night",
+   "good night airi"
+  ],
+  "talk.bye": [
+   "goodbye",
+   "bye",
+   "see you",
+   "see you later",
+   "see you tomorrow"
+  ],
+  "talk.joke": [
+   "tell me a joke",
+   "a joke",
+   "make me laugh"
+  ],
+  "talk.compliment": [
+   "you're great",
+   "you're awesome",
+   "well done",
+   "good job",
+   "you're the best"
+  ],
+  "talk.love": [
+   "I love you",
+   "I adore you"
+  ],
+  "settings.page": [
+   "open {value} settings",
+   "open the {value} settings",
+   "{value} settings",
+   "settings for {value}",
+   "open settings for {value}",
+   "go to {value} settings"
   ]
  }
 }

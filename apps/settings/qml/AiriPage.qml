@@ -104,7 +104,15 @@ ColumnLayout {
     SectionLabel { text: qsTr("Ce que tu lui as appris") }
 
     SettingsGroup {
+        // La langue de Nashi n'a pas de lexique : Airi apprend phrase par phrase
         SettingRow {
+            visible: AiriSettings.missingLexicon !== ""
+            title: qsTr("Airi ne connaît pas encore cette langue : %1").arg(AiriSettings.missingLexicon)
+            description: qsTr("Elle comprend le français et l’anglais. Dans ta langue, elle apprend tes phrases une à une : quand elle ne comprend pas, choisis ce que tu voulais. Un lexique de cette langue peut être ajouté à Nashi, sans code.")
+        }
+
+        SettingRow {
+            divider: AiriSettings.missingLexicon !== ""
             visible: AiriSettings.learned.length === 0
             title: qsTr("Rien pour l’instant")
             description: qsTr("Quand Airi ne comprend pas une phrase, elle te demande ce que tu voulais. Elle retient ta réponse, dans ta langue, et la comprend ensuite.")

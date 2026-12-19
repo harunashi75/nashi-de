@@ -8,6 +8,8 @@
 // donnent plus une liste de lignes : une seule, qui ouvre le contrôle.
 #include "systemcapabilities.h"
 
+#include "intentengine.h"
+
 #include "controls.h"
 #include "controls/audiocontrol.h"
 #include "controls/bluetoothcontrol.h"
@@ -17,6 +19,8 @@
 #include "controls/wifinetworks.h"
 #include "thememanager.h"
 
+#include <QCoreApplication>
+#include <QRegularExpression>
 #include <QTimer>
 
 using namespace Qt::StringLiterals;
@@ -50,9 +54,118 @@ const QHash<QString, QString> &accentColors()
 
 }
 
+namespace {
+
+// Les pages de Nashi Réglages (apps/settings/qml/Main.qml) : leur titre et
+// des mots pour les retrouver, à traduire comme le reste
+struct SettingsPage {
+    const char *id;
+    const char *title;
+    const char *words;
+};
+
+const SettingsPage settingsPages[] = {
+    { "appearance", QT_TRANSLATE_NOOP("SystemCapabilities", "Apparence"), QT_TRANSLATE_NOOP("SystemCapabilities", "thème couleurs accent fond d’écran sombre clair") },
+    { "desktop", QT_TRANSLATE_NOOP("SystemCapabilities", "Bureau"), QT_TRANSLATE_NOOP("SystemCapabilities", "écran de repos ligne d’intention") },
+    { "windows", QT_TRANSLATE_NOOP("SystemCapabilities", "Fenêtres"), QT_TRANSLATE_NOOP("SystemCapabilities", "spatial alt tab mosaïque effets règles") },
+    { "network", QT_TRANSLATE_NOOP("SystemCapabilities", "Réseau"), QT_TRANSLATE_NOOP("SystemCapabilities", "wi-fi wifi internet vpn dns ethernet") },
+    { "bluetooth", QT_TRANSLATE_NOOP("SystemCapabilities", "Bluetooth"), QT_TRANSLATE_NOOP("SystemCapabilities", "appareils casque") },
+    { "web", QT_TRANSLATE_NOOP("SystemCapabilities", "Web"), QT_TRANSLATE_NOOP("SystemCapabilities", "nashi web navigateur moteur de recherche") },
+    { "display", QT_TRANSLATE_NOOP("SystemCapabilities", "Affichage"), QT_TRANSLATE_NOOP("SystemCapabilities", "écran écrans résolution échelle luminosité veilleuse") },
+    { "sound", QT_TRANSLATE_NOOP("SystemCapabilities", "Son"), QT_TRANSLATE_NOOP("SystemCapabilities", "audio volume micro haut-parleurs sorties") },
+    { "printers", QT_TRANSLATE_NOOP("SystemCapabilities", "Imprimantes"), QT_TRANSLATE_NOOP("SystemCapabilities", "imprimante impression") },
+    { "region", QT_TRANSLATE_NOOP("SystemCapabilities", "Langue, région et heure"), QT_TRANSLATE_NOOP("SystemCapabilities", "langue région heure date fuseau formats") },
+    { "airi", QT_TRANSLATE_NOOP("SystemCapabilities", "Airi"), QT_TRANSLATE_NOOP("SystemCapabilities", "souvenirs rappels assistante") },
+    { "notifications", QT_TRANSLATE_NOOP("SystemCapabilities", "Notifications"), QT_TRANSLATE_NOOP("SystemCapabilities", "ne pas déranger alertes") },
+    { "power", QT_TRANSLATE_NOOP("SystemCapabilities", "Énergie"), QT_TRANSLATE_NOOP("SystemCapabilities", "veille batterie capot alimentation") },
+    { "keyboard", QT_TRANSLATE_NOOP("SystemCapabilities", "Clavier et souris"), QT_TRANSLATE_NOOP("SystemCapabilities", "clavier souris pavé tactile disposition gestes") },
+    { "shortcuts", QT_TRANSLATE_NOOP("SystemCapabilities", "Raccourcis"), QT_TRANSLATE_NOOP("SystemCapabilities", "raccourcis clavier touches") },
+    { "account", QT_TRANSLATE_NOOP("SystemCapabilities", "Compte"), QT_TRANSLATE_NOOP("SystemCapabilities", "profil mot de passe utilisateur") },
+    { "accessibility", QT_TRANSLATE_NOOP("SystemCapabilities", "Accessibilité"), QT_TRANSLATE_NOOP("SystemCapabilities", "confort visuel animations contraste") },
+    { "startup", QT_TRANSLATE_NOOP("SystemCapabilities", "Démarrage"), QT_TRANSLATE_NOOP("SystemCapabilities", "démarrage connexion autostart") },
+    { "default-apps", QT_TRANSLATE_NOOP("SystemCapabilities", "Applications par défaut"), QT_TRANSLATE_NOOP("SystemCapabilities", "navigateur courrier par défaut") },
+    { "memory", QT_TRANSLATE_NOOP("SystemCapabilities", "Mémoire"), QT_TRANSLATE_NOOP("SystemCapabilities", "historique oublier") },
+    { "permissions", QT_TRANSLATE_NOOP("SystemCapabilities", "Permissions"), QT_TRANSLATE_NOOP("SystemCapabilities", "autorisations programmes") },
+    { "updates", QT_TRANSLATE_NOOP("SystemCapabilities", "Mises à jour"), QT_TRANSLATE_NOOP("SystemCapabilities", "mise à jour dépôts paquets") },
+    { "about", QT_TRANSLATE_NOOP("SystemCapabilities", "À propos"), QT_TRANSLATE_NOOP("SystemCapabilities", "version système informations") },
+};
+
+// Ce qu'on compare : sans accents ni majuscules, articles retirés
+QString pageWords(const QString &text)
+{
+    static const QRegularExpression articles(u"^(?:(?:les|le|la|l'|du|de la|de|des|d'|mes|mon|ma|the|my) +)+"_s);
+    return IntentEngine::fold(text.simplified()).remove(articles).trimmed();
+}
+
+// Le titre d'une page, dans la langue de l'écran
+QString pageTitle(const QString &id)
+{
+    for (const SettingsPage &page : settingsPages) {
+        if (id == QLatin1StringView(page.id))
+            return QCoreApplication::translate("SystemCapabilities", page.title);
+    }
+    return id;
+}
+
+}
+
+QString SystemCapabilities::settingsPage(const QString &name)
+{
+    const QString wanted = pageWords(name);
+    if (wanted.isEmpty())
+        return {};
+    const auto names = [](const SettingsPage &page) {
+        return QStringList { pageWords(tr(page.title)), pageWords(QString::fromUtf8(page.title)),
+                             QString::fromLatin1(page.id), QString::fromLatin1(page.id).replace(u'-', u' ') };
+    };
+    // Le nom exact, puis un nom qui contient ce qu'on cherche (« clavier »
+    // dans « clavier et souris »), puis un mot-clé
+    for (const SettingsPage &page : settingsPages) {
+        if (names(page).contains(wanted))
+            return QString::fromLatin1(page.id);
+    }
+    for (const SettingsPage &page : settingsPages) {
+        for (const QString &title : names(page)) {
+            if (title.split(u' ').contains(wanted) || wanted.split(u' ').contains(title))
+                return QString::fromLatin1(page.id);
+        }
+    }
+    for (const SettingsPage &page : settingsPages) {
+        const QStringList words = pageWords(tr(page.words)).split(u' ') + pageWords(QString::fromUtf8(page.words)).split(u' ');
+        if (words.contains(wanted))
+            return QString::fromLatin1(page.id);
+    }
+    return {};
+}
+
 void SystemCapabilities::registerPanels(NashiCore &core)
 {
     m_core = &core;
+
+    // « ouvre les réglages réseau », « open network settings »
+    Capability pages;
+    pages.id = u"system.settings"_s;
+    pages.title = tr("Pages de Réglages");
+    pages.kinds = { u"settings.page"_s };
+    pages.run = [this](const Intent &intent) {
+        const QString page = settingsPage(intent.value);
+        if (page.isEmpty()) {
+            ActionResult result { tr("Je ne connais pas de réglages « %1 ».").arg(intent.value) };
+            result.failed = true;
+            return result;
+        }
+        if (m_controls.openSettings)
+            m_controls.openSettings(page);
+        return ActionResult { tr("J’ouvre les réglages « %1 ».").arg(pageTitle(page)), {}, true };
+    };
+    pages.answer = [](const Intent &intent) {
+        const QString page = settingsPage(intent.value);
+        if (page.isEmpty())
+            return QVariantList();
+        return QVariantList { link(u"shell-settings"_s, pageTitle(page), tr("Réglages"), u"settings:"_s + page) };
+    };
+    core.add(pages);
+
     Capability panels;
     panels.id = u"system.panels"_s;
     panels.title = tr("Réglages dans la barre");

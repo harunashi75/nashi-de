@@ -58,7 +58,10 @@ private slots:
         const QString asked = QString(phrase).replace(u"{number}"_s, u"42"_s).replace(u"{value}"_s, u"zorglub"_s);
         const QList<Intent> intents = m_engine.analyze(asked);
         QVERIFY2(intents.size() == 1, qPrintable(asked + u" : "_s + analyze(asked)));
-        QCOMPARE(intents.first().kind, kind);
+        // « capture:region » : l'action et sa valeur fixe
+        QCOMPARE(intents.first().kind, kind.section(u':', 0, 0));
+        if (kind.contains(u':'))
+            QCOMPARE(intents.first().value, kind.section(u':', 1));
         if (phrase.contains(u"{number}"_s))
             QCOMPARE(intents.first().value, u"42"_s);
         else if (phrase.contains(u"{value}"_s))
@@ -93,6 +96,39 @@ private slots:
         QCOMPARE(volume.value, u"30"_s);
         // Ce qui n'est pas dans le lexique n'est pas deviné
         QCOMPARE(engine.analyze(u"画面が暗すぎる"_s).size(), 0);
+    }
+
+    // Réglages › Airi dit quand la langue de Nashi n'a pas de lexique
+    void lexicons_are_known_by_language()
+    {
+        QVERIFY(IntentEngine::hasLexicon(QLocale(QLocale::French, QLocale::Canada)));
+        QVERIFY(IntentEngine::hasLexicon(QLocale(QLocale::English)));
+        QVERIFY(!IntentEngine::hasLexicon(QLocale(QLocale::German)));
+    }
+
+    // Une valeur fixe (« capture:region »), un appel à l'aide trouvé au
+    // milieu d'une phrase, une valeur qui garde ses majuscules
+    void lexicon_keys_carry_what_rules_did()
+    {
+        QTemporaryDir directory;
+        QFile file(directory.filePath(u"ja.json"_s));
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        file.write(QJsonDocument(QJsonObject { { u"phrases"_s, QJsonObject {
+            { u"capture:region"_s, QJsonArray { u"範囲を撮って"_s } },
+            { u"talk.crisis"_s, QJsonArray { u"死にたい"_s } },
+            { u"note.add"_s, QJsonArray { u"メモ {value}"_s } } } } }).toJson());
+        file.close();
+        IntentEngine engine;
+        engine.loadLexicon(file.fileName());
+
+        const Intent capture = engine.analyze(u"範囲を撮って"_s).value(0);
+        QCOMPARE(capture.kind, u"capture"_s);
+        QCOMPARE(capture.value, u"region"_s);
+        QCOMPARE(engine.analyze(u"もう疲れた、死にたい。"_s).value(0).kind, u"talk.crisis"_s);
+        QCOMPARE(engine.analyze(u"Honnêtement je veux mourir ce soir"_s).value(0).kind, u"talk.crisis"_s);
+        const Intent note = engine.analyze(u"メモ Lait Frais"_s).value(0);
+        QCOMPARE(note.kind, u"note.add"_s);
+        QCOMPARE(note.value, u"Lait Frais"_s);
     }
 
     // Ce qu'Airi apprend : prioritaire, repris tout seul quand le fichier

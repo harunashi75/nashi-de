@@ -18,10 +18,28 @@ static void initVoiceResources()
 Voice::Voice(const QString &language)
 {
     initVoiceResources();
-    const bool french = language.isEmpty() ? QLocale().language() == QLocale::French : language == "fr"_L1;
-    QFile file(french ? u":/nashi/voice/fr.json"_s : u":/nashi/voice/en.json"_s);
-    if (file.open(QIODevice::ReadOnly))
-        m_phrases = QJsonDocument::fromJson(file.readAll()).object();
+    // La langue demandée, sinon celle de Nashi (« pt_BR », sinon « pt ») ;
+    // l'anglais quand elle n'a pas encore de voix
+    const QLocale locale = language.isEmpty() ? QLocale() : QLocale(language);
+    for (const QString &name : { locale.name(), QLocale::languageToCode(locale.language()), u"en"_s }) {
+        QFile file(u":/nashi/voice/"_s + name + u".json"_s);
+        if (file.open(QIODevice::ReadOnly)) {
+            m_phrases = QJsonDocument::fromJson(file.readAll()).object();
+            m_language = name.section(u'_', 0, 0);
+            break;
+        }
+    }
+    // Une voix pas finie : ce qui lui manque se dit en anglais
+    if (m_language != "en"_L1) {
+        QFile english(u":/nashi/voice/en.json"_s);
+        if (english.open(QIODevice::ReadOnly)) {
+            const QJsonObject fallback = QJsonDocument::fromJson(english.readAll()).object();
+            for (auto situation = fallback.begin(); situation != fallback.end(); ++situation) {
+                if (!m_phrases.contains(situation.key()))
+                    m_phrases.insert(situation.key(), situation.value());
+            }
+        }
+    }
 }
 
 Voice::Character Voice::character(const QJsonObject &personality, const QJsonObject &mood,

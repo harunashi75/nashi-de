@@ -5745,37 +5745,37 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/main.cpp" line="436"/>
+        <location filename="../src/main.cpp" line="437"/>
         <source>Action de session interrompue</source>
         <translation>Session action interrupted</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="452"/>
+        <location filename="../src/main.cpp" line="453"/>
         <source>Rappel</source>
         <translation>Reminder</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="547"/>
+        <location filename="../src/main.cpp" line="548"/>
         <source>Spatial est activé</source>
         <translation>Spatial is on</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="547"/>
+        <location filename="../src/main.cpp" line="548"/>
         <source>Spatial est désactivé</source>
         <translation>Spatial is off</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="528"/>
+        <location filename="../src/main.cpp" line="529"/>
         <source>La disposition est verrouillée</source>
         <translation>The layout is locked</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="532"/>
+        <location filename="../src/main.cpp" line="533"/>
         <source>Disposition verrouillée</source>
         <translation>Layout locked</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="533"/>
+        <location filename="../src/main.cpp" line="534"/>
         <source>Disposition libérée</source>
         <translation>Layout unlocked</translation>
     </message>
@@ -6126,8 +6126,9 @@
     <name>SystemCapabilities</name>
     <message>
         <location filename="../src/core/systemcapabilities.cpp" line="120"/>
-        <location filename="../src/core/settingscapabilities.cpp" line="98"/>
-        <location filename="../src/core/settingscapabilities.cpp" line="113"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="75"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="211"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="226"/>
         <source>Son</source>
         <translation>Sound</translation>
     </message>
@@ -6138,13 +6139,15 @@
     </message>
     <message>
         <location filename="../src/core/systemcapabilities.cpp" line="124"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="71"/>
         <source>Réseau</source>
         <translation>Network</translation>
     </message>
     <message>
         <location filename="../src/core/systemcapabilities.cpp" line="126"/>
-        <location filename="../src/core/settingscapabilities.cpp" line="96"/>
-        <location filename="../src/core/settingscapabilities.cpp" line="117"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="72"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="209"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="230"/>
         <source>Bluetooth</source>
         <translation>Bluetooth</translation>
     </message>
@@ -6156,7 +6159,7 @@
     <message>
         <location filename="../src/core/systemcapabilities.cpp" line="139"/>
         <location filename="../src/core/systemcapabilities.cpp" line="571"/>
-        <location filename="../src/core/settingscapabilities.cpp" line="122"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="235"/>
         <source>Lecture</source>
         <translation>Playback</translation>
     </message>
@@ -6558,7 +6561,7 @@
         <translation>dddd, MMMM d</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="354"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="467"/>
         <source>Pas de Wi-Fi sur cet ordinateur</source>
         <translation>No Wi-Fi on this computer</translation>
     </message>
@@ -6748,7 +6751,7 @@
     </message>
     <message>
         <location filename="../src/core/systemcapabilities.cpp" line="127"/>
-        <location filename="../src/core/settingscapabilities.cpp" line="116"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="229"/>
         <source>Veilleuse</source>
         <translation>Night light</translation>
     </message>
@@ -6878,7 +6881,7 @@
         <translation>Stopping the processes of %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="58"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="171"/>
         <source>Réglages dans la barre</source>
         <translation>Settings in the bar</translation>
     </message>
@@ -6887,119 +6890,342 @@
         <translation type="vanished">Nothing to change here.</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="65"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="178"/>
         <source>Dis « son », « écran », « bluetooth », « wifi », « apparence » ou « notifications ».</source>
         <translation>Say “sound”, “display”, “bluetooth”, “wifi”, “appearance” or “notifications”.</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="95"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="208"/>
         <source>Wi-Fi et réseau</source>
         <translation>Wi-Fi and network</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="97"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="68"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="210"/>
         <source>Apparence</source>
         <translation>Appearance</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="99"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="212"/>
         <source>Écran</source>
         <translation>Display</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="100"/>
-        <location filename="../src/core/settingscapabilities.cpp" line="121"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="79"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="213"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="234"/>
         <source>Notifications</source>
         <translation>Notifications</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="101"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="214"/>
         <source>Tous les réglages</source>
         <translation>All settings</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="101"/>
-        <location filename="../src/core/settingscapabilities.cpp" line="313"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="165"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="214"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="426"/>
         <source>Réglages</source>
         <translation>Settings</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="109"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="68"/>
+        <source>thème couleurs accent fond d’écran sombre clair</source>
+        <translation>theme colors colours accent wallpaper dark light</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="69"/>
+        <source>Bureau</source>
+        <translation>Desktop</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="69"/>
+        <source>écran de repos ligne d’intention</source>
+        <translation>rest screen intention line</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="70"/>
+        <source>Fenêtres</source>
+        <translation>Windows</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="70"/>
+        <source>spatial alt tab mosaïque effets règles</source>
+        <translation>spatial alt tab tiling effects rules</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="71"/>
+        <source>wi-fi wifi internet vpn dns ethernet</source>
+        <translation>wi-fi wifi internet vpn dns ethernet</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="72"/>
+        <source>appareils casque</source>
+        <translation>devices headphones headset</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="73"/>
+        <source>Web</source>
+        <translation>Web</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="73"/>
+        <source>nashi web navigateur moteur de recherche</source>
+        <translation>nashi web browser search engine</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="74"/>
+        <source>Affichage</source>
+        <translation>Display</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="74"/>
+        <source>écran écrans résolution échelle luminosité veilleuse</source>
+        <translation>screen screens monitor resolution scale brightness nightlight</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="75"/>
+        <source>audio volume micro haut-parleurs sorties</source>
+        <translation>audio volume microphone mic speakers outputs</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="76"/>
+        <source>Imprimantes</source>
+        <translation>Printers</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="76"/>
+        <source>imprimante impression</source>
+        <translation>printer printing</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="77"/>
+        <source>Langue, région et heure</source>
+        <translation>Language, region and time</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="77"/>
+        <source>langue région heure date fuseau formats</source>
+        <translation>language region time date timezone formats</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="78"/>
+        <source>Airi</source>
+        <translation>Airi</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="78"/>
+        <source>souvenirs rappels assistante</source>
+        <translation>memories reminders assistant</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="79"/>
+        <source>ne pas déranger alertes</source>
+        <translation>do not disturb alerts</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="80"/>
+        <source>Énergie</source>
+        <translation>Power</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="80"/>
+        <source>veille batterie capot alimentation</source>
+        <translation>sleep battery lid power energy</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="81"/>
+        <source>Clavier et souris</source>
+        <translation>Keyboard and mouse</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="81"/>
+        <source>clavier souris pavé tactile disposition gestes</source>
+        <translation>keyboard mouse touchpad layout gestures</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="82"/>
+        <source>Raccourcis</source>
+        <translation>Shortcuts</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="82"/>
+        <source>raccourcis clavier touches</source>
+        <translation>shortcuts keys hotkeys</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="83"/>
+        <source>Compte</source>
+        <translation>Account</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="83"/>
+        <source>profil mot de passe utilisateur</source>
+        <translation>profile password user</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="84"/>
+        <source>Accessibilité</source>
+        <translation>Accessibility</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="84"/>
+        <source>confort visuel animations contraste</source>
+        <translation>visual comfort animations contrast</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="85"/>
+        <source>Démarrage</source>
+        <translation>Startup</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="85"/>
+        <source>démarrage connexion autostart</source>
+        <translation>startup login autostart</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="86"/>
+        <source>Applications par défaut</source>
+        <translation>Default applications</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="86"/>
+        <source>navigateur courrier par défaut</source>
+        <translation>browser mail default</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="87"/>
+        <source>Mémoire</source>
+        <translation>Memory</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="87"/>
+        <source>historique oublier</source>
+        <translation>history forget</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="88"/>
+        <source>Permissions</source>
+        <translation>Permissions</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="88"/>
+        <source>autorisations programmes</source>
+        <translation>authorizations programs</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="89"/>
+        <source>Mises à jour</source>
+        <translation>Updates</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="89"/>
+        <source>mise à jour dépôts paquets</source>
+        <translation>update upgrade repositories packages</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="90"/>
+        <source>À propos</source>
+        <translation>About</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="90"/>
+        <source>version système informations</source>
+        <translation>version system information</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="148"/>
+        <source>Pages de Réglages</source>
+        <translation>Settings pages</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="153"/>
+        <source>Je ne connais pas de réglages « %1 ».</source>
+        <translation>I don’t know any “%1” settings.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="159"/>
+        <source>J’ouvre les réglages « %1 ».</source>
+        <translation>Opening the “%1” settings.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="222"/>
         <source>Réglages éphémères</source>
         <translation>Ephemeral settings</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="112"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="225"/>
         <source>Volume</source>
         <translation>Volume</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="114"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="227"/>
         <source>Micro</source>
         <translation>Microphone</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="115"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="228"/>
         <source>Lumière</source>
         <translation>Light</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="118"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="231"/>
         <source>Wi-Fi</source>
         <translation>Wi-Fi</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="119"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="232"/>
         <source>Thème</source>
         <translation>Theme</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="120"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="233"/>
         <source>Couleur</source>
         <translation>Colour</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="186"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="299"/>
         <source>sortie</source>
         <translation>output</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="201"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="314"/>
         <source>lumière</source>
         <translation>light</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="223"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="336"/>
         <source>thème</source>
         <translation>theme</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="224"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="337"/>
         <source>nuit</source>
         <translation>night</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="225"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="338"/>
         <source>jour</source>
         <translation>day</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="226"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="339"/>
         <source>selon l’heure</source>
         <translation>by the hour</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="244"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="357"/>
         <source>volume</source>
         <translation>volume</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="245"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="358"/>
         <source>coupé</source>
         <translation>muted</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="252"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="365"/>
         <source>micro</source>
         <translation>microphone</translation>
     </message>
@@ -7008,250 +7234,250 @@
         <translation type="obsolete">on</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="253"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="366"/>
         <source>coupé</source>
         <comment>micro</comment>
         <translation>muted</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="253"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="366"/>
         <source>ouvert</source>
         <comment>micro</comment>
         <translation>on</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="261"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="374"/>
         <source>veilleuse</source>
         <translation>night light</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="261"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="374"/>
         <source>éteinte</source>
         <translation>off</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="261"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="374"/>
         <source>allumée</source>
         <translation>on</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="263"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="376"/>
         <source>Des couleurs plus chaudes, pour le soir</source>
         <translation>Warmer colours, for the evening</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="270"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="383"/>
         <source>lilas</source>
         <translation>lilac</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="270"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="383"/>
         <source>menthe</source>
         <translation>mint</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="270"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="383"/>
         <source>rose</source>
         <translation>rose</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="271"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="384"/>
         <source>ciel</source>
         <translation>sky</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="271"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="384"/>
         <source>soleil</source>
         <translation>sun</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="277"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="390"/>
         <source>couleur</source>
         <translation>colour</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="285"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="398"/>
         <source>Pas de Bluetooth sur cet ordinateur</source>
         <translation>No Bluetooth on this computer</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="285"/>
-        <location filename="../src/core/settingscapabilities.cpp" line="295"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="398"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="408"/>
         <source>bluetooth</source>
         <translation>bluetooth</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="285"/>
-        <location filename="../src/core/settingscapabilities.cpp" line="354"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="398"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="467"/>
         <source>absent</source>
         <translation>none</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="295"/>
-        <location filename="../src/core/settingscapabilities.cpp" line="356"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="408"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="469"/>
         <source>éteint</source>
         <translation>off</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="295"/>
-        <location filename="../src/core/settingscapabilities.cpp" line="356"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="408"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="469"/>
         <source>allumé</source>
         <translation>on</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="297"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="410"/>
         <source>%1 connecté</source>
         <translation>%1 connected</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="307"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="420"/>
         <source>Autoriser le jumelage</source>
         <translation>Allow pairing</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="307"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="420"/>
         <source>Confirmer le code %1</source>
         <translation>Confirm the code %1</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="308"/>
-        <location filename="../src/core/settingscapabilities.cpp" line="309"/>
-        <location filename="../src/core/settingscapabilities.cpp" line="311"/>
-        <location filename="../src/core/settingscapabilities.cpp" line="314"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="421"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="422"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="424"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="427"/>
         <source>jumelage</source>
         <translation>pairing</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="313"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="426"/>
         <source>Cet appareil demande un code</source>
         <translation>This device asks for a code</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="324"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="437"/>
         <source>se connecter</source>
         <translation>connect</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="324"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="437"/>
         <source>connecté · %1 %</source>
         <translation>connected · %1%</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="324"/>
-        <location filename="../src/core/settingscapabilities.cpp" line="368"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="437"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="481"/>
         <source>connecté</source>
         <translation>connected</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="338"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="451"/>
         <source>jumeler</source>
         <translation>pair</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="342"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="455"/>
         <source>appareils</source>
         <translation>devices</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="343"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="456"/>
         <source>recherche d’appareils…</source>
         <translation>looking for devices…</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="345"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="458"/>
         <source>chercher d’autres appareils</source>
         <translation>look for other devices</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="354"/>
-        <location filename="../src/core/settingscapabilities.cpp" line="356"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="467"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="469"/>
         <source>wi-fi</source>
         <translation>wi-fi</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="368"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="481"/>
         <source>connu</source>
         <translation>known</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="368"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="481"/>
         <source>protégé</source>
         <translation>protected</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="368"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="481"/>
         <source>ouvert</source>
         <comment>réseau Wi-Fi</comment>
         <translation>open</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="377"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="490"/>
         <source>réseaux</source>
         <translation>networks</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="377"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="490"/>
         <source>recherche des réseaux…</source>
         <translation>looking for networks…</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="389"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="502"/>
         <source>ne pas déranger</source>
         <translation>do not disturb</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="389"/>
-        <location filename="../src/core/settingscapabilities.cpp" line="391"/>
-        <location filename="../src/core/settingscapabilities.cpp" line="393"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="502"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="504"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="506"/>
         <source>non</source>
         <translation>no</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="389"/>
-        <location filename="../src/core/settingscapabilities.cpp" line="391"/>
-        <location filename="../src/core/settingscapabilities.cpp" line="393"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="502"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="504"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="506"/>
         <source>oui</source>
         <translation>yes</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="390"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="503"/>
         <source>Airi garde les notifications pour plus tard</source>
         <translation>Airi keeps notifications for later</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="391"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="504"/>
         <source>annoncer les notifications</source>
         <translation>announce notifications</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="393"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="506"/>
         <source>c’est Airi qui les dit</source>
         <translation>Airi says them</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="406"/>
-        <location filename="../src/core/settingscapabilities.cpp" line="413"/>
-        <location filename="../src/core/settingscapabilities.cpp" line="417"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="519"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="526"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="530"/>
         <source>lecture</source>
         <translation>playing</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="406"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="519"/>
         <source>rien en cours</source>
         <translation>nothing playing</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="411"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="524"/>
         <source>précédent</source>
         <translation>previous</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="413"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="526"/>
         <source>pause</source>
         <translation>pause</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="415"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="528"/>
         <source>suivant</source>
         <translation>next</translation>
     </message>
@@ -7260,12 +7486,12 @@
         <translation type="vanished">Pairing</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="309"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="422"/>
         <source>Refuser</source>
         <translation>Refuse</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="311"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="424"/>
         <source>Tape %1 sur l’appareil, puis Entrée</source>
         <translation>Type %1 on the device, then Enter</translation>
     </message>
@@ -7274,7 +7500,7 @@
         <translation type="vanished">This device asks for a code: use Settings</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="314"/>
+        <location filename="../src/core/settingscapabilities.cpp" line="427"/>
         <source>Annuler le jumelage</source>
         <translation>Cancel pairing</translation>
     </message>
@@ -7993,8 +8219,8 @@
         <translation type="vanished">Disks</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="304"/>
         <location filename="../src/main.cpp" line="305"/>
+        <location filename="../src/main.cpp" line="306"/>
         <source>Lieux</source>
         <translation>Places</translation>
     </message>

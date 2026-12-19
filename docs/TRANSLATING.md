@@ -13,7 +13,7 @@ on an outside translation service is needed.
 | Shared components | `kit/i18n/nashi-kit_<lang>.ts` |
 | Each app (Settings, Places, Reader…) | `apps/<app>/i18n/nashi-<app>_<lang>.ts` |
 | What Airi understands | `apps/airi/intents/lexicon/<lang>.json` (see "Teaching Airi a language") |
-| What Airi says | the same `.ts` catalogs as the interface (her answers go through `tr()`) |
+| What Airi says | `apps/airi/voice/<lang>.json` (see "Airi's voice"), and the `.ts` catalogs for the rest |
 
 The `.ts` files are Qt translation catalogs (XML). The `_fr.ts` catalogs
 only hold French plural forms: there is nothing to translate in them.
@@ -80,7 +80,19 @@ needs one JSON file, no code:
   its name in the menu language, by its original name, or by the keywords
   of its `.desktop` file, which already carry the translations of its
   authors. Settings panels (sound, display, Bluetooth…) have their own
-  keys (`panel.sound`…): write how you ask for them.
+  keys (`panel.sound`…): write how you ask for them. A Settings page by
+  name ("open network settings") is `settings.page`; the page names and
+  their keywords are in the desktop catalog.
+- A key with a colon carries a fixed value: `capture:region` is "take a
+  screenshot of an area", `control:micro` shows the microphone control.
+  `table.filter:` (nothing after the colon) is the same action without a
+  value ("remove the filter"). When a request is said both with and without
+  a `{value}`, put the phrases without it under the `key:` form, as the
+  French file does.
+- When two phrases could match, the one that recognizes more words around
+  `{value}` wins ("open the {value} settings" over "open {value}").
+- `talk.crisis` phrases are found anywhere in a sentence, so Airi answers
+  with care even inside a longer message. Please write them carefully.
 
 The French file (`fr.json`) is the reference: every action there should be
 covered. To see what a language is missing:
@@ -93,13 +105,31 @@ Start with the actions that matter most and add the rest over time: a
 partly covered language works, and Airi asks about whatever she does not
 understand.
 
+### Airi's voice
+
+Her answers have their own file per language:
+
+    apps/airi/voice/<lang>.json
+
+    { "greet": { "base": ["Hi, {user}!"], "warm": ["Hi, {user}! Good to see you."] },
+      "thanks": { "base": ["You're welcome."] } }
+
+Each situation (`greet`, `thanks`, `sad`…) has registers (`base`, `warm`,
+`playful`, `calm`…) and as many phrases as you like in each: she picks one,
+never the same twice in a row. `{user}` is the user's first name, `{name}`
+hers, `{topic}` something they talked about. Write naturally rather than
+word for word: the number of phrases does not have to match French. A
+situation you have not written yet is said in English. `check-lexicon.py`
+also checks these files.
+
 ### What if a sentence is not in the file?
 
 Airi says she did not understand, shows the list of everyday actions in the
 interface language, and the user picks one, or says it another way. She
 remembers the sentence in a personal file (`learned.json`) and understands it
 next time, even if the language has no lexicon at all. The user can see and
-remove these in Settings › Airi.
+remove these in Settings › Airi, which also says when the Nashi language has
+no lexicon yet.
 
 ## Rules
 

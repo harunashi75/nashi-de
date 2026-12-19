@@ -43,7 +43,11 @@ public:
     // Une petite phrase devant une action, parfois ; vide le plus souvent
     QString flourish(bool failed, const Character &character);
 
+    // La langue des phrases chargées (« fr », « en »…)
+    QString language() const { return m_language; }
+
 private:
     QJsonObject m_phrases;
+    QString m_language;
     QHash<QString, QString> m_last;
 };

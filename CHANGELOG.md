@@ -6,6 +6,14 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Airi's whole vocabulary is per language.** Everything she understood
+  only through French and English patterns (activities, notes, the object
+  under your eyes, Nashi Spatial, conversation…) is now in the lexicons, so
+  a new language covers it with one file. "Open network settings" opens the
+  right Settings page in any language. Her answers are one file per
+  language too (`voice/<lang>.json`), and Settings › Airi says when the
+  Nashi language has no lexicon yet.
+
 - **The trust journal and activities follow the language.** The journal
   now stores who acted and why as identifiers, and each request with its
   original text and language: in another language a line is told again in

@@ -241,6 +241,15 @@ private slots:
         QCOMPARE(airi.sessions().size(), 1);
     }
 
+    // Une voix par langue : la plus proche, sinon l'anglais
+    void voiceFollowsTheLanguage()
+    {
+        QCOMPARE(Voice(u"fr"_s).language(), u"fr"_s);
+        QCOMPARE(Voice(u"fr_CA"_s).language(), u"fr"_s);
+        QCOMPARE(Voice(u"en_GB"_s).language(), u"en"_s);
+        QCOMPARE(Voice(u"de"_s).language(), u"en"_s);
+    }
+
     void personality()
     {
         const QJsonObject lively = QJsonDocument::fromJson(

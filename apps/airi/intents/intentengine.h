@@ -35,6 +35,8 @@ public:
     // n'est pas déjà chargé : la langue de Nashi vient de changer. Les
     // autres restent, comprendre plus ne gêne pas.
     void loadLanguage(const QLocale &locale);
+    // Un lexique existe pour cette langue (« ja_JP », sinon « ja »)
+    static bool hasLexicon(const QLocale &locale);
 
     // Ce qu'Airi a appris de l'utilisateur (learned.json) : relu à chaque
     // changement du fichier. Sans appel, rien n'est appris.
@@ -94,8 +96,14 @@ private:
     QHash<QString, QHash<QString, QString>> m_maps;
     // Phrase apprise (sans accents ni majuscules) → demande
     QHash<QString, Intent> m_learned;
-    // Phrase entière d'un lexique, sans trou → action
+    // Phrase entière d'un lexique, sans trou → clé (« volume.up »,
+    // « capture:region » : une action et sa valeur fixe)
     QHash<QString, QString> m_exact;
+    // Actions dont la valeur garde ses majuscules (« raw ») ou qui se
+    // cherchent dans toute la phrase (« urgent ») : les règles des
+    // dictionnaires le disent, les phrases des lexiques en héritent
+    QSet<QString> m_rawKinds;
+    QSet<QString> m_urgentKinds;
     QSet<QString> m_kinds;
     // Lexiques déjà chargés (chemins)
     QSet<QString> m_lexicons;

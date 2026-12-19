@@ -20,6 +20,9 @@ class AiriSettings : public QObject
     Q_PROPERTY(QVariantList learned READ learned NOTIFY changed)
     Q_PROPERTY(QString workspaceApps READ workspaceApps NOTIFY changed)
     Q_PROPERTY(QString error READ error NOTIFY changed)
+    // La langue de Nashi, si Airi n'en a pas de lexique (« japonais ») ;
+    // vide si elle la comprend
+    Q_PROPERTY(QString missingLexicon READ missingLexicon NOTIFY changed)
 
 public:
     explicit AiriSettings(const QString &directory, QObject *parent = nullptr);
@@ -29,6 +32,7 @@ public:
     QVariantList learned() const { return m_learned; }
     QString workspaceApps() const { return m_workspace; }
     QString error() const { return m_error; }
+    QString missingLexicon() const;
 
     // Airi a pu écrire entre-temps
     Q_INVOKABLE void refresh();

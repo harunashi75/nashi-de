@@ -253,7 +253,6 @@
   "playpause": [
    "pause",
    "lecture",
-   "mets en pause",
    "mets sur pause",
    "reprends",
    "reprends la lecture",
@@ -261,7 +260,6 @@
    "lance la musique",
    "joue la musique",
    "arrête la musique un instant",
-   "mets la musique en pause",
    "play"
   ],
   "media.next": [
@@ -283,8 +281,7 @@
    "chanson précédente",
    "titre précédent",
    "reviens au morceau précédent",
-   "chanson d'avant",
-   "reviens en arrière"
+   "chanson d'avant"
   ],
   "panel.settings": [
    "réglages",
@@ -424,6 +421,657 @@
    "quels rappels j'ai",
    "j'ai quoi comme rappels",
    "quels sont mes rappels"
+  ],
+  "disk.eject": [
+   "éjecte {value}"
+  ],
+  "disk.eject:": [
+   "éjecte la clé",
+   "éjecte la clé usb",
+   "éjecte le disque",
+   "retire la clé usb",
+   "démonte le disque"
+  ],
+  "torrents.pause": [
+   "mets les torrents en pause",
+   "pause les torrents",
+   "suspends les téléchargements",
+   "mets les téléchargements en pause",
+   "arrête les torrents"
+  ],
+  "torrents.resume": [
+   "reprends les torrents",
+   "relance les torrents",
+   "reprends les téléchargements",
+   "relance les téléchargements"
+  ],
+  "table.sort": [
+   "trie par {value}",
+   "trie le tableau par {value}",
+   "classe par {value}",
+   "trie les lignes par {value}"
+  ],
+  "table.column": [
+   "ajoute une colonne {value}",
+   "crée une colonne {value}"
+  ],
+  "table.column:": [
+   "ajoute une colonne"
+  ],
+  "table.filter": [
+   "filtre sur {value}",
+   "montre seulement {value}",
+   "garde seulement {value}"
+  ],
+  "table.filter:": [
+   "enlève le filtre",
+   "retire le filtre",
+   "montre tout",
+   "montre toutes les lignes"
+  ],
+  "table.export": [
+   "exporte le tableau en {value}",
+   "exporte en {value}",
+   "exporte au format {value}"
+  ],
+  "table.count": [
+   "combien de {value} dans le tableau",
+   "compte les {value}"
+  ],
+  "table.new": [
+   "crée un tableau de {value}",
+   "nouveau tableau de {value}"
+  ],
+  "table.new:": [
+   "nouveau tableau",
+   "crée un tableau",
+   "fais un tableau",
+   "fais-moi un tableau"
+  ],
+  "page.new": [
+   "crée une page sur {value}",
+   "nouvelle page sur {value}"
+  ],
+  "page.new:": [
+   "nouvelle page",
+   "crée une page",
+   "fais une page",
+   "nouvelle lettre",
+   "écris une lettre",
+   "nouveau document"
+  ],
+  "note.add": [
+   "note : {value}",
+   "note que {value}",
+   "prends une note {value}",
+   "ajoute une note {value}",
+   "écris une note {value}"
+  ],
+  "note.find": [
+   "cherche dans mes notes {value}",
+   "trouve dans mes notes {value}"
+  ],
+  "event.add": [
+   "ajoute un rendez-vous {value}",
+   "ajoute un événement {value}",
+   "crée un rendez-vous {value}",
+   "planifie {value}",
+   "mets un rendez-vous {value}"
+  ],
+  "reminder": [
+   "rappelle-moi {value}",
+   "rappelle-moi de {value}",
+   "fais-moi penser à {value}",
+   "n'oublie pas de me rappeler {value}"
+  ],
+  "reminder.cancel": [
+   "annule le rappel {number}",
+   "supprime le rappel {number}",
+   "retire le rappel {number}"
+  ],
+  "photos.recent": [
+   "mes dernières photos",
+   "montre mes dernières photos",
+   "photos récentes",
+   "mes photos récentes",
+   "dernières images"
+  ],
+  "workspace.prepare": [
+   "prépare mon espace de travail",
+   "prépare l'espace de travail",
+   "installe mon espace de travail",
+   "ouvre mon environnement de travail"
+  ],
+  "activity.list": [
+   "mes activités",
+   "montre mes activités",
+   "liste les activités",
+   "quelles activités",
+   "activités"
+  ],
+  "activity.new": [
+   "nouvelle activité {value}",
+   "commence l'activité {value}",
+   "crée l'activité {value}"
+  ],
+  "activity.new:": [
+   "nouvelle activité",
+   "commence une activité",
+   "crée une activité",
+   "démarre une nouvelle activité"
+  ],
+  "activity.leave": [
+   "range l'activité",
+   "quitte l'activité",
+   "ferme l'activité",
+   "termine l'activité",
+   "range tout",
+   "arrête l'activité en cours"
+  ],
+  "activity.rename": [
+   "renomme l'activité en {value}",
+   "renomme cette activité en {value}",
+   "appelle cette activité {value}"
+  ],
+  "activity.forget": [
+   "oublie l'activité {value}",
+   "supprime l'activité {value}",
+   "efface l'activité {value}"
+  ],
+  "activity.open": [
+   "reprends l'activité {value}",
+   "rouvre l'activité {value}",
+   "retourne à l'activité {value}",
+   "passe à l'activité {value}"
+  ],
+  "memory.pause": [
+   "ne retiens plus rien",
+   "mets la mémoire en pause",
+   "mode privé",
+   "arrête de tout retenir",
+   "pause la mémoire"
+  ],
+  "memory.resume": [
+   "reprends la mémoire",
+   "réactive la mémoire",
+   "retiens de nouveau",
+   "fin du mode privé"
+  ],
+  "memory.when": [
+   "qu'est-ce que je faisais {value}",
+   "qu'est-ce que j'ai fait {value}"
+  ],
+  "memory.when:": [
+   "qu'est-ce que je faisais",
+   "qu'est-ce que j'ai fait",
+   "ma journée",
+   "mon historique"
+  ],
+  "memory.find": [
+   "retrouve {value}",
+   "c'était quoi {value}"
+  ],
+  "object.trash": [
+   "mets ça à la corbeille",
+   "jette ça",
+   "mets-le à la corbeille",
+   "jette-le",
+   "supprime ça",
+   "envoie ça à la corbeille"
+  ],
+  "object.compress": [
+   "compresse ça",
+   "zippe ça",
+   "compresse-le",
+   "fais une archive avec ça",
+   "archive ça"
+  ],
+  "object.send": [
+   "envoie ça à {value}",
+   "partage ça avec {value}"
+  ],
+  "object.send:": [
+   "envoie ça",
+   "partage ça",
+   "envoie-le",
+   "envoie ça par mail"
+  ],
+  "object.print": [
+   "imprime ça",
+   "imprime-le",
+   "imprime ce document",
+   "imprime cette page"
+  ],
+  "object.copy": [
+   "copie ça",
+   "copie-le",
+   "copie le chemin",
+   "copie le lien",
+   "copie l'adresse"
+  ],
+  "object.rename": [
+   "renomme ça en {value}",
+   "renomme-le en {value}"
+  ],
+  "object.rename:": [
+   "renomme ça",
+   "renomme-le"
+  ],
+  "object.move": [
+   "range ça dans {value}",
+   "déplace ça dans {value}",
+   "mets ça dans {value}"
+  ],
+  "object.move:": [
+   "range ça",
+   "déplace ça",
+   "range-le",
+   "déplace-le"
+  ],
+  "object.reveal": [
+   "où est ce fichier",
+   "montre-moi où il est",
+   "ouvre son dossier",
+   "montre son dossier",
+   "où se trouve ce fichier"
+  ],
+  "object.note": [
+   "note ça",
+   "garde ça",
+   "note-le",
+   "garde-le",
+   "fais-en une note"
+  ],
+  "object.search": [
+   "cherche ça",
+   "recherche ça",
+   "cherche ça sur le web",
+   "cherche-le"
+  ],
+  "object.show": [
+   "c'est quoi ça",
+   "qu'est-ce que c'est",
+   "que faire de ça",
+   "qu'est-ce que je peux faire avec ça"
+  ],
+  "control:veilleuse": [
+   "la veilleuse",
+   "veilleuse",
+   "la lumière de nuit"
+  ],
+  "control:micro": [
+   "le micro",
+   "micro",
+   "le microphone"
+  ],
+  "control:lecture": [
+   "le lecteur",
+   "qui joue",
+   "qu'est-ce qui joue",
+   "la musique en cours"
+  ],
+  "control:lumière": [
+   "la lumière",
+   "lumière"
+  ],
+  "control:processeur": [
+   "le processeur",
+   "processeur",
+   "les cœurs du processeur"
+  ],
+  "control:mémoire": [
+   "la mémoire vive",
+   "la ram",
+   "ram"
+  ],
+  "control:gpu": [
+   "la carte graphique",
+   "le gpu",
+   "gpu"
+  ],
+  "control:programmes": [
+   "les programmes",
+   "les processus",
+   "les programmes ouverts",
+   "qui consomme le plus",
+   "qu'est-ce qui ralentit la machine"
+  ],
+  "control:débit": [
+   "le débit",
+   "le trafic réseau",
+   "la bande passante",
+   "la vitesse du réseau"
+  ],
+  "control:disques": [
+   "l'utilisation des disques",
+   "les disques qui travaillent",
+   "l'activité des disques"
+  ],
+  "journal.show": [
+   "qu'as-tu fait {value}",
+   "qu'est-ce que tu as fait {value}"
+  ],
+  "journal.show:": [
+   "qu'as-tu fait",
+   "qu'as-tu fait pour moi",
+   "qu'est-ce que tu as fait",
+   "le journal",
+   "le journal de confiance",
+   "qui a fait quoi"
+  ],
+  "pdfsearch": [
+   "cherche {value} dans le pdf",
+   "cherche {value} dans le document",
+   "cherche {value} dans le rapport"
+  ],
+  "extract": [
+   "extrais {value}",
+   "décompresse {value}"
+  ],
+  "capture:screen": [
+   "capture d'écran",
+   "fais une capture d'écran",
+   "prends une capture d'écran",
+   "capture l'écran"
+  ],
+  "capture:window": [
+   "capture la fenêtre",
+   "fais une capture de la fenêtre",
+   "capture d'écran de la fenêtre"
+  ],
+  "capture:region": [
+   "capture une zone",
+   "fais une capture d'une zone",
+   "capture d'écran d'une zone"
+  ],
+  "cinema": [
+   "plein écran",
+   "mode cinéma",
+   "mets en plein écran"
+  ],
+  "subtitles": [
+   "sous-titres",
+   "les sous-titres",
+   "active les sous-titres",
+   "mets les sous-titres"
+  ],
+  "media.pause": [
+   "mets la vidéo en pause",
+   "pause la vidéo",
+   "pause la musique"
+  ],
+  "media.play": [
+   "mets play",
+   "relance la vidéo",
+   "reprends la vidéo",
+   "remets la musique",
+   "lance la lecture"
+  ],
+  "agenda": [
+   "agenda",
+   "mon agenda",
+   "mes rendez-vous",
+   "qu'est-ce que j'ai aujourd'hui"
+  ],
+  "system": [
+   "la machine",
+   "le moniteur système",
+   "la température",
+   "ça rame",
+   "l'ordinateur est lent"
+  ],
+  "panel.accent": [
+   "couleur d'accent",
+   "change la couleur d'accent",
+   "change l'accent",
+   "les couleurs"
+  ],
+  "panel.notifications": [
+   "notifications",
+   "mes notifications",
+   "les notifications"
+  ],
+  "wifi": [
+   "wi-fi",
+   "le wi-fi",
+   "le réseau",
+   "internet",
+   "les réseaux"
+  ],
+  "web.open": [
+   "ouvre le site {value}"
+  ],
+  "web.back": [
+   "page précédente",
+   "retourne à la page précédente"
+  ],
+  "web.forward": [
+   "page suivante",
+   "va à la page suivante",
+   "avance d'une page"
+  ],
+  "web.reload": [
+   "recharge la page",
+   "actualise la page",
+   "rafraîchis la page",
+   "recharge"
+  ],
+  "web.close": [
+   "ferme la page",
+   "ferme cette page"
+  ],
+  "web.list": [
+   "mes pages",
+   "montre mes pages",
+   "quelles pages sont ouvertes",
+   "liste les pages web"
+  ],
+  "terminal.open": [
+   "ouvre {value} dans le terminal",
+   "ouvre le terminal dans {value}",
+   "ouvre un terminal dans {value}"
+  ],
+  "folder.open": [
+   "ouvre le dossier {value}",
+   "ouvre le répertoire {value}"
+  ],
+  "file.open": [
+   "ouvre le fichier {value}"
+  ],
+  "app.closeall": [
+   "ferme tout",
+   "ferme toutes les applications",
+   "ferme toutes les fenêtres",
+   "quitte tout"
+  ],
+  "app.quit": [
+   "tue les processus de {value}",
+   "arrête les processus de {value}",
+   "tue le processus de {value}"
+  ],
+  "app.quit:@previous": [
+   "tue-le",
+   "arrête ses processus",
+   "tue ses processus"
+  ],
+  "spatial.on": [
+   "active spatial",
+   "active nashi spatial",
+   "allume nashi spatial",
+   "lance spatial"
+  ],
+  "spatial.off": [
+   "désactive spatial",
+   "désactive nashi spatial",
+   "coupe nashi spatial",
+   "arrête spatial"
+  ],
+  "spatial.list": [
+   "mes surfaces",
+   "montre mes surfaces",
+   "état de spatial",
+   "que montre spatial"
+  ],
+  "spatial.coexist": [
+   "mets les fenêtres côte à côte",
+   "affiche les applications ensemble",
+   "mosaïque",
+   "mets mes fenêtres ensemble"
+  ],
+  "spatial.lock": [
+   "verrouille la disposition",
+   "fige la disposition",
+   "bloque la disposition"
+  ],
+  "spatial.unlock": [
+   "déverrouille la disposition",
+   "débloque la disposition"
+  ],
+  "spatial.focus:@previous": [
+   "mets le focus dessus",
+   "concentre-toi dessus",
+   "focus dessus"
+  ],
+  "spatial.focus": [
+   "concentre-toi sur {value}",
+   "focus sur {value}",
+   "maximise {value}"
+  ],
+  "spatial.hibernate": [
+   "mets {value} en hibernation"
+  ],
+  "spatial.dormant": [
+   "mets {value} de côté",
+   "cache {value}"
+  ],
+  "spatial.restore": [
+   "ramène {value}",
+   "restaure {value}",
+   "réaffiche {value}"
+  ],
+  "spatial.left": [
+   "mets {value} à gauche",
+   "place {value} à gauche",
+   "affiche {value} à gauche"
+  ],
+  "spatial.right": [
+   "mets {value} à droite",
+   "place {value} à droite",
+   "affiche {value} à droite"
+  ],
+  "spatial.larger": [
+   "donne plus de place à {value}"
+  ],
+  "spatial.smaller": [
+   "donne moins de place à {value}"
+  ],
+  "again": [
+   "encore",
+   "recommence",
+   "refais",
+   "refais-le",
+   "une autre fois"
+  ],
+  "greet": [
+   "bonjour",
+   "salut",
+   "coucou",
+   "bonsoir",
+   "bonjour airi",
+   "salut airi"
+  ],
+  "thanks": [
+   "merci",
+   "merci beaucoup",
+   "merci airi"
+  ],
+  "talk.crisis": [
+   "je veux mourir",
+   "j'ai envie de mourir",
+   "envie d'en finir",
+   "je veux me suicider",
+   "je vais me tuer",
+   "je veux me faire du mal"
+  ],
+  "talk.how": [
+   "ça va",
+   "comment ça va",
+   "comment vas-tu",
+   "tu vas bien",
+   "et toi"
+  ],
+  "talk.who": [
+   "qui es-tu",
+   "tu es qui",
+   "comment tu t'appelles",
+   "c'est quoi ton nom"
+  ],
+  "talk.help": [
+   "aide",
+   "aide-moi",
+   "qu'est-ce que tu sais faire",
+   "que sais-tu faire",
+   "que peux-tu faire"
+  ],
+  "talk.tired": [
+   "je suis fatigué",
+   "je suis fatiguée",
+   "je suis crevé",
+   "je suis épuisé",
+   "je suis épuisée"
+  ],
+  "talk.sad": [
+   "je suis triste",
+   "je me sens seul",
+   "je me sens seule",
+   "ça ne va pas",
+   "je suis stressé",
+   "je suis stressée"
+  ],
+  "talk.happy": [
+   "je suis content",
+   "je suis contente",
+   "je suis heureux",
+   "je suis heureuse",
+   "j'ai réussi"
+  ],
+  "talk.night": [
+   "bonne nuit",
+   "bonne nuit airi"
+  ],
+  "talk.bye": [
+   "au revoir",
+   "à plus",
+   "à bientôt",
+   "à demain",
+   "bye"
+  ],
+  "talk.joke": [
+   "raconte-moi une blague",
+   "dis-moi une blague",
+   "une blague",
+   "fais-moi rire"
+  ],
+  "talk.compliment": [
+   "tu es géniale",
+   "tu es super",
+   "bien joué",
+   "bravo",
+   "tu es la meilleure"
+  ],
+  "talk.love": [
+   "je t'aime",
+   "je t'adore"
+  ],
+  "settings.page": [
+   "ouvre les réglages {value}",
+   "ouvre les réglages de {value}",
+   "ouvre les réglages du {value}",
+   "réglages {value}",
+   "réglages de {value}",
+   "va dans les réglages {value}",
+   "paramètres {value}",
+   "ouvre les paramètres {value}"
   ]
  }
 }

@@ -24,10 +24,14 @@ add_library(nashi-airi-logic STATIC airistore.h airistore.cpp assistant.h assist
 target_include_directories(nashi-airi-logic PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_features(nashi-airi-logic PUBLIC cxx_std_20)
 target_link_libraries(nashi-airi-logic PUBLIC Qt6::Core Qt6::DBus nashi-intents nashi-reminders nashi-permissions)
+# Ses réponses, un fichier par langue (voice/<langue>.json) : en ajouter
+# un suffit (docs/TRANSLATING.md)
+file(GLOB NASHI_VOICES CONFIGURE_DEPENDS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/voice/*.json)
 qt_add_resources(nashi-airi-logic "nashi_voice"
     PREFIX "/nashi/voice"
     BASE voice
-    FILES voice/fr.json voice/en.json
+    FILES ${NASHI_VOICES}
 )
 
 qt_add_executable(nashi-airi main.cpp coreclient.h coreclient.cpp)

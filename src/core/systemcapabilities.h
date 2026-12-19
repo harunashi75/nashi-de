@@ -51,7 +51,14 @@ public:
         // La veilleuse de KWin : -1 absente, 0 éteinte, 1 allumée ; l'allumer
         std::function<int()> nightLight;
         std::function<void(bool)> setNightLight;
+        // Ouvre Nashi Réglages sur une page (« network »)
+        std::function<void(const QString &)> openSettings;
     };
+
+    // Une page de Réglages d'après son nom, dans la langue de l'écran, en
+    // français ou par son identifiant (« réseau », « network », « wifi ») ;
+    // vide si aucune
+    static QString settingsPage(const QString &name);
 
     explicit SystemCapabilities(const Controls &controls);
 

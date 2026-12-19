@@ -1,5 +1,8 @@
 #include "airisettings.h"
 
+#include "intentengine.h"
+#include "language.h"
+
 #include <QLocale>
 #include <QProcess>
 #include <QStandardPaths>
@@ -13,7 +16,17 @@ AiriSettings::AiriSettings(const QString &directory, QObject *parent)
     , m_reminders(directory)
     , m_phrases(directory + u"/learned.json"_s)
 {
+    // La langue de Nashi change : l'avis aussi
+    connect(Nashi::LanguageNotifier::instance(), &Nashi::LanguageNotifier::changed, this, &AiriSettings::changed);
     refresh();
+}
+
+QString AiriSettings::missingLexicon() const
+{
+    const QLocale locale;
+    if (IntentEngine::hasLexicon(locale))
+        return {};
+    return locale.nativeLanguageName().isEmpty() ? locale.name() : locale.nativeLanguageName();
 }
 
 void AiriSettings::reload(const QString &error)

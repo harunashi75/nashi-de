@@ -41,6 +41,34 @@ class TestCore : public QObject
     }
 
 private slots:
+    // « ouvre les réglages réseau » : une page par son nom, en français, par
+    // son identifiant, ou par un mot-clé ; rien si elle n'existe pas
+    void settingsPageByName()
+    {
+        QCOMPARE(SystemCapabilities::settingsPage(u"réseau"_s), u"network"_s);
+        QCOMPARE(SystemCapabilities::settingsPage(u"Network"_s), u"network"_s);
+        QCOMPARE(SystemCapabilities::settingsPage(u"wifi"_s), u"network"_s);
+        QCOMPARE(SystemCapabilities::settingsPage(u"du clavier"_s), u"keyboard"_s);
+        QCOMPARE(SystemCapabilities::settingsPage(u"les notifications"_s), u"notifications"_s);
+        QCOMPARE(SystemCapabilities::settingsPage(u"langue"_s), u"region"_s);
+        QCOMPARE(SystemCapabilities::settingsPage(u"default apps"_s), u"default-apps"_s);
+        QCOMPARE(SystemCapabilities::settingsPage(u"zorglub"_s), QString());
+
+        IntentEngine engine;
+        NashiCore core(&engine);
+        QString opened;
+        SystemCapabilities capabilities({ .openSettings = [&opened](const QString &page) { opened = page; } });
+        capabilities.registerIn(core);
+        const ActionResult result = core.run({ u"settings.page"_s, u"son"_s });
+        QVERIFY(!result.failed);
+        QCOMPARE(opened, u"sound"_s);
+        QVERIFY(core.run({ u"settings.page"_s, u"zorglub"_s }).failed);
+        const QList<Intent> asked = engine.analyze(u"ouvre les réglages réseau"_s);
+        QCOMPARE(asked.value(0).kind, u"settings.page"_s);
+        QCOMPARE(SystemCapabilities::settingsPage(asked.value(0).value), u"network"_s);
+        QCOMPARE(engine.analyze(u"open network settings"_s).value(0).kind, u"settings.page"_s);
+    }
+
     void init() { m_done.clear(); }
 
     void kinds_match_exactly_or_by_prefix()

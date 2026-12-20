@@ -1,6 +1,11 @@
 #pragma once
 
+#include <QDBusContext>
+#include <QDBusMessage>
+#include <QList>
 #include <QObject>
+
+#include <functional>
 #include <QString>
 
 class Store;
@@ -8,7 +13,7 @@ class Store;
 // org.nashi.Store sur le bus de session : la ligne (Nashi Core) installe,
 // retire et cherche par lui ; un second lancement montre la fenêtre du
 // premier. Les réponses en liste sont du JSON (les lignes de Store::row).
-class StoreService : public QObject
+class StoreService : public QObject, protected QDBusContext
 {
     Q_OBJECT
     Q_CLASSINFO("D-Bus Interface", "org.nashi.Store")
@@ -27,9 +32,10 @@ public Q_SLOTS:
     // query : ce qui est tapé
     void Show(const QString &page, const QString &id, const QString &query);
     bool Ready() const;
-    QString Find(const QString &query, int limit) const;
+    // Avant que le catalogue soit lu, la réponse attend qu'il le soit
+    QString Find(const QString &query, int limit);
     QString Details(const QString &id) const;
-    QString Sets() const;
+    QString Sets();
     bool Install(const QString &id, const QString &source);
     bool Remove(const QString &id);
     bool Update(const QString &id);
@@ -37,6 +43,11 @@ public Q_SLOTS:
     int InstallSet(const QString &set);
     bool Launch(const QString &id);
     int UpdateCount() const;
+    // Les paquets d'Arch à mettre à jour ; -1 : pas encore vu
+    int SystemUpdates() const;
+    bool UpdateSystem();
+    // Arrête ce qui attend ou se télécharge ; retire ce qui est déjà là
+    void Cancel(const QString &id);
 
 Q_SIGNALS:
     Q_SCRIPTABLE void Started(const QString &id, const QString &verb);
@@ -45,5 +56,14 @@ Q_SIGNALS:
     void showRequested(const QString &page, const QString &id, const QString &query);
 
 private:
+    struct Pending {
+        QDBusMessage message;
+        std::function<QString()> answer;
+    };
+
+    // La réponse tout de suite, ou quand le catalogue sera lu
+    QString whenReady(std::function<QString()> answer);
+
     Store *m_store;
+    QList<Pending> m_pending;
 };

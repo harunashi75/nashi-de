@@ -8,6 +8,7 @@
 #include <QCommandLineParser>
 #include <QDBusConnection>
 #include <QDBusMessage>
+#include <QDBusPendingCall>
 #include <QGuiApplication>
 #include <QIcon>
 #include <QQmlApplicationEngine>
@@ -79,6 +80,26 @@ int main(int argc, char *argv[])
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app,
         [&app] { app.exit(EXIT_FAILURE); }, Qt::QueuedConnection);
     engine.loadFromModule("NashiStore", "Main");
+
+    // La fin d'une opération lancée depuis la ligne : une notification, si
+    // la fenêtre n'est pas sous les yeux
+    QObject::connect(&store, &Store::done, &app, [&](const QString &id, const QString &verb, bool ok, const QString &error) {
+        const auto roots = engine.rootObjects();
+        const auto *window = roots.isEmpty() ? nullptr : qobject_cast<QQuickWindow *>(roots.first());
+        if (window && window->isVisible() && window->isActive())
+            return;
+        const QString name = store.details(id).value(u"name"_s, id).toString();
+        const QString title = !ok ? QCoreApplication::translate("main", "%1 : ça n’a pas marché").arg(name)
+            : verb == "install"_L1 ? QCoreApplication::translate("main", "%1 est là").arg(name)
+            : verb == "update"_L1 ? QCoreApplication::translate("main", "%1 est à jour").arg(name)
+            : QCoreApplication::translate("main", "%1 est retiré").arg(name);
+        QDBusMessage notify = QDBusMessage::createMethodCall(u"org.freedesktop.Notifications"_s,
+            u"/org/freedesktop/Notifications"_s, u"org.freedesktop.Notifications"_s, u"Notify"_s);
+        notify << QCoreApplication::translate("main", "Store") << uint(0) << u"org.nashi.Store"_s << title
+               << (ok ? QString() : error.toHtmlEscaped()) << QStringList()
+               << QVariantMap{{u"desktop-entry"_s, u"org.nashi.Store"_s}} << -1;
+        QDBusConnection::sessionBus().asyncCall(notify);
+    });
 
     // Sans fenêtre et sans rien en cours, le Store s'en va
     app.setQuitOnLastWindowClosed(false);

@@ -13,6 +13,8 @@
 #include <QScreen>
 #include <QSettings>
 #include <QTimer>
+#include <QJsonArray>
+#include <QJsonObject>
 #include <QStandardPaths>
 
 #include "controls/reminderlist.h"
@@ -53,6 +55,8 @@
 #include "machinecapabilities.h"
 #include "resourcemonitor.h"
 #include "devicecapabilities.h"
+#include "storecapabilities.h"
+#include "services/systemupdate.h"
 #include "udisksclient.h"
 #include "notestore.h"
 #include "spatial/spatialcontroller.h"
@@ -371,6 +375,73 @@ int main(int argc, char *argv[])
         },
     });
     deviceCapabilities.registerIn(core);
+    // Le Store (nashi-store) : installer, retirer, mettre à jour par la ligne.
+    // Réveillé pendant qu'on tape ; il dit lui-même la fin en notification.
+    const auto storeCall = [](const QString &method, const QVariantList &args, bool start, int timeout) {
+        QDBusMessage message = QDBusMessage::createMethodCall(QStringLiteral("org.nashi.Store"),
+            QStringLiteral("/org/nashi/Store"), QStringLiteral("org.nashi.Store"), method);
+        message.setArguments(args);
+        message.setAutoStartService(start);
+        return QDBusConnection::sessionBus().call(message, QDBus::Block, timeout);
+    };
+    const auto storeJson = [](const QDBusMessage &reply) {
+        return QJsonDocument::fromJson(reply.arguments().value(0).toString().toUtf8());
+    };
+    StoreCapabilities storeCapabilities({
+        .find = [storeCall, storeJson](const QString &query, int limit, bool wait) -> std::optional<QVariantList> {
+            // En tapant : seulement un Store déjà prêt, sans attendre
+            const QDBusMessage reply = storeCall(QStringLiteral("Find"), { query, limit }, wait, wait ? 30000 : 250);
+            if (reply.type() != QDBusMessage::ReplyMessage)
+                return std::nullopt;
+            return storeJson(reply).array().toVariantList();
+        },
+        .details = [storeCall, storeJson](const QString &id) {
+            return storeJson(storeCall(QStringLiteral("Details"), { id }, true, 5000)).object().toVariantMap();
+        },
+        .install = [storeCall](const QString &id, const QString &source) {
+            return storeCall(QStringLiteral("Install"), { id, source }, true, 5000).arguments().value(0).toBool();
+        },
+        .remove = [storeCall](const QString &id) {
+            return storeCall(QStringLiteral("Remove"), { id }, true, 5000).arguments().value(0).toBool();
+        },
+        .update = [storeCall](const QString &id) {
+            return storeCall(QStringLiteral("Update"), { id }, true, 5000).arguments().value(0).toBool();
+        },
+        .cancel = [storeCall](const QString &id) { storeCall(QStringLiteral("Cancel"), { id }, false, 2000); },
+        .updateAll = [storeCall]() -> std::optional<int> {
+            const QDBusMessage reply = storeCall(QStringLiteral("UpdateAll"), {}, true, 30000);
+            if (reply.type() != QDBusMessage::ReplyMessage)
+                return std::nullopt;
+            return reply.arguments().value(0).toInt();
+        },
+        .sets = [storeCall, storeJson] {
+            const QDBusMessage reply = storeCall(QStringLiteral("Sets"), {}, true, 30000);
+            return storeJson(reply).array().toVariantList();
+        },
+        .installSet = [storeCall](const QString &set) {
+            return storeCall(QStringLiteral("InstallSet"), { set }, true, 5000).arguments().value(0).toInt();
+        },
+        .systemUpdates = [storeCall] {
+            const QDBusMessage reply = storeCall(QStringLiteral("SystemUpdates"), {}, false, 1000);
+            return reply.type() == QDBusMessage::ReplyMessage ? reply.arguments().value(0).toInt() : -1;
+        },
+        .updateSystem = [] { return SystemUpdate::start(QStandardPaths::findExecutable(QStringLiteral("nashi-terminal"))); },
+        .show = [](const QString &page, const QString &id, const QString &query) {
+            QDBusMessage message = QDBusMessage::createMethodCall(QStringLiteral("org.nashi.Store"),
+                QStringLiteral("/org/nashi/Store"), QStringLiteral("org.nashi.Store"), QStringLiteral("Show"));
+            message << page << id << query;
+            QDBusConnection::sessionBus().asyncCall(message);
+        },
+        // Sans attendre : le Store démarre pendant qu'on finit de taper
+        .wake = [] {
+            QDBusMessage message = QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.DBus"),
+                QStringLiteral("/org/freedesktop/DBus"), QStringLiteral("org.freedesktop.DBus"),
+                QStringLiteral("StartServiceByName"));
+            message << QStringLiteral("org.nashi.Store") << uint(0);
+            QDBusConnection::sessionBus().asyncCall(message);
+        },
+    });
+    storeCapabilities.registerIn(core);
     core.watch(&disks, &UDisksClient::drivesChanged);
     // Une clé branchée ou retirée : la ligne le dit (Companion.qml)
     PlugWatch plugWatch;

@@ -118,6 +118,7 @@ QString LineWords::describe(const QString &kind, const QString &value)
         { u"disk.eject"_s, QT_TR_NOOP("Éjecter la clé") },
         { u"torrents.pause"_s, QT_TR_NOOP("Mettre les téléchargements en pause") },
         { u"torrents.resume"_s, QT_TR_NOOP("Reprendre les téléchargements") },
+        { u"store.update"_s, QT_TR_NOOP("Mettre à jour les logiciels") },
         { u"app.closeall"_s, QT_TR_NOOP("Tout fermer") },
         { u"web.back"_s, QT_TR_NOOP("Page précédente") },
         { u"web.forward"_s, QT_TR_NOOP("Page suivante") },

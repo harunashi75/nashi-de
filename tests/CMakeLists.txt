@@ -640,3 +640,11 @@ if(TARGET nashi-store-core)
     add_test(NAME store COMMAND tst_store)
     set_tests_properties(store PROPERTIES ENVIRONMENT "LC_ALL=fr_FR.UTF-8;LANG=fr_FR.UTF-8")
 endif()
+
+# La ligne et le Store, avec un faux Store
+add_executable(tst_storecapabilities tst_storecapabilities.cpp
+    ${PROJECT_SOURCE_DIR}/src/storecapabilities.cpp)
+target_include_directories(tst_storecapabilities PRIVATE ${PROJECT_SOURCE_DIR}/src)
+target_link_libraries(tst_storecapabilities PRIVATE nashi-core Qt6::Test)
+add_test(NAME storecapabilities COMMAND tst_storecapabilities)
+set_tests_properties(storecapabilities PROPERTIES ENVIRONMENT "LC_ALL=fr_FR.UTF-8;LANG=fr_FR.UTF-8")

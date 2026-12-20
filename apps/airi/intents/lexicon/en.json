@@ -1068,6 +1068,62 @@
    "settings for {value}",
    "open settings for {value}",
    "go to {value} settings"
+  ],
+  "store.install": [
+   "install {value}",
+   "install the app {value}",
+   "install the program {value}",
+   "i want to install {value}",
+   "get me the app {value}",
+   "add the app {value}"
+  ],
+  "store.remove": [
+   "uninstall {value}",
+   "remove {value}",
+   "remove the app {value}",
+   "delete the app {value}",
+   "get rid of the app {value}"
+  ],
+  "store.update": [
+   "update {value}",
+   "upgrade {value}"
+  ],
+  "store.update:": [
+   "update everything",
+   "update all",
+   "update my apps",
+   "install the updates",
+   "run the updates",
+   "install updates"
+  ],
+  "store.open:": [
+   "open the store",
+   "store",
+   "the store",
+   "app store",
+   "software",
+   "software center",
+   "find an app"
+  ],
+  "store.open:installed": [
+   "my apps",
+   "installed apps",
+   "my software",
+   "what have i installed"
+  ],
+  "store.open:updates": [
+   "updates",
+   "any updates",
+   "are there updates",
+   "check for updates"
+  ],
+  "store.find": [
+   "an app for {value}",
+   "an app to {value}",
+   "find an app for {value}",
+   "find software for {value}",
+   "i need an app to {value}",
+   "which app for {value}"
   ]
  }
 }

@@ -1074,6 +1074,77 @@
    "va dans les réglages {value}",
    "paramètres {value}",
    "ouvre les paramètres {value}"
+  ],
+  "store.install": [
+   "installe {value}",
+   "installe-moi {value}",
+   "installer {value}",
+   "installe le logiciel {value}",
+   "installe l'app {value}",
+   "installe l'application {value}",
+   "ajoute le logiciel {value}",
+   "je veux installer {value}",
+   "j'aimerais installer {value}",
+   "télécharge et installe {value}"
+  ],
+  "store.remove": [
+   "désinstalle {value}",
+   "désinstaller {value}",
+   "retire {value}",
+   "retire le logiciel {value}",
+   "retire l'app {value}",
+   "enlève le logiciel {value}",
+   "enlève l'app {value}",
+   "supprime le logiciel {value}",
+   "supprime l'app {value}",
+   "supprime l'application {value}"
+  ],
+  "store.update": [
+   "mets à jour {value}",
+   "mettre à jour {value}",
+   "fais la mise à jour de {value}"
+  ],
+  "store.update:": [
+   "mets tout à jour",
+   "mets à jour",
+   "fais les mises à jour",
+   "installe les mises à jour",
+   "mets à jour tout",
+   "tout mettre à jour"
+  ],
+  "store.open:": [
+   "ouvre le store",
+   "store",
+   "le store",
+   "logiciels",
+   "boutique",
+   "la boutique",
+   "centre de logiciels",
+   "logithèque",
+   "trouve un logiciel",
+   "je cherche un logiciel"
+  ],
+  "store.open:installed": [
+   "mes logiciels",
+   "logiciels installés",
+   "mes applications installées",
+   "qu'est-ce que j'ai installé"
+  ],
+  "store.open:updates": [
+   "mises à jour",
+   "les mises à jour",
+   "y a-t-il des mises à jour",
+   "il y a des mises à jour",
+   "des mises à jour"
+  ],
+  "store.find": [
+   "un logiciel pour {value}",
+   "une app pour {value}",
+   "une application pour {value}",
+   "cherche un logiciel pour {value}",
+   "trouve-moi un logiciel pour {value}",
+   "il me faut un logiciel pour {value}",
+   "quel logiciel pour {value}"
   ]
  }
 }

@@ -182,6 +182,33 @@
     </message>
 </context>
 <context>
+    <name>StoreCapabilities</name>
+    <message numerus="yes">
+        <location filename="../src/storecapabilities.cpp" line="149"/>
+        <source>J’installe l’ensemble %1 : %n logiciel(s). Je te dis quand c’est fini.</source>
+        <translation>
+            <numerusform>J’installe l’ensemble %1 : %n logiciel. Je te dis quand c’est fini.</numerusform>
+            <numerusform>J’installe l’ensemble %1 : %n logiciels. Je te dis quand c’est fini.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/storecapabilities.cpp" line="254"/>
+        <source>Je mets à jour %n logiciel(s).</source>
+        <translation>
+            <numerusform>Je mets à jour %n logiciel.</numerusform>
+            <numerusform>Je mets à jour %n logiciels.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/storecapabilities.cpp" line="257"/>
+        <source>Tes logiciels sont à jour. Le système en a %n : dis « mets à jour le système ».</source>
+        <translation>
+            <numerusform>Tes logiciels sont à jour. Le système en a %n : dis « mets à jour le système ».</numerusform>
+            <numerusform>Tes logiciels sont à jour. Le système en a %n : dis « mets à jour le système ».</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>WindowPicker</name>
     <message numerus="yes">
         <source>%n fenêtre(s)</source>

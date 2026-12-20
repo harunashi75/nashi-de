@@ -245,8 +245,8 @@ void StoreTest::storeFromArch()
     QTRY_VERIFY(store.ready());
 
     QCOMPARE(store.installedCount(), 1);
-    const QVariantList all = store.discover(u"all"_s, {});
-    QCOMPARE(all.size(), 2);
+    // Ghost part quand pacman -Si a dit qu'il n'est plus dans les dépôts
+    QTRY_COMPARE(store.discover(u"all"_s, {}).size(), 2);
     QCOMPARE(store.discover(u"creation"_s, {}).size(), 1);
     QCOMPARE(store.discover(u"all"_s, u"dessiner"_s).first().toMap().value(u"name"_s), u"Krita"_s);
 
@@ -295,6 +295,7 @@ void StoreTest::storeFailure()
     PacmanBackend pacman;
     pacman.setPrograms(QStringLiteral(NASHI_STORE_FAKE "/pacman"), {QStringLiteral(NASHI_STORE_FAKE "/helper")}, {});
     Store store(&catalog, nullptr, &pacman);
+    pacman.refresh();
     catalog.setApps({app(u"org.example.Broken"_s, u"Broken"_s, {u"Utility"_s}, u"broken"_s)});
     QTRY_VERIFY(store.ready());
 

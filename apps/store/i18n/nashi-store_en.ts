@@ -354,12 +354,12 @@
         <translation>Code</translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="455"/>
+        <location filename="../store.cpp" line="463"/>
         <source>tout le système</source>
         <translation>the whole system</translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="456"/>
+        <location filename="../store.cpp" line="464"/>
         <source>paquet d’Arch, pas de bac à sable</source>
         <translation>Arch package, no sandbox</translation>
     </message>
@@ -701,34 +701,55 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../main.cpp" line="36"/>
+        <location filename="../main.cpp" line="37"/>
+        <location filename="../main.cpp" line="98"/>
         <source>Store</source>
         <translation>Store</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="39"/>
+        <location filename="../main.cpp" line="40"/>
         <source>Les logiciels de Flathub et d’Arch</source>
         <translation>Software from Flathub and Arch</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="41"/>
+        <location filename="../main.cpp" line="42"/>
         <source>Attendre la ligne, sans fenêtre.</source>
         <translation>Wait for the line, without a window.</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="42"/>
+        <location filename="../main.cpp" line="43"/>
         <source>Ouvrir les mises à jour.</source>
         <translation>Open the updates.</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="43"/>
+        <location filename="../main.cpp" line="44"/>
         <source>Ouvrir les logiciels installés.</source>
         <translation>Open the installed software.</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="44"/>
+        <location filename="../main.cpp" line="45"/>
         <source>Le logiciel à montrer (son identifiant AppStream).</source>
         <translation>The software to show (its AppStream id).</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="92"/>
+        <source>%1 : ça n’a pas marché</source>
+        <translation>%1: that didn’t work</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="93"/>
+        <source>%1 est là</source>
+        <translation>%1 is here</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="94"/>
+        <source>%1 est à jour</source>
+        <translation>%1 is up to date</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="95"/>
+        <source>%1 est retiré</source>
+        <translation>%1 is removed</translation>
     </message>
 </context>
 </TS>

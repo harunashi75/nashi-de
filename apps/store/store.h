@@ -115,4 +115,7 @@ private:
     int m_revision = 0;
     int m_checking = 0;
     bool m_described = false;
+    // Chaque source a été lue une fois (ce qui est installé)
+    bool m_flatpakSeen = false;
+    bool m_pacmanSeen = false;
 };

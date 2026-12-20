@@ -267,6 +267,8 @@ qt_add_executable(nashi-desktop
     src/machinecapabilities.cpp
     src/devicecapabilities.h
     src/devicecapabilities.cpp
+    src/storecapabilities.h
+    src/storecapabilities.cpp
 
     src/applauncher.h
     src/applauncher.cpp

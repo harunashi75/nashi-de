@@ -389,6 +389,20 @@ private slots:
         QTest::newRow("pause reste la lecture") << u"pause"_s << u"playpause:"_s;
         QTest::newRow("mes téléchargements restent un dossier") << u"ouvre mes téléchargements"_s << u"folder.open:downloads"_s;
         QTest::newRow("retirer un rappel") << u"retire le rappel 2"_s << u"reminder.cancel:2"_s;
+        // Le Store, sans prendre la clé, le filtre ni l'espace de travail
+        QTest::newRow("installer") << u"installe firefox"_s << u"store.install:firefox"_s;
+        QTest::newRow("installer un souhait") << u"Installe un navigateur"_s << u"store.install:un navigateur"_s;
+        QTest::newRow("installer anglais") << u"install krita"_s << u"store.install:krita"_s;
+        QTest::newRow("retirer un logiciel") << u"retire vlc"_s << u"store.remove:vlc"_s;
+        QTest::newRow("désinstaller") << u"désinstalle steam"_s << u"store.remove:steam"_s;
+        QTest::newRow("retirer la clé") << u"retire la clé usb"_s << u"disk.eject:"_s;
+        QTest::newRow("retirer le filtre") << u"retire le filtre"_s << u"table.filter:"_s;
+        QTest::newRow("espace de travail") << u"installe mon espace de travail"_s << u"workspace.prepare:"_s;
+        QTest::newRow("tout mettre à jour") << u"mets tout à jour"_s << u"store.update:"_s;
+        QTest::newRow("mettre à jour une app") << u"mets à jour firefox"_s << u"store.update:firefox"_s;
+        QTest::newRow("mises à jour") << u"mises à jour"_s << u"store.open:updates"_s;
+        QTest::newRow("logiciels") << u"logiciels"_s << u"store.open:"_s;
+        QTest::newRow("un logiciel pour") << u"un logiciel pour dessiner"_s << u"store.find:dessiner"_s;
         QTest::newRow("calcul en mots") << u"combien font 12 fois 4"_s << u"calculate:combien font 12 fois 4"_s;
         QTest::newRow("calcul à virgule") << u"calcule 3,5*2"_s << u"calculate:calcule 3,5*2"_s;
         QTest::newRow("calcul seul") << u"(3+4)*2"_s << u"calculate:(3+4)*2"_s;

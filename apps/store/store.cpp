@@ -111,7 +111,10 @@ Store::Store(StoreCatalog *catalog, FlatpakBackend *flatpak, PacmanBackend *pacm
             m_described = true;
             bump();
         });
-        connect(m_pacman, &PacmanBackend::refreshed, this, &Store::bump);
+        connect(m_pacman, &PacmanBackend::refreshed, this, [this] {
+            m_pacmanSeen = true;
+            bump();
+        });
         connect(m_pacman, &PacmanBackend::updatesChecked, this, [this] {
             --m_checking;
             bump();
@@ -121,7 +124,10 @@ Store::Store(StoreCatalog *catalog, FlatpakBackend *flatpak, PacmanBackend *pacm
             [this](int op, bool ok, const QString &error) { backendFinished(arch, op, ok, error); });
     }
     if (m_flatpak) {
-        connect(m_flatpak, &FlatpakBackend::refreshed, this, &Store::bump);
+        connect(m_flatpak, &FlatpakBackend::refreshed, this, [this] {
+            m_flatpakSeen = true;
+            bump();
+        });
         // Un catalogue de Flathub neuf : la liste se refait
         connect(m_flatpak, &FlatpakBackend::catalogUpdated, this, [this](bool changed) {
             if (changed && m_catalog) {
@@ -165,7 +171,9 @@ void Store::bump()
 
 bool Store::ready() const
 {
-    return m_catalog && m_catalog->ready() && m_described;
+    // Sans attendre les tailles des paquets d'Arch (pacman -Si) : la ligne
+    // a besoin de savoir vite ce qui existe et ce qui est installé
+    return m_catalog && m_catalog->ready() && (!m_pacman || m_pacmanSeen) && (!m_flatpak || m_flatpakSeen);
 }
 
 bool Store::flatpak() const
@@ -553,6 +561,8 @@ void Store::cancel(const QString &id)
     const auto op = m_operations.constFind(id);
     if (op == m_operations.cend())
         return;
+    // Une installation déjà commencée en root (pacman) ne s'arrête pas :
+    // elle finit, et « annule » la retirera ensuite
     if (op->source == flathub && m_flatpak)
         m_flatpak->cancel(op->backendOperation);
     else if (op->source == arch && m_pacman)

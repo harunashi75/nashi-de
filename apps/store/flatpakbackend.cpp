@@ -59,6 +59,8 @@ class FlatpakWorker : public QObject
 public:
     QMutex mutex;
     QHash<int, GCancellable *> cancellables;
+    // Arrête les lectures (installés, résumé, mises à jour) à la fermeture
+    GCancellable *stop = g_cancellable_new();
 
     FlatpakInstallation *installation()
     {
@@ -74,6 +76,7 @@ public:
 
     ~FlatpakWorker() override
     {
+        g_object_unref(stop);
         if (m_installation)
             g_object_unref(m_installation);
         if (m_context) {
@@ -99,7 +102,7 @@ public Q_SLOTS:
         if (FlatpakInstallation *inst = installation()) {
             ok = true;
             GError *error = nullptr;
-            RefArray refs(flatpak_installation_list_installed_refs_by_kind(inst, FLATPAK_REF_KIND_APP, nullptr, &error));
+            RefArray refs(flatpak_installation_list_installed_refs_by_kind(inst, FLATPAK_REF_KIND_APP, stop, &error));
             g_clear_error(&error);
             for (guint i = 0; i < refs.size(); ++i) {
                 auto *ref = refs.at<FlatpakInstalledRef>(i);
@@ -112,10 +115,10 @@ public Q_SLOTS:
             }
             // Le résumé de Flathub déjà téléchargé ; sinon, le réseau
             RefArray available(flatpak_installation_list_remote_refs_sync_full(inst, remoteName,
-                FLATPAK_QUERY_FLAGS_ONLY_CACHED, nullptr, &error));
+                FLATPAK_QUERY_FLAGS_ONLY_CACHED, stop, &error));
             g_clear_error(&error);
             RefArray fresh(available.size() == 0
-                ? flatpak_installation_list_remote_refs_sync(inst, remoteName, nullptr, &error) : nullptr);
+                ? flatpak_installation_list_remote_refs_sync(inst, remoteName, stop, &error) : nullptr);
             g_clear_error(&error);
             const RefArray &list = available.size() ? available : fresh;
             for (guint i = 0; i < list.size(); ++i) {
@@ -138,7 +141,7 @@ public Q_SLOTS:
         QStringList names;
         if (FlatpakInstallation *inst = installation()) {
             GError *error = nullptr;
-            RefArray refs(flatpak_installation_list_installed_refs_for_update(inst, nullptr, &error));
+            RefArray refs(flatpak_installation_list_installed_refs_for_update(inst, stop, &error));
             if (error)
                 qWarning("Flatpak : %s", error->message);
             g_clear_error(&error);
@@ -149,6 +152,18 @@ public Q_SLOTS:
             }
         }
         Q_EMIT updatesChecked(names);
+    }
+
+    void updateCatalog()
+    {
+        gboolean changed = FALSE;
+        if (FlatpakInstallation *inst = installation()) {
+            GError *error = nullptr;
+            if (!flatpak_installation_update_appstream_sync(inst, remoteName, nullptr, &changed, stop, &error))
+                qWarning("Flatpak : %s", error ? error->message : "?");
+            g_clear_error(&error);
+        }
+        Q_EMIT catalogUpdated(changed);
     }
 
     void run(int operation, const QString &verb, const QStringList &refs)
@@ -235,6 +250,7 @@ public Q_SLOTS:
 Q_SIGNALS:
     void refreshed(bool ok, const QHash<QString, FlatpakInstalled> &installed, const QHash<QString, FlatpakAvailable> &remote);
     void updatesChecked(const QStringList &names);
+    void catalogUpdated(bool changed);
     void progress(int operation, double fraction);
     void finished(int operation, bool ok, const QString &error);
 
@@ -288,6 +304,7 @@ FlatpakBackend::FlatpakBackend(QObject *parent)
         m_updates = names;
         emit updatesChecked();
     });
+    connect(m_worker, &FlatpakWorker::catalogUpdated, this, &FlatpakBackend::catalogUpdated);
     connect(m_worker, &FlatpakWorker::progress, this, &FlatpakBackend::progress);
     connect(m_worker, &FlatpakWorker::finished, this, &FlatpakBackend::finished);
     m_thread.start();
@@ -299,6 +316,7 @@ FlatpakBackend::~FlatpakBackend()
         QMutexLocker lock(&m_worker->mutex);
         for (GCancellable *cancellable : std::as_const(m_worker->cancellables))
             g_cancellable_cancel(cancellable);
+        g_cancellable_cancel(m_worker->stop);
     }
     m_thread.quit();
     m_thread.wait();
@@ -312,6 +330,11 @@ void FlatpakBackend::refresh()
 void FlatpakBackend::checkUpdates()
 {
     QMetaObject::invokeMethod(m_worker, &FlatpakWorker::checkUpdates, Qt::QueuedConnection);
+}
+
+void FlatpakBackend::updateCatalog()
+{
+    QMetaObject::invokeMethod(m_worker, &FlatpakWorker::updateCatalog, Qt::QueuedConnection);
 }
 
 int FlatpakBackend::run(const QString &verb, const QStringList &refs)

@@ -32,6 +32,11 @@ bool validPackageName(const QString &name);
 // AppStream qui y répondent, vide sinon. Français et anglais.
 QStringList wishCategories(const QString &word);
 
+// Une demande sans ses articles ni ses tournures (« un navigateur », « de
+// quoi jouer », « un logiciel pour dessiner ») : « navigateur », « jouer »,
+// « dessiner ». Français et anglais.
+QString bareQuery(const QString &query);
+
 // Le texte d'une description AppStream (<p>, <ul><li>) en paragraphes
 QStringList paragraphs(const QString &markup);
 

@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Store
+Name[fr]=Store
+GenericName=Software from Flathub and Arch
+GenericName[fr]=Logiciels de Flathub et d’Arch
+Comment=Find, install and update software
+Comment[fr]=Trouver, installer et mettre à jour des logiciels
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-store %U
+Icon=org.nashi.Store
+Categories=System;PackageManager;Qt;
+Keywords=store;software;install;flatpak;flathub;arch;aur;apps;update;
+Keywords[fr]=store;logiciels;boutique;installer;flatpak;flathub;arch;aur;applications;mises à jour;
+StartupWMClass=nashi-store

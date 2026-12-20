@@ -44,6 +44,9 @@ public:
     void refresh();
     // Va voir sur le réseau ce qui a une mise à jour
     void checkUpdates();
+    // Télécharge le catalogue de Flathub (AppStream) s'il a changé : sans
+    // lui, une installation neuve ne verrait que les paquets d'Arch
+    void updateCatalog();
 
     // verb : « install », « remove » ou « update » ; refs complets
     // (« app/org.mozilla.firefox/x86_64/stable »). Rend le numéro de
@@ -54,6 +57,7 @@ public:
 signals:
     void refreshed();
     void updatesChecked();
+    void catalogUpdated(bool changed);
     // 0…1, ou -1 tant que rien n'est mesurable
     void progress(int operation, double fraction);
     void finished(int operation, bool ok, const QString &error);

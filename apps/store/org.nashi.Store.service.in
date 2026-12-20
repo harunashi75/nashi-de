@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.nashi.Store
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/nashi-store --service

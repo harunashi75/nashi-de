@@ -33,14 +33,18 @@ StoreCatalog::~StoreCatalog() = default;
 
 void StoreCatalog::load()
 {
-    if (m_pool)
+    if (m_loading)
         return;
+    m_loading = true;
     m_pool = std::make_unique<AppStream::Pool>();
     // La langue de Nashi, pas forcément celle du système
     m_pool->setLocale(QLocale().name());
     connect(m_pool.get(), &AppStream::Pool::loadFinished, this, [this](bool) {
         build();
+        m_loading = false;
         m_ready = true;
+        // Tout est copié : le catalogue d'AppStream peut partir
+        m_pool.release()->deleteLater();
         emit loaded();
     });
     m_pool->loadAsync();

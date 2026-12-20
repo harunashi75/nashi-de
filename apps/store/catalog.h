@@ -51,6 +51,7 @@ public:
     ~StoreCatalog() override;
 
     bool ready() const { return m_ready; }
+    // Charge, ou recharge : la liste d'avant reste jusqu'à la nouvelle
     void load();
 
     const StoreApp *app(const QString &id) const;
@@ -79,4 +80,5 @@ private:
     QHash<QString, qsizetype> m_byArch;
     QHash<QString, qsizetype> m_byFlatpak;
     bool m_ready = false;
+    bool m_loading = false;
 };

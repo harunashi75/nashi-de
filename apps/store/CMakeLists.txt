@@ -31,3 +31,33 @@ configure_file(org.nashi.store.policy.in org.nashi.store.policy @ONLY)
 install(TARGETS nashi-store-pacman RUNTIME DESTINATION ${CMAKE_INSTALL_LIBEXECDIR})
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.nashi.store.policy"
     DESTINATION ${CMAKE_INSTALL_DATADIR}/polkit-1/actions)
+
+# La surface
+qt_add_executable(nashi-store main.cpp storeservice.h storeservice.cpp)
+
+qt_add_qml_module(nashi-store
+    URI NashiStore
+    VERSION 1.0
+    QML_FILES
+        qml/Main.qml
+        qml/StoreRow.qml
+)
+
+qt_add_resources(nashi-store "nashi_store_icon"
+    PREFIX "/nashi/icons"
+    BASE "."
+    FILES org.nashi.Store.svg
+)
+
+target_link_libraries(nashi-store PRIVATE
+    nashi-store-core nashi-kitplugin Qt6::Quick Qt6::QuickControls2 Qt6::DBus
+)
+
+nashi_add_translations(nashi-store nashi-store-core nashi-store-logic)
+
+configure_file(org.nashi.Store.desktop.in org.nashi.Store.desktop @ONLY)
+configure_file(org.nashi.Store.service.in org.nashi.Store.service @ONLY)
+install(TARGETS nashi-store RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.nashi.Store.desktop" DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.nashi.Store.service" DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/services)
+install(FILES org.nashi.Store.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)

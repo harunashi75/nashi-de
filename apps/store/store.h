@@ -30,6 +30,8 @@ class Store : public QObject
     Q_PROPERTY(int systemUpdates READ systemUpdates NOTIFY changed)
     Q_PROPERTY(bool checking READ checking NOTIFY changed)
     Q_PROPERTY(bool flatpak READ flatpak NOTIFY changed)
+    // Une opération est en cours
+    Q_PROPERTY(bool busy READ busy NOTIFY changed)
 
 public:
     // Pour les tests : des backends faits à la main
@@ -43,6 +45,7 @@ public:
     int systemUpdates() const;
     bool checking() const { return m_checking > 0; }
     bool flatpak() const;
+    bool busy() const { return !m_operations.isEmpty(); }
 
     // Charge le catalogue et l'état du système
     void start();

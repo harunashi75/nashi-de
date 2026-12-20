@@ -122,6 +122,13 @@ Store::Store(StoreCatalog *catalog, FlatpakBackend *flatpak, PacmanBackend *pacm
     }
     if (m_flatpak) {
         connect(m_flatpak, &FlatpakBackend::refreshed, this, &Store::bump);
+        // Un catalogue de Flathub neuf : la liste se refait
+        connect(m_flatpak, &FlatpakBackend::catalogUpdated, this, [this](bool changed) {
+            if (changed && m_catalog) {
+                m_flatpak->refresh();
+                m_catalog->load();
+            }
+        });
         connect(m_flatpak, &FlatpakBackend::updatesChecked, this, [this] {
             --m_checking;
             bump();
@@ -145,6 +152,8 @@ void Store::start()
         m_pacman->refresh();
     if (m_catalog)
         m_catalog->load();
+    if (m_flatpak)
+        m_flatpak->updateCatalog();
     checkUpdates();
 }
 
@@ -253,12 +262,15 @@ QVariantList Store::discover(const QString &category, const QString &query, int 
     };
     QList<Ranked> ranked;
     const QStringList wish = StoreLogic::wishCategories(query);
+    // « de quoi jouer » se cherche comme « jouer »
+    const QString bare = StoreLogic::bareQuery(query);
+    const QString wanted = bare.isEmpty() ? query : bare;
     for (const StoreApp &app : m_catalog->apps()) {
         if (!shown(app))
             continue;
         if (query.trimmed().isEmpty() && category != "all"_L1 && !category.isEmpty() && app.category != category)
             continue;
-        int score = StoreLogic::searchScore(query, app.name, app.words());
+        int score = StoreLogic::searchScore(wanted, app.name, app.words());
         // « navigateur » : les navigateurs, même sans le mot dans leur texte
         if (!wish.isEmpty() && std::any_of(wish.cbegin(), wish.cend(),
                 [&app](const QString &c) { return app.categories.contains(c); }))

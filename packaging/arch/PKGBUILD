@@ -28,6 +28,8 @@ depends=(
   # Obligatoires : sans eux à la compilation, le Lecteur (nashi-reader)
   # disparaissent du paquet
   qt6-multimedia qt6-multimedia-ffmpeg qt6-webengine
+  # Le Store : le catalogue (AppStream d'Arch et de Flathub) et Flatpak
+  appstream-qt archlinux-appstream-data flatpak
 )
 makedepends=(git cmake python qt6-tools boost)
 optdepends=(
@@ -87,7 +89,7 @@ package_nashi-de-git() {
   DESTDIR="$pkgdir" cmake --install build --component Unspecified
   # CMake saute sans erreur une application dont la bibliothèque manque
   local app
-  for app in reader torrent web; do
+  for app in reader store torrent web; do
     [[ -x "$pkgdir/usr/bin/nashi-$app" ]] || { echo "nashi-$app absent du paquet" >&2; return 1; }
   done
 }

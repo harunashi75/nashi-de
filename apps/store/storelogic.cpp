@@ -4,6 +4,7 @@
 #include <QLocale>
 #include <QRegularExpression>
 #include <QHash>
+#include <QSet>
 #include <QXmlStreamReader>
 
 #include <algorithm>
@@ -62,6 +63,7 @@ const std::pair<const char *, const char *> kindMap[] = {
     {"Archiving", QT_TRANSLATE_NOOP("StoreLogic", "archives")},
     {"Finance", QT_TRANSLATE_NOOP("StoreLogic", "comptes")},
     {"Calendar", QT_TRANSLATE_NOOP("StoreLogic", "agenda")},
+    {"Office", QT_TRANSLATE_NOOP("StoreLogic", "bureautique")},
     {"Development", QT_TRANSLATE_NOOP("StoreLogic", "développement")},
     {"Video", QT_TRANSLATE_NOOP("StoreLogic", "vidéo")},
     {"Audio", QT_TRANSLATE_NOOP("StoreLogic", "son")},
@@ -156,7 +158,7 @@ bool validPackageName(const QString &name)
 
 QStringList wishCategories(const QString &word)
 {
-    const QString wanted = folded(word);
+    const QString wanted = bareQuery(word);
     if (wanted.isEmpty())
         return {};
     for (const auto &[words, categories] : wishMap) {
@@ -165,6 +167,33 @@ QStringList wishCategories(const QString &word)
             return QString::fromLatin1(categories).split(u';');
     }
     return {};
+}
+
+QString bareQuery(const QString &query)
+{
+    // Les petits mots qu'on retire du début, un à un
+    static const QSet<QString> small = {
+        u"un"_s, u"une"_s, u"le"_s, u"la"_s, u"les"_s, u"des"_s, u"du"_s, u"de"_s, u"mon"_s, u"ma"_s, u"mes"_s,
+        u"logiciel"_s, u"logiciels"_s, u"app"_s, u"apps"_s, u"application"_s, u"applications"_s, u"programme"_s,
+        u"outil"_s, u"truc"_s, u"chose"_s, u"quelque"_s, u"quoi"_s, u"pour"_s, u"qui"_s,
+        u"a"_s, u"an"_s, u"the"_s, u"some"_s, u"something"_s, u"software"_s, u"program"_s, u"tool"_s,
+        u"to"_s, u"for"_s,
+    };
+    QStringList words = folded(query).split(u' ', Qt::SkipEmptyParts);
+    const QString whole = words.join(u' ');
+    while (!words.isEmpty()) {
+        QString &first = words.first();
+        if (first.startsWith("l'"_L1) || first.startsWith("d'"_L1)) {
+            first.remove(0, 2);
+            if (!first.isEmpty())
+                continue;
+        }
+        if (!first.isEmpty() && !small.contains(first))
+            break;
+        words.removeFirst();
+    }
+    // Rien que des petits mots : la demande telle quelle
+    return words.isEmpty() ? whole : words.join(u' ');
 }
 
 QStringList paragraphs(const QString &markup)

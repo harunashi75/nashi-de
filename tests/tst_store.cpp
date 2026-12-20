@@ -94,6 +94,14 @@ void StoreTest::wishes()
     QCOMPARE(StoreLogic::wishCategories(u"jouer"_s), QStringList{u"Game"_s});
     QCOMPARE(StoreLogic::wishCategories(u"browser"_s), QStringList{u"WebBrowser"_s});
     QVERIFY(StoreLogic::wishCategories(u"firefox"_s).isEmpty());
+    // Avec les articles et les tournures de la ligne
+    QCOMPARE(StoreLogic::wishCategories(u"un navigateur"_s), QStringList{u"WebBrowser"_s});
+    QCOMPARE(StoreLogic::wishCategories(u"de quoi jouer"_s), QStringList{u"Game"_s});
+    QCOMPARE(StoreLogic::wishCategories(u"un logiciel pour dessiner"_s).first(), u"RasterGraphics"_s);
+    QCOMPARE(StoreLogic::wishCategories(u"an app to draw"_s).first(), u"RasterGraphics"_s);
+    QCOMPARE(StoreLogic::bareQuery(u"le navigateur"_s), u"navigateur"_s);
+    QCOMPARE(StoreLogic::bareQuery(u"Firefox"_s), u"firefox"_s);
+    QCOMPARE(StoreLogic::bareQuery(u"l’Éditeur"_s), u"editeur"_s);
 }
 
 void StoreTest::paragraphs()

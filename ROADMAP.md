@@ -1,6 +1,6 @@
 # Feuille de route Nashi OS
 
-Mise à jour le **2026-12-19**. C'est **la liste complète et unique** de ce qu'il reste à
+Mise à jour le **2026-12-20**. C'est **la liste complète et unique** de ce qu'il reste à
 faire : chaque point a un numéro, qu'on cite dans les commits (« A2 », « B5.3 »).
 
 **Objectif** : que Nashi OS devienne une vraie distribution, que des inconnus
@@ -220,16 +220,15 @@ Base : `design/nashi-os-multilangues.pdf`, corrigé après la lecture du code.
       nouvelle KWin, les coins peuvent rester carrés quelques heures. Reste : la
       première vraie mise à jour de KWin ou de Qt dans Arch, et le prochain contrôle
       sans changement (attendu : pas de recompilation).
-- [ ] **B6.5 [T] · M** Essai d'une mise à jour réelle sur une installation (Réglages ›
-      Mises à jour, `pacman -Syu`, retour de session).
 
 ---
 
 ## C. Palier 2 : utilisable au quotidien
 
-- [ ] **C1 · L** **Centre de logiciels** : Flatpak d'abord, dans l'esprit de Calme
+- [~] **C1 · L** **Centre de logiciels** : Flatpak d'abord, dans l'esprit de Calme
       (« installe Firefox » par la ligne). Candidat aussi pour l'AUR et des « extras »
-      (LibreOffice, VLC, Steam, outils de dev).
+      (LibreOffice, VLC, Steam, outils de dev). Le Nashi Store de la maquette 1.3.5 est
+      repensé en Calme : la surface « Logiciels » (maquette locale, à valider).
 - [ ] **C2 · M** **Pilotes graphiques** détectés à l'installation (NVIDIA : non géré, B1.5).
 - [ ] **C3 · L** **Secure Boot** (shim ou clés propres).
 - [ ] **C4 · M** **Retour arrière d'une mise à jour qui casse** (sans instantanés : cache

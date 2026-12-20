@@ -211,8 +211,15 @@ Base : `design/nashi-os-multilangues.pdf`, corrigé après la lecture du code.
       `nashi-bridge`, écran de verrouillage via `PLASMA_DEFAULT_SHELL`, D-Bus, fichiers
       de config), ce que l'utilisateur verrait, et quoi vérifier après une nouvelle
       version de Plasma.
-- [ ] **B6.4 [T] · M** Après une mise à jour d'Arch : la CI doit recompiler et publier
-      (à vérifier au premier tour réel).
+- [~] **B6.4 [T] · M** Après une mise à jour d'Arch : la CI doit recompiler et publier
+      (à vérifier au premier tour réel). Vu le 2026-12-19 : le contrôle programmé
+      recompile, teste et publie sans erreur (lancement n° 39), mais il l'a fait alors
+      qu'Arch n'avait rien changé (cause inconnue, journal non lu) ; la raison de chaque
+      recompilation s'écrit désormais dans le résumé du lancement. GitHub ne tient pas
+      l'horaire « toutes les 3 heures » (00h30 et 03h30 UTC sautés) : après une
+      nouvelle KWin, les coins peuvent rester carrés quelques heures. Reste : la
+      première vraie mise à jour de KWin ou de Qt dans Arch, et le prochain contrôle
+      sans changement (attendu : pas de recompilation).
 - [ ] **B6.5 [T] · M** Essai d'une mise à jour réelle sur une installation (Réglages ›
       Mises à jour, `pacman -Syu`, retour de session).
 

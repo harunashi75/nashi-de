@@ -48,10 +48,17 @@ jobs:
           # Absent (premier envoi) : on recompile
           curl -fsSL "$REPO_URL/built-against.txt" > published.txt || : > published.txt
           if cmp -s arch.txt published.txt; then
-            echo "Rien n'a changé dans Arch : pas de recompilation."
+            echo "Rien n'a changé dans Arch : pas de recompilation." | tee -a "$GITHUB_STEP_SUMMARY"
             echo rebuild=false >> "$GITHUB_OUTPUT"
           else
-            diff published.txt arch.txt || true
+            # Dans le résumé du lancement : la raison se lit sans ouvrir le journal
+            {
+              echo "Recompilation : publié (-) contre Arch (+)"
+              echo
+              echo '```diff'
+              diff published.txt arch.txt || true
+              echo '```'
+            } | tee -a "$GITHUB_STEP_SUMMARY"
             echo rebuild=true >> "$GITHUB_OUTPUT"
           fi
 

@@ -711,6 +711,18 @@ endif()
 # L'Atelier : les pages (.odt) et les tableaux (.ods)
 add_subdirectory(apps/atelier)
 
+# Le Store : seulement avec AppStreamQt (le catalogue) et libflatpak
+find_package(AppStreamQt QUIET)
+find_package(PkgConfig QUIET)
+if(PkgConfig_FOUND)
+    pkg_check_modules(FLATPAK QUIET IMPORTED_TARGET flatpak)
+endif()
+if(AppStreamQt_FOUND AND FLATPAK_FOUND)
+    add_subdirectory(apps/store)
+else()
+    message(STATUS "AppStreamQt ou libflatpak absent : nashi-store ne sera pas compilé")
+endif()
+
 # Nashi Web : seulement si Qt WebEngine est installé
 find_package(Qt6 OPTIONAL_COMPONENTS WebEngineQuick)
 if(Qt6WebEngineQuick_FOUND)

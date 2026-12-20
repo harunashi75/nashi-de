@@ -1,0 +1,79 @@
+#pragma once
+
+#include <QByteArray>
+#include <QList>
+#include <QString>
+#include <QStringList>
+
+// Le Store (design/calme/logiciels.html) sans interface ni système : ce qui
+// se décide sur du texte, pour être testé (tst_store).
+namespace StoreLogic
+{
+// Les catégories de la surface, dans l'ordre : des identifiants stables, le
+// mot affiché vient de categoryLabel()
+QStringList categories();
+QString categoryLabel(const QString &category);
+// La catégorie d'une app d'après celles d'AppStream (freedesktop) ;
+// « tools » quand rien ne correspond
+QString categoryOf(const QStringList &appstreamCategories);
+
+// Ce qu'est l'app en un ou deux mots (« navigateur », « dessin ») d'après
+// ses catégories AppStream ; vide si aucune n'est assez précise
+QString kindWord(const QStringList &appstreamCategories);
+
+// « org.mozilla.firefox.desktop » et « org.mozilla.firefox » : la même app
+QString normalizedId(const QString &componentId);
+
+// Un nom de paquet que l'assistant root accepte : ce que pacman permet,
+// jamais une option
+bool validPackageName(const QString &name);
+
+// Un souhait (« navigateur », « dessiner », « jouer ») : les catégories
+// AppStream qui y répondent, vide sinon. Français et anglais.
+QStringList wishCategories(const QString &word);
+
+// Le texte d'une description AppStream (<p>, <ul><li>) en paragraphes
+QStringList paragraphs(const QString &markup);
+
+// Ce qu'une app Flatpak peut toucher, d'après son fichier metadata :
+// des paires { ce que c'est, jusqu'où }, traduites
+struct Permission {
+    QString what;
+    QString reach;
+    // Rien (« non ») : écrit en pâle
+    bool none = false;
+    // Sort du bac à sable ou voit tous les fichiers : écrit en chaud
+    bool wide = false;
+};
+QList<Permission> flatpakPermissions(const QByteArray &metadata);
+
+// La progression d'une opération de pacman (sortie en anglais, LC_ALL=C)
+struct PacmanProgress {
+    int downloaded = 0;
+    int installed = 0;
+    // Le nombre de paquets à traiter, s'il est connu ; 0 sinon
+    int total = 0;
+    // Lu sur une ligne « error: » : la raison d'un échec
+    QString error;
+
+    // 0…1, ou -1 tant que rien n'est mesurable
+    double fraction() const;
+    // Lit une ligne de pacman ; vrai si quelque chose a changé
+    bool read(const QString &line);
+};
+// Le message à montrer pour un échec de pacman (ou de pkexec)
+QString pacmanFailure(int exitCode, const QString &error);
+
+// Le rang d'une app pour une recherche : 0 ne correspond pas, plus c'est
+// grand mieux c'est. « name » et « words » (résumé, mots-clés, catégories)
+// sont comparés sans casse ni accents.
+int searchScore(const QString &query, const QString &name, const QString &words);
+// Sans casse ni accents
+QString folded(const QString &text);
+
+// « 98 Mo », « 1,2 Go » ; vide pour une taille inconnue
+QString sizeText(qint64 bytes);
+
+// Les tailles « Installed Size : 260.50 MiB » de pacman -Si, en octets
+qint64 pacmanSize(const QString &text);
+}

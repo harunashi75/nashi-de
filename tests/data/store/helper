@@ -1,0 +1,27 @@
+#!/bin/sh
+# Le faux assistant root (nashi-store-pacman) : parle comme pacman en anglais
+d="$STORE_FAKE_DIR"
+verb="$1"
+shift
+for p in "$@"; do
+    if [ "$p" = "broken" ]; then
+        echo "error: failed to commit transaction (conflicting files)"
+        exit 1
+    fi
+done
+if [ "$verb" = "install" ]; then
+    echo "resolving dependencies..."
+    echo "Packages (2) libdep-1-1  $*"
+    echo ":: Retrieving packages..."
+    echo " downloading libdep..."
+    echo " downloading $1..."
+    echo "(1/2) installing libdep"
+    echo "(2/2) installing $1"
+    for p in "$@"; do echo "$p" >> "$d/installed"; done
+else
+    for p in "$@"; do
+        grep -vx "$p" "$d/installed" > "$d/installed.new"
+        mv "$d/installed.new" "$d/installed"
+        echo "(1/1) removing $p"
+    done
+fi

@@ -1,0 +1,31 @@
+#!/bin/sh
+# Un faux pacman pour tst_store : l'état est dans $STORE_FAKE_DIR/installed
+d="$STORE_FAKE_DIR"
+case "$1" in
+-Qq)
+    cat "$d/installed"
+    ;;
+-Si)
+    shift
+    [ "$1" = "--" ] && shift
+    missing=0
+    for p in "$@"; do
+        case "$p" in
+        vlc|krita|broken)
+            printf 'Repository      : extra\nName            : %s\nVersion         : 1.0-1\nLicenses        : GPL-2.0-or-later\nInstalled Size  : 12.50 MiB\n\n' "$p"
+            ;;
+        *)
+            echo "error: package '$p' was not found" >&2
+            missing=1
+            ;;
+        esac
+    done
+    exit $missing
+    ;;
+-Sp)
+    shift 3
+    [ "$1" = "--" ] && shift
+    for p in "$@"; do echo "$p"; done
+    echo libdep
+    ;;
+esac

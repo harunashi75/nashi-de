@@ -631,3 +631,12 @@ add_dependencies(tst_translations nashi-desktop)
 add_test(NAME translations COMMAND tst_translations)
 set_tests_properties(translations PROPERTIES ENVIRONMENT
     "DBUS_SESSION_BUS_ADDRESS=unix:path=/dev/null;XDG_CONFIG_HOME=${CMAKE_CURRENT_BINARY_DIR}/translations-config")
+
+# Le Store : la logique, le catalogue et un faux pacman (data/store)
+if(TARGET nashi-store-core)
+    add_executable(tst_store tst_store.cpp)
+    target_link_libraries(tst_store PRIVATE nashi-store-core Qt6::Test)
+    target_compile_definitions(tst_store PRIVATE NASHI_STORE_FAKE="${CMAKE_CURRENT_SOURCE_DIR}/data/store")
+    add_test(NAME store COMMAND tst_store)
+    set_tests_properties(store PROPERTIES ENVIRONMENT "LC_ALL=fr_FR.UTF-8;LANG=fr_FR.UTF-8")
+endif()

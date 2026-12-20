@@ -184,7 +184,7 @@
 <context>
     <name>StoreCapabilities</name>
     <message numerus="yes">
-        <location filename="../src/storecapabilities.cpp" line="149"/>
+        <location filename="../src/storecapabilities.cpp" line="151"/>
         <source>J’installe l’ensemble %1 : %n logiciel(s). Je te dis quand c’est fini.</source>
         <translation>
             <numerusform>J’installe l’ensemble %1 : %n logiciel. Je te dis quand c’est fini.</numerusform>
@@ -192,7 +192,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/storecapabilities.cpp" line="254"/>
+        <location filename="../src/storecapabilities.cpp" line="308"/>
         <source>Je mets à jour %n logiciel(s).</source>
         <translation>
             <numerusform>Je mets à jour %n logiciel.</numerusform>
@@ -200,7 +200,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/storecapabilities.cpp" line="257"/>
+        <location filename="../src/storecapabilities.cpp" line="311"/>
         <source>Tes logiciels sont à jour. Le système en a %n : dis « mets à jour le système ».</source>
         <translation>
             <numerusform>Tes logiciels sont à jour. Le système en a %n : dis « mets à jour le système ».</numerusform>

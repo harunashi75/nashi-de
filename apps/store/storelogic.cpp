@@ -4,6 +4,9 @@
 #include <QLocale>
 #include <QRegularExpression>
 #include <QHash>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QSet>
 #include <QXmlStreamReader>
 
@@ -431,5 +434,210 @@ qint64 pacmanSize(const QString &text)
     for (int i = 0; i < power; ++i)
         bytes *= 1024;
     return qint64(bytes);
+}
+
+namespace
+{
+QStringList strings(const QJsonValue &value)
+{
+    QStringList result;
+    for (const QJsonValue &item : value.toArray())
+        result.append(item.toString());
+    return result;
+}
+
+// Les suffixes des variantes d'un logiciel dans l'AUR
+const QStringList familySuffixes = {
+    u"-bin"_s, u"-git"_s, u"-appimage"_s, u"-beta"_s, u"-nightly"_s, u"-stable"_s, u"-wayland"_s,
+};
+
+// rpmvercmp d'alpm : des blocs de chiffres ou de lettres, comparés un à un
+int compareSegments(const QString &a, const QString &b)
+{
+    if (a == b)
+        return 0;
+    qsizetype i = 0;
+    qsizetype j = 0;
+    while (i < a.size() && j < b.size()) {
+        const qsizetype startI = i;
+        const qsizetype startJ = j;
+        while (i < a.size() && !a.at(i).isLetterOrNumber())
+            ++i;
+        while (j < b.size() && !b.at(j).isLetterOrNumber())
+            ++j;
+        if (i >= a.size() || j >= b.size())
+            break;
+        // Des séparateurs de longueurs différentes décident
+        if (i - startI != j - startJ)
+            return i - startI < j - startJ ? -1 : 1;
+        const qsizetype si = i;
+        const qsizetype sj = j;
+        const bool numeric = a.at(i).isDigit();
+        if (numeric) {
+            while (i < a.size() && a.at(i).isDigit())
+                ++i;
+            while (j < b.size() && b.at(j).isDigit())
+                ++j;
+        } else {
+            while (i < a.size() && a.at(i).isLetter())
+                ++i;
+            while (j < b.size() && b.at(j).isLetter())
+                ++j;
+        }
+        QString x = a.mid(si, i - si);
+        QString y = b.mid(sj, j - sj);
+        // Des blocs de types différents : un nombre est plus récent qu'un mot
+        if (y.isEmpty())
+            return numeric ? 1 : -1;
+        if (numeric) {
+            while (x.size() > 1 && x.startsWith(u'0'))
+                x.remove(0, 1);
+            while (y.size() > 1 && y.startsWith(u'0'))
+                y.remove(0, 1);
+            if (x.size() != y.size())
+                return x.size() > y.size() ? 1 : -1;
+        }
+        const int c = x.compare(y);
+        if (c != 0)
+            return c > 0 ? 1 : -1;
+    }
+    const bool endA = i >= a.size();
+    const bool endB = j >= b.size();
+    if (endA && endB)
+        return 0;
+    // Un reste en lettres ne bat jamais rien (« 1.0a » < « 1.0 » < « 1.0.1 »)
+    if ((endA && !b.at(j).isLetter()) || (!endA && a.at(i).isLetter()))
+        return -1;
+    return 1;
+}
+
+struct Version {
+    QString epoch;
+    QString version;
+    QString release;
+};
+
+Version splitVersion(const QString &text)
+{
+    Version v;
+    QString rest = text;
+    const qsizetype colon = rest.indexOf(u':');
+    if (colon >= 0 && std::all_of(rest.cbegin(), rest.cbegin() + colon, [](QChar c) { return c.isDigit(); })) {
+        v.epoch = rest.left(colon);
+        rest = rest.mid(colon + 1);
+    }
+    const qsizetype dash = rest.lastIndexOf(u'-');
+    if (dash >= 0) {
+        v.release = rest.mid(dash + 1);
+        rest = rest.left(dash);
+    }
+    v.version = rest;
+    if (v.epoch.isEmpty())
+        v.epoch = u"0"_s;
+    return v;
+}
+}
+
+QList<AurPackage> aurPackages(const QByteArray &json, QString *error)
+{
+    QJsonParseError parse;
+    const QJsonDocument doc = QJsonDocument::fromJson(json, &parse);
+    const QJsonObject root = doc.object();
+    if (parse.error != QJsonParseError::NoError || !root.contains("results"_L1)) {
+        if (error)
+            *error = tr("L’AUR a répondu quelque chose d’illisible.");
+        return {};
+    }
+    if (root.value("type"_L1).toString() == "error"_L1) {
+        if (error)
+            *error = root.value("error"_L1).toString();
+        return {};
+    }
+    QList<AurPackage> result;
+    for (const QJsonValue &item : root.value("results"_L1).toArray()) {
+        const QJsonObject o = item.toObject();
+        AurPackage p;
+        p.name = o.value("Name"_L1).toString();
+        if (!validPackageName(p.name))
+            continue;
+        p.base = o.value("PackageBase"_L1).toString();
+        if (!validPackageName(p.base))
+            p.base = p.name;
+        p.version = o.value("Version"_L1).toString();
+        p.description = o.value("Description"_L1).toString();
+        p.url = o.value("URL"_L1).toString();
+        p.maintainer = o.value("Maintainer"_L1).toString();
+        p.licenses = strings(o.value("License"_L1));
+        p.keywords = strings(o.value("Keywords"_L1));
+        p.depends = strings(o.value("Depends"_L1));
+        p.makeDepends = strings(o.value("MakeDepends"_L1));
+        p.provides = strings(o.value("Provides"_L1));
+        p.votes = o.value("NumVotes"_L1).toInt();
+        p.popularity = o.value("Popularity"_L1).toDouble();
+        p.outOfDate = !o.value("OutOfDate"_L1).isNull() && !o.value("OutOfDate"_L1).isUndefined();
+        result.append(p);
+    }
+    return result;
+}
+
+bool sameFamily(const QString &query, const QString &package)
+{
+    const QString q = folded(query);
+    if (q.isEmpty())
+        return false;
+    if (package == q)
+        return true;
+    for (const QString &suffix : familySuffixes) {
+        if (package == q + suffix)
+            return true;
+    }
+    return false;
+}
+
+QString dependencyName(const QString &dependency)
+{
+    static const QRegularExpression constraint(u"[<>=:].*$"_s);
+    return QString(dependency).remove(constraint).trimmed();
+}
+
+int vercmp(const QString &a, const QString &b)
+{
+    if (a == b)
+        return 0;
+    const Version x = splitVersion(a);
+    const Version y = splitVersion(b);
+    int c = compareSegments(x.epoch, y.epoch);
+    if (c == 0)
+        c = compareSegments(x.version, y.version);
+    if (c == 0 && !x.release.isEmpty() && !y.release.isEmpty())
+        c = compareSegments(x.release, y.release);
+    return c;
+}
+
+QString packageOfFile(const QString &path)
+{
+    static const QRegularExpression pattern(
+        u"^([a-z0-9@_+][a-z0-9@._+-]*)-[^-/]+-[^-/]+-[a-z0-9_]+\\.pkg\\.tar\\.(zst|xz|gz|bz2)$"_s);
+    const auto match = pattern.match(path.section(u'/', -1));
+    return match.hasMatch() ? match.captured(1) : QString();
+}
+
+QString makepkgFailure(int exitCode, const QString &output)
+{
+    if (output.contains("unknown public key"_L1) || output.contains("One or more PGP signatures could not be verified"_L1))
+        return tr("La signature de ses sources vient d’une clé inconnue : la recette demande de l’importer d’abord (gpg --recv-keys).");
+    if (output.contains("did not pass the validity check"_L1))
+        return tr("Ses sources ne correspondent pas à la recette : la construction est arrêtée.");
+    if (output.contains("Missing dependencies"_L1) || output.contains("Could not resolve all dependencies"_L1))
+        return tr("Il manque des dépendances pour le construire.");
+    if (output.contains("Failure while downloading"_L1))
+        return tr("Le téléchargement de ses sources a échoué. Vérifie le réseau.");
+    if (output.contains("A failure occurred in build()"_L1) || output.contains("A failure occurred in prepare()"_L1))
+        return tr("La construction a échoué : la recette ne marche pas en ce moment.");
+    if (output.contains("A failure occurred in package()"_L1))
+        return tr("L’empaquetage a échoué : la recette ne marche pas en ce moment.");
+    if (exitCode == 127)
+        return tr("makepkg manque : il faut le paquet pacman et base-devel.");
+    return tr("makepkg s’est arrêté sans réussir.");
 }
 }

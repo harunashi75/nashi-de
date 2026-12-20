@@ -4,7 +4,7 @@
 <context>
     <name>Main</name>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="428"/>
+        <location filename="../qml/Main.qml" line="447"/>
         <source>%n à installer</source>
         <translation>
             <numerusform>%n à installer</numerusform>
@@ -12,7 +12,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="459"/>
+        <location filename="../qml/Main.qml" line="478"/>
         <source>%n logiciel(s) · </source>
         <translation>
             <numerusform>%n logiciel · </numerusform>
@@ -20,11 +20,22 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="521"/>
+        <location filename="../qml/Main.qml" line="540"/>
         <source>%n paquet(s) d’Arch</source>
         <translation>
             <numerusform>%n paquet d’Arch</numerusform>
             <numerusform>%n paquets d’Arch</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>Store</name>
+    <message numerus="yes">
+        <location filename="../store.cpp" line="739"/>
+        <source>%n vote(s)</source>
+        <translation>
+            <numerusform>%n vote</numerusform>
+            <numerusform>%n votes</numerusform>
         </translation>
     </message>
 </context>

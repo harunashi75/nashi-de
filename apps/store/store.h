@@ -1,6 +1,7 @@
 #pragma once
 
 #include "catalog.h"
+#include "storelogic.h"
 
 #include <QHash>
 #include <QObject>
@@ -9,12 +10,15 @@
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
 
+class AurBackend;
 class FlatpakBackend;
 class PacmanBackend;
 
-// Le Store (design/calme/logiciels.html) : un catalogue, deux sources pour
-// l'instant (Flathub d'abord, Arch pour ce qui touche au système), et les
-// opérations en cours. La surface et la ligne (D-Bus) passent par lui.
+// Le Store (design/calme/logiciels.html) : un catalogue, trois sources
+// (Flathub d'abord, Arch pour ce qui touche au système, l'AUR signalé), et
+// les opérations en cours. La surface et la ligne (D-Bus) passent par lui.
+// Les logiciels de l'AUR n'ont pas de catalogue : ils viennent des
+// recherches et des paquets déjà installés, avec un id « aur:nom ».
 class Store : public QObject
 {
     Q_OBJECT
@@ -47,6 +51,8 @@ public:
     bool flatpak() const;
     bool busy() const { return !m_operations.isEmpty(); }
 
+    // L'AUR, s'il est là
+    void setAur(AurBackend *aur);
     // Charge le catalogue et l'état du système
     void start();
 
@@ -54,8 +60,19 @@ public:
     Q_INVOKABLE QString categoryLabel(const QString &category) const;
 
     // Les lignes de la surface, des maps { id, name, kind, source, size,
-    // installed, update, busy, verb, progress }
+    // installed, update, busy, verb, progress, aur }. Avec une recherche,
+    // ce qui vient de l'AUR suit, une fois searchAur() fini.
     Q_INVOKABLE QVariantList discover(const QString &category, const QString &query, int limit = 300) const;
+    // Cherche dans l'AUR ; changed() ensuite, aurSearchDone() aussi
+    Q_INVOKABLE void searchAur(const QString &query);
+    // La recherche de l'AUR pour ce texte est faite
+    bool aurSearched(const QString &query) const;
+    bool aurSearching() const { return !m_aurSearching.isEmpty(); }
+    // Ce que l'AUR répond pour la ligne : les variantes du nom d'abord ;
+    // exact : le seul paquet de ce nom
+    QVariantList findAur(const QString &query, int limit = 4) const;
+    // La recette (PKGBUILD) d'un logiciel de l'AUR : dans details() ensuite
+    Q_INVOKABLE void readRecipe(const QString &id);
     Q_INVOKABLE QVariantList installedApps(const QString &query = {}) const;
     Q_INVOKABLE QVariantList updatableApps(const QString &query = {}) const;
     // Une app à essayer, pas encore installée
@@ -67,10 +84,11 @@ public:
     // sources [{ id, label, version, size }], permissions [{ what, reach, none, wide }]
     Q_INVOKABLE QVariantMap details(const QString &id) const;
     // Ce qui répond à une demande (« firefox », « un navigateur ») : la
-    // meilleure d'abord ; exact : le nom même
+    // meilleure d'abord ; exact : le nom même. De l'AUR, ce qui est
+    // installé ou déjà cherché (findAur() cherche).
     Q_INVOKABLE QVariantList find(const QString &query, int limit = 5) const;
 
-    // source : « flathub », « arch », ou vide pour la source par défaut
+    // source : « flathub », « arch », « aur », ou vide pour la source par défaut
     Q_INVOKABLE bool install(const QString &id, const QString &source = {});
     Q_INVOKABLE bool remove(const QString &id);
     Q_INVOKABLE bool update(const QString &id);
@@ -89,6 +107,7 @@ signals:
     // verb : « install », « remove », « update »
     void started(const QString &id, const QString &verb);
     void done(const QString &id, const QString &verb, bool ok, const QString &message);
+    void aurSearchDone(const QString &key);
 
 private:
     struct Operation {
@@ -107,10 +126,33 @@ private:
     void backendProgress(const QString &source, int operation, double fraction);
     QString appFor(const QString &source, int operation) const;
     bool shown(const StoreApp &app) const;
+    const StoreApp *appById(const QString &id) const;
+    void learnAur(const QList<StoreLogic::AurPackage> &packages);
+    QVariantList aurRows(const QString &query, bool searched) const;
+    QVariantMap aurDetails(const StoreApp &app, QVariantMap result) const;
+    QList<StoreApp> sortedAur() const;
+    bool aurInstalled(const StoreApp &app) const;
 
     StoreCatalog *m_catalog;
     FlatpakBackend *m_flatpak;
     PacmanBackend *m_pacman;
+    AurBackend *m_aur = nullptr;
+    // Ce qu'on sait des paquets de l'AUR : par id (« aur:nom »)
+    QHash<QString, StoreApp> m_aurApps;
+    // et ce que l'AUR en dit, par nom de paquet
+    QHash<QString, StoreLogic::AurPackage> m_aurPackages;
+    // Les paquets étrangers déjà demandés à l'AUR
+    QSet<QString> m_aurAsked;
+    // La dernière recherche faite, ses résultats (des noms), celle en cours
+    // et celle qui attend
+    QString m_aurQuery;
+    bool m_aurQueryFailed = false;
+    QStringList m_aurResults;
+    QString m_aurSearching;
+    QString m_aurWanted;
+    // Les recettes lues, par paquet de base ; vide : illisible
+    QHash<QString, QString> m_recipes;
+    QSet<QString> m_recipesAsked;
     QHash<QString, Operation> m_operations;
     int m_revision = 0;
     int m_checking = 0;

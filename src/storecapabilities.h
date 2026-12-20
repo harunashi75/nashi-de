@@ -10,7 +10,8 @@
 #include <optional>
 
 // Le Store par la ligne : « installe firefox », « installe un navigateur »,
-// « retire vlc », « mets tout à jour », « logiciels ». Le Store (nashi-store,
+// « installe ventoy » (l'AUR, après un avertissement), « retire vlc »,
+// « mets tout à jour », « logiciels ». Le Store (nashi-store,
 // D-Bus org.nashi.Store) fait le travail et dit la fin en notification ; ses
 // réponses arrivent par des fonctions, que les tests remplacent.
 class StoreCapabilities
@@ -24,6 +25,9 @@ public:
         // wait : réveiller le Store et attendre son catalogue ; sinon, une
         // réponse tout de suite ou rien. Rien : le Store ne répond pas.
         std::function<std::optional<QVariantList>(const QString &query, int limit, bool wait)> find;
+        // Ce que l'AUR a sous ce nom (ses variantes : « -bin », « -git ») ;
+        // rien : le Store ne répond pas
+        std::function<std::optional<QVariantList>(const QString &query, int limit)> findAur;
         std::function<QVariantMap(const QString &id)> details;
         std::function<bool(const QString &id, const QString &source)> install;
         std::function<bool(const QString &id)> remove;
@@ -38,7 +42,8 @@ public:
         // Les paquets d'Arch à mettre à jour ; -1 : pas encore vu
         std::function<int()> systemUpdates;
         std::function<bool()> updateSystem;
-        // page : « discover », « installed », « updates »
+        // page : « discover », « installed », « updates », « recipe » (la
+        // fiche d'un logiciel de l'AUR, sa recette dépliée)
         std::function<void(const QString &page, const QString &id, const QString &query)> show;
         // Réveille le Store pendant qu'on tape
         std::function<void()> wake;
@@ -52,7 +57,9 @@ private:
     ActionResult run(const Intent &intent);
     QVariantList answer(const Intent &intent) const;
     ActionResult install(const QString &query);
-    ActionResult installId(const QString &id);
+    // confirmed : l'avertissement de l'AUR a eu son oui
+    ActionResult installId(const QString &id, bool confirmed = false);
+    ActionResult aur(const QString &value);
     ActionResult remove(const QString &query);
     ActionResult removeId(const QString &id);
     ActionResult update(const QString &query);

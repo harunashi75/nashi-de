@@ -34,6 +34,9 @@ public Q_SLOTS:
     bool Ready() const;
     // Avant que le catalogue soit lu, la réponse attend qu'il le soit
     QString Find(const QString &query, int limit);
+    // Cherche aussi dans l'AUR : la réponse attend l'AUR (quelques secondes
+    // au plus). Rien pour un souhait (« un navigateur »).
+    QString FindAur(const QString &query, int limit);
     QString Details(const QString &id) const;
     QString Sets();
     bool Install(const QString &id, const QString &source);
@@ -66,4 +69,14 @@ private:
 
     Store *m_store;
     QList<Pending> m_pending;
+    // Les réponses qui attendent l'AUR, par clé de recherche
+    struct AurPending {
+        int id = 0;
+        QString query;
+        int limit = 0;
+        QDBusMessage message;
+    };
+    void answerAur(const AurPending &pending);
+    QList<AurPending> m_aurPending;
+    int m_aurNext = 0;
 };

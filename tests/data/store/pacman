@@ -1,9 +1,33 @@
 #!/bin/sh
 # Un faux pacman pour tst_store : l'état est dans $STORE_FAKE_DIR/installed
+# (un nom par ligne) et $STORE_FAKE_DIR/foreign (« nom version », hors dépôts)
 d="$STORE_FAKE_DIR"
+# Ce que les faux dépôts ont
+inrepo() {
+    case "$1" in
+    vlc|krita|broken|libdep|base-devel) return 0 ;;
+    esac
+    return 1
+}
 case "$1" in
 -Qq)
     cat "$d/installed"
+    ;;
+-Qm)
+    [ -f "$d/foreign" ] && cat "$d/foreign"
+    ;;
+-T)
+    shift
+    [ "$1" = "--" ] && shift
+    missing=0
+    for dep in "$@"; do
+        name=$(printf '%s' "$dep" | sed 's/[<>=].*//')
+        if ! grep -qx "$name" "$d/installed"; then
+            echo "$dep"
+            missing=127
+        fi
+    done
+    exit $missing
     ;;
 -Si)
     shift
@@ -23,9 +47,19 @@ case "$1" in
     exit $missing
     ;;
 -Sp)
-    shift 3
-    [ "$1" = "--" ] && shift
-    for p in "$@"; do echo "$p"; done
-    echo libdep
+    shift
+    while [ "$1" != "--" ] && [ $# -gt 0 ]; do shift; done
+    shift
+    missing=0
+    for p in "$@"; do
+        if inrepo "$p"; then
+            echo "$p"
+        else
+            echo "error: target not found: $p" >&2
+            missing=1
+        fi
+    done
+    [ $missing = 0 ] && echo libdep
+    exit $missing
     ;;
 esac

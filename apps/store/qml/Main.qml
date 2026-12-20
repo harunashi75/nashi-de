@@ -27,6 +27,8 @@ NWindow {
     property string news: ""
     property bool newsBad: false
     property string newsApp: ""
+    // La recette (PKGBUILD) d'un logiciel de l'AUR, dépliée dans la fiche
+    property bool recipeShown: false
 
     readonly property int listLimit: 300
     readonly property var rows: {
@@ -47,6 +49,10 @@ NWindow {
     function show(where, id, query) {
         page = where === "installed" || where === "updates" ? where : "discover"
         sheetId = id ?? ""
+        // « lis la recette », depuis la ligne
+        recipeShown = where === "recipe"
+        if (recipeShown)
+            store.readRecipe(sheetId)
         filter = query ?? ""
         set = null
         if (!visible)
@@ -66,6 +72,7 @@ NWindow {
 
     function open(id) {
         sheetId = id
+        recipeShown = false
         sheetView.contentY = 0
     }
 
@@ -130,6 +137,18 @@ NWindow {
     }
 
     Component.onCompleted: surface.forceActiveFocus()
+
+    // Ce qui est tapé se cherche aussi dans l'AUR, une fois la frappe posée
+    onFilterChanged: aurTimer.restart()
+
+    Timer {
+        id: aurTimer
+        interval: 450
+        onTriggered: {
+            if (window.page === "discover" && window.filter.length >= 2)
+                window.store.searchAur(window.filter)
+        }
+    }
 
     Connections {
         target: window.service
@@ -684,6 +703,86 @@ NWindow {
 
                         Item { width: 1; height: 26 }
 
+                        // L'AUR : qui l'a écrit, et la recette à lire avant
+                        Text {
+                            visible: !!sheetColumn.app.notes
+                            width: parent.width
+                            bottomPadding: 6
+                            textFormat: Text.PlainText
+                            text: sheetColumn.app.notes ?? ""
+                            color: Theme.subtleTextColor
+                            font.pixelSize: Theme.fontSmall + 1
+                        }
+                        Row {
+                            visible: !!sheetColumn.app.aur
+                            width: parent.width
+                            spacing: 8
+                            bottomPadding: 18
+
+                            Text {
+                                width: Math.min(implicitWidth, parent.width - recipeVerb.width - 8)
+                                textFormat: Text.PlainText
+                                wrapMode: Text.Wrap
+                                text: sheetColumn.app.warning ?? ""
+                                color: Theme.warmColor
+                                font.pixelSize: 15
+                                font.weight: Font.Light
+                            }
+                            AbstractButton {
+                                id: recipeVerb
+
+                                padding: 0
+                                focusPolicy: Qt.NoFocus
+                                Accessible.name: recipeLabel.text
+                                onClicked: {
+                                    window.recipeShown = !window.recipeShown
+                                    if (window.recipeShown)
+                                        window.store.readRecipe(sheetColumn.app.id)
+                                }
+
+                                contentItem: Text {
+                                    id: recipeLabel
+
+                                    text: window.recipeShown ? qsTr("cache la recette") : qsTr("lis la recette")
+                                    color: Theme.warmColor
+                                    font.pixelSize: 15
+                                    font.weight: Font.Light
+                                }
+                                background: Rectangle {
+                                    y: parent.height + 2
+                                    height: 1
+                                    width: parent.width
+                                    color: Theme.warmColor
+                                    opacity: recipeVerb.hovered ? 0.9 : 0.4
+                                }
+                            }
+                        }
+                        Item {
+                            visible: !!sheetColumn.app.aur && window.recipeShown
+                            width: parent.width
+                            height: recipeText.implicitHeight + 8 + 18
+
+                            Rectangle {
+                                width: 1
+                                height: parent.height - 18
+                                color: Theme.lineColor
+                            }
+                            Text {
+                                id: recipeText
+
+                                x: 16
+                                y: 4
+                                width: parent.width - 16
+                                textFormat: Text.PlainText
+                                wrapMode: Text.WrapAnywhere
+                                text: sheetColumn.app.recipeRead ? sheetColumn.app.recipe : qsTr("je lis la recette…")
+                                color: Theme.mutedTextColor
+                                lineHeight: 1.35
+                                font.family: "monospace"
+                                font.pixelSize: 13
+                            }
+                        }
+
                         Repeater {
                             model: sheetColumn.paragraphs
 
@@ -834,7 +933,7 @@ NWindow {
             anchors.margins: 18
             opacity: cornerHover.hovered ? 1 : 0
             text: window.sheetShown ? qsTr("Échap revient")
-                : qsTr("Flathub d’abord · Arch pour ce qui touche au système")
+                : qsTr("Flathub d’abord · Arch pour ce qui touche au système · l’AUR signalé")
             color: Theme.subtleTextColor
             font.pixelSize: Theme.fontSmall
 

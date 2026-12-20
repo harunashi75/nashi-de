@@ -1,11 +1,13 @@
 #include "storeservice.h"
 
 #include "store.h"
+#include "storelogic.h"
 
 #include <QDBusConnection>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QTimer>
 
 #include <utility>
 
@@ -31,6 +33,13 @@ StoreService::StoreService(Store *store, QObject *parent)
         const QList<Pending> pending = std::exchange(m_pending, {});
         for (const Pending &item : pending)
             QDBusConnection::sessionBus().send(item.message.createReply(item.answer()));
+    });
+    connect(store, &Store::aurSearchDone, this, [this] {
+        const QList<AurPending> pending = m_aurPending;
+        for (const AurPending &item : pending) {
+            if (m_store->aurSearched(item.query))
+                answerAur(item);
+        }
     });
 }
 
@@ -68,6 +77,39 @@ QString StoreService::whenReady(std::function<QString()> answer)
 QString StoreService::Find(const QString &query, int limit)
 {
     return whenReady([this, query, limit] { return json(m_store->find(query, limit > 0 ? limit : 5)); });
+}
+
+QString StoreService::FindAur(const QString &query, int limit)
+{
+    const int wanted = limit > 0 ? limit : 4;
+    // « un navigateur » est un souhait, pas un nom de paquet
+    if (!StoreLogic::wishCategories(StoreLogic::bareQuery(query)).isEmpty())
+        return json(QVariantList());
+    m_store->searchAur(query);
+    if (m_store->aurSearched(query) || !calledFromDBus())
+        return json(m_store->findAur(query, wanted));
+    setDelayedReply(true);
+    const AurPending pending{++m_aurNext, query, wanted, message()};
+    m_aurPending.append(pending);
+    // L'AUR lent ou absent : ce qu'on a
+    QTimer::singleShot(6000, this, [this, id = pending.id] {
+        for (const AurPending &item : std::as_const(m_aurPending)) {
+            if (item.id == id)
+                return answerAur(item);
+        }
+    });
+    return {};
+}
+
+void StoreService::answerAur(const AurPending &pending)
+{
+    for (qsizetype i = 0; i < m_aurPending.size(); ++i) {
+        if (m_aurPending.at(i).id == pending.id) {
+            m_aurPending.removeAt(i);
+            break;
+        }
+    }
+    QDBusConnection::sessionBus().send(pending.message.createReply(json(m_store->findAur(pending.query, pending.limit))));
 }
 
 QString StoreService::Details(const QString &id) const

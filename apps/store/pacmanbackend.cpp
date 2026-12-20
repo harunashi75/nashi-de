@@ -61,7 +61,18 @@ void PacmanBackend::refresh()
                 installed.insert(QString::fromUtf8(line.trimmed()));
         }
         m_installed = std::move(installed);
-        emit refreshed();
+        // Puis ceux qui ne viennent d'aucun dépôt
+        QProcess *foreign = start(this, m_pacman, {u"-Qm"_s});
+        connect(foreign, &QProcess::finished, this, [this, foreign] {
+            QHash<QString, QString> found;
+            for (const QByteArray &line : foreign->readAllStandardOutput().split('\n')) {
+                const QStringList parts = QString::fromUtf8(line).simplified().split(u' ');
+                if (parts.size() == 2 && m_installed.contains(parts.first()))
+                    found.insert(parts.first(), parts.last());
+            }
+            m_foreign = std::move(found);
+            emit refreshed();
+        });
     });
 }
 
@@ -163,8 +174,9 @@ void PacmanBackend::startNext()
     if (m_queue.isEmpty())
         return;
     const Job job = m_queue.takeFirst();
+    const bool files = job.verb.startsWith("local"_L1);
     for (const QString &package : job.packages) {
-        if (!StoreLogic::validPackageName(package)) {
+        if (files ? StoreLogic::packageOfFile(package).isEmpty() : !StoreLogic::validPackageName(package)) {
             emit finished(job.operation, false, tr("Nom de paquet refusé : %1").arg(package));
             startNext();
             return;
@@ -179,7 +191,7 @@ void PacmanBackend::startNext()
     m_runningOperation = job.operation;
     auto state = std::make_shared<StoreLogic::PacmanProgress>();
     // L'assistant compte d'abord les paquets (pacman -Sp) pour la jauge
-    if (job.verb == "install"_L1) {
+    if (job.verb == "install"_L1 || job.verb == "deps"_L1) {
         QProcess *count = start(this, m_pacman, QStringList{u"-Sp"_s, u"--print-format"_s, u"%n"_s, u"--"_s} + job.packages);
         connect(count, &QProcess::finished, this, [count, state] {
             int total = 0;

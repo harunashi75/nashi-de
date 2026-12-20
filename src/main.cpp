@@ -395,6 +395,13 @@ int main(int argc, char *argv[])
                 return std::nullopt;
             return storeJson(reply).array().toVariantList();
         },
+        // Le Store répond en 6 s au plus, même sans réseau
+        .findAur = [storeCall, storeJson](const QString &query, int limit) -> std::optional<QVariantList> {
+            const QDBusMessage reply = storeCall(QStringLiteral("FindAur"), { query, limit }, true, 8000);
+            if (reply.type() != QDBusMessage::ReplyMessage)
+                return std::nullopt;
+            return storeJson(reply).array().toVariantList();
+        },
         .details = [storeCall, storeJson](const QString &id) {
             return storeJson(storeCall(QStringLiteral("Details"), { id }, true, 5000)).object().toVariantMap();
         },

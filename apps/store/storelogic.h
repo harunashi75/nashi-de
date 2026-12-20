@@ -81,4 +81,42 @@ QString sizeText(qint64 bytes);
 
 // Les tailles « Installed Size : 260.50 MiB » de pacman -Si, en octets
 qint64 pacmanSize(const QString &text);
+
+// Un paquet de l'AUR, tel que l'API RPC (v5) le décrit
+struct AurPackage {
+    QString name;
+    QString base;
+    QString version;
+    QString description;
+    QString url;
+    QString maintainer;
+    QStringList licenses;
+    QStringList keywords;
+    // Seulement dans les réponses « info »
+    QStringList depends;
+    QStringList makeDepends;
+    QStringList provides;
+    int votes = 0;
+    double popularity = 0;
+    bool outOfDate = false;
+};
+// Les paquets d'une réponse de l'API ; vide et *error rempli si elle n'en
+// est pas une
+QList<AurPackage> aurPackages(const QByteArray &json, QString *error = nullptr);
+// Les variantes d'un même logiciel : « ventoy », « ventoy-bin », « ventoy-git »
+bool sameFamily(const QString &query, const QString &package);
+
+// « java-runtime>=11 » : « java-runtime »
+QString dependencyName(const QString &dependency);
+
+// Comme vercmp de pacman : <0, 0 ou >0 ([epoch:]version[-release])
+int vercmp(const QString &a, const QString &b);
+
+// Le paquet d'un fichier construit par makepkg
+// (« /…/ventoy-bin-1.1.19-2-x86_64.pkg.tar.zst » : « ventoy-bin ») ; vide
+// si ce n'est pas un nom de fichier de paquet
+QString packageOfFile(const QString &path);
+
+// Le message à montrer pour un échec de makepkg, d'après sa sortie
+QString makepkgFailure(int exitCode, const QString &output);
 }

@@ -1,0 +1,17 @@
+#!/bin/sh
+# Un faux makepkg : « construit » le paquet du dossier courant dans $PKGDEST
+# et note la construction dans $STORE_FAKE_DIR/log
+base=$(basename "$PWD")
+file="$PKGDEST/$base-1.0-1-x86_64.pkg.tar.zst"
+if [ "$1" = "--packagelist" ]; then
+    echo "$file"
+    echo "$PKGDEST/$base-debug-1.0-1-x86_64.pkg.tar.zst"
+    exit 0
+fi
+echo "build $base" >> "$STORE_FAKE_DIR/log"
+if [ "$base" = "broken-build" ]; then
+    echo "==> ERROR: A failure occurred in build()."
+    exit 4
+fi
+echo "==> Finished making: $base"
+: > "$file"

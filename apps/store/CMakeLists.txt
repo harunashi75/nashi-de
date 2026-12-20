@@ -1,4 +1,4 @@
-# Store (design/calme/logiciels.html) : les logiciels de Flathub et d'Arch.
+# Store (design/calme/logiciels.html) : les logiciels de Flathub, d'Arch et de l'AUR.
 # Le Nashi Store de la maquette 1.3.5, repensé en Calme.
 
 # Ce qui se décide sur du texte : partagé avec l'assistant root et les tests
@@ -6,8 +6,9 @@ add_library(nashi-store-logic STATIC storelogic.h storelogic.cpp)
 target_include_directories(nashi-store-logic PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(nashi-store-logic PUBLIC Qt6::Core)
 
-# Le catalogue et les deux sources
+# Le catalogue et les sources (Flathub, Arch, l'AUR)
 add_library(nashi-store-core STATIC
+    aurbackend.h aurbackend.cpp
     catalog.h catalog.cpp
     flatpakbackend.h flatpakbackend.cpp
     pacmanbackend.h pacmanbackend.cpp
@@ -15,7 +16,7 @@ add_library(nashi-store-core STATIC
 )
 target_include_directories(nashi-store-core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} PRIVATE ${PROJECT_SOURCE_DIR}/src)
 target_link_libraries(nashi-store-core PUBLIC
-    nashi-store-logic Qt6::Core Qt6::Qml AppStreamQt PkgConfig::FLATPAK
+    nashi-store-logic Qt6::Core Qt6::Network Qt6::Qml AppStreamQt PkgConfig::FLATPAK
     KF6::KIOGui KF6::Service KF6::CoreAddons
 )
 target_compile_definitions(nashi-store-core PRIVATE

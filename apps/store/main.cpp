@@ -1,3 +1,4 @@
+#include "aurbackend.h"
 #include "catalog.h"
 #include "flatpakbackend.h"
 #include "pacmanbackend.h"
@@ -54,7 +55,9 @@ int main(int argc, char *argv[])
     StoreCatalog catalog;
     FlatpakBackend flatpak;
     PacmanBackend pacman;
+    AurBackend aur(&pacman);
     Store store(&catalog, &flatpak, &pacman);
+    store.setAur(&aur);
     StoreService bus(&store);
 
     // Déjà ouvert : c'est lui qui montre

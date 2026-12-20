@@ -33,6 +33,9 @@ public:
     bool canChange() const;
 
     const QSet<QString> &installed() const { return m_installed; }
+    // Les paquets installés qui ne viennent d'aucun dépôt (l'AUR, ou
+    // construits à la main), avec leur version
+    const QHash<QString, QString> &foreign() const { return m_foreign; }
     const QHash<QString, PacmanInfo> &info() const { return m_info; }
     // Les paquets d'Arch avec une mise à jour (checkupdates) ; -1 : pas vérifié
     int updateCount() const { return m_updates; }
@@ -45,7 +48,9 @@ public:
     void describe(const QStringList &packages);
     void checkUpdates();
 
-    // verb : « install » ou « remove »
+    // verb : « install », « deps » (comme dépendances) ou « remove » avec des
+    // noms de paquets ; « local » ou « local-deps » avec des fichiers
+    // construits par makepkg
     int run(const QString &verb, const QStringList &packages);
     void cancel(int operation);
 
@@ -73,6 +78,7 @@ private:
     // pkexec et l'assistant
     QStringList m_privileged;
     QSet<QString> m_installed;
+    QHash<QString, QString> m_foreign;
     QHash<QString, PacmanInfo> m_info;
     QStringList m_updateNames;
     int m_updates = -1;

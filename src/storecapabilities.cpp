@@ -104,6 +104,8 @@ ActionResult StoreCapabilities::run(const Intent &intent)
         return install(intent.value);
     if (kind == "store.install.id"_L1)
         return installId(intent.value);
+    if (kind == "store.aur"_L1)
+        return aur(intent.value);
     if (kind == "store.remove"_L1)
         return remove(intent.value);
     if (kind == "store.remove.id"_L1)
@@ -150,15 +152,34 @@ ActionResult StoreCapabilities::install(const QString &query)
         }
     }
 
-    const std::optional<QVariantList> rows = m_sources.find(query, 4, true);
+    std::optional<QVariantList> rows = m_sources.find(query, 4, true);
     if (!rows)
         return failure(tr("Le Store ne répond pas."));
-    if (rows->isEmpty())
-        return failure(tr("Je ne trouve pas « %1 » dans Flathub ni dans Arch.").arg(query.trimmed()));
-    if (const auto app = single(*rows))
-        return installId(app->value(u"id"_s).toString());
+    for (const QVariant &row : *rows) {
+        if (row.toMap().value(u"exact"_s).toBool())
+            return installId(row.toMap().value(u"id"_s).toString());
+    }
 
-    // « un navigateur » : le choix revient à la personne
+    // Pas ce nom dans Flathub ni dans Arch : l'AUR l'a peut-être
+    QVariantList fromAur;
+    if (m_sources.findAur) {
+        if (const auto found = m_sources.findAur(query, 4))
+            fromAur = *found;
+    }
+    for (const QVariant &row : std::as_const(fromAur)) {
+        if (row.toMap().value(u"exact"_s).toBool())
+            return installId(row.toMap().value(u"id"_s).toString());
+    }
+    if (rows->isEmpty() && fromAur.isEmpty())
+        return failure(tr("Je ne trouve pas « %1 » dans Flathub, Arch ni l’AUR.").arg(query.trimmed()));
+    if (rows->isEmpty())
+        rows = fromAur;
+    else
+        *rows += fromAur;
+    if (rows->size() == 1)
+        return installId(rows->first().toMap().value(u"id"_s).toString());
+
+    // « un navigateur », « ventoy » et « ventoy-bin » : le choix revient à la personne
     ActionResult result { tr("Lequel ?") };
     for (const QVariant &row : *rows) {
         const QVariantMap app = row.toMap();
@@ -170,7 +191,7 @@ ActionResult StoreCapabilities::install(const QString &query)
     return result;
 }
 
-ActionResult StoreCapabilities::installId(const QString &id)
+ActionResult StoreCapabilities::installId(const QString &id, bool confirmed)
 {
     const QVariantMap app = m_sources.details(id);
     if (app.isEmpty())
@@ -180,16 +201,49 @@ ActionResult StoreCapabilities::installId(const QString &id)
         return { tr("%1 est déjà en cours.").arg(name) };
     if (app.value(u"installed"_s).toBool())
         return { tr("%1 est déjà là.").arg(name) };
+
+    // L'AUR : personne ne l'a vérifié, la personne choisit en le sachant
+    const bool aur = app.value(u"aur"_s).toBool();
+    if (aur && !confirmed) {
+        ActionResult result { tr("%1 vient de l’AUR, pas vérifié par Arch.").arg(name) };
+        result.choices = { { u"install:"_s + id, tr("installe quand même") },
+                           { u"recipe:"_s + id, tr("lis la recette") } };
+        result.choiceKind = u"store.aur"_s;
+        return result;
+    }
     if (!m_sources.install(id, {}))
         return failure(tr("Le Store n’a pas pu installer %1.").arg(name));
 
     const QString size = app.value(u"size"_s).toString();
     const QString from = app.value(u"sourceLabel"_s).toString();
+    if (aur) {
+        ActionResult result { tr("Je construis %1 depuis l’AUR : ça peut prendre un moment. Je te dis quand c’est fini.").arg(name) };
+        result.undoKind = u"store.remove.id"_s;
+        result.undoValue = id;
+        return result;
+    }
     ActionResult result { size.isEmpty() ? tr("J’installe %1 depuis %2. Je te dis quand c’est fini.").arg(name, from)
                                          : tr("J’installe %1 depuis %2 (%3). Je te dis quand c’est fini.").arg(name, from, size) };
     result.undoKind = u"store.remove.id"_s;
     result.undoValue = id;
     return result;
+}
+
+// La réponse à l'avertissement de l'AUR : « install:aur:ventoy-bin » ou
+// « recipe:aur:ventoy-bin »
+ActionResult StoreCapabilities::aur(const QString &value)
+{
+    const QString verb = value.section(u':', 0, 0);
+    const QString id = value.section(u':', 1);
+    if (verb == "install"_L1)
+        return installId(id, true);
+    if (verb == "recipe"_L1 && !id.isEmpty()) {
+        m_sources.show(u"recipe"_s, id, QString());
+        ActionResult result { tr("La recette s’ouvre dans le Store.") };
+        result.opened = true;
+        return result;
+    }
+    return failure(tr("Je ne sais pas faire ça avec le Store."));
 }
 
 ActionResult StoreCapabilities::remove(const QString &query)

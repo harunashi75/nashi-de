@@ -1,0 +1,6 @@
+#!/bin/sh
+# Un faux tar : « tar -xzf archive -C dossier » ; l'archive contient le nom
+# du paquet de base, la recette devient dossier/base/PKGBUILD
+base=$(cat "$2")
+mkdir -p "$4/$base"
+echo "pkgname=$base" > "$4/$base/PKGBUILD"

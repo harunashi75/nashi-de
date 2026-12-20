@@ -21,6 +21,8 @@ class StoreCapabilitiesTest : public QObject
     Q_OBJECT
 
     QHash<QString, QVariantMap> m_apps;
+    // Ce que l'AUR a, dans l'ordre où le Store le donnerait
+    QList<QVariantMap> m_aur;
     bool m_up = true;
     QStringList m_done;
 
@@ -43,7 +45,29 @@ class StoreCapabilitiesTest : public QObject
                 }
                 return rows.mid(0, limit);
             },
-            .details = [this](const QString &id) { return m_apps.value(id); },
+            .findAur = [this](const QString &query, int limit) -> std::optional<QVariantList> {
+                if (!m_up)
+                    return std::nullopt;
+                QVariantList rows;
+                const QString q = query.toLower();
+                for (const QVariantMap &a : std::as_const(m_aur)) {
+                    if (a.value(u"name"_s).toString().startsWith(q))
+                        rows.append(a);
+                }
+                if (rows.size() == 1) {
+                    QVariantMap row = rows.first().toMap();
+                    row.insert(u"exact"_s, row.value(u"name"_s).toString() == q);
+                    rows.first() = row;
+                }
+                return rows.mid(0, limit);
+            },
+            .details = [this](const QString &id) {
+                for (const QVariantMap &a : std::as_const(m_aur)) {
+                    if (a.value(u"id"_s) == id)
+                        return a;
+                }
+                return m_apps.value(id);
+            },
             .install = [this](const QString &id, const QString &) { m_done << u"install "_s + id; return true; },
             .remove = [this](const QString &id) { m_done << u"remove "_s + id; return true; },
             .update = [this](const QString &id) { m_done << u"update "_s + id; return true; },
@@ -70,6 +94,7 @@ private slots:
     {
         m_up = true;
         m_done.clear();
+        m_aur.clear();
         m_apps = {
             { u"org.mozilla.firefox"_s, app(u"org.mozilla.firefox"_s, u"Firefox"_s) },
             { u"com.brave.Browser"_s, app(u"com.brave.Browser"_s, u"Brave"_s) },
@@ -121,6 +146,57 @@ private slots:
         m_up = false;
         QVERIFY(core.run({ u"store.install"_s, u"Firefox"_s }).failed);
         QVERIFY(core.run({ u"store.update"_s, {} }).failed);
+    }
+
+    void aurWarnsFirst()
+    {
+        NashiCore core(nullptr);
+        StoreCapabilities store(sources());
+        store.registerIn(core);
+        const auto aurApp = [](const QString &name) {
+            QVariantMap a = app(u"aur:"_s + name, name);
+            a.insert(u"sourceLabel"_s, u"AUR"_s);
+            a.insert(u"size"_s, QString());
+            a.insert(u"aur"_s, true);
+            return a;
+        };
+        m_aur = { aurApp(u"ventoy-bin"_s), aurApp(u"ventoy"_s) };
+
+        // Deux variantes : laquelle ?
+        const ActionResult which = core.run({ u"store.install"_s, u"ventoy"_s });
+        QVERIFY(!which.failed);
+        QCOMPARE(which.choiceKind, u"store.install.id"_s);
+        QCOMPARE(which.choices.size(), 2);
+        QVERIFY(which.choices.first().second.contains(u"AUR"_s));
+
+        // Choisie (ou nommée exactement) : d'abord l'avertissement, rien d'installé
+        m_aur = { aurApp(u"ventoy-bin"_s) };
+        const ActionResult warning = core.run({ u"store.install"_s, u"ventoy-bin"_s });
+        QVERIFY(!warning.failed);
+        QVERIFY(m_done.isEmpty());
+        QVERIFY(warning.message.contains(u"AUR"_s));
+        QCOMPARE(warning.choiceKind, u"store.aur"_s);
+        QCOMPARE(warning.choices.size(), 2);
+        QCOMPARE(warning.choices.at(0).first, u"install:aur:ventoy-bin"_s);
+        QCOMPARE(warning.choices.at(1).first, u"recipe:aur:ventoy-bin"_s);
+
+        // « lis la recette » : la fiche, recette dépliée
+        const ActionResult recipe = core.run({ u"store.aur"_s, u"recipe:aur:ventoy-bin"_s });
+        QVERIFY(recipe.opened);
+        QCOMPARE(m_done, QStringList { u"show recipe aur:ventoy-bin "_s });
+
+        // « installe quand même »
+        m_done.clear();
+        const ActionResult installed = core.run({ u"store.aur"_s, u"install:aur:ventoy-bin"_s });
+        QVERIFY(!installed.failed);
+        QCOMPARE(m_done, QStringList { u"install aur:ventoy-bin"_s });
+        QVERIFY(installed.message.contains(u"AUR"_s));
+        QCOMPARE(installed.undoKind, u"store.remove.id"_s);
+
+        // Nulle part
+        const ActionResult nowhere = core.run({ u"store.install"_s, u"zorglub"_s });
+        QVERIFY(nowhere.failed);
+        QVERIFY(nowhere.message.contains(u"AUR"_s));
     }
 
     void aSet()

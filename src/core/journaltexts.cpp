@@ -102,6 +102,7 @@ const QHash<QString, Template> &templates()
         { u"disk.eject"_s, { QT_TRANSLATE_NOOP("Core::Journal", "Éjecter un disque"), Value::None } },
         { u"store.install"_s, { QT_TRANSLATE_NOOP("Core::Journal", "Installer %1"), Value::Text } },
         { u"store.install.id"_s, { QT_TRANSLATE_NOOP("Core::Journal", "Installer un logiciel"), Value::None } },
+        { u"store.aur"_s, { QT_TRANSLATE_NOOP("Core::Journal", "Installer un logiciel de l’AUR"), Value::None } },
         { u"store.remove"_s, { QT_TRANSLATE_NOOP("Core::Journal", "Retirer %1"), Value::Text } },
         { u"store.remove.id"_s, { QT_TRANSLATE_NOOP("Core::Journal", "Retirer un logiciel"), Value::None } },
         { u"store.update"_s, { QT_TRANSLATE_NOOP("Core::Journal", "Mettre à jour les logiciels"), Value::None } },

@@ -1,12 +1,19 @@
+#include "aurbackend.h"
 #include "catalog.h"
 #include "pacmanbackend.h"
 #include "store.h"
 #include "storelogic.h"
 
+#include <QDir>
 #include <QFile>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QTimer>
+#include <QUrlQuery>
 
 using namespace Qt::StringLiterals;
 
@@ -27,12 +34,94 @@ private slots:
     void pacmanFailures();
     void search();
     void sizes();
+    void aurPackages();
+    void versions_data();
+    void versions();
+    void packageFiles();
+    void makepkgFailures();
 
     void catalogAliases();
     void storeFromArch();
     void storeFailure();
+    void aurBuilds();
+    void aurBuildFails();
+    void storeWithAur();
 
 private:
+    // Un faux AUR : les paquets qu'il connaît, et ceux qui en fournissent d'autres
+    QHash<QString, QJsonObject> m_aur;
+    QHash<QString, QString> m_provides;
+    QStringList m_fetched;
+
+    static QJsonObject aurPackage(const QString &name, const QStringList &depends = {}, double popularity = 1)
+    {
+        return {{u"Name"_s, name}, {u"PackageBase"_s, name}, {u"Version"_s, u"1.0-1"_s},
+                {u"Description"_s, u"Le paquet "_s + name}, {u"Maintainer"_s, u"quelqu'un"_s},
+                {u"NumVotes"_s, 12}, {u"Popularity"_s, popularity}, {u"OutOfDate"_s, QJsonValue()},
+                {u"Depends"_s, QJsonArray::fromStringList(depends)}, {u"License"_s, QJsonArray{u"MIT"_s}}};
+    }
+
+    static QByteArray results(const QList<QJsonObject> &packages)
+    {
+        QJsonArray array;
+        for (const QJsonObject &p : packages)
+            array.append(p);
+        return QJsonDocument(QJsonObject{{u"resultcount"_s, int(array.size())}, {u"results"_s, array},
+                                         {u"type"_s, u"multiinfo"_s}, {u"version"_s, 5}}).toJson();
+    }
+
+    AurBackend::Fetch fakeFetch()
+    {
+        return [this](const QUrl &url, std::function<void(bool, const QByteArray &)> done) {
+            m_fetched.append(url.path());
+            const QString path = url.path();
+            QByteArray data;
+            if (path == "/rpc/v5/info"_L1) {
+                QList<QJsonObject> found;
+                for (const QString &name : QUrlQuery(url).allQueryItemValues(u"arg[]"_s)) {
+                    if (m_aur.contains(name))
+                        found.append(m_aur.value(name));
+                }
+                data = results(found);
+            } else if (path.startsWith("/rpc/v5/search/"_L1)) {
+                const QString text = path.section(u'/', -1);
+                QList<QJsonObject> found;
+                if (QUrlQuery(url).queryItemValue(u"by"_s) == "provides"_L1) {
+                    if (m_provides.contains(text))
+                        found.append(m_aur.value(m_provides.value(text)));
+                } else {
+                    for (const QJsonObject &p : std::as_const(m_aur)) {
+                        if (p.value("Name"_L1).toString().contains(text))
+                            found.append(p);
+                    }
+                }
+                data = results(found);
+            } else if (path.endsWith(".tar.gz"_L1)) {
+                // Le faux tar n'y lit que le nom du paquet de base
+                data = path.section(u'/', -1).chopped(7).toUtf8();
+            } else if (path.endsWith("/PKGBUILD"_L1)) {
+                data = "pkgname=" + QUrlQuery(url).queryItemValue(u"h"_s).toUtf8() + '\n';
+            }
+            QTimer::singleShot(0, this, [done, data] { done(true, data); });
+        };
+    }
+
+    static void fakeSystem(const QTemporaryDir &dir, const QByteArray &installed)
+    {
+        qputenv("STORE_FAKE_DIR", dir.path().toUtf8());
+        QFile file(dir.filePath(u"installed"_s));
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        file.write(installed);
+    }
+
+    static QStringList log(const QTemporaryDir &dir)
+    {
+        QFile file(dir.filePath(u"log"_s));
+        if (!file.open(QIODevice::ReadOnly))
+            return {};
+        return QString::fromUtf8(file.readAll()).split(u'\n', Qt::SkipEmptyParts);
+    }
+
     static StoreApp app(const QString &id, const QString &name, const QStringList &categories,
                         const QString &package = {}, const QString &ref = {})
     {
@@ -205,6 +294,86 @@ void StoreTest::sizes()
     QVERIFY(!StoreLogic::sizeText(98'000'000).isEmpty());
 }
 
+void StoreTest::aurPackages()
+{
+    const QByteArray json = R"({"resultcount":1,"results":[{"Name":"ventoy-bin","PackageBase":"ventoy-bin",
+        "Version":"1.1.19-2","Description":"A new bootable USB solution","Maintainer":null,"NumVotes":467,
+        "Popularity":5.19,"OutOfDate":1700000000,"Depends":["bash","xz>=5"],"Provides":["ventoy"],
+        "License":["GPL-3.0-or-later"]},{"Name":"--evil","PackageBase":"x"}],"type":"multiinfo","version":5})";
+    const auto packages = StoreLogic::aurPackages(json);
+    // Un nom qui serait une option ne passe pas
+    QCOMPARE(packages.size(), 1);
+    const auto &p = packages.first();
+    QCOMPARE(p.name, u"ventoy-bin"_s);
+    QCOMPARE(p.version, u"1.1.19-2"_s);
+    QCOMPARE(p.depends, (QStringList{u"bash"_s, u"xz>=5"_s}));
+    QCOMPARE(p.provides, QStringList{u"ventoy"_s});
+    QVERIFY(p.maintainer.isEmpty());
+    QVERIFY(p.outOfDate);
+    QCOMPARE(p.votes, 467);
+
+    QString error;
+    QVERIFY(StoreLogic::aurPackages("<html>", &error).isEmpty());
+    QVERIFY(!error.isEmpty());
+    QVERIFY(StoreLogic::aurPackages(R"({"type":"error","error":"Too many package results.","results":[]})", &error).isEmpty());
+    QCOMPARE(error, u"Too many package results."_s);
+
+    QVERIFY(StoreLogic::sameFamily(u"ventoy"_s, u"ventoy-bin"_s));
+    QVERIFY(StoreLogic::sameFamily(u"Ventoy"_s, u"ventoy"_s));
+    QVERIFY(!StoreLogic::sameFamily(u"ventoy"_s, u"iventoy-bin"_s));
+    QVERIFY(!StoreLogic::sameFamily(u"ventoy"_s, u"ventoyisomanager-bin"_s));
+    QCOMPARE(StoreLogic::dependencyName(u"java-runtime>=11"_s), u"java-runtime"_s);
+    QCOMPARE(StoreLogic::dependencyName(u"python: for scripts"_s), u"python"_s);
+    QCOMPARE(StoreLogic::dependencyName(u"glibc"_s), u"glibc"_s);
+}
+
+void StoreTest::versions_data()
+{
+    QTest::addColumn<QString>("a");
+    QTest::addColumn<QString>("b");
+    QTest::addColumn<int>("expected");
+    // Les réponses de vercmp (pacman 7)
+    const std::tuple<const char *, const char *, int> pairs[] = {
+        {"1.0", "1.0", 0}, {"1.0", "1.1", -1}, {"1.1", "1.0", 1}, {"1.0.1", "1.0", 1},
+        {"1.0a", "1.0", -1}, {"1.0", "1.0a", 1}, {"1:1.0", "2.0", 1}, {"1.0-2", "1.0-10", -1},
+        {"1.0-1", "1.0", 0}, {"2.0rc1", "2.0", -1}, {"1.0.0", "1.0", 1}, {"1.0_1", "1.0.1", 0},
+        {"r123.abc", "r99.def", 1}, {"1.1.19-2", "1.1.19-1", 1}, {"0.9", "0.10", -1}, {"1..0", "1.0", 1},
+        {"1.0", "1.0.a", -1}, {"20240101", "1.0", 1}, {"1.0+2", "1.0.2", 0}, {"a", "b", -1},
+    };
+    for (const auto &[a, b, expected] : pairs)
+        QTest::addRow("%s vs %s", a, b) << QString::fromLatin1(a) << QString::fromLatin1(b) << expected;
+}
+
+void StoreTest::versions()
+{
+    QFETCH(QString, a);
+    QFETCH(QString, b);
+    QFETCH(int, expected);
+    QCOMPARE(StoreLogic::vercmp(a, b), expected);
+}
+
+void StoreTest::packageFiles()
+{
+    using StoreLogic::packageOfFile;
+    QCOMPARE(packageOfFile(u"/home/x/.cache/nashi-store/aur/ventoy-bin/ventoy-bin-1.1.19-2-x86_64.pkg.tar.zst"_s), u"ventoy-bin"_s);
+    QCOMPARE(packageOfFile(u"yay-12.4.2-1-x86_64.pkg.tar.zst"_s), u"yay"_s);
+    QCOMPARE(packageOfFile(u"font-x-1:2.0-3-any.pkg.tar.xz"_s), u"font-x"_s);
+    QCOMPARE(packageOfFile(u"ventoy-bin-debug-1.0-1-x86_64.pkg.tar.zst"_s), u"ventoy-bin-debug"_s);
+    QVERIFY(packageOfFile(u"/etc/passwd"_s).isEmpty());
+    QVERIFY(packageOfFile(u"ventoy.tar.gz"_s).isEmpty());
+    QVERIFY(packageOfFile(u"--config-1-1-x86_64.pkg.tar.zst"_s).isEmpty());
+}
+
+void StoreTest::makepkgFailures()
+{
+    using StoreLogic::makepkgFailure;
+    QVERIFY(makepkgFailure(1, u"==> ERROR: One or more PGP signatures could not be verified!"_s).contains(u"clé"_s));
+    QVERIFY(makepkgFailure(1, u"==> ERROR: One or more files did not pass the validity check!"_s).contains(u"recette"_s));
+    QVERIFY(makepkgFailure(4, u"==> ERROR: A failure occurred in build()."_s).contains(u"construction"_s));
+    QVERIFY(makepkgFailure(127, {}).contains(u"makepkg"_s));
+    QVERIFY(!makepkgFailure(1, {}).isEmpty());
+}
+
 void StoreTest::catalogAliases()
 {
     StoreCatalog catalog;
@@ -305,6 +474,175 @@ void StoreTest::storeFailure()
     QCOMPARE(done.first().at(2).toBool(), false);
     QVERIFY(done.first().at(3).toString().contains(u"conflit"_s));
     QCOMPARE(store.installedCount(), 0);
+}
+
+void StoreTest::aurBuilds()
+{
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    fakeSystem(dir, "base-devel\n");
+    // demo-bin : libdep (dépôts), aurdep (l'AUR, avec sa propre dépendance
+    // de l'AUR), un paquet virtuel fourni par provider-pkg
+    m_aur = {
+        {u"demo-bin"_s, aurPackage(u"demo-bin"_s, {u"libdep"_s, u"aurdep>=1"_s, u"virtual-thing"_s})},
+        {u"aurdep"_s, aurPackage(u"aurdep"_s, {u"deeper"_s})},
+        {u"deeper"_s, aurPackage(u"deeper"_s)},
+        {u"provider-pkg"_s, aurPackage(u"provider-pkg"_s)},
+    };
+    m_provides = {{u"virtual-thing"_s, u"provider-pkg"_s}};
+
+    PacmanBackend pacman;
+    pacman.setPrograms(QStringLiteral(NASHI_STORE_FAKE "/pacman"), {QStringLiteral(NASHI_STORE_FAKE "/helper")}, {});
+    AurBackend aur(&pacman);
+    aur.setFetch(fakeFetch());
+    aur.setPrograms(QStringLiteral(NASHI_STORE_FAKE "/pacman"), QStringLiteral(NASHI_STORE_FAKE "/makepkg"),
+                    QStringLiteral(NASHI_STORE_FAKE "/tar"));
+    aur.setBuildFolder(dir.filePath(u"aur"_s));
+    QVERIFY(aur.available());
+
+    QSignalSpy finished(&aur, &AurBackend::finished);
+    QSignalSpy progress(&aur, &AurBackend::progress);
+    const int operation = aur.run(u"install"_s, u"demo-bin"_s);
+    QVERIFY(finished.wait(10000));
+    QCOMPARE(finished.first().at(0).toInt(), operation);
+    QCOMPARE(finished.first().at(2).toString(), QString());
+    QVERIFY(finished.first().at(1).toBool());
+
+    // Les dépôts d'abord, puis chaque paquet après ses dépendances, et ce
+    // qui a été demandé installé tel quel, le reste comme dépendances
+    const QStringList steps = log(dir);
+    QCOMPARE(steps.first(), u"deps libdep"_s);
+    const auto before = [&steps](const QString &first, const QString &then) {
+        return steps.contains(first) && steps.contains(then) && steps.indexOf(first) < steps.indexOf(then);
+    };
+    QVERIFY(before(u"build deeper"_s, u"build aurdep"_s));
+    QVERIFY(before(u"build aurdep"_s, u"build demo-bin"_s));
+    // virtual-thing : le paquet de l'AUR qui le fournit
+    QVERIFY(before(u"build provider-pkg"_s, u"build demo-bin"_s));
+    QCOMPARE(steps.last(), u"local aur/demo-bin/demo-bin-1.0-1-x86_64.pkg.tar.zst"_s);
+    QVERIFY(steps.contains(u"local-deps aur/aurdep/aurdep-1.0-1-x86_64.pkg.tar.zst"_s));
+    // Le paquet -debug n'est pas installé
+    QVERIFY(!steps.join(u' ').contains(u"debug"_s));
+    QCOMPARE(steps.size(), 9);
+    // La jauge avance jusqu'au bout
+    QCOMPARE(progress.last().at(1).toDouble(), 1.0);
+
+    // Une dépendance que personne ne fournit
+    m_aur.insert(u"lonely"_s, aurPackage(u"lonely"_s, {u"nowhere"_s}));
+    finished.clear();
+    aur.run(u"install"_s, u"lonely"_s);
+    QVERIFY(finished.wait(10000));
+    QVERIFY(!finished.first().at(1).toBool());
+    QVERIFY(finished.first().at(2).toString().contains(u"nowhere"_s));
+
+    // Pas dans l'AUR
+    finished.clear();
+    aur.run(u"install"_s, u"ghost"_s);
+    QVERIFY(finished.wait(10000));
+    QVERIFY(finished.first().at(2).toString().contains(u"ghost"_s));
+}
+
+void StoreTest::aurBuildFails()
+{
+    QTemporaryDir dir;
+    fakeSystem(dir, "base-devel\n");
+    m_aur = {{u"broken-build"_s, aurPackage(u"broken-build"_s)}};
+    PacmanBackend pacman;
+    pacman.setPrograms(QStringLiteral(NASHI_STORE_FAKE "/pacman"), {QStringLiteral(NASHI_STORE_FAKE "/helper")}, {});
+    AurBackend aur(&pacman);
+    aur.setFetch(fakeFetch());
+    aur.setPrograms(QStringLiteral(NASHI_STORE_FAKE "/pacman"), QStringLiteral(NASHI_STORE_FAKE "/makepkg"),
+                    QStringLiteral(NASHI_STORE_FAKE "/tar"));
+    aur.setBuildFolder(dir.filePath(u"aur"_s));
+
+    QSignalSpy finished(&aur, &AurBackend::finished);
+    aur.run(u"install"_s, u"broken-build"_s);
+    QVERIFY(finished.wait(10000));
+    QVERIFY(!finished.first().at(1).toBool());
+    QVERIFY(finished.first().at(2).toString().contains(u"construction"_s));
+    // Rien d'installé
+    QCOMPARE(log(dir), QStringList{u"build broken-build"_s});
+}
+
+void StoreTest::storeWithAur()
+{
+    QTemporaryDir dir;
+    fakeSystem(dir, "base-devel\nold-tool\n");
+    {
+        // old-tool vient de l'AUR, en 0.9 ; l'AUR a la 1.0
+        QFile foreign(dir.filePath(u"foreign"_s));
+        QVERIFY(foreign.open(QIODevice::WriteOnly));
+        foreign.write("old-tool 0.9-1\nhomemade 1-1\n");
+    }
+    m_aur = {
+        {u"ventoy"_s, aurPackage(u"ventoy"_s, {}, 0.6)},
+        {u"ventoy-bin"_s, aurPackage(u"ventoy-bin"_s, {}, 5.2)},
+        {u"iventoy-bin"_s, aurPackage(u"iventoy-bin"_s, {}, 0.1)},
+        {u"old-tool"_s, aurPackage(u"old-tool"_s)},
+    };
+
+    StoreCatalog catalog;
+    PacmanBackend pacman;
+    pacman.setPrograms(QStringLiteral(NASHI_STORE_FAKE "/pacman"), {QStringLiteral(NASHI_STORE_FAKE "/helper")}, {});
+    AurBackend aur(&pacman);
+    aur.setFetch(fakeFetch());
+    aur.setPrograms(QStringLiteral(NASHI_STORE_FAKE "/pacman"), QStringLiteral(NASHI_STORE_FAKE "/makepkg"),
+                    QStringLiteral(NASHI_STORE_FAKE "/tar"));
+    aur.setBuildFolder(dir.filePath(u"aur"_s));
+    Store store(&catalog, nullptr, &pacman);
+    store.setAur(&aur);
+    pacman.refresh();
+    catalog.setApps({app(u"org.videolan.VLC"_s, u"VLC"_s, {u"AudioVideo"_s}, u"vlc"_s)});
+    QTRY_VERIFY(store.ready());
+
+    // Ce qui est installé depuis l'AUR est là, avec sa mise à jour ; un
+    // paquet fait à la main (inconnu de l'AUR) n'y est pas
+    QTRY_COMPARE(store.installedCount(), 1);
+    QCOMPARE(store.installedApps().first().toMap().value(u"id"_s), u"aur:old-tool"_s);
+    QCOMPARE(store.updateCount(), 1);
+    QCOMPARE(store.updatableApps().size(), 1);
+
+    // Chercher : le catalogue d'abord, puis l'AUR, variantes du nom en tête
+    QVERIFY(!store.aurSearched(u"ventoy"_s));
+    QSignalSpy searched(&store, &Store::aurSearchDone);
+    store.searchAur(u"ventoy"_s);
+    QVERIFY(searched.wait());
+    const QVariantList rows = store.discover(u"all"_s, u"ventoy"_s);
+    QCOMPARE(rows.size(), 3);
+    QCOMPARE(rows.at(0).toMap().value(u"name"_s), u"ventoy-bin"_s);
+    QCOMPARE(rows.at(1).toMap().value(u"name"_s), u"ventoy"_s);
+    QCOMPARE(rows.at(2).toMap().value(u"name"_s), u"iventoy-bin"_s);
+    QVERIFY(rows.at(0).toMap().value(u"aur"_s).toBool());
+    QCOMPARE(rows.at(0).toMap().value(u"sourceLabel"_s), u"AUR"_s);
+
+    // Pour la ligne : deux variantes, aucune n'est « exacte »
+    const QVariantList line = store.findAur(u"ventoy"_s);
+    QCOMPARE(line.size(), 2);
+    QVERIFY(!line.at(0).toMap().value(u"exact"_s).toBool());
+
+    // La fiche avertit, et lit la recette sur demande
+    QVariantMap sheet = store.details(u"aur:ventoy-bin"_s);
+    QVERIFY(sheet.value(u"warning"_s).toString().contains(u"AUR"_s));
+    QVERIFY(!sheet.value(u"recipeRead"_s).toBool());
+    QCOMPARE(sheet.value(u"permissions"_s).toList().first().toMap().value(u"wide"_s).toBool(), true);
+    store.readRecipe(u"aur:ventoy-bin"_s);
+    QTRY_VERIFY(store.details(u"aur:ventoy-bin"_s).value(u"recipeRead"_s).toBool());
+    QCOMPARE(store.details(u"aur:ventoy-bin"_s).value(u"recipe"_s), u"pkgname=ventoy-bin\n"_s);
+
+    // Installer : construit, installé, et désormais parmi les installés
+    QSignalSpy done(&store, &Store::done);
+    QVERIFY(store.install(u"aur:ventoy-bin"_s));
+    QVERIFY(store.details(u"aur:ventoy-bin"_s).value(u"busy"_s).toBool());
+    QVERIFY(done.wait(10000));
+    QCOMPARE(done.first().at(2).toBool(), true);
+    QVERIFY(store.details(u"aur:ventoy-bin"_s).value(u"installed"_s).toBool());
+    QTRY_COMPARE(store.installedCount(), 2);
+
+    // Retirer passe par pacman
+    done.clear();
+    QVERIFY(store.remove(u"aur:ventoy-bin"_s));
+    QVERIFY(done.wait(10000));
+    QVERIFY(log(dir).contains(u"remove ventoy-bin"_s));
 }
 
 QTEST_GUILESS_MAIN(StoreTest)

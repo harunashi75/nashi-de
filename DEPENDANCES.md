@@ -10,6 +10,9 @@ KDE Frameworks 6.32.
 - **Facultative** : sans elle, la session démarre ; seule la fonction
   indiquée manque ou se replie.
 
+Ce qui, chez KWin et KDE, peut casser d'une version à l'autre (API non
+publiques, formats de config) : [docs/FRICTIONS-KWIN-KF6.md](docs/FRICTIONS-KWIN-KF6.md).
+
 ## Compilation
 
 ### Obligatoires

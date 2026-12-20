@@ -204,8 +204,13 @@ Base : `design/nashi-os-multilangues.pdf`, corrigé après la lecture du code.
       d'enregistrer et qu'on garde ne dort pas. Ce qui dort appartient à l'activité en
       cours, ne revient pas avec sa reprise, et reste d'une session à l'autre. Testé :
       `tst_activities`, `tst_core`. Reste : l'essayer (G).
-- [ ] **B6.3 · M** **Page « points de friction KWin / KF6 »** : versions testées, API non
-      publiques utilisées, ce qui casserait.
+- [x] **B6.3 · M** **Page « points de friction KWin / KF6 »** (2026-12-19) :
+      [docs/FRICTIONS-KWIN-KF6.md](docs/FRICTIONS-KWIN-KF6.md). Versions essayées
+      (KWin 6.8.4, KF 6.33, Qt 6.12.1), API non publiques classées par risque (effet
+      C++ `nashi-corners`, `closeWaylandWindows`, `setForeignShortcutKeys`, script
+      `nashi-bridge`, écran de verrouillage via `PLASMA_DEFAULT_SHELL`, D-Bus, fichiers
+      de config), ce que l'utilisateur verrait, et quoi vérifier après une nouvelle
+      version de Plasma.
 - [ ] **B6.4 [T] · M** Après une mise à jour d'Arch : la CI doit recompiler et publier
       (à vérifier au premier tour réel).
 - [ ] **B6.5 [T] · M** Essai d'une mise à jour réelle sur une installation (Réglages ›

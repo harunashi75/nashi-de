@@ -225,10 +225,12 @@ Base : `design/nashi-os-multilangues.pdf`, corrigé après la lecture du code.
 
 ## C. Palier 2 : utilisable au quotidien
 
-- [~] **C1 · L** **Centre de logiciels** : Flatpak d'abord, dans l'esprit de Calme
-      (« installe Firefox » par la ligne). Candidat aussi pour l'AUR et des « extras »
-      (LibreOffice, VLC, Steam, outils de dev). Le Nashi Store de la maquette 1.3.5 est
-      repensé en Calme : la surface « Logiciels » (maquette locale, à valider).
+- [~] **C1 [T] · L** **Centre de logiciels** : fait le 2026-12-20, à essayer (voir G). Le
+      Store (`nashi-store`), en Calme : Flathub d'abord, Arch pour ce qui touche au système,
+      l'AUR signalé (recette lisible, construit avec makepkg) ; les ensembles Jouer,
+      Travailler, Créer, Programmer pour les extras ; par la ligne (« installe krita »,
+      « retire vlc », « mets mes logiciels à jour ») ; les mises à jour des logiciels aussi
+      dans Réglages › Mises à jour.
 - [ ] **C2 · M** **Pilotes graphiques** détectés à l'installation (NVIDIA : non géré, B1.5).
 - [ ] **C3 · L** **Secure Boot** (shim ou clés propres).
 - [ ] **C4 · M** **Retour arrière d'une mise à jour qui casse** (sans instantanés : cache
@@ -327,6 +329,18 @@ Airi phases 1 à 3 (fondations natives, intelligence native, intégration systè
       (les chemins seuls sont validés le 19 déc.). Idée : compléter le chemin à la frappe.
 
 Un essai réussi : retirer la ligne. Un essai raté reste ici avec ce qui a été observé.
+
+### Le Store (C1)
+- [ ] **[T]** Installer puis retirer depuis la surface : un logiciel de Flathub (Krita),
+      un d'Arch (Steam, mot de passe demandé), un de l'AUR (« lis la recette », puis
+      construit et installé) ; « ouvre » les lance.
+- [ ] **[T]** Par la ligne : « installe firefox », « installe un navigateur » (« Lequel ? »),
+      « installe ventoy » (variantes, puis l'avertissement de l'AUR), « installe de quoi
+      jouer », « retire vlc » puis « annule », « mets mes logiciels à jour » ; la
+      notification de fin quand la fenêtre n'est pas devant.
+- [ ] **[T]** Réglages › Mises à jour : la liste des logiciels à mettre à jour, « Mettre à
+      jour », « Ouvrir le Store » ; un premier démarrage sur une installation neuve (le
+      catalogue de Flathub se télécharge).
 
 ### Calme et l'Atelier
 - [ ] **[T]** L'Atelier (`nashi-atelier`) : « nouvelle page » et « nouveau tableau » l'ouvrent ;

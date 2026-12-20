@@ -18,6 +18,16 @@ ColumnLayout {
         target: UpdateSettings
         function onFailed(message) { errorBanner.show(message) }
     }
+    Connections {
+        target: AppUpdates
+        function onFailed(message) { errorBanner.show(message) }
+    }
+
+    // Les logiciels : demandés au Store dès que la page s'ouvre
+    Component.onCompleted: {
+        if (!AppUpdates.checked)
+            AppUpdates.check(false)
+    }
 
     NDialog {
         id: installConfirmation
@@ -39,7 +49,7 @@ ColumnLayout {
 
     PageHeader {
         title: qsTr("Mises à jour")
-        subtitle: qsTr("Dépôts et mises à jour système")
+        subtitle: qsTr("Le système et les logiciels")
     }
     ErrorBanner { id: errorBanner }
 
@@ -57,7 +67,10 @@ ColumnLayout {
             NButton {
                 text: qsTr("Rechercher")
                 enabled: !UpdateSettings.busy
-                onClicked: UpdateSettings.check()
+                onClicked: {
+                    UpdateSettings.check()
+                    AppUpdates.check(true)
+                }
             }
         }
 
@@ -88,6 +101,47 @@ ColumnLayout {
                 description: modelData.installed ? modelData.installed + " → " + modelData.version
                     : modelData.version + (modelData.arch ? " · " + modelData.arch : "")
                         + (modelData.blocked ? qsTr(" · Mise à jour bloquée") : "")
+            }
+        }
+    }
+
+    // Les logiciels de Flathub et de l'AUR : le Store les met à jour
+    SettingsGroup {
+        visible: AppUpdates.available
+
+        SettingRow {
+            title: AppUpdates.busy ? qsTr("Mise à jour des logiciels en cours…")
+                : AppUpdates.checking ? qsTr("Recherche des logiciels…")
+                : !AppUpdates.checked ? qsTr("Logiciels")
+                : AppUpdates.apps.length === 0 ? qsTr("Logiciels à jour")
+                : qsTr("%n logiciel(s) à mettre à jour", "", AppUpdates.apps.length)
+            description: qsTr("Flathub et l’AUR, par le Store")
+
+            Row {
+                spacing: 8
+
+                NButton {
+                    text: qsTr("Ouvrir le Store")
+                    onClicked: AppUpdates.openStore()
+                }
+                NButton {
+                    visible: AppUpdates.apps.length > 0
+                    text: qsTr("Mettre à jour")
+                    primary: true
+                    enabled: !AppUpdates.busy && !AppUpdates.checking
+                    onClicked: AppUpdates.updateAll()
+                }
+            }
+        }
+
+        Repeater {
+            model: AppUpdates.apps
+
+            SettingRow {
+                required property var modelData
+                divider: true
+                title: modelData.name
+                description: modelData.busy ? qsTr("%1 · en cours").arg(modelData.source) : modelData.source
             }
         }
     }

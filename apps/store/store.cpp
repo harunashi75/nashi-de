@@ -201,12 +201,15 @@ void Store::setAur(AurBackend *aur)
         });
     connect(m_aur, &AurBackend::described, this, [this](const QList<StoreLogic::AurPackage> &packages) {
         learnAur(packages);
+        m_aurDescribing = std::max(0, m_aurDescribing - 1);
         bump();
     });
     // Redemandés au prochain passage (une relecture, une vérification)
     connect(m_aur, &AurBackend::describeFailed, this, [this](const QStringList &names) {
         for (const QString &name : names)
             m_aurAsked.remove(name);
+        m_aurDescribing = std::max(0, m_aurDescribing - 1);
+        bump();
     });
     connect(m_aur, &AurBackend::recipeRead, this, [this](const QString &base, const QString &text, bool ok) {
         m_recipes.insert(base, ok ? text : QString());
@@ -228,9 +231,16 @@ void Store::setAur(AurBackend *aur)
             for (const QString &name : std::as_const(unknown))
                 m_aurAsked.insert(name);
             if (!unknown.isEmpty())
-                m_aur->describe(unknown);
+                describeAur(unknown);
         });
     }
+}
+
+void Store::describeAur(const QStringList &names)
+{
+    // Une réponse par lot de l'API : autant d'attentes
+    m_aurDescribing += int((names.size() + AurBackend::infoBatch - 1) / AurBackend::infoBatch);
+    m_aur->describe(names);
 }
 
 void Store::learnAur(const QList<StoreLogic::AurPackage> &packages)
@@ -980,7 +990,7 @@ void Store::checkUpdates()
     }
     // Les versions de l'AUR, pour ce qui en vient
     if (m_aur && m_pacman && !m_pacman->foreign().isEmpty())
-        m_aur->describe(m_pacman->foreign().keys());
+        describeAur(m_pacman->foreign().keys());
     bump();
 }
 

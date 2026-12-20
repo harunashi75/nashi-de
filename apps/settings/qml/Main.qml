@@ -106,7 +106,7 @@ NWindow {
             { id: "default-apps", icon: "default-apps", title: qsTr("Applications par défaut"), summary: qsTr("Navigateur, courrier, documents et médias"), view: defaultAppsPage },
             { id: "memory", icon: "memory", title: qsTr("Mémoire"), summary: qsTr("Ce dont Nashi se souvient : pause, durée, tout oublier"), view: memoryPage },
             { id: "permissions", icon: "permissions", title: qsTr("Permissions"), summary: qsTr("Ce que les autres programmes peuvent demander"), view: permissionsPage },
-            { id: "updates", icon: "updates", title: qsTr("Mises à jour"), summary: qsTr("Dépôts et mises à jour système"), view: updatesPage },
+            { id: "updates", icon: "updates", title: qsTr("Mises à jour"), summary: qsTr("Le système et les logiciels"), view: updatesPage },
             { id: "about", icon: "about", title: qsTr("À propos"), summary: qsTr("Version, informations système"), view: aboutPage }
         ] }
     ]

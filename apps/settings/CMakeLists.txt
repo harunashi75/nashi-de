@@ -30,6 +30,8 @@ qt_add_executable(nashi-settings
     cupsbackend.cpp
     updatesettings.h
     updatesettings.cpp
+    appupdates.h
+    appupdates.cpp
 
     audiosettings.h
     audiosettings.cpp

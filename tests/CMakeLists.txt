@@ -632,6 +632,14 @@ add_test(NAME translations COMMAND tst_translations)
 set_tests_properties(translations PROPERTIES ENVIRONMENT
     "DBUS_SESSION_BUS_ADDRESS=unix:path=/dev/null;XDG_CONFIG_HOME=${CMAKE_CURRENT_BINARY_DIR}/translations-config")
 
+# Réglages › Mises à jour : ce que le Store répond
+add_executable(tst_appupdates tst_appupdates.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/appupdates.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/appupdates.h)
+target_include_directories(tst_appupdates PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
+target_link_libraries(tst_appupdates PRIVATE Qt6::DBus Qt6::Qml Qt6::Test)
+add_test(NAME appupdates COMMAND tst_appupdates)
+
 # Le Store : la logique, le catalogue et un faux pacman (data/store)
 if(TARGET nashi-store-core)
     add_executable(tst_store tst_store.cpp)

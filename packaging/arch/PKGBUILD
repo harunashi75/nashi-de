@@ -50,6 +50,7 @@ optdepends=(
   'exfatprogs: format exFAT'
   'ntfs-3g: format NTFS'
   'libreoffice-fresh: export tables to Excel, PDF or CSV'
+  'base-devel: build AUR software in the Store (installed by the Store the first time otherwise)'
 )
 provides=(nashi-de)
 conflicts=(nashi-de)

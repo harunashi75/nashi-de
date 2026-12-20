@@ -47,7 +47,8 @@ public:
     int installedCount() const;
     int updateCount() const;
     int systemUpdates() const;
-    bool checking() const { return m_checking > 0; }
+    // Les mises à jour se vérifient (et les versions de l'AUR se lisent)
+    bool checking() const { return m_checking > 0 || m_aurDescribing > 0; }
     bool flatpak() const;
     bool busy() const { return !m_operations.isEmpty(); }
 
@@ -127,6 +128,7 @@ private:
     QString appFor(const QString &source, int operation) const;
     bool shown(const StoreApp &app) const;
     const StoreApp *appById(const QString &id) const;
+    void describeAur(const QStringList &names);
     void learnAur(const QList<StoreLogic::AurPackage> &packages);
     QVariantList aurRows(const QString &query, bool searched) const;
     QVariantMap aurDetails(const StoreApp &app, QVariantMap result) const;
@@ -143,6 +145,8 @@ private:
     QHash<QString, StoreLogic::AurPackage> m_aurPackages;
     // Les paquets étrangers déjà demandés à l'AUR
     QSet<QString> m_aurAsked;
+    // Les réponses de l'AUR attendues pour des descriptions
+    int m_aurDescribing = 0;
     // La dernière recherche faite, ses résultats (des noms), celle en cours
     // et celle qui attend
     QString m_aurQuery;

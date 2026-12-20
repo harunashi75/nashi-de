@@ -30,9 +30,15 @@ StoreService::StoreService(Store *store, QObject *parent)
     connect(store, &Store::changed, this, [this] {
         if (!m_store->ready() || m_pending.isEmpty())
             return;
+        QList<Pending> waiting;
         const QList<Pending> pending = std::exchange(m_pending, {});
-        for (const Pending &item : pending)
-            QDBusConnection::sessionBus().send(item.message.createReply(item.answer()));
+        for (const Pending &item : pending) {
+            if (item.checked && m_store->checking())
+                waiting.append(item);
+            else
+                QDBusConnection::sessionBus().send(item.message.createReply(item.answer()));
+        }
+        m_pending += waiting;
     });
     connect(store, &Store::aurSearchDone, this, [this] {
         const QList<AurPending> pending = m_aurPending;
@@ -64,11 +70,11 @@ bool StoreService::Ready() const
     return m_store->ready();
 }
 
-QString StoreService::whenReady(std::function<QString()> answer)
+QString StoreService::whenReady(std::function<QString()> answer, bool checked)
 {
-    if (!m_store->ready() && calledFromDBus()) {
+    if ((!m_store->ready() || (checked && m_store->checking())) && calledFromDBus()) {
         setDelayedReply(true);
-        m_pending.append({message(), std::move(answer)});
+        m_pending.append({message(), std::move(answer), checked});
         return {};
     }
     return answer();
@@ -155,6 +161,13 @@ bool StoreService::Launch(const QString &id)
 int StoreService::UpdateCount() const
 {
     return m_store->updateCount();
+}
+
+QString StoreService::Updates(bool refresh)
+{
+    if (refresh && !m_store->checking())
+        m_store->checkUpdates();
+    return whenReady([this] { return json(m_store->updatableApps()); }, true);
 }
 
 int StoreService::SystemUpdates() const

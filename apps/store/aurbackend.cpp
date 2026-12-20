@@ -23,8 +23,6 @@ namespace
 const QString aur = u"https://aur.archlinux.org"_s;
 // Ce qui reste de la sortie d'un programme, pour dire pourquoi il a échoué
 constexpr qsizetype keptOutput = 64 * 1024;
-// L'API accepte de longues listes, mais pas sans fin
-constexpr qsizetype infoBatch = 150;
 }
 
 AurBackend::AurBackend(PacmanBackend *pacman, QObject *parent)

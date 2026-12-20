@@ -46,6 +46,9 @@ public Q_SLOTS:
     int InstallSet(const QString &set);
     bool Launch(const QString &id);
     int UpdateCount() const;
+    // Les logiciels à mettre à jour (Flathub, l'AUR), en JSON, une fois le
+    // catalogue lu et la vérification finie ; refresh : vérifier à nouveau
+    QString Updates(bool refresh);
     // Les paquets d'Arch à mettre à jour ; -1 : pas encore vu
     int SystemUpdates() const;
     bool UpdateSystem();
@@ -62,10 +65,12 @@ private:
     struct Pending {
         QDBusMessage message;
         std::function<QString()> answer;
+        // Attendre aussi la fin de la vérification des mises à jour
+        bool checked = false;
     };
 
     // La réponse tout de suite, ou quand le catalogue sera lu
-    QString whenReady(std::function<QString()> answer);
+    QString whenReady(std::function<QString()> answer, bool checked = false);
 
     Store *m_store;
     QList<Pending> m_pending;

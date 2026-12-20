@@ -4,11 +4,19 @@
 <context>
     <name>UpdatesPage</name>
     <message numerus="yes">
-        <location filename="../qml/UpdatesPage.qml" line="53"/>
+        <location filename="../qml/UpdatesPage.qml" line="63"/>
         <source>%n mise(s) à jour disponible(s)</source>
         <translation>
             <numerusform>%n mise à jour disponible</numerusform>
             <numerusform>%n mises à jour disponibles</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/UpdatesPage.qml" line="117"/>
+        <source>%n logiciel(s) à mettre à jour</source>
+        <translation>
+            <numerusform>%n logiciel à mettre à jour</numerusform>
+            <numerusform>%n logiciels à mettre à jour</numerusform>
         </translation>
     </message>
 </context>

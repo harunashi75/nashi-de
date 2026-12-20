@@ -6,6 +6,16 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **The Store.** Software from Flathub first, from Arch for what touches the
+  system (Steam), and from the AUR, flagged: its page warns that nobody
+  checked it and shows its recipe (PKGBUILD) before anything is built.
+  Sets (play, work, create, code) bring the extras the ISO leaves out. The
+  line installs, removes and updates ("install krita", "install a browser"
+  asks which one, "remove vlc" then "undo", "update my apps"), and
+  Settings › Updates lists and updates apps too. Arch and AUR installs go
+  through a small root helper that accepts only package names, or packages
+  you built yourself.
+
 - **Surfaces hibernate.** "Hibernate the terminal" closes it and keeps what
   it showed (files, folder, web page and scroll, place); "bring the terminal
   back", a click in "my surfaces" or "undo" brings it back as it was. Nashi

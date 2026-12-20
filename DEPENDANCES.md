@@ -39,6 +39,7 @@ publiques, formats de config) : [docs/FRICTIONS-KWIN-KF6.md](docs/FRICTIONS-KWIN
 | `qt6-webengine` (Qt WebEngine) | `nashi-web` n'est pas compilé : pas de pages Web (obligatoire dans le paquet Arch) |
 | `qt6-multimedia` | `nashi-reader` (le Lecteur) n’est pas compilé (obligatoire dans le paquet Arch) |
 | `libtorrent-rasterbar` et `boost` (en-têtes, seulement à la compilation) | `nashi-torrent` n'est pas compilé (obligatoire dans le paquet Arch) |
+| `appstream-qt` et `flatpak` (libflatpak) | `nashi-store` (le Store) n’est pas compilé (obligatoires dans le paquet Arch) |
 | `kcolorscheme` | seulement pour les tests (`tst_colorscheme`) |
 
 Les tests (`NASHI_BUILD_TESTS`, activé par défaut) demandent aussi le module
@@ -80,6 +81,9 @@ Qt Test, fourni par `qt6-base`.
 | `networkmanager` (`nmcli`) | pas de réseau ni de Wi-Fi dans le shell et Réglages ; VPN : modules `networkmanager-openvpn`, etc. |
 | `bluez` | pas de Bluetooth |
 | `libreoffice-fresh` ou `-still` | le tableau du Lecteur ne s’exporte pas (Excel, PDF, CSV) |
+| `archlinux-appstream-data` | le Store ne connaît pas les logiciels des dépôts d’Arch (Flathub reste) |
+| `flatpak` (dépôt Flathub, fourni par le paquet d’Arch) | le Store n’installe rien depuis Flathub |
+| `base-devel` | le Store l’installe lui-même la première fois qu’il construit un logiciel de l’AUR (`makepkg` vient de `pacman`) |
 | `udisks2` | Lieux ne montre ni clé ni disque, et ne peut ni graver ni formater |
 | `dosfstools`, `exfatprogs`, `ntfs-3g`, `xfsprogs`, `btrfs-progs`, `f2fs-tools` | Lieux ne propose pas de formater dans le système de fichiers correspondant (ext4 vient de `e2fsprogs`, déjà présent) ; la liste vient d'UDisks, qui n'offre que ce qu'il sait créer |
 | `accountsservice` | Réglages › Compte vide |

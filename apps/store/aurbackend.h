@@ -53,6 +53,10 @@ public:
     void setPrograms(const QString &pacman, const QString &makepkg, const QString &tar);
     void setBuildFolder(const QString &folder) { m_folder = folder; }
 
+    // L'API accepte de longues listes, mais pas sans fin : describe()
+    // demande par lots
+    static constexpr qsizetype infoBatch = 150;
+
     static QUrl infoUrl(const QStringList &names);
     static QUrl searchUrl(const QString &text);
     static QUrl recipeUrl(const QString &base);

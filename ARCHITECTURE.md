@@ -28,7 +28,7 @@ Airi, an app or another program.
 |---|---|---|
 | `nashi-desktop` | The shell (Calme), Nashi Core, Nashi Spatial and the KWin bridge, in one process | `src/`, `ui/` |
 | `nashi-airi` | Airi as a D-Bus service (`org.nashi.Airi`) | `apps/airi/` |
-| surfaces and apps | One process each: Places, Reader, Atelier, Editor, Terminal, Settings… | `apps/` |
+| surfaces and apps | One process each: Places, Reader, Workshop, Editor, Terminal, Settings… | `apps/` |
 | KWin | The compositor, with a Nashi script and a transition effect | `kwin/` |
 | session supervisor | Starts the shell and restarts it if it stops | `session/` |
 | greeter | The login screen, on greetd | `apps/greeter/`, `session/login/` |
@@ -149,11 +149,11 @@ Three surfaces answer three intentions, and share the kit and Core:
 |---|---|---|
 | Places (`apps/places`) | find | files, folders, archives, disks, keys |
 | Reader (`apps/reader`) | consult | PDF, images, films, music |
-| Atelier (`apps/atelier`) | create | pages (`.odt`) and tables (`.ods`) |
+| Workshop (`apps/workshop`) | create | pages (`.odt`) and tables (`.ods`) |
 
 They are reached from the line, activities and recent files, not a launcher
 (this is being finished: see ROADMAP.md, E1). The Reader hands any `.odt` or
-`.ods` to the Atelier. The Atelier publishes the table or page you touched last
+`.ods` to the Workshop. The Workshop publishes the table or page you touched last
 (`org.nashi.Table`) so the line can sort, filter or export it.
 
 Other apps: Editor, Terminal (its own, without Konsole), Settings, Notes,

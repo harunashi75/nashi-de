@@ -716,7 +716,7 @@ else()
 endif()
 
 # L'Atelier : les pages (.odt) et les tableaux (.ods)
-add_subdirectory(apps/atelier)
+add_subdirectory(apps/workshop)
 
 # Le Store : seulement avec AppStreamQt (le catalogue) et libflatpak
 find_package(AppStreamQt QUIET)

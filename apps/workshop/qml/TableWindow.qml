@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import NashiKit
-import NashiAtelier
+import NashiWorkshop
 
 // Le tableau (design/calme/atelier.html) : un titre, des lignes, rien
 // d'autre. On clique une case et on écrit ; Entrée descend, Tab avance, et

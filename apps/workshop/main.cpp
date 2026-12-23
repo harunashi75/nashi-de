@@ -18,12 +18,12 @@ Q_IMPORT_QML_PLUGIN(NashiKitPlugin)
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("nashi-atelier"));
+    app.setApplicationName(QStringLiteral("nashi-workshop"));
     app.setOrganizationName(QStringLiteral("Nashi"));
-    app.setDesktopFileName(QStringLiteral("org.nashi.Atelier"));
-    app.setWindowIcon(QIcon(QStringLiteral(":/nashi/icons/org.nashi.Atelier.svg")));
+    app.setDesktopFileName(QStringLiteral("org.nashi.Workshop"));
+    app.setWindowIcon(QIcon(QStringLiteral(":/nashi/icons/org.nashi.Workshop.svg")));
     QQuickStyle::setStyle(QStringLiteral("Basic"));
-    Nashi::loadTranslations(app, QStringLiteral("nashi-atelier"));
+    Nashi::loadTranslations(app, QStringLiteral("nashi-workshop"));
     app.setApplicationDisplayName(QCoreApplication::translate("main", "Atelier"));
 
     QCommandLineParser parser;
@@ -53,7 +53,7 @@ int main(int argc, char *argv[])
         else if (type.inherits(QStringLiteral("application/vnd.oasis.opendocument.spreadsheet")))
             tables << url;
         else
-            qWarning("nashi-atelier : ni une page ni un tableau : %s", qPrintable(argument));
+            qWarning("nashi-workshop : ni une page ni un tableau : %s", qPrintable(argument));
     }
     if (!parser.positionalArguments().isEmpty() && pages.isEmpty() && tables.isEmpty())
         return EXIT_FAILURE;
@@ -70,6 +70,6 @@ int main(int argc, char *argv[])
     engine.setInitialProperties(properties);
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app,
         [&app] { app.exit(EXIT_FAILURE); }, Qt::QueuedConnection);
-    engine.loadFromModule("NashiAtelier", "Main");
+    engine.loadFromModule("NashiWorkshop", "Main");
     return app.exec();
 }

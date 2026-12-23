@@ -137,7 +137,7 @@ no lexicon yet.
   in any order the sentence needs.
 - Keep the tone: Nashi speaks simply, in short sentences, and Airi uses the
   familiar "you" (*tu* in French).
-- Don't translate names: Nashi, Airi, Calme, Atelier, Lieux.
+- Don't translate names: Nashi, Airi, Calme.
 - Text that doesn't fit, or a sentence that can't be translated without
   its context: say so in the pull request rather than shortening it.
 

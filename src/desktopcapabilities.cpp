@@ -132,14 +132,14 @@ void DesktopCapabilities::registerIn(NashiCore &core)
     tables.run = [this](const Intent &intent) {
         if (intent.kind == "page.new"_L1) {
             const QString name = intent.value.simplified();
-            if (!QProcess::startDetached(u"nashi-atelier"_s, { u"--new-page=%1"_s.arg(name) }))
+            if (!QProcess::startDetached(u"nashi-workshop"_s, { u"--new-page=%1"_s.arg(name) }))
                 return failure(tr("La page ne s’ouvre pas."));
             return ActionResult { name.isEmpty() ? tr("Nouvelle page") : tr("Nouvelle page « %1 »").arg(name) };
         }
         if (intent.kind != "table.new"_L1)
             return runTable(intent);
         const QString name = intent.value.simplified();
-        if (!QProcess::startDetached(u"nashi-atelier"_s, { u"--new-table=%1"_s.arg(name) }))
+        if (!QProcess::startDetached(u"nashi-workshop"_s, { u"--new-table=%1"_s.arg(name) }))
             return failure(tr("Le tableau ne s’ouvre pas."));
         return ActionResult { name.isEmpty() ? tr("Nouveau tableau") : tr("Nouveau tableau « %1 »").arg(name) };
     };

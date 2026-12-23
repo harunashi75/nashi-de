@@ -1,9 +1,9 @@
 # L'Atelier (Calme) : créer. Une page (.odt) ou un tableau (.ods), chacun
 # dans sa surface. Le Lecteur consulte, Lieux retrouve, l'Atelier crée.
-qt_add_executable(nashi-atelier main.cpp)
+qt_add_executable(nashi-workshop main.cpp)
 
-qt_add_qml_module(nashi-atelier
-    URI NashiAtelier
+qt_add_qml_module(nashi-workshop
+    URI NashiWorkshop
     VERSION 1.0
     SOURCES
         tableformula.h tableformula.cpp
@@ -22,22 +22,22 @@ qt_add_qml_module(nashi-atelier
         qml/TableWindow.qml
 )
 
-qt_add_resources(nashi-atelier "nashi_atelier_icon"
+qt_add_resources(nashi-workshop "nashi_workshop_icon"
     PREFIX "/nashi/icons"
     BASE "."
-    FILES org.nashi.Atelier.svg
+    FILES org.nashi.Workshop.svg
 )
 
 # Les tableaux .ods et les pages .odt sont des zip
 find_package(LibArchive REQUIRED)
 
-target_link_libraries(nashi-atelier PRIVATE
+target_link_libraries(nashi-workshop PRIVATE
     nashi-kitplugin Qt6::Quick Qt6::QuickControls2 Qt6::DBus LibArchive::LibArchive
 )
 
-nashi_add_translations(nashi-atelier)
+nashi_add_translations(nashi-workshop)
 
-configure_file(org.nashi.Atelier.desktop.in org.nashi.Atelier.desktop @ONLY)
-install(TARGETS nashi-atelier RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
-install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.nashi.Atelier.desktop" DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
-install(FILES org.nashi.Atelier.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
+configure_file(org.nashi.Workshop.desktop.in org.nashi.Workshop.desktop @ONLY)
+install(TARGETS nashi-workshop RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.nashi.Workshop.desktop" DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(FILES org.nashi.Workshop.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)

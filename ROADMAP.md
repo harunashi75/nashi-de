@@ -343,7 +343,7 @@ Un essai réussi : retirer la ligne. Un essai raté reste ici avec ce qui a ét�
       catalogue de Flathub se télécharge).
 
 ### Calme et l'Atelier
-- [ ] **[T]** L'Atelier (`nashi-atelier`) : « nouvelle page » et « nouveau tableau » l'ouvrent ;
+- [ ] **[T]** L'Atelier (`nashi-workshop`) : « nouvelle page » et « nouveau tableau » l'ouvrent ;
       un `.odt` ou un `.ods` ouvert depuis Lieux ou le Lecteur y arrive ; rien d'écrit avant
       qu'on tape.
 - [ ] **[T]** Tableau : « nouveau tableau », saisie, tri, fichier rouvert depuis Lieux, puis

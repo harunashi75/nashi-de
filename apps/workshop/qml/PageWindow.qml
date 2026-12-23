@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import NashiKit
-import NashiAtelier
+import NashiWorkshop
 
 // La page (design/calme/atelier.html) : du papier et un curseur. Un titre,
 // du texte ; on sélectionne un mot pour voir ses verbes, ou on tape « # »,

@@ -1,6 +1,6 @@
 import QtQuick
 import NashiKit
-import NashiAtelier
+import NashiWorkshop
 
 // L'Atelier (design/calme/atelier.html) : créer. Chaque page et chaque
 // tableau a sa surface. Sans rien à ouvrir, une page neuve : on écrit tout

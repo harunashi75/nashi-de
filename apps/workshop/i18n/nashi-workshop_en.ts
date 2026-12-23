@@ -334,12 +334,12 @@
     <message>
         <location filename="../main.cpp" line="27"/>
         <source>Atelier</source>
-        <translation>Atelier</translation>
+        <translation>Workshop</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="30"/>
         <source>Atelier de Nashi : pages et tableaux</source>
-        <translation>Nashi’s Atelier: pages and tables</translation>
+        <translation>Nashi’s Workshop: pages and tables</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="33"/>

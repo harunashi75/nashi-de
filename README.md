@@ -122,7 +122,7 @@ then rows; their verbs show on hover.
 | Terminal | Tabs, built on libvterm |
 | Settings | Appearance, displays, network, Bluetooth, sound, printers, accounts, permissions, updates |
 | Reader | Photos, PDF, films and music in one app: it shows, it doesn't create |
-| Atelier | Simple pages (`.odt`) and tables (`.ods`), created from the line: "new page", "new table"; saved by themselves, exported to Word, Excel or PDF |
+| Workshop | Simple pages (`.odt`) and tables (`.ods`), created from the line: "new page", "new table"; saved by themselves, exported to Word, Excel or PDF |
 | Calendar, Notes | Everyday tools, also reachable from the line ("note: buy coffee", "agenda"); Calendar imports `.ics` files |
 | Editor | A code editor with a project panel |
 | Torrent | Download magnet links and torrent files |

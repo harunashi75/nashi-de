@@ -6,6 +6,11 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **The Atelier is called Workshop in English.** Its folder, program
+  (`nashi-workshop`) and desktop file (`org.nashi.Workshop`) follow; in French
+  it stays « Atelier ». A personal file association made for
+  `org.nashi.Atelier.desktop` has to be chosen again.
+
 - **Firefox in Calme.** The session adds a Calme style sheet to your Firefox
   profiles (paper and ink, thin lines, night and day with the system). A
   profile that already has its own `userChrome.css` is left alone.

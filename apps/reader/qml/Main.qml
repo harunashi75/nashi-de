@@ -33,7 +33,7 @@ QtObject {
             const kind = ReaderFiles.kind(url)
             if (kind === "page")
                 pages.push(url)
-            else if (kind === "atelier")
+            else if (kind === "workshop")
                 creations.push(url)
             else if (kind === "image")
                 images.push(url)
@@ -43,7 +43,7 @@ QtObject {
         for (const page of pages)
             keep(pageComponent.createObject(null, { initialDocument: page }))
         // Une page .odt ou un tableau .ods se crée et se modifie dans l'Atelier
-        const handed = creations.length > 0 && ReaderFiles.toAtelier(creations)
+        const handed = creations.length > 0 && ReaderFiles.toWorkshop(creations)
         if (images.length > 0)
             keep(imageComponent.createObject(null, { initialImages: images }))
         if (films.length > 0) {

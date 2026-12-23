@@ -188,26 +188,26 @@ add_test(NAME subtitlefile COMMAND tst_subtitlefile)
 
 find_package(LibArchive REQUIRED)
 add_executable(tst_table tst_table.cpp
-    ${PROJECT_SOURCE_DIR}/apps/atelier/tableformula.cpp
-    ${PROJECT_SOURCE_DIR}/apps/atelier/zipfile.cpp
-    ${PROJECT_SOURCE_DIR}/apps/atelier/odsfile.cpp
-    ${PROJECT_SOURCE_DIR}/apps/atelier/exportcopy.cpp
-    ${PROJECT_SOURCE_DIR}/apps/atelier/tabledocument.cpp
-    ${PROJECT_SOURCE_DIR}/apps/atelier/tabledocument.h
+    ${PROJECT_SOURCE_DIR}/apps/workshop/tableformula.cpp
+    ${PROJECT_SOURCE_DIR}/apps/workshop/zipfile.cpp
+    ${PROJECT_SOURCE_DIR}/apps/workshop/odsfile.cpp
+    ${PROJECT_SOURCE_DIR}/apps/workshop/exportcopy.cpp
+    ${PROJECT_SOURCE_DIR}/apps/workshop/tabledocument.cpp
+    ${PROJECT_SOURCE_DIR}/apps/workshop/tabledocument.h
     ${PROJECT_SOURCE_DIR}/src/controls/tableclient.cpp
 )
-target_include_directories(tst_table PRIVATE ${PROJECT_SOURCE_DIR}/apps/atelier ${PROJECT_SOURCE_DIR}/src)
+target_include_directories(tst_table PRIVATE ${PROJECT_SOURCE_DIR}/apps/workshop ${PROJECT_SOURCE_DIR}/src)
 target_link_libraries(tst_table PRIVATE Qt6::Test Qt6::Qml Qt6::DBus LibArchive::LibArchive)
 add_test(NAME table COMMAND tst_table)
 
 add_executable(tst_page tst_page.cpp
-    ${PROJECT_SOURCE_DIR}/apps/atelier/zipfile.cpp
-    ${PROJECT_SOURCE_DIR}/apps/atelier/odtfile.cpp
-    ${PROJECT_SOURCE_DIR}/apps/atelier/exportcopy.cpp
-    ${PROJECT_SOURCE_DIR}/apps/atelier/pagedocument.cpp
-    ${PROJECT_SOURCE_DIR}/apps/atelier/pagedocument.h
+    ${PROJECT_SOURCE_DIR}/apps/workshop/zipfile.cpp
+    ${PROJECT_SOURCE_DIR}/apps/workshop/odtfile.cpp
+    ${PROJECT_SOURCE_DIR}/apps/workshop/exportcopy.cpp
+    ${PROJECT_SOURCE_DIR}/apps/workshop/pagedocument.cpp
+    ${PROJECT_SOURCE_DIR}/apps/workshop/pagedocument.h
 )
-target_include_directories(tst_page PRIVATE ${PROJECT_SOURCE_DIR}/apps/atelier)
+target_include_directories(tst_page PRIVATE ${PROJECT_SOURCE_DIR}/apps/workshop)
 target_link_libraries(tst_page PRIVATE Qt6::Test Qt6::Quick Qt6::Qml LibArchive::LibArchive)
 add_test(NAME page COMMAND tst_page)
 set_tests_properties(page PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

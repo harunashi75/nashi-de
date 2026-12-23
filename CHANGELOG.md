@@ -6,6 +6,17 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **The desktop no longer waits for the Store.** "install krita" used to freeze
+  the shell until the Store answered. The line now says it is looking, Airi's
+  light keeps moving, and the answer comes when it is ready. A capability of
+  Core can now answer later.
+
+- **AUR recipes are read again when they change.** An update stops before
+  building anything if the recipe differs from the last one built here: its
+  page shows what changes in every file (not only the PKGBUILD) and waits for
+  a yes, which is only good for that exact recipe. The first update of a
+  package Nashi never built shows the whole recipe.
+
 - **Other programs ask for everything, or almost.** A program that is not part
   of Nashi now needs your agreement for every request to Nashi Core, except a
   short list of harmless ones (volume, brightness, theme, playback, opening an

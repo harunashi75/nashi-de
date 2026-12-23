@@ -89,6 +89,8 @@ NWindow {
             const what = app.verb === "remove" ? qsTr("retrait") : app.verb === "update" ? qsTr("mise à jour") : qsTr("installation")
             return app.progress >= 0 ? qsTr("%1 · %2 %").arg(what).arg(Math.round(app.progress * 100)) : what + "…"
         }
+        if (app.review)
+            return qsTr("recette à lire")
         if (app.update)
             return qsTr("mise à jour")
         if (app.installed)
@@ -101,7 +103,8 @@ NWindow {
         if (!app.installed)
             verbs.push({ label: qsTr("installe"), act: "install" })
         else {
-            if (app.update)
+            // Une recette à lire : le oui est dans la fiche, sous ce qui change
+            if (app.update && !app.review)
                 verbs.push({ label: qsTr("mets à jour"), act: "update" })
             verbs.push({ label: qsTr("ouvre"), act: "launch" })
             verbs.push({ label: qsTr("retire"), act: "remove" })
@@ -164,7 +167,13 @@ NWindow {
         function onDone(id, verb, ok, message) {
             const app = window.store.details(id)
             const name = app.name ?? id
-            if (!ok)
+            if (app.review) {
+                // Ce qui change est dans la fiche : elle s'ouvre si on ne lit rien d'autre
+                if (window.sheetId === "" && window.store.updatableApps("").length === 1)
+                    window.open(id)
+                if (window.sheetId !== id)
+                    window.tell(message, false)
+            } else if (!ok)
                 window.tell(message !== "" ? qsTr("%1 : %2").arg(name).arg(message) : qsTr("%1 : ça n’a pas marché.").arg(name), true)
             else if (verb === "install")
                 window.tell(qsTr("%1 est là.").arg(name), false, id)
@@ -754,6 +763,94 @@ NWindow {
                                     width: parent.width
                                     color: Theme.warmColor
                                     opacity: recipeVerb.hovered ? 0.9 : 0.4
+                                }
+                            }
+                        }
+                        // La recette a changé depuis la dernière fois : à lire
+                        // avant de mettre à jour
+                        Column {
+                            id: review
+
+                            visible: !!sheetColumn.app.review
+                            width: parent.width
+                            spacing: 10
+                            bottomPadding: 26
+
+                            Text {
+                                width: parent.width
+                                textFormat: Text.PlainText
+                                wrapMode: Text.Wrap
+                                text: sheetColumn.app.recipeKnown
+                                    ? qsTr("Sa recette a changé depuis la dernière fois. Voici ce qui change ; rien ne se construit sans ton oui.")
+                                    : qsTr("Je n’ai encore jamais construit cette recette. La voici en entier ; rien ne se construit sans ton oui.")
+                                color: Theme.textColor
+                                lineHeight: 1.35
+                                font.pixelSize: 15
+                                font.weight: Font.Light
+                            }
+                            Repeater {
+                                model: sheetColumn.app.recipeChanges ?? []
+
+                                delegate: Column {
+                                    id: changedFile
+
+                                    required property var modelData
+
+                                    width: review.width
+                                    topPadding: 8
+                                    spacing: 6
+
+                                    Text {
+                                        width: parent.width
+                                        textFormat: Text.PlainText
+                                        wrapMode: Text.WrapAnywhere
+                                        text: [changedFile.modelData.name, changedFile.modelData.note].filter(x => !!x).join(" · ")
+                                        color: Theme.mutedTextColor
+                                        font.pixelSize: Theme.fontSmall + 1
+                                    }
+                                    Repeater {
+                                        model: changedFile.modelData.blocks
+
+                                        delegate: Text {
+                                            required property var modelData
+
+                                            x: 16
+                                            width: changedFile.width - 16
+                                            textFormat: Text.PlainText
+                                            wrapMode: Text.WrapAnywhere
+                                            text: modelData.text
+                                            color: modelData.kind === "added" ? Theme.accentColor
+                                                : modelData.kind === "removed" ? Theme.dangerColor
+                                                : modelData.kind === "new" ? Theme.mutedTextColor : Theme.subtleTextColor
+                                            lineHeight: 1.35
+                                            font.family: "monospace"
+                                            font.pixelSize: 13
+                                        }
+                                    }
+                                }
+                            }
+                            AbstractButton {
+                                id: acceptVerb
+
+                                padding: 0
+                                topPadding: 10
+                                focusPolicy: Qt.NoFocus
+                                Accessible.name: acceptLabel.text
+                                onClicked: window.store.acceptRecipe(sheetColumn.app.id)
+
+                                contentItem: Text {
+                                    id: acceptLabel
+
+                                    text: qsTr("j’ai lu, mets à jour")
+                                    color: Theme.textColor
+                                    font.pixelSize: Theme.fontBody + 2
+                                }
+                                background: Rectangle {
+                                    y: parent.height + 3
+                                    height: 1
+                                    width: parent.width
+                                    color: Theme.accentColor
+                                    opacity: acceptVerb.hovered ? 1 : 0.6
                                 }
                             }
                         }

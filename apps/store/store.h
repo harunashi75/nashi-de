@@ -1,6 +1,7 @@
 #pragma once
 
 #include "catalog.h"
+#include "recipe.h"
 #include "storelogic.h"
 
 #include <QHash>
@@ -61,7 +62,7 @@ public:
     Q_INVOKABLE QString categoryLabel(const QString &category) const;
 
     // Les lignes de la surface, des maps { id, name, kind, source, size,
-    // installed, update, busy, verb, progress, aur }. Avec une recherche,
+    // installed, update, busy, verb, progress, aur, review }. Avec une recherche,
     // ce qui vient de l'AUR suit, une fois searchAur() fini.
     Q_INVOKABLE QVariantList discover(const QString &category, const QString &query, int limit = 300) const;
     // Cherche dans l'AUR ; changed() ensuite, aurSearchDone() aussi
@@ -93,6 +94,10 @@ public:
     Q_INVOKABLE bool install(const QString &id, const QString &source = {});
     Q_INVOKABLE bool remove(const QString &id);
     Q_INVOKABLE bool update(const QString &id);
+    // Pour l'AUR, une recette qui a changé arrête la mise à jour : la rangée
+    // porte « review », la fiche ce qui change (recipeChanges), et done()
+    // échoue. acceptRecipe() la reprend, avec cette recette-là seulement.
+    Q_INVOKABLE bool acceptRecipe(const QString &id);
     Q_INVOKABLE int updateAll();
     Q_INVOKABLE int installSet(const QString &set);
     Q_INVOKABLE void cancel(const QString &id);
@@ -157,6 +162,8 @@ private:
     // Les recettes lues, par paquet de base ; vide : illisible
     QHash<QString, QString> m_recipes;
     QSet<QString> m_recipesAsked;
+    // Les mises à jour qui attendent une lecture, par id
+    QHash<QString, QList<RecipeChange>> m_reviews;
     QHash<QString, Operation> m_operations;
     int m_revision = 0;
     int m_checking = 0;

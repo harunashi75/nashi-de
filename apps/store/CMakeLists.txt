@@ -12,6 +12,7 @@ add_library(nashi-store-core STATIC
     catalog.h catalog.cpp
     flatpakbackend.h flatpakbackend.cpp
     pacmanbackend.h pacmanbackend.cpp
+    recipe.h recipe.cpp
     store.h store.cpp
 )
 target_include_directories(nashi-store-core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} PRIVATE ${PROJECT_SOURCE_DIR}/src)

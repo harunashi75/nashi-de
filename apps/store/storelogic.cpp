@@ -622,6 +622,89 @@ QString packageOfFile(const QString &path)
     return match.hasMatch() ? match.captured(1) : QString();
 }
 
+QString visibleText(const QString &text)
+{
+    QString result = text;
+    for (QChar &c : result) {
+        if (c != u'\n' && c != u'\t' && (c.category() == QChar::Other_Control || c.category() == QChar::Other_Format))
+            c = QChar::ReplacementCharacter;
+    }
+    return result;
+}
+
+QList<DiffLine> lineDiff(const QString &before, const QString &after, int context)
+{
+    const auto split = [](const QString &text) {
+        QStringList lines = text.split(u'\n');
+        if (lines.last().isEmpty())
+            lines.removeLast();
+        return lines;
+    };
+    const QStringList a = split(before);
+    const QStringList b = split(after);
+    qsizetype head = 0;
+    while (head < a.size() && head < b.size() && a.at(head) == b.at(head))
+        ++head;
+    qsizetype tail = 0;
+    while (tail < a.size() - head && tail < b.size() - head && a.at(a.size() - 1 - tail) == b.at(b.size() - 1 - tail))
+        ++tail;
+
+    QList<DiffLine> all;
+    for (qsizetype i = 0; i < head; ++i)
+        all.append({DiffLine::Same, a.at(i)});
+    const qsizetype n = a.size() - head - tail;
+    const qsizetype m = b.size() - head - tail;
+    qsizetype i = 0;
+    qsizetype j = 0;
+    // La plus longue suite commune ; trop grand : tout l'ancien, tout le nouveau
+    if (n * m <= 4'000'000) {
+        const qsizetype width = m + 1;
+        QList<int> common((n + 1) * width, 0);
+        for (qsizetype x = n - 1; x >= 0; --x) {
+            for (qsizetype y = m - 1; y >= 0; --y) {
+                common[x * width + y] = a.at(head + x) == b.at(head + y)
+                    ? common.at((x + 1) * width + y + 1) + 1
+                    : std::max(common.at((x + 1) * width + y), common.at(x * width + y + 1));
+            }
+        }
+        while (i < n && j < m) {
+            if (a.at(head + i) == b.at(head + j)) {
+                all.append({DiffLine::Same, a.at(head + i)});
+                ++i;
+                ++j;
+            } else if (common.at((i + 1) * width + j) >= common.at(i * width + j + 1)) {
+                all.append({DiffLine::Removed, a.at(head + i++)});
+            } else {
+                all.append({DiffLine::Added, b.at(head + j++)});
+            }
+        }
+    }
+    while (i < n)
+        all.append({DiffLine::Removed, a.at(head + i++)});
+    while (j < m)
+        all.append({DiffLine::Added, b.at(head + j++)});
+    for (qsizetype k = a.size() - tail; k < a.size(); ++k)
+        all.append({DiffLine::Same, a.at(k)});
+
+    // Seulement ce qui entoure un changement
+    QList<bool> near(all.size(), false);
+    for (qsizetype k = 0; k < all.size(); ++k) {
+        if (all.at(k).kind == DiffLine::Same)
+            continue;
+        const qsizetype last = std::min(all.size() - 1, k + context);
+        for (qsizetype at = std::max<qsizetype>(0, k - context); at <= last; ++at)
+            near[at] = true;
+    }
+    QList<DiffLine> result;
+    for (qsizetype k = 0; k < all.size(); ++k) {
+        if (near.at(k))
+            result.append({all.at(k).kind, visibleText(all.at(k).text)});
+        else if (result.isEmpty() || result.last().kind != DiffLine::Gap)
+            result.append(DiffLine{DiffLine::Gap, QString()});
+    }
+    return result;
+}
+
 QString makepkgFailure(int exitCode, const QString &output)
 {
     if (output.contains("unknown public key"_L1) || output.contains("One or more PGP signatures could not be verified"_L1))

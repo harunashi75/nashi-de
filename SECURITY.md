@@ -77,8 +77,10 @@ Also, plainly:
 - Nashi relies on KWin, Qt, KDE Frameworks, polkit and greetd. Their flaws are
   theirs; keep the system updated.
 - **Nobody checks AUR packages.** The Store shows the recipe (PKGBUILD) before
-  a first install, but building it runs its code with your rights, and an
-  update does not show the recipe again.
+  a first install if you ask for it, and an update whose recipe changed, in any
+  of its files, waits until you accept what changed. But building it runs its
+  code with your rights, a program can turn bad upstream without its recipe
+  changing much, and AUR dependencies of a first install are not shown.
 - The live ISO's installer can erase a whole disk or replace one partition,
   depending on what you choose; installing in free space erases nothing. Read
   the final summary, and back up first.

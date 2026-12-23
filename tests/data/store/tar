@@ -1,6 +1,10 @@
 #!/bin/sh
 # Un faux tar : « tar -xzf archive -C dossier » ; l'archive contient le nom
-# du paquet de base, la recette devient dossier/base/PKGBUILD
+# du paquet de base, la recette devient dossier/base/PKGBUILD, avec les
+# fichiers de $STORE_FAKE_DIR/recipe/base s'il y en a
 base=$(cat "$2")
 mkdir -p "$4/$base"
 echo "pkgname=$base" > "$4/$base/PKGBUILD"
+if [ -d "$STORE_FAKE_DIR/recipe/$base" ]; then
+    cp -r "$STORE_FAKE_DIR/recipe/$base/." "$4/$base/"
+fi

@@ -303,7 +303,7 @@ Airi phases 1 à 3 (fondations natives, intelligence native, intégration systè
 ## F. Ménage et dette technique
 
 - [ ] **F1 · M** **Découper les gros fichiers** : `apps/places/qml/Main.qml` (1 571 lignes),
-      `src/core/systemcapabilities.cpp` (1 134), `ui/AskBar.qml` (1 088), puis
+      `src/core/systemcapabilities.cpp` (1 281), `ui/AskBar.qml` (1 088), puis
       `terminalwindow.cpp` (1 077) et `FilmWindow.qml` (1 053).
 - [ ] **F2 · M** Settings est monolithique (13 800 lignes) : l'organiser en modules.
 - [ ] **F3 · S** `design/` : trier les maquettes (garder `calme`, ranger les anciennes
@@ -337,7 +337,11 @@ Un essai réussi : retirer la ligne. Un essai raté reste ici avec ce qui a ét�
 - [ ] **[T]** Par la ligne : « installe firefox », « installe un navigateur » (« Lequel ? »),
       « installe ventoy » (variantes, puis l'avertissement de l'AUR), « installe de quoi
       jouer », « retire vlc » puis « annule », « mets mes logiciels à jour » ; la
-      notification de fin quand la fenêtre n'est pas devant.
+      notification de fin quand la fenêtre n'est pas devant. Le bureau reste fluide pendant
+      que la ligne dit « Je cherche… », même Store fermé ou réseau coupé.
+- [ ] **[T]** Mettre à jour un logiciel de l'AUR : « recette à lire » la première fois, la
+      fiche montre la recette (ou ce qui change), « j'ai lu, mets à jour » la construit ;
+      la fois suivante, seulement ce qui a changé.
 - [ ] **[T]** Réglages › Mises à jour : la liste des logiciels à mettre à jour, « Mettre à
       jour », « Ouvrir le Store » ; un premier démarrage sur une installation neuve (le
       catalogue de Flathub se télécharge).

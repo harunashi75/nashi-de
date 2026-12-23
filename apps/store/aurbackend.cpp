@@ -32,6 +32,7 @@ AurBackend::AurBackend(PacmanBackend *pacman, QObject *parent)
     , m_makepkg(QStandardPaths::findExecutable(u"makepkg"_s))
     , m_tar(QStandardPaths::findExecutable(u"tar"_s))
     , m_folder(QDir::homePath() + u"/.cache/nashi-store/aur"_s)
+    , m_book(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + u"/Nashi/nashi-store/recipes"_s)
 {
     m_fetch = [this](const QUrl &url, std::function<void(bool, const QByteArray &)> done) {
         defaultFetch(url, std::move(done));
@@ -367,10 +368,27 @@ void AurBackend::plan()
     m_job.steps = int(m_job.order.size()) * 2 + (m_job.repo.isEmpty() ? 0 : 1);
     m_job.step = 0;
     emit progress(m_job.operation, 0);
-    if (m_job.repo.isEmpty())
-        build(0);
-    else
-        installRepo();
+    download(0);
+}
+
+bool AurBackend::review()
+{
+    // Installer : l'avertissement et la recette ont été montrés avant
+    if (m_job.verb != "update"_L1)
+        return true;
+    QList<RecipeChange> changes;
+    for (const QString &base : std::as_const(m_job.order)) {
+        const Recipe recipe = m_job.recipes.value(base);
+        const Recipe known = m_book.load(base);
+        const QByteArray fingerprint = recipe.fingerprint();
+        if (fingerprint != known.fingerprint() && fingerprint != m_approved.value(base))
+            changes.append(RecipeChange::between(base, known, recipe));
+    }
+    if (changes.isEmpty())
+        return true;
+    emit recipeChanged(m_job.operation, changes);
+    finish(false, tr("La recette de %1 est à lire avant de le mettre à jour : ouvre le Store.").arg(m_job.target));
+    return false;
 }
 
 void AurBackend::installRepo()
@@ -389,12 +407,22 @@ void AurBackend::installRepo()
     m_pacmanOperation = m_pacman->run(u"deps"_s, m_job.repo);
 }
 
-void AurBackend::build(int index)
+void AurBackend::download(int index)
 {
-    if (index >= m_job.order.size())
-        return finish(true, {});
+    if (index >= m_job.order.size()) {
+        if (!review())
+            return;
+        if (m_job.repo.isEmpty())
+            build(0);
+        else
+            installRepo();
+        return;
+    }
     const QString base = m_job.order.at(index);
     const int operation = m_job.operation;
+    // Le nom devient un dossier
+    if (!StoreLogic::validPackageName(base))
+        return finish(false, tr("Nom de paquet refusé : %1").arg(base));
     QDir(m_folder + u'/' + base).removeRecursively();
     QDir().mkpath(m_folder);
     m_fetch(snapshotUrl(base), [this, operation, index, base](bool ok, const QByteArray &data) {
@@ -415,11 +443,27 @@ void AurBackend::build(int index)
                 QFile::remove(archive);
                 if (m_job.cancelled)
                     return finish(false, tr("Arrêté."));
-                if (code != 0 || !QFileInfo::exists(m_folder + u'/' + base + u"/PKGBUILD"_s))
+                const Recipe recipe = code == 0 ? Recipe::read(m_folder + u'/' + base) : Recipe();
+                if (!recipe.files.contains(u"PKGBUILD"_s))
                     return finish(false, tr("La recette de %1 est illisible.").arg(base));
-                make(index);
+                m_job.recipes.insert(base, recipe);
+                download(index + 1);
             });
     });
+}
+
+void AurBackend::build(int index)
+{
+    // Construite et installée : c'est à elle que la prochaine se comparera
+    if (index > 0) {
+        const QString base = m_job.order.at(index - 1);
+        if (!m_book.save(base, m_job.recipes.value(base)))
+            qWarning().noquote() << "Store : la recette de" << base << "n'a pas pu être gardée";
+        m_approved.remove(base);
+    }
+    if (index >= m_job.order.size())
+        return finish(true, {});
+    make(index);
 }
 
 void AurBackend::make(int index)

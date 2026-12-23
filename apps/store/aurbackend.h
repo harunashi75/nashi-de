@@ -1,5 +1,6 @@
 #pragma once
 
+#include "recipe.h"
 #include "storelogic.h"
 
 #include <QHash>
@@ -19,9 +20,14 @@ class QProcess;
 // L'AUR : chercher et décrire par son API (RPC v5), lire la recette
 // (PKGBUILD), et installer. Installer, c'est : trouver les dépendances (les
 // dépôts d'Arch d'abord, l'AUR ensuite, récursivement), installer celles des
-// dépôts, puis pour chaque paquet de l'AUR, dépendances d'abord : télécharger
-// sa recette, la construire avec makepkg en utilisateur, et installer le
-// paquet obtenu par l'assistant root (PacmanBackend, verbe « local »).
+// dépôts, puis pour chaque paquet de l'AUR, dépendances d'abord : construire
+// sa recette avec makepkg en utilisateur, et installer le paquet obtenu par
+// l'assistant root (PacmanBackend, verbe « local »).
+//
+// Les recettes sont toutes téléchargées avant de toucher à quoi que ce soit.
+// Une mise à jour dont une recette diffère de la dernière construite ici
+// s'arrête là : recipeChanged() dit ce qui change, et run() la reprend une
+// fois cette recette-là, et elle seule, acceptée (approve()).
 class AurBackend : public QObject
 {
     Q_OBJECT
@@ -47,11 +53,15 @@ public:
     // verb : « install » ou « update » (reconstruire)
     int run(const QString &verb, const QString &package);
     void cancel(int operation);
+    // Quelqu'un a lu cette recette et dit oui ; valable pour cette empreinte
+    void approve(const QString &base, const QByteArray &fingerprint) { m_approved.insert(base, fingerprint); }
 
     // Pour les tests : d'autres téléchargements, programmes et dossiers
     void setFetch(Fetch fetch) { m_fetch = std::move(fetch); }
     void setPrograms(const QString &pacman, const QString &makepkg, const QString &tar);
     void setBuildFolder(const QString &folder) { m_folder = folder; }
+    // Où les recettes déjà construites sont gardées
+    void setRecipeFolder(const QString &folder) { m_book = RecipeBook(folder); }
 
     // L'API accepte de longues listes, mais pas sans fin : describe()
     // demande par lots
@@ -68,6 +78,8 @@ signals:
     // L'AUR n'a pas répondu pour ces paquets
     void describeFailed(const QStringList &names);
     void recipeRead(const QString &base, const QString &text, bool ok);
+    // Une mise à jour attend une lecture ; finished() suit, en échec
+    void recipeChanged(int operation, const QList<RecipeChange> &changes);
     void progress(int operation, double fraction);
     void finished(int operation, bool ok, const QString &error);
 
@@ -88,6 +100,8 @@ private:
         QStringList repo;
         // Les paquets de base dans l'ordre de construction
         QStringList order;
+        // et leurs recettes, telles que téléchargées
+        QHash<QString, Recipe> recipes;
         int step = 0;
         int steps = 1;
         bool cancelled = false;
@@ -101,6 +115,9 @@ private:
     void expand();
     void classify(const QStringList &dependencies);
     void plan();
+    void download(int index);
+    // Faux : une recette a changé, le travail s'arrête
+    bool review();
     void installRepo();
     void build(int index);
     void make(int index);
@@ -119,6 +136,8 @@ private:
     QString m_makepkg;
     QString m_tar;
     QString m_folder;
+    RecipeBook m_book;
+    QHash<QString, QByteArray> m_approved;
     QList<Job> m_queue;
     Job m_job;
     bool m_running = false;

@@ -117,6 +117,18 @@ int vercmp(const QString &a, const QString &b);
 // si ce n'est pas un nom de fichier de paquet
 QString packageOfFile(const QString &path);
 
+// Une ligne d'une comparaison ; Gap : des lignes identiques passées
+struct DiffLine {
+    enum Kind { Same, Added, Removed, Gap };
+    Kind kind = Same;
+    QString text;
+};
+// Ce qui change entre deux textes, avec « context » lignes autour
+QList<DiffLine> lineDiff(const QString &before, const QString &after, int context = 2);
+// Un texte venu d'ailleurs, à lire tel qu'il est : les caractères invisibles
+// ou qui changent le sens de lecture deviennent « � »
+QString visibleText(const QString &text);
+
 // Le message à montrer pour un échec de makepkg, d'après sa sortie
 QString makepkgFailure(int exitCode, const QString &output);
 }

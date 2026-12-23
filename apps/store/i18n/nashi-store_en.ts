@@ -4,59 +4,65 @@
 <context>
     <name>AurBackend</name>
     <message>
-        <location filename="../aurbackend.cpp" line="122"/>
-        <location filename="../aurbackend.cpp" line="214"/>
+        <location filename="../aurbackend.cpp" line="123"/>
+        <location filename="../aurbackend.cpp" line="215"/>
         <source>L’AUR ne répond pas.</source>
         <translation>The AUR isn’t answering.</translation>
     </message>
     <message>
-        <location filename="../aurbackend.cpp" line="174"/>
-        <location filename="../aurbackend.cpp" line="212"/>
-        <location filename="../aurbackend.cpp" line="385"/>
-        <location filename="../aurbackend.cpp" line="404"/>
-        <location filename="../aurbackend.cpp" line="417"/>
-        <location filename="../aurbackend.cpp" line="436"/>
-        <location filename="../aurbackend.cpp" line="479"/>
+        <location filename="../aurbackend.cpp" line="175"/>
+        <location filename="../aurbackend.cpp" line="213"/>
+        <location filename="../aurbackend.cpp" line="403"/>
+        <location filename="../aurbackend.cpp" line="432"/>
+        <location filename="../aurbackend.cpp" line="445"/>
+        <location filename="../aurbackend.cpp" line="480"/>
+        <location filename="../aurbackend.cpp" line="523"/>
         <source>Arrêté.</source>
         <translation>Stopped.</translation>
     </message>
     <message>
-        <location filename="../aurbackend.cpp" line="193"/>
+        <location filename="../aurbackend.cpp" line="194"/>
+        <location filename="../aurbackend.cpp" line="425"/>
         <source>Nom de paquet refusé : %1</source>
         <translation>Package name refused: %1</translation>
     </message>
     <message>
-        <location filename="../aurbackend.cpp" line="197"/>
+        <location filename="../aurbackend.cpp" line="198"/>
         <source>Il faut makepkg et pkexec pour installer depuis l’AUR.</source>
         <translation>Installing from the AUR needs makepkg and pkexec.</translation>
     </message>
     <message>
-        <location filename="../aurbackend.cpp" line="223"/>
+        <location filename="../aurbackend.cpp" line="224"/>
         <source>« %1 » n’est pas dans l’AUR.</source>
         <translation>“%1” isn’t in the AUR.</translation>
     </message>
     <message>
-        <location filename="../aurbackend.cpp" line="251"/>
+        <location filename="../aurbackend.cpp" line="252"/>
         <source>Une dépendance est introuvable : %1.</source>
         <translation>A dependency can’t be found: %1.</translation>
     </message>
     <message>
-        <location filename="../aurbackend.cpp" line="311"/>
+        <location filename="../aurbackend.cpp" line="312"/>
         <source>pacman ne peut pas vérifier les dépendances.</source>
         <translation>pacman can’t check the dependencies.</translation>
     </message>
     <message>
-        <location filename="../aurbackend.cpp" line="408"/>
+        <location filename="../aurbackend.cpp" line="390"/>
+        <source>La recette de %1 est à lire avant de le mettre à jour : ouvre le Store.</source>
+        <translation>The recipe of %1 has to be read before updating it: open the Store.</translation>
+    </message>
+    <message>
+        <location filename="../aurbackend.cpp" line="436"/>
         <source>Impossible de télécharger la recette de %1.</source>
         <translation>Couldn’t download the recipe of %1.</translation>
     </message>
     <message>
-        <location filename="../aurbackend.cpp" line="419"/>
+        <location filename="../aurbackend.cpp" line="448"/>
         <source>La recette de %1 est illisible.</source>
         <translation>The recipe of %1 can’t be read.</translation>
     </message>
     <message>
-        <location filename="../aurbackend.cpp" line="452"/>
+        <location filename="../aurbackend.cpp" line="496"/>
         <source>makepkg n’a rien construit.</source>
         <translation>makepkg built nothing.</translation>
     </message>
@@ -83,7 +89,7 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="89"/>
-        <location filename="../qml/Main.qml" line="93"/>
+        <location filename="../qml/Main.qml" line="95"/>
         <source>mise à jour</source>
         <translation>update</translation>
     </message>
@@ -98,138 +104,143 @@
         <translation>%1 · %2 %</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="95"/>
-        <location filename="../qml/Main.qml" line="642"/>
+        <location filename="../qml/Main.qml" line="93"/>
+        <source>recette à lire</source>
+        <translation>recipe to read</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="97"/>
+        <location filename="../qml/Main.qml" line="651"/>
         <source>installé</source>
         <translation>installed</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="96"/>
+        <location filename="../qml/Main.qml" line="98"/>
         <source>%1 · %2</source>
         <translation>%1 · %2</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="100"/>
-        <location filename="../qml/Main.qml" line="450"/>
-        <location filename="../qml/Main.qml" line="451"/>
+        <location filename="../qml/Main.qml" line="102"/>
+        <location filename="../qml/Main.qml" line="459"/>
+        <location filename="../qml/Main.qml" line="460"/>
         <source>voir</source>
         <translation>see</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="102"/>
+        <location filename="../qml/Main.qml" line="104"/>
         <source>installe</source>
         <translation>install</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="105"/>
-        <location filename="../qml/Main.qml" line="543"/>
+        <location filename="../qml/Main.qml" line="108"/>
+        <location filename="../qml/Main.qml" line="552"/>
         <source>mets à jour</source>
         <translation>update</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="106"/>
-        <location filename="../qml/Main.qml" line="911"/>
+        <location filename="../qml/Main.qml" line="109"/>
+        <location filename="../qml/Main.qml" line="1008"/>
         <source>ouvre</source>
         <translation>open</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="107"/>
+        <location filename="../qml/Main.qml" line="110"/>
         <source>retire</source>
         <translation>remove</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="125"/>
+        <location filename="../qml/Main.qml" line="128"/>
         <source>%1 — Store</source>
         <translation>%1 — Store</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="125"/>
-        <location filename="../qml/Main.qml" line="241"/>
+        <location filename="../qml/Main.qml" line="128"/>
+        <location filename="../qml/Main.qml" line="250"/>
         <source>Store</source>
         <translation>Store</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="168"/>
+        <location filename="../qml/Main.qml" line="177"/>
         <source>%1 : %2</source>
         <translation>%1: %2</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="168"/>
+        <location filename="../qml/Main.qml" line="177"/>
         <source>%1 : ça n’a pas marché.</source>
         <translation>%1: that didn’t work.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="170"/>
+        <location filename="../qml/Main.qml" line="179"/>
         <source>%1 est là.</source>
         <translation>%1 is here.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="172"/>
+        <location filename="../qml/Main.qml" line="181"/>
         <source>%1 est à jour.</source>
         <translation>%1 is up to date.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="174"/>
+        <location filename="../qml/Main.qml" line="183"/>
         <source>%1 est retiré. Tes fichiers restent.</source>
         <translation>%1 is removed. Your files stay.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="285"/>
+        <location filename="../qml/Main.qml" line="294"/>
         <source>à découvrir</source>
         <translation>discover</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="287"/>
+        <location filename="../qml/Main.qml" line="296"/>
         <source>installés · %1</source>
         <translation>installed · %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="287"/>
+        <location filename="../qml/Main.qml" line="296"/>
         <source>installés</source>
         <translation>installed</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="289"/>
+        <location filename="../qml/Main.qml" line="298"/>
         <source>mises à jour · %1</source>
         <translation>updates · %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="289"/>
+        <location filename="../qml/Main.qml" line="298"/>
         <source>mises à jour</source>
         <translation>updates</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="321"/>
+        <location filename="../qml/Main.qml" line="330"/>
         <source>« %1 »</source>
         <translation>“%1”</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="322"/>
+        <location filename="../qml/Main.qml" line="331"/>
         <source>tape pour chercher</source>
         <translation>type to search</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="334"/>
+        <location filename="../qml/Main.qml" line="343"/>
         <source>Le catalogue se charge…</source>
         <translation>Loading the catalog…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="404"/>
+        <location filename="../qml/Main.qml" line="413"/>
         <source>À essayer · </source>
         <translation>Try · </translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="427"/>
+        <location filename="../qml/Main.qml" line="436"/>
         <source>, %1.</source>
         <translation>, %1.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="436"/>
+        <location filename="../qml/Main.qml" line="445"/>
         <source>les ensembles</source>
         <translation>sets</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="447"/>
+        <location filename="../qml/Main.qml" line="456"/>
         <source>%n à installer</source>
         <translation>
             <numerusform>%n to install</numerusform>
@@ -237,27 +248,27 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="447"/>
+        <location filename="../qml/Main.qml" line="456"/>
         <source>tout est là</source>
         <translation>all here</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="450"/>
+        <location filename="../qml/Main.qml" line="459"/>
         <source>installe l’ensemble</source>
         <translation>install the set</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="464"/>
+        <location filename="../qml/Main.qml" line="473"/>
         <source>tous les logiciels</source>
         <translation>all software</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="468"/>
+        <location filename="../qml/Main.qml" line="477"/>
         <source>l’ensemble %1</source>
         <translation>the %1 set</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="478"/>
+        <location filename="../qml/Main.qml" line="487"/>
         <source>%n logiciel(s) · </source>
         <translation>
             <numerusform>%n app · </numerusform>
@@ -265,42 +276,42 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="484"/>
+        <location filename="../qml/Main.qml" line="493"/>
         <source>tout mettre à jour</source>
         <translation>update everything</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="503"/>
+        <location filename="../qml/Main.qml" line="512"/>
         <source>je regarde…</source>
         <translation>checking…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="503"/>
+        <location filename="../qml/Main.qml" line="512"/>
         <source>tout est à jour</source>
         <translation>everything is up to date</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="504"/>
+        <location filename="../qml/Main.qml" line="513"/>
         <source>rien d’installé ici</source>
         <translation>nothing installed here</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="505"/>
+        <location filename="../qml/Main.qml" line="514"/>
         <source>rien pour « %1 » · essaie « navigateur », « dessin », « jeux »</source>
         <translation>nothing for “%1” · try “browser”, “drawing”, “games”</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="534"/>
+        <location filename="../qml/Main.qml" line="543"/>
         <source>le système</source>
         <translation>the system</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="539"/>
+        <location filename="../qml/Main.qml" line="548"/>
         <source>Nashi OS</source>
         <translation>Nashi OS</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="540"/>
+        <location filename="../qml/Main.qml" line="549"/>
         <source>%n paquet(s) d’Arch</source>
         <translation>
             <numerusform>%n Arch package</numerusform>
@@ -308,77 +319,92 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="541"/>
+        <location filename="../qml/Main.qml" line="550"/>
         <source>à jour</source>
         <translation>up to date</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="542"/>
+        <location filename="../qml/Main.qml" line="551"/>
         <source>dans un terminal</source>
         <translation>in a terminal</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="549"/>
+        <location filename="../qml/Main.qml" line="558"/>
         <source>et bien d’autres · tape un nom pour les trouver</source>
         <translation>and many more · type a name to find them</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="598"/>
+        <location filename="../qml/Main.qml" line="607"/>
         <source>version %1</source>
         <translation>version %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="600"/>
+        <location filename="../qml/Main.qml" line="609"/>
         <source>éditeur vérifié</source>
         <translation>verified publisher</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="683"/>
+        <location filename="../qml/Main.qml" line="692"/>
         <source>Aussi sur %1</source>
         <translation>Also on %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="690"/>
+        <location filename="../qml/Main.qml" line="699"/>
         <source>installe depuis %1</source>
         <translation>install from %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="746"/>
+        <location filename="../qml/Main.qml" line="755"/>
         <source>cache la recette</source>
         <translation>hide the recipe</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="746"/>
+        <location filename="../qml/Main.qml" line="755"/>
         <source>lis la recette</source>
         <translation>read the recipe</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="778"/>
+        <location filename="../qml/Main.qml" line="784"/>
+        <source>Sa recette a changé depuis la dernière fois. Voici ce qui change ; rien ne se construit sans ton oui.</source>
+        <translation>Its recipe has changed since last time. Here is what changes; nothing is built without your yes.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="785"/>
+        <source>Je n’ai encore jamais construit cette recette. La voici en entier ; rien ne se construit sans ton oui.</source>
+        <translation>I have never built this recipe before. Here it is in full; nothing is built without your yes.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="844"/>
+        <source>j’ai lu, mets à jour</source>
+        <translation>I’ve read it, update</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="875"/>
         <source>je lis la recette…</source>
         <translation>reading the recipe…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="807"/>
+        <location filename="../qml/Main.qml" line="904"/>
         <source>ce qu’il peut toucher</source>
         <translation>what it can reach</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="846"/>
+        <location filename="../qml/Main.qml" line="943"/>
         <source>ce qu’il sait faire</source>
         <translation>what it does</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="883"/>
+        <location filename="../qml/Main.qml" line="980"/>
         <source>par %1</source>
         <translation>by %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="935"/>
+        <location filename="../qml/Main.qml" line="1032"/>
         <source>Échap revient</source>
         <translation>Esc goes back</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="936"/>
+        <location filename="../qml/Main.qml" line="1033"/>
         <source>Flathub d’abord · Arch pour ce qui touche au système · l’AUR signalé</source>
         <translation>Flathub first · Arch for what touches the system · the AUR flagged</translation>
     </message>
@@ -433,38 +459,53 @@
         <translation>Code</translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="737"/>
-        <location filename="../store.cpp" line="758"/>
+        <location filename="../store.cpp" line="119"/>
+        <source>binaire, impossible à montrer</source>
+        <translation>binary, cannot be shown</translation>
+    </message>
+    <message>
+        <location filename="../store.cpp" line="121"/>
+        <source>nouveau fichier</source>
+        <translation>new file</translation>
+    </message>
+    <message>
+        <location filename="../store.cpp" line="122"/>
+        <source>fichier retiré</source>
+        <translation>file removed</translation>
+    </message>
+    <message>
+        <location filename="../store.cpp" line="783"/>
+        <location filename="../store.cpp" line="804"/>
         <source>tout le système</source>
         <translation>the whole system</translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="738"/>
+        <location filename="../store.cpp" line="784"/>
         <source>paquet d’Arch, pas de bac à sable</source>
         <translation>Arch package, no sandbox</translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="759"/>
+        <location filename="../store.cpp" line="805"/>
         <source>paquet de l’AUR, pas de bac à sable</source>
         <translation>AUR package, no sandbox</translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="761"/>
+        <location filename="../store.cpp" line="807"/>
         <source>Vient de l’AUR : écrit par la communauté, pas vérifié par Arch.</source>
         <translation>From the AUR: written by the community, not checked by Arch.</translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="764"/>
+        <location filename="../store.cpp" line="810"/>
         <source>plus personne ne s’en occupe</source>
         <translation>nobody looks after it any more</translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="766"/>
+        <location filename="../store.cpp" line="812"/>
         <source>signalé périmé</source>
         <translation>flagged out of date</translation>
     </message>
     <message numerus="yes">
-        <location filename="../store.cpp" line="768"/>
+        <location filename="../store.cpp" line="814"/>
         <source>%n vote(s)</source>
         <translation>
             <numerusform>%n vote</numerusform>
@@ -472,7 +513,7 @@
         </translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="774"/>
+        <location filename="../store.cpp" line="820"/>
         <source>La recette n’a pas pu être lue.</source>
         <translation>The recipe couldn’t be read.</translation>
     </message>
@@ -816,42 +857,42 @@
         <translation>The AUR answered something unreadable.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="628"/>
+        <location filename="../storelogic.cpp" line="711"/>
         <source>La signature de ses sources vient d’une clé inconnue : la recette demande de l’importer d’abord (gpg --recv-keys).</source>
         <translation>Its sources are signed with an unknown key: the recipe asks to import it first (gpg --recv-keys).</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="630"/>
+        <location filename="../storelogic.cpp" line="713"/>
         <source>Ses sources ne correspondent pas à la recette : la construction est arrêtée.</source>
         <translation>Its sources don’t match the recipe: the build is stopped.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="632"/>
+        <location filename="../storelogic.cpp" line="715"/>
         <source>Il manque des dépendances pour le construire.</source>
         <translation>Some dependencies are missing to build it.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="634"/>
+        <location filename="../storelogic.cpp" line="717"/>
         <source>Le téléchargement de ses sources a échoué. Vérifie le réseau.</source>
         <translation>Downloading its sources failed. Check the network.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="636"/>
+        <location filename="../storelogic.cpp" line="719"/>
         <source>La construction a échoué : la recette ne marche pas en ce moment.</source>
         <translation>The build failed: the recipe doesn’t work right now.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="638"/>
+        <location filename="../storelogic.cpp" line="721"/>
         <source>L’empaquetage a échoué : la recette ne marche pas en ce moment.</source>
         <translation>Packaging failed: the recipe doesn’t work right now.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="640"/>
+        <location filename="../storelogic.cpp" line="723"/>
         <source>makepkg manque : il faut le paquet pacman et base-devel.</source>
         <translation>makepkg is missing: it needs the pacman package and base-devel.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="641"/>
+        <location filename="../storelogic.cpp" line="724"/>
         <source>makepkg s’est arrêté sans réussir.</source>
         <translation>makepkg stopped without succeeding.</translation>
     </message>
@@ -860,7 +901,7 @@
     <name>main</name>
     <message>
         <location filename="../main.cpp" line="38"/>
-        <location filename="../main.cpp" line="109"/>
+        <location filename="../main.cpp" line="111"/>
         <source>Store</source>
         <translation>Store</translation>
     </message>
@@ -890,22 +931,27 @@
         <translation>The software to show (its AppStream id).</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="103"/>
+        <location filename="../main.cpp" line="104"/>
+        <source>%1 attend ta lecture</source>
+        <translation>%1 is waiting for you to read</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="105"/>
         <source>%1 : ça n’a pas marché</source>
         <translation>%1: that didn’t work</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="104"/>
+        <location filename="../main.cpp" line="106"/>
         <source>%1 est là</source>
         <translation>%1 is here</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="105"/>
+        <location filename="../main.cpp" line="107"/>
         <source>%1 est à jour</source>
         <translation>%1 is up to date</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="106"/>
+        <location filename="../main.cpp" line="108"/>
         <source>%1 est retiré</source>
         <translation>%1 is removed</translation>
     </message>

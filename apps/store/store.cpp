@@ -88,6 +88,46 @@ QString nashiTerminal()
     return found.isEmpty() ? QStandardPaths::findExecutable(u"nashi-terminal"_s) : found;
 }
 
+// Ce qui change dans une recette, pour la fiche : { name, note, blocks
+// [{ kind, text }] }, les lignes voisines de même sorte réunies
+QVariantList recipeRows(const QList<RecipeChange> &changes)
+{
+    QVariantList files;
+    for (const RecipeChange &change : changes) {
+        for (const RecipeChange::File &file : change.files) {
+            QVariantList blocks;
+            QString kind;
+            QStringList text;
+            const auto flush = [&] {
+                if (!text.isEmpty())
+                    blocks.append(QVariantMap{{u"kind"_s, kind}, {u"text"_s, text.join(u'\n')}});
+                text.clear();
+            };
+            for (const StoreLogic::DiffLine &line : file.lines) {
+                using Line = StoreLogic::DiffLine;
+                // Une recette jamais vue se lit, elle ne se compare pas
+                const QString next = !change.known ? u"new"_s : line.kind == Line::Added ? u"added"_s
+                    : line.kind == Line::Removed ? u"removed"_s : u"same"_s;
+                if (next != kind)
+                    flush();
+                kind = next;
+                const QString mark = !change.known ? QString() : line.kind == Line::Added ? u"+ "_s
+                    : line.kind == Line::Removed ? u"- "_s : u"  "_s;
+                text.append(line.kind == Line::Gap ? u"  …"_s : mark + line.text);
+            }
+            flush();
+            const QString note = !file.readable ? QCoreApplication::translate("Store", "binaire, impossible à montrer")
+                : !change.known ? QString()
+                : file.status == RecipeChange::File::Added ? QCoreApplication::translate("Store", "nouveau fichier")
+                : file.status == RecipeChange::File::Removed ? QCoreApplication::translate("Store", "fichier retiré")
+                : QString();
+            files.append(QVariantMap{{u"name"_s, StoreLogic::visibleText(change.base + u'/' + file.name)},
+                                     {u"note"_s, note}, {u"blocks"_s, blocks}});
+        }
+    }
+    return files;
+}
+
 int pickRank(const StoreApp &app)
 {
     for (qsizetype i = 0; i < picks.size(); ++i) {
@@ -212,10 +252,15 @@ void Store::setAur(AurBackend *aur)
         bump();
     });
     connect(m_aur, &AurBackend::recipeRead, this, [this](const QString &base, const QString &text, bool ok) {
-        m_recipes.insert(base, ok ? text : QString());
+        m_recipes.insert(base, ok ? StoreLogic::visibleText(text) : QString());
         if (!ok)
             m_recipesAsked.remove(base);
         bump();
+    });
+    connect(m_aur, &AurBackend::recipeChanged, this, [this](int operation, const QList<RecipeChange> &changes) {
+        const QString id = appFor(aurSource, operation);
+        if (!id.isEmpty())
+            m_reviews.insert(id, changes);
     });
     connect(m_aur, &AurBackend::progress, this, [this](int op, double f) { backendProgress(aurSource, op, f); });
     connect(m_aur, &AurBackend::finished, this,
@@ -506,6 +551,7 @@ QVariantMap Store::row(const StoreApp &app) const
         {u"verb"_s, busy ? op->verb : QString()},
         {u"progress"_s, busy ? op->progress : -1.0},
         {u"aur"_s, isAur(app)},
+        {u"review"_s, m_reviews.contains(app.id)},
     };
 }
 
@@ -773,6 +819,11 @@ QVariantMap Store::aurDetails(const StoreApp &app, QVariantMap result) const
     result.insert(u"recipe"_s, recipe != m_recipes.cend()
                                    ? (recipe->isEmpty() ? tr("La recette n’a pas pu être lue.") : *recipe)
                                    : QString());
+    const QList<RecipeChange> changes = m_reviews.value(app.id);
+    result.insert(u"recipeChanges"_s, recipeRows(changes));
+    // Aucune des recettes n'a encore été construite ici
+    result.insert(u"recipeKnown"_s, std::any_of(changes.cbegin(), changes.cend(),
+                                                [](const RecipeChange &change) { return change.known; }));
     return result;
 }
 
@@ -826,6 +877,8 @@ bool Store::run(const StoreApp &app, const QString &verb, const QString &source)
         return false;
     }
     m_operations.insert(app.id, op);
+    // Une nouvelle tentative relit la recette
+    m_reviews.remove(app.id);
     emit started(app.id, verb);
     bump();
     return true;
@@ -852,6 +905,15 @@ bool Store::update(const QString &id)
 {
     const StoreApp *app = appById(id);
     return app && hasUpdate(*app) && run(*app, u"update"_s, installedSource(*app));
+}
+
+bool Store::acceptRecipe(const QString &id)
+{
+    if (!m_aur || !m_reviews.contains(id))
+        return false;
+    for (const RecipeChange &change : m_reviews.value(id))
+        m_aur->approve(change.base, change.fingerprint);
+    return update(id);
 }
 
 int Store::updateAll()

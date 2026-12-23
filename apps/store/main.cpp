@@ -99,8 +99,10 @@ int main(int argc, char *argv[])
         const auto *window = roots.isEmpty() ? nullptr : qobject_cast<QQuickWindow *>(roots.first());
         if (window && window->isVisible() && window->isActive())
             return;
-        const QString name = store.details(id).value(u"name"_s, id).toString();
-        const QString title = !ok ? QCoreApplication::translate("main", "%1 : ça n’a pas marché").arg(name)
+        const QVariantMap app = store.details(id);
+        const QString name = app.value(u"name"_s, id).toString();
+        const QString title = app.value(u"review"_s).toBool() ? QCoreApplication::translate("main", "%1 attend ta lecture").arg(name)
+            : !ok ? QCoreApplication::translate("main", "%1 : ça n’a pas marché").arg(name)
             : verb == "install"_L1 ? QCoreApplication::translate("main", "%1 est là").arg(name)
             : verb == "update"_L1 ? QCoreApplication::translate("main", "%1 est à jour").arg(name)
             : QCoreApplication::translate("main", "%1 est retiré").arg(name);

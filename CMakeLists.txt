@@ -81,9 +81,9 @@ set(NASHI_QT_PLUGIN_FULL_DIR "${CMAKE_INSTALL_FULL_LIBDIR}/qt6/plugins")
 add_subdirectory(style)
 
 # Avant le shell, qui reprend sa lecture de /proc
-add_subdirectory(apps/monitor)
+add_subdirectory(libs/monitor)
 # Le shell et Lieux reprennent son client UDisks
-add_subdirectory(apps/disks)
+add_subdirectory(libs/disks)
 
 # Logique sans interface (contrôles système, pont KWin, fenêtres),
 # partagée avec les tests
@@ -675,8 +675,8 @@ add_subdirectory(apps/settings)
 add_subdirectory(apps/terminal)
 # Lieux : dossiers, archives, clés et disques (Fichiers, Archives,
 # Disques et Clé USB réunis) ; les cœurs des trois derniers d'abord
-add_subdirectory(apps/archive)
-add_subdirectory(apps/usb)
+add_subdirectory(libs/archive)
+add_subdirectory(libs/usb)
 add_subdirectory(apps/places)
 add_subdirectory(apps/calendar)
 add_subdirectory(apps/shot)

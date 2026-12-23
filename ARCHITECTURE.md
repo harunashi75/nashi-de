@@ -28,7 +28,7 @@ Airi, an app or another program.
 |---|---|---|
 | `nashi-desktop` | The shell (Calme), Nashi Core, Nashi Spatial and the KWin bridge, in one process | `src/`, `ui/` |
 | `nashi-airi` | Airi as a D-Bus service (`org.nashi.Airi`) | `apps/airi/` |
-| surfaces and apps | One process each: Places, Reader, Atelier, Editor, Terminal, Web, Settings… | `apps/` |
+| surfaces and apps | One process each: Places, Reader, Atelier, Editor, Terminal, Settings… | `apps/` |
 | KWin | The compositor, with a Nashi script and a transition effect | `kwin/` |
 | session supervisor | Starts the shell and restarts it if it stops | `session/` |
 | greeter | The login screen, on greetd | `apps/greeter/`, `session/login/` |
@@ -156,9 +156,11 @@ They are reached from the line, activities and recent files, not a launcher
 `.ods` to the Atelier. The Atelier publishes the table or page you touched last
 (`org.nashi.Table`) so the line can sort, filter or export it.
 
-Other apps: Editor, Terminal (its own, without Konsole), Web, Settings, Notes,
-Calendar, Shot, Torrent, Install. `archive`, `disks`, `usb` and `monitor` are
-libraries that Places and the line use, not apps.
+Other apps: Editor, Terminal (its own, without Konsole), Settings, Notes,
+Calendar, Shot, Torrent, Install.
+
+Libraries with no app of their own live in `libs/`: `archive`, `disks`, `usb`
+and `monitor`, used by Places, the desktop and the line.
 
 Each app has its own `CMakeLists.txt`, its translations in `i18n/` and a
 `.desktop` file. Logic that can be tested without a screen lives in plain C++

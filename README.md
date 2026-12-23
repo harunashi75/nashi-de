@@ -256,7 +256,8 @@ packages add the number of commits to it (`0.3.0.r348.g…`).
 |---|---|
 | `src/`, `ui/` | The desktop shell (C++ and QML) |
 | `kit/` | NashiKit: the shared QML controls, theme and translation loader |
-| `apps/` | One folder per app; `archive`, `disks`, `usb` and `monitor` are now libraries used by Places and the line |
+| `apps/` | One folder per app |
+| `libs/` | Libraries with no app of their own (`archive`, `disks`, `usb`, `monitor`), used by Places, the desktop and the line |
 | `kwin/`, `session/` | KWin scripts and effect, session start and supervisor |
 | `style/`, `data/` | Qt style, icon theme, colors, lock screen, boot splash |
 | `packaging/` | PKGBUILD, the live ISO profile and the build script |

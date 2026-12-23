@@ -1,6 +1,6 @@
 # Lieux (design/calme/apps.html) : dossiers, archives, clés et disques, tous
 # des lieux. Réunit Fichiers, Archives, Disques et Clé USB ; leurs cœurs
-# (apps/archive, apps/disks, apps/usb) restent des bibliothèques.
+# (libs/archive, libs/disks, libs/usb) restent des bibliothèques.
 
 find_package(KF6Solid REQUIRED)
 find_package(KF6Config REQUIRED)

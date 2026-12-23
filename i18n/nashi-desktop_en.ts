@@ -5411,32 +5411,32 @@
 <context>
     <name>ProcessModel</name>
     <message>
-        <location filename="../apps/monitor/processmodel.cpp" line="24"/>
+        <location filename="../libs/monitor/processmodel.cpp" line="24"/>
         <source>En cours</source>
         <translation>Running</translation>
     </message>
     <message>
-        <location filename="../apps/monitor/processmodel.cpp" line="25"/>
+        <location filename="../libs/monitor/processmodel.cpp" line="25"/>
         <source>En veille</source>
         <translation>Sleeping</translation>
     </message>
     <message>
-        <location filename="../apps/monitor/processmodel.cpp" line="26"/>
+        <location filename="../libs/monitor/processmodel.cpp" line="26"/>
         <source>Attente disque</source>
         <translation>Waiting for disk</translation>
     </message>
     <message>
-        <location filename="../apps/monitor/processmodel.cpp" line="28"/>
+        <location filename="../libs/monitor/processmodel.cpp" line="28"/>
         <source>Suspendu</source>
         <translation>Stopped</translation>
     </message>
     <message>
-        <location filename="../apps/monitor/processmodel.cpp" line="29"/>
+        <location filename="../libs/monitor/processmodel.cpp" line="29"/>
         <source>Zombie</source>
         <translation>Zombie</translation>
     </message>
     <message>
-        <location filename="../apps/monitor/processmodel.cpp" line="30"/>
+        <location filename="../libs/monitor/processmodel.cpp" line="30"/>
         <source>Inactif</source>
         <translation>Idle</translation>
     </message>
@@ -5813,32 +5813,32 @@
 <context>
     <name>ResourceMonitor</name>
     <message>
-        <location filename="../apps/monitor/resourcemonitor.cpp" line="303"/>
+        <location filename="../libs/monitor/resourcemonitor.cpp" line="303"/>
         <source>Processeur</source>
         <translation>Processor</translation>
     </message>
     <message>
-        <location filename="../apps/monitor/resourcemonitor.cpp" line="355"/>
+        <location filename="../libs/monitor/resourcemonitor.cpp" line="355"/>
         <source>Mémoire</source>
         <translation>Memory</translation>
     </message>
     <message>
-        <location filename="../apps/monitor/resourcemonitor.cpp" line="437"/>
+        <location filename="../libs/monitor/resourcemonitor.cpp" line="437"/>
         <source>Carte mémoire</source>
         <translation>Memory card</translation>
     </message>
     <message>
-        <location filename="../apps/monitor/resourcemonitor.cpp" line="439"/>
+        <location filename="../libs/monitor/resourcemonitor.cpp" line="439"/>
         <source>Disque dur</source>
         <translation>Hard drive</translation>
     </message>
     <message>
-        <location filename="../apps/monitor/resourcemonitor.cpp" line="453"/>
+        <location filename="../libs/monitor/resourcemonitor.cpp" line="453"/>
         <source>Disque %1 (%2)</source>
         <translation>Disk %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../apps/monitor/resourcemonitor.cpp" line="532"/>
+        <location filename="../libs/monitor/resourcemonitor.cpp" line="532"/>
         <source>Virtuelle</source>
         <translation>Virtual</translation>
     </message>
@@ -8048,227 +8048,227 @@
 <context>
     <name>UDisksClient</name>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="49"/>
-        <location filename="../apps/disks/udisksclient.cpp" line="66"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="49"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="66"/>
         <source>Système EFI</source>
         <translation>EFI system</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="50"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="50"/>
         <source>Données</source>
         <translation>Data</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="52"/>
-        <location filename="../apps/disks/udisksclient.cpp" line="61"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="52"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="61"/>
         <source>Swap Linux</source>
         <translation>Linux swap</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="55"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="55"/>
         <source>Linux x86-64 /</source>
         <translation>Linux x86-64 /</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="56"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="56"/>
         <source>Récupération Windows</source>
         <translation>Windows recovery</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="57"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="57"/>
         <source>Réservée Microsoft</source>
         <translation>Microsoft reserved</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="58"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="58"/>
         <source>Démarrage BIOS</source>
         <translation>BIOS boot</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="65"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="65"/>
         <source>NTFS / exFAT</source>
         <translation>NTFS / exFAT</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="349"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="349"/>
         <source>Image disque</source>
         <translation>Disk image</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="512"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="512"/>
         <source>L’appareil est utilisé : fermez les fichiers ouverts dessus, puis réessayez.</source>
         <translation>The device is in use: close the files open on it, then try again.</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="514"/>
-        <location filename="../apps/disks/udisksclient.cpp" line="516"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="514"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="516"/>
         <source>Action non autorisée.</source>
         <translation>Action not allowed.</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="518"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="518"/>
         <source>Action annulée.</source>
         <translation>Action cancelled.</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="520"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="520"/>
         <source>Le volume est déjà monté.</source>
         <translation>The volume is already mounted.</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="522"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="522"/>
         <source>Le volume n’est pas monté.</source>
         <translation>The volume is not mounted.</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="524"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="524"/>
         <source>Cette opération n’est pas prise en charge pour cet appareil.</source>
         <translation>This operation is not supported for this device.</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="526"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="526"/>
         <source>Opération annulée.</source>
         <translation>Operation cancelled.</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="528"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="528"/>
         <source>UDisks n’est pas disponible : installez udisks2.</source>
         <translation>UDisks is not available: install udisks2.</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="595"/>
-        <location filename="../apps/disks/udisksclient.cpp" line="616"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="595"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="616"/>
         <source>Démontage…</source>
         <translation>Unmounting…</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="607"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="607"/>
         <source>Montage…</source>
         <translation>Mounting…</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="609"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="609"/>
         <source>Volume monté.</source>
         <translation>Volume mounted.</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="609"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="609"/>
         <source>Volume monté sur %1.</source>
         <translation>Volume mounted on %1.</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="616"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="616"/>
         <source>Volume démonté.</source>
         <translation>Volume unmounted.</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="623"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="623"/>
         <source>Éjection…</source>
         <translation>Ejecting…</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="623"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="623"/>
         <source>Vous pouvez retirer le support.</source>
         <translation>You can remove the media.</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="631"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="631"/>
         <source>Arrêt du disque…</source>
         <translation>Powering off the disk…</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="631"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="631"/>
         <source>Vous pouvez débrancher le disque.</source>
         <translation>You can unplug the disk.</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="646"/>
-        <location filename="../apps/disks/udisksclient.cpp" line="712"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="646"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="712"/>
         <source>Formatage…</source>
         <translation>Formatting…</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="646"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="646"/>
         <source>Volume formaté.</source>
         <translation>Volume formatted.</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="653"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="653"/>
         <source>Changement du nom…</source>
         <translation>Renaming…</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="653"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="653"/>
         <source>Nom modifié.</source>
         <translation>Name changed.</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="660"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="660"/>
         <source>Suppression…</source>
         <translation>Deleting…</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="660"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="660"/>
         <source>Partition supprimée.</source>
         <translation>Partition deleted.</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="674"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="674"/>
         <source>Création de la partition…</source>
         <translation>Creating the partition…</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="674"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="674"/>
         <source>Partition créée.</source>
         <translation>Partition created.</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="685"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="685"/>
         <source>Effacement du disque…</source>
         <translation>Erasing the disk…</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="685"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="685"/>
         <source>Disque effacé : table de partitions vide créée.</source>
         <translation>Disk erased: empty partition table created.</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="707"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="707"/>
         <source>Effacement de la clé…</source>
         <translation>Erasing the key…</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="712"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="712"/>
         <source>Clé formatée.</source>
         <translation>Key formatted.</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="720"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="720"/>
         <source>Vérification…</source>
         <translation>Checking…</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="722"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="722"/>
         <source>Le système de fichiers est en bon état.</source>
         <translation>The file system is in good shape.</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="723"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="723"/>
         <source>Le système de fichiers est endommagé : utilisez Réparer.</source>
         <translation>The file system is damaged: use Repair.</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="731"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="731"/>
         <source>Réparation…</source>
         <translation>Repairing…</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="733"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="733"/>
         <source>Système de fichiers réparé.</source>
         <translation>File system repaired.</translation>
     </message>
     <message>
-        <location filename="../apps/disks/udisksclient.cpp" line="734"/>
+        <location filename="../libs/disks/udisksclient.cpp" line="734"/>
         <source>La réparation n’a pas pu aboutir.</source>
         <translation>The repair could not be completed.</translation>
     </message>

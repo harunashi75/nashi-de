@@ -79,6 +79,7 @@ jobs:
             kconfig kcoreaddons kcalendarcore kservice kio kglobalaccel kguiaddons kidletime \
             kcolorscheme solid libkscreen layer-shell-qt \
             cups libarchive libvterm libpulse libtorrent-rasterbar boost \
+            appstream-qt flatpak \
             dbus polkit mesa gptfdisk
 
       - uses: actions/checkout@v7
@@ -103,7 +104,7 @@ jobs:
         run: |
           # CMake saute sans erreur une application dont la bibliothèque
           # manque : la CI doit le voir avant la publication du paquet
-          for app in reader torrent web; do
+          for app in reader store torrent; do
             test -x "build/apps/$app/nashi-$app" || { echo "nashi-$app non compilé" >&2; exit 1; }
           done
 

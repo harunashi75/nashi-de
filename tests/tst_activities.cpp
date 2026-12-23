@@ -33,13 +33,11 @@ class TestActivities : public QObject
     QTemporaryDir m_dir;
     QString m_editor;
 
-    // Le bureau imité : ses fenêtres, ses pages, et ce qu'on lui a demandé
+    // Le bureau imité : ses fenêtres, et ce qu'on lui a demandé
     QVariantList m_windows;
-    QVariantList m_pages;
     QStringList m_closed;
     QStringList m_launched;
     QStringList m_opened;
-    QList<int> m_scrolls;
     QList<QStringList> m_runs;
     // Les places rendues : identifiant de fenêtre -> place
     QHash<QString, Activities::Item> m_placed;
@@ -64,15 +62,11 @@ class TestActivities : public QObject
                     process.busy = true;
                 }
                 // Un éditeur seul dans son processus
-                if (pid == 14)
+                if (pid == 14 || pid == 30)
                     process.argv = { m_editor, u"/home/haru/thèse.md"_s };
                 return process;
             },
-            .pages = [this] { return m_pages; },
-            .openPage = [this](const QString &url, int scroll) {
-                m_opened.append(url);
-                m_scrolls.append(scroll);
-            },
+            .openPage = [this](const QString &url) { m_opened.append(url); },
             .launchApp = [this](const QString &id) { m_launched.append(id); },
             .run = [this](const QString &program, const QStringList &arguments) {
                 m_runs.append(QStringList { program } + arguments);
@@ -93,13 +87,8 @@ class TestActivities : public QObject
             window(u"c"_s, u"org.nashi.Terminal"_s, 11),
             window(u"d"_s, u"firefox"_s, 20),
             window(u"e"_s, u"firefox"_s, 20),
-            window(u"f"_s, u"org.nashi.Web"_s, 30, u"Qt"_s),
             // Une app Nashi imitée par un autre programme : relancée par son .desktop
             window(u"g"_s, u"org.nashi.Notes"_s, 12),
-        };
-        m_pages = {
-            QVariantMap { { u"title"_s, u"Qt"_s }, { u"url"_s, u"https://doc.qt.io/"_s }, { u"scroll"_s, 1200 } },
-            QVariantMap { { u"title"_s, u"Vide"_s }, { u"url"_s, u"about:blank"_s } },
         };
     }
 
@@ -108,11 +97,9 @@ private slots:
     {
         QFile::remove(path());
         m_windows.clear();
-        m_pages.clear();
         m_closed.clear();
         m_launched.clear();
         m_opened.clear();
-        m_scrolls.clear();
         m_runs.clear();
         m_placed.clear();
         for (const QString &name : { u"nashi-editor"_s, u"nashi-terminal"_s }) {
@@ -125,12 +112,12 @@ private slots:
         m_editor = m_dir.filePath(u"nashi-editor"_s);
     }
 
-    void snapshotKeepsAppsFilesAndPages()
+    void snapshotKeepsAppsAndFiles()
     {
         openDesk();
         Activities activities(path(), sources());
         const auto items = activities.snapshot();
-        QCOMPARE(items.size(), 5);
+        QCOMPARE(items.size(), 4);
         // L'éditeur une fois, avec son fichier
         QCOMPARE(items.at(0).app, u"org.nashi.Editor"_s);
         QCOMPARE(items.at(0).program, m_editor);
@@ -143,9 +130,6 @@ private slots:
         // Pas de ligne de commande qui ne soit pas une app Nashi
         QCOMPARE(items.at(3).app, u"org.nashi.Notes"_s);
         QVERIFY(items.at(3).program.isEmpty());
-        // Les pages, pas la fenêtre de Nashi Web
-        QCOMPARE(items.at(4).kind, u"web"_s);
-        QCOMPARE(items.at(4).url, u"https://doc.qt.io/"_s);
     }
 
     void leaveAndResume()
@@ -164,10 +148,9 @@ private slots:
             QCOMPARE(m_closed.size(), m_windows.size());
             QCOMPARE(activities.proposal(), u"Lecture"_s);
             QCOMPARE(activities.list().size(), 1);
-            QCOMPARE(activities.list().first().toMap().value(u"count"_s).toInt(), 5);
+            QCOMPARE(activities.list().first().toMap().value(u"count"_s).toInt(), 4);
 
             m_windows.clear();
-            m_pages.clear();
             activities.resume(u"lect"_s);
             QCOMPARE(activities.current(), u"Lecture"_s);
             QVERIFY(activities.proposal().isEmpty());
@@ -175,9 +158,6 @@ private slots:
         QCOMPARE(m_runs.size(), 2);
         QCOMPARE(m_runs.first(), (QStringList { m_editor, u"/home/haru/notes.md"_s }));
         QCOMPARE(m_launched, (QStringList { u"firefox"_s, u"org.nashi.Notes"_s }));
-        QCOMPARE(m_opened, QStringList { u"https://doc.qt.io/"_s });
-        // Au même endroit dans la page, gardé d'une session à l'autre
-        QCOMPARE(m_scrolls, QList<int> { 1200 });
 
         // La session s'arrête au milieu : la suivante propose de reprendre
         Activities next(path(), sources());
@@ -206,10 +186,8 @@ private slots:
             placed(window(u"a"_s, u"org.nashi.Editor"_s, 10, u"notes.md"_s), { 100, 50, 800, 600 }),
             placed(window(u"d"_s, u"firefox"_s, 20), { 0, 0, 1920, 1080 }, true),
             placed(window(u"c"_s, u"org.nashi.Terminal"_s, 11), { 900, 500, 600, 400 }, false, true),
-            placed(window(u"f"_s, u"org.nashi.Web"_s, 30, u"Qt"_s), { 300, 200, 1000, 700 }),
+            placed(window(u"f"_s, u"org.kde.dolphin"_s, 30, u"Qt"_s), { 300, 200, 1000, 700 }),
         };
-        m_pages = { QVariantMap { { u"title"_s, u"Qt"_s }, { u"url"_s, u"https://doc.qt.io/"_s } } };
-
         {
             Activities activities(path(), sources());
             activities.start(u"Thèse"_s);
@@ -226,14 +204,13 @@ private slots:
 
         // Une fenêtre restée ouverte n'est pas déplacée
         m_windows = { placed(window(u"old"_s, u"firefox"_s, 40), { 10, 10, 400, 300 }) };
-        m_pages.clear();
         activities.resume(u"Thèse"_s);
         // Elles reviennent une à une, avec d'autres identifiants
         m_windows += placed(window(u"a2"_s, u"org.nashi.Editor"_s, 10, u"notes.md"_s), { 0, 0, 640, 480 });
         activities.windowsChanged();
         m_windows += placed(window(u"d2"_s, u"firefox"_s, 21), { 0, 0, 640, 480 });
         m_windows += placed(window(u"c2"_s, u"org.nashi.Terminal"_s, 11), { 0, 0, 640, 480 });
-        m_windows += placed(window(u"f2"_s, u"org.nashi.Web"_s, 31, u"Qt"_s), { 0, 0, 640, 480 });
+        m_windows += placed(window(u"f2"_s, u"org.kde.dolphin"_s, 31, u"Qt"_s), { 0, 0, 640, 480 });
         activities.windowsChanged();
         QVERIFY(!m_placed.contains(u"old"_s));
         QCOMPARE(m_placed.value(u"a2"_s).rect, QRect(100, 50, 800, 600));
@@ -278,7 +255,7 @@ private slots:
         QCOMPARE(activities.current(), u"Musique"_s);
         // Les fenêtres de « Lecture » sont rangées avec elle
         QCOMPARE(m_closed.size(), m_windows.size());
-        QCOMPARE(activities.activities().first().items.size(), 5);
+        QCOMPARE(activities.activities().first().items.size(), 4);
         // Un nom déjà pris : on la reprend au lieu d'en créer une autre
         activities.start(u"lecture"_s);
         QCOMPARE(activities.current(), u"Lecture"_s);
@@ -293,10 +270,9 @@ private slots:
         activities.leave();
         // Tout fermé (fin de session) : l'activité garde ce qu'elle avait
         m_windows.clear();
-        m_pages.clear();
         activities.resume(u"Lecture"_s);
         activities.leave();
-        QCOMPARE(activities.activities().first().items.size(), 5);
+        QCOMPARE(activities.activities().first().items.size(), 4);
     }
 
     void unnamedActivity()
@@ -366,9 +342,10 @@ private slots:
     void hibernation()
     {
         openDesk();
+        m_windows += window(u"f"_s, u"org.nashi.Editor"_s, 30, u"Qt"_s);
         m_windows += window(u"busy"_s, u"org.nashi.Terminal"_s, 13);
         m_windows += window(u"h"_s, u"org.nashi.Editor"_s, 14, u"thèse.md"_s);
-        QString webKey;
+        QString editorKey;
         QString terminalKey;
         {
             Activities activities(path(), sources());
@@ -381,11 +358,11 @@ private slots:
             QCOMPARE(activities.hibernate(u"inconnue"_s), Sleep::NotFound);
             QVERIFY(m_closed.isEmpty());
 
-            // Une page et un terminal : leur fenêtre se ferme
-            QCOMPARE(activities.hibernate(u"f"_s, &webKey), Sleep::Falling);
+            // Un fichier et un terminal : leur fenêtre se ferme
+            QCOMPARE(activities.hibernate(u"f"_s, &editorKey), Sleep::Falling);
             QCOMPARE(activities.hibernate(u"c"_s, &terminalKey), Sleep::Falling);
             QCOMPARE(m_closed, (QStringList { u"f"_s, u"c"_s }));
-            QVERIFY(!webKey.isEmpty() && webKey != terminalKey);
+            QVERIFY(!editorKey.isEmpty() && editorKey != terminalKey);
             // Gardées une fois fermées seulement
             QVERIFY(activities.asleep().isEmpty());
             m_windows.removeIf([](const QVariant &entry) {
@@ -410,25 +387,24 @@ private slots:
             titles.append(entry.toMap().value(u"title"_s).toString());
         QVERIFY(titles.contains(u"Qt"_s));
 
-        // Réveillées : la page au même endroit, le terminal dans son dossier
-        QVERIFY(activities.wake(webKey));
-        QCOMPARE(m_opened, QStringList { u"https://doc.qt.io/"_s });
-        QCOMPARE(m_scrolls, QList<int> { 1200 });
+        // Réveillées : le fichier rouvert, le terminal dans son dossier
+        QVERIFY(activities.wake(editorKey));
+        QCOMPARE(m_runs.last(), (QStringList { m_editor, u"/home/haru/thèse.md"_s }));
         QVERIFY(activities.wake(terminalKey));
         QCOMPARE(m_runs.last(),
                  (QStringList { m_dir.filePath(u"nashi-terminal"_s), u"--workdir"_s, u"/home/haru/projets"_s }));
         QVERIFY(activities.asleep().isEmpty());
-        QVERIFY(!activities.wake(webKey));
+        QVERIFY(!activities.wake(editorKey));
     }
 
     void hibernationBelongsToTheActivity()
     {
         openDesk();
+        m_windows += window(u"f"_s, u"org.nashi.Editor"_s, 30, u"Qt"_s);
         Activities activities(path(), sources());
         // Hors activité, puis une activité commence : ce qui dort la rejoint
         activities.hibernate(u"f"_s);
         m_windows.removeIf([](const QVariant &entry) { return entry.toMap().value(u"internalId"_s) == u"f"_s; });
-        m_pages.removeFirst();
         activities.windowsChanged();
         QCOMPARE(activities.asleep().size(), 1);
         activities.start(u"Thèse"_s);
@@ -442,18 +418,30 @@ private slots:
 
         // Reprise : ce qui était ouvert revient, ce qui dort reste endormi
         m_windows.clear();
-        m_pages.clear();
-        m_opened.clear();
+        m_runs.clear();
         activities.resume(u"Thèse"_s);
-        QVERIFY(m_opened.isEmpty());
+        QVERIFY(!m_runs.contains(QStringList { m_editor, u"/home/haru/thèse.md"_s }));
         QCOMPARE(activities.asleep().size(), 1);
 
         // Réveillée dans l'activité, elle compte de nouveau parmi ce qui est ouvert
         QVERIFY(activities.wake(activities.asleep().first().toMap().value(u"key"_s).toString()));
-        QCOMPARE(m_opened, QStringList { u"https://doc.qt.io/"_s });
+        QCOMPARE(m_runs.last(), (QStringList { m_editor, u"/home/haru/thèse.md"_s }));
         const auto after = activities.activities().first().items;
         QVERIFY(std::none_of(after.cbegin(), after.cend(), [](const Activities::Item &item) { return item.hibernated; }));
-        QCOMPARE(after.last().url, u"https://doc.qt.io/"_s);
+        QCOMPARE(after.last().arguments, QStringList { u"/home/haru/thèse.md"_s });
+    }
+
+    void oldWebPagesOpenInTheBrowser()
+    {
+        QFile file(path());
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        file.write("{\"current\":\"\",\"activities\":[{\"name\":\"Lecture\",\"created\":\"2026-12-01T10:00:00\","
+                   "\"updated\":\"2026-12-01T10:00:00\",\"items\":[{\"kind\":\"web\",\"app\":\"org.nashi.Web\","
+                   "\"title\":\"Qt\",\"url\":\"https:\/\/doc.qt.io\/\"}]}]}");
+        file.close();
+        Activities activities(path(), sources());
+        activities.resume(u"Lecture"_s);
+        QCOMPARE(m_opened, QStringList { u"https://doc.qt.io/"_s });
     }
 
     void coreRequests()

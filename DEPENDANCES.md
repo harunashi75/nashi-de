@@ -36,7 +36,7 @@ publiques, formats de config) : [docs/FRICTIONS-KWIN-KF6.md](docs/FRICTIONS-KWIN
 | Paquet | Sans lui |
 |---|---|
 | `qt6-webengine` (Qt PDF) | `nashi-reader` (le Lecteur) n’est pas compilé (obligatoire dans le paquet Arch) |
-| `qt6-webengine` (Qt WebEngine) | `nashi-web` n'est pas compilé : pas de pages Web (obligatoire dans le paquet Arch) |
+| `firefox` (facultatif) | pas de navigateur : la ligne ouvre les sites avec celui par défaut, s'il y en a un |
 | `qt6-multimedia` | `nashi-reader` (le Lecteur) n’est pas compilé (obligatoire dans le paquet Arch) |
 | `libtorrent-rasterbar` et `boost` (en-têtes, seulement à la compilation) | `nashi-torrent` n'est pas compilé (obligatoire dans le paquet Arch) |
 | `appstream-qt` et `flatpak` (libflatpak) | `nashi-store` (le Store) n’est pas compilé (obligatoires dans le paquet Arch) |

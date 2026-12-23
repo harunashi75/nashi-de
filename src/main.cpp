@@ -420,7 +420,7 @@ int main(int argc, char *argv[])
     QObject::connect(&disks, &UDisksClient::drivesChanged, &plugWatch, [&] { plugWatch.update(disks.drives()); });
     plugWatch.update(disks.drives());
     PlugWatchSingleton::setInstance(&plugWatch);
-    // Le Web (nashi-web) : sites, recherches et navigation
+    // Le Web : sites et recherches, dans le navigateur par défaut
     Core::WebCapabilities webCapabilities;
     webCapabilities.registerIn(core);
     activities.registerIn(core);
@@ -537,7 +537,7 @@ int main(int argc, char *argv[])
     if (nashiSession && !PowerPolicy::powerDevilInstalled())
         powerFallback = std::make_unique<PowerFallback>();
     // Les objets et les verbes : « ça », c'est la dernière chose qu'on avait
-    // devant soi (fichier de la fenêtre au premier plan, page de Nashi Web,
+    // devant soi (fichier de la fenêtre au premier plan, adresse,
     // téléchargement récent ou texte copié). « compresse ça », « range ça
     // dans Documents »…
     QString lastActiveWindow;

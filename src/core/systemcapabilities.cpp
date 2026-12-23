@@ -628,8 +628,8 @@ ActionResult SystemCapabilities::openApplication(const QString &name)
 
 // Seules les applications ouvertes comptent. Fermer revient à cliquer
 // sur la croix : l'application peut proposer d'enregistrer
-// Les fenêtres dont le titre contient ce nom (une page Web n'a pas d'application) :
-// leur identifiant, « window:<id> » pour une page
+// Les fenêtres dont le titre contient ce nom (un site n'a pas d'application) :
+// leur identifiant, « window:<id> » pour une fenêtre du navigateur
 QList<QPair<QString, QString>> SystemCapabilities::windowsByTitle(const QString &name) const
 {
     QList<QPair<QString, QString>> found;
@@ -642,7 +642,7 @@ QList<QPair<QString, QString>> SystemCapabilities::windowsByTitle(const QString 
         const QString title = window.value(u"title"_s).toString();
         if (isShell(id) || !IntentEngine::fold(title).contains(wanted))
             continue;
-        const bool page = id.compare(u"org.nashi.Web"_s, Qt::CaseInsensitive) == 0;
+        const bool page = id.compare(u"firefox"_s, Qt::CaseInsensitive) == 0;
         const QString target = page ? u"window:"_s + window.value(u"internalId"_s).toString() : id;
         found.append({ target, title });
     }
@@ -1086,11 +1086,6 @@ QList<SystemCapabilities::RunningApp> SystemCapabilities::runningApps() const
         QString id = window.value(u"desktopFileName"_s).toString();
         if (isShell(id))
             continue;
-        // Chaque page Web est à part : « ferme tout et garde YouTube » ne doit pas
-        // les fermer toutes ensemble
-        const bool page = id.compare(u"org.nashi.Web"_s, Qt::CaseInsensitive) == 0;
-        if (page)
-            id = u"window:"_s + window.value(u"internalId"_s).toString();
         RunningApp *app = nullptr;
         for (RunningApp &known : apps) {
             if (known.id.compare(id, Qt::CaseInsensitive) == 0)
@@ -1106,8 +1101,8 @@ QList<SystemCapabilities::RunningApp> SystemCapabilities::runningApps() const
             app = &apps.last();
         }
         const qint64 pid = window.value(u"pid"_s).toLongLong();
-        // Les pages partagent le processus de Nashi Web : on les ferme, on ne le tue pas
-        if (!page && pid > 1 && !app->pids.contains(pid))
+        app->titles.append(window.value(u"title"_s).toString());
+        if (pid > 1 && !app->pids.contains(pid))
             app->pids.append(pid);
     }
     return apps;
@@ -1125,6 +1120,9 @@ QList<SystemCapabilities::RunningApp> SystemCapabilities::appsToClose(const QStr
             bool match = IntentEngine::fold(app.name).contains(wanted) || IntentEngine::fold(app.id).contains(wanted);
             for (const KService::Ptr &service : matching(name))
                 match = match || service->desktopEntryName().compare(app.id, Qt::CaseInsensitive) == 0;
+            // « garde YouTube » : la fenêtre du navigateur qui le montre
+            for (const QString &title : app.titles)
+                match = match || IntentEngine::fold(title).contains(wanted);
             kept = kept || match;
         }
         if (!kept)

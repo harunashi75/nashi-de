@@ -70,7 +70,7 @@ const SettingsPage settingsPages[] = {
     { "windows", QT_TRANSLATE_NOOP("SystemCapabilities", "Fenêtres"), QT_TRANSLATE_NOOP("SystemCapabilities", "spatial alt tab mosaïque effets règles") },
     { "network", QT_TRANSLATE_NOOP("SystemCapabilities", "Réseau"), QT_TRANSLATE_NOOP("SystemCapabilities", "wi-fi wifi internet vpn dns ethernet") },
     { "bluetooth", QT_TRANSLATE_NOOP("SystemCapabilities", "Bluetooth"), QT_TRANSLATE_NOOP("SystemCapabilities", "appareils casque") },
-    { "web", QT_TRANSLATE_NOOP("SystemCapabilities", "Web"), QT_TRANSLATE_NOOP("SystemCapabilities", "nashi web navigateur moteur de recherche") },
+    { "web", QT_TRANSLATE_NOOP("SystemCapabilities", "Web"), QT_TRANSLATE_NOOP("SystemCapabilities", "web internet moteur de recherche") },
     { "display", QT_TRANSLATE_NOOP("SystemCapabilities", "Affichage"), QT_TRANSLATE_NOOP("SystemCapabilities", "écran écrans résolution échelle luminosité veilleuse") },
     { "sound", QT_TRANSLATE_NOOP("SystemCapabilities", "Son"), QT_TRANSLATE_NOOP("SystemCapabilities", "audio volume micro haut-parleurs sorties") },
     { "printers", QT_TRANSLATE_NOOP("SystemCapabilities", "Imprimantes"), QT_TRANSLATE_NOOP("SystemCapabilities", "imprimante impression") },

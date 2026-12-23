@@ -11,7 +11,7 @@
 namespace Core {
 
 // Les objets et les verbes : « ça », c'est ce qu'on a devant soi. Le fichier
-// ouvert dans la fenêtre au premier plan, la page de Nashi Web, sinon ce
+// ouvert dans la fenêtre au premier plan, sinon ce
 // qu'on vient de télécharger ou de copier. On agit dessus avec un verbe :
 // « compresse ça », « envoie ça à lea@exemple.fr », « range ça dans
 // Documents », « renomme ça en budget ». Taper « ça » montre ce que c'est et

@@ -671,30 +671,6 @@
    "raw": true
   },
   {
-   "kind": "web.back",
-   "pattern": "(?:(?:retourne|retour|reviens|va)(?: +a)?(?: +la)? +)?page +(?:precedente|d'avant)(?: +(?:de|sur|pour) +(?P<value>.+))?",
-   "raw": true
-  },
-  {
-   "kind": "web.forward",
-   "pattern": "(?:(?:va|avance)(?: +a)?(?: +la)? +)?page +suivante(?: +(?:de|sur|pour) +(?P<value>.+))?",
-   "raw": true
-  },
-  {
-   "kind": "web.reload",
-   "pattern": "(?:actualise[rz]?|recharge[rz]?|rafraichi[rs]?)(?: +(?:(?:la|cette|ma) +page|(?P<value>.+)))?",
-   "raw": true
-  },
-  {
-   "kind": "web.close",
-   "pattern": "ferme[rz]? +(?:la|cette) +page(?: +(?P<value>.+))?",
-   "raw": true
-  },
-  {
-   "kind": "web.list",
-   "pattern": "(?:(?:montre|affiche|liste)[rz]? +(?:moi +)?(?:mes +|les +)?pages(?: +web)?|quelles pages(?: web)? sont ouvertes)"
-  },
-  {
    "kind": "terminal.open",
    "pattern": "{open} +(?:{the} +)?(?:dossier +|repertoire +)?(?P<value>.+?) +(?:dans|avec|sous) +(?:(?:le|mon|un|nashi) +)?(?:terminal|console|shell)",
    "raw": true

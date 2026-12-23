@@ -118,6 +118,8 @@ private:
         QString id;
         QString name;
         QList<qint64> pids;
+        // Les titres de ses fenêtres
+        QStringList titles;
     };
     QList<RunningApp> runningApps() const;
     QList<RunningApp> appsToClose(const QString &keep) const;

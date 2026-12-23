@@ -4,59 +4,59 @@
 <context>
     <name>AurBackend</name>
     <message>
-        <location filename="../aurbackend.cpp" line="121"/>
-        <location filename="../aurbackend.cpp" line="207"/>
+        <location filename="../aurbackend.cpp" line="122"/>
+        <location filename="../aurbackend.cpp" line="214"/>
         <source>L’AUR ne répond pas.</source>
         <translation>The AUR isn’t answering.</translation>
     </message>
     <message>
-        <location filename="../aurbackend.cpp" line="167"/>
-        <location filename="../aurbackend.cpp" line="205"/>
-        <location filename="../aurbackend.cpp" line="378"/>
-        <location filename="../aurbackend.cpp" line="397"/>
-        <location filename="../aurbackend.cpp" line="410"/>
-        <location filename="../aurbackend.cpp" line="429"/>
-        <location filename="../aurbackend.cpp" line="472"/>
+        <location filename="../aurbackend.cpp" line="174"/>
+        <location filename="../aurbackend.cpp" line="212"/>
+        <location filename="../aurbackend.cpp" line="385"/>
+        <location filename="../aurbackend.cpp" line="404"/>
+        <location filename="../aurbackend.cpp" line="417"/>
+        <location filename="../aurbackend.cpp" line="436"/>
+        <location filename="../aurbackend.cpp" line="479"/>
         <source>Arrêté.</source>
         <translation>Stopped.</translation>
     </message>
     <message>
-        <location filename="../aurbackend.cpp" line="186"/>
+        <location filename="../aurbackend.cpp" line="193"/>
         <source>Nom de paquet refusé : %1</source>
         <translation>Package name refused: %1</translation>
     </message>
     <message>
-        <location filename="../aurbackend.cpp" line="190"/>
+        <location filename="../aurbackend.cpp" line="197"/>
         <source>Il faut makepkg et pkexec pour installer depuis l’AUR.</source>
         <translation>Installing from the AUR needs makepkg and pkexec.</translation>
     </message>
     <message>
-        <location filename="../aurbackend.cpp" line="216"/>
+        <location filename="../aurbackend.cpp" line="223"/>
         <source>« %1 » n’est pas dans l’AUR.</source>
         <translation>“%1” isn’t in the AUR.</translation>
     </message>
     <message>
-        <location filename="../aurbackend.cpp" line="244"/>
+        <location filename="../aurbackend.cpp" line="251"/>
         <source>Une dépendance est introuvable : %1.</source>
         <translation>A dependency can’t be found: %1.</translation>
     </message>
     <message>
-        <location filename="../aurbackend.cpp" line="304"/>
+        <location filename="../aurbackend.cpp" line="311"/>
         <source>pacman ne peut pas vérifier les dépendances.</source>
         <translation>pacman can’t check the dependencies.</translation>
     </message>
     <message>
-        <location filename="../aurbackend.cpp" line="401"/>
+        <location filename="../aurbackend.cpp" line="408"/>
         <source>Impossible de télécharger la recette de %1.</source>
         <translation>Couldn’t download the recipe of %1.</translation>
     </message>
     <message>
-        <location filename="../aurbackend.cpp" line="412"/>
+        <location filename="../aurbackend.cpp" line="419"/>
         <source>La recette de %1 est illisible.</source>
         <translation>The recipe of %1 can’t be read.</translation>
     </message>
     <message>
-        <location filename="../aurbackend.cpp" line="445"/>
+        <location filename="../aurbackend.cpp" line="452"/>
         <source>makepkg n’a rien construit.</source>
         <translation>makepkg built nothing.</translation>
     </message>
@@ -433,38 +433,38 @@
         <translation>Code</translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="708"/>
-        <location filename="../store.cpp" line="729"/>
+        <location filename="../store.cpp" line="737"/>
+        <location filename="../store.cpp" line="758"/>
         <source>tout le système</source>
         <translation>the whole system</translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="709"/>
+        <location filename="../store.cpp" line="738"/>
         <source>paquet d’Arch, pas de bac à sable</source>
         <translation>Arch package, no sandbox</translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="730"/>
+        <location filename="../store.cpp" line="759"/>
         <source>paquet de l’AUR, pas de bac à sable</source>
         <translation>AUR package, no sandbox</translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="732"/>
+        <location filename="../store.cpp" line="761"/>
         <source>Vient de l’AUR : écrit par la communauté, pas vérifié par Arch.</source>
         <translation>From the AUR: written by the community, not checked by Arch.</translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="735"/>
+        <location filename="../store.cpp" line="764"/>
         <source>plus personne ne s’en occupe</source>
         <translation>nobody looks after it any more</translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="737"/>
+        <location filename="../store.cpp" line="766"/>
         <source>signalé périmé</source>
         <translation>flagged out of date</translation>
     </message>
     <message numerus="yes">
-        <location filename="../store.cpp" line="739"/>
+        <location filename="../store.cpp" line="768"/>
         <source>%n vote(s)</source>
         <translation>
             <numerusform>%n vote</numerusform>
@@ -472,7 +472,7 @@
         </translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="745"/>
+        <location filename="../store.cpp" line="774"/>
         <source>La recette n’a pas pu être lue.</source>
         <translation>The recipe couldn’t be read.</translation>
     </message>

@@ -841,31 +841,6 @@
   "web.open": [
    "ouvre le site {value}"
   ],
-  "web.back": [
-   "page précédente",
-   "retourne à la page précédente"
-  ],
-  "web.forward": [
-   "page suivante",
-   "va à la page suivante",
-   "avance d'une page"
-  ],
-  "web.reload": [
-   "recharge la page",
-   "actualise la page",
-   "rafraîchis la page",
-   "recharge"
-  ],
-  "web.close": [
-   "ferme la page",
-   "ferme cette page"
-  ],
-  "web.list": [
-   "mes pages",
-   "montre mes pages",
-   "quelles pages sont ouvertes",
-   "liste les pages web"
-  ],
   "terminal.open": [
    "ouvre {value} dans le terminal",
    "ouvre le terminal dans {value}",

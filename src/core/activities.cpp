@@ -4,10 +4,6 @@
 #include "intentengine.h"
 #include "language.h"
 
-#include <QDBusArgument>
-#include <QDBusConnection>
-#include <QDBusMessage>
-#include <QDBusPendingCall>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -35,7 +31,6 @@ constexpr int QuietSeconds = 20;
 // Les fenêtres bougent par vagues : on garde une fois le calme revenu
 constexpr int KeepDelay = 4000;
 
-const QString Web = u"org.nashi.Web"_s;
 const QString Terminal = u"org.nashi.Terminal"_s;
 
 QVariantMap row(const QString &title, const QString &subtitle, const QString &kind = {},
@@ -90,11 +85,6 @@ Activities::Process readProcess(qint64 pid)
     return process;
 }
 
-QDBusMessage webCall(const QString &method)
-{
-    return QDBusMessage::createMethodCall(u"org.nashi.Web"_s, u"/org/nashi/Web"_s, u"org.nashi.Web"_s, method);
-}
-
 // Seules les apps Nashi sont relancées avec leur ligne de commande
 QString nashiProgram(const QString &program)
 {
@@ -128,8 +118,6 @@ QJsonObject toJson(const Activities::Item &item)
     }
     if (!item.url.isEmpty())
         object.insert(u"url"_s, item.url);
-    if (item.scroll > 0)
-        object.insert(u"scroll"_s, item.scroll);
     if (item.rect.isValid())
         object.insert(u"place"_s, QJsonArray { item.rect.x(), item.rect.y(), item.rect.width(), item.rect.height() });
     if (item.maximized)
@@ -154,7 +142,6 @@ Activities::Item itemFrom(const QJsonObject &object)
     for (const QJsonValue &argument : object.value(u"arguments"_s).toArray())
         item.arguments.append(argument.toString());
     item.url = object.value(u"url"_s).toString();
-    item.scroll = object.value(u"scroll"_s).toInt();
     const QJsonArray place = object.value(u"place"_s).toArray();
     if (place.size() == 4)
         item.rect = QRect(place.at(0).toInt(), place.at(1).toInt(), place.at(2).toInt(), place.at(3).toInt());
@@ -197,30 +184,8 @@ Activities::Activities(const QString &path, const Sources &sources, QObject *par
         m_sources.windows = [] { return QVariantList(); };
     if (!m_sources.process)
         m_sources.process = readProcess;
-    if (!m_sources.pages) {
-        m_sources.pages = [] {
-            QDBusMessage call = webCall(u"Pages"_s);
-            // Sans nashi-web, il n'y a pas de page : on ne le lance pas pour ça
-            call.setAutoStartService(false);
-            const QDBusMessage reply = QDBusConnection::sessionBus().call(call, QDBus::Block, 2000);
-            QVariantList pages;
-            if (reply.type() != QDBusMessage::ReplyMessage || reply.arguments().isEmpty())
-                return pages;
-            const auto list = qdbus_cast<QVariantList>(reply.arguments().first().value<QDBusArgument>());
-            for (const QVariant &entry : list)
-                pages.append(qdbus_cast<QVariantMap>(entry.value<QDBusArgument>()));
-            return pages;
-        };
-    }
     if (!m_sources.openPage) {
-        m_sources.openPage = [](const QString &url, int scroll) {
-            QDBusMessage call = webCall(scroll > 0 ? u"OpenAt"_s : u"Open"_s);
-            call.setAutoStartService(true);
-            call << url;
-            if (scroll > 0)
-                call << scroll;
-            QDBusConnection::sessionBus().asyncCall(call, 5000);
-        };
+        m_sources.openPage = [](const QString &url) { QProcess::startDetached(u"xdg-open"_s, { url }); };
     }
     if (!m_sources.launchApp)
         m_sources.launchApp = [](const QString &) {};
@@ -283,7 +248,7 @@ QList<Activities::Item> Activities::snapshot() const
         if (app.isEmpty())
             app = window.value(u"resourceClass"_s).toString();
         // Le bureau lui-même n'est jamais une fenêtre d'activité
-        if (app.isEmpty() || app == Web || app.startsWith("nashi-desktop"_L1) || app == "org.nashi.desktop"_L1)
+        if (app.isEmpty() || app.startsWith("nashi-desktop"_L1) || app == "org.nashi.desktop"_L1)
             continue;
         Item item { u"app"_s, app, window.value(u"title"_s).toString(), {}, {}, {} };
         setPlace(&item, window);
@@ -308,26 +273,6 @@ QList<Activities::Item> Activities::snapshot() const
         }
         items.append(item);
     }
-    // Les fenêtres de Nashi Web, pour la place de chaque page (par son titre)
-    QList<QVariantMap> webWindows;
-    for (const QVariant &entry : m_sources.windows()) {
-        if (appOf(entry.toMap()) == Web)
-            webWindows.append(entry.toMap());
-    }
-    for (const QVariant &entry : m_sources.pages()) {
-        const QVariantMap page = entry.toMap();
-        const QString url = page.value(u"url"_s).toString();
-        if (url.isEmpty() || url.startsWith("about:"_L1))
-            continue;
-        Item item { u"web"_s, Web, page.value(u"title"_s).toString(), {}, {}, url, page.value(u"scroll"_s).toInt() };
-        for (qsizetype i = 0; i < webWindows.size(); ++i) {
-            if (webWindows.at(i).value(u"title"_s).toString() == item.title) {
-                setPlace(&item, webWindows.takeAt(i));
-                break;
-            }
-        }
-        items.append(item);
-    }
     return items;
 }
 
@@ -342,15 +287,6 @@ Activities::Item Activities::itemFor(const QString &internalId) const
             app = window.value(u"resourceClass"_s).toString();
         if (app.isEmpty() || app.startsWith("nashi-desktop"_L1) || app == "org.nashi.desktop"_L1)
             return {};
-        // Nashi Web : la page au premier plan
-        if (app == Web) {
-            for (const QVariant &candidate : m_sources.pages()) {
-                const QVariantMap page = candidate.toMap();
-                if (page.value(u"active"_s).toBool())
-                    return { u"web"_s, Web, page.value(u"title"_s).toString(), {}, {}, page.value(u"url"_s).toString() };
-            }
-            return {};
-        }
         Item item { u"app"_s, app, window.value(u"title"_s).toString(), {}, {}, {} };
         if (app.startsWith("org.nashi."_L1)) {
             const Process process = m_sources.process(window.value(u"pid"_s).toLongLong());
@@ -434,14 +370,14 @@ void Activities::placeArrivals()
         if (id.isEmpty() || m_known.contains(id))
             continue;
         const QString app = appOf(window);
-        // La même app ; une app Nashi avec les mêmes fichiers, une page avec
-        // le même titre si possible, sinon la première de cette app
+        // La même app ; une app Nashi avec les mêmes fichiers si possible,
+        // sinon la première de cette app
         qsizetype chosen = -1;
         for (qsizetype i = 0; i < m_toPlace.size(); ++i) {
             const Item &item = m_toPlace.at(i);
             if (item.app != app)
                 continue;
-            bool same = item.kind == "web"_L1 && item.title == window.value(u"title"_s).toString();
+            bool same = false;
             if (!item.program.isEmpty()) {
                 const Process process = m_sources.process(window.value(u"pid"_s).toLongLong());
                 same = process.argv.mid(1) == item.arguments;
@@ -455,7 +391,6 @@ void Activities::placeArrivals()
         }
         if (chosen < 0)
             continue;
-        // Une page encore sans titre attendra le sien, si une autre page l'attend
         m_known.insert(id);
         Item place = m_toPlace.takeAt(chosen);
         // Un écran débranché depuis : la fenêtre reste où elle arrive
@@ -534,7 +469,7 @@ void Activities::expect(const QList<Item> &items)
 void Activities::bringBack(const Item &item)
 {
     if (item.kind == "web"_L1) {
-        m_sources.openPage(item.url, item.scroll);
+        m_sources.openPage(item.url);
         return;
     }
     const QString program = item.program.isEmpty() ? QString() : nashiProgram(item.program);
@@ -564,40 +499,24 @@ Activities::Sleep Activities::hibernate(const QString &internalId, QString *key)
     }
     const QString title = window.value(u"title"_s).toString();
     Item item;
-    if (app == Web) {
-        // Une fenêtre par page : la sienne, par son titre
-        for (const QVariant &entry : m_sources.pages()) {
-            const QVariantMap page = entry.toMap();
-            if (page.value(u"title"_s).toString() != title)
-                continue;
-            const QString url = page.value(u"url"_s).toString();
-            if (url.isEmpty() || url.startsWith("about:"_L1))
-                return Sleep::Incompatible;
-            item = { u"web"_s, Web, title, {}, {}, url, page.value(u"scroll"_s).toInt() };
-            break;
-        }
-        if (item.kind.isEmpty())
-            return Sleep::Incompatible;
-    } else {
-        // Seules les apps Nashi reviennent où elles en étaient, et seulement
-        // si ce processus ne montre que cette fenêtre
-        if (!app.startsWith("org.nashi."_L1))
-            return Sleep::Incompatible;
-        const qint64 pid = window.value(u"pid"_s).toLongLong();
-        int shown = 0;
-        for (const QVariant &entry : windows)
-            shown += entry.toMap().value(u"pid"_s).toLongLong() == pid ? 1 : 0;
-        if (pid <= 0 || shown > 1)
-            return Sleep::Incompatible;
-        const Process process = m_sources.process(pid);
-        if (process.argv.isEmpty() || nashiProgram(process.argv.first()).isEmpty())
-            return Sleep::Incompatible;
-        if (app == Terminal && process.busy)
-            return Sleep::Busy;
-        item = { u"app"_s, app, title, process.argv.first(), process.argv.mid(1) };
-        if (app == Terminal && !process.childDirectory.isEmpty())
-            item.arguments = { u"--workdir"_s, process.childDirectory };
-    }
+    // Seules les apps Nashi reviennent où elles en étaient, et seulement
+    // si ce processus ne montre que cette fenêtre
+    if (!app.startsWith("org.nashi."_L1))
+        return Sleep::Incompatible;
+    const qint64 pid = window.value(u"pid"_s).toLongLong();
+    int shown = 0;
+    for (const QVariant &entry : windows)
+        shown += entry.toMap().value(u"pid"_s).toLongLong() == pid ? 1 : 0;
+    if (pid <= 0 || shown > 1)
+        return Sleep::Incompatible;
+    const Process process = m_sources.process(pid);
+    if (process.argv.isEmpty() || nashiProgram(process.argv.first()).isEmpty())
+        return Sleep::Incompatible;
+    if (app == Terminal && process.busy)
+        return Sleep::Busy;
+    item = { u"app"_s, app, title, process.argv.first(), process.argv.mid(1) };
+    if (app == Terminal && !process.childDirectory.isEmpty())
+        item.arguments = { u"--workdir"_s, process.childDirectory };
     setPlace(&item, window);
     // Réveillée, elle revient sous les yeux
     item.minimized = false;

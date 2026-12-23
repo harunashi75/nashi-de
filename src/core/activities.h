@@ -17,7 +17,7 @@ namespace Core {
 
 // Les activités remplacent les espaces de travail. Une activité, c'est ce sur
 // quoi tu travailles : un nom et ce qui était ouvert (tes apps avec leurs
-// fichiers, les pages de Nashi Web, les autres apps). On la commence, on la
+// fichiers, les autres apps). On la commence, on la
 // range (ses fenêtres se ferment, elle est gardée telle quelle), on la
 // reprend (tout revient).
 //
@@ -48,8 +48,7 @@ public:
         QString title;
         QString program;       // une app Nashi : relancée avec ses arguments
         QStringList arguments;
-        QString url;           // une page de Nashi Web
-        int scroll = 0;        // … et jusqu'où on l'avait descendue
+        QString url;           // une page gardée par une ancienne version
         // Sa place : position et taille (cadre compris), agrandie, réduite
         QRect rect;
         bool maximized = false;
@@ -89,9 +88,7 @@ public:
         // Les fenêtres : { internalId, desktopFileName, resourceClass, title, pid }
         std::function<QVariantList()> windows;
         std::function<Process(qint64 pid)> process;
-        // Les pages de Nashi Web : { title, url }
-        std::function<QVariantList()> pages;
-        std::function<void(const QString &url, int scroll)> openPage;
+        std::function<void(const QString &url)> openPage;
         std::function<void(const QString &desktopId)> launchApp;
         std::function<bool(const QString &program, const QStringList &arguments)> run;
         std::function<void(const QString &internalId)> closeWindow;

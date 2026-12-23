@@ -5,8 +5,8 @@
 #include <QStringList>
 #include <QUrl>
 
-// Ce que Nashi Web sait des adresses et des noms de sites, sans moteur Web :
-// testé dans tests/tst_web.cpp. Nashi Core s'en sert aussi (« ouvre YouTube »).
+// Adresses, noms de sites et moteurs de recherche, sans moteur Web : testé
+// dans tests/tst_web.cpp. Nashi Core s'en sert (« ouvre YouTube »).
 namespace WebLogic {
 
 // Les moteurs de recherche proposés ; « url » a un « %1 » pour la recherche
@@ -19,14 +19,10 @@ struct SearchEngine
 };
 QList<SearchEngine> searchEngines();
 
-// Les réglages de Nashi Web (Réglages › Web), gardés dans
-// ~/.config/Nashi/NashiWeb.conf : lus par Nashi Web, par la ligne et par Nashi
-// Core. Un identifiant inconnu rend le défaut.
+// Le moteur de recherche de la ligne (Réglages › Web), gardé dans
+// ~/.config/Nashi/NashiWeb.conf. Un identifiant inconnu rend le défaut.
 QString searchEngine();
 void setSearchEngine(const QString &id);
-// Garder cookies et connexions d'une fois sur l'autre (oui par défaut)
-bool keepLogins();
-void setKeepLogins(bool keep);
 
 // Les sites que tout le monde nomme : « youtube » → https://www.youtube.com
 QUrl knownSite(const QString &name);
@@ -48,8 +44,5 @@ bool isOpenable(const QUrl &url);
 
 // Nom lisible d'une adresse : « www.youtube.com » → « youtube.com »
 QString hostName(const QUrl &url);
-
-// Une page correspond à ce qu'on a dit (« youtube »), par titre ou adresse
-bool pageMatches(const QString &title, const QUrl &url, const QString &wanted);
 
 }

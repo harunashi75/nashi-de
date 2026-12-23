@@ -1181,105 +1181,105 @@
 <context>
     <name>Core::Activities</name>
     <message>
-        <location filename="../src/core/activities.cpp" line="114"/>
+        <location filename="../src/core/activities.cpp" line="104"/>
         <source>aujourd’hui à %1</source>
         <translation>today at %1</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="116"/>
+        <location filename="../src/core/activities.cpp" line="106"/>
         <source>hier</source>
         <translation>yesterday</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="117"/>
-        <location filename="../src/core/activities.cpp" line="974"/>
+        <location filename="../src/core/activities.cpp" line="107"/>
+        <location filename="../src/core/activities.cpp" line="893"/>
         <source>d MMMM</source>
         <translation>MMMM d</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="974"/>
+        <location filename="../src/core/activities.cpp" line="893"/>
         <source>Activité du %1</source>
         <translation>Activity of %1</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="737"/>
+        <location filename="../src/core/activities.cpp" line="656"/>
         <source>Activité « %1 ». Ce que tu ouvres maintenant en fait partie.</source>
         <translation>Activity “%1”. What you open now is part of it.</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="744"/>
-        <location filename="../src/core/activities.cpp" line="811"/>
+        <location filename="../src/core/activities.cpp" line="663"/>
+        <location filename="../src/core/activities.cpp" line="730"/>
         <source>Je ne connais pas d’activité « %1 ».</source>
         <translation>I don’t know an activity called “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="747"/>
+        <location filename="../src/core/activities.cpp" line="666"/>
         <source>Tu es déjà dans « %1 ».</source>
         <translation>You’re already in “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="763"/>
+        <location filename="../src/core/activities.cpp" line="682"/>
         <source>Je reprends « %1 ». Elle est encore vide.</source>
         <translation>Resuming “%1”. It’s still empty.</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="764"/>
+        <location filename="../src/core/activities.cpp" line="683"/>
         <source>Je reprends « %1 ».</source>
         <translation>Resuming “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="772"/>
+        <location filename="../src/core/activities.cpp" line="691"/>
         <source>Tu n’es dans aucune activité. Dis « nouvelle activité » pour en commencer une.</source>
         <translation>You’re not in an activity. Say “new activity” to start one.</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="781"/>
+        <location filename="../src/core/activities.cpp" line="700"/>
         <source>« %1 » est rangée. Tu la reprendras telle quelle.</source>
         <translation>“%1” is put away. You’ll get it back just as it was.</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="788"/>
-        <location filename="../src/core/activities.cpp" line="795"/>
+        <location filename="../src/core/activities.cpp" line="707"/>
+        <location filename="../src/core/activities.cpp" line="714"/>
         <source>Tu n’es dans aucune activité.</source>
         <translation>You’re not in an activity.</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="790"/>
+        <location filename="../src/core/activities.cpp" line="709"/>
         <source>Quel nouveau nom ?</source>
         <translation>What new name?</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="792"/>
+        <location filename="../src/core/activities.cpp" line="711"/>
         <source>Une activité s’appelle déjà « %1 ».</source>
         <translation>An activity is already called “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="804"/>
+        <location filename="../src/core/activities.cpp" line="723"/>
         <source>« %1 » s’appelle maintenant « %2 ».</source>
         <translation>“%1” is now called “%2”.</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="812"/>
+        <location filename="../src/core/activities.cpp" line="731"/>
         <source>Plusieurs activités commencent par « %1 ».</source>
         <translation>Several activities start with “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="824"/>
+        <location filename="../src/core/activities.cpp" line="743"/>
         <source>J’ai oublié « %1 ». Ses fenêtres restent ouvertes.</source>
         <translation>I forgot “%1”. Its windows stay open.</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="850"/>
+        <location filename="../src/core/activities.cpp" line="769"/>
         <source>En cours</source>
         <translation>Current</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="852"/>
+        <location filename="../src/core/activities.cpp" line="771"/>
         <source>vide</source>
         <translation>empty</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/core/activities.cpp" line="852"/>
+        <location filename="../src/core/activities.cpp" line="771"/>
         <source>%n fenêtre(s)</source>
         <translation>
             <numerusform>%n window</numerusform>
@@ -1287,100 +1287,100 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="853"/>
+        <location filename="../src/core/activities.cpp" line="772"/>
         <source>%1 · %2</source>
         <translation>%1 · %2</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="859"/>
-        <location filename="../src/core/activities.cpp" line="888"/>
+        <location filename="../src/core/activities.cpp" line="778"/>
+        <location filename="../src/core/activities.cpp" line="807"/>
         <source>Ranger « %1 »</source>
         <translation>Put away “%1”</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="859"/>
-        <location filename="../src/core/activities.cpp" line="888"/>
+        <location filename="../src/core/activities.cpp" line="778"/>
+        <location filename="../src/core/activities.cpp" line="807"/>
         <source>Ses fenêtres se ferment ; tout reviendra</source>
         <translation>Its windows close; everything will come back</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="867"/>
+        <location filename="../src/core/activities.cpp" line="786"/>
         <source>Aucune activité</source>
         <translation>No activities</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="867"/>
+        <location filename="../src/core/activities.cpp" line="786"/>
         <source>Dis « nouvelle activité Lecture » pour en commencer une</source>
         <translation>Say “new activity Reading” to start one</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="873"/>
-        <location filename="../src/core/activities.cpp" line="879"/>
-        <location filename="../src/core/activities.cpp" line="915"/>
+        <location filename="../src/core/activities.cpp" line="792"/>
+        <location filename="../src/core/activities.cpp" line="798"/>
+        <location filename="../src/core/activities.cpp" line="834"/>
         <source>Reprendre « %1 »</source>
         <translation>Resume “%1”</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="874"/>
+        <location filename="../src/core/activities.cpp" line="793"/>
         <source>Commencer une activité</source>
         <translation>Start an activity</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="874"/>
-        <location filename="../src/core/activities.cpp" line="881"/>
+        <location filename="../src/core/activities.cpp" line="793"/>
+        <location filename="../src/core/activities.cpp" line="800"/>
         <source>Commencer « %1 »</source>
         <translation>Start “%1”</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="875"/>
+        <location filename="../src/core/activities.cpp" line="794"/>
         <source>Ce que tu ouvres en fera partie</source>
         <translation>What you open will be part of it</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="881"/>
+        <location filename="../src/core/activities.cpp" line="800"/>
         <source>Cette activité n’existe pas encore</source>
         <translation>This activity doesn’t exist yet</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="887"/>
-        <location filename="../src/core/activities.cpp" line="892"/>
+        <location filename="../src/core/activities.cpp" line="806"/>
+        <location filename="../src/core/activities.cpp" line="811"/>
         <source>Aucune activité en cours</source>
         <translation>No current activity</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="887"/>
+        <location filename="../src/core/activities.cpp" line="806"/>
         <source>Dis « nouvelle activité » pour en commencer une</source>
         <translation>Say “new activity” to start one</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="892"/>
-        <location filename="../src/core/activities.cpp" line="893"/>
-        <location filename="../src/core/activities.cpp" line="924"/>
+        <location filename="../src/core/activities.cpp" line="811"/>
+        <location filename="../src/core/activities.cpp" line="812"/>
+        <location filename="../src/core/activities.cpp" line="843"/>
         <source>Activités</source>
         <translation>Activities</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="893"/>
+        <location filename="../src/core/activities.cpp" line="812"/>
         <source>Renommer « %1 » en « %2 »</source>
         <translation>Rename “%1” to “%2”</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="898"/>
+        <location filename="../src/core/activities.cpp" line="817"/>
         <source>Oublier « %1 »</source>
         <translation>Forget “%1”</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="898"/>
+        <location filename="../src/core/activities.cpp" line="817"/>
         <source>Ses fenêtres restent ouvertes</source>
         <translation>Its windows stay open</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="915"/>
+        <location filename="../src/core/activities.cpp" line="834"/>
         <source>Activité</source>
         <translation>Activity</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="928"/>
+        <location filename="../src/core/activities.cpp" line="847"/>
         <source>Oublier l’activité « %1 » ?</source>
         <translation>Forget the activity “%1”?</translation>
     </message>
@@ -1834,257 +1834,253 @@
         <translation>Search the web for “%1”</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="126"/>
         <source>Revenir à la page précédente</source>
-        <translation>Go back a page</translation>
+        <translation type="vanished">Go back a page</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="127"/>
         <source>Aller à la page suivante</source>
-        <translation>Go forward a page</translation>
+        <translation type="vanished">Go forward a page</translation>
+    </message>
+    <message>
+        <source>Recharger la page</source>
+        <translation type="vanished">Reload the page</translation>
+    </message>
+    <message>
+        <source>Fermer la page</source>
+        <translation type="vanished">Close the page</translation>
     </message>
     <message>
         <location filename="../src/core/journaltexts.cpp" line="128"/>
-        <source>Recharger la page</source>
-        <translation>Reload the page</translation>
-    </message>
-    <message>
-        <location filename="../src/core/journaltexts.cpp" line="129"/>
-        <source>Fermer la page</source>
-        <translation>Close the page</translation>
-    </message>
-    <message>
-        <location filename="../src/core/journaltexts.cpp" line="132"/>
         <source>Noter « %1 »</source>
         <translation>Note “%1”</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="133"/>
+        <location filename="../src/core/journaltexts.cpp" line="129"/>
         <source>Effacer une note</source>
         <translation>Delete a note</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="134"/>
+        <location filename="../src/core/journaltexts.cpp" line="130"/>
         <source>Ajouter « %1 » à l’agenda</source>
         <translation>Add “%1” to the calendar</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="135"/>
+        <location filename="../src/core/journaltexts.cpp" line="131"/>
         <source>Retirer un rendez-vous</source>
         <translation>Remove an event</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="136"/>
+        <location filename="../src/core/journaltexts.cpp" line="132"/>
         <source>Rappel : « %1 »</source>
         <translation>Reminder: “%1”</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="137"/>
+        <location filename="../src/core/journaltexts.cpp" line="133"/>
         <source>Annuler un rappel</source>
         <translation>Cancel a reminder</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="138"/>
+        <location filename="../src/core/journaltexts.cpp" line="134"/>
         <source>Retenir « %1 »</source>
         <translation>Remember “%1”</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="139"/>
+        <location filename="../src/core/journaltexts.cpp" line="135"/>
         <source>Oublier une période de la mémoire</source>
         <translation>Forget a period of the memory</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="140"/>
+        <location filename="../src/core/journaltexts.cpp" line="136"/>
         <source>Mettre la mémoire en pause</source>
         <translation>Pause the memory</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="141"/>
+        <location filename="../src/core/journaltexts.cpp" line="137"/>
         <source>Reprendre la mémoire</source>
         <translation>Resume the memory</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="144"/>
+        <location filename="../src/core/journaltexts.cpp" line="140"/>
         <source>Commencer l’activité « %1 »</source>
         <translation>Start the “%1” activity</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="145"/>
+        <location filename="../src/core/journaltexts.cpp" line="141"/>
         <source>Reprendre l’activité « %1 »</source>
         <translation>Resume the “%1” activity</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="146"/>
+        <location filename="../src/core/journaltexts.cpp" line="142"/>
         <source>Quitter l’activité</source>
         <translation>Leave the activity</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="147"/>
+        <location filename="../src/core/journaltexts.cpp" line="143"/>
         <source>Renommer l’activité en « %1 »</source>
         <translation>Rename the activity to “%1”</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="148"/>
+        <location filename="../src/core/journaltexts.cpp" line="144"/>
         <source>Oublier l’activité « %1 »</source>
         <translation>Forget the “%1” activity</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="151"/>
+        <location filename="../src/core/journaltexts.cpp" line="147"/>
         <source>Créer une page</source>
         <translation>Create a page</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="152"/>
+        <location filename="../src/core/journaltexts.cpp" line="148"/>
         <source>Créer un tableau</source>
         <translation>Create a table</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="153"/>
+        <location filename="../src/core/journaltexts.cpp" line="149"/>
         <source>Trier le tableau</source>
         <translation>Sort the table</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="154"/>
+        <location filename="../src/core/journaltexts.cpp" line="150"/>
         <source>Ajouter une colonne au tableau</source>
         <translation>Add a column to the table</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="155"/>
+        <location filename="../src/core/journaltexts.cpp" line="151"/>
         <source>Exporter le tableau</source>
         <translation>Export the table</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="156"/>
+        <location filename="../src/core/journaltexts.cpp" line="152"/>
         <source>Défaire dans le tableau</source>
         <translation>Undo in the table</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="159"/>
+        <location filename="../src/core/journaltexts.cpp" line="155"/>
         <source>Activer Nashi Spatial</source>
         <translation>Turn Nashi Spatial on</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="160"/>
+        <location filename="../src/core/journaltexts.cpp" line="156"/>
         <source>Arrêter Nashi Spatial</source>
         <translation>Turn Nashi Spatial off</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="161"/>
+        <location filename="../src/core/journaltexts.cpp" line="157"/>
         <source>Mettre une fenêtre au premier plan</source>
         <translation>Bring a window to the front</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="162"/>
+        <location filename="../src/core/journaltexts.cpp" line="158"/>
         <source>Placer une fenêtre à gauche</source>
         <translation>Move a window to the left</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="163"/>
+        <location filename="../src/core/journaltexts.cpp" line="159"/>
         <source>Placer une fenêtre à droite</source>
         <translation>Move a window to the right</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="164"/>
+        <location filename="../src/core/journaltexts.cpp" line="160"/>
         <source>Agrandir une fenêtre</source>
         <translation>Make a window larger</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="165"/>
+        <location filename="../src/core/journaltexts.cpp" line="161"/>
         <source>Réduire une fenêtre</source>
         <translation>Make a window smaller</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="166"/>
+        <location filename="../src/core/journaltexts.cpp" line="162"/>
         <source>Fixer une fenêtre</source>
         <translation>Pin a window</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="167"/>
+        <location filename="../src/core/journaltexts.cpp" line="163"/>
         <source>Libérer une fenêtre</source>
         <translation>Unpin a window</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="168"/>
+        <location filename="../src/core/journaltexts.cpp" line="164"/>
         <source>Mettre une fenêtre en hibernation</source>
         <translation>Put a window into hibernation</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="169"/>
+        <location filename="../src/core/journaltexts.cpp" line="165"/>
         <source>Endormir une fenêtre</source>
         <translation>Put a window to sleep</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="170"/>
+        <location filename="../src/core/journaltexts.cpp" line="166"/>
         <source>Réveiller une fenêtre</source>
         <translation>Wake a window</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="171"/>
+        <location filename="../src/core/journaltexts.cpp" line="167"/>
         <source>Placer deux fenêtres côte à côte</source>
         <translation>Put two windows side by side</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="172"/>
+        <location filename="../src/core/journaltexts.cpp" line="168"/>
         <source>Préparer l’espace de travail</source>
         <translation>Prepare the workspace</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="218"/>
+        <location filename="../src/core/journaltexts.cpp" line="214"/>
         <source>Airi</source>
         <translation>Airi</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="220"/>
+        <location filename="../src/core/journaltexts.cpp" line="216"/>
         <source>Core</source>
         <translation>Core</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="222"/>
+        <location filename="../src/core/journaltexts.cpp" line="218"/>
         <source>un programme</source>
         <translation>a program</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="230"/>
+        <location filename="../src/core/journaltexts.cpp" line="226"/>
         <source>tu l’avais demandé</source>
         <translation>you asked for it</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="231"/>
+        <location filename="../src/core/journaltexts.cpp" line="227"/>
         <source>rien de sensible : sans te demander</source>
         <translation>nothing sensitive: without asking you</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="232"/>
+        <location filename="../src/core/journaltexts.cpp" line="228"/>
         <source>tu l’avais autorisé pour toujours</source>
         <translation>you had allowed it for good</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="233"/>
+        <location filename="../src/core/journaltexts.cpp" line="229"/>
         <source>tu l’as autorisé pour toujours</source>
         <translation>you allowed it for good</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="234"/>
+        <location filename="../src/core/journaltexts.cpp" line="230"/>
         <source>tu l’as autorisé</source>
         <translation>you allowed it</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="235"/>
+        <location filename="../src/core/journaltexts.cpp" line="231"/>
         <source>je ne sais pas qui la faisait</source>
         <translation>I don’t know who was asking</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="236"/>
+        <location filename="../src/core/journaltexts.cpp" line="232"/>
         <source>tu n’avais rien autorisé</source>
         <translation>you had not allowed it</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="252"/>
+        <location filename="../src/core/journaltexts.cpp" line="248"/>
         <source>a refusé une demande d’un programme inconnu : %1</source>
         <translation>refused a request from an unknown program: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="253"/>
+        <location filename="../src/core/journaltexts.cpp" line="249"/>
         <source>a refusé à « %1 » : %2</source>
         <translation>refused “%1”: %2</translation>
     </message>
@@ -2344,174 +2340,173 @@
 <context>
     <name>Core::Objects</name>
     <message>
-        <location filename="../src/core/objects.cpp" line="98"/>
         <source>ouvert dans Nashi Web</source>
-        <translation>open in Nashi Web</translation>
+        <translation type="vanished">open in Nashi Web</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="102"/>
+        <location filename="../src/core/objects.cpp" line="96"/>
         <source>ouvert dans %1</source>
         <translation>open in %1</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="120"/>
+        <location filename="../src/core/objects.cpp" line="114"/>
         <source>téléchargé</source>
         <translation>downloaded</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="125"/>
+        <location filename="../src/core/objects.cpp" line="119"/>
         <source>copié</source>
         <translation>copied</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="237"/>
+        <location filename="../src/core/objects.cpp" line="231"/>
         <source>Rien sous la main</source>
         <translation>Nothing at hand</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="237"/>
+        <location filename="../src/core/objects.cpp" line="231"/>
         <source>Ouvre un fichier ou une page, ou copie quelque chose.</source>
         <translation>Open a file or a page, or copy something.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="254"/>
+        <location filename="../src/core/objects.cpp" line="248"/>
         <source>Renommer…</source>
         <translation>Rename…</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="254"/>
+        <location filename="../src/core/objects.cpp" line="248"/>
         <source>renomme ça en …</source>
         <translation>rename this to …</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="254"/>
-        <location filename="../src/core/objects.cpp" line="266"/>
+        <location filename="../src/core/objects.cpp" line="248"/>
+        <location filename="../src/core/objects.cpp" line="260"/>
         <source>renomme ça en </source>
         <translation>rename this to </translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="256"/>
+        <location filename="../src/core/objects.cpp" line="250"/>
         <source>Ranger…</source>
         <translation>Move…</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="256"/>
+        <location filename="../src/core/objects.cpp" line="250"/>
         <source>range ça dans …</source>
         <translation>move this to …</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="256"/>
-        <location filename="../src/core/objects.cpp" line="269"/>
+        <location filename="../src/core/objects.cpp" line="250"/>
+        <location filename="../src/core/objects.cpp" line="263"/>
         <source>range ça dans </source>
         <translation>move this to </translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="266"/>
+        <location filename="../src/core/objects.cpp" line="260"/>
         <source>Renommer %1 en …</source>
         <translation>Rename %1 to …</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="269"/>
+        <location filename="../src/core/objects.cpp" line="263"/>
         <source>Ranger %1 dans …</source>
         <translation>Move %1 to …</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="272"/>
+        <location filename="../src/core/objects.cpp" line="266"/>
         <source>Je ne trouve pas le dossier « %1 »</source>
         <translation>I can’t find the folder “%1”</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="273"/>
+        <location filename="../src/core/objects.cpp" line="267"/>
         <source>Ranger %1 dans %2</source>
         <translation>Move %1 to %2</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="277"/>
+        <location filename="../src/core/objects.cpp" line="271"/>
         <source>Renommer %1 en %2</source>
         <translation>Rename %1 to %2</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="280"/>
+        <location filename="../src/core/objects.cpp" line="274"/>
         <source>Envoyer %1 à %2</source>
         <translation>Send %1 to %2</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="288"/>
+        <location filename="../src/core/objects.cpp" line="282"/>
         <source>Compresser %1</source>
         <translation>Compress %1</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="290"/>
+        <location filename="../src/core/objects.cpp" line="284"/>
         <source>Envoyer %1</source>
         <translation>Send %1</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="292"/>
+        <location filename="../src/core/objects.cpp" line="286"/>
         <source>Imprimer %1</source>
         <translation>Print %1</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="294"/>
+        <location filename="../src/core/objects.cpp" line="288"/>
         <source>Copier l’adresse</source>
         <translation>Copy the address</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="294"/>
+        <location filename="../src/core/objects.cpp" line="288"/>
         <source>Copier le chemin</source>
         <translation>Copy the path</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="296"/>
+        <location filename="../src/core/objects.cpp" line="290"/>
         <source>Montrer dans son dossier</source>
         <translation>Show in its folder</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="298"/>
+        <location filename="../src/core/objects.cpp" line="292"/>
         <source>En faire une note</source>
         <translation>Make it a note</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="300"/>
+        <location filename="../src/core/objects.cpp" line="294"/>
         <source>Mettre %1 à la corbeille</source>
         <translation>Move %1 to the trash</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="302"/>
+        <location filename="../src/core/objects.cpp" line="296"/>
         <source>Chercher %1 sur le Web</source>
         <translation>Search the web for %1</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="310"/>
+        <location filename="../src/core/objects.cpp" line="304"/>
         <source>Je ne sais pas imprimer %1</source>
         <translation>I can’t print %1</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="312"/>
+        <location filename="../src/core/objects.cpp" line="306"/>
         <source>Seuls les fichiers et les dossiers se compressent</source>
         <translation>Only files and folders can be compressed</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="314"/>
+        <location filename="../src/core/objects.cpp" line="308"/>
         <source>Je ne cherche que du texte</source>
         <translation>I only search for text</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="316"/>
+        <location filename="../src/core/objects.cpp" line="310"/>
         <source>Un dossier ne s’envoie pas tel quel : compresse-le d’abord</source>
         <translation>A folder can’t be sent as is: compress it first</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="317"/>
+        <location filename="../src/core/objects.cpp" line="311"/>
         <source>Ça ne s’applique pas à %1</source>
         <translation>That doesn’t apply to %1</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="339"/>
+        <location filename="../src/core/objects.cpp" line="333"/>
         <source>Je ne vois rien sous la main : ouvre un fichier ou une page, ou copie quelque chose.</source>
         <translation>I don’t see anything at hand: open a file or a page, or copy something.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="366"/>
+        <location filename="../src/core/objects.cpp" line="360"/>
         <source>Je ne sais pas faire ça.</source>
         <translation>I can’t do that.</translation>
     </message>
@@ -2520,192 +2515,192 @@
         <translation type="vanished">Nashi Archives won’t open.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="372"/>
+        <location filename="../src/core/objects.cpp" line="366"/>
         <source>Lieux ne s’ouvre pas.</source>
         <translation>Places does not open.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="373"/>
+        <location filename="../src/core/objects.cpp" line="367"/>
         <source>Je prépare l’archive de %1.</source>
         <translation>Preparing the archive of %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="389"/>
+        <location filename="../src/core/objects.cpp" line="383"/>
         <source>À quelle adresse ? Dis par exemple « envoie ça à lea@exemple.fr ».</source>
         <translation>To which address? Say for example “send this to lea@example.com”.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="393"/>
+        <location filename="../src/core/objects.cpp" line="387"/>
         <source>Aucun logiciel de courriel ne répond.</source>
         <translation>No email program is answering.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="394"/>
+        <location filename="../src/core/objects.cpp" line="388"/>
         <source>Le message est prêt.</source>
         <translation>The message is ready.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="394"/>
+        <location filename="../src/core/objects.cpp" line="388"/>
         <source>Le message pour %1 est prêt.</source>
         <translation>The message for %1 is ready.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="402"/>
+        <location filename="../src/core/objects.cpp" line="396"/>
         <source>L’impression ne part pas : aucune imprimante ?</source>
         <translation>Printing didn’t start: no printer?</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="403"/>
+        <location filename="../src/core/objects.cpp" line="397"/>
         <source>%1 part à l’imprimante.</source>
         <translation>%1 is on its way to the printer.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="409"/>
+        <location filename="../src/core/objects.cpp" line="403"/>
         <source>Je ne peux pas copier.</source>
         <translation>I can’t copy.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="416"/>
+        <location filename="../src/core/objects.cpp" line="410"/>
         <source>Adresse copiée.</source>
         <translation>Address copied.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="416"/>
+        <location filename="../src/core/objects.cpp" line="410"/>
         <source>Chemin copié.</source>
         <translation>Path copied.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="423"/>
+        <location filename="../src/core/objects.cpp" line="417"/>
         <source>Quel nouveau nom ? Dis par exemple « renomme ça en budget ».</source>
         <translation>What new name? Say for example “rename this to budget”.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="425"/>
+        <location filename="../src/core/objects.cpp" line="419"/>
         <source>« %1 » ne peut pas être un nom.</source>
         <translation>“%1” can’t be a name.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="429"/>
+        <location filename="../src/core/objects.cpp" line="423"/>
         <source>%1 s’appelle déjà ainsi.</source>
         <translation>%1 already has that name.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="431"/>
+        <location filename="../src/core/objects.cpp" line="425"/>
         <source>« %1 » existe déjà ici.</source>
         <translation>“%1” already exists here.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="433"/>
+        <location filename="../src/core/objects.cpp" line="427"/>
         <source>Je n’ai pas pu renommer %1.</source>
         <translation>I couldn’t rename %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="434"/>
+        <location filename="../src/core/objects.cpp" line="428"/>
         <source>%1 s’appelle maintenant %2.</source>
         <translation>%1 is now called %2.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="443"/>
+        <location filename="../src/core/objects.cpp" line="437"/>
         <source>Où ? Dis par exemple « range ça dans Documents ».</source>
         <translation>Where? Say for example “move this to Documents”.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="446"/>
+        <location filename="../src/core/objects.cpp" line="440"/>
         <source>Je ne trouve pas le dossier « %1 ».</source>
         <translation>I can’t find the folder “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="450"/>
+        <location filename="../src/core/objects.cpp" line="444"/>
         <source>%1 est déjà dans %2.</source>
         <translation>%1 is already in %2.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="452"/>
+        <location filename="../src/core/objects.cpp" line="446"/>
         <source>Un dossier ne peut pas se ranger en lui-même.</source>
         <translation>A folder can’t be moved into itself.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="454"/>
+        <location filename="../src/core/objects.cpp" line="448"/>
         <source>%1 contient déjà « %2 ».</source>
         <translation>%1 already contains “%2”.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="456"/>
+        <location filename="../src/core/objects.cpp" line="450"/>
         <source>Je n’ai pas pu déplacer %1.</source>
         <translation>I couldn’t move %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="457"/>
+        <location filename="../src/core/objects.cpp" line="451"/>
         <source>%1 est rangé dans %2.</source>
         <translation>%1 is now in %2.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="467"/>
+        <location filename="../src/core/objects.cpp" line="461"/>
         <source>Je n’ai pas pu ouvrir %1.</source>
         <translation>I couldn’t open %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="468"/>
+        <location filename="../src/core/objects.cpp" line="462"/>
         <source>%1 est dans %2.</source>
         <translation>%1 is in %2.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="476"/>
+        <location filename="../src/core/objects.cpp" line="470"/>
         <source>Je ne peux pas écrire de note.</source>
         <translation>I can’t write a note.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="493"/>
+        <location filename="../src/core/objects.cpp" line="487"/>
         <source>Je n’ai pas pu mettre %1 à la corbeille.</source>
         <translation>I couldn’t move %1 to the trash.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="494"/>
+        <location filename="../src/core/objects.cpp" line="488"/>
         <source>%1 est à la corbeille.</source>
         <translation>%1 is in the trash.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="505"/>
+        <location filename="../src/core/objects.cpp" line="499"/>
         <source>Je ne peux pas chercher.</source>
         <translation>I can’t search.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="514"/>
+        <location filename="../src/core/objects.cpp" line="508"/>
         <source>Je ne sais plus d’où il venait.</source>
         <translation>I no longer know where it came from.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="518"/>
+        <location filename="../src/core/objects.cpp" line="512"/>
         <source>%1 n’est plus là.</source>
         <translation>%1 is no longer there.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="520"/>
+        <location filename="../src/core/objects.cpp" line="514"/>
         <source>« %1 » existe de nouveau à sa place.</source>
         <translation>“%1” exists in its place again.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="523"/>
+        <location filename="../src/core/objects.cpp" line="517"/>
         <source>Je n’ai pas pu le remettre en place.</source>
         <translation>I couldn’t put it back.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="529"/>
+        <location filename="../src/core/objects.cpp" line="523"/>
         <source>%1 est revenu : %2.</source>
         <translation>%1 is back: %2.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="537"/>
+        <location filename="../src/core/objects.cpp" line="531"/>
         <source>Objets</source>
         <translation>Objects</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="542"/>
+        <location filename="../src/core/objects.cpp" line="536"/>
         <source>Mettre %1 à la corbeille ?</source>
         <translation>Move %1 to the trash?</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="542"/>
+        <location filename="../src/core/objects.cpp" line="536"/>
         <source>ça</source>
         <translation>this</translation>
     </message>
@@ -4716,47 +4711,43 @@
         <translation>Close everything</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="123"/>
         <source>Page précédente</source>
-        <translation>Previous page</translation>
+        <translation type="vanished">Previous page</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="124"/>
         <source>Page suivante</source>
-        <translation>Next page</translation>
+        <translation type="vanished">Next page</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="125"/>
         <source>Actualiser la page</source>
-        <translation>Reload the page</translation>
+        <translation type="vanished">Reload the page</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="126"/>
         <source>Fermer la page</source>
-        <translation>Close the page</translation>
+        <translation type="vanished">Close the page</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="127"/>
+        <location filename="../src/linewords.cpp" line="123"/>
         <source>Activer Nashi Spatial</source>
         <translation>Turn on Nashi Spatial</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="128"/>
+        <location filename="../src/linewords.cpp" line="124"/>
         <source>Désactiver Nashi Spatial</source>
         <translation>Turn off Nashi Spatial</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="129"/>
+        <location filename="../src/linewords.cpp" line="125"/>
         <source>Afficher les applications ensemble</source>
         <translation>Show apps together</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="130"/>
+        <location filename="../src/linewords.cpp" line="126"/>
         <source>Verrouiller la disposition</source>
         <translation>Lock the layout</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="131"/>
+        <location filename="../src/linewords.cpp" line="127"/>
         <source>Déverrouiller la disposition</source>
         <translation>Unlock the layout</translation>
     </message>
@@ -5784,37 +5775,37 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/main.cpp" line="530"/>
+        <location filename="../src/main.cpp" line="495"/>
         <source>Action de session interrompue</source>
         <translation>Session action interrupted</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="546"/>
+        <location filename="../src/main.cpp" line="511"/>
         <source>Rappel</source>
         <translation>Reminder</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="641"/>
+        <location filename="../src/main.cpp" line="606"/>
         <source>Spatial est activé</source>
         <translation>Spatial is on</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="641"/>
+        <location filename="../src/main.cpp" line="606"/>
         <source>Spatial est désactivé</source>
         <translation>Spatial is off</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="622"/>
+        <location filename="../src/main.cpp" line="587"/>
         <source>La disposition est verrouillée</source>
         <translation>The layout is locked</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="626"/>
+        <location filename="../src/main.cpp" line="591"/>
         <source>Disposition verrouillée</source>
         <translation>Layout locked</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="627"/>
+        <location filename="../src/main.cpp" line="592"/>
         <source>Disposition libérée</source>
         <translation>Layout unlocked</translation>
     </message>
@@ -6745,14 +6736,14 @@
     </message>
     <message>
         <location filename="../src/core/systemcapabilities.cpp" line="995"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="1228"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1226"/>
         <source>Impossible d’ouvrir %1.</source>
         <translation>Could not open %1.</translation>
     </message>
     <message>
         <location filename="../src/core/systemcapabilities.cpp" line="613"/>
         <location filename="../src/core/systemcapabilities.cpp" line="996"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="1231"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1229"/>
         <source>J’ouvre %1.</source>
         <translation>Opening %1.</translation>
     </message>
@@ -6933,7 +6924,7 @@
     <message>
         <location filename="../src/core/systemcapabilities.cpp" line="660"/>
         <location filename="../src/core/systemcapabilities.cpp" line="733"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="1168"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1166"/>
         <source>Je ne vois pas « %1 » parmi les applications ouvertes.</source>
         <translation>I don’t see “%1” among the open apps.</translation>
     </message>
@@ -6944,7 +6935,7 @@
     </message>
     <message>
         <location filename="../src/core/systemcapabilities.cpp" line="675"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="1148"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1146"/>
         <source>Je ferme %1.</source>
         <translation>Closing %1.</translation>
     </message>
@@ -6954,7 +6945,7 @@
     </message>
     <message>
         <location filename="../src/core/systemcapabilities.cpp" line="748"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="1139"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1137"/>
         <source>Le bureau Nashi ne répond pas : je ne vois pas les fenêtres.</source>
         <translation>The Nashi desktop is not answering: I cannot see the windows.</translation>
     </message>
@@ -6980,33 +6971,33 @@
         <translation>I can’t find “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1211"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="1269"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1209"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1267"/>
         <source>Aucun fichier trouvé pour « %1 ».</source>
         <translation>No file found for “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1214"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1212"/>
         <source>Plusieurs fichiers correspondent. Lequel ?</source>
         <translation>Several files match. Which one?</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1230"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1228"/>
         <source>%1 est un programme : je t’ouvre seulement son dossier.</source>
         <translation>%1 is a program: I only opened its folder.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1268"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1266"/>
         <source>Aucun fichier trouvé pour « %1 » dans %2.</source>
         <translation>No file found for “%1” in %2.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1271"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1269"/>
         <source>Voici ce que j’ai trouvé dans %1 :</source>
         <translation>Here is what I found in %1:</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1272"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1270"/>
         <source>Voici ce que j’ai trouvé :</source>
         <translation>Here&apos;s what I found:</translation>
     </message>
@@ -7173,17 +7164,17 @@
         <translation>Close %1? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1142"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1140"/>
         <source>Il n’y a rien à fermer.</source>
         <translation>There is nothing to close.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1183"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1181"/>
         <source>Je ne peux pas arrêter ces processus.</source>
         <translation>I can&apos;t stop these processes.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1193"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="1191"/>
         <source>J’arrête les processus de %1.</source>
         <translation>Stopping the processes of %1.</translation>
     </message>
@@ -7211,6 +7202,11 @@
         <location filename="../src/core/settingscapabilities.cpp" line="210"/>
         <source>Apparence</source>
         <translation>Appearance</translation>
+    </message>
+    <message>
+        <location filename="../src/core/settingscapabilities.cpp" line="73"/>
+        <source>web internet moteur de recherche</source>
+        <translation>web internet search engine</translation>
     </message>
     <message>
         <location filename="../src/core/settingscapabilities.cpp" line="212"/>
@@ -7277,9 +7273,8 @@
         <translation>Web</translation>
     </message>
     <message>
-        <location filename="../src/core/settingscapabilities.cpp" line="73"/>
         <source>nashi web navigateur moteur de recherche</source>
-        <translation>nashi web browser search engine</translation>
+        <translation type="vanished">nashi web browser search engine</translation>
     </message>
     <message>
         <location filename="../src/core/settingscapabilities.cpp" line="74"/>
@@ -8281,86 +8276,75 @@
 <context>
     <name>WebCapabilities</name>
     <message>
-        <location filename="../src/core/webcapabilities.cpp" line="83"/>
-        <location filename="../src/core/webcapabilities.cpp" line="196"/>
-        <location filename="../src/core/webcapabilities.cpp" line="217"/>
+        <location filename="../src/core/webcapabilities.cpp" line="42"/>
+        <location filename="../src/core/webcapabilities.cpp" line="107"/>
         <source>Web</source>
         <translation>Web</translation>
     </message>
     <message>
-        <location filename="../src/core/webcapabilities.cpp" line="120"/>
-        <location filename="../src/core/webcapabilities.cpp" line="174"/>
         <source>Je ferme %1.</source>
-        <translation>Closing %1.</translation>
+        <translation type="vanished">Closing %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/webcapabilities.cpp" line="134"/>
+        <location filename="../src/core/webcapabilities.cpp" line="74"/>
         <source>Je ne connais pas ce site : « %1 ». Dis « recherche %1 » pour le chercher.</source>
         <translation>I don&apos;t know this site: “%1”. Say “search %1” to look it up.</translation>
     </message>
     <message>
-        <location filename="../src/core/webcapabilities.cpp" line="136"/>
+        <location filename="../src/core/webcapabilities.cpp" line="76"/>
         <source>J’ouvre %1.</source>
         <translation>Opening %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/webcapabilities.cpp" line="147"/>
+        <location filename="../src/core/webcapabilities.cpp" line="85"/>
         <source>Que veux-tu que je cherche ?</source>
         <translation>What do you want me to search for?</translation>
     </message>
     <message>
-        <location filename="../src/core/webcapabilities.cpp" line="149"/>
+        <location filename="../src/core/webcapabilities.cpp" line="87"/>
         <source>Je cherche « %1 » sur le web.</source>
         <translation>Searching the web for “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/webcapabilities.cpp" line="162"/>
-        <location filename="../src/core/webcapabilities.cpp" line="164"/>
         <source>Aucune page web n’est ouverte.</source>
-        <translation>No web page is open.</translation>
+        <translation type="vanished">No web page is open.</translation>
     </message>
     <message>
-        <location filename="../src/core/webcapabilities.cpp" line="165"/>
         <source>Je ne vois pas de page « %1 ».</source>
-        <translation>I can&apos;t see a page “%1”.</translation>
+        <translation type="vanished">I can&apos;t see a page “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/webcapabilities.cpp" line="167"/>
         <source>la page</source>
-        <translation>the page</translation>
+        <translation type="vanished">the page</translation>
     </message>
     <message>
-        <location filename="../src/core/webcapabilities.cpp" line="169"/>
         <source>Page précédente.</source>
-        <translation>Previous page.</translation>
+        <translation type="vanished">Previous page.</translation>
     </message>
     <message>
-        <location filename="../src/core/webcapabilities.cpp" line="171"/>
         <source>Page suivante.</source>
-        <translation>Next page.</translation>
+        <translation type="vanished">Next page.</translation>
     </message>
     <message>
-        <location filename="../src/core/webcapabilities.cpp" line="173"/>
         <source>J’actualise %1.</source>
-        <translation>Reloading %1.</translation>
+        <translation type="vanished">Reloading %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/webcapabilities.cpp" line="195"/>
         <source>Aucune page web ouverte</source>
-        <translation>No web page open</translation>
+        <translation type="vanished">No web page open</translation>
     </message>
     <message>
-        <location filename="../src/core/webcapabilities.cpp" line="208"/>
+        <location filename="../src/core/webcapabilities.cpp" line="98"/>
         <source>Ouvrir %1</source>
         <translation>Open %1</translation>
     </message>
     <message>
-        <location filename="../src/core/webcapabilities.cpp" line="209"/>
+        <location filename="../src/core/webcapabilities.cpp" line="99"/>
         <source>Web · %1</source>
         <translation>Web · %1</translation>
     </message>
     <message>
-        <location filename="../src/core/webcapabilities.cpp" line="216"/>
+        <location filename="../src/core/webcapabilities.cpp" line="106"/>
         <source>Rechercher « %1 » sur le web</source>
         <translation>Search the web for “%1”</translation>
     </message>
@@ -8526,8 +8510,8 @@
         <translation type="vanished">Disks</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="346"/>
-        <location filename="../src/main.cpp" line="347"/>
+        <location filename="../src/main.cpp" line="311"/>
+        <location filename="../src/main.cpp" line="312"/>
         <source>Lieux</source>
         <translation>Places</translation>
     </message>

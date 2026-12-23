@@ -58,7 +58,7 @@ Nashi runs on KWin and Wayland **without the Plasma desktop**.
   them are sensitive, a `run` function, and optionally how to answer in the
   line and which temporary controls it can show. Modules register theirs; nothing
   else executes.
-- `coreservice` publishes Core on D-Bus (`org.nashi.Core`) for Airi, Nashi Web
+- `coreservice` publishes Core on D-Bus (`org.nashi.Core`) for Airi
   and other programs. Nashi's own components are *trusted* and ask their own
   questions; any other program goes through `permissions`: the user answers in
   the desktop, once or "always" (`permissionstore`, also editable in
@@ -80,7 +80,7 @@ Each module registers its capabilities in Core at startup (`src/main.cpp`):
 | `src/desktopcapabilities` | agenda, notes, PDF, calculator, tables and pages, photos |
 | `src/machinecapabilities` | the machine (CPU, memory) and its busy processes |
 | `src/devicecapabilities` | disks, keys, torrents |
-| `src/core/webcapabilities` | Nashi Web pages: open, navigate, close |
+| `src/core/webcapabilities` | sites and searches, in the default browser |
 
 Adding a verb means adding a kind to a capability, a pattern to the
 dictionaries in `apps/airi/intents/{fr,en}.json`, and a test.
@@ -124,7 +124,7 @@ Hibernation (phase 4) lives in `src/core/activities.cpp`, next to what an
 activity keeps: a hibernated surface is an activity item marked `hibernated`
 (what it showed and where), its window is closed, and waking it relaunches
 it the way resuming an activity does. Only Nashi apps alone in their process
-and Nashi Web pages can hibernate; a terminal with a running program cannot.
+can hibernate; a terminal with a running program cannot.
 
 ## The kit — `kit/`
 

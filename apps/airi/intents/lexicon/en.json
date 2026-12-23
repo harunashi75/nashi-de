@@ -840,32 +840,6 @@
    "go to the website {value}",
    "open the site {value}"
   ],
-  "web.back": [
-   "previous page",
-   "go back to the previous page",
-   "go back a page"
-  ],
-  "web.forward": [
-   "next page",
-   "go to the next page",
-   "go forward a page"
-  ],
-  "web.reload": [
-   "reload the page",
-   "refresh the page",
-   "reload",
-   "refresh"
-  ],
-  "web.close": [
-   "close the page",
-   "close this page"
-  ],
-  "web.list": [
-   "my pages",
-   "show my pages",
-   "which pages are open",
-   "list the web pages"
-  ],
   "terminal.open": [
    "open {value} in the terminal",
    "open the terminal in {value}",

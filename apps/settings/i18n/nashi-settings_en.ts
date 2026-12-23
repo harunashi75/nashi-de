@@ -2139,47 +2139,43 @@
         <translation>Close everything</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="123"/>
         <source>Page précédente</source>
-        <translation>Previous page</translation>
+        <translation type="vanished">Previous page</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="124"/>
         <source>Page suivante</source>
-        <translation>Next page</translation>
+        <translation type="vanished">Next page</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="125"/>
         <source>Actualiser la page</source>
-        <translation>Reload the page</translation>
+        <translation type="vanished">Reload the page</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="126"/>
         <source>Fermer la page</source>
-        <translation>Close the page</translation>
+        <translation type="vanished">Close the page</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="127"/>
+        <location filename="../../../src/linewords.cpp" line="123"/>
         <source>Activer Nashi Spatial</source>
         <translation>Turn Nashi Spatial on</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="128"/>
+        <location filename="../../../src/linewords.cpp" line="124"/>
         <source>Désactiver Nashi Spatial</source>
         <translation>Turn Nashi Spatial off</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="129"/>
+        <location filename="../../../src/linewords.cpp" line="125"/>
         <source>Afficher les applications ensemble</source>
         <translation>Show the applications together</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="130"/>
+        <location filename="../../../src/linewords.cpp" line="126"/>
         <source>Verrouiller la disposition</source>
         <translation>Lock the layout</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="131"/>
+        <location filename="../../../src/linewords.cpp" line="127"/>
         <source>Déverrouiller la disposition</source>
         <translation>Unlock the layout</translation>
     </message>
@@ -2291,9 +2287,13 @@
         <translation>Web</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="89"/>
         <source>Nashi Web : moteur de recherche, connexions, données</source>
-        <translation>Nashi Web: search engine, logins, data</translation>
+        <translation type="vanished">Nashi Web: search engine, logins, data</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="89"/>
+        <source>Moteur de recherche de la ligne</source>
+        <translation>The line’s search engine</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="91"/>
@@ -4695,66 +4695,66 @@ Sent by Nashi Settings</translation>
 <context>
     <name>WebPage</name>
     <message>
-        <location filename="../qml/WebPage.qml" line="27"/>
+        <location filename="../qml/WebPage.qml" line="15"/>
         <source>Web</source>
         <translation>Web</translation>
     </message>
     <message>
-        <location filename="../qml/WebPage.qml" line="28"/>
         <source>Nashi Web, le navigateur de Nashi OS</source>
-        <translation>Nashi Web, the Nashi OS browser</translation>
+        <translation type="vanished">Nashi Web, the Nashi OS browser</translation>
     </message>
     <message>
-        <location filename="../qml/WebPage.qml" line="31"/>
+        <location filename="../qml/WebPage.qml" line="16"/>
+        <source>La recherche depuis la ligne</source>
+        <translation>Searching from the line</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebPage.qml" line="19"/>
         <source>Recherche</source>
         <translation>Search</translation>
     </message>
     <message>
-        <location filename="../qml/WebPage.qml" line="35"/>
-        <location filename="../qml/WebPage.qml" line="39"/>
+        <location filename="../qml/WebPage.qml" line="23"/>
+        <location filename="../qml/WebPage.qml" line="27"/>
         <source>Moteur de recherche</source>
         <translation>Search engine</translation>
     </message>
     <message>
-        <location filename="../qml/WebPage.qml" line="36"/>
+        <location filename="../qml/WebPage.qml" line="24"/>
+        <source>Pour « cherche … sur le web » dans la ligne. Firefox garde ses propres réglages.</source>
+        <translation>For “search … on the web” in the line. Firefox keeps its own settings.</translation>
+    </message>
+    <message>
         <source>Pour ce que tu tapes dans une page, et pour « cherche … sur le web » dans la ligne.</source>
-        <translation>For what you type in a page, and for “search … on the web” in the line.</translation>
+        <translation type="vanished">For what you type in a page, and for “search … on the web” in the line.</translation>
     </message>
     <message>
-        <location filename="../qml/WebPage.qml" line="47"/>
         <source>Vie privée</source>
-        <translation>Privacy</translation>
+        <translation type="vanished">Privacy</translation>
     </message>
     <message>
-        <location filename="../qml/WebPage.qml" line="51"/>
-        <location filename="../qml/WebPage.qml" line="55"/>
         <source>Garder mes connexions</source>
-        <translation>Keep my logins</translation>
+        <translation type="vanished">Keep my logins</translation>
     </message>
     <message>
-        <location filename="../qml/WebPage.qml" line="52"/>
         <source>Cookies et sessions restent d’une fois sur l’autre. Éteint, Nashi Web oublie tout à sa fermeture ; s’applique à la prochaine ouverture.</source>
-        <translation>Cookies and sessions stay from one time to the next. When off, Nashi Web forgets everything when it closes; applies the next time it opens.</translation>
+        <translation type="vanished">Cookies and sessions stay from one time to the next. When off, Nashi Web forgets everything when it closes; applies the next time it opens.</translation>
     </message>
     <message>
-        <location filename="../qml/WebPage.qml" line="63"/>
         <source>Effacer les données</source>
-        <translation>Clear data</translation>
+        <translation type="vanished">Clear data</translation>
     </message>
     <message>
-        <location filename="../qml/WebPage.qml" line="65"/>
         <source>C’est fait : cookies, connexions et cache sont effacés.</source>
-        <translation>Done: cookies, logins and cache are cleared.</translation>
+        <translation type="vanished">Done: cookies, logins and cache are cleared.</translation>
     </message>
     <message>
-        <location filename="../qml/WebPage.qml" line="66"/>
         <source>Cookies, connexions et cache. Les pages ouvertes de Nashi Web se ferment.</source>
-        <translation>Cookies, logins and cache. Open Nashi Web pages will close.</translation>
+        <translation type="vanished">Cookies, logins and cache. Open Nashi Web pages will close.</translation>
     </message>
     <message>
-        <location filename="../qml/WebPage.qml" line="69"/>
         <source>Effacer</source>
-        <translation>Clear</translation>
+        <translation type="vanished">Clear</translation>
     </message>
 </context>
 <context>

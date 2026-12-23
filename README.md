@@ -37,8 +37,7 @@ nothing is on screen.
   what you open belongs to it. "put away" closes its windows and keeps them;
   "resume activity Thesis" (or just typing "thes") brings everything back:
   Nashi apps with what they were showing (files, the folder in Places), the
-  terminal in its folder, Nashi Web pages scrolled to where you left them,
-  other apps relaunched. The rest screen offers to pick up where you left off,
+  terminal in its folder, other apps relaunched. The rest screen offers to pick up where you left off,
   even after a session ended in the middle;
 - **exactly where you left it**: a PDF reopens at its page, a film or a
   recording of three minutes or more at its position, a text file in the
@@ -52,7 +51,7 @@ nothing is on screen.
   after 90 days, pauses with "don't remember anything" and forgets with
   "forget the last hour";
 - **objects and verbs**: "this" is what you have in front of you — the file
-  open in the window you just used, the Nashi Web page, else what you just
+  open in the window you just used, else what you just
   downloaded or copied. Typing "this" shows it and only the verbs that fit:
   "compress this", "send this to lea@example.com", "print this", "rename this
   to budget" (the extension stays), "move this to Documents", "where is this",
@@ -76,7 +75,7 @@ nothing is on screen.
   side, the rest asleep — without title bars, and you can ask for a layout in
   the line ("put the terminal on the right"). "Hibernate the terminal" closes
   it and keeps what it showed; "bring the terminal back" reopens it as it was
-  (Nashi apps and Nashi Web pages);
+  (Nashi apps);
 - **Airi, calm and alive, around the desktop**: a small breathing light with
   two eyes wakes up with the boot screen, greets you at login (on top of
   `greetd`), sleeps on the lock screen above the time and the "while you were
@@ -157,7 +156,6 @@ sentence she asks what you meant and remembers it, in any language.
 </p>
 <p>
   <img src="docs/screenshots/reader.png" width="49%" alt="Reader">
-  <img src="docs/screenshots/web.png" width="49%" alt="A Nashi Web page">
 </p>
 <p>
   <img src="docs/screenshots/notes.png" width="49%" alt="Notes">

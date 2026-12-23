@@ -13,7 +13,7 @@ namespace Core {
 
 // Une capacité de Nashi : ce que le système sait faire, les demandes
 // (« kind » d'IntentEngine) qu'elle traite et ce qu'elle exige avant d'agir.
-// Les modules (système, Nashi Web plus tard) enregistrent les leurs dans
+// Les modules (système, Web…) enregistrent les leurs dans
 // NashiCore ; rien d'autre ne s'exécute.
 struct Capability {
     QString id;

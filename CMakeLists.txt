@@ -172,7 +172,7 @@ target_link_libraries(nashi-logic
 # doivent être visibles de l'enregistrement des types QML.
 qt_extract_metatypes(nashi-logic)
 
-# Adresses et noms de sites, partagés par Nashi Core et Nashi Web
+# Adresses et noms de sites, partagés par Nashi Core et Réglages
 add_library(nashi-weblogic STATIC src/core/weblogic.h src/core/weblogic.cpp)
 target_include_directories(nashi-weblogic PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src/core)
 target_link_libraries(nashi-weblogic PUBLIC Qt6::Core)
@@ -723,14 +723,6 @@ if(AppStreamQt_FOUND AND FLATPAK_FOUND)
     add_subdirectory(apps/store)
 else()
     message(STATUS "AppStreamQt ou libflatpak absent : nashi-store ne sera pas compilé")
-endif()
-
-# Nashi Web : seulement si Qt WebEngine est installé
-find_package(Qt6 OPTIONAL_COMPONENTS WebEngineQuick)
-if(Qt6WebEngineQuick_FOUND)
-    add_subdirectory(apps/web)
-else()
-    message(STATUS "Qt WebEngine absent : nashi-web ne sera pas compilé")
 endif()
 
 # ============================================================

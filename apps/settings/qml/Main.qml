@@ -86,7 +86,7 @@ NWindow {
         { title: qsTr("Connectivité"), pages: [
             { id: "network", icon: "network", title: qsTr("Réseau"), summary: qsTr("Wi-Fi, VPN, DNS et adresses IP"), view: networkPage },
             { id: "bluetooth", icon: "bluetooth", title: qsTr("Bluetooth"), summary: qsTr("Appareils et connexion"), view: bluetoothPage },
-            { id: "web", icon: "web", title: qsTr("Web"), summary: qsTr("Nashi Web : moteur de recherche, connexions, données"), view: webPage }
+            { id: "web", icon: "web", title: qsTr("Web"), summary: qsTr("Moteur de recherche de la ligne"), view: webPage }
         ] },
         { title: qsTr("Matériel"), pages: [
             { id: "display", icon: "display", title: qsTr("Affichage"), summary: qsTr("Résolution, échelle, écrans, luminosité, veilleuse"), view: displayPage },

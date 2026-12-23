@@ -26,13 +26,14 @@ depends=(
   # qu'optionnel pour pacman-contrib
   pacman-contrib fakeroot
   # Obligatoires : sans eux à la compilation, le Lecteur (nashi-reader)
-  # disparaissent du paquet
+  # disparaissent du paquet. qt6-webengine : pour Qt PDF, qu'Arch y livre
   qt6-multimedia qt6-multimedia-ffmpeg qt6-webengine
   # Le Store : le catalogue (AppStream d'Arch et de Flathub) et Flatpak
   appstream-qt archlinux-appstream-data flatpak
 )
 makedepends=(git cmake python qt6-tools boost)
 optdepends=(
+  'firefox: the web browser of Nashi OS'
   'plymouth: boot and shutdown screen (nashi-boot-splash enable)'
   'powerdevil: KDE power management (pulls plasma-workspace); without it Nashi handles brightness keys, screen off and suspend'
   'power-profiles-daemon: power modes in Settings'
@@ -90,7 +91,7 @@ package_nashi-de-git() {
   DESTDIR="$pkgdir" cmake --install build --component Unspecified
   # CMake saute sans erreur une application dont la bibliothèque manque
   local app
-  for app in reader store torrent web; do
+  for app in reader store torrent; do
     [[ -x "$pkgdir/usr/bin/nashi-$app" ]] || { echo "nashi-$app absent du paquet" >&2; return 1; }
   done
 }

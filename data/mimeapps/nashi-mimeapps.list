@@ -2,5 +2,8 @@
 # surface de l’Atelier ; un choix personnel (~/.config/mimeapps.list) passe
 # avant
 [Default Applications]
+text/html=firefox.desktop
+x-scheme-handler/http=firefox.desktop
+x-scheme-handler/https=firefox.desktop
 application/vnd.oasis.opendocument.spreadsheet=org.nashi.Atelier.desktop
 application/vnd.oasis.opendocument.text=org.nashi.Atelier.desktop

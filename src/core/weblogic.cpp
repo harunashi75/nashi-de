@@ -131,16 +131,6 @@ void setSearchEngine(const QString &id)
     }
 }
 
-bool keepLogins()
-{
-    return webSettings().value(u"privacy/keepLogins"_s, true).toBool();
-}
-
-void setKeepLogins(bool keep)
-{
-    webSettings().setValue(u"privacy/keepLogins"_s, keep);
-}
-
 QUrl searchUrl(const QString &query, const QString &engine)
 {
     const auto engines = searchEngines();
@@ -169,16 +159,6 @@ QString hostName(const QUrl &url)
     if (host.startsWith(u"www."_s))
         host.remove(0, 4);
     return host;
-}
-
-bool pageMatches(const QString &title, const QUrl &url, const QString &wanted)
-{
-    const QString key = fold(wanted);
-    if (key.isEmpty())
-        return false;
-    // « omg ubuntu » retrouve omgubuntu.co.uk
-    return fold(title).contains(key) || fold(hostName(url)).contains(key)
-        || fold(hostName(url)).contains(QString(key).remove(u' '));
 }
 
 }

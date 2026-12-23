@@ -123,10 +123,6 @@ const QHash<QString, Template> &templates()
         // Web
         { u"web.open"_s, { QT_TRANSLATE_NOOP("Core::Journal", "Ouvrir %1"), Value::Text } },
         { u"web.search"_s, { QT_TRANSLATE_NOOP("Core::Journal", "Chercher « %1 » sur le web"), Value::Text } },
-        { u"web.back"_s, { QT_TRANSLATE_NOOP("Core::Journal", "Revenir à la page précédente"), Value::None } },
-        { u"web.forward"_s, { QT_TRANSLATE_NOOP("Core::Journal", "Aller à la page suivante"), Value::None } },
-        { u"web.reload"_s, { QT_TRANSLATE_NOOP("Core::Journal", "Recharger la page"), Value::None } },
-        { u"web.close"_s, { QT_TRANSLATE_NOOP("Core::Journal", "Fermer la page"), Value::None } },
 
         // Notes, agenda, rappels, mémoire
         { u"note.add"_s, { QT_TRANSLATE_NOOP("Core::Journal", "Noter « %1 »"), Value::Text } },

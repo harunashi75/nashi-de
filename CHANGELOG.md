@@ -6,6 +6,12 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Firefox replaces Nashi Web.** Nashi's own browser is gone. "open youtube"
+  and "search … on the web" now open in your default browser, and Settings ›
+  Web only keeps the search engine used by the line. The line can no longer
+  go back, reload, list or close pages, and web pages no longer hibernate.
+  Nashi Web's data (logins, cache) stays in `~/.local/share/Nashi/nashi-web`.
+
 - **The Store.** Software from Flathub first, from Arch for what touches the
   system (Steam), and from the AUR, flagged: its page warns that nobody
   checked it and shows its recipe (PKGBUILD) before anything is built.

@@ -356,12 +356,12 @@ private slots:
         controls.setSpatialEnabled = [](bool) {};
         controls.windows = [] {
             return QVariantList { QVariantMap { { u"title"_s, u"Qt"_s }, { u"internalId"_s, u"w1"_s },
-                                                { u"desktopFileName"_s, u"org.nashi.Web"_s }, { u"spatial"_s, u"coexist"_s } } };
+                                                { u"desktopFileName"_s, u"firefox"_s }, { u"spatial"_s, u"coexist"_s } } };
         };
         controls.hibernate = [&](const QString &target, QString *key) {
             if (answer == SystemCapabilities::Falling) {
                 *key = u"k1"_s;
-                asleep.append(QVariantMap { { u"key"_s, u"k1"_s }, { u"title"_s, u"Qt"_s }, { u"app"_s, u"org.nashi.Web"_s } });
+                asleep.append(QVariantMap { { u"key"_s, u"k1"_s }, { u"title"_s, u"Qt"_s }, { u"app"_s, u"firefox"_s } });
             }
             woken.append(u"sleep:"_s + target);
             return answer;
@@ -375,7 +375,7 @@ private slots:
         SystemCapabilities system(controls);
         system.registerIn(core);
 
-        // Une page, par son titre
+        // Une fenêtre du navigateur, par son titre
         const ActionResult slept = core.run({ u"spatial.hibernate"_s, u"Qt"_s });
         QVERIFY2(!slept.failed, qPrintable(slept.message));
         QCOMPARE(woken, QStringList { u"sleep:window:w1"_s });

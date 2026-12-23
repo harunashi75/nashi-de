@@ -88,15 +88,9 @@ Objects::Thing Objects::classify(const QString &value, const QString &origin)
 
 Objects::Thing Objects::current() const
 {
-    // La fenêtre au premier plan : le fichier ouvert, le dossier du terminal
-    // ou la page de Nashi Web
+    // La fenêtre au premier plan : le fichier ouvert ou le dossier du terminal
     if (m_sources.active) {
         const Activities::Item item = m_sources.active();
-        if (item.kind == "web"_L1 && !item.url.isEmpty()) {
-            const QUrl url(item.url);
-            return { u"web"_s, {}, item.url, item.title.isEmpty() ? url.host() : item.title, {},
-                     tr("ouvert dans Nashi Web") };
-        }
         if (item.kind == "app"_L1) {
             const QString name = m_sources.appName ? m_sources.appName(item.app) : item.app;
             const QString origin = tr("ouvert dans %1").arg(name);

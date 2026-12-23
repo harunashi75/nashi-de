@@ -86,19 +86,13 @@ private slots:
         QVERIFY(Objects::verbs(thing).contains(u"print"_s));
     }
 
-    void terminalFolderAndWebPage()
+    void terminalFolder()
     {
         m_active = { u"app"_s, u"org.nashi.Terminal"_s, u"zsh"_s, u"nashi-terminal"_s,
                      { u"--workdir"_s, m_dir.path() }, {} };
         const Objects objects(sources());
         QCOMPARE(objects.current().kind, u"folder"_s);
         QVERIFY(!Objects::verbs(objects.current()).contains(u"send"_s));
-
-        m_active = { u"web"_s, u"org.nashi.Web"_s, u"Nashi"_s, {}, {}, u"https://exemple.fr/a"_s };
-        const Objects::Thing page = objects.current();
-        QCOMPARE(page.kind, u"web"_s);
-        QCOMPARE(page.url, u"https://exemple.fr/a"_s);
-        QCOMPARE(Objects::verbs(page), (QStringList { u"send"_s, u"copy"_s, u"note"_s }));
     }
 
     void thenDownloadThenClipboard()

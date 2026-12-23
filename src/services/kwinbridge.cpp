@@ -151,18 +151,16 @@ bool KWinBridge::registerEndpoint()
 // KWin pour réveiller le script ; il restait dans kglobalshortcutsrc.
 void KWinBridge::forgetLegacyShortcuts()
 {
-    for (const auto *name : { "Nashi Window Command", "Nova Window Command" }) {
-        QDBusMessage message = QDBusMessage::createMethodCall(
-            QStringLiteral("org.kde.kglobalaccel"),
-            QStringLiteral("/kglobalaccel"),
-            QStringLiteral("org.kde.KGlobalAccel"),
-            QStringLiteral("unregister")
-        );
+    QDBusMessage message = QDBusMessage::createMethodCall(
+        QStringLiteral("org.kde.kglobalaccel"),
+        QStringLiteral("/kglobalaccel"),
+        QStringLiteral("org.kde.KGlobalAccel"),
+        QStringLiteral("unregister")
+    );
 
-        message << QStringLiteral("kwin") << QString::fromLatin1(name);
+    message << QStringLiteral("kwin") << QStringLiteral("Nashi Window Command");
 
-        QDBusConnection::sessionBus().asyncCall(message);
-    }
+    QDBusConnection::sessionBus().asyncCall(message);
 }
 
 void KWinBridge::loadScript()

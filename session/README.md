@@ -87,9 +87,6 @@ remplacés aux mêmes emplacements par `cmake --install`. La variable
 `NASHI_DIR` n'existe plus. Les copies manuelles des schémas dans
 `~/.local/share/color-schemes` peuvent être retirées.
 
-L'ancienne session « Nova Desktop » (`/usr/local/bin/startnova`,
-`/usr/share/wayland-sessions/nova.desktop`) peut être retirée.
-
 ## Ce que fait la session
 
 `startnashi` lance `kwin_wayland`, qui démarre `nashi-session-run`, qui :

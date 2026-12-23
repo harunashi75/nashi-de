@@ -4,6 +4,10 @@
 #include "intentengine.h"
 #include "journal.h"
 
+#include <QPointer>
+
+#include <memory>
+
 using namespace Qt::StringLiterals;
 
 namespace Core {
@@ -28,7 +32,11 @@ NashiCore::NashiCore(const IntentEngine *engine, QObject *parent)
     context.id = u"core.context"_s;
     context.title = tr("Contexte");
     context.kinds = { u"undo"_s };
-    context.run = [this](const Intent &) { return undo(); };
+    context.runLater = [this](const Intent &, const Reply &done) {
+        const ActionResult result = undo(done);
+        if (!result.later)
+            done(result);
+    };
     context.answer = [this](const Intent &) {
         const bool any = !m_undo.isEmpty();
         return QVariantList { QVariantMap {
@@ -119,14 +127,17 @@ QVariantMap NashiCore::undoEntry(qint64 id)
         return toMap(ActionResult { tr("Cette ligne ne se défait pas."), {}, false, true });
     const Intent back { found->undoKind, found->undoValue };
     m_undoing = true;
-    const ActionResult result = execute(back, true);
+    const auto undone = [this, id](const ActionResult &result) {
+        if (result.failed)
+            return result;
+        m_journal->markUndone(id);
+        m_undo.removeIf([id](const Undo &undo) { return undo.entry == id; });
+        touch();
+        return ActionResult { tr("C’est défait. %1").arg(result.message) };
+    };
+    const ActionResult result = start(back, true, undone);
     m_undoing = false;
-    if (result.failed)
-        return toMap(result);
-    m_journal->markUndone(id);
-    m_undo.removeIf([id](const Undo &undo) { return undo.entry == id; });
-    touch();
-    return toMap(ActionResult { tr("C’est défait. %1").arg(result.message) });
+    return toMap(result.later ? result : undone(result));
 }
 
 QString NashiCore::controlName(const QString &name) const
@@ -271,20 +282,27 @@ void NashiCore::setPending(const Pending &pending)
         emit stateChanged();
 }
 
-ActionResult NashiCore::undo()
+ActionResult NashiCore::undo(const Reply &done)
 {
     if (m_undo.isEmpty())
         return { tr("Je n’ai rien à annuler."), {}, false, true };
     const Undo last = m_undo.takeLast();
+    const auto undone = [this, last](const ActionResult &result) {
+        touch();
+        if (result.failed)
+            return result;
+        if (m_journal && last.entry)
+            m_journal->markUndone(last.entry);
+        return ActionResult { tr("C’est annulé. %1").arg(result.message), {}, result.opened };
+    };
     m_undoing = true;
-    const ActionResult result = execute(last.intent, true);
+    const ActionResult result = start(last.intent, true, [undone, done](const ActionResult &late) {
+        const ActionResult told = undone(late);
+        if (done)
+            done(told);
+    });
     m_undoing = false;
-    touch();
-    if (result.failed)
-        return result;
-    if (m_journal && last.entry)
-        m_journal->markUndone(last.entry);
-    return { tr("C’est annulé. %1").arg(result.message), {}, result.opened };
+    return result.later ? result : undone(result);
 }
 
 QString NashiCore::confirmationFor(const Intent &intent) const
@@ -362,12 +380,19 @@ void NashiCore::prepare(const QString &kind, const QString &value) const
         capability->prepare({ kind, value });
 }
 
-ActionResult NashiCore::execute(const Intent &intent, bool confirmed)
+void NashiCore::executeLater(const Intent &intent, bool confirmed, const Reply &done)
+{
+    const ActionResult result = start(intent, confirmed, done);
+    if (!result.later)
+        done(result);
+}
+
+ActionResult NashiCore::start(const Intent &intent, bool confirmed, const Reply &done)
 {
     // Une demande ordinaire termine le geste en cours
     m_gesture.clear();
     const Capability *capability = find(intent.kind);
-    if (!capability || !capability->run) {
+    if (!capability || (!capability->run && !capability->runLater)) {
         ActionResult result { tr("Pour ça, passe par la barre « Demande » : je ne sais pas encore le faire ici.") };
         result.failed = true;
         emit responded(intent.kind, false, result.message);
@@ -378,17 +403,69 @@ ActionResult NashiCore::execute(const Intent &intent, bool confirmed)
         result.confirm = true;
         return result;
     }
+    const Context context { m_origin, m_undoing, m_direct, m_depth };
+    if (!capability->runLater) {
+        ++m_depth;
+        const ActionResult result = capability->run(intent);
+        --m_depth;
+        conclude(intent, result, context);
+        return result;
+    }
+
+    // La réponse peut arriver pendant l'appel ou bien après
+    struct Call {
+        bool returned = false;
+        bool finished = false;
+        ActionResult result;
+    };
+    const auto call = std::make_shared<Call>();
+    const QString patience = capability->waiting ? capability->waiting(intent) : QString();
     ++m_depth;
-    const ActionResult result = capability->run(intent);
+    capability->runLater(intent, [core = QPointer(this), call, intent, context, done](const ActionResult &result) {
+        if (call->finished || !core)
+            return;
+        call->finished = true;
+        call->result = result;
+        if (!call->returned)
+            return;
+        --core->m_working;
+        Context late = context;
+        late.late = true;
+        core->conclude(intent, result, late);
+        if (done)
+            done(result);
+        if (core)
+            emit core->workingChanged();
+    });
     --m_depth;
-    if (!result.failed && intent.kind != "undo"_L1) {
+    call->returned = true;
+    if (call->finished) {
+        conclude(intent, call->result, context);
+        return call->result;
+    }
+    if (intent.kind != "undo"_L1)
         m_last = intent;
+    ++m_working;
+    emit workingChanged();
+    ActionResult result { patience.isEmpty() ? tr("Je m’en occupe…") : patience };
+    result.later = true;
+    emit waiting(intent.kind, result.message);
+    return result;
+}
+
+void NashiCore::conclude(const Intent &intent, const ActionResult &result, const Context &context)
+{
+    if (!result.failed && intent.kind != "undo"_L1) {
+        // « encore » parle de la dernière demande faite, pas de la dernière finie
+        if (!context.late)
+            m_last = intent;
         qint64 entry = 0;
         // Une demande faite par une autre (« note ça » → note.add) n'est écrite qu'une fois
-        if (m_journal && m_depth == 0 && !m_undoing && !m_direct && !reading(intent.kind) && !result.confirm) {
+        if (m_journal && context.depth == 0 && !context.undoing && !context.direct && !reading(intent.kind)
+            && !result.confirm) {
             Journal::Entry line;
-            line.who = m_origin.who;
-            line.why = m_origin.why;
+            line.who = context.origin.who;
+            line.why = context.origin.why;
             line.what = result.message;
             line.kind = intent.kind;
             line.value = intent.value;
@@ -396,7 +473,7 @@ ActionResult NashiCore::execute(const Intent &intent, bool confirmed)
             line.undoValue = result.undoValue;
             entry = m_journal->record(line);
         }
-        if (!m_undoing && !result.undoKind.isEmpty()) {
+        if (!context.undoing && !result.undoKind.isEmpty()) {
             m_undo.append({ result.message, { result.undoKind, result.undoValue }, entry });
             while (m_undo.size() > MaxUndo)
                 m_undo.removeFirst();
@@ -404,7 +481,6 @@ ActionResult NashiCore::execute(const Intent &intent, bool confirmed)
         touch();
     }
     emit responded(intent.kind, !result.failed, result.message);
-    return result;
 }
 
 QVariantMap NashiCore::toMap(const ActionResult &result)
@@ -419,6 +495,7 @@ QVariantMap NashiCore::toMap(const ActionResult &result)
         { u"confirm"_s, result.confirm },
         { u"choices"_s, choices },
         { u"choiceKind"_s, result.choiceKind },
+        { u"later"_s, result.later },
     };
 }
 
@@ -447,7 +524,7 @@ QVariantList NashiCore::describeCapabilities() const
     return list;
 }
 
-QVariantMap NashiCore::runIntents(const QList<Intent> &intents)
+QVariantMap NashiCore::runIntents(const QList<Intent> &intents, bool confirmed)
 {
     QStringList lines;
     bool opened = false;
@@ -455,7 +532,22 @@ QVariantMap NashiCore::runIntents(const QList<Intent> &intents)
     Pending pending;
     for (qsizetype at = 0; at < intents.size(); ++at) {
         const Intent &intent = intents.at(at);
-        const ActionResult result = execute(intent, false);
+        // Un résultat qui viendra plus tard : la suite l'attend
+        const ActionResult result = start(intent, confirmed,
+            [this, rest = intents.mid(at + 1), confirmed](const ActionResult &late) {
+                if (late.failed)
+                    return;
+                if (!late.choices.isEmpty()) {
+                    Pending pending;
+                    pending.choices = late.choices;
+                    pending.choiceKind = late.choiceKind;
+                    // Sans remplacer une question posée entre-temps
+                    if (!m_pending.active())
+                        setPending(pending);
+                } else if (!rest.isEmpty()) {
+                    runIntents(rest, confirmed);
+                }
+            });
         opened = opened || result.opened;
         failed = failed || result.failed;
         lines.append(result.message);
@@ -478,6 +570,8 @@ QVariantMap NashiCore::runIntents(const QList<Intent> &intents)
             for (int i = 0; i < result.choices.size(); ++i)
                 lines.append(u"%1. %2"_s.arg(QString::number(i + 1), result.choices.at(i).second));
         }
+        if (result.later)
+            break;
         // Une étape manquée : la suite n'a plus de sens
         if (result.failed) {
             if (at + 1 < intents.size())
@@ -504,22 +598,7 @@ QVariantMap NashiCore::answer(bool yes)
     if (!yes)
         return { { u"understood"_s, true }, { u"reply"_s, tr("D’accord, j’annule.") },
                  { u"awaiting"_s, false }, { u"opened"_s, false }, { u"failed"_s, false } };
-    QStringList lines;
-    bool opened = false;
-    bool failed = false;
-    for (qsizetype at = 0; at < pending.confirm.size(); ++at) {
-        const ActionResult result = execute(pending.confirm.at(at), true);
-        opened = opened || result.opened;
-        failed = failed || result.failed;
-        lines.append(result.message);
-        if (result.failed) {
-            if (at + 1 < pending.confirm.size())
-                lines.append(tr("Je m’arrête là."));
-            break;
-        }
-    }
-    return { { u"understood"_s, true }, { u"reply"_s, lines.join(u'\n') },
-             { u"awaiting"_s, false }, { u"opened"_s, opened }, { u"failed"_s, failed } };
+    return runIntents(pending.confirm, true);
 }
 
 QVariantMap NashiCore::ask(const QString &text)

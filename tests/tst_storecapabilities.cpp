@@ -1,6 +1,8 @@
 #include "storecapabilities.h"
 
+#include <QSignalSpy>
 #include <QTest>
+#include <QTimer>
 
 using namespace Qt::StringLiterals;
 using namespace Core;
@@ -25,13 +27,24 @@ class StoreCapabilitiesTest : public QObject
     QList<QVariantMap> m_aur;
     bool m_up = true;
     QStringList m_done;
+    // Le Store prend son temps : chaque réponse attend un tour de boucle
+    bool m_slow = false;
+
+    template<typename T>
+    void answer(const StoreCapabilities::Then<T> &then, const T &value)
+    {
+        if (m_slow)
+            QTimer::singleShot(5, this, [then, value] { then(value); });
+        else
+            then(value);
+    }
 
     StoreCapabilities::Sources sources()
     {
         return {
-            .find = [this](const QString &query, int limit, bool) -> std::optional<QVariantList> {
+            .find = [this](const QString &query, int limit, const auto &then) {
                 if (!m_up)
-                    return std::nullopt;
+                    return answer<std::optional<QVariantList>>(then, std::nullopt);
                 QVariantList rows;
                 const QString q = query.toLower();
                 for (const QVariantMap &a : std::as_const(m_apps)) {
@@ -43,11 +56,11 @@ class StoreCapabilitiesTest : public QObject
                         rows.append(row);
                     }
                 }
-                return rows.mid(0, limit);
+                answer<std::optional<QVariantList>>(then, rows.mid(0, limit));
             },
-            .findAur = [this](const QString &query, int limit) -> std::optional<QVariantList> {
+            .findAur = [this](const QString &query, int limit, const auto &then) {
                 if (!m_up)
-                    return std::nullopt;
+                    return answer<std::optional<QVariantList>>(then, std::nullopt);
                 QVariantList rows;
                 const QString q = query.toLower();
                 for (const QVariantMap &a : std::as_const(m_aur)) {
@@ -59,33 +72,37 @@ class StoreCapabilitiesTest : public QObject
                     row.insert(u"exact"_s, row.value(u"name"_s).toString() == q);
                     rows.first() = row;
                 }
-                return rows.mid(0, limit);
+                answer<std::optional<QVariantList>>(then, rows.mid(0, limit));
             },
-            .details = [this](const QString &id) {
+            .details = [this](const QString &id, const auto &then) {
                 for (const QVariantMap &a : std::as_const(m_aur)) {
                     if (a.value(u"id"_s) == id)
-                        return a;
+                        return answer<QVariantMap>(then, a);
                 }
-                return m_apps.value(id);
+                answer<QVariantMap>(then, m_apps.value(id));
             },
-            .install = [this](const QString &id, const QString &) { m_done << u"install "_s + id; return true; },
-            .remove = [this](const QString &id) { m_done << u"remove "_s + id; return true; },
-            .update = [this](const QString &id) { m_done << u"update "_s + id; return true; },
+            .install = [this](const QString &id, const auto &then) { m_done << u"install "_s + id; answer<bool>(then, true); },
+            .remove = [this](const QString &id, const auto &then) { m_done << u"remove "_s + id; answer<bool>(then, true); },
+            .update = [this](const QString &id, const auto &then) { m_done << u"update "_s + id; answer<bool>(then, true); },
             .cancel = [this](const QString &id) { m_done << u"cancel "_s + id; },
-            .updateAll = [this]() -> std::optional<int> {
+            .updateAll = [this](const auto &then) {
                 if (!m_up)
-                    return std::nullopt;
+                    return answer<std::optional<int>>(then, std::nullopt);
                 m_done << u"update all"_s;
-                return 2;
+                answer<std::optional<int>>(then, 2);
             },
-            .sets = [] { return QVariantList { QVariantMap { { u"id"_s, u"play"_s }, { u"name"_s, u"Jouer"_s }, { u"missing"_s, 2 } } }; },
-            .installSet = [this](const QString &set) { m_done << u"set "_s + set; return 2; },
-            .systemUpdates = [] { return 34; },
+            .sets = [this](const auto &then) {
+                if (!m_up)
+                    return answer<std::optional<QVariantList>>(then, std::nullopt);
+                answer<std::optional<QVariantList>>(then, QVariantList { QVariantMap {
+                    { u"id"_s, u"play"_s }, { u"name"_s, u"Jouer"_s }, { u"missing"_s, 2 } } });
+            },
+            .installSet = [this](const QString &set, const auto &then) { m_done << u"set "_s + set; answer<int>(then, 2); },
+            .systemUpdates = [this](const auto &then) { answer<int>(then, 34); },
             .updateSystem = [this] { m_done << u"system"_s; return true; },
             .show = [this](const QString &page, const QString &id, const QString &query) {
                 m_done << u"show "_s + page + u' ' + id + u' ' + query;
             },
-            .wake = [this] { m_done << u"wake"_s; },
         };
     }
 
@@ -93,6 +110,7 @@ private slots:
     void init()
     {
         m_up = true;
+        m_slow = false;
         m_done.clear();
         m_aur.clear();
         m_apps = {
@@ -250,22 +268,49 @@ private slots:
         QCOMPARE(m_done, (QStringList { u"show updates  "_s, u"show discover  dessiner"_s }));
     }
 
-    void answersWhileTyping()
+    // Le Store est lent : la demande rend la main tout de suite, et chaque
+    // étape arrive ensuite, jusqu'à « annule »
+    void neverWaits()
     {
         NashiCore core(nullptr);
         StoreCapabilities store(sources());
         store.registerIn(core);
-        const QVariantList rows = core.answers(u"store.install"_s, u"fire"_s);
-        QCOMPARE(rows.size(), 1);
-        QCOMPARE(rows.first().toMap().value(u"title"_s), u"Firefox"_s);
-        QCOMPARE(rows.first().toMap().value(u"kind"_s), u"store.install.id"_s);
-        // Déjà là : sa fiche
-        QCOMPARE(core.answers(u"store.install"_s, u"vlc"_s).first().toMap().value(u"kind"_s), u"store.show.id"_s);
-        // Pour retirer : seulement ce qui est installé
-        QCOMPARE(core.answers(u"store.remove"_s, u"fire"_s).size(), 0);
-        // Le Store dort encore : une rangée qui le dit quand même
-        m_up = false;
-        QCOMPARE(core.answers(u"store.install"_s, u"fire"_s).size(), 1);
+        m_slow = true;
+        QSignalSpy waiting(&core, &NashiCore::waiting);
+        QSignalSpy responded(&core, &NashiCore::responded);
+
+        const ActionResult first = core.run({ u"store.install"_s, u"Firefox"_s });
+        QVERIFY(first.later);
+        QVERIFY(!first.failed);
+        QVERIFY(m_done.isEmpty());
+        QVERIFY(core.working());
+        QCOMPARE(waiting.size(), 1);
+        QVERIFY(waiting.first().at(1).toString().contains(u"Firefox"_s));
+        QCOMPARE(responded.size(), 0);
+
+        QTRY_COMPARE(responded.size(), 1);
+        QVERIFY(responded.first().at(1).toBool());
+        QCOMPARE(m_done, QStringList { u"install org.mozilla.firefox"_s });
+        QVERIFY(!core.working());
+
+        // Le choix arrive aussi, entier, à qui l'attend (Airi)
+        ActionResult asked;
+        core.executeLater({ u"store.install"_s, u"un navigateur"_s }, false,
+                          [&asked](const ActionResult &result) { asked = result; });
+        QVERIFY(asked.choices.isEmpty());
+        QTRY_COMPARE(asked.choices.size(), 3);
+        QVERIFY(!asked.later);
+
+        // « annule » défait l'installation de Firefox, sans attendre non plus
+        m_done.clear();
+        m_apps[u"org.mozilla.firefox"_s] = app(u"org.mozilla.firefox"_s, u"Firefox"_s, true);
+        ActionResult undone;
+        core.executeLater({ u"undo"_s, {} }, false, [&undone](const ActionResult &result) { undone = result; });
+        QVERIFY(m_done.isEmpty());
+        QTRY_VERIFY(!undone.message.isEmpty());
+        QVERIFY(undone.message.contains(u"annulé"_s));
+        QCOMPARE(m_done, QStringList { u"remove org.mozilla.firefox"_s });
+        QVERIFY(core.lastUndoable().isEmpty());
     }
 };
 

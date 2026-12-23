@@ -324,7 +324,7 @@
 <context>
     <name>CoreClient</name>
     <message>
-        <location filename="../coreclient.cpp" line="30"/>
+        <location filename="../coreclient.cpp" line="32"/>
         <source>Le bureau Nashi ne répond pas : je ne peux pas agir pour l’instant.</source>
         <translation>The Nashi desktop is not responding: I can&apos;t act right now.</translation>
     </message>

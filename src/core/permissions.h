@@ -75,7 +75,6 @@ public:
 
     // Le résultat d'un refus
     static QVariantMap refusal(const QString &message);
-    ActionResult runAs(const Caller &caller, const QString &why, const Intent &intent, bool confirmed);
 
 signals:
     void changed();
@@ -92,6 +91,7 @@ private:
     };
 
     void show();
+    void runAs(const Caller &caller, const QString &why, const Intent &intent, bool confirmed, const Done &done);
 
     NashiCore *m_core;
     PermissionStore *m_store;

@@ -2245,37 +2245,37 @@
 <context>
     <name>Core::NashiCore</name>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="263"/>
+        <location filename="../src/core/nashicore.cpp" line="274"/>
         <source>Tu veux bien que je le fasse ? (oui / non)</source>
         <translation>Do you want me to do it? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="371"/>
+        <location filename="../src/core/nashicore.cpp" line="396"/>
         <source>Pour ça, passe par la barre « Demande » : je ne sais pas encore le faire ici.</source>
         <translation>Use the ask bar for that: I can&apos;t do it here yet.</translation>
     </message>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="505"/>
+        <location filename="../src/core/nashicore.cpp" line="599"/>
         <source>D’accord, j’annule.</source>
         <translation>Okay, cancelled.</translation>
     </message>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="553"/>
+        <location filename="../src/core/nashicore.cpp" line="632"/>
         <source>Je ne sais pas à quoi tu fais référence.</source>
         <translation>I don&apos;t know what you&apos;re referring to.</translation>
     </message>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="29"/>
+        <location filename="../src/core/nashicore.cpp" line="33"/>
         <source>Contexte</source>
         <translation>Context</translation>
     </message>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="36"/>
+        <location filename="../src/core/nashicore.cpp" line="44"/>
         <source>Annuler : %1</source>
         <translation>Undo: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="36"/>
+        <location filename="../src/core/nashicore.cpp" line="44"/>
         <source>Rien à annuler</source>
         <translation>Nothing to undo</translation>
     </message>
@@ -2284,12 +2284,12 @@
         <translation type="vanished">Request</translation>
     </message>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="48"/>
+        <location filename="../src/core/nashicore.cpp" line="56"/>
         <source>Interface éphémère</source>
         <translation>Ephemeral interface</translation>
     </message>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="53"/>
+        <location filename="../src/core/nashicore.cpp" line="61"/>
         <source>Je ne sais pas régler « %1 ».</source>
         <translation>I don’t know how to adjust “%1”.</translation>
     </message>
@@ -2306,33 +2306,37 @@
         <translation type="vanished">Core</translation>
     </message>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="119"/>
+        <location filename="../src/core/nashicore.cpp" line="127"/>
         <source>Cette ligne ne se défait pas.</source>
         <translation>This line can’t be undone.</translation>
     </message>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="129"/>
+        <location filename="../src/core/nashicore.cpp" line="136"/>
         <source>C’est défait. %1</source>
         <translation>Undone. %1</translation>
     </message>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="217"/>
+        <location filename="../src/core/nashicore.cpp" line="228"/>
         <source>Ce réglage ne se glisse pas.</source>
         <translation>This setting can’t be dragged.</translation>
     </message>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="277"/>
+        <location filename="../src/core/nashicore.cpp" line="288"/>
         <source>Je n’ai rien à annuler.</source>
         <translation>I have nothing to undo.</translation>
     </message>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="287"/>
+        <location filename="../src/core/nashicore.cpp" line="296"/>
         <source>C’est annulé. %1</source>
         <translation>Undone. %1</translation>
     </message>
     <message>
-        <location filename="../src/core/nashicore.cpp" line="484"/>
-        <location filename="../src/core/nashicore.cpp" line="517"/>
+        <location filename="../src/core/nashicore.cpp" line="450"/>
+        <source>Je m’en occupe…</source>
+        <translation>I’m on it…</translation>
+    </message>
+    <message>
+        <location filename="../src/core/nashicore.cpp" line="578"/>
         <source>Je m’arrête là.</source>
         <translation>I&apos;ll stop there.</translation>
     </message>
@@ -2726,7 +2730,7 @@
         <translation>%1?</translation>
     </message>
     <message>
-        <location filename="../src/core/permissions.cpp" line="123"/>
+        <location filename="../src/core/permissions.cpp" line="122"/>
         <source>a refusé une demande d’un programme inconnu : %1</source>
         <translation>refused a request from an unknown program: %1</translation>
     </message>
@@ -2735,7 +2739,7 @@
         <translation type="vanished">I don’t know who made it</translation>
     </message>
     <message>
-        <location filename="../src/core/permissions.cpp" line="124"/>
+        <location filename="../src/core/permissions.cpp" line="123"/>
         <source>Refusé : je ne sais pas quel programme le demande.</source>
         <translation>Refused: I can’t tell which program is asking.</translation>
     </message>
@@ -2752,7 +2756,7 @@
         <translation type="vanished">you allowed it</translation>
     </message>
     <message>
-        <location filename="../src/core/permissions.cpp" line="164"/>
+        <location filename="../src/core/permissions.cpp" line="163"/>
         <source>a refusé à « %1 » : %2</source>
         <translation>refused “%1”: %2</translation>
     </message>
@@ -5217,7 +5221,7 @@
         <translation type="vanished">The die says… %1!</translation>
     </message>
     <message>
-        <location filename="../ui/Main.qml" line="265"/>
+        <location filename="../ui/Main.qml" line="270"/>
         <source>presse-papiers</source>
         <translation>clipboard</translation>
     </message>
@@ -5790,37 +5794,37 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/main.cpp" line="495"/>
+        <location filename="../src/main.cpp" line="410"/>
         <source>Action de session interrompue</source>
         <translation>Session action interrupted</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="511"/>
+        <location filename="../src/main.cpp" line="426"/>
         <source>Rappel</source>
         <translation>Reminder</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="606"/>
+        <location filename="../src/main.cpp" line="521"/>
         <source>Spatial est activé</source>
         <translation>Spatial is on</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="606"/>
+        <location filename="../src/main.cpp" line="521"/>
         <source>Spatial est désactivé</source>
         <translation>Spatial is off</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="587"/>
+        <location filename="../src/main.cpp" line="502"/>
         <source>La disposition est verrouillée</source>
         <translation>The layout is locked</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="591"/>
+        <location filename="../src/main.cpp" line="506"/>
         <source>Disposition verrouillée</source>
         <translation>Layout locked</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="592"/>
+        <location filename="../src/main.cpp" line="507"/>
         <source>Disposition libérée</source>
         <translation>Layout unlocked</translation>
     </message>
@@ -6127,43 +6131,53 @@
 <context>
     <name>StoreCapabilities</name>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="87"/>
+        <location filename="../src/storecapabilities.cpp" line="81"/>
         <source>Logiciels (Store)</source>
         <translation>Apps (Store)</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="119"/>
+        <location filename="../src/storecapabilities.cpp" line="93"/>
+        <source>Je cherche « %1 » dans le Store…</source>
+        <translation>Looking for “%1” in the Store…</translation>
+    </message>
+    <message>
+        <location filename="../src/storecapabilities.cpp" line="94"/>
+        <source>Je demande au Store…</source>
+        <translation>Asking the Store…</translation>
+    </message>
+    <message>
+        <location filename="../src/storecapabilities.cpp" line="116"/>
         <source>Le Store cherche « %1 ».</source>
         <translation>The Store is looking for “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="120"/>
+        <location filename="../src/storecapabilities.cpp" line="117"/>
         <source>Le Store s’ouvre.</source>
         <translation>The Store is opening.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="124"/>
-        <location filename="../src/storecapabilities.cpp" line="246"/>
+        <location filename="../src/storecapabilities.cpp" line="121"/>
+        <location filename="../src/storecapabilities.cpp" line="251"/>
         <source>Je ne sais pas faire ça avec le Store.</source>
         <translation>I can’t do that with the Store.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="130"/>
+        <location filename="../src/storecapabilities.cpp" line="127"/>
         <source>Que faut-il installer ?</source>
         <translation>What should I install?</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="147"/>
+        <location filename="../src/storecapabilities.cpp" line="153"/>
         <source>Tout l’ensemble %1 est déjà là.</source>
         <translation>The whole %1 set is already here.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="150"/>
+        <location filename="../src/storecapabilities.cpp" line="156"/>
         <source>Le Store n’a pas pu installer l’ensemble %1.</source>
         <translation>The Store couldn’t install the %1 set.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/storecapabilities.cpp" line="151"/>
+        <location filename="../src/storecapabilities.cpp" line="157"/>
         <source>J’installe l’ensemble %1 : %n logiciel(s). Je te dis quand c’est fini.</source>
         <translation>
             <numerusform>Installing the %1 set: %n app. I’ll tell you when it’s done.</numerusform>
@@ -6171,10 +6185,11 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="157"/>
-        <location filename="../src/storecapabilities.cpp" line="255"/>
-        <location filename="../src/storecapabilities.cpp" line="306"/>
+        <location filename="../src/storecapabilities.cpp" line="140"/>
+        <location filename="../src/storecapabilities.cpp" line="165"/>
+        <location filename="../src/storecapabilities.cpp" line="260"/>
         <location filename="../src/storecapabilities.cpp" line="317"/>
+        <location filename="../src/storecapabilities.cpp" line="335"/>
         <source>Le Store ne répond pas.</source>
         <translation>The Store isn’t answering.</translation>
     </message>
@@ -6183,120 +6198,120 @@
         <translation type="vanished">I can’t find “%1” in Flathub or Arch.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="174"/>
+        <location filename="../src/storecapabilities.cpp" line="185"/>
         <source>Je ne trouve pas « %1 » dans Flathub, Arch ni l’AUR.</source>
         <translation>I can’t find “%1” in Flathub, Arch or the AUR.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="183"/>
-        <location filename="../src/storecapabilities.cpp" line="266"/>
+        <location filename="../src/storecapabilities.cpp" line="190"/>
+        <location filename="../src/storecapabilities.cpp" line="271"/>
         <source>Lequel ?</source>
         <translation>Which one?</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="187"/>
+        <location filename="../src/storecapabilities.cpp" line="194"/>
         <source>%1 (déjà là)</source>
         <translation>%1 (already here)</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="198"/>
-        <location filename="../src/storecapabilities.cpp" line="277"/>
+        <location filename="../src/storecapabilities.cpp" line="206"/>
+        <location filename="../src/storecapabilities.cpp" line="283"/>
         <source>Le Store ne connaît pas ce logiciel.</source>
         <translation>The Store doesn’t know this app.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="201"/>
+        <location filename="../src/storecapabilities.cpp" line="209"/>
         <source>%1 est déjà en cours.</source>
         <translation>%1 is already in progress.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="203"/>
+        <location filename="../src/storecapabilities.cpp" line="211"/>
         <source>%1 est déjà là.</source>
         <translation>%1 is already here.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="208"/>
+        <location filename="../src/storecapabilities.cpp" line="215"/>
         <source>%1 vient de l’AUR, pas vérifié par Arch.</source>
         <translation>%1 comes from the AUR, not checked by Arch.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="209"/>
+        <location filename="../src/storecapabilities.cpp" line="216"/>
         <source>installe quand même</source>
         <translation>install anyway</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="210"/>
+        <location filename="../src/storecapabilities.cpp" line="217"/>
         <source>lis la recette</source>
         <translation>read the recipe</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="215"/>
+        <location filename="../src/storecapabilities.cpp" line="223"/>
         <source>Le Store n’a pas pu installer %1.</source>
         <translation>The Store couldn’t install %1.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="220"/>
+        <location filename="../src/storecapabilities.cpp" line="227"/>
         <source>Je construis %1 depuis l’AUR : ça peut prendre un moment. Je te dis quand c’est fini.</source>
         <translation>Building %1 from the AUR: this can take a while. I’ll tell you when it’s done.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="225"/>
+        <location filename="../src/storecapabilities.cpp" line="228"/>
         <source>J’installe %1 depuis %2. Je te dis quand c’est fini.</source>
         <translation>Installing %1 from %2. I’ll tell you when it’s done.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="226"/>
+        <location filename="../src/storecapabilities.cpp" line="229"/>
         <source>J’installe %1 depuis %2 (%3). Je te dis quand c’est fini.</source>
         <translation>Installing %1 from %2 (%3). I’ll tell you when it’s done.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="242"/>
+        <location filename="../src/storecapabilities.cpp" line="247"/>
         <source>La recette s’ouvre dans le Store.</source>
         <translation>The recipe is opening in the Store.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="252"/>
+        <location filename="../src/storecapabilities.cpp" line="257"/>
         <source>Que faut-il retirer ?</source>
         <translation>What should I remove?</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="262"/>
+        <location filename="../src/storecapabilities.cpp" line="267"/>
         <location filename="../src/storecapabilities.cpp" line="320"/>
         <source>« %1 » n’est pas installé.</source>
         <translation>“%1” isn’t installed.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="282"/>
+        <location filename="../src/storecapabilities.cpp" line="288"/>
         <source>J’arrête %1.</source>
         <translation>Stopping %1.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="285"/>
+        <location filename="../src/storecapabilities.cpp" line="291"/>
         <source>%1 n’est pas installé.</source>
         <translation>%1 isn’t installed.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="287"/>
+        <location filename="../src/storecapabilities.cpp" line="294"/>
         <source>Le Store n’a pas pu retirer %1.</source>
         <translation>The Store couldn’t remove %1.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="288"/>
+        <location filename="../src/storecapabilities.cpp" line="295"/>
         <source>Je retire %1. Tes fichiers restent.</source>
         <translation>Removing %1. Your files stay.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="298"/>
+        <location filename="../src/storecapabilities.cpp" line="307"/>
         <source>Impossible d’ouvrir la mise à jour du système.</source>
         <translation>Couldn’t open the system update.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="299"/>
+        <location filename="../src/storecapabilities.cpp" line="308"/>
         <source>La mise à jour du système s’ouvre dans un terminal.</source>
         <translation>The system update is opening in a terminal.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/storecapabilities.cpp" line="308"/>
+        <location filename="../src/storecapabilities.cpp" line="337"/>
         <source>Je mets à jour %n logiciel(s).</source>
         <translation>
             <numerusform>Updating %n app.</numerusform>
@@ -6304,7 +6319,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/storecapabilities.cpp" line="311"/>
+        <location filename="../src/storecapabilities.cpp" line="340"/>
         <source>Tes logiciels sont à jour. Le système en a %n : dis « mets à jour le système ».</source>
         <translation>
             <numerusform>Your apps are up to date. The system has %n update: say “update the system”.</numerusform>
@@ -6312,7 +6327,7 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="312"/>
+        <location filename="../src/storecapabilities.cpp" line="341"/>
         <source>Tout est à jour.</source>
         <translation>Everything is up to date.</translation>
     </message>
@@ -6322,34 +6337,30 @@
         <translation>%1 is already up to date.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="325"/>
+        <location filename="../src/storecapabilities.cpp" line="326"/>
         <source>Le Store n’a pas pu mettre à jour %1.</source>
         <translation>The Store couldn’t update %1.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="326"/>
+        <location filename="../src/storecapabilities.cpp" line="325"/>
         <source>Je mets à jour %1.</source>
         <translation>Updating %1.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="338"/>
         <source>Installer « %1 »</source>
-        <translation>Install “%1”</translation>
+        <translation type="vanished">Install “%1”</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="339"/>
         <source>Retirer « %1 »</source>
-        <translation>Remove “%1”</translation>
+        <translation type="vanished">Remove “%1”</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="340"/>
         <source>Store</source>
-        <translation>Store</translation>
+        <translation type="vanished">Store</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="353"/>
         <source>déjà là</source>
-        <translation>already here</translation>
+        <translation type="vanished">already here</translation>
     </message>
 </context>
 <context>
@@ -8525,8 +8536,8 @@
         <translation type="vanished">Disks</translation>
     </message>
     <message>
+        <location filename="../src/main.cpp" line="310"/>
         <location filename="../src/main.cpp" line="311"/>
-        <location filename="../src/main.cpp" line="312"/>
         <source>Lieux</source>
         <translation>Places</translation>
     </message>

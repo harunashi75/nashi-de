@@ -25,7 +25,9 @@ ActionResult CoreClient::call(const Intent &intent, bool confirmed)
     auto message = QDBusMessage::createMethodCall(u"org.nashi.Core"_s, u"/org/nashi/Core"_s,
         u"org.nashi.Core"_s, u"Run"_s);
     message << intent.kind << intent.value << intent.corrected << confirmed;
-    const QDBusMessage reply = QDBusConnection::sessionBus().call(message, QDBus::Block, 8000);
+    // Core ne répond qu'une fois la demande faite : le Store peut devoir
+    // démarrer, lire son catalogue et interroger l'AUR
+    const QDBusMessage reply = QDBusConnection::sessionBus().call(message, QDBus::Block, 60000);
     if (reply.type() != QDBusMessage::ReplyMessage) {
         ActionResult result { QCoreApplication::translate("CoreClient", "Le bureau Nashi ne répond pas : je ne peux pas agir pour l’instant.") };
         result.failed = true;

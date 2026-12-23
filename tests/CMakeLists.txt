@@ -672,3 +672,15 @@ target_include_directories(tst_storecapabilities PRIVATE ${PROJECT_SOURCE_DIR}/s
 target_link_libraries(tst_storecapabilities PRIVATE nashi-core Qt6::Test)
 add_test(NAME storecapabilities COMMAND tst_storecapabilities)
 set_tests_properties(storecapabilities PROPERTIES ENVIRONMENT "LC_ALL=fr_FR.UTF-8;LANG=fr_FR.UTF-8")
+
+# Le client D-Bus du Store, devant un Store lent : le bureau n'attend pas
+add_executable(tst_storeclient tst_storeclient.cpp
+    ${PROJECT_SOURCE_DIR}/src/storeclient.h
+    ${PROJECT_SOURCE_DIR}/src/storeclient.cpp
+    ${PROJECT_SOURCE_DIR}/src/storecapabilities.cpp)
+target_include_directories(tst_storeclient PRIVATE ${PROJECT_SOURCE_DIR}/src)
+target_link_libraries(tst_storeclient PRIVATE nashi-core Qt6::Test Qt6::DBus KF6::CoreAddons)
+# Un bus sans service activable : jamais le vrai Store installé
+add_test(NAME storeclient COMMAND dbus-run-session
+    --config-file=${CMAKE_CURRENT_SOURCE_DIR}/data/dbus-isolated.conf -- $<TARGET_FILE:tst_storeclient>)
+set_tests_properties(storeclient PROPERTIES TIMEOUT 60)

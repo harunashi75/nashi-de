@@ -28,6 +28,8 @@ class NashiCore : public QObject, public Actions
     Q_PROPERTY(QString state READ state NOTIFY stateChanged)
     // Change quand une donnée des réponses change (voir watch)
     Q_PROPERTY(int revision READ revision NOTIFY revisionChanged)
+    // Une capacité travaille encore : son résultat arrivera (Capability::runLater)
+    Q_PROPERTY(bool working READ working NOTIFY workingChanged)
 
 public:
     explicit NashiCore(const IntentEngine *engine, QObject *parent = nullptr);
@@ -58,6 +60,9 @@ public:
     QString state() const { return m_pending.active() ? QStringLiteral("awaiting") : QStringLiteral("idle"); }
 
     int revision() const { return m_revision; }
+    bool working() const { return m_working > 0; }
+
+    using Reply = Capability::Reply;
 
     // « encore » et « mets plutôt 40 » deviennent la demande précédente. Faux
     // si rien ne s'y rapporte ; les autres demandes restent telles quelles
@@ -65,8 +70,9 @@ public:
     // La question à poser avant d'exécuter cette demande, vide si elle n'en
     // demande pas
     QString confirmationFor(const Intent &intent) const;
-    // Défait la dernière action qui peut l'être
-    ActionResult undo();
+    // Défait la dernière action qui peut l'être. « done » : seulement si le
+    // résultat est « later », quand c'est vraiment fait
+    ActionResult undo(const Reply &done = {});
     // Ce qui serait défait (sa réponse d'origine), vide s'il n'y a rien
     QString lastUndoable() const { return m_undo.isEmpty() ? QString() : m_undo.last().label; }
 
@@ -88,7 +94,12 @@ public:
     // Une demande déjà comprise (Actions : Airi, barre « Demande »)
     ActionResult run(const Intent &intent) override { return execute(intent, false); }
     ActionResult runConfirmed(const Intent &intent) override { return execute(intent, true); }
-    ActionResult execute(const Intent &intent, bool confirmed);
+    // Si la capacité répond plus tard, le résultat est « later » et la suite
+    // vient par « responded »
+    ActionResult execute(const Intent &intent, bool confirmed) { return start(intent, confirmed, {}); }
+    // Le vrai résultat, tout de suite ou plus tard : « done » est toujours
+    // appelée, une seule fois
+    void executeLater(const Intent &intent, bool confirmed, const Reply &done);
 
     // Une phrase, comprise par IntentEngine. { understood, reply, awaiting,
     // opened, failed } ; « understood » faux : ni Core ni ses capacités ne
@@ -98,7 +109,7 @@ public:
     QVariantMap answer(bool yes);
 
     // Pour le QML et D-Bus : une demande comprise → { message, failed,
-    // opened, confirm, choices, choiceKind }
+    // opened, confirm, choices, choiceKind, later }
     Q_INVOKABLE QVariantMap request(const QString &kind, const QString &value = {}, bool confirmed = false);
     Q_INVOKABLE QVariantList describeCapabilities() const;
 
@@ -135,8 +146,11 @@ public:
 signals:
     // Une demande vient d'être traitée : ok est faux si elle a échoué
     void responded(const QString &kind, bool ok, const QString &message);
+    // Une capacité répondra plus tard : de quoi patienter
+    void waiting(const QString &kind, const QString &message);
     void stateChanged();
     void revisionChanged();
+    void workingChanged();
     // Le bureau doit dessiner ce contrôle (EphemeralWindow)
     void controlRequested(const QString &name);
 
@@ -154,7 +168,22 @@ private:
     QVariantList withConfirmation(QVariantList rows) const;
     QString question(const Capability &capability, const Intent &intent) const;
     void setPending(const Pending &pending);
-    QVariantMap runIntents(const QList<Intent> &intents);
+    QVariantMap runIntents(const QList<Intent> &intents, bool confirmed = false);
+
+    // Comment une demande a été faite : gardé jusqu'à son résultat, qui peut
+    // arriver après d'autres demandes
+    struct Context {
+        Origin origin;
+        bool undoing = false;
+        bool direct = false;
+        int depth = 0;
+        // Le résultat n'est pas arrivé tout de suite
+        bool late = false;
+    };
+    // « done » n'est appelée que si le résultat rendu est « later »
+    ActionResult start(const Intent &intent, bool confirmed, const Reply &done);
+    // Le résultat est là : « annule », le journal, l'annonce
+    void conclude(const Intent &intent, const ActionResult &result, const Context &context);
 
     const IntentEngine *m_engine;
     QList<Capability> m_capabilities;
@@ -162,6 +191,8 @@ private:
     // Dernière demande, pour « encore » et « mets plutôt 40 »
     Intent m_last;
     int m_revision = 0;
+    // Combien de demandes attendent encore leur résultat
+    int m_working = 0;
     struct Undo {
         QString label;
         Intent intent;

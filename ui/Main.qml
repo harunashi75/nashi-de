@@ -120,7 +120,7 @@ Window {
 
     // Nashi Aura : Airi écoute pendant qu'on écrit dans la ligne, exécute
     // pendant qu'elle travaille ; une surface éphémère la fait s'effacer
-    readonly property string auraMood: AiriRemote.thinking || executingTimer.running ? "executing"
+    readonly property string auraMood: AiriRemote.thinking || NashiCore.working || executingTimer.running ? "executing"
         : ask.opened ? "listening"
         : ephemeral.shown || journalScreen.shown ? "activity"
         : "rest"
@@ -164,6 +164,11 @@ Window {
                 ephemeral.keep()
             else
                 ephemeral.show(control)
+        }
+
+        // Le résultat viendra plus tard (le Store cherche) : de quoi patienter
+        function onWaiting(kind, message) {
+            ask.say(message)
         }
 
         // « son », « bluetooth », « wifi »… : le contrôle demandé, au clavier

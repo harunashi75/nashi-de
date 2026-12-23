@@ -29,6 +29,13 @@ struct Capability {
     // Question posée avant de confirmer ; vide : la question générale
     std::function<QString(const Intent &)> question;
     std::function<ActionResult(const Intent &)> run;
+    // À la place de « run », pour ce qui attend un autre programme : rien ne
+    // bloque, et « done » reçoit le résultat quand il est là (une seule fois,
+    // tout de suite si on veut)
+    using Reply = std::function<void(const ActionResult &)>;
+    std::function<void(const Intent &, const Reply &done)> runLater;
+    // Ce que la ligne écrit en attendant (« Je cherche « krita »… »)
+    std::function<QString(const Intent &)> waiting;
     // Les réponses que la barre « Demande » affiche pour cette demande, une
     // ligne chacune : { glyph, title, subtitle, kind, value, ui }. « kind » et
     // « value » : la demande à lancer au choix de la ligne ; « ui » : une

@@ -55,7 +55,8 @@ Nashi runs on KWin and Wayland **without the Plasma desktop**.
   (`capability.h`), asks for a yes when it is *sensitive* (shutting down,
   closing apps), runs it, remembers it for "undo" and announces the result.
 - A **capability** is a plain struct: the request kinds it handles, which of
-  them are sensitive, a `run` function, and optionally how to answer in the
+  them are sensitive, a `run` function (or `runLater`, for what waits on
+  another program: the desktop never blocks), and optionally how to answer in the
   line and which temporary controls it can show. Modules register theirs; nothing
   else executes.
 - `coreservice` publishes Core on D-Bus (`org.nashi.Core`) for Airi

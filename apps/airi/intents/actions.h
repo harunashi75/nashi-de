@@ -21,6 +21,9 @@ struct ActionResult {
     // c'est impossible
     QString undoKind;
     QString undoValue;
+    // Le travail continue : « message » fait patienter, le vrai résultat
+    // arrive plus tard (NashiCore::executeLater, signal « responded »)
+    bool later = false;
 };
 
 // Ce que Nashi sait faire sur le système (voir Nashi Core). Seules les actions

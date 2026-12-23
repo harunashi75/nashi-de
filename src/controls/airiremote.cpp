@@ -36,9 +36,9 @@ void AiriRemote::ask(const QString &text)
     auto message = QDBusMessage::createMethodCall(u"org.nashi.Airi"_s, u"/org/nashi/Airi"_s,
         u"org.nashi.Airi"_s, u"Ask"_s);
     message << text;
-    // Large : le premier appel démarre Airi
+    // Large : le premier appel démarre Airi, et elle attend Core (coreclient.cpp)
     auto *watcher = new QDBusPendingCallWatcher(
-        QDBusConnection::sessionBus().asyncCall(message, 15000), this);
+        QDBusConnection::sessionBus().asyncCall(message, 75000), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, text, generation] {
         watcher->deleteLater();
         if (generation != m_generation)

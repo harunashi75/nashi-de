@@ -83,13 +83,12 @@ const QStringList &Permissions::harmless()
 }
 
 // La demande d'un autre programme : le journal dit qui, et pourquoi c'est permis
-ActionResult Permissions::runAs(const Caller &caller, const QString &why, const Intent &intent, bool confirmed)
+void Permissions::runAs(const Caller &caller, const QString &why, const Intent &intent, bool confirmed, const Done &done)
 {
     const NashiCore::Origin before = m_core->origin();
     m_core->setOrigin({ caller.name.isEmpty() ? Journal::Who::Program : caller.name, why });
-    const ActionResult result = m_core->execute(intent, confirmed);
+    m_core->executeLater(intent, confirmed, [done](const ActionResult &result) { done(NashiCore::toMap(result)); });
     m_core->setOrigin(before);
-    return result;
 }
 
 QVariantMap Permissions::refusal(const QString &message)
@@ -104,7 +103,7 @@ QVariantMap Permissions::refusal(const QString &message)
 void Permissions::run(const Caller &caller, const Intent &intent, bool confirmed, const Done &done)
 {
     if (caller.trusted) {
-        done(NashiCore::toMap(m_core->execute(intent, confirmed)));
+        m_core->executeLater(intent, confirmed, [done](const ActionResult &result) { done(NashiCore::toMap(result)); });
         return;
     }
     // Le « oui » d'un autre programme ne vaut rien. Sa demande compte comme
@@ -114,7 +113,7 @@ void Permissions::run(const Caller &caller, const Intent &intent, bool confirmed
     strict.corrected = true;
     const Capability *capability = m_core->find(intent.kind);
     if (!capability || (harmless().contains(intent.kind) && !capability->needsConfirmation(strict))) {
-        done(NashiCore::toMap(runAs(caller, Journal::Why::Harmless, intent, false)));
+        runAs(caller, Journal::Why::Harmless, intent, false, done);
         return;
     }
     const QString question = questionFor(*capability, strict);
@@ -125,7 +124,7 @@ void Permissions::run(const Caller &caller, const Intent &intent, bool confirmed
         return;
     }
     if (caller.lasting && m_store->allowed(caller.program, capability->id)) {
-        done(NashiCore::toMap(runAs(caller, Journal::Why::AllowedBefore, intent, true)));
+        runAs(caller, Journal::Why::AllowedBefore, intent, true, done);
         return;
     }
     m_queue.append({ caller, intent, capability->id, capability->title,
@@ -152,20 +151,19 @@ void Permissions::answer(int decision)
     const Request request = m_queue.takeFirst();
     if (decision == Always && !request.caller.lasting)
         decision = Once;
-    QVariantMap result;
     if (decision == Once || decision == Always) {
         if (decision == Always)
             m_store->allow(request.caller.program, request.caller.name, request.capability, request.title);
-        result = NashiCore::toMap(runAs(request.caller, decision == Always ? Journal::Why::AllowedAlways
-                                                                         : Journal::Why::AllowedOnce,
-                                        request.intent, true));
+        // La question suivante n'attend pas la fin de celle-ci
+        show();
+        runAs(request.caller, decision == Always ? Journal::Why::AllowedAlways : Journal::Why::AllowedOnce,
+              request.intent, true, request.done);
     } else {
         m_core->refuse(request.intent, request.caller.name, Journal::Why::NotAllowed,
                        tr("a refusé à « %1 » : %2").arg(request.caller.name, request.question));
-        result = refusal(tr("Refusé : tu n’as pas autorisé « %1 » à le faire.").arg(request.caller.name));
+        show();
+        request.done(refusal(tr("Refusé : tu n’as pas autorisé « %1 » à le faire.").arg(request.caller.name)));
     }
-    show();
-    request.done(result);
 }
 
 }

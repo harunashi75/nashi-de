@@ -123,7 +123,7 @@
 <context>
     <name>PermissionPrompt</name>
     <message numerus="yes">
-        <location filename="../ui/PermissionPrompt.qml" line="144"/>
+        <location filename="../ui/PermissionPrompt.qml" line="154"/>
         <source>%n autre(s) demande(s) en attente</source>
         <translation>
             <numerusform>%n autre demande en attente</numerusform>

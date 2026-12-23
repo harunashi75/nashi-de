@@ -860,7 +860,7 @@
     <name>main</name>
     <message>
         <location filename="../main.cpp" line="38"/>
-        <location filename="../main.cpp" line="101"/>
+        <location filename="../main.cpp" line="109"/>
         <source>Store</source>
         <translation>Store</translation>
     </message>
@@ -890,22 +890,22 @@
         <translation>The software to show (its AppStream id).</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="95"/>
+        <location filename="../main.cpp" line="103"/>
         <source>%1 : ça n’a pas marché</source>
         <translation>%1: that didn’t work</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="96"/>
+        <location filename="../main.cpp" line="104"/>
         <source>%1 est là</source>
         <translation>%1 is here</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="97"/>
+        <location filename="../main.cpp" line="105"/>
         <source>%1 est à jour</source>
         <translation>%1 is up to date</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="98"/>
+        <location filename="../main.cpp" line="106"/>
         <source>%1 est retiré</source>
         <translation>%1 is removed</translation>
     </message>

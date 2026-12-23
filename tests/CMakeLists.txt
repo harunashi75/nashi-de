@@ -655,6 +655,14 @@ if(TARGET nashi-store-core)
     target_compile_definitions(tst_store PRIVATE NASHI_STORE_FAKE="${CMAKE_CURRENT_SOURCE_DIR}/data/store")
     add_test(NAME store COMMAND tst_store)
     set_tests_properties(store PROPERTIES ENVIRONMENT "LC_ALL=fr_FR.UTF-8;LANG=fr_FR.UTF-8")
+
+    # Le Store sur D-Bus : qui peut lui faire installer quelque chose
+    add_executable(tst_storeservice tst_storeservice.cpp
+        ${PROJECT_SOURCE_DIR}/apps/store/storeservice.h
+        ${PROJECT_SOURCE_DIR}/apps/store/storeservice.cpp)
+    target_link_libraries(tst_storeservice PRIVATE nashi-store-core nashi-permissions Qt6::Test Qt6::DBus)
+    add_test(NAME storeservice COMMAND dbus-run-session -- $<TARGET_FILE:tst_storeservice>)
+    set_tests_properties(storeservice PROPERTIES TIMEOUT 60)
 endif()
 
 # La ligne et le Store, avec un faux Store

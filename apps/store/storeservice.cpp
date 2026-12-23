@@ -1,9 +1,11 @@
 #include "storeservice.h"
 
+#include "caller.h"
 #include "store.h"
 #include "storelogic.h"
 
 #include <QDBusConnection>
+#include <QDBusError>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -21,9 +23,10 @@ QString json(const QVariant &value)
 }
 }
 
-StoreService::StoreService(Store *store, QObject *parent)
+StoreService::StoreService(Store *store, const QStringList &trusted, QObject *parent)
     : QObject(parent)
     , m_store(store)
+    , m_trusted(trusted)
 {
     connect(store, &Store::started, this, &StoreService::Started);
     connect(store, &Store::done, this, &StoreService::Done);
@@ -58,6 +61,18 @@ bool StoreService::registerOnBus()
         return false;
     bus.registerObject(QLatin1String(Path), this, QDBusConnection::ExportAllSlots | QDBusConnection::ExportScriptableSignals);
     return true;
+}
+
+bool StoreService::callerMayAct()
+{
+    if (!calledFromDBus())
+        return true;
+    const Core::Caller caller = Core::Caller::fromBus(connection(), message().service());
+    if (caller.isOneOf(m_trusted))
+        return true;
+    qWarning().noquote() << "Store :" << message().member() << "refusé à" << (caller.known() ? caller.program : message().service());
+    sendErrorReply(QDBusError::AccessDenied, u"Reserved for Nashi: use org.nashi.Core"_s);
+    return false;
 }
 
 void StoreService::Show(const QString &page, const QString &id, const QString &query)
@@ -130,31 +145,43 @@ QString StoreService::Sets()
 
 bool StoreService::Install(const QString &id, const QString &source)
 {
+    if (!callerMayAct())
+        return false;
     return m_store->install(id, source);
 }
 
 bool StoreService::Remove(const QString &id)
 {
+    if (!callerMayAct())
+        return false;
     return m_store->remove(id);
 }
 
 bool StoreService::Update(const QString &id)
 {
+    if (!callerMayAct())
+        return false;
     return m_store->update(id);
 }
 
 int StoreService::UpdateAll()
 {
+    if (!callerMayAct())
+        return 0;
     return m_store->updateAll();
 }
 
 int StoreService::InstallSet(const QString &set)
 {
+    if (!callerMayAct())
+        return 0;
     return m_store->installSet(set);
 }
 
 bool StoreService::Launch(const QString &id)
 {
+    if (!callerMayAct())
+        return false;
     return m_store->launch(id);
 }
 
@@ -177,10 +204,14 @@ int StoreService::SystemUpdates() const
 
 bool StoreService::UpdateSystem()
 {
+    if (!callerMayAct())
+        return false;
     return m_store->updateSystem();
 }
 
 void StoreService::Cancel(const QString &id)
 {
+    if (!callerMayAct())
+        return;
     m_store->cancel(id);
 }

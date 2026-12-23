@@ -13,9 +13,10 @@
 
 namespace Core {
 
-// Les permissions des programmes qui ne sont pas Nashi. Une demande sensible
-// (éteindre, fermer des applications…) venue d'eux ne part qu'avec l'accord de
-// l'utilisateur, donné dans l'interface du bureau (PermissionPrompt.qml) : une
+// Les permissions des programmes qui ne sont pas Nashi. Une demande venue
+// d'eux ne part qu'avec l'accord de l'utilisateur, sauf si elle est dans la
+// courte liste des demandes sans danger (harmless) : ce qu'on oublie d'y
+// mettre pose une question, jamais l'inverse. L'accord est donné dans l'interface du bureau (PermissionPrompt.qml) : une
 // fois, ou toujours pour ce programme et cette capacité (PermissionStore). Le
 // « oui » du programme lui-même ne compte pas.
 //
@@ -33,6 +34,10 @@ class Permissions : public QObject
     // recevrait avec « Toujours autoriser »
     Q_PROPERTY(QString action READ action NOTIFY changed)
     Q_PROPERTY(QString capability READ capability NOTIFY changed)
+    // La demande telle quelle (« object.rename … »), pour voir sur quoi elle porte
+    Q_PROPERTY(QString detail READ detail NOTIFY changed)
+    // « Toujours autoriser » a un sens pour ce programme (Caller::lasting)
+    Q_PROPERTY(bool lasting READ lasting NOTIFY changed)
     // D'autres questions attendent derrière celle-ci
     Q_PROPERTY(int waiting READ waiting NOTIFY changed)
 
@@ -43,6 +48,10 @@ public:
     using Done = std::function<void(const QVariantMap &)>;
 
     Permissions(NashiCore *core, PermissionStore *store, QObject *parent = nullptr);
+
+    // Les demandes qu'un autre programme peut faire sans accord : visibles,
+    // réversibles d'un geste, et qui ne rendent ni n'envoient rien de privé
+    static const QStringList &harmless();
 
     // Une demande comprise, venue de « caller ». « done » reçoit le résultat
     // (NashiCore::toMap) tout de suite, ou après la réponse de l'utilisateur
@@ -60,6 +69,8 @@ public:
     QString programPath() const { return asking() ? m_queue.first().caller.program : QString(); }
     QString action() const { return asking() ? m_queue.first().question : QString(); }
     QString capability() const { return asking() ? m_queue.first().title : QString(); }
+    QString detail() const { return asking() ? m_queue.first().detail : QString(); }
+    bool lasting() const { return asking() && m_queue.first().caller.lasting; }
     int waiting() const { return qMax(0, int(m_queue.size()) - 1); }
 
     // Le résultat d'un refus
@@ -76,6 +87,7 @@ private:
         QString capability;
         QString title;
         QString question;
+        QString detail;
         Done done;
     };
 

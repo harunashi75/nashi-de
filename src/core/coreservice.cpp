@@ -16,7 +16,8 @@ CoreService::CoreService(NashiCore *core, Permissions *permissions, const QStrin
     , m_permissions(permissions)
     , m_trusted(trusted)
 {
-    connect(core, &NashiCore::responded, this, &CoreService::Responded);
+    connect(core, &NashiCore::responded, this,
+            [this](const QString &kind, bool ok) { emit Responded(kind, ok); });
 }
 
 bool CoreService::publish()

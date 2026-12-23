@@ -51,7 +51,15 @@ qt_add_resources(nashi-store "nashi_store_icon"
 )
 
 target_link_libraries(nashi-store PRIVATE
-    nashi-store-core nashi-kitplugin Qt6::Quick Qt6::QuickControls2 Qt6::DBus
+    nashi-store-core nashi-permissions nashi-kitplugin Qt6::Quick Qt6::QuickControls2 Qt6::DBus
+)
+
+# Seuls le bureau et Réglages lui font installer ou retirer
+target_compile_definitions(nashi-store PRIVATE
+    NASHI_DESKTOP_BIN="${CMAKE_INSTALL_FULL_BINDIR}/nashi-desktop"
+    NASHI_DESKTOP_BUILD_BIN="$<TARGET_FILE:nashi-desktop>"
+    NASHI_SETTINGS_BIN="${CMAKE_INSTALL_FULL_BINDIR}/nashi-settings"
+    NASHI_SETTINGS_BUILD_BIN="$<TARGET_FILE:nashi-settings>"
 )
 
 nashi_add_translations(nashi-store nashi-store-core nashi-store-logic)

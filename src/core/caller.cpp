@@ -47,6 +47,8 @@ Caller Caller::fromProcess(qint64 pid, const QString &root)
     if (!isInterpreter(caller.name))
         return caller;
 
+    // Tant qu'aucun fichier de script n'est trouvé
+    caller.lasting = false;
     // Le script : le premier argument qui n'est pas une option
     QFile file(base + u"/cmdline"_s);
     if (!file.open(QIODevice::ReadOnly))
@@ -63,8 +65,11 @@ Caller Caller::fromProcess(qint64 pid, const QString &root)
             caller.name = module;
             return caller;
         }
-        if (argument == "-c"_L1 || argument == "-e"_L1) {
-            caller.program = executable + u' ' + argument;
+        // Aussi « bash -lc », « perl -ne »
+        static const QRegularExpression inlineCode(u"^(-[A-Za-z]*[ce]|--eval(=.*)?|--print(=.*)?)$"_s,
+                                                   QRegularExpression::DotMatchesEverythingOption);
+        if (inlineCode.match(argument).hasMatch()) {
+            caller.program = executable + u' ' + argument.section(u'=', 0, 0);
             return caller;
         }
         if (argument.startsWith(u'-'))
@@ -74,6 +79,7 @@ Caller Caller::fromProcess(qint64 pid, const QString &root)
             script = QDir(readLink(base + u"/cwd"_s)).absoluteFilePath(script);
         caller.program = QDir::cleanPath(script);
         caller.name = QFileInfo(script).fileName();
+        caller.lasting = QFileInfo(caller.program).isFile();
         return caller;
     }
     return caller;

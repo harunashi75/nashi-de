@@ -15,6 +15,9 @@ struct Caller {
     QString program;
     // Ce qu'on montre : le nom du programme ou du script
     QString name;
+    // Faux pour du code sans fichier à lui (bash -c, python -c, python -m, un
+    // interpréteur seul) : « toujours » vaudrait pour n'importe quel code
+    bool lasting = true;
     // Un composant de Nashi : il pose lui-même ses questions
     bool trusted = false;
 

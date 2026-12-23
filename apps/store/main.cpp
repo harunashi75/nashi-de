@@ -58,7 +58,15 @@ int main(int argc, char *argv[])
     AurBackend aur(&pacman);
     Store store(&catalog, &flatpak, &pacman);
     store.setAur(&aur);
-    StoreService bus(&store);
+    // Le bureau et Réglages, installés à côté ou dans ce build
+    StoreService bus(&store, {
+        QCoreApplication::applicationDirPath() + u"/nashi-desktop"_s,
+        QStringLiteral(NASHI_DESKTOP_BIN),
+        QStringLiteral(NASHI_DESKTOP_BUILD_BIN),
+        QCoreApplication::applicationDirPath() + u"/nashi-settings"_s,
+        QStringLiteral(NASHI_SETTINGS_BIN),
+        QStringLiteral(NASHI_SETTINGS_BUILD_BIN),
+    });
 
     // Déjà ouvert : c'est lui qui montre
     if (!bus.registerOnBus()) {

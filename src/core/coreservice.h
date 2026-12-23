@@ -17,7 +17,8 @@ class Permissions;
 // Web et les autres programmes.
 //
 // Les composants de Nashi (« trusted » : Airi) posent eux-mêmes leurs
-// questions. Pour les autres, une demande sensible passe par Permissions :
+// questions. Pour les autres, une demande passe par Permissions, sauf les
+// quelques-unes qui sont sans danger :
 // l'utilisateur répond dans le bureau, et la réponse D-Bus attend jusque-là
 // (une minute au plus : appeler Run avec un délai assez long). Ask, Answer et
 // Resolve, qui touchent à la conversation en cours, leur sont refusés.
@@ -57,7 +58,9 @@ public slots:
     bool SetLanguage(const QString &code);
 
 signals:
-    Q_SCRIPTABLE void Responded(const QString &kind, bool ok, const QString &message);
+    // Une demande a été faite. Sans son texte : tout le bus l'entend, et il
+    // peut contenir une note ou un souvenir
+    Q_SCRIPTABLE void Responded(const QString &kind, bool ok);
     Q_SCRIPTABLE void LanguageChanged(const QString &code);
 
 private:

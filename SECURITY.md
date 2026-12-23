@@ -25,16 +25,26 @@ repository are maintained. Fixes land there; there are no backports.
   confirmation is a different step from the request; a program cannot answer
   "yes" for the user.
 - **Other programs are not trusted.** A program that is not part of Nashi and
-  asks Nashi Core for something sensitive gets a question in the desktop: once,
-  always for that program and that capability, or no. The answers are listed
+  asks Nashi Core for something gets a question in the desktop: once, always for
+  that program and that capability, or no. Only a short list of harmless
+  requests goes through without asking (volume, brightness, theme, playback,
+  the time, a calculation, opening an app, Settings or the Store); anything
+  not on it asks, including reading your notes or your memory. Code with no
+  file of its own (`bash -c`, `python -c`) can only be allowed once. The answers are listed
   and can be withdrawn in Settings › Permissions. Conversation calls to Core
   (`Ask`, `Answer`, `Resolve`) are refused to them. Nashi's own components
   that ask their own questions (Airi, Settings) are recognised by their
   executable and trusted.
 - **Airi only takes a sentence from the desktop.** Otherwise another program
   could make Airi say "yes" in the user's place.
+- **The Store only takes orders from Nashi.** Installing, removing and updating
+  over D-Bus (`org.nashi.Store`) is accepted from the desktop and Settings,
+  recognised by their executable; any program can search or show its window.
 - **The window bridge is for KWin only.** The KWin script that reports and
-  places windows is the only caller accepted on `org.nashi.Desktop`.
+  places windows is the only caller accepted by the bridge on
+  `org.nashi.Desktop`. The same name also has a small open part (`/Windows`):
+  a program of your session can count an app's windows, bring one forward or
+  put it aside, and write text in the line, without validating it.
 - **A journal of what Nashi did**, who asked and why, kept for 30 days and
   undoable when it can be.
 - **Your data stays on the computer.** Activities, memory, journal and "where
@@ -45,8 +55,10 @@ repository are maintained. Fixes land there; there are no backports.
 - **Packages are signed.** The `[nashi]` repository and its packages are signed;
   pacman is set to require it, and the `nashi-keyring` package carries the key.
 - **Root work is small and asks through polkit.** Writing the login settings
-  runs through `pkexec` with a dedicated polkit policy; the installer, which
-  exists on the live medium only, also asks through `pkexec`.
+  runs through `pkexec` with a dedicated polkit policy; so do the Store's Arch
+  and AUR packages, with a helper that accepts only package names or packages
+  you built yourself. The installer, which exists on the live medium only, also
+  asks through `pkexec`.
 
 ## What it does not protect
 
@@ -64,12 +76,19 @@ Also, plainly:
   bug to report.
 - Nashi relies on KWin, Qt, KDE Frameworks, polkit and greetd. Their flaws are
   theirs; keep the system updated.
-- The live ISO's installer erases the disk you choose. Check the target.
+- **Nobody checks AUR packages.** The Store shows the recipe (PKGBUILD) before
+  a first install, but building it runs its code with your rights, and an
+  update does not show the recipe again.
+- The live ISO's installer can erase a whole disk or replace one partition,
+  depending on what you choose; installing in free space erases nothing. Read
+  the final summary, and back up first.
 
 ## For people changing the code
 
 - A new action is a capability with its sensitive kinds declared; do not add a
-  second path that bypasses Core.
+  second path that bypasses Core. For other programs it asks by default;
+  `Permissions::harmless()` lists the exceptions, and a test holds the same
+  list.
 - Anything that reaches a command, a path or a D-Bus call from text typed by
   the user or sent by another program must be validated or passed as separate
   arguments, never joined into a shell string.

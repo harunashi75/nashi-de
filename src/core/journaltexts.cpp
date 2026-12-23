@@ -182,6 +182,11 @@ QString Journal::currentLanguage()
     return QLocale::languageToCode(QLocale().language(), QLocale::ISO639Part1);
 }
 
+QStringList Journal::describedKinds()
+{
+    return templates().keys();
+}
+
 QString Journal::describe(const QString &kind, const QString &value)
 {
     const auto found = templates().constFind(kind);

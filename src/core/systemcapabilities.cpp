@@ -172,7 +172,9 @@ void SystemCapabilities::registerIn(NashiCore &core)
     Capability session;
     session.id = u"system.session"_s;
     session.title = tr("Session");
-    session.kinds = { u"session."_s };
+    // Une par une : une action inconnue n'est à personne, et surtout pas à
+    // l'extinction
+    session.kinds = { u"session.lock"_s, u"session.suspend"_s, u"session.reboot"_s, u"session.poweroff"_s };
     session.sensitive = { u"session.reboot"_s, u"session.poweroff"_s };
     session.sensitiveWhenCorrected = { u"session."_s };
     session.question = [](const Intent &intent) {
@@ -436,12 +438,15 @@ ActionResult SystemCapabilities::media(const Intent &intent)
 ActionResult SystemCapabilities::session(const Intent &intent)
 {
     const QString kind = intent.kind;
-    PowerControl &power = *m_controls.power;
-    const bool possible = kind == "session.lock"_L1 ? power.canLock()
-        : kind == "session.suspend"_L1 ? power.canSuspend()
-        : kind == "session.reboot"_L1 ? power.canReboot() : power.canPowerOff();
+    PowerControl *control = m_controls.power;
+    const bool possible = control
+        && (kind == "session.lock"_L1 ? control->canLock()
+            : kind == "session.suspend"_L1 ? control->canSuspend()
+            : kind == "session.reboot"_L1 ? control->canReboot()
+            : kind == "session.poweroff"_L1 && control->canPowerOff());
     if (!possible)
         return failure(tr("Le système ne me permet pas de le faire."));
+    PowerControl &power = *control;
     if (kind == "session.lock"_L1) {
         power.lock();
         return { tr("Session verrouillée.") };

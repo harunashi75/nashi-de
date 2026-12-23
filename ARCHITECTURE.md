@@ -60,8 +60,9 @@ Nashi runs on KWin and Wayland **without the Plasma desktop**.
   else executes.
 - `coreservice` publishes Core on D-Bus (`org.nashi.Core`) for Airi
   and other programs. Nashi's own components are *trusted* and ask their own
-  questions; any other program goes through `permissions`: the user answers in
-  the desktop, once or "always" (`permissionstore`, also editable in
+  questions; any other program goes through `permissions`: except for a short
+  list of harmless requests (`Permissions::harmless`), the user answers in the
+  desktop, once or "always" (`permissionstore`, also editable in
   Settings › Permissions). Conversation calls (`Ask`, `Answer`, `Resolve`) are
   refused to them.
 - `journal` records what Nashi did, who asked and why, with undo when

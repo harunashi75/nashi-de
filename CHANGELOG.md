@@ -6,6 +6,20 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Other programs ask for everything, or almost.** A program that is not part
+  of Nashi now needs your agreement for every request to Nashi Core, except a
+  short list of harmless ones (volume, brightness, theme, playback, opening an
+  app…). Renaming, moving or restoring a file, installing from the AUR,
+  undoing, and reading notes or memory used to go through. The question shows
+  the exact request, and "always allow" is no longer offered to inline scripts
+  (`bash -c`, `python -c`), even if it was given before. The D-Bus signal
+  `Responded` no longer carries the text of the answer.
+
+- **The Store only takes orders from Nashi.** Over D-Bus, installing, removing
+  and updating are refused to programs other than the desktop and Settings;
+  searching stays open to all. An unknown session action is now refused by
+  Core instead of ending in a shutdown.
+
 - **The Atelier is called Workshop in English.** Its folder, program
   (`nashi-workshop`) and desktop file (`org.nashi.Workshop`) follow; in French
   it stays « Atelier ». A personal file association made for

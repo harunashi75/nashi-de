@@ -6,7 +6,7 @@ import org.kde.layershell 1.0 as LayerShell
 import NashiUI
 import NashiKit
 
-// Un programme qui n'est pas Nashi demande à Nashi Core une action sensible
+// Un programme qui n'est pas Nashi demande quelque chose à Nashi Core
 // (Permissions) : le bureau seul pose la question. Calque plein écran sur la
 // couche « Overlay », qui garde le clavier tant que la question est posée.
 // Refuser est le choix par défaut (Échap, Entrée) ; les boutons ne répondent
@@ -121,6 +121,15 @@ Window {
 
             Text {
                 Layout.fillWidth: true
+                text: qsTr("Demande : %1").arg(Permissions.detail)
+                textFormat: Text.PlainText
+                wrapMode: Text.WrapAnywhere
+                color: Theme.mutedTextColor
+                font.pixelSize: Theme.fontSmall
+            }
+
+            Text {
+                Layout.fillWidth: true
                 text: qsTr("Programme : %1").arg(Permissions.programPath)
                 textFormat: Text.PlainText
                 wrapMode: Text.WrapAnywhere
@@ -130,6 +139,7 @@ Window {
 
             Text {
                 Layout.fillWidth: true
+                visible: Permissions.lasting
                 text: qsTr("« Toujours autoriser » lui permet tout ce qui touche à : %1. Réglages › Permissions pour le retirer.")
                     .arg(Permissions.capability)
                 textFormat: Text.PlainText
@@ -155,6 +165,7 @@ Window {
 
                 NButton {
                     text: qsTr("Toujours autoriser")
+                    visible: Permissions.lasting
                     enabled: prompt.armed
                     onClicked: prompt.decide(Permissions.Always)
                     Keys.onEscapePressed: prompt.decide(Permissions.Deny)

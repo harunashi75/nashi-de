@@ -96,9 +96,9 @@ you can read Airi as the understanding and Core as the doing, and neither is
 useful without the other.
 
 Under the line, **Nashi Core** knows what the system can do: the line, Airi and
-other programs ask it over D-Bus (`org.nashi.Core`). A program that asks for
-something sensitive gets a prompt on the desktop (deny, allow once, always
-allow), and the answers are kept in Settings › Permissions.
+other programs ask it over D-Bus (`org.nashi.Core`). Except for harmless requests
+such as the volume, a program that asks for something gets a prompt on the
+desktop (deny, allow once, always allow), and the answers are kept in Settings › Permissions.
 
 These permissions cover requests made to Nashi Core. They are not a sandbox: a
 program running in your session has your rights, so it can act without asking
@@ -126,9 +126,13 @@ then rows; their verbs show on hover.
 | Calendar, Notes | Everyday tools, also reachable from the line ("note: buy coffee", "agenda"); Calendar imports `.ics` files |
 | Editor | A code editor with a project panel |
 | Torrent | Download magnet links and torrent files |
-| Web | Web pages without address bar or tabs, opened from the line ("YouTube", "search Qt 6"); logins are kept, downloads are notified |
+| Store | Software from Flathub, Arch and, flagged as unchecked, the AUR; install, remove and update from its window or from the line ("install krita", "update my apps") |
 | Airi | A local assistant behind the line, in English and French; no language model, nothing sent online |
 | Install | Installs Nashi OS on a disk, from the live key, with Airi as a guide |
+
+Web pages open in your default browser: the line understands "open youtube" or
+"search Qt 6 on the web", and the session gives Firefox a matching Calme style
+(a profile that has its own `userChrome.css` is left alone).
 
 Some tools no longer need a window and live in the line:
 

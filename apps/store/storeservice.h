@@ -7,12 +7,16 @@
 
 #include <functional>
 #include <QString>
+#include <QStringList>
 
 class Store;
 
 // org.nashi.Store sur le bus de session : la ligne (Nashi Core) installe,
 // retire et cherche par lui ; un second lancement montre la fenêtre du
 // premier. Les réponses en liste sont du JSON (les lignes de Store::row).
+// Chercher et montrer est ouvert à tous ; ce qui change le système n'est
+// accepté que du bureau et de Réglages : les autres passent par Nashi Core,
+// qui demande l'accord de l'utilisateur.
 class StoreService : public QObject, protected QDBusContext
 {
     Q_OBJECT
@@ -22,7 +26,8 @@ public:
     static constexpr auto Service = "org.nashi.Store";
     static constexpr auto Path = "/org/nashi/Store";
 
-    explicit StoreService(Store *store, QObject *parent = nullptr);
+    // trusted : les exécutables qui peuvent installer, retirer, mettre à jour
+    StoreService(Store *store, const QStringList &trusted, QObject *parent = nullptr);
 
     // Prend le nom sur le bus ; faux s'il est déjà à un autre Store
     bool registerOnBus();
@@ -72,7 +77,11 @@ private:
     // La réponse tout de suite, ou quand le catalogue sera lu
     QString whenReady(std::function<QString()> answer, bool checked = false);
 
+    // Faux, et l'appel est refusé, s'il vient d'un autre programme
+    bool callerMayAct();
+
     Store *m_store;
+    QStringList m_trusted;
     QList<Pending> m_pending;
     // Les réponses qui attendent l'AUR, par clé de recherche
     struct AurPending {

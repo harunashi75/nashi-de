@@ -78,6 +78,8 @@ public:
     // Une demande en quelques mots (« Monter le volume », « Ouvrir
     // Firefox ») ; vide si on ne sait pas la dire sans son texte
     static QString describe(const QString &kind, const QString &value);
+    // Les demandes que « describe » connaît
+    static QStringList describedKinds();
     static constexpr int KeepDays = 30;
 
     int revision() const { return m_revision; }

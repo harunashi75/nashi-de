@@ -2,6 +2,7 @@
 // et org.nashi.Core qui attend sa réponse.
 
 #include "caller.h"
+#include "journal.h"
 #include "coreservice.h"
 #include "intentengine.h"
 #include "nashicore.h"
@@ -163,6 +164,127 @@ private slots:
         permissions.run(other(), { u"volume"_s, u"30"_s }, false, [&](const QVariantMap &map) { result = map; });
         QCOMPARE(m_done, QStringList { u"volume:30"_s });
         QVERIFY(!permissions.asking());
+    }
+
+    // Du code sans fichier : « toujours » vaudrait pour n'importe quel code
+    void inline_code_is_never_remembered()
+    {
+        QTemporaryDir root;
+        const QString script = root.filePath(u"script.sh"_s);
+        QFile file(script);
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        file.close();
+        const QString bash = u"/usr/bin/bash"_s;
+        fakeProcess(root.path(), 20, bash, { u"bash"_s, u"-c"_s, u"code"_s });
+        fakeProcess(root.path(), 21, bash, { u"bash"_s, u"-lc"_s, u"code"_s });
+        fakeProcess(root.path(), 22, bash, { u"bash"_s });
+        fakeProcess(root.path(), 23, u"/usr/bin/python3.14"_s, { u"python3"_s, u"-m"_s, u"module"_s });
+        fakeProcess(root.path(), 24, u"/usr/bin/node"_s, { u"node"_s, u"--eval=code"_s });
+        fakeProcess(root.path(), 25, bash, { u"bash"_s, script });
+        fakeProcess(root.path(), 26, u"/usr/bin/discord"_s, { u"discord"_s });
+        for (qint64 pid = 20; pid <= 24; ++pid)
+            QVERIFY2(!Caller::fromProcess(pid, root.path()).lasting, qPrintable(QString::number(pid)));
+        QCOMPARE(Caller::fromProcess(21, root.path()).program, u"/usr/bin/bash -lc"_s);
+        QVERIFY(Caller::fromProcess(25, root.path()).lasting);
+        QVERIFY(Caller::fromProcess(26, root.path()).lasting);
+
+        QTemporaryDir dir;
+        NashiCore core(&m_engine);
+        fill(core);
+        PermissionStore store(dir.filePath(u"p.json"_s));
+        Permissions permissions(&core, &store);
+        const Caller code = Caller::fromProcess(20, root.path());
+        // Un « toujours » d'avant ne compte plus
+        QVERIFY(store.allow(code.program, code.name, u"session"_s, u"SESSION"_s));
+        permissions.run(code, { u"session.poweroff"_s, {} }, false, [](const QVariantMap &) {});
+        QVERIFY(permissions.asking());
+        QVERIFY(!permissions.lasting());
+        QVERIFY(store.revoke(code.program));
+        // « Toujours » n'est qu'une fois
+        permissions.answer(Permissions::Always);
+        QCOMPARE(m_done, QStringList { u"session.poweroff:"_s });
+        QVERIFY(store.programs().isEmpty());
+    }
+
+    // Tout ce que Nashi sait faire, sans que la capacité déclare rien de
+    // sensible : seule la liste ci-dessous passe. L'allonger, c'est décider
+    // qu'un programme inconnu peut le faire sans que l'utilisateur le sache
+    void everything_else_asks()
+    {
+        const QStringList free {
+            u"volume"_s, u"volume.up"_s, u"volume.down"_s, u"mute.on"_s, u"mute.off"_s, u"mic.off"_s,
+            u"brightness"_s, u"brightness.up"_s, u"brightness.down"_s,
+            u"theme.dark"_s, u"theme.light"_s, u"theme.auto"_s, u"accent"_s,
+            u"nightlight.on"_s, u"nightlight.off"_s,
+            u"playpause"_s, u"media.play"_s, u"media.pause"_s, u"media.next"_s, u"media.previous"_s,
+            u"time"_s, u"calculate"_s,
+            u"app.open"_s, u"settings.page"_s, u"store.open"_s, u"store.find"_s, u"store.show.id"_s,
+        };
+        QStringList kinds = Journal::describedKinds();
+        QVERIFY(kinds.size() > 100);
+        // Ce qui n'est pas au journal : lire, annuler, et une demande à venir
+        kinds += QStringList { u"undo"_s, u"memory.when"_s, u"memory.find"_s, u"note.list"_s, u"note.find"_s,
+            u"journal.show"_s, u"agenda"_s, u"files.find"_s, u"photos.recent"_s, u"activity.list"_s,
+            u"object.show"_s, u"app.id"_s, u"wifi"_s, u"volume.nouveau"_s, u"store.nouveau"_s };
+        kinds += free;
+        kinds.removeDuplicates();
+
+        QTemporaryDir dir;
+        NashiCore core(&m_engine);
+        // « undo » : la capacité de Core, remplacée ici
+        core.add(capability(u"core.context"_s, { u"undo"_s }));
+        kinds.removeAll(u"undo"_s);
+        core.add(capability(u"tout"_s, kinds));
+        kinds.append(u"undo"_s);
+        PermissionStore store(dir.filePath(u"p.json"_s));
+        Permissions permissions(&core, &store);
+        for (const QString &kind : std::as_const(kinds)) {
+            m_done.clear();
+            permissions.run(other(), { kind, u"x"_s }, true, [](const QVariantMap &) {});
+            QVERIFY2(permissions.asking() != free.contains(kind), qPrintable(kind));
+            QVERIFY2(m_done.isEmpty() != free.contains(kind), qPrintable(kind));
+            if (permissions.asking()) {
+                QVERIFY2(!permissions.action().isEmpty(), qPrintable(kind));
+                permissions.answer(Permissions::Deny);
+                QVERIFY2(m_done.isEmpty(), qPrintable(kind));
+            }
+        }
+    }
+
+    // La question dit ce qui est demandé, pas ce qu'une autre demande de la
+    // même capacité ferait
+    void the_question_names_the_request()
+    {
+        QTemporaryDir dir;
+        NashiCore core(&m_engine);
+        Capability objects = capability(u"objects"_s, { u"object."_s }, { u"object.trash"_s });
+        objects.question = [](const Intent &) { return u"Mettre à la corbeille ?"_s; };
+        core.add(objects);
+        PermissionStore store(dir.filePath(u"p.json"_s));
+        Permissions permissions(&core, &store);
+
+        const auto ask = [&](const QString &kind, const QString &value) {
+            permissions.run(other(), { kind, value }, false, [](const QVariantMap &) {});
+        };
+        ask(u"object.trash"_s, u"/home/moi/a.txt"_s);
+        QCOMPARE(permissions.action(), u"Mettre à la corbeille ?"_s);
+        permissions.answer(Permissions::Deny);
+
+        ask(u"object.rename"_s, u"/home/moi/a.txt"_s);
+        QVERIFY(permissions.action().contains(u"a.txt"_s));
+        QVERIFY(!permissions.action().contains(u"corbeille"_s));
+        permissions.answer(Permissions::Deny);
+
+        // Les deux chemins se voient, sur une ligne, sans caractère invisible
+        ask(u"object.restore"_s, u"/home/moi/a\n/home/moi/\u202Eb"_s);
+        QCOMPARE(permissions.detail(), u"object.restore /home/moi/a /home/moi/b"_s);
+        permissions.answer(Permissions::Deny);
+        // Une longue valeur ne cache pas sa fin
+        ask(u"object.restore"_s, QString(2000, u'a') + u"\n/home/moi/fin"_s);
+        QVERIFY(permissions.detail().endsWith(u"/home/moi/fin"_s));
+        QVERIFY(permissions.detail().size() < 400);
+        permissions.answer(Permissions::Deny);
+        QVERIFY(m_done.isEmpty());
     }
 
     void others_wait_for_the_user()

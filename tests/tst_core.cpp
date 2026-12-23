@@ -424,6 +424,21 @@ private slots:
         QVERIFY(!core.find(pair.kind)->needsConfirmation({ u"bluetooth.pair"_s, u"AA"_s }));
     }
 
+    // Une action de session inconnue est refusée : elle n'éteint rien
+    void unknown_session_actions_are_refused()
+    {
+        NashiCore core(&m_engine);
+        SystemCapabilities system({});
+        system.registerIn(core);
+
+        QVERIFY(core.find(u"session.poweroff"_s));
+        QVERIFY(core.find(u"session.lock"_s));
+        QVERIFY(!core.find(u"session.inconnue"_s));
+        QVERIFY(core.run({ u"session.inconnue"_s, {} }).failed);
+        // Sans gestion de l'énergie : un refus, pas un plantage
+        QVERIFY(core.run({ u"session.lock"_s, {} }).failed);
+    }
+
     void terminal_folders_are_found_by_name()
     {
         QTemporaryDir home;

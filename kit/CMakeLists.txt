@@ -24,6 +24,8 @@ qt_add_qml_module(nashi-kit
         colorscheme.cpp
         gtktheme.h
         gtktheme.cpp
+        firefoxtheme.h
+        firefoxtheme.cpp
         shellask.h
         openfiles.h
         openfiles.cpp

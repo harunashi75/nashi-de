@@ -6,6 +6,10 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Firefox in Calme.** The session adds a Calme style sheet to your Firefox
+  profiles (paper and ink, thin lines, night and day with the system). A
+  profile that already has its own `userChrome.css` is left alone.
+
 - **Firefox replaces Nashi Web.** Nashi's own browser is gone. "open youtube"
   and "search … on the web" now open in your default browser, and Settings ›
   Web only keeps the search engine used by the line. The line can no longer

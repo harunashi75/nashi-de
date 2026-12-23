@@ -1,6 +1,7 @@
 #include "thememanager.h"
 
 #include "colorscheme.h"
+#include "firefoxtheme.h"
 #include "gtktheme.h"
 
 #include <KConfig>
@@ -861,6 +862,17 @@ void ThemeManager::themeAppsOnFirstStart()
         applyNashiThemeToApps();
     else if (NashiGtkTheme::current(gtkConfig) != NashiGtkTheme::themeName(m_dark))
         applyGtkTheme();
+    applyFirefoxTheme();
+}
+
+// Firefox en Calme : ses profils, à l'ancien ou au nouvel emplacement
+void ThemeManager::applyFirefoxTheme()
+{
+    const QString source = QStandardPaths::locate(QStandardPaths::GenericDataLocation,
+        QStringLiteral("nashi/firefox"), QStandardPaths::LocateDirectory);
+    const QString config = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation);
+    NashiFirefoxTheme::apply(config + QStringLiteral("/mozilla/firefox"), source);
+    NashiFirefoxTheme::apply(QDir::homePath() + QStringLiteral("/.mozilla/firefox"), source);
 }
 
 // Les applications GTK et Firefox : le thème GTK de Nashi, clair ou sombre

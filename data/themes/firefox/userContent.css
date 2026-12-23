@@ -1,0 +1,17 @@
+/* Nashi : la page d'un nouvel onglet aux couleurs de Calme. */
+
+@-moz-document url(about:newtab), url(about:home), url(about:blank), url(about:privatebrowsing) {
+  :root {
+    --newtab-background-color: #fbfbf9 !important;
+    --newtab-background-color-secondary: #f1f0ec !important;
+    background-color: #fbfbf9 !important;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --newtab-background-color: #131314 !important;
+      --newtab-background-color-secondary: #1b1b1c !important;
+      background-color: #131314 !important;
+    }
+  }
+}

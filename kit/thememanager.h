@@ -276,6 +276,7 @@ private:
     void saveSettings();
     void updateEffectiveTheme(bool applyToSystem = false);
     void applyGtkTheme();
+    void applyFirefoxTheme();
 };
 
 #endif // THEMEMANAGER_H

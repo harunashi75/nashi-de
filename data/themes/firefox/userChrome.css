@@ -1,0 +1,85 @@
+/* Nashi : Firefox en Calme. Papier et encre, traits fins, pas d'ombres.
+ * Couleurs de kit/Theme.qml (comme data/themes/gtk/generate.py) ; la nuit et
+ * le jour suivent le système. Ce fichier est mis à jour par Nashi : retire
+ * cette première ligne « Nashi : » pour le garder à ta façon. */
+
+:root {
+  --nashi-window: #fbfbf9;
+  --nashi-surface: #f1f0ec;
+  --nashi-hover: #e8e6e1;
+  --nashi-line: #dddbd6;
+  --nashi-text: #1c1c1b;
+  --nashi-muted: #5c5a55;
+  --nashi-accent: #6c55d9;
+  --nashi-veil: #e2ddf5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nashi-window: #131314;
+    --nashi-surface: #1b1b1c;
+    --nashi-hover: #232324;
+    --nashi-line: #2a2a2b;
+    --nashi-text: #ecebe8;
+    --nashi-muted: #9d9b95;
+    --nashi-accent: #b7a8ff;
+    --nashi-veil: #322f42;
+  }
+}
+
+/* Un thème Firefox choisi à la main pose ses propres couleurs : on le laisse */
+:root:not([lwtheme]),
+:root[lwtheme][style*="default-theme"] {
+  --color-accent-primary: var(--nashi-accent) !important;
+  --focus-outline-color: var(--nashi-accent) !important;
+
+  --toolbox-background-color: var(--nashi-window) !important;
+  --toolbox-background-color-inactive: var(--nashi-window) !important;
+  --toolbox-text-color: var(--nashi-muted) !important;
+  --toolbox-text-color-inactive: var(--nashi-muted) !important;
+  --toolbar-background-color: var(--nashi-window) !important;
+  --toolbar-text-color: var(--nashi-text) !important;
+  --chrome-content-separator-color: var(--nashi-line) !important;
+  --tabpanel-background-color: var(--nashi-window) !important;
+
+  --toolbar-field-background-color: var(--nashi-surface) !important;
+  --toolbar-field-background-color-focus: var(--nashi-window) !important;
+  --toolbar-field-text-color: var(--nashi-text) !important;
+  --toolbar-field-text-color-focus: var(--nashi-text) !important;
+  --toolbar-field-border-color: transparent !important;
+  --toolbar-field-border-color-focus: var(--nashi-accent) !important;
+  --urlbarview-background-color-hover: var(--nashi-hover) !important;
+  --urlbarview-background-color-selected: var(--nashi-veil) !important;
+  --urlbarview-text-color-selected: var(--nashi-text) !important;
+
+  --tab-background-color-selected: var(--nashi-surface) !important;
+  --tab-background-color-hover: var(--nashi-hover) !important;
+  --tab-border-radius: 6px !important;
+  --toolbarbutton-border-radius: 6px !important;
+
+  --panel-background-color: var(--nashi-window) !important;
+  --panel-text-color: var(--nashi-text) !important;
+  --panel-border-color: var(--nashi-line) !important;
+  --panel-border-radius: 8px !important;
+  --sidebar-background-color: var(--nashi-window) !important;
+}
+
+/* Les traits fins à la place des ombres ; l'onglet choisi est un voile */
+.tab-background {
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+#navigator-toolbox {
+  border-bottom-color: var(--nashi-line) !important;
+}
+
+#urlbar .urlbar-background {
+  box-shadow: none !important;
+}
+
+/* La barre d'adresse a les coins de Calme */
+#urlbar .urlbar-background,
+#urlbar .urlbar-input-container {
+  border-radius: 6px !important;
+}

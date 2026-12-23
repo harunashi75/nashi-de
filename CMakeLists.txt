@@ -548,6 +548,11 @@ install(DIRECTORY data/themes/decoration-light/
     DESTINATION ${CMAKE_INSTALL_DATADIR}/aurorae/themes/NashiLight
 )
 
+# Firefox en Calme : copié dans les profils au démarrage de la session
+install(FILES data/themes/firefox/userChrome.css data/themes/firefox/userContent.css
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/nashi/firefox
+)
+
 # Thème GTK (applications GTK, Firefox) : Nashi la nuit, NashiLight le jour
 install(DIRECTORY data/themes/gtk/Nashi data/themes/gtk/NashiLight
     DESTINATION ${CMAKE_INSTALL_DATADIR}/themes

@@ -483,7 +483,15 @@ papier et encre, traits fins, bouton principal cerclé de lumière. Il s'install
 dans `share/themes`. Le shell le nomme dans `gtk-3.0/settings.ini`,
 `gtk-4.0/settings.ini` et `gsettings` au démarrage de la session et à chaque
 changement de thème, sans toucher aux autres réglages du fichier. Firefox en
-reprend les couleurs avec son thème « Système ». Les applications libadwaita
+reprend les couleurs avec son thème « Système ».
+
+Firefox reçoit en plus une feuille de style Calme (`data/themes/firefox/`),
+copiée au démarrage de la session dans ses profils (`chrome/userChrome.css` et
+`userContent.css`, avec la préférence qui les fait lire dans `user.js`). Un
+profil qui a déjà sa propre feuille n'est pas touché. Pour figer celle de
+Nashi à ta façon, retire sa première ligne ; pour t'en passer, remplace les
+deux fichiers par des fichiers vides. Un profil neuf n'existe qu'après le
+premier lancement de Firefox : le style arrive à la session suivante. Les applications libadwaita
 (GNOME) dessinent leur propre style : elles n'en prennent que les couleurs
 (`~/.config/gtk-4.0/colors.css`, écrit par kde-gtk-config).
 

@@ -333,6 +333,14 @@ target_include_directories(tst_gtktheme PRIVATE ${PROJECT_SOURCE_DIR}/kit)
 target_link_libraries(tst_gtktheme PRIVATE Qt6::Test)
 add_test(NAME gtktheme COMMAND tst_gtktheme)
 
+add_executable(tst_firefoxtheme tst_firefoxtheme.cpp
+    ${PROJECT_SOURCE_DIR}/kit/firefoxtheme.cpp
+    ${PROJECT_SOURCE_DIR}/kit/firefoxtheme.h
+)
+target_include_directories(tst_firefoxtheme PRIVATE ${PROJECT_SOURCE_DIR}/kit)
+target_link_libraries(tst_firefoxtheme PRIVATE Qt6::Test)
+add_test(NAME firefoxtheme COMMAND tst_firefoxtheme)
+
 find_package(KF6ColorScheme REQUIRED)
 add_executable(tst_nashistyle tst_nashistyle.cpp)
 target_compile_definitions(tst_nashistyle PRIVATE NASHI_SOURCE_DIR="${PROJECT_SOURCE_DIR}")

@@ -1,6 +1,6 @@
 #!/bin/sh
-# Installe Nashi DE sur une Arch fraîche, sans plasma-desktop, pour l'essai
-# de la phase 3 (voir DEPENDANCES.md), sur le portable de test.
+# Installe Nashi DE sur une Arch fraîche, sans plasma-desktop (voir
+# DEPENDANCES.md), depuis les sources, sur le portable de test.
 #
 #   tools/test/install-arch.sh          sans plasma-desktop (toutes les fonctions)
 #   tools/test/install-arch.sh minimal  sans plasma-workspace non plus

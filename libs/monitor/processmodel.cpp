@@ -216,6 +216,7 @@ void ProcessModel::refresh()
     const QStringList entries = QDir(m_procPath).entryList(QDir::Dirs | QDir::NoDotAndDotDot);
     for (const QString &entry : entries) {
         bool number = false;
+        // cppcheck-suppress ignoredReturnValue
         entry.toInt(&number);
         if (!number)
             continue;

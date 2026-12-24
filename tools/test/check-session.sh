@@ -1,5 +1,5 @@
 #!/bin/sh
-# Vérifie une session Nashi lancée sans Plasma (essai de la phase 3).
+# Vérifie une session Nashi lancée sans Plasma.
 # À lancer dans Nashi Terminal, une fois connecté. N'écrit rien.
 
 LOG="${XDG_STATE_HOME:-$HOME/.local/state}/nashi/session.log"

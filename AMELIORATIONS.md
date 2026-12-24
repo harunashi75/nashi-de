@@ -51,7 +51,4 @@ Ce sont des constats. Les réponses se décident avant de coder, avec une maquet
 - **A32 · M** Réglages (14 100 lignes) : l'organiser en modules.
 - **A33 [D] · L** Core tourne dans le bureau : si l'un tombe, l'autre aussi. Voir si un
   processus à part vaut le coût.
-- **A34 · S** Ajouter ShellCheck et une analyse statique (C++ et QML) à la CI.
-- **A35 · S** `tools/test/` : expliquer ce que font les deux scripts, ou les retirer.
 - **A36 · S** Captures d'écran du README : elles datent du 14 décembre.
-- **A37 · S** Résumer les phases d'Airi dans [ARCHITECTURE.md](ARCHITECTURE.md).

@@ -159,6 +159,38 @@ jobs:
           chmod 700 "$XDG_RUNTIME_DIR"
           ctest --test-dir build -j"$(nproc)" --output-on-failure --timeout 240
 
+      # qmllint a besoin des types compilés : ici, et pas dans « build », que
+      # la publication attend
+      - name: Analyse du QML
+        run: tools/lint/qml.sh build
+
+  # Analyse des scripts et du C++, sans compiler. Ne retient pas la publication
+  analyse:
+    needs: check
+    if: needs.check.outputs.rebuild == 'true' && github.event.schedule != '30 */3 * * *'
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Outils
+        run: |
+          for try in 1 2 3; do
+            pacman -Syu --noconfirm --needed git cppcheck shellcheck && exit 0
+            echo "Essai $try sur 3 raté" >&2
+            sleep $((try * 15))
+          done
+          exit 1
+
+      - uses: actions/checkout@v7
+
+      - name: ShellCheck
+        run: tools/lint/shellcheck.sh
+
+      - name: cppcheck
+        if: ${{ !cancelled() }}
+        run: tools/lint/cppcheck.sh
+
   scripts:
     needs: check
     if: needs.check.outputs.rebuild == 'true'

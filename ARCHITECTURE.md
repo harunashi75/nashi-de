@@ -22,6 +22,21 @@ remove Core and she can understand but nothing happens.
 The same action goes through the same code whether it comes from the line,
 Airi, an app or another program.
 
+## Airi's phases
+
+Airi was rebuilt from a Python and Electron chatbot into a native assistant,
+following a plan in six phases. Whatever the phase, she works locally, offline and
+without any language model.
+
+| Phase | Content | Where it stands |
+|---|---|---|
+| 1. Native foundations | C++ and QML instead of Python and Electron; memory and personality carried over | done |
+| 2. Native understanding | intent and action engines, French and English, context, several requests in one | done |
+| 3. System integration | D-Bus service, Settings, pacman package | done |
+| 4. Voice | local recognition and speech, microphone that can be turned off | to build (R44) |
+| 5. Validation | T01 to T09: intents, system commands, languages, ambiguity, safety, RAM and CPU, old data, real install, no network and no model | to do (R47) |
+| 6. Optional model | `llama.cpp` and models installed separately, loaded on demand; never required | to build (R45) |
+
 ## Processes
 
 | Process | What it is | Where |
@@ -190,6 +205,10 @@ session's configuration, shortcuts or notifications.
 To look for memory errors, build apart with
 `cmake -S . -B build-asan -DNASHI_SANITIZE=ON` and run the same tests; CI does it
 on every push, with warnings as errors (`-DNASHI_WERROR=ON`).
+
+`tools/lint/` holds the static checks, run by CI without holding back publication:
+`shellcheck.sh`, `cppcheck.sh` and `qml.sh` (qmllint, which needs a built tree and
+only fails on a kind of remark not already known to be noise).
 
 ## Rules the code follows
 

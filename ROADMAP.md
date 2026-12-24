@@ -96,7 +96,7 @@ raté reste ici, avec ce qui a été observé. **[D]** : décision à prendre av
 - **R45 · L** Comprendre une phrase libre avec un petit modèle local facultatif
   (`llama.cpp`), les règles en secours.
 - **R46 · M** Proposer au bon moment, sans devenir agaçante.
-- **R47 [T] · M** Validation T01 à T09 du plan d'Airi, reprise de ses données, page Airi de
+- **R47 [T] · M** Validation T01 à T09 (phase 5, voir [ARCHITECTURE.md](ARCHITECTURE.md)), reprise de ses données, page Airi de
   Réglages, ses phrases à l'usage.
 - **R48 · L** La voix partout, puis la continuité entre appareils.
 

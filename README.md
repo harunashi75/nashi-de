@@ -9,7 +9,7 @@ and comes with a live ISO and an installer for Arch Linux.
 Nashi is a personal project: one person, one test laptop. It works and it is
 used every day, but expect rough edges. Open an issue if you hit one.
 
-Current version: **0.3.12** — see [CHANGELOG.md](CHANGELOG.md).
+Current version: **0.3.14** — see [CHANGELOG.md](CHANGELOG.md).
 
 ![The Nashi desktop at rest: the time, the date and the next appointment](docs/screenshots/desktop.png)
 
@@ -252,7 +252,7 @@ Run the tests with `ctest --test-dir build`. They run without a display,
 including the interface tests of the ask bar (`tests/askbar`).
 
 The version number lives in one place, `project()` in `CMakeLists.txt`; the
-packages add the number of commits to it (`0.3.12.r348.g…`).
+packages add the number of commits to it (`0.3.14.r348.g…`).
 
 ## Layout
 

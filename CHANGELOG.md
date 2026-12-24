@@ -2,9 +2,9 @@
 
 What changed in each version of Nashi OS. The version number is set in
 `CMakeLists.txt`; packages built from git add the number of commits to it
-(for example `0.3.12.r348.g23a4150`).
+(for example `0.3.14.r348.g23a4150`).
 
-## Unreleased
+## 0.3.14 — 2026-12-24
 
 - **Easier to see and to read.** The lines you act on (switches, sliders, fields,
   the line itself) are now clearly visible. Where a window passes under the line
@@ -33,6 +33,10 @@ What changed in each version of Nashi OS. The version number is set in
 - **The rescue boot entry works.** "Nashi OS (secours)" pointed to an initramfs
   that Arch no longer builds. The installer now asks `mkinitcpio` for it. Systems
   installed earlier are not changed.
+
+- **The installer's disk checks are stricter.** In rare cases, the test for a disk
+  in use could miss a mounted partition. If the disk cannot be read, the
+  installation now stops.
 
 - **Rounded corners are in the package at last.** The effect that rounds
   third-party windows was silently left out of every `[nashi]` package: two build

@@ -17,6 +17,7 @@ qt_add_qml_module(nashi-places
         directorymodel.h directorymodel.cpp
         filelocation.h
         fileactions.h fileactions.cpp
+        filedevices.cpp filetransfers.cpp fileactions_p.h
         fileconflicts.h fileconflicts.cpp
         filethumbnail.h filethumbnail.cpp
         fileproperties.h fileproperties.cpp

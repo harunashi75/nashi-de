@@ -64,7 +64,7 @@
 <context>
     <name>FileActions</name>
     <message numerus="yes">
-        <location filename="../fileactions.cpp" line="678"/>
+        <location filename="../fileactions.cpp" line="300"/>
         <source>%n élément(s) mis à la corbeille.</source>
         <translation>
             <numerusform>%n élément mis à la corbeille.</numerusform>
@@ -72,7 +72,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../fileactions.cpp" line="735"/>
+        <location filename="../filetransfers.cpp" line="105"/>
         <source>%n élément(s) coupé(s).</source>
         <translation>
             <numerusform>%n élément coupé.</numerusform>
@@ -80,7 +80,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../fileactions.cpp" line="736"/>
+        <location filename="../filetransfers.cpp" line="106"/>
         <source>%n élément(s) copié(s).</source>
         <translation>
             <numerusform>%n élément copié.</numerusform>

@@ -117,6 +117,8 @@ add_test(NAME placelogic COMMAND tst_placelogic)
 
 add_executable(tst_fileactions tst_fileactions.cpp
     ${PROJECT_SOURCE_DIR}/apps/places/fileactions.cpp
+    ${PROJECT_SOURCE_DIR}/apps/places/filedevices.cpp
+    ${PROJECT_SOURCE_DIR}/apps/places/filetransfers.cpp
     ${PROJECT_SOURCE_DIR}/apps/places/fileactions.h
     ${PROJECT_SOURCE_DIR}/apps/places/fileconflicts.cpp
     ${PROJECT_SOURCE_DIR}/apps/places/fileconflicts.h

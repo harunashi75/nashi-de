@@ -573,152 +573,152 @@
 <context>
     <name>FileActions</name>
     <message>
-        <location filename="../fileactions.cpp" line="211"/>
+        <location filename="../filedevices.cpp" line="75"/>
         <source>Impossible d’enregistrer le montage automatique.</source>
         <translation>Couldn&apos;t save the automount setting.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="270"/>
+        <location filename="../filedevices.cpp" line="134"/>
         <source>Accueil</source>
         <translation>Home</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="271"/>
+        <location filename="../filedevices.cpp" line="135"/>
         <source>Documents</source>
         <translation>Documents</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="272"/>
+        <location filename="../filedevices.cpp" line="136"/>
         <source>Images</source>
         <translation>Pictures</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="273"/>
+        <location filename="../filedevices.cpp" line="137"/>
         <source>Musique</source>
         <translation>Music</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="274"/>
+        <location filename="../filedevices.cpp" line="138"/>
         <source>Téléchargements</source>
         <translation>Downloads</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="275"/>
+        <location filename="../filedevices.cpp" line="139"/>
         <source>Bureau</source>
         <translation>Desktop</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="276"/>
+        <location filename="../filedevices.cpp" line="140"/>
         <source>Vidéos</source>
         <translation>Videos</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="277"/>
+        <location filename="../filedevices.cpp" line="141"/>
         <source>Système de fichiers</source>
         <translation>File system</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="278"/>
+        <location filename="../filedevices.cpp" line="142"/>
         <source>Corbeille</source>
         <translation>Trash</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="313"/>
+        <location filename="../filedevices.cpp" line="177"/>
         <source>Volume amovible</source>
         <translation>Removable volume</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="365"/>
+        <location filename="../filedevices.cpp" line="229"/>
         <source>Attendez la fin des opérations de fichiers avant de retirer le support.</source>
         <translation>Wait for file operations to finish before removing the media.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="373"/>
+        <location filename="../filedevices.cpp" line="237"/>
         <source>Ce volume n’est plus disponible.</source>
         <translation>This volume is no longer available.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="413"/>
+        <location filename="../filedevices.cpp" line="277"/>
         <source>Impossible de monter « %1 » (%2).</source>
         <translation>Couldn&apos;t mount “%1” (%2).</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="414"/>
+        <location filename="../filedevices.cpp" line="278"/>
         <source>Impossible de démonter « %1 » (%2).</source>
         <translation>Couldn&apos;t unmount “%1” (%2).</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="419"/>
+        <location filename="../filedevices.cpp" line="283"/>
         <source>Le point de montage de « %1 » est introuvable.</source>
         <translation>The mount point of “%1” couldn&apos;t be found.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="424"/>
+        <location filename="../filedevices.cpp" line="288"/>
         <source>« %1 » a été démonté.</source>
         <translation>“%1” was unmounted.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="437"/>
+        <location filename="../filedevices.cpp" line="301"/>
         <source>Impossible d’éjecter le disque de « %1 » (%2).</source>
         <translation>Couldn&apos;t eject the drive of “%1” (%2).</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="442"/>
+        <location filename="../filedevices.cpp" line="306"/>
         <source>Vous pouvez retirer le disque de « %1 » en toute sécurité.</source>
         <translation>The drive of “%1” can now be safely removed.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="564"/>
+        <location filename="../fileactions.cpp" line="186"/>
         <source>Cette application n’est plus disponible.</source>
         <translation>This application is no longer available.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="597"/>
+        <location filename="../fileactions.cpp" line="219"/>
         <source>Impossible d’enregistrer l’application par défaut.</source>
         <translation>Couldn&apos;t save the default application.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="614"/>
+        <location filename="../fileactions.cpp" line="236"/>
         <source>Impossible d’ouvrir Nashi Terminal.</source>
         <translation>Couldn&apos;t open Nashi Terminal.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="628"/>
+        <location filename="../fileactions.cpp" line="250"/>
         <source>Ce nom de dossier est invalide.</source>
         <translation>This folder name is invalid.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="634"/>
+        <location filename="../fileactions.cpp" line="256"/>
         <source>Dossier créé.</source>
         <translation>Folder created.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="642"/>
+        <location filename="../fileactions.cpp" line="264"/>
         <source>Ce nom de fichier est invalide.</source>
         <translation>This file name is invalid.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="649"/>
+        <location filename="../fileactions.cpp" line="271"/>
         <source>Fichier créé.</source>
         <translation>File created.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="657"/>
+        <location filename="../fileactions.cpp" line="279"/>
         <source>Ce nom est invalide.</source>
         <translation>This name is invalid.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="665"/>
+        <location filename="../fileactions.cpp" line="287"/>
         <source>Élément renommé.</source>
         <translation>Item renamed.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="677"/>
+        <location filename="../fileactions.cpp" line="299"/>
         <source>Élément mis à la corbeille.</source>
         <translation>Item moved to the trash.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../fileactions.cpp" line="678"/>
+        <location filename="../fileactions.cpp" line="300"/>
         <source>%n élément(s) mis à la corbeille.</source>
         <translation>
             <numerusform>%n item moved to the trash.</numerusform>
@@ -726,42 +726,42 @@
         </translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="693"/>
+        <location filename="../fileactions.cpp" line="315"/>
         <source>Élément supprimé définitivement.</source>
         <translation>Item permanently deleted.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="694"/>
+        <location filename="../fileactions.cpp" line="316"/>
         <source>Éléments supprimés définitivement.</source>
         <translation>Items permanently deleted.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="711"/>
+        <location filename="../fileactions.cpp" line="333"/>
         <source>Élément restauré.</source>
         <translation>Item restored.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="711"/>
+        <location filename="../fileactions.cpp" line="333"/>
         <source>Éléments restaurés.</source>
         <translation>Items restored.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="720"/>
+        <location filename="../fileactions.cpp" line="342"/>
         <source>Corbeille vidée.</source>
         <translation>Trash emptied.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="733"/>
+        <location filename="../filetransfers.cpp" line="103"/>
         <source>Élément coupé.</source>
         <translation>Item cut.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="733"/>
+        <location filename="../filetransfers.cpp" line="103"/>
         <source>Élément copié.</source>
         <translation>Item copied.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../fileactions.cpp" line="735"/>
+        <location filename="../filetransfers.cpp" line="105"/>
         <source>%n élément(s) coupé(s).</source>
         <translation>
             <numerusform>%n item cut.</numerusform>
@@ -769,7 +769,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../fileactions.cpp" line="736"/>
+        <location filename="../filetransfers.cpp" line="106"/>
         <source>%n élément(s) copié(s).</source>
         <translation>
             <numerusform>%n item copied.</numerusform>
@@ -777,52 +777,52 @@
         </translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="747"/>
+        <location filename="../filetransfers.cpp" line="117"/>
         <source>Seuls les fichiers locaux et les partages SMB ou SFTP sont pris en charge.</source>
         <translation>Only local files and SMB or SFTP shares are supported.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="859"/>
+        <location filename="../filetransfers.cpp" line="229"/>
         <source>Un transfert utilise déjà ce dossier ou ces éléments.</source>
         <translation>A transfer is already using this folder or these items.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="863"/>
+        <location filename="../filetransfers.cpp" line="233"/>
         <source>Le dossier de destination n’est plus accessible.</source>
         <translation>The destination folder is no longer accessible.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="871"/>
+        <location filename="../filetransfers.cpp" line="241"/>
         <source>Un dossier ne peut pas être transféré dans lui-même.</source>
         <translation>A folder can&apos;t be transferred into itself.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="877"/>
+        <location filename="../filetransfers.cpp" line="247"/>
         <source>Déplacement vers %1</source>
         <translation>Moving to %1</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="877"/>
+        <location filename="../filetransfers.cpp" line="247"/>
         <source>Copie vers %1</source>
         <translation>Copying to %1</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="892"/>
+        <location filename="../filetransfers.cpp" line="262"/>
         <source>La destination n’est pas un dossier.</source>
         <translation>The destination is not a folder.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="918"/>
+        <location filename="../filetransfers.cpp" line="288"/>
         <source>Déplacement terminé.</source>
         <translation>Move finished.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="918"/>
+        <location filename="../filetransfers.cpp" line="288"/>
         <source>Copie terminée.</source>
         <translation>Copy finished.</translation>
     </message>
     <message>
-        <location filename="../fileactions.cpp" line="998"/>
+        <location filename="../fileactions.cpp" line="390"/>
         <source>Opération annulée.</source>
         <translation>Operation canceled.</translation>
     </message>

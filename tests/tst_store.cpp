@@ -3,6 +3,7 @@
 #include "pacmanbackend.h"
 #include "store.h"
 #include "storelogic.h"
+#include "storesources.h"
 
 #include <QDir>
 #include <QFile>
@@ -22,6 +23,7 @@ class StoreTest : public QObject
     Q_OBJECT
 
 private slots:
+    void preferredSource();
     void categories();
     void kindWords();
     void ids();
@@ -137,6 +139,20 @@ private:
         return a;
     }
 };
+
+void StoreTest::preferredSource()
+{
+    using StoreSources::preferredSource;
+    // Sur les deux : Flathub seulement si l'éditeur y est vérifié
+    QCOMPARE(preferredSource(true, true, true, false), u"flathub"_s);
+    QCOMPARE(preferredSource(true, false, true, false), u"arch"_s);
+    // Ce qui touche au système : Arch, même vérifié
+    QCOMPARE(preferredSource(true, true, true, true), u"arch"_s);
+    // Une seule source : celle-là, ou aucune
+    QCOMPARE(preferredSource(true, false, false, true), u"flathub"_s);
+    QCOMPARE(preferredSource(false, false, true, false), u"arch"_s);
+    QCOMPARE(preferredSource(false, false, false, false), QString());
+}
 
 void StoreTest::categories()
 {

@@ -89,11 +89,7 @@ QString Store::defaultSource(const StoreApp &app) const
         return installed;
     const bool canFlatpak = !app.flatpakRef.isEmpty() && flatpak();
     const bool canArch = !app.archPackage.isEmpty() && m_pacman && m_pacman->available();
-    if (canArch && (!canFlatpak || preferArch.contains(app.id)))
-        return arch;
-    if (canFlatpak)
-        return flathub;
-    return canArch ? arch : QString();
+    return preferredSource(canFlatpak, app.verified, canArch, preferArch.contains(app.id));
 }
 
 bool Store::hasUpdate(const StoreApp &app) const

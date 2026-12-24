@@ -16,7 +16,7 @@ class FlatpakBackend;
 class PacmanBackend;
 
 // Le Store (design/calme/logiciels.html) : un catalogue, trois sources
-// (Flathub d'abord, Arch pour ce qui touche au système, l'AUR signalé), et
+// (Flathub si l'éditeur est vérifié, sinon Arch officiel, l'AUR signalé), et
 // les opérations en cours. La surface et la ligne (D-Bus) passent par lui.
 // Les logiciels de l'AUR n'ont pas de catalogue : ils viennent des
 // recherches et des paquets déjà installés, avec un id « aur:nom ».

@@ -226,7 +226,7 @@ Base : `design/nashi-os-multilangues.pdf`, corrigé après la lecture du code.
 ## C. Palier 2 : utilisable au quotidien
 
 - [~] **C1 [T] · L** **Centre de logiciels** : fait le 2026-12-20, à essayer (voir G). Le
-      Store (`nashi-store`), en Calme : Flathub d'abord, Arch pour ce qui touche au système,
+      Store (`nashi-store`), en Calme : Flathub si l'éditeur y est vérifié, sinon Arch officiel,
       l'AUR signalé (recette lisible, construit avec makepkg) ; les ensembles Jouer,
       Travailler, Créer, Programmer pour les extras ; par la ligne (« installe krita »,
       « retire vlc », « mets mes logiciels à jour ») ; les mises à jour des logiciels aussi

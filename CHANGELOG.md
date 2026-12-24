@@ -10,6 +10,8 @@ What changed in each version of Nashi OS. The version number is set in
   unverified, as Flathub reports it, in the lists, on the sheet and in the line.
   An app from the AUR shows a clear warning first: anyone can publish there and
   Arch does not check it. Nothing from the AUR installs without "install anyway".
+  When an app is unverified on Flathub and also in Arch's signed repositories,
+  Official Arch is now the recommended source, in the Store and in the line.
 
 - **A new application shows up at once.** The line read the list of applications
   only when the session started, so one installed with `pacman`, `yay` or the

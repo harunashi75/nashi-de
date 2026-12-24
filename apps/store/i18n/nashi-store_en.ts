@@ -446,8 +446,8 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="497"/>
-        <source>Flathub d’abord · Arch pour ce qui touche au système · l’AUR signalé</source>
-        <translation>Flathub first · Arch for what touches the system · the AUR flagged</translation>
+        <source>Flathub si l’éditeur est vérifié · sinon Arch officiel · l’AUR signalé</source>
+        <translation>Flathub if the publisher is verified · otherwise Official Arch · the AUR flagged</translation>
     </message>
 </context>
 <context>
@@ -530,7 +530,7 @@
     </message>
     <message>
         <location filename="../storeaur.cpp" line="308"/>
-        <location filename="../storelists.cpp" line="387"/>
+        <location filename="../storelists.cpp" line="383"/>
         <source>tout le système</source>
         <translation>the whole system</translation>
     </message>
@@ -540,7 +540,7 @@
         <translation>This app comes from the AUR. Anyone can publish a recipe there, and Arch does not check it. It runs on your computer: a malicious recipe can damage the system or steal your data. Install it only if you trust it, after reading the recipe.</translation>
     </message>
     <message>
-        <location filename="../storelists.cpp" line="388"/>
+        <location filename="../storelists.cpp" line="384"/>
         <source>paquet d’Arch, pas de bac à sable</source>
         <translation>Arch package, no sandbox</translation>
     </message>

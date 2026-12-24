@@ -39,6 +39,15 @@ inline QString sourceAbout(const QString &source, const QString &repo)
         : QCoreApplication::translate("StoreSources", "dépôt « %1 » d’Arch, pas l’AUR ; accès à tout le système, demande ton mot de passe").arg(repo);
 }
 
+// La source prise d'office : Flathub si l'éditeur y est vérifié, sinon les
+// dépôts d'Arch, signés ; Flathub non vérifié seulement faute de mieux
+inline QString preferredSource(bool onFlathub, bool verified, bool inArch, bool archFirst)
+{
+    if (inArch && (!onFlathub || !verified || archFirst))
+        return arch;
+    return onFlathub ? flathub : QString();
+}
+
 inline bool isAur(const StoreApp &app)
 {
     return app.id.startsWith(aurPrefix);

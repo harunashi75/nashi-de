@@ -494,7 +494,7 @@ NWindow {
             anchors.margins: 18
             opacity: cornerHover.hovered ? 1 : 0
             text: window.sheetShown ? qsTr("Échap revient")
-                : qsTr("Flathub d’abord · Arch pour ce qui touche au système · l’AUR signalé")
+                : qsTr("Flathub si l’éditeur est vérifié · sinon Arch officiel · l’AUR signalé")
             color: Theme.subtleTextColor
             font.pixelSize: Theme.fontSmall
 

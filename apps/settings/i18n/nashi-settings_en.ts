@@ -1873,293 +1873,293 @@
 <context>
     <name>LineWords</name>
     <message>
-        <location filename="../../../src/linewords.cpp" line="64"/>
+        <location filename="../../../src/linewords.cpp" line="47"/>
         <source>Nouveau tableau</source>
         <translation>New table</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="64"/>
+        <location filename="../../../src/linewords.cpp" line="47"/>
         <source>Nouveau tableau « %1 »</source>
         <translation>New table “%1”</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="66"/>
+        <location filename="../../../src/linewords.cpp" line="49"/>
         <source>Nouvelle page</source>
         <translation>New page</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="66"/>
+        <location filename="../../../src/linewords.cpp" line="49"/>
         <source>Nouvelle page « %1 »</source>
         <translation>New page “%1”</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="69"/>
-        <location filename="../../../src/linewords.cpp" line="75"/>
+        <location filename="../../../src/linewords.cpp" line="52"/>
+        <location filename="../../../src/linewords.cpp" line="58"/>
         <source>Ouvrir %1</source>
         <translation>Open %1</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="70"/>
+        <location filename="../../../src/linewords.cpp" line="53"/>
         <source>Fermer %1</source>
         <translation>Close %1</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="71"/>
+        <location filename="../../../src/linewords.cpp" line="54"/>
         <source>Ouvrir le fichier %1</source>
         <translation>Open the file %1</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="72"/>
+        <location filename="../../../src/linewords.cpp" line="55"/>
         <source>Chercher « %1 »</source>
         <translation>Search for “%1”</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="73"/>
+        <location filename="../../../src/linewords.cpp" line="56"/>
         <source>Ouvrir %1 dans le terminal</source>
         <translation>Open %1 in the terminal</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="74"/>
+        <location filename="../../../src/linewords.cpp" line="57"/>
         <source>Arrêter les processus de %1</source>
         <translation>Stop the processes of %1</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="76"/>
+        <location filename="../../../src/linewords.cpp" line="59"/>
         <source>Créer la note « %1 »</source>
         <translation>Create the note “%1”</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="77"/>
+        <location filename="../../../src/linewords.cpp" line="60"/>
         <source>Ajouter le rendez-vous « %1 »</source>
         <translation>Add the appointment “%1”</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="78"/>
+        <location filename="../../../src/linewords.cpp" line="61"/>
         <source>Chercher « %1 » sur le web</source>
         <translation>Search the web for “%1”</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="79"/>
+        <location filename="../../../src/linewords.cpp" line="62"/>
         <source>Volume à %1 %</source>
         <translation>Volume at %1%</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="80"/>
+        <location filename="../../../src/linewords.cpp" line="63"/>
         <source>Luminosité à %1 %</source>
         <translation>Brightness at %1%</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="81"/>
+        <location filename="../../../src/linewords.cpp" line="64"/>
         <source>Agrandir %1</source>
         <translation>Enlarge %1</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="82"/>
+        <location filename="../../../src/linewords.cpp" line="65"/>
         <source>Réduire %1</source>
         <translation>Minimize %1</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="83"/>
+        <location filename="../../../src/linewords.cpp" line="66"/>
         <source>Ramener %1</source>
         <translation>Bring back %1</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="84"/>
+        <location filename="../../../src/linewords.cpp" line="67"/>
         <source>Donner plus de place à %1</source>
         <translation>Give more room to %1</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="85"/>
+        <location filename="../../../src/linewords.cpp" line="68"/>
         <source>Donner moins de place à %1</source>
         <translation>Give less room to %1</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="86"/>
+        <location filename="../../../src/linewords.cpp" line="69"/>
         <source>%1 à gauche</source>
         <translation>%1 on the left</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="87"/>
+        <location filename="../../../src/linewords.cpp" line="70"/>
         <source>%1 à droite</source>
         <translation>%1 on the right</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="88"/>
+        <location filename="../../../src/linewords.cpp" line="71"/>
         <source>Mettre %1 en hibernation</source>
         <translation>Hibernate %1</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="92"/>
+        <location filename="../../../src/linewords.cpp" line="75"/>
         <source>Ouvrir le dossier</source>
         <translation>Open the folder</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="93"/>
+        <location filename="../../../src/linewords.cpp" line="76"/>
         <source>Mettre en pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="94"/>
+        <location filename="../../../src/linewords.cpp" line="77"/>
         <source>Reprendre la lecture</source>
         <translation>Resume playback</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="95"/>
+        <location filename="../../../src/linewords.cpp" line="78"/>
         <source>Monter le volume</source>
         <translation>Turn the volume up</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="96"/>
+        <location filename="../../../src/linewords.cpp" line="79"/>
         <source>Baisser le volume</source>
         <translation>Turn the volume down</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="97"/>
+        <location filename="../../../src/linewords.cpp" line="80"/>
         <source>Couper le son</source>
         <translation>Mute the sound</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="98"/>
+        <location filename="../../../src/linewords.cpp" line="81"/>
         <source>Remettre le son</source>
         <translation>Unmute the sound</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="99"/>
+        <location filename="../../../src/linewords.cpp" line="82"/>
         <source>Augmenter la luminosité</source>
         <translation>Increase the brightness</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="100"/>
+        <location filename="../../../src/linewords.cpp" line="83"/>
         <source>Baisser la luminosité</source>
         <translation>Decrease the brightness</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="101"/>
+        <location filename="../../../src/linewords.cpp" line="84"/>
         <source>Activer le Wi-Fi</source>
         <translation>Turn on Wi-Fi</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="102"/>
+        <location filename="../../../src/linewords.cpp" line="85"/>
         <source>Désactiver le Wi-Fi</source>
         <translation>Turn Wi-Fi off</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="103"/>
+        <location filename="../../../src/linewords.cpp" line="86"/>
         <source>Activer le Bluetooth</source>
         <translation>Turn on Bluetooth</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="104"/>
+        <location filename="../../../src/linewords.cpp" line="87"/>
         <source>Désactiver le Bluetooth</source>
         <translation>Turn Bluetooth off</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="105"/>
+        <location filename="../../../src/linewords.cpp" line="88"/>
         <source>Passer en mode sombre</source>
         <translation>Switch to dark mode</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="106"/>
+        <location filename="../../../src/linewords.cpp" line="89"/>
         <source>Passer en mode clair</source>
         <translation>Switch to light mode</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="107"/>
+        <location filename="../../../src/linewords.cpp" line="90"/>
         <source>Activer le mode calme</source>
         <translation>Turn on calm mode</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="108"/>
+        <location filename="../../../src/linewords.cpp" line="91"/>
         <source>Désactiver le mode calme</source>
         <translation>Turn off calm mode</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="109"/>
+        <location filename="../../../src/linewords.cpp" line="92"/>
         <source>Verrouiller l’écran</source>
         <translation>Lock the screen</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="110"/>
+        <location filename="../../../src/linewords.cpp" line="93"/>
         <source>Mettre en veille</source>
         <translation>Put to sleep</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="111"/>
+        <location filename="../../../src/linewords.cpp" line="94"/>
         <source>Redémarrer</source>
         <translation>Restart</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="112"/>
+        <location filename="../../../src/linewords.cpp" line="95"/>
         <source>Éteindre</source>
         <translation>Shut down</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="113"/>
+        <location filename="../../../src/linewords.cpp" line="96"/>
         <source>Préparer mon espace de travail</source>
         <translation>Prepare my workspace</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="114"/>
+        <location filename="../../../src/linewords.cpp" line="97"/>
         <source>Créer un rappel</source>
         <translation>Create a reminder</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="115"/>
+        <location filename="../../../src/linewords.cpp" line="98"/>
         <source>Voir mes rappels</source>
         <translation>See my reminders</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="116"/>
+        <location filename="../../../src/linewords.cpp" line="99"/>
         <source>Annuler le rappel</source>
         <translation>Cancel the reminder</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="117"/>
+        <location filename="../../../src/linewords.cpp" line="100"/>
         <source>Éjecter la clé</source>
         <translation>Eject the drive</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="118"/>
+        <location filename="../../../src/linewords.cpp" line="101"/>
         <source>Mettre les téléchargements en pause</source>
         <translation>Pause downloads</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="119"/>
+        <location filename="../../../src/linewords.cpp" line="102"/>
         <source>Reprendre les téléchargements</source>
         <translation>Resume downloads</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="120"/>
+        <location filename="../../../src/linewords.cpp" line="103"/>
         <source>Mettre à jour les logiciels</source>
         <translation>Update apps</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="121"/>
+        <location filename="../../../src/linewords.cpp" line="104"/>
         <source>Tout fermer</source>
         <translation>Close everything</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="122"/>
+        <location filename="../../../src/linewords.cpp" line="105"/>
         <source>Activer Nashi Spatial</source>
         <translation>Turn Nashi Spatial on</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="123"/>
+        <location filename="../../../src/linewords.cpp" line="106"/>
         <source>Désactiver Nashi Spatial</source>
         <translation>Turn Nashi Spatial off</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="124"/>
+        <location filename="../../../src/linewords.cpp" line="107"/>
         <source>Afficher les applications ensemble</source>
         <translation>Show the applications together</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="125"/>
+        <location filename="../../../src/linewords.cpp" line="108"/>
         <source>Verrouiller la disposition</source>
         <translation>Lock the layout</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="126"/>
+        <location filename="../../../src/linewords.cpp" line="109"/>
         <source>Déverrouiller la disposition</source>
         <translation>Unlock the layout</translation>
     </message>

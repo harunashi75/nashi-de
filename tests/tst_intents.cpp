@@ -106,6 +106,66 @@ private slots:
         QVERIFY(!IntentEngine::hasLexicon(QLocale(QLocale::German)));
     }
 
+    void lists_of_the_line_data()
+    {
+        QTest::addColumn<QString>("text");
+        QTest::addColumn<QString>("list");
+
+        QTest::newRow("apps") << u"apps"_s << u"apps"_s;
+        QTest::newRow("toutes") << u"  Toutes les apps "_s << u"apps"_s;
+        QTest::newRow("arrière-plan") << u"Arrière-plan"_s << u"tray"_s;
+        QTest::newRow("arriere plan") << u"en arriere plan"_s << u"tray"_s;
+        QTest::newRow("background") << u"background"_s << u"tray"_s;
+        QTest::newRow("presse-papiers") << u"presse-papiers"_s << u"clipboard"_s;
+        QTest::newRow("clipboard") << u"Clipboard"_s << u"clipboard"_s;
+        QTest::newRow("phrase") << u"ouvre les apps"_s << QString();
+        QTest::newRow("vide") << u"  "_s << QString();
+    }
+
+    void lists_of_the_line()
+    {
+        QFETCH(QString, text);
+        QFETCH(QString, list);
+        QCOMPARE(m_engine.listFor(text), list);
+    }
+
+    // Chaque action que la ligne propose a ses mots, en français et en anglais
+    void actions_of_the_line_have_words()
+    {
+        QFile source(QStringLiteral(NASHI_SOURCE_DIR "/ui/AskActions.qml"));
+        QVERIFY(source.open(QIODevice::ReadOnly));
+        const QString qml = QString::fromUtf8(source.readAll());
+        static const QRegularExpression id(u"\\{ id: \"([^\"]+)\""_s);
+        for (const QString &language : { u"fr"_s, u"en"_s }) {
+            QFile file(QStringLiteral(NASHI_SOURCE_DIR "/apps/airi/intents/lexicon/") + language + u".json"_s);
+            QVERIFY(file.open(QIODevice::ReadOnly));
+            const QJsonObject words = QJsonDocument::fromJson(file.readAll()).object().value("words"_L1).toObject();
+            qsizetype count = 0;
+            for (auto found = id.globalMatch(qml); found.hasNext(); ++count) {
+                const QString action = found.next().captured(1);
+                QVERIFY2(!words.value(action).toArray().isEmpty(), qPrintable(language + u' ' + action));
+            }
+            QCOMPARE(words.size(), count);
+        }
+    }
+
+    // Une autre langue apporte aussi ses mots, ajoutés aux autres
+    void a_lexicon_adds_words_for_the_line()
+    {
+        QTemporaryDir directory;
+        QFile file(directory.filePath(u"de.json"_s));
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        file.write(R"({ "phrases": { "wifi.on": ["wlan an"] },
+            "words": { "lock": ["sperren"] }, "lists": { "clipboard": ["Zwischenablage"] } })");
+        file.close();
+        IntentEngine engine;
+        engine.loadLexicon(file.fileName());
+        const QStringList words = engine.words(u"lock"_s).split(u' ');
+        QVERIFY(words.contains(u"sperren"_s));
+        QVERIFY(words.contains(u"lock"_s));
+        QCOMPARE(engine.listFor(u"zwischenablage"_s), u"clipboard"_s);
+    }
+
     // Une valeur fixe (« capture:region »), un appel à l'aide trouvé au
     // milieu d'une phrase, une valeur qui garde ses majuscules
     void lexicon_keys_carry_what_rules_did()

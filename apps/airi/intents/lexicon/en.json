@@ -1099,5 +1099,42 @@
    "i need an app to {value}",
    "which app for {value}"
   ]
+ },
+ "words": {
+  "lock": ["lock", "screen"],
+  "sleep": ["sleep", "suspend"],
+  "hibernate": ["hibernate", "hibernation"],
+  "logout": ["logout", "session"],
+  "reboot": ["reboot", "restart"],
+  "off": ["shutdown", "poweroff"],
+  "theme": ["theme", "dark", "light", "mode"],
+  "dnd": ["calm", "dnd"],
+  "bluetooth": ["bluetooth", "headphones", "devices"],
+  "desktop": ["desktop"],
+  "nightlight": ["night", "light"],
+  "tray": ["background", "tray"],
+  "clipboard": ["clipboard"],
+  "settings:appearance": ["appearance", "theme"],
+  "settings:windows": ["windows"],
+  "settings:network": ["network", "wifi"],
+  "settings:bluetooth": ["bluetooth"],
+  "settings:display": ["display", "screen"],
+  "settings:sound": ["sound", "audio"],
+  "settings:printers": ["printer"],
+  "settings:region": ["language", "region", "date"],
+  "settings:notifications": ["notifications"],
+  "settings:power": ["power", "battery"],
+  "settings:keyboard": ["keyboard", "touchpad"],
+  "settings:shortcuts": ["shortcuts"],
+  "settings:account": ["account"],
+  "settings:accessibility": ["accessibility"],
+  "settings:default-apps": ["default", "applications"],
+  "settings:updates": ["updates"],
+  "settings:about": ["about", "version"]
+ },
+ "lists": {
+  "apps": ["apps", "applications", "launcher", "all apps", "menu"],
+  "tray": ["tray", "background"],
+  "clipboard": ["clipboard", "copy", "copies"]
  }
 }

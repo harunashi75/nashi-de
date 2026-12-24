@@ -5,8 +5,8 @@
 #include <QVariantList>
 
 // Ce que la ligne (ui/AskBar.qml) comprend d'elle-même, sans le bureau :
-// ses listes, la recherche des actions par mots-clés, et les mots qui
-// disent ce qu'Entrée va faire. Sans état : testé seul (tst_linewords).
+// la recherche des actions par mots-clés (venus des lexiques d'Airi), et les
+// mots qui disent ce qu'Entrée va faire. Sans état : testé seul (tst_linewords).
 class LineWords : public QObject
 {
     Q_OBJECT
@@ -16,10 +16,6 @@ public:
 
     // Minuscules sans accents : « Éteindre » → « eteindre »
     Q_INVOKABLE static QString simplify(const QString &text);
-
-    // La liste que le texte demande : « apps », « tray » (arrière-plan),
-    // « clipboard » (presse-papiers), ou vide
-    Q_INVOKABLE static QString listFor(const QString &text);
 
     // Les actions { title, keywords, available… } dont chaque mot tapé
     // commence un mot du titre ou des mots-clés ; cinq au plus

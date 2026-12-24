@@ -1121,5 +1121,42 @@
    "il me faut un logiciel pour {value}",
    "quel logiciel pour {value}"
   ]
+ },
+ "words": {
+  "lock": ["verrouiller", "écran"],
+  "sleep": ["veille", "suspendre"],
+  "hibernate": ["hiberner", "hibernation"],
+  "logout": ["déconnecter", "déconnexion", "quitter", "session"],
+  "reboot": ["redémarrer"],
+  "off": ["éteindre", "arrêter"],
+  "theme": ["thème", "mode", "sombre", "clair", "apparence"],
+  "dnd": ["calme", "ne", "pas", "déranger", "notifications", "silence", "dnd"],
+  "bluetooth": ["bluetooth", "casque", "appareils"],
+  "desktop": ["repos", "afficher", "bureau", "masquer", "fenêtres"],
+  "nightlight": ["lumière", "nuit", "veilleuse"],
+  "tray": ["arrière", "plan", "zone", "notification", "discord", "steam"],
+  "clipboard": ["presse", "papiers", "copié", "copier", "coller"],
+  "settings:appearance": ["apparence", "thème", "couleurs", "accent"],
+  "settings:windows": ["fenêtres", "alt", "tab", "mosaïque", "effets", "coin", "actif"],
+  "settings:network": ["réseau", "wifi", "internet", "vpn", "ethernet"],
+  "settings:bluetooth": ["bluetooth", "appareils", "casque"],
+  "settings:display": ["affichage", "écran", "écrans", "résolution", "échelle", "luminosité", "veilleuse"],
+  "settings:sound": ["son", "audio", "volume", "micro", "haut", "parleurs"],
+  "settings:printers": ["imprimantes", "impression"],
+  "settings:region": ["langue", "région", "heure", "date", "fuseau", "formats"],
+  "settings:notifications": ["notifications", "alertes"],
+  "settings:power": ["énergie", "batterie", "veille", "alimentation", "capot"],
+  "settings:keyboard": ["clavier", "souris", "pavé", "tactile", "disposition"],
+  "settings:shortcuts": ["raccourcis", "clavier"],
+  "settings:account": ["compte", "utilisateur", "mot", "passe"],
+  "settings:accessibility": ["accessibilité", "animations", "transparence"],
+  "settings:default-apps": ["applications", "défaut", "navigateur", "courrier"],
+  "settings:updates": ["mises", "jour", "paquets"],
+  "settings:about": ["propos", "version", "système"]
+ },
+ "lists": {
+  "apps": ["apps", "applications", "toutes les apps", "tout", "menu", "lanceur"],
+  "tray": ["arrière-plan", "arrière plan", "arrièreplan", "en arrière-plan", "en arrière plan", "en arrièreplan", "zone de notification"],
+  "clipboard": ["presse-papiers", "presse papiers", "pressepapiers", "presse-papier", "presse papier", "pressepapier", "copie", "copies"]
  }
 }

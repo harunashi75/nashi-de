@@ -34,6 +34,12 @@ def load(path):
         return None
 
 
+def sections(path):
+    """Les mots de la ligne : ceux qui trouvent une action, et ses listes."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {name: data.get(name, {}) for name in ("words", "lists")}
+
+
 def holes_of(phrases):
     """Les trous qu'une action attend : l'union de ceux de ses phrases."""
     return {key: {h for p in value for h in holes.findall(p)} for key, value in phrases.items()}
@@ -52,6 +58,7 @@ if reference not in lexicons:
     sys.exit(f"Le lexique de référence ({reference}.json) manque ou est illisible.")
 
 ref = lexicons[reference]
+ref_line = sections(folder / f"{reference}.json")
 ref_holes = holes_of(ref)
 rows = []
 for language, phrases in lexicons.items():
@@ -72,11 +79,19 @@ for language, phrases in lexicons.items():
                 problems.append(f"{key} : « {phrase} » doit contenir {sorted(ref_holes[key])}")
             if not ref_holes[key] and found:
                 problems.append(f"{key} : « {phrase} » ne devrait pas avoir de trou")
+    line = sections(folder / f"{language}.json")
+    for name, entries in line.items():
+        for key, value in entries.items():
+            if key not in ref_line[name]:
+                problems.append(f"{name} : clé inconnue du français : {key}")
+            elif not isinstance(value, list) or not all(isinstance(p, str) and p.strip() for p in value):
+                problems.append(f"{name}.{key} : une liste de mots non vides est attendue")
     for message in problems:
         print(f"ERREUR {language}.json : {message}")
         failed = True
     covered = sum(1 for key in ref if phrases.get(key))
     missing = [key for key in ref if not phrases.get(key)]
+    missing += [f"{name}.{key}" for name, entries in ref_line.items() for key in entries if not line[name].get(key)]
     count = sum(len(v) for v in phrases.values() if isinstance(v, list))
     rows.append((language, covered, len(ref), count, missing))
 

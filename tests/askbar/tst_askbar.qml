@@ -185,6 +185,12 @@ Item {
             compare(closed.count, 1)
         }
 
+        // Un mot qui n'est pas dans le titre : il vient des lexiques
+        function test_action_from_a_lexicon_word() {
+            write("discord")
+            verify(bar.actionResults.some(action => action.id === "tray"))
+        }
+
         function test_session_action_asks_twice() {
             // Le mot entier est une demande pour Airi (qui demandera un oui) ;
             // le début du mot propose l'action de la barre

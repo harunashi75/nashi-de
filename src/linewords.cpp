@@ -14,23 +14,6 @@ QString LineWords::simplify(const QString &text)
     return Nashi::foldText(text);
 }
 
-QString LineWords::listFor(const QString &text)
-{
-    static const QRegularExpression apps(u"^(apps|applications|toutes les apps|tout|menu|lanceur|launcher|all apps)$"_s);
-    static const QRegularExpression tray(u"^(arriere[- ]?plan|en arriere[- ]?plan|tray|background|zone de notification)$"_s);
-    static const QRegularExpression clipboard(u"^(presse[- ]?papiers?|clipboard|copies?|copie)$"_s);
-    const QString typed = simplify(text.trimmed());
-    if (typed.isEmpty())
-        return {};
-    if (apps.match(typed).hasMatch())
-        return u"apps"_s;
-    if (tray.match(typed).hasMatch())
-        return u"tray"_s;
-    if (clipboard.match(typed).hasMatch())
-        return u"clipboard"_s;
-    return {};
-}
-
 QVariantList LineWords::matchActions(const QString &text, const QVariantList &actions)
 {
     static const QRegularExpression spaces(u"\\s+"_s);

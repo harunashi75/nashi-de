@@ -2,6 +2,7 @@
 add_library(nashi-intents STATIC intents/intentengine.h intents/intentengine.cpp
     intents/learnedphrases.h intents/learnedphrases.cpp)
 target_include_directories(nashi-intents PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/intents)
+target_include_directories(nashi-intents PRIVATE ${PROJECT_SOURCE_DIR}/kit)
 target_compile_features(nashi-intents PUBLIC cxx_std_20)
 target_link_libraries(nashi-intents PUBLIC Qt6::Core)
 # Un lexique par langue (intents/lexicon/<langue>.json) : en ajouter un

@@ -1,5 +1,6 @@
 #include "intentengine.h"
 
+#include "foldtext.h"
 #include "learnedphrases.h"
 
 #include <QDebug>
@@ -132,6 +133,16 @@ void IntentEngine::loadLexicon(const QString &path)
         return;
     }
     m_lexicons.insert(path);
+    const QJsonObject words = lexicon.value("words"_L1).toObject();
+    for (auto entry = words.begin(); entry != words.end(); ++entry) {
+        for (const QJsonValue &word : entry.value().toArray())
+            m_words[entry.key()].append(word.toString());
+    }
+    const QJsonObject lists = lexicon.value("lists"_L1).toObject();
+    for (auto entry = lists.begin(); entry != lists.end(); ++entry) {
+        for (const QJsonValue &text : entry.value().toArray())
+            m_lists.insert(Nashi::foldText(text.toString().simplified()), entry.key());
+    }
     // Comme les règles de volume et de luminosité des dictionnaires
     static const QHash<QString, std::pair<int, int>> limits {
         { u"volume"_s, { 0, 100 } }, { u"brightness"_s, { 5, 100 } } };
@@ -190,6 +201,11 @@ void IntentEngine::loadLexicon(const QString &path)
             m_rules.append(rule);
         }
     }
+}
+
+QString IntentEngine::listFor(const QString &text) const
+{
+    return m_lists.value(Nashi::foldText(text.simplified()));
 }
 
 QString IntentEngine::fold(const QString &text)

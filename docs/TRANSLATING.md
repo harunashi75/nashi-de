@@ -94,6 +94,16 @@ needs one JSON file, no code:
 - `talk.crisis` phrases are found anywhere in a sentence, so Airi answers
   with care even inside a longer message. Please write them carefully.
 
+Two other sections of the same file serve the line itself:
+
+    "words": { "lock": ["sperren", "Bildschirm"] },
+    "lists": { "clipboard": ["Zwischenablage"] }
+
+- `words` are single words that find a quick action or a Settings page as you
+  type, besides its title. Any word you would type for it.
+- `lists` are whole texts that open a list: all apps (`apps`), background apps
+  (`tray`), the clipboard history (`clipboard`).
+
 The French file (`fr.json`) is the reference: every action there should be
 covered. To see what a language is missing:
 

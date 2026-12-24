@@ -6,6 +6,11 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **The line's keywords are in Airi's lexicons.** The words that find a quick
+  action or a Settings page, and those that open all apps, the background apps or
+  the clipboard history, moved from the code to the `words` and `lists` sections
+  of each lexicon. A new language brings its own, without code.
+
 - **The desktop rests when you do.** Airi's light redrew the line at the
   screen's refresh rate, all the time; it now moves the same way with 12 images
   a second. The KWin bridge groups window changes that come close together

@@ -31,29 +31,6 @@ private slots:
         QCOMPARE(LineWords::simplify(u"ÇA"_s), u"ca"_s);
     }
 
-    void lists_data()
-    {
-        QTest::addColumn<QString>("text");
-        QTest::addColumn<QString>("list");
-
-        QTest::newRow("apps") << u"apps"_s << u"apps"_s;
-        QTest::newRow("toutes") << u"  Toutes les apps "_s << u"apps"_s;
-        QTest::newRow("arrière-plan") << u"Arrière-plan"_s << u"tray"_s;
-        QTest::newRow("arriere plan") << u"en arriere plan"_s << u"tray"_s;
-        QTest::newRow("background") << u"background"_s << u"tray"_s;
-        QTest::newRow("presse-papiers") << u"presse-papiers"_s << u"clipboard"_s;
-        QTest::newRow("clipboard") << u"Clipboard"_s << u"clipboard"_s;
-        QTest::newRow("phrase") << u"ouvre les apps"_s << QString();
-        QTest::newRow("vide") << u"  "_s << QString();
-    }
-
-    void lists()
-    {
-        QFETCH(QString, text);
-        QFETCH(QString, list);
-        QCOMPARE(LineWords::listFor(text), list);
-    }
-
     void matches_actions()
     {
         const QVariantList actions {

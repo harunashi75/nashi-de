@@ -22,7 +22,7 @@ Item {
             return ""
         if (trayMenu)
             return "menu"
-        const list = LineWords.listFor(query)
+        const list = IntentEngine.listFor(query)
         return list === "apps" ? "" : list
     }
     readonly property var rows: listName === "tray" ? trayRows()

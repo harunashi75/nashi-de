@@ -38,6 +38,13 @@ public:
     // Un lexique existe pour cette langue (« ja_JP », sinon « ja »)
     static bool hasLexicon(const QLocale &locale);
 
+    // Les mots d'un lexique pour la ligne, des langues chargées : ceux qui
+    // trouvent une action (« lock » : « verrouiller écran lock screen »)…
+    Q_INVOKABLE QString words(const QString &id) const { return m_words.value(id).join(u' '); }
+    // … et la liste que demande un texte entier (« apps », « tray »,
+    // « clipboard »), ou vide
+    Q_INVOKABLE QString listFor(const QString &text) const;
+
     // Ce qu'Airi a appris de l'utilisateur (learned.json) : relu à chaque
     // changement du fichier. Sans appel, rien n'est appris.
     void setLearnedFile(const QString &path);
@@ -94,6 +101,9 @@ private:
     QStringList m_connectors;
     QStringList m_vocabulary;
     QHash<QString, QHash<QString, QString>> m_maps;
+    // Action de la ligne → mots qui la trouvent ; texte entier → liste
+    QHash<QString, QStringList> m_words;
+    QHash<QString, QString> m_lists;
     // Phrase apprise (sans accents ni majuscules) → demande
     QHash<QString, Intent> m_learned;
     // Phrase entière d'un lexique, sans trou → clé (« volume.up »,

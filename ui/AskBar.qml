@@ -5,8 +5,8 @@ import QtQuick.Controls
 import NashiUI
 import NashiKit
 
-// Ce qui ne dépend pas du bureau (listes, mots-clés, titres des demandes)
-// est dans LineWords (src/linewords.cpp).
+// La recherche des actions et les titres des demandes sont dans LineWords
+// (src/linewords.cpp) ; les mots-clés, dans les lexiques d'Airi.
 //
 // Calme, la ligne d'intention : la seule chose toujours à l'écran. Un trait
 // fin, la lumière d'Airi, et ce qu'on écrit. Les réponses montent au-dessus
@@ -49,7 +49,7 @@ Item {
     // Résultats d'applications branchés seulement pendant une recherche :
     // vider le champ ne recrée pas toute la liste (lag à la réouverture)
     property bool listApps: false
-    readonly property bool showAllApps: LineWords.listFor(searchInput.text) === "apps"
+    readonly property bool showAllApps: IntentEngine.listFor(searchInput.text) === "apps"
     readonly property bool panelShown: searching
 
     readonly property string query: searchInput.text.trim()
@@ -58,8 +58,8 @@ Item {
     // (ses lignes remplacent déjà les actions rapides)
     readonly property var actionResults: !searching || forAiri || listRows.length > 0 ? []
         : intent && intent.kind.startsWith("panel.")
-            ? LineWords.matchActions(query, actions.list).filter(action => action.id.startsWith("settings:"))
-            : LineWords.matchActions(query, actions.list)
+            ? actions.find(query).filter(action => action.id.startsWith("settings:"))
+            : actions.find(query)
     // Action à confirmer d'une seconde validation (déconnexion, extinction…)
     property string pendingAction: ""
     property bool copied: false

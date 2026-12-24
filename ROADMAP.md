@@ -24,6 +24,7 @@ raté reste ici, avec ce qui a été observé. **[D]** : décision à prendre av
 - **R4 [T] · S** Garder un `/home` existant.
 - **R5 [T] · S** Installateur dans une autre langue, avec une ISO reconstruite ; japonais,
   chinois ou coréen avec fcitx5.
+- **R67 [T] · S** L'entrée « Nashi OS (secours) » démarre, sur une installation neuve.
 - **R6 · L** Redimensionner une partition depuis l'installateur.
 - **R7 · S** Double démarrage : accorder l'horloge de Windows (heure locale) et celle de
   Linux (UTC).
@@ -49,7 +50,7 @@ raté reste ici, avec ce qui a été observé. **[D]** : décision à prendre av
 - **R17 · M** Canal `testing` du dépôt `[nashi]` avant `stable`.
 - **R18 · S** Versions et ISO datées, une par trimestre au début, avec des notes de version.
 - **R19 [T] · S** Première vraie mise à jour de KWin ou de Qt par la CI, jusqu'aux coins
-  arrondis sur la machine (après A2 à A4).
+  arrondis sur la machine (après A4).
 - **R20 · M** Revenir en arrière après une mise à jour qui casse, sans instantanés.
 - **R21 · S** `reflector.timer` : liste de miroirs automatique, réglée avec soin.
 

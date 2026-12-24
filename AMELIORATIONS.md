@@ -10,12 +10,6 @@ séances, **L** : un gros chantier. **[D]** : décision à prendre avant de code
 
 ## Défauts
 
-- **A1 · S** L'entrée de démarrage « Nashi OS (secours) » charge un fichier qu'Arch ne
-  fabrique plus : elle ne peut pas démarrer.
-- **A2 · S** Un paquet recompilé pour une nouvelle version de KWin garde le même numéro :
-  pacman ne le propose pas, et les coins restent carrés.
-- **A3 · S** La CI recompile tout à chaque contrôle : `cmp` manque dans son conteneur
-  (`diffutils`).
 - **A4 · S** La CI ne compile pas l'effet des coins arrondis pendant les tests, et son
   absence ne provoque aucune erreur.
 - **A5 · S** Notifications à l'envers : l'écran de repos montre la plus ancienne non lue,

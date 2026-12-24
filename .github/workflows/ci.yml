@@ -41,7 +41,9 @@ jobs:
             echo rebuild=true >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          pacman -Sy --noconfirm
+          # diffutils (cmp, diff) n'est pas dans l'image : sans lui, la
+          # comparaison échoue et tout se recompile à chaque contrôle
+          pacman -Sy --noconfirm --needed diffutils
           # Le commit aussi : un envoi annulé en attente (même groupe de
           # concurrence) ou une publication ratée est ainsi rattrapé
           { packaging/built-against.sh --repo; echo "commit $GITHUB_SHA"; } > arch.txt
@@ -209,8 +211,6 @@ jobs:
         env:
           NASHI_SIGNING_KEY: ${{ secrets.NASHI_SIGNING_KEY }}
         run: |
-          # Une recompilation du même commit doit rester une mise à jour
-          sed -i "s/^pkgrel=.*/pkgrel=$GITHUB_RUN_NUMBER/" packaging/arch/PKGBUILD
           # makepkg refuse root
           useradd -m builder
           echo 'builder ALL=(ALL) NOPASSWD: /usr/bin/pacman' > /etc/sudoers.d/builder
@@ -225,7 +225,11 @@ jobs:
           # La clé du secret doit être celle que nashi-keyring installe
           fpr=$(cut -d: -f1 packaging/keyring/nashi-trusted)
           sudo -u builder gpg --batch --list-secret-keys "$fpr" >/dev/null
-          sudo -u builder env GPGKEY="$fpr" packaging/build-iso.sh --repo-only
+          # pkgrel : une recompilation du même commit (nouvelle KWin) doit
+          # rester une mise à jour, une relance du même lancement aussi
+          sudo -u builder env GPGKEY="$fpr" \
+            NASHI_PKGREL="$GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT" \
+            packaging/build-iso.sh --repo-only
 
       - name: Publication
         env:

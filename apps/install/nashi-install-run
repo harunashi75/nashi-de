@@ -753,6 +753,7 @@ Layout=
 install_boot() {
     current_step=boot
     event "step boot"
+    write "$TARGET/etc/mkinitcpio.d/linux.preset" "$(mkinitcpio_preset)"
     in_target mkinitcpio -P
 
     # À côté d'un autre système : son EFI sur /efi, Nashi sur /boot (XBOOTLDR)
@@ -806,6 +807,22 @@ options $root_options rw"
     if (( dry_run )) || [[ -x $TARGET/usr/bin/plymouthd ]]; then
         in_target nashi-boot-splash enable
     fi
+}
+
+# Images que mkinitcpio fabrique, à chaque mise à jour du noyau aussi. Arch ne
+# fait plus que « default » : « fallback », sans la détection du matériel, est
+# celle de l'entrée « Nashi OS (secours) ».
+mkinitcpio_preset() {
+    cat <<'EOF'
+ALL_kver="/boot/vmlinuz-linux"
+
+PRESETS=('default' 'fallback')
+
+default_image="/boot/initramfs-linux.img"
+
+fallback_image="/boot/initramfs-linux-fallback.img"
+fallback_options="-S autodetect"
+EOF
 }
 
 # Fichier de mkinitcpio.conf.d (du bash, lu par mkinitcpio) : le crochet qui

@@ -39,8 +39,17 @@ fi
 # s'arrête avec le code 13 et l'on garde le paquet existant. Le recompiler
 # donnerait un fichier du même nom mais d'un autre contenu, que pacman
 # refuserait ensuite (somme de contrôle différente de celle déjà en cache).
+export NASHI_SRC PKGDEST="$repo"
+NASHI_SRC=$(dirname "$here")
+# La CI donne NASHI_PKGREL, pour qu'une recompilation du même commit reste une
+# mise à jour. makepkg remet pkgrel à 1 quand pkgver() change la version : un
+# premier passage fixe donc la version, puis le numéro est posé.
+if [ -n "${NASHI_PKGREL:-}" ]; then
+    (cd "$out/build" && makepkg --nobuild --nodeps --noconfirm)
+    sed -i "s/^pkgrel=.*/pkgrel=$NASHI_PKGREL/" "$out/build/PKGBUILD"
+fi
 rc=0
-(cd "$out/build" && NASHI_SRC="$(dirname "$here")" PKGDEST="$repo" makepkg -s --noconfirm "${sign[@]}") || rc=$?
+(cd "$out/build" && makepkg -s --noconfirm "${sign[@]}") || rc=$?
 if [ "$rc" = 13 ]; then
     echo "    déjà construit pour ce commit, paquet conservé"
 elif [ "$rc" != 0 ]; then

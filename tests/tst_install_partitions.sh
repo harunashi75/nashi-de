@@ -218,4 +218,23 @@ else
     ko "saisie sans méthode : $got"
 fi
 
+# 9. L'entrée de secours : chaque image qu'une entrée de démarrage charge est
+#    bien une image que mkinitcpio fabrique
+got=$(
+    # shellcheck source=/dev/null
+    source "$script"
+    trap - EXIT
+    eval "$(mkinitcpio_preset)"
+    for preset in "${PRESETS[@]}"; do
+        image=${preset}_image
+        echo "${!image#/boot}"
+    done
+)
+wanted=$(grep -o '}initrd  /initramfs[^"]*\.img' "$script" | sed 's/.* //')
+if [[ -n $wanted && $(sort <<<"$got") == $(sort <<<"$wanted") ]]; then
+    ok "démarrage : les images des entrées sont fabriquées"
+else
+    ko "démarrage : entrées « $wanted », images « $got »"
+fi
+
 exit $(( failures > 0 ))

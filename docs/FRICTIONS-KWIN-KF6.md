@@ -56,9 +56,8 @@ coins des applications tierces sans décoration.
     `setBorderRadius` remplacé (c'est une API récente, faite pour les
     décorations).
 - **Garde-fou** : [packaging/built-against.sh](../packaging/built-against.sh)
-  donne la version exacte de `kwin`, et la CI recompile dès qu'elle change,
-  mais le paquet recompilé garde le même numéro, donc pacman ne le propose
-  pas encore (A2 dans [AMELIORATIONS.md](../AMELIORATIONS.md)). CMake saute l'effet si les
+  donne la version exacte de `kwin`, et la CI recompile dès qu'elle change
+  (à valider au premier tour réel, R19 dans [ROADMAP.md](../ROADMAP.md)). CMake saute l'effet si les
   en-têtes de KWin manquent.
 - **Repli** : aucun. Les fenêtres restent utilisables, seuls les coins
   changent.

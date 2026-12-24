@@ -4,6 +4,16 @@ What changed in each version of Nashi OS. The version number is set in
 `CMakeLists.txt`; packages built from git add the number of commits to it
 (for example `0.3.12.r348.g23a4150`).
 
+## Unreleased
+
+- **The rescue boot entry works.** "Nashi OS (secours)" pointed to an initramfs
+  that Arch no longer builds. The installer now asks `mkinitcpio` for it. Systems
+  installed earlier are not changed.
+
+- **A rebuild for a new KWin reaches installed systems.** The rebuilt packages
+  kept the same number, so pacman saw no update and the rounded corners stayed
+  square. The check every three hours also stops rebuilding when nothing changed.
+
 ## 0.3.12 — 2026-12-24
 
 - **The Store says what you can trust.** Apps from Flathub are marked verified or

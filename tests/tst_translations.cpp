@@ -238,7 +238,7 @@ private slots:
     // français, pluriel en anglais
     void plurals_follow_each_language()
     {
-        const char *context = "AskBar";
+        const char *context = "AiriLight";
         const char *text = "Airi : %n notification(s) en attente";
         QTranslator english, french;
         QVERIFY(english.load(QStringLiteral(NASHI_BINARY_DIR "/nashi-desktop_en.qm")));

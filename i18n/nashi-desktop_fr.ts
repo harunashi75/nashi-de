@@ -2,9 +2,9 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fr" sourcelanguage="fr">
 <context>
-    <name>AskBar</name>
+    <name>AiriLight</name>
     <message numerus="yes">
-        <location filename="../ui/AskBar.qml" line="678"/>
+        <location filename="../ui/AiriLight.qml" line="57"/>
         <source>Airi : %n notification(s) en attente</source>
         <translation>
             <numerusform>Airi : %n notification en attente</numerusform>

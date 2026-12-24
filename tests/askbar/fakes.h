@@ -12,6 +12,7 @@
 
 #include <QAbstractListModel>
 #include <QObject>
+#include <QPointF>
 #include <QStringList>
 #include <QVariantList>
 #include <QVariantMap>
@@ -288,6 +289,63 @@ private:
     QList<App> m_all;
     QList<App> m_shown;
     QString m_search;
+};
+
+// La zone de notification : deux applications, et le menu de la seconde
+class FakeTrayService : public QObject
+{
+    Q_OBJECT
+    QML_NAMED_ELEMENT(TrayService)
+    QML_SINGLETON
+    Q_PROPERTY(QVariantList items MEMBER m_items NOTIFY changed)
+    Q_PROPERTY(QVariantList menu MEMBER m_menu NOTIFY changed)
+    Q_PROPERTY(bool menuHasParent READ no CONSTANT)
+
+public:
+    bool no() const { return false; }
+    Q_INVOKABLE void openMenu(const QString &id, const QPointF &) { TestLog::add(QStringLiteral("TrayService.openMenu ") + id); }
+    Q_INVOKABLE void activate(const QString &id, const QPointF &) { TestLog::add(QStringLiteral("TrayService.activate ") + id); }
+    Q_INVOKABLE void quit(const QString &id) { TestLog::add(QStringLiteral("TrayService.quit ") + id); }
+    Q_INVOKABLE void selectMenuEntry(int id, bool, int) { TestLog::add(QStringLiteral("TrayService.selectMenuEntry %1").arg(id)); }
+    Q_INVOKABLE void menuBack() { TestLog::add(QStringLiteral("TrayService.menuBack")); }
+    Q_INVOKABLE void closeMenu() { TestLog::add(QStringLiteral("TrayService.closeMenu")); }
+
+signals:
+    void changed();
+    void quitMissing(const QString &itemId);
+
+private:
+    QVariantList m_items;
+    QVariantList m_menu;
+};
+
+class FakeClipboardHistory : public QObject
+{
+    Q_OBJECT
+    QML_NAMED_ELEMENT(ClipboardHistory)
+    QML_SINGLETON
+    Q_PROPERTY(QVariantList entries MEMBER m_entries NOTIFY changed)
+
+public:
+    Q_INVOKABLE void restore(int id) { TestLog::add(QStringLiteral("ClipboardHistory.restore %1").arg(id)); }
+
+signals:
+    void changed();
+
+private:
+    QVariantList m_entries;
+};
+
+class FakeNotificationManager : public QObject
+{
+    Q_OBJECT
+    QML_NAMED_ELEMENT(NotificationManager)
+    QML_SINGLETON
+
+public:
+    Q_INVOKABLE void invokeAction(int id, const QString &key) { TestLog::add(QStringLiteral("NotificationManager.invokeAction %1 %2").arg(id).arg(key)); }
+    Q_INVOKABLE void markAsRead(int id) { TestLog::add(QStringLiteral("NotificationManager.markAsRead %1").arg(id)); }
+    Q_INVOKABLE void markAllAsRead() { TestLog::add(QStringLiteral("NotificationManager.markAllAsRead")); }
 };
 
 // La vraie LineWords

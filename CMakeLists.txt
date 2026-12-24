@@ -370,6 +370,10 @@ qt_add_qml_module(nashi-desktop
         ui/JournalWindow.qml
         ui/AskWindow.qml
         ui/AskBar.qml
+        ui/AskRow.qml
+        ui/AskLists.qml
+        ui/AskActions.qml
+        ui/AiriLight.qml
         ui/PermissionPrompt.qml
         ui/SurfaceControls.qml
         ui/panel/PanelButton.qml

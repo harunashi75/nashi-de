@@ -43,6 +43,11 @@ Item {
             WorkspaceControl.desktopIds = ["d1"]
             WorkspaceControl.currentIndex = 0
             LauncherSearch.files = []
+            TrayService.items = [{ id: "discord", title: "Discord", isMenu: false }, { id: "nm", title: "Réseau", isMenu: true }]
+            TrayService.menu = [{ id: 1, label: "Couper", enabled: true, separator: false, submenu: false, toggle: "", checked: false },
+                { id: 2, label: "", enabled: true, separator: true, submenu: false, toggle: "", checked: false },
+                { id: 3, label: "Wi-Fi", enabled: true, separator: false, submenu: false, toggle: "checkmark", checked: true }]
+            ClipboardHistory.entries = [{ id: 7, preview: "bonjour" }]
             bar = createTemporaryObject(barComponent, root)
             verify(bar)
             closed.target = bar
@@ -235,6 +240,62 @@ Item {
             verify(bar.actionResults.some(action => action.id === "tray"))
             write("presse")
             verify(bar.actionResults.some(action => action.id === "clipboard"))
+        }
+
+        function test_background_app_is_opened() {
+            write("arrière-plan")
+            compare(bar.listRows.map(row => row.title), ["Discord", "Réseau"])
+            enter()
+            compare(TestLog.last(), "TrayService.activate discord")
+            compare(closed.count, 1)
+            bar.listRows[0].runExtra()
+            compare(TestLog.last(), "TrayService.quit discord")
+        }
+
+        // Le menu d'une application remplace la liste ; Échap y revient
+        function test_background_app_menu() {
+            write("arrière-plan")
+            choose(1)
+            compare(TestLog.last(), "TrayService.openMenu nm")
+            compare(closed.count, 0)
+            compare(bar.listRows.map(row => row.title), ["Couper", "Wi-Fi"])
+            verify(bar.listRows[1].active)
+            keyClick(Qt.Key_Escape)
+            compare(TestLog.last(), "TrayService.closeMenu")
+            compare(bar.listRows.length, 2)
+            compare(bar.listRows[0].title, "Discord")
+            compare(closed.count, 0)
+            // Une application sans « Quitter » reconnu : son menu s'ouvre
+            TrayService.quitMissing("nm")
+            compare(bar.listRows[0].title, "Couper")
+            bar.listRows[0].run()
+            compare(TestLog.last(), "TrayService.selectMenuEntry 1")
+            compare(closed.count, 1)
+        }
+
+        function test_clipboard_entry_is_copied_back() {
+            write("presse-papiers")
+            compare(bar.listRows[0].title, "bonjour")
+            enter()
+            compare(TestLog.last(), "ClipboardHistory.restore 7")
+            ClipboardHistory.entries = []
+            write("presse-papiers")
+            compare(bar.listRows.length, 1)
+        }
+
+        function test_notifications_waiting() {
+            bar.notifications = [{ id: 1, summary: "Ancien", appName: "A", actions: [] },
+                { id: 2, summary: "Récent", appName: "B", actions: ["default", "Ouvrir"] }]
+            write("notifications")
+            compare(bar.intent.kind, "panel.notifications")
+            // La plus récente d'abord, puis « tout marquer comme lu »
+            compare(bar.intentRows.slice(0, 2).map(row => row.title), ["Récent", "Ancien"])
+            bar.intentRows[0].run()
+            compare(TestLog.last(), "NotificationManager.invokeAction 2 default")
+            bar.intentRows[1].run()
+            compare(TestLog.last(), "NotificationManager.markAsRead 1")
+            bar.intentRows[2].run()
+            compare(TestLog.last(), "NotificationManager.markAllAsRead")
         }
 
         function test_no_dock_pulse_or_spaces_any_more() {

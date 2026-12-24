@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Shapes
 import NashiUI
 import NashiKit
 
@@ -59,8 +58,8 @@ Item {
     // (ses lignes remplacent déjà les actions rapides)
     readonly property var actionResults: !searching || forAiri || listRows.length > 0 ? []
         : intent && intent.kind.startsWith("panel.")
-            ? LineWords.matchActions(query, systemActions).filter(action => action.id.startsWith("settings:"))
-            : LineWords.matchActions(query, systemActions)
+            ? LineWords.matchActions(query, actions.list).filter(action => action.id.startsWith("settings:"))
+            : LineWords.matchActions(query, actions.list)
     // Action à confirmer d'une seconde validation (déconnexion, extinction…)
     property string pendingAction: ""
     property bool copied: false
@@ -76,8 +75,8 @@ Item {
         && calculation === "" && (AiriRemote.awaiting || IntentEngine.understands(query))
     // Les réponses du haut, une ligne chacune : glyph, title, subtitle, run(), confirm
     readonly property var intentRows: listRows.length > 0 ? listRows
-        : intent ? notificationRows().concat(buildIntentRows())
-        : forAiri ? [row("action-run", airiTitle(query), "Airi", () => AiriRemote.ask(query))]
+        : intent ? (intent.kind === "panel.notifications" ? lists.notificationRows() : []).concat(buildIntentRows())
+        : forAiri ? [lists.row("action-run", airiTitle(query), "Airi", () => AiriRemote.ask(query))]
         : searching && calculation === "" && passwordFor === "" ? suggestionRows(false) : []
     // Proposer de chercher sur le web : tout en bas, après les fichiers
     readonly property var offerRows: searching && intent === null && !forAiri && calculation === ""
@@ -96,105 +95,19 @@ Item {
     readonly property int appCount: searching && listRows.length === 0 && passwordFor === "" ? appResults.count : 0
     readonly property int resultCount: topCount + appCount + actionResults.length + fileResults.length + offerRows.length
 
-    // ============================================================
-    // Les listes de la ligne : notifications, arrière-plan,
-    // presse-papiers, et le menu d'une application en arrière-plan
-    // ============================================================
-
     // Notifications non lues (NotificationManager.notifications), données
     // par la fenêtre ; la ligne n'en dépend pas directement
     property var notifications: []
-    // Le menu ouvert d'une application en arrière-plan
-    property bool trayMenu: false
 
-    readonly property string listName: {
-        if (!searching)
-            return ""
-        if (trayMenu)
-            return "menu"
-        const list = LineWords.listFor(query)
-        return list === "apps" ? "" : list
+    AskLists {
+        id: lists
+
+        query: launcherRoot.query
+        notifications: launcherRoot.notifications
+        menuPoint: Qt.point(launcherRoot.width / 2, launcherRoot.height)
+        onCloseRequested: launcherRoot.closeRequested()
     }
-    readonly property var listRows: listName === "tray" ? trayRows()
-        : listName === "menu" ? menuRows()
-        : listName === "clipboard" ? clipboardRows() : []
-
-    function notificationRows() {
-        if (!intent || intent.kind !== "panel.notifications")
-            return []
-        const rows = notifications.slice().reverse().slice(0, 6).map(n => Object.assign(
-            row("shell-bell", n.summary || n.appName, n.appName, () => {
-                const actions = n.actions ?? []
-                if (actions.indexOf("default") % 2 === 0)
-                    NotificationManager.invokeAction(n.id, "default")
-                else
-                    NotificationManager.markAsRead(n.id)
-                closeRequested()
-            }), { keep: false }))
-        if (rows.length > 0)
-            rows.push(row("shell-bell-off", qsTr("Tout marquer comme lu"), "", () => {
-                NotificationManager.markAllAsRead()
-                closeRequested()
-            }))
-        return rows
-    }
-
-    function trayRows() {
-        const items = TrayService.items
-        if (items.length === 0)
-            return [row("shell-settings", qsTr("Rien ne tourne en arrière-plan"), "", () => closeRequested())]
-        return items.map(item => Object.assign(row("shell-settings", item.title || item.id,
-            item.isMenu ? qsTr("menu") : qsTr("ouvrir"), () => {
-                const point = Qt.point(launcherRoot.width / 2, launcherRoot.height)
-                if (item.isMenu) {
-                    TrayService.openMenu(item.id, point)
-                    trayMenu = true
-                } else {
-                    TrayService.activate(item.id, point)
-                    closeRequested()
-                }
-            }), { extra: qsTr("quitter"), runExtra: () => TrayService.quit(item.id) }))
-    }
-
-    // Pas de « Quitter » reconnu : le menu de l'application, à choisir à la main
-    Connections {
-        target: TrayService
-
-        function onQuitMissing(itemId) {
-            if (launcherRoot.listName !== "tray")
-                return
-            TrayService.openMenu(itemId, Qt.point(launcherRoot.width / 2, launcherRoot.height))
-            launcherRoot.trayMenu = true
-        }
-    }
-
-    function menuRows() {
-        const rows = []
-        if (TrayService.menuHasParent)
-            rows.push(row("action-run", "←  " + qsTr("Retour"), "", () => TrayService.menuBack()))
-        TrayService.menu.forEach(entry => {
-            if (entry.separator || !entry.enabled || entry.label === "")
-                return
-            rows.push(Object.assign(row("action-run", entry.label, entry.submenu ? "›" : "", () => {
-                TrayService.selectMenuEntry(entry.id, entry.submenu, 0)
-                if (!entry.submenu) {
-                    trayMenu = false
-                    closeRequested()
-                }
-            }), { active: entry.toggle !== "" && entry.checked }))
-        })
-        return rows
-    }
-
-    function clipboardRows() {
-        const entries = ClipboardHistory.entries
-        if (entries.length === 0)
-            return [row("action-run", qsTr("Rien n’a été copié"), "", () => closeRequested())]
-        return entries.slice(0, 8).map(entry => row("action-run", entry.preview, qsTr("recopier"), () => {
-            ClipboardHistory.restore(entry.id)
-            closeRequested()
-        }))
-    }
+    readonly property alias listRows: lists.rows
 
     // ============================================================
     // Mot de passe d'un Wi-Fi : la ligne le demande elle-même
@@ -208,40 +121,7 @@ Item {
         searchInput.forceActiveFocus()
     }
 
-    // Actions système et pages des Réglages, trouvées par mots-clés
-    // « kind » : la demande faite à Nashi Core, qui la note au journal
-    readonly property var systemActions: [
-        { id: "lock", kind: "session.lock", title: qsTr("Verrouiller l’écran"), subtitle: qsTr("Session"), glyph: "action-lock", keywords: "verrouiller lock ecran", available: PowerControl.canLock },
-        { id: "sleep", kind: "session.suspend", title: qsTr("Mettre en veille"), subtitle: qsTr("Session"), glyph: "action-suspend", keywords: "veille suspendre sleep suspend", available: PowerControl.canSuspend },
-        { id: "hibernate", kind: "session.hibernate", title: qsTr("Hiberner"), subtitle: qsTr("Session"), glyph: "action-suspend", keywords: "hiberner hibernation hibernate", available: PowerControl.canHibernate },
-        { id: "logout", kind: "session.logout", title: qsTr("Se déconnecter"), subtitle: qsTr("Session"), glyph: "action-logout", keywords: "deconnecter deconnexion quitter session logout", available: true, confirm: true },
-        { id: "reboot", kind: "session.reboot", title: qsTr("Redémarrer"), subtitle: qsTr("Session"), glyph: "action-restart", keywords: "redemarrer reboot restart", available: PowerControl.canReboot, confirm: true },
-        { id: "off", kind: "session.poweroff", title: qsTr("Éteindre"), subtitle: qsTr("Session"), glyph: "shell-power", keywords: "eteindre arreter shutdown poweroff", available: PowerControl.canPowerOff, confirm: true },
-        { id: "theme", kind: Theme.darkMode ? "theme.light" : "theme.dark", title: Theme.darkMode ? qsTr("Passer en mode clair") : qsTr("Passer en mode sombre"), subtitle: qsTr("Apparence"), glyph: Theme.darkMode ? "shell-sun" : "shell-moon", keywords: "theme mode sombre clair dark light apparence", available: true },
-        { id: "dnd", kind: ThemeManager.doNotDisturb ? "dnd.off" : "dnd.on", title: ThemeManager.doNotDisturb ? qsTr("Désactiver le mode calme") : qsTr("Activer le mode calme"), subtitle: qsTr("Notifications"), glyph: "shell-bell-off", keywords: "calme ne pas deranger notifications silence dnd calm", available: true },
-        { id: "bluetooth", kind: BluetoothControl.bluetoothEnabled ? "bluetooth.off" : "bluetooth.on", title: BluetoothControl.bluetoothEnabled ? qsTr("Désactiver le Bluetooth") : qsTr("Activer le Bluetooth"), subtitle: qsTr("Réglages rapides"), glyph: BluetoothControl.bluetoothEnabled ? "shell-bluetooth" : "shell-bluetooth-off", keywords: "bluetooth casque appareils", available: BluetoothControl.bluetoothAvailable },
-        { id: "desktop", title: qsTr("Revenir au repos"), subtitle: qsTr("Fenêtres"), glyph: "settings-desktop", keywords: "repos afficher bureau desktop masquer fenetres", available: true },
-        { id: "nightlight", kind: NightLightSettings.active ? "nightlight.off" : "nightlight.on", title: qsTr("Lumière nuit"), subtitle: qsTr("Affichage"), glyph: "shell-moon", keywords: "lumiere nuit veilleuse night light", available: NightLightSettings.available },
-        { id: "tray", title: qsTr("En arrière-plan"), subtitle: qsTr("Applications"), glyph: "shell-settings", keywords: "arriere plan background tray zone notification discord steam", available: true },
-        { id: "clipboard", title: qsTr("Presse-papiers"), subtitle: qsTr("Ce qui a été copié"), glyph: "action-run", keywords: "presse papiers clipboard copie copier coller", available: true },
-        { id: "settings:appearance", title: qsTr("Apparence"), subtitle: qsTr("Réglages"), glyph: "settings-appearance", keywords: "apparence theme couleurs accent", available: true },
-        { id: "settings:windows", title: qsTr("Fenêtres"), subtitle: qsTr("Réglages"), glyph: "settings-windows", keywords: "fenetres alt tab mosaique effets coin actif", available: true },
-        { id: "settings:network", title: qsTr("Réseau"), subtitle: qsTr("Réglages"), glyph: "settings-network", keywords: "reseau wifi internet vpn ethernet", available: true },
-        { id: "settings:bluetooth", title: qsTr("Bluetooth"), subtitle: qsTr("Réglages"), glyph: "settings-bluetooth", keywords: "bluetooth appareils casque", available: true },
-        { id: "settings:display", title: qsTr("Affichage"), subtitle: qsTr("Réglages"), glyph: "settings-display", keywords: "affichage ecran ecrans resolution echelle luminosite veilleuse", available: true },
-        { id: "settings:sound", title: qsTr("Son"), subtitle: qsTr("Réglages"), glyph: "settings-sound", keywords: "son audio volume micro haut parleurs", available: true },
-        { id: "settings:printers", title: qsTr("Imprimantes"), subtitle: qsTr("Réglages"), glyph: "settings-printers", keywords: "imprimantes impression printer", available: true },
-        { id: "settings:region", title: qsTr("Langue, région et heure"), subtitle: qsTr("Réglages"), glyph: "settings-region", keywords: "langue region heure date fuseau formats", available: true },
-        { id: "settings:notifications", title: qsTr("Notifications"), subtitle: qsTr("Réglages"), glyph: "settings-notifications", keywords: "notifications alertes", available: true },
-        { id: "settings:power", title: qsTr("Énergie"), subtitle: qsTr("Réglages"), glyph: "settings-power", keywords: "energie batterie veille alimentation capot", available: true },
-        { id: "settings:keyboard", title: qsTr("Clavier et souris"), subtitle: qsTr("Réglages"), glyph: "settings-keyboard", keywords: "clavier souris pave tactile touchpad disposition", available: true },
-        { id: "settings:shortcuts", title: qsTr("Raccourcis"), subtitle: qsTr("Réglages"), glyph: "settings-keyboard", keywords: "raccourcis clavier shortcuts", available: true },
-        { id: "settings:account", title: qsTr("Compte"), subtitle: qsTr("Réglages"), glyph: "settings-account", keywords: "compte utilisateur mot passe", available: true },
-        { id: "settings:accessibility", title: qsTr("Accessibilité"), subtitle: qsTr("Réglages"), glyph: "settings-accessibility", keywords: "accessibilite animations transparence", available: true },
-        { id: "settings:default-apps", title: qsTr("Applications par défaut"), subtitle: qsTr("Réglages"), glyph: "settings-default-apps", keywords: "applications defaut navigateur courrier", available: true },
-        { id: "settings:updates", title: qsTr("Mises à jour"), subtitle: qsTr("Réglages"), glyph: "settings-updates", keywords: "mises jour updates paquets", available: true },
-        { id: "settings:about", title: qsTr("À propos"), subtitle: qsTr("Réglages"), glyph: "settings-about", keywords: "propos version systeme", available: true }
-    ]
+    AskActions { id: actions }
 
     // Ce qu'Entrée va faire, dit avec les mots de la ligne
     function airiTitle(text) {
@@ -271,13 +151,9 @@ Item {
             NashiCore.request(action.kind, "", true)
     }
 
-    function row(glyph, title, subtitle, run, confirm) {
-        return { glyph: glyph, title: title, subtitle: subtitle, run: run, confirm: confirm === true }
-    }
-
     // Une réponse de Nashi Core : « active » et « swatch » pour les réglages
     function coreRow(answer) {
-        return Object.assign(row(answer.glyph, answer.title, answer.subtitle, () => runCoreAnswer(answer), answer.confirm),
+        return Object.assign(lists.row(answer.glyph, answer.title, answer.subtitle, () => runCoreAnswer(answer), answer.confirm),
             { active: answer.active === true, swatch: answer.swatch ?? "" })
     }
 
@@ -363,7 +239,6 @@ Item {
         }
     }
 
-
     function copyCalculation() {
         // Copie sans espaces de milliers, avec la virgule décimale
         AppLauncher.copyText(calculation.replace(/[\s\u00a0\u202f]/g, ""))
@@ -432,105 +307,6 @@ Item {
         onTriggered: LauncherSearch.searchFiles(launcherRoot.fileQuery)
     }
 
-    // Une réponse : du texte, rien d'autre. La ligne choisie est à l'encre,
-    // les autres en retrait
-    component ResultRow: Item {
-        id: row
-
-        property string title
-        property string subtitle
-        property bool current: false
-        // Le choix en cours d'un réglage, et la couleur d'accent montrée
-        property bool active: false
-        property string swatch
-        // Un second mot, cliquable à part : « quitter »
-        property string extra
-
-        signal activated()
-        signal extraActivated()
-
-        height: 36
-        Accessible.role: Accessible.Button
-        Accessible.name: title
-        Accessible.focused: current
-        Accessible.onPressAction: row.activated()
-
-        onCurrentChanged: if (current) launcherRoot.reveal(row)
-
-        Rectangle {
-            id: swatchDot
-            anchors.verticalCenter: parent.verticalCenter
-            x: 2
-            visible: row.swatch !== ""
-            width: visible ? 9 : 0
-            height: 9
-            radius: 4.5
-            color: Theme.accents[row.swatch] ?? "transparent"
-        }
-        Text {
-            anchors {
-                left: swatchDot.right
-                right: detail.left
-                leftMargin: row.swatch !== "" ? 10 : 0
-                rightMargin: 16
-                verticalCenter: parent.verticalCenter
-            }
-            textFormat: Text.PlainText
-            elide: Text.ElideRight
-            text: row.title
-            color: row.current || rowMouse.containsMouse ? Calme.ink : Calme.soft
-            font { family: Calme.font; pixelSize: 16 }
-            Behavior on color { ColorAnimation { duration: Calme.fast } }
-        }
-        Text {
-            id: detail
-            anchors {
-                right: extraWord.left
-                rightMargin: row.extra !== "" ? 20 : 0
-                verticalCenter: parent.verticalCenter
-            }
-            width: Math.min(implicitWidth, row.width * 0.4)
-            textFormat: Text.PlainText
-            elide: Text.ElideMiddle
-            text: row.active ? "✓  " + row.subtitle : row.subtitle
-            // Sans fond, l'Aura est derrière : le gris pâle s'y perdrait
-            color: row.active ? Calme.light : launcherRoot.bare ? Calme.soft : Calme.faint
-            font { family: Calme.font; pixelSize: 13 }
-        }
-
-        MouseArea {
-            id: rowMouse
-
-            anchors.fill: parent
-            hoverEnabled: true
-            cursorShape: Qt.PointingHandCursor
-            onClicked: row.activated()
-        }
-
-        Text {
-            id: extraWord
-            anchors { right: parent.right; verticalCenter: parent.verticalCenter }
-            width: row.extra !== "" ? implicitWidth : 0
-            textFormat: Text.PlainText
-            text: row.extra
-            color: extraMouse.containsMouse ? Calme.ink : Calme.faint
-            font { family: Calme.font; pixelSize: 13 }
-            Accessible.role: Accessible.Button
-            Accessible.name: row.extra + " " + row.title
-            Accessible.onPressAction: row.extraActivated()
-
-            MouseArea {
-                id: extraMouse
-
-                anchors { fill: parent; margins: -8 }
-                enabled: row.extra !== ""
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                onClicked: row.extraActivated()
-            }
-        }
-    }
-
     Connections {
         target: AppListModel
 
@@ -547,10 +323,7 @@ Item {
         searchInput.text = ""
         pendingAction = ""
         passwordFor = ""
-        if (trayMenu) {
-            trayMenu = false
-            TrayService.closeMenu()
-        }
+        lists.closeMenu()
     }
 
     function type(text) {
@@ -563,7 +336,7 @@ Item {
         NightLightSettings.refresh()
         sections = AppListModel.sections()
         passwordFor = ""
-        trayMenu = false
+        lists.trayMenu = false
         searchInput.text = ""
         searchInput.text = text ?? ""
         LauncherSearch.searchFiles(launcherRoot.fileQuery)
@@ -634,131 +407,19 @@ Item {
             Behavior on color { ColorAnimation { duration: Calme.normal } }
         }
 
-        // Airi : une petite lumière à deux yeux (Calme Horizon). Elle flotte,
-        // cligne, suit le pointeur et regarde la ligne quand on écrit ; elle
-        // grossit à l'écoute, se réchauffe quand quelque chose attend, s'éteint
-        // un instant quand une demande échoue
-        Item {
-            id: airi
-
-            readonly property bool warmNow: launcherRoot.unread > 0
-            readonly property color tone: warmNow ? Calme.warm : Calme.light
-            // Regard, de -2 à 2 px : le pointeur (sur la ligne, ou sur le fond du
-            // bureau), la ligne quand on écrit
-            // Le centre d'Airi sur l'écran : la ligne est centrée, à lineBottom du bas
-            readonly property point screenCenter: Qt.point(
-                (Screen.width - bar.width) / 2 + x + width / 2,
-                Screen.height - launcherRoot.bottomOffset - bar.height / 2)
-            readonly property real lookX: launcherRoot.searching ? 2
-                : barHover.hovered ? clampLook(barHover.point.position.x - (x + width / 2))
-                : Calme.pointerKnown ? clampLook(Calme.pointer.x - screenCenter.x) : 0
-            readonly property real lookY: launcherRoot.searching ? 1
-                : barHover.hovered ? clampLook(barHover.point.position.y - (y + height / 2))
-                : Calme.pointerKnown ? clampLook(Calme.pointer.y - screenCenter.y) : 0
-            function clampLook(d) { return Math.max(-2, Math.min(2, d / 120)) }
-            property bool blinking: false
-            // La dérive, de 1 à -2 px et retour en 5,5 s. Un minuteur et non une
-            // animation : elle ne finit jamais, et redessinerait la barre à la
-            // cadence de l'écran (144 fois par seconde) pour moins de 2 px/s
-            property real driftTime: 0
-            readonly property real drift: -0.5 + 1.5 * Math.cos(driftTime * 2 * Math.PI / 5500)
-
+        AiriLight {
             anchors.verticalCenter: parent.verticalCenter
             anchors.verticalCenterOffset: -3 + drift
             x: -2
-            width: 20
-            height: 20
-            scale: launcherRoot.searching ? 1.6 : launcherRoot.pleased ? 1.4 : 1
-            opacity: launcherRoot.failed ? 0.15 : 1
-            Behavior on scale { NumberAnimation { duration: Calme.normal; easing.type: Easing.OutCubic } }
-            Behavior on opacity { NumberAnimation { duration: Calme.normal } }
-
-            Accessible.role: Accessible.Indicator
-            Accessible.name: launcherRoot.unread > 0
-                ? qsTr("Airi : %n notification(s) en attente", "", launcherRoot.unread) : qsTr("Airi")
-
-            Timer {
-                interval: 80
-                running: !Theme.reduceMotion && launcherRoot.visible
-                repeat: true
-                onTriggered: airi.driftTime = (airi.driftTime + interval) % 5500
-            }
-            Timer {
-                interval: 4300
-                running: !Theme.reduceMotion && launcherRoot.visible
-                repeat: true
-                onTriggered: {
-                    airi.blinking = true
-                    unblink.restart()
-                }
-            }
-            Timer {
-                id: unblink
-                interval: 140
-                onTriggered: airi.blinking = false
-            }
-
-            // Le halo : une lueur qui s'estompe (le box-shadow flou de la maquette)
-            Shape {
-                id: halo
-
-                readonly property real reach: 30
-                anchors.centerIn: parent
-                width: reach * 2
-                height: reach * 2
-                preferredRendererType: Shape.CurveRenderer
-                z: -1
-
-                ShapePath {
-                    strokeWidth: -1
-                    fillGradient: RadialGradient {
-                        centerX: halo.reach
-                        centerY: halo.reach
-                        centerRadius: halo.reach
-                        focalX: halo.reach
-                        focalY: halo.reach
-                        GradientStop { position: 0; color: Qt.alpha(airi.tone, airi.warmNow ? 0.7 : 0.55) }
-                        GradientStop { position: 0.34; color: Qt.alpha(airi.tone, airi.warmNow ? 0.55 : 0.4) }
-                        GradientStop { position: 0.62; color: Qt.alpha(airi.tone, airi.warmNow ? 0.2 : 0.12) }
-                        GradientStop { position: 1; color: Qt.alpha(airi.tone, 0) }
-                    }
-                    PathAngleArc {
-                        centerX: halo.reach
-                        centerY: halo.reach
-                        radiusX: halo.reach
-                        radiusY: halo.reach
-                        sweepAngle: 360
-                    }
-                }
-            }
-
-            Rectangle {
-                anchors.fill: parent
-                radius: 10
-                gradient: Gradient {
-                    GradientStop { position: 0; color: Qt.tint(airi.tone, Qt.rgba(1, 1, 1, 0.85)) }
-                    GradientStop { position: 0.5; color: airi.warmNow ? "#f6dcba" : Qt.tint(airi.tone, Qt.rgba(1, 1, 1, 0.4)) }
-                    GradientStop { position: 1; color: airi.tone }
-                }
-            }
-
-            Repeater {
-                model: 2
-
-                Rectangle {
-                    required property int index
-
-                    x: (index === 0 ? 6 : 11.5) + airi.lookX
-                    y: 6 + airi.lookY + (airi.blinking ? 2 : 0)
-                    width: 2.5
-                    height: airi.blinking ? 1.5 : 6
-                    radius: 1.25
-                    color: "#1b1630"
-                    Behavior on x { NumberAnimation { duration: 250 } }
-                    Behavior on y { NumberAnimation { duration: 250 } }
-                    Behavior on height { NumberAnimation { duration: 100 } }
-                }
-            }
+            line: bar
+            bottomOffset: launcherRoot.bottomOffset
+            hovered: barHover.hovered
+            pointer: barHover.point.position
+            awake: launcherRoot.visible
+            writing: launcherRoot.searching
+            unread: launcherRoot.unread
+            pleased: launcherRoot.pleased
+            failed: launcherRoot.failed
         }
 
         TextInput {
@@ -837,9 +498,8 @@ Item {
             Keys.onEnterPressed: launcherRoot.activate(launcherRoot.selected)
             Keys.onEscapePressed: {
                 // Un menu d'arrière-plan : on revient à la liste
-                if (launcherRoot.trayMenu) {
-                    launcherRoot.trayMenu = false
-                    TrayService.closeMenu()
+                if (lists.trayMenu) {
+                    lists.closeMenu()
                     return
                 }
                 launcherRoot.closeRequested()
@@ -884,6 +544,14 @@ Item {
                 id: column
 
                 width: results.width - 12
+
+                // Une réponse, tenue en vue quand on la choisit
+                component ResultRow: AskRow {
+                    id: resultRow
+
+                    bare: launcherRoot.bare
+                    onCurrentChanged: if (current) launcherRoot.reveal(resultRow)
+                }
 
                 Repeater {
                     model: launcherRoot.showAllApps ? [] : launcherRoot.intentRows

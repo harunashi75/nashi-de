@@ -562,6 +562,10 @@ add_test(NAME notifications COMMAND dbus-run-session -- $<TARGET_FILE:tst_notifi
 find_package(Qt6 REQUIRED COMPONENTS QuickTest)
 set(askbar_ui
     ${PROJECT_SOURCE_DIR}/ui/AskBar.qml
+    ${PROJECT_SOURCE_DIR}/ui/AskRow.qml
+    ${PROJECT_SOURCE_DIR}/ui/AskLists.qml
+    ${PROJECT_SOURCE_DIR}/ui/AskActions.qml
+    ${PROJECT_SOURCE_DIR}/ui/AiriLight.qml
     ${PROJECT_SOURCE_DIR}/ui/Calme.qml
 )
 set_source_files_properties(${PROJECT_SOURCE_DIR}/ui/Calme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)

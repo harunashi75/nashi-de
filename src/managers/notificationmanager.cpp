@@ -83,10 +83,20 @@ uint NotificationManager::addNotification(const QString &appName, const QString 
 
     m_notifications.prepend(notification);
 
+    // Une application bavarde ne doit pas remplir la mémoire : au-delà de la
+    // limite, les plus anciennes s'en vont, et leur application le sait
+    while (m_notifications.size() > MaximumKept) {
+        const uint oldest = m_notifications.takeLast().toMap().value(QStringLiteral("id")).toUInt();
+        m_expirationGenerations.remove(oldest);
+        emit notificationDropped(oldest);
+    }
+
     emit notificationsChanged();
     emit notificationAdded(notification);
 
-    qDebug() << "Nashi Notification:" << id << appName << summary;
+    // Jamais le titre ni l'application : ces messages peuvent finir dans le
+    // journal de la session
+    qDebug() << "Nashi Notification:" << id;
 
     return id;
 }
@@ -156,7 +166,7 @@ bool NotificationManager::replaceNotification(uint id, const QString &appName, c
         if (retitled)
             emit notificationAdded(notification);
 
-        qDebug() << "Nashi Notification replaced:" << id << appName << summary;
+        qDebug() << "Nashi Notification replaced:" << id;
 
         return true;
     }

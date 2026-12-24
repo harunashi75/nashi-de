@@ -66,6 +66,7 @@ Qt Test, fourni par `qt6-base`.
 | `pacman-contrib` et `fakeroot` | `checkupdates` : liste des mises à jour dans Réglages (sans `fakeroot`, la recherche échoue) ; PackageKit sert de repli dans Réglages |
 | `noto-fonts-cjk` | chinois, japonais et coréen, dans toutes les langues (≈ 300 Mo) ; sans lui, des carrés vides |
 | `xdg-user-dirs` | dossiers personnels (Documents, Téléchargements, Images, Musique, Vidéos), créés à la connexion par son entrée « autostart » |
+| `ttf-ubuntu-font-family` | police de Nashi (Ubuntu et Ubuntu Mono), demandée par son nom |
 
 ### Facultatives
 
@@ -94,7 +95,6 @@ Qt Test, fourni par `qt6-base`.
 | `fcitx5` ou `ibus` | pas de méthode de saisie ; Nashi OS installe fcitx5 avec Mozc, pinyin, chewing et hangul, activé par l'installateur pour le japonais, le chinois et le coréen |
 | `iio-sensor-proxy` | pas de rotation automatique (tiré par KWin) |
 | `qt6-multimedia-ffmpeg` | le Lecteur ne lit aucun film |
-| `ttf-ubuntu-font-family` | police de remplacement à la place d'Ubuntu et Ubuntu Mono |
 | `ttf-nerd-fonts-symbols-mono` | symboles des invites (starship, powerline) en carrés dans Nashi Terminal |
 
 Le curseur Bibata Modern Classic, les décorations Aurorae, les schémas de

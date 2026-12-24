@@ -27,6 +27,9 @@ NotificationService::NotificationService(NotificationManager *manager, QObject *
                 if (closed)
                     emit NotificationClosed(id, 2);
             });
+        // Raison 4 de la spécification : « non précisée »
+        connect(m_manager, &NotificationManager::notificationDropped, this,
+            [this](uint id) { emit NotificationClosed(id, 4); });
     }
     qDebug() << "Nashi NotificationService:" << "prepared";
 }

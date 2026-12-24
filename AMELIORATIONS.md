@@ -13,9 +13,6 @@ séances, **L** : un gros chantier. **[D]** : décision à prendre avant de code
 - **A8 · L** Les espaces reviennent (décidé le 2026-12-24, pour la 0.4.0) : Calme n'en a
   qu'un, et Réglages comme les raccourcis n'en gardent que des restes. Leur forme se
   décide avec une maquette, avant de coder.
-- **A9 · S** Notifications gardées sans limite en mémoire ; leur titre peut finir dans
-  le journal de session.
-- **A10 · S** La police Ubuntu est demandée par son nom, mais facultative dans le paquet.
 - **A11 · S** `tools/test/install-arch.sh` n'installe pas de quoi compiler le Store et
   Torrent.
 - **A12 · S** Store : montrer les dépendances venues de l'AUR dès la première

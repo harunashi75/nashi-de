@@ -30,6 +30,8 @@ depends=(
   qt6-multimedia qt6-multimedia-ffmpeg qt6-webengine
   # Le Store : le catalogue (AppStream d'Arch et de Flathub) et Flatpak
   appstream-qt archlinux-appstream-data flatpak
+  # La police de Nashi, demandée par son nom par le bureau et les applications
+  ttf-ubuntu-font-family
 )
 # extra-cmake-modules et vulkan-headers : sans eux, CMake ne trouve pas KWin et
 # l'effet des coins arrondis manque au paquet
@@ -45,7 +47,6 @@ optdepends=(
   'accountsservice: account page in Settings'
   'kio-extras: SMB, SFTP and image thumbnails in Places'
   'kwallet-pam: unlock KWallet at login'
-  'ttf-ubuntu-font-family: default fonts'
   'ttf-nerd-fonts-symbols-mono: prompt symbols in Nashi Terminal'
   'fcitx5: typing Chinese, Japanese or Korean (with fcitx5-mozc, fcitx5-chinese-addons, fcitx5-hangul)'
   'dosfstools: format FAT'

@@ -67,6 +67,21 @@ private slots:
         QCOMPARE(titles(), (QStringList { u"Terminé"_s, u"Deuxième"_s }));
     }
 
+    void only_the_latest_are_kept()
+    {
+        NotificationManager manager;
+        NotificationService service(&manager);
+        QSignalSpy closed(&service, &NotificationService::NotificationClosed);
+        const uint first = service.Notify(u"A"_s, 0, {}, u"Première"_s, {}, {}, {}, 0);
+        for (int i = 0; i < NotificationManager::MaximumKept; ++i)
+            service.Notify(u"A"_s, 0, {}, u"Suite"_s, {}, {}, {}, 0);
+        QCOMPARE(manager.count(), NotificationManager::MaximumKept);
+        // La plus ancienne est partie, et son application le sait
+        QCOMPARE(closed.count(), 1);
+        QCOMPARE(closed.first().at(0).toUInt(), first);
+        QCOMPARE(closed.first().at(1).toUInt(), 4u);
+    }
+
     void resident_notifications_stay()
     {
         NotificationManager manager;

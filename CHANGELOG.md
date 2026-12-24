@@ -21,6 +21,12 @@ What changed in each version of Nashi OS. The version number is set in
 - **Notifications come newest first.** The rest screen showed the oldest unread
   one, and the line listed the six oldest.
 
+- **Notifications are no longer kept without limit** (the latest 100), and their
+  titles are no longer written to the session log.
+
+- **The Ubuntu font is now required** by the package, since the desktop asks for
+  it by name.
+
 - **Two notification settings that did nothing are gone** ("banners" and "Airi
   says them").
 

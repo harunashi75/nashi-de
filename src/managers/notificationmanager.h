@@ -18,6 +18,9 @@ class NotificationManager : public QObject
     Q_PROPERTY(int unreadCount READ unreadCount NOTIFY notificationsChanged)
 
 public:
+    // Ce que le bureau garde en mémoire, au plus
+    static constexpr int MaximumKept = 100;
+
     explicit NotificationManager(QObject *parent = nullptr);
 
     QVariantList notifications() const;
@@ -53,6 +56,9 @@ signals:
 
     // closed : la notification a été retirée après l'action
     void actionInvoked(uint id, const QString &key, bool closed);
+
+    // Retirée faute de place
+    void notificationDropped(uint id);
 
 private:
     QVariantList m_notifications;

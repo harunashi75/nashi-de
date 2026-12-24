@@ -65,7 +65,7 @@ public:
     // Une page de Réglages d'après son nom, dans la langue de l'écran, en
     // français ou par son identifiant (« réseau », « network », « wifi ») ;
     // vide si aucune
-    static QString settingsPage(const QString &name);
+    static QString settingsPage(const IntentEngine &engine, const QString &name);
 
     // Ce que rend Controls::hibernate
     enum Hibernation { NotOpen, Falling, Incompatible, Busy };

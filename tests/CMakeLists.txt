@@ -492,6 +492,7 @@ endif()
 
 add_executable(tst_core tst_core.cpp)
 target_link_libraries(tst_core PRIVATE nashi-core Qt6::Test)
+target_compile_definitions(tst_core PRIVATE NASHI_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
 add_test(NAME core COMMAND tst_core)
 
 # Le registre des actions contre les sources, les règles et les lexiques

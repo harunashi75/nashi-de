@@ -81,8 +81,8 @@ needs one JSON file, no code:
   of its `.desktop` file, which already carry the translations of its
   authors. Settings panels (sound, display, Bluetooth…) have their own
   keys (`panel.sound`…): write how you ask for them. A Settings page by
-  name ("open network settings") is `settings.page`; the page names and
-  their keywords are in the desktop catalog.
+  name ("open network settings") is `settings.page`; the page names are in
+  the desktop catalog, their keywords in `words` below.
 - A key with a colon carries a fixed value: `capture:region` is "take a
   screenshot of an area", `control:micro` shows the microphone control.
   `table.filter:` (nothing after the colon) is the same action without a
@@ -100,7 +100,9 @@ Two other sections of the same file serve the line itself:
     "lists": { "clipboard": ["Zwischenablage"] }
 
 - `words` are single words that find a quick action or a Settings page as you
-  type, besides its title. Any word you would type for it.
+  type, besides its title. Any word you would type for it. A Settings page
+  is `settings:<page>` (`settings:sound`), and its words also serve "open
+  the … settings".
 - `lists` are whole texts that open a list: all apps (`apps`), background apps
   (`tray`), the clipboard history (`clipboard`).
 

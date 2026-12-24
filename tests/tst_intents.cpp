@@ -129,13 +129,14 @@ private slots:
         QCOMPARE(m_engine.listFor(text), list);
     }
 
-    // Chaque action que la ligne propose a ses mots, en français et en anglais
+    // Chaque action rapide de la ligne a ses mots, en français et en anglais
+    // (les pages des Réglages : tst_core)
     void actions_of_the_line_have_words()
     {
         QFile source(QStringLiteral(NASHI_SOURCE_DIR "/ui/AskActions.qml"));
         QVERIFY(source.open(QIODevice::ReadOnly));
         const QString qml = QString::fromUtf8(source.readAll());
-        static const QRegularExpression id(u"\\{ id: \"([^\"]+)\""_s);
+        static const QRegularExpression id(u"\\{ id: \"([a-z]+)\","_s);
         for (const QString &language : { u"fr"_s, u"en"_s }) {
             QFile file(QStringLiteral(NASHI_SOURCE_DIR "/apps/airi/intents/lexicon/") + language + u".json"_s);
             QVERIFY(file.open(QIODevice::ReadOnly));
@@ -145,7 +146,10 @@ private slots:
                 const QString action = found.next().captured(1);
                 QVERIFY2(!words.value(action).toArray().isEmpty(), qPrintable(language + u' ' + action));
             }
-            QCOMPARE(words.size(), count);
+            const QStringList keys = words.keys();
+            QCOMPARE(std::count_if(keys.cbegin(), keys.cend(), [](const QString &key) {
+                         return !key.startsWith(u"settings:"_s);
+                     }), count);
         }
     }
 

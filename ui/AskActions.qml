@@ -9,7 +9,9 @@ QtObject {
     // Les mots sont lus à chaque recherche : le lexique d'une nouvelle langue
     // arrive après que les titres se sont retraduits
     function find(query) {
-        return LineWords.matchActions(query, list.map(action =>
+        const pages = NashiCore.settingsPages().map(page => ({ id: "settings:" + page.id,
+            title: page.title, subtitle: qsTr("Réglages"), glyph: page.glyph, available: true }))
+        return LineWords.matchActions(query, list.concat(pages).map(action =>
             Object.assign({ keywords: IntentEngine.words(action.id) }, action)))
     }
 
@@ -26,23 +28,6 @@ QtObject {
         { id: "desktop", title: qsTr("Revenir au repos"), subtitle: qsTr("Fenêtres"), glyph: "settings-desktop", available: true },
         { id: "nightlight", kind: NightLightSettings.active ? "nightlight.off" : "nightlight.on", title: qsTr("Lumière nuit"), subtitle: qsTr("Affichage"), glyph: "shell-moon", available: NightLightSettings.available },
         { id: "tray", title: qsTr("En arrière-plan"), subtitle: qsTr("Applications"), glyph: "shell-settings", available: true },
-        { id: "clipboard", title: qsTr("Presse-papiers"), subtitle: qsTr("Ce qui a été copié"), glyph: "action-run", available: true },
-        { id: "settings:appearance", title: qsTr("Apparence"), subtitle: qsTr("Réglages"), glyph: "settings-appearance", available: true },
-        { id: "settings:windows", title: qsTr("Fenêtres"), subtitle: qsTr("Réglages"), glyph: "settings-windows", available: true },
-        { id: "settings:network", title: qsTr("Réseau"), subtitle: qsTr("Réglages"), glyph: "settings-network", available: true },
-        { id: "settings:bluetooth", title: qsTr("Bluetooth"), subtitle: qsTr("Réglages"), glyph: "settings-bluetooth", available: true },
-        { id: "settings:display", title: qsTr("Affichage"), subtitle: qsTr("Réglages"), glyph: "settings-display", available: true },
-        { id: "settings:sound", title: qsTr("Son"), subtitle: qsTr("Réglages"), glyph: "settings-sound", available: true },
-        { id: "settings:printers", title: qsTr("Imprimantes"), subtitle: qsTr("Réglages"), glyph: "settings-printers", available: true },
-        { id: "settings:region", title: qsTr("Langue, région et heure"), subtitle: qsTr("Réglages"), glyph: "settings-region", available: true },
-        { id: "settings:notifications", title: qsTr("Notifications"), subtitle: qsTr("Réglages"), glyph: "settings-notifications", available: true },
-        { id: "settings:power", title: qsTr("Énergie"), subtitle: qsTr("Réglages"), glyph: "settings-power", available: true },
-        { id: "settings:keyboard", title: qsTr("Clavier et souris"), subtitle: qsTr("Réglages"), glyph: "settings-keyboard", available: true },
-        { id: "settings:shortcuts", title: qsTr("Raccourcis"), subtitle: qsTr("Réglages"), glyph: "settings-keyboard", available: true },
-        { id: "settings:account", title: qsTr("Compte"), subtitle: qsTr("Réglages"), glyph: "settings-account", available: true },
-        { id: "settings:accessibility", title: qsTr("Accessibilité"), subtitle: qsTr("Réglages"), glyph: "settings-accessibility", available: true },
-        { id: "settings:default-apps", title: qsTr("Applications par défaut"), subtitle: qsTr("Réglages"), glyph: "settings-default-apps", available: true },
-        { id: "settings:updates", title: qsTr("Mises à jour"), subtitle: qsTr("Réglages"), glyph: "settings-updates", available: true },
-        { id: "settings:about", title: qsTr("À propos"), subtitle: qsTr("Réglages"), glyph: "settings-about", available: true }
+        { id: "clipboard", title: qsTr("Presse-papiers"), subtitle: qsTr("Ce qui a été copié"), glyph: "action-run", available: true }
     ]
 }

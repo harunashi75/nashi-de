@@ -235,6 +235,8 @@ add_library(nashi-core STATIC
     src/pathresolve.h
     src/pathresolve.cpp
     src/core/settingscapabilities.cpp
+    src/core/settingspages.h
+    src/core/settingspages.cpp
     src/core/webcapabilities.h
     src/core/webcapabilities.cpp
     src/core/activities.h

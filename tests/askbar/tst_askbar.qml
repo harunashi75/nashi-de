@@ -191,6 +191,13 @@ Item {
             verify(bar.actionResults.some(action => action.id === "tray"))
         }
 
+        // Une page que seule la liste de Core connaît
+        function test_every_settings_page_is_offered() {
+            write("autorisations")
+            choose(indexOfAction("settings:permissions"))
+            compare(TestLog.last(), "AppLauncher.openSettings permissions")
+        }
+
         function test_session_action_asks_twice() {
             // Le mot entier est une demande pour Airi (qui demandera un oui) ;
             // le début du mot propose l'action de la barre

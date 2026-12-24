@@ -3,9 +3,15 @@
 #include "controls.h"
 #include "intentengine.h"
 #include "nashicore.h"
+#include "settingspages.h"
 #include "systemcapabilities.h"
 
 #include <QDir>
+#include <QFile>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QRegularExpression>
 #include <QProcess>
 #include <QSignalSpy>
 #include <QTemporaryDir>
@@ -45,14 +51,14 @@ private slots:
     // son identifiant, ou par un mot-clé ; rien si elle n'existe pas
     void settingsPageByName()
     {
-        QCOMPARE(SystemCapabilities::settingsPage(u"réseau"_s), u"network"_s);
-        QCOMPARE(SystemCapabilities::settingsPage(u"Network"_s), u"network"_s);
-        QCOMPARE(SystemCapabilities::settingsPage(u"wifi"_s), u"network"_s);
-        QCOMPARE(SystemCapabilities::settingsPage(u"du clavier"_s), u"keyboard"_s);
-        QCOMPARE(SystemCapabilities::settingsPage(u"les notifications"_s), u"notifications"_s);
-        QCOMPARE(SystemCapabilities::settingsPage(u"langue"_s), u"region"_s);
-        QCOMPARE(SystemCapabilities::settingsPage(u"default apps"_s), u"default-apps"_s);
-        QCOMPARE(SystemCapabilities::settingsPage(u"zorglub"_s), QString());
+        QCOMPARE(SystemCapabilities::settingsPage(m_engine, u"réseau"_s), u"network"_s);
+        QCOMPARE(SystemCapabilities::settingsPage(m_engine, u"Network"_s), u"network"_s);
+        QCOMPARE(SystemCapabilities::settingsPage(m_engine, u"wifi"_s), u"network"_s);
+        QCOMPARE(SystemCapabilities::settingsPage(m_engine, u"du clavier"_s), u"keyboard"_s);
+        QCOMPARE(SystemCapabilities::settingsPage(m_engine, u"les notifications"_s), u"notifications"_s);
+        QCOMPARE(SystemCapabilities::settingsPage(m_engine, u"langue"_s), u"region"_s);
+        QCOMPARE(SystemCapabilities::settingsPage(m_engine, u"default apps"_s), u"default-apps"_s);
+        QCOMPARE(SystemCapabilities::settingsPage(m_engine, u"zorglub"_s), QString());
 
         IntentEngine engine;
         NashiCore core(&engine);
@@ -65,8 +71,33 @@ private slots:
         QVERIFY(core.run({ u"settings.page"_s, u"zorglub"_s }).failed);
         const QList<Intent> asked = engine.analyze(u"ouvre les réglages réseau"_s);
         QCOMPARE(asked.value(0).kind, u"settings.page"_s);
-        QCOMPARE(SystemCapabilities::settingsPage(asked.value(0).value), u"network"_s);
+        QCOMPARE(SystemCapabilities::settingsPage(m_engine, asked.value(0).value), u"network"_s);
         QCOMPARE(engine.analyze(u"open network settings"_s).value(0).kind, u"settings.page"_s);
+    }
+
+    // La liste de Core est celle de Nashi Réglages, et chaque page a ses mots
+    // en français et en anglais
+    void settingsPagesMatchSettings()
+    {
+        QStringList listed;
+        for (const SettingsPage &page : settingsPages())
+            listed.append(QString::fromLatin1(page.id));
+
+        QFile source(QStringLiteral(NASHI_SOURCE_DIR "/apps/settings/qml/Main.qml"));
+        QVERIFY(source.open(QIODevice::ReadOnly));
+        static const QRegularExpression entry(u"\\{ id: \"([a-z-]+)\", icon: "_s);
+        QStringList shown;
+        for (auto found = entry.globalMatch(QString::fromUtf8(source.readAll())); found.hasNext();)
+            shown.append(found.next().captured(1));
+        QCOMPARE(listed, shown);
+
+        for (const QString &language : { u"fr"_s, u"en"_s }) {
+            QFile file(QStringLiteral(NASHI_SOURCE_DIR "/apps/airi/intents/lexicon/") + language + u".json"_s);
+            QVERIFY(file.open(QIODevice::ReadOnly));
+            const QJsonObject words = QJsonDocument::fromJson(file.readAll()).object().value("words"_L1).toObject();
+            for (const QString &page : std::as_const(listed))
+                QVERIFY2(!words.value(u"settings:"_s + page).toArray().isEmpty(), qPrintable(language + u' ' + page));
+        }
     }
 
     void init() { m_done.clear(); }

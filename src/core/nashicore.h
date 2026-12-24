@@ -112,6 +112,9 @@ public:
     // opened, confirm, choices, choiceKind, later }
     Q_INVOKABLE QVariantMap request(const QString &kind, const QString &value = {}, bool confirmed = false);
     Q_INVOKABLE QVariantList describeCapabilities() const;
+    // Les pages de Réglages, { id, glyph, title }, pour la ligne
+    Q_INVOKABLE QVariantList settingsPages() const;
+    const IntentEngine *engine() const { return m_engine; }
 
     // Interface éphémère : un contrôle par son nom (« son », « lumière »)
     // → { name, title, parts } (controls.h) ; parts vide : personne ne le

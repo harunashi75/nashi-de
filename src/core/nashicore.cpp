@@ -2,8 +2,10 @@
 
 #include "controls.h"
 #include "intentengine.h"
+#include "settingspages.h"
 #include "journal.h"
 
+#include <QCoreApplication>
 #include <QPointer>
 
 #include <memory>
@@ -502,6 +504,16 @@ QVariantMap NashiCore::toMap(const ActionResult &result)
 QVariantMap NashiCore::request(const QString &kind, const QString &value, bool confirmed)
 {
     return toMap(execute({ kind, value }, confirmed));
+}
+
+QVariantList NashiCore::settingsPages() const
+{
+    QVariantList pages;
+    for (const SettingsPage &page : Core::settingsPages()) {
+        pages.append(QVariantMap { { u"id"_s, QLatin1StringView(page.id) }, { u"glyph"_s, QLatin1StringView(page.icon) },
+                                   { u"title"_s, QCoreApplication::translate("SystemCapabilities", page.title) } });
+    }
+    return pages;
 }
 
 QVariantList NashiCore::describeCapabilities() const

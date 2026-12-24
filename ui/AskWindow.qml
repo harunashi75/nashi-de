@@ -45,6 +45,8 @@ Window {
         onTriggered: askWindow.reply = ""
     }
 
+    signal leaveRequested()
+
     // L'utilisateur demande quelque chose (Meta, clic ou frappe)
     property bool asking: false
     readonly property bool opened: asking || askBar.searching
@@ -242,6 +244,7 @@ Window {
             }
         }
         onCloseRequested: askWindow.close()
+        onLeaveRequested: askWindow.leaveRequested()
     }
 
     // La réponse : une ligne au-dessus du trait, qui s'efface seule. Sur une
@@ -277,7 +280,7 @@ Window {
         wrapMode: Text.Wrap
         text: askWindow.reply
         color: askWindow.replyWarm ? Calme.warm : Calme.ink
-        font { family: Calme.font; pixelSize: 15 }
+        font { family: Calme.font; pixelSize: Theme.scaled(15) }
         Accessible.role: Accessible.StaticText
         Accessible.name: text
     }

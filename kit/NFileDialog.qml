@@ -350,7 +350,7 @@ NDialog {
             Text {
                 text: qsTr("Nom")
                 color: Theme.textColor
-                font.pixelSize: 13
+                font.pixelSize: Theme.scaled(13)
             }
             NTextField {
                 id: nameField

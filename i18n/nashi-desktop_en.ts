@@ -238,130 +238,130 @@
 <context>
     <name>AskBar</name>
     <message>
-        <location filename="../ui/AskBar.qml" line="143"/>
+        <location filename="../ui/AskBar.qml" line="145"/>
         <source>arrière-plan</source>
         <translation>background</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="143"/>
+        <location filename="../ui/AskBar.qml" line="145"/>
         <source>presse-papiers</source>
         <translation>clipboard</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="459"/>
-        <location filename="../ui/AskBar.qml" line="470"/>
+        <location filename="../ui/AskBar.qml" line="461"/>
+        <location filename="../ui/AskBar.qml" line="472"/>
         <source>Mot de passe de « %1 »</source>
         <translation>Password for “%1”</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="357"/>
+        <location filename="../ui/AskBar.qml" line="359"/>
         <source>volume 30</source>
         <comment>suggestion</comment>
         <translation>volume 30</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="358"/>
+        <location filename="../ui/AskBar.qml" line="360"/>
         <source>note : acheter du café</source>
         <comment>suggestion</comment>
         <translation>note: buy coffee</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="359"/>
+        <location filename="../ui/AskBar.qml" line="361"/>
         <source>12 × 4,5</source>
         <comment>suggestion</comment>
         <translation>12 × 4.5</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="360"/>
+        <location filename="../ui/AskBar.qml" line="362"/>
         <source>qu’est-ce que je faisais hier</source>
         <comment>suggestion</comment>
         <translation>what was I doing yesterday</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="361"/>
+        <location filename="../ui/AskBar.qml" line="363"/>
         <source>capture</source>
         <comment>suggestion</comment>
         <translation>capture</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="362"/>
+        <location filename="../ui/AskBar.qml" line="364"/>
         <source>ajoute un rendez-vous demain à 14h dentiste</source>
         <comment>suggestion</comment>
         <translation>add an appointment tomorrow at 2pm dentist</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="363"/>
+        <location filename="../ui/AskBar.qml" line="365"/>
         <source>la machine</source>
         <comment>suggestion</comment>
         <translation>the machine</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="364"/>
+        <location filename="../ui/AskBar.qml" line="366"/>
         <source>presse-papiers</source>
         <comment>suggestion</comment>
         <translation>clipboard</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="365"/>
+        <location filename="../ui/AskBar.qml" line="367"/>
         <source>passe en mode sombre</source>
         <comment>suggestion</comment>
         <translation>switch to dark mode</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="366"/>
+        <location filename="../ui/AskBar.qml" line="368"/>
         <source>cherche des recettes sur le web</source>
         <comment>suggestion</comment>
         <translation>search the web for recipes</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="367"/>
+        <location filename="../ui/AskBar.qml" line="369"/>
         <source>apps</source>
         <comment>suggestion</comment>
         <translation>apps</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="471"/>
+        <location filename="../ui/AskBar.qml" line="473"/>
         <source>« %1 »</source>
         <translation>“%1”</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="608"/>
+        <location filename="../ui/AskBar.qml" line="615"/>
         <source>copié</source>
         <translation>copied</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="608"/>
+        <location filename="../ui/AskBar.qml" line="615"/>
         <source>Entrée pour copier</source>
         <translation>Enter to copy</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="730"/>
+        <location filename="../ui/AskBar.qml" line="737"/>
         <source>Je cherche dans tes fichiers…</source>
         <translation>Looking in your files…</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="739"/>
+        <location filename="../ui/AskBar.qml" line="746"/>
         <source>Écris le mot de passe, puis Entrée. Échap pour renoncer.</source>
         <translation>Type the password, then Enter. Escape to give up.</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="750"/>
+        <location filename="../ui/AskBar.qml" line="757"/>
         <source>Je n’ai rien trouvé.</source>
         <translation>I found nothing.</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="459"/>
+        <location filename="../ui/AskBar.qml" line="461"/>
         <source>Que veux-tu faire ?</source>
         <translation>What do you want to do?</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="578"/>
-        <location filename="../ui/AskBar.qml" line="645"/>
+        <location filename="../ui/AskBar.qml" line="585"/>
+        <location filename="../ui/AskBar.qml" line="652"/>
         <source>%1 : valider de nouveau pour confirmer</source>
         <translation>%1: validate again to confirm</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="630"/>
+        <location filename="../ui/AskBar.qml" line="637"/>
         <source>ouvrir</source>
         <translation>open</translation>
     </message>
@@ -2579,42 +2579,42 @@
 <context>
     <name>EdgeWindow</name>
     <message>
-        <location filename="../ui/EdgeWindow.qml" line="26"/>
+        <location filename="../ui/EdgeWindow.qml" line="46"/>
         <source>en charge %1 %</source>
         <translation>charging %1%</translation>
     </message>
     <message>
-        <location filename="../ui/EdgeWindow.qml" line="26"/>
+        <location filename="../ui/EdgeWindow.qml" line="46"/>
         <source>%1 %</source>
         <translation>%1%</translation>
     </message>
     <message>
-        <location filename="../ui/EdgeWindow.qml" line="29"/>
+        <location filename="../ui/EdgeWindow.qml" line="49"/>
         <source>hors ligne</source>
         <translation>offline</translation>
     </message>
     <message>
-        <location filename="../ui/EdgeWindow.qml" line="30"/>
+        <location filename="../ui/EdgeWindow.qml" line="50"/>
         <source>en ligne</source>
         <translation>online</translation>
     </message>
     <message>
-        <location filename="../ui/EdgeWindow.qml" line="32"/>
+        <location filename="../ui/EdgeWindow.qml" line="52"/>
         <source>calme</source>
         <translation>calm</translation>
     </message>
     <message>
-        <location filename="../ui/EdgeWindow.qml" line="35"/>
+        <location filename="../ui/EdgeWindow.qml" line="55"/>
         <source>mémoire en pause</source>
         <translation>memory paused</translation>
     </message>
     <message>
-        <location filename="../ui/EdgeWindow.qml" line="123"/>
+        <location filename="../ui/EdgeWindow.qml" line="149"/>
         <source>activités</source>
         <translation>activities</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/EdgeWindow.qml" line="129"/>
+        <location filename="../ui/EdgeWindow.qml" line="155"/>
         <source>%n notification(s)</source>
         <translation>
             <numerusform>%n notification</numerusform>
@@ -2622,12 +2622,12 @@
         </translation>
     </message>
     <message>
-        <location filename="../ui/EdgeWindow.qml" line="131"/>
+        <location filename="../ui/EdgeWindow.qml" line="157"/>
         <source>notifications</source>
         <translation>notifications</translation>
     </message>
     <message>
-        <location filename="../ui/EdgeWindow.qml" line="141"/>
+        <location filename="../ui/EdgeWindow.qml" line="167"/>
         <source>repos</source>
         <translation>rest</translation>
     </message>
@@ -3409,7 +3409,7 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../ui/Main.qml" line="270"/>
+        <location filename="../ui/Main.qml" line="282"/>
         <source>presse-papiers</source>
         <translation>clipboard</translation>
     </message>
@@ -3671,7 +3671,7 @@
         <translation>offline</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/RestScreen.qml" line="298"/>
+        <location filename="../ui/RestScreen.qml" line="310"/>
         <source>et %n autre(s)</source>
         <translation>
             <numerusform>and %n other</numerusform>
@@ -3679,38 +3679,48 @@
         </translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="306"/>
+        <location filename="../ui/RestScreen.qml" line="318"/>
         <source>Calme. Rien ne te dérangera.</source>
         <translation>Calm. Nothing will disturb you.</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="323"/>
+        <location filename="../ui/RestScreen.qml" line="333"/>
+        <source>Notifications</source>
+        <translation>Notifications</translation>
+    </message>
+    <message>
+        <location filename="../ui/RestScreen.qml" line="333"/>
+        <source>Agenda</source>
+        <translation>Calendar</translation>
+    </message>
+    <message>
+        <location filename="../ui/RestScreen.qml" line="335"/>
         <source>notifications</source>
         <translation>notifications</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="323"/>
+        <location filename="../ui/RestScreen.qml" line="335"/>
         <source>agenda</source>
         <translation>agenda</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="335"/>
+        <location filename="../ui/RestScreen.qml" line="347"/>
         <source>Tu reprends « %1 » ?</source>
         <translation>Pick up “%1” again?</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="341"/>
+        <location filename="../ui/RestScreen.qml" line="353"/>
         <source>oui</source>
         <translation>yes</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="244"/>
-        <location filename="../ui/RestScreen.qml" line="345"/>
+        <location filename="../ui/RestScreen.qml" line="264"/>
+        <location filename="../ui/RestScreen.qml" line="359"/>
         <source>Reprendre « %1 »</source>
         <translation>Resume “%1”</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="356"/>
+        <location filename="../ui/RestScreen.qml" line="365"/>
         <source>plus tard</source>
         <translation>later</translation>
     </message>

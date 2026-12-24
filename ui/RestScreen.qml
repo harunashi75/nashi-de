@@ -95,7 +95,25 @@ Item {
         onTriggered: rest.updateNight()
     }
 
+    // Quelque chose ici se touche au clavier
+    readonly property bool reachable: showContent && (nowPress.enabled
+        || (Activities.proposal !== "" && Activities.current === "") || (!working && Activities.list.length > 0))
+
+    // Tab, depuis la ligne vide : ce qui compte d'abord, puis le reste
+    function takeFocus() {
+        const first = nowPress.enabled ? nowPress : rest.nextItemInFocusChain(true)
+        if (first)
+            first.forceActiveFocus(Qt.TabFocusReason)
+    }
+
+    // Ce qu'on vient de toucher va disparaître : l'écran garde le clavier
+    function done(action) {
+        rest.forceActiveFocus()
+        action()
+    }
+
     focus: true
+    Keys.onEscapePressed: rest.askRequested("")
     Keys.onPressed: event => {
         const shortcut = event.modifiers & (Qt.ControlModifier | Qt.MetaModifier | Qt.AltModifier)
         // AltGr (@, #, [ …) n'est pas un raccourci
@@ -225,8 +243,8 @@ Item {
                         height: 7
                         radius: 3.5
                         color: Calme.light
-                        opacity: entryMouse.containsMouse ? 1 : 0.55
-                        scale: entryMouse.containsMouse ? 1.5 : 1
+                        opacity: entryPress.lit ? 1 : 0.55
+                        scale: entryPress.lit ? 1.5 : 1
                         Behavior on scale { NumberAnimation { duration: Calme.fast } }
                         Behavior on opacity { NumberAnimation { duration: Calme.fast } }
                     }
@@ -234,23 +252,17 @@ Item {
                         id: label
 
                         text: entry.modelData.name
-                        color: entryMouse.containsMouse ? Calme.ink : Calme.soft
-                        font { family: Calme.font; pixelSize: 12 }
+                        color: entryPress.lit ? Calme.ink : Calme.soft
+                        font { family: Calme.font; pixelSize: Theme.scaled(13) }
                         Behavior on color { ColorAnimation { duration: Calme.fast } }
                     }
                 }
 
-                Accessible.role: Accessible.Button
-                Accessible.name: qsTr("Reprendre « %1 »").arg(entry.modelData.name)
-
-                MouseArea {
-                    id: entryMouse
-
-                    anchors.fill: parent
-                    anchors.margins: -8
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: Activities.resume(entry.modelData.name)
+                NPress {
+                    id: entryPress
+                    reach: 8
+                    name: qsTr("Reprendre « %1 »").arg(entry.modelData.name)
+                    onClicked: rest.done(() => Activities.resume(entry.modelData.name))
                 }
             }
         }
@@ -277,7 +289,7 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             text: rest.now.toLocaleDateString(Qt.locale(), "dddd d MMMM")
             color: Calme.soft
-            font { family: Calme.font; pixelSize: 17 * rest.k }
+            font { family: Calme.font; pixelSize: Theme.scaled(17 * rest.k) }
         }
 
         Item { width: 1; height: 36 * rest.k }
@@ -310,16 +322,16 @@ Item {
                 return ""
             }
             color: Calme.soft
-            font { family: Calme.font; pixelSize: 17 * rest.k }
+            font { family: Calme.font; pixelSize: Theme.scaled(17 * rest.k) }
 
             function plain(text) {
                 return String(text ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
             }
 
-            MouseArea {
-                anchors.fill: parent
+            NPress {
+                id: nowPress
+                name: rest.latest ? qsTr("Notifications") : qsTr("Agenda")
                 enabled: rest.latest !== null || rest.hasEvent
-                cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
                 onClicked: rest.askRequested(rest.latest ? qsTr("notifications") : qsTr("agenda"))
             }
         }
@@ -334,37 +346,27 @@ Item {
             Text {
                 text: qsTr("Tu reprends « %1 » ?").arg(Activities.proposal)
                 color: Calme.soft
-                font { family: Calme.font; pixelSize: 17 * rest.k }
+                font { family: Calme.font; pixelSize: Theme.scaled(17 * rest.k) }
             }
 
             Text {
                 text: qsTr("oui")
                 color: Calme.light
-                font { family: Calme.font; pixelSize: 17 * rest.k }
-                Accessible.role: Accessible.Button
-                Accessible.name: qsTr("Reprendre « %1 »").arg(Activities.proposal)
+                font { family: Calme.font; pixelSize: Theme.scaled(17 * rest.k) }
 
-                MouseArea {
-                    anchors.fill: parent
-                    anchors.margins: -8
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: Activities.resume(Activities.proposal)
+                NPress {
+                    reach: 8
+                    name: qsTr("Reprendre « %1 »").arg(Activities.proposal)
+                    onClicked: rest.done(() => Activities.resume(Activities.proposal))
                 }
             }
 
             Text {
                 text: qsTr("plus tard")
                 color: Calme.faint
-                font { family: Calme.font; pixelSize: 17 * rest.k }
-                Accessible.role: Accessible.Button
-                Accessible.name: text
+                font { family: Calme.font; pixelSize: Theme.scaled(17 * rest.k) }
 
-                MouseArea {
-                    anchors.fill: parent
-                    anchors.margins: -8
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: Activities.later()
-                }
+                NPress { reach: 8; onClicked: rest.done(() => Activities.later()) }
             }
         }
 
@@ -373,7 +375,7 @@ Item {
             visible: text !== ""
             text: rest.status
             color: Calme.faint
-            font { family: Calme.font; pixelSize: 14 * rest.k }
+            font { family: Calme.font; pixelSize: Theme.scaled(14 * rest.k) }
         }
     }
 }

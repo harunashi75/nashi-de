@@ -9,7 +9,7 @@ TextInput {
     color: Theme.textColor
     selectionColor: Theme.withAlpha(Theme.accentColor, 0.35)
     selectedTextColor: Theme.textColor
-    font.pixelSize: 13
+    font.pixelSize: Theme.scaled(13)
     selectByMouse: true
     Accessible.name: hint
 

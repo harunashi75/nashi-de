@@ -33,7 +33,7 @@ std::optional<Command> makeCommand(
 {
     // Le clavier de la barre « Demande » : pas de fenêtre désignée, et
     // `desktop` porte le nom de l'écran
-    if (action == QLatin1String("ask") || action == QLatin1String("askDone")) {
+    if (action == QLatin1String("ask") || action == QLatin1String("rest") || action == QLatin1String("askDone")) {
         if (!window.isEmpty())
             return std::nullopt;
         return Command { action, window, desktop };

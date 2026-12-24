@@ -114,7 +114,7 @@ Flickable {
                     textFormat: Text.PlainText
                     text: view.drive.name
                     color: Theme.textColor
-                    font.pixelSize: 22
+                    font.pixelSize: Theme.scaled(22)
                     font.weight: Font.Light
                     elide: Text.ElideRight
                 }
@@ -123,7 +123,7 @@ Flickable {
                     textFormat: Text.PlainText
                     text: [view.kindNames[view.drive.kind] ?? "", view.drive.device].filter(x => x !== "").join(" · ")
                     color: Theme.mutedTextColor
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.scaled(13)
                     elide: Text.ElideRight
                 }
             }
@@ -179,7 +179,7 @@ Flickable {
                             text: cell.modelData.value
                             color: cell.modelData.health === true && view.drive.smart.failing
                                 ? Theme.dangerColor : Theme.textColor
-                            font.pixelSize: 13
+                            font.pixelSize: Theme.scaled(13)
                             wrapMode: Text.Wrap
                             maximumLineCount: 2
                             elide: Text.ElideRight
@@ -194,7 +194,7 @@ Flickable {
             visible: !view.drive.mediaAvailable
             text: qsTr("Aucun support dans ce lecteur.")
             color: Theme.mutedTextColor
-            font.pixelSize: 13
+            font.pixelSize: Theme.scaled(13)
         }
 
         // Disque vierge
@@ -206,7 +206,7 @@ Flickable {
                 Layout.fillWidth: true
                 text: qsTr("Ce disque n’a ni table de partitions ni système de fichiers.")
                 color: Theme.textColor
-                font.pixelSize: 13
+                font.pixelSize: Theme.scaled(13)
                 wrapMode: Text.Wrap
             }
             NButton {
@@ -222,7 +222,7 @@ Flickable {
             Layout.topMargin: 8
             text: qsTr("volumes")
             color: Theme.subtleTextColor
-            font.pixelSize: Theme.fontSmall + 1
+            font.pixelSize: Theme.fontSmall
         }
 
         VolumeBar {

@@ -114,10 +114,29 @@ function releaseAsk() {
         workspace.activeWindow = previous
 }
 
+// Tab depuis la ligne : l'écran de repos garde le clavier, jusqu'à ce
+// qu'une autre fenêtre (ou la ligne) le prenne
+let restAsked = false
+
+function focusRest(screenName) {
+    const desk = workspace.windowList().find(window => window.desktopWindow
+        && (screenName === "" || (window.output && window.output.name === screenName)))
+
+    if (!desk)
+        return
+
+    restAsked = true
+    workspace.activeWindow = desk
+}
+
 // Plus aucune fenêtre active (ou clic sur le fond) : la barre prend le
 // clavier, pour écrire sans cliquer
 function focusAskWhenIdle(window) {
-    if (window && !window.desktopWindow)
+    if (window && !window.desktopWindow) {
+        restAsked = false
+        return
+    }
+    if (restAsked)
         return
 
     const screen = workspace.activeScreen
@@ -127,6 +146,11 @@ function focusAskWhenIdle(window) {
 function runCommand(command) {
     if (command && command.action === "ask") {
         focusAsk(command.desktop || "")
+        return
+    }
+
+    if (command && command.action === "rest") {
+        focusRest(command.desktop || "")
         return
     }
 

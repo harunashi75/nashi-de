@@ -24,7 +24,7 @@ NDialog {
         textFormat: Text.PlainText
         text: dialog.name !== "" ? qsTr("« %1 » a des modifications qui ne sont pas enregistrées.").arg(dialog.name) : ""
         color: Theme.mutedTextColor
-        font.pixelSize: 13
+        font.pixelSize: Theme.scaled(13)
         wrapMode: Text.Wrap
     }
 

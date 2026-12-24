@@ -111,6 +111,16 @@ Window {
         LayerShell.Window.screen: rootWindow.layerScreen(rootWindow.primaryScreen)
         pleased: pleasedTimer.running
         failed: failedTimer.running
+
+        // Au repos, l'écran ; au travail ou s'il n'y a rien à toucher, le bord
+        onLeaveRequested: {
+            if (ask.windowed || !rest.reachable) {
+                edge.open()
+            } else {
+                TaskManager.focusRest(ask.screenName)
+                rest.takeFocus()
+            }
+        }
     }
 
     // Airi remarque l'appareil qu'on branche, la batterie, le réseau…
@@ -212,6 +222,8 @@ Window {
     // ============================================================
 
     EdgeWindow {
+        id: edge
+
         screenInfo: rootWindow.primaryScreen
         transientParent: null
         screen: rootWindow.primaryScreen

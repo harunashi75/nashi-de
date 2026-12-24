@@ -337,20 +337,19 @@ NWindow {
                 textFormat: Text.PlainText
                 text: qsTr("Notes")
                 color: !window.editing ? Theme.textColor
-                    : rootHover.hovered ? Theme.mutedTextColor : Theme.subtleTextColor
-                font.pixelSize: 30
+                    : rootPress.lit ? Theme.mutedTextColor : Theme.subtleTextColor
+                font.pixelSize: Theme.scaled(30)
                 font.weight: Font.Light
                 Behavior on color { ColorAnimation { duration: Theme.motionNormal } }
 
-                HoverHandler { id: rootHover; enabled: window.editing; cursorShape: Qt.PointingHandCursor }
-                TapHandler { enabled: window.editing; onTapped: window.home() }
+                NPress { id: rootPress; enabled: window.editing; onClicked: window.home() }
             }
             Text {
                 visible: window.editing
                 anchors.baseline: rootCrumb.baseline
                 text: "  ›  "
                 color: Theme.subtleTextColor
-                font.pixelSize: 18
+                font.pixelSize: Theme.scaled(18)
             }
             // Le titre de la note : on l'écrit directement dans le fil
             TextInput {
@@ -363,7 +362,7 @@ NWindow {
                 color: Theme.textColor
                 selectionColor: Theme.withAlpha(Theme.accentColor, 0.35)
                 selectedTextColor: Theme.textColor
-                font.pixelSize: 30
+                font.pixelSize: Theme.scaled(30)
                 font.weight: Font.Light
                 selectByMouse: true
                 Accessible.name: qsTr("Titre")
@@ -414,7 +413,7 @@ NWindow {
             visible: !window.editing
             focus: !window.editing
             color: Theme.accentColor
-            font.pixelSize: Theme.fontSmall + 1
+            font.pixelSize: Theme.fontSmall
             Accessible.name: qsTr("Rechercher une note")
             Keys.onEscapePressed: text = ""
             Keys.onReturnPressed: if (window.results.length > 0) window.openNote(window.results[0])
@@ -441,7 +440,7 @@ NWindow {
 
                 required property var modelData
                 required property int index
-                readonly property bool hovered: rowHover.hovered
+                readonly property bool hovered: rowHover.hovered || Theme.within(Window.activeFocusItem, row)
 
                 width: ListView.view.width - 24
                 height: 48
@@ -466,7 +465,7 @@ NWindow {
                     anchors.leftMargin: -8
                     anchors.rightMargin: -8
                     radius: Theme.radiusSmall
-                    color: row.ListView.isCurrentItem && list.activeFocus ? Theme.veilColor : "transparent"
+                    color: row.activeFocus || (row.ListView.isCurrentItem && list.activeFocus) ? Theme.veilColor : "transparent"
                 }
 
                 Text {
@@ -478,7 +477,7 @@ NWindow {
                     elide: Text.ElideRight
                     text: row.modelData.title || qsTr("Sans titre")
                     color: row.modelData.title ? Theme.textColor : Theme.mutedTextColor
-                    font.pixelSize: 17
+                    font.pixelSize: Theme.scaled(17)
                 }
 
                 // Le début du texte, très pâle, tant qu'il reste de la place
@@ -523,11 +522,11 @@ NWindow {
                             required property string modelData
 
                             text: modelData
-                            color: verbHover.hovered ? Theme.textColor : Theme.mutedTextColor
+                            color: verbPress.lit ? Theme.textColor : Theme.mutedTextColor
                             font.pixelSize: Theme.fontSmall
-                            HoverHandler { id: verbHover; cursorShape: Qt.PointingHandCursor }
-                            TapHandler {
-                                onTapped: modelData === qsTr("efface")
+                            NPress {
+                                id: verbPress
+                                onClicked: parent.modelData === qsTr("efface")
                                     ? window.forget(row.modelData) : window.openNote(row.modelData)
                             }
                         }
@@ -541,7 +540,7 @@ NWindow {
                 visible: list.count === 0 && search.text.trim() !== ""
                 text: qsTr("Rien ne correspond.")
                 color: Theme.mutedTextColor
-                font.pixelSize: 13
+                font.pixelSize: Theme.scaled(13)
             }
         }
 
@@ -572,7 +571,7 @@ NWindow {
                 selectionColor: Theme.withAlpha(Theme.accentColor, 0.35)
                 selectedTextColor: Theme.textColor
                 selectByMouse: true
-                font.pixelSize: 16
+                font.pixelSize: Theme.scaled(16)
                 Accessible.name: qsTr("Contenu de la note")
                 onTextChanged: window.edited()
             }
@@ -596,11 +595,11 @@ NWindow {
                     required property string modelData
 
                     text: modelData
-                    color: confirmHover.hovered ? Theme.textColor : Theme.mutedTextColor
+                    color: confirmPress.lit ? Theme.textColor : Theme.mutedTextColor
                     font.pixelSize: Theme.fontSmall
-                    HoverHandler { id: confirmHover; cursorShape: Qt.PointingHandCursor }
-                    TapHandler {
-                        onTapped: modelData === qsTr("garde") ? window.confirming = false : window.removeNote()
+                    NPress {
+                        id: confirmPress
+                        onClicked: parent.modelData === qsTr("garde") ? window.confirming = false : window.removeNote()
                     }
                 }
             }
@@ -619,10 +618,9 @@ NWindow {
             }
             Text {
                 text: qsTr("rattrape")
-                color: undoHover.hovered ? Theme.textColor : Theme.accentColor
+                color: undoPress.lit ? Theme.textColor : Theme.accentColor
                 font.pixelSize: Theme.fontSmall
-                HoverHandler { id: undoHover; cursorShape: Qt.PointingHandCursor }
-                TapHandler { onTapped: window.unforget() }
+                NPress { id: undoPress; onClicked: window.unforget() }
             }
         }
     }

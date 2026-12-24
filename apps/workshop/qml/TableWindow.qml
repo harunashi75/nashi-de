@@ -147,7 +147,7 @@ NWindow {
                 width: Math.min(implicitWidth, parent.width)
                 elide: Text.ElideMiddle
                 textFormat: Text.PlainText
-                font.pixelSize: 13
+                font.pixelSize: Theme.scaled(13)
                 color: table.state === TableDocument.Failed || table.state === TableDocument.ChangedElsewhere
                     ? Theme.dangerColor : Theme.subtleTextColor
                 text: {
@@ -226,7 +226,7 @@ NWindow {
                         color: Theme.textColor
                         selectionColor: Theme.withAlpha(Theme.accentColor, 0.3)
                         selectedTextColor: Theme.textColor
-                        font.pixelSize: 34
+                        font.pixelSize: Theme.scaled(34)
                         font.weight: Font.Light
                         clip: true
                         Accessible.name: qsTr("Nom du tableau")
@@ -282,7 +282,7 @@ NWindow {
                                     textFormat: Text.PlainText
                                     text: columnHead.modelData.toUpperCase()
                                     color: headHover.hovered ? Theme.textColor : Theme.mutedTextColor
-                                    font.pixelSize: 11
+                                    font.pixelSize: Theme.scaled(12)
                                     font.letterSpacing: 2
                                 }
 
@@ -295,7 +295,7 @@ NWindow {
                                     color: Theme.textColor
                                     selectionColor: Theme.withAlpha(Theme.accentColor, 0.3)
                                     selectedTextColor: Theme.textColor
-                                    font.pixelSize: 13
+                                    font.pixelSize: Theme.scaled(13)
                                     clip: true
                                     // Le nouveau nom reconstruit les titres : à la toute fin
                                     onEditingFinished: {
@@ -571,7 +571,7 @@ NWindow {
                             contentItem: Text {
                                 text: word.text
                                 color: word.hovered || word.visualFocus ? Theme.textColor : Theme.subtleTextColor
-                                font.pixelSize: Theme.fontSmall + 1
+                                font.pixelSize: Theme.fontSmall
                             }
                             background: null
                         }

@@ -156,7 +156,10 @@ can hibernate; a terminal with a running program cannot.
 palette and metrics (`Theme.qml`), the shared components (`N*.qml`: window,
 button, text field, dialog, file dialog, menus…, and `NCorner`/`NVerbs` used by
 the surfaces), the file browser, the translations loader, `aura` (Airi's light),
-and two small services:
+and two small services. Every text size goes through `Theme.scaled()` (or
+`Theme.fontBody` and the like), which follows the text size setting; anything
+clickable that is not a button carries an `NPress`, which makes it work from the
+keyboard too:
 
 - `openfiles`: an app says what it shows; the shell reads it to resume
   activities.

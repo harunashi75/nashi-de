@@ -23,7 +23,7 @@
 <context>
     <name>Main</name>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="414"/>
+        <location filename="../qml/Main.qml" line="411"/>
         <source>%n paquet(s) d’Arch</source>
         <translation>
             <numerusform>%n paquet d’Arch</numerusform>

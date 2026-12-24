@@ -101,7 +101,7 @@ NDialog {
                             text: row.modelData.name
                             elide: Text.ElideRight
                             color: row.selected ? Theme.inkColor : Theme.textColor
-                            font.pixelSize: 13
+                            font.pixelSize: Theme.scaled(13)
                         }
                     }
 

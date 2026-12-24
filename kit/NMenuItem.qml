@@ -19,7 +19,7 @@ MenuItem {
         text: item.text.replace("&", "")
         color: item.lit ? Theme.textColor : Theme.mutedTextColor
         opacity: item.enabled ? 1 : Theme.disabledOpacity
-        font.pixelSize: WindowMetrics.MenuFontSize
+        font.pixelSize: Theme.scaled(WindowMetrics.MenuFontSize)
         elide: Text.ElideRight
         verticalAlignment: Text.AlignVCenter
 
@@ -44,7 +44,7 @@ MenuItem {
         visible: item.subMenu
         text: "›"
         color: Theme.subtleTextColor
-        font.pixelSize: Theme.fontBody + 2
+        font.pixelSize: Theme.scaled(16)
     }
 
     background: Item {}

@@ -37,7 +37,7 @@ Item {
         visible: button.word
         text: button.shown
         color: button.lit ? Theme.textColor : Theme.mutedTextColor
-        font.pixelSize: 13
+        font.pixelSize: Theme.scaled(13)
         font.underline: button.activeFocus
 
         Behavior on color { ColorAnimation { duration: Theme.motionFast } }

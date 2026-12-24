@@ -62,7 +62,7 @@ RowLayout {
                 Text {
                     text: mode.modelData.label
                     color: mode.selected || hover.hovered || mode.activeFocus ? Theme.textColor : Theme.mutedTextColor
-                    font.pixelSize: 15
+                    font.pixelSize: Theme.scaled(15)
                     Behavior on color { ColorAnimation { duration: Theme.motionFast } }
                 }
             }

@@ -59,14 +59,14 @@ Item {
                 textFormat: Text.PlainText
                 text: row.event.time || qsTr("toute la journée")
                 color: Theme.subtleTextColor
-                font.pixelSize: 14
+                font.pixelSize: Theme.scaled(14)
             }
             Text {
                 width: parent.width - time.width - parent.spacing
                 textFormat: Text.PlainText
                 text: row.event.title
                 color: Theme.textColor
-                font.pixelSize: 14
+                font.pixelSize: Theme.scaled(14)
                 wrapMode: Text.Wrap
             }
         }

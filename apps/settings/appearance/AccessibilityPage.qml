@@ -16,6 +16,24 @@ ColumnLayout {
 
     SettingsGroup {
         SettingRow {
+            title: qsTr("Taille du texte")
+            description: qsTr("Dans le bureau et toutes les applications Nashi.")
+            iconName: "preferences-desktop-accessibility-symbolic"
+
+            SettingCombo {
+                Accessible.name: qsTr("Taille du texte")
+                model: [
+                    { id: "100", label: qsTr("Normale") },
+                    { id: "115", label: qsTr("Grande") },
+                    { id: "130", label: qsTr("Très grande") }
+                ]
+                selectedId: String(ThemeManager.textSize)
+                onChosen: id => ThemeManager.textSize = Number(id)
+            }
+        }
+
+        SettingRow {
+            divider: true
             title: qsTr("Réduire la transparence")
             description: qsTr("Les fenêtres deviennent opaques : le texte se lit mieux sur un fond chargé.")
             iconName: "preferences-desktop-accessibility-symbolic"

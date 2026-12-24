@@ -166,6 +166,7 @@ qt_add_qml_module(nashi-kit
         NPasswordLine.qml
         NCalmMenu.qml
         NPill.qml
+        NPress.qml
         NConstellation.qml
         NLogo.qml
         NCorner.qml

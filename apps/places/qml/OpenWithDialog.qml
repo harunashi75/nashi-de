@@ -140,7 +140,7 @@ NDialog {
                                     text: row.modelData.name
                                     color: row.selected || row.hovered || row.visualFocus
                                         ? Theme.textColor : Theme.mutedTextColor
-                                    font.pixelSize: 13
+                                    font.pixelSize: Theme.scaled(13)
                                     font.underline: row.visualFocus
                                     elide: Text.ElideRight
 
@@ -157,7 +157,7 @@ NDialog {
                     visible: list.count === 0
                     text: qsTr("Aucune application")
                     color: Theme.mutedTextColor
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.scaled(13)
                 }
             }
         }
@@ -170,7 +170,7 @@ NDialog {
                 Layout.fillWidth: true
                 text: qsTr("Toujours utiliser pour ce type de fichier")
                 color: Theme.mutedTextColor
-                font.pixelSize: 12
+                font.pixelSize: Theme.scaled(13)
                 wrapMode: Text.WordWrap
             }
             NSwitch {

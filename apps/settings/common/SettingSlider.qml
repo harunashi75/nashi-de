@@ -17,7 +17,7 @@ NSlider {
         anchors.verticalCenter: parent.verticalCenter
         text: slider.valueText
         color: Theme.textColor
-        font.pixelSize: 12
+        font.pixelSize: Theme.scaled(13)
     }
 
     live: false

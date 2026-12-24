@@ -67,7 +67,7 @@ NDialog {
             text: !dialog.matches && confirm.text !== "" ? qsTr("Les deux mots de passe sont différents.")
                 : qsTr("Le mot de passe d’un administrateur vous sera demandé.")
             color: !dialog.matches && confirm.text !== "" ? Theme.dangerColor : Theme.mutedTextColor
-            font.pixelSize: 12
+            font.pixelSize: Theme.scaled(13)
             wrapMode: Text.WordWrap
         }
     }

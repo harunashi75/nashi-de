@@ -182,7 +182,7 @@ Popup {
                         textFormat: Text.PlainText
                         text: row.modelData.label
                         color: Theme.textColor
-                        font.pixelSize: 13
+                        font.pixelSize: Theme.scaled(13)
                         elide: Text.ElideRight
                     }
                     Text {

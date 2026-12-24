@@ -58,7 +58,7 @@ NDialog {
                 Layout.fillWidth: true
                 text: PrinterSettings.discovering ? qsTr("Recherche des imprimantes…") : qsTr("Imprimantes trouvées")
                 color: Theme.mutedTextColor
-                font.pixelSize: 12
+                font.pixelSize: Theme.scaled(13)
                 font.weight: Font.DemiBold
             }
             NButton {
@@ -80,7 +80,7 @@ NDialog {
                 visible: !PrinterSettings.discovering && PrinterSettings.devices.length === 0
                 text: qsTr("Aucune imprimante trouvée. Vérifiez qu’elle est allumée, ou saisissez son adresse.")
                 color: Theme.mutedTextColor
-                font.pixelSize: 12
+                font.pixelSize: Theme.scaled(13)
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WordWrap
             }
@@ -117,7 +117,7 @@ NDialog {
                             elide: Text.ElideRight
                             color: row.selected ? Theme.inkColor : Theme.textColor
                             opacity: row.modelData.added ? 0.6 : 1
-                            font.pixelSize: 13
+                            font.pixelSize: Theme.scaled(13)
                         }
                         Text {
                             Layout.fillWidth: true
@@ -125,7 +125,7 @@ NDialog {
                             text: (row.modelData.network ? qsTr("Réseau · ") : qsTr("USB · ")) + row.modelData.uri
                             elide: Text.ElideMiddle
                             color: row.selected ? Theme.inkColor : Theme.mutedTextColor
-                            font.pixelSize: 11
+                            font.pixelSize: Theme.scaled(12)
                         }
                     }
 
@@ -191,7 +191,7 @@ NDialog {
             text: queueName.text !== "" && dialog.nameProblem !== "" ? dialog.nameProblem
                 : qsTr("Sans pilote : convient aux imprimantes compatibles IPP Everywhere ou AirPrint, soit la plupart des modèles récents.")
             color: queueName.text !== "" && dialog.nameProblem !== "" ? Theme.dangerColor : Theme.mutedTextColor
-            font.pixelSize: 12
+            font.pixelSize: Theme.scaled(13)
             wrapMode: Text.WordWrap
         }
     }

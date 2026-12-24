@@ -28,15 +28,16 @@ ColumnLayout {
 
             visible: !header.home
             text: qsTr("Réglages")
-            color: rootHover.hovered ? Theme.mutedTextColor : Theme.subtleTextColor
-            font.pixelSize: 30
+            color: rootPress.lit ? Theme.mutedTextColor : Theme.subtleTextColor
+            font.pixelSize: Theme.scaled(30)
             font.weight: Font.Light
-            Accessible.role: Accessible.Button
-            Accessible.name: qsTr("Tous les réglages")
             Behavior on color { ColorAnimation { duration: Theme.motionNormal } }
 
-            HoverHandler { id: rootHover; cursorShape: Qt.PointingHandCursor }
-            TapHandler { onTapped: header.Window.window.navigate("home") }
+            NPress {
+                id: rootPress
+                name: qsTr("Tous les réglages")
+                onClicked: header.Window.window.navigate("home")
+            }
         }
         Text {
             visible: !header.home
@@ -44,12 +45,12 @@ ColumnLayout {
             verticalAlignment: Text.AlignVCenter
             text: "  ›  "
             color: Theme.subtleTextColor
-            font.pixelSize: 18
+            font.pixelSize: Theme.scaled(18)
         }
         Text {
             text: header.title
             color: Theme.textColor
-            font.pixelSize: 30
+            font.pixelSize: Theme.scaled(30)
             font.weight: Font.Light
         }
     }

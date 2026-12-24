@@ -34,7 +34,7 @@ ColumnLayout {
         visible: !AccountSettings.available
         text: qsTr("Le service des comptes (AccountsService) ne répond pas : seul le verrouillage est disponible.")
         color: Theme.mutedTextColor
-        font.pixelSize: 12
+        font.pixelSize: Theme.scaled(13)
         wrapMode: Text.WordWrap
     }
 
@@ -64,8 +64,6 @@ ColumnLayout {
                     anchors.fill: parent
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
-                    Accessible.role: Accessible.Button
-                    Accessible.name: qsTr("Changer la photo")
                     onClicked: pictureDialog.openFor("open", "")
                 }
             }
@@ -79,7 +77,7 @@ ColumnLayout {
                     textFormat: Text.PlainText
                     text: page.me.realName || page.me.userName || ""
                     color: Theme.textColor
-                    font.pixelSize: 22
+                    font.pixelSize: Theme.scaled(22)
                     font.weight: Font.Light
                     elide: Text.ElideRight
                 }
@@ -89,18 +87,19 @@ ColumnLayout {
                     text: (page.me.userName ?? "") + " · "
                         + (page.me.admin ? qsTr("Administrateur") : qsTr("Utilisateur standard"))
                     color: Theme.mutedTextColor
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.scaled(13)
                     elide: Text.ElideRight
                 }
                 Text {
                     topPadding: 4
                     text: qsTr("change la photo")
-                    color: pictureArea.containsMouse || photoWordHover.hovered ? Theme.textColor : Theme.subtleTextColor
+                    color: pictureArea.containsMouse || photoPress.lit ? Theme.textColor : Theme.subtleTextColor
                     font.pixelSize: Theme.fontSmall
-                    Accessible.role: Accessible.Button
-                    Accessible.name: qsTr("Changer la photo")
-                    HoverHandler { id: photoWordHover; cursorShape: Qt.PointingHandCursor }
-                    TapHandler { onTapped: pictureDialog.openFor("open", "") }
+                    NPress {
+                        id: photoPress
+                        name: qsTr("Changer la photo")
+                        onClicked: pictureDialog.openFor("open", "")
+                    }
                 }
             }
         }

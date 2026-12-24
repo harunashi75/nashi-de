@@ -89,7 +89,7 @@ ColumnLayout {
                 visible: !!pairingDialog.prompt.code
                 text: pairingDialog.prompt.code || ""
                 textFormat: Text.PlainText
-                font.pixelSize: 23
+                font.pixelSize: Theme.scaled(23)
                 color: Theme.accentTextColor
             }
             NTextField {
@@ -190,7 +190,7 @@ ColumnLayout {
 
                     text: row.modelData.name
                     color: Theme.textColor
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.scaled(13)
                     font.weight: Font.Normal
                     elide: Text.ElideRight
                 }
@@ -206,7 +206,7 @@ ColumnLayout {
                     color: row.modelData.connected || page.pairing === row.modelData.address
                         ? Theme.accentColor
                         : Theme.mutedTextColor
-                    font.pixelSize: 11
+                    font.pixelSize: Theme.scaled(12)
                 }
             }
 
@@ -239,7 +239,7 @@ ColumnLayout {
             visible: page.pairedDevices.length === 0
             text: qsTr("Aucun appareil appairé pour l'instant.")
             color: Theme.mutedTextColor
-            font.pixelSize: 13
+            font.pixelSize: Theme.scaled(13)
         }
 
         Repeater {
@@ -310,7 +310,7 @@ ColumnLayout {
                 ? qsTr("Recherche… Mettez l'appareil en mode appairage.")
                 : qsTr("Lancez une recherche, puis mettez l'appareil en mode appairage.")
             color: Theme.mutedTextColor
-            font.pixelSize: 13
+            font.pixelSize: Theme.scaled(13)
             wrapMode: Text.WordWrap
         }
 

@@ -53,7 +53,7 @@ Rectangle {
 
             text: button.text
             color: button.primary || button.lit ? Theme.textColor : Theme.mutedTextColor
-            font.pixelSize: 14
+            font.pixelSize: Theme.scaled(14)
 
             Behavior on color { ColorAnimation { duration: Theme.motionFast } }
         }

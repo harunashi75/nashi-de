@@ -33,7 +33,7 @@ Button {
         textFormat: Text.PlainText
         text: pill.text
         color: pill.selected || pill.hovered ? Theme.textColor : Theme.mutedTextColor
-        font.pixelSize: 14
+        font.pixelSize: Theme.scaled(14)
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
 

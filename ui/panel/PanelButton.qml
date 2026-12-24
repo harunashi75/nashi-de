@@ -68,7 +68,7 @@ Rectangle {
             Text {
                 text: button.text
                 color: button.active ? Theme.inkColor : Theme.textColor
-                font.pixelSize: button.detail !== "" ? 13 : 14
+                font.pixelSize: Theme.scaled(button.detail !== "" ? 13 : 14)
                 font.weight: Font.Medium
                 elide: Text.ElideRight
                 // Tuiles : le libellé garde une marge dans sa case
@@ -81,7 +81,7 @@ Rectangle {
                 color: button.active
                     ? Theme.withAlpha(Theme.inkColor, 0.72)
                     : Theme.mutedTextColor
-                font.pixelSize: 11
+                font.pixelSize: Theme.scaled(12)
                 elide: Text.ElideRight
                 width: Math.min(implicitWidth, button.width - 42)
             }

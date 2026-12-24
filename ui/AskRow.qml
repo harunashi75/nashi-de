@@ -49,7 +49,7 @@ Item {
         elide: Text.ElideRight
         text: row.title
         color: row.current || rowMouse.containsMouse ? Calme.ink : Calme.soft
-        font { family: Calme.font; pixelSize: 16 }
+        font { family: Calme.font; pixelSize: Theme.scaled(16) }
         Behavior on color { ColorAnimation { duration: Calme.fast } }
     }
     Text {
@@ -64,7 +64,7 @@ Item {
         elide: Text.ElideMiddle
         text: row.active ? "✓  " + row.subtitle : row.subtitle
         color: row.active ? Calme.light : row.bare ? Calme.soft : Calme.faint
-        font { family: Calme.font; pixelSize: 13 }
+        font { family: Calme.font; pixelSize: Theme.scaled(13) }
     }
 
     MouseArea {
@@ -83,7 +83,7 @@ Item {
         textFormat: Text.PlainText
         text: row.extra
         color: extraMouse.containsMouse ? Calme.ink : Calme.faint
-        font { family: Calme.font; pixelSize: 13 }
+        font { family: Calme.font; pixelSize: Theme.scaled(13) }
         Accessible.role: Accessible.Button
         Accessible.name: row.extra + " " + row.title
         Accessible.onPressAction: row.extraActivated()

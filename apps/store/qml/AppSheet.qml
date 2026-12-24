@@ -41,7 +41,7 @@ Flickable {
             elide: Text.ElideRight
             text: [sheetView.app.kind, sheetView.app.categoryLabel].filter(x => !!x).join(" · ")
             color: Theme.mutedTextColor
-            font.pixelSize: Theme.fontBody + 1
+            font.pixelSize: Theme.scaled(15)
         }
         Text {
             width: parent.width
@@ -55,7 +55,7 @@ Flickable {
                    sheetView.app.size, sheetView.app.license]
                 .filter(x => !!x).join(" · ")
             color: Theme.subtleTextColor
-            font.pixelSize: Theme.fontSmall + 1
+            font.pixelSize: Theme.fontSmall
         }
 
         Text {
@@ -68,7 +68,7 @@ Flickable {
             wrapMode: Text.Wrap
             text: qsTr("Non vérifié : l’éditeur n’a pas prouvé à Flathub que ce paquet est le sien. Il peut avoir été fait par quelqu’un d’autre.")
             color: Theme.warmColor
-            font.pixelSize: 15
+            font.pixelSize: Theme.scaled(15)
             font.weight: Font.Light
         }
 
@@ -88,14 +88,15 @@ Flickable {
                     required property int index
 
                     padding: 0
-                    focusPolicy: Qt.NoFocus
+                    focusPolicy: Qt.TabFocus
                     Accessible.name: modelData.label
                     onClicked: sheetView.acted(modelData.act, "")
 
                     contentItem: Text {
                         text: sheetVerb.modelData.label
-                        color: sheetVerb.index === 0 || sheetVerb.hovered ? Theme.textColor : Theme.mutedTextColor
-                        font.pixelSize: Theme.fontBody + 2
+                        color: sheetVerb.index === 0 || sheetVerb.hovered || sheetVerb.visualFocus ? Theme.textColor : Theme.mutedTextColor
+                        font.pixelSize: Theme.scaled(16)
+                        font.underline: sheetVerb.visualFocus
                     }
                     background: Rectangle {
                         y: parent.height + 3
@@ -110,7 +111,7 @@ Flickable {
                 topPadding: 3
                 text: qsTr("installé")
                 color: Theme.subtleTextColor
-                font.pixelSize: Theme.fontSmall + 1
+                font.pixelSize: Theme.fontSmall
             }
         }
         Column {
@@ -121,7 +122,7 @@ Flickable {
             Text {
                 text: sheetView.app.busy ? sheetView.info : ""
                 color: Theme.mutedTextColor
-                font.pixelSize: Theme.fontSmall + 1
+                font.pixelSize: Theme.fontSmall
             }
             Rectangle {
                 width: 380
@@ -174,7 +175,7 @@ Flickable {
                                origin.index === 0 && !origin.modelData.unverified ? qsTr("conseillé") : "",
                                origin.modelData.version, origin.modelData.size].filter(x => !!x).join(" · ")
                         color: Theme.textColor
-                        font.pixelSize: Theme.fontBody + 1
+                        font.pixelSize: Theme.scaled(15)
                     }
                     Text {
                         width: parent.width
@@ -182,7 +183,7 @@ Flickable {
                         wrapMode: Text.Wrap
                         text: origin.modelData.about ?? ""
                         color: Theme.subtleTextColor
-                        font.pixelSize: Theme.fontSmall + 1
+                        font.pixelSize: Theme.fontSmall
                     }
                 }
                 AbstractButton {
@@ -191,14 +192,15 @@ Flickable {
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     padding: 0
-                    focusPolicy: Qt.NoFocus
+                    focusPolicy: Qt.TabFocus
                     Accessible.name: qsTr("installe depuis %1").arg(origin.modelData.label)
                     onClicked: sheetView.acted("install", origin.modelData.id)
 
                     contentItem: Text {
                         text: qsTr("installe")
-                        color: origin.index === 0 || originVerb.hovered ? Theme.textColor : Theme.mutedTextColor
-                        font.pixelSize: Theme.fontBody + 2
+                        color: origin.index === 0 || originVerb.hovered || originVerb.visualFocus ? Theme.textColor : Theme.mutedTextColor
+                        font.pixelSize: Theme.scaled(16)
+                        font.underline: originVerb.visualFocus
                     }
                     background: Rectangle {
                         y: parent.height + 3
@@ -226,7 +228,7 @@ Flickable {
             textFormat: Text.PlainText
             text: sheetView.app.notes ?? ""
             color: Theme.subtleTextColor
-            font.pixelSize: Theme.fontSmall + 1
+            font.pixelSize: Theme.fontSmall
         }
         Item {
             visible: !!sheetView.app.aur
@@ -248,7 +250,7 @@ Flickable {
                 Text {
                     text: qsTr("Attention")
                     color: Theme.warmColor
-                    font.pixelSize: Theme.fontBody + 3
+                    font.pixelSize: Theme.scaled(17)
                 }
                 Text {
                     width: parent.width
@@ -257,7 +259,7 @@ Flickable {
                     text: sheetView.app.warning ?? ""
                     color: Theme.textColor
                     lineHeight: 1.35
-                    font.pixelSize: 15
+                    font.pixelSize: Theme.scaled(15)
                     font.weight: Font.Light
                 }
                 Row {
@@ -277,14 +279,15 @@ Flickable {
                             required property int index
 
                             padding: 0
-                            focusPolicy: Qt.NoFocus
+                            focusPolicy: Qt.TabFocus
                             Accessible.name: modelData.label
                             onClicked: modelData.act === "recipe" ? sheetView.recipeToggled() : sheetView.acted("install", "")
 
                             contentItem: Text {
                                 text: riskVerb.modelData.label
-                                color: riskVerb.index === 0 || riskVerb.hovered ? Theme.textColor : Theme.mutedTextColor
-                                font.pixelSize: Theme.fontBody + 2
+                                color: riskVerb.index === 0 || riskVerb.hovered || riskVerb.visualFocus ? Theme.textColor : Theme.mutedTextColor
+                                font.pixelSize: Theme.scaled(16)
+                                font.underline: riskVerb.visualFocus
                             }
                             background: Rectangle {
                                 y: parent.height + 3
@@ -327,7 +330,7 @@ Flickable {
                 color: Theme.mutedTextColor
                 lineHeight: 1.35
                 font.family: "monospace"
-                font.pixelSize: 13
+                font.pixelSize: Theme.scaled(13)
             }
         }
 
@@ -345,7 +348,7 @@ Flickable {
                 color: Theme.textColor
                 opacity: 0.9
                 lineHeight: 1.45
-                font.pixelSize: 16
+                font.pixelSize: Theme.scaled(16)
                 font.weight: Font.Light
             }
         }
@@ -370,7 +373,7 @@ Flickable {
                     anchors.verticalCenter: parent.verticalCenter
                     text: permission.modelData.what
                     color: Theme.mutedTextColor
-                    font.pixelSize: Theme.fontBody + 1
+                    font.pixelSize: Theme.scaled(15)
                 }
                 Text {
                     anchors.right: parent.right
@@ -378,7 +381,7 @@ Flickable {
                     text: permission.modelData.reach
                     color: permission.modelData.wide ? Theme.warmColor
                         : permission.modelData.none ? Theme.subtleTextColor : Theme.textColor
-                    font.pixelSize: Theme.fontBody + 1
+                    font.pixelSize: Theme.scaled(15)
                 }
                 Rectangle {
                     anchors.bottom: parent.bottom
@@ -413,7 +416,7 @@ Flickable {
                     wrapMode: Text.Wrap
                     text: feature.modelData
                     color: Theme.textColor
-                    font.pixelSize: Theme.fontBody + 1
+                    font.pixelSize: Theme.scaled(15)
                 }
                 Rectangle {
                     anchors.bottom: parent.bottom
@@ -430,7 +433,7 @@ Flickable {
             textFormat: Text.PlainText
             text: qsTr("par %1").arg(sheetView.app.developer ?? "")
             color: Theme.subtleTextColor
-            font.pixelSize: Theme.fontSmall + 1
+            font.pixelSize: Theme.fontSmall
         }
     }
 }

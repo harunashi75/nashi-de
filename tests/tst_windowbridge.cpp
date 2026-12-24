@@ -89,6 +89,12 @@ private slots:
         QVERIFY(!makeCommand(QStringLiteral("sync"), Konsole));
         QVERIFY(makeCommand(QStringLiteral("sync"), QString()));
 
+        // Le clavier : à la ligne, à l'écran de repos, puis rendu
+        for (const QString &action : { QStringLiteral("ask"), QStringLiteral("rest"), QStringLiteral("askDone") }) {
+            QVERIFY(makeCommand(action, QString(), QStringLiteral("DP-1")));
+            QVERIFY(!makeCommand(action, Konsole));
+        }
+
         const auto place = makePlacement(Konsole, QRect(12, 24, 800, 600));
         QVERIFY(place);
         QCOMPARE(QJsonDocument::fromJson(encodeCommands({ *place })).array().first().toObject(),

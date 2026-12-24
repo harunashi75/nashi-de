@@ -37,6 +37,11 @@ QString knownWallpaper(const QString &value)
 
 }
 
+static int knownTextSize(int percent)
+{
+    return percent >= 130 ? 130 : percent >= 115 ? 115 : 100;
+}
+
 // Trois durées seulement : la valeur la plus proche par défaut
 static int knownDisplayTime(int factor)
 {
@@ -226,6 +231,17 @@ void ThemeManager::setHighContrast(bool contrast)
     m_highContrast = contrast;
     saveSettings();
     emit highContrastChanged();
+}
+
+void ThemeManager::setTextSize(int percent)
+{
+    percent = knownTextSize(percent);
+    if (m_textSize == percent)
+        return;
+
+    m_textSize = percent;
+    saveSettings();
+    emit textSizeChanged();
 }
 
 void ThemeManager::setDisplayTime(int factor)
@@ -427,6 +443,7 @@ void ThemeManager::reloadFromDisk()
     const bool oldTransparency = m_reduceTransparency;
     const bool oldMotion = m_reduceMotion;
     const bool oldContrast = m_highContrast;
+    const int oldTextSize = m_textSize;
     const int oldDisplayTime = m_displayTime;
     const bool oldAutoHideBars = m_autoHideBars;
     const bool oldSkyFollowsHour = m_skyFollowsHour;
@@ -454,6 +471,9 @@ void ThemeManager::reloadFromDisk()
 
     if (m_highContrast != oldContrast)
         emit highContrastChanged();
+
+    if (m_textSize != oldTextSize)
+        emit textSizeChanged();
 
     if (m_displayTime != oldDisplayTime)
         emit displayTimeChanged();
@@ -520,6 +540,7 @@ void ThemeManager::loadSettings()
     m_reduceTransparency = settings.value(QStringLiteral("accessibility/reduceTransparency"), false).toBool();
     m_reduceMotion = settings.value(QStringLiteral("accessibility/reduceMotion"), false).toBool();
     m_highContrast = settings.value(QStringLiteral("accessibility/highContrast"), false).toBool();
+    m_textSize = knownTextSize(settings.value(QStringLiteral("accessibility/textSize"), 100).toInt());
     m_displayTime = knownDisplayTime(settings.value(QStringLiteral("accessibility/displayTime"), 1).toInt());
 
     m_spatial = settings.value(QStringLiteral("spatial/enabled"), true).toBool();
@@ -544,6 +565,7 @@ void ThemeManager::saveSettings()
     settings.setValue(QStringLiteral("accessibility/reduceTransparency"), m_reduceTransparency);
     settings.setValue(QStringLiteral("accessibility/reduceMotion"), m_reduceMotion);
     settings.setValue(QStringLiteral("accessibility/highContrast"), m_highContrast);
+    settings.setValue(QStringLiteral("accessibility/textSize"), m_textSize);
     settings.setValue(QStringLiteral("accessibility/displayTime"), m_displayTime);
 
     settings.sync();

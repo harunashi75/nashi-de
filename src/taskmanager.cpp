@@ -189,6 +189,11 @@ void TaskManager::focusAsk(const QString &screen)
     emit askFocusRequested(QStringLiteral("ask"), screen);
 }
 
+void TaskManager::focusRest(const QString &screen)
+{
+    emit askFocusRequested(QStringLiteral("rest"), screen);
+}
+
 void TaskManager::releaseAsk()
 {
     emit askFocusRequested(QStringLiteral("askDone"), QString());

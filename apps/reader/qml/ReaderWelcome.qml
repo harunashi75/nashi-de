@@ -29,7 +29,7 @@ NWindow {
             wrapMode: Text.WordWrap
             text: qsTr("Ouvre une page, une image ou un film.")
             color: Theme.textColor
-            font.pixelSize: 24
+            font.pixelSize: Theme.scaled(24)
             font.weight: Font.Light
         }
 

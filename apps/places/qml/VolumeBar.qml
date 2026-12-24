@@ -92,7 +92,7 @@ Item {
                             : (segment.modelData.label || segment.modelData.name || segment.modelData.typeName
                                || segment.modelData.device.replace("/dev/", ""))
                         color: segment.selected ? Theme.textColor : Theme.mutedTextColor
-                        font.pixelSize: 12
+                        font.pixelSize: Theme.scaled(13)
                         elide: Text.ElideRight
                     }
                     Text {

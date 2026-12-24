@@ -11,7 +11,19 @@ What changed in each version of Nashi OS. The version number is set in
   or its reply, they get a background. Controls and replies that fade on their
   own stay longer: 5 seconds, or 12 for a list, instead of 2.6 and 6.
 
-- **Two new accessibility settings**: increased contrast, and display time
+- **Text size**: normal, large or very large, for the desktop and every Nashi app
+  (Settings > Accessibility). The smallest texts, 10 to 12 px, are also a little
+  bigger by default.
+
+- **More works from the keyboard.** Tab on the empty line reaches the rest screen,
+  or the top edge when windows are open; Escape comes back. Settings, the welcome
+  screen, the installer, Torrent, the Store, Notes, the Calendar, PDF pages and the
+  media playlist can be used without a mouse, and the page follows the focus. In
+  the Editor, Ctrl+Shift+E goes to the folder panel. In Places, the Menu key shows
+  what can be done with the current item. The menus of the login and lock screens
+  can be chosen with Enter.
+
+- **Two more accessibility settings**: increased contrast, and display time
   (normal, long, very long).
 
 - **The rescue boot entry works.** "Nashi OS (secours)" pointed to an initramfs

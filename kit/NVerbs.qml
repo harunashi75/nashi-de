@@ -70,7 +70,7 @@ Rectangle {
                 contentItem: Text {
                     text: word.modelData
                     color: word.hovered ? Theme.textColor : Theme.mutedTextColor
-                    font.pixelSize: Theme.fontSmall + 1
+                    font.pixelSize: Theme.fontSmall
 
                     Behavior on color {
                         ColorAnimation { duration: Theme.motionFast }

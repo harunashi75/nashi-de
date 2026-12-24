@@ -16,6 +16,26 @@ Window {
     signal askRequested(string text)
 
     property bool revealed: false
+    // Venu par Tab depuis la ligne vide : il reste tant qu'on y est
+    property bool keyboard: false
+
+    function open() {
+        keyboard = true
+        revealed = true
+        Qt.callLater(() => {
+            edge.requestActivate()
+            const first = parts.nextItemInFocusChain(true)
+            if (first)
+                first.forceActiveFocus(Qt.TabFocusReason)
+        })
+    }
+
+    function leave() {
+        keyboard = false
+        revealed = hover.hovered
+    }
+
+    onActiveChanged: if (!active && keyboard) leave()
     property date now: new Date()
 
     readonly property int unread: NotificationManager.unreadCount
@@ -48,7 +68,9 @@ Window {
     LayerShell.Window.anchors: LayerShell.Window.AnchorTop
         | LayerShell.Window.AnchorLeft | LayerShell.Window.AnchorRight
     LayerShell.Window.exclusionZone: -1
-    LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityNone
+    LayerShell.Window.keyboardInteractivity: keyboard
+        ? LayerShell.Window.KeyboardInteractivityOnDemand
+        : LayerShell.Window.KeyboardInteractivityNone
 
     // Caché : un pixel en haut ; révélé : toute la ligne
     readonly property rect inputRect: revealed ? Qt.rect(0, 0, width, height) : Qt.rect(0, 0, width, 1)
@@ -59,7 +81,7 @@ Window {
     Timer {
         id: revealTimer
         interval: edge.revealed ? 500 : 220
-        onTriggered: edge.revealed = hover.hovered
+        onTriggered: edge.revealed = hover.hovered || edge.keyboard
     }
 
     Timer {
@@ -82,30 +104,34 @@ Window {
         Behavior on opacity { NumberAnimation { duration: Calme.fast } }
 
         Row {
+            id: parts
+
             anchors.centerIn: parent
             spacing: 18
+
+            Keys.onEscapePressed: {
+                edge.leave()
+                edge.askRequested("")
+            }
 
             component Part: Text {
                 property bool action: false
                 signal clicked()
-                color: action && partMouse.containsMouse ? Calme.ink : Calme.soft
-                font { family: Calme.font; pixelSize: 13 }
-                Accessible.role: action ? Accessible.Button : Accessible.StaticText
+                color: action && partPress.lit ? Calme.ink : Calme.soft
+                font { family: Calme.font; pixelSize: Theme.scaled(13) }
+                Accessible.role: Accessible.StaticText
                 Accessible.name: text
-                MouseArea {
-                    id: partMouse
-                    anchors.fill: parent
-                    anchors.margins: -6
+                Accessible.ignored: action
+                NPress {
+                    id: partPress
                     enabled: parent.action
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
                     onClicked: parent.clicked()
                 }
             }
             component Dot: Text {
                 text: "·"
                 color: Calme.trace
-                font { family: Calme.font; pixelSize: 13 }
+                font { family: Calme.font; pixelSize: Theme.scaled(13) }
             }
 
             Part {
@@ -140,6 +166,7 @@ Window {
                 action: true
                 text: qsTr("repos")
                 onClicked: {
+                    edge.keyboard = false
                     edge.revealed = false
                     AppLauncher.showDesktop()
                 }

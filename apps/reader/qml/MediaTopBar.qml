@@ -35,7 +35,7 @@ Rectangle {
         elide: Text.ElideRight
         text: topBar.host.hasMedia ? topBar.host.trackTitle : qsTr("Lecteur")
         color: "#cfcdc8"
-        font.pixelSize: Theme.fontBody + 2
+        font.pixelSize: Theme.scaled(16)
     }
 
     AbstractButton {

@@ -8,19 +8,8 @@ Text {
     signal clicked()
     property bool on: false
 
-    color: wordMouse.containsMouse || on ? Theme.textColor : Theme.mutedTextColor
+    color: press.lit || on ? Theme.textColor : Theme.mutedTextColor
     font.pixelSize: Theme.fontSmall
-    Accessible.role: Accessible.Button
-    Accessible.name: text
-    Accessible.onPressAction: word.clicked()
 
-    MouseArea {
-        id: wordMouse
-
-        anchors.fill: parent
-        anchors.margins: -5
-        hoverEnabled: true
-        cursorShape: Qt.PointingHandCursor
-        onClicked: word.clicked()
-    }
+    NPress { id: press; reach: 5; onClicked: word.clicked() }
 }

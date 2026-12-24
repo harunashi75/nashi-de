@@ -31,7 +31,7 @@ Column {
             : qsTr("Je n’ai encore jamais construit cette recette. La voici en entier ; rien ne se construit sans ton oui.")
         color: Theme.textColor
         lineHeight: 1.35
-        font.pixelSize: 15
+        font.pixelSize: Theme.scaled(15)
         font.weight: Font.Light
     }
     Repeater {
@@ -52,7 +52,7 @@ Column {
                 wrapMode: Text.WrapAnywhere
                 text: [changedFile.modelData.name, changedFile.modelData.note].filter(x => !!x).join(" · ")
                 color: Theme.mutedTextColor
-                font.pixelSize: Theme.fontSmall + 1
+                font.pixelSize: Theme.fontSmall
             }
             Repeater {
                 model: changedFile.modelData.blocks
@@ -70,7 +70,7 @@ Column {
                         : modelData.kind === "new" ? Theme.mutedTextColor : Theme.subtleTextColor
                     lineHeight: 1.35
                     font.family: "monospace"
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.scaled(13)
                 }
             }
         }
@@ -80,7 +80,7 @@ Column {
 
         padding: 0
         topPadding: 10
-        focusPolicy: Qt.NoFocus
+        focusPolicy: Qt.TabFocus
         Accessible.name: acceptLabel.text
         onClicked: review.accepted()
 
@@ -89,14 +89,15 @@ Column {
 
             text: review.installing ? qsTr("j’ai lu, installe") : qsTr("j’ai lu, mets à jour")
             color: Theme.textColor
-            font.pixelSize: Theme.fontBody + 2
+            font.pixelSize: Theme.scaled(16)
+            font.underline: acceptVerb.visualFocus
         }
         background: Rectangle {
             y: parent.height + 3
             height: 1
             width: parent.width
             color: Theme.accentColor
-            opacity: acceptVerb.hovered ? 1 : 0.6
+            opacity: acceptVerb.hovered || acceptVerb.visualFocus ? 1 : 0.6
         }
     }
 }

@@ -34,7 +34,7 @@ ColumnLayout {
                 Text {
                     text: qsTr("Version %1 · KWin + Qt %2").arg(SystemInfo.nashiVersion).arg(SystemInfo.qtVersion)
                     color: Theme.mutedTextColor
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.scaled(13)
                 }
             }
         }
@@ -86,7 +86,7 @@ ColumnLayout {
 
                     text: infoRow.modelData.label
                     color: Theme.mutedTextColor
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.scaled(13)
                 }
 
                 Text {
@@ -98,7 +98,7 @@ ColumnLayout {
 
                     text: infoRow.modelData.value
                     color: Theme.textColor
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.scaled(13)
                     font.weight: Font.Normal
                     elide: Text.ElideMiddle
                 }

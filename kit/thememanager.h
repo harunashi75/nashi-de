@@ -44,6 +44,9 @@ class ThemeManager : public QObject
 
     Q_PROPERTY(bool highContrast READ highContrast WRITE setHighContrast NOTIFY highContrastChanged)
 
+    // Taille du texte, en pour cent : 100, 115 ou 130
+    Q_PROPERTY(int textSize READ textSize WRITE setTextSize NOTIFY textSizeChanged)
+
     // Combien de fois plus longtemps restent les contrôles éphémères : 1, 2 ou 4
     Q_PROPERTY(int displayTime READ displayTime WRITE setDisplayTime NOTIFY displayTimeChanged)
 
@@ -92,6 +95,9 @@ public:
     bool highContrast() const { return m_highContrast; }
     void setHighContrast(bool contrast);
 
+    int textSize() const { return m_textSize; }
+    void setTextSize(int percent);
+
     int displayTime() const { return m_displayTime; }
     void setDisplayTime(int factor);
 
@@ -137,6 +143,7 @@ signals:
     void reduceTransparencyChanged();
     void reduceMotionChanged();
     void highContrastChanged();
+    void textSizeChanged();
     void displayTimeChanged();
     void autoHideBarsChanged();
     void skyFollowsHourChanged();
@@ -159,6 +166,7 @@ private:
     bool m_reduceTransparency = false;
     bool m_reduceMotion = false;
     bool m_highContrast = false;
+    int m_textSize = 100;
     int m_displayTime = 1;
     bool m_autoHideBars = true;
     bool m_skyFollowsHour = false;

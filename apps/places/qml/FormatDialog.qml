@@ -36,7 +36,7 @@ NDialog {
             Layout.fillWidth: true
             text: qsTr("Toutes les données de ce volume seront effacées.")
             color: Theme.dangerColor
-            font.pixelSize: 13
+            font.pixelSize: Theme.scaled(13)
             font.weight: Font.Normal
             wrapMode: Text.Wrap
         }
@@ -71,7 +71,7 @@ NDialog {
                 Layout.fillWidth: true
                 spacing: 2
 
-                Text { text: qsTr("Écraser les données"); color: Theme.textColor; font.pixelSize: 13 }
+                Text { text: qsTr("Écraser les données"); color: Theme.textColor; font.pixelSize: Theme.scaled(13) }
                 Text {
                     Layout.fillWidth: true
                     text: qsTr("Remplit le volume de zéros : plus lent, mais rien ne peut être récupéré.")

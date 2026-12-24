@@ -11,7 +11,7 @@ ComboBox {
     implicitHeight: Theme.controlHeight
     leftPadding: 2
     rightPadding: 24
-    font.pixelSize: 14
+    font.pixelSize: Theme.scaled(14)
     opacity: enabled ? 1 : Theme.disabledOpacity
 
     background: Item {
@@ -39,7 +39,7 @@ ComboBox {
         anchors.verticalCenter: parent.verticalCenter
         text: "⌄"
         color: combo.hovered ? Theme.textColor : Theme.subtleTextColor
-        font.pixelSize: 15
+        font.pixelSize: Theme.scaled(15)
     }
 
     delegate: ItemDelegate {
@@ -60,7 +60,7 @@ ComboBox {
         contentItem: Text {
             textFormat: Text.PlainText
             text: option.text
-            font.pixelSize: 14
+            font.pixelSize: Theme.scaled(14)
             color: option.chosen || option.highlighted ? Theme.textColor : Theme.mutedTextColor
             verticalAlignment: Text.AlignVCenter
             elide: Text.ElideRight

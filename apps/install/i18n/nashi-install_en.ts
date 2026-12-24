@@ -82,7 +82,7 @@
 <context>
     <name>ChoiceList</name>
     <message>
-        <location filename="../qml/ChoiceList.qml" line="120"/>
+        <location filename="../qml/ChoiceList.qml" line="126"/>
         <source>Aucun résultat</source>
         <translation>No results</translation>
     </message>
@@ -568,37 +568,37 @@
         <translation>The /home to keep can no longer be used: pick another one, or none.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="306"/>
+        <location filename="../qml/Main.qml" line="300"/>
         <source>une autre langue…</source>
         <translation>another language…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="327"/>
+        <location filename="../qml/Main.qml" line="321"/>
         <source>une ville proche…</source>
         <translation>a nearby city…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="378"/>
+        <location filename="../qml/Main.qml" line="372"/>
         <source>retour</source>
         <translation>back</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="387"/>
+        <location filename="../qml/Main.qml" line="381"/>
         <source>suivant</source>
         <translation>next</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="394"/>
+        <location filename="../qml/Main.qml" line="388"/>
         <source>maintiens pour installer</source>
         <translation>hold to install</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="395"/>
+        <location filename="../qml/Main.qml" line="389"/>
         <source>maintiens pour effacer et installer</source>
         <translation>hold to erase and install</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="403"/>
+        <location filename="../qml/Main.qml" line="397"/>
         <source>redémarre</source>
         <translation>restart</translation>
     </message>

@@ -50,7 +50,7 @@ NDialog {
                 text: qsTr("%1 sur %2").arg(dialog.client.formatSize(Math.round(slider.value) * dialog.mebi))
                     .arg(dialog.client.formatSize(dialog.maxMebi * dialog.mebi))
                 color: Theme.textColor
-                font.pixelSize: 13
+                font.pixelSize: Theme.scaled(13)
             }
         }
         NSlider {

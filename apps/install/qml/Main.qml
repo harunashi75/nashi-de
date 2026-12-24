@@ -209,22 +209,16 @@ NWindow {
 
                 text: modelData
                 color: current ? Theme.textColor
-                    : reachable && stepHover.hovered ? Theme.textColor
+                    : reachable && stepPress.lit ? Theme.textColor
                     : done ? Theme.mutedTextColor : Theme.subtleTextColor
-                font.pixelSize: 13
-                Accessible.role: Accessible.PageTab
-                Accessible.name: modelData
-
+                font.pixelSize: Theme.scaled(13)
                 Behavior on color { ColorAnimation { duration: Theme.motionFast } }
 
-                HoverHandler {
-                    id: stepHover
+                NPress {
+                    id: stepPress
+                    role: Accessible.PageTab
                     enabled: stepWord.reachable
-                    cursorShape: Qt.PointingHandCursor
-                }
-                TapHandler {
-                    enabled: stepWord.reachable
-                    onTapped: window.step = stepWord.index
+                    onClicked: window.step = stepWord.index
                 }
             }
         }
@@ -270,7 +264,7 @@ NWindow {
             textFormat: Text.PlainText
             text: window.headline
             color: Theme.textColor
-            font.pixelSize: 30
+            font.pixelSize: Theme.scaled(30)
             font.weight: Font.Light
             font.letterSpacing: -0.3
             wrapMode: Text.WordWrap
@@ -283,7 +277,7 @@ NWindow {
             textFormat: Text.PlainText
             text: window.detail
             color: Theme.mutedTextColor
-            font.pixelSize: 15
+            font.pixelSize: Theme.scaled(15)
             lineHeight: 1.15
             wrapMode: Text.WordWrap
         }

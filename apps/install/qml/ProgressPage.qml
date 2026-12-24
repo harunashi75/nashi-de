@@ -76,7 +76,7 @@ ColumnLayout {
         visible: !page.failed
         text: qsTr("%1 %").arg(Math.round(page.share * 100))
         color: Theme.subtleTextColor
-        font.pixelSize: 12
+        font.pixelSize: Theme.scaled(13)
     }
 
     Text {
@@ -89,7 +89,7 @@ ColumnLayout {
         textFormat: Text.PlainText
         text: page.tips[page.tip]
         color: Theme.subtleTextColor
-        font.pixelSize: 14
+        font.pixelSize: Theme.scaled(14)
         wrapMode: Text.WordWrap
     }
 
@@ -100,7 +100,7 @@ ColumnLayout {
         textFormat: Text.PlainText
         text: qsTr("Détail : %1").arg(Installer.errorDetail)
         color: Theme.mutedTextColor
-        font.pixelSize: 13
+        font.pixelSize: Theme.scaled(13)
         wrapMode: Text.WordWrap
     }
     Text {
@@ -111,7 +111,7 @@ ColumnLayout {
         textFormat: Text.PlainText
         text: qsTr("Le journal complet est dans %1.").arg(Installer.logPath)
         color: Theme.subtleTextColor
-        font.pixelSize: 12
+        font.pixelSize: Theme.scaled(13)
         wrapMode: Text.WordWrap
     }
 

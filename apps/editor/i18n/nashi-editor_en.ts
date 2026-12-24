@@ -273,22 +273,22 @@
         <translation>Folder alongside</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="399"/>
+        <location filename="../qml/Main.qml" line="408"/>
         <source>modifié</source>
         <translation>modified</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="399"/>
+        <location filename="../qml/Main.qml" line="408"/>
         <source>jamais enregistré</source>
         <translation>never saved</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="399"/>
+        <location filename="../qml/Main.qml" line="408"/>
         <source>enregistré</source>
         <translation>saved</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="401"/>
+        <location filename="../qml/Main.qml" line="410"/>
         <source>%n ouvert(s)</source>
         <translation>
             <numerusform>%n open</numerusform>
@@ -296,27 +296,27 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="405"/>
+        <location filename="../qml/Main.qml" line="414"/>
         <source>Fichiers ouverts</source>
         <translation>Open files</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="565"/>
+        <location filename="../qml/Main.qml" line="568"/>
         <source>recharge</source>
         <translation>reload</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="573"/>
+        <location filename="../qml/Main.qml" line="576"/>
         <source>garde ma version</source>
         <translation>keep mine</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="573"/>
+        <location filename="../qml/Main.qml" line="576"/>
         <source>compris</source>
         <translation>got it</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="603"/>
+        <location filename="../qml/Main.qml" line="606"/>
         <source>ligne %1, col %2</source>
         <translation>line %1, col %2</translation>
     </message>
@@ -391,22 +391,22 @@
         <translation>Default zoom</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="422"/>
+        <location filename="../qml/Main.qml" line="425"/>
         <source>Menu de Nashi Editor</source>
         <translation>Nashi Editor menu</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="557"/>
+        <location filename="../qml/Main.qml" line="560"/>
         <source>Ce fichier a été supprimé ou déplacé. Enregistrer le recréera.</source>
         <translation>This file was deleted or moved. Saving will recreate it.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="558"/>
+        <location filename="../qml/Main.qml" line="561"/>
         <source>Ce fichier a été modifié par une autre application.</source>
         <translation>This file was changed by another application.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="612"/>
+        <location filename="../qml/Main.qml" line="615"/>
         <source>sans coloration</source>
         <translation>no highlighting</translation>
     </message>
@@ -457,42 +457,42 @@
 <context>
     <name>ProjectPanel</name>
     <message>
-        <location filename="../qml/ProjectPanel.qml" line="128"/>
+        <location filename="../qml/ProjectPanel.qml" line="135"/>
         <source>aucun dossier</source>
         <translation>no folder</translation>
     </message>
     <message>
-        <location filename="../qml/ProjectPanel.qml" line="145"/>
+        <location filename="../qml/ProjectPanel.qml" line="152"/>
         <source>relis</source>
         <translation>reload</translation>
     </message>
     <message>
-        <location filename="../qml/ProjectPanel.qml" line="149"/>
+        <location filename="../qml/ProjectPanel.qml" line="155"/>
         <source>Relire le dossier</source>
         <translation>Reload folder</translation>
     </message>
     <message>
-        <location filename="../qml/ProjectPanel.qml" line="157"/>
+        <location filename="../qml/ProjectPanel.qml" line="162"/>
         <source>ferme</source>
         <translation>close</translation>
     </message>
     <message>
-        <location filename="../qml/ProjectPanel.qml" line="169"/>
+        <location filename="../qml/ProjectPanel.qml" line="174"/>
         <source>ouvre un dossier…</source>
         <translation>open a folder…</translation>
     </message>
     <message>
-        <location filename="../qml/ProjectPanel.qml" line="177"/>
+        <location filename="../qml/ProjectPanel.qml" line="182"/>
         <source>ouverts</source>
         <translation>open</translation>
     </message>
     <message>
-        <location filename="../qml/ProjectPanel.qml" line="235"/>
+        <location filename="../qml/ProjectPanel.qml" line="240"/>
         <source>rien ici</source>
         <translation>nothing here</translation>
     </message>
     <message>
-        <location filename="../qml/ProjectPanel.qml" line="161"/>
+        <location filename="../qml/ProjectPanel.qml" line="165"/>
         <source>Fermer le dossier</source>
         <translation>Close folder</translation>
     </message>

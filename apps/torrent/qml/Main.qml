@@ -97,7 +97,7 @@ NWindow {
             textFormat: Text.PlainText
             text: incoming.name + "\n\n" + window.session.savePath
             color: Theme.textColor
-            font.pixelSize: 13
+            font.pixelSize: Theme.scaled(13)
             wrapMode: Text.Wrap
         }
     }
@@ -121,7 +121,7 @@ NWindow {
                 textFormat: Text.PlainText
                 text: window.removeName
                 color: Theme.textColor
-                font.pixelSize: 13
+                font.pixelSize: Theme.scaled(13)
                 wrapMode: Text.Wrap
             }
             RowLayout {
@@ -134,7 +134,7 @@ NWindow {
                     id: eraseLabel
                     text: qsTr("Supprimer aussi les fichiers téléchargés")
                     color: Theme.textColor
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.scaled(13)
                 }
             }
         }
@@ -182,14 +182,12 @@ NWindow {
 
         signal clicked()
         property bool on: false
+        property string name: text
 
-        color: on || wordHover.hovered ? Theme.textColor : Theme.subtleTextColor
-        font.pixelSize: Theme.fontSmall + 1
-        Accessible.role: Accessible.Button
-        Accessible.name: text
+        color: on || wordPress.lit ? Theme.textColor : Theme.subtleTextColor
+        font.pixelSize: Theme.fontSmall
 
-        HoverHandler { id: wordHover; cursorShape: Qt.PointingHandCursor }
-        TapHandler { onTapped: word.clicked() }
+        NPress { id: wordPress; name: word.name; onClicked: word.clicked() }
 
         Rectangle {
             anchors { left: parent.left; right: parent.right; top: parent.bottom; topMargin: 3 }
@@ -211,7 +209,7 @@ NWindow {
             Layout.bottomMargin: 4
             text: qsTr("Transferts")
             color: Theme.textColor
-            font.pixelSize: 30
+            font.pixelSize: Theme.scaled(30)
             font.weight: Font.Light
         }
 
@@ -250,7 +248,7 @@ NWindow {
             color: Theme.textColor
             selectionColor: Theme.withAlpha(Theme.accentColor, 0.35)
             selectedTextColor: Theme.textColor
-            font.pixelSize: 13
+            font.pixelSize: Theme.scaled(13)
             selectByMouse: true
             Accessible.name: qsTr("Lien magnet")
             onAccepted: {

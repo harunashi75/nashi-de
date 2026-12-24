@@ -84,7 +84,7 @@ ColumnLayout {
                     anchors.verticalCenter: parent.verticalCenter
                     text: known.modelData.action
                     color: Theme.textColor
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.scaled(13)
                 }
 
                 Text {
@@ -92,7 +92,7 @@ ColumnLayout {
                     anchors.verticalCenter: parent.verticalCenter
                     text: known.modelData.keys
                     color: Theme.mutedTextColor
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.scaled(13)
                     font.weight: Font.Normal
                 }
             }
@@ -174,7 +174,7 @@ ColumnLayout {
 
                     text: keyRow.modelData.action
                     color: Theme.textColor
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.scaled(13)
                 }
 
                 // Les touches, en pâle : pas de pastilles
@@ -186,7 +186,7 @@ ColumnLayout {
 
                     text: keyRow.modelData.keys
                     color: Theme.mutedTextColor
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.scaled(13)
                 }
             }
         }

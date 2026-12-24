@@ -61,6 +61,8 @@ public:
     // Donne le clavier à la barre « Demande » de cet écran, puis le rend à
     // la fenêtre qui l'avait
     Q_INVOKABLE void focusAsk(const QString &screen);
+    // Donne le clavier à l'écran de repos, sans que la ligne le reprenne
+    Q_INVOKABLE void focusRest(const QString &screen);
     Q_INVOKABLE void releaseAsk();
 
     Q_INVOKABLE bool isAppRunning(const QString &desktopId) const;

@@ -40,7 +40,7 @@ Column {
         textFormat: Text.PlainText
         text: welcome.host.hasMedia ? welcome.host.trackTitle : qsTr("Ouvre un film ou un morceau.")
         color: "#f2f1ee"
-        font.pixelSize: 22
+        font.pixelSize: Theme.scaled(22)
         font.weight: Font.Light
     }
     Text {

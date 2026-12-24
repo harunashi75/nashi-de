@@ -121,7 +121,7 @@ ColumnLayout {
                 ? qsTr("Recherche des réseaux…")
                 : qsTr("Aucun réseau trouvé.")
             color: Theme.mutedTextColor
-            font.pixelSize: 13
+            font.pixelSize: Theme.scaled(13)
         }
 
         Repeater {
@@ -185,7 +185,7 @@ ColumnLayout {
 
                                 text: network.ssid
                                 color: network.modelData.active ? Theme.textColor : Theme.mutedTextColor
-                                font.pixelSize: 14
+                                font.pixelSize: Theme.scaled(14)
                                 elide: Text.ElideRight
                             }
 
@@ -202,7 +202,7 @@ ColumnLayout {
                                 color: network.modelData.active || network.connecting
                                     ? Theme.accentColor
                                     : Theme.mutedTextColor
-                                font.pixelSize: 11
+                                font.pixelSize: Theme.scaled(12)
                             }
                         }
 
@@ -215,7 +215,6 @@ ColumnLayout {
 
                         NButton {
                             visible: network.modelData.known && !network.modelData.active
-                                && rowMouse.containsMouse
                             text: qsTr("Oublier")
                             onClicked: WifiNetworks.forget(network.ssid)
                         }

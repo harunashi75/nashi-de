@@ -118,7 +118,7 @@ Rectangle {
                         color: segment.selected
                             ? Theme.textColor
                             : Theme.mutedTextColor
-                        font.pixelSize: 14
+                        font.pixelSize: Theme.scaled(14)
                     }
                 }
 

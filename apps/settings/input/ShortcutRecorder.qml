@@ -42,7 +42,7 @@ Rectangle {
                     ? recorder.placeholder
                     : ShortcutHelper.displayText(recorder.sequence)
         color: recorder.recording ? Theme.accentColor : Theme.textColor
-        font.pixelSize: 13
+        font.pixelSize: Theme.scaled(13)
     }
 
     MouseArea {

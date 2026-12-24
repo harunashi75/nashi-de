@@ -34,13 +34,6 @@ Ce sont des constats. Les réponses se décident avant de coder, avec une maquet
   qu'un, et Réglages comme les raccourcis n'en gardent que des restes. Leur forme se
   décide avec une maquette, avant de coder.
 
-## Accessibilité
-
-- **A26 · M** Rendre au clavier tout ce qui se clique : écran de repos, bord du haut,
-  Réglages, bienvenue, installateur, Torrent, Éditeur, pages du PDF, Store.
-- **A27 · M** Un réglage de la taille du texte pour tout Nashi ; revoir les textes de 11
-  à 13 px.
-
 ## Code et outils
 
 - **A33 [D] · L** Core tourne dans le bureau : si l'un tombe, l'autre aussi. Voir si un

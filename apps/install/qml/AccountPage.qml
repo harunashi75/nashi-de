@@ -15,14 +15,14 @@ ColumnLayout {
         Layout.column: 0
         Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
         color: Theme.subtleTextColor
-        font.pixelSize: 13
+        font.pixelSize: Theme.scaled(13)
     }
     component Problem: Text {
         Layout.column: 1
         Layout.maximumWidth: 300
         visible: text !== ""
         color: Theme.dangerColor
-        font.pixelSize: 12
+        font.pixelSize: Theme.scaled(13)
         wrapMode: Text.WordWrap
     }
 
@@ -123,7 +123,7 @@ ColumnLayout {
         Text {
             text: qsTr("ouvrir la session sans mot de passe")
             color: Theme.mutedTextColor
-            font.pixelSize: 14
+            font.pixelSize: Theme.scaled(14)
         }
         NSwitch {
             checked: page.choices.autologin
@@ -137,7 +137,7 @@ ColumnLayout {
         visible: page.choices.autologin
         text: qsTr("Le mot de passe reste demandé pour administrer l’ordinateur.")
         color: Theme.subtleTextColor
-        font.pixelSize: 12
+        font.pixelSize: Theme.scaled(13)
     }
 
     Item { Layout.fillHeight: true }

@@ -12,9 +12,9 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="255"/>
-        <location filename="../qml/Main.qml" line="341"/>
-        <location filename="../qml/Main.qml" line="520"/>
+        <location filename="../qml/Main.qml" line="253"/>
+        <location filename="../qml/Main.qml" line="339"/>
+        <location filename="../qml/Main.qml" line="518"/>
         <source>%n événement(s)</source>
         <translation>
             <numerusform>%n événement</numerusform>

@@ -116,7 +116,7 @@ ColumnLayout {
 
         text: qsTr("Les services du système (portefeuille, méthode de saisie…) démarrent toujours et ne sont pas listés.")
         color: Theme.mutedTextColor
-        font.pixelSize: 12
+        font.pixelSize: Theme.scaled(13)
         wrapMode: Text.WordWrap
     }
 
@@ -128,7 +128,7 @@ ColumnLayout {
         visible: !LoginSettings.available
         text: qsTr("L’écran de connexion Nashi n’est pas installé (paquet nashi-greeter-git).")
         color: Theme.mutedTextColor
-        font.pixelSize: 12
+        font.pixelSize: Theme.scaled(13)
         wrapMode: Text.WordWrap
     }
 
@@ -246,7 +246,7 @@ ColumnLayout {
             text: LoginSettings.busy ? qsTr("Enregistrement…")
                 : qsTr("Le mot de passe d’un administrateur sera demandé pour enregistrer.")
             color: Theme.mutedTextColor
-            font.pixelSize: 12
+            font.pixelSize: Theme.scaled(13)
             wrapMode: Text.WordWrap
         }
         NButton {

@@ -366,6 +366,15 @@ NWindow {
     Shortcut { sequence: "Ctrl+Shift+F"; enabled: window.shortcutsEnabled; onActivated: window.openPalette("search") }
     Shortcut { sequence: "Alt+Z"; enabled: window.shortcutsEnabled; onActivated: settings.wordWrap = !settings.wordWrap }
     Shortcut { sequence: "Ctrl+B"; enabled: window.shortcutsEnabled; onActivated: settings.projectShown = !settings.projectShown }
+    // Dans le texte, Tab indente : il faut un autre chemin vers le panneau
+    Shortcut {
+        sequence: "Ctrl+Shift+E"
+        enabled: window.shortcutsEnabled
+        onActivated: {
+            settings.projectShown = true
+            Qt.callLater(project.takeFocus)
+        }
+    }
     Shortcut { sequences: ["Ctrl+Tab", "Ctrl+PgDown"]; enabled: window.shortcutsEnabled; onActivated: window.select((window.current + 1) % window.views.length) }
     Shortcut { sequences: ["Ctrl+Shift+Tab", "Ctrl+PgUp"]; enabled: window.shortcutsEnabled; onActivated: window.select((window.current + window.views.length - 1) % window.views.length) }
     Shortcut { sequences: [StandardKey.ZoomIn, "Ctrl+="]; enabled: window.shortcutsEnabled; onActivated: window.zoom(1) }
@@ -387,7 +396,7 @@ NWindow {
                 elide: Text.ElideRight
                 textFormat: Text.StyledText
                 color: window.active ? Theme.subtleTextColor : Theme.withAlpha(Theme.subtleTextColor, 0.7)
-                font.pixelSize: 13
+                font.pixelSize: Theme.scaled(13)
                 text: {
                     const v = window.view
                     if (!v)
@@ -401,14 +410,8 @@ NWindow {
                         parts.push(qsTr("%n ouvert(s)", "", window.views.length))
                     return parts.join(" · ")
                 }
-                Accessible.role: Accessible.Button
-                Accessible.name: qsTr("Fichiers ouverts")
 
-                TapHandler {
-                    acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.TouchScreen
-                    onTapped: window.openPalette("files")
-                }
-                HoverHandler { cursorShape: Qt.PointingHandCursor }
+                NPress { name: qsTr("Fichiers ouverts"); onClicked: window.openPalette("files") }
             }
         }
     }

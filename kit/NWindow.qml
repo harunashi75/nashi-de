@@ -69,6 +69,25 @@ Window {
             frame.forceActiveFocus()
     }
 
+    // Tab mène à un élément coupé ou hors de la vue : la page défile jusqu'à
+    // lui. Un clic ne vise que du visible, et ne doit rien faire bouger
+    onActiveFocusItemChanged: {
+        const item = activeFocusItem
+        if (item && item.focusReason === Qt.MouseFocusReason)
+            return
+        for (let view = item ? item.parent : null; view; view = view.parent) {
+            if (!(view instanceof Flickable))
+                continue
+            const top = item.mapToItem(view, 0, 0).y
+            if (item.height > view.height || (top >= 0 && top + item.height <= view.height))
+                return
+            const wanted = view.contentY + (top < 0 ? top - 24 : top + item.height - view.height + 24)
+            view.contentY = Math.max(view.originY,
+                Math.min(view.originY + view.contentHeight - view.height, wanted))
+            return
+        }
+    }
+
     minimumWidth: 480
 
     minimumHeight: 320
@@ -180,7 +199,7 @@ Window {
                 textFormat: Text.PlainText
                 elide: Text.ElideMiddle
                 color: win.active ? Theme.mutedTextColor : Theme.subtleTextColor
-                font.pixelSize: 13
+                font.pixelSize: Theme.scaled(13)
 
                 Behavior on color { ColorAnimation { duration: Theme.motionNormal } }
             }

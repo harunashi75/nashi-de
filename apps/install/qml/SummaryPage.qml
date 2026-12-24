@@ -24,13 +24,13 @@ ColumnLayout {
         component Name: Text {
             Layout.alignment: Qt.AlignRight
             color: Theme.subtleTextColor
-            font.pixelSize: 14
+            font.pixelSize: Theme.scaled(14)
         }
         component Value: Text {
             Layout.maximumWidth: 360
             textFormat: Text.PlainText
             color: Theme.textColor
-            font.pixelSize: 15
+            font.pixelSize: Theme.scaled(15)
             elide: Text.ElideRight
         }
 
@@ -90,7 +90,7 @@ ColumnLayout {
                 .arg(erased.arg(qsTr("effacé définitivement")))
         }
         color: Theme.mutedTextColor
-        font.pixelSize: 14
+        font.pixelSize: Theme.scaled(14)
         wrapMode: Text.WordWrap
     }
 

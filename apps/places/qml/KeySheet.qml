@@ -111,7 +111,7 @@ Item {
                             + (sheet.session.speed > 0 ? " · " + sheet.client.formatSize(sheet.session.speed) + "/s" : "")
                             + (sheet.session.remaining >= 0 ? " · " + qsTr("%1 restantes").arg(sheet.duration(sheet.session.remaining)) : "")
                         color: Theme.mutedTextColor
-                        font.pixelSize: Theme.fontSmall + 1
+                        font.pixelSize: Theme.fontSmall
                     }
                     NButton {
                         text: qsTr("annuler")

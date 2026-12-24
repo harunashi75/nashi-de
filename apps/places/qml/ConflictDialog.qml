@@ -114,7 +114,7 @@ NDialog {
                             Layout.preferredWidth: 62
                             text: entry.modelData.label
                             color: Theme.subtleTextColor
-                            font.pixelSize: 12
+                            font.pixelSize: Theme.scaled(13)
                         }
                         Text {
                             Layout.fillWidth: true
@@ -122,7 +122,7 @@ NDialog {
                             text: [entry.modelData.size, entry.modelData.date].filter(value => !!value).join(" · ")
                                 + (entry.modelData.newer ? qsTr(" · plus récent") : "")
                             color: entry.modelData.newer ? Theme.accentTextColor : Theme.mutedTextColor
-                            font.pixelSize: 12
+                            font.pixelSize: Theme.scaled(13)
                             elide: Text.ElideRight
                         }
                     }
@@ -138,7 +138,7 @@ NDialog {
             Text {
                 text: qsTr("Nouveau nom")
                 color: Theme.subtleTextColor
-                font.pixelSize: 12
+                font.pixelSize: Theme.scaled(13)
             }
             NTextField {
                 id: nameField
@@ -164,7 +164,7 @@ NDialog {
                 text: dialog.renameQuestion ? qsTr("Appliquer aux autres conflits")
                                             : qsTr("Appliquer aux autres erreurs")
                 color: Theme.mutedTextColor
-                font.pixelSize: 12
+                font.pixelSize: Theme.scaled(13)
                 wrapMode: Text.WordWrap
             }
             NSwitch {

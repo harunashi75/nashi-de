@@ -60,7 +60,7 @@ NDialog {
         Text {
             text: qsTr("Application")
             color: Theme.mutedTextColor
-            font.pixelSize: 12
+            font.pixelSize: Theme.scaled(13)
             font.weight: Font.DemiBold
         }
 
@@ -109,13 +109,13 @@ NDialog {
                             text: row.modelData.name
                             elide: Text.ElideRight
                             color: row.selected ? Theme.inkColor : Theme.textColor
-                            font.pixelSize: 13
+                            font.pixelSize: Theme.scaled(13)
                         }
                         Text {
                             textFormat: Text.PlainText
                             text: row.modelData.id
                             color: row.selected ? Theme.inkColor : Theme.mutedTextColor
-                            font.pixelSize: 11
+                            font.pixelSize: Theme.scaled(12)
                         }
                     }
 
@@ -131,7 +131,7 @@ NDialog {
         Text {
             text: qsTr("Ses fenêtres")
             color: Theme.mutedTextColor
-            font.pixelSize: 12
+            font.pixelSize: Theme.scaled(13)
             font.weight: Font.DemiBold
             Layout.topMargin: 4
         }
@@ -150,7 +150,7 @@ NDialog {
                     Layout.fillWidth: true
                     text: option.modelData.title
                     color: Theme.textColor
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.scaled(13)
                 }
                 NSwitch {
                     Accessible.name: option.modelData.title
@@ -168,7 +168,7 @@ NDialog {
                 Layout.fillWidth: true
                 text: qsTr("Ouvrir sur")
                 color: Theme.textColor
-                font.pixelSize: 13
+                font.pixelSize: Theme.scaled(13)
             }
             SettingCombo {
                 Accessible.name: qsTr("Espace de travail")

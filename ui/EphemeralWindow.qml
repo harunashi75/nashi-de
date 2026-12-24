@@ -213,7 +213,7 @@ Window {
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: String(partView.modelData.label ?? "").toUpperCase()
                             color: Calme.soft
-                            font { family: Calme.font; pixelSize: 12; letterSpacing: 3 }
+                            font { family: Calme.font; pixelSize: Theme.scaled(13); letterSpacing: 3 }
                         }
 
                         // La valeur, en grand (sauf pour une liste)
@@ -228,7 +228,7 @@ Window {
                             readonly property bool small: partView.modelData.type === "info" || text.length > 14
                             font {
                                 family: Calme.font
-                                pixelSize: small ? 24 : 44
+                                pixelSize: Theme.scaled(small ? 24 : 44)
                                 weight: small ? Font.Light : Font.ExtraLight
                             }
                         }
@@ -267,7 +267,7 @@ Window {
                             visible: text !== ""
                             text: partView.modelData.hint ?? ""
                             color: Calme.faint
-                            font { family: Calme.font; pixelSize: 12 }
+                            font { family: Calme.font; pixelSize: Theme.scaled(13) }
                         }
                     }
                 }
@@ -280,7 +280,7 @@ Window {
                     visible: text !== ""
                     text: ephemeral.question
                     color: Calme.ink
-                    font { family: Calme.font; pixelSize: 13 }
+                    font { family: Calme.font; pixelSize: Theme.scaled(13) }
                     Accessible.role: Accessible.AlertMessage
                     Accessible.name: text
                 }
@@ -301,7 +301,7 @@ Window {
         signal activated()
 
         color: active || wordHover.hovered || activeFocus ? Calme.ink : Calme.soft
-        font { family: Calme.font; pixelSize: 15 }
+        font { family: Calme.font; pixelSize: Theme.scaled(15) }
         activeFocusOnTab: true
         Behavior on color { ColorAnimation { duration: Calme.fast } }
 
@@ -515,7 +515,7 @@ Window {
                         required property var modelData
                         width: choice.dots ? 26 : implicitWidth
                         text: choice.dots ? "" : modelData.label
-                        font { family: Calme.font; pixelSize: 15 }
+                        font { family: Calme.font; pixelSize: Theme.scaled(15) }
                     }
                 }
             }
@@ -626,7 +626,7 @@ Window {
                         elide: Text.ElideRight
                         text: row.modelData.title
                         color: row.modelData.active || (row.lit && row.acts) ? Calme.ink : Calme.soft
-                        font { family: Calme.font; pixelSize: 15 }
+                        font { family: Calme.font; pixelSize: Theme.scaled(15) }
                         Behavior on anchors.leftMargin { NumberAnimation { duration: Calme.fast } }
                     }
                     Text {
@@ -636,7 +636,7 @@ Window {
                         text: row.modelData.info ?? ""
                         // Une valeur à lire reste lisible ; ce qui ouvre ou agit, plus discret
                         color: row.modelData.active ? Calme.light : row.acts ? Calme.faint : Calme.soft
-                        font { family: Calme.font; pixelSize: 13 }
+                        font { family: Calme.font; pixelSize: Theme.scaled(13) }
                     }
                     Rectangle {
                         anchors.bottom: parent.bottom

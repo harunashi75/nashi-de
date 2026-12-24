@@ -144,7 +144,7 @@ Item {
                 width: parent.width
                 text: sheet.client.busyText
                 color: Theme.mutedTextColor
-                font.pixelSize: Theme.fontSmall + 1
+                font.pixelSize: Theme.fontSmall
                 elide: Text.ElideRight
             }
             Item {

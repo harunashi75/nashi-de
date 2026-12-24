@@ -843,7 +843,7 @@ NWindow {
             text: window.locked ? qsTr("Ce document est protégé.")
                 : qsTr("Le Lecteur n’arrive pas à ouvrir ce document.")
             color: Theme.textColor
-            font.pixelSize: 22
+            font.pixelSize: Theme.scaled(22)
             font.weight: Font.Light
         }
         Text {

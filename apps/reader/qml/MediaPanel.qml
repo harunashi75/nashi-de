@@ -53,7 +53,7 @@ Rectangle {
             verticalAlignment: Text.AlignVCenter
             text: chip.text
             color: chip.on || chip.hovered || chip.visualFocus ? panel.inkText : panel.softText
-            font.pixelSize: Theme.fontSmall + 1
+            font.pixelSize: Theme.fontSmall
         }
         background: Item {
             Rectangle {
@@ -224,7 +224,7 @@ Rectangle {
 
                         required property var modelData
                         readonly property bool playing: modelData.index === panel.host.current
-                        readonly property bool hot: rowHover.hovered
+                        readonly property bool hot: rowHover.hovered || Theme.within(Window.activeFocusItem, row)
 
                         width: list.width
                         height: 40
@@ -232,8 +232,10 @@ Rectangle {
                         color: hot ? "#0cffffff" : "transparent"
 
                         HoverHandler { id: rowHover }
-                        TapHandler {
-                            onTapped: panel.host.playAt(row.modelData.index)
+                        NPress {
+                            reach: 0
+                            name: row.modelData.title
+                            onClicked: panel.host.playAt(row.modelData.index)
                         }
 
                         RowLayout {

@@ -35,7 +35,7 @@ ColumnLayout {
         Text {
             text: qsTr("la clé")
             color: Theme.subtleTextColor
-            font.pixelSize: Theme.fontSmall + 1
+            font.pixelSize: Theme.fontSmall
         }
         TargetPicker {
             Layout.fillWidth: true

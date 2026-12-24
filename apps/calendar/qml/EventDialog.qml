@@ -154,7 +154,7 @@ NDialog {
                     color: Theme.textColor
                     selectionColor: Theme.accentColor
                     selectedTextColor: Theme.inkColor
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.scaled(13)
                     wrapMode: TextEdit.Wrap
                     Accessible.name: qsTr("Notes")
                     KeyNavigation.priority: KeyNavigation.BeforeItem

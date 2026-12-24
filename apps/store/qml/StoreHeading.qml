@@ -6,7 +6,7 @@ Text {
     width: parent ? parent.width : 0
     topPadding: 30
     bottomPadding: 6
-    font.pixelSize: 10
+    font.pixelSize: Theme.scaled(12)
     font.letterSpacing: 2.4
     font.capitalization: Font.AllUppercase
     color: Theme.subtleTextColor

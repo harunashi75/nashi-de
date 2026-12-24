@@ -64,7 +64,7 @@ NWindow {
         contentItem: Text {
             text: qsTr("Rétablissement de l’affichage précédent dans %1 s.").arg(window.screenController?.secondsLeft ?? 0)
             color: Theme.textColor
-            font.pixelSize: 14
+            font.pixelSize: Theme.scaled(14)
             wrapMode: Text.WordWrap
         }
 
@@ -151,6 +151,16 @@ NWindow {
 
         anchors.fill: parent
 
+        // Une page vient de s'ouvrir : Tab entre dedans, pas dans la barre de
+        // la fenêtre
+        Keys.onTabPressed: event => {
+            const first = window.activeFocusItem === contentLayout && pageLoader.item
+                ? pageLoader.item.nextItemInFocusChain(true) : null
+            event.accepted = first !== null
+            if (first)
+                first.forceActiveFocus(Qt.TabFocusReason)
+        }
+
         Flickable {
             id: flick
 
@@ -179,7 +189,7 @@ NWindow {
                     opacity: text !== "" ? 1 : 0
                     focus: window.page === "home"
                     color: Theme.accentColor
-                    font.pixelSize: Theme.fontSmall + 1
+                    font.pixelSize: Theme.fontSmall
                     Accessible.name: qsTr("Rechercher un réglage")
 
                     onTextChanged: flick.contentY = 0
@@ -275,7 +285,8 @@ NWindow {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: entry.modelData.title
                                 color: Theme.textColor
-                                font.pixelSize: 17
+                                font.pixelSize: Theme.scaled(17)
+                                font.underline: entry.activeFocus
                             }
                             Text {
                                 anchors.right: parent.right

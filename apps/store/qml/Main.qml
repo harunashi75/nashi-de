@@ -255,21 +255,17 @@ NWindow {
 
                     textFormat: Text.PlainText
                     text: qsTr("Store")
-                    color: !window.sheetShown ? Theme.textColor : homeHover.hovered ? Theme.mutedTextColor : Theme.subtleTextColor
-                    font.pixelSize: 30
+                    color: !window.sheetShown ? Theme.textColor : homePress.lit ? Theme.mutedTextColor : Theme.subtleTextColor
+                    font.pixelSize: Theme.scaled(30)
                     font.weight: Font.Light
 
                     Behavior on color {
                         ColorAnimation { duration: Theme.motionNormal }
                     }
-                    HoverHandler {
-                        id: homeHover
+                    NPress {
+                        id: homePress
                         enabled: window.sheetShown
-                        cursorShape: Qt.PointingHandCursor
-                    }
-                    TapHandler {
-                        enabled: window.sheetShown
-                        onTapped: window.sheetId = ""
+                        onClicked: window.sheetId = ""
                     }
                 }
                 Text {
@@ -277,7 +273,7 @@ NWindow {
                     anchors.baseline: home.baseline
                     text: "  ›  "
                     color: Theme.subtleTextColor
-                    font.pixelSize: 18
+                    font.pixelSize: Theme.scaled(18)
                 }
                 Text {
                     visible: window.sheetShown
@@ -285,7 +281,7 @@ NWindow {
                     textFormat: Text.PlainText
                     text: window.sheet.name ?? ""
                     color: Theme.textColor
-                    font.pixelSize: 30
+                    font.pixelSize: Theme.scaled(30)
                     font.weight: Font.Light
                 }
             }
@@ -312,14 +308,15 @@ NWindow {
                         readonly property bool current: !window.sheetShown && window.page === modelData.id
 
                         padding: 0
-                        focusPolicy: Qt.NoFocus
+                        focusPolicy: Qt.TabFocus
                         Accessible.name: modelData.label
                         onClicked: window.go(modelData.id)
 
                         contentItem: Text {
                             text: tab.modelData.label
-                            color: tab.current || tab.hovered ? Theme.textColor : Theme.mutedTextColor
-                            font.pixelSize: Theme.fontBody + 1
+                            color: tab.current || tab.hovered || tab.visualFocus ? Theme.textColor : Theme.mutedTextColor
+                            font.pixelSize: Theme.scaled(15)
+                            font.underline: tab.visualFocus
                         }
                         background: Rectangle {
                             y: parent.height + 3
@@ -422,7 +419,7 @@ NWindow {
                             topPadding: 14
                             text: qsTr("et bien d’autres · tape un nom pour les trouver")
                             color: Theme.subtleTextColor
-                            font.pixelSize: Theme.fontSmall + 1
+                            font.pixelSize: Theme.fontSmall
                         }
                         Item { width: 1; height: 24 }
                     }
@@ -470,15 +467,12 @@ NWindow {
                 Text {
                     visible: window.newsApp !== ""
                     text: qsTr("ouvre")
-                    color: openHover.hovered ? Theme.textColor : Theme.mutedTextColor
+                    color: openPress.lit ? Theme.textColor : Theme.mutedTextColor
                     font.pixelSize: Theme.fontBody
 
-                    HoverHandler {
-                        id: openHover
-                        cursorShape: Qt.PointingHandCursor
-                    }
-                    TapHandler {
-                        onTapped: {
+                    NPress {
+                        id: openPress
+                        onClicked: {
                             window.store.launch(window.newsApp)
                             window.news = ""
                         }

@@ -53,14 +53,14 @@ NDialog {
                     textFormat: Text.PlainText
                     text: dialog.user.userName ?? ""
                     color: Theme.textColor
-                    font.pixelSize: 14
+                    font.pixelSize: Theme.scaled(14)
                     font.weight: Font.DemiBold
                     elide: Text.ElideRight
                 }
                 Text {
                     text: dialog.user.admin ? qsTr("Administrateur") : qsTr("Utilisateur standard")
                     color: Theme.mutedTextColor
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.scaled(13)
                 }
             }
         }
@@ -96,7 +96,7 @@ NDialog {
                 Layout.fillWidth: true
                 text: qsTr(qsTr("Administrateur"))
                 color: Theme.textColor
-                font.pixelSize: 13
+                font.pixelSize: Theme.scaled(13)
             }
             NSwitch {
                 Accessible.name: qsTr(qsTr("Administrateur"))
@@ -114,7 +114,7 @@ NDialog {
                 Layout.fillWidth: true
                 text: qsTr("Mot de passe")
                 color: Theme.textColor
-                font.pixelSize: 13
+                font.pixelSize: Theme.scaled(13)
             }
             NButton {
                 text: qsTr("Changer…")
@@ -131,7 +131,7 @@ NDialog {
             visible: dialog.confirmDelete
             text: qsTr("Supprimer le compte « %1 » ? Cette personne ne pourra plus se connecter.").arg(dialog.user.userName ?? "")
             color: Theme.textColor
-            font.pixelSize: 13
+            font.pixelSize: Theme.scaled(13)
             wrapMode: Text.WordWrap
         }
 
@@ -146,13 +146,13 @@ NDialog {
                 Text {
                     text: qsTr("Supprimer aussi ses fichiers")
                     color: Theme.textColor
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.scaled(13)
                 }
                 Text {
                     Layout.fillWidth: true
                     text: qsTr("Son dossier personnel sera effacé définitivement.")
                     color: Theme.mutedTextColor
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.scaled(13)
                     wrapMode: Text.WordWrap
                 }
             }

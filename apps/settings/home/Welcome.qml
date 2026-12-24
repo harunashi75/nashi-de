@@ -71,7 +71,15 @@ Window {
 
     Behavior on color { ColorAnimation { duration: 800 } }
 
+    // Le choix qui avait le clavier a disparu avec son étape
+    onStepChanged: Qt.callLater(() => {
+        if (!activeFocusItem || activeFocusItem === contentItem)
+            stage.forceActiveFocus()
+    })
+
     Item {
+        id: stage
+
         anchors.fill: parent
         focus: true
         Keys.onPressed: event => {
@@ -137,7 +145,7 @@ Window {
                 wrapMode: Text.WordWrap
                 text: window.steps[window.step].say
                 color: window.ink
-                font { family: "Ubuntu"; weight: Font.Light; pixelSize: 30 }
+                font { family: "Ubuntu"; weight: Font.Light; pixelSize: Theme.scaled(30) }
                 Accessible.role: Accessible.Heading
                 Accessible.name: text
             }
@@ -149,7 +157,7 @@ Window {
                 wrapMode: Text.WordWrap
                 text: window.steps[window.step].more
                 color: window.soft
-                font { family: "Ubuntu"; pixelSize: 16 }
+                font { family: "Ubuntu"; pixelSize: Theme.scaled(16) }
             }
 
             Item { width: 1; height: 30 }
@@ -174,13 +182,9 @@ Window {
                         readonly property bool selected: ThemeManager.mode === modelData.mode
 
                         text: modelData.text
-                        color: selected || choiceMouse.containsMouse ? window.ink : window.soft
+                        color: selected || choicePress.lit ? window.ink : window.soft
                         bottomPadding: 2
-                        font { family: "Ubuntu"; pixelSize: 16 }
-                        Accessible.role: Accessible.RadioButton
-                        Accessible.name: text
-                        Accessible.checked: selected
-                        Accessible.onPressAction: choiceMouse.clicked(null)
+                        font { family: "Ubuntu"; pixelSize: Theme.scaled(16) }
 
                         Rectangle {
                             anchors.bottom: parent.bottom
@@ -190,12 +194,10 @@ Window {
                             visible: choice.selected
                         }
 
-                        MouseArea {
-                            id: choiceMouse
-                            anchors.fill: parent
-                            anchors.margins: -6
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
+                        NPress {
+                            id: choicePress
+                            role: Accessible.RadioButton
+                            checked: choice.selected
                             onClicked: {
                                 if (choice.modelData.mode === "dark")
                                     ThemeManager.setDarkMode()
@@ -223,9 +225,6 @@ Window {
                         anchors.verticalCenter: parent.verticalCenter
                         width: 13
                         height: 13
-                        Accessible.role: Accessible.RadioButton
-                        Accessible.name: Theme.accentNames[modelData]
-                        Accessible.checked: selected
 
                         Rectangle {
                             anchors.centerIn: parent
@@ -242,10 +241,11 @@ Window {
                             radius: 6.5
                             color: Theme.accents[swatch.modelData]
                         }
-                        MouseArea {
-                            anchors.fill: parent
-                            anchors.margins: -6
-                            cursorShape: Qt.PointingHandCursor
+                        NPress {
+                            name: Theme.accentNames[swatch.modelData]
+                            role: Accessible.RadioButton
+                            checked: swatch.selected
+                            reach: 7
                             onClicked: {
                                 ThemeManager.palette = swatch.modelData
                                 window.smile()
@@ -267,7 +267,7 @@ Window {
                         required property string modelData
                         text: qsTr("« %1 »").arg(modelData)
                         color: window.soft
-                        font { family: "Ubuntu"; pixelSize: 16 }
+                        font { family: "Ubuntu"; pixelSize: Theme.scaled(16) }
                     }
                 }
             }
@@ -290,18 +290,12 @@ Window {
                     required property var modelData
 
                     text: modelData.text
-                    color: modelData.id === "next" || actionMouse.containsMouse ? window.ink : window.soft
-                    font { family: "Ubuntu"; pixelSize: 16 }
-                    Accessible.role: Accessible.Button
-                    Accessible.name: text
-                    Accessible.onPressAction: actionMouse.clicked(null)
+                    color: modelData.id === "next" || actionPress.lit ? window.ink : window.soft
+                    font { family: "Ubuntu"; pixelSize: Theme.scaled(16) }
 
-                    MouseArea {
-                        id: actionMouse
-                        anchors.fill: parent
-                        anchors.margins: -8
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
+                    NPress {
+                        id: actionPress
+                        reach: 8
                         onClicked: {
                             if (action.modelData.id === "next")
                                 window.next()

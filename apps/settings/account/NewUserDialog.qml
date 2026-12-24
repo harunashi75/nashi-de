@@ -76,7 +76,7 @@ NDialog {
                 : dialog.userNameProblem !== "" ? dialog.userNameProblem
                 : qsTr("Le dossier personnel sera %1.").arg("/home/" + userName.text)
             color: dialog.taken || dialog.userNameProblem !== "" ? Theme.dangerColor : Theme.mutedTextColor
-            font.pixelSize: 12
+            font.pixelSize: Theme.scaled(13)
             wrapMode: Text.WordWrap
         }
 
@@ -109,7 +109,7 @@ NDialog {
             visible: !dialog.matches && confirm.text !== ""
             text: qsTr("Les deux mots de passe sont différents.")
             color: Theme.dangerColor
-            font.pixelSize: 12
+            font.pixelSize: Theme.scaled(13)
         }
 
         RowLayout {
@@ -123,13 +123,13 @@ NDialog {
                 Text {
                     text: qsTr("Administrateur")
                     color: Theme.textColor
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.scaled(13)
                 }
                 Text {
                     Layout.fillWidth: true
                     text: qsTr("Peut installer des logiciels et gérer les autres comptes.")
                     color: Theme.mutedTextColor
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.scaled(13)
                     wrapMode: Text.WordWrap
                 }
             }

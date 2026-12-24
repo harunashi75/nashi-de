@@ -17,7 +17,7 @@ ColumnLayout {
         Layout.alignment: Qt.AlignHCenter
         text: qsTr("tes fichiers (/home)")
         color: Theme.subtleTextColor
-        font.pixelSize: 13
+        font.pixelSize: Theme.scaled(13)
     }
     PlaceChoice {
         chosen: !page.choices.selectedHome
@@ -47,7 +47,7 @@ ColumnLayout {
             ? qsTr("Ton dossier y est repris s’il porte le même nom de compte. Ce /home-là n’est pas chiffré.")
             : qsTr("Ton dossier y est repris s’il porte le même nom de compte.")
         color: Theme.subtleTextColor
-        font.pixelSize: 12
+        font.pixelSize: Theme.scaled(13)
     }
 
     // Légère : sans les morceaux de Plasma que Nashi peut remplacer
@@ -59,7 +59,7 @@ ColumnLayout {
         Text {
             text: qsTr("version légère")
             color: Theme.mutedTextColor
-            font.pixelSize: 14
+            font.pixelSize: Theme.scaled(14)
         }
         NSwitch {
             checked: page.choices.light
@@ -77,7 +77,7 @@ ColumnLayout {
         wrapMode: Text.WordWrap
         text: qsTr("Sans Plasma : je gère moi-même l’écran et la veille. Le partage d’écran (appels, OBS) n’y est pas.")
         color: Theme.subtleTextColor
-        font.pixelSize: 12
+        font.pixelSize: Theme.scaled(13)
     }
 
     NButton {

@@ -1527,22 +1527,22 @@
         <translation>open a terminal here</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="906"/>
+        <location filename="../qml/Main.qml" line="911"/>
         <source>« %1 »  · Échap pour tout revoir</source>
         <translation>“%1”  · Esc to see everything</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1056"/>
+        <location filename="../qml/Main.qml" line="1061"/>
         <source>Rien ici. Airi peut chercher partout : « trouve %1 ».</source>
         <translation>Nothing here. Airi can look everywhere: “find %1”.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1057"/>
+        <location filename="../qml/Main.qml" line="1062"/>
         <source>Vide.</source>
         <translation>Empty.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1119"/>
+        <location filename="../qml/Main.qml" line="1124"/>
         <source>Impossible d’ouvrir « %1 ».</source>
         <translation>Cannot open “%1”.</translation>
     </message>

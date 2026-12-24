@@ -106,7 +106,7 @@ Window {
                 textFormat: Text.PlainText
                 wrapMode: Text.Wrap
                 color: Theme.textColor
-                font.pixelSize: 19
+                font.pixelSize: Theme.scaled(19)
                 font.weight: Font.DemiBold
             }
 
@@ -116,7 +116,7 @@ Window {
                 textFormat: Text.PlainText
                 wrapMode: Text.Wrap
                 color: Theme.textColor
-                font.pixelSize: Theme.fontBody + 2
+                font.pixelSize: Theme.scaled(16)
             }
 
             Text {

@@ -46,7 +46,7 @@ Item {
             text: choice.title
             color: !choice.available ? Theme.subtleTextColor
                 : choice.lit ? Theme.textColor : Theme.mutedTextColor
-            font.pixelSize: 14
+            font.pixelSize: Theme.scaled(14)
             font.underline: choice.activeFocus
         }
         Text {
@@ -54,7 +54,7 @@ Item {
             textFormat: Text.PlainText
             text: choice.note
             color: Theme.subtleTextColor
-            font.pixelSize: 12
+            font.pixelSize: Theme.scaled(13)
         }
     }
 

@@ -76,6 +76,7 @@ Item {
                 readonly property bool heading: modelData.heading === true
                 readonly property bool hold: modelData.hold === true
                 property real held: 0
+                activeFocusOnTab: menu.open && !heading
 
                 anchors.right: menu.alignRight ? parent.right : undefined
                 implicitWidth: entryText.implicitWidth
@@ -89,12 +90,37 @@ Item {
                     anchors.bottom: parent.bottom
                     text: entry.modelData.text
                     color: entry.heading ? menu.faint
-                         : entry.modelData.selected === true || entryMouse.containsMouse ? menu.ink : menu.soft
-                    font { family: menu.fontFamily; pixelSize: menu.textSize * 1.08 }
+                         : entry.modelData.selected === true || entryMouse.containsMouse || entry.activeFocus ? menu.ink : menu.soft
+                    font { family: menu.fontFamily; pixelSize: menu.textSize * 1.08; underline: entry.activeFocus && entry.held === 0 }
                     Accessible.role: entry.heading ? Accessible.StaticText : Accessible.MenuItem
                     Accessible.name: text
                     Accessible.onPressAction: if (!entry.heading) menu.chosen(entry.modelData.id)
                 }
+
+                Keys.onPressed: event => {
+                    if (![Qt.Key_Space, Qt.Key_Return, Qt.Key_Enter].includes(event.key))
+                        return
+                    event.accepted = true
+                    if (event.isAutoRepeat)
+                        return
+                    if (entry.hold) {
+                        holding.restart()
+                        return
+                    }
+                    // Choisir peut redessiner la liste : le mot du coin garde
+                    // le clavier
+                    const id = entry.modelData.id
+                    button.forceActiveFocus(Qt.TabFocusReason)
+                    menu.chosen(id)
+                }
+                Keys.onReleased: event => {
+                    if (entry.hold && !event.isAutoRepeat
+                            && [Qt.Key_Space, Qt.Key_Return, Qt.Key_Enter].includes(event.key)) {
+                        holding.stop()
+                        entry.held = 0
+                    }
+                }
+                onActiveFocusChanged: if (!activeFocus && holding.running) { holding.stop(); entry.held = 0 }
 
                 // Maintenir pour confirmer
                 Rectangle {

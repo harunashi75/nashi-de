@@ -87,58 +87,84 @@
         <translation>A calmer, more readable desktop with less motion.</translation>
     </message>
     <message>
+        <location filename="../appearance/AccessibilityPage.qml" line="19"/>
+        <location filename="../appearance/AccessibilityPage.qml" line="24"/>
+        <source>Taille du texte</source>
+        <translation>Text size</translation>
+    </message>
+    <message>
         <location filename="../appearance/AccessibilityPage.qml" line="20"/>
+        <source>Dans le bureau et toutes les applications Nashi.</source>
+        <translation>In the desktop and every Nashi app.</translation>
+    </message>
+    <message>
+        <location filename="../appearance/AccessibilityPage.qml" line="26"/>
+        <source>Normale</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <location filename="../appearance/AccessibilityPage.qml" line="27"/>
+        <source>Grande</source>
+        <translation>Large</translation>
+    </message>
+    <message>
+        <location filename="../appearance/AccessibilityPage.qml" line="28"/>
+        <source>Très grande</source>
+        <translation>Very large</translation>
+    </message>
+    <message>
+        <location filename="../appearance/AccessibilityPage.qml" line="38"/>
         <source>Les fenêtres deviennent opaques : le texte se lit mieux sur un fond chargé.</source>
         <translation>Windows become opaque: text reads better on a busy background.</translation>
     </message>
     <message>
-        <location filename="../appearance/AccessibilityPage.qml" line="43"/>
+        <location filename="../appearance/AccessibilityPage.qml" line="61"/>
         <source>Contraste renforcé</source>
         <translation>Increased contrast</translation>
     </message>
     <message>
-        <location filename="../appearance/AccessibilityPage.qml" line="44"/>
+        <location filename="../appearance/AccessibilityPage.qml" line="62"/>
         <source>Des traits et des textes secondaires plus marqués.</source>
         <translation>Stronger lines and secondary text.</translation>
     </message>
     <message>
-        <location filename="../appearance/AccessibilityPage.qml" line="55"/>
-        <location filename="../appearance/AccessibilityPage.qml" line="60"/>
+        <location filename="../appearance/AccessibilityPage.qml" line="73"/>
+        <location filename="../appearance/AccessibilityPage.qml" line="78"/>
         <source>Temps d’affichage</source>
         <translation>Display time</translation>
     </message>
     <message>
-        <location filename="../appearance/AccessibilityPage.qml" line="56"/>
+        <location filename="../appearance/AccessibilityPage.qml" line="74"/>
         <source>Combien de temps restent les contrôles et les réponses qui s’effacent seuls.</source>
         <translation>How long controls and replies that fade on their own stay on screen.</translation>
     </message>
     <message>
-        <location filename="../appearance/AccessibilityPage.qml" line="62"/>
+        <location filename="../appearance/AccessibilityPage.qml" line="80"/>
         <source>Normal</source>
         <translation>Normal</translation>
     </message>
     <message>
-        <location filename="../appearance/AccessibilityPage.qml" line="63"/>
+        <location filename="../appearance/AccessibilityPage.qml" line="81"/>
         <source>Long</source>
         <translation>Long</translation>
     </message>
     <message>
-        <location filename="../appearance/AccessibilityPage.qml" line="64"/>
+        <location filename="../appearance/AccessibilityPage.qml" line="82"/>
         <source>Très long</source>
         <translation>Very long</translation>
     </message>
     <message>
-        <location filename="../appearance/AccessibilityPage.qml" line="19"/>
+        <location filename="../appearance/AccessibilityPage.qml" line="37"/>
         <source>Réduire la transparence</source>
         <translation>Reduce transparency</translation>
     </message>
     <message>
-        <location filename="../appearance/AccessibilityPage.qml" line="31"/>
+        <location filename="../appearance/AccessibilityPage.qml" line="49"/>
         <source>Réduire les animations</source>
         <translation>Reduce animations</translation>
     </message>
     <message>
-        <location filename="../appearance/AccessibilityPage.qml" line="32"/>
+        <location filename="../appearance/AccessibilityPage.qml" line="50"/>
         <source>Supprime les fondus, glissements et rebonds du bureau et des apps.</source>
         <translation>Removes fades, slides and bounces from the desktop and apps.</translation>
     </message>
@@ -161,111 +187,110 @@
         <translation>The accounts service (AccountsService) is not responding: only locking is available.</translation>
     </message>
     <message>
-        <location filename="../account/AccountPage.qml" line="68"/>
-        <location filename="../account/AccountPage.qml" line="101"/>
+        <location filename="../account/AccountPage.qml" line="100"/>
         <source>Changer la photo</source>
         <translation>Change picture</translation>
     </message>
     <message>
-        <location filename="../account/AccountPage.qml" line="90"/>
-        <location filename="../account/AccountPage.qml" line="180"/>
+        <location filename="../account/AccountPage.qml" line="88"/>
+        <location filename="../account/AccountPage.qml" line="179"/>
         <source>Administrateur</source>
         <translation>Administrator</translation>
     </message>
     <message>
-        <location filename="../account/AccountPage.qml" line="90"/>
-        <location filename="../account/AccountPage.qml" line="180"/>
+        <location filename="../account/AccountPage.qml" line="88"/>
+        <location filename="../account/AccountPage.qml" line="179"/>
         <source>Utilisateur standard</source>
         <translation>Standard user</translation>
     </message>
     <message>
-        <location filename="../account/AccountPage.qml" line="97"/>
+        <location filename="../account/AccountPage.qml" line="95"/>
         <source>change la photo</source>
         <translation>change the photo</translation>
     </message>
     <message>
-        <location filename="../account/AccountPage.qml" line="111"/>
+        <location filename="../account/AccountPage.qml" line="110"/>
         <source>Votre compte</source>
         <translation>Your account</translation>
     </message>
     <message>
-        <location filename="../account/AccountPage.qml" line="117"/>
-        <location filename="../account/AccountPage.qml" line="127"/>
+        <location filename="../account/AccountPage.qml" line="116"/>
+        <location filename="../account/AccountPage.qml" line="126"/>
         <source>Nom complet</source>
         <translation>Full name</translation>
     </message>
     <message>
-        <location filename="../account/AccountPage.qml" line="118"/>
+        <location filename="../account/AccountPage.qml" line="117"/>
         <source>Affiché à la connexion et sur l’écran de verrouillage.</source>
         <translation>Shown at login and on the lock screen.</translation>
     </message>
     <message>
-        <location filename="../account/AccountPage.qml" line="138"/>
+        <location filename="../account/AccountPage.qml" line="137"/>
         <source>Mot de passe</source>
         <translation>Password</translation>
     </message>
     <message>
-        <location filename="../account/AccountPage.qml" line="139"/>
+        <location filename="../account/AccountPage.qml" line="138"/>
         <source>Le mot de passe d’un administrateur sera demandé.</source>
         <translation>An administrator password will be required.</translation>
     </message>
     <message>
-        <location filename="../account/AccountPage.qml" line="142"/>
+        <location filename="../account/AccountPage.qml" line="141"/>
         <source>Changer…</source>
         <translation>Change…</translation>
     </message>
     <message>
-        <location filename="../account/AccountPage.qml" line="148"/>
+        <location filename="../account/AccountPage.qml" line="147"/>
         <source>Verrouiller la session</source>
         <translation>Lock session</translation>
     </message>
     <message>
-        <location filename="../account/AccountPage.qml" line="149"/>
+        <location filename="../account/AccountPage.qml" line="148"/>
         <source>Revenir à l’écran de verrouillage.</source>
         <translation>Go back to the lock screen.</translation>
     </message>
     <message>
-        <location filename="../account/AccountPage.qml" line="153"/>
+        <location filename="../account/AccountPage.qml" line="152"/>
         <source>Verrouiller</source>
         <translation>Lock</translation>
     </message>
     <message>
-        <location filename="../account/AccountPage.qml" line="162"/>
+        <location filename="../account/AccountPage.qml" line="161"/>
         <source>Autres comptes</source>
         <translation>Other accounts</translation>
     </message>
     <message>
-        <location filename="../account/AccountPage.qml" line="181"/>
+        <location filename="../account/AccountPage.qml" line="180"/>
         <source> · désactivé</source>
         <translation> · disabled</translation>
     </message>
     <message>
-        <location filename="../account/AccountPage.qml" line="190"/>
+        <location filename="../account/AccountPage.qml" line="189"/>
         <source>Gérer</source>
         <translation>Manage</translation>
     </message>
     <message>
-        <location filename="../account/AccountPage.qml" line="198"/>
+        <location filename="../account/AccountPage.qml" line="197"/>
         <source>Ajouter un compte</source>
         <translation>Add an account</translation>
     </message>
     <message>
-        <location filename="../account/AccountPage.qml" line="198"/>
+        <location filename="../account/AccountPage.qml" line="197"/>
         <source>Aucun autre compte</source>
         <translation>No other accounts</translation>
     </message>
     <message>
-        <location filename="../account/AccountPage.qml" line="199"/>
+        <location filename="../account/AccountPage.qml" line="198"/>
         <source>Chaque personne retrouve ses fichiers et ses réglages.</source>
         <translation>Each person gets their own files and settings.</translation>
     </message>
     <message>
-        <location filename="../account/AccountPage.qml" line="203"/>
+        <location filename="../account/AccountPage.qml" line="202"/>
         <source>Ajouter…</source>
         <translation>Add…</translation>
     </message>
     <message>
-        <location filename="../account/AccountPage.qml" line="213"/>
+        <location filename="../account/AccountPage.qml" line="212"/>
         <source>Choisir une photo</source>
         <translation>Choose a picture</translation>
     </message>
@@ -2492,28 +2517,28 @@
         <translation>Version, system information</translation>
     </message>
     <message>
-        <location filename="../home/Main.qml" line="183"/>
+        <location filename="../home/Main.qml" line="193"/>
         <source>Rechercher un réglage</source>
         <translation>Search a setting</translation>
     </message>
     <message>
-        <location filename="../home/Main.qml" line="219"/>
+        <location filename="../home/Main.qml" line="229"/>
         <source>Rien ne correspond à « %1 ».</source>
         <translation>Nothing matches “%1”.</translation>
     </message>
     <message>
-        <location filename="../home/Main.qml" line="220"/>
+        <location filename="../home/Main.qml" line="230"/>
         <source>Entrée ouvre le premier ; Échap remet tout.</source>
         <translation>Enter opens the first; Escape shows everything again.</translation>
     </message>
     <message>
-        <location filename="../home/Main.qml" line="221"/>
+        <location filename="../home/Main.qml" line="231"/>
         <source>Tape pour chercher. Nashi DE %1.</source>
         <translation>Type to search. Nashi DE %1.</translation>
     </message>
     <message>
         <location filename="../home/Main.qml" line="13"/>
-        <location filename="../home/Main.qml" line="218"/>
+        <location filename="../home/Main.qml" line="228"/>
         <source>Réglages</source>
         <translation>Settings</translation>
     </message>
@@ -2925,27 +2950,27 @@
         <translation>Open</translation>
     </message>
     <message>
-        <location filename="../network/NetworkPage.qml" line="219"/>
+        <location filename="../network/NetworkPage.qml" line="218"/>
         <source>Oublier</source>
         <translation>Forget</translation>
     </message>
     <message>
-        <location filename="../network/NetworkPage.qml" line="227"/>
+        <location filename="../network/NetworkPage.qml" line="226"/>
         <source>Déconnecter</source>
         <translation>Disconnect</translation>
     </message>
     <message>
-        <location filename="../network/NetworkPage.qml" line="227"/>
+        <location filename="../network/NetworkPage.qml" line="226"/>
         <source>Se connecter</source>
         <translation>Connect</translation>
     </message>
     <message>
-        <location filename="../network/NetworkPage.qml" line="274"/>
+        <location filename="../network/NetworkPage.qml" line="273"/>
         <source>Mot de passe de « %1 »</source>
         <translation>Password for “%1”</translation>
     </message>
     <message>
-        <location filename="../network/NetworkPage.qml" line="282"/>
+        <location filename="../network/NetworkPage.qml" line="281"/>
         <source>Rejoindre</source>
         <translation>Join</translation>
     </message>
@@ -3089,7 +3114,7 @@
         <translation>Settings</translation>
     </message>
     <message>
-        <location filename="../common/PageHeader.qml" line="35"/>
+        <location filename="../common/PageHeader.qml" line="38"/>
         <source>Tous les réglages</source>
         <translation>All settings</translation>
     </message>
@@ -4763,17 +4788,17 @@ Sent by Nashi Settings</translation>
         <translation>I’m the little light in the line. I warm up when something is waiting for you.</translation>
     </message>
     <message>
-        <location filename="../home/Welcome.qml" line="165"/>
+        <location filename="../home/Welcome.qml" line="173"/>
         <source>nuit</source>
         <translation>night</translation>
     </message>
     <message>
-        <location filename="../home/Welcome.qml" line="166"/>
+        <location filename="../home/Welcome.qml" line="174"/>
         <source>jour</source>
         <translation>day</translation>
     </message>
     <message>
-        <location filename="../home/Welcome.qml" line="167"/>
+        <location filename="../home/Welcome.qml" line="175"/>
         <source>selon l’heure</source>
         <translation>by the hour</translation>
     </message>

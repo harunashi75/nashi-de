@@ -149,7 +149,7 @@ Item {
             elide: Text.ElideMiddle
             text: row.name
             color: Theme.textColor
-            font.pixelSize: row.place ? 17 : Theme.fontBody + 1
+            font.pixelSize: Theme.scaled(row.place ? 17 : 15)
             font.weight: row.place ? Font.Light : Font.Normal
 
             HoverHandler { cursorShape: Qt.PointingHandCursor }
@@ -178,7 +178,7 @@ Item {
             textFormat: Text.PlainText
             text: row.info
             color: Theme.mutedTextColor
-            font.pixelSize: Theme.fontSmall + 1
+            font.pixelSize: Theme.fontSmall
         }
 
         Row {
@@ -205,7 +205,7 @@ Item {
                     contentItem: Text {
                         text: word.modelData
                         color: word.hovered ? Theme.textColor : Theme.mutedTextColor
-                        font.pixelSize: Theme.fontSmall + 1
+                        font.pixelSize: Theme.fontSmall
 
                         Behavior on color {
                             ColorAnimation { duration: Theme.motionFast }

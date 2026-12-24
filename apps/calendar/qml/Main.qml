@@ -180,14 +180,12 @@ NWindow {
 
         signal clicked()
         property bool on: false
+        property string name: text
 
-        color: on || wordHover.hovered ? Theme.textColor : Theme.subtleTextColor
-        font.pixelSize: Theme.fontSmall + 1
-        Accessible.role: Accessible.Button
-        Accessible.name: text
+        color: on || wordPress.lit ? Theme.textColor : Theme.subtleTextColor
+        font.pixelSize: Theme.fontSmall
 
-        HoverHandler { id: wordHover; cursorShape: Qt.PointingHandCursor }
-        TapHandler { onTapped: word.clicked() }
+        NPress { id: wordPress; name: word.name; onClicked: word.clicked() }
 
         Rectangle {
             anchors { left: parent.left; right: parent.right; top: parent.bottom; topMargin: 3 }
@@ -219,20 +217,20 @@ NWindow {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 color: Theme.textColor
-                font.pixelSize: window.compactWindow ? 24 : 30
+                font.pixelSize: Theme.scaled(window.compactWindow ? 24 : 30)
                 font.weight: Font.Light
                 text: window.capital(window.view === "week"
                     ? window.format(window.gridStart, qsTr("d MMM")) + " – "
                         + window.format(window.addDays(window.gridStart, 6), qsTr("d MMM yyyy"))
                     : window.format(window.chosen, qsTr("MMMM yyyy")))
             }
-            Word { text: "‹"; font.pixelSize: 20; Accessible.name: qsTr("Précédent"); onClicked: window.move(-1) }
+            Word { text: "‹"; font.pixelSize: Theme.scaled(20); name: qsTr("Précédent"); onClicked: window.move(-1) }
             Word {
                 text: qsTr("aujourd’hui")
                 visible: window.key(window.chosen) !== window.key(window.today)
                 onClicked: window.goToday()
             }
-            Word { text: "›"; font.pixelSize: 20; Accessible.name: qsTr("Suivant"); onClicked: window.move(1) }
+            Word { text: "›"; font.pixelSize: Theme.scaled(20); name: qsTr("Suivant"); onClicked: window.move(1) }
         }
 
         // Une phrase, puis les vues en mots
@@ -325,7 +323,7 @@ NWindow {
                             readonly property bool isToday: window.key(day) === window.key(window.today)
                             readonly property bool outside: window.view === "month" && day.getMonth() !== window.chosen.getMonth()
                             // Autant de lignes que la hauteur le permet
-                            readonly property int room: Math.max(0, Math.floor((height - 32) / 17))
+                            readonly property int room: Math.max(0, Math.floor((height - 32) / Theme.scaled(17)))
                             readonly property int shown: events.length <= room ? events.length
                                 : Math.max(0, room - 1)
 
@@ -370,7 +368,7 @@ NWindow {
                                 text: cell.day.getDate()
                                 color: cell.isToday ? Theme.accentColor
                                     : cell.outside ? Theme.subtleTextColor : Theme.textColor
-                                font.pixelSize: 15
+                                font.pixelSize: Theme.scaled(15)
                                 font.weight: cell.isToday ? Font.Medium : Font.Light
                             }
 
@@ -404,7 +402,7 @@ NWindow {
                                         required property var modelData
 
                                         width: lines.width
-                                        height: 16
+                                        height: Theme.scaled(16)
 
                                         Rectangle {
                                             anchors.verticalCenter: parent.verticalCenter
@@ -420,7 +418,7 @@ NWindow {
                                             textFormat: Text.PlainText
                                             text: (line.modelData.time ? line.modelData.time + " " : "") + line.modelData.title
                                             color: lineHover.hovered ? Theme.textColor : Theme.mutedTextColor
-                                            font.pixelSize: 11
+                                            font.pixelSize: Theme.scaled(12)
                                             elide: Text.ElideRight
                                         }
                                         HoverHandler { id: lineHover; cursorShape: Qt.PointingHandCursor }
@@ -433,7 +431,7 @@ NWindow {
                                     leftPadding: 9
                                     text: qsTr("et %1 de plus").arg(cell.events.length - cell.shown)
                                     color: Theme.subtleTextColor
-                                    font.pixelSize: 10
+                                    font.pixelSize: Theme.scaled(12)
                                 }
                             }
                         }
@@ -467,7 +465,7 @@ NWindow {
                         bottomPadding: 4
                         text: window.capital(window.format(window.fromKey(group.modelData), qsTr("dddd d MMMM")))
                         color: window.key(window.today) === group.modelData ? Theme.accentColor : Theme.subtleTextColor
-                        font.pixelSize: Theme.fontSmall + 1
+                        font.pixelSize: Theme.fontSmall
                     }
 
                     Repeater {
@@ -487,7 +485,7 @@ NWindow {
                     visible: agenda.count === 0
                     text: qsTr("Rien ce mois-ci.")
                     color: Theme.mutedTextColor
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.scaled(13)
                 }
             }
 
@@ -503,7 +501,7 @@ NWindow {
                     Layout.fillWidth: true
                     text: window.capital(window.format(window.chosen, qsTr("dddd d MMMM")))
                     color: Theme.textColor
-                    font.pixelSize: window.compactWindow ? 16 : 20
+                    font.pixelSize: Theme.scaled(window.compactWindow ? 16 : 20)
                     font.weight: Font.Light
                     wrapMode: Text.Wrap
                 }

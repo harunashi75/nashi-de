@@ -90,7 +90,7 @@ ColumnLayout {
         visible: page.enabledCount > 1
         text: qsTr("Glissez les écrans pour les disposer. Les flèches déplacent l’écran sélectionné.")
         color: Theme.mutedTextColor
-        font.pixelSize: 12
+        font.pixelSize: Theme.scaled(13)
         Layout.fillWidth: true
         wrapMode: Text.WordWrap
     }
@@ -120,7 +120,7 @@ ColumnLayout {
                 text: page.output.label ?? ""
                 elide: Text.ElideRight
                 color: Theme.textColor
-                font.pixelSize: 13
+                font.pixelSize: Theme.scaled(13)
             }
         }
 

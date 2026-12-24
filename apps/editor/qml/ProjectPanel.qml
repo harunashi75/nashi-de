@@ -33,6 +33,13 @@ Rectangle {
         return rows.filter(row => row.expanded).map(row => row.path)
     }
 
+    // Ctrl+Maj+E : le clavier passe du texte au panneau
+    function takeFocus() {
+        const first = root !== "" ? tree.itemAtIndex(Math.max(0, tree.currentIndex)) : openEntry
+        if (first)
+            first.forceActiveFocus(Qt.TabFocusReason)
+    }
+
     // Relit le disque en gardant les dossiers ouverts
     function refresh() {
         rows = root === "" ? [] : backend.tree(root, openFolders(), showHidden)
@@ -81,7 +88,7 @@ Rectangle {
                 Layout.preferredWidth: 8
                 text: entry.chevron
                 color: Theme.subtleTextColor
-                font.pixelSize: 10
+                font.pixelSize: Theme.scaled(12)
             }
             Text {
                 Layout.fillWidth: true
@@ -89,14 +96,14 @@ Rectangle {
                 text: entry.label
                 elide: Text.ElideRight
                 color: entry.current || entry.hovered ? Theme.textColor : Theme.mutedTextColor
-                font.pixelSize: 13
+                font.pixelSize: Theme.scaled(13)
                 Behavior on color { ColorAnimation { duration: Theme.motionFast } }
             }
             Text {
                 visible: entry.marked
                 text: "•"
                 color: Theme.mutedTextColor
-                font.pixelSize: 12
+                font.pixelSize: Theme.scaled(13)
             }
         }
 
@@ -104,7 +111,7 @@ Rectangle {
             radius: 6
             color: entry.current ? Theme.withAlpha(Theme.textColor, 0.045) : "transparent"
             border.width: entry.visualFocus ? 1 : 0
-            border.color: Theme.lineColor
+            border.color: Theme.trackColor
         }
     }
 
@@ -119,8 +126,8 @@ Rectangle {
             Layout.fillWidth: true
             Layout.leftMargin: 8
             spacing: 2
-            // Relire et fermer : seulement quand la souris est dans le panneau
-            property real actions: panelHover.hovered ? 1 : 0
+            // Relire et fermer : quand la souris ou le clavier est dans le panneau
+            property real actions: panelHover.hovered || Theme.within(Window.activeFocusItem, panel) ? 1 : 0
 
             Text {
                 Layout.fillWidth: true
@@ -143,11 +150,9 @@ Rectangle {
                 visible: panel.root !== ""
                 opacity: parent.actions
                 text: qsTr("relis")
-                color: relireMouse.containsMouse ? Theme.textColor : Theme.subtleTextColor
+                color: relirePress.lit ? Theme.textColor : Theme.subtleTextColor
                 font.pixelSize: Theme.fontSmall
-                Accessible.role: Accessible.Button
-                Accessible.name: qsTr("Relire le dossier")
-                MouseArea { id: relireMouse; anchors.fill: parent; anchors.margins: -5; hoverEnabled: true; onClicked: panel.refresh() }
+                NPress { id: relirePress; reach: 5; name: qsTr("Relire le dossier"); onClicked: panel.refresh() }
             }
             Text {
                 Layout.leftMargin: 12
@@ -155,15 +160,15 @@ Rectangle {
                 visible: panel.root !== ""
                 opacity: parent.actions
                 text: qsTr("ferme")
-                color: fermerMouse.containsMouse ? Theme.textColor : Theme.subtleTextColor
+                color: fermerPress.lit ? Theme.textColor : Theme.subtleTextColor
                 font.pixelSize: Theme.fontSmall
-                Accessible.role: Accessible.Button
-                Accessible.name: qsTr("Fermer le dossier")
-                MouseArea { id: fermerMouse; anchors.fill: parent; anchors.margins: -5; hoverEnabled: true; onClicked: panel.closeFolder() }
+                NPress { id: fermerPress; reach: 5; name: qsTr("Fermer le dossier"); onClicked: panel.closeFolder() }
             }
         }
 
         Entry {
+            id: openEntry
+
             Layout.fillWidth: true
             visible: panel.root === ""
             label: qsTr("ouvre un dossier…")

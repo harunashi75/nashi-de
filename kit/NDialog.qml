@@ -27,7 +27,7 @@ Dialog {
         textFormat: Text.PlainText
         text: dialog.title
         color: Theme.textColor
-        font.pixelSize: 18
+        font.pixelSize: Theme.scaled(18)
         font.weight: Font.Light
         elide: Text.ElideRight
         leftPadding: 24
@@ -68,7 +68,7 @@ Dialog {
             contentItem: Text {
                 text: choice.label
                 color: choice.primary || choice.hovered ? Theme.textColor : Theme.mutedTextColor
-                font.pixelSize: 14
+                font.pixelSize: Theme.scaled(14)
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
             }

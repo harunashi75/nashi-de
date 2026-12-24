@@ -28,6 +28,11 @@ Item {
         signalName: "closeRequested"
     }
 
+    SignalSpy {
+        id: left
+        signalName: "leaveRequested"
+    }
+
     TestCase {
         id: test
 
@@ -63,6 +68,17 @@ Item {
 
         function enter() {
             keyClick(Qt.Key_Return)
+        }
+
+        // Tab quitte la ligne vide, jamais une phrase commencée
+        function test_tab_leaves_empty_line() {
+            left.target = bar
+            left.clear()
+            keyClick(Qt.Key_Tab)
+            compare(left.count, 1)
+            write("volume")
+            keyClick(Qt.Key_Tab)
+            compare(left.count, 1)
         }
 
         // Descend jusqu'à la réponse « index », comme aux flèches

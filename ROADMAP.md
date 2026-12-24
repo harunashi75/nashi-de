@@ -88,7 +88,7 @@ raté reste ici, avec ce qui a été observé. **[D]** : décision à prendre av
   « va à la page 12 »…). À trancher : cela cache davantage, à l'inverse de la 0.4.0.
 - **R41 · M** Agenda CalDAV.
 - **R42 [D] · S** Les notes dans l'Atelier, ou à part.
-- **R43 [T] · M** Accessibilité avec Orca, et tout au clavier (après A26).
+- **R43 [T] · M** Accessibilité avec Orca, et tout au clavier.
 
 ## Airi
 

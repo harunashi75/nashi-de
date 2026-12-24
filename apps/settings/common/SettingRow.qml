@@ -67,7 +67,7 @@ Rectangle {
 
                 text: row.title
                 color: Theme.textColor
-                font.pixelSize: 15
+                font.pixelSize: Theme.scaled(15)
                 elide: Text.ElideRight
             }
 
@@ -77,7 +77,7 @@ Rectangle {
                 visible: text !== ""
                 text: row.description
                 color: Theme.subtleTextColor
-                font.pixelSize: 12
+                font.pixelSize: Theme.scaled(13)
                 wrapMode: Text.WordWrap
             }
         }

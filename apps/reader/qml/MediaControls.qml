@@ -71,7 +71,7 @@ Column {
             elide: Text.ElideRight
             text: controls.host.hasMedia ? controls.host.trackTitle : qsTr("Aucun média")
             color: controls.ink
-            font.pixelSize: Theme.fontBody + 2
+            font.pixelSize: Theme.scaled(16)
         }
 
         Text {
@@ -86,7 +86,7 @@ Column {
                 return words
             }
             color: controls.soft
-            font.pixelSize: Theme.fontSmall + 1
+            font.pixelSize: Theme.fontSmall
             font.features: ({ "tnum": 1 })
         }
     }

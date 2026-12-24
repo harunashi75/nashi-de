@@ -27,7 +27,7 @@ Flow {
                 anchors.baseline: crumbName.baseline
                 text: "  ›  "
                 color: Theme.subtleTextColor
-                font.pixelSize: 18
+                font.pixelSize: Theme.scaled(18)
             }
             Text {
                 id: crumbName
@@ -35,22 +35,18 @@ Flow {
                 textFormat: Text.PlainText
                 text: crumb.modelData.name
                 color: crumb.last ? Theme.textColor
-                    : crumbHover.hovered ? Theme.mutedTextColor : Theme.subtleTextColor
-                font.pixelSize: 30
+                    : crumbPress.lit ? Theme.mutedTextColor : Theme.subtleTextColor
+                font.pixelSize: Theme.scaled(30)
                 font.weight: Font.Light
 
                 Behavior on color {
                     ColorAnimation { duration: Theme.motionNormal }
                 }
 
-                HoverHandler {
-                    id: crumbHover
+                NPress {
+                    id: crumbPress
                     enabled: !crumb.last
-                    cursorShape: Qt.PointingHandCursor
-                }
-                TapHandler {
-                    enabled: !crumb.last
-                    onTapped: crumb.modelData.go()
+                    onClicked: crumb.modelData.go()
                 }
             }
         }

@@ -42,12 +42,13 @@ Column {
                 readonly property bool current: header.category === modelData
 
                 padding: 0
-                focusPolicy: Qt.NoFocus
+                focusPolicy: Qt.TabFocus
                 onClicked: header.categoryChosen(modelData)
                 contentItem: Text {
                     text: header.store.categoryLabel(chip.modelData)
-                    color: chip.current || chip.hovered ? Theme.textColor : Theme.mutedTextColor
-                    font.pixelSize: Theme.fontSmall + 2
+                    color: chip.current || chip.hovered || chip.visualFocus ? Theme.textColor : Theme.mutedTextColor
+                    font.pixelSize: Theme.fontBody
+                    font.underline: chip.visualFocus
                 }
                 background: Rectangle {
                     y: parent.height + 2
@@ -72,18 +73,17 @@ Column {
         Text {
             text: qsTr("À essayer · ")
             color: Theme.mutedTextColor
-            font.pixelSize: 17
+            font.pixelSize: Theme.scaled(17)
             font.weight: Font.Light
         }
         Text {
             textFormat: Text.PlainText
             text: hint.pick.name ?? ""
             color: Theme.textColor
-            font.pixelSize: 17
+            font.pixelSize: Theme.scaled(17)
             font.weight: Font.Light
 
-            HoverHandler { cursorShape: Qt.PointingHandCursor }
-            TapHandler { onTapped: header.opened(hint.pick.id) }
+            NPress { onClicked: header.opened(hint.pick.id) }
             Rectangle {
                 y: parent.height
                 width: parent.width
@@ -95,7 +95,7 @@ Column {
             textFormat: Text.PlainText
             text: hint.pick.kind ? qsTr(", %1.").arg(hint.pick.kind) : "."
             color: Theme.mutedTextColor
-            font.pixelSize: 17
+            font.pixelSize: Theme.scaled(17)
             font.weight: Font.Light
         }
     }
@@ -146,17 +146,16 @@ Column {
         Text {
             text: qsTr("%n logiciel(s) · ", "", header.count)
             color: Theme.mutedTextColor
-            font.pixelSize: 17
+            font.pixelSize: Theme.scaled(17)
             font.weight: Font.Light
         }
         Text {
             text: qsTr("tout mettre à jour")
             color: Theme.textColor
-            font.pixelSize: 17
+            font.pixelSize: Theme.scaled(17)
             font.weight: Font.Light
 
-            HoverHandler { cursorShape: Qt.PointingHandCursor }
-            TapHandler { onTapped: header.store.updateAll() }
+            NPress { onClicked: header.store.updateAll() }
             Rectangle {
                 y: parent.height
                 width: parent.width

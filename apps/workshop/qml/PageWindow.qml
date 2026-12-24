@@ -88,7 +88,7 @@ NWindow {
                 width: Math.min(implicitWidth, parent.width)
                 elide: Text.ElideMiddle
                 textFormat: Text.PlainText
-                font.pixelSize: 13
+                font.pixelSize: Theme.fontSmall
                 color: page.state === PageDocument.Failed || page.state === PageDocument.ChangedElsewhere
                     ? Theme.dangerColor : Theme.subtleTextColor
                 text: {

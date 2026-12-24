@@ -38,7 +38,7 @@ ColumnLayout {
         Text {
             text: qsTr("variante")
             color: Theme.subtleTextColor
-            font.pixelSize: 13
+            font.pixelSize: Theme.scaled(13)
         }
 
         NComboBox {

@@ -88,7 +88,7 @@ Rectangle {
                 text: tile.modelData.name
                 elide: Text.ElideRight
                 horizontalAlignment: Text.AlignHCenter
-                font.pixelSize: 13
+                font.pixelSize: Theme.scaled(13)
                 font.weight: tile.chosen ? Font.DemiBold : Font.Normal
                 color: Theme.textColor
             }

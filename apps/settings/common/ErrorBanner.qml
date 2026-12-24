@@ -48,7 +48,7 @@ Rectangle {
 
             text: banner.message
             color: Theme.dangerColor
-            font.pixelSize: 13
+            font.pixelSize: Theme.scaled(13)
             wrapMode: Text.WordWrap
         }
 

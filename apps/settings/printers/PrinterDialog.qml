@@ -35,7 +35,7 @@ NDialog {
             textFormat: Text.PlainText
             text: [dialog.printer.makeModel ?? "", dialog.printer.uri ?? ""].filter(part => part !== "").join("\n")
             color: Theme.mutedTextColor
-            font.pixelSize: 12
+            font.pixelSize: Theme.scaled(13)
             wrapMode: Text.WrapAnywhere
         }
 
@@ -47,7 +47,7 @@ NDialog {
                 Layout.fillWidth: true
                 text: qsTr("Imprimante par défaut")
                 color: Theme.textColor
-                font.pixelSize: 13
+                font.pixelSize: Theme.scaled(13)
             }
             NSwitch {
                 Accessible.name: qsTr("Imprimante par défaut")
@@ -68,13 +68,13 @@ NDialog {
                 Text {
                     text: qsTr("En pause")
                     color: Theme.textColor
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.scaled(13)
                 }
                 Text {
                     Layout.fillWidth: true
                     text: qsTr("Les documents attendent dans la file jusqu’à la reprise.")
                     color: Theme.mutedTextColor
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.scaled(13)
                     wrapMode: Text.WordWrap
                 }
             }
@@ -94,7 +94,7 @@ NDialog {
                 Layout.fillWidth: true
                 text: qsTr("Page de test")
                 color: Theme.textColor
-                font.pixelSize: 13
+                font.pixelSize: Theme.scaled(13)
             }
             NButton {
                 text: qsTr("Imprimer")
@@ -108,7 +108,7 @@ NDialog {
             visible: dialog.confirmRemove
             text: qsTr("Supprimer « %1 » ? Les documents en attente pour elle seront annulés.").arg(dialog.printer.label ?? dialog.name)
             color: Theme.textColor
-            font.pixelSize: 13
+            font.pixelSize: Theme.scaled(13)
             wrapMode: Text.WordWrap
         }
     }

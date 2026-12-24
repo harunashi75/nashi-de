@@ -826,6 +826,11 @@ NWindow {
                 if (thing)
                     window.open(thing)
                 event.accepted = true
+            } else if (event.key === Qt.Key_Menu || (event.key === Qt.Key_F10 && (event.modifiers & Qt.ShiftModifier))) {
+                // Les verbes de la rangée, sans souris
+                const row = view.itemAtIndex(window.cursorRow)
+                window.showMenu(row ? window.currentThing() : null, 40, row ? row.height : 40, row ?? surface)
+                event.accepted = true
             } else if (event.key === Qt.Key_Escape) {
                 if (window.sheet !== "")
                     window.sheet = ""
@@ -905,7 +910,7 @@ NWindow {
                 textFormat: Text.PlainText
                 text: qsTr("« %1 »  · Échap pour tout revoir").arg(window.filter)
                 color: Theme.accentColor
-                font.pixelSize: Theme.fontSmall + 1
+                font.pixelSize: Theme.fontSmall
             }
 
             Item {
@@ -1085,7 +1090,7 @@ NWindow {
                 opacity: window.notice !== "" ? 1 : 0
                 text: window.notice
                 color: window.noticeIsError ? Theme.dangerColor : Theme.mutedTextColor
-                font.pixelSize: Theme.fontSmall + 1
+                font.pixelSize: Theme.fontSmall
 
                 Behavior on opacity {
                     NumberAnimation { duration: Theme.motionNormal }

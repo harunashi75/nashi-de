@@ -130,6 +130,14 @@ QtObject {
                  day: brightness < 0.5, clouds: clouds }
     }
 
+    // « item » est-il dans « root » ? Avec Window.activeFocusItem : montrer au
+    // clavier ce que la rangée ne montre qu'au survol
+    function within(item, root) {
+        while (item && item !== root)
+            item = item.parent
+        return item !== null && item !== undefined
+    }
+
     function withAlpha(c, a) {
         return Qt.rgba(c.r, c.g, c.b, a)
     }
@@ -266,10 +274,16 @@ QtObject {
     readonly property int controlHeight: WindowMetrics.ControlHeight
 
     // Texte
-    readonly property int fontTitle: 30
-    readonly property int fontBody: 14
-    readonly property int fontSmall: 12
-    readonly property int fontCaption: 11
+    // Toute taille de texte passe par ici, pour suivre Réglages >
+    // Accessibilité ; et les largeurs qui contiennent un mot. Rien sous 12
+    function scaled(size) {
+        return Math.round(size * ThemeManager.textSize / 100)
+    }
+
+    readonly property int fontTitle: scaled(30)
+    readonly property int fontBody: scaled(14)
+    readonly property int fontSmall: scaled(13)
+    readonly property int fontCaption: scaled(12)
 
     // États
     readonly property real disabledOpacity: 0.45

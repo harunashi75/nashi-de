@@ -55,13 +55,10 @@ Rectangle {
                     readonly property bool on: sidebar.tab === index
 
                     text: modelData
-                    color: on || tabHover.hovered ? Theme.textColor : Theme.subtleTextColor
-                    font.pixelSize: Theme.fontSmall + 1
-                    Accessible.role: Accessible.PageTab
-                    Accessible.name: modelData
+                    color: on || tabPress.lit ? Theme.textColor : Theme.subtleTextColor
+                    font.pixelSize: Theme.fontSmall
 
-                    HoverHandler { id: tabHover; cursorShape: Qt.PointingHandCursor }
-                    TapHandler { onTapped: sidebar.tab = tabWord.index }
+                    NPress { id: tabPress; role: Accessible.PageTab; onClicked: sidebar.tab = tabWord.index }
 
                     Rectangle {
                         anchors { left: parent.left; right: parent.right; top: parent.bottom; topMargin: 3 }
@@ -107,7 +104,7 @@ Rectangle {
                         width: Math.min(120, thumbnail.availableWidth)
                         height: width * thumbnail.pageSize.height / Math.max(1, thumbnail.pageSize.width)
                         color: "white"
-                        opacity: thumbnail.index === sidebar.currentPage || thumbnail.hovered ? 1 : 0.6
+                        opacity: thumbnail.index === sidebar.currentPage || thumbnail.hovered || thumbnail.visualFocus ? 1 : 0.6
                         Behavior on opacity { NumberAnimation { duration: Theme.motionFast } }
 
                         PdfPageImage {
@@ -128,6 +125,7 @@ Rectangle {
                         text: thumbnail.index + 1
                         color: thumbnail.index === sidebar.currentPage ? Theme.accentColor : Theme.subtleTextColor
                         font.pixelSize: Theme.fontCaption
+                        font.underline: thumbnail.visualFocus
                     }
                 }
 
@@ -183,14 +181,18 @@ Rectangle {
                         textFormat: Text.PlainText
                         text: entry.title
                         wrapMode: Text.Wrap
-                        color: entry.hovered ? Theme.textColor : Theme.mutedTextColor
-                        font.pixelSize: Theme.fontSmall + 1
+                        color: entry.hovered || entry.visualFocus ? Theme.textColor : Theme.mutedTextColor
+                        font.pixelSize: Theme.fontSmall
+                        font.underline: entry.visualFocus
                     }
                 }
 
                 background: Item {}
 
                 onClicked: sidebar.pageRequested(page)
+                // Droite déplie le chapitre, gauche le replie
+                Keys.onRightPressed: if (hasChildren && !expanded) outline.expand(row)
+                Keys.onLeftPressed: if (hasChildren && expanded) outline.collapse(row)
             }
         }
 

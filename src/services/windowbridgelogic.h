@@ -22,7 +22,8 @@
 //   « place » ajoute "x", "y", "width", "height" ; « sync » redemande un
 //   instantané, sans fenêtre.
 //   « ask » donne le clavier à la barre « Demande » de l'écran nommé dans
-//   "desktop", « askDone » le rend ; "window" est vide.
+//   "desktop", « rest » à son écran de repos, « askDone » le rend ;
+//   "window" est vide.
 
 #include <QByteArray>
 #include <QList>

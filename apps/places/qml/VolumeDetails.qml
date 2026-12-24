@@ -39,14 +39,14 @@ ColumnLayout {
             textFormat: Text.PlainText
             text: card.title
             color: Theme.textColor
-            font.pixelSize: 17
+            font.pixelSize: Theme.scaled(17)
             elide: Text.ElideRight
         }
         Text {
             textFormat: Text.PlainText
             text: card.client.formatSize(card.volume.size)
             color: Theme.mutedTextColor
-            font.pixelSize: 13
+            font.pixelSize: Theme.scaled(13)
         }
     }
 
@@ -108,7 +108,7 @@ ColumnLayout {
                     textFormat: Text.PlainText
                     text: cell.modelData.value
                     color: Theme.textColor
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.scaled(13)
                     elide: Text.ElideMiddle
                 }
             }

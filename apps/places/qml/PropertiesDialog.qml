@@ -50,11 +50,11 @@ NDialog {
         spacing: 12
 
         Text {
-            Layout.preferredWidth: 96
+            Layout.preferredWidth: Theme.scaled(96)
             Layout.alignment: Qt.AlignTop
             text: info.label
             color: Theme.subtleTextColor
-            font.pixelSize: 12
+            font.pixelSize: Theme.scaled(13)
         }
         TextEdit {
             Layout.fillWidth: true
@@ -66,7 +66,7 @@ NDialog {
             color: Theme.textColor
             selectionColor: Theme.withAlpha(Theme.accentColor, 0.35)
             selectedTextColor: Theme.textColor
-            font.pixelSize: 12
+            font.pixelSize: Theme.scaled(13)
             Accessible.name: info.label
         }
     }
@@ -86,13 +86,13 @@ NDialog {
             textFormat: Text.PlainText
             text: accessRow.label
             color: Theme.mutedTextColor
-            font.pixelSize: 12
+            font.pixelSize: Theme.scaled(13)
             elide: Text.ElideRight
         }
         NComboBox {
             Layout.preferredWidth: 180
             implicitHeight: 30
-            font.pixelSize: 12
+            font.pixelSize: Theme.scaled(13)
             enabled: properties.editable
             model: dialog.accessLevels
             currentIndex: accessRow.level
@@ -136,7 +136,7 @@ NDialog {
                     textFormat: Text.PlainText
                     text: properties.name
                     color: Theme.textColor
-                    font.pixelSize: 17
+                    font.pixelSize: Theme.scaled(17)
                     wrapMode: Text.Wrap
                     maximumLineCount: 3
                     elide: Text.ElideRight
@@ -185,7 +185,7 @@ NDialog {
                         Layout.fillWidth: true
                         text: qsTr("Exécutable comme programme")
                         color: Theme.mutedTextColor
-                        font.pixelSize: 12
+                        font.pixelSize: Theme.scaled(13)
                     }
                     NSwitch {
                         enabled: properties.editable
@@ -205,7 +205,7 @@ NDialog {
                 textFormat: Text.PlainText
                 text: dialog.errorText
                 color: Theme.dangerColor
-                font.pixelSize: 12
+                font.pixelSize: Theme.scaled(13)
                 wrapMode: Text.WordWrap
             }
         }

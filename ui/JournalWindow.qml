@@ -85,7 +85,7 @@ Window {
             Text {
                 text: qsTr("Ce qui a été fait pour toi, %1").arg(Journal.revision >= 0 ? Journal.heading() : "").toUpperCase()
                 color: Calme.soft
-                font { family: Calme.font; pixelSize: 12; letterSpacing: 3 }
+                font { family: Calme.font; pixelSize: Theme.scaled(13); letterSpacing: 3 }
             }
 
             Text {
@@ -94,7 +94,7 @@ Window {
                 width: parent.width
                 wrapMode: Text.WordWrap
                 color: Calme.faint
-                font { family: Calme.font; pixelSize: 15 }
+                font { family: Calme.font; pixelSize: Theme.scaled(15) }
             }
 
             ListView {
@@ -137,26 +137,26 @@ Window {
                         id: time
                         x: 0
                         y: 11
-                        width: 56
+                        width: Theme.scaled(56)
                         text: row.modelData.time
                         color: Calme.soft
-                        font { family: Calme.font; pixelSize: 15; strikeout: row.modelData.undone }
+                        font { family: Calme.font; pixelSize: Theme.scaled(15); strikeout: row.modelData.undone }
                     }
 
                     Text {
                         id: who
-                        x: 72
+                        x: Theme.scaled(72)
                         y: 11
-                        width: 72
+                        width: Theme.scaled(72)
                         elide: Text.ElideRight
                         text: row.modelData.who
                         color: row.modelData.refused ? Calme.warm : Calme.soft
-                        font { family: Calme.font; pixelSize: 15; strikeout: row.modelData.undone }
+                        font { family: Calme.font; pixelSize: Theme.scaled(15); strikeout: row.modelData.undone }
                     }
 
                     Text {
                         id: what
-                        x: 160
+                        x: Theme.scaled(160)
                         y: 11
                         width: row.width - x - undoWord.width - 16
                         wrapMode: Text.WordWrap
@@ -168,7 +168,7 @@ Window {
                                  + row.modelData.why.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</font>"
                                : "")
                         color: Calme.ink
-                        font { family: Calme.font; pixelSize: 15; strikeout: row.modelData.undone }
+                        font { family: Calme.font; pixelSize: Theme.scaled(15); strikeout: row.modelData.undone }
                     }
 
                     Text {
@@ -178,7 +178,7 @@ Window {
                         visible: row.modelData.undoable
                         text: qsTr("défaire")
                         color: undoHover.hovered || row.current ? Calme.ink : Calme.faint
-                        font { family: Calme.font; pixelSize: 15 }
+                        font { family: Calme.font; pixelSize: Theme.scaled(15) }
                         Behavior on color { ColorAnimation { duration: Calme.fast } }
 
                         Accessible.role: Accessible.Button
@@ -207,7 +207,7 @@ Window {
             text: journalWindow.reply !== "" ? journalWindow.reply
                 : qsTr("↑ ↓ pour choisir · Entrée défait la ligne · Échap pour revenir")
             color: journalWindow.reply !== "" ? Calme.ink : Calme.faint
-            font { family: Calme.font; pixelSize: 13 }
+            font { family: Calme.font; pixelSize: Theme.scaled(13) }
         }
     }
 }

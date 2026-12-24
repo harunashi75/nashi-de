@@ -38,7 +38,7 @@ NDialog {
             textFormat: Text.PlainText
             text: dialog.message
             color: Theme.textColor
-            font.pixelSize: 13
+            font.pixelSize: Theme.scaled(13)
             wrapMode: Text.Wrap
         }
         NSegmented {

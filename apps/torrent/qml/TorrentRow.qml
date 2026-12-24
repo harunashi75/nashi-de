@@ -79,17 +79,23 @@ Item {
 
     HoverHandler { id: hover }
 
+    // Les verbes viennent au survol, ou quand le clavier est dans la rangée
+    readonly property bool open: hover.hovered || Theme.within(Window.activeFocusItem, row)
+
     Text {
         id: label
 
         anchors.left: parent.left
         anchors.verticalCenter: parent.verticalCenter
-        width: Math.min(implicitWidth, parent.width - (hover.hovered ? verbRow.width : info.width) - 40)
+        width: Math.min(implicitWidth, parent.width - (row.open ? verbRow.width : info.width) - 40)
         textFormat: Text.PlainText
         text: row.name
         elide: Text.ElideMiddle
-        color: row.finished && !hover.hovered ? Theme.mutedTextColor : Theme.textColor
-        font.pixelSize: 17
+        color: row.finished && !row.open ? Theme.mutedTextColor : Theme.textColor
+        font.pixelSize: Theme.scaled(17)
+
+        // Entrée : le premier verbe
+        NPress { mouse: false; onClicked: row.act(row.verbs[0]) }
     }
 
     Text {
@@ -98,7 +104,7 @@ Item {
         anchors.right: parent.right
         anchors.baseline: label.baseline
         width: Math.min(implicitWidth, parent.width * 0.55)
-        visible: !hover.hovered
+        visible: !row.open
         horizontalAlignment: Text.AlignRight
         textFormat: Text.PlainText
         elide: Text.ElideRight
@@ -112,7 +118,7 @@ Item {
 
         anchors.right: parent.right
         anchors.baseline: label.baseline
-        visible: hover.hovered
+        visible: row.open
         spacing: 18
 
         Repeater {
@@ -122,12 +128,9 @@ Item {
                 required property string modelData
 
                 text: modelData
-                color: verbHover.hovered ? Theme.textColor : Theme.mutedTextColor
+                color: verbPress.lit ? Theme.textColor : Theme.mutedTextColor
                 font.pixelSize: Theme.fontSmall
-                Accessible.role: Accessible.Button
-                Accessible.name: modelData + " " + row.name
-                HoverHandler { id: verbHover; cursorShape: Qt.PointingHandCursor }
-                TapHandler { onTapped: row.act(modelData) }
+                NPress { id: verbPress; name: parent.modelData + " " + row.name; onClicked: row.act(parent.modelData) }
             }
         }
     }

@@ -22,6 +22,8 @@ Item {
     signal closeRequested()
     // La ligne a été touchée : la fenêtre doit lui donner le clavier
     signal activationRequested()
+    // Tab, la ligne vide : le clavier va à ce qui est à l'écran
+    signal leaveRequested()
 
     // Ce que la fenêtre sait du reste du bureau, pour la lumière d'Airi
     property int unread: 0
@@ -453,7 +455,7 @@ Item {
             color: Calme.ink
             selectionColor: Calme.light
             selectedTextColor: Calme.bg
-            font { family: Calme.font; pixelSize: 18; weight: Font.Light }
+            font { family: Calme.font; pixelSize: Theme.scaled(18); weight: Font.Light }
             Accessible.role: Accessible.EditableText
             Accessible.name: launcherRoot.passwordFor !== ""
                 ? qsTr("Mot de passe de « %1 »").arg(launcherRoot.passwordFor) : qsTr("Que veux-tu faire ?")
@@ -505,6 +507,11 @@ Item {
                     fileTimer.restart()
             }
 
+            Keys.onTabPressed: event => {
+                event.accepted = text === "" && launcherRoot.passwordFor === ""
+                if (event.accepted)
+                    launcherRoot.leaveRequested()
+            }
             Keys.onUpPressed: launcherRoot.move(-1)
             Keys.onDownPressed: launcherRoot.move(1)
             Keys.onReturnPressed: launcherRoot.activate(launcherRoot.selected)
@@ -597,7 +604,7 @@ Item {
                     wrapMode: Text.Wrap
                     text: AiriRemote.reply
                     color: Calme.ink
-                    font { family: Calme.font; pixelSize: 16 }
+                    font { family: Calme.font; pixelSize: Theme.scaled(16) }
                 }
 
                 // Calcul (« 12*3 », « sqrt(2) »…) : Entrée pour copier
@@ -702,7 +709,7 @@ Item {
                             color: Calme.faint
                             topPadding: 10
                             bottomPadding: 2
-                            font { family: Calme.font; pixelSize: 11; letterSpacing: 2.4 }
+                            font { family: Calme.font; pixelSize: Theme.scaled(12); letterSpacing: 2.4 }
                         }
 
                         Repeater {
@@ -729,7 +736,7 @@ Item {
                     topPadding: 6
                     text: qsTr("Je cherche dans tes fichiers…")
                     color: Calme.faint
-                    font { family: Calme.font; pixelSize: 13 }
+                    font { family: Calme.font; pixelSize: Theme.scaled(13) }
                 }
 
                 Text {
@@ -738,7 +745,7 @@ Item {
                     bottomPadding: 4
                     text: qsTr("Écris le mot de passe, puis Entrée. Échap pour renoncer.")
                     color: Calme.soft
-                    font { family: Calme.font; pixelSize: 14 }
+                    font { family: Calme.font; pixelSize: Theme.scaled(14) }
                 }
 
                 Text {
@@ -749,7 +756,7 @@ Item {
                     bottomPadding: 6
                     text: qsTr("Je n’ai rien trouvé.")
                     color: Calme.faint
-                    font { family: Calme.font; pixelSize: 14 }
+                    font { family: Calme.font; pixelSize: Theme.scaled(14) }
                 }
             }
         }

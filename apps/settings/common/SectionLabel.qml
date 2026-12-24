@@ -9,5 +9,5 @@ Text {
     Layout.bottomMargin: 4
 
     color: Theme.subtleTextColor
-    font.pixelSize: Theme.fontSmall + 1
+    font.pixelSize: Theme.fontSmall
 }

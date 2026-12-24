@@ -24,7 +24,8 @@ Item {
     // -1 : rien en cours ou pas mesurable ; sinon 0…1
     property real progress: -1
 
-    readonly property bool hovered: hover.hovered
+    // Les verbes viennent au survol, ou quand le clavier est dans la rangée
+    readonly property bool hovered: hover.hovered || Theme.within(Window.activeFocusItem, row)
 
     signal opened()
     signal verb(string act)
@@ -58,11 +59,10 @@ Item {
             elide: Text.ElideRight
             text: row.name
             color: Theme.textColor
-            font.pixelSize: row.large ? 17 : Theme.fontBody + 1
+            font.pixelSize: Theme.scaled(row.large ? 17 : 15)
             font.weight: row.large ? Font.Light : Font.Normal
 
-            HoverHandler { cursorShape: Qt.PointingHandCursor }
-            TapHandler { onTapped: row.opened() }
+            NPress { onClicked: row.opened() }
         }
         Text {
             anchors.left: nameText.right
@@ -85,7 +85,7 @@ Item {
             textFormat: Text.PlainText
             text: row.info
             color: row.accentInfo ? Theme.accentColor : row.warnInfo ? Theme.warmColor : Theme.mutedTextColor
-            font.pixelSize: Theme.fontSmall + 1
+            font.pixelSize: Theme.fontSmall
         }
 
         Row {
@@ -105,14 +105,15 @@ Item {
                     required property var modelData
 
                     padding: 2
-                    focusPolicy: Qt.NoFocus
+                    focusPolicy: Qt.TabFocus
                     Accessible.name: modelData.label
                     onClicked: row.verb(modelData.act)
 
                     contentItem: Text {
                         text: word.modelData.label
-                        color: word.hovered ? Theme.textColor : Theme.mutedTextColor
-                        font.pixelSize: Theme.fontSmall + 1
+                        color: word.hovered || word.visualFocus ? Theme.textColor : Theme.mutedTextColor
+                        font.pixelSize: Theme.fontSmall
+                        font.underline: word.visualFocus
 
                         Behavior on color {
                             ColorAnimation { duration: Theme.motionFast }

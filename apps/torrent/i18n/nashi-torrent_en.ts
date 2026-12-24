@@ -64,52 +64,52 @@
         <translation>Keep sharing after download</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="212"/>
+        <location filename="../qml/Main.qml" line="210"/>
         <source>Transferts</source>
         <translation>Transfers</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="231"/>
+        <location filename="../qml/Main.qml" line="229"/>
         <source>Rien ne se télécharge. Colle un lien magnet, ou dépose un fichier .torrent.</source>
         <translation>Nothing is downloading. Paste a magnet link, or drop a .torrent file.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="237"/>
+        <location filename="../qml/Main.qml" line="235"/>
         <source>dans %1</source>
         <translation>in %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="264"/>
+        <location filename="../qml/Main.qml" line="262"/>
         <source>colle un lien magnet, puis Entrée</source>
         <translation>paste a magnet link, then Enter</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="285"/>
+        <location filename="../qml/Main.qml" line="283"/>
         <source>tous</source>
         <translation>all</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="286"/>
+        <location filename="../qml/Main.qml" line="284"/>
         <source>en cours</source>
         <translation>active</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="287"/>
+        <location filename="../qml/Main.qml" line="285"/>
         <source>en pause</source>
         <translation>paused</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="288"/>
+        <location filename="../qml/Main.qml" line="286"/>
         <source>terminés</source>
         <translation>done</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="255"/>
+        <location filename="../qml/Main.qml" line="253"/>
         <source>Lien magnet</source>
         <translation>Magnet link</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="232"/>
+        <location filename="../qml/Main.qml" line="230"/>
         <source>%n transfert(s)</source>
         <translation>
             <numerusform>%n transfer</numerusform>

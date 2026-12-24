@@ -245,7 +245,7 @@ NWindow {
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
             color: edge.hovered ? Theme.textColor : Theme.subtleTextColor
-            font.pixelSize: 22
+            font.pixelSize: Theme.scaled(22)
             font.weight: Font.Light
         }
         background: null
@@ -394,7 +394,7 @@ NWindow {
                 wrapMode: Text.Wrap
                 text: window.notice !== "" ? window.notice : qsTr("Ouvre ou dépose tes images ici.")
                 color: Theme.textColor
-                font.pixelSize: 22
+                font.pixelSize: Theme.scaled(22)
                 font.weight: Font.Light
             }
             NButton {

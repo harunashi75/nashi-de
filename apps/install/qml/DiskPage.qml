@@ -57,7 +57,7 @@ ColumnLayout {
                     text: diskRow.modelData.model !== "" ? diskRow.modelData.model : diskRow.modelData.path
                     color: !diskRow.modelData.usable ? Theme.subtleTextColor
                         : diskRow.lit ? Theme.textColor : Theme.mutedTextColor
-                    font.pixelSize: 16
+                    font.pixelSize: Theme.scaled(16)
                     font.underline: diskRow.activeFocus
                 }
                 Text {
@@ -79,7 +79,7 @@ ColumnLayout {
                         return parts.join(" · ")
                     }
                     color: Theme.subtleTextColor
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.scaled(13)
                 }
             }
 
@@ -101,7 +101,7 @@ ColumnLayout {
         visible: !!page.choices.selectedDisk && page.choices.selectedDisk.usable
         text: qsTr("et sur ce disque ?")
         color: Theme.subtleTextColor
-        font.pixelSize: 13
+        font.pixelSize: Theme.scaled(13)
     }
 
     PlaceChoice {
@@ -160,7 +160,7 @@ ColumnLayout {
         Text {
             text: qsTr("chiffrer le système")
             color: Theme.mutedTextColor
-            font.pixelSize: 14
+            font.pixelSize: Theme.scaled(14)
         }
         NSwitch {
             checked: page.choices.encrypt
@@ -181,7 +181,7 @@ ColumnLayout {
             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
             text: qsTr("phrase secrète")
             color: Theme.subtleTextColor
-            font.pixelSize: 13
+            font.pixelSize: Theme.scaled(13)
         }
         NTextField {
             Layout.preferredWidth: 280
@@ -195,7 +195,7 @@ ColumnLayout {
             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
             text: qsTr("encore")
             color: Theme.subtleTextColor
-            font.pixelSize: 13
+            font.pixelSize: Theme.scaled(13)
         }
         NTextField {
             Layout.preferredWidth: 280
@@ -221,7 +221,7 @@ ColumnLayout {
                 : qsTr("Demandée à chaque démarrage, avant tout le reste. Perdue, tes fichiers le sont aussi : je ne peux pas la retrouver.")
         color: page.choices.passphraseConfirmation !== "" && page.choices.passphrase !== page.choices.passphraseConfirmation
             ? Theme.dangerColor : Theme.subtleTextColor
-        font.pixelSize: 12
+        font.pixelSize: Theme.scaled(13)
     }
 
     // Le reste, à part : /home gardé, version légère
@@ -241,7 +241,7 @@ ColumnLayout {
         visible: !!page.choices.selectedDisk && page.choices.selectedDisk.usable && !page.choices.selectedDisk.gpt
         text: qsTr("Table de partitions ancienne (MBR) : seulement tout le disque.")
         color: Theme.subtleTextColor
-        font.pixelSize: 12
+        font.pixelSize: Theme.scaled(13)
     }
 
     Text {
@@ -249,7 +249,7 @@ ColumnLayout {
         visible: Installer.disks.length === 0
         text: qsTr("Aucun disque trouvé.")
         color: Theme.mutedTextColor
-        font.pixelSize: 14
+        font.pixelSize: Theme.scaled(14)
     }
 
     NButton {

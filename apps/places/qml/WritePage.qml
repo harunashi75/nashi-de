@@ -29,7 +29,7 @@ ColumnLayout {
         Text {
             text: qsTr("l’image")
             color: Theme.subtleTextColor
-            font.pixelSize: Theme.fontSmall + 1
+            font.pixelSize: Theme.fontSmall
         }
 
         RowLayout {
@@ -45,7 +45,7 @@ ColumnLayout {
                     textFormat: Text.PlainText
                     text: page.session.hasImage ? page.image.name : qsTr("Aucune image choisie")
                     color: Theme.textColor
-                    font.pixelSize: 16
+                    font.pixelSize: Theme.scaled(16)
                     elide: Text.ElideMiddle
                 }
                 Text {
@@ -85,7 +85,7 @@ ColumnLayout {
         Text {
             text: qsTr("la clé")
             color: Theme.subtleTextColor
-            font.pixelSize: Theme.fontSmall + 1
+            font.pixelSize: Theme.fontSmall
         }
         TargetPicker {
             Layout.fillWidth: true
@@ -115,7 +115,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 2
 
-                Text { text: qsTr("Vérifier après l'écriture"); color: Theme.textColor; font.pixelSize: 13 }
+                Text { text: qsTr("Vérifier après l'écriture"); color: Theme.textColor; font.pixelSize: Theme.scaled(13) }
                 Text {
                     Layout.fillWidth: true
                     text: qsTr("Relit la clé et la compare à l'image : plus long, mais une clé défectueuse est repérée.")

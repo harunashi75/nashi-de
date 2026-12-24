@@ -105,6 +105,9 @@ private slots:
         QCOMPARE(shell.displayTime(), 1);
         settingsApp.setHighContrast(true);
         settingsApp.setDisplayTime(3);
+        settingsApp.setTextSize(120);
+        QCOMPARE(settingsApp.textSize(), 115);
+        QTRY_COMPARE(shell.textSize(), 115);
         QCOMPARE(settingsApp.displayTime(), 2);
         QTRY_VERIFY(shell.highContrast());
         QTRY_COMPARE(shell.displayTime(), 2);
@@ -121,6 +124,7 @@ private slots:
         settingsApp.setReduceMotion(false);
         settingsApp.setHighContrast(false);
         settingsApp.setDisplayTime(1);
+        settingsApp.setTextSize(100);
         QTRY_VERIFY(!shell.reduceMotion());
     }
 

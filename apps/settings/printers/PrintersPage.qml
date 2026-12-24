@@ -56,7 +56,7 @@ ColumnLayout {
 
         visible: text !== ""
         color: Theme.mutedTextColor
-        font.pixelSize: 12
+        font.pixelSize: Theme.scaled(13)
         wrapMode: Text.WordWrap
     }
 

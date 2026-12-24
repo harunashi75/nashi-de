@@ -347,7 +347,7 @@ NWindow {
                         elide: Text.ElideRight
                         text: row.modelData.title
                         color: Theme.textColor
-                        font.pixelSize: 13
+                        font.pixelSize: Theme.scaled(13)
                     }
 
                     MouseArea {
@@ -430,7 +430,7 @@ NWindow {
                     textFormat: Text.PlainText
                     text: qsTr("%1 est là. Demande-lui quelque chose, ou tape /aide.").arg(window.assistant.name)
                     color: Theme.mutedTextColor
-                    font.pixelSize: 15
+                    font.pixelSize: Theme.scaled(15)
                 }
             }
 
@@ -452,7 +452,7 @@ NWindow {
                     Layout.fillWidth: true
                     text: qsTr("Supprimer définitivement cette conversation ?")
                     color: Theme.textColor
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.scaled(13)
                     wrapMode: Text.Wrap
                 }
                 NButton {

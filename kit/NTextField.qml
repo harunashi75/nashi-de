@@ -17,7 +17,7 @@ TextField {
     placeholderTextColor: Theme.subtleTextColor
     selectionColor: Theme.withAlpha(Theme.accentColor, 0.35)
     selectedTextColor: Theme.textColor
-    font.pixelSize: 14
+    font.pixelSize: Theme.scaled(14)
 
     background: Item {
         Rectangle {

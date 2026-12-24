@@ -47,6 +47,11 @@ ColumnLayout {
         spacing: 0
         boundsBehavior: Flickable.StopAtBounds
         keyNavigationEnabled: true
+        activeFocusOnTab: true
+        Accessible.role: Accessible.List
+        Accessible.name: list.placeholder
+        // Aux flèches, le choix reste en vue
+        onCurrentIndexChanged: if (activeFocus && currentIndex >= 0) positionViewAtIndex(currentIndex, ListView.Contain)
         currentIndex: list.filtered.findIndex(choice => choice.id === list.currentId)
         highlightFollowsCurrentItem: false
         ScrollBar.vertical: NScrollBar {}
@@ -83,7 +88,8 @@ ColumnLayout {
                     textFormat: Text.PlainText
                     text: row.modelData.label
                     color: row.lit ? Theme.textColor : Theme.mutedTextColor
-                    font.pixelSize: 15
+                    font.pixelSize: Theme.scaled(15)
+                    font.underline: row.selected && view.activeFocus
                     elide: Text.ElideRight
 
                     Behavior on color { ColorAnimation { duration: Theme.motionFast } }
@@ -119,7 +125,7 @@ ColumnLayout {
             visible: view.count === 0
             text: qsTr("Aucun résultat")
             color: Theme.subtleTextColor
-            font.pixelSize: 14
+            font.pixelSize: Theme.scaled(14)
         }
     }
 

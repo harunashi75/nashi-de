@@ -54,7 +54,7 @@ Item {
 
         text: button.text
         color: Theme.textColor
-        font.pixelSize: 15
+        font.pixelSize: Theme.scaled(15)
         font.underline: button.activeFocus && button.held === 0
     }
 

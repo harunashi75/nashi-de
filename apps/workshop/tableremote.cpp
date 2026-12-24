@@ -20,7 +20,10 @@ class TableAdaptor : public QDBusAbstractAdaptor
     Q_PROPERTY(QString Kind READ kind)
 
 public:
-    explicit TableAdaptor(TableRemote *remote) : QDBusAbstractAdaptor(remote), m_remote(remote) {}
+    explicit TableAdaptor(TableRemote *remote) : QDBusAbstractAdaptor(remote), m_remote(remote)
+    {
+        connect(remote, &TableRemote::Changed, this, &TableAdaptor::Changed);
+    }
 
     QString name() const
     {
@@ -50,6 +53,9 @@ public slots:
             emit m_remote->asked(m_remote->table(), verb, value);
     }
 
+signals:
+    void Changed();
+
 private:
     TableRemote *m_remote;
 };
@@ -62,6 +68,36 @@ TableRemote::TableRemote(QObject *parent) : QObject(parent)
     auto bus = QDBusConnection::sessionBus();
     bus.registerObject(QStringLiteral("/org/nashi/Table"), this, QDBusConnection::ExportAdaptors);
     bus.registerService(QStringLiteral("org.nashi.Table.instance%1").arg(QCoreApplication::applicationPid()));
+    m_announce.setSingleShot(true);
+    m_announce.setInterval(200);
+    connect(&m_announce, &QTimer::timeout, this, &TableRemote::Changed);
+}
+
+void TableRemote::follow(QObject *document)
+{
+    const auto changed = [this] {
+        if (!m_announce.isActive())
+            m_announce.start();
+    };
+    changed();
+    // Déjà suivi : une seule fois par document
+    if (document->property("nashiFollowed").toBool())
+        return;
+    document->setProperty("nashiFollowed", true);
+    connect(document, &QObject::destroyed, this, changed);
+    if (auto *table = qobject_cast<TableDocument *>(document)) {
+        connect(table, &TableDocument::changed, this, changed);
+        connect(table, &TableDocument::columnsChanged, this, changed);
+        connect(table, &TableDocument::pathChanged, this, changed);
+        // Le filtre et le tri changent les lignes montrées
+        connect(table, &QAbstractItemModel::modelReset, this, changed);
+        connect(table, &QAbstractItemModel::layoutChanged, this, changed);
+        connect(table, &QAbstractItemModel::dataChanged, this, changed);
+        connect(table, &QAbstractItemModel::rowsInserted, this, changed);
+        connect(table, &QAbstractItemModel::rowsRemoved, this, changed);
+    } else if (auto *page = qobject_cast<PageDocument *>(document)) {
+        connect(page, &PageDocument::pathChanged, this, changed);
+    }
 }
 
 void TableRemote::activated(TableDocument *table)
@@ -69,6 +105,8 @@ void TableRemote::activated(TableDocument *table)
     m_table = table;
     m_lastIsPage = false;
     m_stamp = QDateTime::currentMSecsSinceEpoch();
+    if (table)
+        follow(table);
 }
 
 void TableRemote::activatedPage(PageDocument *page)
@@ -76,6 +114,8 @@ void TableRemote::activatedPage(PageDocument *page)
     m_page = page;
     m_lastIsPage = true;
     m_stamp = QDateTime::currentMSecsSinceEpoch();
+    if (page)
+        follow(page);
 }
 
 #include "tableremote.moc"

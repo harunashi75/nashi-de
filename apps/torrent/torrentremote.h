@@ -25,6 +25,8 @@ public slots:
     Q_SCRIPTABLE void ResumeAll() { emit pauseRequested(false); }
 
 signals:
+    // La liste des transferts a changé : le bureau la relit
+    Q_SCRIPTABLE void Changed();
     void opened(const QStringList &sources);
     void pauseRequested(bool paused);
 };

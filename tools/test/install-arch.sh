@@ -23,15 +23,12 @@ done
 SRC="$(cd "$(dirname "$0")/../.." && pwd)"
 [ -f "$SRC/CMakeLists.txt" ] || { echo "sources introuvables dans $SRC" >&2; exit 1; }
 
-# Liste de DEPENDANCES.md, section « Paquets d'une installation complète »
-COMMON="cmake pkgconf python git base-devel qt6-base qt6-declarative \
-qt6-svg qt6-webengine qt6-multimedia qt6-multimedia-ffmpeg \
-kconfig kcoreaddons kcalendarcore kservice kio kio-extras kglobalaccel kguiaddons \
-solid kcolorscheme libkscreen layer-shell-qt \
-kwin kscreenlocker polkit-kde-agent xorg-xwayland pipewire pipewire-pulse \
-wireplumber libpulse networkmanager bluez udisks2 accountsservice cups \
-libarchive libvterm pacman-contrib kwallet-pam ttf-ubuntu-font-family \
-xdg-desktop-portal greetd"
+# Les dépendances du paquet (compilation et exécution), lues dans le PKGBUILD
+# pour ne pas les tenir deux fois, puis ce qu'une Arch fraîche n'a pas
+PACKAGE=$(NASHI_SRC="$SRC" bash -c 'source "$1" && printf "%s " "${depends[@]}" "${makedepends[@]}"' \
+    _ "$SRC/packaging/arch/PKGBUILD")
+COMMON="$PACKAGE pkgconf base-devel kcolorscheme kio-extras pipewire-pulse wireplumber \
+bluez accountsservice kwallet-pam noto-fonts-cjk xdg-desktop-portal greetd"
 
 SERVICES="NetworkManager cups bluetooth"
 
@@ -46,7 +43,8 @@ echo "== Paquets ($MODE)"
 sudo pacman -Syu --needed --noconfirm $COMMON mesa $EXTRA
 
 echo "== Compilation"
-cmake -S "$SRC" -B "$SRC/build-test" -DCMAKE_BUILD_TYPE=RelWithDebInfo
+cmake -S "$SRC" -B "$SRC/build-test" -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+    -DNASHI_REQUIRE_CORNERS=ON
 cmake --build "$SRC/build-test" -j"$(nproc)"
 
 echo "== Tests (hors écran, résultat indicatif)"

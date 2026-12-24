@@ -26,8 +26,9 @@ class QProcess;
 //
 // Les recettes sont toutes téléchargées avant de toucher à quoi que ce soit.
 // Une mise à jour dont une recette diffère de la dernière construite ici
-// s'arrête là : recipeChanged() dit ce qui change, et run() la reprend une
-// fois cette recette-là, et elle seule, acceptée (approve()).
+// s'arrête là, comme une installation qui fait venir de l'AUR d'autres
+// recettes jamais construites : recipeChanged() les donne, et run() reprend
+// une fois ces recettes-là, et elles seules, acceptées (approve()).
 class AurBackend : public QObject
 {
     Q_OBJECT
@@ -78,7 +79,7 @@ signals:
     // L'AUR n'a pas répondu pour ces paquets
     void describeFailed(const QStringList &names);
     void recipeRead(const QString &base, const QString &text, bool ok);
-    // Une mise à jour attend une lecture ; finished() suit, en échec
+    // Une lecture est attendue ; finished() suit, en échec
     void recipeChanged(int operation, const QList<RecipeChange> &changes);
     void progress(int operation, double fraction);
     void finished(int operation, bool ok, const QString &error);

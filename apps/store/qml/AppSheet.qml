@@ -301,6 +301,7 @@ Flickable {
             visible: !!sheetView.app.review
             width: parent.width
             known: !!sheetView.app.recipeKnown
+            installing: !!sheetView.app.recipeInstalls
             changes: sheetView.app.recipeChanges ?? []
             onAccepted: sheetView.recipeAccepted()
         }

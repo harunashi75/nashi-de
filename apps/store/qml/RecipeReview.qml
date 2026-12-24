@@ -4,13 +4,15 @@ import QtQuick
 import QtQuick.Controls
 import NashiKit
 
-// La recette (PKGBUILD) a changé depuis la dernière fois : à lire avant de mettre
-// à jour
+// Des recettes (PKGBUILD) à lire : elles ont changé depuis la dernière fois, ou
+// l'installation les fait venir en plus de celle qu'on a lue
 Column {
     id: review
 
     // On l'a déjà construite : seulement ce qui change
     property bool known: false
+    // Celles que l'installation fait venir de l'AUR
+    property bool installing: false
     property var changes: []
 
     signal accepted()
@@ -22,7 +24,9 @@ Column {
         width: parent.width
         textFormat: Text.PlainText
         wrapMode: Text.Wrap
-        text: review.known
+        text: review.installing
+            ? qsTr("Ce logiciel en installe d’autres depuis l’AUR. Voici leurs recettes ; rien ne se construit sans ton oui.")
+            : review.known
             ? qsTr("Sa recette a changé depuis la dernière fois. Voici ce qui change ; rien ne se construit sans ton oui.")
             : qsTr("Je n’ai encore jamais construit cette recette. La voici en entier ; rien ne se construit sans ton oui.")
         color: Theme.textColor
@@ -83,7 +87,7 @@ Column {
         contentItem: Text {
             id: acceptLabel
 
-            text: qsTr("j’ai lu, mets à jour")
+            text: review.installing ? qsTr("j’ai lu, installe") : qsTr("j’ai lu, mets à jour")
             color: Theme.textColor
             font.pixelSize: Theme.fontBody + 2
         }

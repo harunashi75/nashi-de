@@ -2,6 +2,7 @@
 #include "torrentsession.h"
 #include "translations.h"
 
+#include <QTimer>
 #include <QCommandLineParser>
 #include <QDBusConnection>
 #include <QDBusMessage>
@@ -78,7 +79,19 @@ int main(int argc, char *argv[])
     remote.summary = [&session] { return session.summary(); };
     QObject::connect(&remote, &TorrentRemote::pauseRequested, &session,
         [&session](bool paused) { paused ? session.pauseAll() : session.resumeAll(); });
-    bus.registerObject(u"/Torrent"_s, &remote, QDBusConnection::ExportScriptableSlots);
+    bus.registerObject(u"/Torrent"_s, &remote,
+        QDBusConnection::ExportScriptableSlots | QDBusConnection::ExportScriptableSignals);
+    // Au plus une annonce par seconde, et seulement si quelque chose a bougé
+    QTimer announce;
+    QString announced;
+    QObject::connect(&announce, &QTimer::timeout, &remote, [&remote, &session, &announced] {
+        const QString summary = session.summary();
+        if (summary == announced)
+            return;
+        announced = summary;
+        emit remote.Changed();
+    });
+    announce.start(1000);
 
     QQmlApplicationEngine engine;
     engine.setInitialProperties({

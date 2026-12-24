@@ -27,6 +27,12 @@ What changed in each version of Nashi OS. The version number is set in
 - **The Ubuntu font is now required** by the package, since the desktop asks for
   it by name.
 
+- **Installing from the AUR shows everything it builds.** When an app pulls
+  other AUR packages, their recipes are shown before anything is installed.
+
+- **The desktop never waits for Torrent or the Workshop.** It keeps a copy of
+  what they show, read again when they say it changed.
+
 - **Two notification settings that did nothing are gone** ("banners" and "Airi
   says them").
 

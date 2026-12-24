@@ -117,8 +117,10 @@ void Store::setAur(AurBackend *aur)
     });
     connect(m_aur, &AurBackend::recipeChanged, this, [this](int operation, const QList<RecipeChange> &changes) {
         const QString id = appFor(aurSource, operation);
-        if (!id.isEmpty())
-            m_reviews.insert(id, changes);
+        if (id.isEmpty())
+            return;
+        m_reviews.insert(id, changes);
+        m_reviewVerbs.insert(id, m_operations.value(id).verb);
     });
     connect(m_aur, &AurBackend::progress, this, [this](int op, double f) { backendProgress(aurSource, op, f); });
     connect(m_aur, &AurBackend::finished, this,
@@ -327,6 +329,7 @@ QVariantMap Store::aurDetails(const StoreApp &app, QVariantMap result) const
                                    : QString());
     const QList<RecipeChange> changes = m_reviews.value(app.id);
     result.insert(u"recipeChanges"_s, recipeRows(changes));
+    result.insert(u"recipeInstalls"_s, !changes.isEmpty() && m_reviewVerbs.value(app.id) == "install"_L1);
     // Aucune des recettes n'a encore été construite ici
     result.insert(u"recipeKnown"_s, std::any_of(changes.cbegin(), changes.cend(),
                                                 [](const RecipeChange &change) { return change.known; }));

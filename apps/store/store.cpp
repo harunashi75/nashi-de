@@ -203,6 +203,8 @@ bool Store::acceptRecipe(const QString &id)
         return false;
     for (const RecipeChange &change : m_reviews.value(id))
         m_aur->approve(change.base, change.fingerprint);
+    if (m_reviewVerbs.value(id) == "install"_L1)
+        return install(id, aurSource);
     return update(id);
 }
 

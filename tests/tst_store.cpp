@@ -525,6 +525,27 @@ void StoreTest::aurBuilds()
 
     QSignalSpy finished(&aur, &AurBackend::finished);
     QSignalSpy progress(&aur, &AurBackend::progress);
+    // Ce que demo-bin fait venir de l'AUR n'a jamais été montré : l'installation
+    // s'arrête, sans rien toucher, sur ces recettes-là, pas sur la sienne
+    QStringList toRead;
+    QList<std::pair<QString, QByteArray>> read;
+    connect(&aur, &AurBackend::recipeChanged, this, [&](int, const QList<RecipeChange> &changes) {
+        for (const RecipeChange &change : changes) {
+            toRead.append(change.base);
+            read.append({change.base, change.fingerprint});
+        }
+    });
+    aur.run(u"install"_s, u"demo-bin"_s);
+    QVERIFY(finished.wait(10000));
+    QVERIFY(!finished.first().at(1).toBool());
+    toRead.sort();
+    QCOMPARE(toRead, (QStringList{u"aurdep"_s, u"deeper"_s, u"provider-pkg"_s}));
+    QCOMPARE(log(dir), QStringList());
+    for (const auto &[base, fingerprint] : std::as_const(read))
+        aur.approve(base, fingerprint);
+
+    finished.clear();
+    progress.clear();
     const int operation = aur.run(u"install"_s, u"demo-bin"_s);
     QVERIFY(finished.wait(10000));
     QCOMPARE(finished.first().at(0).toInt(), operation);

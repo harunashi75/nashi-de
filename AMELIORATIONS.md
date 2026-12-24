@@ -8,17 +8,6 @@ Chaque point a un numéro, qu'on cite dans les commits (« A5 »). Un point rég
 retiré ; les numéros ne sont pas réutilisés. **S** : une séance, **M** : quelques
 séances, **L** : un gros chantier. **[D]** : décision à prendre avant de coder.
 
-## Défauts
-
-- **A8 · L** Les espaces reviennent (décidé le 2026-12-24, pour la 0.4.0) : Calme n'en a
-  qu'un, et Réglages comme les raccourcis n'en gardent que des restes. Leur forme se
-  décide avec une maquette, avant de coder.
-- **A11 · S** `tools/test/install-arch.sh` n'installe pas de quoi compiler le Store et
-  Torrent.
-- **A12 · S** Store : montrer les dépendances venues de l'AUR dès la première
-  installation.
-- **A13 · S** Torrent et les tableaux peuvent encore retenir le bureau 300 à 500 ms.
-
 ## Calme : moins cacher
 
 Ce sont des constats. Les réponses se décident avant de coder, avec une maquette.
@@ -41,6 +30,9 @@ Ce sont des constats. Les réponses se décident avant de coder, avec une maquet
 - **A23 · S** Alt+Tab ne montre que du texte, alors que Réglages parle de vignettes.
 - **A24 [D] · M** Un deuxième écran n'a ni heure ni ligne.
 - **A25 · M** Mises à jour : rien ne les annonce, et celle du système ouvre un terminal.
+- **A8 · L** Les espaces reviennent (décidé le 2026-12-24, pour la 0.4.0) : Calme n'en a
+  qu'un, et Réglages comme les raccourcis n'en gardent que des restes. Leur forme se
+  décide avec une maquette, avant de coder.
 
 ## Accessibilité
 

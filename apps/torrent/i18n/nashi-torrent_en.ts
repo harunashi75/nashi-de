@@ -219,17 +219,17 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../main.cpp" line="35"/>
+        <location filename="../main.cpp" line="36"/>
         <source>Télécharge des torrents</source>
         <translation>Downloads torrents</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="37"/>
+        <location filename="../main.cpp" line="38"/>
         <source>Liens magnet ou fichiers .torrent.</source>
         <translation>Magnet links or .torrent files.</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="72"/>
+        <location filename="../main.cpp" line="73"/>
         <source>Téléchargement terminé</source>
         <translation>Download finished</translation>
     </message>

@@ -153,6 +153,7 @@ int main(int argc, char *argv[])
     AppRemote appRemote;
     AppControlsClient appControls;
     TableClient tableClient;
+    TorrentClient torrentClient;
     AiriRemote airiRemote;
     BusyProcess busyProcess;
 
@@ -267,8 +268,8 @@ int main(int argc, char *argv[])
         .eject = [&disks](const QString &drive, bool powerOff) {
             powerOff ? disks.powerOff(drive) : disks.eject(drive);
         },
-        .transfers = &TorrentClient::transfers,
-        .pauseTransfers = &TorrentClient::pause,
+        .transfers = [&torrentClient] { return torrentClient.transfers(); },
+        .pauseTransfers = [&torrentClient](bool paused) { torrentClient.pause(paused); },
     });
     deviceCapabilities.registerIn(core);
     // Le Store (nashi-store) : installer, retirer, mettre à jour par la ligne.
@@ -277,6 +278,8 @@ int main(int argc, char *argv[])
     StoreCapabilities storeCapabilities(storeClient.sources());
     storeCapabilities.registerIn(core);
     core.watch(&disks, &UDisksClient::drivesChanged);
+    core.watch(&tableClient, &TableClient::changed);
+    core.watch(&torrentClient, &TorrentClient::changed);
     // Une clé branchée ou retirée : la ligne le dit (Companion.qml)
     PlugWatch plugWatch;
     QObject::connect(&disks, &UDisksClient::drivesChanged, &plugWatch, [&] { plugWatch.update(disks.drives()); });

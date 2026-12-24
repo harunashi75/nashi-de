@@ -71,22 +71,22 @@
         <translation>install anyway</translation>
     </message>
     <message>
-        <location filename="../qml/AppSheet.qml" line="325"/>
+        <location filename="../qml/AppSheet.qml" line="326"/>
         <source>je lis la recette…</source>
         <translation>reading the recipe…</translation>
     </message>
     <message>
-        <location filename="../qml/AppSheet.qml" line="354"/>
+        <location filename="../qml/AppSheet.qml" line="355"/>
         <source>ce qu’il peut toucher</source>
         <translation>what it can reach</translation>
     </message>
     <message>
-        <location filename="../qml/AppSheet.qml" line="393"/>
+        <location filename="../qml/AppSheet.qml" line="394"/>
         <source>ce qu’il sait faire</source>
         <translation>what it does</translation>
     </message>
     <message>
-        <location filename="../qml/AppSheet.qml" line="430"/>
+        <location filename="../qml/AppSheet.qml" line="431"/>
         <source>par %1</source>
         <translation>by %1</translation>
     </message>
@@ -102,17 +102,17 @@
     <message>
         <location filename="../aurbackend.cpp" line="175"/>
         <location filename="../aurbackend.cpp" line="213"/>
-        <location filename="../aurbackend.cpp" line="403"/>
-        <location filename="../aurbackend.cpp" line="432"/>
-        <location filename="../aurbackend.cpp" line="445"/>
-        <location filename="../aurbackend.cpp" line="480"/>
-        <location filename="../aurbackend.cpp" line="523"/>
+        <location filename="../aurbackend.cpp" line="408"/>
+        <location filename="../aurbackend.cpp" line="437"/>
+        <location filename="../aurbackend.cpp" line="450"/>
+        <location filename="../aurbackend.cpp" line="485"/>
+        <location filename="../aurbackend.cpp" line="528"/>
         <source>Arrêté.</source>
         <translation>Stopped.</translation>
     </message>
     <message>
         <location filename="../aurbackend.cpp" line="194"/>
-        <location filename="../aurbackend.cpp" line="425"/>
+        <location filename="../aurbackend.cpp" line="430"/>
         <source>Nom de paquet refusé : %1</source>
         <translation>Package name refused: %1</translation>
     </message>
@@ -137,22 +137,27 @@
         <translation>pacman can’t check the dependencies.</translation>
     </message>
     <message>
-        <location filename="../aurbackend.cpp" line="390"/>
+        <location filename="../aurbackend.cpp" line="394"/>
+        <source>%1 installe aussi d’autres logiciels de l’AUR : leurs recettes sont à lire, ouvre le Store.</source>
+        <translation>%1 also installs other software from the AUR: their recipes need reading, open the Store.</translation>
+    </message>
+    <message>
+        <location filename="../aurbackend.cpp" line="395"/>
         <source>La recette de %1 est à lire avant de le mettre à jour : ouvre le Store.</source>
         <translation>The recipe of %1 has to be read before updating it: open the Store.</translation>
     </message>
     <message>
-        <location filename="../aurbackend.cpp" line="436"/>
+        <location filename="../aurbackend.cpp" line="441"/>
         <source>Impossible de télécharger la recette de %1.</source>
         <translation>Couldn’t download the recipe of %1.</translation>
     </message>
     <message>
-        <location filename="../aurbackend.cpp" line="448"/>
+        <location filename="../aurbackend.cpp" line="453"/>
         <source>La recette de %1 est illisible.</source>
         <translation>The recipe of %1 can’t be read.</translation>
     </message>
     <message>
-        <location filename="../aurbackend.cpp" line="496"/>
+        <location filename="../aurbackend.cpp" line="501"/>
         <source>makepkg n’a rien construit.</source>
         <translation>makepkg built nothing.</translation>
     </message>
@@ -476,19 +481,29 @@
 <context>
     <name>RecipeReview</name>
     <message>
-        <location filename="../qml/RecipeReview.qml" line="26"/>
+        <location filename="../qml/RecipeReview.qml" line="28"/>
+        <source>Ce logiciel en installe d’autres depuis l’AUR. Voici leurs recettes ; rien ne se construit sans ton oui.</source>
+        <translation>This software installs others from the AUR. Here are their recipes; nothing gets built without your yes.</translation>
+    </message>
+    <message>
+        <location filename="../qml/RecipeReview.qml" line="30"/>
         <source>Sa recette a changé depuis la dernière fois. Voici ce qui change ; rien ne se construit sans ton oui.</source>
         <translation>Its recipe has changed since last time. Here is what changes; nothing is built without your yes.</translation>
     </message>
     <message>
-        <location filename="../qml/RecipeReview.qml" line="27"/>
+        <location filename="../qml/RecipeReview.qml" line="31"/>
         <source>Je n’ai encore jamais construit cette recette. La voici en entier ; rien ne se construit sans ton oui.</source>
         <translation>I have never built this recipe before. Here it is in full; nothing is built without your yes.</translation>
     </message>
     <message>
-        <location filename="../qml/RecipeReview.qml" line="86"/>
+        <location filename="../qml/RecipeReview.qml" line="90"/>
         <source>j’ai lu, mets à jour</source>
         <translation>I’ve read it, update</translation>
+    </message>
+    <message>
+        <location filename="../qml/RecipeReview.qml" line="90"/>
+        <source>j’ai lu, installe</source>
+        <translation>I’ve read it, install</translation>
     </message>
 </context>
 <context>
@@ -529,13 +544,13 @@
         <translation>file removed</translation>
     </message>
     <message>
-        <location filename="../storeaur.cpp" line="308"/>
+        <location filename="../storeaur.cpp" line="310"/>
         <location filename="../storelists.cpp" line="383"/>
         <source>tout le système</source>
         <translation>the whole system</translation>
     </message>
     <message>
-        <location filename="../storeaur.cpp" line="311"/>
+        <location filename="../storeaur.cpp" line="313"/>
         <source>Ce logiciel vient de l’AUR. N’importe qui peut y publier une recette, et Arch ne la vérifie pas. Elle s’exécute sur ton ordinateur : une recette malveillante peut abîmer le système ou voler tes données. Installe-le seulement si tu lui fais confiance, après avoir lu la recette.</source>
         <translation>This app comes from the AUR. Anyone can publish a recipe there, and Arch does not check it. It runs on your computer: a malicious recipe can damage the system or steal your data. Install it only if you trust it, after reading the recipe.</translation>
     </message>
@@ -545,22 +560,22 @@
         <translation>Arch package, no sandbox</translation>
     </message>
     <message>
-        <location filename="../storeaur.cpp" line="309"/>
+        <location filename="../storeaur.cpp" line="311"/>
         <source>paquet de l’AUR, pas de bac à sable</source>
         <translation>AUR package, no sandbox</translation>
     </message>
     <message>
-        <location filename="../storeaur.cpp" line="316"/>
+        <location filename="../storeaur.cpp" line="318"/>
         <source>plus personne ne s’en occupe</source>
         <translation>nobody looks after it any more</translation>
     </message>
     <message>
-        <location filename="../storeaur.cpp" line="318"/>
+        <location filename="../storeaur.cpp" line="320"/>
         <source>signalé périmé</source>
         <translation>flagged out of date</translation>
     </message>
     <message numerus="yes">
-        <location filename="../storeaur.cpp" line="320"/>
+        <location filename="../storeaur.cpp" line="322"/>
         <source>%n vote(s)</source>
         <translation>
             <numerusform>%n vote</numerusform>
@@ -568,7 +583,7 @@
         </translation>
     </message>
     <message>
-        <location filename="../storeaur.cpp" line="326"/>
+        <location filename="../storeaur.cpp" line="328"/>
         <source>La recette n’a pas pu être lue.</source>
         <translation>The recipe couldn’t be read.</translation>
     </message>

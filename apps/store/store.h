@@ -94,7 +94,8 @@ public:
     Q_INVOKABLE bool install(const QString &id, const QString &source = {});
     Q_INVOKABLE bool remove(const QString &id);
     Q_INVOKABLE bool update(const QString &id);
-    // Pour l'AUR, une recette qui a changé arrête la mise à jour : la rangée
+    // Pour l'AUR, une recette qui a changé arrête la mise à jour, et des
+    // recettes venues en plus arrêtent l'installation : la rangée
     // porte « review », la fiche ce qui change (recipeChanges), et done()
     // échoue. acceptRecipe() la reprend, avec cette recette-là seulement.
     Q_INVOKABLE bool acceptRecipe(const QString &id);
@@ -164,6 +165,8 @@ private:
     QSet<QString> m_recipesAsked;
     // Les mises à jour qui attendent une lecture, par id
     QHash<QString, QList<RecipeChange>> m_reviews;
+    // Ce qui attend la lecture : « install » ou « update »
+    QHash<QString, QString> m_reviewVerbs;
     QHash<QString, Operation> m_operations;
     int m_revision = 0;
     int m_checking = 0;

@@ -127,6 +127,7 @@ portail KDE et l'atténuation de l'écran.
         xdg-desktop-portal-kde xorg-xwayland pipewire libpulse \
         networkmanager bluez udisks2 accountsservice cups libarchive \
         libvterm libtorrent-rasterbar boost pacman-contrib fakeroot kwallet-pam \
+        appstream-qt archlinux-appstream-data flatpak \
         ttf-ubuntu-font-family noto-fonts-cjk \
         xdg-user-dirs
 

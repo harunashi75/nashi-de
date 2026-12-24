@@ -4,6 +4,7 @@
 #include "tabledocument.h"
 
 #include <QPointer>
+#include <QTimer>
 #include <QtQml/qqmlregistration.h>
 
 // Publie sur D-Bus (org.nashi.Table) le tableau ou la page touché en dernier :
@@ -29,6 +30,8 @@ public:
     qlonglong stamp() const { return m_stamp; }
 
 signals:
+    // Ce qui est publié a changé : le bureau le relit
+    void Changed();
     // « sort » (numéro de colonne), « column » (nom), « filter » (mot),
     // « export » (format), « undo »
     void asked(TableDocument *table, const QString &verb, const QString &value);
@@ -36,6 +39,10 @@ signals:
     void pageAsked(PageDocument *page, const QString &verb, const QString &value);
 
 private:
+    // Une annonce pour une rafale de changements
+    void follow(QObject *document);
+
+    QTimer m_announce;
     QPointer<TableDocument> m_table;
     QPointer<PageDocument> m_page;
     bool m_lastIsPage = false;

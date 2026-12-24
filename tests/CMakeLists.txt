@@ -707,3 +707,28 @@ target_link_libraries(tst_storeclient PRIVATE nashi-core Qt6::Test Qt6::DBus KF6
 add_test(NAME storeclient COMMAND dbus-run-session
     --config-file=${CMAKE_CURRENT_SOURCE_DIR}/data/dbus-isolated.conf -- $<TARGET_FILE:tst_storeclient>)
 set_tests_properties(storeclient PROPERTIES TIMEOUT 60)
+
+add_executable(tst_appclients tst_appclients.cpp
+    ${PROJECT_SOURCE_DIR}/src/torrentclient.cpp
+    ${PROJECT_SOURCE_DIR}/src/torrentclient.h
+    ${PROJECT_SOURCE_DIR}/src/controls/tableclient.cpp
+    ${PROJECT_SOURCE_DIR}/src/controls/tableclient.h
+    # Le vrai côté de l'Atelier
+    ${PROJECT_SOURCE_DIR}/apps/workshop/tableremote.cpp
+    ${PROJECT_SOURCE_DIR}/apps/workshop/tableremote.h
+    ${PROJECT_SOURCE_DIR}/apps/workshop/tabledocument.cpp
+    ${PROJECT_SOURCE_DIR}/apps/workshop/tabledocument.h
+    ${PROJECT_SOURCE_DIR}/apps/workshop/tableformula.cpp
+    ${PROJECT_SOURCE_DIR}/apps/workshop/pagedocument.cpp
+    ${PROJECT_SOURCE_DIR}/apps/workshop/pagedocument.h
+    ${PROJECT_SOURCE_DIR}/apps/workshop/zipfile.cpp
+    ${PROJECT_SOURCE_DIR}/apps/workshop/odsfile.cpp
+    ${PROJECT_SOURCE_DIR}/apps/workshop/odtfile.cpp
+    ${PROJECT_SOURCE_DIR}/apps/workshop/exportcopy.cpp
+)
+target_include_directories(tst_appclients PRIVATE ${PROJECT_SOURCE_DIR}/src ${PROJECT_SOURCE_DIR}/kit
+    ${PROJECT_SOURCE_DIR}/apps/workshop)
+target_link_libraries(tst_appclients PRIVATE Qt6::Test Qt6::DBus Qt6::Quick Qt6::Qml LibArchive::LibArchive)
+add_test(NAME appclients COMMAND dbus-run-session
+    --config-file=${CMAKE_CURRENT_SOURCE_DIR}/data/dbus-isolated.conf -- $<TARGET_FILE:tst_appclients>)
+set_tests_properties(appclients PROPERTIES ENVIRONMENT "NASHI_ISOLATED_BUS=1" TIMEOUT 60)

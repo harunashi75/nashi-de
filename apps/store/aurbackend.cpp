@@ -373,11 +373,14 @@ void AurBackend::plan()
 
 bool AurBackend::review()
 {
-    // Installer : l'avertissement et la recette ont été montrés avant
-    if (m_job.verb != "update"_L1)
-        return true;
+    // Installer : l'avertissement et la recette du logiciel demandé ont été
+    // montrés avant, pas celles de ce qu'il fait venir de l'AUR
+    const bool installing = m_job.verb != "update"_L1;
+    const QString asked = installing ? m_job.aur.value(m_job.target).base : QString();
     QList<RecipeChange> changes;
     for (const QString &base : std::as_const(m_job.order)) {
+        if (base == asked)
+            continue;
         const Recipe recipe = m_job.recipes.value(base);
         const Recipe known = m_book.load(base);
         const QByteArray fingerprint = recipe.fingerprint();
@@ -387,7 +390,9 @@ bool AurBackend::review()
     if (changes.isEmpty())
         return true;
     emit recipeChanged(m_job.operation, changes);
-    finish(false, tr("La recette de %1 est à lire avant de le mettre à jour : ouvre le Store.").arg(m_job.target));
+    finish(false, installing
+        ? tr("%1 installe aussi d’autres logiciels de l’AUR : leurs recettes sont à lire, ouvre le Store.").arg(m_job.target)
+        : tr("La recette de %1 est à lire avant de le mettre à jour : ouvre le Store.").arg(m_job.target));
     return false;
 }
 

@@ -55,4 +55,3 @@ Ce sont des constats. Les réponses se décident avant de coder, avec une maquet
 - **A35 · S** `tools/test/` : expliquer ce que font les deux scripts, ou les retirer.
 - **A36 · S** Captures d'écran du README : elles datent du 14 décembre.
 - **A37 · S** Résumer les phases d'Airi dans [ARCHITECTURE.md](ARCHITECTURE.md).
-- **A38 · S** Trier les anciennes maquettes de `design/` (local, jamais publié).

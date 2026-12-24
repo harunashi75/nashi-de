@@ -232,7 +232,10 @@ only fails on a kind of remark not already known to be noise).
 
 ## Known limits
 
-- Core runs inside `nashi-desktop`. If the shell stops, so does Core.
+- Core runs inside `nashi-desktop`, by choice: the line queries it at every
+  keystroke. If the shell crashes, so does Core; the supervisor brings both back
+  in about half a second and windows stay open. Unread notifications, the undo
+  list and the request in progress are lost.
 - The intent engine is rule-based: a sentence nobody wrote a rule for is not
   understood.
 - Nashi is a personal project tested on one laptop and one desktop PC.

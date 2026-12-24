@@ -129,13 +129,16 @@ int main(int argc, char *argv[])
     QTimer restart;
     restart.setSingleShot(true);
     QElapsedTimer uptime;
-    int delay = 1000;
+    // Core et la ligne vivent dans le bureau : la première relance est presque
+    // immédiate, l'attente ne vient que s'il retombe aussitôt
+    constexpr int FirstDelay = 100;
+    int delay = FirstDelay;
     const auto retry = [&](const QString &reason) {
         if (uptime.elapsed() >= 60000)
-            delay = 1000;
+            delay = FirstDelay;
         qWarning().noquote() << "nashi-session: shell" << reason << "– relance dans" << delay << "ms";
         restart.start(delay);
-        delay = std::min(2 * delay, 30000);
+        delay = std::clamp(2 * delay, 1000, 30000);
     };
     QObject::connect(&restart, &QTimer::timeout, &app, [&] {
         uptime.restart();

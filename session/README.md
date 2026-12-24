@@ -96,8 +96,9 @@ remplacés aux mêmes emplacements par `cmake --install`. La variable
 3. démarre le superviseur, qui lance l’agent polkit et le shell.
 
 KWin suit le superviseur. Si le shell s’arrête de façon inattendue, le
-superviseur le relance pendant que les applications restent ouvertes. Le délai
-entre les tentatives augmente jusqu’à 30 secondes en cas d’échecs répétés.
+superviseur le relance presque aussitôt (100 ms) pendant que les applications
+restent ouvertes. S'il retombe, le délai passe à une seconde, puis double
+jusqu’à 30 secondes.
 Le superviseur gère les auxiliaires jusqu’à la fin de la session et lance
 les applications XDG une seule fois, après le premier démarrage du shell.
 

@@ -36,6 +36,4 @@ Ce sont des constats. Les réponses se décident avant de coder, avec une maquet
 
 ## Code et outils
 
-- **A33 [D] · L** Core tourne dans le bureau : si l'un tombe, l'autre aussi. Voir si un
-  processus à part vaut le coût.
 - **A36 · S** Captures d'écran du README : elles datent du 14 décembre.

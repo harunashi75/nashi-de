@@ -23,6 +23,10 @@ What changed in each version of Nashi OS. The version number is set in
   what can be done with the current item. The menus of the login and lock screens
   can be chosen with Enter.
 
+- **The desktop comes back faster after a crash**: about half a second instead of
+  a second and a half. The window you were typing in keeps the keyboard; the line
+  used to take it.
+
 - **Two more accessibility settings**: increased contrast, and display time
   (normal, long, very long).
 

@@ -66,8 +66,8 @@ for attempt in $(seq 1 120); do
 done
 
 test "$(sort -u "$scratch/shell-pids" | wc -l)" -eq 3
+grep -q 'relance dans 100 ms' "$scratch/supervisor.log"
 grep -q 'relance dans 1000 ms' "$scratch/supervisor.log"
-grep -q 'relance dans 2000 ms' "$scratch/supervisor.log"
 kill -0 "$(tail -n 1 "$scratch/shell-pids")"
 touch "$scratch/logout"
 wait "$supervisor_pid"

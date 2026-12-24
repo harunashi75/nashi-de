@@ -105,13 +105,28 @@ function focusAsk(screenName) {
     workspace.activeWindow = bar
 }
 
+// Sur le bureau courant, ni réduite ni en train de se fermer (KWin garde
+// celle-ci dans la pile le temps de l'animation)
+function inSight(window) {
+    return !window.deleted && !window.minimized && (window.onAllDesktops
+        || Array.from(window.desktops).includes(workspace.currentDesktop))
+}
+
 function releaseAsk() {
     const previous = beforeAsk
 
-    if (previous && !previous.deleted && !previous.minimized
-            && (previous.onAllDesktops
-                || Array.from(previous.desktops).includes(workspace.currentDesktop)))
+    if (previous && inSight(previous))
         workspace.activeWindow = previous
+}
+
+// KWin active la ligne dès qu'elle apparaît. Si le shell revient d'une panne,
+// ou qu'un écran est branché, la fenêtre où l'on écrivait garde le clavier
+function keepKeyboard() {
+    const active = workspace.activeWindow
+
+    if (active && active.dock
+            && String(active.resourceClass).toLowerCase().includes("nashi"))
+        releaseAsk()
 }
 
 // Tab depuis la ligne : l'écran de repos garde le clavier, jusqu'à ce
@@ -404,12 +419,18 @@ workspace.windowAdded.connect(function(window) {
     watchWindow(window)
     scheduleSync()
 
-    // La barre apparaît (démarrage du shell) sur un bureau vide
-    if (window.dock)
+    // La barre apparaît (démarrage du shell) : sur un bureau vide, elle prend
+    // le clavier
+    if (window.dock) {
+        keepKeyboard()
         focusAskWhenIdle(workspace.activeWindow)
+    }
 })
 
-workspace.windowRemoved.connect(function() {
+workspace.windowRemoved.connect(function(window) {
+    if (window === beforeAsk)
+        beforeAsk = null
+
     scheduleSync()
 })
 
@@ -428,8 +449,14 @@ for (const window of existingWindows) {
 }
 
 syncWindows()
+// La fenêtre active, sinon la plus haute encore visible (retour d'une panne)
+for (const window of existingWindows) {
+    if (window.normalWindow && inSight(window))
+        beforeAsk = window
+}
 if (workspace.activeWindow && workspace.activeWindow.normalWindow)
     beforeAsk = workspace.activeWindow
 
+keepKeyboard()
 focusAskWhenIdle(workspace.activeWindow)
 pollCommands()

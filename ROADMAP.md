@@ -144,6 +144,10 @@ Ce ne sont pas des tâches, mais ce que les points ci-dessus doivent respecter.
 
 - **Une phrase n'est jamais exécutée comme une commande** ; la ligne et Airi passent par Core.
 - **Aucune IA distante obligatoire.** Airi est la mascotte et l'IA de Nashi.
+- **Core reste dans le bureau**, pas dans un processus à part : la ligne l'interroge à
+  chaque frappe, et ses capacités se servent des objets du bureau. Après une panne, le
+  bureau revient en une demi-seconde environ, sans fermer les fenêtres. À revoir si de
+  vraies pannes apparaissent.
 - **Lieux, le Lecteur et l'Atelier ne fusionnent pas** : retrouver, consulter, créer.
 - **Composants KDE conservés** : KWin, KDE Frameworks, KScreenLocker, PowerDevil,
   libkscreen, l'agent polkit ([DEPENDANCES.md](DEPENDANCES.md)). Leur configuration est

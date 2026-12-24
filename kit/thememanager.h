@@ -47,33 +47,12 @@ class ThemeManager : public QObject
     // Les fenêtres Nashi cachent leurs boutons : Spatial les dispose
     Q_PROPERTY(bool managedWindows READ managedWindows NOTIFY spatialChanged)
     Q_PROPERTY(bool autoHideBars READ autoHideBars WRITE setAutoHideBars NOTIFY autoHideBarsChanged)
-    // Une application ouverte va dans l’espace de sa famille
-    Q_PROPERTY(bool autoSpaces READ autoSpaces WRITE setAutoSpaces NOTIFY autoSpacesChanged)
     // Nashi Flow prend les couleurs de l'aube, du jour et du soir
     Q_PROPERTY(bool skyFollowsHour READ skyFollowsHour WRITE setSkyFollowsHour NOTIFY skyFollowsHourChanged)
-    Q_PROPERTY(bool desktopClock READ desktopClock WRITE setDesktopClock NOTIFY desktopClockChanged)
-    // Le robot Airi à côté de la barre « Demande »
-    Q_PROPERTY(bool airiAvatar READ airiAvatar WRITE setAiriAvatar NOTIFY airiAvatarChanged)
-    // Airi dit les notifications dans une bulle (sinon : pastille en haut)
     // L'écran de chargement de la session (nashi-splash)
     Q_PROPERTY(bool sessionSplash READ sessionSplash WRITE setSessionSplash NOTIFY sessionSplashChanged)
     // Ce qu'Airi dit d'elle-même : « silent », « discreet » ou « chatty »
     Q_PROPERTY(QString airiPresence READ airiPresence WRITE setAiriPresence NOTIFY airiPresenceChanged)
-    // Bas de l'écran : "bar" (barre « Demande ») ou "dock"
-    Q_PROPERTY(QString bottomStyle READ bottomStyle WRITE setBottomStyle NOTIFY bottomStyleChanged)
-    // Haut de l'écran : "vision" (panneau Nashi Vision) ou "classic" (barre
-    // avec espaces, horloge et icônes)
-    Q_PROPERTY(QString topStyle READ topStyle WRITE setTopStyle NOTIFY topStyleChanged)
-    // Barre et dock aussi sur les écrans secondaires
-    Q_PROPERTY(bool allScreens READ allScreens WRITE setAllScreens NOTIFY allScreensChanged)
-    Q_PROPERTY(int dockSize READ dockSize WRITE setDockSize NOTIFY dockSizeChanged)
-    // Dock : visibilité, bord de l'écran, mode panneau, apps ouvertes
-    Q_PROPERTY(QString dockMode READ dockMode WRITE setDockMode NOTIFY dockModeChanged)
-    Q_PROPERTY(QString dockPosition READ dockPosition WRITE setDockPosition NOTIFY dockPositionChanged)
-    Q_PROPERTY(bool dockExtend READ dockExtend WRITE setDockExtend NOTIFY dockExtendChanged)
-    Q_PROPERTY(bool dockShowRunning READ dockShowRunning WRITE setDockShowRunning NOTIFY dockShowRunningChanged)
-    // Indicateur CPU et mémoire dans la barre du haut
-    Q_PROPERTY(bool monitorTray READ monitorTray WRITE setMonitorTray NOTIFY monitorTrayChanged)
     Q_PROPERTY(bool doNotDisturb READ doNotDisturb WRITE setDoNotDisturb NOTIFY doNotDisturbChanged)
 
 public:
@@ -116,36 +95,12 @@ public:
     // ont tout l’écran
     bool autoHideBars() const;
     void setAutoHideBars(bool enabled);
-    bool autoSpaces() const;
-    void setAutoSpaces(bool enabled);
     bool skyFollowsHour() const { return m_skyFollowsHour; }
     void setSkyFollowsHour(bool follows);
-    bool desktopClock() const;
-    void setDesktopClock(bool visible);
-    bool airiAvatar() const;
-    void setAiriAvatar(bool visible);
     bool sessionSplash() const;
     void setSessionSplash(bool shown);
     QString airiPresence() const;
     void setAiriPresence(const QString &presence);
-    QString bottomStyle() const;
-    void setBottomStyle(const QString &value);
-    QString topStyle() const;
-    void setTopStyle(const QString &value);
-    bool allScreens() const { return m_allScreens; }
-    void setAllScreens(bool all);
-    int dockSize() const;
-    void setDockSize(int size);
-    QString dockMode() const;
-    void setDockMode(const QString &mode);
-    QString dockPosition() const;
-    void setDockPosition(const QString &position);
-    bool dockExtend() const;
-    void setDockExtend(bool extend);
-    bool dockShowRunning() const;
-    void setDockShowRunning(bool show);
-    bool monitorTray() const;
-    void setMonitorTray(bool show);
     bool doNotDisturb() const;
     void setDoNotDisturb(bool enabled);
 
@@ -171,22 +126,10 @@ signals:
     void reduceTransparencyChanged();
     void reduceMotionChanged();
     void autoHideBarsChanged();
-    void autoSpacesChanged();
     void skyFollowsHourChanged();
-    void desktopClockChanged();
-    void airiAvatarChanged();
     void airiPresenceChanged();
     void sessionSplashChanged();
     void spatialChanged();
-    void bottomStyleChanged();
-    void topStyleChanged();
-    void allScreensChanged();
-    void dockSizeChanged();
-    void dockModeChanged();
-    void dockPositionChanged();
-    void dockExtendChanged();
-    void dockShowRunningChanged();
-    void monitorTrayChanged();
     void doNotDisturbChanged();
 
 private:
@@ -203,22 +146,10 @@ private:
     bool m_reduceTransparency = false;
     bool m_reduceMotion = false;
     bool m_autoHideBars = true;
-    bool m_autoSpaces = true;
     bool m_skyFollowsHour = false;
-    bool m_desktopClock = true;
-    bool m_airiAvatar = true;
     bool m_sessionSplash = true;
     QString m_airiPresence = QStringLiteral("discreet");
     bool m_spatial = true;
-    QString m_bottomStyle = QStringLiteral("bar");
-    QString m_topStyle = QStringLiteral("vision");
-    bool m_allScreens = true;
-    int m_dockSize = 48;
-    QString m_dockMode = QStringLiteral("always");
-    QString m_dockPosition = QStringLiteral("bottom");
-    bool m_dockExtend = false;
-    bool m_dockShowRunning = true;
-    bool m_monitorTray = false;
     bool m_doNotDisturb = false;
 
     QFileSystemWatcher m_watcher;

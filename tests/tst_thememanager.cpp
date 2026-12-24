@@ -22,16 +22,13 @@ private slots:
 
     // Les réglages de la maquette Nashi Vision 4 ; le bureau traditionnel
     // (barre classique, dock) se choisit
-    void visionByDefault()
+    void firstStartDefaults()
     {
         ThemeManager firstStart;
         QCOMPARE(firstStart.mode(), QStringLiteral("dark"));
         QVERIFY(firstStart.dark());
         QCOMPARE(firstStart.palette(), QStringLiteral("lilac"));
-        QCOMPARE(firstStart.topStyle(), QStringLiteral("vision"));
-        QCOMPARE(firstStart.bottomStyle(), QStringLiteral("bar"));
         QVERIFY(firstStart.spatial());
-        QVERIFY(firstStart.airiAvatar());
     }
 
     void autoModeFollowsTheHour()
@@ -124,39 +121,13 @@ private slots:
         ThemeManager settingsApp;
 
         QVERIFY(shell.autoHideBars());
-        QVERIFY(shell.autoSpaces());
-        QVERIFY(shell.desktopClock());
-        QVERIFY(shell.allScreens());
-        QCOMPARE(shell.dockSize(), 48);
-        QCOMPARE(shell.bottomStyle(), QStringLiteral("bar"));
         QVERIFY(!shell.doNotDisturb());
 
         settingsApp.setAutoHideBars(false);
-        settingsApp.setAutoSpaces(false);
-        settingsApp.setDesktopClock(false);
-        settingsApp.setAllScreens(false);
-        settingsApp.setDockSize(80);
-
         QTRY_VERIFY(!shell.autoHideBars());
-        QTRY_VERIFY(!shell.autoSpaces());
-        QTRY_VERIFY(!shell.desktopClock());
-        QTRY_VERIFY(!shell.allScreens());
-        QTRY_COMPARE(shell.dockSize(), 64);
 
         shell.setDoNotDisturb(true);
         QTRY_VERIFY(settingsApp.doNotDisturb());
-        QCOMPARE(settingsApp.dockSize(), 64);
-
-        settingsApp.setBottomStyle(QStringLiteral("n’importe quoi"));
-        QCOMPARE(settingsApp.bottomStyle(), QStringLiteral("bar"));
-        settingsApp.setBottomStyle(QStringLiteral("dock"));
-        QTRY_COMPARE(shell.bottomStyle(), QStringLiteral("dock"));
-
-        QCOMPARE(shell.topStyle(), QStringLiteral("vision"));
-        settingsApp.setTopStyle(QStringLiteral("n’importe quoi"));
-        QCOMPARE(settingsApp.topStyle(), QStringLiteral("vision"));
-        settingsApp.setTopStyle(QStringLiteral("classic"));
-        QTRY_COMPARE(shell.topStyle(), QStringLiteral("classic"));
     }
 
     void rejectsUnknownPalette()

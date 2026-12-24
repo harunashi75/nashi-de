@@ -269,27 +269,4 @@ QtObject {
     readonly property int motionFast: 160 * motionScale
     readonly property int motionNormal: 260 * motionScale
     readonly property int motionSlow: 420 * motionScale
-
-    // ------------------------------------------------------------
-    // Bureau
-    // ------------------------------------------------------------
-
-    readonly property int desktopTopInset: 14
-    readonly property int desktopSideInset: 18
-    readonly property int desktopBottomInset: 16
-
-    // Barre du haut : pilule pleine largeur
-    readonly property int topBarHeight: 50
-    readonly property int topBarRadius: 32
-
-    readonly property int dockHeight: dockButtonSize + 18
-    readonly property int dockRadius: 30
-    readonly property int dockButtonSize: ThemeManager.dockSize
-    readonly property int dockButtonRadius: 18
-
-    readonly property int desktopContentTop:
-        desktopTopInset + topBarHeight + 14
-
-    readonly property int desktopContentBottom:
-        desktopBottomInset + dockHeight + 20
 }

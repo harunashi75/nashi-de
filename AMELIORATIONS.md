@@ -10,10 +10,9 @@ séances, **L** : un gros chantier. **[D]** : décision à prendre avant de code
 
 ## Défauts
 
-- **A7 · S** Retirer les douze préférences d'anciens bureaux que plus rien ne lit
-  (dock, styles de barre, horloge du bureau…).
-- **A8 [D] · S** Espaces de travail : Calme n'en a qu'un, mais Réglages et 18 raccourcis
-  en parlent encore. Les retirer, ou faire revenir les espaces.
+- **A8 · L** Les espaces reviennent (décidé le 2026-12-24, pour la 0.4.0) : Calme n'en a
+  qu'un, et Réglages comme les raccourcis n'en gardent que des restes. Leur forme se
+  décide avec une maquette, avant de coder.
 - **A9 · S** Notifications gardées sans limite en mémoire ; leur titre peut finir dans
   le journal de session.
 - **A10 · S** La police Ubuntu est demandée par son nom, mais facultative dans le paquet.

@@ -295,22 +295,9 @@ void ThemeManager::watchSettings()
 
 namespace {
 
-const QStringList dockModes {
-    QStringLiteral("always"), QStringLiteral("autohide"),
-    QStringLiteral("dodge"), QStringLiteral("hidden")
-};
-const QStringList bottomStyles {
-    QStringLiteral("bar"), QStringLiteral("dock")
-};
 // Le premier est le défaut
 const QStringList airiPresences {
     QStringLiteral("discreet"), QStringLiteral("silent"), QStringLiteral("chatty")
-};
-const QStringList topStyles {
-    QStringLiteral("vision"), QStringLiteral("classic")
-};
-const QStringList dockPositions {
-    QStringLiteral("bottom"), QStringLiteral("left"), QStringLiteral("right")
 };
 
 // Valeur lue dans le fichier, ou la première (par défaut) si inconnue
@@ -346,21 +333,6 @@ void ThemeManager::setAutoHideBars(bool enabled)
     emit autoHideBarsChanged();
 }
 
-bool ThemeManager::autoSpaces() const
-{
-    return m_autoSpaces;
-}
-
-void ThemeManager::setAutoSpaces(bool enabled)
-{
-    if (m_autoSpaces == enabled)
-        return;
-
-    m_autoSpaces = enabled;
-    writePreference(QStringLiteral("desktop/autoSpaces"), enabled);
-    emit autoSpacesChanged();
-}
-
 void ThemeManager::setSkyFollowsHour(bool follows)
 {
     if (m_skyFollowsHour == follows)
@@ -368,36 +340,6 @@ void ThemeManager::setSkyFollowsHour(bool follows)
     m_skyFollowsHour = follows;
     saveSettings();
     emit skyFollowsHourChanged();
-}
-
-bool ThemeManager::desktopClock() const
-{
-    return m_desktopClock;
-}
-
-void ThemeManager::setDesktopClock(bool visible)
-{
-    if (m_desktopClock == visible)
-        return;
-
-    m_desktopClock = visible;
-    writePreference(QStringLiteral("desktop/clock"), visible);
-    emit desktopClockChanged();
-}
-
-bool ThemeManager::airiAvatar() const
-{
-    return m_airiAvatar;
-}
-
-void ThemeManager::setAiriAvatar(bool visible)
-{
-    if (m_airiAvatar == visible)
-        return;
-
-    m_airiAvatar = visible;
-    writePreference(QStringLiteral("airi/avatar"), visible);
-    emit airiAvatarChanged();
 }
 
 bool ThemeManager::sessionSplash() const
@@ -430,138 +372,6 @@ void ThemeManager::setAiriPresence(const QString &presence)
     emit airiPresenceChanged();
 }
 
-QString ThemeManager::bottomStyle() const
-{
-    return m_bottomStyle;
-}
-
-void ThemeManager::setBottomStyle(const QString &value)
-{
-    if (m_bottomStyle == value || !bottomStyles.contains(value))
-        return;
-
-    m_bottomStyle = value;
-    writePreference(QStringLiteral("desktop/bottom"), value);
-    emit bottomStyleChanged();
-}
-
-QString ThemeManager::topStyle() const
-{
-    return m_topStyle;
-}
-
-void ThemeManager::setTopStyle(const QString &value)
-{
-    if (m_topStyle == value || !topStyles.contains(value))
-        return;
-
-    m_topStyle = value;
-    writePreference(QStringLiteral("desktop/top"), value);
-    emit topStyleChanged();
-}
-
-void ThemeManager::setAllScreens(bool all)
-{
-    if (m_allScreens == all)
-        return;
-
-    m_allScreens = all;
-    writePreference(QStringLiteral("desktop/allScreens"), all);
-    emit allScreensChanged();
-}
-
-int ThemeManager::dockSize() const
-{
-    return m_dockSize;
-}
-
-void ThemeManager::setDockSize(int size)
-{
-    size = qBound(36, size, 64);
-
-    if (m_dockSize == size)
-        return;
-
-    m_dockSize = size;
-    writePreference(QStringLiteral("desktop/dockSize"), size);
-    emit dockSizeChanged();
-}
-
-bool ThemeManager::monitorTray() const
-{
-    return m_monitorTray;
-}
-
-void ThemeManager::setMonitorTray(bool show)
-{
-    if (m_monitorTray == show)
-        return;
-
-    m_monitorTray = show;
-    writePreference(QStringLiteral("panel/monitorTray"), show);
-    emit monitorTrayChanged();
-}
-
-QString ThemeManager::dockMode() const
-{
-    return m_dockMode;
-}
-
-void ThemeManager::setDockMode(const QString &value)
-{
-    if (m_dockMode == value || !dockModes.contains(value))
-        return;
-
-    m_dockMode = value;
-    writePreference(QStringLiteral("dock/mode"), value);
-    emit dockModeChanged();
-}
-
-QString ThemeManager::dockPosition() const
-{
-    return m_dockPosition;
-}
-
-void ThemeManager::setDockPosition(const QString &value)
-{
-    if (m_dockPosition == value || !dockPositions.contains(value))
-        return;
-
-    m_dockPosition = value;
-    writePreference(QStringLiteral("dock/position"), value);
-    emit dockPositionChanged();
-}
-
-bool ThemeManager::dockExtend() const
-{
-    return m_dockExtend;
-}
-
-void ThemeManager::setDockExtend(bool value)
-{
-    if (m_dockExtend == value)
-        return;
-
-    m_dockExtend = value;
-    writePreference(QStringLiteral("dock/extend"), value);
-    emit dockExtendChanged();
-}
-
-bool ThemeManager::dockShowRunning() const
-{
-    return m_dockShowRunning;
-}
-
-void ThemeManager::setDockShowRunning(bool value)
-{
-    if (m_dockShowRunning == value)
-        return;
-
-    m_dockShowRunning = value;
-    writePreference(QStringLiteral("dock/showRunning"), value);
-    emit dockShowRunningChanged();
-}
-
 bool ThemeManager::doNotDisturb() const
 {
     return m_doNotDisturb;
@@ -590,22 +400,10 @@ void ThemeManager::reloadFromDisk()
     const bool oldTransparency = m_reduceTransparency;
     const bool oldMotion = m_reduceMotion;
     const bool oldAutoHideBars = m_autoHideBars;
-    const bool oldAutoSpaces = m_autoSpaces;
     const bool oldSkyFollowsHour = m_skyFollowsHour;
-    const bool oldDesktopClock = m_desktopClock;
-    const bool oldAiriAvatar = m_airiAvatar;
     const bool oldSessionSplash = m_sessionSplash;
     const QString oldAiriPresence = m_airiPresence;
     const bool oldSpatial = m_spatial;
-    const QString oldBottomStyle = m_bottomStyle;
-    const QString oldTopStyle = m_topStyle;
-    const bool oldAllScreens = m_allScreens;
-    const int oldDockSize = m_dockSize;
-    const auto old_dockMode = m_dockMode;
-    const auto old_dockPosition = m_dockPosition;
-    const auto old_dockExtend = m_dockExtend;
-    const auto old_dockShowRunning = m_dockShowRunning;
-    const bool oldMonitorTray = m_monitorTray;
     const bool oldDoNotDisturb = m_doNotDisturb;
 
     loadSettings();
@@ -630,45 +428,12 @@ void ThemeManager::reloadFromDisk()
 
     if (m_autoHideBars != oldAutoHideBars)
         emit autoHideBarsChanged();
-    if (m_autoSpaces != oldAutoSpaces)
-        emit autoSpacesChanged();
     if (m_skyFollowsHour != oldSkyFollowsHour)
         emit skyFollowsHourChanged();
-    if (m_desktopClock != oldDesktopClock)
-        emit desktopClockChanged();
-    if (m_airiAvatar != oldAiriAvatar)
-        emit airiAvatarChanged();
     if (m_sessionSplash != oldSessionSplash)
         emit sessionSplashChanged();
     if (m_airiPresence != oldAiriPresence)
         emit airiPresenceChanged();
-
-    if (m_bottomStyle != oldBottomStyle)
-        emit bottomStyleChanged();
-
-    if (m_topStyle != oldTopStyle)
-        emit topStyleChanged();
-
-    if (m_allScreens != oldAllScreens)
-        emit allScreensChanged();
-
-    if (m_dockSize != oldDockSize)
-        emit dockSizeChanged();
-
-    if (m_dockMode != old_dockMode)
-        emit dockModeChanged();
-
-    if (m_dockPosition != old_dockPosition)
-        emit dockPositionChanged();
-
-    if (m_dockExtend != old_dockExtend)
-        emit dockExtendChanged();
-
-    if (m_dockShowRunning != old_dockShowRunning)
-        emit dockShowRunningChanged();
-
-    if (m_monitorTray != oldMonitorTray)
-        emit monitorTrayChanged();
 
     if (m_doNotDisturb != oldDoNotDisturb)
         emit doNotDisturbChanged();
@@ -722,20 +487,8 @@ void ThemeManager::loadSettings()
 
     m_spatial = settings.value(QStringLiteral("spatial/enabled"), true).toBool();
     m_autoHideBars = settings.value(QStringLiteral("desktop/autoHideBars"), true).toBool();
-    m_autoSpaces = settings.value(QStringLiteral("desktop/autoSpaces"), true).toBool();
-    m_desktopClock = settings.value(QStringLiteral("desktop/clock"), true).toBool();
-    m_airiAvatar = settings.value(QStringLiteral("airi/avatar"), true).toBool();
     m_sessionSplash = settings.value(QStringLiteral("session/splash"), true).toBool();
     m_airiPresence = knownValue(settings.value(QStringLiteral("airi/presence")).toString(), airiPresences);
-    m_bottomStyle = knownValue(settings.value(QStringLiteral("desktop/bottom")).toString(), bottomStyles);
-    m_topStyle = knownValue(settings.value(QStringLiteral("desktop/top")).toString(), topStyles);
-    m_allScreens = settings.value(QStringLiteral("desktop/allScreens"), true).toBool();
-    m_dockSize = qBound(36, settings.value(QStringLiteral("desktop/dockSize"), 48).toInt(), 64);
-    m_dockMode = knownValue(settings.value(QStringLiteral("dock/mode")).toString(), dockModes);
-    m_dockPosition = knownValue(settings.value(QStringLiteral("dock/position")).toString(), dockPositions);
-    m_dockExtend = settings.value(QStringLiteral("dock/extend"), false).toBool();
-    m_dockShowRunning = settings.value(QStringLiteral("dock/showRunning"), true).toBool();
-    m_monitorTray = settings.value(QStringLiteral("panel/monitorTray"), false).toBool();
     m_doNotDisturb = settings.value(QStringLiteral("notifications/doNotDisturb"), false).toBool();
 }
 

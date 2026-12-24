@@ -209,18 +209,19 @@ Item {
     }
 
     // Actions système et pages des Réglages, trouvées par mots-clés
+    // « kind » : la demande faite à Nashi Core, qui la note au journal
     readonly property var systemActions: [
-        { id: "lock", title: qsTr("Verrouiller l’écran"), subtitle: qsTr("Session"), glyph: "action-lock", keywords: "verrouiller lock ecran", available: PowerControl.canLock },
-        { id: "sleep", title: qsTr("Mettre en veille"), subtitle: qsTr("Session"), glyph: "action-suspend", keywords: "veille suspendre sleep suspend", available: PowerControl.canSuspend },
-        { id: "hibernate", title: qsTr("Hiberner"), subtitle: qsTr("Session"), glyph: "action-suspend", keywords: "hiberner hibernation hibernate", available: PowerControl.canHibernate },
-        { id: "logout", title: qsTr("Se déconnecter"), subtitle: qsTr("Session"), glyph: "action-logout", keywords: "deconnecter deconnexion quitter session logout", available: true, confirm: true },
-        { id: "reboot", title: qsTr("Redémarrer"), subtitle: qsTr("Session"), glyph: "action-restart", keywords: "redemarrer reboot restart", available: PowerControl.canReboot, confirm: true },
-        { id: "off", title: qsTr("Éteindre"), subtitle: qsTr("Session"), glyph: "shell-power", keywords: "eteindre arreter shutdown poweroff", available: PowerControl.canPowerOff, confirm: true },
-        { id: "theme", title: Theme.darkMode ? qsTr("Passer en mode clair") : qsTr("Passer en mode sombre"), subtitle: qsTr("Apparence"), glyph: Theme.darkMode ? "shell-sun" : "shell-moon", keywords: "theme mode sombre clair dark light apparence", available: true },
-        { id: "dnd", title: ThemeManager.doNotDisturb ? qsTr("Désactiver le mode calme") : qsTr("Activer le mode calme"), subtitle: qsTr("Notifications"), glyph: "shell-bell-off", keywords: "calme ne pas deranger notifications silence dnd calm", available: true },
-        { id: "bluetooth", title: BluetoothControl.bluetoothEnabled ? qsTr("Désactiver le Bluetooth") : qsTr("Activer le Bluetooth"), subtitle: qsTr("Réglages rapides"), glyph: BluetoothControl.bluetoothEnabled ? "shell-bluetooth" : "shell-bluetooth-off", keywords: "bluetooth casque appareils", available: BluetoothControl.bluetoothAvailable },
+        { id: "lock", kind: "session.lock", title: qsTr("Verrouiller l’écran"), subtitle: qsTr("Session"), glyph: "action-lock", keywords: "verrouiller lock ecran", available: PowerControl.canLock },
+        { id: "sleep", kind: "session.suspend", title: qsTr("Mettre en veille"), subtitle: qsTr("Session"), glyph: "action-suspend", keywords: "veille suspendre sleep suspend", available: PowerControl.canSuspend },
+        { id: "hibernate", kind: "session.hibernate", title: qsTr("Hiberner"), subtitle: qsTr("Session"), glyph: "action-suspend", keywords: "hiberner hibernation hibernate", available: PowerControl.canHibernate },
+        { id: "logout", kind: "session.logout", title: qsTr("Se déconnecter"), subtitle: qsTr("Session"), glyph: "action-logout", keywords: "deconnecter deconnexion quitter session logout", available: true, confirm: true },
+        { id: "reboot", kind: "session.reboot", title: qsTr("Redémarrer"), subtitle: qsTr("Session"), glyph: "action-restart", keywords: "redemarrer reboot restart", available: PowerControl.canReboot, confirm: true },
+        { id: "off", kind: "session.poweroff", title: qsTr("Éteindre"), subtitle: qsTr("Session"), glyph: "shell-power", keywords: "eteindre arreter shutdown poweroff", available: PowerControl.canPowerOff, confirm: true },
+        { id: "theme", kind: Theme.darkMode ? "theme.light" : "theme.dark", title: Theme.darkMode ? qsTr("Passer en mode clair") : qsTr("Passer en mode sombre"), subtitle: qsTr("Apparence"), glyph: Theme.darkMode ? "shell-sun" : "shell-moon", keywords: "theme mode sombre clair dark light apparence", available: true },
+        { id: "dnd", kind: ThemeManager.doNotDisturb ? "dnd.off" : "dnd.on", title: ThemeManager.doNotDisturb ? qsTr("Désactiver le mode calme") : qsTr("Activer le mode calme"), subtitle: qsTr("Notifications"), glyph: "shell-bell-off", keywords: "calme ne pas deranger notifications silence dnd calm", available: true },
+        { id: "bluetooth", kind: BluetoothControl.bluetoothEnabled ? "bluetooth.off" : "bluetooth.on", title: BluetoothControl.bluetoothEnabled ? qsTr("Désactiver le Bluetooth") : qsTr("Activer le Bluetooth"), subtitle: qsTr("Réglages rapides"), glyph: BluetoothControl.bluetoothEnabled ? "shell-bluetooth" : "shell-bluetooth-off", keywords: "bluetooth casque appareils", available: BluetoothControl.bluetoothAvailable },
         { id: "desktop", title: qsTr("Revenir au repos"), subtitle: qsTr("Fenêtres"), glyph: "settings-desktop", keywords: "repos afficher bureau desktop masquer fenetres", available: true },
-        { id: "nightlight", title: qsTr("Lumière nuit"), subtitle: qsTr("Affichage"), glyph: "shell-moon", keywords: "lumiere nuit veilleuse night light", available: NightLightSettings.available },
+        { id: "nightlight", kind: NightLightSettings.active ? "nightlight.off" : "nightlight.on", title: qsTr("Lumière nuit"), subtitle: qsTr("Affichage"), glyph: "shell-moon", keywords: "lumiere nuit veilleuse night light", available: NightLightSettings.available },
         { id: "tray", title: qsTr("En arrière-plan"), subtitle: qsTr("Applications"), glyph: "shell-settings", keywords: "arriere plan background tray zone notification discord steam", available: true },
         { id: "clipboard", title: qsTr("Presse-papiers"), subtitle: qsTr("Ce qui a été copié"), glyph: "action-run", keywords: "presse papiers clipboard copie copier coller", available: true },
         { id: "settings:appearance", title: qsTr("Apparence"), subtitle: qsTr("Réglages"), glyph: "settings-appearance", keywords: "apparence theme couleurs accent", available: true },
@@ -263,28 +264,11 @@ Item {
         closeRequested()
         if (id.startsWith("settings:"))
             AppLauncher.openSettings(id.slice(9))
-        else if (id === "lock")
-            PowerControl.lock()
-        else if (id === "sleep")
-            PowerControl.suspend()
-        else if (id === "hibernate")
-            PowerControl.hibernate()
-        else if (id === "logout")
-            PowerControl.logout()
-        else if (id === "reboot")
-            PowerControl.reboot()
-        else if (id === "off")
-            PowerControl.powerOff()
-        else if (id === "theme")
-            Theme.darkMode ? ThemeManager.setLightMode() : ThemeManager.setDarkMode()
-        else if (id === "dnd")
-            ThemeManager.doNotDisturb = !ThemeManager.doNotDisturb
-        else if (id === "bluetooth")
-            BluetoothControl.toggleBluetooth()
         else if (id === "desktop")
             AppLauncher.showDesktop()
-        else if (id === "nightlight")
-            NightLightSettings.setNow(!NightLightSettings.active)
+        else
+            // Le second « Entrée » a déjà confirmé ce qui devait l'être
+            NashiCore.request(action.kind, "", true)
     }
 
     function row(glyph, title, subtitle, run, confirm) {

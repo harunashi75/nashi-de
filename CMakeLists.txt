@@ -87,6 +87,8 @@ function(nashi_add_translations target)
         TS_FILE_BASE ${target}
         TS_FILE_DIR i18n
         RESOURCE_PREFIX /i18n
+        # Un texte retiré du code quitte aussi les catalogues ; git le garde
+        LUPDATE_OPTIONS -no-obsolete
     )
 endfunction()
 
@@ -212,6 +214,8 @@ target_link_libraries(nashi-permissions PUBLIC Qt6::Core Qt6::DBus)
 # Nashi Core : registre des capacités, confirmations, contexte et D-Bus.
 # Les capacités du bureau agissent par les contrôles de nashi-logic.
 add_library(nashi-core STATIC
+    src/core/actionregistry.h
+    src/core/actionregistry.cpp
     src/core/capability.h
     src/core/controls.h
     src/core/nashicore.h
@@ -222,6 +226,10 @@ add_library(nashi-core STATIC
     src/core/permissions.cpp
     src/core/systemcapabilities.h
     src/core/systemcapabilities.cpp
+    src/core/systemcommon.h
+    src/core/systemapps.cpp
+    src/core/systemfiles.cpp
+    src/core/systemspatial.cpp
     src/core/appnames.h
     src/core/appnames.cpp
     src/pathresolve.h
@@ -282,6 +290,8 @@ qt_add_executable(nashi-desktop
     apps/notes/notestore.h
     apps/notes/notestore.cpp
     src/main.cpp
+    src/shellwiring.h
+    src/shellwiring.cpp
     src/desktopcapabilities.h
     src/desktopcapabilities.cpp
     src/machinecapabilities.h

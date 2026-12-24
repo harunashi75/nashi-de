@@ -95,10 +95,6 @@
         <translation>Selection cancelled: whole screen kept</translation>
     </message>
     <message>
-        <source>Glissez pour choisir la zone · Entrée : tout l’écran · Échap : annuler</source>
-        <translation type="vanished">Drag to choose the area · Enter: whole screen · Esc: cancel</translation>
-    </message>
-    <message>
         <location filename="../qml/Main.qml" line="270"/>
         <source>Glisse sur une zone · Entrée pour tout l’écran · Échap</source>
         <translation>Drag over an area · Enter for the whole screen · Esc</translation>
@@ -219,65 +215,6 @@
         <location filename="../qml/Main.qml" line="509"/>
         <source>Copier</source>
         <translation>Copy</translation>
-    </message>
-</context>
-<context>
-    <name>OrbitView</name>
-    <message>
-        <source>Capture l’écran : entoure ensuite ce que tu veux garder, et lance-le vers une destination.</source>
-        <translation type="vanished">Capture the screen, then circle what you want to keep and throw it to a destination.</translation>
-    </message>
-    <message>
-        <source>Lance-le vers une destination.</source>
-        <translation type="vanished">Throw it to a destination.</translation>
-    </message>
-    <message>
-        <source>Entoure ce que tu veux garder. Il se détache et flotte.</source>
-        <translation type="vanished">Circle what you want to keep. It comes loose and floats.</translation>
-    </message>
-    <message>
-        <source>« capture tout l’écran », « dans 5 s »</source>
-        <translation type="vanished">“capture the whole screen”, “in 5 s”</translation>
-    </message>
-    <message>
-        <source>tout l’écran</source>
-        <translation type="vanished">whole screen</translation>
-    </message>
-    <message>
-        <source>une fenêtre</source>
-        <translation type="vanished">a window</translation>
-    </message>
-    <message>
-        <source>une zone</source>
-        <translation type="vanished">a region</translation>
-    </message>
-    <message>
-        <source>recommencer</source>
-        <translation type="vanished">start over</translation>
-    </message>
-    <message>
-        <source>nouvelle capture</source>
-        <translation type="vanished">new capture</translation>
-    </message>
-    <message>
-        <source>tout garder</source>
-        <translation type="vanished">keep it all</translation>
-    </message>
-    <message>
-        <source>capturer</source>
-        <translation type="vanished">capture</translation>
-    </message>
-    <message>
-        <source>presse-papiers</source>
-        <translation type="vanished">clipboard</translation>
-    </message>
-    <message>
-        <source>Images</source>
-        <translation type="vanished">Pictures</translation>
-    </message>
-    <message>
-        <source>ailleurs…</source>
-        <translation type="vanished">elsewhere…</translation>
     </message>
 </context>
 <context>

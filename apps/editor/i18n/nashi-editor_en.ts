@@ -4,27 +4,27 @@
 <context>
     <name>EditorBackend</name>
     <message>
-        <location filename="../editorbackend.cpp" line="44"/>
+        <location filename="../editorbackend.cpp" line="45"/>
         <source>Accueil</source>
         <translation>Home</translation>
     </message>
     <message>
-        <location filename="../editorbackend.cpp" line="45"/>
+        <location filename="../editorbackend.cpp" line="46"/>
         <source>Bureau</source>
         <translation>Desktop</translation>
     </message>
     <message>
-        <location filename="../editorbackend.cpp" line="46"/>
+        <location filename="../editorbackend.cpp" line="47"/>
         <source>Documents</source>
         <translation>Documents</translation>
     </message>
     <message>
-        <location filename="../editorbackend.cpp" line="47"/>
+        <location filename="../editorbackend.cpp" line="48"/>
         <source>Téléchargements</source>
         <translation>Downloads</translation>
     </message>
     <message>
-        <location filename="../editorbackend.cpp" line="49"/>
+        <location filename="../editorbackend.cpp" line="50"/>
         <source>Ordinateur</source>
         <translation>Computer</translation>
     </message>
@@ -449,16 +449,6 @@
         <location filename="../qml/Main.qml" line="881"/>
         <source>sans coloration</source>
         <translation>no highlighting</translation>
-    </message>
-</context>
-<context>
-    <name>OrbitView</name>
-    <message numerus="yes">
-        <source>%n pas en arrière</source>
-        <translation type="vanished">
-            <numerusform>%n step back</numerusform>
-            <numerusform>%n steps back</numerusform>
-        </translation>
     </message>
 </context>
 <context>

@@ -53,6 +53,8 @@ public:
         : m_core(&m_engine)
     {
         m_core.add(capability(u"audio"_s, { u"volume"_s, u"volume."_s }, {}, u"Volume à %1 %"_s));
+        m_core.add(capability(u"session"_s, { u"session."_s }, { u"session.reboot"_s }, u"Session %1"_s));
+        m_core.add(capability(u"bluetooth"_s, { u"bluetooth."_s }, {}, u"Bluetooth %1"_s));
         // Sensible pour le test seulement : la vraie luminosité ne demande rien
         m_core.add(capability(u"screen"_s, { u"brightness"_s }, { u"brightness"_s }, u"Luminosité à %1 %"_s));
     }

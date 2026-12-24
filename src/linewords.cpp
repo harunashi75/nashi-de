@@ -1,4 +1,5 @@
 #include "linewords.h"
+#include "foldtext.h"
 
 #include <QHash>
 #include <QRegularExpression>
@@ -10,9 +11,7 @@ using namespace Qt::StringLiterals;
 
 QString LineWords::simplify(const QString &text)
 {
-    QString result = text.toLower().normalized(QString::NormalizationForm_D);
-    result.removeIf([](QChar c) { return c.unicode() >= 0x300 && c.unicode() <= 0x36f; });
-    return result;
+    return Nashi::foldText(text);
 }
 
 QString LineWords::listFor(const QString &text)

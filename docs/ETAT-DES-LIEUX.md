@@ -68,7 +68,7 @@ ligne, pas des applications.
 **Fiabilité**
 - Nashi Spatial phase 4 : hibernation et restauration des activités (le plus gros morceau).
 - Découper les gros fichiers : `apps/places/qml/Main.qml` (1 571 lignes),
-  `systemcapabilities.cpp` (1 134), `AskBar.qml` (1 088) ; aussi
+  `AskBar.qml` (1 076) ; aussi
   `terminalwindow.cpp` (1 077) et `FilmWindow.qml` (1 053).
 - Écrire la page « points de friction KWin / KF6 » (risque structurel).
 

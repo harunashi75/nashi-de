@@ -305,8 +305,9 @@ Airi phases 1 à 3 (fondations natives, intelligence native, intégration systè
 ## F. Ménage et dette technique
 
 - [ ] **F1 · M** **Découper les gros fichiers** : `apps/places/qml/Main.qml` (1 571 lignes),
-      `src/core/systemcapabilities.cpp` (1 281), `ui/AskBar.qml` (1 088), puis
-      `terminalwindow.cpp` (1 077) et `FilmWindow.qml` (1 053).
+      `ui/AskBar.qml` (1 076), puis
+      `terminalwindow.cpp` (1 077) et `FilmWindow.qml` (1 053). Fait le 2026-12-23 :
+      `systemcapabilities.cpp` (coupé en quatre) et une partie de `main.cpp`.
 - [ ] **F2 · M** Settings est monolithique (13 800 lignes) : l'organiser en modules.
 - [ ] **F3 · S** `design/` : trier les maquettes (garder `calme`, ranger les anciennes
       générations : Flow v1.3, Vision 4, Réglages Orbite, `orbite/`, `calme-horizon/`).
@@ -331,6 +332,11 @@ Airi phases 1 à 3 (fondations natives, intelligence native, intégration systè
       (les chemins seuls sont validés le 19 déc.). Idée : compléter le chemin à la frappe.
 
 Un essai réussi : retirer la ligne. Un essai raté reste ici avec ce qui a été observé.
+
+### La ligne par Core (2026-12-23)
+- [ ] **[T]** Depuis la ligne, avec le début du mot : hiberner, se déconnecter (deux
+      « Entrée »), thème, Bluetooth, lumière nuit. Le geste se fait, et
+      « qu'as-tu fait ? » le montre.
 
 ### Le Store (C1)
 - [ ] **[T]** Installer puis retirer depuis la surface : un logiciel de Flathub (Krita),

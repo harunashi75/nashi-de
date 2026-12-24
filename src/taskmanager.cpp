@@ -14,9 +14,18 @@ QVariantList TaskManager::windows() const
     return m_windows;
 }
 
-void TaskManager::updateWindows()
+QString TaskManager::lastUsed(const QVariantList &windows, const QString &previous)
 {
-    // La synchronisation est déclenchée par le pont KWin.
+    QString last = previous;
+    for (const QVariant &entry : windows) {
+        const QVariantMap window = entry.toMap();
+        if (!window.value(QStringLiteral("active")).toBool())
+            continue;
+        const QString app = window.value(QStringLiteral("desktopFileName")).toString();
+        if (!app.startsWith(QLatin1String("nashi-desktop")) && app != QLatin1String("org.nashi.desktop"))
+            last = window.value(QStringLiteral("internalId")).toString();
+    }
+    return last;
 }
 
 void TaskManager::setWindows(const QVariantList &windows)

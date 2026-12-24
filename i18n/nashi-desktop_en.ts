@@ -2,123 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="en" sourcelanguage="fr">
 <context>
-    <name>AiriBubbleWindow</name>
-    <message>
-        <source>Notification</source>
-        <translation type="vanished">Notification</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n autres notifications</source>
-        <translation type="vanished">
-            <numerusform>%n more notification</numerusform>
-            <numerusform>%n more notifications</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Les voir</source>
-        <translation type="vanished">Show them</translation>
-    </message>
-    <message>
-        <source>Fermer la bulle</source>
-        <translation type="vanished">Close the bubble</translation>
-    </message>
-</context>
-<context>
-    <name>AiriCompanion</name>
-    <message>
-        <source>Encore debout, %1 ?</source>
-        <translation type="vanished">Still up, %1?</translation>
-    </message>
-    <message>
-        <source>Bonjour, %1 !</source>
-        <translation type="vanished">Good morning, %1!</translation>
-    </message>
-    <message>
-        <source>Coucou, %1 !</source>
-        <translation type="vanished">Hi there, %1!</translation>
-    </message>
-    <message>
-        <source>Bonsoir, %1.</source>
-        <translation type="vanished">Good evening, %1.</translation>
-    </message>
-    <message>
-        <source>Clique sur moi si tu as besoin de quelque chose.</source>
-        <translation type="vanished">Click me if you need anything.</translation>
-    </message>
-    <message>
-        <source>Miam, du courant.</source>
-        <translation type="vanished">Yum, power.</translation>
-    </message>
-    <message>
-        <source>Batterie à %1 %.</source>
-        <translation type="vanished">Battery at %1%.</translation>
-    </message>
-    <message>
-        <source>On passe sur batterie.</source>
-        <translation type="vanished">Running on battery now.</translation>
-    </message>
-    <message>
-        <source>Il reste %1 %.</source>
-        <translation type="vanished">%1% left.</translation>
-    </message>
-    <message>
-        <source>J’ai un petit creux…</source>
-        <translation type="vanished">I’m getting hungry…</translation>
-    </message>
-    <message>
-        <source>Il reste %1 % de batterie. Tu me branches ?</source>
-        <translation type="vanished">%1% of battery left. Plug me in?</translation>
-    </message>
-    <message>
-        <source>On est de retour en ligne.</source>
-        <translation type="vanished">We’re back online.</translation>
-    </message>
-    <message>
-        <source>Je ne vois plus le réseau.</source>
-        <translation type="vanished">I can’t see the network any more.</translation>
-    </message>
-    <message>
-        <source>Voir le réseau</source>
-        <translation type="vanished">Show the network</translation>
-    </message>
-    <message>
-        <source>%1 est connecté.</source>
-        <translation type="vanished">%1 is connected.</translation>
-    </message>
-    <message>
-        <source>%1 s’est déconnecté.</source>
-        <translation type="vanished">%1 disconnected.</translation>
-    </message>
-    <message>
-        <source>C’est arrivé !</source>
-        <translation type="vanished">It’s here!</translation>
-    </message>
-    <message>
-        <source>« %1 » est téléchargé.</source>
-        <translation type="vanished">“%1” has finished downloading.</translation>
-    </message>
-    <message>
-        <source>Ouvrir le dossier</source>
-        <translation type="vanished">Open the folder</translation>
-    </message>
-    <message>
-        <source>Il se fait tard.</source>
-        <translation type="vanished">It’s getting late.</translation>
-    </message>
-    <message>
-        <source>Je reste avec toi, mais pense à dormir un peu.</source>
-        <translation type="vanished">I’ll stay with you, but do get some sleep.</translation>
-    </message>
-    <message>
-        <source>Et si on soufflait deux minutes ?</source>
-        <translation type="vanished">How about a two-minute break?</translation>
-    </message>
-    <message>
-        <source>Ça fait un moment qu’on travaille.</source>
-        <translation type="vanished">We’ve been at it for a while.</translation>
-    </message>
-</context>
-<context>
     <name>AiriRemote</name>
     <message>
         <location filename="../src/controls/airiremote.cpp" line="34"/>
@@ -204,140 +87,112 @@
     </message>
 </context>
 <context>
-    <name>AppTile</name>
-    <message>
-        <source>Épinglée au dock</source>
-        <translation type="vanished">Pinned to the dock</translation>
-    </message>
-</context>
-<context>
     <name>AskBar</name>
     <message>
-        <source>Demander à Airi : %1</source>
-        <translation type="vanished">Ask Airi: %1</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="213"/>
+        <location filename="../ui/AskBar.qml" line="214"/>
         <source>Verrouiller l’écran</source>
         <translation>Lock screen</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="213"/>
         <location filename="../ui/AskBar.qml" line="214"/>
         <location filename="../ui/AskBar.qml" line="215"/>
         <location filename="../ui/AskBar.qml" line="216"/>
         <location filename="../ui/AskBar.qml" line="217"/>
         <location filename="../ui/AskBar.qml" line="218"/>
+        <location filename="../ui/AskBar.qml" line="219"/>
         <source>Session</source>
         <translation>Session</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="214"/>
+        <location filename="../ui/AskBar.qml" line="215"/>
         <source>Mettre en veille</source>
         <translation>Sleep</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="215"/>
+        <location filename="../ui/AskBar.qml" line="216"/>
         <source>Hiberner</source>
         <translation>Hibernate</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="216"/>
+        <location filename="../ui/AskBar.qml" line="217"/>
         <source>Se déconnecter</source>
         <translation>Log out</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="217"/>
+        <location filename="../ui/AskBar.qml" line="218"/>
         <source>Redémarrer</source>
         <translation>Restart</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="218"/>
+        <location filename="../ui/AskBar.qml" line="219"/>
         <source>Éteindre</source>
         <translation>Shut down</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="219"/>
+        <location filename="../ui/AskBar.qml" line="220"/>
         <source>Passer en mode clair</source>
         <translation>Switch to light mode</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="219"/>
+        <location filename="../ui/AskBar.qml" line="220"/>
         <source>Passer en mode sombre</source>
         <translation>Switch to dark mode</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="219"/>
-        <location filename="../ui/AskBar.qml" line="226"/>
+        <location filename="../ui/AskBar.qml" line="220"/>
+        <location filename="../ui/AskBar.qml" line="227"/>
         <source>Apparence</source>
         <translation>Appearance</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="220"/>
+        <location filename="../ui/AskBar.qml" line="221"/>
         <source>Désactiver le mode calme</source>
         <translation>Turn off quiet mode</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="220"/>
+        <location filename="../ui/AskBar.qml" line="221"/>
         <source>Activer le mode calme</source>
         <translation>Turn on quiet mode</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="220"/>
-        <location filename="../ui/AskBar.qml" line="234"/>
+        <location filename="../ui/AskBar.qml" line="221"/>
+        <location filename="../ui/AskBar.qml" line="235"/>
         <source>Notifications</source>
         <translation>Notifications</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="221"/>
+        <location filename="../ui/AskBar.qml" line="222"/>
         <source>Désactiver le Bluetooth</source>
         <translation>Turn off Bluetooth</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="221"/>
+        <location filename="../ui/AskBar.qml" line="222"/>
         <source>Activer le Bluetooth</source>
         <translation>Turn on Bluetooth</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="221"/>
+        <location filename="../ui/AskBar.qml" line="222"/>
         <source>Réglages rapides</source>
         <translation>Quick settings</translation>
     </message>
     <message>
-        <source>Afficher le bureau</source>
-        <translation type="vanished">Show desktop</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="222"/>
-        <location filename="../ui/AskBar.qml" line="227"/>
+        <location filename="../ui/AskBar.qml" line="223"/>
+        <location filename="../ui/AskBar.qml" line="228"/>
         <source>Fenêtres</source>
         <translation>Windows</translation>
     </message>
     <message>
-        <source>Ouvrir Pulse</source>
-        <translation type="vanished">Open Pulse</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="223"/>
+        <location filename="../ui/AskBar.qml" line="224"/>
         <source>Lumière nuit</source>
         <translation>Night light</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="223"/>
-        <location filename="../ui/AskBar.qml" line="230"/>
+        <location filename="../ui/AskBar.qml" line="224"/>
+        <location filename="../ui/AskBar.qml" line="231"/>
         <source>Affichage</source>
         <translation>Display</translation>
     </message>
     <message>
-        <source>Vue d’ensemble</source>
-        <translation type="vanished">Overview</translation>
-    </message>
-    <message>
-        <source>Fenêtres et espaces de travail</source>
-        <translation type="vanished">Windows and workspaces</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="226"/>
         <location filename="../ui/AskBar.qml" line="227"/>
         <location filename="../ui/AskBar.qml" line="228"/>
         <location filename="../ui/AskBar.qml" line="229"/>
@@ -354,90 +209,87 @@
         <location filename="../ui/AskBar.qml" line="240"/>
         <location filename="../ui/AskBar.qml" line="241"/>
         <location filename="../ui/AskBar.qml" line="242"/>
+        <location filename="../ui/AskBar.qml" line="243"/>
         <source>Réglages</source>
         <translation>Settings</translation>
     </message>
     <message>
-        <source>Bureau et dock</source>
-        <translation type="vanished">Desktop and dock</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="228"/>
+        <location filename="../ui/AskBar.qml" line="229"/>
         <source>Réseau</source>
         <translation>Network</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="229"/>
+        <location filename="../ui/AskBar.qml" line="230"/>
         <source>Bluetooth</source>
         <translation>Bluetooth</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="231"/>
+        <location filename="../ui/AskBar.qml" line="232"/>
         <source>Son</source>
         <translation>Sound</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="232"/>
+        <location filename="../ui/AskBar.qml" line="233"/>
         <source>Imprimantes</source>
         <translation>Printers</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="233"/>
+        <location filename="../ui/AskBar.qml" line="234"/>
         <source>Langue, région et heure</source>
         <translation>Language, region and time</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="235"/>
+        <location filename="../ui/AskBar.qml" line="236"/>
         <source>Énergie</source>
         <translation>Power</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="236"/>
+        <location filename="../ui/AskBar.qml" line="237"/>
         <source>Clavier et souris</source>
         <translation>Keyboard and mouse</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="237"/>
+        <location filename="../ui/AskBar.qml" line="238"/>
         <source>Raccourcis</source>
         <translation>Shortcuts</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="238"/>
+        <location filename="../ui/AskBar.qml" line="239"/>
         <source>Compte</source>
         <translation>Account</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="239"/>
+        <location filename="../ui/AskBar.qml" line="240"/>
         <source>Accessibilité</source>
         <translation>Accessibility</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="240"/>
+        <location filename="../ui/AskBar.qml" line="241"/>
         <source>Applications par défaut</source>
         <translation>Default applications</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="241"/>
+        <location filename="../ui/AskBar.qml" line="242"/>
         <source>Mises à jour</source>
         <translation>Updates</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="242"/>
+        <location filename="../ui/AskBar.qml" line="243"/>
         <source>À propos</source>
         <translation>About</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="260"/>
+        <location filename="../ui/AskBar.qml" line="261"/>
         <source>arrière-plan</source>
         <translation>background</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="260"/>
+        <location filename="../ui/AskBar.qml" line="261"/>
         <source>presse-papiers</source>
         <translation>clipboard</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/AskBar.qml" line="694"/>
+        <location filename="../ui/AskBar.qml" line="678"/>
         <source>Airi : %n notification(s) en attente</source>
         <translation>
             <numerusform>Airi: %n notification waiting</numerusform>
@@ -445,429 +297,122 @@
         </translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="694"/>
+        <location filename="../ui/AskBar.qml" line="678"/>
         <source>Airi</source>
         <translation>Airi</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="801"/>
-        <location filename="../ui/AskBar.qml" line="812"/>
+        <location filename="../ui/AskBar.qml" line="785"/>
+        <location filename="../ui/AskBar.qml" line="796"/>
         <source>Mot de passe de « %1 »</source>
         <translation>Password for “%1”</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="598"/>
+        <location filename="../ui/AskBar.qml" line="582"/>
         <source>volume 30</source>
         <comment>suggestion</comment>
         <translation>volume 30</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="599"/>
+        <location filename="../ui/AskBar.qml" line="583"/>
         <source>note : acheter du café</source>
         <comment>suggestion</comment>
         <translation>note: buy coffee</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="600"/>
+        <location filename="../ui/AskBar.qml" line="584"/>
         <source>12 × 4,5</source>
         <comment>suggestion</comment>
         <translation>12 × 4.5</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="601"/>
+        <location filename="../ui/AskBar.qml" line="585"/>
         <source>qu’est-ce que je faisais hier</source>
         <comment>suggestion</comment>
         <translation>what was I doing yesterday</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="602"/>
+        <location filename="../ui/AskBar.qml" line="586"/>
         <source>capture</source>
         <comment>suggestion</comment>
         <translation>capture</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="603"/>
+        <location filename="../ui/AskBar.qml" line="587"/>
         <source>ajoute un rendez-vous demain à 14h dentiste</source>
         <comment>suggestion</comment>
         <translation>add an appointment tomorrow at 2pm dentist</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="604"/>
+        <location filename="../ui/AskBar.qml" line="588"/>
         <source>la machine</source>
         <comment>suggestion</comment>
         <translation>the machine</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="605"/>
+        <location filename="../ui/AskBar.qml" line="589"/>
         <source>presse-papiers</source>
         <comment>suggestion</comment>
         <translation>clipboard</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="606"/>
+        <location filename="../ui/AskBar.qml" line="590"/>
         <source>passe en mode sombre</source>
         <comment>suggestion</comment>
         <translation>switch to dark mode</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="607"/>
+        <location filename="../ui/AskBar.qml" line="591"/>
         <source>cherche des recettes sur le web</source>
         <comment>suggestion</comment>
         <translation>search the web for recipes</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="608"/>
+        <location filename="../ui/AskBar.qml" line="592"/>
         <source>apps</source>
         <comment>suggestion</comment>
         <translation>apps</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="813"/>
+        <location filename="../ui/AskBar.qml" line="797"/>
         <source>« %1 »</source>
         <translation>“%1”</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="943"/>
+        <location filename="../ui/AskBar.qml" line="927"/>
         <source>copié</source>
         <translation>copied</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="943"/>
+        <location filename="../ui/AskBar.qml" line="927"/>
         <source>Entrée pour copier</source>
         <translation>Enter to copy</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1065"/>
+        <location filename="../ui/AskBar.qml" line="1049"/>
         <source>Je cherche dans tes fichiers…</source>
         <translation>Looking in your files…</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1074"/>
+        <location filename="../ui/AskBar.qml" line="1058"/>
         <source>Écris le mot de passe, puis Entrée. Échap pour renoncer.</source>
         <translation>Type the password, then Enter. Escape to give up.</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1085"/>
+        <location filename="../ui/AskBar.qml" line="1069"/>
         <source>Je n’ai rien trouvé.</source>
         <translation>I found nothing.</translation>
     </message>
     <message>
-        <source>photos</source>
-        <translation type="vanished">photos</translation>
-    </message>
-    <message>
-        <source>volume 30</source>
-        <translation type="vanished">volume 30</translation>
-    </message>
-    <message>
-        <source>lumière nuit</source>
-        <translation type="vanished">night light</translation>
-    </message>
-    <message>
-        <source>verrouiller</source>
-        <translation type="vanished">lock</translation>
-    </message>
-    <message>
-        <source>Danser</source>
-        <translation type="vanished">Dance</translation>
-    </message>
-    <message>
-        <source>Faire la fête</source>
-        <translation type="vanished">Party</translation>
-    </message>
-    <message>
-        <source>Faire la toupie</source>
-        <translation type="vanished">Spin around</translation>
-    </message>
-    <message>
-        <source>Sauter de joie</source>
-        <translation type="vanished">Jump for joy</translation>
-    </message>
-    <message>
-        <source>Faire coucou</source>
-        <translation type="vanished">Wave hello</translation>
-    </message>
-    <message>
-        <source>Un câlin</source>
-        <translation type="vanished">A hug</translation>
-    </message>
-    <message>
-        <source>Faire dodo</source>
-        <translation type="vanished">Take a nap</translation>
-    </message>
-    <message>
-        <source>Jouer à cache-cache</source>
-        <translation type="vanished">Play hide and seek</translation>
-    </message>
-    <message>
-        <source>Pile ou face</source>
-        <translation type="vanished">Flip a coin</translation>
-    </message>
-    <message>
-        <source>Lancer un dé</source>
-        <translation type="vanished">Roll a die</translation>
-    </message>
-    <message>
-        <source>Aller à l’espace %1</source>
-        <translation type="vanished">Go to space %1</translation>
-    </message>
-    <message>
-        <source>Demande</source>
-        <translation type="vanished">Request</translation>
-    </message>
-    <message>
-        <source>Créer l’espace « %1 »</source>
-        <translation type="vanished">Create the “%1” space</translation>
-    </message>
-    <message>
-        <source>Créer un espace</source>
-        <translation type="vanished">Create a space</translation>
-    </message>
-    <message>
-        <source>Mettre le volume à %1 %</source>
-        <translation type="vanished">Set the volume to %1%</translation>
-    </message>
-    <message>
-        <source>Mettre la luminosité à %1 %</source>
-        <translation type="vanished">Set the brightness to %1%</translation>
-    </message>
-    <message>
-        <source>Changer l’accent : %1</source>
-        <translation type="vanished">Change the accent: %1</translation>
-    </message>
-    <message>
-        <source>Il est %1</source>
-        <translation type="vanished">It is %1</translation>
-    </message>
-    <message>
-        <source>dddd d MMMM</source>
-        <translation type="vanished">dddd, MMMM d</translation>
-    </message>
-    <message>
-        <source>Rien de prévu aujourd’hui</source>
-        <translation type="vanished">Nothing planned today</translation>
-    </message>
-    <message>
-        <source>Agenda</source>
-        <translation type="vanished">Calendar</translation>
-    </message>
-    <message>
-        <source>Aujourd’hui · %1</source>
-        <translation type="vanished">Today · %1</translation>
-    </message>
-    <message>
-        <source>Aujourd’hui · toute la journée</source>
-        <translation type="vanished">Today · all day</translation>
-    </message>
-    <message>
-        <source>Mesure en cours…</source>
-        <translation type="vanished">Measuring…</translation>
-    </message>
-    <message>
-        <source>Système</source>
-        <translation type="vanished">System</translation>
-    </message>
-    <message>
-        <source>%1 utilise le plus : %2 %</source>
-        <translation type="vanished">%1 uses the most: %2 %</translation>
-    </message>
-    <message>
-        <source>Ouvrir le Moniteur</source>
-        <translation type="vanished">Open Monitor</translation>
-    </message>
-    <message>
-        <source>Terminer %1</source>
-        <translation type="vanished">Quit %1</translation>
-    </message>
-    <message>
-        <source>Pas de Wi-Fi sur cet ordinateur</source>
-        <translation type="vanished">No Wi-Fi on this computer</translation>
-    </message>
-    <message>
-        <source>Connecté</source>
-        <translation type="vanished">Connected</translation>
-    </message>
-    <message>
-        <source>Se connecter</source>
-        <translation type="vanished">Connect</translation>
-    </message>
-    <message>
-        <source>Mot de passe requis</source>
-        <translation type="vanished">Password required</translation>
-    </message>
-    <message>
-        <source>Aucun lecteur en cours</source>
-        <translation type="vanished">No player running</translation>
-    </message>
-    <message>
-        <source>Lecture</source>
-        <translation type="vanished">Playback</translation>
-    </message>
-    <message>
-        <source>Mettre en pause</source>
-        <translation type="vanished">Pause</translation>
-    </message>
-    <message>
-        <source>Reprendre la lecture</source>
-        <translation type="vanished">Resume playback</translation>
-    </message>
-    <message>
-        <source>Aucune vidéo ouverte dans Nashi Media</source>
-        <translation type="vanished">No video open in Nashi Media</translation>
-    </message>
-    <message>
-        <source>Vidéo</source>
-        <translation type="vanished">Video</translation>
-    </message>
-    <message>
-        <source>Regarder en plein écran</source>
-        <translation type="vanished">Watch in full screen</translation>
-    </message>
-    <message>
-        <source>Changer les sous-titres</source>
-        <translation type="vanished">Change subtitles</translation>
-    </message>
-    <message>
-        <source>Aucun PDF ouvert</source>
-        <translation type="vanished">No PDF open</translation>
-    </message>
-    <message>
-        <source>PDF</source>
-        <translation type="vanished">PDF</translation>
-    </message>
-    <message>
-        <source>Aller à la page %1 de %2</source>
-        <translation type="vanished">Go to page %1 of %2</translation>
-    </message>
-    <message>
-        <source>Chercher « %1 » dans %2</source>
-        <translation type="vanished">Search “%1” in %2</translation>
-    </message>
-    <message>
-        <source>Capturer l’écran maintenant</source>
-        <translation type="vanished">Capture the screen now</translation>
-    </message>
-    <message>
-        <source>Capturer une zone</source>
-        <translation type="vanished">Capture an area</translation>
-    </message>
-    <message>
-        <source>Capturer une fenêtre</source>
-        <translation type="vanished">Capture a window</translation>
-    </message>
-    <message>
-        <source>Capture</source>
-        <translation type="vanished">Screenshot</translation>
-    </message>
-    <message>
-        <source>Recherche de l’archive…</source>
-        <translation type="vanished">Looking for the archive…</translation>
-    </message>
-    <message>
-        <source>Aucune archive nommée « %1 »</source>
-        <translation type="vanished">No archive named “%1”</translation>
-    </message>
-    <message>
-        <source>Archive</source>
-        <translation type="vanished">Archive</translation>
-    </message>
-    <message>
-        <source>Extraire %1 ici</source>
-        <translation type="vanished">Extract %1 here</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="801"/>
+        <location filename="../ui/AskBar.qml" line="785"/>
         <source>Que veux-tu faire ?</source>
         <translation>What do you want to do?</translation>
     </message>
     <message>
-        <source>%1 · demande quelque chose</source>
-        <translation type="vanished">%1 · ask for anything</translation>
-    </message>
-    <message>
-        <source>Demande. Nashi s’occupe du reste.</source>
-        <translation type="vanished">Ask. Nashi takes care of the rest.</translation>
-    </message>
-    <message>
-        <source>Effacer</source>
-        <translation type="vanished">Clear</translation>
-    </message>
-    <message>
-        <source>RÉPONSES</source>
-        <translation type="vanished">ANSWERS</translation>
-    </message>
-    <message>
-        <source>TOUTES LES APPS</source>
-        <translation type="vanished">ALL APPS</translation>
-    </message>
-    <message>
-        <source>Application récente</source>
-        <translation type="vanished">Recent app</translation>
-    </message>
-    <message>
-        <location filename="../ui/AskBar.qml" line="913"/>
-        <location filename="../ui/AskBar.qml" line="980"/>
+        <location filename="../ui/AskBar.qml" line="897"/>
+        <location filename="../ui/AskBar.qml" line="964"/>
         <source>%1 : valider de nouveau pour confirmer</source>
         <translation>%1: validate again to confirm</translation>
-    </message>
-    <message>
-        <source>Copié dans le presse-papiers</source>
-        <translation type="vanished">Copied to the clipboard</translation>
-    </message>
-    <message>
-        <source>Entrée pour copier le résultat</source>
-        <translation type="vanished">Enter to copy the result</translation>
-    </message>
-    <message>
-        <source>Application</source>
-        <translation type="vanished">Application</translation>
-    </message>
-    <message>
-        <source>Espace actuel</source>
-        <translation type="vanished">Current space</translation>
-    </message>
-    <message>
-        <source>Espace</source>
-        <translation type="vanished">Space</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n fenêtre(s)</source>
-        <translation type="vanished">
-            <numerusform>%n window</numerusform>
-            <numerusform>%n windows</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Recherche dans tes fichiers…</source>
-        <translation type="vanished">Searching your files…</translation>
-    </message>
-    <message>
-        <source>Aucun résultat</source>
-        <translation type="vanished">No results</translation>
-    </message>
-    <message>
-        <source>Aucune application</source>
-        <translation type="vanished">No applications</translation>
-    </message>
-    <message>
-        <source>↑ ↓ choisir · Entrée exécuter · Échap fermer</source>
-        <translation type="vanished">↑ ↓ choose · Enter run · Esc close</translation>
-    </message>
-    <message>
-        <source>Écris ce que tu cherches · Échap fermer</source>
-        <translation type="vanished">Type what you’re looking for · Esc close</translation>
-    </message>
-    <message>
-        <source>Ouvrir</source>
-        <translation type="vanished">Open</translation>
-    </message>
-    <message>
-        <source>Retirer du dock</source>
-        <translation type="vanished">Unpin from dock</translation>
-    </message>
-    <message>
-        <source>Épingler au dock</source>
-        <translation type="vanished">Pin to dock</translation>
     </message>
     <message>
         <location filename="../ui/AskBar.qml" line="135"/>
@@ -886,7 +431,7 @@
     </message>
     <message>
         <location filename="../ui/AskBar.qml" line="147"/>
-        <location filename="../ui/AskBar.qml" line="965"/>
+        <location filename="../ui/AskBar.qml" line="949"/>
         <source>ouvrir</source>
         <translation>open</translation>
     </message>
@@ -911,67 +456,29 @@
         <translation>copy again</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="222"/>
+        <location filename="../ui/AskBar.qml" line="223"/>
         <source>Revenir au repos</source>
         <translation>Back to rest</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="224"/>
+        <location filename="../ui/AskBar.qml" line="225"/>
         <source>En arrière-plan</source>
         <translation>In the background</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="224"/>
+        <location filename="../ui/AskBar.qml" line="225"/>
         <source>Applications</source>
         <translation>Apps</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="225"/>
+        <location filename="../ui/AskBar.qml" line="226"/>
         <source>Presse-papiers</source>
         <translation>Clipboard</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="225"/>
+        <location filename="../ui/AskBar.qml" line="226"/>
         <source>Ce qui a été copié</source>
         <translation>What was copied</translation>
-    </message>
-</context>
-<context>
-    <name>AskStrip</name>
-    <message>
-        <source>Que veux-tu faire ?</source>
-        <translation type="vanished">What do you want to do?</translation>
-    </message>
-    <message>
-        <source>%1 · demande quelque chose</source>
-        <translation type="vanished">%1 · ask for anything</translation>
-    </message>
-    <message>
-        <source>Demande. Nashi s’occupe du reste.</source>
-        <translation type="vanished">Ask. Nashi takes care of the rest.</translation>
-    </message>
-</context>
-<context>
-    <name>AutoSpaces</name>
-    <message>
-        <source>Travail</source>
-        <translation type="vanished">Work</translation>
-    </message>
-    <message>
-        <source>Web</source>
-        <translation type="vanished">Web</translation>
-    </message>
-    <message>
-        <source>Média</source>
-        <translation type="vanished">Media</translation>
-    </message>
-    <message>
-        <source>Discussion</source>
-        <translation type="vanished">Chat</translation>
-    </message>
-    <message>
-        <source>Jeux</source>
-        <translation type="vanished">Games</translation>
     </message>
 </context>
 <context>
@@ -1023,76 +530,6 @@
         <location filename="../src/controls/bluetoothcontrol.cpp" line="504"/>
         <source>L’appairage a échoué (%1).</source>
         <translation>Pairing failed (%1).</translation>
-    </message>
-</context>
-<context>
-    <name>CalendarPanel</name>
-    <message>
-        <source>Mois précédent</source>
-        <translation type="vanished">Previous month</translation>
-    </message>
-    <message>
-        <source>MMMM yyyy</source>
-        <translation type="vanished">MMMM yyyy</translation>
-    </message>
-    <message>
-        <source>Mois suivant</source>
-        <translation type="vanished">Next month</translation>
-    </message>
-    <message>
-        <source>Aujourd’hui</source>
-        <translation type="vanished">Today</translation>
-    </message>
-    <message>
-        <source>Calendrier</source>
-        <translation type="vanished">Calendar</translation>
-    </message>
-</context>
-<context>
-    <name>ClipboardPanel</name>
-    <message>
-        <source>Presse-papiers</source>
-        <translation type="vanished">Clipboard</translation>
-    </message>
-    <message>
-        <source>Effacer</source>
-        <translation type="vanished">Clear</translation>
-    </message>
-    <message>
-        <source>Effacer l’historique</source>
-        <translation type="vanished">Clear history</translation>
-    </message>
-    <message>
-        <source>Historique en pause</source>
-        <translation type="vanished">History paused</translation>
-    </message>
-    <message>
-        <source>Aucun texte copié</source>
-        <translation type="vanished">Nothing copied yet</translation>
-    </message>
-    <message>
-        <source>Recopier dans le presse-papiers</source>
-        <translation type="vanished">Copy back to the clipboard</translation>
-    </message>
-    <message>
-        <source>×</source>
-        <translation type="vanished">×</translation>
-    </message>
-    <message>
-        <source>Retirer cette entrée</source>
-        <translation type="vanished">Remove this entry</translation>
-    </message>
-    <message>
-        <source>Historique de cette session</source>
-        <translation type="vanished">History of this session</translation>
-    </message>
-    <message>
-        <source>Reprendre</source>
-        <translation type="vanished">Resume</translation>
-    </message>
-    <message>
-        <source>Mettre en pause</source>
-        <translation type="vanished">Pause</translation>
     </message>
 </context>
 <context>
@@ -1445,642 +882,636 @@
         <translation>Nothing was done for you %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="35"/>
+        <location filename="../src/core/actionregistry.cpp" line="22"/>
         <source>Monter le volume</source>
         <translation>Turn the volume up</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="36"/>
+        <location filename="../src/core/actionregistry.cpp" line="23"/>
         <source>Baisser le volume</source>
         <translation>Turn the volume down</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="37"/>
+        <location filename="../src/core/actionregistry.cpp" line="24"/>
         <source>Mettre le volume à %1 %</source>
         <translation>Set the volume to %1%</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="38"/>
+        <location filename="../src/core/actionregistry.cpp" line="25"/>
         <source>Couper le son</source>
         <translation>Mute the sound</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="39"/>
+        <location filename="../src/core/actionregistry.cpp" line="26"/>
         <source>Remettre le son</source>
         <translation>Unmute the sound</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="40"/>
+        <location filename="../src/core/actionregistry.cpp" line="27"/>
         <source>Réactiver le micro</source>
         <translation>Unmute the microphone</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="41"/>
+        <location filename="../src/core/actionregistry.cpp" line="28"/>
         <source>Couper le micro</source>
         <translation>Mute the microphone</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="42"/>
+        <location filename="../src/core/actionregistry.cpp" line="29"/>
         <source>Changer de sortie audio</source>
         <translation>Change the audio output</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="43"/>
+        <location filename="../src/core/actionregistry.cpp" line="30"/>
         <source>Augmenter la luminosité</source>
         <translation>Turn the brightness up</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="44"/>
+        <location filename="../src/core/actionregistry.cpp" line="31"/>
         <source>Baisser la luminosité</source>
         <translation>Turn the brightness down</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="45"/>
+        <location filename="../src/core/actionregistry.cpp" line="32"/>
         <source>Mettre la luminosité à %1 %</source>
         <translation>Set the brightness to %1%</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="46"/>
+        <location filename="../src/core/actionregistry.cpp" line="33"/>
         <source>Activer le Wi-Fi</source>
         <translation>Turn Wi-Fi on</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="47"/>
+        <location filename="../src/core/actionregistry.cpp" line="34"/>
         <source>Couper le Wi-Fi</source>
         <translation>Turn Wi-Fi off</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="48"/>
+        <location filename="../src/core/actionregistry.cpp" line="35"/>
         <source>Se connecter au Wi-Fi « %1 »</source>
         <translation>Connect to the “%1” Wi-Fi</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="49"/>
+        <location filename="../src/core/actionregistry.cpp" line="36"/>
         <source>Activer le Bluetooth</source>
         <translation>Turn Bluetooth on</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="50"/>
+        <location filename="../src/core/actionregistry.cpp" line="37"/>
         <source>Couper le Bluetooth</source>
         <translation>Turn Bluetooth off</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="51"/>
+        <location filename="../src/core/actionregistry.cpp" line="38"/>
         <source>Connecter un appareil Bluetooth</source>
         <translation>Connect a Bluetooth device</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="52"/>
+        <location filename="../src/core/actionregistry.cpp" line="39"/>
         <source>Déconnecter un appareil Bluetooth</source>
         <translation>Disconnect a Bluetooth device</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="53"/>
+        <location filename="../src/core/actionregistry.cpp" line="40"/>
         <source>Jumeler un appareil Bluetooth</source>
         <translation>Pair a Bluetooth device</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="54"/>
+        <location filename="../src/core/actionregistry.cpp" line="41"/>
         <source>Chercher des appareils Bluetooth</source>
         <translation>Look for Bluetooth devices</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="55"/>
+        <location filename="../src/core/actionregistry.cpp" line="42"/>
         <source>Confirmer un code de jumelage</source>
         <translation>Confirm a pairing code</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="56"/>
+        <location filename="../src/core/actionregistry.cpp" line="43"/>
         <source>Annuler un jumelage</source>
         <translation>Cancel a pairing</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="59"/>
+        <location filename="../src/core/actionregistry.cpp" line="46"/>
         <source>Passer au thème sombre</source>
         <translation>Switch to the dark theme</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="60"/>
+        <location filename="../src/core/actionregistry.cpp" line="47"/>
         <source>Passer au thème clair</source>
         <translation>Switch to the light theme</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="61"/>
+        <location filename="../src/core/actionregistry.cpp" line="48"/>
         <source>Thème selon l’heure</source>
         <translation>Theme by time of day</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="62"/>
+        <location filename="../src/core/actionregistry.cpp" line="49"/>
         <source>Changer la couleur d’accent</source>
         <translation>Change the accent color</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="63"/>
+        <location filename="../src/core/actionregistry.cpp" line="50"/>
         <source>Activer « Ne pas déranger »</source>
         <translation>Turn on “Do not disturb”</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="64"/>
+        <location filename="../src/core/actionregistry.cpp" line="51"/>
         <source>Arrêter « Ne pas déranger »</source>
         <translation>Turn off “Do not disturb”</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="65"/>
+        <location filename="../src/core/actionregistry.cpp" line="52"/>
         <source>Activer la veilleuse</source>
         <translation>Turn the night light on</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="66"/>
+        <location filename="../src/core/actionregistry.cpp" line="53"/>
         <source>Arrêter la veilleuse</source>
         <translation>Turn the night light off</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="67"/>
+        <location filename="../src/core/actionregistry.cpp" line="54"/>
         <source>Afficher les bannières de notification</source>
         <translation>Show notification banners</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="68"/>
+        <location filename="../src/core/actionregistry.cpp" line="55"/>
         <source>Masquer les bannières de notification</source>
         <translation>Hide notification banners</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="69"/>
+        <location filename="../src/core/actionregistry.cpp" line="56"/>
         <source>Laisser Airi dire les notifications</source>
         <translation>Let Airi read notifications aloud</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="70"/>
+        <location filename="../src/core/actionregistry.cpp" line="57"/>
         <source>Ne plus faire dire les notifications à Airi</source>
         <translation>Stop Airi reading notifications</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="71"/>
+        <location filename="../src/core/actionregistry.cpp" line="58"/>
         <source>Mode cinéma</source>
         <translation>Cinema mode</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="72"/>
+        <location filename="../src/core/actionregistry.cpp" line="59"/>
         <source>Sous-titres</source>
         <translation>Subtitles</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="73"/>
+        <location filename="../src/core/actionregistry.cpp" line="60"/>
         <source>Faire une capture d’écran</source>
         <translation>Take a screenshot</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="76"/>
+        <location filename="../src/core/actionregistry.cpp" line="63"/>
         <source>Verrouiller la session</source>
         <translation>Lock the session</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="77"/>
+        <location filename="../src/core/actionregistry.cpp" line="64"/>
         <source>Mettre en veille</source>
         <translation>Suspend</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="78"/>
+        <location filename="../src/core/actionregistry.cpp" line="65"/>
         <source>Redémarrer</source>
         <translation>Restart</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="79"/>
+        <location filename="../src/core/actionregistry.cpp" line="66"/>
         <source>Éteindre</source>
         <translation>Shut down</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="82"/>
+        <location filename="../src/core/actionregistry.cpp" line="67"/>
+        <source>Mettre en veille prolongée</source>
+        <translation>Hibernate</translation>
+    </message>
+    <message>
+        <location filename="../src/core/actionregistry.cpp" line="68"/>
+        <source>Se déconnecter</source>
+        <translation>Log out</translation>
+    </message>
+    <message>
+        <location filename="../src/core/actionregistry.cpp" line="71"/>
         <source>Lecture ou pause</source>
         <translation>Play or pause</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="83"/>
+        <location filename="../src/core/actionregistry.cpp" line="72"/>
         <source>Lancer la lecture</source>
         <translation>Play</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="84"/>
+        <location filename="../src/core/actionregistry.cpp" line="73"/>
         <source>Mettre en pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="85"/>
+        <location filename="../src/core/actionregistry.cpp" line="74"/>
         <source>Piste suivante</source>
         <translation>Next track</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="86"/>
+        <location filename="../src/core/actionregistry.cpp" line="75"/>
         <source>Piste précédente</source>
         <translation>Previous track</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="89"/>
-        <location filename="../src/core/journaltexts.cpp" line="97"/>
-        <location filename="../src/core/journaltexts.cpp" line="99"/>
-        <location filename="../src/core/journaltexts.cpp" line="124"/>
+        <location filename="../src/core/actionregistry.cpp" line="78"/>
+        <location filename="../src/core/actionregistry.cpp" line="86"/>
+        <location filename="../src/core/actionregistry.cpp" line="88"/>
+        <location filename="../src/core/actionregistry.cpp" line="113"/>
         <source>Ouvrir %1</source>
         <translation>Open %1</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="90"/>
+        <location filename="../src/core/actionregistry.cpp" line="79"/>
         <source>Fermer %1</source>
         <translation>Close %1</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="91"/>
+        <location filename="../src/core/actionregistry.cpp" line="80"/>
         <source>Quitter %1</source>
         <translation>Quit %1</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="92"/>
+        <location filename="../src/core/actionregistry.cpp" line="81"/>
         <source>Fermer une fenêtre</source>
         <translation>Close a window</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="93"/>
+        <location filename="../src/core/actionregistry.cpp" line="82"/>
         <source>Fermer toutes les applications</source>
         <translation>Close all applications</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="94"/>
+        <location filename="../src/core/actionregistry.cpp" line="83"/>
         <source>Arrêter un programme</source>
         <translation>Stop a program</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="95"/>
+        <location filename="../src/core/actionregistry.cpp" line="84"/>
         <source>Ouvrir le terminal</source>
         <translation>Open the terminal</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="96"/>
+        <location filename="../src/core/actionregistry.cpp" line="85"/>
         <source>Ouvrir le terminal dans %1</source>
         <translation>Open the terminal in %1</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="98"/>
+        <location filename="../src/core/actionregistry.cpp" line="87"/>
         <source>Ouvrir le dossier %1</source>
         <translation>Open the %1 folder</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="100"/>
-        <location filename="../src/core/journaltexts.cpp" line="101"/>
+        <location filename="../src/core/actionregistry.cpp" line="89"/>
+        <location filename="../src/core/actionregistry.cpp" line="90"/>
         <source>Extraire %1</source>
         <translation>Extract %1</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="102"/>
+        <location filename="../src/core/actionregistry.cpp" line="91"/>
         <source>Éjecter un disque</source>
         <translation>Eject a disk</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="103"/>
+        <location filename="../src/core/actionregistry.cpp" line="92"/>
         <source>Installer %1</source>
         <translation>Install %1</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="104"/>
+        <location filename="../src/core/actionregistry.cpp" line="93"/>
         <source>Installer un logiciel</source>
         <translation>Install an app</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="105"/>
+        <location filename="../src/core/actionregistry.cpp" line="94"/>
         <source>Installer un logiciel de l’AUR</source>
         <translation>Install an app from the AUR</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="106"/>
+        <location filename="../src/core/actionregistry.cpp" line="95"/>
         <source>Retirer %1</source>
         <translation>Remove %1</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="107"/>
+        <location filename="../src/core/actionregistry.cpp" line="96"/>
         <source>Retirer un logiciel</source>
         <translation>Remove an app</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="108"/>
+        <location filename="../src/core/actionregistry.cpp" line="97"/>
         <source>Mettre à jour les logiciels</source>
         <translation>Update apps</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="109"/>
+        <location filename="../src/core/actionregistry.cpp" line="98"/>
         <source>Télécharger %1</source>
         <translation>Download %1</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="110"/>
+        <location filename="../src/core/actionregistry.cpp" line="99"/>
         <source>Mettre les téléchargements en pause</source>
         <translation>Pause downloads</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="111"/>
+        <location filename="../src/core/actionregistry.cpp" line="100"/>
         <source>Reprendre les téléchargements</source>
         <translation>Resume downloads</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="112"/>
+        <location filename="../src/core/actionregistry.cpp" line="101"/>
         <source>Compresser %1</source>
         <translation>Compress %1</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="113"/>
+        <location filename="../src/core/actionregistry.cpp" line="102"/>
         <source>Envoyer %1</source>
         <translation>Send %1</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="114"/>
+        <location filename="../src/core/actionregistry.cpp" line="103"/>
         <source>Imprimer %1</source>
         <translation>Print %1</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="115"/>
+        <location filename="../src/core/actionregistry.cpp" line="104"/>
         <source>Copier %1</source>
         <translation>Copy %1</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="116"/>
+        <location filename="../src/core/actionregistry.cpp" line="105"/>
         <source>Renommer %1</source>
         <translation>Rename %1</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="117"/>
+        <location filename="../src/core/actionregistry.cpp" line="106"/>
         <source>Déplacer %1</source>
         <translation>Move %1</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="118"/>
+        <location filename="../src/core/actionregistry.cpp" line="107"/>
         <source>Montrer %1 dans Lieux</source>
         <translation>Show %1 in Places</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="119"/>
+        <location filename="../src/core/actionregistry.cpp" line="108"/>
         <source>Noter %1</source>
         <translation>Take a note of %1</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="120"/>
+        <location filename="../src/core/actionregistry.cpp" line="109"/>
         <source>Mettre %1 à la corbeille</source>
         <translation>Move %1 to the trash</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="121"/>
+        <location filename="../src/core/actionregistry.cpp" line="110"/>
         <source>Restaurer %1</source>
         <translation>Restore %1</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="125"/>
+        <location filename="../src/core/actionregistry.cpp" line="114"/>
         <source>Chercher « %1 » sur le web</source>
         <translation>Search the web for “%1”</translation>
     </message>
     <message>
-        <source>Revenir à la page précédente</source>
-        <translation type="vanished">Go back a page</translation>
-    </message>
-    <message>
-        <source>Aller à la page suivante</source>
-        <translation type="vanished">Go forward a page</translation>
-    </message>
-    <message>
-        <source>Recharger la page</source>
-        <translation type="vanished">Reload the page</translation>
-    </message>
-    <message>
-        <source>Fermer la page</source>
-        <translation type="vanished">Close the page</translation>
-    </message>
-    <message>
-        <location filename="../src/core/journaltexts.cpp" line="128"/>
+        <location filename="../src/core/actionregistry.cpp" line="117"/>
         <source>Noter « %1 »</source>
         <translation>Note “%1”</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="129"/>
+        <location filename="../src/core/actionregistry.cpp" line="118"/>
         <source>Effacer une note</source>
         <translation>Delete a note</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="130"/>
+        <location filename="../src/core/actionregistry.cpp" line="119"/>
         <source>Ajouter « %1 » à l’agenda</source>
         <translation>Add “%1” to the calendar</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="131"/>
+        <location filename="../src/core/actionregistry.cpp" line="120"/>
         <source>Retirer un rendez-vous</source>
         <translation>Remove an event</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="132"/>
+        <location filename="../src/core/actionregistry.cpp" line="121"/>
         <source>Rappel : « %1 »</source>
         <translation>Reminder: “%1”</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="133"/>
+        <location filename="../src/core/actionregistry.cpp" line="122"/>
         <source>Annuler un rappel</source>
         <translation>Cancel a reminder</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="134"/>
+        <location filename="../src/core/actionregistry.cpp" line="123"/>
         <source>Retenir « %1 »</source>
         <translation>Remember “%1”</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="135"/>
+        <location filename="../src/core/actionregistry.cpp" line="124"/>
         <source>Oublier une période de la mémoire</source>
         <translation>Forget a period of the memory</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="136"/>
+        <location filename="../src/core/actionregistry.cpp" line="125"/>
         <source>Mettre la mémoire en pause</source>
         <translation>Pause the memory</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="137"/>
+        <location filename="../src/core/actionregistry.cpp" line="126"/>
         <source>Reprendre la mémoire</source>
         <translation>Resume the memory</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="140"/>
+        <location filename="../src/core/actionregistry.cpp" line="129"/>
         <source>Commencer l’activité « %1 »</source>
         <translation>Start the “%1” activity</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="141"/>
+        <location filename="../src/core/actionregistry.cpp" line="130"/>
         <source>Reprendre l’activité « %1 »</source>
         <translation>Resume the “%1” activity</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="142"/>
+        <location filename="../src/core/actionregistry.cpp" line="131"/>
         <source>Quitter l’activité</source>
         <translation>Leave the activity</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="143"/>
+        <location filename="../src/core/actionregistry.cpp" line="132"/>
         <source>Renommer l’activité en « %1 »</source>
         <translation>Rename the activity to “%1”</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="144"/>
+        <location filename="../src/core/actionregistry.cpp" line="133"/>
         <source>Oublier l’activité « %1 »</source>
         <translation>Forget the “%1” activity</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="147"/>
+        <location filename="../src/core/actionregistry.cpp" line="136"/>
         <source>Créer une page</source>
         <translation>Create a page</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="148"/>
+        <location filename="../src/core/actionregistry.cpp" line="137"/>
         <source>Créer un tableau</source>
         <translation>Create a table</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="149"/>
+        <location filename="../src/core/actionregistry.cpp" line="138"/>
         <source>Trier le tableau</source>
         <translation>Sort the table</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="150"/>
+        <location filename="../src/core/actionregistry.cpp" line="139"/>
         <source>Ajouter une colonne au tableau</source>
         <translation>Add a column to the table</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="151"/>
+        <location filename="../src/core/actionregistry.cpp" line="140"/>
         <source>Exporter le tableau</source>
         <translation>Export the table</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="152"/>
+        <location filename="../src/core/actionregistry.cpp" line="141"/>
         <source>Défaire dans le tableau</source>
         <translation>Undo in the table</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="155"/>
+        <location filename="../src/core/actionregistry.cpp" line="144"/>
         <source>Activer Nashi Spatial</source>
         <translation>Turn Nashi Spatial on</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="156"/>
+        <location filename="../src/core/actionregistry.cpp" line="145"/>
         <source>Arrêter Nashi Spatial</source>
         <translation>Turn Nashi Spatial off</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="157"/>
+        <location filename="../src/core/actionregistry.cpp" line="146"/>
         <source>Mettre une fenêtre au premier plan</source>
         <translation>Bring a window to the front</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="158"/>
+        <location filename="../src/core/actionregistry.cpp" line="147"/>
         <source>Placer une fenêtre à gauche</source>
         <translation>Move a window to the left</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="159"/>
+        <location filename="../src/core/actionregistry.cpp" line="148"/>
         <source>Placer une fenêtre à droite</source>
         <translation>Move a window to the right</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="160"/>
+        <location filename="../src/core/actionregistry.cpp" line="149"/>
         <source>Agrandir une fenêtre</source>
         <translation>Make a window larger</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="161"/>
+        <location filename="../src/core/actionregistry.cpp" line="150"/>
         <source>Réduire une fenêtre</source>
         <translation>Make a window smaller</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="162"/>
+        <location filename="../src/core/actionregistry.cpp" line="151"/>
         <source>Fixer une fenêtre</source>
         <translation>Pin a window</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="163"/>
+        <location filename="../src/core/actionregistry.cpp" line="152"/>
         <source>Libérer une fenêtre</source>
         <translation>Unpin a window</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="164"/>
+        <location filename="../src/core/actionregistry.cpp" line="153"/>
         <source>Mettre une fenêtre en hibernation</source>
         <translation>Put a window into hibernation</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="165"/>
+        <location filename="../src/core/actionregistry.cpp" line="154"/>
         <source>Endormir une fenêtre</source>
         <translation>Put a window to sleep</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="166"/>
+        <location filename="../src/core/actionregistry.cpp" line="155"/>
         <source>Réveiller une fenêtre</source>
         <translation>Wake a window</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="167"/>
+        <location filename="../src/core/actionregistry.cpp" line="156"/>
         <source>Placer deux fenêtres côte à côte</source>
         <translation>Put two windows side by side</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="168"/>
+        <location filename="../src/core/actionregistry.cpp" line="157"/>
         <source>Préparer l’espace de travail</source>
         <translation>Prepare the workspace</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="219"/>
+        <location filename="../src/core/journaltexts.cpp" line="74"/>
         <source>Airi</source>
         <translation>Airi</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="221"/>
+        <location filename="../src/core/journaltexts.cpp" line="76"/>
         <source>Core</source>
         <translation>Core</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="223"/>
+        <location filename="../src/core/journaltexts.cpp" line="78"/>
         <source>un programme</source>
         <translation>a program</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="231"/>
+        <location filename="../src/core/journaltexts.cpp" line="86"/>
         <source>tu l’avais demandé</source>
         <translation>you asked for it</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="232"/>
+        <location filename="../src/core/journaltexts.cpp" line="87"/>
         <source>rien de sensible : sans te demander</source>
         <translation>nothing sensitive: without asking you</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="233"/>
+        <location filename="../src/core/journaltexts.cpp" line="88"/>
         <source>tu l’avais autorisé pour toujours</source>
         <translation>you had allowed it for good</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="234"/>
+        <location filename="../src/core/journaltexts.cpp" line="89"/>
         <source>tu l’as autorisé pour toujours</source>
         <translation>you allowed it for good</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="235"/>
+        <location filename="../src/core/journaltexts.cpp" line="90"/>
         <source>tu l’as autorisé</source>
         <translation>you allowed it</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="236"/>
+        <location filename="../src/core/journaltexts.cpp" line="91"/>
         <source>je ne sais pas qui la faisait</source>
         <translation>I don’t know who was asking</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="237"/>
+        <location filename="../src/core/journaltexts.cpp" line="92"/>
         <source>tu n’avais rien autorisé</source>
         <translation>you had not allowed it</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="253"/>
+        <location filename="../src/core/journaltexts.cpp" line="108"/>
         <source>a refusé une demande d’un programme inconnu : %1</source>
         <translation>refused a request from an unknown program: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/journaltexts.cpp" line="254"/>
+        <location filename="../src/core/journaltexts.cpp" line="109"/>
         <source>a refusé à « %1 » : %2</source>
         <translation>refused “%1”: %2</translation>
     </message>
@@ -2280,10 +1711,6 @@
         <translation>Nothing to undo</translation>
     </message>
     <message>
-        <source>Demande</source>
-        <translation type="vanished">Request</translation>
-    </message>
-    <message>
         <location filename="../src/core/nashicore.cpp" line="56"/>
         <source>Interface éphémère</source>
         <translation>Ephemeral interface</translation>
@@ -2292,18 +1719,6 @@
         <location filename="../src/core/nashicore.cpp" line="61"/>
         <source>Je ne sais pas régler « %1 ».</source>
         <translation>I don’t know how to adjust “%1”.</translation>
-    </message>
-    <message>
-        <source>Airi</source>
-        <translation type="vanished">Airi</translation>
-    </message>
-    <message>
-        <source>tu l’avais demandé</source>
-        <translation type="vanished">you asked for it</translation>
-    </message>
-    <message>
-        <source>Core</source>
-        <translation type="vanished">Core</translation>
     </message>
     <message>
         <location filename="../src/core/nashicore.cpp" line="127"/>
@@ -2344,367 +1759,359 @@
 <context>
     <name>Core::Objects</name>
     <message>
-        <source>ouvert dans Nashi Web</source>
-        <translation type="vanished">open in Nashi Web</translation>
-    </message>
-    <message>
-        <location filename="../src/core/objects.cpp" line="96"/>
+        <location filename="../src/core/objects.cpp" line="91"/>
         <source>ouvert dans %1</source>
         <translation>open in %1</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="114"/>
+        <location filename="../src/core/objects.cpp" line="109"/>
         <source>téléchargé</source>
         <translation>downloaded</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="119"/>
+        <location filename="../src/core/objects.cpp" line="114"/>
         <source>copié</source>
         <translation>copied</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="231"/>
+        <location filename="../src/core/objects.cpp" line="226"/>
         <source>Rien sous la main</source>
         <translation>Nothing at hand</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="231"/>
+        <location filename="../src/core/objects.cpp" line="226"/>
         <source>Ouvre un fichier ou une page, ou copie quelque chose.</source>
         <translation>Open a file or a page, or copy something.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="248"/>
+        <location filename="../src/core/objects.cpp" line="243"/>
         <source>Renommer…</source>
         <translation>Rename…</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="248"/>
+        <location filename="../src/core/objects.cpp" line="243"/>
         <source>renomme ça en …</source>
         <translation>rename this to …</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="248"/>
-        <location filename="../src/core/objects.cpp" line="260"/>
+        <location filename="../src/core/objects.cpp" line="243"/>
+        <location filename="../src/core/objects.cpp" line="255"/>
         <source>renomme ça en </source>
         <translation>rename this to </translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="250"/>
+        <location filename="../src/core/objects.cpp" line="245"/>
         <source>Ranger…</source>
         <translation>Move…</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="250"/>
+        <location filename="../src/core/objects.cpp" line="245"/>
         <source>range ça dans …</source>
         <translation>move this to …</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="250"/>
-        <location filename="../src/core/objects.cpp" line="263"/>
+        <location filename="../src/core/objects.cpp" line="245"/>
+        <location filename="../src/core/objects.cpp" line="258"/>
         <source>range ça dans </source>
         <translation>move this to </translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="260"/>
+        <location filename="../src/core/objects.cpp" line="255"/>
         <source>Renommer %1 en …</source>
         <translation>Rename %1 to …</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="263"/>
+        <location filename="../src/core/objects.cpp" line="258"/>
         <source>Ranger %1 dans …</source>
         <translation>Move %1 to …</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="266"/>
+        <location filename="../src/core/objects.cpp" line="261"/>
         <source>Je ne trouve pas le dossier « %1 »</source>
         <translation>I can’t find the folder “%1”</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="267"/>
+        <location filename="../src/core/objects.cpp" line="262"/>
         <source>Ranger %1 dans %2</source>
         <translation>Move %1 to %2</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="271"/>
+        <location filename="../src/core/objects.cpp" line="266"/>
         <source>Renommer %1 en %2</source>
         <translation>Rename %1 to %2</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="274"/>
+        <location filename="../src/core/objects.cpp" line="269"/>
         <source>Envoyer %1 à %2</source>
         <translation>Send %1 to %2</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="282"/>
+        <location filename="../src/core/objects.cpp" line="277"/>
         <source>Compresser %1</source>
         <translation>Compress %1</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="284"/>
+        <location filename="../src/core/objects.cpp" line="279"/>
         <source>Envoyer %1</source>
         <translation>Send %1</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="286"/>
+        <location filename="../src/core/objects.cpp" line="281"/>
         <source>Imprimer %1</source>
         <translation>Print %1</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="288"/>
+        <location filename="../src/core/objects.cpp" line="283"/>
         <source>Copier l’adresse</source>
         <translation>Copy the address</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="288"/>
+        <location filename="../src/core/objects.cpp" line="283"/>
         <source>Copier le chemin</source>
         <translation>Copy the path</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="290"/>
+        <location filename="../src/core/objects.cpp" line="285"/>
         <source>Montrer dans son dossier</source>
         <translation>Show in its folder</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="292"/>
+        <location filename="../src/core/objects.cpp" line="287"/>
         <source>En faire une note</source>
         <translation>Make it a note</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="294"/>
+        <location filename="../src/core/objects.cpp" line="289"/>
         <source>Mettre %1 à la corbeille</source>
         <translation>Move %1 to the trash</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="296"/>
+        <location filename="../src/core/objects.cpp" line="291"/>
         <source>Chercher %1 sur le Web</source>
         <translation>Search the web for %1</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="304"/>
+        <location filename="../src/core/objects.cpp" line="299"/>
         <source>Je ne sais pas imprimer %1</source>
         <translation>I can’t print %1</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="306"/>
+        <location filename="../src/core/objects.cpp" line="301"/>
         <source>Seuls les fichiers et les dossiers se compressent</source>
         <translation>Only files and folders can be compressed</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="308"/>
+        <location filename="../src/core/objects.cpp" line="303"/>
         <source>Je ne cherche que du texte</source>
         <translation>I only search for text</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="310"/>
+        <location filename="../src/core/objects.cpp" line="305"/>
         <source>Un dossier ne s’envoie pas tel quel : compresse-le d’abord</source>
         <translation>A folder can’t be sent as is: compress it first</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="311"/>
+        <location filename="../src/core/objects.cpp" line="306"/>
         <source>Ça ne s’applique pas à %1</source>
         <translation>That doesn’t apply to %1</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="333"/>
+        <location filename="../src/core/objects.cpp" line="328"/>
         <source>Je ne vois rien sous la main : ouvre un fichier ou une page, ou copie quelque chose.</source>
         <translation>I don’t see anything at hand: open a file or a page, or copy something.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="360"/>
+        <location filename="../src/core/objects.cpp" line="355"/>
         <source>Je ne sais pas faire ça.</source>
         <translation>I can’t do that.</translation>
     </message>
     <message>
-        <source>Nashi Archives ne s’ouvre pas.</source>
-        <translation type="vanished">Nashi Archives won’t open.</translation>
-    </message>
-    <message>
-        <location filename="../src/core/objects.cpp" line="366"/>
+        <location filename="../src/core/objects.cpp" line="361"/>
         <source>Lieux ne s’ouvre pas.</source>
         <translation>Places does not open.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="367"/>
+        <location filename="../src/core/objects.cpp" line="362"/>
         <source>Je prépare l’archive de %1.</source>
         <translation>Preparing the archive of %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="383"/>
+        <location filename="../src/core/objects.cpp" line="378"/>
         <source>À quelle adresse ? Dis par exemple « envoie ça à lea@exemple.fr ».</source>
         <translation>To which address? Say for example “send this to lea@example.com”.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="387"/>
+        <location filename="../src/core/objects.cpp" line="382"/>
         <source>Aucun logiciel de courriel ne répond.</source>
         <translation>No email program is answering.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="388"/>
+        <location filename="../src/core/objects.cpp" line="383"/>
         <source>Le message est prêt.</source>
         <translation>The message is ready.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="388"/>
+        <location filename="../src/core/objects.cpp" line="383"/>
         <source>Le message pour %1 est prêt.</source>
         <translation>The message for %1 is ready.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="396"/>
+        <location filename="../src/core/objects.cpp" line="391"/>
         <source>L’impression ne part pas : aucune imprimante ?</source>
         <translation>Printing didn’t start: no printer?</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="397"/>
+        <location filename="../src/core/objects.cpp" line="392"/>
         <source>%1 part à l’imprimante.</source>
         <translation>%1 is on its way to the printer.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="403"/>
+        <location filename="../src/core/objects.cpp" line="398"/>
         <source>Je ne peux pas copier.</source>
         <translation>I can’t copy.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="410"/>
+        <location filename="../src/core/objects.cpp" line="405"/>
         <source>Adresse copiée.</source>
         <translation>Address copied.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="410"/>
+        <location filename="../src/core/objects.cpp" line="405"/>
         <source>Chemin copié.</source>
         <translation>Path copied.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="417"/>
+        <location filename="../src/core/objects.cpp" line="412"/>
         <source>Quel nouveau nom ? Dis par exemple « renomme ça en budget ».</source>
         <translation>What new name? Say for example “rename this to budget”.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="419"/>
+        <location filename="../src/core/objects.cpp" line="414"/>
         <source>« %1 » ne peut pas être un nom.</source>
         <translation>“%1” can’t be a name.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="423"/>
+        <location filename="../src/core/objects.cpp" line="418"/>
         <source>%1 s’appelle déjà ainsi.</source>
         <translation>%1 already has that name.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="425"/>
+        <location filename="../src/core/objects.cpp" line="420"/>
         <source>« %1 » existe déjà ici.</source>
         <translation>“%1” already exists here.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="427"/>
+        <location filename="../src/core/objects.cpp" line="422"/>
         <source>Je n’ai pas pu renommer %1.</source>
         <translation>I couldn’t rename %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="428"/>
+        <location filename="../src/core/objects.cpp" line="423"/>
         <source>%1 s’appelle maintenant %2.</source>
         <translation>%1 is now called %2.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="437"/>
+        <location filename="../src/core/objects.cpp" line="432"/>
         <source>Où ? Dis par exemple « range ça dans Documents ».</source>
         <translation>Where? Say for example “move this to Documents”.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="440"/>
+        <location filename="../src/core/objects.cpp" line="435"/>
         <source>Je ne trouve pas le dossier « %1 ».</source>
         <translation>I can’t find the folder “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="444"/>
+        <location filename="../src/core/objects.cpp" line="439"/>
         <source>%1 est déjà dans %2.</source>
         <translation>%1 is already in %2.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="446"/>
+        <location filename="../src/core/objects.cpp" line="441"/>
         <source>Un dossier ne peut pas se ranger en lui-même.</source>
         <translation>A folder can’t be moved into itself.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="448"/>
+        <location filename="../src/core/objects.cpp" line="443"/>
         <source>%1 contient déjà « %2 ».</source>
         <translation>%1 already contains “%2”.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="450"/>
+        <location filename="../src/core/objects.cpp" line="445"/>
         <source>Je n’ai pas pu déplacer %1.</source>
         <translation>I couldn’t move %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="451"/>
+        <location filename="../src/core/objects.cpp" line="446"/>
         <source>%1 est rangé dans %2.</source>
         <translation>%1 is now in %2.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="461"/>
+        <location filename="../src/core/objects.cpp" line="456"/>
         <source>Je n’ai pas pu ouvrir %1.</source>
         <translation>I couldn’t open %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="462"/>
+        <location filename="../src/core/objects.cpp" line="457"/>
         <source>%1 est dans %2.</source>
         <translation>%1 is in %2.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="470"/>
+        <location filename="../src/core/objects.cpp" line="465"/>
         <source>Je ne peux pas écrire de note.</source>
         <translation>I can’t write a note.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="487"/>
+        <location filename="../src/core/objects.cpp" line="482"/>
         <source>Je n’ai pas pu mettre %1 à la corbeille.</source>
         <translation>I couldn’t move %1 to the trash.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="488"/>
+        <location filename="../src/core/objects.cpp" line="483"/>
         <source>%1 est à la corbeille.</source>
         <translation>%1 is in the trash.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="499"/>
+        <location filename="../src/core/objects.cpp" line="494"/>
         <source>Je ne peux pas chercher.</source>
         <translation>I can’t search.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="508"/>
+        <location filename="../src/core/objects.cpp" line="503"/>
         <source>Je ne sais plus d’où il venait.</source>
         <translation>I no longer know where it came from.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="512"/>
+        <location filename="../src/core/objects.cpp" line="507"/>
         <source>%1 n’est plus là.</source>
         <translation>%1 is no longer there.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="514"/>
+        <location filename="../src/core/objects.cpp" line="509"/>
         <source>« %1 » existe de nouveau à sa place.</source>
         <translation>“%1” exists in its place again.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="517"/>
+        <location filename="../src/core/objects.cpp" line="512"/>
         <source>Je n’ai pas pu le remettre en place.</source>
         <translation>I couldn’t put it back.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="523"/>
+        <location filename="../src/core/objects.cpp" line="518"/>
         <source>%1 est revenu : %2.</source>
         <translation>%1 is back: %2.</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="531"/>
+        <location filename="../src/core/objects.cpp" line="526"/>
         <source>Objets</source>
         <translation>Objects</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="536"/>
+        <location filename="../src/core/objects.cpp" line="531"/>
         <source>Mettre %1 à la corbeille ?</source>
         <translation>Move %1 to the trash?</translation>
     </message>
     <message>
-        <location filename="../src/core/objects.cpp" line="536"/>
+        <location filename="../src/core/objects.cpp" line="531"/>
         <source>ça</source>
         <translation>this</translation>
     </message>
@@ -2712,20 +2119,12 @@
 <context>
     <name>Core::Permissions</name>
     <message>
-        <source>un programme</source>
-        <translation type="vanished">a program</translation>
-    </message>
-    <message>
-        <source>rien de sensible : sans te demander</source>
-        <translation type="vanished">nothing sensitive: without asking you</translation>
-    </message>
-    <message>
-        <location filename="../src/core/permissions.cpp" line="33"/>
+        <location filename="../src/core/permissions.cpp" line="34"/>
         <source>Utiliser « %1 » ?</source>
         <translation>Use “%1”?</translation>
     </message>
     <message>
-        <location filename="../src/core/permissions.cpp" line="34"/>
+        <location filename="../src/core/permissions.cpp" line="35"/>
         <source>%1 ?</source>
         <translation>%1?</translation>
     </message>
@@ -2735,25 +2134,9 @@
         <translation>refused a request from an unknown program: %1</translation>
     </message>
     <message>
-        <source>je ne sais pas qui la faisait</source>
-        <translation type="vanished">I don’t know who made it</translation>
-    </message>
-    <message>
         <location filename="../src/core/permissions.cpp" line="123"/>
         <source>Refusé : je ne sais pas quel programme le demande.</source>
         <translation>Refused: I can’t tell which program is asking.</translation>
-    </message>
-    <message>
-        <source>tu l’avais autorisé pour toujours</source>
-        <translation type="vanished">you had always allowed it</translation>
-    </message>
-    <message>
-        <source>tu l’as autorisé pour toujours</source>
-        <translation type="vanished">you allowed it for good</translation>
-    </message>
-    <message>
-        <source>tu l’as autorisé</source>
-        <translation type="vanished">you allowed it</translation>
     </message>
     <message>
         <location filename="../src/core/permissions.cpp" line="163"/>
@@ -2761,80 +2144,9 @@
         <translation>refused “%1”: %2</translation>
     </message>
     <message>
-        <source>tu n’avais rien autorisé</source>
-        <translation type="vanished">you hadn’t allowed anything</translation>
-    </message>
-    <message>
         <location filename="../src/core/permissions.cpp" line="165"/>
         <source>Refusé : tu n’as pas autorisé « %1 » à le faire.</source>
         <translation>Refused: you did not allow “%1” to do this.</translation>
-    </message>
-</context>
-<context>
-    <name>Core::WebCapabilities</name>
-    <message>
-        <source>Web</source>
-        <translation type="vanished">Web</translation>
-    </message>
-    <message>
-        <source>Je ferme %1.</source>
-        <translation type="vanished">Closing %1.</translation>
-    </message>
-    <message>
-        <source>Je ne connais pas ce site : « %1 ». Dis « recherche %1 » pour le chercher.</source>
-        <translation type="vanished">I don&apos;t know this site: “%1”. Say “search %1” to look it up.</translation>
-    </message>
-    <message>
-        <source>J’ouvre %1.</source>
-        <translation type="vanished">Opening %1.</translation>
-    </message>
-    <message>
-        <source>Que veux-tu que je cherche ?</source>
-        <translation type="vanished">What do you want me to search for?</translation>
-    </message>
-    <message>
-        <source>Je cherche « %1 » sur le web.</source>
-        <translation type="vanished">Searching the web for “%1”.</translation>
-    </message>
-    <message>
-        <source>Aucune page web n’est ouverte.</source>
-        <translation type="vanished">No web page is open.</translation>
-    </message>
-    <message>
-        <source>Je ne vois pas de page « %1 ».</source>
-        <translation type="vanished">I can&apos;t see a page “%1”.</translation>
-    </message>
-    <message>
-        <source>Page précédente.</source>
-        <translation type="vanished">Previous page.</translation>
-    </message>
-    <message>
-        <source>Page suivante.</source>
-        <translation type="vanished">Next page.</translation>
-    </message>
-    <message>
-        <source>la page</source>
-        <translation type="vanished">the page</translation>
-    </message>
-    <message>
-        <source>J’actualise %1.</source>
-        <translation type="vanished">Reloading %1.</translation>
-    </message>
-    <message>
-        <source>Aucune page web ouverte</source>
-        <translation type="vanished">No web page open</translation>
-    </message>
-    <message>
-        <source>Ouvrir %1</source>
-        <translation type="vanished">Open %1</translation>
-    </message>
-    <message>
-        <source>Web · %1</source>
-        <translation type="vanished">Web · %1</translation>
-    </message>
-    <message>
-        <source>Rechercher « %1 » sur le web</source>
-        <translation type="vanished">Search the web for “%1”</translation>
     </message>
 </context>
 <context>
@@ -3107,30 +2419,6 @@
         <translation>Calendar</translation>
     </message>
     <message>
-        <source>Système</source>
-        <translation type="vanished">System</translation>
-    </message>
-    <message>
-        <source>La machine</source>
-        <translation type="vanished">The machine</translation>
-    </message>
-    <message>
-        <source>Processus</source>
-        <translation type="vanished">Processes</translation>
-    </message>
-    <message>
-        <source>Terminer ce processus ? (oui / non)</source>
-        <translation type="vanished">End this process? (yes / no)</translation>
-    </message>
-    <message>
-        <source>Processus terminé.</source>
-        <translation type="vanished">Process ended.</translation>
-    </message>
-    <message>
-        <source>Je ne peux pas terminer ce processus.</source>
-        <translation type="vanished">I can&apos;t end this process.</translation>
-    </message>
-    <message>
         <location filename="../src/desktopcapabilities.cpp" line="82"/>
         <location filename="../src/desktopcapabilities.cpp" line="568"/>
         <location filename="../src/desktopcapabilities.cpp" line="571"/>
@@ -3167,74 +2455,6 @@
         <location filename="../src/desktopcapabilities.cpp" line="394"/>
         <source>Aujourd’hui · %1</source>
         <translation>Today · %1</translation>
-    </message>
-    <message>
-        <source>je mesure…</source>
-        <translation type="vanished">measuring…</translation>
-    </message>
-    <message>
-        <source>calme</source>
-        <translation type="vanished">calm</translation>
-    </message>
-    <message>
-        <source>occupée</source>
-        <translation type="vanished">busy</translation>
-    </message>
-    <message>
-        <source>à fond</source>
-        <translation type="vanished">flat out</translation>
-    </message>
-    <message>
-        <source>ferme %1</source>
-        <translation type="vanished">close %1</translation>
-    </message>
-    <message>
-        <source>processeur</source>
-        <translation type="vanished">processor</translation>
-    </message>
-    <message>
-        <source>%1 %</source>
-        <translation type="vanished">%1 %</translation>
-    </message>
-    <message>
-        <source>mémoire</source>
-        <translation type="vanished">memory</translation>
-    </message>
-    <message>
-        <source>%1 sur %2 Go</source>
-        <translation type="vanished">%1 of %2 GB</translation>
-    </message>
-    <message>
-        <source>le plus gourmand</source>
-        <translation type="vanished">the hungriest</translation>
-    </message>
-    <message>
-        <source>%1 · %2 %</source>
-        <translation type="vanished">%1 · %2 %</translation>
-    </message>
-    <message>
-        <source>température</source>
-        <translation type="vanished">temperature</translation>
-    </message>
-    <message>
-        <source>%1 °C</source>
-        <translation type="vanished">%1 °C</translation>
-    </message>
-    <message>
-        <source>Mesure en cours…</source>
-        <translation type="vanished">Measuring…</translation>
-    </message>
-    <message>
-        <source>%1 utilise le plus : %2 %</source>
-        <translation type="vanished">%1 uses the most: %2 %</translation>
-    </message>
-    <message>
-        <source>Ouvrir le Moniteur</source>
-        <translation type="vanished">Open Monitor</translation>
-    </message>
-    <message>
-        <source>Terminer %1</source>
-        <translation type="vanished">Quit %1</translation>
     </message>
     <message>
         <location filename="../src/desktopcapabilities.cpp" line="568"/>
@@ -3298,41 +2518,6 @@
     </message>
 </context>
 <context>
-    <name>DesktopMenuWindow</name>
-    <message>
-        <source>Ouvrir les fichiers</source>
-        <translation type="vanished">Open Files</translation>
-    </message>
-    <message>
-        <source>Ouvrir le terminal</source>
-        <translation type="vanished">Open Terminal</translation>
-    </message>
-    <message>
-        <source>Capture d’écran</source>
-        <translation type="vanished">Screenshot</translation>
-    </message>
-    <message>
-        <source>Actualiser le bureau</source>
-        <translation type="vanished">Refresh desktop</translation>
-    </message>
-    <message>
-        <source>Afficher le bureau</source>
-        <translation type="vanished">Show desktop</translation>
-    </message>
-    <message>
-        <source>Personnaliser</source>
-        <translation type="vanished">Personalize</translation>
-    </message>
-    <message>
-        <source>Réglages d’affichage</source>
-        <translation type="vanished">Display settings</translation>
-    </message>
-    <message>
-        <source>Réglages</source>
-        <translation type="vanished">Settings</translation>
-    </message>
-</context>
-<context>
     <name>DeviceCapabilities</name>
     <message>
         <location filename="../src/devicecapabilities.cpp" line="60"/>
@@ -3374,10 +2559,6 @@
         <location filename="../src/devicecapabilities.cpp" line="184"/>
         <source>Aucun disque à montrer</source>
         <translation>No disk to show</translation>
-    </message>
-    <message>
-        <source>Disques</source>
-        <translation type="vanished">Disks</translation>
     </message>
     <message>
         <location filename="../src/devicecapabilities.cpp" line="184"/>
@@ -3488,72 +2669,6 @@
     </message>
 </context>
 <context>
-    <name>Dock</name>
-    <message>
-        <source>Nashi DE — Lanceur</source>
-        <translation type="vanished">Nashi DE — Launcher</translation>
-    </message>
-</context>
-<context>
-    <name>DockMenu</name>
-    <message>
-        <source>Afficher</source>
-        <translation type="vanished">Show</translation>
-    </message>
-    <message>
-        <source>Ouvrir</source>
-        <translation type="vanished">Open</translation>
-    </message>
-    <message>
-        <source>Réduire</source>
-        <translation type="vanished">Minimize</translation>
-    </message>
-    <message>
-        <source>Déplacer vers l’espace %1</source>
-        <translation type="vanished">Move to workspace %1</translation>
-    </message>
-    <message>
-        <source>Retirer du dock</source>
-        <translation type="vanished">Unpin from dock</translation>
-    </message>
-    <message>
-        <source>Épingler au dock</source>
-        <translation type="vanished">Pin to dock</translation>
-    </message>
-    <message>
-        <source>Fermer</source>
-        <translation type="vanished">Close</translation>
-    </message>
-    <message>
-        <source>Mettre en Dormant</source>
-        <translation type="vanished">Make dormant</translation>
-    </message>
-    <message>
-        <source>Revenir en Coexistence</source>
-        <translation type="vanished">Back to Coexistence</translation>
-    </message>
-    <message>
-        <source>Focus</source>
-        <translation type="vanished">Focus</translation>
-    </message>
-    <message>
-        <source>Donner plus de place</source>
-        <translation type="vanished">Give more room</translation>
-    </message>
-    <message>
-        <source>Donner moins de place</source>
-        <translation type="vanished">Give less room</translation>
-    </message>
-    <message>
-        <source>Verrouiller la disposition</source>
-        <translation type="vanished">Lock the layout</translation>
-    </message>
-    <message>
-        <source>Libérer la disposition</source>
-        <translation type="vanished">Unlock the layout</translation>
-    </message>
-</context>
-<context>
     <name>EdgeWindow</name>
     <message>
         <location filename="../ui/EdgeWindow.qml" line="26"/>
@@ -3612,26 +2727,6 @@
 <context>
     <name>EphemeralWindow</name>
     <message>
-        <source>VOLUME</source>
-        <translation type="vanished">VOLUME</translation>
-    </message>
-    <message>
-        <source>LUMIÈRE</source>
-        <translation type="vanished">LIGHT</translation>
-    </message>
-    <message>
-        <source>MICRO</source>
-        <translation type="vanished">MICROPHONE</translation>
-    </message>
-    <message>
-        <source>ouvert</source>
-        <translation type="vanished">on</translation>
-    </message>
-    <message>
-        <source>coupé</source>
-        <translation type="vanished">muted</translation>
-    </message>
-    <message>
         <location filename="../ui/EphemeralWindow.qml" line="90"/>
         <source>%1 Encore une fois pour confirmer.</source>
         <translation>%1 Once more to confirm.</translation>
@@ -3667,301 +2762,11 @@
     </message>
 </context>
 <context>
-    <name>HardwareOsdWindow</name>
-    <message>
-        <source>Micro réactivé</source>
-        <translation type="vanished">Microphone on</translation>
-    </message>
-    <message>
-        <source>Micro coupé</source>
-        <translation type="vanished">Microphone muted</translation>
-    </message>
-    <message>
-        <source>%1 %</source>
-        <translation type="vanished">%1%</translation>
-    </message>
-    <message>
-        <source>LUMINOSITÉ</source>
-        <translation type="vanished">BRIGHTNESS</translation>
-    </message>
-    <message>
-        <source>MICRO</source>
-        <translation type="vanished">MICROPHONE</translation>
-    </message>
-    <message>
-        <source>VOLUME</source>
-        <translation type="vanished">VOLUME</translation>
-    </message>
-    <message>
-        <source>Réactivé</source>
-        <translation type="vanished">On</translation>
-    </message>
-    <message>
-        <source>Coupé</source>
-        <translation type="vanished">Off</translation>
-    </message>
-    <message>
-        <source>Muet</source>
-        <translation type="vanished">Muted</translation>
-    </message>
-</context>
-<context>
     <name>HomeInfo</name>
     <message>
         <location filename="../src/homeinfo.cpp" line="41"/>
         <source>Téléchargement</source>
         <translation>Download</translation>
-    </message>
-</context>
-<context>
-    <name>HomeView</name>
-    <message>
-        <source>Bonsoir %1.</source>
-        <translation type="vanished">Good evening, %1.</translation>
-    </message>
-    <message>
-        <source>Bonjour %1.</source>
-        <translation type="vanished">Good morning, %1.</translation>
-    </message>
-    <message>
-        <source>Bon après-midi %1.</source>
-        <translation type="vanished">Good afternoon, %1.</translation>
-    </message>
-    <message>
-        <source>Batterie à %1 %, pense à brancher.</source>
-        <translation type="vanished">Battery at %1%, plug in soon.</translation>
-    </message>
-    <message>
-        <source>« %1 » est prévu à %2.</source>
-        <translation type="vanished">“%1” is planned at %2.</translation>
-    </message>
-    <message>
-        <source>« %1 » est prévu aujourd’hui.</source>
-        <translation type="vanished">“%1” is planned today.</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n notification(s) à lire.</source>
-        <translation type="vanished">
-            <numerusform>%n unread notification.</numerusform>
-            <numerusform>%n unread notifications.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Rien d’urgent pour le moment.</source>
-        <translation type="vanished">Nothing urgent for now.</translation>
-    </message>
-    <message>
-        <source>Prévu à %1</source>
-        <translation type="vanished">At %1</translation>
-    </message>
-    <message>
-        <source>Toute la journée</source>
-        <translation type="vanished">All day</translation>
-    </message>
-    <message>
-        <source>dddd d MMMM</source>
-        <translation type="vanished">dddd, MMMM d</translation>
-    </message>
-    <message>
-        <source>Demain</source>
-        <translation type="vanished">Tomorrow</translation>
-    </message>
-    <message numerus="yes">
-        <source>Dans %n jour(s)</source>
-        <translation type="vanished">
-            <numerusform>In %n day</numerusform>
-            <numerusform>In %n days</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Aujourd’hui</source>
-        <translation type="vanished">Today</translation>
-    </message>
-    <message>
-        <source>Maintenant</source>
-        <translation type="vanished">Now</translation>
-    </message>
-    <message>
-        <source>Dans %1 h %2</source>
-        <translation type="vanished">In %1 h %2</translation>
-    </message>
-    <message>
-        <source>Dans %1 min</source>
-        <translation type="vanished">In %1 min</translation>
-    </message>
-    <message>
-        <source>EN CE MOMENT</source>
-        <translation type="vanished">RIGHT NOW</translation>
-    </message>
-    <message>
-        <source>Reprendre</source>
-        <translation type="vanished">Resume</translation>
-    </message>
-    <message>
-        <source>Arrivé</source>
-        <translation type="vanished">Landed</translation>
-    </message>
-    <message>
-        <source>%1 reçus</source>
-        <translation type="vanished">%1 received</translation>
-    </message>
-    <message>
-        <source>Ouvrir le dossier</source>
-        <translation type="vanished">Open the folder</translation>
-    </message>
-    <message>
-        <source>Ouvrir le calendrier</source>
-        <translation type="vanished">Open the calendar</translation>
-    </message>
-    <message>
-        <source>à lire</source>
-        <translation type="vanished">to read</translation>
-    </message>
-    <message>
-        <source>Replier</source>
-        <translation type="vanished">Fold back</translation>
-    </message>
-    <message>
-        <source>Déplier</source>
-        <translation type="vanished">Unfold</translation>
-    </message>
-    <message>
-        <source>Tout voir</source>
-        <translation type="vanished">See all</translation>
-    </message>
-    <message>
-        <source>Ouvrir</source>
-        <translation type="vanished">Open</translation>
-    </message>
-    <message>
-        <source>Pause</source>
-        <translation type="vanished">Pause</translation>
-    </message>
-    <message>
-        <source>« %1 » commence.</source>
-        <translation type="vanished">“%1” is starting.</translation>
-    </message>
-    <message>
-        <source>« %1 » approche.</source>
-        <translation type="vanished">“%1” is coming up.</translation>
-    </message>
-    <message>
-        <source>Tout va bien.</source>
-        <translation type="vanished">All is well.</translation>
-    </message>
-    <message>
-        <source>Rien d’urgent. Profite.</source>
-        <translation type="vanished">Nothing urgent. Enjoy.</translation>
-    </message>
-    <message numerus="yes">
-        <source>dans %n jour(s)</source>
-        <translation type="vanished">
-            <numerusform>in %n day</numerusform>
-            <numerusform>in %n days</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>demain à %1</source>
-        <translation type="vanished">tomorrow at %1</translation>
-    </message>
-    <message>
-        <source>demain</source>
-        <translation type="vanished">tomorrow</translation>
-    </message>
-    <message>
-        <source>aujourd’hui</source>
-        <translation type="vanished">today</translation>
-    </message>
-    <message>
-        <source>maintenant</source>
-        <translation type="vanished">now</translation>
-    </message>
-    <message>
-        <source>dans %1 h %2</source>
-        <translation type="vanished">in %1 h %2</translation>
-    </message>
-    <message>
-        <source>dans %1 min</source>
-        <translation type="vanished">in %1 min</translation>
-    </message>
-    <message>
-        <source>Clique pour rouvrir</source>
-        <translation type="vanished">Click to reopen</translation>
-    </message>
-    <message>
-        <source>En pause</source>
-        <translation type="vanished">Paused</translation>
-    </message>
-    <message>
-        <source>Lire</source>
-        <translation type="vanished">Play</translation>
-    </message>
-    <message>
-        <source>Marquer comme lue</source>
-        <translation type="vanished">Mark as read</translation>
-    </message>
-    <message>
-        <source>Téléchargement · %1 reçus</source>
-        <translation type="vanished">Downloading · %1 received</translation>
-    </message>
-    <message>
-        <source>Dossier</source>
-        <translation type="vanished">Folder</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n notification(s)</source>
-        <translation type="vanished">
-            <numerusform>%n notification</numerusform>
-            <numerusform>%n notifications</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Dans le centre de notifications</source>
-        <translation type="vanished">In the notification center</translation>
-    </message>
-    <message>
-        <source>Voir</source>
-        <translation type="vanished">View</translation>
-    </message>
-    <message>
-        <source>Toutes les apps</source>
-        <translation type="vanished">All apps</translation>
-    </message>
-    <message>
-        <source>Ou tape simplement ce que tu cherches</source>
-        <translation type="vanished">Or just type what you’re looking for</translation>
-    </message>
-    <message>
-        <source>apps</source>
-        <translation type="vanished">apps</translation>
-    </message>
-    <message>
-        <source>photos</source>
-        <translation type="vanished">photos</translation>
-    </message>
-    <message>
-        <source>volume 30</source>
-        <translation type="vanished">volume 30</translation>
-    </message>
-    <message>
-        <source>lumière nuit</source>
-        <translation type="vanished">night light</translation>
-    </message>
-    <message>
-        <source>verrouiller</source>
-        <translation type="vanished">lock</translation>
-    </message>
-    <message>
-        <source>Que veux-tu faire ?</source>
-        <translation type="vanished">What do you want to do?</translation>
-    </message>
-    <message>
-        <source>%1 · demande quelque chose</source>
-        <translation type="vanished">%1 · ask for anything</translation>
-    </message>
-    <message>
-        <source>Demande. Nashi s’occupe du reste.</source>
-        <translation type="vanished">Ask. Nashi takes care of the rest.</translation>
     </message>
 </context>
 <context>
@@ -3988,780 +2793,295 @@
     </message>
 </context>
 <context>
-    <name>Launcher</name>
-    <message>
-        <source>Verrouiller l’écran</source>
-        <translation type="vanished">Lock screen</translation>
-    </message>
-    <message>
-        <source>Session</source>
-        <translation type="vanished">Session</translation>
-    </message>
-    <message>
-        <source>Mettre en veille</source>
-        <translation type="vanished">Sleep</translation>
-    </message>
-    <message>
-        <source>Hiberner</source>
-        <translation type="vanished">Hibernate</translation>
-    </message>
-    <message>
-        <source>Se déconnecter</source>
-        <translation type="vanished">Log out</translation>
-    </message>
-    <message>
-        <source>Redémarrer</source>
-        <translation type="vanished">Restart</translation>
-    </message>
-    <message>
-        <source>Éteindre</source>
-        <translation type="vanished">Shut down</translation>
-    </message>
-    <message>
-        <source>Passer en mode clair</source>
-        <translation type="vanished">Switch to light mode</translation>
-    </message>
-    <message>
-        <source>Passer en mode sombre</source>
-        <translation type="vanished">Switch to dark mode</translation>
-    </message>
-    <message>
-        <source>Apparence</source>
-        <translation type="vanished">Appearance</translation>
-    </message>
-    <message>
-        <source>Réactiver les notifications</source>
-        <translation type="vanished">Turn notifications back on</translation>
-    </message>
-    <message>
-        <source>Ne pas déranger</source>
-        <translation type="vanished">Do not disturb</translation>
-    </message>
-    <message>
-        <source>Notifications</source>
-        <translation type="vanished">Notifications</translation>
-    </message>
-    <message>
-        <source>Afficher le bureau</source>
-        <translation type="vanished">Show desktop</translation>
-    </message>
-    <message>
-        <source>Fenêtres</source>
-        <translation type="vanished">Windows</translation>
-    </message>
-    <message>
-        <source>Ouvrir Pulse</source>
-        <translation type="vanished">Open Pulse</translation>
-    </message>
-    <message>
-        <source>Réglages rapides</source>
-        <translation type="vanished">Quick settings</translation>
-    </message>
-    <message>
-        <source>Désactiver le mode calme</source>
-        <translation type="vanished">Turn off quiet mode</translation>
-    </message>
-    <message>
-        <source>Activer le mode calme</source>
-        <translation type="vanished">Turn on quiet mode</translation>
-    </message>
-    <message>
-        <source>Désactiver le Bluetooth</source>
-        <translation type="vanished">Turn off Bluetooth</translation>
-    </message>
-    <message>
-        <source>Activer le Bluetooth</source>
-        <translation type="vanished">Turn on Bluetooth</translation>
-    </message>
-    <message>
-        <source>Lumière nuit</source>
-        <translation type="vanished">Night light</translation>
-    </message>
-    <message>
-        <source>Vue d’ensemble</source>
-        <translation type="vanished">Overview</translation>
-    </message>
-    <message>
-        <source>Fenêtres et espaces de travail</source>
-        <translation type="vanished">Windows and workspaces</translation>
-    </message>
-    <message>
-        <source>Réglages</source>
-        <translation type="vanished">Settings</translation>
-    </message>
-    <message>
-        <source>Bureau et dock</source>
-        <translation type="vanished">Desktop and dock</translation>
-    </message>
-    <message>
-        <source>Réseau</source>
-        <translation type="vanished">Network</translation>
-    </message>
-    <message>
-        <source>Bluetooth</source>
-        <translation type="vanished">Bluetooth</translation>
-    </message>
-    <message>
-        <source>Créer l’espace « %1 »</source>
-        <translation type="vanished">Create the “%1” space</translation>
-    </message>
-    <message>
-        <source>Créer un espace</source>
-        <translation type="vanished">Create a space</translation>
-    </message>
-    <message>
-        <source>Mettre le volume à %1 %</source>
-        <translation type="vanished">Set the volume to %1%</translation>
-    </message>
-    <message>
-        <source>Mettre la luminosité à %1 %</source>
-        <translation type="vanished">Set the brightness to %1%</translation>
-    </message>
-    <message>
-        <source>Changer l’accent : %1</source>
-        <translation type="vanished">Change the accent: %1</translation>
-    </message>
-    <message>
-        <source>Il est %1</source>
-        <translation type="vanished">It is %1</translation>
-    </message>
-    <message>
-        <source>dddd d MMMM</source>
-        <translation type="vanished">dddd, MMMM d</translation>
-    </message>
-    <message>
-        <source>Rien de prévu aujourd’hui</source>
-        <translation type="vanished">Nothing planned today</translation>
-    </message>
-    <message>
-        <source>Agenda</source>
-        <translation type="vanished">Calendar</translation>
-    </message>
-    <message>
-        <source>Aujourd’hui · %1</source>
-        <translation type="vanished">Today · %1</translation>
-    </message>
-    <message>
-        <source>Aujourd’hui · toute la journée</source>
-        <translation type="vanished">Today · all day</translation>
-    </message>
-    <message>
-        <source>Mesure en cours…</source>
-        <translation type="vanished">Measuring…</translation>
-    </message>
-    <message>
-        <source>Système</source>
-        <translation type="vanished">System</translation>
-    </message>
-    <message>
-        <source>%1 utilise le plus : %2 %</source>
-        <translation type="vanished">%1 uses the most: %2 %</translation>
-    </message>
-    <message>
-        <source>Ouvrir le Moniteur</source>
-        <translation type="vanished">Open Monitor</translation>
-    </message>
-    <message>
-        <source>Terminer %1</source>
-        <translation type="vanished">Quit %1</translation>
-    </message>
-    <message>
-        <source>Pas de Wi-Fi sur cet ordinateur</source>
-        <translation type="vanished">No Wi-Fi on this computer</translation>
-    </message>
-    <message>
-        <source>Désactiver le Wi-Fi</source>
-        <translation type="vanished">Turn off Wi-Fi</translation>
-    </message>
-    <message>
-        <source>Activer le Wi-Fi</source>
-        <translation type="vanished">Turn on Wi-Fi</translation>
-    </message>
-    <message>
-        <source>Connecté</source>
-        <translation type="vanished">Connected</translation>
-    </message>
-    <message>
-        <source>Se connecter</source>
-        <translation type="vanished">Connect</translation>
-    </message>
-    <message>
-        <source>Mot de passe requis</source>
-        <translation type="vanished">Password required</translation>
-    </message>
-    <message>
-        <source>Aucun lecteur en cours</source>
-        <translation type="vanished">No player running</translation>
-    </message>
-    <message>
-        <source>Lecture</source>
-        <translation type="vanished">Playback</translation>
-    </message>
-    <message>
-        <source>Mettre en pause</source>
-        <translation type="vanished">Pause</translation>
-    </message>
-    <message>
-        <source>Reprendre la lecture</source>
-        <translation type="vanished">Resume playback</translation>
-    </message>
-    <message>
-        <source>Aucune vidéo ouverte dans Nashi Media</source>
-        <translation type="vanished">No video open in Nashi Media</translation>
-    </message>
-    <message>
-        <source>Vidéo</source>
-        <translation type="vanished">Video</translation>
-    </message>
-    <message>
-        <source>Regarder en plein écran</source>
-        <translation type="vanished">Watch in full screen</translation>
-    </message>
-    <message>
-        <source>Changer les sous-titres</source>
-        <translation type="vanished">Change subtitles</translation>
-    </message>
-    <message>
-        <source>Aucun PDF ouvert</source>
-        <translation type="vanished">No PDF open</translation>
-    </message>
-    <message>
-        <source>PDF</source>
-        <translation type="vanished">PDF</translation>
-    </message>
-    <message>
-        <source>Aller à la page %1 de %2</source>
-        <translation type="vanished">Go to page %1 of %2</translation>
-    </message>
-    <message>
-        <source>Chercher « %1 » dans %2</source>
-        <translation type="vanished">Search “%1” in %2</translation>
-    </message>
-    <message>
-        <source>Capturer l’écran maintenant</source>
-        <translation type="vanished">Capture the screen now</translation>
-    </message>
-    <message>
-        <source>Capturer une zone</source>
-        <translation type="vanished">Capture an area</translation>
-    </message>
-    <message>
-        <source>Capturer une fenêtre</source>
-        <translation type="vanished">Capture a window</translation>
-    </message>
-    <message>
-        <source>Capture</source>
-        <translation type="vanished">Screenshot</translation>
-    </message>
-    <message>
-        <source>Recherche de l’archive…</source>
-        <translation type="vanished">Looking for the archive…</translation>
-    </message>
-    <message>
-        <source>Aucune archive nommée « %1 »</source>
-        <translation type="vanished">No archive named “%1”</translation>
-    </message>
-    <message>
-        <source>Archive</source>
-        <translation type="vanished">Archive</translation>
-    </message>
-    <message>
-        <source>Extraire %1 ici</source>
-        <translation type="vanished">Extract %1 here</translation>
-    </message>
-    <message>
-        <source>Que veux-tu faire ?</source>
-        <translation type="vanished">What do you want to do?</translation>
-    </message>
-    <message>
-        <source>Rechercher une application ou un fichier</source>
-        <translation type="vanished">Search for an app or a file</translation>
-    </message>
-    <message>
-        <source>%1 · demande quelque chose</source>
-        <translation type="vanished">%1 · ask for anything</translation>
-    </message>
-    <message>
-        <source>Demande. Nashi s’occupe du reste.</source>
-        <translation type="vanished">Ask. Nashi takes care of the rest.</translation>
-    </message>
-    <message>
-        <source>Effacer</source>
-        <translation type="vanished">Clear</translation>
-    </message>
-    <message>
-        <source>RÉPONSES</source>
-        <translation type="vanished">ANSWERS</translation>
-    </message>
-    <message>
-        <source>TOUTES LES APPS</source>
-        <translation type="vanished">ALL APPS</translation>
-    </message>
-    <message>
-        <source>Application</source>
-        <translation type="vanished">Application</translation>
-    </message>
-    <message>
-        <source>Espace actuel</source>
-        <translation type="vanished">Current space</translation>
-    </message>
-    <message>
-        <source>Espace</source>
-        <translation type="vanished">Space</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n fenêtre(s)</source>
-        <translation type="vanished">
-            <numerusform>%n window</numerusform>
-            <numerusform>%n windows</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>%1 : valider de nouveau pour confirmer</source>
-        <translation type="vanished">%1: validate again to confirm</translation>
-    </message>
-    <message>
-        <source>Recherche dans tes fichiers…</source>
-        <translation type="vanished">Searching your files…</translation>
-    </message>
-    <message>
-        <source>↑ ↓ choisir · Entrée exécuter · Échap fermer</source>
-        <translation type="vanished">↑ ↓ choose · Enter run · Esc close</translation>
-    </message>
-    <message>
-        <source>Écris ce que tu cherches · Échap fermer</source>
-        <translation type="vanished">Type what you’re looking for · Esc close</translation>
-    </message>
-    <message>
-        <source>Affichage</source>
-        <translation type="vanished">Display</translation>
-    </message>
-    <message>
-        <source>Son</source>
-        <translation type="vanished">Sound</translation>
-    </message>
-    <message>
-        <source>Imprimantes</source>
-        <translation type="vanished">Printers</translation>
-    </message>
-    <message>
-        <source>Langue, région et heure</source>
-        <translation type="vanished">Language, region and time</translation>
-    </message>
-    <message>
-        <source>Énergie</source>
-        <translation type="vanished">Power</translation>
-    </message>
-    <message>
-        <source>Clavier et souris</source>
-        <translation type="vanished">Keyboard and mouse</translation>
-    </message>
-    <message>
-        <source>Raccourcis</source>
-        <translation type="vanished">Shortcuts</translation>
-    </message>
-    <message>
-        <source>Compte</source>
-        <translation type="vanished">Account</translation>
-    </message>
-    <message>
-        <source>Accessibilité</source>
-        <translation type="vanished">Accessibility</translation>
-    </message>
-    <message>
-        <source>Applications par défaut</source>
-        <translation type="vanished">Default applications</translation>
-    </message>
-    <message>
-        <source>Mises à jour</source>
-        <translation type="vanished">Updates</translation>
-    </message>
-    <message>
-        <source>À propos</source>
-        <translation type="vanished">About</translation>
-    </message>
-    <message>
-        <source>Rechercher une app, un fichier, un calcul…</source>
-        <translation type="vanished">Search for an app, a file, a calculation…</translation>
-    </message>
-    <message>
-        <source>Résultats</source>
-        <translation type="vanished">Results</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n app(s)</source>
-        <translation type="vanished">
-            <numerusform>%n app</numerusform>
-            <numerusform>%n apps</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Application récente</source>
-        <translation type="vanished">Recent app</translation>
-    </message>
-    <message>
-        <source>Demande</source>
-        <translation type="vanished">Request</translation>
-    </message>
-    <message>
-        <source>Copié dans le presse-papiers</source>
-        <translation type="vanished">Copied to the clipboard</translation>
-    </message>
-    <message>
-        <source>Entrée pour copier le résultat</source>
-        <translation type="vanished">Enter to copy the result</translation>
-    </message>
-    <message>
-        <source>Applications</source>
-        <translation type="vanished">Applications</translation>
-    </message>
-    <message>
-        <source>Actions</source>
-        <translation type="vanished">Actions</translation>
-    </message>
-    <message>
-        <source>%1 : cliquer de nouveau pour confirmer</source>
-        <translation type="vanished">%1: click again to confirm</translation>
-    </message>
-    <message>
-        <source>Fichiers</source>
-        <translation type="vanished">Files</translation>
-    </message>
-    <message>
-        <source>Recherche dans vos fichiers…</source>
-        <translation type="vanished">Searching your files…</translation>
-    </message>
-    <message>
-        <source>Aucun résultat</source>
-        <translation type="vanished">No results</translation>
-    </message>
-    <message>
-        <source>Aucune application</source>
-        <translation type="vanished">No applications</translation>
-    </message>
-    <message>
-        <source>Session locale</source>
-        <translation type="vanished">Local session</translation>
-    </message>
-    <message>
-        <source>Ouvrir</source>
-        <translation type="vanished">Open</translation>
-    </message>
-    <message>
-        <source>Retirer du dock</source>
-        <translation type="vanished">Unpin from dock</translation>
-    </message>
-    <message>
-        <source>Épingler au dock</source>
-        <translation type="vanished">Pin to dock</translation>
-    </message>
-</context>
-<context>
     <name>LineWords</name>
     <message>
-        <location filename="../src/linewords.cpp" line="94"/>
+        <location filename="../src/linewords.cpp" line="93"/>
         <source>Mettre en pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="95"/>
+        <location filename="../src/linewords.cpp" line="94"/>
         <source>Reprendre la lecture</source>
         <translation>Resume playback</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="70"/>
-        <location filename="../src/linewords.cpp" line="76"/>
+        <location filename="../src/linewords.cpp" line="69"/>
+        <location filename="../src/linewords.cpp" line="75"/>
         <source>Ouvrir %1</source>
         <translation>Open %1</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="65"/>
+        <location filename="../src/linewords.cpp" line="64"/>
         <source>Nouveau tableau</source>
         <translation>New table</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="65"/>
+        <location filename="../src/linewords.cpp" line="64"/>
         <source>Nouveau tableau « %1 »</source>
         <translation>New table “%1”</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="67"/>
+        <location filename="../src/linewords.cpp" line="66"/>
         <source>Nouvelle page</source>
         <translation>New page</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="67"/>
+        <location filename="../src/linewords.cpp" line="66"/>
         <source>Nouvelle page « %1 »</source>
         <translation>New page “%1”</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="71"/>
+        <location filename="../src/linewords.cpp" line="70"/>
         <source>Fermer %1</source>
         <translation>Close %1</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="72"/>
+        <location filename="../src/linewords.cpp" line="71"/>
         <source>Ouvrir le fichier %1</source>
         <translation>Open file %1</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="73"/>
+        <location filename="../src/linewords.cpp" line="72"/>
         <source>Chercher « %1 »</source>
         <translation>Search for “%1”</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="74"/>
+        <location filename="../src/linewords.cpp" line="73"/>
         <source>Ouvrir %1 dans le terminal</source>
         <translation>Open %1 in the terminal</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="75"/>
+        <location filename="../src/linewords.cpp" line="74"/>
         <source>Arrêter les processus de %1</source>
         <translation>Stop the processes of %1</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="77"/>
+        <location filename="../src/linewords.cpp" line="76"/>
         <source>Créer la note « %1 »</source>
         <translation>Create the note “%1”</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="78"/>
+        <location filename="../src/linewords.cpp" line="77"/>
         <source>Ajouter le rendez-vous « %1 »</source>
         <translation>Add the appointment “%1”</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="79"/>
+        <location filename="../src/linewords.cpp" line="78"/>
         <source>Chercher « %1 » sur le web</source>
         <translation>Search the web for “%1”</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="80"/>
+        <location filename="../src/linewords.cpp" line="79"/>
         <source>Volume à %1 %</source>
         <translation>Volume to %1%</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="81"/>
+        <location filename="../src/linewords.cpp" line="80"/>
         <source>Luminosité à %1 %</source>
         <translation>Brightness to %1%</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="82"/>
+        <location filename="../src/linewords.cpp" line="81"/>
         <source>Agrandir %1</source>
         <translation>Maximize %1</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="83"/>
+        <location filename="../src/linewords.cpp" line="82"/>
         <source>Réduire %1</source>
         <translation>Minimize %1</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="84"/>
+        <location filename="../src/linewords.cpp" line="83"/>
         <source>Ramener %1</source>
         <translation>Bring back %1</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="85"/>
+        <location filename="../src/linewords.cpp" line="84"/>
         <source>Donner plus de place à %1</source>
         <translation>Give %1 more room</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="86"/>
+        <location filename="../src/linewords.cpp" line="85"/>
         <source>Donner moins de place à %1</source>
         <translation>Give %1 less room</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="87"/>
+        <location filename="../src/linewords.cpp" line="86"/>
         <source>%1 à gauche</source>
         <translation>%1 on the left</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="88"/>
+        <location filename="../src/linewords.cpp" line="87"/>
         <source>%1 à droite</source>
         <translation>%1 on the right</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="89"/>
+        <location filename="../src/linewords.cpp" line="88"/>
         <source>Mettre %1 en hibernation</source>
         <translation>Hibernate %1</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="93"/>
+        <location filename="../src/linewords.cpp" line="92"/>
         <source>Ouvrir le dossier</source>
         <translation>Open the folder</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="96"/>
+        <location filename="../src/linewords.cpp" line="95"/>
         <source>Monter le volume</source>
         <translation>Turn the volume up</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="97"/>
+        <location filename="../src/linewords.cpp" line="96"/>
         <source>Baisser le volume</source>
         <translation>Turn the volume down</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="98"/>
+        <location filename="../src/linewords.cpp" line="97"/>
         <source>Couper le son</source>
         <translation>Mute</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="99"/>
+        <location filename="../src/linewords.cpp" line="98"/>
         <source>Remettre le son</source>
         <translation>Unmute</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="100"/>
+        <location filename="../src/linewords.cpp" line="99"/>
         <source>Augmenter la luminosité</source>
         <translation>Increase brightness</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="101"/>
+        <location filename="../src/linewords.cpp" line="100"/>
         <source>Baisser la luminosité</source>
         <translation>Lower brightness</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="102"/>
+        <location filename="../src/linewords.cpp" line="101"/>
         <source>Activer le Wi-Fi</source>
         <translation>Turn on Wi-Fi</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="103"/>
+        <location filename="../src/linewords.cpp" line="102"/>
         <source>Désactiver le Wi-Fi</source>
         <translation>Turn off Wi-Fi</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="104"/>
+        <location filename="../src/linewords.cpp" line="103"/>
         <source>Activer le Bluetooth</source>
         <translation>Turn on Bluetooth</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="105"/>
+        <location filename="../src/linewords.cpp" line="104"/>
         <source>Désactiver le Bluetooth</source>
         <translation>Turn off Bluetooth</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="106"/>
+        <location filename="../src/linewords.cpp" line="105"/>
         <source>Passer en mode sombre</source>
         <translation>Switch to dark mode</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="107"/>
+        <location filename="../src/linewords.cpp" line="106"/>
         <source>Passer en mode clair</source>
         <translation>Switch to light mode</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="108"/>
+        <location filename="../src/linewords.cpp" line="107"/>
         <source>Activer le mode calme</source>
         <translation>Turn on quiet mode</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="109"/>
+        <location filename="../src/linewords.cpp" line="108"/>
         <source>Désactiver le mode calme</source>
         <translation>Turn off quiet mode</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="110"/>
+        <location filename="../src/linewords.cpp" line="109"/>
         <source>Verrouiller l’écran</source>
         <translation>Lock screen</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="111"/>
+        <location filename="../src/linewords.cpp" line="110"/>
         <source>Mettre en veille</source>
         <translation>Sleep</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="112"/>
+        <location filename="../src/linewords.cpp" line="111"/>
         <source>Redémarrer</source>
         <translation>Restart</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="113"/>
+        <location filename="../src/linewords.cpp" line="112"/>
         <source>Éteindre</source>
         <translation>Shut down</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="114"/>
+        <location filename="../src/linewords.cpp" line="113"/>
         <source>Préparer mon espace de travail</source>
         <translation>Set up my workspace</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="115"/>
+        <location filename="../src/linewords.cpp" line="114"/>
         <source>Créer un rappel</source>
         <translation>Create a reminder</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="116"/>
+        <location filename="../src/linewords.cpp" line="115"/>
         <source>Voir mes rappels</source>
         <translation>Show my reminders</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="117"/>
+        <location filename="../src/linewords.cpp" line="116"/>
         <source>Annuler le rappel</source>
         <translation>Cancel the reminder</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="118"/>
+        <location filename="../src/linewords.cpp" line="117"/>
         <source>Éjecter la clé</source>
         <translation>Eject the drive</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="119"/>
+        <location filename="../src/linewords.cpp" line="118"/>
         <source>Mettre les téléchargements en pause</source>
         <translation>Pause downloads</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="120"/>
+        <location filename="../src/linewords.cpp" line="119"/>
         <source>Reprendre les téléchargements</source>
         <translation>Resume downloads</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="121"/>
+        <location filename="../src/linewords.cpp" line="120"/>
         <source>Mettre à jour les logiciels</source>
         <translation>Update apps</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="122"/>
+        <location filename="../src/linewords.cpp" line="121"/>
         <source>Tout fermer</source>
         <translation>Close everything</translation>
     </message>
     <message>
-        <source>Page précédente</source>
-        <translation type="vanished">Previous page</translation>
-    </message>
-    <message>
-        <source>Page suivante</source>
-        <translation type="vanished">Next page</translation>
-    </message>
-    <message>
-        <source>Actualiser la page</source>
-        <translation type="vanished">Reload the page</translation>
-    </message>
-    <message>
-        <source>Fermer la page</source>
-        <translation type="vanished">Close the page</translation>
-    </message>
-    <message>
-        <location filename="../src/linewords.cpp" line="123"/>
+        <location filename="../src/linewords.cpp" line="122"/>
         <source>Activer Nashi Spatial</source>
         <translation>Turn on Nashi Spatial</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="124"/>
+        <location filename="../src/linewords.cpp" line="123"/>
         <source>Désactiver Nashi Spatial</source>
         <translation>Turn off Nashi Spatial</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="125"/>
+        <location filename="../src/linewords.cpp" line="124"/>
         <source>Afficher les applications ensemble</source>
         <translation>Show apps together</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="126"/>
+        <location filename="../src/linewords.cpp" line="125"/>
         <source>Verrouiller la disposition</source>
         <translation>Lock the layout</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="127"/>
+        <location filename="../src/linewords.cpp" line="126"/>
         <source>Déverrouiller la disposition</source>
         <translation>Unlock the layout</translation>
     </message>
@@ -5181,46 +3501,6 @@
 <context>
     <name>Main</name>
     <message>
-        <source>Écrire…</source>
-        <translation type="vanished">Type…</translation>
-    </message>
-    <message>
-        <source>Wi-Fi</source>
-        <translation type="vanished">Wi-Fi</translation>
-    </message>
-    <message>
-        <source>Bluetooth</source>
-        <translation type="vanished">Bluetooth</translation>
-    </message>
-    <message>
-        <source>Apparence</source>
-        <translation type="vanished">Appearance</translation>
-    </message>
-    <message>
-        <source>apparence</source>
-        <translation type="vanished">appearance</translation>
-    </message>
-    <message>
-        <source>Son</source>
-        <translation type="vanished">Sound</translation>
-    </message>
-    <message>
-        <source>son</source>
-        <translation type="vanished">sound</translation>
-    </message>
-    <message>
-        <source>Pile !</source>
-        <translation type="vanished">Heads!</translation>
-    </message>
-    <message>
-        <source>Face !</source>
-        <translation type="vanished">Tails!</translation>
-    </message>
-    <message>
-        <source>Le dé dit… %1 !</source>
-        <translation type="vanished">The die says… %1!</translation>
-    </message>
-    <message>
         <location filename="../ui/Main.qml" line="270"/>
         <source>presse-papiers</source>
         <translation>clipboard</translation>
@@ -5262,110 +3542,6 @@
         <location filename="../apps/notes/notestore.cpp" line="172"/>
         <source>Impossible d’exporter : %1</source>
         <translation>Cannot export: %1</translation>
-    </message>
-</context>
-<context>
-    <name>NotificationCard</name>
-    <message>
-        <source>À l&apos;instant</source>
-        <translation type="vanished">Just now</translation>
-    </message>
-    <message>
-        <source>Il y a %1 min</source>
-        <translation type="vanished">%1 min ago</translation>
-    </message>
-    <message>
-        <source>Retirer la notification</source>
-        <translation type="vanished">Remove notification</translation>
-    </message>
-    <message>
-        <source>×</source>
-        <translation type="vanished">×</translation>
-    </message>
-</context>
-<context>
-    <name>NotificationCenter</name>
-    <message>
-        <source>Notifications</source>
-        <translation type="vanished">Notifications</translation>
-    </message>
-    <message>
-        <source>Effacer</source>
-        <translation type="vanished">Clear</translation>
-    </message>
-    <message>
-        <source>Aucune notification</source>
-        <translation type="vanished">No notifications</translation>
-    </message>
-</context>
-<context>
-    <name>OverviewPanel</name>
-    <message>
-        <source>Tous les espaces</source>
-        <translation type="vanished">All workspaces</translation>
-    </message>
-    <message>
-        <source>Espace 1</source>
-        <translation type="vanished">Workspace 1</translation>
-    </message>
-    <message>
-        <source>Espace %1</source>
-        <translation type="vanished">Workspace %1</translation>
-    </message>
-    <message>
-        <source>Espaces de travail</source>
-        <translation type="vanished">Workspaces</translation>
-    </message>
-    <message>
-        <source>Ajouter un espace de travail</source>
-        <translation type="vanished">Add a workspace</translation>
-    </message>
-    <message>
-        <source>Fermer</source>
-        <translation type="vanished">Close</translation>
-    </message>
-    <message>
-        <source>Nom de l’espace</source>
-        <translation type="vanished">Space name</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n fenêtre(s)</source>
-        <translation type="vanished">
-            <numerusform>%n window</numerusform>
-            <numerusform>%n windows</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Renommer %1</source>
-        <translation type="vanished">Rename %1</translation>
-    </message>
-    <message>
-        <source>×</source>
-        <translation type="vanished">×</translation>
-    </message>
-    <message>
-        <source>Retirer %1</source>
-        <translation type="vanished">Remove %1</translation>
-    </message>
-    <message>
-        <source>Aucune fenêtre ouverte</source>
-        <translation type="vanished">No open windows</translation>
-    </message>
-    <message>
-        <source>Réduite</source>
-        <translation type="vanished">Minimized</translation>
-    </message>
-    <message>
-        <source>Fermer %1</source>
-        <translation type="vanished">Close %1</translation>
-    </message>
-    <message>
-        <source>Dormant</source>
-        <translation type="vanished">Dormant</translation>
-    </message>
-    <message>
-        <source>Focus</source>
-        <translation type="vanished">Focus</translation>
     </message>
 </context>
 <context>
@@ -5461,370 +3637,39 @@
     </message>
 </context>
 <context>
-    <name>PulsePanel</name>
-    <message>
-        <source>%1 h %2</source>
-        <translation type="vanished">%1 h %2</translation>
-    </message>
-    <message>
-        <source>%1 min</source>
-        <translation type="vanished">%1 min</translation>
-    </message>
-    <message>
-        <source>Je n’ai pas compris, essaie autrement.</source>
-        <translation type="vanished">I didn’t get that, try another way.</translation>
-    </message>
-    <message>
-        <source>%1 Entrée pour confirmer.</source>
-        <translation type="vanished">%1 Press Enter to confirm.</translation>
-    </message>
-    <message>
-        <source>Pense à brancher.</source>
-        <translation type="vanished">Plug in soon.</translation>
-    </message>
-    <message>
-        <source>Mode calme.</source>
-        <translation type="vanished">Quiet mode.</translation>
-    </message>
-    <message>
-        <source>Hors ligne.</source>
-        <translation type="vanished">Offline.</translation>
-    </message>
-    <message>
-        <source>Tout va bien.</source>
-        <translation type="vanished">All good.</translation>
-    </message>
-    <message>
-        <source>Rien ne t’attend.</source>
-        <translation type="vanished">Nothing is waiting.</translation>
-    </message>
-    <message>
-        <source>Batterie à %1 %, pleine dans %2.</source>
-        <translation type="vanished">Battery at %1%, full in %2.</translation>
-    </message>
-    <message>
-        <source>Batterie à %1 %, en charge.</source>
-        <translation type="vanished">Battery at %1%, charging.</translation>
-    </message>
-    <message>
-        <source>Batterie à %1 %, pour %2.</source>
-        <translation type="vanished">Battery at %1%, %2 left.</translation>
-    </message>
-    <message>
-        <source>Batterie à %1 %.</source>
-        <translation type="vanished">Battery at %1%.</translation>
-    </message>
-    <message>
-        <source>Aucune connexion au réseau.</source>
-        <translation type="vanished">No network connection.</translation>
-    </message>
-    <message>
-        <source>Connecté par câble.</source>
-        <translation type="vanished">Connected by cable.</translation>
-    </message>
-    <message>
-        <source>Connecté à %1.</source>
-        <translation type="vanished">Connected to %1.</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n téléchargement(s) tourne(nt) en fond.</source>
-        <translation type="vanished">
-            <numerusform>A download is running in the background.</numerusform>
-            <numerusform>%n downloads are running in the background.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Les notifications attendent ton retour.</source>
-        <translation type="vanished">Notifications will wait for you.</translation>
-    </message>
-    <message>
-        <source>Aucune alerte.</source>
-        <translation type="vanished">No alerts.</translation>
-    </message>
-    <message>
-        <source>PULSE</source>
-        <translation type="vanished">PULSE</translation>
-    </message>
-    <message>
-        <source>Réseau</source>
-        <translation type="vanished">Network</translation>
-    </message>
-    <message>
-        <source>Calme</source>
-        <translation type="vanished">Quiet</translation>
-    </message>
-    <message>
-        <source>Notifications silencieuses</source>
-        <translation type="vanished">Silent notifications</translation>
-    </message>
-    <message>
-        <source>Sombre</source>
-        <translation type="vanished">Dark</translation>
-    </message>
-    <message>
-        <source>Lumière nuit</source>
-        <translation type="vanished">Night light</translation>
-    </message>
-    <message>
-        <source>tous…</source>
-        <translation type="vanished">all…</translation>
-    </message>
-    <message>
-        <source>Son coupé</source>
-        <translation type="vanished">Muted</translation>
-    </message>
-    <message>
-        <source>Volume</source>
-        <translation type="vanished">Volume</translation>
-    </message>
-    <message>
-        <source>Luminosité</source>
-        <translation type="vanished">Brightness</translation>
-    </message>
-    <message>
-        <source>Mode sombre</source>
-        <translation type="vanished">Dark mode</translation>
-    </message>
-    <message>
-        <source>Fermer</source>
-        <translation type="vanished">Close</translation>
-    </message>
-    <message>
-        <source>Choisir un réseau</source>
-        <translation type="vanished">Choose a network</translation>
-    </message>
-    <message>
-        <source>sortie</source>
-        <translation type="vanished">output</translation>
-    </message>
-    <message>
-        <source>Sortie audio</source>
-        <translation type="vanished">Audio output</translation>
-    </message>
-    <message>
-        <source>dddd d MMMM</source>
-        <translation type="vanished">dddd, MMMM d</translation>
-    </message>
-    <message>
-        <source>APPLICATIONS ACTIVES</source>
-        <translation type="vanished">RUNNING APPS</translation>
-    </message>
-    <message>
-        <source>EN FOND</source>
-        <translation type="vanished">IN THE BACKGROUND</translation>
-    </message>
-    <message>
-        <source>Téléchargement · %1 reçus</source>
-        <translation type="vanished">Downloading · %1 received</translation>
-    </message>
-    <message>
-        <source>Rien ne tourne en fond.</source>
-        <translation type="vanished">Nothing is running in the background.</translation>
-    </message>
-    <message>
-        <source>Piste précédente</source>
-        <translation type="vanished">Previous track</translation>
-    </message>
-    <message>
-        <source>Mettre en pause</source>
-        <translation type="vanished">Pause</translation>
-    </message>
-    <message>
-        <source>Lire</source>
-        <translation type="vanished">Play</translation>
-    </message>
-    <message>
-        <source>Piste suivante</source>
-        <translation type="vanished">Next track</translation>
-    </message>
-    <message>
-        <source>RAPPELS</source>
-        <translation type="vanished">REMINDERS</translation>
-    </message>
-    <message>
-        <source>Annuler le rappel</source>
-        <translation type="vanished">Cancel the reminder</translation>
-    </message>
-    <message>
-        <source>RÉSUMÉ</source>
-        <translation type="vanished">SUMMARY</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n notification(s) à lire.</source>
-        <translation type="vanished">
-            <numerusform>%n unread notification.</numerusform>
-            <numerusform>%n unread notifications.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Aucune notification à lire.</source>
-        <translation type="vanished">No unread notifications.</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n mise(s) à jour attend(ent) ton accord.</source>
-        <translation type="vanished">
-            <numerusform>An update is waiting for your approval.</numerusform>
-            <numerusform>%n updates are waiting for your approval.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Voir</source>
-        <translation type="vanished">View</translation>
-    </message>
-    <message>
-        <source>Marquer comme lues</source>
-        <translation type="vanished">Mark as read</translation>
-    </message>
-    <message>
-        <source>Mettre à jour</source>
-        <translation type="vanished">Update</translation>
-    </message>
-    <message>
-        <source>Voir les mises à jour</source>
-        <translation type="vanished">View updates</translation>
-    </message>
-    <message>
-        <source>Échap pour revenir</source>
-        <translation type="vanished">Esc to go back</translation>
-    </message>
-    <message>
-        <source>Verrouiller</source>
-        <translation type="vanished">Lock</translation>
-    </message>
-    <message>
-        <source>Veille</source>
-        <translation type="vanished">Sleep</translation>
-    </message>
-    <message>
-        <source>Quitter</source>
-        <translation type="vanished">Log out</translation>
-    </message>
-    <message>
-        <source>Redémarrer</source>
-        <translation type="vanished">Restart</translation>
-    </message>
-    <message>
-        <source>Éteindre</source>
-        <translation type="vanished">Shut down</translation>
-    </message>
-    <message>
-        <source>SESSION</source>
-        <translation type="vanished">SESSION</translation>
-    </message>
-    <message>
-        <source>Fermeture des applications…</source>
-        <translation type="vanished">Closing applications…</translation>
-    </message>
-    <message>
-        <source>Valide de nouveau pour confirmer.</source>
-        <translation type="vanished">Confirm again to go ahead.</translation>
-    </message>
-    <message>
-        <source>Que veux-tu faire ?</source>
-        <translation type="vanished">What do you want to do?</translation>
-    </message>
-    <message>
-        <source>Confirmer</source>
-        <translation type="vanished">Confirm</translation>
-    </message>
-    <message>
-        <source>Retour</source>
-        <translation type="vanished">Back</translation>
-    </message>
-    <message>
-        <source>Session</source>
-        <translation type="vanished">Session</translation>
-    </message>
-    <message>
-        <source>Réglages</source>
-        <translation type="vanished">Settings</translation>
-    </message>
-    <message>
-        <source>Fermer Pulse</source>
-        <translation type="vanished">Close Pulse</translation>
-    </message>
-    <message>
-        <source>%1 · %2 reçus</source>
-        <translation type="vanished">%1 · %2 received</translation>
-    </message>
-    <message>
-        <source>À VENIR</source>
-        <translation type="vanished">COMING UP</translation>
-    </message>
-    <message>
-        <source>EN ATTENTE</source>
-        <translation type="vanished">ON HOLD</translation>
-    </message>
-    <message>
-        <source>POUR TOI</source>
-        <translation type="vanished">FOR YOU</translation>
-    </message>
-    <message>
-        <source>Mises à jour</source>
-        <translation type="vanished">Updates</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n attend(ent) ton accord</source>
-        <translation type="vanished">
-            <numerusform>%n is waiting for your approval</numerusform>
-            <numerusform>%n are waiting for your approval</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Voir les notifications</source>
-        <translation type="vanished">Show notifications</translation>
-    </message>
-    <message>
-        <source>Dis-moi : « calme », « volume 30 », « coupe le son »…</source>
-        <translation type="vanished">Tell me: “quiet”, “volume 30”, “mute”…</translation>
-    </message>
-    <message>
-        <source>Dis ce que tu veux</source>
-        <translation type="vanished">Say what you want</translation>
-    </message>
-    <message>
-        <source>maintiens pour confirmer</source>
-        <translation type="vanished">hold to confirm</translation>
-    </message>
-    <message>
-        <source>%1 %</source>
-        <translation type="vanished">%1%</translation>
-    </message>
-</context>
-<context>
     <name>QObject</name>
     <message>
-        <location filename="../src/main.cpp" line="410"/>
+        <location filename="../src/main.cpp" line="357"/>
         <source>Action de session interrompue</source>
         <translation>Session action interrupted</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="426"/>
+        <location filename="../src/main.cpp" line="373"/>
         <source>Rappel</source>
         <translation>Reminder</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="521"/>
+        <location filename="../src/shellwiring.cpp" line="110"/>
         <source>Spatial est activé</source>
         <translation>Spatial is on</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="521"/>
+        <location filename="../src/shellwiring.cpp" line="110"/>
         <source>Spatial est désactivé</source>
         <translation>Spatial is off</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="502"/>
+        <location filename="../src/shellwiring.cpp" line="91"/>
         <source>La disposition est verrouillée</source>
         <translation>The layout is locked</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="506"/>
+        <location filename="../src/shellwiring.cpp" line="95"/>
         <source>Disposition verrouillée</source>
         <translation>Layout locked</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="507"/>
+        <location filename="../src/shellwiring.cpp" line="96"/>
         <source>Disposition libérée</source>
         <translation>Layout unlocked</translation>
     </message>
@@ -5963,70 +3808,11 @@
     </message>
 </context>
 <context>
-    <name>SessionPanel</name>
-    <message>
-        <source>Session</source>
-        <translation type="vanished">Session</translation>
-    </message>
-    <message>
-        <source>Fermeture des applications…</source>
-        <translation type="vanished">Closing applications…</translation>
-    </message>
-    <message>
-        <source>Session locale</source>
-        <translation type="vanished">Local session</translation>
-    </message>
-    <message>
-        <source>Verrouiller</source>
-        <translation type="vanished">Lock</translation>
-    </message>
-    <message>
-        <source>Mettre en veille</source>
-        <translation type="vanished">Sleep</translation>
-    </message>
-    <message>
-        <source>Hiberner</source>
-        <translation type="vanished">Hibernate</translation>
-    </message>
-    <message>
-        <source>Fermer la session</source>
-        <translation type="vanished">Log out</translation>
-    </message>
-    <message>
-        <source>Redémarrer</source>
-        <translation type="vanished">Restart</translation>
-    </message>
-    <message>
-        <source>Éteindre</source>
-        <translation type="vanished">Shut down</translation>
-    </message>
-    <message>
-        <source>Confirmer · %1</source>
-        <translation type="vanished">Confirm · %1</translation>
-    </message>
-</context>
-<context>
     <name>ShortcutManager</name>
-    <message>
-        <source>Ouvrir Pulse</source>
-        <translation type="vanished">Open Pulse</translation>
-    </message>
-    <message>
-        <source>Basculer entre la barre « Demande » et le dock</source>
-        <translation type="vanished">Switch between the Ask bar and the dock</translation>
-    </message>
-    <message>
-        <source>Basculer entre le panneau Vision et la barre classique du haut</source>
-        <translation type="vanished">Switch between the Vision panel and the classic top bar</translation>
-    </message>
     <message>
         <location filename="../src/services/shortcutmanager.cpp" line="168"/>
         <source>Afficher l’historique du presse-papiers</source>
         <translation>Show clipboard history</translation>
-    </message>
-    <message>
-        <source>Aller à l’espace %1</source>
-        <translation type="vanished">Go to space %1</translation>
     </message>
     <message>
         <location filename="../src/services/shortcutmanager.cpp" line="189"/>
@@ -6119,10 +3905,6 @@
         <translation>Open Terminal</translation>
     </message>
     <message>
-        <source>Ouvrir les Fichiers</source>
-        <translation type="vanished">Open Files</translation>
-    </message>
-    <message>
         <location filename="../src/services/shortcutmanager.cpp" line="190"/>
         <source>Ouvrir les Réglages</source>
         <translation>Open Settings</translation>
@@ -6131,53 +3913,53 @@
 <context>
     <name>StoreCapabilities</name>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="81"/>
+        <location filename="../src/storecapabilities.cpp" line="77"/>
         <source>Logiciels (Store)</source>
         <translation>Apps (Store)</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="93"/>
+        <location filename="../src/storecapabilities.cpp" line="89"/>
         <source>Je cherche « %1 » dans le Store…</source>
         <translation>Looking for “%1” in the Store…</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="94"/>
+        <location filename="../src/storecapabilities.cpp" line="90"/>
         <source>Je demande au Store…</source>
         <translation>Asking the Store…</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="116"/>
+        <location filename="../src/storecapabilities.cpp" line="112"/>
         <source>Le Store cherche « %1 ».</source>
         <translation>The Store is looking for “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="117"/>
+        <location filename="../src/storecapabilities.cpp" line="113"/>
         <source>Le Store s’ouvre.</source>
         <translation>The Store is opening.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="121"/>
-        <location filename="../src/storecapabilities.cpp" line="251"/>
+        <location filename="../src/storecapabilities.cpp" line="117"/>
+        <location filename="../src/storecapabilities.cpp" line="247"/>
         <source>Je ne sais pas faire ça avec le Store.</source>
         <translation>I can’t do that with the Store.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="127"/>
+        <location filename="../src/storecapabilities.cpp" line="123"/>
         <source>Que faut-il installer ?</source>
         <translation>What should I install?</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="153"/>
+        <location filename="../src/storecapabilities.cpp" line="149"/>
         <source>Tout l’ensemble %1 est déjà là.</source>
         <translation>The whole %1 set is already here.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="156"/>
+        <location filename="../src/storecapabilities.cpp" line="152"/>
         <source>Le Store n’a pas pu installer l’ensemble %1.</source>
         <translation>The Store couldn’t install the %1 set.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/storecapabilities.cpp" line="157"/>
+        <location filename="../src/storecapabilities.cpp" line="153"/>
         <source>J’installe l’ensemble %1 : %n logiciel(s). Je te dis quand c’est fini.</source>
         <translation>
             <numerusform>Installing the %1 set: %n app. I’ll tell you when it’s done.</numerusform>
@@ -6185,133 +3967,129 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="140"/>
-        <location filename="../src/storecapabilities.cpp" line="165"/>
-        <location filename="../src/storecapabilities.cpp" line="260"/>
-        <location filename="../src/storecapabilities.cpp" line="317"/>
-        <location filename="../src/storecapabilities.cpp" line="335"/>
+        <location filename="../src/storecapabilities.cpp" line="136"/>
+        <location filename="../src/storecapabilities.cpp" line="161"/>
+        <location filename="../src/storecapabilities.cpp" line="256"/>
+        <location filename="../src/storecapabilities.cpp" line="313"/>
+        <location filename="../src/storecapabilities.cpp" line="331"/>
         <source>Le Store ne répond pas.</source>
         <translation>The Store isn’t answering.</translation>
     </message>
     <message>
-        <source>Je ne trouve pas « %1 » dans Flathub ni dans Arch.</source>
-        <translation type="vanished">I can’t find “%1” in Flathub or Arch.</translation>
-    </message>
-    <message>
-        <location filename="../src/storecapabilities.cpp" line="185"/>
+        <location filename="../src/storecapabilities.cpp" line="181"/>
         <source>Je ne trouve pas « %1 » dans Flathub, Arch ni l’AUR.</source>
         <translation>I can’t find “%1” in Flathub, Arch or the AUR.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="190"/>
-        <location filename="../src/storecapabilities.cpp" line="271"/>
+        <location filename="../src/storecapabilities.cpp" line="186"/>
+        <location filename="../src/storecapabilities.cpp" line="267"/>
         <source>Lequel ?</source>
         <translation>Which one?</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="194"/>
+        <location filename="../src/storecapabilities.cpp" line="190"/>
         <source>%1 (déjà là)</source>
         <translation>%1 (already here)</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="206"/>
-        <location filename="../src/storecapabilities.cpp" line="283"/>
+        <location filename="../src/storecapabilities.cpp" line="202"/>
+        <location filename="../src/storecapabilities.cpp" line="279"/>
         <source>Le Store ne connaît pas ce logiciel.</source>
         <translation>The Store doesn’t know this app.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="209"/>
+        <location filename="../src/storecapabilities.cpp" line="205"/>
         <source>%1 est déjà en cours.</source>
         <translation>%1 is already in progress.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="211"/>
+        <location filename="../src/storecapabilities.cpp" line="207"/>
         <source>%1 est déjà là.</source>
         <translation>%1 is already here.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="215"/>
+        <location filename="../src/storecapabilities.cpp" line="211"/>
         <source>%1 vient de l’AUR, pas vérifié par Arch.</source>
         <translation>%1 comes from the AUR, not checked by Arch.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="216"/>
+        <location filename="../src/storecapabilities.cpp" line="212"/>
         <source>installe quand même</source>
         <translation>install anyway</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="217"/>
+        <location filename="../src/storecapabilities.cpp" line="213"/>
         <source>lis la recette</source>
         <translation>read the recipe</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="223"/>
+        <location filename="../src/storecapabilities.cpp" line="219"/>
         <source>Le Store n’a pas pu installer %1.</source>
         <translation>The Store couldn’t install %1.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="227"/>
+        <location filename="../src/storecapabilities.cpp" line="223"/>
         <source>Je construis %1 depuis l’AUR : ça peut prendre un moment. Je te dis quand c’est fini.</source>
         <translation>Building %1 from the AUR: this can take a while. I’ll tell you when it’s done.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="228"/>
+        <location filename="../src/storecapabilities.cpp" line="224"/>
         <source>J’installe %1 depuis %2. Je te dis quand c’est fini.</source>
         <translation>Installing %1 from %2. I’ll tell you when it’s done.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="229"/>
+        <location filename="../src/storecapabilities.cpp" line="225"/>
         <source>J’installe %1 depuis %2 (%3). Je te dis quand c’est fini.</source>
         <translation>Installing %1 from %2 (%3). I’ll tell you when it’s done.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="247"/>
+        <location filename="../src/storecapabilities.cpp" line="243"/>
         <source>La recette s’ouvre dans le Store.</source>
         <translation>The recipe is opening in the Store.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="257"/>
+        <location filename="../src/storecapabilities.cpp" line="253"/>
         <source>Que faut-il retirer ?</source>
         <translation>What should I remove?</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="267"/>
-        <location filename="../src/storecapabilities.cpp" line="320"/>
+        <location filename="../src/storecapabilities.cpp" line="263"/>
+        <location filename="../src/storecapabilities.cpp" line="316"/>
         <source>« %1 » n’est pas installé.</source>
         <translation>“%1” isn’t installed.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="288"/>
+        <location filename="../src/storecapabilities.cpp" line="284"/>
         <source>J’arrête %1.</source>
         <translation>Stopping %1.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="291"/>
+        <location filename="../src/storecapabilities.cpp" line="287"/>
         <source>%1 n’est pas installé.</source>
         <translation>%1 isn’t installed.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="294"/>
+        <location filename="../src/storecapabilities.cpp" line="290"/>
         <source>Le Store n’a pas pu retirer %1.</source>
         <translation>The Store couldn’t remove %1.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="295"/>
+        <location filename="../src/storecapabilities.cpp" line="291"/>
         <source>Je retire %1. Tes fichiers restent.</source>
         <translation>Removing %1. Your files stay.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="307"/>
+        <location filename="../src/storecapabilities.cpp" line="303"/>
         <source>Impossible d’ouvrir la mise à jour du système.</source>
         <translation>Couldn’t open the system update.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="308"/>
+        <location filename="../src/storecapabilities.cpp" line="304"/>
         <source>La mise à jour du système s’ouvre dans un terminal.</source>
         <translation>The system update is opening in a terminal.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/storecapabilities.cpp" line="337"/>
+        <location filename="../src/storecapabilities.cpp" line="333"/>
         <source>Je mets à jour %n logiciel(s).</source>
         <translation>
             <numerusform>Updating %n app.</numerusform>
@@ -6319,7 +4097,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/storecapabilities.cpp" line="340"/>
+        <location filename="../src/storecapabilities.cpp" line="336"/>
         <source>Tes logiciels sont à jour. Le système en a %n : dis « mets à jour le système ».</source>
         <translation>
             <numerusform>Your apps are up to date. The system has %n update: say “update the system”.</numerusform>
@@ -6327,40 +4105,24 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="341"/>
+        <location filename="../src/storecapabilities.cpp" line="337"/>
         <source>Tout est à jour.</source>
         <translation>Everything is up to date.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="323"/>
+        <location filename="../src/storecapabilities.cpp" line="319"/>
         <source>%1 est déjà à jour.</source>
         <translation>%1 is already up to date.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="326"/>
+        <location filename="../src/storecapabilities.cpp" line="322"/>
         <source>Le Store n’a pas pu mettre à jour %1.</source>
         <translation>The Store couldn’t update %1.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="325"/>
+        <location filename="../src/storecapabilities.cpp" line="321"/>
         <source>Je mets à jour %1.</source>
         <translation>Updating %1.</translation>
-    </message>
-    <message>
-        <source>Installer « %1 »</source>
-        <translation type="vanished">Install “%1”</translation>
-    </message>
-    <message>
-        <source>Retirer « %1 »</source>
-        <translation type="vanished">Remove “%1”</translation>
-    </message>
-    <message>
-        <source>Store</source>
-        <translation type="vanished">Store</translation>
-    </message>
-    <message>
-        <source>déjà là</source>
-        <translation type="vanished">already here</translation>
     </message>
 </context>
 <context>
@@ -6409,7 +4171,7 @@
 <context>
     <name>SystemCapabilities</name>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="120"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="51"/>
         <location filename="../src/core/settingscapabilities.cpp" line="75"/>
         <location filename="../src/core/settingscapabilities.cpp" line="211"/>
         <location filename="../src/core/settingscapabilities.cpp" line="226"/>
@@ -6417,18 +4179,18 @@
         <translation>Sound</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="122"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="53"/>
         <source>Luminosité</source>
         <translation>Brightness</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="124"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="55"/>
         <location filename="../src/core/settingscapabilities.cpp" line="71"/>
         <source>Réseau</source>
         <translation>Network</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="126"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="57"/>
         <location filename="../src/core/settingscapabilities.cpp" line="72"/>
         <location filename="../src/core/settingscapabilities.cpp" line="209"/>
         <location filename="../src/core/settingscapabilities.cpp" line="230"/>
@@ -6436,411 +4198,385 @@
         <translation>Bluetooth</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="136"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="67"/>
         <source>Thème et notifications</source>
         <translation>Theme and notifications</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="139"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="576"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="70"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="470"/>
         <location filename="../src/core/settingscapabilities.cpp" line="235"/>
         <source>Lecture</source>
         <translation>Playback</translation>
     </message>
     <message>
-        <source>Espaces</source>
-        <translation type="vanished">Spaces</translation>
-    </message>
-    <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="141"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="72"/>
         <source>Fichiers et dossiers</source>
         <translation>Files and folders</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="143"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="74"/>
         <source>Applications</source>
         <translation>Applications</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="147"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="78"/>
         <source>Fenêtres (Nashi Spatial)</source>
         <translation>Windows (Nashi Spatial)</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="148"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="601"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="79"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="495"/>
         <source>Capture</source>
         <translation>Screenshot</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="150"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="81"/>
         <source>Heure</source>
         <translation>Time</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="151"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="82"/>
         <source>Sortie audio</source>
         <translation>Audio output</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="174"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="105"/>
         <source>Session</source>
         <translation>Session</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="181"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="113"/>
         <source>Redémarrer l’ordinateur ? (oui / non)</source>
         <translation>Restart the computer? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="182"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="114"/>
         <source>Éteindre l’ordinateur ? (oui / non)</source>
         <translation>Shut down the computer? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="183"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="115"/>
+        <source>Fermer la session ? (oui / non)</source>
+        <translation>Log out? (yes / no)</translation>
+    </message>
+    <message>
+        <location filename="../src/core/systemcapabilities.cpp" line="116"/>
         <source>Tu veux bien toucher à la session ? (oui / non)</source>
         <translation>Do you really want to act on the session? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="212"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="145"/>
         <source>Fermer « %1 » ? (oui / non)</source>
         <translation>Close “%1”? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="223"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="156"/>
         <source>Sortie audio changée.</source>
         <translation>Audio output changed.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="227"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="160"/>
         <source>Je ne trouve pas de micro.</source>
         <translation>I can’t find a microphone.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="231"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="164"/>
         <source>Micro ouvert.</source>
         <translation>Microphone on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="231"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="164"/>
         <source>Micro coupé.</source>
         <translation>Microphone muted.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="240"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="173"/>
         <source>Son coupé.</source>
         <translation>Sound muted.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="240"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="173"/>
         <source>Son réactivé.</source>
         <translation>Sound back on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="250"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="183"/>
         <source>Volume à %1 %.</source>
         <translation>Volume at %1%.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="259"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="192"/>
         <source>La veilleuse n’est pas disponible ici.</source>
         <translation>Night light isn’t available here.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="263"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="196"/>
         <source>Veilleuse allumée.</source>
         <translation>Night light on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="263"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="196"/>
         <source>Veilleuse éteinte.</source>
         <translation>Night light off.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="272"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="205"/>
         <source>Je ne peux pas régler la luminosité de cet écran.</source>
         <translation>I can&apos;t change this screen&apos;s brightness.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="278"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="211"/>
         <source>Luminosité à %1 %.</source>
         <translation>Brightness at %1%.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="288"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="221"/>
         <source>Il n’y a pas de Wi-Fi sur cet ordinateur.</source>
         <translation>This computer has no Wi-Fi.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="290"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="223"/>
         <source>Le Wi-Fi est activé.</source>
         <translation>Wi-Fi is on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="290"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="223"/>
         <source>Le Wi-Fi est désactivé.</source>
         <translation>Wi-Fi is off.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="293"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="226"/>
         <source>Je ne peux pas me connecter à un réseau ici.</source>
         <translation>I can&apos;t connect to a network here.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="295"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="228"/>
         <source>Connexion à « %1 ».</source>
         <translation>Connecting to “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="300"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="233"/>
         <source>Wi-Fi activé.</source>
         <translation>Wi-Fi turned on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="300"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="233"/>
         <source>Wi-Fi désactivé.</source>
         <translation>Wi-Fi turned off.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="309"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="242"/>
         <source>Il n’y a pas de Bluetooth disponible.</source>
         <translation>No Bluetooth available.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="314"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="247"/>
         <source>Je connecte l’appareil.</source>
         <translation>Connecting the device.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="318"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="251"/>
         <source>Je déconnecte l’appareil.</source>
         <translation>Disconnecting the device.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="322"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="255"/>
         <source>Je lance le jumelage.</source>
         <translation>Starting to pair.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="326"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="259"/>
         <source>Code confirmé.</source>
         <translation>Code confirmed.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="330"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="263"/>
         <source>Jumelage annulé.</source>
         <translation>Pairing cancelled.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="335"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="268"/>
         <source>Je cherche les appareils.</source>
         <translation>Looking for devices.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="338"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="271"/>
         <source>Je ne sais pas faire ça avec le Bluetooth.</source>
         <translation>I can’t do that with Bluetooth.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="342"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="275"/>
         <source>Bluetooth activé.</source>
         <translation>Bluetooth turned on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="342"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="275"/>
         <source>Bluetooth désactivé.</source>
         <translation>Bluetooth turned off.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="354"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="287"/>
         <source>Le thème suit l’heure.</source>
         <translation>The theme follows the time of day.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="362"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="295"/>
         <source>Les notifications s’annoncent.</source>
         <translation>Notifications are announced.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="362"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="295"/>
         <source>Les notifications restent dans le centre.</source>
         <translation>Notifications stay in the notification centre.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="367"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="300"/>
         <source>Je te dirai les notifications.</source>
         <translation>I’ll tell you about notifications.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="367"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="300"/>
         <source>Je laisse les notifications en haut de l’écran.</source>
         <translation>I’ll leave notifications at the top of the screen.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="370"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="303"/>
         <source>Je ne connais pas ce thème.</source>
         <translation>I don’t know that theme.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="372"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="305"/>
         <source>Je ne sais pas régler ça.</source>
         <translation>I can’t change that.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="380"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="313"/>
         <source>Mode sombre activé.</source>
         <translation>Dark mode on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="380"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="313"/>
         <source>Mode clair activé.</source>
         <translation>Light mode on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="389"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="322"/>
         <source>Couleur d’accent changée.</source>
         <translation>Accent colour changed.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="397"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="330"/>
         <source>Je ne laisse plus rien te déranger.</source>
         <translation>Nothing will disturb you now.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="397"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="330"/>
         <source>Les notifications reviennent.</source>
         <translation>Notifications are back.</translation>
     </message>
     <message>
-        <source>Aucune vidéo ouverte dans Nashi Media.</source>
-        <translation type="vanished">No video is open in Nashi Media.</translation>
-    </message>
-    <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="414"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="418"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="756"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="347"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="351"/>
+        <location filename="../src/core/systemspatial.cpp" line="83"/>
         <source>C’est fait.</source>
         <translation>Done.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="417"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="350"/>
         <source>Aucun lecteur en cours.</source>
         <translation>No active player.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="448"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="383"/>
         <source>Le système ne me permet pas de le faire.</source>
         <translation>The system won&apos;t let me do that.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="452"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="387"/>
         <source>Session verrouillée.</source>
         <translation>Session locked.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="456"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="391"/>
         <source>Mise en veille.</source>
         <translation>Going to sleep.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="462"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="395"/>
+        <source>Mise en veille prolongée.</source>
+        <translation>Hibernating.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/systemcapabilities.cpp" line="403"/>
         <source>À tout de suite !</source>
         <translation>See you in a moment!</translation>
     </message>
     <message>
-        <source>Espace créé.</source>
-        <translation type="vanished">Space created.</translation>
-    </message>
-    <message>
-        <source>Direction « %1 ».</source>
-        <translation type="vanished">Heading to “%1”.</translation>
-    </message>
-    <message>
-        <source>Je ne trouve pas d’espace « %1 ».</source>
-        <translation type="vanished">I can&apos;t find a space called “%1”.</translation>
-    </message>
-    <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1000"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="1231"/>
+        <location filename="../src/core/systemfiles.cpp" line="130"/>
+        <location filename="../src/core/systemfiles.cpp" line="176"/>
         <source>Impossible d’ouvrir %1.</source>
         <translation>Could not open %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="618"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="1001"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="1234"/>
+        <location filename="../src/core/systemapps.cpp" line="100"/>
+        <location filename="../src/core/systemfiles.cpp" line="131"/>
+        <location filename="../src/core/systemfiles.cpp" line="179"/>
         <source>J’ouvre %1.</source>
         <translation>Opening %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="509"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="415"/>
         <source>Nashi Capture est introuvable.</source>
         <translation>Nashi Shot was not found.</translation>
     </message>
     <message>
-        <source>Capture lancée.</source>
-        <translation type="vanished">Screenshot started.</translation>
-    </message>
-    <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="532"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="426"/>
         <source>Mettre le volume à %1 %</source>
         <translation>Set the volume to %1%</translation>
     </message>
     <message>
-        <source>Demande</source>
-        <translation type="vanished">Request</translation>
-    </message>
-    <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="539"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="433"/>
         <source>Mettre la luminosité à %1 %</source>
         <translation>Set the brightness to %1%</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="547"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="441"/>
         <source>Lilas</source>
         <translation>Lilac</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="547"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="441"/>
         <source>Menthe</source>
         <translation>Mint</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="547"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="441"/>
         <source>Rose</source>
         <translation>Rose</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="548"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="442"/>
         <source>Ciel</source>
         <translation>Sky</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="548"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="442"/>
         <source>Soleil</source>
         <translation>Sun</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="550"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="444"/>
         <source>Changer l’accent : %1</source>
         <translation>Change the accent: %1</translation>
     </message>
     <message>
-        <source>Créer un espace</source>
-        <translation type="vanished">Create a space</translation>
-    </message>
-    <message>
-        <source>Créer l’espace « %1 »</source>
-        <translation type="vanished">Create the “%1” space</translation>
-    </message>
-    <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="557"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="451"/>
         <source>Il est %1</source>
         <translation>It is %1</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="558"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="452"/>
         <source>dddd d MMMM</source>
         <translation>dddd, MMMM d</translation>
     </message>
@@ -6850,357 +4586,329 @@
         <translation>No Wi-Fi on this computer</translation>
     </message>
     <message>
-        <source>Désactiver le Wi-Fi</source>
-        <translation type="vanished">Turn off Wi-Fi</translation>
-    </message>
-    <message>
-        <source>Activer le Wi-Fi</source>
-        <translation type="vanished">Turn on Wi-Fi</translation>
-    </message>
-    <message>
-        <source>Connecté</source>
-        <translation type="vanished">Connected</translation>
-    </message>
-    <message>
-        <source>Se connecter</source>
-        <translation type="vanished">Connect</translation>
-    </message>
-    <message>
-        <source>Mot de passe requis</source>
-        <translation type="vanished">Password required</translation>
-    </message>
-    <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="576"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="470"/>
         <source>Aucun lecteur en cours</source>
         <translation>No player running</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="577"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="471"/>
         <source>Mettre en pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="577"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="471"/>
         <source>Reprendre la lecture</source>
         <translation>Resume playback</translation>
     </message>
     <message>
-        <source>Aucune vidéo ouverte dans Nashi Media</source>
-        <translation type="vanished">No video open in Nashi Media</translation>
-    </message>
-    <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="583"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="585"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="477"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="479"/>
         <source>Vidéo</source>
         <translation>Video</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="583"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="477"/>
         <source>Aucun film ouvert dans le Lecteur</source>
         <translation>No film open in the Reader</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="584"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="478"/>
         <source>Regarder en plein écran</source>
         <translation>Watch in full screen</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="584"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="478"/>
         <source>Changer les sous-titres</source>
         <translation>Change subtitles</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="591"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="485"/>
         <source>Capturer l’écran maintenant</source>
         <translation>Capture the screen now</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="592"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="486"/>
         <source>Capturer une zone</source>
         <translation>Capture an area</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="593"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="487"/>
         <source>Capturer une fenêtre</source>
         <translation>Capture a window</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="608"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="502"/>
         <source>Il est %1, nous sommes %2.</source>
         <translation>It&apos;s %1, %2.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="616"/>
+        <location filename="../src/core/systemapps.cpp" line="98"/>
         <source>Je ne trouve plus cette application.</source>
         <translation>I can&apos;t find that application any more.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="625"/>
+        <location filename="../src/core/systemapps.cpp" line="107"/>
         <source>Je ne trouve pas d’application « %1 ».</source>
         <translation>I can&apos;t find an application called “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="628"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="668"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="730"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="740"/>
+        <location filename="../src/core/systemapps.cpp" line="110"/>
+        <location filename="../src/core/systemapps.cpp" line="150"/>
+        <location filename="../src/core/systemspatial.cpp" line="57"/>
+        <location filename="../src/core/systemspatial.cpp" line="67"/>
         <source>Plusieurs applications correspondent. Laquelle ?</source>
         <translation>Several applications match. Which one?</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="665"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="738"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="1171"/>
+        <location filename="../src/core/systemapps.cpp" line="147"/>
+        <location filename="../src/core/systemapps.cpp" line="314"/>
+        <location filename="../src/core/systemspatial.cpp" line="65"/>
         <source>Je ne vois pas « %1 » parmi les applications ouvertes.</source>
         <translation>I don’t see “%1” among the open apps.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="678"/>
+        <location filename="../src/core/systemapps.cpp" line="160"/>
         <source>Je n’ai pas pu la fermer.</source>
         <translation>I could not close it.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="680"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="1151"/>
+        <location filename="../src/core/systemapps.cpp" line="162"/>
+        <location filename="../src/core/systemapps.cpp" line="294"/>
         <source>Je ferme %1.</source>
         <translation>Closing %1.</translation>
     </message>
     <message>
-        <source>Je ne sais pas encore mettre une application en hibernation.</source>
-        <translation type="vanished">I can’t hibernate an application yet.</translation>
-    </message>
-    <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="753"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="1142"/>
+        <location filename="../src/core/systemapps.cpp" line="285"/>
+        <location filename="../src/core/systemspatial.cpp" line="80"/>
         <source>Le bureau Nashi ne répond pas : je ne vois pas les fenêtres.</source>
         <translation>The Nashi desktop is not answering: I cannot see the windows.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="776"/>
+        <location filename="../src/core/systemspatial.cpp" line="103"/>
         <source>Pour ça, active Nashi Spatial (Meta+Maj+E).</source>
         <translation>For that, turn on Nashi Spatial (Meta+Shift+E).</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="778"/>
+        <location filename="../src/core/systemspatial.cpp" line="105"/>
         <source>Je ne peux pas : disposition verrouillée, limite atteinte ou fenêtre non disposée.</source>
         <translation>I can’t: the layout is locked, the limit is reached or the window isn’t arranged.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="780"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="813"/>
+        <location filename="../src/core/systemspatial.cpp" line="107"/>
+        <location filename="../src/core/systemspatial.cpp" line="140"/>
         <source>Je ne vois pas cette application parmi les applications ouvertes.</source>
         <translation>I don’t see that application among the open ones.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="988"/>
+        <location filename="../src/core/systemfiles.cpp" line="118"/>
         <source>Je ne trouve pas « %1 ».</source>
         <translation>I can’t find “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1214"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="1272"/>
+        <location filename="../src/core/systemfiles.cpp" line="159"/>
+        <location filename="../src/core/systemfiles.cpp" line="217"/>
         <source>Aucun fichier trouvé pour « %1 ».</source>
         <translation>No file found for “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1217"/>
+        <location filename="../src/core/systemfiles.cpp" line="162"/>
         <source>Plusieurs fichiers correspondent. Lequel ?</source>
         <translation>Several files match. Which one?</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1233"/>
+        <location filename="../src/core/systemfiles.cpp" line="178"/>
         <source>%1 est un programme : je t’ouvre seulement son dossier.</source>
         <translation>%1 is a program: I only opened its folder.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1271"/>
+        <location filename="../src/core/systemfiles.cpp" line="216"/>
         <source>Aucun fichier trouvé pour « %1 » dans %2.</source>
         <translation>No file found for “%1” in %2.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1274"/>
+        <location filename="../src/core/systemfiles.cpp" line="219"/>
         <source>Voici ce que j’ai trouvé dans %1 :</source>
         <translation>Here is what I found in %1:</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1275"/>
+        <location filename="../src/core/systemfiles.cpp" line="220"/>
         <source>Voici ce que j’ai trouvé :</source>
         <translation>Here&apos;s what I found:</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="145"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="901"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="76"/>
+        <location filename="../src/core/systemspatial.cpp" line="228"/>
         <source>Nashi Spatial</source>
         <translation>Nashi Spatial</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="127"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="58"/>
         <location filename="../src/core/settingscapabilities.cpp" line="229"/>
         <source>Veilleuse</source>
         <translation>Night light</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="409"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="342"/>
         <source>Aucun film ouvert dans le Lecteur.</source>
         <translation>No film open in the Reader.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="512"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="418"/>
         <source>Glisse sur une zone.</source>
         <translation>Drag over an area.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="512"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="418"/>
         <source>Clique sur une fenêtre.</source>
         <translation>Click a window.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="513"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="419"/>
         <source>Je capture l’écran.</source>
         <translation>Capturing the screen.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="706"/>
+        <location filename="../src/core/systemspatial.cpp" line="33"/>
         <source>Plusieurs surfaces en hibernation correspondent. Laquelle ?</source>
         <translation>Several hibernating surfaces match. Which one?</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="787"/>
+        <location filename="../src/core/systemspatial.cpp" line="114"/>
         <source>Je ne sais pas mettre une application en hibernation ici.</source>
         <translation>I can&apos;t put an application into hibernation here.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="803"/>
+        <location filename="../src/core/systemspatial.cpp" line="130"/>
         <source>%1 se met en hibernation. Dis « ramène %1 » quand tu en as besoin : tout reviendra comme avant.</source>
         <translation>%1 is going into hibernation. Say &quot;bring %1 back&quot; when you need it: everything will be as it was.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="809"/>
+        <location filename="../src/core/systemspatial.cpp" line="136"/>
         <source>%1 ne sait pas revenir là où tu en étais. Dis plutôt « mets %1 de côté ».</source>
         <translation>%1 can&apos;t come back to where you left off. Say &quot;put %1 aside&quot; instead.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="811"/>
+        <location filename="../src/core/systemspatial.cpp" line="138"/>
         <source>Un programme tourne encore dans %1 : je le laisse ouvert.</source>
         <translation>A program is still running in %1: I&apos;m leaving it open.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="825"/>
+        <location filename="../src/core/systemspatial.cpp" line="152"/>
         <source>Cette surface n’est plus en hibernation.</source>
         <translation>This surface is no longer in hibernation.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="826"/>
+        <location filename="../src/core/systemspatial.cpp" line="153"/>
         <source>Je ramène « %1 ».</source>
         <translation>Bringing back &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="853"/>
+        <location filename="../src/core/systemspatial.cpp" line="180"/>
         <source>Je ne peux pas régler Nashi Spatial ici.</source>
         <translation>I can&apos;t adjust Nashi Spatial here.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="866"/>
+        <location filename="../src/core/systemspatial.cpp" line="193"/>
         <source>Nashi Spatial est déjà activé.</source>
         <translation>Nashi Spatial is already on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="866"/>
+        <location filename="../src/core/systemspatial.cpp" line="193"/>
         <source>Nashi Spatial est déjà désactivé.</source>
         <translation>Nashi Spatial is already off.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="868"/>
+        <location filename="../src/core/systemspatial.cpp" line="195"/>
         <source>Nashi Spatial est activé.</source>
         <translation>Nashi Spatial is on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="868"/>
+        <location filename="../src/core/systemspatial.cpp" line="195"/>
         <source>Nashi Spatial est désactivé.</source>
         <translation>Nashi Spatial is off.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="883"/>
+        <location filename="../src/core/systemspatial.cpp" line="210"/>
         <source>En hibernation</source>
         <translation>Hibernating</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="887"/>
+        <location filename="../src/core/systemspatial.cpp" line="214"/>
         <source>Nashi Spatial est désactivé</source>
         <translation>Nashi Spatial is off</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="887"/>
+        <location filename="../src/core/systemspatial.cpp" line="214"/>
         <source>Activer Spatial</source>
         <translation>Turn on Spatial</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="901"/>
+        <location filename="../src/core/systemspatial.cpp" line="228"/>
         <source>Aucune surface affichée</source>
         <translation>No surface shown</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="903"/>
+        <location filename="../src/core/systemspatial.cpp" line="230"/>
         <source>Au premier plan</source>
         <translation>In front</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="903"/>
+        <location filename="../src/core/systemspatial.cpp" line="230"/>
         <source>En coexistence</source>
         <translation>Side by side</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="903"/>
+        <location filename="../src/core/systemspatial.cpp" line="230"/>
         <source>De côté</source>
         <translation>Set aside</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="964"/>
+        <location filename="../src/core/systemfiles.cpp" line="94"/>
         <source>Je ne trouve pas de dossier « %1 ».</source>
         <translation>I can&apos;t find a folder “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="966"/>
+        <location filename="../src/core/systemfiles.cpp" line="96"/>
         <source>Plusieurs dossiers correspondent. Lequel ?</source>
         <translation>Several folders match. Which one?</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1010"/>
+        <location filename="../src/core/systemfiles.cpp" line="140"/>
         <source>Nashi Terminal est introuvable.</source>
         <translation>Nashi Terminal can&apos;t be found.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1011"/>
+        <location filename="../src/core/systemfiles.cpp" line="141"/>
         <source>J’ouvre le terminal dans %1.</source>
         <translation>Opening the terminal in %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="192"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="125"/>
         <source>Fermer plusieurs applications</source>
         <translation>Close several applications</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="197"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="130"/>
         <source>Arrêter tous les processus de « %1 » ? (oui / non)</source>
         <translation>Stop all processes of “%1”? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="201"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="134"/>
         <source>Fermer %1 ? (oui / non)</source>
         <translation>Close %1? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1145"/>
+        <location filename="../src/core/systemapps.cpp" line="288"/>
         <source>Il n’y a rien à fermer.</source>
         <translation>There is nothing to close.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1186"/>
+        <location filename="../src/core/systemapps.cpp" line="329"/>
         <source>Je ne peux pas arrêter ces processus.</source>
         <translation>I can&apos;t stop these processes.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="1196"/>
+        <location filename="../src/core/systemapps.cpp" line="339"/>
         <source>J’arrête les processus de %1.</source>
         <translation>Stopping the processes of %1.</translation>
     </message>
@@ -7208,10 +4916,6 @@
         <location filename="../src/core/settingscapabilities.cpp" line="171"/>
         <source>Réglages dans la barre</source>
         <translation>Settings in the bar</translation>
-    </message>
-    <message>
-        <source>Rien à régler ici.</source>
-        <translation type="vanished">Nothing to change here.</translation>
     </message>
     <message>
         <location filename="../src/core/settingscapabilities.cpp" line="178"/>
@@ -7297,10 +5001,6 @@
         <location filename="../src/core/settingscapabilities.cpp" line="73"/>
         <source>Web</source>
         <translation>Web</translation>
-    </message>
-    <message>
-        <source>nashi web navigateur moteur de recherche</source>
-        <translation type="vanished">nashi web browser search engine</translation>
     </message>
     <message>
         <location filename="../src/core/settingscapabilities.cpp" line="74"/>
@@ -7558,10 +5258,6 @@
         <translation>microphone</translation>
     </message>
     <message>
-        <source>ouvert</source>
-        <translation type="obsolete">on</translation>
-    </message>
-    <message>
         <location filename="../src/core/settingscapabilities.cpp" line="366"/>
         <source>coupé</source>
         <comment>micro</comment>
@@ -7810,10 +5506,6 @@
         <translation>next</translation>
     </message>
     <message>
-        <source>Jumelage</source>
-        <translation type="vanished">Pairing</translation>
-    </message>
-    <message>
         <location filename="../src/core/settingscapabilities.cpp" line="422"/>
         <source>Refuser</source>
         <translation>Refuse</translation>
@@ -7824,251 +5516,9 @@
         <translation>Type %1 on the device, then Enter</translation>
     </message>
     <message>
-        <source>Cet appareil demande un code : passe par Réglages</source>
-        <translation type="vanished">This device asks for a code: use Settings</translation>
-    </message>
-    <message>
         <location filename="../src/core/settingscapabilities.cpp" line="427"/>
         <source>Annuler le jumelage</source>
         <translation>Cancel pairing</translation>
-    </message>
-    <message>
-        <source>Activer le Bluetooth</source>
-        <translation type="vanished">Turn Bluetooth on</translation>
-    </message>
-    <message>
-        <source>Désactivé</source>
-        <translation type="vanished">Off</translation>
-    </message>
-    <message>
-        <source>Réglages Bluetooth</source>
-        <translation type="vanished">Bluetooth settings</translation>
-    </message>
-    <message>
-        <source>Bluetooth activé</source>
-        <translation type="vanished">Bluetooth is on</translation>
-    </message>
-    <message>
-        <source>Connecté · %1 % · déconnecter</source>
-        <translation type="vanished">Connected · %1% · disconnect</translation>
-    </message>
-    <message>
-        <source>Connecté · déconnecter</source>
-        <translation type="vanished">Connected · disconnect</translation>
-    </message>
-    <message>
-        <source>Jumeler</source>
-        <translation type="vanished">Pair</translation>
-    </message>
-    <message>
-        <source>Recherche des appareils…</source>
-        <translation type="vanished">Looking for devices…</translation>
-    </message>
-    <message>
-        <source>Chercher de nouveaux appareils</source>
-        <translation type="vanished">Search for new devices</translation>
-    </message>
-    <message>
-        <source>Désactiver le Bluetooth</source>
-        <translation type="vanished">Turn Bluetooth off</translation>
-    </message>
-    <message>
-        <source>Activé</source>
-        <translation type="vanished">On</translation>
-    </message>
-    <message>
-        <source>Mode sombre</source>
-        <translation type="vanished">Dark mode</translation>
-    </message>
-    <message>
-        <source>Mode clair</source>
-        <translation type="vanished">Light mode</translation>
-    </message>
-    <message>
-        <source>Automatique selon l’heure</source>
-        <translation type="vanished">Automatic, by time of day</translation>
-    </message>
-    <message>
-        <source>Couleur d’accent</source>
-        <translation type="vanished">Accent colour</translation>
-    </message>
-    <message>
-        <source>Fond d’écran et plus</source>
-        <translation type="vanished">Wallpaper and more</translation>
-    </message>
-    <message>
-        <source>Son coupé</source>
-        <translation type="vanished">Sound muted</translation>
-    </message>
-    <message>
-        <source>Volume à %1 %</source>
-        <translation type="vanished">Volume at %1%</translation>
-    </message>
-    <message>
-        <source>Sortie utilisée</source>
-        <translation type="vanished">Current output</translation>
-    </message>
-    <message>
-        <source>Utiliser cette sortie</source>
-        <translation type="vanished">Use this output</translation>
-    </message>
-    <message>
-        <source>Plus fort</source>
-        <translation type="vanished">Louder</translation>
-    </message>
-    <message>
-        <source>Moins fort</source>
-        <translation type="vanished">Quieter</translation>
-    </message>
-    <message>
-        <source>Remettre le son</source>
-        <translation type="vanished">Unmute</translation>
-    </message>
-    <message>
-        <source>Couper le son</source>
-        <translation type="vanished">Mute</translation>
-    </message>
-    <message>
-        <source>Résolution, écrans et lumière nuit</source>
-        <translation type="vanished">Resolution, screens and night light</translation>
-    </message>
-    <message>
-        <source>Luminosité à %1 %</source>
-        <translation type="vanished">Brightness at %1%</translation>
-    </message>
-    <message>
-        <source>Plus lumineux</source>
-        <translation type="vanished">Brighter</translation>
-    </message>
-    <message>
-        <source>Moins lumineux</source>
-        <translation type="vanished">Dimmer</translation>
-    </message>
-    <message>
-        <source>Désactiver le mode calme</source>
-        <translation type="vanished">Turn quiet mode off</translation>
-    </message>
-    <message>
-        <source>Activer le mode calme</source>
-        <translation type="vanished">Turn quiet mode on</translation>
-    </message>
-    <message>
-        <source>Annoncer les notifications</source>
-        <translation type="vanished">Announce notifications</translation>
-    </message>
-    <message>
-        <source>C’est Airi qui les dit</source>
-        <translation type="vanished">Airi reads them out</translation>
-    </message>
-    <message>
-        <source>Réglages des notifications</source>
-        <translation type="vanished">Notification settings</translation>
-    </message>
-</context>
-<context>
-    <name>TopWindow</name>
-    <message>
-        <source>Espace %1</source>
-        <translation type="vanished">Workspace %1</translation>
-    </message>
-    <message>
-        <source>Vue d’ensemble</source>
-        <translation type="vanished">Overview</translation>
-    </message>
-    <message>
-        <source>ddd d MMM</source>
-        <translation type="vanished">ddd, MMM d</translation>
-    </message>
-    <message>
-        <source>Calendrier · %1</source>
-        <translation type="vanished">Calendar · %1</translation>
-    </message>
-    <message>
-        <source>Processeur %1 %</source>
-        <translation type="vanished">Processor %1%</translation>
-    </message>
-    <message>
-        <source>Mémoire %1 %</source>
-        <translation type="vanished">Memory %1%</translation>
-    </message>
-    <message>
-        <source>GPU %1 %</source>
-        <translation type="vanished">GPU %1%</translation>
-    </message>
-    <message>
-        <source>%1 : %2 %</source>
-        <translation type="vanished">%1: %2%</translation>
-    </message>
-    <message>
-        <source>Moniteur système · %1</source>
-        <translation type="vanished">System monitor · %1</translation>
-    </message>
-    <message>
-        <source>USB %1 %</source>
-        <translation type="vanished">USB %1%</translation>
-    </message>
-    <message>
-        <source>Afficher les icônes d’applications</source>
-        <translation type="vanished">Show application icons</translation>
-    </message>
-    <message>
-        <source>Historique du presse-papiers</source>
-        <translation type="vanished">Clipboard history</translation>
-    </message>
-    <message>
-        <source>Notifications</source>
-        <translation type="vanished">Notifications</translation>
-    </message>
-    <message>
-        <source>Hors ligne</source>
-        <translation type="vanished">Offline</translation>
-    </message>
-    <message>
-        <source>Câble</source>
-        <translation type="vanished">Wired</translation>
-    </message>
-    <message>
-        <source>Connecté</source>
-        <translation type="vanished">Connected</translation>
-    </message>
-    <message>
-        <source>Son coupé</source>
-        <translation type="vanished">Muted</translation>
-    </message>
-    <message>
-        <source>Volume %1 %</source>
-        <translation type="vanished">Volume %1%</translation>
-    </message>
-    <message>
-        <source>dddd d MMMM</source>
-        <translation type="vanished">dddd, MMMM d</translation>
-    </message>
-    <message>
-        <source>Pulse · %1</source>
-        <translation type="vanished">Pulse · %1</translation>
-    </message>
-    <message>
-        <source>Réglages rapides</source>
-        <translation type="vanished">Quick settings</translation>
-    </message>
-    <message>
-        <source>Session</source>
-        <translation type="vanished">Session</translation>
-    </message>
-    <message>
-        <source>Nouvel espace</source>
-        <translation type="vanished">New space</translation>
-    </message>
-</context>
-<context>
-    <name>TrayPopupWindow</name>
-    <message>
-        <source>Retour</source>
-        <translation type="vanished">Back</translation>
-    </message>
-    <message>
-        <source>Icônes d’applications</source>
-        <translation type="vanished">Application icons</translation>
     </message>
 </context>
 <context>
@@ -8308,10 +5758,6 @@
         <translation>Web</translation>
     </message>
     <message>
-        <source>Je ferme %1.</source>
-        <translation type="vanished">Closing %1.</translation>
-    </message>
-    <message>
         <location filename="../src/core/webcapabilities.cpp" line="74"/>
         <source>Je ne connais pas ce site : « %1 ». Dis « recherche %1 » pour le chercher.</source>
         <translation>I don&apos;t know this site: “%1”. Say “search %1” to look it up.</translation>
@@ -8332,34 +5778,6 @@
         <translation>Searching the web for “%1”.</translation>
     </message>
     <message>
-        <source>Aucune page web n’est ouverte.</source>
-        <translation type="vanished">No web page is open.</translation>
-    </message>
-    <message>
-        <source>Je ne vois pas de page « %1 ».</source>
-        <translation type="vanished">I can&apos;t see a page “%1”.</translation>
-    </message>
-    <message>
-        <source>la page</source>
-        <translation type="vanished">the page</translation>
-    </message>
-    <message>
-        <source>Page précédente.</source>
-        <translation type="vanished">Previous page.</translation>
-    </message>
-    <message>
-        <source>Page suivante.</source>
-        <translation type="vanished">Next page.</translation>
-    </message>
-    <message>
-        <source>J’actualise %1.</source>
-        <translation type="vanished">Reloading %1.</translation>
-    </message>
-    <message>
-        <source>Aucune page web ouverte</source>
-        <translation type="vanished">No web page open</translation>
-    </message>
-    <message>
         <location filename="../src/core/webcapabilities.cpp" line="98"/>
         <source>Ouvrir %1</source>
         <translation>Open %1</translation>
@@ -8373,61 +5791,6 @@
         <location filename="../src/core/webcapabilities.cpp" line="106"/>
         <source>Rechercher « %1 » sur le web</source>
         <translation>Search the web for “%1”</translation>
-    </message>
-</context>
-<context>
-    <name>WifiList</name>
-    <message>
-        <source>Réseaux Wi-Fi</source>
-        <translation type="vanished">Wi-Fi networks</translation>
-    </message>
-    <message>
-        <source>Recherche…</source>
-        <translation type="vanished">Scanning…</translation>
-    </message>
-    <message>
-        <source>Actualiser</source>
-        <translation type="vanished">Refresh</translation>
-    </message>
-    <message>
-        <source>Le Wi-Fi est désactivé.</source>
-        <translation type="vanished">Wi-Fi is turned off.</translation>
-    </message>
-    <message>
-        <source>Recherche des réseaux…</source>
-        <translation type="vanished">Looking for networks…</translation>
-    </message>
-    <message>
-        <source>Aucun réseau trouvé.</source>
-        <translation type="vanished">No networks found.</translation>
-    </message>
-    <message>
-        <source>Connexion…</source>
-        <translation type="vanished">Connecting…</translation>
-    </message>
-    <message>
-        <source>Connecté</source>
-        <translation type="vanished">Connected</translation>
-    </message>
-    <message>
-        <source>Protégé</source>
-        <translation type="vanished">Secured</translation>
-    </message>
-    <message>
-        <source>Ouvert</source>
-        <translation type="vanished">Open</translation>
-    </message>
-    <message>
-        <source>Enregistré</source>
-        <translation type="vanished">Saved</translation>
-    </message>
-    <message>
-        <source>Mot de passe</source>
-        <translation type="vanished">Password</translation>
-    </message>
-    <message>
-        <source>Rejoindre</source>
-        <translation type="vanished">Join</translation>
     </message>
 </context>
 <context>
@@ -8470,55 +5833,6 @@
     </message>
 </context>
 <context>
-    <name>WindowCard</name>
-    <message>
-        <source>Fenêtre</source>
-        <translation type="vanished">Window</translation>
-    </message>
-    <message>
-        <source>Réduite</source>
-        <translation type="vanished">Minimized</translation>
-    </message>
-    <message>
-        <source>Active</source>
-        <translation type="vanished">Active</translation>
-    </message>
-    <message>
-        <source>Ouverte</source>
-        <translation type="vanished">Open</translation>
-    </message>
-    <message>
-        <source>Restaurer</source>
-        <translation type="vanished">Restore</translation>
-    </message>
-    <message>
-        <source>Réduire</source>
-        <translation type="vanished">Minimize</translation>
-    </message>
-    <message>
-        <source>Fermer</source>
-        <translation type="vanished">Close</translation>
-    </message>
-</context>
-<context>
-    <name>WindowPicker</name>
-    <message>
-        <source>Application</source>
-        <translation type="vanished">Application</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n fenêtre(s)</source>
-        <translation type="vanished">
-            <numerusform>%n window</numerusform>
-            <numerusform>%n windows</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Échap  Fermer</source>
-        <translation type="vanished">Esc  Close</translation>
-    </message>
-</context>
-<context>
     <name>WorkspaceControl</name>
     <message>
         <location filename="../src/controls/workspacecontrol.cpp" line="113"/>
@@ -8532,12 +5846,8 @@
 <context>
     <name>main</name>
     <message>
-        <source>Disques</source>
-        <translation type="vanished">Disks</translation>
-    </message>
-    <message>
-        <location filename="../src/main.cpp" line="310"/>
-        <location filename="../src/main.cpp" line="311"/>
+        <location filename="../src/main.cpp" line="257"/>
+        <location filename="../src/main.cpp" line="258"/>
         <source>Lieux</source>
         <translation>Places</translation>
     </message>

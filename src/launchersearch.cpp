@@ -1,4 +1,5 @@
 #include "launchersearch.h"
+#include "homepath.h"
 
 #include <QDir>
 #include <QFile>
@@ -384,13 +385,10 @@ void LauncherSearch::searchFiles(const QString &text)
             QVariantList files;
             for (const QString &path : paths) {
                 const QFileInfo info(path);
-                QString folder = info.absolutePath();
-                if (folder.startsWith(home))
-                    folder.replace(0, home.size(), QStringLiteral("~"));
                 files.append(QVariantMap {
                     { QStringLiteral("name"), info.fileName() },
                     { QStringLiteral("path"), path },
-                    { QStringLiteral("folder"), folder },
+                    { QStringLiteral("folder"), Nashi::homeRelative(info.absolutePath(), home) },
                     { QStringLiteral("isDir"), info.isDir() },
                 });
             }

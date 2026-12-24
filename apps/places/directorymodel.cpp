@@ -1,4 +1,5 @@
 #include "directorymodel.h"
+#include "foldtext.h"
 #include "placewords.h"
 #include "filelocation.h"
 
@@ -40,15 +41,6 @@ QString folderIcon(const QString &path)
 enum Role { FileName = Qt::UserRole + 1, FileUrl, IsDirectory, IconName, SizeLabel, DateLabel, FilePreview, ModifiedTime, ByteCount };
 const QLocale displayLocale(QLocale::French, QLocale::France);
 
-QString searchKey(const QString &text)
-{
-    QString key;
-    for (const QChar character : text.normalized(QString::NormalizationForm_D).toCaseFolded()) {
-        if (character.category() != QChar::Mark_NonSpacing)
-            key += character;
-    }
-    return key;
-}
 }
 
 DirectoryModel::DirectoryModel(QObject *parent)
@@ -129,7 +121,7 @@ void DirectoryModel::setSearch(const QString &text)
     if (text == m_search)
         return;
     m_search = text;
-    m_searchKey = searchKey(text.trimmed());
+    m_searchKey = Nashi::foldText(text.trimmed());
     refresh();
     emit searchChanged();
 }
@@ -304,7 +296,7 @@ void DirectoryModel::refresh()
             if (!inTrash() && (!isNetworkLocation(item.url()) || (!showHidden() && item.isHidden())))
                 continue;
             const QString name = item.text();
-            if (m_searchKey.isEmpty() || searchKey(name).contains(m_searchKey))
+            if (m_searchKey.isEmpty() || Nashi::foldText(name).contains(m_searchKey))
                 entries.append({item.url(), name, item.isDir(), item.iconName(),
                                 item.isDir() ? -1 : qint64(item.size()), item.time(KFileItem::ModificationTime)});
         }
@@ -314,7 +306,7 @@ void DirectoryModel::refresh()
         entries.reserve(rows);
         for (int row = 0; row < rows; ++row) {
             const QFileInfo info = m_files.fileInfo(m_files.index(row, 0, root));
-            if (m_searchKey.isEmpty() || searchKey(info.fileName()).contains(m_searchKey))
+            if (m_searchKey.isEmpty() || Nashi::foldText(info.fileName()).contains(m_searchKey))
                 entries.append({QUrl::fromLocalFile(info.absoluteFilePath()), info.fileName(), info.isDir(), {},
                                 info.isDir() ? -1 : info.size(), info.lastModified()});
         }

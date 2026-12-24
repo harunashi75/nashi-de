@@ -1,4 +1,5 @@
 #include "weblogic.h"
+#include "foldtext.h"
 
 #include <QHash>
 #include <QRegularExpression>
@@ -10,9 +11,7 @@ namespace {
 
 QString fold(const QString &text)
 {
-    QString result = text.normalized(QString::NormalizationForm_D).toLower();
-    result.remove(QRegularExpression(u"[\\x{0300}-\\x{036f}]"_s));
-    return result.simplified();
+    return Nashi::foldText(text).simplified();
 }
 
 const QHash<QString, QString> &sites()

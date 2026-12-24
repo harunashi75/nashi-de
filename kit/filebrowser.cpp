@@ -1,4 +1,5 @@
 #include "filebrowser.h"
+#include "homepath.h"
 
 #include <QDir>
 #include <QFileInfo>
@@ -93,10 +94,5 @@ QUrl FileBrowser::fileUrl(const QString &path) const
 
 QString FileBrowser::displayPath(const QString &path) const
 {
-    const QString home = QDir::homePath();
-    if (path == home)
-        return u"~"_s;
-    if (path.startsWith(home + u'/'))
-        return u'~' + path.mid(home.size());
-    return path;
+    return Nashi::homeRelative(path);
 }

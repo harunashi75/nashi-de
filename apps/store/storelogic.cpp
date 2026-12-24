@@ -1,4 +1,5 @@
 #include "storelogic.h"
+#include "foldtext.h"
 
 #include <QCoreApplication>
 #include <QLocale>
@@ -375,14 +376,7 @@ QString pacmanFailure(int exitCode, const QString &error)
 
 QString folded(const QString &text)
 {
-    QString result;
-    const QString decomposed = text.toLower().normalized(QString::NormalizationForm_D);
-    result.reserve(decomposed.size());
-    for (const QChar c : decomposed) {
-        if (c.category() != QChar::Mark_NonSpacing)
-            result.append(c == u'’' ? u'\'' : c);
-    }
-    return result.simplified();
+    return Nashi::foldText(text).replace(u'’', u'\'').simplified();
 }
 
 int searchScore(const QString &query, const QString &name, const QString &words)

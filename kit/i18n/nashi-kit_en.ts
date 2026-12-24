@@ -4,32 +4,32 @@
 <context>
     <name>FileBrowser</name>
     <message>
-        <location filename="../filebrowser.cpp" line="28"/>
+        <location filename="../filebrowser.cpp" line="29"/>
         <source>Accueil</source>
         <translation>Home</translation>
     </message>
     <message>
-        <location filename="../filebrowser.cpp" line="29"/>
+        <location filename="../filebrowser.cpp" line="30"/>
         <source>Bureau</source>
         <translation>Desktop</translation>
     </message>
     <message>
-        <location filename="../filebrowser.cpp" line="30"/>
+        <location filename="../filebrowser.cpp" line="31"/>
         <source>Documents</source>
         <translation>Documents</translation>
     </message>
     <message>
-        <location filename="../filebrowser.cpp" line="31"/>
+        <location filename="../filebrowser.cpp" line="32"/>
         <source>Téléchargements</source>
         <translation>Downloads</translation>
     </message>
     <message>
-        <location filename="../filebrowser.cpp" line="32"/>
+        <location filename="../filebrowser.cpp" line="33"/>
         <source>Images</source>
         <translation>Pictures</translation>
     </message>
     <message>
-        <location filename="../filebrowser.cpp" line="34"/>
+        <location filename="../filebrowser.cpp" line="35"/>
         <source>Ordinateur</source>
         <translation>Computer</translation>
     </message>
@@ -188,13 +188,6 @@
         <location filename="../NFileDialog.qml" line="438"/>
         <source>Ouvrir</source>
         <translation>Open</translation>
-    </message>
-</context>
-<context>
-    <name>NViewButton</name>
-    <message>
-        <source>Vue classique</source>
-        <translation type="vanished">Classic view</translation>
     </message>
 </context>
 <context>

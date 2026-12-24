@@ -1,4 +1,5 @@
 #include "editorbackend.h"
+#include "homepath.h"
 
 #include "editorio.h"
 #include "syntaxhighlighter.h"
@@ -281,12 +282,7 @@ bool EditorBackend::isDir(const QString &path) const
 
 QString EditorBackend::displayPath(const QString &path) const
 {
-    const QString home = QDir::homePath();
-    if (path == home)
-        return QStringLiteral("~");
-    if (path.startsWith(home + QLatin1Char('/')))
-        return QLatin1Char('~') + path.mid(home.size());
-    return path;
+    return Nashi::homeRelative(path);
 }
 
 QString EditorBackend::languageFor(const QString &fileName) const

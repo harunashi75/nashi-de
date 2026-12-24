@@ -492,6 +492,16 @@ add_executable(tst_core tst_core.cpp)
 target_link_libraries(tst_core PRIVATE nashi-core Qt6::Test)
 add_test(NAME core COMMAND tst_core)
 
+# Le registre des actions contre les sources, les règles et les lexiques
+add_executable(tst_actionregistry tst_actionregistry.cpp)
+target_link_libraries(tst_actionregistry PRIVATE nashi-core Qt6::Test)
+target_compile_definitions(tst_actionregistry PRIVATE NASHI_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
+add_test(NAME actionregistry COMMAND tst_actionregistry)
+
+add_executable(tst_kittext tst_kittext.cpp)
+target_link_libraries(tst_kittext PRIVATE Qt6::Core Qt6::Test)
+add_test(NAME kittext COMMAND tst_kittext)
+
 # Disques, clés et transferts, avec des données fabriquées
 add_executable(tst_devicecapabilities tst_devicecapabilities.cpp
     ${PROJECT_SOURCE_DIR}/src/devicecapabilities.cpp)

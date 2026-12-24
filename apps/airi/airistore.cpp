@@ -1,4 +1,5 @@
 #include "airistore.h"
+#include "foldtext.h"
 
 #include <QDateTime>
 #include <QDir>
@@ -23,19 +24,6 @@ const QStringList ProfileNames {
 QString bundleName(const QString &name)
 {
     return (name == "personality"_L1 ? u"config/"_s : u"data/"_s) + name + u".json"_s;
-}
-
-// Minuscules sans accents, pour la recherche
-QString fold(const QString &text)
-{
-    const QString decomposed = text.normalized(QString::NormalizationForm_D).toCaseFolded();
-    QString key;
-    key.reserve(decomposed.size());
-    for (const QChar character : decomposed) {
-        if (character.category() != QChar::Mark_NonSpacing)
-            key.append(character);
-    }
-    return key;
 }
 
 bool validId(const QString &id)
@@ -272,7 +260,7 @@ bool AiriStore::deleteSession(const QString &id)
 
 QJsonArray AiriStore::sessions(const QString &query)
 {
-    const QString needle = fold(query.simplified());
+    const QString needle = Nashi::foldText(query.simplified());
     QList<QJsonObject> found;
     const QDir directory(m_directory + u"/sessions"_s);
     const auto names = directory.entryList({ u"*.json"_s }, QDir::Files);
@@ -285,10 +273,10 @@ QJsonArray AiriStore::sessions(const QString &query)
                 found.append({ { u"id"_s, id }, { u"title"_s, tr("⚠ Conversation illisible") } });
             continue;
         }
-        bool matches = needle.isEmpty() || fold(session.value("title"_L1).toString()).contains(needle);
+        bool matches = needle.isEmpty() || Nashi::foldText(session.value("title"_L1).toString()).contains(needle);
         const QJsonArray messages = session.value("messages"_L1).toArray();
         for (qsizetype i = 0; !matches && i < messages.size(); ++i)
-            matches = fold(messages.at(i).toObject().value("content"_L1).toString()).contains(needle);
+            matches = Nashi::foldText(messages.at(i).toObject().value("content"_L1).toString()).contains(needle);
         if (matches) {
             found.append({ { u"id"_s, id }, { u"title"_s, session.value("title"_L1) },
                 { u"updated_at"_s, session.value("updated_at"_L1) } });

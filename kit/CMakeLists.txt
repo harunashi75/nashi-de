@@ -182,6 +182,7 @@ qt_add_translations(nashi-kit
     TS_FILE_BASE nashi-kit
     TS_FILE_DIR i18n
     RESOURCE_PREFIX /i18n
+    LUPDATE_OPTIONS -no-obsolete
 )
 
 target_link_libraries(nashi-kit

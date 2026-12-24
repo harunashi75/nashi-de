@@ -77,14 +77,19 @@ Each module registers its capabilities in Core at startup (`src/main.cpp`):
 
 | Module | About |
 |---|---|
-| `src/core/systemcapabilities` | the system: session, apps and windows, bulk actions, and the controls (sound, display, power, Bluetooth, network…) |
+| `src/core/system*.cpp` | the system: session, apps and windows, bulk actions, and the controls (sound, display, power, Bluetooth, network…) |
 | `src/core/settingscapabilities` | settings, shown as ephemeral controls |
 | `src/desktopcapabilities` | agenda, notes, PDF, calculator, tables and pages, photos |
 | `src/machinecapabilities` | the machine (CPU, memory) and its busy processes |
 | `src/devicecapabilities` | disks, keys, torrents |
 | `src/core/webcapabilities` | sites and searches, in the default browser |
 
-Adding a verb means adding a kind to a capability, a pattern to the
+Every kind of request is listed once, in `src/core/actionregistry.cpp`, with
+its journal text and whether another program may do it without asking.
+`tst_actionregistry` fails when the code, a rule or a lexicon names one that is
+not there.
+
+Adding a verb means adding it to the registry and to a capability, a pattern to the
 dictionaries in `apps/airi/intents/{fr,en}.json`, and a test.
 
 ### Airi — `apps/airi/`

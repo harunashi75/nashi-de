@@ -408,10 +408,6 @@
         <source>Flathub d’abord · Arch pour ce qui touche au système · l’AUR signalé</source>
         <translation>Flathub first · Arch for what touches the system · the AUR flagged</translation>
     </message>
-    <message>
-        <source>Flathub d’abord · Arch pour ce qui touche au système</source>
-        <translation type="vanished">Flathub first · Arch for what touches the system</translation>
-    </message>
 </context>
 <context>
     <name>PacmanBackend</name>
@@ -521,378 +517,378 @@
 <context>
     <name>StoreLogic</name>
     <message>
-        <location filename="../storelogic.cpp" line="43"/>
+        <location filename="../storelogic.cpp" line="44"/>
         <source>navigateur</source>
         <translation>browser</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="44"/>
+        <location filename="../storelogic.cpp" line="45"/>
         <source>courriel</source>
         <translation>email</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="45"/>
         <location filename="../storelogic.cpp" line="46"/>
+        <location filename="../storelogic.cpp" line="47"/>
         <source>messagerie</source>
         <translation>messaging</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="47"/>
+        <location filename="../storelogic.cpp" line="48"/>
         <source>transfert de fichiers</source>
         <translation>file transfer</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="48"/>
+        <location filename="../storelogic.cpp" line="49"/>
         <source>traitement de texte</source>
         <translation>word processor</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="49"/>
+        <location filename="../storelogic.cpp" line="50"/>
         <source>tableur</source>
         <translation>spreadsheet</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="50"/>
+        <location filename="../storelogic.cpp" line="51"/>
         <source>présentations</source>
         <translation>presentations</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="51"/>
+        <location filename="../storelogic.cpp" line="52"/>
         <source>dessin vectoriel</source>
         <translation>vector drawing</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="52"/>
+        <location filename="../storelogic.cpp" line="53"/>
         <source>3D</source>
         <translation>3D</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="53"/>
+        <location filename="../storelogic.cpp" line="54"/>
         <source>photos</source>
         <translation>photos</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="54"/>
         <location filename="../storelogic.cpp" line="55"/>
+        <location filename="../storelogic.cpp" line="56"/>
         <source>dessin</source>
         <translation>drawing</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="56"/>
+        <location filename="../storelogic.cpp" line="57"/>
         <source>montage</source>
         <translation>editing</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="57"/>
+        <location filename="../storelogic.cpp" line="58"/>
         <source>enregistrement</source>
         <translation>recording</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="58"/>
+        <location filename="../storelogic.cpp" line="59"/>
         <source>lecteur</source>
         <translation>player</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="59"/>
+        <location filename="../storelogic.cpp" line="60"/>
         <source>musique</source>
         <translation>music</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="60"/>
+        <location filename="../storelogic.cpp" line="61"/>
         <source>éditeur de code</source>
         <translation>code editor</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="61"/>
+        <location filename="../storelogic.cpp" line="62"/>
         <source>éditeur de texte</source>
         <translation>text editor</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="62"/>
+        <location filename="../storelogic.cpp" line="63"/>
         <source>émulateur</source>
         <translation>emulator</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="63"/>
+        <location filename="../storelogic.cpp" line="64"/>
         <source>jeu</source>
         <translation>game</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="64"/>
+        <location filename="../storelogic.cpp" line="65"/>
         <source>terminal</source>
         <translation>terminal</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="65"/>
+        <location filename="../storelogic.cpp" line="66"/>
         <source>fichiers</source>
         <translation>files</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="66"/>
+        <location filename="../storelogic.cpp" line="67"/>
         <source>archives</source>
         <translation>archives</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="67"/>
+        <location filename="../storelogic.cpp" line="68"/>
         <source>comptes</source>
         <translation>finance</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="68"/>
+        <location filename="../storelogic.cpp" line="69"/>
         <source>agenda</source>
         <translation>calendar</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="69"/>
-        <location filename="../storelogic.cpp" line="116"/>
+        <location filename="../storelogic.cpp" line="70"/>
+        <location filename="../storelogic.cpp" line="117"/>
         <source>bureautique</source>
         <translation>office</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="70"/>
-        <location filename="../storelogic.cpp" line="120"/>
+        <location filename="../storelogic.cpp" line="71"/>
+        <location filename="../storelogic.cpp" line="121"/>
         <source>développement</source>
         <translation>development</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="71"/>
+        <location filename="../storelogic.cpp" line="72"/>
         <source>vidéo</source>
         <translation>video</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="72"/>
+        <location filename="../storelogic.cpp" line="73"/>
         <source>son</source>
         <translation>sound</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="114"/>
+        <location filename="../storelogic.cpp" line="115"/>
         <source>tout</source>
         <translation>all</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="115"/>
+        <location filename="../storelogic.cpp" line="116"/>
         <source>internet</source>
         <translation>internet</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="117"/>
+        <location filename="../storelogic.cpp" line="118"/>
         <source>création</source>
         <translation>creation</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="118"/>
+        <location filename="../storelogic.cpp" line="119"/>
         <source>son et vidéo</source>
         <translation>sound and video</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="119"/>
+        <location filename="../storelogic.cpp" line="120"/>
         <source>jeux</source>
         <translation>games</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="121"/>
+        <location filename="../storelogic.cpp" line="122"/>
         <source>outils</source>
         <translation>tools</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="263"/>
+        <location filename="../storelogic.cpp" line="264"/>
         <source>Téléchargements</source>
         <translation>Downloads</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="264"/>
+        <location filename="../storelogic.cpp" line="265"/>
         <source>Documents</source>
         <translation>Documents</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="265"/>
+        <location filename="../storelogic.cpp" line="266"/>
         <source>Images</source>
         <translation>Pictures</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="266"/>
+        <location filename="../storelogic.cpp" line="267"/>
         <source>Musique</source>
         <translation>Music</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="267"/>
+        <location filename="../storelogic.cpp" line="268"/>
         <source>Vidéos</source>
         <translation>Videos</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="268"/>
+        <location filename="../storelogic.cpp" line="269"/>
         <source>Bureau</source>
         <translation>Desktop</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="278"/>
+        <location filename="../storelogic.cpp" line="279"/>
         <source>tous</source>
         <translation>all</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="283"/>
+        <location filename="../storelogic.cpp" line="284"/>
         <source>tout ton dossier personnel</source>
         <translation>your whole home folder</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="300"/>
+        <location filename="../storelogic.cpp" line="301"/>
         <source>seulement ceux que tu lui donnes</source>
         <translation>only those you give it</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="301"/>
+        <location filename="../storelogic.cpp" line="302"/>
         <source>%1 seulement</source>
         <translation>%1 only</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="303"/>
+        <location filename="../storelogic.cpp" line="304"/>
         <source>tes fichiers</source>
         <translation>your files</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="305"/>
+        <location filename="../storelogic.cpp" line="306"/>
         <source>le réseau</source>
         <translation>the network</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="305"/>
-        <location filename="../storelogic.cpp" line="307"/>
+        <location filename="../storelogic.cpp" line="306"/>
+        <location filename="../storelogic.cpp" line="308"/>
         <source>oui</source>
         <translation>yes</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="305"/>
+        <location filename="../storelogic.cpp" line="306"/>
         <source>non</source>
         <translation>no</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="307"/>
+        <location filename="../storelogic.cpp" line="308"/>
         <source>le son et le micro</source>
         <translation>sound and microphone</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="309"/>
-        <location filename="../storelogic.cpp" line="311"/>
+        <location filename="../storelogic.cpp" line="310"/>
+        <location filename="../storelogic.cpp" line="312"/>
         <source>les appareils</source>
         <translation>devices</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="309"/>
+        <location filename="../storelogic.cpp" line="310"/>
         <source>tous (caméra, manettes, clés…)</source>
         <translation>all (camera, controllers, keys…)</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="311"/>
+        <location filename="../storelogic.cpp" line="312"/>
         <source>manettes et tablettes</source>
         <translation>controllers and tablets</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="313"/>
+        <location filename="../storelogic.cpp" line="314"/>
         <source>l’écran</source>
         <translation>the screen</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="313"/>
+        <location filename="../storelogic.cpp" line="314"/>
         <source>à l’ancienne (X11) : peut voir les autres fenêtres</source>
         <translation>the old way (X11): can see other windows</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="315"/>
+        <location filename="../storelogic.cpp" line="316"/>
         <source>son bac à sable</source>
         <translation>its sandbox</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="315"/>
+        <location filename="../storelogic.cpp" line="316"/>
         <source>peut en sortir</source>
         <translation>can leave it</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="358"/>
+        <location filename="../storelogic.cpp" line="359"/>
         <source>Il faut ton mot de passe pour installer depuis Arch.</source>
         <translation>Your password is needed to install from Arch.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="360"/>
+        <location filename="../storelogic.cpp" line="361"/>
         <source>Une autre installation est en cours. Réessaie quand elle sera finie.</source>
         <translation>Another installation is running. Try again when it’s done.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="362"/>
+        <location filename="../storelogic.cpp" line="363"/>
         <source>Ce paquet n’est plus dans les dépôts d’Arch. Mets d’abord le système à jour.</source>
         <translation>This package is no longer in the Arch repositories. Update the system first.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="364"/>
+        <location filename="../storelogic.cpp" line="365"/>
         <source>Le téléchargement a échoué. Mets d’abord le système à jour, ou vérifie le réseau.</source>
         <translation>The download failed. Update the system first, or check the network.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="366"/>
+        <location filename="../storelogic.cpp" line="367"/>
         <source>D’autres logiciels en ont besoin : il reste installé.</source>
         <translation>Other software needs it: it stays installed.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="368"/>
+        <location filename="../storelogic.cpp" line="369"/>
         <source>Il entre en conflit avec un paquet déjà installé.</source>
         <translation>It conflicts with a package already installed.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="370"/>
+        <location filename="../storelogic.cpp" line="371"/>
         <source>Il n’y a plus assez de place sur le disque.</source>
         <translation>There isn’t enough space left on the disk.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="372"/>
+        <location filename="../storelogic.cpp" line="373"/>
         <source>pacman a refusé : %1</source>
         <translation>pacman refused: %1</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="373"/>
+        <location filename="../storelogic.cpp" line="374"/>
         <source>pacman s’est arrêté sans réussir.</source>
         <translation>pacman stopped without succeeding.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="548"/>
+        <location filename="../storelogic.cpp" line="542"/>
         <source>L’AUR a répondu quelque chose d’illisible.</source>
         <translation>The AUR answered something unreadable.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="711"/>
+        <location filename="../storelogic.cpp" line="705"/>
         <source>La signature de ses sources vient d’une clé inconnue : la recette demande de l’importer d’abord (gpg --recv-keys).</source>
         <translation>Its sources are signed with an unknown key: the recipe asks to import it first (gpg --recv-keys).</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="713"/>
+        <location filename="../storelogic.cpp" line="707"/>
         <source>Ses sources ne correspondent pas à la recette : la construction est arrêtée.</source>
         <translation>Its sources don’t match the recipe: the build is stopped.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="715"/>
+        <location filename="../storelogic.cpp" line="709"/>
         <source>Il manque des dépendances pour le construire.</source>
         <translation>Some dependencies are missing to build it.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="717"/>
+        <location filename="../storelogic.cpp" line="711"/>
         <source>Le téléchargement de ses sources a échoué. Vérifie le réseau.</source>
         <translation>Downloading its sources failed. Check the network.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="719"/>
+        <location filename="../storelogic.cpp" line="713"/>
         <source>La construction a échoué : la recette ne marche pas en ce moment.</source>
         <translation>The build failed: the recipe doesn’t work right now.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="721"/>
+        <location filename="../storelogic.cpp" line="715"/>
         <source>L’empaquetage a échoué : la recette ne marche pas en ce moment.</source>
         <translation>Packaging failed: the recipe doesn’t work right now.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="723"/>
+        <location filename="../storelogic.cpp" line="717"/>
         <source>makepkg manque : il faut le paquet pacman et base-devel.</source>
         <translation>makepkg is missing: it needs the pacman package and base-devel.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="724"/>
+        <location filename="../storelogic.cpp" line="718"/>
         <source>makepkg s’est arrêté sans réussir.</source>
         <translation>makepkg stopped without succeeding.</translation>
     </message>

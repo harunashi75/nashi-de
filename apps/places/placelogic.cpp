@@ -1,4 +1,5 @@
 #include "placelogic.h"
+#include "foldtext.h"
 
 #include <QDir>
 #include <QSet>
@@ -13,13 +14,6 @@ namespace {
 QString cleanPath(const QString &path)
 {
     return path.isEmpty() ? QString() : QDir::cleanPath(path);
-}
-
-QString folded(const QString &text)
-{
-    QString result = text.normalized(QString::NormalizationForm_D).toLower();
-    result.removeIf([](QChar c) { return c.unicode() >= 0x300 && c.unicode() <= 0x36f; });
-    return result;
 }
 
 }
@@ -100,7 +94,7 @@ QVariantList PlaceLogic::trail(const QUrl &folder, const QVariantList &places)
 
 bool PlaceLogic::matches(const QString &name, const QString &filter)
 {
-    return folded(name).contains(folded(filter));
+    return Nashi::foldText(name).contains(Nashi::foldText(filter));
 }
 
 double PlaceLogic::driveFree(const QVariantMap &drive)

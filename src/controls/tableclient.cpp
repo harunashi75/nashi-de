@@ -1,4 +1,5 @@
 #include "tableclient.h"
+#include "foldtext.h"
 
 #include <QDBusConnection>
 #include <QDBusConnectionInterface>
@@ -14,12 +15,7 @@ namespace {
 // Sans accents ni majuscules
 QString folded(const QString &text)
 {
-    QString result;
-    for (const QChar c : text.simplified().normalized(QString::NormalizationForm_D)) {
-        if (!c.isMark())
-            result += c.toLower();
-    }
-    return result;
+    return Nashi::foldText(text).simplified();
 }
 
 }

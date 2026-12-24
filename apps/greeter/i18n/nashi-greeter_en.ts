@@ -128,77 +128,9 @@
         <translation>shut down</translation>
     </message>
     <message>
-        <source>Réseau</source>
-        <translation type="vanished">Network</translation>
-    </message>
-    <message>
-        <source>Accessibilité</source>
-        <translation type="vanished">Accessibility</translation>
-    </message>
-    <message>
-        <source>ouvrir</source>
-        <translation type="vanished">open</translation>
-    </message>
-    <message>
-        <source>voir</source>
-        <translation type="vanished">show</translation>
-    </message>
-    <message>
-        <source>cacher</source>
-        <translation type="vanished">hide</translation>
-    </message>
-    <message>
-        <source>Entrée pour ouvrir · Échap pour effacer</source>
-        <translation type="vanished">Enter to open · Esc to clear</translation>
-    </message>
-    <message>
-        <source>Écris ton mot de passe.</source>
-        <translation type="vanished">Type your password.</translation>
-    </message>
-    <message>
-        <source>Alimentation</source>
-        <translation type="vanished">Power</translation>
-    </message>
-    <message>
         <location filename="../qml/Main.qml" line="321"/>
         <source>maintiens pour confirmer</source>
         <translation>hold to confirm</translation>
-    </message>
-    <message>
-        <source>Veille</source>
-        <translation type="vanished">Suspend</translation>
-    </message>
-    <message>
-        <source>Wi-Fi activé · Désactiver</source>
-        <translation type="vanished">Wi-Fi on · Turn off</translation>
-    </message>
-    <message>
-        <source>Wi-Fi désactivé · Activer</source>
-        <translation type="vanished">Wi-Fi off · Turn on</translation>
-    </message>
-    <message>
-        <source>Contraste renforcé</source>
-        <translation type="vanished">High contrast</translation>
-    </message>
-    <message>
-        <source>Texte agrandi</source>
-        <translation type="vanished">Larger text</translation>
-    </message>
-    <message>
-        <source>Mettre en veille</source>
-        <translation type="vanished">Suspend</translation>
-    </message>
-    <message>
-        <source>Redémarrer</source>
-        <translation type="vanished">Restart</translation>
-    </message>
-    <message>
-        <source>Éteindre</source>
-        <translation type="vanished">Shut down</translation>
-    </message>
-    <message>
-        <source>Nashi est prêt. Entre ton mot de passe pour commencer.</source>
-        <translation type="vanished">Nashi is ready. Enter your password to begin.</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="157"/>
@@ -206,25 +138,9 @@
         <translation>dddd, MMMM d</translation>
     </message>
     <message>
-        <source>Mot de passe</source>
-        <translation type="vanished">Password</translation>
-    </message>
-    <message>
-        <source>Se connecter</source>
-        <translation type="vanished">Sign in</translation>
-    </message>
-    <message>
-        <source>Afficher ou masquer le mot de passe</source>
-        <translation type="vanished">Show or hide the password</translation>
-    </message>
-    <message>
         <location filename="../qml/Main.qml" line="230"/>
         <source>Aperçu : mot de passe « nashi »</source>
         <translation>Preview: password “nashi”</translation>
-    </message>
-    <message>
-        <source>Session graphique</source>
-        <translation type="vanished">Desktop session</translation>
     </message>
 </context>
 </TS>

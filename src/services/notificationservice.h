@@ -35,7 +35,6 @@ public:
     );
 
     // Développement uniquement
-    void runDevelopmentTest();
 
 public slots:
     uint Notify(

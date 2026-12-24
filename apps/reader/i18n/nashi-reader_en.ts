@@ -1347,10 +1347,6 @@ Drop files here or add some.</translation>
         <translation>Nashi’s Reader: pages, images and films</translation>
     </message>
     <message>
-        <source>Lecteur de Nashi : pages, tableaux, images et films</source>
-        <translation type="vanished">Nashi Reader: pages, tables, images and films</translation>
-    </message>
-    <message>
         <location filename="../main.cpp" line="32"/>
         <source>Ce qu&apos;il faut ouvrir : PDF, images, audio, vidéo ou dossiers.</source>
         <translation>What to open: PDFs, images, audio, video or folders.</translation>
@@ -1359,14 +1355,6 @@ Drop files here or add some.</translation>
         <location filename="../main.cpp" line="33"/>
         <source>[fichiers…]</source>
         <translation>[files…]</translation>
-    </message>
-    <message>
-        <source>Ouvrir un tableau neuf de ce nom.</source>
-        <translation type="vanished">Open a new table with this name.</translation>
-    </message>
-    <message>
-        <source>nom</source>
-        <translation type="vanished">name</translation>
     </message>
 </context>
 </TS>

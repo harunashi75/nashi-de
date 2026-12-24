@@ -1,5 +1,6 @@
 #include "permissions.h"
 
+#include "actionregistry.h"
 #include "journal.h"
 
 #include <QRegularExpression>
@@ -70,15 +71,14 @@ const QStringList &Permissions::harmless()
 {
     // Des noms entiers, jamais un début (« volume. ») : une nouvelle demande
     // ne doit pas s'y glisser. tst_permissions garde la même liste
-    static const QStringList kinds {
-        u"volume"_s, u"volume.up"_s, u"volume.down"_s, u"mute.on"_s, u"mute.off"_s, u"mic.off"_s,
-        u"brightness"_s, u"brightness.up"_s, u"brightness.down"_s,
-        u"theme.dark"_s, u"theme.light"_s, u"theme.auto"_s, u"accent"_s,
-        u"nightlight.on"_s, u"nightlight.off"_s,
-        u"playpause"_s, u"media.play"_s, u"media.pause"_s, u"media.next"_s, u"media.previous"_s,
-        u"time"_s, u"calculate"_s,
-        u"app.open"_s, u"settings.page"_s, u"store.open"_s, u"store.find"_s, u"store.show.id"_s,
-    };
+    static const QStringList kinds = [] {
+        QStringList result;
+        for (const ActionRegistry::Action &action : ActionRegistry::all()) {
+            if (action.harmless)
+                result.append(action.kind);
+        }
+        return result;
+    }();
     return kinds;
 }
 

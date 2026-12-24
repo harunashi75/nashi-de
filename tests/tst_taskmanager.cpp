@@ -53,6 +53,15 @@ class TestTaskManager : public QObject
     Q_OBJECT
 
 private slots:
+    void lastUsedIgnoresTheShell()
+    {
+        QCOMPARE(TaskManager::lastUsed(desktop(), {}), QStringLiteral("{k1}"));
+        // La barre prend le clavier : « ça » reste la fenêtre d'avant
+        const QVariantList bar { window("{b}", "nashi-desktop", "nashi-desktop", true) };
+        QCOMPARE(TaskManager::lastUsed(bar, "{k1}"), QStringLiteral("{k1}"));
+        QCOMPARE(TaskManager::lastUsed({}, "{k1}"), QStringLiteral("{k1}"));
+    }
+
     void setWindowsNotifies()
     {
         TaskManager tasks;

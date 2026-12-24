@@ -228,27 +228,27 @@
 <context>
     <name>DirectoryModel</name>
     <message>
-        <location filename="../directorymodel.cpp" line="102"/>
+        <location filename="../directorymodel.cpp" line="94"/>
         <source>Corbeille</source>
         <translation>Trash</translation>
     </message>
     <message>
-        <location filename="../directorymodel.cpp" line="160"/>
+        <location filename="../directorymodel.cpp" line="152"/>
         <source>Impossible d’ouvrir le dossier « %1 ».</source>
         <translation>Couldn&apos;t open the folder “%1”.</translation>
     </message>
     <message>
-        <location filename="../directorymodel.cpp" line="193"/>
+        <location filename="../directorymodel.cpp" line="185"/>
         <source>Adresse invalide. Utilisez smb://serveur/partage ou sftp://utilisateur@serveur/dossier.</source>
         <translation>Invalid address. Use smb://server/share or sftp://user@server/folder.</translation>
     </message>
     <message>
-        <location filename="../directorymodel.cpp" line="267"/>
+        <location filename="../directorymodel.cpp" line="259"/>
         <source>Le dossier « %1 » n’est plus accessible.</source>
         <translation>The folder “%1” is no longer accessible.</translation>
     </message>
     <message>
-        <location filename="../directorymodel.cpp" line="513"/>
+        <location filename="../directorymodel.cpp" line="505"/>
         <source>1 octet</source>
         <translation>1 byte</translation>
     </message>

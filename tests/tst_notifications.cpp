@@ -101,7 +101,6 @@ private slots:
         const QDBusMessage click = remote.call(u"invokeAction"_s, id.value(), u"default"_s);
         QCOMPARE(click.type(), QDBusMessage::ErrorMessage);
         QCOMPARE(invoked.count(), 0);
-        QVERIFY(remote.call(u"runDevelopmentTest"_s).type() == QDBusMessage::ErrorMessage);
         service.unregisterService();
     }
 };

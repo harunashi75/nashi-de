@@ -13,6 +13,15 @@ What changed in each version of Nashi OS. The version number is set in
   session, idle processor use went from 7.5 to 4.5 % for the desktop and from
   5.3 to 2.4 % for KWin. `tools/measure/measure.sh` measures a running session.
 
+- **Every quick action of the line is in the journal.** Locking, sleeping,
+  hibernating, logging out, the theme, Bluetooth or the night light used to skip
+  Core when picked from the line. They now go through it, so "what did you do?"
+  shows them. Programs outside Nashi need your agreement for them, as before.
+
+- **One list of actions.** Core keeps every request it knows in one place, and a
+  test fails when any part of Nashi names one that does not exist. A folder
+  such as `/home/me2` is no longer shown as `~2`.
+
 - **Stricter builds.** Nashi compiles with `-Wall -Wextra -Wshadow`, and CI also
   runs the tests under AddressSanitizer and UndefinedBehaviorSanitizer
   (`-DNASHI_SANITIZE=ON`). KConfig 6.33 is now required.

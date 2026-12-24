@@ -1,4 +1,5 @@
 #include "objects.h"
+#include "homepath.h"
 
 #include "intentengine.h"
 
@@ -38,12 +39,6 @@ QString shortText(const QString &text)
 QString home()
 {
     return QDir::homePath();
-}
-
-// « ~/Documents/rapport.pdf » plutôt que le chemin entier
-QString pretty(const QString &path)
-{
-    return path.startsWith(home() + u'/') ? u'~' + path.mid(home().size()) : path;
 }
 
 bool printable(const QString &path)
@@ -181,7 +176,7 @@ Objects::Thing Objects::target(const Intent &intent, QString *parameter) const
 QString Objects::describe(const Thing &thing) const
 {
     if (thing.kind == "file"_L1 || thing.kind == "folder"_L1)
-        return pretty(thing.path);
+        return Nashi::homeRelative(thing.path);
     if (thing.kind == "web"_L1)
         return thing.url;
     return thing.title;
@@ -448,7 +443,7 @@ ActionResult Objects::move(const Thing &thing, const QString &where)
         return failure(tr("%1 contient déjà « %2 ».").arg(QFileInfo(folder).fileName(), info.fileName()));
     if (!QFile::rename(info.absoluteFilePath(), destination))
         return failure(tr("Je n’ai pas pu déplacer %1.").arg(thing.title));
-    ActionResult result { tr("%1 est rangé dans %2.").arg(thing.title, pretty(folder)) };
+    ActionResult result { tr("%1 est rangé dans %2.").arg(thing.title, Nashi::homeRelative(folder)) };
     result.undoKind = u"object.restore"_s;
     result.undoValue = destination + u'\n' + info.absoluteFilePath();
     return result;
@@ -458,8 +453,8 @@ ActionResult Objects::reveal(const Thing &thing)
 {
     const QString folder = QFileInfo(thing.path).absolutePath();
     if (!m_sources.openPath || !m_sources.openPath(folder))
-        return failure(tr("Je n’ai pas pu ouvrir %1.").arg(pretty(folder)));
-    ActionResult result { tr("%1 est dans %2.").arg(thing.title, pretty(folder)) };
+        return failure(tr("Je n’ai pas pu ouvrir %1.").arg(Nashi::homeRelative(folder)));
+    ActionResult result { tr("%1 est dans %2.").arg(thing.title, Nashi::homeRelative(folder)) };
     result.opened = true;
     return result;
 }
@@ -520,7 +515,7 @@ ActionResult Objects::restore(const QString &value)
         const QString base = from.left(from.indexOf(u"/Trash/files/"_s));
         QFile::remove(base + u"/Trash/info/"_s + QFileInfo(from).fileName() + u".trashinfo"_s);
     }
-    return { tr("%1 est revenu : %2.").arg(QFileInfo(to).fileName(), pretty(to)) };
+    return { tr("%1 est revenu : %2.").arg(QFileInfo(to).fileName(), Nashi::homeRelative(to)) };
 }
 
 void Objects::registerIn(NashiCore &core)

@@ -156,17 +156,9 @@
         <translation>column</translation>
     </message>
     <message>
-        <source>Il faut LibreOffice pour exporter.</source>
-        <translation type="vanished">Exporting needs LibreOffice.</translation>
-    </message>
-    <message>
         <location filename="../tabledocument.cpp" line="344"/>
         <source>Le tableau est encore vide.</source>
         <translation>The table is still empty.</translation>
-    </message>
-    <message>
-        <source>L’export a échoué.</source>
-        <translation type="vanished">The export failed.</translation>
     </message>
     <message>
         <location filename="../tabledocument.cpp" line="373"/>

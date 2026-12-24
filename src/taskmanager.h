@@ -29,6 +29,10 @@ class TaskManager : public QObject
     Q_PROPERTY(bool spatialEnabled READ spatialEnabled NOTIFY spatialEnabledChanged)
 
 public:
+    // La fenêtre à quoi « ça » renvoie : l'active, sauf la barre et le bureau ;
+    // sinon celle d'avant
+    static QString lastUsed(const QVariantList &windows, const QString &previous);
+
     explicit TaskManager(QObject *parent = nullptr);
 
     // Réponses de Surface()
@@ -38,7 +42,6 @@ public:
 
     QVariantList windows() const;
 
-    Q_INVOKABLE void updateWindows();
 
     // Met la fenêtre au premier plan (la restaure si elle est réduite)
     Q_INVOKABLE void toggleWindow(

@@ -1,4 +1,5 @@
 #include "storecapabilities.h"
+#include "foldtext.h"
 
 #include <QSet>
 
@@ -16,12 +17,7 @@ ActionResult failure(const QString &message)
 
 QString folded(const QString &text)
 {
-    QString result;
-    for (const QChar c : text.toLower().normalized(QString::NormalizationForm_D)) {
-        if (c.category() != QChar::Mark_NonSpacing)
-            result.append(c);
-    }
-    return result.simplified();
+    return Nashi::foldText(text).simplified();
 }
 
 // « Firefox · navigateur · Flathub »

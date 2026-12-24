@@ -191,14 +191,15 @@ Item {
             choose(indexOfAction("reboot"))
             compare(TestLog.calls.length, 0)
             enter()
-            compare(TestLog.last(), "PowerControl.reboot")
+            // Par Nashi Core, déjà confirmé : c'est lui qui le note au journal
+            compare(TestLog.last(), "Core session.reboot")
         }
 
         function test_quick_toggles_from_keywords() {
             write("bluetooth")
             if (bar.intent === null) {
                 choose(indexOfAction("bluetooth"))
-                compare(TestLog.last(), "BluetoothControl.toggleBluetooth")
+                verify(TestLog.last().startsWith("Core bluetooth."))
             }
         }
 

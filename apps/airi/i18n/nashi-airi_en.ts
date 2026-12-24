@@ -12,81 +12,81 @@
 <context>
     <name>AiriStore</name>
     <message>
-        <location filename="../airistore.cpp" line="98"/>
-        <location filename="../airistore.cpp" line="142"/>
-        <location filename="../airistore.cpp" line="145"/>
-        <location filename="../airistore.cpp" line="250"/>
+        <location filename="../airistore.cpp" line="86"/>
+        <location filename="../airistore.cpp" line="130"/>
+        <location filename="../airistore.cpp" line="133"/>
+        <location filename="../airistore.cpp" line="238"/>
         <source>Fichier illisible, conservé intact : %1</source>
         <translation>Unreadable file, left untouched: %1</translation>
     </message>
     <message>
-        <location filename="../airistore.cpp" line="103"/>
+        <location filename="../airistore.cpp" line="91"/>
         <source>Sauvegarde impossible : %1</source>
         <translation>Could not save: %1</translation>
     </message>
     <message>
-        <location filename="../airistore.cpp" line="161"/>
+        <location filename="../airistore.cpp" line="149"/>
         <source>Un souvenir doit contenir entre 1 et 1 000 caractères.</source>
         <translation>A memory must be 1 to 1,000 characters long.</translation>
     </message>
     <message>
-        <location filename="../airistore.cpp" line="168"/>
+        <location filename="../airistore.cpp" line="156"/>
         <source>La mémoire est pleine (200 souvenirs). Supprime un souvenir avant d’en ajouter.</source>
         <translation>Memory is full (200 memories). Delete one before adding another.</translation>
     </message>
     <message>
-        <location filename="../airistore.cpp" line="179"/>
+        <location filename="../airistore.cpp" line="167"/>
         <source>Ce souvenir n’existe pas.</source>
         <translation>That memory does not exist.</translation>
     </message>
     <message>
-        <location filename="../airistore.cpp" line="217"/>
+        <location filename="../airistore.cpp" line="205"/>
         <source>Huit applications au plus.</source>
         <translation>Eight apps at most.</translation>
     </message>
     <message>
-        <location filename="../airistore.cpp" line="234"/>
+        <location filename="../airistore.cpp" line="222"/>
         <source>Nouvelle conversation</source>
         <translation>New conversation</translation>
     </message>
     <message>
-        <location filename="../airistore.cpp" line="246"/>
-        <location filename="../airistore.cpp" line="265"/>
+        <location filename="../airistore.cpp" line="234"/>
+        <location filename="../airistore.cpp" line="253"/>
         <source>Conversation introuvable.</source>
         <translation>Conversation not found.</translation>
     </message>
     <message>
-        <location filename="../airistore.cpp" line="257"/>
+        <location filename="../airistore.cpp" line="245"/>
         <source>Conversation invalide.</source>
         <translation>Invalid conversation.</translation>
     </message>
     <message>
-        <location filename="../airistore.cpp" line="269"/>
+        <location filename="../airistore.cpp" line="257"/>
         <source>Suppression impossible : %1</source>
         <translation>Could not delete: %1</translation>
     </message>
     <message>
-        <location filename="../airistore.cpp" line="285"/>
+        <location filename="../airistore.cpp" line="273"/>
         <source>⚠ Conversation illisible</source>
         <translation>⚠ Unreadable conversation</translation>
     </message>
     <message>
-        <location filename="../airistore.cpp" line="354"/>
+        <location filename="../airistore.cpp" line="342"/>
         <source>Ce dossier ne contient pas de données Airi Mini.</source>
         <translation>This folder has no Airi Mini data.</translation>
     </message>
     <message>
-        <location filename="../airistore.cpp" line="376"/>
+        <location filename="../airistore.cpp" line="364"/>
         <source>Ce fichier n’est pas un export Airi.</source>
         <translation>This file is not an Airi export.</translation>
     </message>
     <message>
-        <location filename="../airistore.cpp" line="378"/>
+        <location filename="../airistore.cpp" line="366"/>
         <source>Version d’export non prise en charge.</source>
         <translation>Unsupported export version.</translation>
     </message>
     <message>
-        <location filename="../airistore.cpp" line="379"/>
+        <location filename="../airistore.cpp" line="367"/>
         <source>Export invalide : souvenirs, conversations ou profil mal formés.</source>
         <translation>Invalid export: malformed memories, conversations or profile.</translation>
     </message>
@@ -250,10 +250,6 @@
         <location filename="../assistant.cpp" line="486"/>
         <source>Ton espace de travail : %1. Pour le changer : /travail editor, terminal</source>
         <translation>Your workspace: %1. To change it: /work editor, terminal</translation>
-    </message>
-    <message>
-        <source>Huit applications au plus.</source>
-        <translation type="vanished">Eight apps at most.</translation>
     </message>
     <message>
         <location filename="../assistant.cpp" line="492"/>
@@ -625,41 +621,6 @@ Profile files: %4</translation>
     </message>
 </context>
 <context>
-    <name>OrbitView</name>
-    <message>
-        <source>Ce qu’elle retient de toi gravite autour d’elle. Lance un souvenir dehors pour qu’elle l’oublie.</source>
-        <translation type="vanished">What she remembers about you orbits around her. Throw a memory out and she forgets it.</translation>
-    </message>
-    <message>
-        <source>Écris-lui. « Retiens que… » ajoute un souvenir.</source>
-        <translation type="vanished">Write to her. “Remember that…” adds a memory.</translation>
-    </message>
-    <message>
-        <source>Écris à %1…</source>
-        <translation type="vanished">Write to %1…</translation>
-    </message>
-    <message>
-        <source>qu’est-ce que j’ai prévu ?</source>
-        <translation type="vanished">what do I have planned?</translation>
-    </message>
-    <message>
-        <source>C’est retenu.</source>
-        <translation type="vanished">I’ll remember that.</translation>
-    </message>
-    <message>
-        <source>Je suis là.</source>
-        <translation type="vanished">I’m here.</translation>
-    </message>
-    <message>
-        <source>Oublier « %1 »</source>
-        <translation type="vanished">Forget “%1”</translation>
-    </message>
-    <message>
-        <source>garder</source>
-        <translation type="vanished">keep</translation>
-    </message>
-</context>
-<context>
     <name>Reminders</name>
     <message>
         <location filename="../reminders.cpp" line="101"/>
@@ -682,201 +643,6 @@ Profile files: %4</translation>
         <location filename="../reminders.cpp" line="164"/>
         <source>Ce rappel n’existe pas.</source>
         <translation>This reminder does not exist.</translation>
-    </message>
-</context>
-<context>
-    <name>SystemActions</name>
-    <message>
-        <source>Volume à %1 %.</source>
-        <translation type="vanished">Volume at %1%.</translation>
-    </message>
-    <message>
-        <source>Son coupé.</source>
-        <translation type="vanished">Sound muted.</translation>
-    </message>
-    <message>
-        <source>Son réactivé.</source>
-        <translation type="vanished">Sound back on.</translation>
-    </message>
-    <message>
-        <source>Je ne peux pas régler la luminosité de cet écran.</source>
-        <translation type="vanished">I can&apos;t change this screen&apos;s brightness.</translation>
-    </message>
-    <message>
-        <source>Luminosité à %1 %.</source>
-        <translation type="vanished">Brightness at %1%.</translation>
-    </message>
-    <message>
-        <source>Il n’y a pas de Wi-Fi sur cet ordinateur.</source>
-        <translation type="vanished">This computer has no Wi-Fi.</translation>
-    </message>
-    <message>
-        <source>Le Wi-Fi est activé.</source>
-        <translation type="vanished">Wi-Fi is on.</translation>
-    </message>
-    <message>
-        <source>Le Wi-Fi est désactivé.</source>
-        <translation type="vanished">Wi-Fi is off.</translation>
-    </message>
-    <message>
-        <source>Wi-Fi activé.</source>
-        <translation type="vanished">Wi-Fi turned on.</translation>
-    </message>
-    <message>
-        <source>Wi-Fi désactivé.</source>
-        <translation type="vanished">Wi-Fi turned off.</translation>
-    </message>
-    <message>
-        <source>Il n’y a pas de Bluetooth disponible.</source>
-        <translation type="vanished">No Bluetooth available.</translation>
-    </message>
-    <message>
-        <source>Bluetooth activé.</source>
-        <translation type="vanished">Bluetooth turned on.</translation>
-    </message>
-    <message>
-        <source>Bluetooth désactivé.</source>
-        <translation type="vanished">Bluetooth turned off.</translation>
-    </message>
-    <message>
-        <source>Mode sombre activé.</source>
-        <translation type="vanished">Dark mode on.</translation>
-    </message>
-    <message>
-        <source>Mode clair activé.</source>
-        <translation type="vanished">Light mode on.</translation>
-    </message>
-    <message>
-        <source>Couleur d’accent changée.</source>
-        <translation type="vanished">Accent colour changed.</translation>
-    </message>
-    <message>
-        <source>Je ne laisse plus rien te déranger.</source>
-        <translation type="vanished">Nothing will disturb you now.</translation>
-    </message>
-    <message>
-        <source>Les notifications reviennent.</source>
-        <translation type="vanished">Notifications are back.</translation>
-    </message>
-    <message>
-        <source>Aucun lecteur en cours.</source>
-        <translation type="vanished">No active player.</translation>
-    </message>
-    <message>
-        <source>C’est fait.</source>
-        <translation type="vanished">Done.</translation>
-    </message>
-    <message>
-        <source>Le système ne me permet pas de le faire.</source>
-        <translation type="vanished">The system won&apos;t let me do that.</translation>
-    </message>
-    <message>
-        <source>Session verrouillée.</source>
-        <translation type="vanished">Session locked.</translation>
-    </message>
-    <message>
-        <source>Mise en veille.</source>
-        <translation type="vanished">Going to sleep.</translation>
-    </message>
-    <message>
-        <source>À tout de suite !</source>
-        <translation type="vanished">See you in a moment!</translation>
-    </message>
-    <message>
-        <source>Espace créé.</source>
-        <translation type="vanished">Space created.</translation>
-    </message>
-    <message>
-        <source>Direction « %1 ».</source>
-        <translation type="vanished">Heading to “%1”.</translation>
-    </message>
-    <message>
-        <source>Je ne trouve pas d’espace « %1 ».</source>
-        <translation type="vanished">I can&apos;t find a space called “%1”.</translation>
-    </message>
-    <message>
-        <source>J’ouvre %1.</source>
-        <translation type="vanished">Opening %1.</translation>
-    </message>
-    <message>
-        <source>Impossible d’ouvrir %1.</source>
-        <translation type="vanished">Could not open %1.</translation>
-    </message>
-    <message>
-        <source>Capture lancée.</source>
-        <translation type="vanished">Screenshot started.</translation>
-    </message>
-    <message>
-        <source>Nashi Capture est introuvable.</source>
-        <translation type="vanished">Nashi Shot was not found.</translation>
-    </message>
-    <message>
-        <source>Il est %1, nous sommes %2.</source>
-        <translation type="vanished">It&apos;s %1, %2.</translation>
-    </message>
-    <message>
-        <source>Pour ça, passe par la barre « Demande » : je ne sais pas encore le faire ici.</source>
-        <translation type="vanished">Use the ask bar for that: I can&apos;t do it here yet.</translation>
-    </message>
-    <message>
-        <source>Je ne trouve plus cette application.</source>
-        <translation type="vanished">I can&apos;t find that application any more.</translation>
-    </message>
-    <message>
-        <source>Plusieurs applications correspondent. Laquelle ?</source>
-        <translation type="vanished">Several applications match. Which one?</translation>
-    </message>
-    <message>
-        <source>Je ne trouve pas d’application « %1 ».</source>
-        <translation type="vanished">I can&apos;t find an application called “%1”.</translation>
-    </message>
-    <message>
-        <source>Le bureau Nashi ne répond pas : je ne vois pas les fenêtres.</source>
-        <translation type="vanished">The Nashi desktop is not answering: I cannot see the windows.</translation>
-    </message>
-    <message>
-        <source>Je ne vois pas « %1 » parmi les applications ouvertes.</source>
-        <translation type="vanished">I don’t see “%1” among the open apps.</translation>
-    </message>
-    <message>
-        <source>Je n’ai pas pu la fermer.</source>
-        <translation type="vanished">I could not close it.</translation>
-    </message>
-    <message>
-        <source>Je ferme %1.</source>
-        <translation type="vanished">Closing %1.</translation>
-    </message>
-    <message>
-        <source>Aucun fichier trouvé pour « %1 ».</source>
-        <translation type="vanished">No file found for “%1”.</translation>
-    </message>
-    <message>
-        <source>Plusieurs fichiers correspondent. Lequel ?</source>
-        <translation type="vanished">Several files match. Which one?</translation>
-    </message>
-    <message>
-        <source>%1 est un programme : je t’ouvre seulement son dossier.</source>
-        <translation type="vanished">%1 is a program: I only opened its folder.</translation>
-    </message>
-    <message>
-        <source>Voici ce que j’ai trouvé :</source>
-        <translation type="vanished">Here&apos;s what I found:</translation>
-    </message>
-    <message>
-        <source>Je ne sais pas encore mettre une application en hibernation.</source>
-        <translation type="vanished">I can’t hibernate an application yet.</translation>
-    </message>
-    <message>
-        <source>Pour ça, active Nashi Spatial (Meta+Maj+E).</source>
-        <translation type="vanished">For that, turn on Nashi Spatial (Meta+Shift+E).</translation>
-    </message>
-    <message>
-        <source>Je ne peux pas : disposition verrouillée, limite atteinte ou fenêtre non disposée.</source>
-        <translation type="vanished">I can’t: the layout is locked, the limit is reached or the window isn’t arranged.</translation>
-    </message>
-    <message>
-        <source>Je ne vois pas cette application parmi les applications ouvertes.</source>
-        <translation type="vanished">I don’t see that application among the open ones.</translation>
     </message>
 </context>
 </TS>

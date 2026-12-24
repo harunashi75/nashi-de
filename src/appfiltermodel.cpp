@@ -1,23 +1,10 @@
 #include "appfiltermodel.h"
+#include "foldtext.h"
 #include "collation.h"
 #include "appscanner.h"
 #include <QDateTime>
 
 namespace {
-
-QString searchKey(const QString &text)
-{
-    const QString decomposed = text.normalized(QString::NormalizationForm_D).toCaseFolded();
-    QString key;
-    key.reserve(decomposed.size());
-
-    for (const QChar character : decomposed) {
-        if (character.category() != QChar::Mark_NonSpacing)
-            key.append(character);
-    }
-
-    return key;
-}
 
 } // namespace
 
@@ -56,7 +43,7 @@ bool AppFilterModel::filterAcceptsRow(
     const QModelIndex &sourceParent
 ) const
 {
-    const QString query = searchKey(m_searchText.trimmed());
+    const QString query = Nashi::foldText(m_searchText.trimmed());
     if (query.isEmpty())
         return true;
 
@@ -78,9 +65,9 @@ bool AppFilterModel::filterAcceptsRow(
             ->data(index, AppListModel::CategoryRole)
             .toString();
 
-    return searchKey(name).contains(query)
-        || searchKey(category).contains(query)
-        || searchKey(desktopId).contains(query);
+    return Nashi::foldText(name).contains(query)
+        || Nashi::foldText(category).contains(query)
+        || Nashi::foldText(desktopId).contains(query);
 }
 
 bool AppFilterModel::lessThan(
@@ -101,14 +88,14 @@ bool AppFilterModel::lessThan(
     // Pendant une recherche : les noms qui commencent par le texte
     // cherché d'abord (« fi » -> Firefox avant Profils), puis ordre
     // alphabétique.
-    const QString query = searchKey(m_searchText.trimmed());
+    const QString query = Nashi::foldText(m_searchText.trimmed());
 
     if (!query.isEmpty())
     {
         const bool leftPrefix =
-            searchKey(leftName).startsWith(query);
+            Nashi::foldText(leftName).startsWith(query);
         const bool rightPrefix =
-            searchKey(rightName).startsWith(query);
+            Nashi::foldText(rightName).startsWith(query);
 
         if (leftPrefix != rightPrefix)
             return leftPrefix;

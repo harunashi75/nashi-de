@@ -5,7 +5,7 @@
 
 namespace Core {
 
-// Les pages de Nashi Réglages (apps/settings/qml/Main.qml), pour la ligne et
+// Les pages de Nashi Réglages (apps/settings/home/Main.qml), pour la ligne et
 // pour « ouvre les réglages … ». Les mots qui les trouvent sont dans les
 // lexiques d'Airi (« words », clé « settings:<id> »)
 struct SettingsPage {

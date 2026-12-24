@@ -83,7 +83,7 @@ private slots:
         for (const SettingsPage &page : settingsPages())
             listed.append(QString::fromLatin1(page.id));
 
-        QFile source(QStringLiteral(NASHI_SOURCE_DIR "/apps/settings/qml/Main.qml"));
+        QFile source(QStringLiteral(NASHI_SOURCE_DIR "/apps/settings/home/Main.qml"));
         QVERIFY(source.open(QIODevice::ReadOnly));
         static const QRegularExpression entry(u"\\{ id: \"([a-z-]+)\", icon: "_s);
         QStringList shown;

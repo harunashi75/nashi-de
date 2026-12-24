@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 import NashiKit
+import NashiSettings
 
 ColumnLayout {
     spacing: 10

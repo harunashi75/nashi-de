@@ -182,6 +182,12 @@ They are reached from the line, activities and recent files. The Reader hands an
 Other apps: Editor, Terminal (its own, without Konsole), Settings, Notes,
 Calendar, Shot, Torrent, Install.
 
+Settings, the largest, has one folder per domain (`network/`, `display/`,
+`input/`…), each holding its pages and the C++ behind them. A domain uses only its
+own files and `common/`; `home/` lists the pages. A new page goes in its domain,
+in `apps/settings/CMakeLists.txt`, in `home/Main.qml` and in
+`src/core/settingspages.h`, which the line reads (`tst_core` compares the two).
+
 Libraries with no app of their own live in `libs/`: `archive`, `disks`, `usb`
 and `monitor`, used by Places, the desktop and the line.
 

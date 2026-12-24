@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 
 import NashiKit
+import NashiSettings
 
 // Confort & accessibilité (maquette : .access-card). Appliqué tout de
 // suite au bureau et aux apps Nashi.

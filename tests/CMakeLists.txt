@@ -231,34 +231,34 @@ target_link_libraries(tst_launchersearch PRIVATE nashi-logic Qt6::Test)
 add_test(NAME launchersearch COMMAND tst_launchersearch)
 
 add_executable(tst_nightlight tst_nightlight.cpp
-    ${PROJECT_SOURCE_DIR}/apps/settings/nightlightsettings.cpp
-    ${PROJECT_SOURCE_DIR}/apps/settings/nightlightsettings.h
+    ${PROJECT_SOURCE_DIR}/apps/settings/display/nightlightsettings.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/display/nightlightsettings.h
 )
-target_include_directories(tst_nightlight PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
+target_include_directories(tst_nightlight PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings/display)
 target_link_libraries(tst_nightlight PRIVATE Qt6::Test Qt6::DBus Qt6::Qml KF6::ConfigCore)
 add_test(NAME nightlight COMMAND tst_nightlight)
 
 add_executable(tst_windowsettings tst_windowsettings.cpp
-    ${PROJECT_SOURCE_DIR}/apps/settings/windowsettings.cpp
-    ${PROJECT_SOURCE_DIR}/apps/settings/windowsettings.h
+    ${PROJECT_SOURCE_DIR}/apps/settings/windows/windowsettings.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/windows/windowsettings.h
 )
-target_include_directories(tst_windowsettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
+target_include_directories(tst_windowsettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings/windows)
 target_link_libraries(tst_windowsettings PRIVATE Qt6::Test Qt6::DBus Qt6::Qml KF6::ConfigCore)
 add_test(NAME windowsettings COMMAND tst_windowsettings)
 
 add_executable(tst_windowrules tst_windowrules.cpp
-    ${PROJECT_SOURCE_DIR}/apps/settings/windowrules.cpp
-    ${PROJECT_SOURCE_DIR}/apps/settings/windowrules.h
+    ${PROJECT_SOURCE_DIR}/apps/settings/windows/windowrules.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/windows/windowrules.h
 )
-target_include_directories(tst_windowrules PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
+target_include_directories(tst_windowrules PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings/windows)
 target_link_libraries(tst_windowrules PRIVATE Qt6::Test Qt6::DBus Qt6::Qml KF6::ConfigCore KF6::Service)
 add_test(NAME windowrules COMMAND tst_windowrules)
 
 add_executable(tst_gesturesettings tst_gesturesettings.cpp
-    ${PROJECT_SOURCE_DIR}/apps/settings/gesturesettings.cpp
-    ${PROJECT_SOURCE_DIR}/apps/settings/gesturesettings.h
+    ${PROJECT_SOURCE_DIR}/apps/settings/input/gesturesettings.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/input/gesturesettings.h
 )
-target_include_directories(tst_gesturesettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
+target_include_directories(tst_gesturesettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings/input)
 target_link_libraries(tst_gesturesettings PRIVATE Qt6::Test Qt6::DBus Qt6::Qml KF6::ConfigCore)
 add_test(NAME gesturesettings COMMAND tst_gesturesettings)
 
@@ -272,48 +272,48 @@ add_test(NAME welcomestate COMMAND tst_welcomestate)
 
 # Faux AccountsService sur un bus de session privé
 add_executable(tst_accountsettings tst_accountsettings.cpp
-    ${PROJECT_SOURCE_DIR}/apps/settings/accountsettings.cpp
-    ${PROJECT_SOURCE_DIR}/apps/settings/accountsettings.h
+    ${PROJECT_SOURCE_DIR}/apps/settings/account/accountsettings.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/account/accountsettings.h
 )
-target_include_directories(tst_accountsettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
+target_include_directories(tst_accountsettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings/account)
 target_link_libraries(tst_accountsettings PRIVATE nashi-logic Qt6::Test Qt6::DBus Qt6::Gui Qt6::Qml)
 add_test(NAME accountsettings COMMAND dbus-run-session -- $<TARGET_FILE:tst_accountsettings>)
 
 add_executable(tst_autostartsettings tst_autostartsettings.cpp
-    ${PROJECT_SOURCE_DIR}/apps/settings/autostartsettings.cpp
-    ${PROJECT_SOURCE_DIR}/apps/settings/autostartsettings.h
+    ${PROJECT_SOURCE_DIR}/apps/settings/startup/autostartsettings.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/startup/autostartsettings.h
     ${PROJECT_SOURCE_DIR}/src/services/autostartrules.cpp
 )
-target_include_directories(tst_autostartsettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings ${PROJECT_SOURCE_DIR}/src)
+target_include_directories(tst_autostartsettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings/startup ${PROJECT_SOURCE_DIR}/src)
 target_link_libraries(tst_autostartsettings PRIVATE Qt6::Test Qt6::Qml KF6::ConfigCore KF6::Service)
 add_test(NAME autostartsettings COMMAND tst_autostartsettings)
 
 # Écran de connexion : nashi-login-config appelé sans pkexec
 add_executable(tst_loginsettings tst_loginsettings.cpp
-    ${PROJECT_SOURCE_DIR}/apps/settings/loginsettings.cpp
-    ${PROJECT_SOURCE_DIR}/apps/settings/loginsettings.h
+    ${PROJECT_SOURCE_DIR}/apps/settings/startup/loginsettings.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/startup/loginsettings.h
 )
-target_include_directories(tst_loginsettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
+target_include_directories(tst_loginsettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings/startup)
 target_link_libraries(tst_loginsettings PRIVATE nashi-greeter-logic Qt6::Test Qt6::Qml)
 target_compile_definitions(tst_loginsettings PRIVATE NASHI_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
 add_test(NAME loginsettings COMMAND tst_loginsettings)
 
 add_executable(tst_locksettings tst_locksettings.cpp
-    ${PROJECT_SOURCE_DIR}/apps/settings/locksettings.cpp
-    ${PROJECT_SOURCE_DIR}/apps/settings/locksettings.h
+    ${PROJECT_SOURCE_DIR}/apps/settings/startup/locksettings.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/startup/locksettings.h
 )
-target_include_directories(tst_locksettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
+target_include_directories(tst_locksettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings/startup)
 target_link_libraries(tst_locksettings PRIVATE Qt6::Test Qt6::DBus Qt6::Qml KF6::ConfigCore)
 add_test(NAME locksettings COMMAND tst_locksettings)
 
 # Service d'impression simulé (aucun CUPS nécessaire)
 add_executable(tst_printersettings tst_printersettings.cpp
-    ${PROJECT_SOURCE_DIR}/apps/settings/printersettings.cpp
-    ${PROJECT_SOURCE_DIR}/apps/settings/printersettings.h
-    ${PROJECT_SOURCE_DIR}/apps/settings/printerbackend.h
-    ${PROJECT_SOURCE_DIR}/apps/settings/cupsbackend.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/printers/printersettings.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/printers/printersettings.h
+    ${PROJECT_SOURCE_DIR}/apps/settings/printers/printerbackend.h
+    ${PROJECT_SOURCE_DIR}/apps/settings/printers/cupsbackend.cpp
 )
-target_include_directories(tst_printersettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
+target_include_directories(tst_printersettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings/printers)
 target_link_libraries(tst_printersettings PRIVATE Qt6::Test Qt6::Gui Qt6::Qml Qt6::Concurrent Cups::Cups)
 add_test(NAME printersettings COMMAND tst_printersettings)
 set_tests_properties(printersettings PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
@@ -358,19 +358,19 @@ add_test(NAME archive COMMAND tst_archive)
 
 # Faux kglobalaccel sur un bus de session privé : jamais les raccourcis réels
 add_executable(tst_globalshortcuts tst_globalshortcuts.cpp
-    ${PROJECT_SOURCE_DIR}/apps/settings/globalshortcuts.cpp
-    ${PROJECT_SOURCE_DIR}/apps/settings/globalshortcuts.h
+    ${PROJECT_SOURCE_DIR}/apps/settings/input/globalshortcuts.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/input/globalshortcuts.h
 )
-target_include_directories(tst_globalshortcuts PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
+target_include_directories(tst_globalshortcuts PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings/input)
 target_link_libraries(tst_globalshortcuts PRIVATE Qt6::Test Qt6::DBus Qt6::Gui Qt6::Qml KF6::GlobalAccel)
 add_test(NAME globalshortcuts COMMAND dbus-run-session -- $<TARGET_FILE:tst_globalshortcuts>)
 set_tests_properties(globalshortcuts PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)
 
 add_executable(tst_inputmethodsettings tst_inputmethodsettings.cpp
-    ${PROJECT_SOURCE_DIR}/apps/settings/inputmethodsettings.cpp
-    ${PROJECT_SOURCE_DIR}/apps/settings/inputmethodsettings.h
+    ${PROJECT_SOURCE_DIR}/apps/settings/input/inputmethodsettings.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/input/inputmethodsettings.h
 )
-target_include_directories(tst_inputmethodsettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
+target_include_directories(tst_inputmethodsettings PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings/input)
 target_link_libraries(tst_inputmethodsettings PRIVATE Qt6::Test Qt6::Qml KF6::ConfigCore)
 add_test(NAME inputmethodsettings COMMAND tst_inputmethodsettings)
 
@@ -665,9 +665,9 @@ set_tests_properties(translations PROPERTIES ENVIRONMENT
 
 # Réglages › Mises à jour : ce que le Store répond
 add_executable(tst_appupdates tst_appupdates.cpp
-    ${PROJECT_SOURCE_DIR}/apps/settings/appupdates.cpp
-    ${PROJECT_SOURCE_DIR}/apps/settings/appupdates.h)
-target_include_directories(tst_appupdates PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings)
+    ${PROJECT_SOURCE_DIR}/apps/settings/system/appupdates.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/system/appupdates.h)
+target_include_directories(tst_appupdates PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings/system)
 target_link_libraries(tst_appupdates PRIVATE Qt6::DBus Qt6::Qml Qt6::Test)
 add_test(NAME appupdates COMMAND tst_appupdates)
 

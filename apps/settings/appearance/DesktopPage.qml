@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import NashiKit
+import NashiSettings
 
 // Calme : il n'y a presque rien à régler sur le bureau. L'écran de repos et
 // la ligne d'intention sont toujours là.

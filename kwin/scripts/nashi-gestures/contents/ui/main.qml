@@ -9,7 +9,7 @@ import org.kde.kwin
 Item {
     id: root
 
-    // Valeurs par défaut, identiques à apps/settings/gesturesettings.cpp
+    // Valeurs par défaut, identiques à apps/settings/input/gesturesettings.cpp
     readonly property var defaults: ({
         swipeUp: "launcher",
         swipeDown: "desktop",

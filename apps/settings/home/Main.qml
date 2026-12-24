@@ -71,7 +71,7 @@ NWindow {
         standardButtons: Dialog.Ok | Dialog.Cancel
         Component.onCompleted: {
             standardButton(Dialog.Ok).text = qsTr("Conserver")
-            standardButton(Dialog.Cancel).text = qsTr(qsTr("Rétablir"))
+            standardButton(Dialog.Cancel).text = qsTr("Rétablir")
         }
 
         onAccepted: window.screenController?.confirm()

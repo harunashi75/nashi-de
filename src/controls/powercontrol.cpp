@@ -42,12 +42,9 @@ QString readFile(const QString &path)
 PowerControl::PowerControl(QObject *parent)
     : QObject(parent)
 {
-    auto *services = new QDBusServiceWatcher(
-        QString::fromLatin1(ScreenSaverService),
-        QDBusConnection::sessionBus(),
-        QDBusServiceWatcher::WatchForOwnerChange,
-        this
-    );
+    auto *services =
+        new QDBusServiceWatcher(QString::fromLatin1(ScreenSaverService), QDBusConnection::sessionBus(),
+        QDBusServiceWatcher::WatchForOwnerChange, this);
     services->addWatchedService(QString::fromLatin1(PowerManagementService));
     connect(services, &QDBusServiceWatcher::serviceOwnerChanged,
             this, &PowerControl::refreshCapabilities);
@@ -57,26 +54,16 @@ PowerControl::PowerControl(QObject *parent)
 
     m_batteryTimer.setInterval(30000);
 
-    connect(
-        &m_batteryTimer,
-        &QTimer::timeout,
-        this,
-        &PowerControl::updateBattery
-    );
+    connect(&m_batteryTimer, &QTimer::timeout, this, &PowerControl::updateBattery);
 
     m_batteryTimer.start();
 }
 
 void PowerControl::lockOnLidClose()
 {
-    QDBusConnection::systemBus().connect(
-        QString::fromLatin1(LogindService),
-        QString::fromLatin1(LogindPath),
-        QStringLiteral("org.freedesktop.DBus.Properties"),
-        QStringLiteral("PropertiesChanged"),
-        this,
-        SLOT(onLogindPropertiesChanged(QString,QVariantMap))
-    );
+    QDBusConnection::systemBus().connect(QString::fromLatin1(LogindService), QString::fromLatin1(LogindPath),
+        QStringLiteral("org.freedesktop.DBus.Properties"), QStringLiteral("PropertiesChanged"), this,
+        SLOT(onLogindPropertiesChanged(QString,QVariantMap)));
 }
 
 void PowerControl::onLogindPropertiesChanged(const QString &interface, const QVariantMap &properties)
@@ -87,12 +74,9 @@ void PowerControl::onLogindPropertiesChanged(const QString &interface, const QVa
     }
 
     // Cible la session de ce shell, même si un autre bureau utilise le bus utilisateur.
-    const auto message = QDBusMessage::createMethodCall(
-        QString::fromLatin1(LogindService),
-        QString::fromLatin1(LogindSessionPath),
-        QString::fromLatin1(LogindSession),
-        QStringLiteral("Lock")
-    );
+    const auto message =
+        QDBusMessage::createMethodCall(QString::fromLatin1(LogindService),
+        QString::fromLatin1(LogindSessionPath), QString::fromLatin1(LogindSession), QStringLiteral("Lock"));
     QDBusConnection::systemBus().asyncCall(message);
 }
 
@@ -128,8 +112,7 @@ void PowerControl::updateBattery()
     bool charging = false;
     int minutes = -1;
 
-    const QStringList devices =
-        powerSupply.entryList(QDir::Dirs | QDir::NoDotAndDotDot);
+    const QStringList devices = powerSupply.entryList(QDir::Dirs | QDir::NoDotAndDotDot);
 
     for (const QString &device : devices) {
         const QString base = powerSupply.filePath(device);
@@ -142,16 +125,14 @@ void PowerControl::updateBattery()
         available = true;
 
         bool ok = false;
-        const int capacity =
-            readFile(base + QStringLiteral("/capacity")).toInt(&ok);
+        const int capacity = readFile(base + QStringLiteral("/capacity")).toInt(&ok);
 
         if (ok)
             percent = capacity;
 
         const QString status = readFile(base + QStringLiteral("/status"));
 
-        charging =
-            status.compare(QStringLiteral("Charging"), Qt::CaseInsensitive) == 0
+        charging = status.compare(QStringLiteral("Charging"), Qt::CaseInsensitive) == 0
             || status.compare(QStringLiteral("Full"), Qt::CaseInsensitive) == 0;
 
         // Énergie et puissance, ou charge et courant : le quotient est le même
@@ -171,12 +152,8 @@ void PowerControl::updateBattery()
         break;
     }
 
-    if (
-        m_batteryAvailable == available
-        && m_batteryPercent == percent
-        && m_batteryCharging == charging
-        && m_batteryMinutes == minutes
-    ) {
+    if (m_batteryAvailable == available && m_batteryPercent == percent && m_batteryCharging == charging
+            && m_batteryMinutes == minutes) {
         return;
     }
 
@@ -206,17 +183,11 @@ void PowerControl::refreshCapabilities()
     auto answers = QSharedPointer<Answers>::create();
     answers->generation = ++m_capabilitiesGeneration;
 
-    const auto ask = [this, answers](
-        const QDBusConnection &bus,
-        const QDBusMessage &message,
-        bool Answers::*field,
-        auto accept
-    )
+    const auto ask =
+        [this, answers](const QDBusConnection &bus, const QDBusMessage &message, bool Answers::*field,
+        auto accept)
     {
-        auto *watcher = new QDBusPendingCallWatcher(
-            bus.asyncCall(message),
-            this
-        );
+        auto *watcher = new QDBusPendingCallWatcher(bus.asyncCall(message), this);
 
         connect(
             watcher,
@@ -231,21 +202,15 @@ void PowerControl::refreshCapabilities()
 
                 const QDBusMessage reply = watcher->reply();
 
-                (*answers).*field =
-                    reply.type() == QDBusMessage::ReplyMessage
+                (*answers).*field = reply.type() == QDBusMessage::ReplyMessage
                     && accept(reply.arguments().value(0));
 
                 if (--answers->pending > 0)
                     return;
 
-                if (
-                    m_canLock == answers->lock
-                    && m_powerManagementAvailable == answers->powerManagement
-                    && m_canSuspend == answers->suspend
-                    && m_canHibernate == answers->hibernate
-                    && m_canPowerOff == answers->off
-                    && m_canReboot == answers->reboot
-                ) {
+                if (m_canLock == answers->lock && m_powerManagementAvailable == answers->powerManagement
+                        && m_canSuspend == answers->suspend && m_canHibernate == answers->hibernate
+                        && m_canPowerOff == answers->off && m_canReboot == answers->reboot) {
                     return;
                 }
 
@@ -263,12 +228,10 @@ void PowerControl::refreshCapabilities()
 
     const auto askService = [&ask](const char *service, bool Answers::*field)
     {
-        QDBusMessage message = QDBusMessage::createMethodCall(
-            QStringLiteral("org.freedesktop.DBus"),
-            QStringLiteral("/org/freedesktop/DBus"),
-            QStringLiteral("org.freedesktop.DBus"),
-            QStringLiteral("NameHasOwner")
-        );
+        QDBusMessage message =
+            QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.DBus"),
+            QStringLiteral("/org/freedesktop/DBus"), QStringLiteral("org.freedesktop.DBus"),
+            QStringLiteral("NameHasOwner"));
         message << QString::fromLatin1(service);
         ask(QDBusConnection::sessionBus(), message, field,
             [](const QVariant &value) { return value.toBool(); });
@@ -284,12 +247,8 @@ void PowerControl::refreshCapabilities()
 
     const auto logindQuestion = [](const QString &method)
     {
-        return QDBusMessage::createMethodCall(
-            QString::fromLatin1(LogindService),
-            QString::fromLatin1(LogindPath),
-            QString::fromLatin1(LogindManager),
-            method
-        );
+        return QDBusMessage::createMethodCall(QString::fromLatin1(LogindService),
+            QString::fromLatin1(LogindPath), QString::fromLatin1(LogindManager), method);
     };
 
     const QDBusConnection system = QDBusConnection::systemBus();
@@ -320,12 +279,9 @@ void PowerControl::setSessionEnding(bool ending)
 
 void PowerControl::logindCall(const QString &method, bool ending)
 {
-    QDBusMessage message = QDBusMessage::createMethodCall(
-        QString::fromLatin1(LogindService),
-        QString::fromLatin1(LogindPath),
-        QString::fromLatin1(LogindManager),
-        method
-    );
+    QDBusMessage message =
+        QDBusMessage::createMethodCall(QString::fromLatin1(LogindService), QString::fromLatin1(LogindPath),
+        QString::fromLatin1(LogindManager), method);
 
     // true = autoriser l'interaction (polkit) si nécessaire
     message << true;
@@ -355,8 +311,8 @@ void PowerControl::endSession(const QString &method)
     setSessionEnding(true);
     // KWin demande aux clients Wayland de fermer leurs fenêtres. Une
     // réponse reçue trop tard ne déclenche pas l’arrêt de la session.
-    const auto message = QDBusMessage::createMethodCall(
-        QStringLiteral("org.kde.KWin"), QStringLiteral("/Session"),
+    const auto message =
+        QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), QStringLiteral("/Session"),
         QStringLiteral("org.kde.KWin.Session"), QStringLiteral("closeWaylandWindows"));
     auto *call = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(message, 45000), this);
     connect(call, &QDBusPendingCallWatcher::finished, this, [this, call, method] {
@@ -381,12 +337,10 @@ void PowerControl::lock()
         return;
     }
 
-    QDBusMessage message = QDBusMessage::createMethodCall(
-        QString::fromLatin1(ScreenSaverService),
-        QString::fromLatin1(ScreenSaverPath),
-        QString::fromLatin1(ScreenSaverInterface),
-        QStringLiteral("Lock")
-    );
+    QDBusMessage message =
+        QDBusMessage::createMethodCall(QString::fromLatin1(ScreenSaverService),
+        QString::fromLatin1(ScreenSaverPath), QString::fromLatin1(ScreenSaverInterface),
+        QStringLiteral("Lock"));
 
     auto *call = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(message), this);
     connect(call, &QDBusPendingCallWatcher::finished, this, [this, call] {

@@ -18,11 +18,7 @@ class TaskManager : public QObject
     // Pour Airi, sur org.nashi.Desktop /Windows
     Q_CLASSINFO("D-Bus Interface", "org.nashi.Windows")
 
-    Q_PROPERTY(
-        QVariantList windows
-        READ windows
-        NOTIFY windowsChanged
-    )
+    Q_PROPERTY(QVariantList windows READ windows NOTIFY windowsChanged)
 
     // Nashi Spatial est actif. Les fenêtres qu'il dispose portent alors
     // « spatial » (focus, coexist, dormant) et « spatialLocked »
@@ -44,21 +40,13 @@ public:
 
 
     // Met la fenêtre au premier plan (la restaure si elle est réduite)
-    Q_INVOKABLE void toggleWindow(
-        const QString &internalId
-    );
+    Q_INVOKABLE void toggleWindow(const QString &internalId);
 
-    Q_INVOKABLE void minimizeWindow(
-        const QString &internalId
-    );
+    Q_INVOKABLE void minimizeWindow(const QString &internalId);
 
-    Q_INVOKABLE void restoreWindow(
-        const QString &internalId
-    );
+    Q_INVOKABLE void restoreWindow(const QString &internalId);
 
-    Q_INVOKABLE void closeWindow(
-        const QString &internalId
-    );
+    Q_INVOKABLE void closeWindow(const QString &internalId);
 
     bool spatialEnabled() const { return m_spatialEnabled; }
 
@@ -75,21 +63,13 @@ public:
     Q_INVOKABLE void focusAsk(const QString &screen);
     Q_INVOKABLE void releaseAsk();
 
-    Q_INVOKABLE bool isAppRunning(
-        const QString &desktopId
-    ) const;
+    Q_INVOKABLE bool isAppRunning(const QString &desktopId) const;
 
-    Q_INVOKABLE bool isAppActive(
-        const QString &desktopId
-    ) const;
+    Q_INVOKABLE bool isAppActive(const QString &desktopId) const;
 
-    Q_INVOKABLE QString windowForApp(
-        const QString &desktopId
-    ) const;
+    Q_INVOKABLE QString windowForApp(const QString &desktopId) const;
 
-    Q_INVOKABLE QVariantList windowsForApp(
-        const QString &desktopId
-    ) const;
+    Q_INVOKABLE QVariantList windowsForApp(const QString &desktopId) const;
 
 public slots:
     void setWindows(const QVariantList &windows);
@@ -122,10 +102,7 @@ signals:
     void askTyped(const QString &text);
     void askFocusRequested(const QString &action, const QString &screen);
 
-    void windowCommandRequested(
-        const QString &action,
-        const QString &internalId
-    );
+    void windowCommandRequested(const QString &action, const QString &internalId);
 
 private:
     // La liste de KWin complétée par les états de Spatial

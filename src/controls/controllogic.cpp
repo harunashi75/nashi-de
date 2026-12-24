@@ -144,9 +144,7 @@ Summary summarize(const QList<Device> &devices)
 
             if (activated && !summary.wifiConnected) {
                 summary.wifiConnected = true;
-                summary.wifiActiveConnection =
-                    device.activeConnection == QLatin1String("/")
-                        ? QString()
+                summary.wifiActiveConnection = device.activeConnection == QLatin1String("/") ? QString()
                         : device.activeConnection;
             }
         }
@@ -180,11 +178,7 @@ bool isTracked(const QString &iface)
         || iface == BatteryInterface;
 }
 
-void mergeInterfaces(
-    Objects &objects,
-    const QString &path,
-    const Interfaces &interfaces
-)
+void mergeInterfaces(Objects &objects, const QString &path, const Interfaces &interfaces)
 {
     for (auto it = interfaces.cbegin(); it != interfaces.cend(); ++it) {
         if (isTracked(it.key()))
@@ -192,11 +186,7 @@ void mergeInterfaces(
     }
 }
 
-bool removeInterfaces(
-    Objects &objects,
-    const QString &path,
-    const QStringList &interfaces
-)
+bool removeInterfaces(Objects &objects, const QString &path, const QStringList &interfaces)
 {
     auto object = objects.find(path);
 
@@ -214,13 +204,8 @@ bool removeInterfaces(
     return changed;
 }
 
-bool applyPropertiesChanged(
-    Objects &objects,
-    const QString &path,
-    const QString &iface,
-    const QVariantMap &changed,
-    const QStringList &invalidated
-)
+bool applyPropertiesChanged(Objects &objects, const QString &path, const QString &iface,
+    const QVariantMap &changed, const QStringList &invalidated)
 {
     auto object = objects.find(path);
 
@@ -266,11 +251,7 @@ QString adapterOf(const QVariantMap &device)
 }
 }
 
-QString devicePath(
-    const Objects &objects,
-    const QString &adapter,
-    const QString &address
-)
+QString devicePath(const Objects &objects, const QString &adapter, const QString &address)
 {
     if (adapter.isEmpty() || address.trimmed().isEmpty())
         return {};
@@ -281,10 +262,8 @@ QString devicePath(
         if (device.isEmpty() || adapterOf(device) != adapter)
             continue;
 
-        if (
-            device.value(QStringLiteral("Address")).toString()
-                .compare(address.trimmed(), Qt::CaseInsensitive) == 0
-        ) {
+        if (device.value(QStringLiteral("Address")).toString().compare(address.trimmed(),
+                Qt::CaseInsensitive) == 0) {
             return it.key();
         }
     }
@@ -305,8 +284,7 @@ QVariantList devices(const Objects &objects, const QString &adapter)
         if (device.isEmpty() || adapterOf(device) != adapter)
             continue;
 
-        const QString address =
-            device.value(QStringLiteral("Address")).toString();
+        const QString address = device.value(QStringLiteral("Address")).toString();
 
         QString name = device.value(QStringLiteral("Alias")).toString();
 
@@ -345,10 +323,8 @@ QVariantList devices(const Objects &objects, const QString &adapter)
         result.end(),
         [&collator](const QVariant &a, const QVariant &b)
         {
-            return collator.compare(
-                a.toMap().value(QStringLiteral("name")).toString(),
-                b.toMap().value(QStringLiteral("name")).toString()
-            ) < 0;
+            return collator.compare(a.toMap().value(QStringLiteral("name")).toString(),
+                b.toMap().value(QStringLiteral("name")).toString()) < 0;
         }
     );
 
@@ -394,11 +370,7 @@ int toPercent(int value, int maxBrightness)
     if (maxBrightness <= 0)
         return 0;
 
-    return qBound(
-        0,
-        int(std::lround(value * 100.0 / maxBrightness)),
-        100
-    );
+    return qBound(0, int(std::lround(value * 100.0 / maxBrightness)), 100);
 }
 
 uint toRaw(int percent, int maxBrightness)
@@ -406,9 +378,7 @@ uint toRaw(int percent, int maxBrightness)
     if (maxBrightness <= 0)
         return 0;
 
-    return uint(std::lround(
-        qBound(0, percent, 100) * double(maxBrightness) / 100.0
-    ));
+    return uint(std::lround(qBound(0, percent, 100) * double(maxBrightness) / 100.0));
 }
 
 std::optional<Backlight> detect(const QString &sysfsDir)
@@ -416,8 +386,7 @@ std::optional<Backlight> detect(const QString &sysfsDir)
     const QDir dir(sysfsDir);
 
     // Les entrées de /sys/class/backlight sont des liens symboliques
-    const QStringList entries =
-        dir.entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name);
+    const QStringList entries = dir.entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name);
 
     std::optional<Backlight> best;
     int bestRank = 99;
@@ -426,8 +395,7 @@ std::optional<Backlight> detect(const QString &sysfsDir)
         const QString base = dir.filePath(entry);
 
         bool ok = false;
-        const int max =
-            readSysfs(base + QStringLiteral("/max_brightness")).toInt(&ok);
+        const int max = readSysfs(base + QStringLiteral("/max_brightness")).toInt(&ok);
 
         if (!ok || max <= 0)
             continue;
@@ -443,8 +411,7 @@ std::optional<Backlight> detect(const QString &sysfsDir)
 
         // actual_brightness reflète le matériel ; brightness la
         // dernière consigne. On préfère la première.
-        int current =
-            readSysfs(base + QStringLiteral("/actual_brightness")).toInt(&ok);
+        int current = readSysfs(base + QStringLiteral("/actual_brightness")).toInt(&ok);
 
         if (!ok)
             current = readSysfs(base + QStringLiteral("/brightness")).toInt(&ok);

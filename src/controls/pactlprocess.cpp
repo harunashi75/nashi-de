@@ -18,11 +18,7 @@ QProcessEnvironment pactlEnvironment()
 }
 
 // Lance pactl sans bloquer et arrête la commande si elle dépasse le délai.
-void Pactl::run(
-    QObject *context,
-    const QStringList &args,
-    std::function<void(bool, const QByteArray &)> done
-)
+void Pactl::run(QObject *context, const QStringList &args, std::function<void(bool, const QByteArray &)> done)
 {
     auto *proc = new QProcess(context);
     proc->setProcessEnvironment(pactlEnvironment());

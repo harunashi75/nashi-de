@@ -9,12 +9,7 @@ AudioControl::AudioControl(QObject *parent)
     m_refreshTimer.setSingleShot(true);
     m_refreshTimer.setInterval(50);
 
-    connect(
-        &m_refreshTimer,
-        &QTimer::timeout,
-        this,
-        &AudioControl::refreshAudioState
-    );
+    connect(&m_refreshTimer, &QTimer::timeout, this, &AudioControl::refreshAudioState);
 
     connect(&m_audioMonitor, &PactlMonitor::connected, this, &AudioControl::scheduleRefresh);
     connect(&m_audioMonitor, &PactlMonitor::eventReceived, this, [this](const QByteArray &line)

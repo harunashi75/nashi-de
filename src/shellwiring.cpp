@@ -16,12 +16,7 @@
 
 void Wiring::windows(KWinBridge &bridge, TaskManager &tasks)
 {
-    QObject::connect(
-        &bridge,
-        &KWinBridge::windowsReceived,
-        &tasks,
-        &TaskManager::setWindows
-    );
+    QObject::connect(&bridge, &KWinBridge::windowsReceived, &tasks, &TaskManager::setWindows);
 
     QObject::connect(
         &tasks,

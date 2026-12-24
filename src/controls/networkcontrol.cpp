@@ -16,36 +16,21 @@ constexpr auto NmService = "org.freedesktop.NetworkManager";
 constexpr auto NmPath = "/org/freedesktop/NetworkManager";
 constexpr auto NmInterface = "org.freedesktop.NetworkManager";
 constexpr auto NmDeviceInterface = "org.freedesktop.NetworkManager.Device";
-constexpr auto NmActiveInterface =
-    "org.freedesktop.NetworkManager.Connection.Active";
+constexpr auto NmActiveInterface = "org.freedesktop.NetworkManager.Connection.Active";
 constexpr auto PropertiesInterface = "org.freedesktop.DBus.Properties";
 
-QDBusMessage propertiesCall(
-    const QString &path,
-    const QString &method
-)
+QDBusMessage propertiesCall(const QString &path, const QString &method)
 {
-    return QDBusMessage::createMethodCall(
-        QString::fromLatin1(NmService),
-        path,
-        QString::fromLatin1(PropertiesInterface),
-        method
-    );
+    return QDBusMessage::createMethodCall(QString::fromLatin1(NmService), path,
+        QString::fromLatin1(PropertiesInterface), method);
 }
 
 // Lance un appel asynchrone et appelle `done` avec le watcher une fois
 // la réponse reçue. Le watcher est détruit ensuite automatiquement.
 template<typename Callback>
-void callAsync(
-    QObject *context,
-    const QDBusMessage &message,
-    Callback done
-)
+void callAsync(QObject *context, const QDBusMessage &message, Callback done)
 {
-    auto *watcher = new QDBusPendingCallWatcher(
-        QDBusConnection::systemBus().asyncCall(message),
-        context
-    );
+    auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(message), context);
 
     QObject::connect(
         watcher,
@@ -79,47 +64,27 @@ NetworkControl::NetworkControl(QObject *parent)
     m_refreshTimer.setSingleShot(true);
     m_refreshTimer.setInterval(100);
 
-    connect(
-        &m_refreshTimer,
-        &QTimer::timeout,
-        this,
-        &NetworkControl::refresh
-    );
+    connect(&m_refreshTimer, &QTimer::timeout, this, &NetworkControl::refresh);
 
     QDBusConnection bus = QDBusConnection::systemBus();
 
     if (!bus.isConnected()) {
-        qWarning()
-            << "Nashi NetworkControl:"
-            << "bus système D-Bus indisponible";
+        qWarning() << "Nashi NetworkControl:" << "bus système D-Bus indisponible";
         return;
     }
 
     // Chemin vide : tous les objets de NetworkManager. Le filtrage par
     // interface se fait dans onPropertiesChanged().
-    bus.connect(
-        QString::fromLatin1(NmService),
-        QString(),
-        QString::fromLatin1(PropertiesInterface),
-        QStringLiteral("PropertiesChanged"),
-        this,
-        SLOT(onPropertiesChanged(QDBusMessage))
-    );
+    bus.connect(QString::fromLatin1(NmService), QString(), QString::fromLatin1(PropertiesInterface),
+        QStringLiteral("PropertiesChanged"), this, SLOT(onPropertiesChanged(QDBusMessage)));
 
     // NetworkManager démarré, arrêté ou redémarré
-    m_serviceWatcher = new QDBusServiceWatcher(
-        QString::fromLatin1(NmService),
-        bus,
-        QDBusServiceWatcher::WatchForOwnerChange,
-        this
-    );
+    m_serviceWatcher =
+        new QDBusServiceWatcher(QString::fromLatin1(NmService), bus, QDBusServiceWatcher::WatchForOwnerChange,
+        this);
 
-    connect(
-        m_serviceWatcher,
-        &QDBusServiceWatcher::serviceOwnerChanged,
-        this,
-        &NetworkControl::scheduleRefresh
-    );
+    connect(m_serviceWatcher, &QDBusServiceWatcher::serviceOwnerChanged, this,
+        &NetworkControl::scheduleRefresh);
 
     refresh();
 }
@@ -156,16 +121,12 @@ QString NetworkControl::ssid() const
 
 void NetworkControl::onPropertiesChanged(const QDBusMessage &message)
 {
-    const QString iface =
-        message.arguments().value(0).toString();
+    const QString iface = message.arguments().value(0).toString();
 
     // Ignore le bruit (force du signal des points d'accès,
     // statistiques…) : seuls ces objets changent l'état affiché.
-    if (
-        iface == QLatin1String(NmInterface)
-        || iface == QLatin1String(NmDeviceInterface)
-        || iface == QLatin1String(NmActiveInterface)
-    ) {
+    if (iface == QLatin1String(NmInterface) || iface == QLatin1String(NmDeviceInterface)
+            || iface == QLatin1String(NmActiveInterface)) {
         scheduleRefresh();
     }
 }
@@ -180,10 +141,7 @@ void NetworkControl::refresh()
     auto state = QSharedPointer<Refresh>::create();
     state->generation = ++m_generation;
 
-    QDBusMessage message = propertiesCall(
-        QString::fromLatin1(NmPath),
-        QStringLiteral("GetAll")
-    );
+    QDBusMessage message = propertiesCall(QString::fromLatin1(NmPath), QStringLiteral("GetAll"));
 
     message << QString::fromLatin1(NmInterface);
 
@@ -203,13 +161,10 @@ void NetworkControl::refresh()
         const QVariantMap props = reply.value();
 
         state->networkAvailable = true;
-        state->wifiEnabled =
-            props.value(QStringLiteral("WirelessEnabled")).toBool();
+        state->wifiEnabled = props.value(QStringLiteral("WirelessEnabled")).toBool();
 
         const QList<QDBusObjectPath> devices =
-            qdbus_cast<QList<QDBusObjectPath>>(
-                props.value(QStringLiteral("Devices"))
-            );
+            qdbus_cast<QList<QDBusObjectPath>>(props.value(QStringLiteral("Devices")));
 
         if (devices.isEmpty()) {
             finishRefresh(state);
@@ -224,10 +179,7 @@ void NetworkControl::refresh()
         state->devices.resize(devices.size());
 
         for (qsizetype index = 0; index < devices.size(); ++index) {
-            QDBusMessage deviceMessage = propertiesCall(
-                devices.at(index).path(),
-                QStringLiteral("GetAll")
-            );
+            QDBusMessage deviceMessage = propertiesCall(devices.at(index).path(), QStringLiteral("GetAll"));
 
             deviceMessage << QString::fromLatin1(NmDeviceInterface);
 
@@ -239,22 +191,17 @@ void NetworkControl::refresh()
                     if (state->generation != m_generation)
                         return;
 
-                    const QDBusPendingReply<QVariantMap> deviceReply =
-                        deviceCall;
+                    const QDBusPendingReply<QVariantMap> deviceReply = deviceCall;
 
                     if (!deviceReply.isError()) {
                         const QVariantMap deviceProps = deviceReply.value();
 
                         NetworkLogic::Device &device = state->devices[index];
 
-                        device.type =
-                            deviceProps.value(QStringLiteral("DeviceType")).toUInt();
-                        device.state =
-                            deviceProps.value(QStringLiteral("State")).toUInt();
+                        device.type = deviceProps.value(QStringLiteral("DeviceType")).toUInt();
+                        device.state = deviceProps.value(QStringLiteral("State")).toUInt();
                         device.activeConnection =
-                            qdbus_cast<QDBusObjectPath>(
-                                deviceProps.value(QStringLiteral("ActiveConnection"))
-                            ).path();
+                            qdbus_cast<QDBusObjectPath>(deviceProps.value(QStringLiteral("ActiveConnection"))).path();
                     }
 
                     if (--state->pendingDevices == 0)
@@ -267,8 +214,7 @@ void NetworkControl::refresh()
 
 void NetworkControl::finishRefresh(const QSharedPointer<Refresh> &refresh)
 {
-    const NetworkLogic::Summary summary =
-        NetworkLogic::summarize(refresh->devices);
+    const NetworkLogic::Summary summary = NetworkLogic::summarize(refresh->devices);
 
     State state;
 
@@ -286,10 +232,7 @@ void NetworkControl::finishRefresh(const QSharedPointer<Refresh> &refresh)
     }
 
     // Nom de la connexion Wi-Fi active (colonne CONNECTION de nmcli)
-    QDBusMessage message = propertiesCall(
-        activePath,
-        QStringLiteral("Get")
-    );
+    QDBusMessage message = propertiesCall(activePath, QStringLiteral("Get"));
 
     message
         << QString::fromLatin1(NmActiveInterface)
@@ -350,10 +293,7 @@ void NetworkControl::setWifiEnabled(bool enabled)
     if (!m_wifiAvailable)
         return;
 
-    QDBusMessage message = propertiesCall(
-        QString::fromLatin1(NmPath),
-        QStringLiteral("Set")
-    );
+    QDBusMessage message = propertiesCall(QString::fromLatin1(NmPath), QStringLiteral("Set"));
 
     message
         << QString::fromLatin1(NmInterface)
@@ -366,9 +306,7 @@ void NetworkControl::setWifiEnabled(bool enabled)
     callAsync(this, message, [this](QDBusPendingCallWatcher &call)
     {
         if (call.isError()) {
-            qWarning()
-                << "Nashi NetworkControl:"
-                << "impossible de modifier le Wi-Fi:"
+            qWarning() << "Nashi NetworkControl:" << "impossible de modifier le Wi-Fi:"
                 << call.error().message();
         }
 

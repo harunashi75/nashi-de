@@ -10,17 +10,12 @@
 
 namespace
 {
-constexpr auto ServiceName =
-    "org.freedesktop.Notifications";
+constexpr auto ServiceName = "org.freedesktop.Notifications";
 
-constexpr auto ObjectPath =
-    "/org/freedesktop/Notifications";
+constexpr auto ObjectPath = "/org/freedesktop/Notifications";
 }
 
-NotificationService::NotificationService(
-    NotificationManager *manager,
-    QObject *parent
-)
+NotificationService::NotificationService(NotificationManager *manager, QObject *parent)
     : QObject(parent),
       m_manager(manager)
 {
@@ -33,9 +28,7 @@ NotificationService::NotificationService(
                     emit NotificationClosed(id, 2);
             });
     }
-    qDebug()
-        << "Nashi NotificationService:"
-        << "prepared";
+    qDebug() << "Nashi NotificationService:" << "prepared";
 }
 
 bool NotificationService::isRegistered() const
@@ -48,57 +41,34 @@ bool NotificationService::registerService()
     if (m_registered)
         return true;
 
-    QDBusConnection bus =
-        QDBusConnection::sessionBus();
+    QDBusConnection bus = QDBusConnection::sessionBus();
 
     if (!bus.isConnected()) {
-        qWarning()
-            << "Nashi NotificationService:"
-            << "session D-Bus unavailable";
+        qWarning() << "Nashi NotificationService:" << "session D-Bus unavailable";
 
         return false;
     }
 
-    if (!bus.registerService(
-            QString::fromLatin1(ServiceName)
-        )) {
-
-        qWarning()
-            << "Nashi NotificationService:"
-            << "cannot register"
-            << ServiceName
-            << "-"
+    if (!bus.registerService(QString::fromLatin1(ServiceName))) {
+        qWarning() << "Nashi NotificationService:" << "cannot register" << ServiceName << "-"
             << bus.lastError().message();
 
         return false;
     }
 
-    if (!bus.registerObject(
-            QString::fromLatin1(ObjectPath),
-            this,
-            QDBusConnection::ExportAllSlots
-                | QDBusConnection::ExportAllSignals
-        )) {
-
-        qWarning()
-            << "Nashi NotificationService:"
-            << "cannot register object"
-            << ObjectPath
-            << "-"
+    if (!bus.registerObject(QString::fromLatin1(ObjectPath), this,
+            QDBusConnection::ExportAllSlots | QDBusConnection::ExportAllSignals)) {
+        qWarning() << "Nashi NotificationService:" << "cannot register object" << ObjectPath << "-"
             << bus.lastError().message();
 
-        bus.unregisterService(
-            QString::fromLatin1(ServiceName)
-        );
+        bus.unregisterService(QString::fromLatin1(ServiceName));
 
         return false;
     }
 
     m_registered = true;
 
-    qDebug()
-        << "Nashi NotificationService:"
-        << "registered on D-Bus";
+    qDebug() << "Nashi NotificationService:" << "registered on D-Bus";
 
     return true;
 }
@@ -108,34 +78,20 @@ void NotificationService::unregisterService()
     if (!m_registered)
         return;
 
-    QDBusConnection bus =
-        QDBusConnection::sessionBus();
+    QDBusConnection bus = QDBusConnection::sessionBus();
 
-    bus.unregisterObject(
-        QString::fromLatin1(ObjectPath)
-    );
+    bus.unregisterObject(QString::fromLatin1(ObjectPath));
 
-    bus.unregisterService(
-        QString::fromLatin1(ServiceName)
-    );
+    bus.unregisterService(QString::fromLatin1(ServiceName));
 
     m_registered = false;
 
-    qDebug()
-        << "Nashi NotificationService:"
-        << "unregistered from D-Bus";
+    qDebug() << "Nashi NotificationService:" << "unregistered from D-Bus";
 }
 
-uint NotificationService::Notify(
-    const QString &appName,
-    uint replacesId,
-    const QString &appIcon,
-    const QString &summary,
-    const QString &body,
-    const QStringList &actions,
-    const QVariantMap &hints,
-    int expireTimeout
-)
+uint NotificationService::Notify(const QString &appName, uint replacesId, const QString &appIcon,
+    const QString &summary, const QString &body, const QStringList &actions, const QVariantMap &hints,
+    int expireTimeout)
 {
     if (!m_manager)
         return 0;
@@ -144,15 +100,7 @@ uint NotificationService::Notify(
 
     if (replacesId != 0) {
         const bool replaced =
-            m_manager->replaceNotification(
-                replacesId,
-                appName,
-                summary,
-                body,
-                appIcon,
-                actions,
-                hints
-            );
+            m_manager->replaceNotification(replacesId, appName, summary, body, appIcon, actions, hints);
 
         if (replaced) {
             notificationId = replacesId;
@@ -160,26 +108,13 @@ uint NotificationService::Notify(
     }
 
     if (notificationId == 0) {
-        notificationId =
-            m_manager->addNotification(
-                appName,
-                summary,
-                body,
-                appIcon,
-                actions,
-                hints
-            );
+        notificationId = m_manager->addNotification(appName, summary, body, appIcon, actions, hints);
     }
 
     if (expireTimeout > 0) {
-        m_manager->scheduleExpiration(
-            notificationId,
-            expireTimeout
-        );
+        m_manager->scheduleExpiration(notificationId, expireTimeout);
     } else {
-        m_manager->cancelExpiration(
-            notificationId
-        );
+        m_manager->cancelExpiration(notificationId);
     }
 
     return notificationId;
@@ -192,10 +127,7 @@ void NotificationService::CloseNotification(uint id)
 
     m_manager->removeNotification(id);
 
-    emit NotificationClosed(
-        id,
-        3
-    );
+    emit NotificationClosed(id, 3);
 }
 
 QStringList NotificationService::GetCapabilities()
@@ -206,12 +138,8 @@ QStringList NotificationService::GetCapabilities()
     };
 }
 
-void NotificationService::GetServerInformation(
-    QString &name,
-    QString &vendor,
-    QString &version,
-    QString &specVersion
-)
+void NotificationService::GetServerInformation(QString &name, QString &vendor, QString &version,
+    QString &specVersion)
 {
     name = QStringLiteral("Nashi Desktop");
     vendor = QStringLiteral("Nashi");
@@ -219,21 +147,12 @@ void NotificationService::GetServerInformation(
     specVersion = QStringLiteral("1.2");
 }
 
-void NotificationService::invokeAction(
-    uint id,
-    const QString &actionKey
-)
+void NotificationService::invokeAction(uint id, const QString &actionKey)
 {
     if (id == 0 || actionKey.isEmpty())
         return;
 
-    qDebug()
-        << "Nashi Notification action:"
-        << id
-        << actionKey;
+    qDebug() << "Nashi Notification action:" << id << actionKey;
 
-    emit ActionInvoked(
-        id,
-        actionKey
-    );
+    emit ActionInvoked(id, actionKey);
 }

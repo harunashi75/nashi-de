@@ -17,10 +17,8 @@ namespace {
 
 const QString KWinService = QStringLiteral("org.kde.KWin");
 const QString ManagerPath = QStringLiteral("/VirtualDesktopManager");
-const QString ManagerInterface =
-    QStringLiteral("org.kde.KWin.VirtualDesktopManager");
-const QString PropertiesInterface =
-    QStringLiteral("org.freedesktop.DBus.Properties");
+const QString ManagerInterface = QStringLiteral("org.kde.KWin.VirtualDesktopManager");
+const QString PropertiesInterface = QStringLiteral("org.freedesktop.DBus.Properties");
 
 constexpr int MaxNameLength = 24;
 
@@ -106,8 +104,7 @@ QStringList WorkspaceControl::desktopIds() const
 QString WorkspaceControl::displayName(const QString &name, int index)
 {
     const QString trimmed = name.trimmed();
-    static const QRegularExpression original(
-        QStringLiteral("^(Desktop|Bureau) \\d+$"));
+    static const QRegularExpression original(QStringLiteral("^(Desktop|Bureau) \\d+$"));
 
     if (trimmed.isEmpty() || original.match(trimmed).hasMatch())
         return tr("Espace %1").arg(index + 1);
@@ -142,12 +139,8 @@ void WorkspaceControl::activate(int index)
     if (index < 0 || index >= m_desktopIds.size())
         return;
 
-    QDBusMessage message = QDBusMessage::createMethodCall(
-        KWinService,
-        ManagerPath,
-        PropertiesInterface,
-        QStringLiteral("Set")
-    );
+    QDBusMessage message =
+        QDBusMessage::createMethodCall(KWinService, ManagerPath, PropertiesInterface, QStringLiteral("Set"));
 
     message << ManagerInterface
             << QStringLiteral("current")
@@ -177,12 +170,9 @@ void WorkspaceControl::rename(int index, const QString &name)
 
     const QString trimmed = name.trimmed().left(MaxNameLength);
 
-    QDBusMessage message = QDBusMessage::createMethodCall(
-        KWinService,
-        ManagerPath,
-        ManagerInterface,
-        QStringLiteral("setDesktopName")
-    );
+    QDBusMessage message =
+        QDBusMessage::createMethodCall(KWinService, ManagerPath, ManagerInterface,
+        QStringLiteral("setDesktopName"));
 
     message << m_desktopIds.at(index)
             << (trimmed.isEmpty() ? tr("Espace %1").arg(index + 1) : trimmed);
@@ -192,12 +182,9 @@ void WorkspaceControl::rename(int index, const QString &name)
 
 void WorkspaceControl::createDesktop(const QString &name)
 {
-    QDBusMessage message = QDBusMessage::createMethodCall(
-        KWinService,
-        ManagerPath,
-        ManagerInterface,
-        QStringLiteral("createDesktop")
-    );
+    QDBusMessage message =
+        QDBusMessage::createMethodCall(KWinService, ManagerPath, ManagerInterface,
+        QStringLiteral("createDesktop"));
 
     // La liste se met à jour avec le signal countChanged de KWin
     message << uint(m_desktopIds.size()) << name;
@@ -210,12 +197,9 @@ void WorkspaceControl::remove(int index)
     if (m_desktopIds.size() < 2 || index < 0 || index >= m_desktopIds.size())
         return;
 
-    QDBusMessage message = QDBusMessage::createMethodCall(
-        KWinService,
-        ManagerPath,
-        ManagerInterface,
-        QStringLiteral("removeDesktop")
-    );
+    QDBusMessage message =
+        QDBusMessage::createMethodCall(KWinService, ManagerPath, ManagerInterface,
+        QStringLiteral("removeDesktop"));
 
     message << m_desktopIds.at(index);
 
@@ -232,21 +216,15 @@ void WorkspaceControl::next()
 
 void WorkspaceControl::refresh()
 {
-    QDBusMessage message = QDBusMessage::createMethodCall(
-        KWinService,
-        ManagerPath,
-        PropertiesInterface,
-        QStringLiteral("GetAll")
-    );
+    QDBusMessage message =
+        QDBusMessage::createMethodCall(KWinService, ManagerPath, PropertiesInterface,
+        QStringLiteral("GetAll"));
 
     message << ManagerInterface;
 
     const quint64 generation = ++m_generation;
 
-    auto *watcher = new QDBusPendingCallWatcher(
-        QDBusConnection::sessionBus().asyncCall(message),
-        this
-    );
+    auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(message), this);
 
     connect(
         watcher,
@@ -272,8 +250,7 @@ void WorkspaceControl::refresh()
 void WorkspaceControl::applyProperties(const QVariantMap &properties)
 {
     const auto desktops = desktopsFrom(properties.value(QStringLiteral("desktops")));
-    const QString current =
-        properties.value(QStringLiteral("current")).toString();
+    const QString current = properties.value(QStringLiteral("current")).toString();
 
     QStringList ids;
     QStringList names;

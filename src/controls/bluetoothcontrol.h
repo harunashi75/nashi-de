@@ -21,37 +21,16 @@ class BluetoothControl : public QObject
 {
     Q_OBJECT
 
-    Q_PROPERTY(
-        bool bluetoothAvailable
-        READ bluetoothAvailable
-        NOTIFY bluetoothAvailableChanged
-    )
+    Q_PROPERTY(bool bluetoothAvailable READ bluetoothAvailable NOTIFY bluetoothAvailableChanged)
 
-    Q_PROPERTY(
-        bool bluetoothEnabled
-        READ bluetoothEnabled
-        NOTIFY bluetoothEnabledChanged
-    )
+    Q_PROPERTY(bool bluetoothEnabled READ bluetoothEnabled NOTIFY bluetoothEnabledChanged)
 
-    Q_PROPERTY(
-        QString bluetoothControllerName
-        READ bluetoothControllerName
-        NOTIFY bluetoothControllerNameChanged
-    )
+    Q_PROPERTY(QString bluetoothControllerName READ bluetoothControllerName NOTIFY bluetoothControllerNameChanged)
 
     // Recherche de nouveaux appareils en cours (Adapter1.Discovering)
-    Q_PROPERTY(
-        bool discovering
-        READ discovering
-        NOTIFY discoveringChanged
-    )
+    Q_PROPERTY(bool discovering READ discovering NOTIFY discoveringChanged)
 
-    Q_PROPERTY(
-        QVariantList bluetoothDevices
-        READ bluetoothDevices
-        NOTIFY bluetoothDevicesChanged
-    )
-    Q_PROPERTY(QVariantMap pairingPrompt READ pairingPrompt NOTIFY pairingPromptChanged)
+    Q_PROPERTY(QVariantList bluetoothDevices READ bluetoothDevices NOTIFY bluetoothDevicesChanged) Q_PROPERTY(QVariantMap pairingPrompt READ pairingPrompt NOTIFY pairingPromptChanged)
 
 public:
     explicit BluetoothControl(QObject *parent = nullptr);
@@ -67,13 +46,9 @@ public:
     Q_INVOKABLE void setBluetoothEnabled(bool enabled);
     Q_INVOKABLE void toggleBluetooth();
 
-    Q_INVOKABLE void connectBluetoothDevice(
-        const QString &address
-    );
+    Q_INVOKABLE void connectBluetoothDevice(const QString &address);
 
-    Q_INVOKABLE void disconnectBluetoothDevice(
-        const QString &address
-    );
+    Q_INVOKABLE void disconnectBluetoothDevice(const QString &address);
 
     // Recherche des appareils à proximité (ils apparaissent dans
     // bluetoothDevices avec paired = false)
@@ -121,11 +96,7 @@ private:
 
     void loadObjects();
 
-    void callDevice(
-        const QString &address,
-        const QString &method,
-        std::function<void()> onSuccess = {}
-    );
+    void callDevice(const QString &address, const QString &method, std::function<void()> onSuccess = {});
 
     void setDeviceTrusted(const QString &path);
     void callAdapter(const QString &method, const QString &what);

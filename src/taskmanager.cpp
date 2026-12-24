@@ -59,8 +59,7 @@ void TaskManager::publish()
 
     for (const QVariant &entry : std::as_const(m_snapshot)) {
         QVariantMap window = entry.toMap();
-        const auto state = m_spatialStates.constFind(
-            window.value(QStringLiteral("internalId")).toString());
+        const auto state = m_spatialStates.constFind(window.value(QStringLiteral("internalId")).toString());
 
         if (state != m_spatialStates.constEnd()) {
             const QVariantMap spatial = state->toMap();
@@ -75,34 +74,26 @@ void TaskManager::publish()
     emit windowsChanged();
 }
 
-void TaskManager::toggleWindow(
-    const QString &internalId
-)
+void TaskManager::toggleWindow(const QString &internalId)
 {
     // Affiche la fenêtre au premier plan (la restaure si elle est
     // réduite), comme le faisait le lanceur de fenêtres de KWin.
     restoreWindow(internalId);
 }
 
-void TaskManager::minimizeWindow(
-    const QString &internalId
-)
+void TaskManager::minimizeWindow(const QString &internalId)
 {
     if (!internalId.isEmpty())
         emit windowCommandRequested(QStringLiteral("minimize"), internalId);
 }
 
-void TaskManager::restoreWindow(
-    const QString &internalId
-)
+void TaskManager::restoreWindow(const QString &internalId)
 {
     if (!internalId.isEmpty())
         emit windowCommandRequested(QStringLiteral("restore"), internalId);
 }
 
-void TaskManager::closeWindow(
-    const QString &internalId
-)
+void TaskManager::closeWindow(const QString &internalId)
 {
     if (!internalId.isEmpty())
         emit windowCommandRequested(QStringLiteral("close"), internalId);
@@ -122,9 +113,7 @@ static bool belongsTo(const QVariantMap &window, const QString &desktopId)
                .compare(desktopId, Qt::CaseInsensitive) == 0;
 }
 
-QVariantList TaskManager::windowsForApp(
-    const QString &desktopId
-) const
+QVariantList TaskManager::windowsForApp(const QString &desktopId) const
 {
     QVariantList result;
 
@@ -211,16 +200,12 @@ void TaskManager::moveWindow(const QString &internalId, const QString &desktop)
         emit windowMoveRequested(internalId, desktop);
 }
 
-bool TaskManager::isAppRunning(
-    const QString &desktopId
-) const
+bool TaskManager::isAppRunning(const QString &desktopId) const
 {
     return !windowsForApp(desktopId).isEmpty();
 }
 
-bool TaskManager::isAppActive(
-    const QString &desktopId
-) const
+bool TaskManager::isAppActive(const QString &desktopId) const
 {
     const QVariantList windows = windowsForApp(desktopId);
 
@@ -232,9 +217,7 @@ bool TaskManager::isAppActive(
     return false;
 }
 
-QString TaskManager::windowForApp(
-    const QString &desktopId
-) const
+QString TaskManager::windowForApp(const QString &desktopId) const
 {
     const QVariantList windows = windowsForApp(desktopId);
 

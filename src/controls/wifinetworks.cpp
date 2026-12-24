@@ -48,12 +48,8 @@ constexpr uint ApFlagPrivacy = 0x1;
 
 QDBusMessage nmCall(const QString &path, const char *interface, const QString &method)
 {
-    return QDBusMessage::createMethodCall(
-        QString::fromLatin1(NmService),
-        path,
-        QString::fromLatin1(interface),
-        method
-    );
+    return QDBusMessage::createMethodCall(QString::fromLatin1(NmService), path,
+        QString::fromLatin1(interface), method);
 }
 
 QDBusMessage getProperty(const QString &path, const char *interface, const QString &name)
@@ -118,14 +114,8 @@ WifiNetworks::WifiNetworks(QObject *parent)
 
     // Tout changement de propriété chez NetworkManager (force du
     // signal, point actif, nouvelles connexions…) : relecture groupée
-    bus.connect(
-        QString::fromLatin1(NmService),
-        QString(),
-        QString::fromLatin1(PropertiesInterface),
-        QStringLiteral("PropertiesChanged"),
-        this,
-        SLOT(onPropertiesChanged())
-    );
+    bus.connect(QString::fromLatin1(NmService), QString(), QString::fromLatin1(PropertiesInterface),
+        QStringLiteral("PropertiesChanged"), this, SLOT(onPropertiesChanged()));
 
     findDevice();
 }
@@ -150,15 +140,10 @@ QString WifiNetworks::connectingSsid() const
     return m_connectingSsid;
 }
 
-void WifiNetworks::call(
-    const QDBusMessage &message,
-    std::function<void(const QDBusPendingCallWatcher &)> done
-)
+void WifiNetworks::call(const QDBusMessage &message,
+    std::function<void(const QDBusPendingCallWatcher &)> done)
 {
-    auto *watcher = new QDBusPendingCallWatcher(
-        QDBusConnection::systemBus().asyncCall(message),
-        this
-    );
+    auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(message), this);
 
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [watcher, done]()
     {
@@ -190,14 +175,9 @@ void WifiNetworks::findDevice()
                 m_device = path.path();
                 emit availableChanged();
 
-                QDBusConnection::systemBus().connect(
-                    QString::fromLatin1(NmService),
-                    m_device,
-                    QString::fromLatin1(DeviceInterface),
-                    QStringLiteral("StateChanged"),
-                    this,
-                    SLOT(onDeviceStateChanged(uint,uint,uint))
-                );
+                QDBusConnection::systemBus().connect(QString::fromLatin1(NmService), m_device,
+                    QString::fromLatin1(DeviceInterface), QStringLiteral("StateChanged"), this,
+                    SLOT(onDeviceStateChanged(uint,uint,uint)));
 
                 refresh();
             });
@@ -449,8 +429,7 @@ void WifiNetworks::connectTo(const QString &ssid, const QString &password)
     }
 
     if (network.value(QStringLiteral("enterprise")).toBool()) {
-        emit errorOccurred(tr(
-            "Les réseaux d'entreprise (802.1X) ne sont pas encore pris en charge."));
+        emit errorOccurred(tr("Les réseaux d'entreprise (802.1X) ne sont pas encore pris en charge."));
         return;
     }
 

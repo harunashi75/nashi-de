@@ -214,14 +214,10 @@ void ThemeManager::setReduceMotion(bool reduce)
 
 void ThemeManager::setMode(const QString &mode)
 {
-    QString normalized =
-        mode.trimmed().toLower();
+    QString normalized = mode.trimmed().toLower();
 
-    if (
-        normalized != QStringLiteral("auto")
-        && normalized != QStringLiteral("light")
-        && normalized != QStringLiteral("dark")
-    ) {
+    if (normalized != QStringLiteral("auto") && normalized != QStringLiteral("light")
+            && normalized != QStringLiteral("dark")) {
         return;
     }
 
@@ -271,11 +267,7 @@ void ThemeManager::cycleMode()
 
 void ThemeManager::watchSettings()
 {
-    m_settingsPath =
-        QSettings(
-            QStringLiteral("Nashi"),
-            QStringLiteral("NashiDesktop")
-        ).fileName();
+    m_settingsPath = QSettings(QStringLiteral("Nashi"), QStringLiteral("NashiDesktop")).fileName();
 
     // QSettings écrit dans un fichier temporaire puis le renomme : le
     // fichier surveillé disparaît à chaque écriture. On surveille donc
@@ -731,25 +723,16 @@ void ThemeManager::reloadFromDisk()
 
 void ThemeManager::loadSettings()
 {
-    QSettings settings(
-        QStringLiteral("Nashi"),
-        QStringLiteral("NashiDesktop")
-    );
+    QSettings settings(QStringLiteral("Nashi"), QStringLiteral("NashiDesktop"));
 
     // Relit le disque : un autre processus a pu écrire depuis
     settings.sync();
 
     const QString savedMode =
-        settings.value(
-            QStringLiteral("appearance/mode"),
-            QStringLiteral("dark")
-        ).toString().toLower();
+        settings.value(QStringLiteral("appearance/mode"), QStringLiteral("dark")).toString().toLower();
 
-    if (
-        savedMode == QStringLiteral("auto")
-        || savedMode == QStringLiteral("light")
-        || savedMode == QStringLiteral("dark")
-    ) {
+    if (savedMode == QStringLiteral("auto") || savedMode == QStringLiteral("light")
+            || savedMode == QStringLiteral("dark")) {
         m_mode = savedMode;
     } else {
         m_mode = QStringLiteral("dark");
@@ -758,12 +741,9 @@ void ThemeManager::loadSettings()
     m_lightHour = qBound(0, settings.value(QStringLiteral("appearance/lightHour"), 7).toInt(), 23);
     m_darkHour = qBound(0, settings.value(QStringLiteral("appearance/darkHour"), 19).toInt(), 23);
 
-    const QString savedPalette = normalizePalette(
-        settings.value(
-            QStringLiteral("appearance/palette"),
-            QStringLiteral("lilac")
-        ).toString()
-    );
+    const QString savedPalette =
+        normalizePalette(settings.value(QStringLiteral("appearance/palette"),
+        QStringLiteral("lilac")).toString());
 
     m_palette = savedPalette.isEmpty()
         ? QStringLiteral("lilac")
@@ -772,12 +752,9 @@ void ThemeManager::loadSettings()
     m_wallpaper = knownWallpaper(settings.value(QStringLiteral("appearance/wallpaper")).toString());
     m_skyFollowsHour = settings.value(QStringLiteral("appearance/skyFollowsHour"), false).toBool();
 
-    m_calmInterface =
-        settings.value(QStringLiteral("accessibility/calmInterface"), false).toBool();
-    m_reduceTransparency =
-        settings.value(QStringLiteral("accessibility/reduceTransparency"), false).toBool();
-    m_reduceMotion =
-        settings.value(QStringLiteral("accessibility/reduceMotion"), false).toBool();
+    m_calmInterface = settings.value(QStringLiteral("accessibility/calmInterface"), false).toBool();
+    m_reduceTransparency = settings.value(QStringLiteral("accessibility/reduceTransparency"), false).toBool();
+    m_reduceMotion = settings.value(QStringLiteral("accessibility/reduceMotion"), false).toBool();
 
     m_spatial = settings.value(QStringLiteral("spatial/enabled"), true).toBool();
     m_autoHideBars = settings.value(QStringLiteral("desktop/autoHideBars"), true).toBool();
@@ -802,20 +779,11 @@ void ThemeManager::loadSettings()
 
 void ThemeManager::saveSettings()
 {
-    QSettings settings(
-        QStringLiteral("Nashi"),
-        QStringLiteral("NashiDesktop")
-    );
+    QSettings settings(QStringLiteral("Nashi"), QStringLiteral("NashiDesktop"));
 
-    settings.setValue(
-        QStringLiteral("appearance/mode"),
-        m_mode
-    );
+    settings.setValue(QStringLiteral("appearance/mode"), m_mode);
 
-    settings.setValue(
-        QStringLiteral("appearance/palette"),
-        m_palette
-    );
+    settings.setValue(QStringLiteral("appearance/palette"), m_palette);
 
     settings.setValue(QStringLiteral("appearance/wallpaper"), m_wallpaper);
     settings.setValue(QStringLiteral("appearance/skyFollowsHour"), m_skyFollowsHour);
@@ -841,8 +809,7 @@ void ThemeManager::updateEffectiveTheme(bool applyToSystem)
         shouldBeDark = isDarkAt(QTime::currentTime().hour(), m_lightHour, m_darkHour);
     }
 
-    const bool changed =
-        m_dark != shouldBeDark;
+    const bool changed = m_dark != shouldBeDark;
 
     m_dark = shouldBeDark;
 
@@ -887,9 +854,7 @@ void ThemeManager::applyNashiThemeToApps()
 {
     applyGtkTheme();
 
-    const QString colorScheme =
-        m_dark
-            ? QStringLiteral("NashiDark")
+    const QString colorScheme = m_dark ? QStringLiteral("NashiDark")
             : QStringLiteral("NashiLight");
 
     // Seul le schéma de couleurs des applications KDE est modifié.
@@ -898,16 +863,12 @@ void ThemeManager::applyNashiThemeToApps()
     // aussi la session Plasma de l'utilisateur et rechargeait tous les
     // effets, sans rien apporter (le shell ne demande pas de flou).
     const QString schemeFile =
-        QStandardPaths::locate(
-            QStandardPaths::GenericDataLocation,
-            QStringLiteral("color-schemes/%1.colors").arg(colorScheme)
-        );
+        QStandardPaths::locate(QStandardPaths::GenericDataLocation,
+        QStringLiteral("color-schemes/%1.colors").arg(colorScheme));
 
     if (schemeFile.isEmpty()) {
-        qWarning()
-            << "Nashi ThemeManager: schéma" << colorScheme
-            << "non installé, applications KDE inchangées"
-            << "(voir session/README.md)";
+        qWarning() << "Nashi ThemeManager: schéma" << colorScheme
+            << "non installé, applications KDE inchangées" << "(voir session/README.md)";
         return;
     }
 

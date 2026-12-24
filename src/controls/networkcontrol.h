@@ -18,41 +18,17 @@ class NetworkControl : public QObject
 {
     Q_OBJECT
 
-    Q_PROPERTY(
-        QString networkType
-        READ networkType
-        NOTIFY networkTypeChanged
-    )
+    Q_PROPERTY(QString networkType READ networkType NOTIFY networkTypeChanged)
 
-    Q_PROPERTY(
-        bool networkAvailable
-        READ networkAvailable
-        NOTIFY networkAvailableChanged
-    )
+    Q_PROPERTY(bool networkAvailable READ networkAvailable NOTIFY networkAvailableChanged)
 
-    Q_PROPERTY(
-        bool wifiAvailable
-        READ wifiAvailable
-        NOTIFY wifiAvailableChanged
-    )
+    Q_PROPERTY(bool wifiAvailable READ wifiAvailable NOTIFY wifiAvailableChanged)
 
-    Q_PROPERTY(
-        bool wifiEnabled
-        READ wifiEnabled
-        NOTIFY wifiEnabledChanged
-    )
+    Q_PROPERTY(bool wifiEnabled READ wifiEnabled NOTIFY wifiEnabledChanged)
 
-    Q_PROPERTY(
-        bool networkConnected
-        READ networkConnected
-        NOTIFY networkConnectedChanged
-    )
+    Q_PROPERTY(bool networkConnected READ networkConnected NOTIFY networkConnectedChanged)
 
-    Q_PROPERTY(
-        QString ssid
-        READ ssid
-        NOTIFY ssidChanged
-    )
+    Q_PROPERTY(QString ssid READ ssid NOTIFY ssidChanged)
 
 public:
     explicit NetworkControl(QObject *parent = nullptr);
@@ -98,8 +74,7 @@ private:
     bool m_wifiEnabled = false;
     bool m_networkConnected = false;
 
-    QString m_networkType =
-        QStringLiteral("Disconnected");
+    QString m_networkType = QStringLiteral("Disconnected");
 
     QString m_ssid;
 

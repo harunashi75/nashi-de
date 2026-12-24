@@ -32,20 +32,16 @@ void AppLauncher::launch(const QString &desktopId)
     if (desktopId.isEmpty())
         return;
 
-    const KService::Ptr service =
-        KService::serviceByDesktopName(desktopId);
+    const KService::Ptr service = KService::serviceByDesktopName(desktopId);
 
     if (!service)
     {
-        qWarning()
-            << "Nashi: impossible de trouver l'application :"
-            << desktopId;
+        qWarning() << "Nashi: impossible de trouver l'application :" << desktopId;
 
         return;
     }
 
-    auto *job =
-        new KIO::ApplicationLauncherJob(service, this);
+    auto *job = new KIO::ApplicationLauncherJob(service, this);
 
     connect(
         job,
@@ -55,11 +51,7 @@ void AppLauncher::launch(const QString &desktopId)
         {
             if (job->error())
             {
-                qWarning()
-                    << "Nashi: échec du lancement de"
-                    << desktopId
-                    << ":"
-                    << job->errorText();
+                qWarning() << "Nashi: échec du lancement de" << desktopId << ":" << job->errorText();
 
                 return;
             }
@@ -86,69 +78,47 @@ void AppLauncher::recordLaunch(const QString &desktopId)
 {
     QSettings settings;
 
-    const QString baseKey =
-        QStringLiteral("launcher/usage/%1/")
-            .arg(desktopId);
+    const QString baseKey = QStringLiteral("launcher/usage/%1/").arg(desktopId);
 
-    const int count =
-        settings.value(
-            baseKey + "launchCount",
-            0
-        ).toInt();
+    const int count = settings.value(baseKey + "launchCount", 0).toInt();
 
-    settings.setValue(
-        baseKey + "launchCount",
-        count + 1
-    );
+    settings.setValue(baseKey + "launchCount", count + 1);
 
-    settings.setValue(
-        baseKey + "lastUsed",
-        QDateTime::currentDateTime()
-    );
+    settings.setValue(baseKey + "lastUsed", QDateTime::currentDateTime());
 
     emit applicationLaunched(desktopId);
 }
 
-int AppLauncher::launchCount(
-    const QString &desktopId
-) const
+int AppLauncher::launchCount(const QString &desktopId) const
 {
     if (desktopId.isEmpty())
         return 0;
 
     QSettings settings;
 
-    const QString key =
-        QStringLiteral("launcher/usage/%1/launchCount")
-            .arg(desktopId);
+    const QString key = QStringLiteral("launcher/usage/%1/launchCount").arg(desktopId);
 
     return settings.value(key, 0).toInt();
 }
 
-QDateTime AppLauncher::lastUsed(
-    const QString &desktopId
-) const
+QDateTime AppLauncher::lastUsed(const QString &desktopId) const
 {
     if (desktopId.isEmpty())
         return {};
 
     QSettings settings;
 
-    const QString key =
-        QStringLiteral("launcher/usage/%1/lastUsed")
-            .arg(desktopId);
+    const QString key = QStringLiteral("launcher/usage/%1/lastUsed").arg(desktopId);
 
     return settings.value(key).toDateTime();
 }
 
 void AppLauncher::toggleOverview()
 {
-    QDBusMessage message = QDBusMessage::createMethodCall(
-        QStringLiteral("org.kde.kglobalaccel"),
-        QStringLiteral("/component/kwin"),
-        QStringLiteral("org.kde.kglobalaccel.Component"),
-        QStringLiteral("invokeShortcut")
-    );
+    QDBusMessage message =
+        QDBusMessage::createMethodCall(QStringLiteral("org.kde.kglobalaccel"),
+        QStringLiteral("/component/kwin"), QStringLiteral("org.kde.kglobalaccel.Component"),
+        QStringLiteral("invokeShortcut"));
 
     message << QStringLiteral("Overview");
 
@@ -159,8 +129,7 @@ void AppLauncher::openSettings(const QString &page)
 {
     const QString desktopId = QStringLiteral("org.nashi.Settings");
 
-    const KService::Ptr service =
-        KService::serviceByDesktopName(desktopId);
+    const KService::Ptr service = KService::serviceByDesktopName(desktopId);
 
     if (!service) {
         qWarning() << "Nashi: Nashi Settings introuvable";
@@ -241,12 +210,9 @@ void AppLauncher::copyText(const QString &text)
 
 void AppLauncher::showDesktop()
 {
-    QDBusMessage message = QDBusMessage::createMethodCall(
-        QStringLiteral("org.kde.KWin"),
-        QStringLiteral("/KWin"),
-        QStringLiteral("org.kde.KWin"),
-        QStringLiteral("showDesktop")
-    );
+    QDBusMessage message =
+        QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), QStringLiteral("/KWin"),
+        QStringLiteral("org.kde.KWin"), QStringLiteral("showDesktop"));
 
     message << true;
 

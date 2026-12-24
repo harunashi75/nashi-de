@@ -31,59 +31,35 @@ void AppFilterModel::setSearchText(const QString &text)
 
     m_searchText = text;
 
-    endFilterChange(
-        QSortFilterProxyModel::Direction::Rows
-    );
+    endFilterChange(QSortFilterProxyModel::Direction::Rows);
 
     emit searchTextChanged();
 }
 
-bool AppFilterModel::filterAcceptsRow(
-    int sourceRow,
-    const QModelIndex &sourceParent
-) const
+bool AppFilterModel::filterAcceptsRow(int sourceRow, const QModelIndex &sourceParent) const
 {
     const QString query = Nashi::foldText(m_searchText.trimmed());
     if (query.isEmpty())
         return true;
 
-    const QModelIndex index =
-        sourceModel()->index(sourceRow, 0, sourceParent);
+    const QModelIndex index = sourceModel()->index(sourceRow, 0, sourceParent);
 
-    const QString name =
-        sourceModel()
-            ->data(index, AppListModel::NameRole)
-            .toString();
+    const QString name = sourceModel()->data(index, AppListModel::NameRole).toString();
 
-    const QString desktopId =
-        sourceModel()
-            ->data(index, AppListModel::DesktopIdRole)
-            .toString();
+    const QString desktopId = sourceModel()->data(index, AppListModel::DesktopIdRole).toString();
 
-    const QString category =
-        sourceModel()
-            ->data(index, AppListModel::CategoryRole)
-            .toString();
+    const QString category = sourceModel()->data(index, AppListModel::CategoryRole).toString();
 
     return Nashi::foldText(name).contains(query)
         || Nashi::foldText(category).contains(query)
         || Nashi::foldText(desktopId).contains(query);
 }
 
-bool AppFilterModel::lessThan(
-    const QModelIndex &sourceLeft,
-    const QModelIndex &sourceRight
-) const
+bool AppFilterModel::lessThan(const QModelIndex &sourceLeft, const QModelIndex &sourceRight) const
 {
-    const QString leftName =
-        sourceModel()
-            ->data(sourceLeft, AppListModel::NameRole)
-            .toString();
+    const QString leftName = sourceModel()->data(sourceLeft, AppListModel::NameRole).toString();
 
-    const QString rightName =
-        sourceModel()
-            ->data(sourceRight, AppListModel::NameRole)
-            .toString();
+    const QString rightName = sourceModel()->data(sourceRight, AppListModel::NameRole).toString();
 
     // Pendant une recherche : les noms qui commencent par le texte
     // cherché d'abord (« fi » -> Firefox avant Profils), puis ordre
@@ -92,10 +68,8 @@ bool AppFilterModel::lessThan(
 
     if (!query.isEmpty())
     {
-        const bool leftPrefix =
-            Nashi::foldText(leftName).startsWith(query);
-        const bool rightPrefix =
-            Nashi::foldText(rightName).startsWith(query);
+        const bool leftPrefix = Nashi::foldText(leftName).startsWith(query);
+        const bool rightPrefix = Nashi::foldText(rightName).startsWith(query);
 
         if (leftPrefix != rightPrefix)
             return leftPrefix;
@@ -103,15 +77,9 @@ bool AppFilterModel::lessThan(
         return Nashi::compareNames(leftName, rightName) < 0;
     }
 
-    const int leftCount =
-        sourceModel()
-            ->data(sourceLeft, AppListModel::LaunchCountRole)
-            .toInt();
+    const int leftCount = sourceModel()->data(sourceLeft, AppListModel::LaunchCountRole).toInt();
 
-    const int rightCount =
-        sourceModel()
-            ->data(sourceRight, AppListModel::LaunchCountRole)
-            .toInt();
+    const int rightCount = sourceModel()->data(sourceRight, AppListModel::LaunchCountRole).toInt();
 
     // Hors recherche :
     // les applications les plus utilisées passent devant.
@@ -120,15 +88,9 @@ bool AppFilterModel::lessThan(
 
     // Même nombre de lancements :
     // on utilise la dernière utilisation.
-    const QDateTime leftLastUsed =
-        sourceModel()
-            ->data(sourceLeft, AppListModel::LastUsedRole)
-            .toDateTime();
+    const QDateTime leftLastUsed = sourceModel()->data(sourceLeft, AppListModel::LastUsedRole).toDateTime();
 
-    const QDateTime rightLastUsed =
-        sourceModel()
-            ->data(sourceRight, AppListModel::LastUsedRole)
-            .toDateTime();
+    const QDateTime rightLastUsed = sourceModel()->data(sourceRight, AppListModel::LastUsedRole).toDateTime();
 
     if (leftLastUsed != rightLastUsed)
         return leftLastUsed > rightLastUsed;

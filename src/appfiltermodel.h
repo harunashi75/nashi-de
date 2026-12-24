@@ -7,12 +7,7 @@ class AppFilterModel : public QSortFilterProxyModel
 {
     Q_OBJECT
 
-    Q_PROPERTY(
-        QString searchText
-        READ searchText
-        WRITE setSearchText
-        NOTIFY searchTextChanged
-    )
+    Q_PROPERTY(QString searchText READ searchText WRITE setSearchText NOTIFY searchTextChanged)
 
 public:
     explicit AppFilterModel(QObject *parent = nullptr);
@@ -24,15 +19,9 @@ signals:
     void searchTextChanged();
 
 protected:
-    bool filterAcceptsRow(
-        int sourceRow,
-        const QModelIndex &sourceParent
-    ) const override;
+    bool filterAcceptsRow(int sourceRow, const QModelIndex &sourceParent) const override;
 
-    bool lessThan(
-        const QModelIndex &sourceLeft,
-        const QModelIndex &sourceRight
-    ) const override;
+    bool lessThan(const QModelIndex &sourceLeft, const QModelIndex &sourceRight) const override;
 
 private:
     QString m_searchText;

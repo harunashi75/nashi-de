@@ -21,60 +21,26 @@ class ThemeManager : public QObject
     QML_ELEMENT
     QML_SINGLETON
 
-    Q_PROPERTY(
-        QString mode
-        READ mode
-        WRITE setMode
-        NOTIFY modeChanged
-    )
+    Q_PROPERTY(QString mode READ mode WRITE setMode NOTIFY modeChanged)
 
     // Mode auto : clair à partir de lightHour, sombre à partir de darkHour
     Q_PROPERTY(int lightHour READ lightHour WRITE setLightHour NOTIFY autoHoursChanged)
     Q_PROPERTY(int darkHour READ darkHour WRITE setDarkHour NOTIFY autoHoursChanged)
 
-    Q_PROPERTY(
-        bool dark
-        READ dark
-        NOTIFY darkChanged
-    )
+    Q_PROPERTY(bool dark READ dark NOTIFY darkChanged)
 
-    Q_PROPERTY(
-        QString palette
-        READ palette
-        WRITE setPalette
-        NOTIFY paletteChanged
-    )
+    Q_PROPERTY(QString palette READ palette WRITE setPalette NOTIFY paletteChanged)
 
     // Fond d'écran : "" = Nashi Flow selon le thème, "flow:dark",
     // "flow:light", sinon chemin d'une image
-    Q_PROPERTY(
-        QString wallpaper
-        READ wallpaper
-        WRITE setWallpaper
-        NOTIFY wallpaperChanged
-    )
+    Q_PROPERTY(QString wallpaper READ wallpaper WRITE setWallpaper NOTIFY wallpaperChanged)
 
     // Confort & accessibilité (maquette : .access-card)
-    Q_PROPERTY(
-        bool calmInterface
-        READ calmInterface
-        WRITE setCalmInterface
-        NOTIFY calmInterfaceChanged
-    )
+    Q_PROPERTY(bool calmInterface READ calmInterface WRITE setCalmInterface NOTIFY calmInterfaceChanged)
 
-    Q_PROPERTY(
-        bool reduceTransparency
-        READ reduceTransparency
-        WRITE setReduceTransparency
-        NOTIFY reduceTransparencyChanged
-    )
+    Q_PROPERTY(bool reduceTransparency READ reduceTransparency WRITE setReduceTransparency NOTIFY reduceTransparencyChanged)
 
-    Q_PROPERTY(
-        bool reduceMotion
-        READ reduceMotion
-        WRITE setReduceMotion
-        NOTIFY reduceMotionChanged
-    )
+    Q_PROPERTY(bool reduceMotion READ reduceMotion WRITE setReduceMotion NOTIFY reduceMotionChanged)
 
     // Nashi Spatial : les fenêtres sont disposées par le bureau
     Q_PROPERTY(bool spatial READ spatial WRITE setSpatial NOTIFY spatialChanged)

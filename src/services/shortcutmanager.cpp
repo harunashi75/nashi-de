@@ -41,8 +41,8 @@ constexpr int NashiKeysVersion = 1;
 QDBusMessage globalAccel(const QString &path, const QString &interface, const QString &method,
     const QVariantList &arguments = {})
 {
-    QDBusMessage message = QDBusMessage::createMethodCall(
-        QStringLiteral("org.kde.kglobalaccel"), path, interface, method);
+    QDBusMessage message =
+        QDBusMessage::createMethodCall(QStringLiteral("org.kde.kglobalaccel"), path, interface, method);
     message.setArguments(arguments);
     return QDBusConnection::sessionBus().call(message, QDBus::Block, 3000);
 }
@@ -327,31 +327,15 @@ void ShortcutManager::registerMediaActions()
 
 void ShortcutManager::registerVolumeActions()
 {
-    registerVolumeAction(
-        QStringLiteral("increase_volume"),
-        QStringLiteral("Increase Volume"),
-        QKeySequence(Qt::Key_VolumeUp)
-    );
-    registerVolumeAction(
-        QStringLiteral("decrease_volume"),
-        QStringLiteral("Decrease Volume"),
-        QKeySequence(Qt::Key_VolumeDown)
-    );
-    registerVolumeAction(
-        QStringLiteral("increase_volume_small"),
-        QStringLiteral("Increase Volume by 1%"),
-        QKeySequence(Qt::ShiftModifier | Qt::Key_VolumeUp)
-    );
-    registerVolumeAction(
-        QStringLiteral("decrease_volume_small"),
-        QStringLiteral("Decrease Volume by 1%"),
-        QKeySequence(Qt::ShiftModifier | Qt::Key_VolumeDown)
-    );
-    registerVolumeAction(
-        QStringLiteral("mute"),
-        QStringLiteral("Mute"),
-        QKeySequence(Qt::Key_VolumeMute)
-    );
+    registerVolumeAction(QStringLiteral("increase_volume"), QStringLiteral("Increase Volume"),
+        QKeySequence(Qt::Key_VolumeUp));
+    registerVolumeAction(QStringLiteral("decrease_volume"), QStringLiteral("Decrease Volume"),
+        QKeySequence(Qt::Key_VolumeDown));
+    registerVolumeAction(QStringLiteral("increase_volume_small"), QStringLiteral("Increase Volume by 1%"),
+        QKeySequence(Qt::ShiftModifier | Qt::Key_VolumeUp));
+    registerVolumeAction(QStringLiteral("decrease_volume_small"), QStringLiteral("Decrease Volume by 1%"),
+        QKeySequence(Qt::ShiftModifier | Qt::Key_VolumeDown));
+    registerVolumeAction(QStringLiteral("mute"), QStringLiteral("Mute"), QKeySequence(Qt::Key_VolumeMute));
 }
 
 void ShortcutManager::registerBrightnessActions()
@@ -403,32 +387,16 @@ void ShortcutManager::registerSystemLauncherAction()
 
 void ShortcutManager::registerLauncherAction()
 {
-    m_launcherAction = new QAction(
-        tr("Ouvrir la ligne"),
-        this
-    );
+    m_launcherAction = new QAction(tr("Ouvrir la ligne"), this);
 
-    m_launcherAction->setObjectName(
-        QStringLiteral("toggle-launcher")
-    );
+    m_launcherAction->setObjectName(QStringLiteral("toggle-launcher"));
 
     // Composant affiché dans Réglages système > Raccourcis
-    m_launcherAction->setProperty(
-        "componentName",
-        QStringLiteral("nashi-desktop")
-    );
+    m_launcherAction->setProperty("componentName", QStringLiteral("nashi-desktop"));
 
-    m_launcherAction->setProperty(
-        "componentDisplayName",
-        QStringLiteral("Nashi")
-    );
+    m_launcherAction->setProperty("componentDisplayName", QStringLiteral("Nashi"));
 
-    connect(
-        m_launcherAction,
-        &QAction::triggered,
-        this,
-        &ShortcutManager::launcherRequested
-    );
+    connect(m_launcherAction, &QAction::triggered, this, &ShortcutManager::launcherRequested);
 
     // Enregistre l'action sans touche par défaut, puis applique celle
     // des réglages Nashi (aucune si l'utilisateur n'en a pas choisi).
@@ -473,22 +441,16 @@ void ShortcutManager::applyLauncherShortcut()
     // ainsi à fcitx5). NoAutoloading : les réglages Nashi l'emportent
     // sur la valeur mémorisée par KDE. Toujours envoyé au démon :
     // shortcut() ne lit qu'une copie locale, vide au démarrage.
-    KGlobalAccel::self()->setShortcut(
-        m_launcherAction,
-        wantedKeys,
-        KGlobalAccel::NoAutoloading
-    );
+    KGlobalAccel::self()->setShortcut(m_launcherAction, wantedKeys, KGlobalAccel::NoAutoloading);
 
-    const QList<QKeySequence> effective =
-        KGlobalAccel::self()->shortcut(m_launcherAction);
+    const QList<QKeySequence> effective = KGlobalAccel::self()->shortcut(m_launcherAction);
 
     const QString effectiveText = effective.isEmpty()
         ? QString()
         : effective.first().toString(QKeySequence::PortableText);
 
     if (effectiveText != wanted) {
-        qWarning()
-            << "Nashi Shortcuts: impossible de réserver" << wanted
+        qWarning() << "Nashi Shortcuts: impossible de réserver" << wanted
             << "(déjà utilisé ?), raccourci actuel :" << effectiveText;
     }
 
@@ -529,20 +491,14 @@ QString ShortcutManager::launcherShortcut() const
     return m_launcherShortcut;
 }
 
-void ShortcutManager::registerVolumeAction(
-    const QString &name,
-    const QString &text,
-    const QKeySequence &defaultKey
-)
+void ShortcutManager::registerVolumeAction(const QString &name, const QString &text,
+    const QKeySequence &defaultKey)
 {
     auto *action = new QAction(text, this);
 
     action->setObjectName(name);
     action->setProperty("componentName", QStringLiteral("kmix"));
-    action->setProperty(
-        "componentDisplayName",
-        QStringLiteral("Audio Volume")
-    );
+    action->setProperty("componentDisplayName", QStringLiteral("Audio Volume"));
 
     int step = 0;
 
@@ -565,7 +521,6 @@ void ShortcutManager::registerVolumeAction(
     // Autoloading : la touche déjà enregistrée par l'utilisateur
     // (kglobalshortcutsrc) l'emporte sur celle par défaut.
     if (!KGlobalAccel::self()->setGlobalShortcut(action, defaultKey)) {
-        qWarning()
-            << "Nashi Shortcuts: impossible de réserver" << name;
+        qWarning() << "Nashi Shortcuts: impossible de réserver" << name;
     }
 }

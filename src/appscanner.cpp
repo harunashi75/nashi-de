@@ -54,10 +54,7 @@ int AppListModel::rowCount(const QModelIndex &parent) const
     return m_apps.count();
 }
 
-QVariant AppListModel::data(
-    const QModelIndex &index,
-    int role
-) const
+QVariant AppListModel::data(const QModelIndex &index, int role) const
 {
     if (!index.isValid() || index.row() >= m_apps.count())
         return {};
@@ -150,20 +147,11 @@ void AppListModel::loadApplications()
         app.desktopId = service->desktopEntryName();
         app.category = displayCategory(service->categories());
 
-        const QString usageKey =
-            QStringLiteral("launcher/usage/%1/")
-                .arg(app.desktopId);
+        const QString usageKey = QStringLiteral("launcher/usage/%1/").arg(app.desktopId);
 
-        app.launchCount =
-            settings.value(
-                usageKey + "launchCount",
-                0
-            ).toInt();
+        app.launchCount = settings.value(usageKey + "launchCount", 0).toInt();
 
-        app.lastUsed =
-            settings.value(
-                usageKey + "lastUsed"
-                ).toDateTime();
+        app.lastUsed = settings.value(usageKey + "lastUsed").toDateTime();
 
         if (app.name.isEmpty())
             continue;
@@ -197,20 +185,11 @@ void AppListModel::refreshUsage()
     {
         AppItem &app = m_apps[i];
 
-        const QString usageKey =
-            QStringLiteral("launcher/usage/%1/")
-                .arg(app.desktopId);
+        const QString usageKey = QStringLiteral("launcher/usage/%1/").arg(app.desktopId);
 
-        const int newCount =
-            settings.value(
-                usageKey + "launchCount",
-                0
-            ).toInt();
+        const int newCount = settings.value(usageKey + "launchCount", 0).toInt();
 
-        const QDateTime newLastUsed =
-            settings.value(
-                usageKey + "lastUsed"
-            ).toDateTime();
+        const QDateTime newLastUsed = settings.value(usageKey + "lastUsed").toDateTime();
 
         if (app.launchCount == newCount &&
             app.lastUsed == newLastUsed)
@@ -291,9 +270,7 @@ QVariantList AppListModel::sections() const
     return result;
 }
 
-QVariantMap AppListModel::appByDesktopId(
-    const QString &desktopId
-) const
+QVariantMap AppListModel::appByDesktopId(const QString &desktopId) const
 {
     for (const AppItem &app : m_apps)
     {

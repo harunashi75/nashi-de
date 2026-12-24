@@ -12,26 +12,12 @@ class AudioControl : public QObject
 {
     Q_OBJECT
 
-    Q_PROPERTY(
-        int volume
-        READ volume
-        WRITE setVolume
-        NOTIFY volumeChanged
-    )
+    Q_PROPERTY(int volume READ volume WRITE setVolume NOTIFY volumeChanged)
 
-    Q_PROPERTY(
-        bool muted
-        READ muted
-        WRITE setMuted
-        NOTIFY mutedChanged
-    )
+    Q_PROPERTY(bool muted READ muted WRITE setMuted NOTIFY mutedChanged)
 
     // Sorties audio : { name, description, kind, active }
-    Q_PROPERTY(
-        QVariantList outputs
-        READ outputs
-        NOTIFY outputsChanged
-    )
+    Q_PROPERTY(QVariantList outputs READ outputs NOTIFY outputsChanged)
 
 public:
     explicit AudioControl(QObject *parent = nullptr);

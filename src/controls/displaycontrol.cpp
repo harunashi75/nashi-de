@@ -119,19 +119,14 @@ void DisplayControl::sendBrightness()
 
     // « auto » : la session de l'appelant. logind autorise sans mot de
     // passe la session active à régler son propre écran.
-    QDBusMessage message = QDBusMessage::createMethodCall(
-        QStringLiteral("org.freedesktop.login1"),
+    QDBusMessage message =
+        QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.login1"),
         QStringLiteral("/org/freedesktop/login1/session/auto"),
-        QStringLiteral("org.freedesktop.login1.Session"),
-        QStringLiteral("SetBrightness")
-    );
+        QStringLiteral("org.freedesktop.login1.Session"), QStringLiteral("SetBrightness"));
 
     message << QStringLiteral("backlight") << m_device << value;
 
-    auto *watcher = new QDBusPendingCallWatcher(
-        QDBusConnection::systemBus().asyncCall(message),
-        this
-    );
+    auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(message), this);
 
     connect(
         watcher,
@@ -144,9 +139,7 @@ void DisplayControl::sendBrightness()
             m_busy = false;
 
             if (watcher->isError()) {
-                qWarning()
-                    << "Nashi DisplayControl: luminosité refusée:"
-                    << watcher->error().message();
+                qWarning() << "Nashi DisplayControl: luminosité refusée:" << watcher->error().message();
             }
 
             if (m_pendingLevel >= 0)

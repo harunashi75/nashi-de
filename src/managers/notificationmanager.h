@@ -11,23 +11,11 @@ class NotificationManager : public QObject
 {
     Q_OBJECT
 
-    Q_PROPERTY(
-        QVariantList notifications
-        READ notifications
-        NOTIFY notificationsChanged
-    )
+    Q_PROPERTY(QVariantList notifications READ notifications NOTIFY notificationsChanged)
 
-    Q_PROPERTY(
-        int count
-        READ count
-        NOTIFY notificationsChanged
-    )
+    Q_PROPERTY(int count READ count NOTIFY notificationsChanged)
 
-    Q_PROPERTY(
-        int unreadCount
-        READ unreadCount
-        NOTIFY notificationsChanged
-    )
+    Q_PROPERTY(int unreadCount READ unreadCount NOTIFY notificationsChanged)
 
 public:
     explicit NotificationManager(QObject *parent = nullptr);
@@ -36,33 +24,16 @@ public:
     int count() const;
     int unreadCount() const;
 
-    Q_INVOKABLE uint addNotification(
-        const QString &appName,
-        const QString &summary,
-        const QString &body,
-        const QString &icon = QString(),
-        const QStringList &actions = {},
-        const QVariantMap &hints = {}
-    );
+    Q_INVOKABLE uint addNotification(const QString &appName, const QString &summary, const QString &body,
+        const QString &icon = QString(), const QStringList &actions = {}, const QVariantMap &hints = {});
 
-    Q_INVOKABLE bool replaceNotification(
-        uint id,
-        const QString &appName,
-        const QString &summary,
-        const QString &body,
-        const QString &icon = QString(),
-        const QStringList &actions = {},
-        const QVariantMap &hints = {}
-    );
+    Q_INVOKABLE bool replaceNotification(uint id, const QString &appName, const QString &summary,
+        const QString &body, const QString &icon = QString(), const QStringList &actions = {},
+        const QVariantMap &hints = {});
 
-    Q_INVOKABLE void scheduleExpiration(
-        uint id,
-        int timeoutMs
-    );
+    Q_INVOKABLE void scheduleExpiration(uint id, int timeoutMs);
 
-    Q_INVOKABLE void cancelExpiration(
-        uint id
-    );
+    Q_INVOKABLE void cancelExpiration(uint id);
 
     Q_INVOKABLE void removeNotification(uint id);
     // Un bouton de la notification (« default » : un clic sur elle). Elle est
@@ -78,9 +49,7 @@ public:
 signals:
     void notificationsChanged();
 
-    void notificationAdded(
-        const QVariantMap &notification
-    );
+    void notificationAdded(const QVariantMap &notification);
 
     // closed : la notification a été retirée après l'action
     void actionInvoked(uint id, const QString &key, bool closed);

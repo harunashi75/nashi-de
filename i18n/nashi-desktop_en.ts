@@ -34,19 +34,19 @@
     <name>AppListModel</name>
     <message>
         <location filename="../src/appscanner.cpp" line="19"/>
-        <location filename="../src/appscanner.cpp" line="267"/>
+        <location filename="../src/appscanner.cpp" line="246"/>
         <source>Jeux</source>
         <translation>Games</translation>
     </message>
     <message>
         <location filename="../src/appscanner.cpp" line="20"/>
-        <location filename="../src/appscanner.cpp" line="267"/>
+        <location filename="../src/appscanner.cpp" line="246"/>
         <source>Développement</source>
         <translation>Development</translation>
     </message>
     <message>
         <location filename="../src/appscanner.cpp" line="21"/>
-        <location filename="../src/appscanner.cpp" line="266"/>
+        <location filename="../src/appscanner.cpp" line="245"/>
         <source>Création</source>
         <translation>Graphics</translation>
     </message>
@@ -54,50 +54,50 @@
         <location filename="../src/appscanner.cpp" line="22"/>
         <location filename="../src/appscanner.cpp" line="23"/>
         <location filename="../src/appscanner.cpp" line="24"/>
-        <location filename="../src/appscanner.cpp" line="266"/>
+        <location filename="../src/appscanner.cpp" line="245"/>
         <source>Multimédia</source>
         <translation>Multimedia</translation>
     </message>
     <message>
         <location filename="../src/appscanner.cpp" line="25"/>
-        <location filename="../src/appscanner.cpp" line="265"/>
+        <location filename="../src/appscanner.cpp" line="244"/>
         <source>Internet</source>
         <translation>Internet</translation>
     </message>
     <message>
         <location filename="../src/appscanner.cpp" line="26"/>
-        <location filename="../src/appscanner.cpp" line="265"/>
+        <location filename="../src/appscanner.cpp" line="244"/>
         <source>Bureautique</source>
         <translation>Office</translation>
     </message>
     <message>
         <location filename="../src/appscanner.cpp" line="27"/>
-        <location filename="../src/appscanner.cpp" line="268"/>
+        <location filename="../src/appscanner.cpp" line="247"/>
         <source>Éducation</source>
         <translation>Education</translation>
     </message>
     <message>
         <location filename="../src/appscanner.cpp" line="28"/>
-        <location filename="../src/appscanner.cpp" line="268"/>
+        <location filename="../src/appscanner.cpp" line="247"/>
         <source>Science</source>
         <translation>Science</translation>
     </message>
     <message>
         <location filename="../src/appscanner.cpp" line="29"/>
         <location filename="../src/appscanner.cpp" line="30"/>
-        <location filename="../src/appscanner.cpp" line="269"/>
+        <location filename="../src/appscanner.cpp" line="248"/>
         <source>Système</source>
         <translation>System</translation>
     </message>
     <message>
         <location filename="../src/appscanner.cpp" line="31"/>
-        <location filename="../src/appscanner.cpp" line="269"/>
+        <location filename="../src/appscanner.cpp" line="248"/>
         <source>Utilitaires</source>
         <translation>Utilities</translation>
     </message>
     <message>
         <location filename="../src/appscanner.cpp" line="39"/>
-        <location filename="../src/appscanner.cpp" line="270"/>
+        <location filename="../src/appscanner.cpp" line="249"/>
         <source>Autres</source>
         <translation>Other</translation>
     </message>
@@ -525,22 +525,22 @@
 <context>
     <name>BluetoothControl</name>
     <message>
-        <location filename="../src/controls/bluetoothcontrol.cpp" line="401"/>
+        <location filename="../src/controls/bluetoothcontrol.cpp" line="327"/>
         <source>La connexion a échoué : %1</source>
         <translation>Connection failed: %1</translation>
     </message>
     <message>
-        <location filename="../src/controls/bluetoothcontrol.cpp" line="402"/>
+        <location filename="../src/controls/bluetoothcontrol.cpp" line="328"/>
         <source>La déconnexion a échoué : %1</source>
         <translation>Disconnection failed: %1</translation>
     </message>
     <message>
-        <location filename="../src/controls/bluetoothcontrol.cpp" line="488"/>
+        <location filename="../src/controls/bluetoothcontrol.cpp" line="400"/>
         <source>Cet appareil Bluetooth est indisponible.</source>
         <translation>This Bluetooth device is unavailable.</translation>
     </message>
     <message>
-        <location filename="../src/controls/bluetoothcontrol.cpp" line="504"/>
+        <location filename="../src/controls/bluetoothcontrol.cpp" line="416"/>
         <source>L’appairage a échoué (%1).</source>
         <translation>Pairing failed (%1).</translation>
     </message>
@@ -3611,7 +3611,7 @@
 <context>
     <name>PowerControl</name>
     <message>
-        <location filename="../src/controls/powercontrol.cpp" line="367"/>
+        <location filename="../src/controls/powercontrol.cpp" line="323"/>
         <source>La session reste ouverte. La fermeture des applications a été annulée ou n’a pas abouti.</source>
         <translation>The session stays open. Closing the applications was canceled or didn&apos;t finish.</translation>
     </message>
@@ -3662,27 +3662,27 @@
         <translation>Reminder</translation>
     </message>
     <message>
-        <location filename="../src/shellwiring.cpp" line="110"/>
+        <location filename="../src/shellwiring.cpp" line="105"/>
         <source>Spatial est activé</source>
         <translation>Spatial is on</translation>
     </message>
     <message>
-        <location filename="../src/shellwiring.cpp" line="110"/>
+        <location filename="../src/shellwiring.cpp" line="105"/>
         <source>Spatial est désactivé</source>
         <translation>Spatial is off</translation>
     </message>
     <message>
-        <location filename="../src/shellwiring.cpp" line="91"/>
+        <location filename="../src/shellwiring.cpp" line="86"/>
         <source>La disposition est verrouillée</source>
         <translation>The layout is locked</translation>
     </message>
     <message>
-        <location filename="../src/shellwiring.cpp" line="95"/>
+        <location filename="../src/shellwiring.cpp" line="90"/>
         <source>Disposition verrouillée</source>
         <translation>Layout locked</translation>
     </message>
     <message>
-        <location filename="../src/shellwiring.cpp" line="96"/>
+        <location filename="../src/shellwiring.cpp" line="91"/>
         <source>Disposition libérée</source>
         <translation>Layout unlocked</translation>
     </message>
@@ -3883,7 +3883,7 @@
         <translation>Multimedia</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="407"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="390"/>
         <source>Ouvrir la ligne</source>
         <translation>Open the line</translation>
     </message>
@@ -5809,38 +5809,38 @@
 <context>
     <name>WifiNetworks</name>
     <message>
-        <location filename="../src/controls/wifinetworks.cpp" line="434"/>
-        <location filename="../src/controls/wifinetworks.cpp" line="497"/>
+        <location filename="../src/controls/wifinetworks.cpp" line="414"/>
+        <location filename="../src/controls/wifinetworks.cpp" line="476"/>
         <source>Connexion impossible : %1</source>
         <translation>Couldn&apos;t connect: %1</translation>
     </message>
     <message>
-        <location filename="../src/controls/wifinetworks.cpp" line="452"/>
+        <location filename="../src/controls/wifinetworks.cpp" line="432"/>
         <source>Les réseaux d&apos;entreprise (802.1X) ne sont pas encore pris en charge.</source>
         <translation>Enterprise networks (802.1X) are not supported yet.</translation>
     </message>
     <message>
-        <location filename="../src/controls/wifinetworks.cpp" line="468"/>
+        <location filename="../src/controls/wifinetworks.cpp" line="447"/>
         <source>Ce réseau demande un mot de passe.</source>
         <translation>This network requires a password.</translation>
     </message>
     <message>
-        <location filename="../src/controls/wifinetworks.cpp" line="523"/>
+        <location filename="../src/controls/wifinetworks.cpp" line="502"/>
         <source>Connexion à « %1 » impossible : mot de passe incorrect ?</source>
         <translation>Couldn&apos;t connect to “%1”: wrong password?</translation>
     </message>
     <message>
-        <location filename="../src/controls/wifinetworks.cpp" line="525"/>
+        <location filename="../src/controls/wifinetworks.cpp" line="504"/>
         <source>Connexion à « %1 » impossible.</source>
         <translation>Couldn&apos;t connect to “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/controls/wifinetworks.cpp" line="552"/>
+        <location filename="../src/controls/wifinetworks.cpp" line="531"/>
         <source>Déconnexion impossible : %1</source>
         <translation>Couldn&apos;t disconnect: %1</translation>
     </message>
     <message>
-        <location filename="../src/controls/wifinetworks.cpp" line="564"/>
+        <location filename="../src/controls/wifinetworks.cpp" line="543"/>
         <source>Impossible d&apos;oublier ce réseau : %1</source>
         <translation>Couldn&apos;t forget this network: %1</translation>
     </message>
@@ -5848,10 +5848,10 @@
 <context>
     <name>WorkspaceControl</name>
     <message>
-        <location filename="../src/controls/workspacecontrol.cpp" line="113"/>
-        <location filename="../src/controls/workspacecontrol.cpp" line="161"/>
-        <location filename="../src/controls/workspacecontrol.cpp" line="170"/>
-        <location filename="../src/controls/workspacecontrol.cpp" line="188"/>
+        <location filename="../src/controls/workspacecontrol.cpp" line="110"/>
+        <location filename="../src/controls/workspacecontrol.cpp" line="154"/>
+        <location filename="../src/controls/workspacecontrol.cpp" line="163"/>
+        <location filename="../src/controls/workspacecontrol.cpp" line="178"/>
         <source>Espace %1</source>
         <translation>Workspace %1</translation>
     </message>

@@ -257,8 +257,8 @@ Base : `design/nashi-os-multilangues.pdf`, corrigé après la lecture du code.
 - [ ] **D3 · L** Quelques contributeurs ; gouvernance minimale (qui décide, plan de relève).
 - [ ] **D4 · M** Versions datées régulières, notes de version publiques.
 - [~] **D5 [T] · M** Mesurer la mémoire et le démarrage du bureau complet : fait sur le
-      PC principal ([MESURES.md](docs/MESURES.md)). Reste à lancer
-      `tools/measure/measure.sh` après réinstallation, et sur le portable, sur batterie.
+      PC principal, avant et après les corrections ([MESURES.md](docs/MESURES.md)). Reste à
+      lancer `tools/measure/measure.sh` sur le portable, sur batterie.
 - [ ] **D6 [T] · M** Essai sur une troisième machine, puis d'autres (voir B2).
 
 ---

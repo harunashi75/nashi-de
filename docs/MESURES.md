@@ -45,10 +45,31 @@ fenêtre ouverte) :
 
 Un seul essai de chaque : l'ordre de grandeur compte, pas la décimale.
 
+## PC principal, 2026-12-24, après les corrections
+
+La vraie session, réinstallée la veille au soir. Une seule mesure ; les fenêtres
+ouvertes n'ont pas été notées.
+
+| | Avant | Après |
+|---|---:|---:|
+| `nashi-desktop`, au repos | 20 % | **6,9 %** |
+| `kwin_wayland`, au repos | 11 à 15 % | **5,1 %** |
+| `nashi-desktop`, mémoire (PSS) | 129 Mo | 147 Mo |
+| Toute la session | environ 610 Mo | 657 Mo |
+| Machine : noyau, initrd et services | 9,5 s | 9,5 s |
+| Du départ de KWin au lancement du bureau | 0,66 s | 1,29 s |
+| Du départ de KWin au bureau prêt | 1,21 s | 1,46 s |
+
+Le gain au repos est confirmé, et plus grand que dans KWin imbriqué. Le bureau a
+été prêt un quart de seconde plus tard : un seul démarrage de chaque côté, à
+revoir si cela se répète.
+
+`nashi-desktop` se réveille environ 900 à 1000 fois par seconde, répartis entre
+une douzaine de fils (Wayland, rendu, pilote graphique) : aucun ne domine, le
+premier en fait 214.
+
 ## Reste à mesurer
 
-- **La vraie session après les corrections**, une fois Nashi réinstallé. Le gain
-  devrait y être plus grand, l'écran étant plus rapide ; ce n'est pas vérifié.
 - **La batterie**, sur le portable, secteur débranché : le script donne les
   watts. Comparer l'écran au repos (ciel animé) et une fenêtre ouverte.
 - **L'aura** redessine encore tout le fond 10 fois par seconde derrière les

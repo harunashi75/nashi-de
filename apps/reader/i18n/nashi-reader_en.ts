@@ -4,283 +4,217 @@
 <context>
     <name>FilmWindow</name>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="202"/>
+        <location filename="../qml/FilmWindow.qml" line="159"/>
         <source>Reprise à %1</source>
         <translation>Resuming at %1</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="62"/>
-        <source>Piste audio</source>
-        <translation>Audio track</translation>
-    </message>
-    <message>
-        <location filename="../qml/FilmWindow.qml" line="70"/>
-        <source>(par défaut)</source>
-        <translation>(default)</translation>
-    </message>
-    <message>
-        <location filename="../qml/FilmWindow.qml" line="89"/>
-        <source>Sous-titres</source>
-        <translation>Subtitles</translation>
-    </message>
-    <message>
-        <location filename="../qml/FilmWindow.qml" line="101"/>
+        <location filename="../qml/FilmWindow.qml" line="69"/>
         <source>Fichier</source>
         <translation>File</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="102"/>
+        <location filename="../qml/FilmWindow.qml" line="70"/>
         <source>Titre</source>
         <translation>Title</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="103"/>
+        <location filename="../qml/FilmWindow.qml" line="71"/>
         <source>Artiste</source>
         <translation>Artist</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="104"/>
+        <location filename="../qml/FilmWindow.qml" line="72"/>
         <source>Album</source>
         <translation>Album</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="105"/>
+        <location filename="../qml/FilmWindow.qml" line="73"/>
         <source>Genre</source>
         <translation>Genre</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="106"/>
+        <location filename="../qml/FilmWindow.qml" line="74"/>
         <source>Durée</source>
         <translation>Duration</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="108"/>
+        <location filename="../qml/FilmWindow.qml" line="76"/>
         <source>Résolution</source>
         <translation>Resolution</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="110"/>
+        <location filename="../qml/FilmWindow.qml" line="78"/>
         <source>Images/s</source>
         <translation>Frames/s</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="111"/>
+        <location filename="../qml/FilmWindow.qml" line="79"/>
         <source>Format</source>
         <translation>Format</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="112"/>
+        <location filename="../qml/FilmWindow.qml" line="80"/>
         <source>Codec vidéo</source>
         <translation>Video codec</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="113"/>
+        <location filename="../qml/FilmWindow.qml" line="81"/>
         <source>Codec audio</source>
         <translation>Audio codec</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="115"/>
+        <location filename="../qml/FilmWindow.qml" line="83"/>
         <source>Débit audio</source>
         <translation>Audio bitrate</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="115"/>
+        <location filename="../qml/FilmWindow.qml" line="83"/>
         <source>%1 kb/s</source>
         <translation>%1 kb/s</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="155"/>
+        <location filename="../qml/FilmWindow.qml" line="112"/>
         <source>Aucun fichier audio ou vidéo à ouvrir ici.</source>
         <translation>No audio or video files to open here.</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="278"/>
+        <location filename="../qml/FilmWindow.qml" line="235"/>
         <source>Lecture aléatoire</source>
         <translation>Shuffle</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="278"/>
+        <location filename="../qml/FilmWindow.qml" line="235"/>
         <source>Lecture dans l’ordre</source>
         <translation>Play in order</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="283"/>
+        <location filename="../qml/FilmWindow.qml" line="240"/>
         <source>Répétition désactivée</source>
         <translation>Repeat off</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="284"/>
+        <location filename="../qml/FilmWindow.qml" line="241"/>
         <source>Répéter la playlist</source>
         <translation>Repeat playlist</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="284"/>
+        <location filename="../qml/FilmWindow.qml" line="241"/>
         <source>Répéter le média</source>
         <translation>Repeat media</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="344"/>
+        <location filename="../qml/FilmWindow.qml" line="299"/>
         <source>Arrêt</source>
         <translation>Stopped</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="365"/>
+        <location filename="../qml/FilmWindow.qml" line="320"/>
         <source>Volume %1 %</source>
         <translation>Volume %1%</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="371"/>
+        <location filename="../qml/FilmWindow.qml" line="326"/>
         <source>Son coupé</source>
         <translation>Muted</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="371"/>
+        <location filename="../qml/FilmWindow.qml" line="326"/>
         <source>Son rétabli</source>
         <translation>Unmuted</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="376"/>
+        <location filename="../qml/FilmWindow.qml" line="331"/>
         <source>Vitesse %1×</source>
         <translation>Speed %1×</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="389"/>
+        <location filename="../qml/FilmWindow.qml" line="344"/>
         <source>Image ajustée</source>
         <translation>Picture fitted</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="389"/>
+        <location filename="../qml/FilmWindow.qml" line="344"/>
         <source>Image remplie</source>
         <translation>Picture filled</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="389"/>
+        <location filename="../qml/FilmWindow.qml" line="344"/>
         <source>Image étirée</source>
         <translation>Picture stretched</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="398"/>
+        <location filename="../qml/FilmWindow.qml" line="353"/>
         <source>Rotation %1°</source>
         <translation>Rotation %1°</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="405"/>
+        <location filename="../qml/FilmWindow.qml" line="360"/>
         <source>Début de la portion : %1</source>
         <translation>Loop start: %1</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="408"/>
+        <location filename="../qml/FilmWindow.qml" line="363"/>
         <source>La fin doit suivre le début</source>
         <translation>The end must come after the start</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="412"/>
+        <location filename="../qml/FilmWindow.qml" line="367"/>
         <source>Portion répétée : %1 → %2</source>
         <translation>Looping: %1 → %2</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="415"/>
+        <location filename="../qml/FilmWindow.qml" line="370"/>
         <source>Portion effacée</source>
         <translation>Loop cleared</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="429"/>
-        <source>Audio : %1</source>
-        <translation>Audio: %1</translation>
-    </message>
-    <message>
-        <location filename="../qml/FilmWindow.qml" line="434"/>
-        <source>Une seule piste audio</source>
-        <translation>Only one audio track</translation>
-    </message>
-    <message>
-        <location filename="../qml/FilmWindow.qml" line="442"/>
-        <source>Sortie : %1</source>
-        <translation>Output: %1</translation>
-    </message>
-    <message>
-        <location filename="../qml/FilmWindow.qml" line="451"/>
-        <location filename="../qml/FilmWindow.qml" line="459"/>
-        <source>Sous-titres : %1</source>
-        <translation>Subtitles: %1</translation>
-    </message>
-    <message>
-        <location filename="../qml/FilmWindow.qml" line="456"/>
-        <source>Sous-titres illisibles</source>
-        <translation>Unreadable subtitles</translation>
-    </message>
-    <message>
-        <location filename="../qml/FilmWindow.qml" line="463"/>
-        <source>Sous-titres désactivés</source>
-        <translation>Subtitles off</translation>
-    </message>
-    <message>
-        <location filename="../qml/FilmWindow.qml" line="480"/>
-        <source>Décalage des sous-titres : %1 s</source>
-        <translation>Subtitle delay: %1 s</translation>
-    </message>
-    <message>
-        <location filename="../qml/FilmWindow.qml" line="558"/>
+        <location filename="../qml/FilmWindow.qml" line="430"/>
         <source>%1 — Lecteur</source>
         <translation>%1 — Reader</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="558"/>
+        <location filename="../qml/FilmWindow.qml" line="430"/>
         <source>Lecteur</source>
         <translation>Reader</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="600"/>
+        <location filename="../qml/FilmWindow.qml" line="476"/>
         <source>Impossible de lire ce fichier.</source>
         <translation>Could not play this file.</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="658"/>
+        <location filename="../qml/FilmWindow.qml" line="534"/>
         <source>Lecture</source>
         <translation>Playback</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="664"/>
+        <location filename="../qml/FilmWindow.qml" line="540"/>
         <source>Position</source>
         <translation>Position</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="672"/>
+        <location filename="../qml/FilmWindow.qml" line="548"/>
         <source>saut</source>
         <translation>skip</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="673"/>
+        <location filename="../qml/FilmWindow.qml" line="549"/>
         <source>encore %1</source>
         <translation>%1 left</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="675"/>
+        <location filename="../qml/FilmWindow.qml" line="551"/>
         <source>− 10 s</source>
         <translation>− 10 s</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="676"/>
+        <location filename="../qml/FilmWindow.qml" line="552"/>
         <source>+ 10 s</source>
         <translation>+ 10 s</translation>
     </message>
     <message>
-        <location filename="../qml/FilmWindow.qml" line="723"/>
-        <source>Ouvrir une adresse réseau</source>
-        <translation>Open a Network Address</translation>
-    </message>
-    <message>
-        <location filename="../qml/FilmWindow.qml" line="739"/>
-        <source>https://… ou rtsp://… (flux, radio, vidéo)</source>
-        <translation>https://… or rtsp://… (stream, radio, video)</translation>
-    </message>
-    <message>
-        <location filename="../qml/FilmWindow.qml" line="740"/>
-        <source>Adresse du média</source>
-        <translation>Media address</translation>
-    </message>
-    <message>
-        <location filename="../qml/FilmWindow.qml" line="809"/>
+        <location filename="../qml/FilmWindow.qml" line="617"/>
         <source>Menu du Lecteur</source>
         <translation>Reader menu</translation>
     </message>
@@ -389,6 +323,24 @@
         <location filename="../qml/Main.qml" line="70"/>
         <source>Le Lecteur ne sait pas ouvrir ça.</source>
         <translation>The Reader can’t open that.</translation>
+    </message>
+</context>
+<context>
+    <name>MediaAddressDialog</name>
+    <message>
+        <location filename="../qml/MediaAddressDialog.qml" line="11"/>
+        <source>Ouvrir une adresse réseau</source>
+        <translation>Open a Network Address</translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaAddressDialog.qml" line="27"/>
+        <source>https://… ou rtsp://… (flux, radio, vidéo)</source>
+        <translation>https://… or rtsp://… (stream, radio, video)</translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaAddressDialog.qml" line="28"/>
+        <source>Adresse du média</source>
+        <translation>Media address</translation>
     </message>
 </context>
 <context>
@@ -851,6 +803,60 @@ Drop files here or add some.</translation>
         <location filename="../qml/MediaTopBar.qml" line="52"/>
         <source>Quitter le plein écran (Échap)</source>
         <translation>Exit full screen (Esc)</translation>
+    </message>
+</context>
+<context>
+    <name>MediaTracks</name>
+    <message>
+        <location filename="../qml/MediaTracks.qml" line="20"/>
+        <source>Piste audio</source>
+        <translation>Audio track</translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaTracks.qml" line="28"/>
+        <source>(par défaut)</source>
+        <translation>(default)</translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaTracks.qml" line="50"/>
+        <source>Sous-titres</source>
+        <translation>Subtitles</translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaTracks.qml" line="70"/>
+        <source>Audio : %1</source>
+        <translation>Audio: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaTracks.qml" line="75"/>
+        <source>Une seule piste audio</source>
+        <translation>Only one audio track</translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaTracks.qml" line="83"/>
+        <source>Sortie : %1</source>
+        <translation>Output: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaTracks.qml" line="92"/>
+        <location filename="../qml/MediaTracks.qml" line="100"/>
+        <source>Sous-titres : %1</source>
+        <translation>Subtitles: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaTracks.qml" line="97"/>
+        <source>Sous-titres illisibles</source>
+        <translation>Unreadable subtitles</translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaTracks.qml" line="104"/>
+        <source>Sous-titres désactivés</source>
+        <translation>Subtitles off</translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaTracks.qml" line="121"/>
+        <source>Décalage des sous-titres : %1 s</source>
+        <translation>Subtitle delay: %1 s</translation>
     </message>
 </context>
 <context>

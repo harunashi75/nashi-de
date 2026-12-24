@@ -16,6 +16,8 @@ NWindow {
     id: window
 
     required property var initialMedia
+    // Pistes audio et sous-titres, pour les commandes et le panneau
+    readonly property alias tracks: tracks
     // La liste de lecture, à partir de ce qui joue
     readonly property var openItems: hasMedia
         ? Array.from(playlist).slice(current).concat(Array.from(playlist).slice(0, current)) : []
@@ -49,48 +51,14 @@ NWindow {
     readonly property string repeatMode: settings.repeatMode
     property var played: []
     readonly property real speed: player.playbackRate
+    readonly property real volume: settings.volume
+    readonly property int duration: player.duration
     property string fitMode: "fit"
     property int videoRotation: 0
     property real loopA: -1
     property real loopB: -1
 
-    // Pistes audio
-    readonly property var audioList: {
-        const tracks = player.audioTracks
-        const names = []
-        for (let i = 0; i < tracks.length; ++i)
-            names.push(trackLabel(tracks[i], i, qsTr("Piste audio")))
-        return names
-    }
-    // Piste choisie ici : le lecteur ne signale pas toujours le changement
-    property int chosenAudio: -1
-    readonly property int activeAudio: chosenAudio >= 0 ? chosenAudio : Math.max(0, player.activeAudioTrack)
-    readonly property var audioDevices: devices.audioOutputs.map(device => ({
-        id: device.description,
-        description: device.description + (device.isDefault ? " " + qsTr("(par défaut)") : "")
-    }))
-    readonly property string audioDeviceId: {
-        if (settings.audioDevice !== "" && devices.audioOutputs.some(d => d.description === settings.audioDevice))
-            return settings.audioDevice
-        const found = devices.audioOutputs.find(d => d.isDefault)
-        return found ? found.description : ""
-    }
-
-    // Sous-titres : « off », « embedded » (dans le fichier) ou « external »
-    property string subtitleKind: "off"
-    property int subtitleIndex: 0
-    property var externalSubtitles: []
-    property int subtitleDelay: 0
     property alias subtitleScale: settings.subtitleScale
-    readonly property var embeddedSubtitles: {
-        const tracks = player.subtitleTracks
-        const names = []
-        for (let i = 0; i < tracks.length; ++i)
-            names.push(trackLabel(tracks[i], i, qsTr("Sous-titres")))
-        return names
-    }
-    readonly property string subtitleText: subs.loaded && subtitleKind === "external"
-        ? subs.textAt(player.position - subtitleDelay) : ""
 
     readonly property var mediaInfo: {
         if (!hasMedia)
@@ -116,17 +84,6 @@ NWindow {
         return rows
     }
 
-    function trackLabel(meta, index, fallback) {
-        const language = folders.languageName(meta.value(MediaMetaData.Language) || 0)
-        const title = meta.stringValue(MediaMetaData.Title)
-        const parts = []
-        if (language !== "")
-            parts.push(language.charAt(0).toUpperCase() + language.slice(1))
-        if (title !== "" && title.toLowerCase() !== language.toLowerCase())
-            parts.push(title)
-        return (index + 1) + ". " + (parts.length > 0 ? parts.join(" — ") : fallback)
-    }
-
     function itemTitle(url) {
         return folders.baseName(url)
     }
@@ -145,7 +102,7 @@ NWindow {
         const subtitleFiles = urls.filter(url => folders.isSubtitle(url))
         if (subtitleFiles.length > 0) {
             for (const file of subtitleFiles)
-                addSubtitleFile(file)
+                tracks.addSubtitleFile(file)
             urls = urls.filter(url => !folders.isSubtitle(url))
             if (urls.length === 0)
                 return
@@ -220,15 +177,15 @@ NWindow {
         current = (index + playlist.length) % playlist.length
         if (shuffle && !played.includes(current))
             played.push(current)
-        chosenAudio = -1
+        tracks.chosenAudio = -1
         player.stop()
         // Rouvrir le même fichier le relit depuis le début
         player.source = ""
         resumeAt = Positions.time(source)
         player.source = source
         clearLoop()
-        subtitleDelay = 0
-        loadSubtitlesFor(source)
+        tracks.subtitleDelay = 0
+        tracks.loadSubtitlesFor(source)
         player.play()
         wake()
     }
@@ -289,9 +246,7 @@ NWindow {
         resumeAt = 0
         player.stop()
         player.source = ""
-        subs.clear()
-        externalSubtitles = []
-        subtitleKind = "off"
+        tracks.forget()
         current = -1
         playlist = []
         played = []
@@ -421,89 +376,6 @@ NWindow {
         loopB = -1
     }
 
-    // ---- Pistes ----
-
-    function selectAudio(index) {
-        chosenAudio = index
-        player.activeAudioTrack = index
-        osd(qsTr("Audio : %1").arg(audioList[index] ?? ""))
-    }
-
-    function cycleAudio() {
-        if (audioList.length < 2) {
-            osd(qsTr("Une seule piste audio"))
-            return
-        }
-        selectAudio((activeAudio + 1) % audioList.length)
-    }
-
-    function selectAudioDevice(id) {
-        settings.audioDevice = id
-        osd(qsTr("Sortie : %1").arg(id))
-    }
-
-    function selectSubtitle(kind, index) {
-        subtitleKind = kind
-        subtitleIndex = index
-        if (kind === "embedded") {
-            subs.clear()
-            player.activeSubtitleTrack = index
-            osd(qsTr("Sous-titres : %1").arg(embeddedSubtitles[index]))
-        } else if (kind === "external") {
-            player.activeSubtitleTrack = -1
-            if (!subs.load(externalSubtitles[index].url)) {
-                subtitleKind = "off"
-                osd(qsTr("Sous-titres illisibles"))
-                return
-            }
-            osd(qsTr("Sous-titres : %1").arg(externalSubtitles[index].name))
-        } else {
-            player.activeSubtitleTrack = -1
-            subs.clear()
-            osd(qsTr("Sous-titres désactivés"))
-        }
-    }
-
-    function cycleSubtitles() {
-        const all = [{ kind: "off", index: 0 }]
-        for (let i = 0; i < embeddedSubtitles.length; ++i)
-            all.push({ kind: "embedded", index: i })
-        for (let i = 0; i < externalSubtitles.length; ++i)
-            all.push({ kind: "external", index: i })
-        const at = all.findIndex(entry => entry.kind === subtitleKind && entry.index === subtitleIndex)
-        const next = all[(at + 1) % all.length]
-        selectSubtitle(next.kind, next.index)
-    }
-
-    function shiftSubtitles(delta) {
-        subtitleDelay = delta === 0 ? 0 : subtitleDelay + delta
-        osd(qsTr("Décalage des sous-titres : %1 s").arg((subtitleDelay / 1000).toFixed(1)))
-    }
-
-    function addSubtitleFile(file) {
-        const list = externalSubtitles.slice()
-        let index = list.findIndex(entry => entry.url.toString() === file.toString())
-        if (index < 0) {
-            list.push({ name: folders.name(file), url: file })
-            index = list.length - 1
-            externalSubtitles = list
-        }
-        selectSubtitle("external", index)
-    }
-
-    // Sous-titres rangés à côté du média : le premier est affiché
-    function loadSubtitlesFor(url) {
-        subs.clear()
-        player.activeSubtitleTrack = -1
-        subtitleKind = "off"
-        subtitleIndex = 0
-        externalSubtitles = Array.from(folders.subtitlesFor(url))
-        if (externalSubtitles.length > 0) {
-            const french = externalSubtitles.findIndex(entry => /(^|[^a-z])(fr|fre|fra|french|fran)/i.test(entry.name))
-            selectSubtitle("external", Math.max(0, french))
-        }
-    }
-
     function toggleFullScreen() {
         if (fullScreen)
             showNormal()
@@ -583,9 +455,14 @@ NWindow {
 
     MediaFolder { id: folders }
 
-    SubtitleFile { id: subs }
+    MediaTracks {
+        id: tracks
 
-    MediaDevices { id: devices }
+        mediaPlayer: player
+        mediaFolder: folders
+        playerSettings: settings
+        onSaid: text => window.osd(text)
+    }
 
     MediaPlayer {
         id: player
@@ -594,8 +471,7 @@ NWindow {
         audioOutput: AudioOutput {
             volume: settings.volume
             muted: settings.muted
-            device: devices.audioOutputs.find(d => d.description === window.audioDeviceId)
-                ?? devices.defaultAudioOutput
+            device: tracks.output
         }
         onErrorOccurred: (error, errorString) => window.notice = qsTr("Impossible de lire ce fichier.")
             + (errorString !== "" ? "\n" + errorString : "")
@@ -648,7 +524,7 @@ NWindow {
         }
         onQuitRequested: window.close()
         onFullscreenToggleRequested: window.toggleFullScreen()
-        onSubtitlesCycleRequested: window.cycleSubtitles()
+        onSubtitlesCycleRequested: tracks.cycleSubtitles()
     }
 
     // Le contrôle éphémère du bureau (« lecture ») : la position dans le film,
@@ -709,95 +585,27 @@ NWindow {
         height: Math.min(500, window.height - 40)
         onChosen: file => {
             if (subtitles)
-                window.addSubtitleFile(file)
+                tracks.addSubtitleFile(file)
             else
                 window.open([file])
         }
     }
 
-    NDialog {
+    MediaAddressDialog {
         id: addressDialog
 
         anchors.centerIn: Overlay.overlay
         width: Math.min(520, window.width - 40)
-        title: qsTr("Ouvrir une adresse réseau")
-        modal: true
-        standardButtons: Dialog.Open | Dialog.Cancel
-        onOpened: {
-            address.text = ""
-            address.forceActiveFocus()
-        }
-        onAccepted: {
-            const text = address.text.trim()
-            if (text !== "")
-                window.open([text.startsWith("/") ? "file://" + text : text])
-        }
-
-        contentItem: NTextField {
-            id: address
-
-            placeholderText: qsTr("https://… ou rtsp://… (flux, radio, vidéo)")
-            Accessible.name: qsTr("Adresse du média")
-            onAccepted: addressDialog.accept()
-        }
+        onChosen: address => window.open([address])
     }
 
     readonly property bool dialogOpen: fileDialog.visible || addressDialog.visible
 
-    component Key: Shortcut {
-        enabled: !window.dialogOpen && !menu.visible && !window.typing
-    }
-
-    Shortcut { sequences: [StandardKey.Open]; enabled: !window.dialogOpen; onActivated: window.openDialog() }
-    Shortcut { sequence: "Ctrl+U"; enabled: !window.dialogOpen; onActivated: window.openAddressDialog() }
-    Shortcut { sequences: [StandardKey.Quit, StandardKey.Close]; onActivated: window.close() }
-    Key { sequence: "Space"; onActivated: window.togglePlay() }
-    Key { sequence: "S"; onActivated: window.stopPlayback() }
-    Key { sequence: "Left"; onActivated: window.jump(-5000) }
-    Key { sequence: "Right"; onActivated: window.jump(5000) }
-    Key { sequence: "Shift+Left"; onActivated: window.jump(-1000) }
-    Key { sequence: "Shift+Right"; onActivated: window.jump(1000) }
-    Key { sequence: "Ctrl+Left"; onActivated: window.jump(-30000) }
-    Key { sequence: "Ctrl+Right"; onActivated: window.jump(30000) }
-    Key { sequence: "Up"; onActivated: window.setVolume(settings.volume + 0.05) }
-    Key { sequence: "Down"; onActivated: window.setVolume(settings.volume - 0.05) }
-    Key { sequence: "M"; onActivated: window.toggleMute() }
-    Key { sequence: "N"; onActivated: window.skip(1) }
-    Key { sequence: "P"; onActivated: window.skip(-1) }
-    Key { sequence: "]"; onActivated: window.stepSpeed(1) }
-    Key { sequence: "["; onActivated: window.stepSpeed(-1) }
-    Key { sequence: "="; onActivated: window.setSpeed(1) }
-    Key { sequence: "V"; onActivated: window.cycleSubtitles() }
-    Key { sequence: "B"; onActivated: window.cycleAudio() }
-    Key { sequence: "G"; onActivated: window.shiftSubtitles(-100) }
-    Key { sequence: "H"; onActivated: window.shiftSubtitles(100) }
-    Key { sequence: "A"; onActivated: window.cycleFit() }
-    Key { sequence: "L"; onActivated: window.cycleLoop() }
-    Key { sequence: "R"; onActivated: window.cycleRepeat() }
-    Key { sequence: "Ctrl+R"; onActivated: window.setRotation((window.videoRotation + 90) % 360) }
-    Key { sequence: "Ctrl+L"; onActivated: window.togglePanel("playlist") }
-    Key { sequence: "I"; onActivated: window.togglePanel("video") }
-    Key { sequences: ["F", "F11"]; onActivated: window.toggleFullScreen() }
-    Key {
-        sequence: "Escape"
-        enabled: !window.dialogOpen && !menu.visible && (window.fullScreen || window.panelOpen)
-        onActivated: {
-            if (window.panelOpen)
-                window.panelOpen = false
-            else
-                window.showNormal()
-        }
-    }
-    // Chiffres : saut à 0 %, 10 % … 90 % de la durée
-    Instantiator {
-        model: 10
-
-        delegate: Key {
-            required property int index
-
-            sequence: String(index)
-            onActivated: window.seekTo(player.duration * index / 10)
-        }
+    MediaKeys {
+        host: window
+        dialogOpen: window.dialogOpen
+        menuOpen: menu.visible
+        typing: window.typing
     }
 
     headerItems: [
@@ -817,7 +625,6 @@ NWindow {
 
         host: window
     }
-
 
     // Écran, sombre dans les deux thèmes
     Rectangle {
@@ -923,7 +730,7 @@ NWindow {
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.Wrap
             textFormat: Text.StyledText
-            text: window.subtitleText
+            text: tracks.subtitleText
             color: "#ffffff"
             style: Text.Outline
             styleColor: "#000000"
@@ -988,7 +795,6 @@ NWindow {
                 GradientStop { position: 1; color: "#88000000" }
             }
         }
-
 
         // Panneau latéral, au-dessus des commandes
         Loader {

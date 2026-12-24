@@ -30,6 +30,9 @@ qt_add_qml_module(nashi-reader
         qml/MediaMenu.qml
         qml/MediaOpenDialog.qml
         qml/MediaPanel.qml
+        qml/MediaTracks.qml
+        qml/MediaKeys.qml
+        qml/MediaAddressDialog.qml
         qml/MediaTopBar.qml
         qml/MediaWelcome.qml
 )

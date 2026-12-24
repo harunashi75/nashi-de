@@ -335,32 +335,32 @@ Rectangle {
 
                     Section { text: qsTr("Piste audio (B)") }
                     Hint {
-                        visible: panel.host.audioList.length === 0
+                        visible: panel.host.tracks.audioList.length === 0
                         text: panel.host.hasMedia ? qsTr("Ce média n’a qu’une seule piste audio.") : qsTr("Aucun média.")
                     }
                     Repeater {
-                        model: panel.host.audioList
+                        model: panel.host.tracks.audioList
 
                         delegate: Choice {
                             required property string modelData
                             required property int index
 
                             text: modelData
-                            on: panel.host.activeAudio === index
-                            onClicked: panel.host.selectAudio(index)
+                            on: panel.host.tracks.activeAudio === index
+                            onClicked: panel.host.tracks.selectAudio(index)
                         }
                     }
 
                     Section { text: qsTr("Sortie audio") }
                     Repeater {
-                        model: panel.host.audioDevices
+                        model: panel.host.tracks.audioDevices
 
                         delegate: Choice {
                             required property var modelData
 
                             text: modelData.description
-                            on: panel.host.audioDeviceId === modelData.id
-                            onClicked: panel.host.selectAudioDevice(modelData.id)
+                            on: panel.host.tracks.audioDeviceId === modelData.id
+                            onClicked: panel.host.tracks.selectAudioDevice(modelData.id)
                         }
                     }
                 }
@@ -385,31 +385,31 @@ Rectangle {
                     Section { text: qsTr("Sous-titres (V)") }
                     Choice {
                         text: qsTr("Désactivés")
-                        on: panel.host.subtitleKind === "off"
-                        onClicked: panel.host.selectSubtitle("off", 0)
+                        on: panel.host.tracks.subtitleKind === "off"
+                        onClicked: panel.host.tracks.selectSubtitle("off", 0)
                     }
                     Repeater {
-                        model: panel.host.embeddedSubtitles
+                        model: panel.host.tracks.embeddedSubtitles
 
                         delegate: Choice {
                             required property string modelData
                             required property int index
 
                             text: modelData
-                            on: panel.host.subtitleKind === "embedded" && panel.host.subtitleIndex === index
-                            onClicked: panel.host.selectSubtitle("embedded", index)
+                            on: panel.host.tracks.subtitleKind === "embedded" && panel.host.tracks.subtitleIndex === index
+                            onClicked: panel.host.tracks.selectSubtitle("embedded", index)
                         }
                     }
                     Repeater {
-                        model: panel.host.externalSubtitles
+                        model: panel.host.tracks.externalSubtitles
 
                         delegate: Choice {
                             required property var modelData
                             required property int index
 
                             text: modelData.name
-                            on: panel.host.subtitleKind === "external" && panel.host.subtitleIndex === index
-                            onClicked: panel.host.selectSubtitle("external", index)
+                            on: panel.host.tracks.subtitleKind === "external" && panel.host.tracks.subtitleIndex === index
+                            onClicked: panel.host.tracks.selectSubtitle("external", index)
                         }
                     }
                     Chip {
@@ -427,12 +427,12 @@ Rectangle {
                             glyph: "previous"
                             glyphSize: 16
                             label: qsTr("Plus tôt de 100 ms (G)")
-                            onClicked: panel.host.shiftSubtitles(-100)
+                            onClicked: panel.host.tracks.shiftSubtitles(-100)
                         }
                         Text {
                             Layout.fillWidth: true
                             horizontalAlignment: Text.AlignHCenter
-                            text: (panel.host.subtitleDelay > 0 ? "+" : "") + (panel.host.subtitleDelay / 1000).toFixed(1) + " s"
+                            text: (panel.host.tracks.subtitleDelay > 0 ? "+" : "") + (panel.host.tracks.subtitleDelay / 1000).toFixed(1) + " s"
                             color: panel.inkText
                             font.pixelSize: Theme.fontBody
                             font.features: ({ "tnum": 1 })
@@ -441,11 +441,11 @@ Rectangle {
                             glyph: "next"
                             glyphSize: 16
                             label: qsTr("Plus tard de 100 ms (H)")
-                            onClicked: panel.host.shiftSubtitles(100)
+                            onClicked: panel.host.tracks.shiftSubtitles(100)
                         }
                         Chip {
                             text: "0"
-                            onClicked: panel.host.shiftSubtitles(0)
+                            onClicked: panel.host.tracks.shiftSubtitles(0)
                         }
                     }
 

@@ -195,15 +195,15 @@ Column {
             onClicked: controls.host.skip(1)
         }
         Word {
-            visible: controls.host.embeddedSubtitles.length + controls.host.externalSubtitles.length > 0
-            on: controls.host.subtitleKind !== "off"
+            visible: controls.host.tracks.embeddedSubtitles.length + controls.host.tracks.externalSubtitles.length > 0
+            on: controls.host.tracks.subtitleKind !== "off"
             text: qsTr("sous-titres")
-            onClicked: controls.host.cycleSubtitles()
+            onClicked: controls.host.tracks.cycleSubtitles()
         }
         Word {
-            visible: controls.host.audioList.length > 1
+            visible: controls.host.tracks.audioList.length > 1
             text: qsTr("langue")
-            onClicked: controls.host.cycleAudio()
+            onClicked: controls.host.tracks.cycleAudio()
         }
         Word {
             on: controls.playerSettings.muted

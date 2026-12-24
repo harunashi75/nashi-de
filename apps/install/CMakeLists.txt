@@ -17,6 +17,14 @@ qt_add_qml_module(nashi-install
         qml/Main.qml
         qml/ChoiceList.qml
         qml/HoldButton.qml
+        qml/InstallChoices.qml
+        qml/PlaceChoice.qml
+        qml/KeyboardPage.qml
+        qml/DiskPage.qml
+        qml/MoreChoicesPage.qml
+        qml/AccountPage.qml
+        qml/SummaryPage.qml
+        qml/ProgressPage.qml
 )
 
 qt_add_resources(nashi-install "nashi_install_icon"

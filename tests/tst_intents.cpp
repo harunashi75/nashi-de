@@ -525,6 +525,10 @@ private slots:
         QTest::newRow("mon dossier dans le terminal") << u"ouvre mon dossier downloads dans le terminal"_s << u"terminal.open:downloads"_s;
         QTest::newRow("dossier nommé") << u"Ouvre le dossier nashi_os dans le terminal"_s << u"terminal.open:nashi_os"_s;
         QTest::newRow("terminal dans") << u"ouvre le terminal dans documents"_s << u"terminal.open:documents"_s;
+        // Les deux langues mélangées, comme on les tape
+        QTest::newRow("in au lieu de dans") << u"ouvre nashi_os in terminal"_s << u"terminal.open:nashi_os"_s;
+        QTest::newRow("dans au lieu de in") << u"open nashi_os dans le terminal"_s << u"terminal.open:nashi_os"_s;
+        QTest::newRow("terminal in") << u"ouvre terminal in nashi_os"_s << u"terminal.open:nashi_os"_s;
         QTest::newRow("ouvre-moi") << u"ouvre-moi discord"_s << u"app.open:discord"_s;
         QTest::newRow("lance-moi") << u"lance-moi le terminal"_s << u"app.open:terminal"_s;
         QTest::newRow("via steam") << u"lance neverwinter via steam"_s << u"app.open:neverwinter"_s;

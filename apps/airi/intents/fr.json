@@ -672,12 +672,12 @@
   },
   {
    "kind": "terminal.open",
-   "pattern": "{open} +(?:{the} +)?(?:dossier +|repertoire +)?(?P<value>.+?) +(?:dans|avec|sous) +(?:(?:le|mon|un|nashi) +)?(?:terminal|console|shell)",
+   "pattern": "{open} +(?:{the} +)?(?:dossier +|repertoire +)?(?P<value>.+?) +(?:dans|in|avec|sous) +(?:(?:le|mon|un|the|nashi) +)?(?:terminal|console|shell)",
    "raw": true
   },
   {
    "kind": "terminal.open",
-   "pattern": "{open} +(?:le +|un +|nashi +)?(?:terminal|console|shell) +(?:dans|sur|a|au) +(?:{the} +)?(?:dossier +|repertoire +)?(?P<value>.+)",
+   "pattern": "{open} +(?:le +|un +|nashi +)?(?:terminal|console|shell) +(?:dans|in|sur|a|au) +(?:{the} +)?(?:dossier +|repertoire +)?(?P<value>.+)",
    "raw": true
   },
   {

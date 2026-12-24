@@ -607,12 +607,12 @@
   },
   {
    "kind": "terminal.open",
-   "pattern": "{enopen} +(?:(?:the|my) +)?(?:folder +|directory +)?(?P<value>.+?) +(?:in|with) +(?:(?:the|a|nashi) +)?(?:terminal|console|shell)",
+   "pattern": "{enopen} +(?:(?:the|my) +)?(?:folder +|directory +)?(?P<value>.+?) +(?:in|with|dans) +(?:(?:the|a|le|un|nashi) +)?(?:terminal|console|shell)",
    "raw": true
   },
   {
    "kind": "terminal.open",
-   "pattern": "{enopen} +(?:(?:the|a|nashi) +)?(?:terminal|console|shell) +(?:in|at|on) +(?:(?:the|my) +)?(?:folder +|directory +)?(?P<value>.+)",
+   "pattern": "{enopen} +(?:(?:the|a|nashi) +)?(?:terminal|console|shell) +(?:in|at|on|dans) +(?:(?:the|my) +)?(?:folder +|directory +)?(?P<value>.+)",
    "raw": true
   },
   {

@@ -34,7 +34,7 @@
 <context>
     <name>Store</name>
     <message numerus="yes">
-        <location filename="../store.cpp" line="814"/>
+        <location filename="../storeaur.cpp" line="319"/>
         <source>%n vote(s)</source>
         <translation>
             <numerusform>%n vote</numerusform>

@@ -452,73 +452,73 @@
 <context>
     <name>Store</name>
     <message>
-        <location filename="../store.cpp" line="51"/>
+        <location filename="../storelists.cpp" line="41"/>
         <source>Jouer</source>
         <translation>Play</translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="53"/>
+        <location filename="../storelists.cpp" line="43"/>
         <source>Travailler</source>
         <translation>Work</translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="55"/>
+        <location filename="../storelists.cpp" line="45"/>
         <source>Créer</source>
         <translation>Create</translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="57"/>
+        <location filename="../storelists.cpp" line="47"/>
         <source>Programmer</source>
         <translation>Code</translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="119"/>
+        <location filename="../storeaur.cpp" line="57"/>
         <source>binaire, impossible à montrer</source>
         <translation>binary, cannot be shown</translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="121"/>
+        <location filename="../storeaur.cpp" line="59"/>
         <source>nouveau fichier</source>
         <translation>new file</translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="122"/>
+        <location filename="../storeaur.cpp" line="60"/>
         <source>fichier retiré</source>
         <translation>file removed</translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="783"/>
-        <location filename="../store.cpp" line="804"/>
+        <location filename="../storeaur.cpp" line="309"/>
+        <location filename="../storelists.cpp" line="376"/>
         <source>tout le système</source>
         <translation>the whole system</translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="784"/>
+        <location filename="../storelists.cpp" line="377"/>
         <source>paquet d’Arch, pas de bac à sable</source>
         <translation>Arch package, no sandbox</translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="805"/>
+        <location filename="../storeaur.cpp" line="310"/>
         <source>paquet de l’AUR, pas de bac à sable</source>
         <translation>AUR package, no sandbox</translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="807"/>
+        <location filename="../storeaur.cpp" line="312"/>
         <source>Vient de l’AUR : écrit par la communauté, pas vérifié par Arch.</source>
         <translation>From the AUR: written by the community, not checked by Arch.</translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="810"/>
+        <location filename="../storeaur.cpp" line="315"/>
         <source>plus personne ne s’en occupe</source>
         <translation>nobody looks after it any more</translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="812"/>
+        <location filename="../storeaur.cpp" line="317"/>
         <source>signalé périmé</source>
         <translation>flagged out of date</translation>
     </message>
     <message numerus="yes">
-        <location filename="../store.cpp" line="814"/>
+        <location filename="../storeaur.cpp" line="319"/>
         <source>%n vote(s)</source>
         <translation>
             <numerusform>%n vote</numerusform>
@@ -526,7 +526,7 @@
         </translation>
     </message>
     <message>
-        <location filename="../store.cpp" line="820"/>
+        <location filename="../storeaur.cpp" line="325"/>
         <source>La recette n’a pas pu être lue.</source>
         <translation>The recipe couldn’t be read.</translation>
     </message>

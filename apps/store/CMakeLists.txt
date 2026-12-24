@@ -14,6 +14,7 @@ add_library(nashi-store-core STATIC
     pacmanbackend.h pacmanbackend.cpp
     recipe.h recipe.cpp
     store.h store.cpp
+    storeaur.cpp storelists.cpp storesources.h
 )
 target_include_directories(nashi-store-core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} PRIVATE ${PROJECT_SOURCE_DIR}/src)
 target_link_libraries(nashi-store-core PUBLIC

@@ -120,16 +120,12 @@ NWindow {
         return null
     }
     readonly property var results: {
-        const query = normalize(search.text)
+        const query = TextFold.fold(search.text.trim())
         return groups.map(group => ({
             title: group.title,
             pages: group.pages.filter(entry =>
-                normalize([entry.title, entry.summary, group.title].join(" ")).includes(query))
+                TextFold.fold([entry.title, entry.summary, group.title].join(" ")).includes(query))
         })).filter(group => group.pages.length > 0)
-    }
-
-    function normalize(value) {
-        return value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     }
 
     function navigate(id) {

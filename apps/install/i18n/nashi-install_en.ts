@@ -82,7 +82,7 @@
 <context>
     <name>ChoiceList</name>
     <message>
-        <location filename="../qml/ChoiceList.qml" line="124"/>
+        <location filename="../qml/ChoiceList.qml" line="120"/>
         <source>Aucun résultat</source>
         <translation>No results</translation>
     </message>

@@ -906,22 +906,22 @@
 <context>
     <name>BluetoothControl</name>
     <message>
-        <location filename="../../../src/controls/bluetoothcontrol.cpp" line="401"/>
+        <location filename="../../../src/controls/bluetoothcontrol.cpp" line="327"/>
         <source>La connexion a échoué : %1</source>
         <translation>Connection failed: %1</translation>
     </message>
     <message>
-        <location filename="../../../src/controls/bluetoothcontrol.cpp" line="402"/>
+        <location filename="../../../src/controls/bluetoothcontrol.cpp" line="328"/>
         <source>La déconnexion a échoué : %1</source>
         <translation>Disconnection failed: %1</translation>
     </message>
     <message>
-        <location filename="../../../src/controls/bluetoothcontrol.cpp" line="488"/>
+        <location filename="../../../src/controls/bluetoothcontrol.cpp" line="400"/>
         <source>Cet appareil Bluetooth est indisponible.</source>
         <translation>This Bluetooth device is unavailable.</translation>
     </message>
     <message>
-        <location filename="../../../src/controls/bluetoothcontrol.cpp" line="504"/>
+        <location filename="../../../src/controls/bluetoothcontrol.cpp" line="416"/>
         <source>L’appairage a échoué (%1).</source>
         <translation>Pairing failed (%1).</translation>
     </message>
@@ -2456,28 +2456,28 @@
         <translation>Version, system information</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="187"/>
+        <location filename="../qml/Main.qml" line="183"/>
         <source>Rechercher un réglage</source>
         <translation>Search a setting</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="223"/>
+        <location filename="../qml/Main.qml" line="219"/>
         <source>Rien ne correspond à « %1 ».</source>
         <translation>Nothing matches “%1”.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="224"/>
+        <location filename="../qml/Main.qml" line="220"/>
         <source>Entrée ouvre le premier ; Échap remet tout.</source>
         <translation>Enter opens the first; Escape shows everything again.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="225"/>
+        <location filename="../qml/Main.qml" line="221"/>
         <source>Tape pour chercher. Nashi DE %1.</source>
         <translation>Type to search. Nashi DE %1.</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="13"/>
-        <location filename="../qml/Main.qml" line="222"/>
+        <location filename="../qml/Main.qml" line="218"/>
         <source>Réglages</source>
         <translation>Settings</translation>
     </message>
@@ -3159,7 +3159,7 @@
 <context>
     <name>PowerControl</name>
     <message>
-        <location filename="../../../src/controls/powercontrol.cpp" line="367"/>
+        <location filename="../../../src/controls/powercontrol.cpp" line="323"/>
         <source>La session reste ouverte. La fermeture des applications a été annulée ou n’a pas abouti.</source>
         <translation>The session stays open. Closing the applications was canceled or didn&apos;t finish.</translation>
     </message>
@@ -4800,38 +4800,38 @@ Sent by Nashi Settings</translation>
 <context>
     <name>WifiNetworks</name>
     <message>
-        <location filename="../../../src/controls/wifinetworks.cpp" line="434"/>
-        <location filename="../../../src/controls/wifinetworks.cpp" line="497"/>
+        <location filename="../../../src/controls/wifinetworks.cpp" line="414"/>
+        <location filename="../../../src/controls/wifinetworks.cpp" line="476"/>
         <source>Connexion impossible : %1</source>
         <translation>Couldn&apos;t connect: %1</translation>
     </message>
     <message>
-        <location filename="../../../src/controls/wifinetworks.cpp" line="452"/>
+        <location filename="../../../src/controls/wifinetworks.cpp" line="432"/>
         <source>Les réseaux d&apos;entreprise (802.1X) ne sont pas encore pris en charge.</source>
         <translation>Enterprise networks (802.1X) are not supported yet.</translation>
     </message>
     <message>
-        <location filename="../../../src/controls/wifinetworks.cpp" line="468"/>
+        <location filename="../../../src/controls/wifinetworks.cpp" line="447"/>
         <source>Ce réseau demande un mot de passe.</source>
         <translation>This network requires a password.</translation>
     </message>
     <message>
-        <location filename="../../../src/controls/wifinetworks.cpp" line="523"/>
+        <location filename="../../../src/controls/wifinetworks.cpp" line="502"/>
         <source>Connexion à « %1 » impossible : mot de passe incorrect ?</source>
         <translation>Couldn&apos;t connect to “%1”: wrong password?</translation>
     </message>
     <message>
-        <location filename="../../../src/controls/wifinetworks.cpp" line="525"/>
+        <location filename="../../../src/controls/wifinetworks.cpp" line="504"/>
         <source>Connexion à « %1 » impossible.</source>
         <translation>Couldn&apos;t connect to “%1”.</translation>
     </message>
     <message>
-        <location filename="../../../src/controls/wifinetworks.cpp" line="552"/>
+        <location filename="../../../src/controls/wifinetworks.cpp" line="531"/>
         <source>Déconnexion impossible : %1</source>
         <translation>Couldn&apos;t disconnect: %1</translation>
     </message>
     <message>
-        <location filename="../../../src/controls/wifinetworks.cpp" line="564"/>
+        <location filename="../../../src/controls/wifinetworks.cpp" line="543"/>
         <source>Impossible d&apos;oublier ce réseau : %1</source>
         <translation>Couldn&apos;t forget this network: %1</translation>
     </message>
@@ -5189,10 +5189,10 @@ Meta+T: draw your own tiling · Shift while dragging: drop into a tile</translat
 <context>
     <name>WorkspaceControl</name>
     <message>
-        <location filename="../../../src/controls/workspacecontrol.cpp" line="113"/>
-        <location filename="../../../src/controls/workspacecontrol.cpp" line="161"/>
-        <location filename="../../../src/controls/workspacecontrol.cpp" line="170"/>
-        <location filename="../../../src/controls/workspacecontrol.cpp" line="188"/>
+        <location filename="../../../src/controls/workspacecontrol.cpp" line="110"/>
+        <location filename="../../../src/controls/workspacecontrol.cpp" line="154"/>
+        <location filename="../../../src/controls/workspacecontrol.cpp" line="163"/>
+        <location filename="../../../src/controls/workspacecontrol.cpp" line="178"/>
         <source>Espace %1</source>
         <translation>Workspace %1</translation>
     </message>

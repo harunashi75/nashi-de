@@ -27,6 +27,7 @@ qt_add_qml_module(nashi-kit
         firefoxtheme.h
         firefoxtheme.cpp
         shellask.h
+        textfold.h
         openfiles.h
         openfiles.cpp
         positions.h

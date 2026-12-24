@@ -2,6 +2,7 @@
 
 #include "foldtext.h"
 #include "homepath.h"
+#include "textfold.h"
 
 #include <QTest>
 
@@ -19,6 +20,12 @@ private slots:
         QCOMPARE(Nashi::foldText(u"e\u0301te\u0301"_s), u"ete"_s);
         QCOMPARE(Nashi::foldText(QString()), QString());
         QCOMPARE(Nashi::foldText(u"l’été  2"_s), u"l’ete  2"_s);
+    }
+
+    // L'interface cherche avec les mêmes règles
+    void interfaceFoldsAlike()
+    {
+        QCOMPARE(TextFold::fold(u"Français (Québec)"_s), u"francais (quebec)"_s);
     }
 
     void homeOnlyWithItsSlash()

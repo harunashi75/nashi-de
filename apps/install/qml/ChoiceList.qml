@@ -21,16 +21,12 @@ ColumnLayout {
 
     spacing: 10
 
-    // Minuscules sans accents : « francais » trouve « français »
-    function simplify(text) {
-        return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    }
-
+    // Sans accents ni majuscules : « francais » trouve « français »
     readonly property var filtered: {
-        const query = simplify(search.text.trim())
+        const query = TextFold.fold(search.text.trim())
         if (query === "")
             return choices
-        return choices.filter(choice => simplify(choice.label + " " + choice.id).includes(query))
+        return choices.filter(choice => TextFold.fold(choice.label + " " + choice.id).includes(query))
     }
 
     // Garder le choix en vue à l'ouverture de l'étape

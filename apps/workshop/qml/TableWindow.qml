@@ -30,15 +30,11 @@ NWindow {
         return found
     }
 
-    function fold(text) {
-        return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    }
-
     function matches(cells) {
-        let wanted = fold(filter)
+        let wanted = TextFold.fold(filter)
         if (wanted.length > 2 && wanted.endsWith("s"))
             wanted = wanted.slice(0, -1)
-        return wanted === "" || cells.some(cell => fold(cell).includes(wanted))
+        return wanted === "" || cells.some(cell => TextFold.fold(cell).includes(wanted))
     }
 
     onActiveChanged: {

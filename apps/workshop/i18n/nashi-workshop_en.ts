@@ -169,154 +169,154 @@
 <context>
     <name>TableWindow</name>
     <message>
-        <location filename="../qml/TableWindow.qml" line="80"/>
+        <location filename="../qml/TableWindow.qml" line="76"/>
         <source>Rien à annuler.</source>
         <translation>Nothing to undo.</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="84"/>
+        <location filename="../qml/TableWindow.qml" line="80"/>
         <source>%1 · Ctrl+Z pour annuler</source>
         <translation>%1 · Ctrl+Z to undo</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="90"/>
+        <location filename="../qml/TableWindow.qml" line="86"/>
         <source>%1 créé à côté</source>
         <translation>%1 created alongside</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="111"/>
+        <location filename="../qml/TableWindow.qml" line="107"/>
         <source>Export en cours…</source>
         <translation>Exporting…</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="158"/>
+        <location filename="../qml/TableWindow.qml" line="154"/>
         <source>gardé</source>
         <translation>saved</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="160"/>
+        <location filename="../qml/TableWindow.qml" line="156"/>
         <source>trop grand : lecture seule</source>
         <translation>too large: read only</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="164"/>
+        <location filename="../qml/TableWindow.qml" line="160"/>
         <source>non enregistré</source>
         <translation>not saved</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="166"/>
+        <location filename="../qml/TableWindow.qml" line="162"/>
         <source>modifié ailleurs : rouvre-le</source>
         <translation>changed elsewhere: reopen it</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="168"/>
+        <location filename="../qml/TableWindow.qml" line="164"/>
         <source>nouveau</source>
         <translation>new</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="180"/>
+        <location filename="../qml/TableWindow.qml" line="176"/>
         <source>Ce tableau ne se lit pas.</source>
         <translation>This table can’t be read.</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="236"/>
+        <location filename="../qml/TableWindow.qml" line="232"/>
         <source>Nom du tableau</source>
         <translation>Table name</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="251"/>
+        <location filename="../qml/TableWindow.qml" line="247"/>
         <source>%1 sur %2 · « %3 » · Échap</source>
         <translation>%1 of %2 · “%3” · Esc</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="252"/>
+        <location filename="../qml/TableWindow.qml" line="248"/>
         <source>1 ligne</source>
         <translation>1 row</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="252"/>
+        <location filename="../qml/TableWindow.qml" line="248"/>
         <source>%1 lignes</source>
         <translation>%1 rows</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="461"/>
+        <location filename="../qml/TableWindow.qml" line="457"/>
         <source>Collé · Ctrl+Z pour annuler</source>
         <translation>Pasted · Ctrl+Z to undo</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="494"/>
+        <location filename="../qml/TableWindow.qml" line="490"/>
         <source>Retirer la ligne</source>
         <translation>Remove the row</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="497"/>
+        <location filename="../qml/TableWindow.qml" line="493"/>
         <source>« %1 » retirée</source>
         <translation>“%1” removed</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="497"/>
+        <location filename="../qml/TableWindow.qml" line="493"/>
         <source>Ligne retirée</source>
         <translation>Row removed</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="556"/>
+        <location filename="../qml/TableWindow.qml" line="552"/>
         <source>total %1</source>
         <translation>total %1</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="584"/>
+        <location filename="../qml/TableWindow.qml" line="580"/>
         <source>+ ligne</source>
         <translation>+ row</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="592"/>
+        <location filename="../qml/TableWindow.qml" line="588"/>
         <source>+ colonne</source>
         <translation>+ column</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="107"/>
-        <location filename="../qml/TableWindow.qml" line="595"/>
+        <location filename="../qml/TableWindow.qml" line="103"/>
+        <location filename="../qml/TableWindow.qml" line="591"/>
         <source>Pas plus de 26 colonnes.</source>
         <translation>No more than 26 columns.</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="609"/>
+        <location filename="../qml/TableWindow.qml" line="605"/>
         <source>trie</source>
         <translation>sort</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="609"/>
+        <location filename="../qml/TableWindow.qml" line="605"/>
         <source>renomme</source>
         <translation>rename</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="609"/>
+        <location filename="../qml/TableWindow.qml" line="605"/>
         <source>supprime</source>
         <translation>delete</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="104"/>
-        <location filename="../qml/TableWindow.qml" line="615"/>
+        <location filename="../qml/TableWindow.qml" line="100"/>
+        <location filename="../qml/TableWindow.qml" line="611"/>
         <source>Trié par %1 · Ctrl+Z pour annuler</source>
         <translation>Sorted by %1 · Ctrl+Z to undo</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="619"/>
+        <location filename="../qml/TableWindow.qml" line="615"/>
         <source>Colonne « %1 » supprimée</source>
         <translation>Column “%1” deleted</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="621"/>
+        <location filename="../qml/TableWindow.qml" line="617"/>
         <source>Il faut garder une colonne.</source>
         <translation>One column has to stay.</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="648"/>
+        <location filename="../qml/TableWindow.qml" line="644"/>
         <source>Entrée : dessous · Tab : à côté · =a1*2 calcule</source>
         <translation>Enter: below · Tab: next · =a1*2 computes</translation>
     </message>
     <message>
-        <location filename="../qml/TableWindow.qml" line="664"/>
+        <location filename="../qml/TableWindow.qml" line="660"/>
         <source>Ce nom est déjà pris.</source>
         <translation>That name is taken.</translation>
     </message>

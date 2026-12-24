@@ -6,6 +6,17 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **The desktop rests when you do.** Airi's light redrew the line at the
+  screen's refresh rate, all the time; it now moves the same way with 12 images
+  a second. The KWin bridge groups window changes that come close together
+  instead of sending the whole list for each one. Side by side in a virtual
+  session, idle processor use went from 7.5 to 4.5 % for the desktop and from
+  5.3 to 2.4 % for KWin. `tools/measure/measure.sh` measures a running session.
+
+- **Stricter builds.** Nashi compiles with `-Wall -Wextra -Wshadow`, and CI also
+  runs the tests under AddressSanitizer and UndefinedBehaviorSanitizer
+  (`-DNASHI_SANITIZE=ON`). KConfig 6.33 is now required.
+
 - **The desktop no longer waits for the Store.** "install krita" used to freeze
   the shell until the Store answered. The line now says it is looking, Airi's
   light keeps moving, and the answer comes when it is ready. A capability of

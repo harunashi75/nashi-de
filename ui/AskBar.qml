@@ -673,7 +673,11 @@ Item {
                 : Calme.pointerKnown ? clampLook(Calme.pointer.y - screenCenter.y) : 0
             function clampLook(d) { return Math.max(-2, Math.min(2, d / 120)) }
             property bool blinking: false
-            property real drift: 0
+            // La dérive, de 1 à -2 px et retour en 5,5 s. Un minuteur et non une
+            // animation : elle ne finit jamais, et redessinerait la barre à la
+            // cadence de l'écran (144 fois par seconde) pour moins de 2 px/s
+            property real driftTime: 0
+            readonly property real drift: -0.5 + 1.5 * Math.cos(driftTime * 2 * Math.PI / 5500)
 
             anchors.verticalCenter: parent.verticalCenter
             anchors.verticalCenterOffset: -3 + drift
@@ -689,11 +693,11 @@ Item {
             Accessible.name: launcherRoot.unread > 0
                 ? qsTr("Airi : %n notification(s) en attente", "", launcherRoot.unread) : qsTr("Airi")
 
-            SequentialAnimation on drift {
+            Timer {
+                interval: 80
                 running: !Theme.reduceMotion && launcherRoot.visible
-                loops: Animation.Infinite
-                NumberAnimation { from: 1; to: -2; duration: 2750; easing.type: Easing.InOutSine }
-                NumberAnimation { from: -2; to: 1; duration: 2750; easing.type: Easing.InOutSine }
+                repeat: true
+                onTriggered: airi.driftTime = (airi.driftTime + interval) % 5500
             }
             Timer {
                 interval: 4300

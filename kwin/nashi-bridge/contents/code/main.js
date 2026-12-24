@@ -260,7 +260,20 @@ function isUsableWindow(window) {
     return true
 }
 
-function syncWindows(excludedInternalId = "") {
+// Un titre qui défile, une fenêtre qui s'ouvre et prend le focus : les
+// changements rapprochés partent en un seul envoi, au plus un toutes les 40 ms
+const syncTimer = new QTimer()
+syncTimer.singleShot = true
+syncTimer.interval = 40
+syncTimer.timeout.connect(() => syncWindows())
+
+function scheduleSync() {
+    // Sans le relancer : un titre qui change sans cesse le repousserait toujours
+    if (!syncTimer.active)
+        syncTimer.start()
+}
+
+function syncWindows() {
     const windows = workspace.stackingOrder
 
     let activeInternalId = ""
@@ -288,13 +301,6 @@ function syncWindows(excludedInternalId = "") {
 
         const internalId =
             String(window.internalId)
-
-        if (
-            excludedInternalId !== "" &&
-            internalId === excludedInternalId
-        ) {
-            continue
-        }
 
         const isActive =
             activeInternalId !== "" &&
@@ -357,39 +363,37 @@ function watchWindow(window) {
     if (!window)
         return
 
-    window.minimizedChanged.connect(() => syncWindows())
-    window.captionChanged.connect(() => syncWindows())
-    window.desktopsChanged.connect(() => syncWindows())
+    window.minimizedChanged.connect(() => scheduleSync())
+    window.captionChanged.connect(() => scheduleSync())
+    window.desktopsChanged.connect(() => scheduleSync())
     // Pas à chaque image d'un déplacement : seulement à la fin
     window.frameGeometryChanged.connect(() => {
         if (!window.move && !window.resize)
-            syncWindows()
+            scheduleSync()
     })
-    window.interactiveMoveResizeFinished.connect(() => syncWindows())
-    window.fullScreenChanged.connect(() => syncWindows())
-    window.maximizedChanged.connect(() => syncWindows())
+    window.interactiveMoveResizeFinished.connect(() => scheduleSync())
+    window.fullScreenChanged.connect(() => scheduleSync())
+    window.maximizedChanged.connect(() => scheduleSync())
 }
 
 workspace.windowAdded.connect(function(window) {
     watchWindow(window)
-    syncWindows()
+    scheduleSync()
 
     // La barre apparaît (démarrage du shell) sur un bureau vide
     if (window.dock)
         focusAskWhenIdle(workspace.activeWindow)
 })
 
-workspace.windowRemoved.connect(function(window) {
-    syncWindows(
-        String(window.internalId)
-    )
+workspace.windowRemoved.connect(function() {
+    scheduleSync()
 })
 
 workspace.windowActivated.connect(function(window) {
     if (window && window.normalWindow)
         beforeAsk = window
 
-    syncWindows()
+    scheduleSync()
     focusAskWhenIdle(window)
 })
 

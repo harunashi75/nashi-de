@@ -21,7 +21,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/AskBar.qml" line="690"/>
+        <location filename="../ui/AskBar.qml" line="694"/>
         <source>Airi : %n notification(s) en attente</source>
         <translation>
             <numerusform>Airi : %n notification en attente</numerusform>

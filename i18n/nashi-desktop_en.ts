@@ -437,7 +437,7 @@
         <translation>clipboard</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/AskBar.qml" line="690"/>
+        <location filename="../ui/AskBar.qml" line="694"/>
         <source>Airi : %n notification(s) en attente</source>
         <translation>
             <numerusform>Airi: %n notification waiting</numerusform>
@@ -445,13 +445,13 @@
         </translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="690"/>
+        <location filename="../ui/AskBar.qml" line="694"/>
         <source>Airi</source>
         <translation>Airi</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="797"/>
-        <location filename="../ui/AskBar.qml" line="808"/>
+        <location filename="../ui/AskBar.qml" line="801"/>
+        <location filename="../ui/AskBar.qml" line="812"/>
         <source>Mot de passe de « %1 »</source>
         <translation>Password for “%1”</translation>
     </message>
@@ -522,32 +522,32 @@
         <translation>apps</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="809"/>
+        <location filename="../ui/AskBar.qml" line="813"/>
         <source>« %1 »</source>
         <translation>“%1”</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="939"/>
+        <location filename="../ui/AskBar.qml" line="943"/>
         <source>copié</source>
         <translation>copied</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="939"/>
+        <location filename="../ui/AskBar.qml" line="943"/>
         <source>Entrée pour copier</source>
         <translation>Enter to copy</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1061"/>
+        <location filename="../ui/AskBar.qml" line="1065"/>
         <source>Je cherche dans tes fichiers…</source>
         <translation>Looking in your files…</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1070"/>
+        <location filename="../ui/AskBar.qml" line="1074"/>
         <source>Écris le mot de passe, puis Entrée. Échap pour renoncer.</source>
         <translation>Type the password, then Enter. Escape to give up.</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="1081"/>
+        <location filename="../ui/AskBar.qml" line="1085"/>
         <source>Je n’ai rien trouvé.</source>
         <translation>I found nothing.</translation>
     </message>
@@ -776,7 +776,7 @@
         <translation type="vanished">Extract %1 here</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="797"/>
+        <location filename="../ui/AskBar.qml" line="801"/>
         <source>Que veux-tu faire ?</source>
         <translation>What do you want to do?</translation>
     </message>
@@ -805,8 +805,8 @@
         <translation type="vanished">Recent app</translation>
     </message>
     <message>
-        <location filename="../ui/AskBar.qml" line="909"/>
-        <location filename="../ui/AskBar.qml" line="976"/>
+        <location filename="../ui/AskBar.qml" line="913"/>
+        <location filename="../ui/AskBar.qml" line="980"/>
         <source>%1 : valider de nouveau pour confirmer</source>
         <translation>%1: validate again to confirm</translation>
     </message>
@@ -886,7 +886,7 @@
     </message>
     <message>
         <location filename="../ui/AskBar.qml" line="147"/>
-        <location filename="../ui/AskBar.qml" line="961"/>
+        <location filename="../ui/AskBar.qml" line="965"/>
         <source>ouvrir</source>
         <translation>open</translation>
     </message>

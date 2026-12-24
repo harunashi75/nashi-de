@@ -308,7 +308,8 @@ Window {
         if (!TaskManager.spatialEnabled)
             return ""
         const here = TaskManager.windows.filter(window => !!window.spatial
-            && window.spatial !== "dormant" && !window.minimized && !window.fullScreen)
+            && window.spatial !== "dormant" && !window.minimized && !window.fullScreen
+            && Calme.inSpace(window))
         // En Focus, les autres surfaces de l'écran sont derrière
         const focused = here.filter(window => window.spatial === "focus").map(window => window.screen)
         return here.filter(window => window.spatial === "focus" || !focused.includes(window.screen))

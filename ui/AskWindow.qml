@@ -58,9 +58,8 @@ Window {
     // Une fenêtre du bureau courant, non réduite, touche ce rectangle
     // (en coordonnées du bureau entier)
     function windowOver(left, top, width, height) {
-        const desktop = WorkspaceControl.desktopIds[WorkspaceControl.currentIndex]
         return TaskManager.windows.some(window => !window.minimized
-            && (!desktop || window.desktops.length === 0 || window.desktops.includes(desktop))
+            && Calme.inSpace(window)
             && window.x < left + width && window.x + window.width > left
             && window.y < top + height && window.y + window.height > top)
     }
@@ -82,10 +81,9 @@ Window {
     readonly property bool autoHide: ThemeManager.autoHideBars
     // Une fenêtre maximisée du bureau courant occupe cet écran
     readonly property bool covered: {
-        const desktop = WorkspaceControl.desktopIds[WorkspaceControl.currentIndex]
         return TaskManager.windows.some(window => window.maximized && !window.minimized
             && window.screen === screenName
-            && (!desktop || window.desktops.length === 0 || window.desktops.includes(desktop)))
+            && Calme.inSpace(window))
     }
     readonly property bool wanted: !autoHide || !covered || opened || askBar.menuOpen
     property bool revealed: true
@@ -282,13 +280,46 @@ Window {
         maximumWidth: askBar.barItem.width
 
         onPicked: internalId => TaskManager.restoreWindow(internalId)
+        onMoved: (internalId, space) => TaskManager.moveWindow(internalId, space)
         onLeaveRequested: text => {
             askBar.focusLine()
             askBar.type(text)
         }
     }
 
-    // Le nom d'une fenêtre, au survol de son point
+    // On arrive dans un autre espace : son nom, un instant. Un court délai,
+    // le temps que la liste des fenêtres suive
+    property string spaceId: ""
+    property bool arrived: false
+    readonly property string spaceTitle: TaskManager.windows.some(window => Calme.inSpace(window))
+        ? WorkspaceControl.currentName : qsTr("espace vide")
+    Connections {
+        target: WorkspaceControl
+        function onCurrentChanged() {
+            const id = WorkspaceControl.desktopIds[WorkspaceControl.currentIndex] ?? ""
+            if (id === "" || id === askWindow.spaceId)
+                return
+            const first = askWindow.spaceId === ""
+            askWindow.spaceId = id
+            if (!first)
+                arrival.restart()
+        }
+    }
+    Timer {
+        id: arrival
+        interval: 90
+        onTriggered: {
+            askWindow.arrived = true
+            departure.restart()
+        }
+    }
+    Timer {
+        id: departure
+        interval: 1600 * ThemeManager.displayTime
+        onTriggered: askWindow.arrived = false
+    }
+
+    // Le nom d'une fenêtre, au survol de son point, ou celui de l'espace
     Rectangle {
         anchors { fill: dotName; margins: -6; leftMargin: -14; rightMargin: -14 }
         radius: 12
@@ -302,13 +333,16 @@ Window {
 
         // Gardé le temps du fondu
         property string shown: ""
-        readonly property string wanted: askBar.panelShown ? "" : dots.label
+        readonly property string wanted: askBar.panelShown ? "" : dots.label !== "" ? dots.label
+            : askWindow.arrived ? askWindow.spaceTitle : ""
         onWantedChanged: if (wanted !== "") shown = wanted
 
         anchors {
             horizontalCenter: parent.horizontalCenter
-            bottom: askBar.bottom
-            bottomMargin: askBar.barItem.height + 12
+            bottom: parent.bottom
+            // Au-dessus de la ligne ; cachée, juste au-dessus des points
+            bottomMargin: askWindow.dotsStrip + 12 + askWindow.liftShown
+                + askWindow.reveal * (askWindow.bottomOffset + askBar.barItem.height - askWindow.dotsStrip)
         }
         width: Math.min(implicitWidth, askBar.barItem.width - 28)
         visible: opacity > 0

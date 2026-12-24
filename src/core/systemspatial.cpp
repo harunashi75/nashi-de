@@ -108,6 +108,25 @@ ActionResult SystemCapabilities::surface(QString action, const QString &value)
     }
 }
 
+// « appelle cet espace travail »
+ActionResult SystemCapabilities::space(const Intent &intent)
+{
+    if (!m_controls.nameSpace || !m_controls.spaceName)
+        return failure(tr("Le bureau Nashi ne répond pas : je ne vois pas les espaces."));
+    const QString name = intent.value.simplified();
+    ActionResult result { name.isEmpty() ? tr("Cet espace n’a plus de nom.") : tr("Cet espace s’appelle « %1 ».").arg(name) };
+    result.undoKind = u"space.name"_s;
+    result.undoValue = m_controls.spaceName();
+    m_controls.nameSpace(name);
+    return result;
+}
+
+QVariantList SystemCapabilities::answerSpace(const Intent &intent) const
+{
+    return { row(u"action-run"_s, tr("Appeler cet espace « %1 »").arg(intent.value.simplified()),
+                 m_controls.spaceName ? m_controls.spaceName() : QString(), intent.kind, intent.value) };
+}
+
 ActionResult SystemCapabilities::hibernateSurface(const QString &target)
 {
     if (!m_controls.hibernate)

@@ -247,6 +247,11 @@
    "raw": true
   },
   {
+   "kind": "space.name",
+   "pattern": "(?:appelle|(?:re)?nomme|baptise)[rz]? +(?:cet +|l'|mon +)?espace(?: de travail(?= +\\S))? +(?:en +|comme +)?(?P<value>.+)",
+   "raw": true
+  },
+  {
    "kind": "activity.forget",
    "pattern": "(?:oublie|supprime|efface)[rz]? +(?:l'|mon |cette )?activite +(?P<value>.+)",
    "raw": true

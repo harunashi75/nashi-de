@@ -329,6 +329,8 @@ private slots:
         QTest::newRow("reprendre") << u"reprends l'activité Lecture"_s << u"activity.open:Lecture"_s;
         QTest::newRow("activité nommée") << u"activité Lecture"_s << u"activity.open:Lecture"_s;
         QTest::newRow("reprendre anglais") << u"resume activity Music"_s << u"activity.open:Music"_s;
+        QTest::newRow("nommer l'espace") << u"appelle cet espace Travail"_s << u"space.name:Travail"_s;
+        QTest::newRow("renommer l'espace") << u"renomme l'espace en Jeux"_s << u"space.name:Jeux"_s;
         QTest::newRow("renommer") << u"renomme l'activité en Thèse"_s << u"activity.rename:Thèse"_s;
         QTest::newRow("oublier") << u"oublie l'activité Lecture"_s << u"activity.forget:Lecture"_s;
         QTest::newRow("reprendre la musique") << u"reprends la musique"_s << u"playpause:"_s;

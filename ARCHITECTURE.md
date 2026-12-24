@@ -82,7 +82,7 @@ Nashi runs on KWin and Wayland **without the Plasma desktop**.
   Settings › Permissions). Conversation calls (`Ask`, `Answer`, `Resolve`) are
   refused to them.
 - `journal` records what Nashi did, who asked and why, with undo when
-  possible. `activities` replaces workspaces. `memory` is the 90-day record of
+  possible. `activities` keeps what you work on; spaces are apart (KWin script `nashi-bridge`). `memory` is the 90-day record of
   what you worked on. `objects` resolves "this" and its verbs. All of it stays
   on the computer, in files only you can read.
 

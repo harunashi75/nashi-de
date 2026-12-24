@@ -17,7 +17,7 @@ bool isKnownAction(const QString &action)
     return action == QLatin1String("minimize")
         || action == QLatin1String("restore")
         || action == QLatin1String("close")
-        || action == QLatin1String("move")
+        || action == QLatin1String("carry")
         || action == QLatin1String("maximize")
         || action == QLatin1String("bare")
         || action == QLatin1String("release");
@@ -39,8 +39,11 @@ std::optional<Command> makeCommand(
         return Command { action, window, desktop };
     }
 
-    // Redemande un instantané
-    if (action == QLatin1String("sync")) {
+    // Redemande un instantané, ou passe d'un espace à l'autre
+    static const QStringList alone { QStringLiteral("sync"), QStringLiteral("spaces"),
+        QStringLiteral("spaceLeft"), QStringLiteral("spaceRight"),
+        QStringLiteral("carryLeft"), QStringLiteral("carryRight") };
+    if (alone.contains(action)) {
         if (!window.isEmpty() || !desktop.isEmpty())
             return std::nullopt;
         return Command { action, window, desktop };
@@ -49,7 +52,7 @@ std::optional<Command> makeCommand(
     if (!isKnownAction(action) || !isWindowId(window))
         return std::nullopt;
 
-    if ((action == QLatin1String("move")) != !desktop.isEmpty())
+    if (action != QLatin1String("carry") && !desktop.isEmpty())
         return std::nullopt;
 
     return Command { action, window, desktop };

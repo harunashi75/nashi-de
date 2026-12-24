@@ -36,7 +36,7 @@ constexpr int VolumeStep = 5;
 constexpr int VolumeSmallStep = 1;
 
 // Version des touches posées par applyNashiKeys()
-constexpr int NashiKeysVersion = 1;
+constexpr int NashiKeysVersion = 2;
 
 QDBusMessage globalAccel(const QString &path, const QString &interface, const QString &method,
     const QVariantList &arguments = {})
@@ -112,6 +112,7 @@ ShortcutManager::ShortcutManager(bool clipboardHistoryAvailable, QObject *parent
         registerScreenshotActions();
         registerSystemLauncherAction();
         registerAppActions();
+        registerSpaceActions();
         // Sans PowerDevil, les touches de luminosité n'ont plus personne
         if (!PowerPolicy::powerDevilInstalled())
             registerBrightnessActions();
@@ -202,10 +203,38 @@ void ShortcutManager::registerAppActions()
     }
 }
 
+void ShortcutManager::registerSpaceActions()
+{
+    struct Space {
+        const char *id;
+        QString label;
+        int step;
+        bool carry;
+    };
+    const Space spaces[] = {
+        {"space-left", tr("Espace précédent"), -1, false},
+        {"space-right", tr("Espace suivant"), 1, false},
+        {"space-carry-left", tr("Emporter la fenêtre dans l’espace précédent"), -1, true},
+        {"space-carry-right", tr("Emporter la fenêtre dans l’espace suivant"), 1, true},
+    };
+    for (const Space &space : spaces) {
+        auto *action = new QAction(space.label, this);
+        action->setObjectName(QString::fromLatin1(space.id));
+        action->setProperty("componentName", QStringLiteral("nashi-desktop"));
+        action->setProperty("componentDisplayName", QStringLiteral("Nashi"));
+        action->setAutoRepeat(false);
+        connect(action, &QAction::triggered, this,
+            [this, step = space.step, carry = space.carry] { emit spaceStepRequested(step, carry); });
+        // Les touches sont à KWin : applyNashiKeys() les reprend
+        KGlobalAccel::self()->setGlobalShortcut(action, QList<QKeySequence> {});
+    }
+}
+
 void ShortcutManager::applyNashiKeys()
 {
     QSettings settings(QStringLiteral("Nashi"), QStringLiteral("NashiDesktop"));
-    if (settings.value(QStringLiteral("shortcuts/keys")).toInt() >= NashiKeysVersion)
+    const int applied = settings.value(QStringLiteral("shortcuts/keys")).toInt();
+    if (applied >= NashiKeysVersion)
         return;
 
     qDBusRegisterMetaType<QKeySequence>();
@@ -218,19 +247,34 @@ void ShortcutManager::applyNashiKeys()
     const QString kwin = QStringLiteral("kwin");
     const auto meta = [](Qt::Key key) { return QKeySequence(Qt::MetaModifier | key); };
 
-    bool done = giveKey(shell, QStringLiteral("open-terminal"), meta(Qt::Key_Return));
-    done &= giveKey(shell, QStringLiteral("open-files"), meta(Qt::Key_E));
-    done &= giveKey(shell, QStringLiteral("open-settings"), meta(Qt::Key_I));
-    done &= giveKey(kwin, QStringLiteral("Window Close"), meta(Qt::Key_Q));
-    done &= giveKey(kwin, QStringLiteral("Window Maximize"), meta(Qt::Key_Up));
-    done &= giveKey(kwin, QStringLiteral("Window Minimize"), meta(Qt::Key_Down));
-    // En disposition US, Maj+chiffre arrive comme le symbole : les deux
-    static const Qt::Key symbols[] = {Qt::Key_Exclam, Qt::Key_At, Qt::Key_NumberSign, Qt::Key_Dollar,
-        Qt::Key_Percent, Qt::Key_AsciiCircum, Qt::Key_Ampersand, Qt::Key_Asterisk, Qt::Key_ParenLeft};
-    for (int i = 1; i <= 9; ++i) {
-        const QString action = QStringLiteral("Window to Desktop %1").arg(i);
-        done &= giveKey(kwin, action, QKeySequence(Qt::MetaModifier | Qt::ShiftModifier | Qt::Key(Qt::Key_0 + i)));
-        done &= giveKey(kwin, action, meta(symbols[i - 1]));
+    // Chaque version ne pose que ses nouvelles touches : les choix faits
+    // depuis dans les Réglages restent
+    bool done = true;
+    if (applied < 1) {
+        done &= giveKey(shell, QStringLiteral("open-terminal"), meta(Qt::Key_Return));
+        done &= giveKey(shell, QStringLiteral("open-files"), meta(Qt::Key_E));
+        done &= giveKey(shell, QStringLiteral("open-settings"), meta(Qt::Key_I));
+        done &= giveKey(kwin, QStringLiteral("Window Close"), meta(Qt::Key_Q));
+        done &= giveKey(kwin, QStringLiteral("Window Maximize"), meta(Qt::Key_Up));
+        done &= giveKey(kwin, QStringLiteral("Window Minimize"), meta(Qt::Key_Down));
+        // En disposition US, Maj+chiffre arrive comme le symbole : les deux
+        static const Qt::Key symbols[] = {Qt::Key_Exclam, Qt::Key_At, Qt::Key_NumberSign, Qt::Key_Dollar,
+            Qt::Key_Percent, Qt::Key_AsciiCircum, Qt::Key_Ampersand, Qt::Key_Asterisk, Qt::Key_ParenLeft};
+        for (int i = 1; i <= 9; ++i) {
+            const QString action = QStringLiteral("Window to Desktop %1").arg(i);
+            done &= giveKey(kwin, action, QKeySequence(Qt::MetaModifier | Qt::ShiftModifier | Qt::Key(Qt::Key_0 + i)));
+            done &= giveKey(kwin, action, meta(symbols[i - 1]));
+        }
+    }
+    if (applied < 2) {
+        // KWin s'arrête au dernier espace ; celles-ci en ouvrent un
+        const auto arrow = [](Qt::Key key, bool shift) {
+            return QKeySequence(Qt::MetaModifier | Qt::ControlModifier | (shift ? Qt::ShiftModifier : Qt::NoModifier) | key);
+        };
+        done &= giveKey(shell, QStringLiteral("space-left"), arrow(Qt::Key_Left, false));
+        done &= giveKey(shell, QStringLiteral("space-right"), arrow(Qt::Key_Right, false));
+        done &= giveKey(shell, QStringLiteral("space-carry-left"), arrow(Qt::Key_Left, true));
+        done &= giveKey(shell, QStringLiteral("space-carry-right"), arrow(Qt::Key_Right, true));
     }
 
     // Un service absent au démarrage : on réessaiera à la prochaine session

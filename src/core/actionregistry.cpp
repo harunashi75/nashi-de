@@ -150,6 +150,7 @@ const QList<Action> &all()
         { u"spatial.dormant"_s, QT_TRANSLATE_NOOP("Core::Journal", "Endormir une fenêtre"), Value::None, Asks },
         { u"spatial.restore"_s, QT_TRANSLATE_NOOP("Core::Journal", "Réveiller une fenêtre"), Value::None, Asks },
         { u"spatial.coexist"_s, QT_TRANSLATE_NOOP("Core::Journal", "Placer deux fenêtres côte à côte"), Value::None, Asks },
+        { u"space.name"_s, QT_TRANSLATE_NOOP("Core::Journal", "Nommer l’espace « %1 »"), Value::Text, Asks },
         { u"workspace.prepare"_s, QT_TRANSLATE_NOOP("Core::Journal", "Préparer l’espace de travail"), Value::None, Asks },
 
         // Ce qui se lit ou se montre, sans rien changer

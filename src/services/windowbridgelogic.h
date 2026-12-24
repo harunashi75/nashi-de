@@ -17,8 +17,12 @@
 //   « area » est la zone utile (sans les barres) de l'écran
 //
 // Nashi -> KWin, réponse de pollCommands() : commandes à exécuter
-//   [{ "action": "minimize" | "restore" | "close" | "move",
-//      "window": "{uuid}", "desktop": "id" (move seulement) }]
+//   [{ "action": "minimize" | "restore" | "close" | "carry",
+//      "window": "{uuid}", "desktop": "id" (carry seulement) }]
+//   « carry » emporte la fenêtre dans un espace ; sans "desktop", un nouveau.
+//   « spaceLeft », « spaceRight » changent d'espace, « carryLeft » et
+//   « carryRight » avec la fenêtre active, « spaces » confie les espaces à
+//   Nashi : sans fenêtre ni espace.
 //   « place » ajoute "x", "y", "width", "height" ; « sync » redemande un
 //   instantané, sans fenêtre.
 //   « ask » donne le clavier à la barre « Demande » de l'écran nommé dans

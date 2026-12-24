@@ -158,6 +158,138 @@ function focusAskWhenIdle(window) {
     focusAsk(screen ? screen.name : "")
 }
 
+// Les espaces, à la volée : il n'y a jamais d'espace vide, sauf celui où
+// l'on est. Aller après le dernier en ouvre un ; le quitter vide l'efface.
+// Seulement dans la session Nashi : ailleurs, les bureaux sont à Plasma
+let ownSpaces = false
+
+function occupants(desktop) {
+    return workspace.windowList().filter(window => !window.deleted && !window.specialWindow
+        && !window.onAllDesktops && Array.from(window.desktops).includes(desktop))
+}
+
+function sweepSpaces() {
+    if (!ownSpaces)
+        return
+
+    for (const desktop of Array.from(workspace.desktops)) {
+        if (desktop !== workspace.currentDesktop && occupants(desktop).length === 0)
+            workspace.removeDesktop(desktop)
+    }
+}
+
+// Après le glissement d'un espace à l'autre, pas pendant
+const sweepTimer = new QTimer()
+sweepTimer.singleShot = true
+sweepTimer.interval = 400
+sweepTimer.timeout.connect(() => sweepSpaces())
+
+// Le nom d'origine de KWin, en anglais : Nashi montre « Espace N »
+function newSpace() {
+    const count = workspace.desktops.length
+    workspace.createDesktop(count, "Desktop " + (count + 1))
+    return workspace.desktops.length > count ? workspace.desktops[count] : null
+}
+
+function enterSpace(desktop, window) {
+    workspace.currentDesktop = desktop
+
+    if (window) {
+        workspace.activeWindow = window
+        return
+    }
+
+    // La ligne est de tous les espaces : si elle avait le clavier, KWin le
+    // lui laisse. La fenêtre du dessus le reprend ; sans fenêtre, la ligne
+    const active = workspace.activeWindow
+    if (active && active.normalWindow && inSight(active))
+        return
+    const top = Array.from(workspace.stackingOrder).reverse()
+        .find(other => isUsableWindow(other) && inSight(other))
+    if (top)
+        workspace.activeWindow = top
+    else
+        focusAskWhenIdle(null)
+}
+
+// Une fenêtre part avec ses dialogues
+function carryWindow(window, desktop) {
+    for (const other of workspace.windowList()) {
+        if (other === window || (other.transient && other.transientFor === window))
+            other.desktops = [desktop]
+    }
+    if (window.minimized)
+        window.minimized = false
+    enterSpace(desktop, window)
+}
+
+function stepSpace(step, carry) {
+    const desktops = Array.from(workspace.desktops)
+    const here = workspace.currentDesktop
+    const to = desktops.indexOf(here) + step
+    let window = null
+
+    if (to < 0)
+        return
+
+    if (carry) {
+        window = workspace.activeWindow
+        // La ligne a le clavier : la fenêtre d'avant
+        if (!window || !window.normalWindow)
+            window = beforeAsk && inSight(beforeAsk) ? beforeAsk : null
+        while (window && window.transientFor)
+            window = window.transientFor
+        if (!window || window.onAllDesktops)
+            return
+    }
+
+    let desktop = desktops[to]
+    if (!desktop) {
+        // Rien à laisser derrière soi : on est déjà dans le dernier espace
+        const staying = occupants(here).filter(other => !carry
+            || (other !== window && other.transientFor !== window))
+        if (!ownSpaces || staying.length === 0)
+            return
+        desktop = newSpace()
+        if (!desktop)
+            return
+    }
+
+    if (carry)
+        carryWindow(window, desktop)
+    else
+        enterSpace(desktop, null)
+}
+
+// Le point d'une fenêtre, glissé vers un autre espace ; sans espace, vers un
+// nouveau
+function sendToSpace(internalId, desktopId) {
+    const window = findWindow(internalId)
+    if (!window)
+        return
+
+    let desktop = null
+    if (desktopId) {
+        desktop = Array.from(workspace.desktops).find(d => d.id === desktopId)
+    } else if (ownSpaces) {
+        // Seule dans le dernier espace : elle y est déjà
+        const last = workspace.desktops[workspace.desktops.length - 1]
+        const alone = occupants(last).every(other => other === window || other.transientFor === window)
+        desktop = alone && Array.from(window.desktops).includes(last) ? last : newSpace()
+    }
+    if (desktop)
+        carryWindow(window, desktop)
+}
+
+// Début de session : un seul espace, sans nom. Après une panne du bureau,
+// les espaces occupés restent
+function startSpaces() {
+    ownSpaces = true
+    sweepSpaces()
+    if (workspace.desktops.length === 1 && occupants(workspace.desktops[0]).length === 0)
+        workspace.desktops[0].name = "Desktop 1"
+}
+
 function runCommand(command) {
     if (command && command.action === "ask") {
         focusAsk(command.desktop || "")
@@ -171,6 +303,17 @@ function runCommand(command) {
 
     if (command && command.action === "askDone") {
         releaseAsk()
+        return
+    }
+
+    const steps = { spaceLeft: [-1, false], spaceRight: [1, false], carryLeft: [-1, true], carryRight: [1, true] }
+    if (command && steps[command.action]) {
+        stepSpace(steps[command.action][0], steps[command.action][1])
+        return
+    }
+
+    if (command && command.action === "spaces") {
+        startSpaces()
         return
     }
 
@@ -211,14 +354,9 @@ function runCommand(command) {
     case "place":
         placeWindow(command)
         break
-    case "move": {
-        const window = findWindow(command.window)
-        const desktop = Array.from(workspace.desktops).find(d => d.id === command.desktop)
-
-        if (window && desktop)
-            window.desktops = [desktop]
+    case "carry":
+        sendToSpace(command.window, command.desktop || "")
         break
-    }
     default:
         print("Nashi Bridge: action inconnue", command.action)
     }
@@ -404,7 +542,10 @@ function watchWindow(window) {
 
     window.minimizedChanged.connect(() => scheduleSync())
     window.captionChanged.connect(() => scheduleSync())
-    window.desktopsChanged.connect(() => scheduleSync())
+    window.desktopsChanged.connect(() => {
+        scheduleSync()
+        sweepTimer.start()
+    })
     // Pas à chaque image d'un déplacement : seulement à la fin
     window.frameGeometryChanged.connect(() => {
         if (!window.move && !window.resize)
@@ -432,7 +573,10 @@ workspace.windowRemoved.connect(function(window) {
         beforeAsk = null
 
     scheduleSync()
+    sweepTimer.start()
 })
+
+workspace.currentDesktopChanged.connect(() => sweepTimer.start())
 
 workspace.windowActivated.connect(function(window) {
     if (window && window.normalWindow)

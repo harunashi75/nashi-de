@@ -58,6 +58,7 @@ public:
     Q_INVOKABLE void resizeSurface(const QString &internalId, int step) { emit spatialResizeRequested(internalId, step); }
     Q_INVOKABLE void lockLayout(const QString &internalId) { emit spatialLockRequested(internalId); }
 
+    // Emporte la fenêtre dans cet espace, et on la suit ; vide : un nouveau
     Q_INVOKABLE void moveWindow(const QString &internalId, const QString &desktop);
 
     // Donne le clavier à la barre « Demande » de cet écran, puis le rend à

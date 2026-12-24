@@ -41,6 +41,9 @@ signals:
     void clipboardRequested();
     // Meta+Entrée, Meta+E, Meta+I : ouvrir une application Nashi
     void appRequested(const QString &desktopId);
+    // Meta+Ctrl+flèches : l'espace d'avant (-1) ou d'après (+1) ; avec Maj,
+    // la fenêtre active vient aussi
+    void spaceStepRequested(int step, bool carry);
     void spatialToggleRequested();
     void spatialFocusRequested();
     // +1 : plus de place pour la fenêtre active, -1 : moins
@@ -64,6 +67,7 @@ signals:
 
 private:
     void registerAppActions();
+    void registerSpaceActions();
     // Les touches de Nashi, posées une seule fois : ensuite les choix faits
     // dans les Réglages restent
     void applyNashiKeys();

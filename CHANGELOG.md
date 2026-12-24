@@ -16,6 +16,13 @@ What changed in each version of Nashi OS. The version number is set in
   to go to the window. From the keyboard: Down on the empty line, then the arrows
   and Enter. In front of a maximised window the line hides, the dots stay.
 
+- **Spaces are back, made as you go.** Meta+Ctrl+Right after the last space opens
+  an empty one; leave it empty and it disappears. With Shift, the active window
+  comes along. Each space is a group of dots; drag a dot to another group, or past
+  the last one, to move its window. "call this space work" gives it a name. Every
+  session starts with a single space; if the desktop restarts after a crash, the
+  spaces in use stay.
+
 - On the rest screen, the activities under the line can be clicked again.
 
 ## 0.3.14 — 2026-12-24

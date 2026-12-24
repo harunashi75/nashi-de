@@ -168,8 +168,7 @@ int main(int argc, char *argv[])
     // Nashi Core : les demandes de la barre « Demande » et d'Airi y passent,
     // et org.nashi.Core les offre aux autres composants
     Core::NashiCore core(&intentEngine);
-    // Les activités remplacent les espaces : ce sur quoi on travaille, rangé
-    // et repris tel quel
+    // Les activités : ce sur quoi on travaille, rangé et repris tel quel
     Core::Activities activities(Core::Activities::defaultPath(), {
         .windows = [&taskManager] { return taskManager.windows(); },
         .launchApp = [&appLauncher](const QString &id) { appLauncher.launch(id); },
@@ -227,6 +226,10 @@ int main(int argc, char *argv[])
         .nightLight = [&nightLight] { return nightLight.available() ? (nightLight.active() ? 1 : 0) : -1; },
         .setNightLight = [&nightLight](bool on) { nightLight.setNow(on); },
         .openSettings = [&appLauncher](const QString &page) { appLauncher.openSettings(page); },
+        .spaceName = [&workspaceControl] { return workspaceControl.currentName(); },
+        .nameSpace = [&workspaceControl](const QString &name) {
+            workspaceControl.rename(workspaceControl.currentIndex(), name);
+        },
     });
     systemCapabilities.registerIn(core);
     core.watch(&nightLight, &NightLightSettings::stateChanged);
@@ -329,18 +332,6 @@ int main(int argc, char *argv[])
     });
     if (!coreService.publish())
         qWarning("Nashi Core : service D-Bus indisponible.");
-    // Calme : un seul espace. Les espaces de travail ne sont plus montrés ;
-    // ceux qui restent d'avant sont retirés un à un (KWin garde leurs
-    // fenêtres sur l'espace qui reste). Sous Plasma, les bureaux restent à
-    // Plasma
-    if (nashiSession) {
-        const auto keepOneSpace = [&workspaceControl] {
-            if (workspaceControl.count() > 1)
-                workspaceControl.remove(workspaceControl.count() - 1);
-        };
-        QObject::connect(&workspaceControl, &WorkspaceControl::desktopsChanged, &app, keepOneSpace);
-        keepOneSpace();
-    }
     NotificationManager notificationManager;
 
     // « Pendant ton absence » : l'écran de verrouillage lit ce journal
@@ -433,6 +424,8 @@ int main(int argc, char *argv[])
     });
     objects.registerIn(core);
     Wiring::spatialControls(&app, spatial, taskManager, shortcutManager, preferences, notificationManager);
+    if (nashiSession)
+        Wiring::spaces(kwinBridge, shortcutManager);
     Wiring::shortcuts(&app, shortcutManager, appLauncher, audioControl, mediaControl, displayControl);
 
     appFilterModel.setSourceModel(&appListModel);

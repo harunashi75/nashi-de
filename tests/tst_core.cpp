@@ -376,6 +376,22 @@ private slots:
     }
 
     // L'hibernation passe par la ligne : endormir, lister, réveiller, défaire
+    void a_space_is_named_and_unnamed()
+    {
+        QString name = u"Espace 2"_s;
+        SystemCapabilities::Controls controls;
+        controls.spaceName = [&name] { return name; };
+        controls.nameSpace = [&name](const QString &chosen) { name = chosen; };
+        SystemCapabilities system(controls);
+        NashiCore core(&m_engine);
+        system.registerIn(core);
+
+        QVERIFY(core.run({ u"space.name"_s, u" travail "_s }).message.contains(u"travail"_s));
+        QCOMPARE(name, u"travail"_s);
+        core.undo();
+        QCOMPARE(name, u"Espace 2"_s);
+    }
+
     void surfaces_hibernate_and_wake()
     {
         NashiCore core(&m_engine);

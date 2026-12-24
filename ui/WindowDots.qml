@@ -5,7 +5,8 @@ import NashiKit
 // trait pour la fenêtre active, un point pour une fenêtre ouverte, un anneau
 // pour une fenêtre réduite. Un groupe de points est un espace ; celui où l'on
 // est prend l'accent, les autres sont gris. Aucune icône : le nom s'écrit
-// au survol (label), au-dessus de la ligne.
+// au survol (label), au-dessus de la ligne. Un point se glisse vers un autre
+// groupe, ou après le dernier pour ouvrir un espace.
 // Maquette : design/Nashi_0_4_points.html
 FocusScope {
     id: dots
@@ -21,6 +22,9 @@ FocusScope {
     readonly property int count: model.count
     // Le nom de la fenêtre montrée du pointeur, ou choisie au clavier
     readonly property string label: {
+        if (dragged !== "" && known[dragged] && dropSpace >= 0 && dropSpace !== home(known[dragged]))
+            return (known[dragged].title || known[dragged].resourceClass || "") + " → "
+                + (dropSpace < spaceIds.length ? spaceNames[dropSpace] ?? "" : qsTr("nouvel espace"))
         const window = known[pointed !== "" ? pointed : activeFocus && cursor >= 0 && cursor < model.count
             ? model.get(cursor).key : ""]
         if (!window)
@@ -31,10 +35,16 @@ FocusScope {
     }
 
     signal picked(string internalId)
+    // Glissée vers un autre espace (son identifiant) ; vide : un nouveau
+    signal moved(string internalId, string space)
     // Retour à la ligne, avec ce qui vient d'être tapé
     signal leaveRequested(string text)
 
     property string pointed: ""
+    // La fenêtre dont on glisse le point, et l'espace dessous ; après le
+    // dernier, un nouveau
+    property string dragged: ""
+    property int dropSpace: -1
     property int cursor: -1
     // La dernière fenêtre active : quand la ligne a le clavier, c'est elle
     // qui le retrouvera
@@ -50,6 +60,45 @@ FocusScope {
         const spaces = window.desktops ?? []
         const at = spaces.includes(spaceIds[here]) ? here : spaceIds.indexOf(spaces[0])
         return at < 0 ? here : at
+    }
+
+    // Où est un groupe de points, dans row : [début, fin]
+    function extent(space) {
+        let from = -1, to = -1
+        for (let i = 0; i < repeater.count; ++i) {
+            const item = repeater.itemAt(i)
+            if (!item || item.space !== space)
+                continue
+            if (from < 0)
+                from = item.x + item.lead
+            to = item.x + item.width
+        }
+        return [from, to]
+    }
+
+    // L'espace le plus proche de ce point
+    function spaceAt(x) {
+        let best = -1, distance = Infinity, end = 0
+        for (let space = 0; space < Math.max(1, spaceIds.length); ++space) {
+            const [from, to] = extent(space)
+            if (from < 0)
+                continue
+            end = Math.max(end, to)
+            const away = Math.max(from - x, x - to, 0)
+            if (away < distance) {
+                distance = away
+                best = space
+            }
+        }
+        return x > end + 14 ? Math.max(1, spaceIds.length) : best
+    }
+
+    function drop() {
+        const window = known[dragged]
+        if (window && dropSpace >= 0 && dropSpace !== home(window))
+            moved(dragged, spaceIds[dropSpace] ?? "")
+        dragged = ""
+        dropSpace = -1
     }
 
     function sync() {
@@ -93,6 +142,8 @@ FocusScope {
                 model.move(at, i, 1)
             model.set(i, entry)
         })
+        if (dragged !== "" && !byId[dragged])
+            dragged = ""
         if (pointed !== "" && !byId[pointed])
             pointed = ""
         cursor = Math.min(cursor, model.count - 1)
@@ -138,6 +189,21 @@ FocusScope {
         dynamicRoles: false
     }
 
+    // Où le point glissé va tomber
+    Rectangle {
+        readonly property var place: dots.dragged === "" || dots.dropSpace < 0 ? [0, 0]
+            : dots.dropSpace < Math.max(1, dots.spaceIds.length) ? dots.extent(dots.dropSpace)
+            : [row.width + row.gap - 4, row.width + row.gap + 13]
+        x: row.x + place[0] - 3
+        width: place[1] - place[0] + 6
+        height: 18
+        anchors.verticalCenter: parent.verticalCenter
+        radius: 9
+        color: Theme.veilHoverColor
+        border { width: 1; color: Calme.track }
+        visible: dots.dragged !== "" && dots.dropSpace >= 0
+    }
+
     Row {
         id: row
 
@@ -149,6 +215,8 @@ FocusScope {
             (dots.maximumWidth - 13 - gap * dots.spaceIds.length) / Math.max(1, model.count)))
 
         Repeater {
+            id: repeater
+
             model: model
 
             delegate: Item {
@@ -202,6 +270,7 @@ FocusScope {
                     // En clair, un point pâle se perdrait sur le papier
                     opacity: dot.lit || dot.current || dot.minimized || !dot.here ? 1 : Calme.dark ? 0.55 : 0.75
                     scale: dot.lit ? 1.35 : 1
+                    transform: Translate { x: drag.active ? drag.activeTranslation.x : 0 }
                     Behavior on width { NumberAnimation { duration: Calme.fast; easing.type: Easing.OutCubic } }
                     Behavior on scale { NumberAnimation { duration: Calme.fast } }
                     Behavior on opacity { NumberAnimation { duration: Calme.fast } }
@@ -223,6 +292,31 @@ FocusScope {
                         }
                     }
                     TapHandler { onTapped: dots.picked(dot.key) }
+                    DragHandler {
+                        id: drag
+
+                        property bool dropped: true
+
+                        target: null
+                        onActiveChanged: {
+                            if (active) {
+                                dropped = true
+                                dots.dragged = dot.key
+                            } else if (dropped) {
+                                dots.drop()
+                            }
+                        }
+                        // Interrompu : rien ne bouge
+                        onCanceled: {
+                            dropped = false
+                            dots.dragged = ""
+                            dots.dropSpace = -1
+                        }
+                        onCentroidChanged: {
+                            if (active)
+                                dots.dropSpace = dots.spaceAt(parent.mapToItem(row, centroid.position).x)
+                        }
+                    }
                 }
             }
         }

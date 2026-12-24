@@ -28,6 +28,9 @@ void windows(KWinBridge &bridge, TaskManager &tasks);
 void spatial(QObject *app, Spatial::Controller &spatial, KWinBridge &bridge, TaskManager &tasks,
              ThemeManager &preferences);
 
+// Les espaces à la volée, dans la session Nashi seulement
+void spaces(KWinBridge &bridge, ShortcutManager &shortcuts);
+
 // Régler les surfaces depuis un raccourci ou un menu ; ce qui change se dit
 // en notification
 void spatialControls(QObject *app, Spatial::Controller &spatial, TaskManager &tasks, ShortcutManager &shortcuts,

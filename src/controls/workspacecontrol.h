@@ -7,12 +7,12 @@
 
 class QDBusPendingCallWatcher;
 
-// Bureaux virtuels de KWin, pour les pastilles « ● ○ ○ » de la barre
-// du haut.
+// Espaces (bureaux virtuels de KWin), pour les points sous la ligne. Ils
+// s'ouvrent et s'effacent à la volée : le script nashi-bridge s'en charge.
 //
 // Passe par l'interface D-Bus org.kde.KWin.VirtualDesktopManager. Sans
 // KWin (ou avec une version qui ne l'expose pas), count reste à 0 et
-// l'interface masque simplement les pastilles.
+// les points ne forment qu'un groupe.
 class WorkspaceControl : public QObject
 {
     Q_OBJECT
@@ -39,19 +39,8 @@ public:
 
     Q_INVOKABLE void activate(int index);
 
-    // Ajoute un espace de travail après le dernier
-    Q_INVOKABLE void add();
-
-    // Crée un espace, nommé s'il y a un nom, et s'y rend
-    Q_INVOKABLE void create(const QString &name);
-
+    // Vide : l'espace perd son nom et redevient « Espace N »
     Q_INVOKABLE void rename(int index, const QString &name);
-
-    // Retire un espace de travail (jamais le dernier)
-    Q_INVOKABLE void remove(int index);
-
-    // Bureau suivant, en revenant au premier après le dernier
-    Q_INVOKABLE void next();
 
 signals:
     void desktopsChanged();
@@ -65,12 +54,10 @@ private slots:
 
 private:
     void refresh();
-    void createDesktop(const QString &name);
     void applyProperties(const QVariantMap &properties);
 
     QStringList m_desktopIds;
     QStringList m_names;
-    bool m_activateNew = false;
     QString m_currentId;
 
     // Ignore les réponses d'une relecture dépassée

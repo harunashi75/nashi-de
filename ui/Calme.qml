@@ -46,4 +46,10 @@ QtObject {
     // regard d'Airi le suit. Faux dès qu'une fenêtre le recouvre.
     property point pointer: Qt.point(0, 0)
     property bool pointerKnown: false
+
+    // Cette fenêtre (TaskManager.windows) est-elle dans l'espace où l'on est ?
+    function inSpace(window) {
+        const space = WorkspaceControl.desktopIds[WorkspaceControl.currentIndex]
+        return !space || !window.desktops || window.desktops.length === 0 || window.desktops.includes(space)
+    }
 }

@@ -104,7 +104,7 @@ QStringList WorkspaceControl::desktopIds() const
 QString WorkspaceControl::displayName(const QString &name, int index)
 {
     const QString trimmed = name.trimmed();
-    static const QRegularExpression original(QStringLiteral("^(Desktop|Bureau) \\d+$"));
+    static const QRegularExpression original(QStringLiteral("^(Desktop|Bureau|Espace|Space|Workspace|デスクトップ) ?\\d+$"));
 
     if (trimmed.isEmpty() || original.match(trimmed).hasMatch())
         return tr("Espace %1").arg(index + 1);
@@ -149,20 +149,6 @@ void WorkspaceControl::activate(int index)
     QDBusConnection::sessionBus().asyncCall(message);
 }
 
-void WorkspaceControl::add()
-{
-    createDesktop(tr("Espace %1").arg(m_desktopIds.size() + 1));
-}
-
-void WorkspaceControl::create(const QString &name)
-{
-    // Le nom d'un espace tient dans la pastille et la vue d'ensemble
-    const QString trimmed = name.trimmed().left(MaxNameLength);
-
-    m_activateNew = true;
-    createDesktop(trimmed.isEmpty() ? tr("Espace %1").arg(m_desktopIds.size() + 1) : trimmed);
-}
-
 void WorkspaceControl::rename(int index, const QString &name)
 {
     if (index < 0 || index >= m_desktopIds.size())
@@ -175,43 +161,9 @@ void WorkspaceControl::rename(int index, const QString &name)
         QStringLiteral("setDesktopName"));
 
     message << m_desktopIds.at(index)
-            << (trimmed.isEmpty() ? tr("Espace %1").arg(index + 1) : trimmed);
+            << (trimmed.isEmpty() ? QStringLiteral("Desktop %1").arg(index + 1) : trimmed);
 
     QDBusConnection::sessionBus().asyncCall(message);
-}
-
-void WorkspaceControl::createDesktop(const QString &name)
-{
-    QDBusMessage message =
-        QDBusMessage::createMethodCall(KWinService, ManagerPath, ManagerInterface,
-        QStringLiteral("createDesktop"));
-
-    // La liste se met à jour avec le signal countChanged de KWin
-    message << uint(m_desktopIds.size()) << name;
-
-    QDBusConnection::sessionBus().asyncCall(message);
-}
-
-void WorkspaceControl::remove(int index)
-{
-    if (m_desktopIds.size() < 2 || index < 0 || index >= m_desktopIds.size())
-        return;
-
-    QDBusMessage message =
-        QDBusMessage::createMethodCall(KWinService, ManagerPath, ManagerInterface,
-        QStringLiteral("removeDesktop"));
-
-    message << m_desktopIds.at(index);
-
-    QDBusConnection::sessionBus().asyncCall(message);
-}
-
-void WorkspaceControl::next()
-{
-    if (m_desktopIds.size() < 2)
-        return;
-
-    activate((qMax(0, currentIndex()) + 1) % int(m_desktopIds.size()));
 }
 
 void WorkspaceControl::refresh()
@@ -264,16 +216,6 @@ void WorkspaceControl::applyProperties(const QVariantMap &properties)
     const bool namesDiffer = names != m_names;
     const int oldIndex = currentIndex();
 
-    // Un espace créé par create() : on s'y rend dès qu'il existe
-    QString created;
-    if (m_activateNew && ids.size() > m_desktopIds.size()) {
-        m_activateNew = false;
-        for (const QString &id : ids) {
-            if (!m_desktopIds.contains(id))
-                created = id;
-        }
-    }
-
     m_desktopIds = ids;
     m_names = names;
     m_currentId = current;
@@ -286,7 +228,4 @@ void WorkspaceControl::applyProperties(const QVariantMap &properties)
 
     if (desktopsDiffer || currentIndex() != oldIndex)
         emit currentChanged();
-
-    if (!created.isEmpty())
-        activate(int(m_desktopIds.indexOf(created)));
 }

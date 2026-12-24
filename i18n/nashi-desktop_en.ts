@@ -410,6 +410,14 @@
     </message>
 </context>
 <context>
+    <name>AskWindow</name>
+    <message>
+        <location filename="../ui/AskWindow.qml" line="295"/>
+        <source>espace vide</source>
+        <translation>empty space</translation>
+    </message>
+</context>
+<context>
     <name>BluetoothAgent</name>
     <message>
         <location filename="../src/controls/bluetoothagent.cpp" line="59"/>
@@ -1360,6 +1368,11 @@
     </message>
     <message>
         <location filename="../src/core/actionregistry.cpp" line="153"/>
+        <source>Nommer l’espace « %1 »</source>
+        <translation>Name the space “%1”</translation>
+    </message>
+    <message>
+        <location filename="../src/core/actionregistry.cpp" line="154"/>
         <source>Préparer l’espace de travail</source>
         <translation>Prepare the workspace</translation>
     </message>
@@ -2703,12 +2716,12 @@
 <context>
     <name>LineWords</name>
     <message>
-        <location filename="../src/linewords.cpp" line="76"/>
+        <location filename="../src/linewords.cpp" line="77"/>
         <source>Mettre en pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="77"/>
+        <location filename="../src/linewords.cpp" line="78"/>
         <source>Reprendre la lecture</source>
         <translation>Resume playback</translation>
     </message>
@@ -2790,206 +2803,211 @@
     </message>
     <message>
         <location filename="../src/linewords.cpp" line="64"/>
+        <source>Appeler cet espace « %1 »</source>
+        <translation>Call this space “%1”</translation>
+    </message>
+    <message>
+        <location filename="../src/linewords.cpp" line="65"/>
         <source>Agrandir %1</source>
         <translation>Maximize %1</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="65"/>
+        <location filename="../src/linewords.cpp" line="66"/>
         <source>Réduire %1</source>
         <translation>Minimize %1</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="66"/>
+        <location filename="../src/linewords.cpp" line="67"/>
         <source>Ramener %1</source>
         <translation>Bring back %1</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="67"/>
+        <location filename="../src/linewords.cpp" line="68"/>
         <source>Donner plus de place à %1</source>
         <translation>Give %1 more room</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="68"/>
+        <location filename="../src/linewords.cpp" line="69"/>
         <source>Donner moins de place à %1</source>
         <translation>Give %1 less room</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="69"/>
+        <location filename="../src/linewords.cpp" line="70"/>
         <source>%1 à gauche</source>
         <translation>%1 on the left</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="70"/>
+        <location filename="../src/linewords.cpp" line="71"/>
         <source>%1 à droite</source>
         <translation>%1 on the right</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="71"/>
+        <location filename="../src/linewords.cpp" line="72"/>
         <source>Mettre %1 en hibernation</source>
         <translation>Hibernate %1</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="75"/>
+        <location filename="../src/linewords.cpp" line="76"/>
         <source>Ouvrir le dossier</source>
         <translation>Open the folder</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="78"/>
+        <location filename="../src/linewords.cpp" line="79"/>
         <source>Monter le volume</source>
         <translation>Turn the volume up</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="79"/>
+        <location filename="../src/linewords.cpp" line="80"/>
         <source>Baisser le volume</source>
         <translation>Turn the volume down</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="80"/>
+        <location filename="../src/linewords.cpp" line="81"/>
         <source>Couper le son</source>
         <translation>Mute</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="81"/>
+        <location filename="../src/linewords.cpp" line="82"/>
         <source>Remettre le son</source>
         <translation>Unmute</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="82"/>
+        <location filename="../src/linewords.cpp" line="83"/>
         <source>Augmenter la luminosité</source>
         <translation>Increase brightness</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="83"/>
+        <location filename="../src/linewords.cpp" line="84"/>
         <source>Baisser la luminosité</source>
         <translation>Lower brightness</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="84"/>
+        <location filename="../src/linewords.cpp" line="85"/>
         <source>Activer le Wi-Fi</source>
         <translation>Turn on Wi-Fi</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="85"/>
+        <location filename="../src/linewords.cpp" line="86"/>
         <source>Désactiver le Wi-Fi</source>
         <translation>Turn off Wi-Fi</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="86"/>
+        <location filename="../src/linewords.cpp" line="87"/>
         <source>Activer le Bluetooth</source>
         <translation>Turn on Bluetooth</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="87"/>
+        <location filename="../src/linewords.cpp" line="88"/>
         <source>Désactiver le Bluetooth</source>
         <translation>Turn off Bluetooth</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="88"/>
+        <location filename="../src/linewords.cpp" line="89"/>
         <source>Passer en mode sombre</source>
         <translation>Switch to dark mode</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="89"/>
+        <location filename="../src/linewords.cpp" line="90"/>
         <source>Passer en mode clair</source>
         <translation>Switch to light mode</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="90"/>
+        <location filename="../src/linewords.cpp" line="91"/>
         <source>Activer le mode calme</source>
         <translation>Turn on quiet mode</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="91"/>
+        <location filename="../src/linewords.cpp" line="92"/>
         <source>Désactiver le mode calme</source>
         <translation>Turn off quiet mode</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="92"/>
+        <location filename="../src/linewords.cpp" line="93"/>
         <source>Verrouiller l’écran</source>
         <translation>Lock screen</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="93"/>
+        <location filename="../src/linewords.cpp" line="94"/>
         <source>Mettre en veille</source>
         <translation>Sleep</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="94"/>
+        <location filename="../src/linewords.cpp" line="95"/>
         <source>Redémarrer</source>
         <translation>Restart</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="95"/>
+        <location filename="../src/linewords.cpp" line="96"/>
         <source>Éteindre</source>
         <translation>Shut down</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="96"/>
+        <location filename="../src/linewords.cpp" line="97"/>
         <source>Préparer mon espace de travail</source>
         <translation>Set up my workspace</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="97"/>
+        <location filename="../src/linewords.cpp" line="98"/>
         <source>Créer un rappel</source>
         <translation>Create a reminder</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="98"/>
+        <location filename="../src/linewords.cpp" line="99"/>
         <source>Voir mes rappels</source>
         <translation>Show my reminders</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="99"/>
+        <location filename="../src/linewords.cpp" line="100"/>
         <source>Annuler le rappel</source>
         <translation>Cancel the reminder</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="100"/>
+        <location filename="../src/linewords.cpp" line="101"/>
         <source>Éjecter la clé</source>
         <translation>Eject the drive</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="101"/>
+        <location filename="../src/linewords.cpp" line="102"/>
         <source>Mettre les téléchargements en pause</source>
         <translation>Pause downloads</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="102"/>
+        <location filename="../src/linewords.cpp" line="103"/>
         <source>Reprendre les téléchargements</source>
         <translation>Resume downloads</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="103"/>
+        <location filename="../src/linewords.cpp" line="104"/>
         <source>Mettre à jour les logiciels</source>
         <translation>Update apps</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="104"/>
+        <location filename="../src/linewords.cpp" line="105"/>
         <source>Tout fermer</source>
         <translation>Close everything</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="105"/>
+        <location filename="../src/linewords.cpp" line="106"/>
         <source>Activer Nashi Spatial</source>
         <translation>Turn on Nashi Spatial</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="106"/>
+        <location filename="../src/linewords.cpp" line="107"/>
         <source>Désactiver Nashi Spatial</source>
         <translation>Turn off Nashi Spatial</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="107"/>
+        <location filename="../src/linewords.cpp" line="108"/>
         <source>Afficher les applications ensemble</source>
         <translation>Show apps together</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="108"/>
+        <location filename="../src/linewords.cpp" line="109"/>
         <source>Verrouiller la disposition</source>
         <translation>Lock the layout</translation>
     </message>
     <message>
-        <location filename="../src/linewords.cpp" line="109"/>
+        <location filename="../src/linewords.cpp" line="110"/>
         <source>Déverrouiller la disposition</source>
         <translation>Unlock the layout</translation>
     </message>
@@ -3547,37 +3565,37 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/main.cpp" line="360"/>
+        <location filename="../src/main.cpp" line="351"/>
         <source>Action de session interrompue</source>
         <translation>Session action interrupted</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="376"/>
+        <location filename="../src/main.cpp" line="367"/>
         <source>Rappel</source>
         <translation>Reminder</translation>
     </message>
     <message>
-        <location filename="../src/shellwiring.cpp" line="105"/>
+        <location filename="../src/shellwiring.cpp" line="116"/>
         <source>Spatial est activé</source>
         <translation>Spatial is on</translation>
     </message>
     <message>
-        <location filename="../src/shellwiring.cpp" line="105"/>
+        <location filename="../src/shellwiring.cpp" line="116"/>
         <source>Spatial est désactivé</source>
         <translation>Spatial is off</translation>
     </message>
     <message>
-        <location filename="../src/shellwiring.cpp" line="86"/>
+        <location filename="../src/shellwiring.cpp" line="97"/>
         <source>La disposition est verrouillée</source>
         <translation>The layout is locked</translation>
     </message>
     <message>
-        <location filename="../src/shellwiring.cpp" line="90"/>
+        <location filename="../src/shellwiring.cpp" line="101"/>
         <source>Disposition verrouillée</source>
         <translation>Layout locked</translation>
     </message>
     <message>
-        <location filename="../src/shellwiring.cpp" line="91"/>
+        <location filename="../src/shellwiring.cpp" line="102"/>
         <source>Disposition libérée</source>
         <translation>Layout unlocked</translation>
     </message>
@@ -3728,102 +3746,122 @@
 <context>
     <name>ShortcutManager</name>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="168"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="169"/>
         <source>Afficher l’historique du presse-papiers</source>
         <translation>Show clipboard history</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="189"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="190"/>
         <source>Ouvrir Lieux</source>
         <translation>Open Places</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="257"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="215"/>
+        <source>Espace précédent</source>
+        <translation>Previous space</translation>
+    </message>
+    <message>
+        <location filename="../src/services/shortcutmanager.cpp" line="216"/>
+        <source>Espace suivant</source>
+        <translation>Next space</translation>
+    </message>
+    <message>
+        <location filename="../src/services/shortcutmanager.cpp" line="217"/>
+        <source>Emporter la fenêtre dans l’espace précédent</source>
+        <translation>Take the window to the previous space</translation>
+    </message>
+    <message>
+        <location filename="../src/services/shortcutmanager.cpp" line="218"/>
+        <source>Emporter la fenêtre dans l’espace suivant</source>
+        <translation>Take the window to the next space</translation>
+    </message>
+    <message>
+        <location filename="../src/services/shortcutmanager.cpp" line="301"/>
         <source>Capturer l’écran</source>
         <translation>Capture the screen</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="259"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="303"/>
         <source>Capturer une zone</source>
         <translation>Capture an area</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="263"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="307"/>
         <source>Capturer la fenêtre active</source>
         <translation>Capture the active window</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="266"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="310"/>
         <source>Enregistrer l’écran sans ouvrir de fenêtre</source>
         <translation>Save the screen without opening a window</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="306"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="350"/>
         <source>Couper ou réactiver le micro</source>
         <translation>Mute or unmute the microphone</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="307"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="351"/>
         <source>Lire ou mettre en pause</source>
         <translation>Play or pause</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="308"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="352"/>
         <source>Piste suivante</source>
         <translation>Next track</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="309"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="353"/>
         <source>Piste précédente</source>
         <translation>Previous track</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="310"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="354"/>
         <source>Arrêter la lecture</source>
         <translation>Stop playback</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="317"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="361"/>
         <source>Multimédia</source>
         <translation>Multimedia</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="390"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="434"/>
         <source>Ouvrir la ligne</source>
         <translation>Open the line</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="122"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="123"/>
         <source>Activer ou désactiver Nashi Spatial</source>
         <translation>Turn Nashi Spatial on or off</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="131"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="132"/>
         <source>Spatial : Focus sur la fenêtre active</source>
         <translation>Spatial: focus the active window</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="147"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="148"/>
         <source>Spatial : plus de place pour la fenêtre active</source>
         <translation>Spatial: more room for the active window</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="148"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="149"/>
         <source>Spatial : moins de place pour la fenêtre active</source>
         <translation>Spatial: less room for the active window</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="149"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="150"/>
         <source>Spatial : verrouiller ou libérer la disposition</source>
         <translation>Spatial: lock or unlock the layout</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="188"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="189"/>
         <source>Ouvrir le Terminal</source>
         <translation>Open Terminal</translation>
     </message>
     <message>
-        <location filename="../src/services/shortcutmanager.cpp" line="190"/>
+        <location filename="../src/services/shortcutmanager.cpp" line="191"/>
         <source>Ouvrir les Réglages</source>
         <translation>Open Settings</translation>
     </message>
@@ -4132,7 +4170,7 @@
     </message>
     <message>
         <location filename="../src/core/systemcapabilities.cpp" line="70"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="458"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="460"/>
         <location filename="../src/core/settingscapabilities.cpp" line="193"/>
         <source>Lecture</source>
         <translation>Playback</translation>
@@ -4154,289 +4192,294 @@
     </message>
     <message>
         <location filename="../src/core/systemcapabilities.cpp" line="79"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="483"/>
+        <source>Espaces</source>
+        <translation>Spaces</translation>
+    </message>
+    <message>
+        <location filename="../src/core/systemcapabilities.cpp" line="81"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="485"/>
         <source>Capture</source>
         <translation>Screenshot</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="81"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="83"/>
         <source>Heure</source>
         <translation>Time</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="82"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="84"/>
         <source>Sortie audio</source>
         <translation>Audio output</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="105"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="107"/>
         <source>Session</source>
         <translation>Session</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="113"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="115"/>
         <source>Redémarrer l’ordinateur ? (oui / non)</source>
         <translation>Restart the computer? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="114"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="116"/>
         <source>Éteindre l’ordinateur ? (oui / non)</source>
         <translation>Shut down the computer? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="115"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="117"/>
         <source>Fermer la session ? (oui / non)</source>
         <translation>Log out? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="116"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="118"/>
         <source>Tu veux bien toucher à la session ? (oui / non)</source>
         <translation>Do you really want to act on the session? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="145"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="147"/>
         <source>Fermer « %1 » ? (oui / non)</source>
         <translation>Close “%1”? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="156"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="158"/>
         <source>Sortie audio changée.</source>
         <translation>Audio output changed.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="160"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="162"/>
         <source>Je ne trouve pas de micro.</source>
         <translation>I can’t find a microphone.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="164"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="166"/>
         <source>Micro ouvert.</source>
         <translation>Microphone on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="164"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="166"/>
         <source>Micro coupé.</source>
         <translation>Microphone muted.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="173"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="175"/>
         <source>Son coupé.</source>
         <translation>Sound muted.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="173"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="175"/>
         <source>Son réactivé.</source>
         <translation>Sound back on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="183"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="185"/>
         <source>Volume à %1 %.</source>
         <translation>Volume at %1%.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="192"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="194"/>
         <source>La veilleuse n’est pas disponible ici.</source>
         <translation>Night light isn’t available here.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="196"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="198"/>
         <source>Veilleuse allumée.</source>
         <translation>Night light on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="196"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="198"/>
         <source>Veilleuse éteinte.</source>
         <translation>Night light off.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="205"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="207"/>
         <source>Je ne peux pas régler la luminosité de cet écran.</source>
         <translation>I can&apos;t change this screen&apos;s brightness.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="211"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="213"/>
         <source>Luminosité à %1 %.</source>
         <translation>Brightness at %1%.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="221"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="223"/>
         <source>Il n’y a pas de Wi-Fi sur cet ordinateur.</source>
         <translation>This computer has no Wi-Fi.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="223"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="225"/>
         <source>Le Wi-Fi est activé.</source>
         <translation>Wi-Fi is on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="223"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="225"/>
         <source>Le Wi-Fi est désactivé.</source>
         <translation>Wi-Fi is off.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="226"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="228"/>
         <source>Je ne peux pas me connecter à un réseau ici.</source>
         <translation>I can&apos;t connect to a network here.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="228"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="230"/>
         <source>Connexion à « %1 ».</source>
         <translation>Connecting to “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="233"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="235"/>
         <source>Wi-Fi activé.</source>
         <translation>Wi-Fi turned on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="233"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="235"/>
         <source>Wi-Fi désactivé.</source>
         <translation>Wi-Fi turned off.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="242"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="244"/>
         <source>Il n’y a pas de Bluetooth disponible.</source>
         <translation>No Bluetooth available.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="247"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="249"/>
         <source>Je connecte l’appareil.</source>
         <translation>Connecting the device.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="251"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="253"/>
         <source>Je déconnecte l’appareil.</source>
         <translation>Disconnecting the device.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="255"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="257"/>
         <source>Je lance le jumelage.</source>
         <translation>Starting to pair.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="259"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="261"/>
         <source>Code confirmé.</source>
         <translation>Code confirmed.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="263"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="265"/>
         <source>Jumelage annulé.</source>
         <translation>Pairing cancelled.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="268"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="270"/>
         <source>Je cherche les appareils.</source>
         <translation>Looking for devices.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="271"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="273"/>
         <source>Je ne sais pas faire ça avec le Bluetooth.</source>
         <translation>I can’t do that with Bluetooth.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="275"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="277"/>
         <source>Bluetooth activé.</source>
         <translation>Bluetooth turned on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="275"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="277"/>
         <source>Bluetooth désactivé.</source>
         <translation>Bluetooth turned off.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="287"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="289"/>
         <source>Le thème suit l’heure.</source>
         <translation>The theme follows the time of day.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="293"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="295"/>
         <source>Je ne connais pas ce thème.</source>
         <translation>I don’t know that theme.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="301"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="303"/>
         <source>Mode sombre activé.</source>
         <translation>Dark mode on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="301"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="303"/>
         <source>Mode clair activé.</source>
         <translation>Light mode on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="310"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="312"/>
         <source>Couleur d’accent changée.</source>
         <translation>Accent colour changed.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="318"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="320"/>
         <source>Je ne laisse plus rien te déranger.</source>
         <translation>Nothing will disturb you now.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="318"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="320"/>
         <source>Les notifications reviennent.</source>
         <translation>Notifications are back.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="335"/>
-        <location filename="../src/core/systemcapabilities.cpp" line="339"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="337"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="341"/>
         <location filename="../src/core/systemspatial.cpp" line="83"/>
         <source>C’est fait.</source>
         <translation>Done.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="338"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="340"/>
         <source>Aucun lecteur en cours.</source>
         <translation>No active player.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="371"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="373"/>
         <source>Le système ne me permet pas de le faire.</source>
         <translation>The system won&apos;t let me do that.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="375"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="377"/>
         <source>Session verrouillée.</source>
         <translation>Session locked.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="379"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="381"/>
         <source>Mise en veille.</source>
         <translation>Going to sleep.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="383"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="385"/>
         <source>Mise en veille prolongée.</source>
         <translation>Hibernating.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="391"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="393"/>
         <source>À tout de suite !</source>
         <translation>See you in a moment!</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="429"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="431"/>
         <source>Poire</source>
         <translation>Pear</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="429"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="431"/>
         <source>Sakura</source>
         <translation>Sakura</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="429"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="431"/>
         <source>Yuzu</source>
         <translation>Yuzu</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="430"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="432"/>
         <source>Azur</source>
         <translation>Azure</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="430"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="432"/>
         <source>Prune</source>
         <translation>Plum</translation>
     </message>
@@ -4454,32 +4497,32 @@
         <translation>Opening %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="403"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="405"/>
         <source>Nashi Capture est introuvable.</source>
         <translation>Nashi Shot was not found.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="414"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="416"/>
         <source>Mettre le volume à %1 %</source>
         <translation>Set the volume to %1%</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="421"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="423"/>
         <source>Mettre la luminosité à %1 %</source>
         <translation>Set the brightness to %1%</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="432"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="434"/>
         <source>Changer l’accent : %1</source>
         <translation>Change the accent: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="439"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="441"/>
         <source>Il est %1</source>
         <translation>It is %1</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="440"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="442"/>
         <source>dddd d MMMM</source>
         <translation>dddd, MMMM d</translation>
     </message>
@@ -4489,58 +4532,58 @@
         <translation>No Wi-Fi on this computer</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="458"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="460"/>
         <source>Aucun lecteur en cours</source>
         <translation>No player running</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="459"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="461"/>
         <source>Mettre en pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="459"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="461"/>
         <source>Reprendre la lecture</source>
         <translation>Resume playback</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="465"/>
         <location filename="../src/core/systemcapabilities.cpp" line="467"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="469"/>
         <source>Vidéo</source>
         <translation>Video</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="465"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="467"/>
         <source>Aucun film ouvert dans le Lecteur</source>
         <translation>No film open in the Reader</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="466"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="468"/>
         <source>Regarder en plein écran</source>
         <translation>Watch in full screen</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="466"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="468"/>
         <source>Changer les sous-titres</source>
         <translation>Change subtitles</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="473"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="475"/>
         <source>Capturer l’écran maintenant</source>
         <translation>Capture the screen now</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="474"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="476"/>
         <source>Capturer une zone</source>
         <translation>Capture an area</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="475"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="477"/>
         <source>Capturer une fenêtre</source>
         <translation>Capture a window</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="490"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="492"/>
         <source>Il est %1, nous sommes %2.</source>
         <translation>It&apos;s %1, %2.</translation>
     </message>
@@ -4598,7 +4641,7 @@
     </message>
     <message>
         <location filename="../src/core/systemspatial.cpp" line="107"/>
-        <location filename="../src/core/systemspatial.cpp" line="140"/>
+        <location filename="../src/core/systemspatial.cpp" line="159"/>
         <source>Je ne vois pas cette application parmi les applications ouvertes.</source>
         <translation>I don’t see that application among the open ones.</translation>
     </message>
@@ -4640,7 +4683,7 @@
     </message>
     <message>
         <location filename="../src/core/systemcapabilities.cpp" line="76"/>
-        <location filename="../src/core/systemspatial.cpp" line="228"/>
+        <location filename="../src/core/systemspatial.cpp" line="247"/>
         <source>Nashi Spatial</source>
         <translation>Nashi Spatial</translation>
     </message>
@@ -4651,22 +4694,22 @@
         <translation>Night light</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="330"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="332"/>
         <source>Aucun film ouvert dans le Lecteur.</source>
         <translation>No film open in the Reader.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="406"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="408"/>
         <source>Glisse sur une zone.</source>
         <translation>Drag over an area.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="406"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="408"/>
         <source>Clique sur une fenêtre.</source>
         <translation>Click a window.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="407"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="409"/>
         <source>Je capture l’écran.</source>
         <translation>Capturing the screen.</translation>
     </message>
@@ -4676,92 +4719,112 @@
         <translation>Several hibernating surfaces match. Which one?</translation>
     </message>
     <message>
-        <location filename="../src/core/systemspatial.cpp" line="114"/>
+        <location filename="../src/core/systemspatial.cpp" line="115"/>
+        <source>Le bureau Nashi ne répond pas : je ne vois pas les espaces.</source>
+        <translation>The Nashi desktop isn’t answering: I can’t see the spaces.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/systemspatial.cpp" line="117"/>
+        <source>Cet espace n’a plus de nom.</source>
+        <translation>This space no longer has a name.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/systemspatial.cpp" line="117"/>
+        <source>Cet espace s’appelle « %1 ».</source>
+        <translation>This space is called “%1”.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/systemspatial.cpp" line="126"/>
+        <source>Appeler cet espace « %1 »</source>
+        <translation>Call this space “%1”</translation>
+    </message>
+    <message>
+        <location filename="../src/core/systemspatial.cpp" line="133"/>
         <source>Je ne sais pas mettre une application en hibernation ici.</source>
         <translation>I can&apos;t put an application into hibernation here.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemspatial.cpp" line="130"/>
+        <location filename="../src/core/systemspatial.cpp" line="149"/>
         <source>%1 se met en hibernation. Dis « ramène %1 » quand tu en as besoin : tout reviendra comme avant.</source>
         <translation>%1 is going into hibernation. Say &quot;bring %1 back&quot; when you need it: everything will be as it was.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemspatial.cpp" line="136"/>
+        <location filename="../src/core/systemspatial.cpp" line="155"/>
         <source>%1 ne sait pas revenir là où tu en étais. Dis plutôt « mets %1 de côté ».</source>
         <translation>%1 can&apos;t come back to where you left off. Say &quot;put %1 aside&quot; instead.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemspatial.cpp" line="138"/>
+        <location filename="../src/core/systemspatial.cpp" line="157"/>
         <source>Un programme tourne encore dans %1 : je le laisse ouvert.</source>
         <translation>A program is still running in %1: I&apos;m leaving it open.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemspatial.cpp" line="152"/>
+        <location filename="../src/core/systemspatial.cpp" line="171"/>
         <source>Cette surface n’est plus en hibernation.</source>
         <translation>This surface is no longer in hibernation.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemspatial.cpp" line="153"/>
+        <location filename="../src/core/systemspatial.cpp" line="172"/>
         <source>Je ramène « %1 ».</source>
         <translation>Bringing back &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemspatial.cpp" line="180"/>
+        <location filename="../src/core/systemspatial.cpp" line="199"/>
         <source>Je ne peux pas régler Nashi Spatial ici.</source>
         <translation>I can&apos;t adjust Nashi Spatial here.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemspatial.cpp" line="193"/>
+        <location filename="../src/core/systemspatial.cpp" line="212"/>
         <source>Nashi Spatial est déjà activé.</source>
         <translation>Nashi Spatial is already on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemspatial.cpp" line="193"/>
+        <location filename="../src/core/systemspatial.cpp" line="212"/>
         <source>Nashi Spatial est déjà désactivé.</source>
         <translation>Nashi Spatial is already off.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemspatial.cpp" line="195"/>
+        <location filename="../src/core/systemspatial.cpp" line="214"/>
         <source>Nashi Spatial est activé.</source>
         <translation>Nashi Spatial is on.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemspatial.cpp" line="195"/>
+        <location filename="../src/core/systemspatial.cpp" line="214"/>
         <source>Nashi Spatial est désactivé.</source>
         <translation>Nashi Spatial is off.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemspatial.cpp" line="210"/>
+        <location filename="../src/core/systemspatial.cpp" line="229"/>
         <source>En hibernation</source>
         <translation>Hibernating</translation>
     </message>
     <message>
-        <location filename="../src/core/systemspatial.cpp" line="214"/>
+        <location filename="../src/core/systemspatial.cpp" line="233"/>
         <source>Nashi Spatial est désactivé</source>
         <translation>Nashi Spatial is off</translation>
     </message>
     <message>
-        <location filename="../src/core/systemspatial.cpp" line="214"/>
+        <location filename="../src/core/systemspatial.cpp" line="233"/>
         <source>Activer Spatial</source>
         <translation>Turn on Spatial</translation>
     </message>
     <message>
-        <location filename="../src/core/systemspatial.cpp" line="228"/>
+        <location filename="../src/core/systemspatial.cpp" line="247"/>
         <source>Aucune surface affichée</source>
         <translation>No surface shown</translation>
     </message>
     <message>
-        <location filename="../src/core/systemspatial.cpp" line="230"/>
+        <location filename="../src/core/systemspatial.cpp" line="249"/>
         <source>Au premier plan</source>
         <translation>In front</translation>
     </message>
     <message>
-        <location filename="../src/core/systemspatial.cpp" line="230"/>
+        <location filename="../src/core/systemspatial.cpp" line="249"/>
         <source>En coexistence</source>
         <translation>Side by side</translation>
     </message>
     <message>
-        <location filename="../src/core/systemspatial.cpp" line="230"/>
+        <location filename="../src/core/systemspatial.cpp" line="249"/>
         <source>De côté</source>
         <translation>Set aside</translation>
     </message>
@@ -4786,17 +4849,17 @@
         <translation>Opening the terminal in %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="125"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="127"/>
         <source>Fermer plusieurs applications</source>
         <translation>Close several applications</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="130"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="132"/>
         <source>Arrêter tous les processus de « %1 » ? (oui / non)</source>
         <translation>Stop all processes of “%1”? (yes / no)</translation>
     </message>
     <message>
-        <location filename="../src/core/systemcapabilities.cpp" line="134"/>
+        <location filename="../src/core/systemcapabilities.cpp" line="136"/>
         <source>Fermer %1 ? (oui / non)</source>
         <translation>Close %1? (yes / no)</translation>
     </message>
@@ -5607,21 +5670,26 @@
     </message>
 </context>
 <context>
+    <name>WindowDots</name>
+    <message>
+        <location filename="../ui/WindowDots.qml" line="27"/>
+        <source>nouvel espace</source>
+        <translation>new space</translation>
+    </message>
+</context>
+<context>
     <name>WorkspaceControl</name>
     <message>
         <location filename="../src/controls/workspacecontrol.cpp" line="110"/>
-        <location filename="../src/controls/workspacecontrol.cpp" line="154"/>
-        <location filename="../src/controls/workspacecontrol.cpp" line="163"/>
-        <location filename="../src/controls/workspacecontrol.cpp" line="178"/>
         <source>Espace %1</source>
-        <translation>Workspace %1</translation>
+        <translation>Space %1</translation>
     </message>
 </context>
 <context>
     <name>main</name>
     <message>
-        <location filename="../src/main.cpp" line="258"/>
-        <location filename="../src/main.cpp" line="259"/>
+        <location filename="../src/main.cpp" line="261"/>
+        <location filename="../src/main.cpp" line="262"/>
         <source>Lieux</source>
         <translation>Places</translation>
     </message>

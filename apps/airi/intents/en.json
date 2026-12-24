@@ -220,6 +220,11 @@
    "raw": true
   },
   {
+   "kind": "space.name",
+   "pattern": "(?:call|(?:re)?name) +(?:this +|the +|my +)?(?:work)?space +(?:to +|as +)?(?P<value>.+)",
+   "raw": true
+  },
+  {
    "kind": "activity.forget",
    "pattern": "(?:forget|delete|remove) +(?:the |my )?activity +(?P<value>.+)",
    "raw": true

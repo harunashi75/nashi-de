@@ -573,6 +573,11 @@
    "renomme cette activité en {value}",
    "appelle cette activité {value}"
   ],
+  "space.name": [
+   "appelle cet espace {value}",
+   "nomme cet espace {value}",
+   "renomme l'espace en {value}"
+  ],
   "activity.forget": [
    "oublie l'activité {value}",
    "supprime l'activité {value}",

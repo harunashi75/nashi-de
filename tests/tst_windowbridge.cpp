@@ -70,16 +70,22 @@ private slots:
             { "action", "close" }, { "window", Dolphin } }));
     }
 
-    void moveRequiresADesktop()
+    // Emporter une fenêtre : dans un espace, ou un nouveau si aucun n'est dit
+    void carryAWindow()
     {
         const QString desktop = QStringLiteral("espace-2");
-        QVERIFY(!makeCommand(QStringLiteral("move"), Konsole));
+        QVERIFY(makeCommand(QStringLiteral("carry"), Konsole));
+        QVERIFY(!makeCommand(QStringLiteral("carry"), QString(), desktop));
+        for (const QString &action : { QStringLiteral("spaces"), QStringLiteral("spaceLeft"), QStringLiteral("carryRight") }) {
+            QVERIFY(makeCommand(action, QString()));
+            QVERIFY(!makeCommand(action, Konsole));
+        }
         QVERIFY(!makeCommand(QStringLiteral("close"), Konsole, desktop));
 
-        const auto move = makeCommand(QStringLiteral("move"), Konsole, desktop);
+        const auto move = makeCommand(QStringLiteral("carry"), Konsole, desktop);
         QVERIFY(move);
         QCOMPARE(QJsonDocument::fromJson(encodeCommands({ *move })).array().first().toObject(),
-                 (QJsonObject { { "action", "move" }, { "window", Konsole }, { "desktop", desktop } }));
+                 (QJsonObject { { "action", "carry" }, { "window", Konsole }, { "desktop", desktop } }));
     }
 
     void placementsCarryGeometry()

@@ -21,6 +21,7 @@ Item {
     }
 
     SignalSpy { id: picked; signalName: "picked" }
+    SignalSpy { id: moved; signalName: "moved" }
     SignalSpy { id: left; signalName: "leaveRequested" }
 
     TestCase {
@@ -41,6 +42,8 @@ Item {
             dots.spaceNames = ["Un"]
             picked.target = dots
             picked.clear()
+            moved.target = dots
+            moved.clear()
             left.target = dots
             left.clear()
         }
@@ -114,6 +117,38 @@ Item {
             compare(left.signalArguments[0][0], "v")
             keyClick(Qt.Key_Escape)
             compare(left.signalArguments[1][0], "")
+        }
+
+        function drag(from, to) {
+            mousePress(dots, from, 14)
+            for (let i = 1; i <= 6; ++i)
+                mouseMove(dots, from + (to - from) * i / 6, 14, 10, Qt.LeftButton)
+        }
+
+        // Glisser un point vers l'autre groupe, puis au bout de tous
+        function test_dragToAnotherSpace() {
+            dots.spaceIds = ["d1", "d2"]
+            dots.spaceNames = ["Un", "Deux"]
+            dots.windows = [win("a", 0), win("b", 1), win("c", 2, { desktops: ["d2"] })]
+            tryCompare(dots, "implicitWidth", 17 * 3 + 19)
+            drag(8, 62)
+            compare(dots.label, "Titre a → Deux")
+            mouseRelease(dots, 62, 14)
+            compare(moved.count, 1)
+            compare(moved.signalArguments[0][0], "a")
+            compare(moved.signalArguments[0][1], "d2")
+            compare(picked.count, 0)
+            compare(dots.dragged, "")
+
+            drag(8, 110)
+            verify(dots.label.startsWith("Titre a → "))
+            mouseRelease(dots, 110, 14)
+            compare(moved.signalArguments[1][1], "")
+
+            // Reposé dans son groupe : rien
+            drag(8, 24)
+            mouseRelease(dots, 24, 14)
+            compare(moved.count, 2)
         }
 
         function test_manyWindowsFit() {

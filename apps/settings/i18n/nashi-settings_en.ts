@@ -2011,216 +2011,221 @@
     </message>
     <message>
         <location filename="../../../src/linewords.cpp" line="64"/>
+        <source>Appeler cet espace « %1 »</source>
+        <translation>Call this space “%1”</translation>
+    </message>
+    <message>
+        <location filename="../../../src/linewords.cpp" line="65"/>
         <source>Agrandir %1</source>
         <translation>Enlarge %1</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="65"/>
+        <location filename="../../../src/linewords.cpp" line="66"/>
         <source>Réduire %1</source>
         <translation>Minimize %1</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="66"/>
+        <location filename="../../../src/linewords.cpp" line="67"/>
         <source>Ramener %1</source>
         <translation>Bring back %1</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="67"/>
+        <location filename="../../../src/linewords.cpp" line="68"/>
         <source>Donner plus de place à %1</source>
         <translation>Give more room to %1</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="68"/>
+        <location filename="../../../src/linewords.cpp" line="69"/>
         <source>Donner moins de place à %1</source>
         <translation>Give less room to %1</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="69"/>
+        <location filename="../../../src/linewords.cpp" line="70"/>
         <source>%1 à gauche</source>
         <translation>%1 on the left</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="70"/>
+        <location filename="../../../src/linewords.cpp" line="71"/>
         <source>%1 à droite</source>
         <translation>%1 on the right</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="71"/>
+        <location filename="../../../src/linewords.cpp" line="72"/>
         <source>Mettre %1 en hibernation</source>
         <translation>Hibernate %1</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="75"/>
+        <location filename="../../../src/linewords.cpp" line="76"/>
         <source>Ouvrir le dossier</source>
         <translation>Open the folder</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="76"/>
+        <location filename="../../../src/linewords.cpp" line="77"/>
         <source>Mettre en pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="77"/>
+        <location filename="../../../src/linewords.cpp" line="78"/>
         <source>Reprendre la lecture</source>
         <translation>Resume playback</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="78"/>
+        <location filename="../../../src/linewords.cpp" line="79"/>
         <source>Monter le volume</source>
         <translation>Turn the volume up</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="79"/>
+        <location filename="../../../src/linewords.cpp" line="80"/>
         <source>Baisser le volume</source>
         <translation>Turn the volume down</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="80"/>
+        <location filename="../../../src/linewords.cpp" line="81"/>
         <source>Couper le son</source>
         <translation>Mute the sound</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="81"/>
+        <location filename="../../../src/linewords.cpp" line="82"/>
         <source>Remettre le son</source>
         <translation>Unmute the sound</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="82"/>
+        <location filename="../../../src/linewords.cpp" line="83"/>
         <source>Augmenter la luminosité</source>
         <translation>Increase the brightness</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="83"/>
+        <location filename="../../../src/linewords.cpp" line="84"/>
         <source>Baisser la luminosité</source>
         <translation>Decrease the brightness</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="84"/>
+        <location filename="../../../src/linewords.cpp" line="85"/>
         <source>Activer le Wi-Fi</source>
         <translation>Turn on Wi-Fi</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="85"/>
+        <location filename="../../../src/linewords.cpp" line="86"/>
         <source>Désactiver le Wi-Fi</source>
         <translation>Turn Wi-Fi off</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="86"/>
+        <location filename="../../../src/linewords.cpp" line="87"/>
         <source>Activer le Bluetooth</source>
         <translation>Turn on Bluetooth</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="87"/>
+        <location filename="../../../src/linewords.cpp" line="88"/>
         <source>Désactiver le Bluetooth</source>
         <translation>Turn Bluetooth off</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="88"/>
+        <location filename="../../../src/linewords.cpp" line="89"/>
         <source>Passer en mode sombre</source>
         <translation>Switch to dark mode</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="89"/>
+        <location filename="../../../src/linewords.cpp" line="90"/>
         <source>Passer en mode clair</source>
         <translation>Switch to light mode</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="90"/>
+        <location filename="../../../src/linewords.cpp" line="91"/>
         <source>Activer le mode calme</source>
         <translation>Turn on calm mode</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="91"/>
+        <location filename="../../../src/linewords.cpp" line="92"/>
         <source>Désactiver le mode calme</source>
         <translation>Turn off calm mode</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="92"/>
+        <location filename="../../../src/linewords.cpp" line="93"/>
         <source>Verrouiller l’écran</source>
         <translation>Lock the screen</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="93"/>
+        <location filename="../../../src/linewords.cpp" line="94"/>
         <source>Mettre en veille</source>
         <translation>Put to sleep</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="94"/>
+        <location filename="../../../src/linewords.cpp" line="95"/>
         <source>Redémarrer</source>
         <translation>Restart</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="95"/>
+        <location filename="../../../src/linewords.cpp" line="96"/>
         <source>Éteindre</source>
         <translation>Shut down</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="96"/>
+        <location filename="../../../src/linewords.cpp" line="97"/>
         <source>Préparer mon espace de travail</source>
         <translation>Prepare my workspace</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="97"/>
+        <location filename="../../../src/linewords.cpp" line="98"/>
         <source>Créer un rappel</source>
         <translation>Create a reminder</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="98"/>
+        <location filename="../../../src/linewords.cpp" line="99"/>
         <source>Voir mes rappels</source>
         <translation>See my reminders</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="99"/>
+        <location filename="../../../src/linewords.cpp" line="100"/>
         <source>Annuler le rappel</source>
         <translation>Cancel the reminder</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="100"/>
+        <location filename="../../../src/linewords.cpp" line="101"/>
         <source>Éjecter la clé</source>
         <translation>Eject the drive</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="101"/>
+        <location filename="../../../src/linewords.cpp" line="102"/>
         <source>Mettre les téléchargements en pause</source>
         <translation>Pause downloads</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="102"/>
+        <location filename="../../../src/linewords.cpp" line="103"/>
         <source>Reprendre les téléchargements</source>
         <translation>Resume downloads</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="103"/>
+        <location filename="../../../src/linewords.cpp" line="104"/>
         <source>Mettre à jour les logiciels</source>
         <translation>Update apps</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="104"/>
+        <location filename="../../../src/linewords.cpp" line="105"/>
         <source>Tout fermer</source>
         <translation>Close everything</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="105"/>
+        <location filename="../../../src/linewords.cpp" line="106"/>
         <source>Activer Nashi Spatial</source>
         <translation>Turn Nashi Spatial on</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="106"/>
+        <location filename="../../../src/linewords.cpp" line="107"/>
         <source>Désactiver Nashi Spatial</source>
         <translation>Turn Nashi Spatial off</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="107"/>
+        <location filename="../../../src/linewords.cpp" line="108"/>
         <source>Afficher les applications ensemble</source>
         <translation>Show the applications together</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="108"/>
+        <location filename="../../../src/linewords.cpp" line="109"/>
         <source>Verrouiller la disposition</source>
         <translation>Lock the layout</translation>
     </message>
     <message>
-        <location filename="../../../src/linewords.cpp" line="109"/>
+        <location filename="../../../src/linewords.cpp" line="110"/>
         <source>Déverrouiller la disposition</source>
         <translation>Unlock the layout</translation>
     </message>
@@ -4060,108 +4065,128 @@ Sent by Nashi Settings</translation>
         <translation>Nashi shortcuts work everywhere, even when an app has keyboard focus.</translation>
     </message>
     <message>
-        <location filename="../input/ShortcutsPage.qml" line="103"/>
+        <location filename="../input/ShortcutsPage.qml" line="57"/>
+        <source>Espace précédent</source>
+        <translation>Previous space</translation>
+    </message>
+    <message>
+        <location filename="../input/ShortcutsPage.qml" line="58"/>
+        <source>Espace suivant, ou un nouveau après le dernier</source>
+        <translation>Next space, or a new one after the last</translation>
+    </message>
+    <message>
+        <location filename="../input/ShortcutsPage.qml" line="59"/>
+        <source>Emporter la fenêtre dans l’espace précédent</source>
+        <translation>Take the window to the previous space</translation>
+    </message>
+    <message>
+        <location filename="../input/ShortcutsPage.qml" line="60"/>
+        <source>Emporter la fenêtre dans l’espace suivant</source>
+        <translation>Take the window to the next space</translation>
+    </message>
+    <message>
+        <location filename="../input/ShortcutsPage.qml" line="107"/>
         <source>Ouvrir la ligne</source>
         <translation>Open the line</translation>
     </message>
     <message>
-        <location filename="../input/ShortcutsPage.qml" line="106"/>
+        <location filename="../input/ShortcutsPage.qml" line="110"/>
         <source>Toujours avec %1. Ajoutez un raccourci personnel si vous le souhaitez.</source>
         <translation>Always with %1. Add a personal shortcut if you like.</translation>
     </message>
     <message>
-        <location filename="../input/ShortcutsPage.qml" line="107"/>
+        <location filename="../input/ShortcutsPage.qml" line="111"/>
         <source>Ajoutez un raccourci personnel si vous le souhaitez.</source>
         <translation>Add a personal shortcut if you like.</translation>
     </message>
     <message>
-        <location filename="../input/ShortcutsPage.qml" line="121"/>
+        <location filename="../input/ShortcutsPage.qml" line="125"/>
         <source>« %1 » est déjà utilisé par : %2.</source>
         <translation>“%1” is already used by: %2.</translation>
     </message>
     <message>
-        <location filename="../input/ShortcutsPage.qml" line="132"/>
-        <location filename="../input/ShortcutsPage.qml" line="251"/>
+        <location filename="../input/ShortcutsPage.qml" line="136"/>
+        <location filename="../input/ShortcutsPage.qml" line="255"/>
         <source>Retirer</source>
         <translation>Remove</translation>
     </message>
     <message>
-        <location filename="../input/ShortcutsPage.qml" line="139"/>
+        <location filename="../input/ShortcutsPage.qml" line="143"/>
         <source>Touches multimédia</source>
         <translation>Media keys</translation>
     </message>
     <message>
-        <location filename="../input/ShortcutsPage.qml" line="149"/>
+        <location filename="../input/ShortcutsPage.qml" line="153"/>
         <source>Volume +  /  Volume −</source>
         <translation>Volume +  /  Volume −</translation>
     </message>
     <message>
-        <location filename="../input/ShortcutsPage.qml" line="149"/>
+        <location filename="../input/ShortcutsPage.qml" line="153"/>
         <source>Monter / baisser le son de 5 %</source>
         <translation>Raise / lower volume by 5%</translation>
     </message>
     <message>
-        <location filename="../input/ShortcutsPage.qml" line="150"/>
+        <location filename="../input/ShortcutsPage.qml" line="154"/>
         <source>Maj + Volume +  /  −</source>
         <translation>Shift + Volume +  /  −</translation>
     </message>
     <message>
-        <location filename="../input/ShortcutsPage.qml" line="150"/>
+        <location filename="../input/ShortcutsPage.qml" line="154"/>
         <source>Par pas de 1 %</source>
         <translation>In 1% steps</translation>
     </message>
     <message>
-        <location filename="../input/ShortcutsPage.qml" line="151"/>
+        <location filename="../input/ShortcutsPage.qml" line="155"/>
         <source>Muet</source>
         <translation>Mute</translation>
     </message>
     <message>
-        <location filename="../input/ShortcutsPage.qml" line="151"/>
+        <location filename="../input/ShortcutsPage.qml" line="155"/>
         <source>Couper / rétablir le son</source>
         <translation>Mute / unmute</translation>
     </message>
     <message>
-        <location filename="../input/ShortcutsPage.qml" line="196"/>
+        <location filename="../input/ShortcutsPage.qml" line="200"/>
         <source>Fenêtres, bureaux, captures…</source>
         <translation>Windows, desktops, screenshots…</translation>
     </message>
     <message>
-        <location filename="../input/ShortcutsPage.qml" line="201"/>
+        <location filename="../input/ShortcutsPage.qml" line="205"/>
         <source>Catégorie</source>
         <translation>Category</translation>
     </message>
     <message>
-        <location filename="../input/ShortcutsPage.qml" line="202"/>
+        <location filename="../input/ShortcutsPage.qml" line="206"/>
         <source>Cliquez sur des touches pour les changer.</source>
         <translation>Click on keys to change them.</translation>
     </message>
     <message>
-        <location filename="../input/ShortcutsPage.qml" line="205"/>
+        <location filename="../input/ShortcutsPage.qml" line="209"/>
         <source>Catégorie de raccourcis</source>
         <translation>Shortcut category</translation>
     </message>
     <message>
-        <location filename="../input/ShortcutsPage.qml" line="214"/>
+        <location filename="../input/ShortcutsPage.qml" line="218"/>
         <source>Rechercher</source>
         <translation>Search</translation>
     </message>
     <message>
-        <location filename="../input/ShortcutsPage.qml" line="221"/>
+        <location filename="../input/ShortcutsPage.qml" line="225"/>
         <source>Nom de l’action…</source>
         <translation>Action name…</translation>
     </message>
     <message>
-        <location filename="../input/ShortcutsPage.qml" line="222"/>
+        <location filename="../input/ShortcutsPage.qml" line="226"/>
         <source>Rechercher un raccourci</source>
         <translation>Search for a shortcut</translation>
     </message>
     <message>
-        <location filename="../input/ShortcutsPage.qml" line="244"/>
+        <location filename="../input/ShortcutsPage.qml" line="248"/>
         <source>Aucun</source>
         <translation>None</translation>
     </message>
     <message>
-        <location filename="../input/ShortcutsPage.qml" line="257"/>
+        <location filename="../input/ShortcutsPage.qml" line="261"/>
         <source>Par défaut</source>
         <translation>Default</translation>
     </message>
@@ -4221,32 +4246,32 @@ Sent by Nashi Settings</translation>
         <translation>Switch window</translation>
     </message>
     <message>
-        <location filename="../input/ShortcutsPage.qml" line="57"/>
+        <location filename="../input/ShortcutsPage.qml" line="61"/>
         <source>Capturer une zone</source>
         <translation>Capture an area</translation>
     </message>
     <message>
-        <location filename="../input/ShortcutsPage.qml" line="58"/>
+        <location filename="../input/ShortcutsPage.qml" line="62"/>
         <source>Activer Spatial</source>
         <translation>Turn on Spatial</translation>
     </message>
     <message>
-        <location filename="../input/ShortcutsPage.qml" line="59"/>
+        <location filename="../input/ShortcutsPage.qml" line="63"/>
         <source>Spatial : Focus</source>
         <translation>Spatial: Focus</translation>
     </message>
     <message>
-        <location filename="../input/ShortcutsPage.qml" line="60"/>
+        <location filename="../input/ShortcutsPage.qml" line="64"/>
         <source>Spatial : plus de place</source>
         <translation>Spatial: more room</translation>
     </message>
     <message>
-        <location filename="../input/ShortcutsPage.qml" line="61"/>
+        <location filename="../input/ShortcutsPage.qml" line="65"/>
         <source>Spatial : moins de place</source>
         <translation>Spatial: less room</translation>
     </message>
     <message>
-        <location filename="../input/ShortcutsPage.qml" line="62"/>
+        <location filename="../input/ShortcutsPage.qml" line="66"/>
         <source>Spatial : verrouiller la disposition</source>
         <translation>Spatial: lock the layout</translation>
     </message>
@@ -4980,7 +5005,7 @@ Sent by Nashi Settings</translation>
     <message>
         <location filename="../windows/windowrules.cpp" line="127"/>
         <source>Espace %1</source>
-        <translation>Workspace %1</translation>
+        <translation>Space %1</translation>
     </message>
 </context>
 <context>
@@ -5236,11 +5261,8 @@ Meta+T: draw your own tiling · Shift while dragging: drop into a tile</translat
     <name>WorkspaceControl</name>
     <message>
         <location filename="../../../src/controls/workspacecontrol.cpp" line="110"/>
-        <location filename="../../../src/controls/workspacecontrol.cpp" line="154"/>
-        <location filename="../../../src/controls/workspacecontrol.cpp" line="163"/>
-        <location filename="../../../src/controls/workspacecontrol.cpp" line="178"/>
         <source>Espace %1</source>
-        <translation>Workspace %1</translation>
+        <translation>Space %1</translation>
     </message>
 </context>
 <context>

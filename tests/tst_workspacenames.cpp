@@ -22,6 +22,8 @@ private slots:
         QTest::newRow("vide") << QString() << 2 << u"Espace 3"_s;
         QTest::newRow("nom d'origine") << u"Desktop 4"_s << 0 << u"Espace 1"_s;
         QTest::newRow("origine française") << u"Bureau 2"_s << 1 << u"Espace 2"_s;
+        QTest::newRow("nom retiré, en anglais") << u"Space 3"_s << 0 << u"Espace 1"_s;
+        QTest::newRow("origine japonaise") << u"デスクトップ 2"_s << 1 << u"Espace 2"_s;
         QTest::newRow("proche de l'origine") << u"Desktop 4 bis"_s << 0 << u"Desktop 4 bis"_s;
     }
 

@@ -211,7 +211,7 @@ void TaskManager::releaseAsk()
 
 void TaskManager::moveWindow(const QString &internalId, const QString &desktop)
 {
-    if (!internalId.isEmpty() && !desktop.isEmpty())
+    if (!internalId.isEmpty())
         emit windowMoveRequested(internalId, desktop);
 }
 

@@ -571,6 +571,11 @@
    "rename this activity to {value}",
    "call this activity {value}"
   ],
+  "space.name": [
+   "call this space {value}",
+   "name this space {value}",
+   "rename the space to {value}"
+  ],
   "activity.forget": [
    "forget the activity {value}",
    "delete the activity {value}",

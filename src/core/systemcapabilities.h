@@ -60,6 +60,10 @@ public:
         std::function<void(bool)> setNightLight;
         // Ouvre Nashi Réglages sur une page (« network »)
         std::function<void(const QString &)> openSettings;
+        // Le nom de l'espace où l'on est (« Espace 2 » s'il n'en a pas), et le
+        // nommer ; vide : lui retirer son nom
+        std::function<QString()> spaceName;
+        std::function<void(const QString &)> nameSpace;
     };
 
     // Une page de Réglages d'après son nom, dans la langue de l'écran, en
@@ -137,6 +141,8 @@ private:
     ActionResult wakeSurface(const QString &key);
     QVariantList asleepMatching(const QString &name) const;
     ActionResult spatial(const Intent &intent);
+    ActionResult space(const Intent &intent);
+    QVariantList answerSpace(const Intent &intent) const;
     QVariantList answerSpatial(const Intent &intent) const;
     ActionResult openFile(const QString &name);
     ActionResult openPath(const QString &path);

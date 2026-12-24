@@ -28,9 +28,6 @@ Ce sont des constats. Les réponses se décident avant de coder, avec une maquet
 - **A23 · S** Alt+Tab ne montre que du texte, alors que Réglages parle de vignettes.
 - **A24 [D] · M** Un deuxième écran n'a ni heure ni ligne.
 - **A25 · M** Mises à jour : rien ne les annonce, et celle du système ouvre un terminal.
-- **A8 · L** Les espaces reviennent (décidé le 2026-12-24, pour la 0.4.0) : Calme n'en a
-  qu'un, et Réglages comme les raccourcis n'en gardent que des restes. Leur forme se
-  décide avec une maquette, avant de coder.
 
 ## Code et outils
 

@@ -63,8 +63,8 @@ Item {
     // Nashi Aura
     // ============================================================
 
-    // Une fenêtre ouverte sur cet écran : on travaille, l'aura se tait
-    readonly property bool working: TaskManager.windows.some(window => !window.minimized
+    // Une fenêtre ouverte sur cet écran, dans cet espace : on travaille, l'aura se tait
+    readonly property bool working: TaskManager.windows.some(window => !window.minimized && Calme.inSpace(window)
         && (rest.screenName === "" || window.screen === rest.screenName))
     property bool night: false
     readonly property string auraMood: IdleWatch.idle ? "ambient"

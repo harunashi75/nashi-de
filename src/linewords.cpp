@@ -61,6 +61,7 @@ QString LineWords::describe(const QString &kind, const QString &value)
         { u"web.search"_s, QT_TR_NOOP("Chercher « %1 » sur le web") },
         { u"volume"_s, QT_TR_NOOP("Volume à %1 %") },
         { u"brightness"_s, QT_TR_NOOP("Luminosité à %1 %") },
+        { u"space.name"_s, QT_TR_NOOP("Appeler cet espace « %1 »") },
         { u"spatial.focus"_s, QT_TR_NOOP("Agrandir %1") },
         { u"spatial.dormant"_s, QT_TR_NOOP("Réduire %1") },
         { u"spatial.restore"_s, QT_TR_NOOP("Ramener %1") },

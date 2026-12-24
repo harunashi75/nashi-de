@@ -76,6 +76,8 @@ void SystemCapabilities::registerIn(NashiCore &core)
     add(u"system.spatial"_s, tr("Nashi Spatial"), { u"spatial.on"_s, u"spatial.off"_s, u"spatial.list"_s },
         &SystemCapabilities::spatial, &SystemCapabilities::answerSpatial);
     add(u"system.surface"_s, tr("Fenêtres (Nashi Spatial)"), { u"spatial."_s }, &SystemCapabilities::apps);
+    add(u"system.space"_s, tr("Espaces"), { u"space.name"_s }, &SystemCapabilities::space,
+        &SystemCapabilities::answerSpace);
     add(u"system.capture"_s, tr("Capture"), { u"capture"_s }, &SystemCapabilities::capture,
         &SystemCapabilities::answerCapture);
     add(u"system.clock"_s, tr("Heure"), { u"time"_s }, &SystemCapabilities::clock, &SystemCapabilities::answerClock);

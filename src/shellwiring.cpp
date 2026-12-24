@@ -37,9 +37,20 @@ void Wiring::windows(KWinBridge &bridge, TaskManager &tasks)
         &TaskManager::windowMoveRequested,
         &bridge,
         [&bridge](const QString &window, const QString &desktop) {
-            bridge.sendCommand(QStringLiteral("move"), window, desktop);
+            bridge.sendCommand(QStringLiteral("carry"), window, desktop);
         }
     );
+}
+
+void Wiring::spaces(KWinBridge &bridge, ShortcutManager &shortcuts)
+{
+    bridge.sendCommand(QStringLiteral("spaces"), QString());
+    QObject::connect(&shortcuts, &ShortcutManager::spaceStepRequested, &bridge,
+        [&bridge](int step, bool carry) {
+            bridge.sendCommand(carry ? step < 0 ? QStringLiteral("carryLeft") : QStringLiteral("carryRight")
+                                     : step < 0 ? QStringLiteral("spaceLeft") : QStringLiteral("spaceRight"),
+                               QString());
+        });
 }
 
 void Wiring::spatial(QObject *app, Spatial::Controller &spatial, KWinBridge &bridge, TaskManager &tasks,

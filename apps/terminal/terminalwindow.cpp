@@ -5,6 +5,7 @@
 #include "outputview.h"
 #include "ptysession.h"
 #include "settingsdialog.h"
+#include "terminalpage.h"
 #include "terminalmenu.h"
 #include "terminalstyle.h"
 #include "windowmetrics.h"
@@ -12,28 +13,17 @@
 #include <QApplication>
 #include <QClipboard>
 #include <QCloseEvent>
-#include <QDBusConnection>
-#include <QDBusMessage>
-#include <QDBusPendingCall>
-#include <QDesktopServices>
 #include <QDialog>
 #include <QDir>
-#include <QElapsedTimer>
 #include <QFileInfo>
 #include <QFrame>
 #include <QHBoxLayout>
-#include <QIcon>
 #include <QKeyEvent>
 #include <QLabel>
 #include <QLineEdit>
-#include <QMessageBox>
 #include <QMouseEvent>
-#include <QPointer>
 #include <QPushButton>
-#include <QScopedValueRollback>
 #include <QShortcut>
-#include <QSignalBlocker>
-#include <QStackedLayout>
 #include <QStackedWidget>
 #include <QTabBar>
 #include <QTimer>
@@ -47,20 +37,7 @@ const auto CloseTab = QKeySequence(QStringLiteral("Ctrl+Shift+W"));
 constexpr int ResizeMargin = 6;
 
 using TerminalStyle::restyle;
-using TerminalStyle::tintedGlyph;
 }
-
-class TerminalPage final : public QWidget
-{
-public:
-    using QWidget::QWidget;
-
-    PtySession *session = nullptr;
-    OutputView *view = nullptr;
-    QString title;
-    bool hasBell = false;
-    QElapsedTimer lastNotification;
-};
 
 TerminalWindow::TerminalWindow(const QString &directory, const QString &argumentError, const QString &command)
 {
@@ -152,218 +129,6 @@ TerminalWindow::~TerminalWindow()
         if (page->session)
             disconnect(page->session, nullptr, this, nullptr);
     }
-}
-
-// Calme : au centre, une ligne pâle (le dossier, le shell, son état) ; à
-// droite, « menu », et les mots de la fenêtre au survol du haut seulement
-void TerminalWindow::buildTitleBar(QWidget *parent)
-{
-    m_titleBar = new QWidget(parent);
-    m_titleBar->setFixedHeight(WindowMetrics::HeaderHeight);
-    m_titleBar->setMouseTracking(true);
-    auto *stack = new QStackedLayout(m_titleBar);
-    stack->setStackingMode(QStackedLayout::StackAll);
-
-    // Les mots, à droite
-    auto *wordsLayer = new QWidget(m_titleBar);
-    auto *row = new QHBoxLayout(wordsLayer);
-    row->setContentsMargins(WindowMetrics::TitleLeftMargin, 0, WindowMetrics::TitleRightMargin + 4, 0);
-    row->setSpacing(18);
-    row->addStretch();
-
-    const auto addWord = [this, wordsLayer, row](const QString &word, const QString &label) {
-        auto *button = new QToolButton(wordsLayer);
-        button->setText(word);
-        button->setAccessibleName(label);
-        button->setCursor(Qt::PointingHandCursor);
-        button->setProperty("titleButton", true);
-        button->setToolButtonStyle(Qt::ToolButtonTextOnly);
-        row->addWidget(button);
-        return button;
-    };
-
-    m_menuButton = addWord(tr("menu"), tr("Menu du terminal"));
-    m_menuButton->setObjectName(QStringLiteral("terminalMenu"));
-    m_menuButton->setCheckable(true);
-    connect(m_menuButton, &QToolButton::clicked, this, &TerminalWindow::toggleMenu);
-    row->addSpacing(4);
-
-    m_menu = new TerminalMenu(parent);
-
-    auto *minimize = addWord(tr("réduire"), tr("Réduire"));
-    m_maximize = addWord(tr("agrandir"), tr("Agrandir"));
-    auto *close = addWord(tr("fermer"), tr("Fermer"));
-    minimize->setObjectName(QStringLiteral("minimize"));
-    close->setObjectName(QStringLiteral("close"));
-    connect(minimize, &QToolButton::clicked, this, &QWidget::showMinimized);
-    connect(m_maximize, &QToolButton::clicked, this, &TerminalWindow::toggleMaximized);
-    connect(close, &QToolButton::clicked, this, &QWidget::close);
-
-    // Le titre, centré, par-dessus ; la souris passe au travers
-    auto *titleLayer = new QWidget(m_titleBar);
-    titleLayer->setAttribute(Qt::WA_TransparentForMouseEvents);
-    auto *centre = new QHBoxLayout(titleLayer);
-    centre->setContentsMargins(140, 0, 140, 0);
-    m_title = new QLabel(titleLayer);
-    m_title->setObjectName(QStringLiteral("title"));
-    m_title->setTextFormat(Qt::RichText);
-    m_title->setAlignment(Qt::AlignCenter);
-    centre->addWidget(m_title, 1);
-
-    stack->addWidget(wordsLayer);
-    stack->addWidget(titleLayer);
-    titleLayer->raise();
-}
-
-void TerminalWindow::updateWindowButtons()
-{
-    // Les mots de la fenêtre : au survol du haut, et jamais quand le
-    // compositeur dispose les fenêtres
-    const bool shown = !m_theme.managedWindows() && m_titleBar->underMouse();
-    for (const char *name : {"minimize", "close"})
-        m_titleBar->findChild<QToolButton *>(QLatin1String(name))->setVisible(shown);
-    m_maximize->setVisible(shown);
-}
-
-void TerminalWindow::buildTabBar(QWidget *parent, QVBoxLayout *layout)
-{
-    auto *row = new QHBoxLayout;
-    m_tabs = new QTabBar(parent);
-    m_tabs->setObjectName(QStringLiteral("terminalTabs"));
-    m_tabs->setAccessibleName(tr("Onglets du terminal"));
-    m_tabs->setDrawBase(false);
-    m_tabs->setExpanding(false);
-    m_tabs->setElideMode(Qt::ElideRight);
-    m_tabs->setUsesScrollButtons(true);
-    row->addWidget(m_tabs, 1);
-    auto *add = new QToolButton(parent);
-    add->setText(tr("nouveau"));
-    add->setObjectName(QStringLiteral("word"));
-    add->setCursor(Qt::PointingHandCursor);
-    add->setAccessibleName(tr("Nouvel onglet"));
-    add->setToolTip(tr("Nouvel onglet (Ctrl+Maj+T)"));
-    row->addWidget(add);
-    m_tabRow = new QWidget(parent);
-    m_tabRow->setLayout(row);
-    row->setContentsMargins(0, 0, 0, 0);
-    m_tabRow->hide();
-    layout->addWidget(m_tabRow);
-
-    connect(add, &QToolButton::clicked, this, &TerminalWindow::newTab);
-    connect(m_tabs, &QTabBar::currentChanged, this, [this](int index) {
-        if (index >= 0)
-            switchTab(static_cast<TerminalPage *>(m_stack->widget(index)));
-    });
-    connect(m_tabs, &QTabBar::tabCloseRequested, this, [this](int index) {
-        requestCloseTab(static_cast<TerminalPage *>(m_stack->widget(index)));
-    });
-}
-
-void TerminalWindow::buildSearchBar(QWidget *parent, QVBoxLayout *layout)
-{
-    m_searchBar = new QWidget(parent);
-    auto *row = new QHBoxLayout(m_searchBar);
-    row->setContentsMargins(0, 0, 0, 0);
-    m_search = new QLineEdit(m_searchBar);
-    m_search->setObjectName(QStringLiteral("terminalSearch"));
-    m_search->setAccessibleName(tr("Rechercher dans la sortie"));
-    m_search->setPlaceholderText(tr("cherche dans la sortie"));
-    row->addWidget(m_search, 1);
-    m_searchStatus = new QLabel(m_searchBar);
-    row->addWidget(m_searchStatus);
-    const auto addButton = [this, row](const QString &symbol, const QString &label) {
-        auto *button = new QToolButton(m_searchBar);
-        button->setText(symbol);
-        button->setToolTip(label);
-        button->setAccessibleName(label);
-        button->setFixedSize(28, 28);
-        row->addWidget(button);
-        return button;
-    };
-    auto *previous = addButton(QStringLiteral("↑"), tr("Résultat précédent (Maj+F3)"));
-    auto *next = addButton(QStringLiteral("↓"), tr("Résultat suivant (F3)"));
-    auto *close = addButton(QStringLiteral("×"), tr("Fermer la recherche (Échap)"));
-    connect(previous, &QToolButton::clicked, this, [this] { findOutput(true); });
-    connect(next, &QToolButton::clicked, this, [this] { findOutput(false); });
-    connect(close, &QToolButton::clicked, this, &TerminalWindow::hideSearch);
-    connect(m_search, &QLineEdit::textChanged, this, [this] { findOutput(true, true); });
-    m_searchBar->hide();
-    layout->addWidget(m_searchBar);
-}
-
-void TerminalWindow::buildOutputPanel(QWidget *parent)
-{
-    m_output = new QFrame(parent);
-    m_output->setObjectName(QStringLiteral("outputPanel"));
-    auto *column = new QVBoxLayout(m_output);
-    column->setContentsMargins(0, 0, 0, 0);
-    column->setSpacing(0);
-
-    // L'état du shell monte dans la ligne du haut : ces deux-là restent
-    // cachés ; « efface » passe par le menu et le clic droit
-    m_statusDot = new QLabel(m_output);
-    m_statusDot->hide();
-    m_status = new QLabel(m_output);
-    m_status->hide();
-    m_clear = new QPushButton(m_output);
-    m_clear->hide();
-
-    m_stack = new QStackedWidget(m_output);
-    m_stack->setAccessibleName(tr("Résultats du terminal"));
-    column->addWidget(m_stack, 1);
-}
-
-void TerminalWindow::buildFooter(QWidget *parent)
-{
-    auto *row = new QHBoxLayout(parent);
-    row->setContentsMargins(0, 0, 0, 0);
-    row->setSpacing(8);
-
-    m_sessionLabel = new QLabel(parent);
-    m_sessionLabel->setObjectName(QStringLiteral("footer"));
-    row->addWidget(m_sessionLabel, 1);
-
-    auto *keys = new QLabel(tr("Ctrl+Maj+C Copier · Ctrl+Maj+V Coller"), parent);
-    keys->setObjectName(QStringLiteral("footer"));
-    row->addWidget(keys);
-}
-
-// On dit ce qu'on veut faire ; la commande est proposée, jamais lancée seule
-void TerminalWindow::buildAskBar(QWidget *parent, QVBoxLayout *layout)
-{
-    m_proposal = new QWidget(parent);
-    auto *row = new QHBoxLayout(m_proposal);
-    row->setContentsMargins(6, 0, 6, 0);
-    row->setSpacing(8);
-    m_proposalText = new QLabel(m_proposal);
-    m_proposalText->setObjectName(QStringLiteral("proposal"));
-    m_proposalText->setTextFormat(Qt::PlainText);
-    m_proposalText->setWordWrap(true);
-    row->addWidget(m_proposalText, 1);
-    m_run = new QPushButton(tr("lance"), m_proposal);
-    m_run->setObjectName(QStringLiteral("run"));
-    auto *dismiss = new QPushButton(tr("non"), m_proposal);
-    dismiss->setObjectName(QStringLiteral("word"));
-    for (QPushButton *button : {m_run, dismiss}) {
-        button->setCursor(Qt::PointingHandCursor);
-        row->addWidget(button);
-    }
-    m_proposal->hide();
-    layout->addWidget(m_proposal);
-
-    m_ask = new QLineEdit(parent);
-    m_ask->setObjectName(QStringLiteral("ask"));
-    m_ask->setAlignment(Qt::AlignCenter);
-    m_ask->setPlaceholderText(tr("dis ce que tu veux faire"));
-    m_ask->setAccessibleName(tr("Demander une commande"));
-    layout->addWidget(m_ask);
-
-    connect(m_ask, &QLineEdit::returnPressed, this, [this] { propose(m_ask->text()); });
-    connect(m_run, &QPushButton::clicked, this, &TerminalWindow::runProposal);
-    connect(dismiss, &QPushButton::clicked, this, [this] {
-        m_proposal->hide();
-        focusInput();
-    });
 }
 
 void TerminalWindow::propose(const QString &request)
@@ -544,218 +309,6 @@ void TerminalWindow::toggleMaximized()
         showNormal();
     else
         showMaximized();
-}
-
-void TerminalWindow::addTab(const QString &directory, const QString &command)
-{
-    auto *page = new TerminalPage(m_stack);
-    page->session = new PtySession(page);
-    page->view = new OutputView(page);
-    auto *layout = new QVBoxLayout(page);
-    layout->setContentsMargins(0, 0, 0, 0);
-    layout->addWidget(page->view);
-
-    connect(page->session, &PtySession::data, page->view, &OutputView::feed);
-    connect(page->view, &OutputView::sizeChanged, page->session, &PtySession::resize);
-    connect(page->view, &OutputView::sizeChanged, this, [this, page] {
-        if (page == m_current && !m_searchBar->isHidden())
-            findOutput(true, true);
-    });
-    connect(page->view, &OutputView::input, page->session, &PtySession::write);
-    connect(page->view, &OutputView::linkActivated, this, [](const QUrl &url) { QDesktopServices::openUrl(url); });
-    connect(page->view, &OutputView::contextMenuRequested, this, &TerminalWindow::showContextMenu);
-    connect(page->view, &OutputView::zoomRequested, this, &TerminalWindow::zoom);
-    connect(page->view, &OutputView::bell, this, [this, page] { notifyBell(page); });
-    connect(page->view, &OutputView::alternateScreenChanged, this, [this, page] {
-        if (page == m_current) {
-            refreshControls();
-            if (!m_searchBar->isHidden())
-                findOutput(true, true);
-            else if (page->view->alternateScreen() && !m_menu->isVisible())
-                focusInput();
-        }
-    });
-    connect(page->session, &PtySession::finished, this, [this, page] {
-        if (m_stack->indexOf(page) >= 0)
-            removeTab(page);
-    });
-
-    applyViewSettings(page);
-    const QSize grid = page->view->gridSize();
-    page->session->resize(grid.width(), grid.height());
-    if (!page->session->start(directory, m_settings.shell)) {
-        delete page;
-        m_shellFailed = true;
-        m_message->setText(tr("Impossible de démarrer le shell sélectionné. Vérifiez son chemin dans les réglages."));
-        m_message->show();
-        refreshControls();
-        return;
-    }
-
-    if (m_shellFailed) {
-        m_shellFailed = false;
-        m_message->hide();
-    }
-    // Tapée comme au clavier : le shell la lit dès qu'il est prêt
-    if (!command.trimmed().isEmpty())
-        page->session->write(command.trimmed().toUtf8() + '\n');
-    page->title = tr("Terminal %1").arg(m_nextTab++);
-    {
-        const QSignalBlocker blocker(m_tabs);
-        m_stack->addWidget(page);
-        const int index = m_tabs->addTab(page->title);
-        auto *close = new QToolButton(m_tabs);
-        close->setObjectName(QStringLiteral("closeTab"));
-        close->setText(QStringLiteral("×"));
-        close->setAccessibleName(tr("Fermer l’onglet"));
-        close->setCursor(Qt::PointingHandCursor);
-        close->setFocusPolicy(Qt::NoFocus);
-        close->setFixedSize(32, 20);
-        m_tabs->setTabButton(index, QTabBar::RightSide, close);
-        m_tabRow->setVisible(m_tabs->count() > 1);
-        connect(close, &QToolButton::clicked, page, [this, page] {
-            emit m_tabs->tabCloseRequested(m_stack->indexOf(page));
-        });
-    }
-    updateTabLabel(page);
-    applyOutputColors(page);
-    switchTab(page);
-}
-
-void TerminalWindow::newTab()
-{
-    if (m_closing)
-        return;
-    const auto *page = m_current;
-    const QString path = page && page->session ? page->session->currentDirectory() : QString();
-    addTab(QFileInfo(path).isDir() ? path : QDir::homePath());
-}
-
-void TerminalWindow::switchTab(TerminalPage *page)
-{
-    closeMenu();
-    if (m_current && m_current != page)
-        m_current->view->clearSearch();
-    m_current = page;
-    if (page) {
-        const QSignalBlocker blocker(m_tabs);
-        m_stack->setCurrentWidget(page);
-        m_tabs->setCurrentIndex(m_stack->indexOf(page));
-        page->hasBell = false;
-        updateTabLabel(page);
-    }
-    for (int i = 0; i < m_tabs->count(); ++i) {
-        if (auto *close = m_tabs->tabButton(i, QTabBar::RightSide)) {
-            close->setProperty("onSelected", i == m_tabs->currentIndex());
-            restyle(close);
-        }
-    }
-    refreshControls();
-    if (page && !m_searchBar->isHidden()) {
-        findOutput(true, true);
-        m_search->setFocus();
-    } else {
-        focusInput();
-    }
-}
-
-void TerminalWindow::selectTab(int offset)
-{
-    const int count = m_tabs->count();
-    if (count > 1)
-        m_tabs->setCurrentIndex((m_tabs->currentIndex() + count + offset) % count);
-}
-
-void TerminalWindow::updateTabLabel(TerminalPage *page)
-{
-    const int index = m_stack->indexOf(page);
-    if (index < 0)
-        return;
-    m_tabs->setTabText(index, page->hasBell ? page->title + QStringLiteral(" •") : page->title);
-}
-
-bool TerminalWindow::confirmTermination(const QString &message, const QString &action)
-{
-    if (m_confirmingClose)
-        return false;
-    QScopedValueRollback confirming(m_confirmingClose, true);
-    QMessageBox dialog(QMessageBox::Warning, tr("Processus en cours"), message,
-        QMessageBox::Cancel, this);
-    TerminalStyle::frameless(dialog);
-    dialog.setIcon(QMessageBox::NoIcon);
-    auto *accept = dialog.addButton(action, QMessageBox::DestructiveRole);
-    dialog.setDefaultButton(QMessageBox::Cancel);
-    dialog.button(QMessageBox::Cancel)->setText(tr("Annuler"));
-    for (auto *button : dialog.buttons()) {
-        button->setIcon({});
-        button->setCursor(Qt::PointingHandCursor);
-    }
-    accept->setObjectName(QStringLiteral("destructive"));
-    // Déjà habillé au calcul de sa taille : relire le style avec ce nom
-    restyle(accept);
-    dialog.exec();
-    return dialog.clickedButton() == accept;
-}
-
-void TerminalWindow::requestCloseTab(TerminalPage *page)
-{
-    const QPointer<TerminalPage> target(page);
-    if (!target || m_confirmingClose)
-        return;
-    if (target->session->hasJobs()
-        && !confirmTermination(tr("Des processus tournent dans cet onglet. Fermer l’onglet mettra fin à la session."),
-            tr("Fermer l’onglet"))) {
-        if (m_stack->count() == 0)
-            close();
-        return;
-    }
-    if (target && m_stack->indexOf(target) >= 0)
-        removeTab(target);
-    else if (m_stack->count() == 0)
-        close();
-}
-
-void TerminalWindow::closeForegroundProcess()
-{
-    const QPointer<TerminalPage> page(m_current);
-    if (!page)
-        return;
-    const int process = page->session->foregroundProcess();
-    if (process < 0)
-        return;
-    const bool confirmed = confirmTermination(tr("Arrêter le processus au premier plan de cet onglet ?"),
-        tr("Arrêter le processus"));
-    if (confirmed && page && m_stack->indexOf(page) >= 0)
-        page->session->terminateForeground(process);
-    if (m_stack->count() == 0)
-        close();
-    else
-        focusInput();
-}
-
-void TerminalWindow::removeTab(TerminalPage *page)
-{
-    const int index = m_stack->indexOf(page);
-    if (index < 0)
-        return;
-    disconnect(page->session, nullptr, this, nullptr);
-    {
-        const QSignalBlocker blocker(m_tabs);
-        m_stack->removeWidget(page);
-        m_tabs->removeTab(index);
-        m_tabRow->setVisible(m_tabs->count() > 1);
-    }
-    if (page == m_current) {
-        m_current = nullptr;
-        if (!m_closing)
-            switchTab(static_cast<TerminalPage *>(m_stack->widget(qMin(index, m_stack->count() - 1))));
-    } else if (m_current) {
-        const QSignalBlocker blocker(m_tabs);
-        m_tabs->setCurrentIndex(m_stack->indexOf(m_current));
-    }
-    page->deleteLater();
-    if (m_stack->count() == 0 && !m_closing && !m_confirmingClose)
-        close();
 }
 
 void TerminalWindow::toggleMenu()
@@ -951,29 +504,6 @@ void TerminalWindow::findOutput(bool backwards, bool restart)
     const QString text = m_search->text();
     const bool found = m_current && m_current->view->findText(text, backwards, restart);
     m_searchStatus->setText(text.isEmpty() || found ? QString() : tr("rien"));
-}
-
-void TerminalWindow::notifyBell(TerminalPage *page)
-{
-    if (page == m_current && isActiveWindow()) {
-        QApplication::beep();
-        return;
-    }
-    if (!m_settings.notifications || m_stack->indexOf(page) < 0)
-        return;
-    page->hasBell = true;
-    updateTabLabel(page);
-    if (page->lastNotification.isValid() && page->lastNotification.elapsed() < 5000)
-        return;
-    page->lastNotification.start();
-
-    auto message = QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.Notifications"),
-        QStringLiteral("/org/freedesktop/Notifications"), QStringLiteral("org.freedesktop.Notifications"),
-        QStringLiteral("Notify"));
-    message << QStringLiteral("Nashi Terminal") << uint(0) << QStringLiteral("org.nashi.Terminal")
-            << tr("Sonnerie du terminal") << page->title << QStringList()
-            << QVariantMap{{QStringLiteral("desktop-entry"), QStringLiteral("org.nashi.Terminal")}} << -1;
-    QDBusConnection::sessionBus().asyncCall(message);
 }
 
 void TerminalWindow::showSettings()

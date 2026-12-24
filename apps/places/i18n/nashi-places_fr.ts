@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fr" sourcelanguage="fr">
 <context>
+    <name>ArchiveJobs</name>
+    <message numerus="yes">
+        <location filename="../qml/ArchiveJobs.qml" line="50"/>
+        <source>%n chose(s)</source>
+        <translation>
+            <numerusform>%n chose</numerusform>
+            <numerusform>%n choses</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>ArchiveSession</name>
     <message numerus="yes">
         <location filename="../../../libs/archive/archivesession.cpp" line="212"/>
@@ -25,6 +36,17 @@
         <translation>
             <numerusform>%n déjà présent ou refusé, laissé intact.</numerusform>
             <numerusform>%n déjà présents ou refusés, laissés intacts.</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>DeleteDialog</name>
+    <message numerus="yes">
+        <location filename="../qml/DeleteDialog.qml" line="47"/>
+        <source>Supprimer définitivement %n élément(s) ? Cette action est irréversible.</source>
+        <translation>
+            <numerusform>Supprimer définitivement %n élément ? Cette action est irréversible.</numerusform>
+            <numerusform>Supprimer définitivement %n éléments ? Cette action est irréversible.</numerusform>
         </translation>
     </message>
 </context>
@@ -80,27 +102,11 @@
 <context>
     <name>Main</name>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="432"/>
+        <location filename="../qml/Main.qml" line="439"/>
         <source>%n chose(s) à la corbeille. Ctrl+Z les rend.</source>
         <translation>
             <numerusform>%n chose à la corbeille. Ctrl+Z la rend.</numerusform>
             <numerusform>%n choses à la corbeille. Ctrl+Z les rend.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../qml/Main.qml" line="515"/>
-        <source>%n chose(s)</source>
-        <translation>
-            <numerusform>%n chose</numerusform>
-            <numerusform>%n choses</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../qml/Main.qml" line="1479"/>
-        <source>Supprimer définitivement %n élément(s) ? Cette action est irréversible.</source>
-        <translation>
-            <numerusform>Supprimer définitivement %n élément ? Cette action est irréversible.</numerusform>
-            <numerusform>Supprimer définitivement %n éléments ? Cette action est irréversible.</numerusform>
         </translation>
     </message>
 </context>

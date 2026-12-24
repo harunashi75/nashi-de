@@ -102,7 +102,7 @@ NWindow {
             const drive = disks.drive(drivePath)
             trail.push({ name: drive.name || qsTr("Disque"), go: () => window.enterDrive(drivePath) })
         } else if (level === "folder" || level === "archive") {
-            const folder = level === "archive" ? PlaceLogic.parentOf(archiveUrl) : directory.folder.toString()
+            const folder = (level === "archive" ? PlaceLogic.parentOf(archiveUrl) : directory.folder).toString()
             if (directory.inTrash && level === "folder") {
                 trail.push({ name: qsTr("Corbeille"), go: () => window.openFolder(FileActions.trashUrl) })
             } else if (folder.startsWith("file://")) {
@@ -195,6 +195,13 @@ NWindow {
         level = "folder"
         directory.openFolder(url)
         surface.forceActiveFocus()
+    }
+
+    // Une adresse tapée ; faux si elle ne mène nulle part
+    function openPath(where) {
+        resetView()
+        level = "folder"
+        return directory.openPath(where)
     }
 
     function enterArchive(url) {
@@ -442,7 +449,7 @@ NWindow {
             if (thing.type === "entry")
                 browse.extract(PlaceLogic.parentOf(archiveUrl), [thing.path], false)
             else
-                startExtract(thing.url)
+                archiveJobs.extract(thing.url)
         } else if (word === qsTr("copie")) {
             FileActions.copyToClipboard(urls, false)
             say(qsTr("Copié. Colle-le où tu veux."))
@@ -475,62 +482,11 @@ NWindow {
     // Les archives qu'on crée ou qu'on extrait, sous leur rangée
     // ============================================================
 
-    property var jobs: ({})
-    property int jobTick: 0
+    ArchiveJobs {
+        id: archiveJobs
 
-    function progressFor(url) {
-        jobTick
-        const job = jobs[url.toString()]
-        return job ? Math.max(0.03, job.progress) : -1
-    }
-
-    function track(key, job) {
-        const next = Object.assign({}, jobs)
-        next[key] = job
-        jobs = next
-        job.progressChanged.connect(() => ++jobTick)
-        job.done.connect((message, folder) => finishJob(key, message, false))
-        job.failed.connect(message => finishJob(key, message, true))
-    }
-
-    function finishJob(key, message, error) {
-        const job = jobs[key]
-        const next = Object.assign({}, jobs)
-        delete next[key]
-        jobs = next
-        say(message, error)
-        if (job)
-            job.destroy(500)
-    }
-
-    function startCompress(urls) {
-        if (urls.length === 0)
-            return
-        const job = jobComponent.createObject(window)
-        job.stage(urls)
-        const folder = PlaceLogic.parentOf(urls[0])
-        const name = PlaceWords.freeName(folder, job.suggestedName(), ".zip")
-        track(urls[0].toString(), job)
-        job.createArchive(folder, name, "zip")
-        say(qsTr("Je compresse %1…").arg(urls.length === 1 ? PlaceLogic.nameOf(urls[0]) : qsTr("%n chose(s)", "", urls.length)))
-    }
-
-    function startExtract(url) {
-        const job = jobComponent.createObject(window)
-        track(url.toString(), job)
-        job.archiveChanged.connect(() => {
-            if (job.hasArchive && !job.busy)
-                job.extractHere()
-        })
-        job.passwordRequested.connect(() => passwordDialog.ask(job))
-        job.open(url)
-        say(qsTr("J’extrais %1…").arg(PlaceLogic.nameOf(url)))
-    }
-
-    Component {
-        id: jobComponent
-
-        ArchiveSession {}
+        onSaid: (message, error) => window.say(message, error)
+        onPasswordRequested: job => passwordDialog.ask(job)
     }
 
     // ============================================================
@@ -579,9 +535,9 @@ NWindow {
         }
         function onArchiveRequested(mode, urls) {
             if (mode === "compress")
-                window.startCompress(urls)
+                archiveJobs.compress(urls)
             else
-                window.startExtract(urls[0])
+                archiveJobs.extract(urls[0])
         }
     }
 
@@ -627,11 +583,11 @@ NWindow {
     Component.onCompleted: {
         if (initialJob === "compress") {
             openFolder(initialFolder)
-            startCompress(initialJobFiles)
+            archiveJobs.compress(initialJobFiles)
         } else if (initialJob === "extract") {
             openFolder(initialFolder)
             if (initialJobFiles.length > 0)
-                startExtract(initialJobFiles[0])
+                archiveJobs.extract(initialJobFiles[0])
         } else if (initialThing !== "") {
             openFolder(initialFolder)
             const thing = PlaceLogic.fileUrl(initialThing)
@@ -784,137 +740,28 @@ NWindow {
         }
     ]
 
-    NMenu {
+    PlacesMenu {
         id: appMenu
 
-        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
-
-        NMenuItem {
-            text: qsTr("Nouveau dossier")
-            enabled: window.fileFolder && !FileActions.busy
-            onTriggered: nameDialog.ask("folder", directory.folder, "")
-        }
-        NMenuItem {
-            text: qsTr("Nouveau fichier")
-            enabled: window.fileFolder && !FileActions.busy
-            onTriggered: nameDialog.ask("file", directory.folder, "")
-        }
-        NMenuItem {
-            text: qsTr("Coller")
-            enabled: window.fileFolder && FileActions.canPaste && FileActions.canStartTransfer
-            onTriggered: FileActions.paste(directory.folder)
-        }
-        NMenuItem {
-            text: qsTr("Annuler la dernière action")
-            enabled: FileActions.canUndo
-            onTriggered: FileActions.undo()
-        }
-        NMenuItem {
-            text: qsTr("Trier par date")
-            enabled: window.level === "folder"
-            checkable: true
-            checked: directory.sortColumn === DirectoryModel.Modified
-            onTriggered: directory.sortBy(checked ? DirectoryModel.Modified : DirectoryModel.Name, checked)
-        }
-        NMenuItem {
-            text: qsTr("Montrer les fichiers cachés")
-            enabled: window.level === "folder"
-            checkable: true
-            checked: directory.showHidden
-            onTriggered: directory.showHidden = checked
-        }
-        NMenuItem {
-            text: qsTr("Aller à…")
-            onTriggered: goDialog.open()
-        }
-        NMenuItem {
-            text: qsTr("Se connecter à un serveur…")
-            onTriggered: serverDialog.open()
-        }
-        NMenuItem {
-            text: qsTr("Ouvrir un terminal ici")
-            enabled: window.level === "folder" && directory.local
-            onTriggered: FileActions.openTerminal(directory.folder)
-        }
-        NMenuItem {
-            text: qsTr("Transferts en cours (%1)").arg(FileActions.transfers.length)
-            visible: FileActions.transfers.length > 0
-            height: visible ? implicitHeight : 0
-            onTriggered: transfersDialog.open()
-        }
-        NMenuItem {
-            text: qsTr("Ouvrir les clés en les branchant")
-            checkable: true
-            checked: FileActions.autoMount
-            onTriggered: FileActions.autoMount = checked
-        }
-        NMenuItem {
-            text: qsTr("Vider la corbeille")
-            onTriggered: emptyTrashDialog.open()
-        }
+        listing: directory
+        inFolder: window.level === "folder"
+        fileFolder: window.fileFolder
+        onNewThing: kind => nameDialog.ask(kind, directory.folder, "")
+        onGoRequested: goDialog.open()
+        onServerRequested: serverDialog.open()
+        onTransfersRequested: transfersDialog.open()
+        onEmptyTrashRequested: emptyTrashDialog.open()
     }
 
-    // Le clic droit : le nom de la chose, puis ses verbes
-    Popup {
+    ThingMenu {
         id: thingMenu
 
-        property var thing: null
-        property var words: []
-
-        function show(thing, x, y, source) {
-            this.thing = thing
-            words = thing ? window.menuVerbsFor(thing) : window.backgroundVerbs()
-            const at = source.mapToItem(window.contentItem, x, y)
-            this.x = Math.min(at.x, window.contentItem.width - width - 8)
-            this.y = Math.min(at.y, window.contentItem.height - implicitHeight - 8)
-            open()
-        }
-
         parent: window.contentItem
-        width: 220
-        padding: 8
-        focus: true
-        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+        onChosen: (word, thing) => thing ? window.act(word, thing) : window.backgroundAct(word)
+    }
 
-        background: Rectangle {
-            radius: Theme.radiusMenu
-            color: Theme.panelColor
-            border.color: Theme.lineColor
-        }
-
-        contentItem: Column {
-            spacing: 0
-
-            Text {
-                width: parent.width
-                leftPadding: 8
-                rightPadding: 8
-                bottomPadding: 6
-                textFormat: Text.PlainText
-                elide: Text.ElideMiddle
-                text: thingMenu.thing ? thingMenu.thing.name : qsTr("ici")
-                color: Theme.subtleTextColor
-                font.pixelSize: Theme.fontSmall
-            }
-
-            Repeater {
-                model: thingMenu.words
-
-                delegate: NMenuItem {
-                    required property string modelData
-
-                    width: parent.width
-                    text: modelData
-                    onClicked: {
-                        thingMenu.close()
-                        if (thingMenu.thing)
-                            window.act(modelData, thingMenu.thing)
-                        else
-                            window.backgroundAct(modelData)
-                    }
-                }
-            }
-        }
+    function showMenu(thing, x, y, source) {
+        thingMenu.show(thing, thing ? menuVerbsFor(thing) : backgroundVerbs(), x, y, source)
     }
 
     function backgroundVerbs() {
@@ -1005,7 +852,7 @@ NWindow {
         // Clic droit et clic dans le vide
         TapHandler {
             acceptedButtons: Qt.RightButton
-            onTapped: eventPoint => thingMenu.show(null, eventPoint.position.x, eventPoint.position.y, surface)
+            onTapped: eventPoint => window.showMenu(null, eventPoint.position.x, eventPoint.position.y, surface)
         }
         TapHandler {
             acceptedButtons: Qt.LeftButton
@@ -1035,55 +882,10 @@ NWindow {
             anchors.bottomMargin: 18
             spacing: 0
 
-            // Le fil d'Ariane, en grand : les lieux traversés pâlissent
-            Flow {
+            PlaceTrail {
                 Layout.fillWidth: true
                 Layout.bottomMargin: 4
-                spacing: 0
-
-                Repeater {
-                    model: window.crumbs
-
-                    delegate: Row {
-                        id: crumb
-
-                        required property var modelData
-                        required property int index
-                        readonly property bool last: index === window.crumbs.length - 1
-
-                        Text {
-                            visible: crumb.index > 0
-                            anchors.baseline: crumbName.baseline
-                            text: "  ›  "
-                            color: Theme.subtleTextColor
-                            font.pixelSize: 18
-                        }
-                        Text {
-                            id: crumbName
-
-                            textFormat: Text.PlainText
-                            text: crumb.modelData.name
-                            color: crumb.last ? Theme.textColor
-                                : crumbHover.hovered ? Theme.mutedTextColor : Theme.subtleTextColor
-                            font.pixelSize: 30
-                            font.weight: Font.Light
-
-                            Behavior on color {
-                                ColorAnimation { duration: Theme.motionNormal }
-                            }
-
-                            HoverHandler {
-                                id: crumbHover
-                                enabled: !crumb.last
-                                cursorShape: Qt.PointingHandCursor
-                            }
-                            TapHandler {
-                                enabled: !crumb.last
-                                onTapped: crumb.modelData.go()
-                            }
-                        }
-                    }
-                }
+                steps: window.crumbs
             }
 
             Text {
@@ -1158,7 +960,7 @@ NWindow {
                     selected: window.selectedRows.has(index)
                     current: index === window.cursorRow
                     dimmed: fileName.startsWith(".")
-                    progress: window.progressFor(fileUrl)
+                    progress: archiveJobs.progressFor(fileUrl)
                     renaming: window.renamingUrl === fileUrl.toString()
                     gutter: directory.hasPictures
                     picture: directory.hasPictures && kind === "image"
@@ -1175,7 +977,7 @@ NWindow {
                     onMenuRequested: (x, y) => {
                         if (!window.selectedRows.has(index))
                             window.pick(index, Qt.NoModifier)
-                        thingMenu.show(thing, x, y, fileRow)
+                        window.showMenu(thing, x, y, fileRow)
                     }
                     onDragRequested: {
                         if (!window.selectedRows.has(index))
@@ -1238,7 +1040,7 @@ NWindow {
                     onOpened: window.open(modelData)
                     onPicked: window.cursorRow = index
                     onVerb: word => window.act(word, modelData)
-                    onMenuRequested: (x, y) => thingMenu.show(modelData, x, y, itemRow)
+                    onMenuRequested: (x, y) => window.showMenu(modelData, x, y, itemRow)
                 }
             }
 
@@ -1302,270 +1104,49 @@ NWindow {
 
     ConflictDialog { id: conflictDialog }
 
-    NDialog {
+    NameDialog {
         id: nameDialog
 
-        property string operation: "folder"
-        property url target
-
-        function ask(operation, target, name) {
-            this.operation = operation
-            this.target = target
-            nameField.text = name
-            open()
-        }
-
-        anchors.centerIn: parent
-        width: Math.min(parent.width - 28, 385)
-        modal: true
-        title: operation === "file" ? qsTr("Nouveau fichier") : qsTr("Nouveau dossier")
-        standardButtons: Dialog.Ok | Dialog.Cancel
-        onOpened: {
-            nameField.forceActiveFocus()
-            nameField.selectAll()
-        }
-        onAccepted: {
-            if (operation === "file")
-                FileActions.createFile(target, nameField.text)
-            else
-                FileActions.createFolder(target, nameField.text)
-        }
         onClosed: surface.forceActiveFocus()
-        contentItem: NTextField {
-            id: nameField
-
-            placeholderText: qsTr("Nom")
-            Accessible.name: placeholderText
-            onAccepted: nameDialog.accept()
-        }
     }
 
-    NDialog {
+    GoDialog {
         id: goDialog
 
-        anchors.centerIn: parent
-        width: Math.min(parent.width - 28, 450)
-        modal: true
-        title: qsTr("Aller à…")
-        standardButtons: Dialog.Open | Dialog.Cancel
-        onOpened: {
-            goField.text = window.level === "folder" ? (directory.local ? directory.path : directory.folder.toString()) : ""
-            goField.forceActiveFocus()
-            goField.selectAll()
-        }
-        onAccepted: {
-            const where = goField.text.trim()
-            if (where === "")
-                return
-            window.resetView()
-            window.level = "folder"
-            if (!directory.openPath(where))
+        here: window.level !== "folder" ? "" : directory.local ? directory.path : directory.folder.toString()
+        onChosen: where => {
+            if (!window.openPath(where))
                 window.say(qsTr("Impossible d’ouvrir « %1 ».").arg(where), true)
         }
         onClosed: surface.forceActiveFocus()
-        contentItem: NTextField {
-            id: goField
-
-            placeholderText: qsTr("/chemin, ~/Documents, smb://…")
-            Accessible.name: qsTr("Adresse")
-            onAccepted: goDialog.accept()
-        }
     }
 
-    NDialog {
+    ServerDialog {
         id: serverDialog
 
-        anchors.centerIn: parent
-        width: Math.min(parent.width - 28, 450)
-        modal: true
-        title: qsTr("Se connecter à un serveur")
-        standardButtons: Dialog.Open | Dialog.Cancel
-        onOpened: serverField.forceActiveFocus()
-        onAccepted: {
-            const location = serverField.text.trim()
-            serverField.clear()
-            if (/^(smb|sftp):\/\//i.test(location)) {
-                window.resetView()
-                window.level = "folder"
-                directory.openPath(location)
-            } else {
-                window.say(qsTr("Saisissez une adresse qui commence par smb:// ou sftp://."), true)
-            }
-        }
+        onChosen: location => window.openPath(location)
+        onRefused: message => window.say(message, true)
         onClosed: surface.forceActiveFocus()
-        contentItem: NTextField {
-            id: serverField
-
-            placeholderText: "smb://serveur/partage"
-            Accessible.name: qsTr("Adresse SMB ou SFTP")
-            onAccepted: serverDialog.accept()
-        }
     }
 
-    NDialog {
+    ArchivePasswordDialog {
         id: passwordDialog
 
-        property var session: null
-
-        function ask(session) {
-            this.session = session
-            passwordField.text = ""
-            open()
-        }
-
-        anchors.centerIn: parent
-        width: Math.min(parent.width - 28, 385)
-        modal: true
-        title: qsTr("Archive protégée")
-        standardButtons: Dialog.Ok | Dialog.Cancel
-        onOpened: passwordField.forceActiveFocus()
-        onAccepted: session?.retryWithPassword(passwordField.text)
-        onRejected: {
-            if (session && session !== browse)
-                session.cancel()
-        }
+        browsed: browse
         onClosed: surface.forceActiveFocus()
-        contentItem: NTextField {
-            id: passwordField
-
-            echoMode: TextInput.Password
-            placeholderText: qsTr("Mot de passe")
-            Accessible.name: placeholderText
-            onAccepted: passwordDialog.accept()
-        }
     }
 
-    NDialog {
+    DeleteDialog {
         id: deleteDialog
 
-        property var targets: []
-        property string itemName
-
-        function ask(urls, name) {
-            if (urls.length === 0)
-                return
-            targets = urls
-            itemName = name
-            open()
-        }
-
-        anchors.centerIn: parent
-        width: Math.min(parent.width - 28, 420)
-        modal: true
-        title: qsTr("Supprimer définitivement")
-        standardButtons: Dialog.Ok | Dialog.Cancel
-        onOpened: {
-            standardButton(Dialog.Ok).text = qsTr("Supprimer")
-            standardButton(Dialog.Cancel).forceActiveFocus()
-        }
-        onAccepted: {
-            const urls = targets
-            targets = []
-            FileActions.deletePermanently(urls)
-        }
-        onRejected: targets = []
         onClosed: surface.forceActiveFocus()
-        // Mesuré une fois ouvert : fermé, sa largeur nulle ferait boucler la hauteur
-        contentItem: Item {
-            implicitHeight: deleteDialog.visible ? deleteText.implicitHeight : 0
-
-            Text {
-                id: deleteText
-
-                width: parent.width
-                textFormat: Text.PlainText
-                text: deleteDialog.targets.length === 1
-                    ? qsTr("Supprimer définitivement « %1 » ? Cette action est irréversible.").arg(deleteDialog.itemName)
-                    : qsTr("Supprimer définitivement %n élément(s) ? Cette action est irréversible.", "", deleteDialog.targets.length)
-                color: Theme.textColor
-                wrapMode: Text.WordWrap
-            }
-        }
     }
 
-    NDialog {
+    EmptyTrashDialog {
         id: emptyTrashDialog
 
-        anchors.centerIn: parent
-        width: Math.min(parent.width - 28, 385)
-        modal: true
-        title: qsTr("Vider la corbeille")
-        standardButtons: Dialog.Ok | Dialog.Cancel
-        onAccepted: FileActions.emptyTrash()
         onClosed: surface.forceActiveFocus()
-        // Mesuré une fois ouvert : fermé, sa largeur nulle ferait boucler la hauteur
-        contentItem: Item {
-            implicitHeight: emptyTrashDialog.visible ? emptyText.implicitHeight : 0
-
-            Text {
-                id: emptyText
-
-                width: parent.width
-                text: qsTr("Supprimer définitivement tous les éléments de la corbeille ?")
-                color: Theme.textColor
-                wrapMode: Text.WordWrap
-            }
-        }
     }
 
-    NDialog {
-        id: transfersDialog
-
-        anchors.centerIn: parent
-        width: Math.min(parent.width - 28, 540)
-        modal: true
-        title: qsTr("Transferts en cours")
-        standardButtons: Dialog.Close
-
-        Connections {
-            target: FileActions
-            function onTransfersChanged() {
-                if (FileActions.transfers.length === 0)
-                    transfersDialog.close()
-            }
-        }
-        contentItem: ListView {
-            id: transferList
-
-            implicitHeight: Math.min(contentHeight, 220)
-            clip: true
-            spacing: 12
-            model: FileActions.transfers.length
-            ScrollBar.vertical: NScrollBar {}
-            delegate: RowLayout {
-                id: transferRow
-
-                required property int index
-                readonly property var transfer: FileActions.transfers[index]
-                width: transferList.width
-                spacing: 12
-
-                ColumnLayout {
-                    Layout.fillWidth: true
-                    spacing: 6
-
-                    Text {
-                        Layout.fillWidth: true
-                        text: transferRow.transfer?.label ?? ""
-                        textFormat: Text.PlainText
-                        color: Theme.textColor
-                        elide: Text.ElideMiddle
-                    }
-                    ProgressBar {
-                        Layout.fillWidth: true
-                        to: 100
-                        value: Math.max(0, transferRow.transfer?.percent ?? 0)
-                        indeterminate: (transferRow.transfer?.percent ?? -1) < 0
-                        Accessible.name: transferRow.transfer?.label ?? ""
-                    }
-                }
-                NButton {
-                    text: qsTr("annuler")
-                    enabled: transferRow.transfer?.cancellable ?? false
-                    Accessible.name: qsTr("Annuler %1").arg(transferRow.transfer?.label ?? "")
-                    onClicked: FileActions.cancelTransfer(transferRow.transfer.id)
-                }
-            }
-        }
-    }
+    TransfersDialog { id: transfersDialog }
 }

@@ -23,6 +23,17 @@ qt_add_qml_module(nashi-places
     QML_FILES
         qml/Main.qml
         qml/PlaceRow.qml
+        qml/PlaceTrail.qml
+        qml/PlacesMenu.qml
+        qml/ThingMenu.qml
+        qml/ArchiveJobs.qml
+        qml/NameDialog.qml
+        qml/GoDialog.qml
+        qml/ServerDialog.qml
+        qml/ArchivePasswordDialog.qml
+        qml/DeleteDialog.qml
+        qml/EmptyTrashDialog.qml
+        qml/TransfersDialog.qml
         qml/PropertiesDialog.qml
         qml/OpenWithDialog.qml
         qml/ConflictDialog.qml

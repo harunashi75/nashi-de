@@ -73,7 +73,17 @@ jobs:
       - &deps
         name: Dépendances
         run: |
-          pacman -Syu --noconfirm --needed \
+          # Un miroir d'Arch lâche parfois en route : trois essais, les
+          # paquets déjà reçus ne sont pas retéléchargés
+          retry() {
+            for try in 1 2 3; do
+              "$@" && return 0
+              echo "Essai $try sur 3 raté" >&2
+              sleep $((try * 15))
+            done
+            return 1
+          }
+          retry pacman -Syu --noconfirm --needed \
             base-devel git cmake ninja python \
             qt6-base qt6-declarative qt6-tools qt6-svg qt6-webengine \
             qt6-multimedia qt6-multimedia-ffmpeg \
@@ -182,7 +192,14 @@ jobs:
 
     steps:
       - name: Outils
-        run: pacman -Syu --noconfirm --needed base-devel git github-cli
+        run: |
+          # Trois essais, comme pour les dépendances de la compilation
+          for try in 1 2 3; do
+            pacman -Syu --noconfirm --needed base-devel git github-cli && exit 0
+            echo "Essai $try sur 3 raté" >&2
+            sleep $((try * 15))
+          done
+          exit 1
 
       - uses: actions/checkout@v7
         with:

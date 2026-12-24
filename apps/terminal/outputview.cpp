@@ -112,6 +112,38 @@ QString cellText(const VTermScreenCell &cell)
     return QString::fromUcs4(characters, length);
 }
 
+// Vrai pour « continuation » : la ligne est la suite de celle du dessus, trop longue.
+VTermLineInfo *lineInfo(VTermState *state, int row)
+{
+    return const_cast<VTermLineInfo *>(vterm_state_get_lineinfo(state, row));
+}
+
+// Vrai si le programme a envoyé une séquence ou un caractère encore incomplet.
+bool endsMidSequence(const QByteArray &tail)
+{
+    const qsizetype escape = tail.lastIndexOf('\x1b');
+    if (escape >= 0) {
+        const QByteArrayView rest = QByteArrayView(tail).sliced(escape + 1);
+        if (rest.isEmpty())
+            return true;
+        const auto isFinal = [](char byte) { return byte >= 0x40 && byte <= 0x7e; };
+        if (rest[0] == '[' && std::none_of(rest.begin() + 1, rest.end(), isFinal))
+            return true;
+        if (QByteArrayView("]P^_X").contains(rest[0]) && !rest.contains('\x07'))
+            return true;
+        if (rest[0] >= 0x20 && rest[0] <= 0x2f && rest.size() == 1)
+            return true;
+    }
+    for (qsizetype back = 1; back <= qMin<qsizetype>(3, tail.size()); ++back) {
+        const uchar byte = uchar(tail[tail.size() - back]);
+        if (byte >= 0xc0)
+            return back < (byte >= 0xf0 ? 4 : byte >= 0xe0 ? 3 : 2);
+        if (byte < 0x80)
+            break;
+    }
+    return false;
+}
+
 bool before(const QPoint &a, const QPoint &b)
 {
     return std::pair(a.y(), a.x()) < std::pair(b.y(), b.x());
@@ -146,6 +178,12 @@ OutputView::OutputView(QWidget *parent)
             switch (prop) {
             case VTERM_PROP_ALTSCREEN:
                 if (view->m_alternate != bool(value->boolean)) {
+                    // Encore l'écran quitté : ensuite, ses lignes ne sont plus accessibles.
+                    VTermLineInfo *lines = lineInfo(view->m_state, 0);
+                    view->m_primaryLines = value->boolean ? lines : nullptr;
+                    // libvterm redimensionne aussi l'écran secondaire quand il est caché.
+                    if (!value->boolean)
+                        lines->continuation = 0;
                     view->m_alternate = value->boolean;
                     view->m_alternateChanged = true;
                     view->m_selecting = false;
@@ -171,17 +209,23 @@ OutputView::OutputView(QWidget *parent)
         nullptr,
         [](int columns, const VTermScreenCell *cells, void *user) {
             auto *view = static_cast<OutputView *>(user);
+            // En défilant, la ligne suivante a déjà pris la première place.
+            const bool continued = view->m_resizing
+                ? ++view->m_pushed < view->m_continuations.size() && view->m_continuations[view->m_pushed]
+                : lineInfo(view->m_state, 0)->continuation;
             if (view->m_historyLimit > 0) {
-                view->m_history.emplace_back(cells, cells + columns);
+                const int width = view->m_resizing ? qMin(columns, view->m_pushColumns) : columns;
+                view->m_history.push_back({{cells, cells + width}, continued});
                 view->trimHistory();
             }
             return 1;
         },
         [](int columns, VTermScreenCell *cells, void *user) {
             auto *view = static_cast<OutputView *>(user);
-            if (view->m_history.empty())
+            if (view->m_popAllowed <= 0 || view->m_history.empty())
                 return 0;
-            const auto &line = view->m_history.back();
+            --view->m_popAllowed;
+            const auto &line = view->m_history.back().cells;
             VTermScreenCell blank {};
             blank.width = 1;
             blank.fg.type = VTERM_COLOR_DEFAULT_FG;
@@ -256,7 +300,21 @@ void OutputView::setColors(bool dark, const QColor &accent)
 void OutputView::feed(const QByteArray &bytes)
 {
     const bool follow = m_scrollRow == historySize();
-    vterm_input_write(m_terminal, bytes.constData(), size_t(bytes.size()));
+    m_tail += bytes;
+    m_tail = m_tail.sliced(qMax<qsizetype>(0, qMax(m_tail.lastIndexOf('\x1b'), m_tail.size() - 4096)));
+    // Effacer l'écran ne dit pas à libvterm que la première ligne n'est plus la suite
+    // de l'historique.
+    static const QByteArray clearScreen = QByteArrayLiteral("\x1b[2J");
+    for (qsizetype start = 0; start < bytes.size();) {
+        const qsizetype clear = bytes.indexOf(clearScreen, start);
+        const qsizetype end = clear < 0 ? bytes.size() : clear + clearScreen.size();
+        vterm_input_write(m_terminal, bytes.constData() + start, size_t(end - start));
+        if (clear >= 0)
+            lineInfo(m_state, 0)->continuation = 0;
+        if (!m_alternate && !m_history.empty() && !lineInfo(m_state, 0)->continuation)
+            m_history.back().continued = false;
+        start = end;
+    }
     vterm_screen_flush_damage(m_screen);
     if (follow || m_alternateChanged)
         m_scrollRow = historySize();
@@ -359,17 +417,235 @@ void OutputView::resizeGrid()
     if (columns == m_columns && rows == m_rows)
         return;
     const bool follow = m_scrollRow == historySize();
-    m_columns = columns;
-    m_rows = rows;
     m_anchor = m_selectionEnd = {};
     m_selecting = false;
     m_searchMatch = {};
-    vterm_set_size(m_terminal, rows, columns);
+    m_resizing = true;
+    if (m_alternate)
+        resizeBehindAlternate(rows, columns);
+    else
+        resizePrimary(rows, columns);
+    m_resizing = false;
+    m_columns = columns;
+    m_rows = rows;
+    trimHistory();
     vterm_screen_flush_damage(m_screen);
     if (follow)
         m_scrollRow = historySize();
     syncScrollBar();
     emit sizeChanged(columns, rows);
+}
+
+// libvterm 0.3.3 recolle les lignes coupées, mais seulement à l'écran : il ignore
+// l'historique, lit hors de l'écran si la première ligne est une suite, et perd du
+// texte quand une ligne coupée dépasse en haut. On l'appelle donc par étapes où rien
+// ne dépasse, en tenant nous-mêmes le compte des suites.
+void OutputView::resizePrimary(int rows, int columns)
+{
+    // Assez pour toute ligne raisonnable, sans charger l'historique entier à l'écran.
+    constexpr int MaxHead = 1000;
+    // La place attendue du curseur : sous une ligne qui remplit toute la largeur,
+    // libvterm le remonte à tort.
+    VTermPos cursor {};
+    vterm_state_get_cursorpos(m_state, &cursor);
+    const auto setSize = [this, &cursor](int newRows, int newColumns) {
+        vterm_set_size(m_terminal, newRows, newColumns);
+        VTermPos actual {};
+        vterm_state_get_cursorpos(m_state, &actual);
+        if ((actual.row == cursor.row && actual.col == cursor.col) || endsMidSequence(m_tail))
+            return;
+        QByteArray move;
+        if (actual.row != cursor.row)
+            move = "\x1b[" + QByteArray::number(qAbs(cursor.row - actual.row)) + (cursor.row > actual.row ? 'B' : 'A');
+        move += "\x1b[" + QByteArray::number(cursor.col + 1) + 'G';
+        vterm_input_write(m_terminal, move.constData(), size_t(move.size()));
+    };
+    const auto separateRows = [this](int count) {
+        for (int row = 0; row < count; ++row)
+            lineInfo(m_state, row)->continuation = 0;
+    };
+    const auto textWidth = [this](int row, int width) {
+        VTermScreenCell cell;
+        while (width > 0 && !(vterm_screen_get_cell(m_screen, {row, width - 1}, &cell) && cell.chars[0]))
+            --width;
+        return width;
+    };
+    // Lignes occupées : jusqu'au dernier texte ou au curseur.
+    const auto usedRows = [&cursor, &textWidth](int count, int width) {
+        while (count > cursor.row + 1 && textWidth(count - 1, width) == 0)
+            --count;
+        return count;
+    };
+
+    const int blankRows = m_rows - usedRows(m_rows, m_columns);
+    int height = m_rows;
+    std::vector<bool> flags(size_t(height), false);
+    for (int row = 0; row < height; ++row)
+        flags[row] = lineInfo(m_state, row)->continuation;
+    if (m_history.empty() || !m_history.back().continued)
+        flags[0] = false;
+
+    if (columns != m_columns) {
+        // 1. Ramener à l'écran le début de la ligne coupée en haut.
+        int head = 0;
+        if (flags[0]) {
+            while (head < MaxHead && head < int(m_history.size()) && m_history[m_history.size() - 1 - head].continued)
+                ++head;
+            separateRows(height);
+            height += head;
+            cursor.row += head;
+            m_popAllowed = head;
+            setSize(height, m_columns);
+            flags.insert(flags.begin(), size_t(head), true);
+            flags[0] = false;
+            if (!m_history.empty())
+                m_history.back().continued = false;
+        }
+        // 2. Changer la largeur, avec la place pour que rien ne sorte.
+        int needed = 0;
+        VTermPos moved = cursor;
+        for (int row = 0; row < height;) {
+            const int first = row++;
+            while (row < height && flags[row])
+                ++row;
+            const int length = (row - 1 - first) * m_columns + textWidth(row - 1, m_columns);
+            const int count = qMax(1, (length + columns - 1) / columns);
+            if (cursor.row >= first && cursor.row < row) {
+                const int offset = (cursor.row - first) * m_columns + cursor.col;
+                moved.row = needed + qMin(offset / columns, count - 1);
+                moved.col = offset / columns < count ? offset % columns : columns - 1;
+            }
+            needed += count;
+        }
+        for (int row = 0; row < height; ++row)
+            lineInfo(m_state, row)->continuation = flags[row];
+        height = std::max({needed, rows, m_rows});
+        cursor = moved;
+        m_popAllowed = 0;
+        setSize(height, columns);
+        flags.assign(size_t(height), false);
+        for (int row = 1; row < height; ++row)
+            flags[row] = lineInfo(m_state, row)->continuation;
+        reflowHistory(columns);
+    }
+
+    // 3. Combler avec l'historique, en gardant le même vide sous le curseur.
+    separateRows(height);
+    const int filled = std::clamp(rows - blankRows - usedRows(height, columns), 0, int(m_history.size()));
+    if (filled > 0) {
+        const size_t first = m_history.size() - size_t(filled);
+        std::vector<bool> popped;
+        for (size_t line = first; line < m_history.size(); ++line)
+            popped.push_back(line > 0 && m_history[line - 1].continued);
+        flags.insert(flags.begin(), popped.begin(), popped.end());
+        height += filled;
+        cursor.row += filled;
+        m_popAllowed = filled;
+        setSize(height, columns);
+        m_popAllowed = 0;
+    }
+
+    // 4. La hauteur voulue : le vide du bas part, puis le haut va dans l'historique.
+    // Une colonne de plus pendant ce temps : aucune ligne n'est alors pleine, et
+    // libvterm garde le curseur à sa place.
+    m_continuations = std::move(flags);
+    m_pushed = 0;
+    m_pushColumns = columns;
+    if (rows < height) {
+        setSize(height, columns + 1);
+        separateRows(height);
+        cursor.row -= qMax(0, usedRows(height, columns) - rows);
+        cursor.row = qMax(0, cursor.row);
+        setSize(rows, columns + 1);
+        separateRows(rows);
+    }
+    setSize(rows, columns);
+    for (int row = 0; row < rows; ++row) {
+        const size_t source = m_pushed + size_t(row);
+        lineInfo(m_state, row)->continuation = source < m_continuations.size() && m_continuations[source];
+    }
+    m_continuations.clear();
+}
+
+// Un programme plein écran est affiché : libvterm ne donne plus accès aux lignes
+// du shell, seulement gardées en vie jusqu'au premier changement de taille.
+void OutputView::resizeBehindAlternate(int rows, int columns)
+{
+    m_continuations.clear();
+    if (m_primaryLines) {
+        for (int row = 0; row < m_rows; ++row)
+            m_continuations.push_back(m_primaryLines[row].continuation);
+        m_primaryLines[0].continuation = 0;
+        m_primaryLines = nullptr;
+    }
+    if (!m_history.empty())
+        m_history.back().continued = false;
+    // Le programme redessine tout. Sans lignes à recoller, libvterm ne peut ni lire
+    // hors de l'écran, ni perdre le curseur (il arrête alors tout le terminal).
+    for (int row = 0; row < m_rows; ++row)
+        lineInfo(m_state, row)->continuation = 0;
+    m_pushed = 0;
+    m_popAllowed = 0;
+    m_pushColumns = m_columns;
+    vterm_set_size(m_terminal, rows, columns);
+    m_continuations.clear();
+    if (!m_history.empty())
+        m_history.back().continued = false;
+    if (columns != m_columns)
+        reflowHistory(columns);
+}
+
+void OutputView::reflowHistory(int columns)
+{
+    const auto contentWidth = [](const std::vector<VTermScreenCell> &cells) {
+        size_t width = cells.size();
+        while (width > 0 && !cells[width - 1].chars[0])
+            --width;
+        return width;
+    };
+    const size_t width = size_t(columns);
+    int scrollRow = m_scrollRow;
+    std::deque<HistoryLine> lines;
+    for (size_t row = 0; row < m_history.size();) {
+        const size_t first = row;
+        while (row + 1 < m_history.size() && m_history[row].continued)
+            ++row;
+        const size_t last = row++;
+        const size_t target = lines.size();
+        const bool continued = m_history[last].continued;
+        if (first == last && contentWidth(m_history[last].cells) <= width) {
+            lines.push_back(std::move(m_history[last]));
+            if (lines.back().cells.size() > width)
+                lines.back().cells.resize(width);
+        } else {
+            std::vector<VTermScreenCell> cells;
+            for (size_t part = first; part <= last; ++part) {
+                const auto &source = m_history[part].cells;
+                const size_t count = part < last ? source.size() : contentWidth(source);
+                cells.insert(cells.end(), source.begin(), source.begin() + count);
+            }
+            // Un caractère large coupé au bord retrouve sa largeur.
+            for (size_t cell = 0; cell + 1 < cells.size(); ++cell) {
+                if (cells[cell + 1].chars[0] == WideContinuation)
+                    cells[cell].width = 2;
+            }
+            size_t start = 0;
+            do {
+                const size_t end = std::min(start + width, cells.size());
+                lines.push_back({{cells.begin() + start, cells.begin() + end}, end < cells.size() || continued});
+                start = end;
+            } while (start < cells.size());
+        }
+        // Garder sous les yeux la ligne qu'on relisait.
+        if (m_scrollRow >= int(first) && m_scrollRow <= int(last)) {
+            const size_t offset = (size_t(m_scrollRow) - first) * size_t(m_columns) / width;
+            scrollRow = int(std::min(target + offset, lines.size() - 1));
+        }
+    }
+    if (m_scrollRow >= int(m_history.size()))
+        scrollRow = int(lines.size());
+    m_scrollRow = scrollRow;
+    m_history = std::move(lines);
 }
 
 int OutputView::historySize() const
@@ -438,8 +714,8 @@ QColor OutputView::color(VTermColor value) const
 VTermScreenCell OutputView::cellAt(int row, int column) const
 {
     const int history = historySize();
-    if (row < history && column < int(m_history[row].size()))
-        return m_history[row][column];
+    if (row < history && column < int(m_history[row].cells.size()))
+        return m_history[row].cells[column];
     VTermScreenCell cell {};
     cell.width = 1;
     cell.fg.type = VTERM_COLOR_DEFAULT_FG;

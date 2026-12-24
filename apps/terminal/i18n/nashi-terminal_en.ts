@@ -4,7 +4,7 @@
 <context>
     <name>OutputView</name>
     <message>
-        <location filename="../outputview.cpp" line="131"/>
+        <location filename="../outputview.cpp" line="163"/>
         <source>Écran du terminal</source>
         <translation>Terminal screen</translation>
     </message>

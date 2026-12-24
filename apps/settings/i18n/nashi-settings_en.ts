@@ -29,6 +29,11 @@
         <translation>System</translation>
     </message>
     <message>
+        <location filename="../system/AboutPage.qml" line="53"/>
+        <source>Nashi OS (base %1)</source>
+        <translation>Nashi OS (based on %1)</translation>
+    </message>
+    <message>
         <location filename="../system/AboutPage.qml" line="54"/>
         <source>Noyau</source>
         <translation>Kernel</translation>

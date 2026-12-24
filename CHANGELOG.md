@@ -47,6 +47,12 @@ What changed in each version of Nashi OS. The version number is set in
 
 - On the rest screen, the activities under the line can be clicked again.
 
+- **Terminal: resizing the window keeps the text right.** Long lines that were cut
+  join up again when the window grows, even in the history. No more line of stray
+  characters, no lost text when it shrinks, and the cursor stays in its place.
+
+- **Settings › About** now says Nashi OS, based on Arch Linux.
+
 ## 0.3.14 — 2026-12-24
 
 - **Easier to see and to read.** The lines you act on (switches, sliders, fields,

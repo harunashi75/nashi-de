@@ -66,7 +66,15 @@ protected:
     void wheelEvent(QWheelEvent *event) override;
 
 private:
+    struct HistoryLine {
+        std::vector<VTermScreenCell> cells;
+        bool continued = false;   // la ligne suivante en est la suite
+    };
+
     int historySize() const;
+    void resizePrimary(int rows, int columns);
+    void resizeBehindAlternate(int rows, int columns);
+    void reflowHistory(int columns);
     void resizeGrid();
     void syncScrollBar();
     void trimHistory();
@@ -114,5 +122,14 @@ private:
     QColor m_foreground;
     QColor m_background;
     QColor m_accent;
-    std::deque<std::vector<VTermScreenCell>> m_history;
+    std::deque<HistoryLine> m_history;
+    // Pendant un changement de taille : suites des lignes de l'écran, lignes déjà
+    // parties dans l'historique et lignes que libvterm peut y reprendre.
+    bool m_resizing = false;
+    std::vector<bool> m_continuations;
+    size_t m_pushed = 0;
+    int m_popAllowed = 0;
+    int m_pushColumns = 0;
+    QByteArray m_tail;   // fin de ce que le programme a envoyé
+    VTermLineInfo *m_primaryLines = nullptr;
 };

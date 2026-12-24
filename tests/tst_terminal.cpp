@@ -8,6 +8,7 @@
 #include <QClipboard>
 #include <QDialog>
 #include <QDialogButtonBox>
+#include <QElapsedTimer>
 #include <QFile>
 #include <QLineEdit>
 #include <QMessageBox>
@@ -45,6 +46,7 @@ private slots:
     void initTestCase();
     void gridKeysPasteAndBell();
     void searchScrollbackAndOpenLink();
+    void rejoinsCutLines();
     void respectsShellAndPersistsBashHistory();
     void tabsZoomAndProcessConfirmation();
     void savesSettings();
@@ -156,6 +158,129 @@ void TerminalTest::searchScrollbackAndOpenLink()
     QTest::mouseClick(links.viewport(), Qt::LeftButton, Qt::ControlModifier, QPoint(20, 8 + 3 * rowHeight));
     QCOMPARE(opened.size(), 2);
     QCOMPARE(opened.last().first().toUrl(), QUrl(wrapped));
+}
+
+void TerminalTest::rejoinsCutLines()
+{
+    const auto text = [](OutputView &view) {
+        view.selectAll();
+        view.copySelection();
+        return QApplication::clipboard()->text().split(u'\n');
+    };
+    // Le texte tel qu'on le verrait à cette largeur, caractères larges de deux colonnes.
+    const auto wrap = [](const QStringList &lines, int columns) {
+        QStringList rows;
+        for (const QString &line : lines) {
+            QString row;
+            int used = 0;
+            for (const QChar character : line) {
+                const int width = character.unicode() > 0x3000 ? 2 : 1;
+                if (used + width > columns) {
+                    rows << row;
+                    row.clear();
+                    used = 0;
+                }
+                row += character;
+                used += width;
+            }
+            rows << row;
+        }
+        return rows;
+    };
+
+    OutputView view;
+    view.resize(440, 180);
+    view.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&view));
+    QStringList lines;
+    for (int i = 0; i < 40; ++i) {
+        // Des longueurs variées, dont pile la largeur, pour couper partout.
+        const int length = i % 5 == 0 ? view.gridSize().width() : (i * 37) % 190;
+        QString line = QStringLiteral("%1:").arg(i);
+        while (line.size() < length)
+            line += QChar(char16_t(u'a' + line.size() % 26));
+        lines << line;
+    }
+    lines << QStringLiteral("fin");
+    view.feed(lines.join(QStringLiteral("\r\n")).toUtf8());
+    QCOMPARE(text(view), wrap(lines, view.gridSize().width()));
+
+    // Largeur et hauteur changent, dans les deux sens : rien ne se perd.
+    for (const QSize size : {QSize(700, 180), QSize(300, 180), QSize(300, 90), QSize(900, 400),
+                             QSize(180, 60), QSize(1500, 120), QSize(440, 700), QSize(440, 180)}) {
+        view.resize(size);
+        QCOMPARE(text(view), wrap(lines, view.gridSize().width()));
+    }
+    // Le curseur a suivi : la suite s'écrit au bon endroit.
+    view.feed(" !");
+    lines.last() += QStringLiteral(" !");
+    QCOMPARE(text(view), wrap(lines, view.gridSize().width()));
+
+    // Sous une ligne qui remplit pile la largeur, le curseur reste en dessous.
+    OutputView full;
+    full.resize(440, 180);
+    full.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&full));
+    const QString exact(full.gridSize().width(), u'a');
+    full.feed((exact + QStringLiteral("\r\n")).toUtf8());
+    full.resize(440, 60);
+    full.feed("suite");
+    QCOMPARE(text(full), QStringList({exact, QStringLiteral("suite")}));
+
+    // Un programme plein écran ouvert et refermé ne casse pas les liens.
+    view.feed("\x1b[?1049hplein \xc3\xa9" "cran\x1b[?1049l");
+    view.resize(800, 180);
+    QCOMPARE(text(view), wrap(lines, view.gridSize().width()));
+
+    // Un écran effacé n'est plus la suite de ce qui précède.
+    OutputView cleared;
+    cleared.resize(440, 180);
+    cleared.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&cleared));
+    const int columns = cleared.gridSize().width();
+    const int rows = cleared.gridSize().height();
+    cleared.feed(QByteArray(columns, 'a') + "FIN" + QByteArray("\r\nx").repeated(rows - 1));
+    cleared.feed("\x1b[H\x1b[2Jinvite");
+    cleared.resize(900, 180);
+    QCOMPARE(text(cleared).value(0), QString(columns, u'a'));
+    QVERIFY(text(cleared).contains(QStringLiteral("invite")));
+
+    // Agrandir derrière un programme plein écran n'invente rien.
+    OutputView behind;
+    behind.resize(440, 180);
+    behind.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&behind));
+    behind.feed(QByteArray(columns, 'a') + "FIN" + QByteArray("\r\nx").repeated(rows - 1) + "\x1b[?1049h");
+    behind.resize(700, 180);
+    behind.resize(900, 180);
+    behind.feed("\x1b[?1049l");
+    QStringList expected {QString(columns, u'a'), QStringLiteral("FIN")};
+    for (int i = 1; i < rows; ++i)
+        expected << QStringLiteral("x");
+    QCOMPARE(text(behind), expected);
+
+    // Le japonais aussi : aucun caractère perdu ni ajouté.
+    OutputView japanese;
+    japanese.resize(440, 180);
+    japanese.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&japanese));
+    const QString long1 = QStringLiteral("日本語の長い行").repeated(12);
+    japanese.feed((long1 + QStringLiteral("\r\nx").repeated(12)).toUtf8());
+    for (const int width : {301, 517, 260, 443})
+        japanese.resize(width, 180);
+    japanese.resize(2000, 180);
+    QCOMPARE(text(japanese).first().remove(u' '), long1);
+
+    // Un historique plein reste rapide à recouper.
+    OutputView big;
+    big.resize(900, 400);
+    big.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&big));
+    big.feed((QByteArray(150, 'z') + "\r\n").repeated(6000));
+    QElapsedTimer timer;
+    timer.start();
+    big.resize(700, 400);
+    qInfo("historique plein recoupé en %lld ms", timer.elapsed());
 }
 
 void TerminalTest::respectsShellAndPersistsBashHistory()

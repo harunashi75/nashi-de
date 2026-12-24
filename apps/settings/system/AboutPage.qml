@@ -50,7 +50,7 @@ ColumnLayout {
 
         Repeater {
             model: [
-                { label: qsTr("Système"), value: SystemInfo.osName },
+                { label: qsTr("Système"), value: qsTr("Nashi OS (base %1)").arg(SystemInfo.osName) },
                 { label: qsTr("Noyau"), value: SystemInfo.kernel },
                 { label: qsTr("Nom de la machine"), value: SystemInfo.hostName },
                 { label: qsTr("Utilisateur"), value: SystemInfo.userName },

@@ -19,6 +19,7 @@
 #include "controls/networkcontrol.h"
 #include "controls/wifinetworks.h"
 #include "thememanager.h"
+#include "accents.h"
 
 #include <QCoreApplication>
 #include <QRegularExpression>
@@ -42,16 +43,6 @@ QVariantMap link(const QString &glyph, const QString &title, const QString &subt
 constexpr int NearbyShown = 6;
 constexpr int NetworksShown = 5;
 constexpr int DiscoveryTime = 30 * 1000;
-
-// Les couleurs d'accent (kit/Theme.qml), pour les points du choix
-const QHash<QString, QString> &accentColors()
-{
-    static const QHash<QString, QString> colors {
-        { u"lilac"_s, u"#b7a8ff"_s }, { u"mint"_s, u"#8fd3c1"_s }, { u"rose"_s, u"#f0a3a3"_s },
-        { u"sky"_s, u"#9cc3f5"_s }, { u"sun"_s, u"#e6b980"_s },
-    };
-    return colors;
-}
 
 }
 
@@ -345,13 +336,13 @@ QVariantMap SystemCapabilities::accentPart() const
 {
     ThemeManager *theme = m_controls.theme;
     const QHash<QString, QString> names {
-        { u"lilac"_s, tr("lilas") }, { u"mint"_s, tr("menthe") }, { u"rose"_s, tr("rose") },
-        { u"sky"_s, tr("ciel") }, { u"sun"_s, tr("soleil") },
+        { u"pear"_s, tr("poire") }, { u"sakura"_s, tr("sakura") }, { u"yuzu"_s, tr("yuzu") },
+        { u"azure"_s, tr("azur") }, { u"plum"_s, tr("prune") },
     };
     QVariantList options;
     for (const QString &palette : theme->palettes())
         options.append(Core::Controls::option(names.value(palette, palette), u"accent"_s, palette,
-                                        theme->palette() == palette, accentColors().value(palette, u"#b7a8ff"_s)));
+                                        theme->palette() == palette, NashiAccents::color(palette).name()));
     return Core::Controls::choice(u"accent"_s, tr("couleur"), options);
 }
 

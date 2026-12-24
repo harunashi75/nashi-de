@@ -71,7 +71,7 @@ private:
     bool m_running = true;
     bool m_still = false;
     bool m_light = false;
-    QColor m_accent = QColor(0xb7a8ff);
+    QColor m_accent = QColor(0xe3c27e);
     std::vector<Star> m_stars;
     std::vector<Comet> m_comets;
     qreal m_time = 0; // millisecondes

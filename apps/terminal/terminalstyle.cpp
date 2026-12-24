@@ -1,10 +1,10 @@
 #include "terminalstyle.h"
 
+#include "accents.h"
 #include "windowmetrics.h"
 
 #include <QDialog>
 #include <QFrame>
-#include <QHash>
 #include <QIcon>
 #include <QPainter>
 #include <QStyle>
@@ -17,13 +17,7 @@ namespace TerminalStyle {
 
 QString accent(const QString &palette)
 {
-    return QHash<QString, QString> {
-        { QStringLiteral("lilac"), QStringLiteral("#b7a8ff") },
-        { QStringLiteral("mint"), QStringLiteral("#8fd3c1") },
-        { QStringLiteral("rose"), QStringLiteral("#f0a3a3") },
-        { QStringLiteral("sky"), QStringLiteral("#9cc3f5") },
-        { QStringLiteral("sun"), QStringLiteral("#e6b980") },
-    }.value(palette, QStringLiteral("#b7a8ff"));
+    return NashiAccents::color(palette).name();
 }
 
 QString styleSheet(bool dark, const QString &accent)

@@ -204,7 +204,7 @@ QSGNode *Sky::updatePaintNode(QSGNode *old, UpdatePaintNodeData *)
         used += StarVertices;
     }
 
-    const QColor head = m_light ? QColor(108, 85, 217) : QColor(255, 255, 255);
+    const QColor head = m_light ? m_accent.darker(200) : QColor(255, 255, 255);
     for (const Comet &c : m_comets) {
         const qreal f = c.life / c.max, al = std::sin(M_PI * f) * k;
         const qreal n = std::hypot(c.vx, c.vy);

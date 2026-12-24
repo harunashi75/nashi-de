@@ -2,6 +2,7 @@
 
 #include "colorscheme.h"
 #include "firefoxtheme.h"
+#include "accents.h"
 #include "gtktheme.h"
 
 #include <KConfig>
@@ -126,34 +127,42 @@ void ThemeManager::setPalette(const QString &palette)
 
 QStringList ThemeManager::palettes() const
 {
-    // Ordre des pastilles d'accent de la maquette Nashi DE 1.1
-    return {
-        QStringLiteral("lilac"),
-        QStringLiteral("mint"),
-        QStringLiteral("rose"),
-        QStringLiteral("sky"),
-        QStringLiteral("sun"),
-    };
+    QStringList ids;
+    for (const NashiAccents::Accent &accent : NashiAccents::All)
+        ids.append(accent.id);
+    return ids;
 }
 
-// Nom de palette accepté, ou "" s'il est inconnu. Les anciens noms
-// (avant Nashi DE 1.1) sont repris : "bubblegum" devient "rose".
+QVariantMap ThemeManager::accentColors(bool dark) const
+{
+    QVariantMap colors;
+    for (const NashiAccents::Accent &accent : NashiAccents::All)
+        colors.insert(accent.id, QColor(dark ? accent.dark : accent.light));
+    return colors;
+}
+
+// Nom de palette accepté, ou "" s'il est inconnu. Les noms d'avant 0.4.0
+// deviennent l'accent le plus proche ; le lilas, l'ancien accent de départ,
+// devient la poire, le nouveau.
 QString ThemeManager::normalizePalette(const QString &palette)
 {
     const QString normalized = palette.trimmed().toLower();
 
-    if (normalized == QStringLiteral("bubblegum"))
-        return QStringLiteral("rose");
-
-    static const QStringList known = {
-        QStringLiteral("lilac"),
-        QStringLiteral("mint"),
-        QStringLiteral("rose"),
-        QStringLiteral("sky"),
-        QStringLiteral("sun"),
+    static const QHash<QString, QString> renamed {
+        { QStringLiteral("lilac"), QStringLiteral("pear") },
+        { QStringLiteral("mint"), QStringLiteral("azure") },
+        { QStringLiteral("rose"), QStringLiteral("sakura") },
+        { QStringLiteral("bubblegum"), QStringLiteral("sakura") },
+        { QStringLiteral("sky"), QStringLiteral("azure") },
+        { QStringLiteral("sun"), QStringLiteral("yuzu") },
     };
+    const QString name = renamed.value(normalized, normalized);
 
-    return known.contains(normalized) ? normalized : QString();
+    for (const NashiAccents::Accent &accent : NashiAccents::All) {
+        if (accent.id == name)
+            return name;
+    }
+    return {};
 }
 
 QString ThemeManager::wallpaper() const
@@ -527,10 +536,10 @@ void ThemeManager::loadSettings()
 
     const QString savedPalette =
         normalizePalette(settings.value(QStringLiteral("appearance/palette"),
-        QStringLiteral("lilac")).toString());
+        QString(NashiAccents::Default)).toString());
 
     m_palette = savedPalette.isEmpty()
-        ? QStringLiteral("lilac")
+        ? QString(NashiAccents::Default)
         : savedPalette;
 
     m_wallpaper = knownWallpaper(settings.value(QStringLiteral("appearance/wallpaper")).toString());

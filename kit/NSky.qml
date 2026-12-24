@@ -17,7 +17,7 @@ Item {
     property bool still: false
     // Fond clair : étoiles d'encre violette, plus discrètes
     property bool light: false
-    property color accent: "#b7a8ff"
+    property color accent: "#e3c27e"
     // Le trait d'horizon (à 11 % du bas)
     property bool horizon: true
 
@@ -89,7 +89,7 @@ Item {
                 orientation: Gradient.Horizontal
                 GradientStop { position: 0; color: Qt.alpha(sky.accent, 0) }
                 GradientStop { position: 0.7; color: Qt.alpha(sky.accent, 0.45) }
-                GradientStop { position: 1; color: sky.light ? "#6c55d9" : "#ffffff" }
+                GradientStop { position: 1; color: sky.light ? Qt.darker(sky.accent, 2) : "#ffffff" }
             }
         }
         Rectangle {
@@ -98,7 +98,7 @@ Item {
             width: 3.2
             height: 3.2
             radius: 1.6
-            color: sky.light ? "#6c55d9" : "#ffffff"
+            color: sky.light ? Qt.darker(sky.accent, 2) : "#ffffff"
         }
 
         NumberAnimation {

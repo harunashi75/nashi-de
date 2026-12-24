@@ -15,14 +15,14 @@ DARK = dict(
     name="Nashi", dark=True,
     window="#131314", view="#0c0c0d", surface="#1b1b1c", hover="#232324",
     line="#2a2a2b", outline="#3d3d3e", text="#ecebe8", muted="#9d9b95", subtle="#807e79",
-    accent="#b7a8ff", ink="#151417", veil="#322f42", danger="#e8928d", warm="#e6b980",
+    accent="#e3c27e", ink="#151417", veil="#342f25", danger="#e8928d", warm="#ff8a6b",
     shade="rgba(255, 255, 255, 0.06)",
 )
 LIGHT = dict(
     name="NashiLight", dark=False,
     window="#fbfbf9", view="#fbfbf9", surface="#f1f0ec", hover="#e8e6e1",
     line="#dddbd6", outline="#c9c7c1", text="#1c1c1b", muted="#5c5a55", subtle="#6c6a65",
-    accent="#6c55d9", ink="#1c1c1b", veil="#e2ddf5", danger="#b84a43", warm="#b8752a",
+    accent="#8a6420", ink="#1c1c1b", veil="#f0e1c2", danger="#b84a43", warm="#b0521a",
     shade="rgba(0, 0, 0, 0.05)",
 )
 

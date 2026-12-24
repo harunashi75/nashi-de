@@ -6,6 +6,7 @@
 #include <QString>
 #include <QStringList>
 #include <QTimer>
+#include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
 
 // Mode (auto / clair / sombre) et palette de Nashi, partagés par le
@@ -126,8 +127,10 @@ public:
     Q_INVOKABLE void setDarkMode();
     Q_INVOKABLE void cycleMode();
 
-    // Accents proposés : lilac, mint, rose, sky, sun
+    // Accents proposés (accents.h) : pear, sakura, yuzu, azure, plum
     Q_INVOKABLE QStringList palettes() const;
+    // Nom → couleur, vive ou assombrie pour le texte sur fond clair
+    Q_INVOKABLE QVariantMap accentColors(bool dark) const;
 
     Q_INVOKABLE void applyNashiThemeToApps();
     // Un compte qui n'a encore aucune couleur KDE reçoit celles de Nashi
@@ -154,7 +157,7 @@ signals:
 
 private:
     QString m_mode = QStringLiteral("dark");
-    QString m_palette = QStringLiteral("lilac");
+    QString m_palette = QStringLiteral("pear");
 
     bool m_dark = false;
     int m_lightHour = 7;

@@ -18,6 +18,7 @@ qt_add_qml_module(nashi-kit
     VERSION 1.0
 
     SOURCES
+        accents.h
         thememanager.h
         thememanager.cpp
         colorscheme.h

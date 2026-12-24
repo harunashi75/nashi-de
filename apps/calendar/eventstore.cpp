@@ -118,7 +118,7 @@ bool EventStore::save(const QVariantMap &event)
         { QStringLiteral("title"), title },
         { QStringLiteral("date"), date },
         { QStringLiteral("time"), time },
-        { QStringLiteral("color"), color.isValid() ? color.name() : QStringLiteral("#b7a8ff") },
+        { QStringLiteral("color"), color.isValid() ? color.name() : QStringLiteral("#e3c27e") },
         { QStringLiteral("note"), event.value(QStringLiteral("note")).toString().trimmed() },
     };
 
@@ -192,7 +192,7 @@ bool EventStore::importEvents(const QVariantList &events, const QDate &from)
         for (const QVariant &value : events) {
             QJsonObject event = QJsonObject::fromVariantMap(value.toMap());
             event.insert(QLatin1String("color"), colors.value(event.value(QLatin1String("id")).toString(),
-                                                              QStringLiteral("#b7a8ff")));
+                                                              QStringLiteral("#e3c27e")));
             result.append(event);
         }
         ok = write(result);

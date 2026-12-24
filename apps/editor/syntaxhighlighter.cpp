@@ -31,19 +31,20 @@ SyntaxHighlighter::SyntaxHighlighter(QTextDocument *document)
     updateFormats();
 }
 
-QColor SyntaxHighlighter::color(Kind kind, bool dark)
+QColor SyntaxHighlighter::color(Kind kind, bool dark, const QColor &accent)
 {
-    // Calme : les mots du langage en lilas (la lumière), les chaînes et les
-    // nombres chauds, les commentaires pâles et penchés ; le reste à l'encre
+    // Calme : les mots du langage prennent l'accent (la lumière), les chaînes
+    // sont sauge et les nombres terre cuite, à distance des cinq accents ;
+    // les commentaires pâles et penchés, le reste à l'encre
     switch (kind) {
     case Keyword:
     case Heading:
     case Tag:
-        return QColor(dark ? "#b7a8ff" : "#6c55d9");
+        return accent;
     case String:
-        return QColor(dark ? "#e6b980" : "#b8752a");
+        return QColor(dark ? "#a9c3a0" : "#4c7043");
     case Number:
-        return QColor(dark ? "#d8c4a4" : "#8f6a3c");
+        return QColor(dark ? "#d9a691" : "#965740");
     case Comment:
         return QColor(dark ? "#6a6863" : "#a19e97");
     case Emphasis:
@@ -70,11 +71,20 @@ void SyntaxHighlighter::setDark(bool dark)
     rehighlight();
 }
 
+void SyntaxHighlighter::setAccent(const QColor &accent)
+{
+    if (accent == m_accent)
+        return;
+    m_accent = accent;
+    updateFormats();
+    rehighlight();
+}
+
 void SyntaxHighlighter::updateFormats()
 {
     for (int kind = Keyword; kind <= Emphasis; ++kind) {
         QTextCharFormat format;
-        const QColor c = color(Kind(kind), m_dark);
+        const QColor c = color(Kind(kind), m_dark, m_accent);
         if (c.isValid())
             format.setForeground(c);
         if (kind == Heading || kind == Emphasis)

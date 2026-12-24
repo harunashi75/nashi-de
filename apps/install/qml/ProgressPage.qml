@@ -24,7 +24,7 @@ ColumnLayout {
 
     // Pendant la copie : quelques mots sur ce qui attend
     readonly property var tips: [
-        qsTr("Écris ce que tu veux dans la ligne en bas : « ouvre le terminal », « accent soleil »…"),
+        qsTr("Écris ce que tu veux dans la ligne en bas : « ouvre le terminal », « accent yuzu »…"),
         qsTr("Le fond respire avec toi. Il se tait quand tu travailles."),
         qsTr("Une clé USB ? Dis-moi « éjecte la clé »."),
         qsTr("Tes notifications, c’est moi qui te les dirai."),

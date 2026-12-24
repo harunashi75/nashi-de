@@ -10,8 +10,8 @@
   --nashi-line: #dddbd6;
   --nashi-text: #1c1c1b;
   --nashi-muted: #5c5a55;
-  --nashi-accent: #6c55d9;
-  --nashi-veil: #e2ddf5;
+  --nashi-accent: #8a6420;
+  --nashi-veil: #f0e1c2;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,8 +22,8 @@
     --nashi-line: #2a2a2b;
     --nashi-text: #ecebe8;
     --nashi-muted: #9d9b95;
-    --nashi-accent: #b7a8ff;
-    --nashi-veil: #322f42;
+    --nashi-accent: #e3c27e;
+    --nashi-veil: #342f25;
   }
 }
 

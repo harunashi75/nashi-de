@@ -493,6 +493,15 @@ void CodeHighlighter::setDark(bool dark)
     emit darkChanged();
 }
 
+void CodeHighlighter::setAccent(const QColor &accent)
+{
+    if (accent == m_accent)
+        return;
+    m_accent = accent;
+    apply();
+    emit accentChanged();
+}
+
 void CodeHighlighter::setEnabled(bool enabled)
 {
     if (enabled == m_enabled)
@@ -507,5 +516,6 @@ void CodeHighlighter::apply()
     if (!m_highlighter)
         return;
     m_highlighter->setDark(m_dark);
+    m_highlighter->setAccent(m_accent);
     m_highlighter->setLanguage(m_enabled ? m_language : QString());
 }

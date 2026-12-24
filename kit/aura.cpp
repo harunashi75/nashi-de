@@ -221,8 +221,8 @@ QImage Aura::render(const QSize &size) const
 
     const qreal w = image.width(), h = image.height(), m = std::min(w, h) * 1.25;
     const Params &p = m_current;
-    // La nuit tire vers l'indigo ; sur fond clair, un peu plus de violet
-    const QColor deep(38, 30, 92), dusk(70, 50, 80), paperTint(90, 70, 200);
+    // La nuit tire vers l'indigo ; sur fond clair, l'accent se renforce
+    const QColor deep(38, 30, 92), dusk(70, 50, 80), paperTint = m_accent.darker(150);
     const QColor companion = QColor::fromRgbF(std::min(1.0, m_accent.redF() * 0.75 + 0.235),
         std::min(1.0, m_accent.greenF() * 0.85 + 0.157), std::min(1.0, m_accent.blueF() * 1.02 + 0.118));
     QColor colors[3] = { m_accent, companion, QColor(0xe6b980) };

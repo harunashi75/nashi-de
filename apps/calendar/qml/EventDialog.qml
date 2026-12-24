@@ -17,6 +17,7 @@ NDialog {
     signal saved(string date)
 
     readonly property var colors: [
+        { name: qsTr("Poire"), value: "#e3c27e" },
         { name: qsTr("Lavande"), value: "#b7a8ff" },
         { name: qsTr("Vert"), value: "#8bcba4" },
         { name: qsTr("Bleu"), value: "#8fc9ed" },

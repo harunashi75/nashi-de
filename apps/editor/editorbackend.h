@@ -105,6 +105,7 @@ class CodeHighlighter : public QObject
     Q_PROPERTY(QQuickTextDocument *document READ document WRITE setDocument NOTIFY documentChanged)
     Q_PROPERTY(QString language READ language WRITE setLanguage NOTIFY languageChanged)
     Q_PROPERTY(bool dark READ dark WRITE setDark NOTIFY darkChanged)
+    Q_PROPERTY(QColor accent READ accent WRITE setAccent NOTIFY accentChanged)
     // Gros fichier : pas de coloration, pour rester fluide
     Q_PROPERTY(bool enabled READ enabled WRITE setEnabled NOTIFY enabledChanged)
 
@@ -117,6 +118,8 @@ public:
     void setLanguage(const QString &language);
     bool dark() const { return m_dark; }
     void setDark(bool dark);
+    QColor accent() const { return m_accent; }
+    void setAccent(const QColor &accent);
     bool enabled() const { return m_enabled; }
     void setEnabled(bool enabled);
 
@@ -124,6 +127,7 @@ signals:
     void documentChanged();
     void languageChanged();
     void darkChanged();
+    void accentChanged();
     void enabledChanged();
 
 private:
@@ -133,5 +137,6 @@ private:
     QPointer<SyntaxHighlighter> m_highlighter;
     QString m_language;
     bool m_dark = true;
+    QColor m_accent { 0xe3c27e };
     bool m_enabled = true;
 };

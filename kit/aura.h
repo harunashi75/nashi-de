@@ -97,7 +97,7 @@ private:
     bool m_night = false;
     bool m_light = false;
     bool m_still = false;
-    QColor m_accent = QColor(0xb7a8ff);
+    QColor m_accent = QColor(0xe3c27e);
     QColor m_background = QColor(0x0c0c0d);
 
     Params m_current;

@@ -128,10 +128,12 @@ private slots:
         QTest::qWait(1);
         document.setPlainText(QStringLiteral("int a = 42; /* début\nsuite */ return \"// pas un commentaire\";"));
 
-        const QColor keyword = SyntaxHighlighter::color(SyntaxHighlighter::Keyword, true);
-        const QColor comment = SyntaxHighlighter::color(SyntaxHighlighter::Comment, true);
-        const QColor string = SyntaxHighlighter::color(SyntaxHighlighter::String, true);
-        const QColor number = SyntaxHighlighter::color(SyntaxHighlighter::Number, true);
+        const QColor Accent(0xc48ad0);
+        highlighter.setAccent(Accent);
+        const QColor keyword = SyntaxHighlighter::color(SyntaxHighlighter::Keyword, true, Accent);
+        const QColor comment = SyntaxHighlighter::color(SyntaxHighlighter::Comment, true, Accent);
+        const QColor string = SyntaxHighlighter::color(SyntaxHighlighter::String, true, Accent);
+        const QColor number = SyntaxHighlighter::color(SyntaxHighlighter::Number, true, Accent);
         QCOMPARE(colorAt(document, 0, 0), keyword);
         QCOMPARE(colorAt(document, 0, 8), number);
         QCOMPARE(colorAt(document, 0, 15), comment);
@@ -141,7 +143,7 @@ private slots:
 
         // Mode clair : mêmes catégories, autres couleurs
         highlighter.setDark(false);
-        QCOMPARE(colorAt(document, 1, 0), SyntaxHighlighter::color(SyntaxHighlighter::Comment, false));
+        QCOMPARE(colorAt(document, 1, 0), SyntaxHighlighter::color(SyntaxHighlighter::Comment, false, Accent));
 
         // « Texte » : plus aucune couleur
         highlighter.setLanguage(QStringLiteral("Texte"));
@@ -158,11 +160,13 @@ private slots:
         highlighter.setLanguage(QStringLiteral("Python"));
         QTest::qWait(1);
         document.setPlainText(QStringLiteral("def f():\n    \"\"\"Texte \\\"\"\" encore\n    fin\"\"\"\n    return None"));
-        const QColor string = SyntaxHighlighter::color(SyntaxHighlighter::String, true);
+        const QColor Accent(0xc48ad0);
+        highlighter.setAccent(Accent);
+        const QColor string = SyntaxHighlighter::color(SyntaxHighlighter::String, true, Accent);
         QCOMPARE(colorAt(document, 1, 4), string);
         QCOMPARE(colorAt(document, 1, 20), string);
         QCOMPARE(colorAt(document, 2, 4), string);
-        QCOMPARE(colorAt(document, 3, 4), SyntaxHighlighter::color(SyntaxHighlighter::Keyword, true));
+        QCOMPARE(colorAt(document, 3, 4), SyntaxHighlighter::color(SyntaxHighlighter::Keyword, true, Accent));
     }
 
     void commentsAndIndents()

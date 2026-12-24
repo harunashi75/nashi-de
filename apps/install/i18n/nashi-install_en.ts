@@ -690,8 +690,8 @@
     <name>ProgressPage</name>
     <message>
         <location filename="../qml/ProgressPage.qml" line="27"/>
-        <source>Écris ce que tu veux dans la ligne en bas : « ouvre le terminal », « accent soleil »…</source>
-        <translation>Write what you want in the line at the bottom: “open the terminal”, “sun accent”…</translation>
+        <source>Écris ce que tu veux dans la ligne en bas : « ouvre le terminal », « accent yuzu »…</source>
+        <translation>Write what you want in the line at the bottom: “open the terminal”, “yuzu accent”…</translation>
     </message>
     <message>
         <location filename="../qml/ProgressPage.qml" line="28"/>

@@ -426,8 +426,8 @@ QVariantList SystemCapabilities::answerTheme(const Intent &intent) const
     if (intent.kind != "accent"_L1)
         return {};
     const QHash<QString, QString> names {
-        { u"lilac"_s, tr("Lilas") }, { u"mint"_s, tr("Menthe") }, { u"rose"_s, tr("Rose") },
-        { u"sky"_s, tr("Ciel") }, { u"sun"_s, tr("Soleil") },
+        { u"pear"_s, tr("Poire") }, { u"sakura"_s, tr("Sakura") }, { u"yuzu"_s, tr("Yuzu") },
+        { u"azure"_s, tr("Azur") }, { u"plum"_s, tr("Prune") },
     };
     return { row(u"action-run"_s, tr("Changer l’accent : %1").arg(names.value(intent.value, intent.value)),
                  QString(), intent.kind, intent.value) };

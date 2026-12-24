@@ -75,27 +75,23 @@ QtObject {
     // ============================================================
 
     // ------------------------------------------------------------
-    // Accent (Réglages > Apparence) : lilas, menthe, rose, ciel, soleil
+    // Accent (Réglages > Apparence) : poire, sakura, yuzu, azur, prune.
+    // Les couleurs sont dans kit/accents.h
     // ------------------------------------------------------------
 
-    readonly property var accents: ({
-        lilac: "#b7a8ff",
-        mint: "#8fd3c1",
-        rose: "#f0a3a3",
-        sky: "#9cc3f5",
-        sun: "#e6b980"
-    })
+    readonly property var accents: ThemeManager.accentColors(true)
+    readonly property var accentTexts: ThemeManager.accentColors(false)
 
     readonly property var accentNames: ({
-        lilac: "Lilas",
-        mint: "Menthe",
-        rose: "Rose",
-        sky: "Ciel",
-        sun: "Soleil"
+        pear: qsTr("Poire"),
+        sakura: qsTr("Sakura"),
+        yuzu: qsTr("Yuzu"),
+        azure: qsTr("Azur"),
+        plum: qsTr("Prune")
     })
 
     readonly property color accentColor:
-        accents[nashiPalette] || accents.lilac
+        accents[nashiPalette] || accents.pear
 
     // Second ton pour les dégradés : l'accent tiré vers le bleu nuit
     // du fond d'écran
@@ -165,10 +161,10 @@ QtObject {
     readonly property color accentSofterColor: withAlpha(accentColor, darkMode ? 0.10 : 0.24)
     readonly property color glowColor: withAlpha(accentColor, 0.30)
 
-    // Accent utilisé comme couleur de texte ou d'icône : le pastel
-    // est assombri en mode clair pour rester lisible
+    // Accent utilisé comme couleur de texte ou d'icône : sa version
+    // assombrie en mode clair, pour rester lisible
     readonly property color accentTextColor:
-        darkMode ? accentColor : Qt.darker(accentColor, 2.0)
+        darkMode ? accentColor : (accentTexts[nashiPalette] || accentTexts.pear)
 
     // Encre posée sur l'accent (texte, icônes, coches)
     readonly property color inkColor: "#151417"
@@ -193,9 +189,9 @@ QtObject {
         highContrast ? (darkMode ? "#73716c" : "#94928c")
             : (darkMode ? "#4a4946" : "#b9b7b1")
 
-    // Airi a quelque chose pour toi : une lueur chaude, hors accent
+    // Une alerte, ou Airi a quelque chose pour toi : corail, hors accent
     readonly property color warmColor:
-        darkMode ? "#e6b980" : "#b8752a"
+        darkMode ? "#ff8a6b" : "#b0521a"
 
     // ------------------------------------------------------------
     // Surfaces

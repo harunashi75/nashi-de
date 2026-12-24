@@ -5,120 +5,125 @@
     <name>EventDialog</name>
     <message>
         <location filename="../qml/EventDialog.qml" line="20"/>
+        <source>Poire</source>
+        <translation>Pear</translation>
+    </message>
+    <message>
+        <location filename="../qml/EventDialog.qml" line="21"/>
         <source>Lavande</source>
         <translation>Lavender</translation>
     </message>
     <message>
-        <location filename="../qml/EventDialog.qml" line="21"/>
+        <location filename="../qml/EventDialog.qml" line="22"/>
         <source>Vert</source>
         <translation>Green</translation>
     </message>
     <message>
-        <location filename="../qml/EventDialog.qml" line="22"/>
+        <location filename="../qml/EventDialog.qml" line="23"/>
         <source>Bleu</source>
         <translation>Blue</translation>
     </message>
     <message>
-        <location filename="../qml/EventDialog.qml" line="23"/>
+        <location filename="../qml/EventDialog.qml" line="24"/>
         <source>Orange</source>
         <translation>Orange</translation>
     </message>
     <message>
-        <location filename="../qml/EventDialog.qml" line="24"/>
+        <location filename="../qml/EventDialog.qml" line="25"/>
         <source>Rose</source>
         <translation>Pink</translation>
     </message>
     <message>
-        <location filename="../qml/EventDialog.qml" line="64"/>
+        <location filename="../qml/EventDialog.qml" line="65"/>
         <source>Donnez un titre à l’événement.</source>
         <translation>Give the event a title.</translation>
     </message>
     <message>
-        <location filename="../qml/EventDialog.qml" line="66"/>
+        <location filename="../qml/EventDialog.qml" line="67"/>
         <source>Date attendue : jj/mm/aaaa.</source>
         <translation>Expected date: dd/mm/yyyy.</translation>
     </message>
     <message>
-        <location filename="../qml/EventDialog.qml" line="68"/>
+        <location filename="../qml/EventDialog.qml" line="69"/>
         <source>Heure attendue : hh:mm.</source>
         <translation>Expected time: hh:mm.</translation>
     </message>
     <message>
-        <location filename="../qml/EventDialog.qml" line="82"/>
+        <location filename="../qml/EventDialog.qml" line="83"/>
         <source>Modifier l’événement</source>
         <translation>Edit Event</translation>
     </message>
     <message>
-        <location filename="../qml/EventDialog.qml" line="82"/>
+        <location filename="../qml/EventDialog.qml" line="83"/>
         <source>Nouvel événement</source>
         <translation>New Event</translation>
     </message>
     <message>
-        <location filename="../qml/EventDialog.qml" line="102"/>
-        <location filename="../qml/EventDialog.qml" line="108"/>
+        <location filename="../qml/EventDialog.qml" line="103"/>
+        <location filename="../qml/EventDialog.qml" line="109"/>
         <source>Titre</source>
         <translation>Title</translation>
     </message>
     <message>
-        <location filename="../qml/EventDialog.qml" line="107"/>
+        <location filename="../qml/EventDialog.qml" line="108"/>
         <source>Nom de l’événement</source>
         <translation>Event name</translation>
     </message>
     <message>
-        <location filename="../qml/EventDialog.qml" line="112"/>
-        <location filename="../qml/EventDialog.qml" line="117"/>
+        <location filename="../qml/EventDialog.qml" line="113"/>
+        <location filename="../qml/EventDialog.qml" line="118"/>
         <source>Date</source>
         <translation>Date</translation>
     </message>
     <message>
-        <location filename="../qml/EventDialog.qml" line="116"/>
+        <location filename="../qml/EventDialog.qml" line="117"/>
         <source>jj/mm/aaaa</source>
         <translation>dd/mm/yyyy</translation>
     </message>
     <message>
-        <location filename="../qml/EventDialog.qml" line="121"/>
+        <location filename="../qml/EventDialog.qml" line="122"/>
         <source>Heure (facultative)</source>
         <translation>Time (optional)</translation>
     </message>
     <message>
-        <location filename="../qml/EventDialog.qml" line="126"/>
+        <location filename="../qml/EventDialog.qml" line="127"/>
         <source>Heure</source>
         <translation>Time</translation>
     </message>
     <message>
-        <location filename="../qml/EventDialog.qml" line="130"/>
-        <location filename="../qml/EventDialog.qml" line="142"/>
+        <location filename="../qml/EventDialog.qml" line="131"/>
+        <location filename="../qml/EventDialog.qml" line="143"/>
         <source>Couleur</source>
         <translation>Color</translation>
     </message>
     <message>
-        <location filename="../qml/EventDialog.qml" line="145"/>
-        <location filename="../qml/EventDialog.qml" line="159"/>
+        <location filename="../qml/EventDialog.qml" line="146"/>
+        <location filename="../qml/EventDialog.qml" line="160"/>
         <source>Notes</source>
         <translation>Notes</translation>
     </message>
     <message>
-        <location filename="../qml/EventDialog.qml" line="152"/>
+        <location filename="../qml/EventDialog.qml" line="153"/>
         <source>Informations complémentaires</source>
         <translation>Additional details</translation>
     </message>
     <message>
-        <location filename="../qml/EventDialog.qml" line="200"/>
+        <location filename="../qml/EventDialog.qml" line="201"/>
         <source>Supprimer</source>
         <translation>Delete</translation>
     </message>
     <message>
-        <location filename="../qml/EventDialog.qml" line="205"/>
+        <location filename="../qml/EventDialog.qml" line="206"/>
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../qml/EventDialog.qml" line="210"/>
+        <location filename="../qml/EventDialog.qml" line="211"/>
         <source>Enregistrer</source>
         <translation>Save</translation>
     </message>
     <message>
-        <location filename="../qml/EventDialog.qml" line="222"/>
+        <location filename="../qml/EventDialog.qml" line="223"/>
         <source>Supprimer cet événement ?</source>
         <translation>Delete this event?</translation>
     </message>

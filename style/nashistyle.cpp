@@ -926,7 +926,7 @@ QPalette NashiStyle::standardPalette() const
     // NashiLight, pour les programmes lancés hors de la session Nashi
     QPalette palette;
     const QColor window(251, 251, 249), base(251, 251, 249), button(241, 240, 236), text(28, 28, 27);
-    const QColor muted(92, 90, 85), accent(226, 221, 245), ink(28, 28, 27);
+    const QColor muted(92, 90, 85), accent(240, 225, 194), ink(28, 28, 27);
     palette.setColor(QPalette::Window, window);
     palette.setColor(QPalette::WindowText, text);
     palette.setColor(QPalette::Base, base);
@@ -940,13 +940,13 @@ QPalette NashiStyle::standardPalette() const
     palette.setColor(QPalette::ToolTipBase, base);
     palette.setColor(QPalette::ToolTipText, text);
     palette.setColor(QPalette::PlaceholderText, muted);
-    palette.setColor(QPalette::Link, QColor(108, 85, 217));
-    palette.setColor(QPalette::LinkVisited, QColor(108, 85, 217));
+    palette.setColor(QPalette::Link, QColor(138, 100, 32));
+    palette.setColor(QPalette::LinkVisited, QColor(138, 100, 32));
     palette.setColor(QPalette::Light, Qt::white);
-    palette.setColor(QPalette::Midlight, QColor(242, 240, 250));
-    palette.setColor(QPalette::Mid, QColor(200, 198, 215));
-    palette.setColor(QPalette::Dark, QColor(160, 158, 178));
-    palette.setColor(QPalette::Shadow, QColor(60, 58, 80));
+    palette.setColor(QPalette::Midlight, QColor(246, 243, 236));
+    palette.setColor(QPalette::Mid, QColor(208, 205, 197));
+    palette.setColor(QPalette::Dark, QColor(168, 165, 157));
+    palette.setColor(QPalette::Shadow, QColor(66, 64, 58));
     palette.setColor(QPalette::Accent, accent);
     for (const auto role : {QPalette::WindowText, QPalette::Text, QPalette::ButtonText})
         palette.setColor(QPalette::Disabled, role, muted);

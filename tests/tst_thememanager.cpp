@@ -5,6 +5,8 @@
 #include <QTemporaryDir>
 #include <QtTest>
 
+#include <cmath>
+
 // Le thème est partagé entre le shell et les apps par le fichier de
 // réglages : une instance doit suivre ce qu'une autre y écrit.
 class TestThemeManager : public QObject
@@ -27,7 +29,7 @@ private slots:
         ThemeManager firstStart;
         QCOMPARE(firstStart.mode(), QStringLiteral("dark"));
         QVERIFY(firstStart.dark());
-        QCOMPARE(firstStart.palette(), QStringLiteral("lilac"));
+        QCOMPARE(firstStart.palette(), QStringLiteral("pear"));
         QVERIFY(firstStart.spatial());
     }
 
@@ -54,23 +56,23 @@ private slots:
         ThemeManager shell;
         ThemeManager settingsApp;
 
-        shell.setPalette(QStringLiteral("lilac"));
-        QTRY_COMPARE(settingsApp.palette(), QStringLiteral("lilac"));
+        shell.setPalette(QStringLiteral("pear"));
+        QTRY_COMPARE(settingsApp.palette(), QStringLiteral("pear"));
 
         QSignalSpy spy(&shell, &ThemeManager::paletteChanged);
 
-        settingsApp.setPalette(QStringLiteral("mint"));
+        settingsApp.setPalette(QStringLiteral("plum"));
 
-        QTRY_COMPARE(shell.palette(), QStringLiteral("mint"));
+        QTRY_COMPARE(shell.palette(), QStringLiteral("plum"));
         QVERIFY(spy.count() >= 1);
 
         // Et dans l'autre sens, plusieurs fois de suite (le fichier est
         // remplacé à chaque écriture)
-        shell.setPalette(QStringLiteral("sky"));
-        QTRY_COMPARE(settingsApp.palette(), QStringLiteral("sky"));
+        shell.setPalette(QStringLiteral("azure"));
+        QTRY_COMPARE(settingsApp.palette(), QStringLiteral("azure"));
 
-        settingsApp.setPalette(QStringLiteral("sun"));
-        QTRY_COMPARE(shell.palette(), QStringLiteral("sun"));
+        settingsApp.setPalette(QStringLiteral("yuzu"));
+        QTRY_COMPARE(shell.palette(), QStringLiteral("yuzu"));
     }
 
     void wallpaperAndAccessibilityFollowOtherInstance()
@@ -146,19 +148,43 @@ private slots:
     void rejectsUnknownPalette()
     {
         ThemeManager manager;
-        manager.setPalette(QStringLiteral("sky"));
+        manager.setPalette(QStringLiteral("azure"));
 
         manager.setPalette(QStringLiteral("rainbow"));
-        QCOMPARE(manager.palette(), QStringLiteral("sky"));
+        QCOMPARE(manager.palette(), QStringLiteral("azure"));
     }
 
-    // Avant Nashi DE 1.1, l'accent rose s'appelait "bubblegum"
+    // Les accents d'avant 0.4.0 deviennent le plus proche
     void migratesLegacyPalette()
     {
         ThemeManager manager;
 
         manager.setPalette(QStringLiteral("bubblegum"));
-        QCOMPARE(manager.palette(), QStringLiteral("rose"));
+        QCOMPARE(manager.palette(), QStringLiteral("sakura"));
+        manager.setPalette(QStringLiteral("lilac"));
+        QCOMPARE(manager.palette(), QStringLiteral("pear"));
+        manager.setPalette(QStringLiteral("sky"));
+        QCOMPARE(manager.palette(), QStringLiteral("azure"));
+    }
+
+    // Le texte aux couleurs d'un accent se lit : au moins 4,5:1, sur le fond
+    // sombre comme sur le clair (WCAG)
+    void accentsAreReadable()
+    {
+        const auto luminance = [](const QColor &color) {
+            const auto part = [](double c) { return c <= 0.03928 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4); };
+            return 0.2126 * part(color.redF()) + 0.7152 * part(color.greenF()) + 0.0722 * part(color.blueF());
+        };
+        const auto contrast = [&](const QColor &a, const QColor &b) {
+            const double x = luminance(a), y = luminance(b);
+            return (std::max(x, y) + 0.05) / (std::min(x, y) + 0.05);
+        };
+        ThemeManager manager;
+        QCOMPARE(manager.palettes().size(), 5);
+        for (const QString &id : manager.palettes()) {
+            QVERIFY2(contrast(manager.accentColors(true).value(id).value<QColor>(), QColor(0x1b1b1c)) >= 4.5, qPrintable(id));
+            QVERIFY2(contrast(manager.accentColors(false).value(id).value<QColor>(), QColor(0xf1f0ec)) >= 4.5, qPrintable(id));
+        }
     }
 };
 

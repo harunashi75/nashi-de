@@ -241,4 +241,32 @@
         <translation>menu</translation>
     </message>
 </context>
+<context>
+    <name>Theme</name>
+    <message>
+        <location filename="../Theme.qml" line="86"/>
+        <source>Poire</source>
+        <translation>Pear</translation>
+    </message>
+    <message>
+        <location filename="../Theme.qml" line="87"/>
+        <source>Sakura</source>
+        <translation>Sakura</translation>
+    </message>
+    <message>
+        <location filename="../Theme.qml" line="88"/>
+        <source>Yuzu</source>
+        <translation>Yuzu</translation>
+    </message>
+    <message>
+        <location filename="../Theme.qml" line="89"/>
+        <source>Azur</source>
+        <translation>Azure</translation>
+    </message>
+    <message>
+        <location filename="../Theme.qml" line="90"/>
+        <source>Prune</source>
+        <translation>Plum</translation>
+    </message>
+</context>
 </TS>

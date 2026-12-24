@@ -29,7 +29,7 @@ private slots:
         QTemporaryDir dir;
         {
             QSettings settings(dir.filePath(QStringLiteral("desktop.conf")), QSettings::IniFormat);
-            settings.setValue(QStringLiteral("appearance/palette"), QStringLiteral("mint"));
+            settings.setValue(QStringLiteral("appearance/palette"), QStringLiteral("azure"));
         }
         QSettings settings(dir.filePath(QStringLiteral("desktop.conf")), QSettings::IniFormat);
         QVERIFY(!WelcomeState::shouldShow(settings));

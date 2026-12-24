@@ -4,6 +4,13 @@ What changed in each version of Nashi OS. The version number is set in
 `CMakeLists.txt`; packages built from git add the number of commits to it
 (for example `0.3.14.r348.g23a4150`).
 
+## Unreleased
+
+- **New accent colours**: pear (the new default), sakura, yuzu, azure and plum.
+  A colour chosen before becomes the closest new one; lilac becomes pear. The
+  Editor's keywords now follow the accent too, and warnings are coral so they
+  stand apart from pear.
+
 ## 0.3.14 — 2026-12-24
 
 - **Easier to see and to read.** The lines you act on (switches, sliders, fields,

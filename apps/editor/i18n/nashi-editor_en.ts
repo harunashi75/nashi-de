@@ -144,7 +144,7 @@
         <translation>untitled</translation>
     </message>
     <message>
-        <location filename="../qml/EditorView.qml" line="411"/>
+        <location filename="../qml/EditorView.qml" line="412"/>
         <source>Texte de %1</source>
         <translation>Text of %1</translation>
     </message>

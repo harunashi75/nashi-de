@@ -12,7 +12,7 @@ class QWidget;
 
 namespace TerminalStyle {
 
-// Couleur d'accent de la palette du thème (« lilac », « mint »…)
+// Couleur d'accent de la palette du thème (« pear », « sakura »…)
 QString accent(const QString &palette);
 
 QString styleSheet(bool dark, const QString &accent);

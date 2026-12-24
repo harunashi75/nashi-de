@@ -305,7 +305,7 @@ private slots:
         QTest::newRow("pour cent") << u"Son à 45 %"_s << u"volume:45"_s;
         QTest::newRow("borné") << u"volume 900"_s << u"volume:100"_s;
         QTest::newRow("luminosité") << u"Luminosité 2"_s << u"brightness:5"_s;
-        QTest::newRow("accent") << u"accent menthe"_s << u"accent:mint"_s;
+        QTest::newRow("accent") << u"accent poire"_s << u"accent:pear"_s;
         QTest::newRow("accent inconnu") << u"accent taupe"_s << QString();
         // Un mot seul montre le réglage sans rien changer
         QTest::newRow("mot seul") << u"volume"_s << u"panel.sound:"_s;
@@ -313,7 +313,7 @@ private slots:
         QTest::newRow("casque") << u"connecte mon casque"_s << u"panel.bluetooth:"_s;
         QTest::newRow("apparence") << u"Apparence"_s << u"panel.appearance:"_s;
         QTest::newRow("couleurs") << u"changer la couleur d'accent"_s << u"panel.accent:"_s;
-        QTest::newRow("accent choisi") << u"accent menthe"_s << u"accent:mint"_s;
+        QTest::newRow("accent choisi") << u"accent poire"_s << u"accent:pear"_s;
         QTest::newRow("écran") << u"écran"_s << u"panel.display:"_s;
         QTest::newRow("notifications") << u"notifications"_s << u"panel.notifications:"_s;
         QTest::newRow("réglages") << u"réglages"_s << u"panel.settings:"_s;

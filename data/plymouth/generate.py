@@ -20,7 +20,7 @@ INK = "#ecebe8"
 SOFT = "#9d9b95"
 FAINT = "#807e79"
 LINE = "#2a2a2b"
-LIGHT = "#b7a8ff"
+LIGHT = "#e3c27e"
 
 # Taille d'Airi au démarrage (la maquette : 76 px)
 SIZE = 76

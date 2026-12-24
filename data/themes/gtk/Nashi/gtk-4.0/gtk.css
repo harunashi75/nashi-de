@@ -2,28 +2,28 @@
 @define-color theme_fg_color #ecebe8;
 @define-color theme_base_color #0c0c0d;
 @define-color theme_text_color #ecebe8;
-@define-color theme_selected_bg_color #322f42;
+@define-color theme_selected_bg_color #342f25;
 @define-color theme_selected_fg_color #ecebe8;
 @define-color theme_unfocused_bg_color #131314;
 @define-color theme_unfocused_fg_color #9d9b95;
 @define-color theme_unfocused_base_color #0c0c0d;
 @define-color theme_unfocused_text_color #9d9b95;
-@define-color theme_unfocused_selected_bg_color #322f42;
+@define-color theme_unfocused_selected_bg_color #342f25;
 @define-color theme_unfocused_selected_fg_color #ecebe8;
 @define-color insensitive_bg_color #131314;
 @define-color insensitive_fg_color #807e79;
 @define-color insensitive_base_color #0c0c0d;
-@define-color theme_hovering_selected_bg_color #322f42;
+@define-color theme_hovering_selected_bg_color #342f25;
 @define-color borders #2a2a2b;
 @define-color unfocused_borders #2a2a2b;
-@define-color warning_color #e6b980;
+@define-color warning_color #ff8a6b;
 @define-color error_color #e8928d;
-@define-color success_color #b7a8ff;
-@define-color link_color #b7a8ff;
-@define-color visited_link_color #b7a8ff;
+@define-color success_color #e3c27e;
+@define-color link_color #e3c27e;
+@define-color visited_link_color #e3c27e;
 @define-color content_view_bg #0c0c0d;
-@define-color accent_color #b7a8ff;
-@define-color accent_bg_color #322f42;
+@define-color accent_color #e3c27e;
+@define-color accent_bg_color #342f25;
 @define-color accent_fg_color #ecebe8;
 @define-color destructive_color #e8928d;
 @define-color destructive_bg_color #e8928d;
@@ -62,7 +62,7 @@
 /* Nashi, Calme : papier et encre. Généré par data/themes/gtk/generate.py */
 
 * {
-  outline-color: alpha(#b7a8ff, 0.55);
+  outline-color: alpha(#e3c27e, 0.55);
   outline-style: solid;
   outline-width: 0;
   outline-offset: -2px;
@@ -131,9 +131,9 @@ button.flat, button.image-button.flat, toolbar button, .toolbar button, headerba
 button.flat:hover, toolbar button:hover, headerbar button:hover { background-color: rgba(255, 255, 255, 0.06); }
 button.flat:checked, toolbar button:checked, headerbar button:checked { background-color: @theme_selected_bg_color; }
 button.suggested-action, button.default, button.text-button.suggested-action {
-  background-color: transparent; color: @theme_fg_color; border: 1px solid #b7a8ff;
+  background-color: transparent; color: @theme_fg_color; border: 1px solid #e3c27e;
 }
-button.suggested-action:hover, button.default:hover { background-color: alpha(#b7a8ff, 0.14); }
+button.suggested-action:hover, button.default:hover { background-color: alpha(#e3c27e, 0.14); }
 button.destructive-action { background-color: transparent; color: #e8928d; border: 1px solid alpha(#e8928d, 0.6); }
 button.destructive-action:hover { background-color: alpha(#e8928d, 0.12); }
 button.circular, button.pill { border-radius: 6px; }
@@ -150,9 +150,9 @@ entry, spinbutton, .entry, textview text, searchbar entry {
   border-radius: 6px;
   padding: 3px 8px;
   min-height: 24px;
-  caret-color: #b7a8ff;
+  caret-color: #e3c27e;
 }
-entry:focus, spinbutton:focus-within { border-color: alpha(#b7a8ff, 0.8); }
+entry:focus, spinbutton:focus-within { border-color: alpha(#e3c27e, 0.8); }
 entry:disabled { color: @insensitive_fg_color; }
 entry selection, textview selection, text selection { background-color: @theme_selected_bg_color; color: @theme_selected_fg_color; }
 entry placeholder, entry .placeholder { color: #807e79; }
@@ -174,10 +174,10 @@ check, radio {
 }
 check { border-radius: 3px; }
 radio { border-radius: 9999px; }
-check:hover, radio:hover { border-color: #b7a8ff; }
+check:hover, radio:hover { border-color: #e3c27e; }
 check:checked, radio:checked, check:indeterminate {
-  background-color: #b7a8ff;
-  border-color: #b7a8ff;
+  background-color: #e3c27e;
+  border-color: #e3c27e;
   -gtk-icon-source: -gtk-icontheme("object-select-symbolic");
 }
 radio:checked { -gtk-icon-source: -gtk-icontheme("media-record-symbolic"); }
@@ -190,8 +190,8 @@ switch slider {
   background-color: #9d9b95; border: none; border-radius: 9999px;
   min-width: 14px; min-height: 14px; margin: 1px;
 }
-switch:checked { background-color: alpha(#b7a8ff, 0.30); border-color: #b7a8ff; }
-switch:checked slider { background-color: #b7a8ff; }
+switch:checked { background-color: alpha(#e3c27e, 0.30); border-color: #e3c27e; }
+switch:checked slider { background-color: #e3c27e; }
 
 /* Curseurs et progression : un trait fin */
 scale trough, progressbar trough {
@@ -204,7 +204,7 @@ scale slider {
   background-color: @theme_fg_color; border: none; border-radius: 9999px;
   min-width: 12px; min-height: 12px; margin: -5px;
 }
-scale slider:hover { background-color: #b7a8ff; }
+scale slider:hover { background-color: #e3c27e; }
 progressbar { color: #9d9b95; font-size: 0.85em; }
 levelbar block.filled { background-color: @theme_fg_color; border: none; }
 levelbar block.empty { background-color: #2a2a2b; border: none; }
@@ -250,7 +250,7 @@ notebook > header > tabs > tab {
   padding: 4px 12px; min-height: 24px; box-shadow: none;
 }
 notebook > header > tabs > tab:hover { color: @theme_fg_color; }
-notebook > header > tabs > tab:checked { color: @theme_fg_color; box-shadow: inset 0 -1px #b7a8ff; }
+notebook > header > tabs > tab:checked { color: @theme_fg_color; box-shadow: inset 0 -1px #e3c27e; }
 notebook > header.top { border-bottom: 1px solid #2a2a2b; }
 notebook > stack, notebook { background-color: transparent; border: none; }
 
@@ -294,8 +294,8 @@ expander arrow { color: #9d9b95; }
 /* Messages */
 infobar { background-color: #1b1b1c; border: 1px solid #2a2a2b; border-radius: 8px; color: @theme_fg_color; }
 infobar.error { border-color: alpha(#e8928d, 0.6); }
-infobar.warning { border-color: alpha(#e6b980, 0.6); }
+infobar.warning { border-color: alpha(#ff8a6b, 0.6); }
 .error, label.error { color: #e8928d; }
-.warning { color: #e6b980; }
-.success { color: #b7a8ff; }
+.warning { color: #ff8a6b; }
+.success { color: #e3c27e; }
 .card, .boxed-list, list.boxed-list { background-color: #1b1b1c; border: 1px solid #2a2a2b; border-radius: 8px; box-shadow: none; }

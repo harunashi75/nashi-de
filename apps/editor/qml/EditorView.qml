@@ -268,6 +268,7 @@ Rectangle {
         document: edit.textDocument
         language: view.language
         dark: Theme.darkMode
+        accent: Theme.accentTextColor
         enabled: !view.large
     }
 

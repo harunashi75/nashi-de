@@ -82,12 +82,16 @@
  ],
  "maps": {
   "accents": {
-   "lilas": "lilac",
-   "lavande": "lilac",
-   "menthe": "mint",
-   "rose": "rose",
-   "ciel": "sky",
-   "soleil": "sun"
+   "poire": "pear",
+   "nashi": "pear",
+   "sakura": "sakura",
+   "rose": "sakura",
+   "yuzu": "yuzu",
+   "jaune": "yuzu",
+   "azur": "azure",
+   "bleu": "azure",
+   "prune": "plum",
+   "violet": "plum"
   },
   "folders": {
    "telechargements": "downloads",

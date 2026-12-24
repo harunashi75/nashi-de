@@ -210,7 +210,7 @@ OutputView::OutputView(QWidget *parent)
     vterm_screen_enable_altscreen(m_screen, 1);
     vterm_screen_enable_reflow(m_screen, true);
     vterm_screen_set_damage_merge(m_screen, VTERM_DAMAGE_SCREEN);
-    setColors(true, QColor("#b7a8ff"));
+    setColors(true, QColor("#e3c27e"));
     vterm_screen_reset(m_screen, 1);
     setFontSize(13);
 

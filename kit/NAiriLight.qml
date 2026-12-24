@@ -24,7 +24,7 @@ Item {
     // Anneau de chargement, de 0 à 1 ; négatif : pas d'anneau
     property real progress: -1
 
-    property color light: "#b7a8ff"
+    property color light: "#e3c27e"
     property color ink: "#ecebe8"
     property color background: "#0c0c0d"
     property color bad: "#e08a8a"

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QColor>
 #include <QList>
 #include <QRegularExpression>
 #include <QSyntaxHighlighter>
@@ -21,9 +22,10 @@ public:
 
     bool dark() const { return m_dark; }
     void setDark(bool dark);
+    void setAccent(const QColor &accent);
 
     // Couleur d'une catégorie, selon le mode clair ou sombre
-    static QColor color(Kind kind, bool dark);
+    static QColor color(Kind kind, bool dark, const QColor &accent);
 
 protected:
     void highlightBlock(const QString &text) override;
@@ -45,6 +47,7 @@ private:
 
     QString m_language;
     bool m_dark = true;
+    QColor m_accent { 0xe3c27e };
     QList<Rule> m_rules;
     QTextCharFormat m_formats[Emphasis + 1];
 };

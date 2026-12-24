@@ -5,7 +5,7 @@ import QtQuick.Shapes
 import NashiUI
 import NashiKit
 
-// Airi : une petite lumière à deux yeux (Calme Horizon). Elle flotte, cligne,
+// Airi : la poire du logo, éclairée, et deux yeux (Calme Horizon). Elle flotte, cligne,
 // suit le pointeur et regarde la ligne quand on écrit ; elle grossit à l'écoute,
 // se réchauffe quand quelque chose attend, s'éteint un instant quand une demande
 // échoue
@@ -26,6 +26,8 @@ Item {
 
     readonly property bool warmNow: unread > 0
     readonly property color tone: warmNow ? Calme.warm : Calme.light
+    // Le fruit garde l'accent vif, aussi sur un fond clair
+    readonly property color fruit: warmNow ? Calme.warm : Theme.accentColor
     // Regard, de -2 à 2 px : le pointeur (sur la ligne, ou sur le fond du
     // bureau), la ligne quand on écrit. « screenCenter » : elle, sur l'écran
     readonly property point screenCenter: Qt.point(
@@ -111,14 +113,14 @@ Item {
         }
     }
 
-    Rectangle {
-        anchors.fill: parent
-        radius: 10
-        gradient: Gradient {
-            GradientStop { position: 0; color: Qt.tint(airi.tone, Qt.rgba(1, 1, 1, 0.85)) }
-            GradientStop { position: 0.5; color: airi.warmNow ? "#f6dcba" : Qt.tint(airi.tone, Qt.rgba(1, 1, 1, 0.4)) }
-            GradientStop { position: 1; color: airi.tone }
-        }
+    NPear {
+        size: 24
+        // Le milieu du fruit au milieu d'Airi : la feuille dépasse en haut
+        x: (airi.width - size) / 2
+        y: airi.height / 2 - middle
+        eyes: false
+        onLight: !Calme.dark
+        fruit: airi.fruit
     }
 
     Repeater {
@@ -132,7 +134,7 @@ Item {
             width: 2.5
             height: airi.blinking ? 1.5 : 6
             radius: 1.25
-            color: "#1b1630"
+            color: "#1b1a1d"
             Behavior on x { NumberAnimation { duration: 250 } }
             Behavior on y { NumberAnimation { duration: 250 } }
             Behavior on height { NumberAnimation { duration: 100 } }

@@ -163,6 +163,7 @@ qt_add_qml_module(nashi-kit
         NFileDialog.qml
         NAiri.qml
         NAiriLight.qml
+        NPear.qml
         NSky.qml
         NPasswordLine.qml
         NCalmMenu.qml

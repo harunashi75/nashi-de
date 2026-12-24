@@ -32,6 +32,8 @@ depends=(
   appstream-qt archlinux-appstream-data flatpak
   # La police de Nashi, demandée par son nom par le bureau et les applications
   ttf-ubuntu-font-family
+  # Le logo et « Nashi OS » dans le terminal (data/fastfetch)
+  fastfetch
 )
 # extra-cmake-modules et vulkan-headers : sans eux, CMake ne trouve pas KWin et
 # l'effet des coins arrondis manque au paquet

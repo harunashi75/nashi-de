@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
 
-// Airi en Calme : une petite lumière et deux yeux. Elle respire, flotte un
+// Airi : la poire du logo (NPear), éclairée, et deux yeux. Elle respire, flotte un
 // peu, cligne des yeux de temps en temps, regarde le pointeur ou la ligne où
 // l'on écrit, se vexe d'une erreur et sourit quand on entre. Maquette :
 // design/calme/ecrans.html.
@@ -25,7 +25,10 @@ Item {
     property real progress: -1
 
     property color light: "#e3c27e"
-    property color ink: "#ecebe8"
+    // Le fruit : la couleur d'accent vive, même quand le halo est assombri
+    property color fruit: light
+    // Les yeux, sombres sur le fruit clair
+    readonly property color eyeColor: "#1b1a1d"
     property color background: "#0c0c0d"
     property color bad: "#e08a8a"
 
@@ -153,30 +156,16 @@ Item {
         anchors.fill: parent
         transform: Translate { y: -3 * airi.float }
 
-        Shape {
-            anchors.fill: parent
-            preferredRendererType: Shape.CurveRenderer
-
-            ShapePath {
-                strokeWidth: 1
-                strokeColor: airi.sad ? airi.alpha(airi.bad, 0.55) : airi.alpha(airi.light, 0.45)
-                fillGradient: RadialGradient {
-                    centerX: airi.size * 0.42
-                    centerY: airi.size * 0.36
-                    centerRadius: airi.size * 0.864
-                    focalX: airi.size * 0.42
-                    focalY: airi.size * 0.36
-                    GradientStop { position: 0; color: airi.mix(airi.light, airi.background, 0.3) }
-                    GradientStop { position: 0.7; color: airi.mix(airi.light, airi.background, 0.12) }
-                }
-                PathAngleArc {
-                    centerX: airi.size / 2
-                    centerY: airi.size / 2
-                    radiusX: airi.size / 2 - 0.5
-                    radiusY: airi.size / 2 - 0.5
-                    sweepAngle: 360
-                }
-            }
+        NPear {
+            size: airi.size * 1.2
+            // Le milieu du fruit au milieu d'Airi : la feuille dépasse en haut
+            x: (airi.size - size) / 2
+            y: airi.size / 2 - middle
+            eyes: false
+            onLight: airi.background.hslLightness > 0.5
+            fruit: airi.sad ? airi.mix(airi.bad, airi.fruit, 0.6)
+                : airi.asleep ? airi.mix(airi.fruit, airi.background, 0.7) : airi.fruit
+            Behavior on fruit { enabled: airi.animated; ColorAnimation { duration: 500 } }
         }
 
         // Les yeux
@@ -185,8 +174,8 @@ Item {
 
             readonly property real reach: airi.size * 0.05
             x: (airi.size - width) / 2 + (airi.glance > 0 ? 0 : airi.lookX * reach)
-            y: airi.size * 0.47 - height / 2 + (airi.glance > 0 ? airi.size * 0.06 : airi.lookY * reach)
-            spacing: airi.size * 0.17
+            y: airi.size * 0.49 - height / 2 + (airi.glance > 0 ? airi.size * 0.06 : airi.lookY * reach)
+            spacing: airi.size * 0.13
             Behavior on x { enabled: airi.animated; NumberAnimation { duration: 500; easing.type: Easing.OutCubic } }
             Behavior on y { enabled: airi.animated; NumberAnimation { duration: 500; easing.type: Easing.OutCubic } }
 
@@ -200,12 +189,12 @@ Item {
                     Rectangle {
                         visible: !airi.happy
                         anchors.horizontalCenter: parent.horizontalCenter
-                        width: airi.size * 0.07
+                        width: airi.size * 0.09
                         height: airi.blinking || airi.asleep ? 2
                               : airi.sad ? airi.size * 0.1 : airi.size * 0.2
                         y: (parent.height - height) / 2 + (airi.asleep ? 2 : airi.sad ? 3 : 0)
                         radius: width / 2
-                        color: airi.ink
+                        color: airi.eyeColor
                         Behavior on height { enabled: airi.animated; NumberAnimation { duration: 250 } }
                     }
 
@@ -219,7 +208,7 @@ Item {
 
                         ShapePath {
                             strokeWidth: 2
-                            strokeColor: airi.ink
+                            strokeColor: airi.eyeColor
                             fillColor: "transparent"
                             capStyle: ShapePath.RoundCap
                             startX: 1

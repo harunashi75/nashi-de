@@ -624,6 +624,23 @@ install(FILES
     DESTINATION ${NASHI_DATA_DIR}/session-config
 )
 
+# fastfetch : la poire et « Nashi OS », dans la langue de la session. Le
+# français a son dossier, que startnashi place devant.
+set(NASHI_DATA_FULL_DIR "${CMAKE_INSTALL_FULL_DATADIR}/nashi")
+foreach(variant IN ITEMS en:session-config fr:session-config-fr)
+    string(REPLACE ":" ";" variant "${variant}")
+    list(GET variant 0 language)
+    list(GET variant 1 directory)
+    configure_file(data/fastfetch/config-${language}.jsonc.in
+        ${CMAKE_CURRENT_BINARY_DIR}/session/fastfetch/${language}/config.jsonc @ONLY)
+    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/session/fastfetch/${language}/config.jsonc
+        DESTINATION ${NASHI_DATA_DIR}/${directory}/fastfetch
+    )
+endforeach()
+install(FILES data/fastfetch/nashi-os.txt DESTINATION ${NASHI_DATA_DIR}/fastfetch)
+# Le logo, pour qui le demande par son nom d'icône
+install(FILES data/logo/nashi-os.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
+
 # Menu des applications (XDG_MENU_PREFIX=nashi-, voir session/startnashi.in)
 install(FILES data/menus/nashi-applications.menu
     DESTINATION ${NASHI_DATA_DIR}/xdg/config/menus
@@ -684,6 +701,7 @@ install(DIRECTORY data/lockscreen/org.nashi.shell
 # Briques du kit communes avec l'écran de connexion, copiées à côté de lui
 set(NASHI_LOCK_QML
     kit/NAiriLight.qml
+    kit/NPear.qml
     kit/NSky.qml
     kit/NPasswordLine.qml
     kit/NCalmMenu.qml

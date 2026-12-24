@@ -26,7 +26,6 @@ ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 6
 
-                // Le logo est le nom : « nashi », le point du i en lumière
                 NLogo {
                     size: 40
                 }

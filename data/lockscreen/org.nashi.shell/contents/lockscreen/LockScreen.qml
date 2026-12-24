@@ -195,7 +195,6 @@ Item {
                 size: 46
                 animated: !root.contrast
                 light: root.light
-                ink: root.ink
                 background: root.bg
                 bad: root.bad
                 mood: root.mistaken ? "sad" : root.leaving ? "happy" : root.awake ? "idle" : "sleep"

@@ -40,13 +40,16 @@ fun ease(value) {
 
 glow = centered("glow.png", center_x, center_y, 1);
 body_image = Image("body.png");
-airi_x = center_x - body_image.GetWidth() / 2;
-airi_y = center_y - body_image.GetHeight() / 2;
-body = sprite_at(body_image, airi_x, airi_y, 2);
+# La poire dépasse d'Airi (sa feuille) : les yeux ont leur propre image, centrée
+body_x = center_x - body_image.GetWidth() / 2;
+body_y = center_y - body_image.GetHeight() / 2;
+body = sprite_at(body_image, body_x, body_y, 2);
 eyes_open = Image("eyes-open.png");
 eyes_down = Image("eyes-down.png");
 eyes_closed = Image("eyes-closed.png");
 eyes_happy = Image("eyes-happy.png");
+airi_x = center_x - eyes_closed.GetWidth() / 2;
+airi_y = center_y - eyes_closed.GetHeight() / 2;
 eyes = sprite_at(eyes_closed, airi_x, airi_y, 3);
 
 for (i = 0; i < segments; i++) {
@@ -99,7 +102,7 @@ fun show_airi(time, look, opacity) {
     breath = 0.5 - 0.5 * Math.Cos(time * full_turn / 5.5);
     glow.SetOpacity((0.55 + 0.45 * breath) * opacity);
     lift = -3 * (0.5 - 0.5 * Math.Cos(time * full_turn / 7));
-    body.SetY(airi_y + lift);
+    body.SetY(body_y + lift);
     eyes.SetY(airi_y + lift);
     body.SetOpacity(opacity);
     eyes.SetOpacity(opacity);

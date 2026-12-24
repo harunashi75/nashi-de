@@ -1,13 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="tile" x1="6" y1="3" x2="54" y2="61" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#39324f"/>
-      <stop offset="1" stop-color="#110f19"/>
-    </linearGradient>
-  </defs>
-
-  <rect x="3" y="3" width="58" height="58" rx="18" fill="url(#tile)"
-        stroke="#c9b6f2" stroke-opacity=".5" stroke-width="1.5"/>
-  <path fill="#c9b6f2" d="M30 13c2 11 6 15 17 17-11 2-15 6-17 17-2-11-6-15-17-17 11-2 15-6 17-17z"/>
-  <circle fill="#c9b6f2" cx="46" cy="46" r="4.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Airi : la poire du logo (data/logo/nashi-os.svg), sur la tuile des applications -->
+  <radialGradient id="lit" gradientUnits="userSpaceOnUse" cx="43.5" cy="46" r="57">
+    <stop stop-color="#fff8e8"/>
+    <stop offset=".55" stop-color="#f0dab0"/>
+    <stop offset="1" stop-color="#e3c27e"/>
+  </radialGradient>
+  <rect x="12" y="12" width="104" height="104" rx="22" fill="#131314"/>
+  <rect x="12.5" y="12.5" width="103" height="103" rx="21.5" fill="none" stroke="#2a2a2b"/>
+  <g transform="translate(28 26) scale(.72)">
+  <path fill="url(#lit)" d="M50 27C54 23.5 62 21.5 69 23.5C84 28 92 42 91 58C90 79 72 93 50 93C28 93 10 79 9 58C8 42 16 28 31 23.5C38 21.5 46 23.5 50 27Z"/>
+  <path d="M39.25 52.25v8.5M60.75 52.25v8.5" stroke="#1b1a1d" stroke-width="8.5" stroke-linecap="round"/>
+  <path d="M50 30C49.5 21 51 13 57 6" fill="none" stroke="#b08a55" stroke-width="5" stroke-linecap="round"/>
+  <path fill="#9dbb6f" d="M55 17C60 6 74 3 84 8C79 19 66 23 55 17Z"/>
+  </g>
 </svg>

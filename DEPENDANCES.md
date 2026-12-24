@@ -67,6 +67,7 @@ Qt Test, fourni par `qt6-base`.
 | `noto-fonts-cjk` | chinois, japonais et coréen, dans toutes les langues (≈ 300 Mo) ; sans lui, des carrés vides |
 | `xdg-user-dirs` | dossiers personnels (Documents, Téléchargements, Images, Musique, Vidéos), créés à la connexion par son entrée « autostart » |
 | `ttf-ubuntu-font-family` | police de Nashi (Ubuntu et Ubuntu Mono), demandée par son nom |
+| `fastfetch` | le logo et « Nashi OS » dans le terminal (`data/fastfetch`) |
 
 ### Facultatives
 
@@ -129,7 +130,7 @@ portail KDE et l'atténuation de l'écran.
         libvterm libtorrent-rasterbar boost pacman-contrib fakeroot kwallet-pam \
         appstream-qt archlinux-appstream-data flatpak \
         ttf-ubuntu-font-family noto-fonts-cjk \
-        xdg-user-dirs
+        xdg-user-dirs fastfetch
 
 Sans Plasma : retirer `powerdevil` et `xdg-desktop-portal-kde`, ajouter
 `xdg-desktop-portal-gtk`.

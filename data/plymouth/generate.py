@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Régénère les images de l'écran de démarrage Nashi, en Calme (rsvg-convert, Ubuntu).
 
-Le même dessin qu'Airi dans kit/NAiriLight.qml : un halo, une petite lumière
-et deux yeux, avec un anneau fin qui se ferme pendant le chargement.
+Le même dessin qu'Airi dans kit/NAiriLight.qml : un halo, la poire du
+logo et deux yeux, avec un anneau fin qui se ferme pendant le chargement.
 Maquette : design/calme/ecrans.html. Plymouth ne sait pas exécuter le QML,
 d'où ces images. Les textes sont en image, donc aucune traduction à embarquer
 dans l'initramfs ; le thème anglais (nashi-en) ne remplace que ces images-là.
@@ -21,6 +21,8 @@ SOFT = "#9d9b95"
 FAINT = "#807e79"
 LINE = "#2a2a2b"
 LIGHT = "#e3c27e"
+GLEAM = "#fff8e8"
+EYES = "#1b1a1d"
 
 # Taille d'Airi au démarrage (la maquette : 76 px)
 SIZE = 76
@@ -54,37 +56,42 @@ render("glow.png", GLOW, GLOW,
        f'<stop offset="0.93" stop-color="{LIGHT}" stop-opacity="0"/></radialGradient>'
        f'<circle cx="{GLOW / 2}" cy="{GLOW / 2}" r="{GLOW / 2}" fill="url(#g)"/>')
 
-# La lumière, avec son trait fin
-render("body.png", SIZE, SIZE,
-       f'<radialGradient id="b" gradientUnits="userSpaceOnUse" cx="{SIZE * 0.42}" cy="{SIZE * 0.36}" '
-       f'r="{SIZE * 0.864}">'
-       f'<stop offset="0" stop-color="{mix(LIGHT, BG, 0.3)}"/>'
-       f'<stop offset="0.7" stop-color="{mix(LIGHT, BG, 0.12)}"/></radialGradient>'
-       f'<circle cx="{SIZE / 2}" cy="{SIZE / 2}" r="{SIZE / 2 - 0.5}" fill="url(#b)" '
-       f'stroke="{LIGHT}" stroke-opacity="0.45" stroke-width="1"/>')
+# La poire (tracés de kit/NPear.qml, sur 100), 1,2 fois Airi, le milieu du
+# fruit au milieu de l'image : la feuille dépasse en haut
+PEAR = SIZE * 1.2
+BODY = round(SIZE * 1.4)
+render("body.png", BODY, BODY,
+       f'<g transform="translate({(BODY - PEAR) / 2} {BODY / 2 - PEAR * 0.575}) scale({PEAR / 100})">'
+       f'<radialGradient id="b" gradientUnits="userSpaceOnUse" cx="43.5" cy="46" r="57">'
+       f'<stop offset="0" stop-color="{GLEAM}"/>'
+       f'<stop offset="0.55" stop-color="{mix(GLEAM, LIGHT, 0.45)}"/>'
+       f'<stop offset="1" stop-color="{LIGHT}"/></radialGradient>'
+       f'<path fill="url(#b)" d="M50 27C54 23.5 62 21.5 69 23.5C84 28 92 42 91 58C90 79 72 93 50 93C28 93 10 79 9 58C8 42 16 28 31 23.5C38 21.5 46 23.5 50 27Z"/>'
+       f'<path d="M50 30C49.5 21 51 13 57 6" fill="none" stroke="#b08a55" stroke-width="5" stroke-linecap="round"/>'
+       f'<path fill="#9dbb6f" d="M55 17C60 6 74 3 84 8C79 19 66 23 55 17Z"/></g>')
 
 
 def eyes(name, shape, down=0):
     """Deux yeux, dans une image de la taille d'Airi"""
     gap = SIZE * 0.17
-    width = SIZE * 0.07
+    width = SIZE * 0.09
     cx = SIZE / 2
-    cy = SIZE * 0.47 + down
+    cy = SIZE * 0.49 + down
     body = ""
     for side in (-1, 1):
         x = cx + side * (gap + width) / 2
         if shape == "open":
             h = SIZE * 0.2
             body += (f'<rect x="{x - width / 2}" y="{cy - h / 2}" width="{width}" height="{h}" '
-                     f'rx="{width / 2}" fill="{INK}"/>')
+                     f'rx="{width / 2}" fill="{EYES}"/>')
         elif shape == "closed":
             body += (f'<rect x="{x - width / 2}" y="{cy + 1}" width="{width}" height="2" '
-                     f'rx="1" fill="{INK}"/>')
+                     f'rx="1" fill="{EYES}"/>')
         else:
             w = SIZE * 0.13
             h = SIZE * 0.08
             body += (f'<path d="M{x - w / 2 + 1} {cy + h / 2} A{w / 2 - 1} {h - 1} 0 0 1 {x + w / 2 - 1} {cy + h / 2}" '
-                     f'fill="none" stroke="{INK}" stroke-width="2" stroke-linecap="round"/>')
+                     f'fill="none" stroke="{EYES}" stroke-width="2" stroke-linecap="round"/>')
     render(name, SIZE, SIZE, body)
 
 
@@ -115,24 +122,11 @@ def text(content, size, color, spacing=0, weight=400):
             f'font-weight="{weight}" letter-spacing="{spacing}" fill="{color}">{content}</text>')
 
 
-# Le logo, « le mot » (design/calme/aura.html) : « nashi » en lettres fines,
-# le point du i en lumière. Avances d'Ubuntu Light (pour 1 em) : « nash »
-# 2,075, « ı » 0,237 ; le point est à 0,79 em au-dessus de la ligne de base.
-def wordmark(em, ink, light):
-    width = (2.075 + 0.237) * em
-    x0 = (NAME_W - width) / 2
-    baseline = NAME_H * 0.8
-    dot_x = x0 + (2.075 + 0.237 / 2) * em
-    dot_y = baseline - 0.79 * em
-    radius = 0.1 * em
-    return (f'<text x="{x0:.2f}" y="{baseline:.2f}" font-family="Ubuntu" font-weight="300" '
-            f'font-size="{em}" fill="{ink}">nash&#x131;</text>'
-            f'<circle cx="{dot_x:.2f}" cy="{dot_y:.2f}" r="{radius * 2.6:.2f}" fill="{light}" fill-opacity="0.12"/>'
-            f'<circle cx="{dot_x:.2f}" cy="{dot_y:.2f}" r="{radius:.2f}" fill="{light}"/>')
-
-
+# Le nom sous la poire, comme dans kit/NLogo.qml
 NAME_W, NAME_H = 160, 40
-render("name.png", NAME_W, NAME_H, wordmark(26, SOFT, LIGHT))
+render("name.png", NAME_W, NAME_H,
+       f'<text x="50%" y="{NAME_H * 0.7}" text-anchor="middle" font-family="Ubuntu" '
+       f'font-weight="300" font-size="26" fill="{SOFT}">nashi os</text>')
 
 ENGLISH.mkdir(exist_ok=True)
 for theme, words in ((THEME, {

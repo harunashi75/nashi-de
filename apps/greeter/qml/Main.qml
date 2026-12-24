@@ -171,7 +171,6 @@ Window {
                 size: 72
                 animated: !window.contrast
                 light: window.light
-                ink: window.ink
                 background: window.bg
                 bad: window.bad
                 mood: window.mistaken ? "sad" : window.entering ? "happy" : "idle"

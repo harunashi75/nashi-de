@@ -130,7 +130,7 @@ Window {
                 size: 84
                 animated: window.animated
                 light: window.light
-                ink: window.ink
+                fruit: Theme.accentColor
                 background: window.bg
                 mood: window.pleased || window.step === window.lastStep ? "happy" : "idle"
                 lookX: pointer.hovered ? Math.max(-1, Math.min(1, (pointer.point.position.x - window.width / 2) / 400)) : 0

@@ -249,7 +249,7 @@ NWindow {
             size: 30
             animated: !Theme.reduceMotion
             light: Theme.darkMode ? Theme.accentColor : Theme.accentTextColor
-            ink: Theme.textColor
+            fruit: Theme.accentColor
             background: Theme.windowColor
             bad: Theme.dangerColor
             mood: window.failed ? "sad"

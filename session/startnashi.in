@@ -59,6 +59,10 @@ if [ -z "${NASHI_USE_SYSTEM_THEME:-}" ]; then
     fi
     if [ -d "$NASHI_THEME_DATA/nashi/session-config" ]; then
         export XDG_CONFIG_DIRS="$NASHI_THEME_DATA/nashi/session-config:${XDG_CONFIG_DIRS:-/etc/xdg}"
+        # fastfetch n'a pas de traductions : sa version française passe devant
+        case "${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}" in
+            fr*) export XDG_CONFIG_DIRS="$NASHI_THEME_DATA/nashi/session-config-fr:$XDG_CONFIG_DIRS" ;;
+        esac
     fi
     # Décoration claire ou sombre : le shell réécrit ce fichier quand le
     # thème change, puis demande à KWin de le relire.

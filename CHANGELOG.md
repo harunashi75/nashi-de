@@ -23,6 +23,14 @@ What changed in each version of Nashi OS. The version number is set in
   session starts with a single space; if the desktop restarts after a crash, the
   spaces in use stay.
 
+- **A new logo: the pear.** A round nashi lit from within, with Airi's two eyes, a
+  stem and a leaf. It is also Airi herself now: in the line, at login, on the lock
+  screen, at boot, in the installer and in the welcome. Her fruit takes the accent
+  colour.
+
+- **fastfetch shows Nashi OS**, with the pear, in a Nashi session. It now comes with
+  the desktop package. A config of your own (`~/.config/fastfetch`) goes first.
+
 - On the rest screen, the activities under the line can be clicked again.
 
 ## 0.3.14 — 2026-12-24

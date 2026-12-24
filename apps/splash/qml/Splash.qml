@@ -57,7 +57,7 @@ Item {
         size: 72
         animated: splash.animated
         light: splash.light
-        ink: splash.ink
+        fruit: Theme.accentColor
         background: splash.bg
         mood: splash.smiling ? "happy" : "idle"
 

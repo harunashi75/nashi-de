@@ -63,7 +63,7 @@ Qt Test, fourni par `qt6-base`.
 | `kservice` et `kconfig` | `kbuildsycoca6` (Lieux, après un changement d'application par défaut) et `kreadconfig6` (méthode de saisie) |
 | `breeze-icons` | icônes absentes du thème Nashi (tiré par kiconthemes) |
 | `libpulse` (`pactl`) avec PipeWire ou PulseAudio | volume, micro, touches multimédia |
-| `pacman-contrib` et `fakeroot` | `checkupdates` : liste des mises à jour dans Réglages (sans `fakeroot`, la recherche échoue) ; PackageKit sert de repli dans Réglages |
+| `pacman-contrib` et `fakeroot` | `checkupdates` : la recherche quotidienne des mises à jour par le Store (sans `fakeroot`, elle échoue) |
 | `noto-fonts-cjk` | chinois, japonais et coréen, dans toutes les langues (≈ 300 Mo) ; sans lui, des carrés vides |
 | `xdg-user-dirs` | dossiers personnels (Documents, Téléchargements, Images, Musique, Vidéos), créés à la connexion par son entrée « autostart » |
 | `ttf-ubuntu-font-family` | police de Nashi (Ubuntu et Ubuntu Mono), demandée par son nom |

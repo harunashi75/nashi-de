@@ -232,6 +232,7 @@ void NotificationManager::invokeAction(uint id, const QString &key)
         return;
 
     bool resident = false;
+    QString desktopEntry;
     bool found = false;
     for (const QVariant &entry : std::as_const(m_notifications)) {
         const QVariantMap notification = entry.toMap();
@@ -239,6 +240,7 @@ void NotificationManager::invokeAction(uint id, const QString &key)
             continue;
         found = true;
         resident = notification.value(QStringLiteral("resident")).toBool();
+        desktopEntry = notification.value(QStringLiteral("desktopEntry")).toString();
         // Seulement les boutons que l'application a proposés
         const QStringList actions = notification.value(QStringLiteral("actions")).toStringList();
         bool offered = false;
@@ -255,6 +257,7 @@ void NotificationManager::invokeAction(uint id, const QString &key)
     if (!resident)
         removeNotification(id);
     emit actionInvoked(id, key, !resident);
+    emit entryActivated(desktopEntry, key);
 }
 
 void NotificationManager::markAsRead(uint id)

@@ -381,9 +381,9 @@ file d’impression. Le service CUPS doit être démarré, et la gestion des
 imprimantes demande un compte du groupe d’administration de CUPS (`wheel`
 ou `sys`).
 
-**Mises à jour** utilise PackageKit ou, quand il est installé,
-`checkupdates` sur Arch. Sur Arch, Réglages ouvre la mise à jour complète
-dans Nashi Terminal avec l’outil de la distribution ou Pacman.
+**Mises à jour** mène au Store, qui met à jour le système et les
+applications sans terminal. Nashi cherche une fois par jour avec
+`checkupdates` et prévient au plus une fois par semaine.
 
 ## Applications au démarrage
 

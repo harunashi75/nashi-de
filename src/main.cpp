@@ -54,6 +54,7 @@
 #include "devicecapabilities.h"
 #include "storecapabilities.h"
 #include "storeclient.h"
+#include "updatewatch.h"
 #include "torrentclient.h"
 #include "udisksclient.h"
 #include "notestore.h"
@@ -351,6 +352,14 @@ int main(int argc, char *argv[])
             notificationManager.addNotification(QStringLiteral("Nashi"), QObject::tr("Action de session interrompue"),
                                                 message, QStringLiteral("dialog-warning"));
         });
+    // « 12 mises à jour disponibles » : le Store a pu repartir depuis
+    QObject::connect(&notificationManager, &NotificationManager::entryActivated, &app,
+        [](const QString &entry, const QString &) {
+            if (entry == QLatin1StringView("org.nashi.Store"))
+                StoreClient::showUpdates();
+        });
+    UpdateWatch updateWatch([&storeClient](const auto &done) { storeClient.checkUpdates(done); },
+        [&networkControl] { return networkControl.networkConnected(); });
     NotificationService notificationService(
         &notificationManager,
         &app

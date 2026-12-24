@@ -45,13 +45,20 @@ std::optional<QVariantMap> single(const QVariantList &rows)
     return std::nullopt;
 }
 
-// « tout », « mes logiciels » : toutes les apps
+// « tout » : le système et les apps
+bool meansAll(const QString &value)
+{
+    static const QSet<QString> words { u""_s, u"tout"_s, u"all"_s, u"everything"_s };
+    return words.contains(folded(value));
+}
+
+// « mes logiciels » : toutes les apps
 bool meansEverything(const QString &value)
 {
     static const QSet<QString> words {
-        u""_s, u"tout"_s, u"tous"_s, u"toutes"_s, u"logiciels"_s, u"les logiciels"_s, u"mes logiciels"_s,
+        u"tous"_s, u"toutes"_s, u"logiciels"_s, u"les logiciels"_s, u"mes logiciels"_s,
         u"mes apps"_s, u"les apps"_s, u"mes applications"_s, u"les applications"_s,
-        u"all"_s, u"everything"_s, u"apps"_s, u"my apps"_s, u"software"_s, u"my software"_s,
+        u"apps"_s, u"my apps"_s, u"software"_s, u"my software"_s,
     };
     return words.contains(folded(value));
 }
@@ -303,12 +310,11 @@ void StoreCapabilities::removeId(const QString &id, const Reply &done)
 void StoreCapabilities::update(const QString &query, const Reply &done)
 {
     if (meansSystem(query)) {
-        if (!m_sources.updateSystem())
-            return done(failure(tr("Impossible d’ouvrir la mise à jour du système.")));
-        ActionResult result { tr("La mise à jour du système s’ouvre dans un terminal.") };
-        result.opened = true;
-        return done(result);
+        return updateSystem(false, done);
     }
+    // « mets à jour », « mets tout à jour » : le système aussi
+    if (meansAll(query))
+        return updateSystem(true, done);
     if (meansEverything(query))
         return updateAll(done);
 
@@ -325,6 +331,23 @@ void StoreCapabilities::update(const QString &query, const Reply &done)
             done(ok ? ActionResult { tr("Je mets à jour %1.").arg(name) }
                     : failure(tr("Le Store n’a pas pu mettre à jour %1.").arg(name)));
         });
+    });
+}
+
+void StoreCapabilities::updateSystem(bool everything, const Reply &done)
+{
+    m_sources.updateSystem(everything, [this, done](const QString &answer) {
+        if (answer == "nothing"_L1)
+            return done({ tr("Tout est à jour.") });
+        if (answer == "busy"_L1)
+            return done(failure(tr("Le Store est déjà occupé. Réessaie quand il aura fini.")));
+        if (answer != "started"_L1)
+            return done(failure(tr("Le Store ne répond pas.")));
+        // La surface montre l'avancement et la fin
+        m_sources.show(u"updates"_s, {}, {});
+        ActionResult result { tr("Je mets tout à jour.") };
+        result.opened = true;
+        done(result);
     });
 }
 

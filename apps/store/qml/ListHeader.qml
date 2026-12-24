@@ -5,7 +5,7 @@ import QtQuick.Controls
 import NashiKit
 
 // Au-dessus de la liste : les catégories, une idée à essayer et les ensembles
-// quand on découvre ; « tout mettre à jour » ; ou qu'il n'y a rien
+// quand on découvre ; les mises à jour du système ; ou qu'il n'y a rien
 Column {
     id: header
 
@@ -22,6 +22,7 @@ Column {
     signal categoryChosen(string category)
     signal opened(string id)
     signal setOpened(var set)
+    signal updateFailed()
 
     spacing: 0
 
@@ -138,38 +139,19 @@ Column {
         topPadding: 0
     }
 
-    // Les mises à jour : tout d'un mot
-    Row {
-        visible: header.page === "updates" && header.count > 0
-        bottomPadding: 8
-
-        Text {
-            text: qsTr("%n logiciel(s) · ", "", header.count)
-            color: Theme.mutedTextColor
-            font.pixelSize: Theme.scaled(17)
-            font.weight: Font.Light
-        }
-        Text {
-            text: qsTr("tout mettre à jour")
-            color: Theme.textColor
-            font.pixelSize: Theme.scaled(17)
-            font.weight: Font.Light
-
-            NPress { onClicked: header.store.updateAll() }
-            Rectangle {
-                y: parent.height
-                width: parent.width
-                height: 1
-                color: Theme.lineColor
-            }
-        }
+    // Les mises à jour : le système, puis tout d'un mot
+    UpdatesHeader {
+        width: parent.width
+        visible: header.page === "updates"
+        store: header.store
+        count: header.count
+        onFailed: header.updateFailed()
     }
 
     Text {
-        visible: header.store.ready && header.count === 0
+        visible: header.store.ready && header.count === 0 && header.page !== "updates"
         topPadding: 14
-        text: header.page === "updates" ? (header.store.checking ? qsTr("je regarde…") : qsTr("tout est à jour"))
-            : header.page === "installed" ? qsTr("rien d’installé ici")
+        text: header.page === "installed" ? qsTr("rien d’installé ici")
             : qsTr("rien pour « %1 » · essaie « navigateur », « dessin », « jeux »").arg(header.filter)
         color: Theme.subtleTextColor
         font.pixelSize: Theme.fontBody

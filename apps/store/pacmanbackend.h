@@ -39,7 +39,9 @@ public:
     const QHash<QString, PacmanInfo> &info() const { return m_info; }
     // Les paquets d'Arch avec une mise à jour (checkupdates) ; -1 : pas vérifié
     int updateCount() const { return m_updates; }
-    const QStringList &updateNames() const { return m_updateNames; }
+    const QList<StoreLogic::SystemPackage> &systemPackages() const { return m_systemPackages; }
+    // La dernière recherche a abouti (le réseau était là)
+    bool updatesKnown() const { return m_updatesKnown; }
 
     // Relit les paquets installés
     void refresh();
@@ -80,7 +82,8 @@ private:
     QSet<QString> m_installed;
     QHash<QString, QString> m_foreign;
     QHash<QString, PacmanInfo> m_info;
-    QStringList m_updateNames;
+    QList<StoreLogic::SystemPackage> m_systemPackages;
+    bool m_updatesKnown = false;
     int m_updates = -1;
     QList<Job> m_queue;
     QProcess *m_running = nullptr;

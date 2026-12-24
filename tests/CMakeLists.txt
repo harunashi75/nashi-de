@@ -570,6 +570,7 @@ set(askbar_ui
     ${PROJECT_SOURCE_DIR}/ui/AskActions.qml
     ${PROJECT_SOURCE_DIR}/ui/AiriLight.qml
     ${PROJECT_SOURCE_DIR}/ui/WindowDots.qml
+    ${PROJECT_SOURCE_DIR}/ui/NoteLine.qml
     ${PROJECT_SOURCE_DIR}/ui/Calme.qml
 )
 set_source_files_properties(${PROJECT_SOURCE_DIR}/ui/Calme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
@@ -664,13 +665,13 @@ add_test(NAME translations COMMAND tst_translations)
 set_tests_properties(translations PROPERTIES ENVIRONMENT
     "DBUS_SESSION_BUS_ADDRESS=unix:path=/dev/null;XDG_CONFIG_HOME=${CMAKE_CURRENT_BINARY_DIR}/translations-config")
 
-# Réglages › Mises à jour : ce que le Store répond
-add_executable(tst_appupdates tst_appupdates.cpp
-    ${PROJECT_SOURCE_DIR}/apps/settings/system/appupdates.cpp
-    ${PROJECT_SOURCE_DIR}/apps/settings/system/appupdates.h)
-target_include_directories(tst_appupdates PRIVATE ${PROJECT_SOURCE_DIR}/apps/settings/system)
-target_link_libraries(tst_appupdates PRIVATE Qt6::DBus Qt6::Qml Qt6::Test)
-add_test(NAME appupdates COMMAND tst_appupdates)
+# La recherche des mises à jour, une fois par jour
+add_executable(tst_updatewatch tst_updatewatch.cpp
+    ${PROJECT_SOURCE_DIR}/src/updatewatch.h
+    ${PROJECT_SOURCE_DIR}/src/updatewatch.cpp)
+target_include_directories(tst_updatewatch PRIVATE ${PROJECT_SOURCE_DIR}/src)
+target_link_libraries(tst_updatewatch PRIVATE Qt6::Core Qt6::Test)
+add_test(NAME updatewatch COMMAND tst_updatewatch)
 
 # Le Store : la logique, le catalogue et un faux pacman (data/store)
 if(TARGET nashi-store-core)

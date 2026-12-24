@@ -31,6 +31,20 @@ What changed in each version of Nashi OS. The version number is set in
 - **fastfetch shows Nashi OS**, with the pear, in a Nashi session. It now comes with
   the desktop package. A config of your own (`~/.config/fastfetch`) goes first.
 
+- **The Store tells you about updates, and installs them all.** It checks once a
+  day and says so in a sentence, at most once a week. "Update everything", in the
+  Store or in the line, updates the system and then the apps, with no terminal:
+  one password for the system, then the progress. The update runs on its own, so
+  closing the Store, logging out or a desktop crash does not cut it, and the
+  computer stays awake meanwhile. Stopping is possible while it downloads, and
+  changes nothing. At the end the Store says if a restart or a new login is needed.
+  When pacman has a real question, nothing is forced and the terminal is offered.
+  Settings > Updates now leads to the Store.
+
+- **Notifications can be read as they come.** Their text appears above the line for
+  12 seconds, with "view" when there is something to open and "later" to put it
+  away. Not in do not disturb. Airi keeps her colour; only her glow warms up.
+
 - On the rest screen, the activities under the line can be clicked again.
 
 ## 0.3.14 — 2026-12-24

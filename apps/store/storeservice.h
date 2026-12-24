@@ -50,19 +50,29 @@ public Q_SLOTS:
     int UpdateAll();
     int InstallSet(const QString &set);
     bool Launch(const QString &id);
+    // Le système et les logiciels
     int UpdateCount() const;
     // Les logiciels à mettre à jour (Flathub, l'AUR), en JSON, une fois le
     // catalogue lu et la vérification finie ; refresh : vérifier à nouveau
     QString Updates(bool refresh);
     // Les paquets d'Arch à mettre à jour ; -1 : pas encore vu
     int SystemUpdates() const;
-    bool UpdateSystem();
+    // Le système, sans terminal ; et avec les logiciels ensuite. La surface
+    // montre l'avancement
+    // « started », « nothing » (rien à mettre à jour) ou « busy »
+    QString UpdateSystem();
+    QString UpdateEverything();
+    // Le bureau, une fois par jour : vérifier, et l'annoncer s'il le faut.
+    // « known », ou rien si les dépôts n'ont pas répondu
+    QString CheckUpdates();
     // Arrête ce qui attend ou se télécharge ; retire ce qui est déjà là
     void Cancel(const QString &id);
 
 Q_SIGNALS:
     Q_SCRIPTABLE void Started(const QString &id, const QString &verb);
     Q_SCRIPTABLE void Done(const QString &id, const QString &verb, bool ok, const QString &message);
+    // La vérification du jour a abouti : c'est le moment d'annoncer
+    void updatesChecked();
     // Pour la fenêtre
     void showRequested(const QString &page, const QString &id, const QString &query);
 
@@ -79,6 +89,7 @@ private:
 
     // Faux, et l'appel est refusé, s'il vient d'un autre programme
     bool callerMayAct();
+    QString startUpdate(bool everything);
 
     Store *m_store;
     QStringList m_trusted;

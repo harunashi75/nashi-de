@@ -332,7 +332,13 @@ Item {
                 id: nowPress
                 name: rest.latest ? qsTr("Notifications") : qsTr("Agenda")
                 enabled: rest.latest !== null || rest.hasEvent
-                onClicked: rest.askRequested(rest.latest ? qsTr("notifications") : qsTr("agenda"))
+                onClicked: {
+                    // Seule, elle s'ouvre ; à plusieurs, la liste
+                    if (rest.unread.length === 1 && (rest.latest.actions ?? []).indexOf("default") % 2 === 0)
+                        NotificationManager.invokeAction(rest.latest.id, "default")
+                    else
+                        rest.askRequested(rest.latest ? qsTr("notifications") : qsTr("agenda"))
+                }
             }
         }
 

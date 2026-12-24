@@ -7,7 +7,7 @@ import NashiKit
 
 // Airi : la poire du logo, éclairée, et deux yeux (Calme Horizon). Elle flotte, cligne,
 // suit le pointeur et regarde la ligne quand on écrit ; elle grossit à l'écoute,
-// se réchauffe quand quelque chose attend, s'éteint un instant quand une demande
+// son halo se réchauffe quand quelque chose attend, s'éteint un instant quand une demande
 // échoue
 Item {
     id: airi
@@ -26,8 +26,8 @@ Item {
 
     readonly property bool warmNow: unread > 0
     readonly property color tone: warmNow ? Calme.warm : Calme.light
-    // Le fruit garde l'accent vif, aussi sur un fond clair
-    readonly property color fruit: warmNow ? Calme.warm : Theme.accentColor
+    // Le fruit garde l'accent vif, aussi sur un fond clair et quand le halo change
+    readonly property color fruit: Theme.accentColor
     // Regard, de -2 à 2 px : le pointeur (sur la ligne, ou sur le fond du
     // bureau), la ligne quand on écrit. « screenCenter » : elle, sur l'écran
     readonly property point screenCenter: Qt.point(

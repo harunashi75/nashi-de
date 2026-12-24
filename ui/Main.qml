@@ -12,8 +12,8 @@ import NashiKit
 //  - au travail, seulement les fenêtres ; le bord du haut se révèle au
 //    pointeur (EdgeWindow) ;
 //  - un contrôle n'apparaît que le temps d'en avoir besoin (EphemeralWindow) ;
-//  - les notifications ne s'affichent pas : Airi se réchauffe, et l'écran
-//    de repos en montre une ligne.
+//  - une notification s'écrit un instant au-dessus de la ligne (NoteLine) ;
+//    ensuite le halo d'Airi reste chaud, et l'écran de repos en montre une ligne.
 // Voir design/calme/index.html.
 Window {
     id: rootWindow
@@ -195,16 +195,16 @@ Window {
         }
     }
 
-    // Les notifications ne s'affichent pas : la lumière d'Airi se réchauffe
-    // (AskBar). Seule une notification urgente s'écrit au-dessus de la ligne
+    // Une notification s'écrit un instant au-dessus de la ligne, sauf en mode
+    // calme ; au repos, l'écran la dit déjà sous l'heure. Le halo d'Airi reste
+    // chaud tant qu'elle attend (AskBar)
     Connections {
         target: NotificationManager
 
         function onNotificationAdded(notification) {
             rest.notify()
-            if (notification && notification.urgency === 2 && !ThemeManager.doNotDisturb)
-                ask.say((notification.summary || notification.appName)
-                    + (notification.body ? " · " + notification.body : ""), true)
+            if (notification && !ThemeManager.doNotDisturb && (ask.windowed || notification.urgency === 2))
+                ask.notify(notification)
         }
     }
 

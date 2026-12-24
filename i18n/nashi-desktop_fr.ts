@@ -4,7 +4,7 @@
 <context>
     <name>AiriLight</name>
     <message numerus="yes">
-        <location filename="../ui/AiriLight.qml" line="57"/>
+        <location filename="../ui/AiriLight.qml" line="59"/>
         <source>Airi : %n notification(s) en attente</source>
         <translation>
             <numerusform>Airi : %n notification en attente</numerusform>
@@ -78,7 +78,7 @@
 <context>
     <name>StoreCapabilities</name>
     <message numerus="yes">
-        <location filename="../src/storecapabilities.cpp" line="155"/>
+        <location filename="../src/storecapabilities.cpp" line="162"/>
         <source>J’installe l’ensemble %1 : %n logiciel(s). Je te dis quand c’est fini.</source>
         <translation>
             <numerusform>J’installe l’ensemble %1 : %n logiciel. Je te dis quand c’est fini.</numerusform>
@@ -86,7 +86,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/storecapabilities.cpp" line="337"/>
+        <location filename="../src/storecapabilities.cpp" line="360"/>
         <source>Je mets à jour %n logiciel(s).</source>
         <translation>
             <numerusform>Je mets à jour %n logiciel.</numerusform>
@@ -94,7 +94,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/storecapabilities.cpp" line="340"/>
+        <location filename="../src/storecapabilities.cpp" line="363"/>
         <source>Tes logiciels sont à jour. Le système en a %n : dis « mets à jour le système ».</source>
         <translation>
             <numerusform>Tes logiciels sont à jour. Le système en a %n : dis « mets à jour le système ».</numerusform>

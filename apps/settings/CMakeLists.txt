@@ -74,8 +74,6 @@ qt_add_executable(nashi-settings
     system/regionsettings.cpp
     system/defaultapps.h
     system/defaultapps.cpp
-    system/updatesettings.h
-    system/updatesettings.cpp
     system/appupdates.h
     system/appupdates.cpp
     system/systeminfo.h

@@ -51,9 +51,10 @@ private slots:
     void other_programs_cannot_act_data()
     {
         actions();
-        // Seulement refusé : accepté, il ouvrirait pour de vrai la mise à jour
-        // du système dans un terminal
+        // Seulement refusés : acceptés, ils attendraient le catalogue
         QTest::newRow("UpdateSystem") << u"UpdateSystem"_s << QVariantList {};
+        QTest::newRow("UpdateEverything") << u"UpdateEverything"_s << QVariantList {};
+        QTest::newRow("CheckUpdates") << u"CheckUpdates"_s << QVariantList {};
     }
     void other_programs_cannot_act()
     {

@@ -42,7 +42,9 @@ public:
         std::function<void(const QString &set, const Then<int> &then)> installSet;
         // Les paquets d'Arch à mettre à jour ; -1 : pas encore vu
         std::function<void(const Then<int> &then)> systemUpdates;
-        std::function<bool()> updateSystem;
+        // Le système, sans terminal ; everything : puis les logiciels.
+        // « started », « nothing » (à jour), « busy », ou vide : pas de réponse
+        std::function<void(bool everything, const Then<QString> &then)> updateSystem;
         // page : « discover », « installed », « updates », « recipe » (la
         // fiche d'un logiciel de l'AUR, sa recette dépliée)
         std::function<void(const QString &page, const QString &id, const QString &query)> show;
@@ -69,6 +71,7 @@ private:
     void removeId(const QString &id, const Reply &done);
     void update(const QString &query, const Reply &done);
     void updateAll(const Reply &done);
+    void updateSystem(bool everything, const Reply &done);
 
     Sources m_sources;
 };

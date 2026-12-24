@@ -187,7 +187,7 @@ bool StoreService::Launch(const QString &id)
 
 int StoreService::UpdateCount() const
 {
-    return m_store->updateCount();
+    return m_store->totalUpdates();
 }
 
 QString StoreService::Updates(bool refresh)
@@ -202,11 +202,45 @@ int StoreService::SystemUpdates() const
     return m_store->systemUpdates();
 }
 
-bool StoreService::UpdateSystem()
+QString StoreService::startUpdate(bool everything)
 {
     if (!callerMayAct())
-        return false;
-    return m_store->updateSystem();
+        return {};
+    // Relancé à l'instant, le Store ne sait pas encore ce qui attend
+    return whenReady([this, everything] {
+        if (m_store->busy())
+            return u"busy"_s;
+        if ((everything ? m_store->totalUpdates() : m_store->systemUpdates()) <= 0)
+            return u"nothing"_s;
+        return (everything ? m_store->updateEverything() : m_store->updateSystem()) ? u"started"_s : u"busy"_s;
+    }, true);
+}
+
+QString StoreService::UpdateSystem()
+{
+    return startUpdate(false);
+}
+
+QString StoreService::UpdateEverything()
+{
+    return startUpdate(true);
+}
+
+QString StoreService::CheckUpdates()
+{
+    if (!callerMayAct())
+        return {};
+    // Une mise à jour en cours : rien à annoncer
+    if (m_store->busy())
+        return u"known"_s;
+    if (!m_store->checking())
+        m_store->checkUpdates();
+    return whenReady([this] {
+        if (!m_store->updatesKnown())
+            return QString();
+        emit updatesChecked();
+        return u"known"_s;
+    }, true);
 }
 
 void StoreService::Cancel(const QString &id)

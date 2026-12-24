@@ -6,8 +6,8 @@
 #include <QStandardPaths>
 #include <QStringList>
 
-// Mise à jour du système dans un terminal, partagée par Pulse et Réglages :
-// sudo y demande le mot de passe, et les questions de pacman (conflits,
+// Mise à jour du système dans un terminal, pour le Store quand pacman
+// a une question : sudo y demande le mot de passe, et les questions de pacman (conflits,
 // clés) restent à la personne devant l'écran.
 namespace SystemUpdate
 {

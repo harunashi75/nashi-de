@@ -19,12 +19,13 @@ public:
 
     // Un rectangle vide rend toute la fenêtre cliquable (règle de Qt). « more » :
     // une seconde zone, à part de la première
-    Q_INVOKABLE void setInputRect(QWindow *window, const QRect &rect, const QRect &more = {})
+    Q_INVOKABLE void setInputRect(QWindow *window, const QRect &rect, const QRect &more = {},
+                                  const QRect &again = {})
     {
         if (!window)
             return;
 
-        window->setMask(QRegion(rect) + QRegion(more));
+        window->setMask(QRegion(rect) + QRegion(more) + QRegion(again));
         // La région n'est appliquée qu'avec l'image suivante
         window->requestUpdate();
     }

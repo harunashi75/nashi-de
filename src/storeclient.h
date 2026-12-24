@@ -17,6 +17,9 @@ class StoreClient : public QObject
 public:
     explicit StoreClient(QObject *parent = nullptr);
 
+    // La vérification du jour ; ok : les dépôts ont répondu
+    void checkUpdates(const std::function<void(bool ok)> &done);
+    static void showUpdates();
     // Ce que StoreCapabilities demande ; ce client doit vivre plus longtemps
     StoreCapabilities::Sources sources();
 

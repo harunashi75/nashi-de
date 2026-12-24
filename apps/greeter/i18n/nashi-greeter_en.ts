@@ -53,82 +53,82 @@
         <translation>Good afternoon, %1.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="206"/>
+        <location filename="../qml/Main.qml" line="205"/>
         <source>mot de passe</source>
         <translation>password</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="228"/>
+        <location filename="../qml/Main.qml" line="227"/>
         <source>Ce n’est pas le bon. Encore une fois ?</source>
         <translation>That’s not it. Try again?</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="229"/>
+        <location filename="../qml/Main.qml" line="228"/>
         <source>Un instant…</source>
         <translation>One moment…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="231"/>
+        <location filename="../qml/Main.qml" line="230"/>
         <source>Écris, puis Entrée.</source>
         <translation>Type, then Enter.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="259"/>
+        <location filename="../qml/Main.qml" line="258"/>
         <source>session</source>
         <translation>session</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="286"/>
+        <location filename="../qml/Main.qml" line="285"/>
         <source>réseau</source>
         <translation>network</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="291"/>
+        <location filename="../qml/Main.qml" line="290"/>
         <source>Wi-Fi activé · désactiver</source>
         <translation>Wi-Fi on · turn off</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="292"/>
+        <location filename="../qml/Main.qml" line="291"/>
         <source>Wi-Fi désactivé · activer</source>
         <translation>Wi-Fi off · turn on</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="299"/>
+        <location filename="../qml/Main.qml" line="298"/>
         <source>accessibilité</source>
         <translation>accessibility</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="305"/>
+        <location filename="../qml/Main.qml" line="304"/>
         <source>contraste renforcé</source>
         <translation>high contrast</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="306"/>
+        <location filename="../qml/Main.qml" line="305"/>
         <source>texte agrandi</source>
         <translation>larger text</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="319"/>
+        <location filename="../qml/Main.qml" line="318"/>
         <source>alimentation</source>
         <translation>power</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="326"/>
+        <location filename="../qml/Main.qml" line="325"/>
         <source>veille</source>
         <translation>suspend</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="327"/>
+        <location filename="../qml/Main.qml" line="326"/>
         <source>redémarrer</source>
         <translation>restart</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="328"/>
+        <location filename="../qml/Main.qml" line="327"/>
         <source>éteindre</source>
         <translation>shut down</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="321"/>
+        <location filename="../qml/Main.qml" line="320"/>
         <source>maintiens pour confirmer</source>
         <translation>hold to confirm</translation>
     </message>
@@ -138,7 +138,7 @@
         <translation>dddd, MMMM d</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="230"/>
+        <location filename="../qml/Main.qml" line="229"/>
         <source>Aperçu : mot de passe « nashi »</source>
         <translation>Preview: password “nashi”</translation>
     </message>

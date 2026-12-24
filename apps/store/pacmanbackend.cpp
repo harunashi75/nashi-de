@@ -1,5 +1,6 @@
 #include "pacmanbackend.h"
 
+#include <QDir>
 #include <QFileInfo>
 #include <QProcess>
 #include <QStandardPaths>
@@ -11,11 +12,14 @@ using namespace Qt::StringLiterals;
 namespace
 {
 // Une commande en lecture seule, en anglais pour qu'on puisse la lire
-QProcess *start(QObject *parent, const QString &program, const QStringList &args)
+QProcess *start(QObject *parent, const QString &program, const QStringList &args,
+                const QHash<QString, QString> &extra = {})
 {
     auto *process = new QProcess(parent);
     auto env = QProcessEnvironment::systemEnvironment();
     env.insert(u"LC_ALL"_s, u"C"_s);
+    for (auto it = extra.cbegin(); it != extra.cend(); ++it)
+        env.insert(it.key(), it.value());
     process->setProcessEnvironment(env);
     process->setProcessChannelMode(QProcess::SeparateChannels);
     QObject::connect(process, &QProcess::finished, process, &QObject::deleteLater);
@@ -129,22 +133,44 @@ void PacmanBackend::checkUpdates()
         emit updatesChecked();
         return;
     }
-    QProcess *process = start(this, m_checkupdates, {u"--nocolor"_s});
-    connect(process, &QProcess::finished, this, [this, process](int code) {
+    // Sa copie des bases, gardée d'une fois sur l'autre : pacman y lit ensuite
+    // les tailles
+    const QString databases = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation)
+        + u"/nashi-store/checkup-db"_s;
+    QDir().mkpath(databases);
+    QProcess *process = start(this, m_checkupdates, {u"--nocolor"_s}, {{u"CHECKUPDATES_DB"_s, databases}});
+    connect(process, &QProcess::errorOccurred, this, [this](QProcess::ProcessError error) {
+        if (error == QProcess::FailedToStart) {
+            m_updatesKnown = false;
+            emit updatesChecked();
+        }
+    });
+    connect(process, &QProcess::finished, this, [this, process, databases](int code) {
         // 2 : rien à mettre à jour
-        if (code != 0 && code != 2) {
+        m_updatesKnown = code == 0 || code == 2;
+        if (!m_updatesKnown) {
             emit updatesChecked();
             return;
         }
-        QStringList names;
-        for (const QByteArray &line : process->readAllStandardOutput().split('\n')) {
-            const QString name = QString::fromUtf8(line).section(u' ', 0, 0).trimmed();
-            if (!name.isEmpty())
-                names.append(name);
+        m_systemPackages = StoreLogic::systemPackages(process->readAllStandardOutput());
+        m_updates = int(m_systemPackages.size());
+        if (m_systemPackages.isEmpty() || !available()) {
+            emit updatesChecked();
+            return;
         }
-        m_updateNames = names;
-        m_updates = int(names.size());
-        emit updatesChecked();
+        QProcess *sizes = start(this, m_pacman,
+            {u"-Sup"_s, u"--dbpath"_s, databases, u"--print-format"_s, u"%n %s"_s});
+        connect(sizes, &QProcess::finished, this, [this, sizes] {
+            QHash<QString, qint64> found;
+            for (const QByteArray &line : sizes->readAllStandardOutput().split('\n')) {
+                const QStringList parts = QString::fromUtf8(line).simplified().split(u' ');
+                if (parts.size() == 2)
+                    found.insert(parts.first(), parts.last().toLongLong());
+            }
+            for (StoreLogic::SystemPackage &package : m_systemPackages)
+                package.size = found.value(package.name);
+            emit updatesChecked();
+        });
     });
 }
 

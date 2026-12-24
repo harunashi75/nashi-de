@@ -4,7 +4,9 @@
 #include "pacmanbackend.h"
 #include "store.h"
 #include "storeservice.h"
+#include "systemupdater.h"
 #include "translations.h"
+#include "updatenotice.h"
 
 #include <QCommandLineParser>
 #include <QDBusConnection>
@@ -15,6 +17,7 @@
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
 #include <QQuickWindow>
+#include <QSettings>
 #include <QTimer>
 
 #include <QtQml/qqmlextensionplugin.h>
@@ -58,6 +61,8 @@ int main(int argc, char *argv[])
     AurBackend aur(&pacman);
     Store store(&catalog, &flatpak, &pacman);
     store.setAur(&aur);
+    SystemUpdater updater;
+    store.setUpdater(&updater);
     // Le bureau et Réglages, installés à côté ou dans ce build
     StoreService bus(&store, {
         QCoreApplication::applicationDirPath() + u"/nashi-desktop"_s,
@@ -92,12 +97,48 @@ int main(int argc, char *argv[])
         [&app] { app.exit(EXIT_FAILURE); }, Qt::QueuedConnection);
     engine.loadFromModule("NashiStore", "Main");
 
+    const auto watched = [&engine] {
+        const auto roots = engine.rootObjects();
+        const auto *window = roots.isEmpty() ? nullptr : qobject_cast<QQuickWindow *>(roots.first());
+        return window && window->isVisible() && window->isActive();
+    };
+    // showUpdates : un clic ouvre les mises à jour, même si le Store est
+    // reparti entre-temps (le bureau s'en charge : src/main.cpp)
+    const auto notify = [](const QString &title, const QString &body, bool showUpdates) {
+        QDBusMessage message = QDBusMessage::createMethodCall(u"org.freedesktop.Notifications"_s,
+            u"/org/freedesktop/Notifications"_s, u"org.freedesktop.Notifications"_s, u"Notify"_s);
+        message << QCoreApplication::translate("main", "Store") << uint(0) << u"org.nashi.Store"_s << title
+                << body.toHtmlEscaped()
+                << (showUpdates ? QStringList {u"default"_s, QCoreApplication::translate("main", "voir")} : QStringList())
+                << QVariantMap{{u"desktop-entry"_s, u"org.nashi.Store"_s}} << -1;
+        QDBusConnection::sessionBus().asyncCall(message);
+    };
+
+    // La vérification du jour : une phrase, au plus une fois par semaine
+    QObject::connect(&bus, &StoreService::updatesChecked, &app, [&] {
+        QSettings settings(u"Nashi"_s, u"NashiStore"_s);
+        const QDateTime now = QDateTime::currentDateTimeUtc();
+        if (watched() || !UpdateNotice::due(store.totalUpdates(), settings.value("updates/told").toDateTime(), now))
+            return;
+        settings.setValue("updates/told", now);
+        notify(UpdateNotice::text(store.totalUpdates(), store.kernelUpdate()), {}, true);
+    });
+    QObject::connect(&store, &Store::systemDone, &app, [&](bool ok) {
+        if (watched())
+            return;
+        const QVariantMap outcome = store.outcome();
+        const QString restart = outcome.value(u"restart"_s).toString();
+        notify(!ok ? QCoreApplication::translate("main", "La mise à jour attend une réponse.")
+                : restart == "reboot"_L1 ? QCoreApplication::translate("main", "C’est à jour. Redémarre quand tu veux.")
+                : restart == "session"_L1 ? QCoreApplication::translate("main", "C’est à jour. Reconnecte-toi quand tu veux.")
+                : QCoreApplication::translate("main", "C’est à jour."),
+            outcome.value(u"error"_s).toString(), true);
+    });
+
     // La fin d'une opération lancée depuis la ligne : une notification, si
     // la fenêtre n'est pas sous les yeux
     QObject::connect(&store, &Store::done, &app, [&](const QString &appId, const QString &verb, bool ok, const QString &error) {
-        const auto roots = engine.rootObjects();
-        const auto *window = roots.isEmpty() ? nullptr : qobject_cast<QQuickWindow *>(roots.first());
-        if (window && window->isVisible() && window->isActive())
+        if (watched())
             return;
         const QVariantMap details = store.details(appId);
         const QString name = details.value(u"name"_s, appId).toString();
@@ -106,12 +147,7 @@ int main(int argc, char *argv[])
             : verb == "install"_L1 ? QCoreApplication::translate("main", "%1 est là").arg(name)
             : verb == "update"_L1 ? QCoreApplication::translate("main", "%1 est à jour").arg(name)
             : QCoreApplication::translate("main", "%1 est retiré").arg(name);
-        QDBusMessage notify = QDBusMessage::createMethodCall(u"org.freedesktop.Notifications"_s,
-            u"/org/freedesktop/Notifications"_s, u"org.freedesktop.Notifications"_s, u"Notify"_s);
-        notify << QCoreApplication::translate("main", "Store") << uint(0) << u"org.nashi.Store"_s << title
-               << (ok ? QString() : error.toHtmlEscaped()) << QStringList()
-               << QVariantMap{{u"desktop-entry"_s, u"org.nashi.Store"_s}} << -1;
-        QDBusConnection::sessionBus().asyncCall(notify);
+        notify(title, ok ? QString() : error, false);
     });
 
     // Sans fenêtre et sans rien en cours, le Store s'en va
@@ -123,7 +159,7 @@ int main(int argc, char *argv[])
         const auto *window = roots.isEmpty() ? nullptr : qobject_cast<QQuickWindow *>(roots.first());
         // exit() et non quit() : quit() demande d'abord aux fenêtres de se
         // fermer, et celle-ci refuse (elle se cache)
-        if ((!window || !window->isVisible()) && !store.busy())
+        if ((!window || !window->isVisible()) && !store.busy() && !store.checking())
             QCoreApplication::exit(0);
     });
     idle.start();

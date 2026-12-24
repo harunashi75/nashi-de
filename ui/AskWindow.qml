@@ -35,6 +35,8 @@ Window {
     function say(text, warm) {
         if (!text)
             return
+        // La notification laisse la place, et reste dans la liste
+        note = null
         reply = text
         replyWarm = warm === true
         replyTimer.restart()
@@ -42,7 +44,34 @@ Window {
     Timer {
         id: replyTimer
         interval: 6000 * ThemeManager.displayTime
-        onTriggered: askWindow.reply = ""
+        onTriggered: {
+            askWindow.reply = ""
+            askWindow.note = askWindow.waitingNote
+            askWindow.waitingNote = null
+        }
+    }
+
+    // Une notification qui arrive : écrite au-dessus de la ligne, ou des
+    // points quand elle est cachée. Elle ne coupe jamais une réponse
+    property var note: null
+    property var waitingNote: null
+    function notify(notification) {
+        if (reply !== "")
+            waitingNote = notification
+        else
+            note = notification
+    }
+    Connections {
+        target: NotificationManager
+        // Lue ou retirée ailleurs
+        function onNotificationsChanged() {
+            const waits = item => item !== null
+                && NotificationManager.notifications.some(n => n.id === item.id && !n.read)
+            if (askWindow.note !== null && !waits(askWindow.note))
+                askWindow.note = null
+            if (askWindow.waitingNote !== null && !waits(askWindow.waitingNote))
+                askWindow.waitingNote = null
+        }
     }
 
     signal leaveRequested()
@@ -101,7 +130,7 @@ Window {
         if (wanted) {
             revealTimer.stop()
             revealed = true
-        } else if (hover.hovered === revealed) {
+        } else if ((hover.hovered && !noteLine.hovered) === revealed) {
             revealTimer.stop()
         } else {
             revealTimer.restart()
@@ -115,7 +144,7 @@ Window {
         id: revealTimer
 
         interval: askWindow.revealed ? 400 : 120
-        onTriggered: askWindow.revealed = askWindow.wanted || hover.hovered
+        onTriggered: askWindow.revealed = askWindow.wanted || (hover.hovered && !noteLine.hovered)
     }
 
     // Le haut de l'écran reste au bord (EdgeWindow)
@@ -124,6 +153,7 @@ Window {
 
     function open(text) {
         reply = ""
+        note = null
         asking = true
         askBar.prepare(text)
         TaskManager.focusAsk(screenName)
@@ -210,9 +240,13 @@ Window {
     readonly property rect dotsRect: dots.visible
         ? Qt.rect(Math.floor(dots.x), Math.floor(dots.y), Math.ceil(dots.width), Math.ceil(dots.height))
         : Qt.rect(0, 0, 0, 0)
+    readonly property rect noteRect: noteLine.open && noteLine.visible
+        ? Qt.rect(Math.floor(noteBack.x), Math.floor(noteBack.y), Math.ceil(noteBack.width), Math.ceil(noteBack.height))
+        : Qt.rect(0, 0, 0, 0)
     function updateMask() {
-        WindowMask.setInputRect(askWindow, inputRect, dotsRect)
+        WindowMask.setInputRect(askWindow, inputRect, dotsRect, noteRect)
     }
+    onNoteRectChanged: updateMask()
     onInputRectChanged: updateMask()
     onDotsRectChanged: updateMask()
     Component.onCompleted: {
@@ -354,6 +388,32 @@ Window {
         text: shown
         color: Calme.ink
         font { family: Calme.font; pixelSize: Theme.scaled(14) }
+    }
+
+    // Une notification, au même endroit que la réponse
+    Rectangle {
+        id: noteBack
+        anchors { fill: noteLine; margins: -9; leftMargin: -14; rightMargin: -14 }
+        radius: 10
+        color: Calme.paper
+        border { width: 1; color: Calme.track }
+        visible: noteLine.visible
+        opacity: noteLine.opacity
+    }
+    NoteLine {
+        id: noteLine
+
+        anchors {
+            horizontalCenter: parent.horizontalCenter
+            bottom: parent.bottom
+            bottomMargin: askWindow.dotsStrip + 18 + askWindow.liftShown
+                + askWindow.reveal * (askWindow.bottomOffset + askBar.barItem.height - askWindow.dotsStrip)
+        }
+        width: askBar.barItem.width - 28
+        note: askBar.panelShown || dotName.wanted !== "" ? null : askWindow.note
+        onHoveredChanged: askWindow.updateReveal()
+        onActed: key => NotificationManager.invokeAction(askWindow.note.id, key)
+        onLater: askWindow.note = null
     }
 
     // La réponse : une ligne au-dessus du trait, qui s'efface seule. Sur une

@@ -327,7 +327,7 @@ double PacmanProgress::fraction() const
 bool PacmanProgress::read(const QString &line)
 {
     static const QRegularExpression counted(u"^\\(\\s*(\\d+)/(\\d+)\\)\\s+(installing|upgrading|reinstalling|downgrading|removing)\\b"_s);
-    static const QRegularExpression packages(u"^Packages \\((\\d+)\\)"_s);
+    static const QRegularExpression packages(u"^Packages? \\((\\d+)\\)"_s);
     const QString text = line.trimmed();
     if (text.startsWith("error:"_L1)) {
         error = text.mid(6).trimmed();
@@ -344,12 +344,138 @@ bool PacmanProgress::read(const QString &line)
         downloaded = total;
         return true;
     }
-    if (text.startsWith("downloading "_L1) && text.endsWith("..."_L1)) {
+    // « downloading vlc... » ou, depuis pacman 6, « vlc-3.0-1-x86_64 downloading... »
+    if ((text.startsWith("downloading "_L1) && text.endsWith("..."_L1)) || text.endsWith(" downloading..."_L1)) {
         if (total == 0 || downloaded < total)
             ++downloaded;
         return true;
     }
     return false;
+}
+
+bool UpdateProgress::read(const QString &line)
+{
+    static const QRegularExpression packages(u"^Packages? \\((\\d+)\\)"_s);
+    static const QRegularExpression size(u"^Total Download Size:\\s+(.+)$"_s);
+    static const QRegularExpression counted(u"^\\(\\s*(\\d+)/(\\d+)\\)\\s+(installing|upgrading|reinstalling|downgrading)\\s+(\\S+?)(\\.\\.\\.)?$"_s);
+    static const QRegularExpression clash(u"^:: (\\S+) and (\\S+) are in conflict"_s);
+    static const QRegularExpression version(u"-[^-]*\\d[^-]*-[\\d.]+$"_s);
+    const QString text = line.trimmed();
+    if (text.startsWith(":nashi: "_L1)) {
+        const QString what = text.mid(8);
+        if (what == "download"_L1)
+            phase = Download;
+        else if (what == "install"_L1)
+            phase = Install;
+        else if (what == "stopped"_L1)
+            phase = Stopped;
+        else if (what.startsWith("done "_L1)) {
+            phase = Done;
+            exitCode = QStringView(what).mid(5).toInt();
+        }
+        // Chaque étape recompte ses paquets, et ses erreurs sont les siennes
+        if (what == "install"_L1 || what == "system"_L1) {
+            started.clear();
+            error.clear();
+            finishing = false;
+        }
+        return true;
+    }
+    if (text.startsWith("error:"_L1)) {
+        error = text.mid(6).trimmed();
+        return true;
+    }
+    if (const auto match = clash.match(text); match.hasMatch()) {
+        conflict = {match.captured(1).remove(version), match.captured(2).remove(version)};
+        return true;
+    }
+    if (const auto match = packages.match(text); match.hasMatch()) {
+        total = match.captured(1).toInt();
+        return true;
+    }
+    if (const auto match = size.match(text); match.hasMatch()) {
+        if (phase == Download)
+            downloadSize = pacmanSize(match.captured(1));
+        return true;
+    }
+    if (const auto match = counted.match(text); match.hasMatch()) {
+        started.append(match.captured(4));
+        total = std::max(total, match.captured(2).toInt());
+        return true;
+    }
+    if (text.startsWith(":: Running post-transaction hooks"_L1)) {
+        finishing = true;
+        return true;
+    }
+    // Avant de connaître les paquets, pacman télécharge ses bases
+    if (phase == Download && total > 0 && downloaded < total && text.endsWith(" downloading..."_L1)) {
+        ++downloaded;
+        return true;
+    }
+    return false;
+}
+
+bool UpdateProgress::finished(const QString &package) const
+{
+    const qsizetype at = started.indexOf(package);
+    return at >= 0 && (finishing || at + 1 < started.size());
+}
+
+QString updateFailure(const UpdateProgress &progress)
+{
+    const QString &error = progress.error;
+    if (progress.conflict.size() == 2)
+        return tr("« %1 » et « %2 » ne peuvent pas vivre ensemble. Je ne choisis pas à ta place.")
+            .arg(progress.conflict.first(), progress.conflict.last());
+    if (error.contains("unable to lock database"_L1))
+        return tr("Une autre installation est en cours. Réessaie quand elle sera finie.");
+    if (error.contains("not enough free disk space"_L1))
+        return tr("Il n’y a plus assez de place sur le disque.");
+    if (error.contains("conflicting files"_L1))
+        return tr("Un paquet veut écrire un fichier qui existe déjà.");
+    if (error.contains("failed to synchronize"_L1) || error.contains("failed retrieving"_L1)
+        || error.contains("failed to retrieve"_L1) || error.contains("download library"_L1))
+        return tr("Le téléchargement a échoué. Vérifie le réseau, puis réessaie.");
+    if (error.contains("invalid or corrupted"_L1) || error.contains("signature"_L1) || error.contains("keyring"_L1))
+        return tr("La signature d’un paquet n’a pas pu être vérifiée.");
+    if (error.contains("could not satisfy dependencies"_L1))
+        return tr("Un paquet installé empêche la mise à jour d’un autre.");
+    return error.isEmpty() ? tr("pacman s’est arrêté sans réussir.") : tr("pacman a refusé : %1").arg(error);
+}
+
+QList<SystemPackage> systemPackages(const QByteArray &checkupdates)
+{
+    QList<SystemPackage> result;
+    for (const QByteArray &line : checkupdates.split('\n')) {
+        const QStringList parts = QString::fromUtf8(line).simplified().split(u' ');
+        if (parts.size() >= 4 && parts.at(2) == "->"_L1)
+            result.append({parts.at(0), parts.at(1), parts.at(3)});
+    }
+    return result;
+}
+
+QString packageGroup(const QString &package)
+{
+    static const QStringList kernels = {u"linux"_s, u"linux-lts"_s, u"linux-zen"_s, u"linux-hardened"_s, u"linux-rt"_s};
+    if (package.startsWith("nashi-"_L1))
+        return u"nashi"_s;
+    return kernels.contains(package) ? u"kernel"_s : u"other"_s;
+}
+
+QString restartAfter(const QStringList &packages)
+{
+    static const QStringList reboot = {u"glibc"_s, u"systemd"_s, u"dbus"_s, u"dbus-broker"_s, u"linux-firmware"_s};
+    static const QStringList session = {
+        u"kwin"_s, u"mesa"_s, u"qt6-base"_s, u"qt6-declarative"_s, u"qt6-wayland"_s, u"wayland"_s,
+        u"pipewire"_s, u"wireplumber"_s, u"layer-shell-qt"_s,
+    };
+    bool relogin = false;
+    for (const QString &package : packages) {
+        if (packageGroup(package) == "kernel"_L1 || reboot.contains(package))
+            return u"reboot"_s;
+        relogin = relogin || packageGroup(package) == "nashi"_L1 || session.contains(package);
+    }
+    return relogin ? u"session"_s : QString();
 }
 
 QString pacmanFailure(int exitCode, const QString &error)

@@ -14,7 +14,9 @@ add_library(nashi-store-core STATIC
     pacmanbackend.h pacmanbackend.cpp
     recipe.h recipe.cpp
     store.h store.cpp
-    storeaur.cpp storelists.cpp storesources.h
+    storeaur.cpp storelists.cpp storesystem.cpp storesources.h
+    systemupdater.h systemupdater.cpp
+    updatenotice.h updatenotice.cpp
 )
 target_include_directories(nashi-store-core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} PRIVATE ${PROJECT_SOURCE_DIR}/src)
 target_link_libraries(nashi-store-core PUBLIC
@@ -23,6 +25,7 @@ target_link_libraries(nashi-store-core PUBLIC
 )
 target_compile_definitions(nashi-store-core PRIVATE
     NASHI_STORE_PACMAN="${CMAKE_INSTALL_FULL_LIBEXECDIR}/nashi-store-pacman"
+    NASHI_STORE_UPDATE="${CMAKE_INSTALL_FULL_LIBEXECDIR}/nashi-store-update"
 )
 set_target_properties(nashi-store-core PROPERTIES AUTOMOC ON)
 
@@ -30,8 +33,11 @@ set_target_properties(nashi-store-core PROPERTIES AUTOMOC ON)
 add_executable(nashi-store-pacman pacman-main.cpp)
 target_link_libraries(nashi-store-pacman PRIVATE nashi-store-logic)
 
+# Mettre tout le système à jour, en root (pkexec), dans un service à part
+add_executable(nashi-store-update update-main.cpp)
+
 configure_file(org.nashi.store.policy.in org.nashi.store.policy @ONLY)
-install(TARGETS nashi-store-pacman RUNTIME DESTINATION ${CMAKE_INSTALL_LIBEXECDIR})
+install(TARGETS nashi-store-pacman nashi-store-update RUNTIME DESTINATION ${CMAKE_INSTALL_LIBEXECDIR})
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.nashi.store.policy"
     DESTINATION ${CMAKE_INSTALL_DATADIR}/polkit-1/actions)
 
@@ -48,6 +54,8 @@ qt_add_qml_module(nashi-store
         qml/ListHeader.qml
         qml/AppSheet.qml
         qml/RecipeReview.qml
+        qml/StoreWord.qml
+        qml/UpdatesHeader.qml
 )
 
 qt_add_resources(nashi-store "nashi_store_icon"

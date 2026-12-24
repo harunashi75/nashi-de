@@ -66,6 +66,48 @@ struct PacmanProgress {
     // Lit une ligne de pacman ; vrai si quelque chose a changé
     bool read(const QString &line);
 };
+
+// La mise à jour du système : la sortie de nashi-store-update (ses lignes
+// « :nashi: » et celles de pacman)
+struct UpdateProgress {
+    enum Phase { Waiting, Download, Install, Stopped, Done };
+    Phase phase = Waiting;
+    // Le nombre de paquets, connu une fois les dépendances résolues ; 0 sinon
+    int total = 0;
+    int downloaded = 0;
+    qint64 downloadSize = 0;
+    // Les paquets commencés, dans l'ordre : le dernier est en cours
+    QStringList started;
+    // Les paquets sont là, pacman finit (noyau, caches…)
+    bool finishing = false;
+    int exitCode = 0;
+    // La dernière ligne « error: »
+    QString error;
+    // Deux paquets qui ne peuvent pas vivre ensemble
+    QStringList conflict;
+
+    // Lit une ligne ; vrai si quelque chose a changé
+    bool read(const QString &line);
+    // Ce paquet est installé
+    bool finished(const QString &package) const;
+};
+QString updateFailure(const UpdateProgress &progress);
+
+// Un paquet à mettre à jour (une ligne de checkupdates)
+struct SystemPackage {
+    QString name;
+    QString from;
+    QString to;
+    // Ce qu'il reste à télécharger ; 0 : inconnu, ou déjà là
+    qint64 size = 0;
+};
+QList<SystemPackage> systemPackages(const QByteArray &checkupdates);
+// Le groupe d'un paquet : « nashi », « kernel » ou « other »
+QString packageGroup(const QString &package);
+// Ce qu'il faut après la mise à jour de ces paquets : « reboot », « session »
+// ou rien
+QString restartAfter(const QStringList &packages);
+
 // Le message à montrer pour un échec de pacman (ou de pkexec)
 QString pacmanFailure(int exitCode, const QString &error);
 

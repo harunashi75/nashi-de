@@ -178,22 +178,22 @@
 <context>
     <name>ListHeader</name>
     <message>
-        <location filename="../qml/ListHeader.qml" line="74"/>
+        <location filename="../qml/ListHeader.qml" line="75"/>
         <source>À essayer · </source>
         <translation>Try · </translation>
     </message>
     <message>
-        <location filename="../qml/ListHeader.qml" line="96"/>
+        <location filename="../qml/ListHeader.qml" line="97"/>
         <source>, %1.</source>
         <translation>, %1.</translation>
     </message>
     <message>
-        <location filename="../qml/ListHeader.qml" line="105"/>
+        <location filename="../qml/ListHeader.qml" line="106"/>
         <source>les ensembles</source>
         <translation>sets</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/ListHeader.qml" line="116"/>
+        <location filename="../qml/ListHeader.qml" line="117"/>
         <source>%n à installer</source>
         <translation>
             <numerusform>%n to install</numerusform>
@@ -201,61 +201,38 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/ListHeader.qml" line="116"/>
+        <location filename="../qml/ListHeader.qml" line="117"/>
         <source>tout est là</source>
         <translation>all here</translation>
     </message>
     <message>
-        <location filename="../qml/ListHeader.qml" line="119"/>
+        <location filename="../qml/ListHeader.qml" line="120"/>
         <source>installe l’ensemble</source>
         <translation>install the set</translation>
     </message>
     <message>
-        <location filename="../qml/ListHeader.qml" line="119"/>
         <location filename="../qml/ListHeader.qml" line="120"/>
+        <location filename="../qml/ListHeader.qml" line="121"/>
         <source>voir</source>
         <translation>see</translation>
     </message>
     <message>
-        <location filename="../qml/ListHeader.qml" line="133"/>
+        <location filename="../qml/ListHeader.qml" line="134"/>
         <source>tous les logiciels</source>
         <translation>all software</translation>
     </message>
     <message>
-        <location filename="../qml/ListHeader.qml" line="137"/>
+        <location filename="../qml/ListHeader.qml" line="138"/>
         <source>l’ensemble %1</source>
         <translation>the %1 set</translation>
     </message>
-    <message numerus="yes">
-        <location filename="../qml/ListHeader.qml" line="147"/>
-        <source>%n logiciel(s) · </source>
-        <translation>
-            <numerusform>%n app · </numerusform>
-            <numerusform>%n apps · </numerusform>
-        </translation>
-    </message>
     <message>
-        <location filename="../qml/ListHeader.qml" line="153"/>
-        <source>tout mettre à jour</source>
-        <translation>update everything</translation>
-    </message>
-    <message>
-        <location filename="../qml/ListHeader.qml" line="171"/>
-        <source>je regarde…</source>
-        <translation>checking…</translation>
-    </message>
-    <message>
-        <location filename="../qml/ListHeader.qml" line="171"/>
-        <source>tout est à jour</source>
-        <translation>everything is up to date</translation>
-    </message>
-    <message>
-        <location filename="../qml/ListHeader.qml" line="172"/>
+        <location filename="../qml/ListHeader.qml" line="154"/>
         <source>rien d’installé ici</source>
         <translation>nothing installed here</translation>
     </message>
     <message>
-        <location filename="../qml/ListHeader.qml" line="173"/>
+        <location filename="../qml/ListHeader.qml" line="155"/>
         <source>rien pour « %1 » · essaie « navigateur », « dessin », « jeux »</source>
         <translation>nothing for “%1” · try “browser”, “drawing”, “games”</translation>
     </message>
@@ -320,13 +297,12 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="115"/>
-        <location filename="../qml/Main.qml" line="414"/>
         <source>mets à jour</source>
         <translation>update</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="116"/>
-        <location filename="../qml/Main.qml" line="469"/>
+        <location filename="../qml/Main.qml" line="455"/>
         <source>ouvre</source>
         <translation>open</translation>
     </message>
@@ -412,45 +388,22 @@
         <translation>Loading the catalog…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="405"/>
-        <source>le système</source>
-        <translation>the system</translation>
+        <location filename="../qml/Main.qml" line="379"/>
+        <source>Impossible de lancer la mise à jour.</source>
+        <translation>The update couldn’t start.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="410"/>
-        <source>Nashi OS</source>
-        <translation>Nashi OS</translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../qml/Main.qml" line="411"/>
-        <source>%n paquet(s) d’Arch</source>
-        <translation>
-            <numerusform>%n Arch package</numerusform>
-            <numerusform>%n Arch packages</numerusform>
-        </translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="412"/>
-        <source>à jour</source>
-        <translation>up to date</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="413"/>
-        <source>dans un terminal</source>
-        <translation>in a terminal</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="420"/>
+        <location filename="../qml/Main.qml" line="406"/>
         <source>et bien d’autres · tape un nom pour les trouver</source>
         <translation>and many more · type a name to find them</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="490"/>
+        <location filename="../qml/Main.qml" line="476"/>
         <source>Échap revient</source>
         <translation>Esc goes back</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="491"/>
+        <location filename="../qml/Main.qml" line="477"/>
         <source>Flathub si l’éditeur est vérifié · sinon Arch officiel · l’AUR signalé</source>
         <translation>Flathub if the publisher is verified · otherwise Official Arch · the AUR flagged</translation>
     </message>
@@ -458,22 +411,22 @@
 <context>
     <name>PacmanBackend</name>
     <message>
-        <location filename="../pacmanbackend.cpp" line="166"/>
+        <location filename="../pacmanbackend.cpp" line="192"/>
         <source>Arrêté.</source>
         <translation>Stopped.</translation>
     </message>
     <message>
-        <location filename="../pacmanbackend.cpp" line="180"/>
+        <location filename="../pacmanbackend.cpp" line="206"/>
         <source>Nom de paquet refusé : %1</source>
         <translation>Package name refused: %1</translation>
     </message>
     <message>
-        <location filename="../pacmanbackend.cpp" line="186"/>
+        <location filename="../pacmanbackend.cpp" line="212"/>
         <source>pkexec manque : impossible d’installer depuis Arch.</source>
         <translation>pkexec is missing: can’t install from Arch.</translation>
     </message>
     <message>
-        <location filename="../pacmanbackend.cpp" line="229"/>
+        <location filename="../pacmanbackend.cpp" line="255"/>
         <source>Impossible de lancer pkexec.</source>
         <translation>Couldn’t start pkexec.</translation>
     </message>
@@ -586,6 +539,34 @@
         <location filename="../storeaur.cpp" line="328"/>
         <source>La recette n’a pas pu être lue.</source>
         <translation>The recipe couldn’t be read.</translation>
+    </message>
+    <message>
+        <location filename="../storesystem.cpp" line="126"/>
+        <source>Noyau Linux</source>
+        <translation>Linux kernel</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../storesystem.cpp" line="126"/>
+        <source>%n autre(s) paquet(s)</source>
+        <translation>
+            <numerusform>%n other package</numerusform>
+            <numerusform>%n other packages</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../storesystem.cpp" line="127"/>
+        <source>d’Arch</source>
+        <translation>from Arch</translation>
+    </message>
+    <message>
+        <location filename="../storesystem.cpp" line="128"/>
+        <source>à jour</source>
+        <translation>up to date</translation>
+    </message>
+    <message>
+        <location filename="../storesystem.cpp" line="128"/>
+        <source>installation</source>
+        <translation>installing</translation>
     </message>
 </context>
 <context>
@@ -877,92 +858,121 @@
         <translation>can leave it</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="359"/>
+        <location filename="../storelogic.cpp" line="428"/>
+        <source>« %1 » et « %2 » ne peuvent pas vivre ensemble. Je ne choisis pas à ta place.</source>
+        <translation>“%1” and “%2” can’t live together. I won’t choose for you.</translation>
+    </message>
+    <message>
+        <location filename="../storelogic.cpp" line="435"/>
+        <source>Un paquet veut écrire un fichier qui existe déjà.</source>
+        <translation>A package wants to write a file that already exists.</translation>
+    </message>
+    <message>
+        <location filename="../storelogic.cpp" line="438"/>
+        <source>Le téléchargement a échoué. Vérifie le réseau, puis réessaie.</source>
+        <translation>The download failed. Check the network, then try again.</translation>
+    </message>
+    <message>
+        <location filename="../storelogic.cpp" line="440"/>
+        <source>La signature d’un paquet n’a pas pu être vérifiée.</source>
+        <translation>A package’s signature couldn’t be verified.</translation>
+    </message>
+    <message>
+        <location filename="../storelogic.cpp" line="442"/>
+        <source>Un paquet installé empêche la mise à jour d’un autre.</source>
+        <translation>An installed package prevents another one from updating.</translation>
+    </message>
+    <message>
+        <location filename="../storelogic.cpp" line="485"/>
         <source>Il faut ton mot de passe pour installer depuis Arch.</source>
         <translation>Your password is needed to install from Arch.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="361"/>
+        <location filename="../storelogic.cpp" line="431"/>
+        <location filename="../storelogic.cpp" line="487"/>
         <source>Une autre installation est en cours. Réessaie quand elle sera finie.</source>
         <translation>Another installation is running. Try again when it’s done.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="363"/>
+        <location filename="../storelogic.cpp" line="489"/>
         <source>Ce paquet n’est plus dans les dépôts d’Arch. Mets d’abord le système à jour.</source>
         <translation>This package is no longer in the Arch repositories. Update the system first.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="365"/>
+        <location filename="../storelogic.cpp" line="491"/>
         <source>Le téléchargement a échoué. Mets d’abord le système à jour, ou vérifie le réseau.</source>
         <translation>The download failed. Update the system first, or check the network.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="367"/>
+        <location filename="../storelogic.cpp" line="493"/>
         <source>D’autres logiciels en ont besoin : il reste installé.</source>
         <translation>Other software needs it: it stays installed.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="369"/>
+        <location filename="../storelogic.cpp" line="495"/>
         <source>Il entre en conflit avec un paquet déjà installé.</source>
         <translation>It conflicts with a package already installed.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="371"/>
+        <location filename="../storelogic.cpp" line="433"/>
+        <location filename="../storelogic.cpp" line="497"/>
         <source>Il n’y a plus assez de place sur le disque.</source>
         <translation>There isn’t enough space left on the disk.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="373"/>
+        <location filename="../storelogic.cpp" line="443"/>
+        <location filename="../storelogic.cpp" line="499"/>
         <source>pacman a refusé : %1</source>
         <translation>pacman refused: %1</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="374"/>
+        <location filename="../storelogic.cpp" line="443"/>
+        <location filename="../storelogic.cpp" line="500"/>
         <source>pacman s’est arrêté sans réussir.</source>
         <translation>pacman stopped without succeeding.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="542"/>
+        <location filename="../storelogic.cpp" line="668"/>
         <source>L’AUR a répondu quelque chose d’illisible.</source>
         <translation>The AUR answered something unreadable.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="705"/>
+        <location filename="../storelogic.cpp" line="831"/>
         <source>La signature de ses sources vient d’une clé inconnue : la recette demande de l’importer d’abord (gpg --recv-keys).</source>
         <translation>Its sources are signed with an unknown key: the recipe asks to import it first (gpg --recv-keys).</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="707"/>
+        <location filename="../storelogic.cpp" line="833"/>
         <source>Ses sources ne correspondent pas à la recette : la construction est arrêtée.</source>
         <translation>Its sources don’t match the recipe: the build is stopped.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="709"/>
+        <location filename="../storelogic.cpp" line="835"/>
         <source>Il manque des dépendances pour le construire.</source>
         <translation>Some dependencies are missing to build it.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="711"/>
+        <location filename="../storelogic.cpp" line="837"/>
         <source>Le téléchargement de ses sources a échoué. Vérifie le réseau.</source>
         <translation>Downloading its sources failed. Check the network.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="713"/>
+        <location filename="../storelogic.cpp" line="839"/>
         <source>La construction a échoué : la recette ne marche pas en ce moment.</source>
         <translation>The build failed: the recipe doesn’t work right now.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="715"/>
+        <location filename="../storelogic.cpp" line="841"/>
         <source>L’empaquetage a échoué : la recette ne marche pas en ce moment.</source>
         <translation>Packaging failed: the recipe doesn’t work right now.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="717"/>
+        <location filename="../storelogic.cpp" line="843"/>
         <source>makepkg manque : il faut le paquet pacman et base-devel.</source>
         <translation>makepkg is missing: it needs the pacman package and base-devel.</translation>
     </message>
     <message>
-        <location filename="../storelogic.cpp" line="718"/>
+        <location filename="../storelogic.cpp" line="844"/>
         <source>makepkg s’est arrêté sans réussir.</source>
         <translation>makepkg stopped without succeeding.</translation>
     </message>
@@ -991,60 +1001,302 @@
     </message>
 </context>
 <context>
+    <name>SystemUpdater</name>
+    <message>
+        <location filename="../systemupdater.cpp" line="55"/>
+        <source>La mise à jour n’a pas pu démarrer. Une autre est peut-être en cours.</source>
+        <translation>The update couldn’t start. Another one may be running.</translation>
+    </message>
+    <message>
+        <location filename="../systemupdater.cpp" line="62"/>
+        <source>Impossible de lancer pkexec.</source>
+        <translation>Couldn’t start pkexec.</translation>
+    </message>
+    <message>
+        <location filename="../systemupdater.cpp" line="148"/>
+        <source>La mise à jour s’est arrêtée avant la fin. Relance-la : elle reprendra où elle en était.</source>
+        <translation>The update stopped before the end. Start it again: it will pick up where it was.</translation>
+    </message>
+</context>
+<context>
+    <name>UpdateNotice</name>
+    <message numerus="yes">
+        <location filename="../updatenotice.cpp" line="15"/>
+        <source>%n mise(s) à jour disponible(s), dont le noyau</source>
+        <translation>
+            <numerusform>%n update available, including the kernel</numerusform>
+            <numerusform>%n updates available, including the kernel</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../updatenotice.cpp" line="16"/>
+        <source>%n mise(s) à jour disponible(s)</source>
+        <translation>
+            <numerusform>%n update available</numerusform>
+            <numerusform>%n updates available</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>UpdatesHeader</name>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="37"/>
+        <source>Le système attend une réponse.</source>
+        <translation>The system needs an answer.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="37"/>
+        <source>La mise à jour n’est pas allée au bout.</source>
+        <translation>The update didn’t finish.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="38"/>
+        <source>C’est à jour. Redémarre quand tu veux.</source>
+        <translation>Up to date. Restart whenever you like.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="39"/>
+        <source>C’est à jour. Reconnecte-toi quand tu veux.</source>
+        <translation>Up to date. Log in again whenever you like.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="40"/>
+        <source>C’est à jour.</source>
+        <translation>Up to date.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="41"/>
+        <source>Les dépôts n’ont pas répondu.</source>
+        <translation>The repositories didn’t answer.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="42"/>
+        <source>Tout est à jour.</source>
+        <translation>Everything is up to date.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="55"/>
+        <source>Rien n’a été installé.</source>
+        <translation>Nothing was installed.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="56"/>
+        <source>Le nouveau noyau servira au prochain démarrage. D’ici là, un appareil jamais branché pourrait ne pas être reconnu.</source>
+        <translation>The new kernel starts with the next boot. Until then, a device never plugged in before may not be recognised.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="57"/>
+        <source>Des parties profondes du système ont changé : elles serviront au prochain démarrage.</source>
+        <translation>Core parts of the system changed: they take effect at the next boot.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="58"/>
+        <source>Le bureau a changé : sa nouvelle version arrive à la prochaine connexion.</source>
+        <translation>The desktop changed: its new version comes with your next login.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/UpdatesHeader.qml" line="59"/>
+        <source>%n paquet(s) du système mis à jour.</source>
+        <translation>
+            <numerusform>%n system package updated.</numerusform>
+            <numerusform>%n system packages updated.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="71"/>
+        <source>redémarrer</source>
+        <translation>restart</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="71"/>
+        <source>fermer la session</source>
+        <translation>log out</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="78"/>
+        <source>répondre dans le terminal</source>
+        <translation>answer in the terminal</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="84"/>
+        <source>d’accord</source>
+        <translation>okay</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="84"/>
+        <source>plus tard</source>
+        <translation>later</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="90"/>
+        <source>regarder maintenant</source>
+        <translation>check now</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="107"/>
+        <source>Ton mot de passe est demandé.</source>
+        <translation>Your password is needed.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="110"/>
+        <source>J’arrête…</source>
+        <translation>Stopping…</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="112"/>
+        <source>Je prépare…</source>
+        <translation>Getting ready…</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="113"/>
+        <source>Téléchargement</source>
+        <translation>Downloading</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="113"/>
+        <location filename="../qml/UpdatesHeader.qml" line="119"/>
+        <source>%1 sur %2</source>
+        <translation>%1 of %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="117"/>
+        <source>Dernières étapes. N’éteins pas l’ordinateur.</source>
+        <translation>Final steps. Don’t turn off the computer.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="120"/>
+        <source>tu peux fermer le Store, ça continue. N’éteins pas l’ordinateur.</source>
+        <translation>you can close the Store, it goes on. Don’t turn off the computer.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="122"/>
+        <source>Les logiciels se mettent à jour.</source>
+        <translation>Your apps are updating.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="124"/>
+        <source>Je regarde…</source>
+        <translation>Checking…</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/UpdatesHeader.qml" line="125"/>
+        <source>%n mise(s) à jour</source>
+        <translation>
+            <numerusform>%n update</numerusform>
+            <numerusform>%n updates</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="134"/>
+        <source>arrêter</source>
+        <translation>stop</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="139"/>
+        <source>tout mettre à jour</source>
+        <translation>update everything</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="166"/>
+        <source>le système</source>
+        <translation>the system</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="181"/>
+        <source>cacher</source>
+        <translation>hide</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="181"/>
+        <source>voir</source>
+        <translation>view</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesHeader.qml" line="200"/>
+        <source>les logiciels</source>
+        <translation>the apps</translation>
+    </message>
+</context>
+<context>
     <name>main</name>
     <message>
-        <location filename="../main.cpp" line="38"/>
-        <location filename="../main.cpp" line="111"/>
+        <location filename="../main.cpp" line="41"/>
+        <location filename="../main.cpp" line="110"/>
         <source>Store</source>
         <translation>Store</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="41"/>
+        <location filename="../main.cpp" line="44"/>
         <source>Les logiciels de Flathub et d’Arch</source>
         <translation>Software from Flathub and Arch</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="43"/>
+        <location filename="../main.cpp" line="46"/>
         <source>Attendre la ligne, sans fenêtre.</source>
         <translation>Wait for the line, without a window.</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="44"/>
+        <location filename="../main.cpp" line="47"/>
         <source>Ouvrir les mises à jour.</source>
         <translation>Open the updates.</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="45"/>
+        <location filename="../main.cpp" line="48"/>
         <source>Ouvrir les logiciels installés.</source>
         <translation>Open the installed software.</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="46"/>
+        <location filename="../main.cpp" line="49"/>
         <source>Le logiciel à montrer (son identifiant AppStream).</source>
         <translation>The software to show (its AppStream id).</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="104"/>
+        <location filename="../main.cpp" line="112"/>
+        <source>voir</source>
+        <translation>view</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="131"/>
+        <source>La mise à jour attend une réponse.</source>
+        <translation>The update needs an answer.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="132"/>
+        <source>C’est à jour. Redémarre quand tu veux.</source>
+        <translation>Up to date. Restart whenever you like.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="133"/>
+        <source>C’est à jour. Reconnecte-toi quand tu veux.</source>
+        <translation>Up to date. Log in again whenever you like.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="134"/>
+        <source>C’est à jour.</source>
+        <translation>Up to date.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="145"/>
         <source>%1 attend ta lecture</source>
         <translation>%1 is waiting for you to read</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="105"/>
+        <location filename="../main.cpp" line="146"/>
         <source>%1 : ça n’a pas marché</source>
         <translation>%1: that didn’t work</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="106"/>
+        <location filename="../main.cpp" line="147"/>
         <source>%1 est là</source>
         <translation>%1 is here</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="107"/>
+        <location filename="../main.cpp" line="148"/>
         <source>%1 est à jour</source>
         <translation>%1 is up to date</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="108"/>
+        <location filename="../main.cpp" line="149"/>
         <source>%1 est retiré</source>
         <translation>%1 is removed</translation>
     </message>

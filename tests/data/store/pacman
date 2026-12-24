@@ -16,6 +16,11 @@ case "$1" in
 -Qm)
     [ -f "$d/foreign" ] && cat "$d/foreign"
     ;;
+-Sup)
+    # La taille de ce qui reste à télécharger
+    echo "linux 142000000"
+    echo "nashi-de-git 96000000"
+    ;;
 -T)
     shift
     [ "$1" = "--" ] && shift

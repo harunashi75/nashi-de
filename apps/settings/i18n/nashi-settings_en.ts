@@ -14,62 +14,62 @@
         <translation>Version, system information</translation>
     </message>
     <message>
-        <location filename="../system/AboutPage.qml" line="35"/>
+        <location filename="../system/AboutPage.qml" line="34"/>
         <source>Version %1 · KWin + Qt %2</source>
         <translation>Version %1 · KWin + Qt %2</translation>
     </message>
     <message>
-        <location filename="../system/AboutPage.qml" line="44"/>
+        <location filename="../system/AboutPage.qml" line="43"/>
         <source>Cet ordinateur</source>
         <translation>This computer</translation>
     </message>
     <message>
-        <location filename="../system/AboutPage.qml" line="54"/>
+        <location filename="../system/AboutPage.qml" line="53"/>
         <source>Système</source>
         <translation>System</translation>
     </message>
     <message>
-        <location filename="../system/AboutPage.qml" line="55"/>
+        <location filename="../system/AboutPage.qml" line="54"/>
         <source>Noyau</source>
         <translation>Kernel</translation>
     </message>
     <message>
-        <location filename="../system/AboutPage.qml" line="56"/>
+        <location filename="../system/AboutPage.qml" line="55"/>
         <source>Nom de la machine</source>
         <translation>Hostname</translation>
     </message>
     <message>
-        <location filename="../system/AboutPage.qml" line="57"/>
+        <location filename="../system/AboutPage.qml" line="56"/>
         <source>Utilisateur</source>
         <translation>User</translation>
     </message>
     <message>
-        <location filename="../system/AboutPage.qml" line="58"/>
+        <location filename="../system/AboutPage.qml" line="57"/>
         <source>Processeur</source>
         <translation>Processor</translation>
     </message>
     <message>
-        <location filename="../system/AboutPage.qml" line="59"/>
+        <location filename="../system/AboutPage.qml" line="58"/>
         <source>Mémoire</source>
         <translation>Memory</translation>
     </message>
     <message>
-        <location filename="../system/AboutPage.qml" line="109"/>
+        <location filename="../system/AboutPage.qml" line="108"/>
         <source>Premiers pas</source>
         <translation>Getting started</translation>
     </message>
     <message>
-        <location filename="../system/AboutPage.qml" line="113"/>
+        <location filename="../system/AboutPage.qml" line="112"/>
         <source>Assistant d’accueil</source>
         <translation>Welcome assistant</translation>
     </message>
     <message>
-        <location filename="../system/AboutPage.qml" line="114"/>
+        <location filename="../system/AboutPage.qml" line="113"/>
         <source>Apparence, fond d’écran, clavier et raccourcis utiles.</source>
         <translation>Appearance, wallpaper, keyboard and useful shortcuts.</translation>
     </message>
     <message>
-        <location filename="../system/AboutPage.qml" line="117"/>
+        <location filename="../system/AboutPage.qml" line="116"/>
         <source>Ouvrir</source>
         <translation>Open</translation>
     </message>
@@ -698,8 +698,7 @@
 <context>
     <name>AppUpdates</name>
     <message>
-        <location filename="../system/appupdates.cpp" line="74"/>
-        <location filename="../system/appupdates.cpp" line="92"/>
+        <location filename="../system/appupdates.cpp" line="45"/>
         <source>Le Store n’a pas répondu.</source>
         <translation>The Store didn’t answer.</translation>
     </message>
@@ -4463,122 +4462,35 @@ Sent by Nashi Settings</translation>
     </message>
 </context>
 <context>
-    <name>UpdateSettings</name>
-    <message>
-        <location filename="../system/updatesettings.cpp" line="56"/>
-        <source>La recherche de mises à jour a expiré.</source>
-        <translation>The update check timed out.</translation>
-    </message>
-    <message>
-        <location filename="../system/updatesettings.cpp" line="64"/>
-        <source>Le service de mises à jour s’est arrêté.</source>
-        <translation>The update service stopped.</translation>
-    </message>
-    <message>
-        <location filename="../system/updatesettings.cpp" line="115"/>
-        <source>Impossible de consulter les mises à jour des dépôts.</source>
-        <translation>Couldn&apos;t check the repositories for updates.</translation>
-    </message>
-    <message>
-        <location filename="../system/updatesettings.cpp" line="127"/>
-        <source>Le format des mises à jour des dépôts est inconnu.</source>
-        <translation>The repositories&apos; update format is unknown.</translation>
-    </message>
-    <message>
-        <location filename="../system/updatesettings.cpp" line="140"/>
-        <source>Le service PackageKit est indisponible.</source>
-        <translation>The PackageKit service is unavailable.</translation>
-    </message>
-    <message>
-        <location filename="../system/updatesettings.cpp" line="153"/>
-        <source>Impossible d’ouvrir le programme de mise à jour dans le terminal.</source>
-        <translation>Couldn&apos;t open the updater in the terminal.</translation>
-    </message>
-    <message>
-        <location filename="../system/updatesettings.cpp" line="187"/>
-        <source>Impossible de démarrer une opération PackageKit.</source>
-        <translation>Couldn&apos;t start a PackageKit operation.</translation>
-    </message>
-    <message>
-        <location filename="../system/updatesettings.cpp" line="213"/>
-        <source>PackageKit n’a pas pu exécuter l’opération.</source>
-        <translation>PackageKit couldn&apos;t run the operation.</translation>
-    </message>
-    <message>
-        <location filename="../system/updatesettings.cpp" line="290"/>
-        <source>L’opération de mise à jour a échoué.</source>
-        <translation>The update operation failed.</translation>
-    </message>
-    <message>
-        <location filename="../system/updatesettings.cpp" line="298"/>
-        <source>Installation terminée. Redémarrez l’ordinateur.</source>
-        <translation>Installation finished. Restart the computer.</translation>
-    </message>
-    <message>
-        <location filename="../system/updatesettings.cpp" line="299"/>
-        <source>Installation terminée. Rouvrez votre session.</source>
-        <translation>Installation finished. Log out and back in.</translation>
-    </message>
-    <message>
-        <location filename="../system/updatesettings.cpp" line="300"/>
-        <source>Installation terminée.</source>
-        <translation>Installation finished.</translation>
-    </message>
-</context>
-<context>
     <name>UpdatesPage</name>
     <message>
-        <location filename="../system/UpdatesPage.qml" line="37"/>
-        <source>Installer les mises à jour ?</source>
-        <translation>Install the updates?</translation>
-    </message>
-    <message>
-        <location filename="../system/UpdatesPage.qml" line="43"/>
-        <source>Le programme de mise à jour de la distribution s’ouvrira dans un terminal.</source>
-        <translation>The distribution&apos;s updater will open in a terminal.</translation>
-    </message>
-    <message>
-        <location filename="../system/UpdatesPage.qml" line="44"/>
-        <source>PackageKit installera les mises à jour disponibles depuis les dépôts configurés.</source>
-        <translation>PackageKit will install the available updates from the configured repositories.</translation>
-    </message>
-    <message>
-        <location filename="../system/UpdatesPage.qml" line="51"/>
+        <location filename="../system/UpdatesPage.qml" line="22"/>
+        <location filename="../system/UpdatesPage.qml" line="31"/>
         <source>Mises à jour</source>
         <translation>Updates</translation>
     </message>
     <message>
-        <location filename="../system/UpdatesPage.qml" line="52"/>
-        <source>Le système et les logiciels</source>
-        <translation>The system and apps</translation>
-    </message>
-    <message>
-        <location filename="../system/UpdatesPage.qml" line="58"/>
-        <source>Installation en cours…</source>
-        <translation>Installing…</translation>
-    </message>
-    <message>
-        <location filename="../system/UpdatesPage.qml" line="59"/>
+        <location filename="../system/UpdatesPage.qml" line="30"/>
         <source>Recherche en cours…</source>
         <translation>Checking…</translation>
     </message>
     <message>
-        <location filename="../system/UpdatesPage.qml" line="60"/>
-        <source>Service de mises à jour indisponible</source>
-        <translation>Update service unavailable</translation>
+        <location filename="../system/UpdatesPage.qml" line="23"/>
+        <source>Le système et les logiciels, au même endroit : le Store</source>
+        <translation>The system and your apps, in one place: the Store</translation>
     </message>
     <message>
-        <location filename="../system/UpdatesPage.qml" line="61"/>
-        <source>Mises à jour système</source>
-        <translation>System updates</translation>
+        <location filename="../system/UpdatesPage.qml" line="29"/>
+        <source>Le Store n’est pas installé</source>
+        <translation>The Store isn’t installed</translation>
     </message>
     <message>
-        <location filename="../system/UpdatesPage.qml" line="62"/>
-        <source>Système à jour</source>
-        <translation>System up to date</translation>
+        <location filename="../system/UpdatesPage.qml" line="32"/>
+        <source>Tout est à jour</source>
+        <translation>Everything is up to date</translation>
     </message>
     <message numerus="yes">
-        <location filename="../system/UpdatesPage.qml" line="63"/>
+        <location filename="../system/UpdatesPage.qml" line="33"/>
         <source>%n mise(s) à jour disponible(s)</source>
         <translation>
             <numerusform>%n update available</numerusform>
@@ -4586,77 +4498,19 @@ Sent by Nashi Settings</translation>
         </translation>
     </message>
     <message>
-        <location filename="../system/UpdatesPage.qml" line="68"/>
+        <location filename="../system/UpdatesPage.qml" line="34"/>
+        <source>Nashi regarde une fois par jour et te le dit au plus une fois par semaine. Rien ne s’installe sans toi.</source>
+        <translation>Nashi checks once a day and tells you at most once a week. Nothing installs without you.</translation>
+    </message>
+    <message>
+        <location filename="../system/UpdatesPage.qml" line="40"/>
         <source>Rechercher</source>
         <translation>Search</translation>
     </message>
     <message>
-        <location filename="../system/UpdatesPage.qml" line="80"/>
-        <source>Installer les mises à jour</source>
-        <translation>Install updates</translation>
-    </message>
-    <message>
-        <location filename="../system/UpdatesPage.qml" line="83"/>
-        <source>Ouvrir le programme</source>
-        <translation>Open the updater</translation>
-    </message>
-    <message>
-        <location filename="../system/UpdatesPage.qml" line="83"/>
-        <source>Installer</source>
-        <translation>Install</translation>
-    </message>
-    <message>
-        <location filename="../system/UpdatesPage.qml" line="103"/>
-        <source> · Mise à jour bloquée</source>
-        <translation> · Update held back</translation>
-    </message>
-    <message>
-        <location filename="../system/UpdatesPage.qml" line="113"/>
-        <source>Mise à jour des logiciels en cours…</source>
-        <translation>Updating apps…</translation>
-    </message>
-    <message>
-        <location filename="../system/UpdatesPage.qml" line="114"/>
-        <source>Recherche des logiciels…</source>
-        <translation>Checking apps…</translation>
-    </message>
-    <message>
-        <location filename="../system/UpdatesPage.qml" line="115"/>
-        <source>Logiciels</source>
-        <translation>Apps</translation>
-    </message>
-    <message>
-        <location filename="../system/UpdatesPage.qml" line="116"/>
-        <source>Logiciels à jour</source>
-        <translation>Apps up to date</translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../system/UpdatesPage.qml" line="117"/>
-        <source>%n logiciel(s) à mettre à jour</source>
-        <translation>
-            <numerusform>%n app to update</numerusform>
-            <numerusform>%n apps to update</numerusform>
-        </translation>
-    </message>
-    <message>
-        <location filename="../system/UpdatesPage.qml" line="118"/>
-        <source>Flathub et l’AUR, par le Store</source>
-        <translation>Flathub and the AUR, through the Store</translation>
-    </message>
-    <message>
-        <location filename="../system/UpdatesPage.qml" line="124"/>
+        <location filename="../system/UpdatesPage.qml" line="45"/>
         <source>Ouvrir le Store</source>
         <translation>Open the Store</translation>
-    </message>
-    <message>
-        <location filename="../system/UpdatesPage.qml" line="129"/>
-        <source>Mettre à jour</source>
-        <translation>Update</translation>
-    </message>
-    <message>
-        <location filename="../system/UpdatesPage.qml" line="144"/>
-        <source>%1 · en cours</source>
-        <translation>%1 · in progress</translation>
     </message>
 </context>
 <context>

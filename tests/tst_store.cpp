@@ -3,6 +3,8 @@
 #include "pacmanbackend.h"
 #include "store.h"
 #include "storelogic.h"
+#include "systemupdater.h"
+#include "updatenotice.h"
 #include "storesources.h"
 
 #include <QDir>
@@ -50,6 +52,13 @@ private slots:
     void storeWithAur();
     void lineDiffs();
     void changedRecipeIsRead();
+    void updateOutput();
+    void updateConflict();
+    void updateGroups();
+    void updateNotices();
+    void systemUpdates();
+    void systemUpdateStops();
+    void systemUpdateFails();
 
 private:
     // Un faux AUR : les paquets qu'il connaît, et ceux qui en fournissent d'autres
@@ -806,6 +815,207 @@ void StoreTest::changedRecipeIsRead()
     const Recipe recipe = Recipe::read(dir.filePath(u"recipe/old-tool"_s));
     QCOMPARE(recipe.files.value(u"link"_s).text, u"-> /dev/zero"_s);
     QCOMPARE(RecipeBook(dir.filePath(u"recipes"_s)).load(u"old-tool"_s).files.size(), 1);
+}
+
+// La sortie de nashi-store-update et de pacman 7
+void StoreTest::updateOutput()
+{
+    using Progress = StoreLogic::UpdateProgress;
+    Progress progress;
+    QVERIFY(progress.read(u":nashi: download"_s));
+    // Les bases ne comptent pas comme des paquets
+    QVERIFY(!progress.read(u" core downloading..."_s));
+    QVERIFY(progress.read(u"Package (3)       Old Version  New Version  Net Change  Download Size"_s));
+    QVERIFY(progress.read(u"Total Download Size:   10.00 MiB"_s));
+    QVERIFY(progress.read(u" linux-7.3.11-1-x86_64 downloading..."_s));
+    QCOMPARE(progress.phase, Progress::Download);
+    QCOMPARE(progress.total, 3);
+    QCOMPARE(progress.downloaded, 1);
+    QCOMPARE(progress.downloadSize, 10 * 1024 * 1024);
+
+    progress.read(u"error: une erreur du téléchargement"_s);
+    progress.read(u":nashi: install"_s);
+    progress.read(u"(1/1) upgrading archlinux-keyring..."_s);
+    progress.read(u":nashi: system"_s);
+    QVERIFY(progress.error.isEmpty());
+    QVERIFY(progress.started.isEmpty());
+    progress.read(u"(1/3) upgrading linux..."_s);
+    QVERIFY(!progress.finished(u"linux"_s));
+    progress.read(u"(2/3) installing libnew..."_s);
+    QVERIFY(progress.finished(u"linux"_s));
+    progress.read(u"(3/3) upgrading vlc..."_s);
+    // Les étapes d'après ne sont pas des paquets
+    progress.read(u":: Running post-transaction hooks..."_s);
+    QVERIFY(!progress.read(u"(1/9) Updating linux initcpios..."_s));
+    QCOMPARE(progress.started, (QStringList { u"linux"_s, u"libnew"_s, u"vlc"_s }));
+    QVERIFY(progress.finishing);
+    QVERIFY(progress.finished(u"vlc"_s));
+    progress.read(u":nashi: done 0"_s);
+    QCOMPARE(progress.phase, Progress::Done);
+    QCOMPARE(progress.exitCode, 0);
+}
+
+void StoreTest::updateConflict()
+{
+    StoreLogic::UpdateProgress progress;
+    progress.read(u":: pipewire-jack-1:1.4.8-1 and jack2-1.9.22-2 are in conflict (jack). Remove jack2? [y/N]"_s);
+    progress.read(u"error: unresolvable package conflicts detected"_s);
+    progress.read(u"error: failed to prepare transaction (conflicting dependencies)"_s);
+    progress.read(u":nashi: done 1"_s);
+    QCOMPARE(progress.conflict, (QStringList { u"pipewire-jack"_s, u"jack2"_s }));
+    QVERIFY(StoreLogic::updateFailure(progress).contains(u"jack2"_s));
+    QCOMPARE(progress.exitCode, 1);
+
+    StoreLogic::UpdateProgress network;
+    network.read(u"error: failed to synchronize all databases (failed to retrieve some files)"_s);
+    QVERIFY(StoreLogic::updateFailure(network).contains(u"réseau"_s));
+}
+
+void StoreTest::updateGroups()
+{
+    const auto packages = StoreLogic::systemPackages("linux 7.3.9-1 -> 7.3.11-1\nvlc 3.0-1 -> 3.1-1\n\nbizarre\n");
+    QCOMPARE(packages.size(), 2);
+    QCOMPARE(packages.first().name, u"linux"_s);
+    QCOMPARE(packages.first().to, u"7.3.11-1"_s);
+    QCOMPARE(StoreLogic::packageGroup(u"nashi-de-git"_s), u"nashi"_s);
+    QCOMPARE(StoreLogic::packageGroup(u"linux-zen"_s), u"kernel"_s);
+    QCOMPARE(StoreLogic::packageGroup(u"linux-firmware"_s), u"other"_s);
+    QCOMPARE(StoreLogic::restartAfter({u"vlc"_s}), QString());
+    QCOMPARE(StoreLogic::restartAfter({u"vlc"_s, u"kwin"_s}), u"session"_s);
+    QCOMPARE(StoreLogic::restartAfter({u"nashi-de-git"_s, u"linux"_s}), u"reboot"_s);
+}
+
+void StoreTest::updateNotices()
+{
+    const QDateTime now = QDateTime::currentDateTimeUtc();
+    QVERIFY(!UpdateNotice::due(0, {}, now));
+    QVERIFY(UpdateNotice::due(12, {}, now));
+    QVERIFY(!UpdateNotice::due(12, now.addDays(-6), now));
+    QVERIFY(UpdateNotice::due(12, now.addDays(-7), now));
+    QVERIFY(UpdateNotice::due(12, now.addDays(2), now));
+}
+
+// Un système entier, avec de faux programmes
+struct FakeUpdate {
+    QTemporaryDir dir;
+    StoreCatalog catalog;
+    PacmanBackend pacman;
+    SystemUpdater updater;
+    Store store {&catalog, nullptr, &pacman};
+
+    void write(const QString &name, const QByteArray &text)
+    {
+        QFile file(dir.filePath(name));
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        file.write(text);
+    }
+
+    explicit FakeUpdate(const QByteArray &scenario)
+    {
+        qputenv("STORE_FAKE_DIR", dir.path().toUtf8());
+        write(u"installed"_s, "vlc\nlinux\n");
+        write(u"updates"_s, "linux 7.3.9-1 -> 7.3.11-1\nnashi-de-git 0.3.14-1 -> 0.4.0-1\nvlc 3.0-1 -> 3.1-1\n");
+        write(u"scenario"_s, scenario);
+        const QString program = QStringLiteral(NASHI_STORE_FAKE "/update");
+        pacman.setPrograms(QStringLiteral(NASHI_STORE_FAKE "/pacman"), {QStringLiteral(NASHI_STORE_FAKE "/helper")},
+                           QStringLiteral(NASHI_STORE_FAKE "/checkupdates"));
+        updater.setPrograms({{program, u"start"_s}, {program, u"active"_s}, dir.filePath(u"log-update"_s), dir.filePath(u"stop"_s)});
+        store.setUpdater(&updater);
+        pacman.refresh();
+        store.checkUpdates();
+    }
+};
+
+void StoreTest::systemUpdates()
+{
+    FakeUpdate fake(":nashi: download\nPackages (3) linux nashi-de-git vlc\n linux downloading...\n"
+                    ":nashi: install\n:nashi: system\nPackages (3) linux nashi-de-git vlc\n"
+                    "(1/3) upgrading linux...\n(2/3) upgrading nashi-de-git...\nWAITGO\n(3/3) upgrading vlc...\n"
+                    ":: Running post-transaction hooks...\n:nashi: done 0\n");
+    QTRY_COMPARE(fake.store.systemUpdates(), 3);
+    QTRY_VERIFY(!fake.store.checking());
+    QVERIFY(fake.store.updatesKnown());
+    QVERIFY(fake.store.kernelUpdate());
+    QCOMPARE(fake.store.totalUpdates(), 3);
+    const QVariantList rows = fake.store.systemRows();
+    QCOMPARE(rows.size(), 3);
+    QCOMPARE(rows.first().toMap().value(u"id"_s), u"nashi"_s);
+    QCOMPARE(rows.first().toMap().value(u"kind"_s), u"0.3.14-1 → 0.4.0-1"_s);
+    QVERIFY(!fake.store.updateSize().isEmpty());
+
+    QSignalSpy done(&fake.store, &Store::systemDone);
+    QVERIFY(fake.store.updateEverything());
+    QVERIFY(fake.store.busy());
+    // Pas deux à la fois
+    QVERIFY(!fake.store.updateSystem());
+    QTRY_COMPARE(fake.store.systemUpdate().value(u"done"_s).toInt(), 2);
+    QCOMPARE(fake.store.systemUpdate().value(u"state"_s), u"install"_s);
+    QCOMPARE(fake.store.systemUpdate().value(u"stoppable"_s).toBool(), false);
+    QCOMPARE(fake.store.systemRows().at(1).toMap().value(u"done"_s).toBool(), true);
+
+    // Le Store est tué et relancé : il retrouve la mise à jour
+    SystemUpdater again;
+    const QString program = QStringLiteral(NASHI_STORE_FAKE "/update");
+    again.setPrograms({{program, u"start"_s}, {program, u"active"_s}, fake.dir.filePath(u"log-update"_s), fake.dir.filePath(u"stop"_s)});
+    again.resume();
+    QTRY_COMPARE(again.progress().started.size(), 2);
+    QSignalSpy resumed(&again, &SystemUpdater::finished);
+
+    fake.write(u"updates"_s, "");
+    fake.write(u"go"_s, "");
+    QVERIFY(done.wait());
+    QVERIFY(done.first().first().toBool());
+    QTRY_COMPARE(resumed.size(), 1);
+    QCOMPARE(fake.store.outcome().value(u"restart"_s), u"reboot"_s);
+    QCOMPARE(fake.store.outcome().value(u"count"_s).toInt(), 3);
+    QTRY_COMPARE(fake.store.totalUpdates(), 0);
+    QVERIFY(!fake.store.busy());
+    fake.store.dismissOutcome();
+    QVERIFY(fake.store.outcome().isEmpty());
+}
+
+void StoreTest::systemUpdateStops()
+{
+    FakeUpdate fake(":nashi: download\nPackages (3) linux nashi-de-git vlc\nWAITSTOP\n");
+    QTRY_COMPARE(fake.store.systemUpdates(), 3);
+    // Le mot de passe refusé : rien à raconter
+    fake.write(u"refused"_s, "126");
+    QVERIFY(fake.store.updateSystem());
+    QTRY_VERIFY(!fake.store.busy());
+    QVERIFY(fake.store.outcome().isEmpty());
+    QFile::remove(fake.dir.filePath(u"refused"_s));
+
+    QSignalSpy finished(&fake.updater, &SystemUpdater::finished);
+    QVERIFY(fake.store.updateSystem());
+    QTRY_VERIFY(fake.updater.stoppable());
+    fake.store.stopSystemUpdate();
+    QVERIFY(!fake.updater.stoppable());
+    QTRY_COMPARE(finished.size(), 1);
+    QVERIFY(finished.first().at(1).toBool());
+    QVERIFY(fake.store.outcome().isEmpty());
+    QVERIFY(!QFile::exists(fake.dir.filePath(u"stop"_s)));
+}
+
+void StoreTest::systemUpdateFails()
+{
+    FakeUpdate fake(":nashi: install\n:nashi: system\n"
+                    ":: libdep-2-1 and vlc-3.0-1 are in conflict\nerror: unresolvable package conflicts detected\n:nashi: done 1\n");
+    QTRY_COMPARE(fake.store.systemUpdates(), 3);
+    QSignalSpy done(&fake.store, &Store::systemDone);
+    QVERIFY(fake.store.updateEverything());
+    QVERIFY(done.wait());
+    QVERIFY(!done.first().first().toBool());
+    QVERIFY(fake.store.outcome().value(u"untouched"_s).toBool());
+    QVERIFY(fake.store.outcome().value(u"error"_s).toString().contains(u"libdep"_s));
+
+    // Le service tué net : on ne l'attend pas pour toujours
+    fake.write(u"scenario"_s, ":nashi: install\n:nashi: system\n(1/3) upgrading linux...\n");
+    done.clear();
+    QTRY_VERIFY(!fake.store.busy());
+    QVERIFY(fake.store.updateSystem());
+    QVERIFY(done.wait(15000));
+    QVERIFY(!fake.store.outcome().value(u"ok"_s).toBool());
+    QVERIFY(!fake.store.outcome().value(u"untouched"_s).toBool());
 }
 
 QTEST_GUILESS_MAIN(StoreTest)

@@ -12,9 +12,8 @@ séances, **L** : un gros chantier. **[D]** : décision à prendre avant de code
 
 Ce sont des constats. Les réponses se décident avant de coder, avec une maquette.
 
-- **A14 [D] · M** L'heure, la batterie, le réseau et les notifications sont invisibles
+- **A14 [D] · M** L'heure, la batterie et le réseau sont invisibles
   pendant qu'on travaille.
-- **A15 [D] · M** Une notification ordinaire ne montre aucun texte.
 - **A17 · S** Taper le nom d'une application ouverte la relance au lieu de ramener sa
   fenêtre.
 - **A18 · S** La ligne ne comprend pas « fenêtres », « mes fenêtres », « raccourcis »,
@@ -27,7 +26,6 @@ Ce sont des constats. Les réponses se décident avant de coder, avec une maquet
 - **A22 [D] · S** Le bouton du kit est un mot sans forme : rien ne dit qu'il se clique.
 - **A23 · S** Alt+Tab ne montre que du texte, alors que Réglages parle de vignettes.
 - **A24 [D] · M** Un deuxième écran n'a ni heure ni ligne.
-- **A25 · M** Mises à jour : rien ne les annonce, et celle du système ouvre un terminal.
 
 ## Code et outils
 

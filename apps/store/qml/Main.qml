@@ -297,8 +297,8 @@ NWindow {
                         { id: "discover", label: qsTr("à découvrir") },
                         { id: "installed", label: window.store.installedCount > 0
                               ? qsTr("installés · %1").arg(window.store.installedCount) : qsTr("installés") },
-                        { id: "updates", label: window.store.updateCount > 0
-                              ? qsTr("mises à jour · %1").arg(window.store.updateCount) : qsTr("mises à jour") },
+                        { id: "updates", label: window.store.totalUpdates > 0
+                              ? qsTr("mises à jour · %1").arg(window.store.totalUpdates) : qsTr("mises à jour") },
                     ]
 
                     delegate: AbstractButton {
@@ -376,6 +376,7 @@ NWindow {
                         }
                         onOpened: id => window.open(id)
                         onSetOpened: set => window.set = set
+                        onUpdateFailed: window.tell(qsTr("Impossible de lancer la mise à jour."), true)
                     }
 
                     delegate: StoreRow {
@@ -399,21 +400,6 @@ NWindow {
                     footer: Column {
                         width: list.width
 
-                        // Le système : Nashi OS, par pacman, dans un terminal
-                        StoreHeading {
-                            visible: window.page === "updates"
-                            text: qsTr("le système")
-                        }
-                        StoreRow {
-                            visible: window.page === "updates"
-                            width: list.width
-                            name: qsTr("Nashi OS")
-                            kind: window.store.systemUpdates > 0 ? qsTr("%n paquet(s) d’Arch", "", window.store.systemUpdates)
-                                : window.store.systemUpdates === 0 ? qsTr("à jour") : ""
-                            info: window.store.systemUpdates > 0 ? qsTr("dans un terminal") : ""
-                            verbs: window.store.systemUpdates > 0 ? [{ label: qsTr("mets à jour"), act: "system" }] : []
-                            onVerb: window.store.updateSystem()
-                        }
                         Text {
                             visible: window.page === "discover" && window.rows.length >= window.listLimit
                             topPadding: 14

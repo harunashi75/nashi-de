@@ -3,9 +3,9 @@
 #include "aurbackend.h"
 #include "flatpakbackend.h"
 #include "pacmanbackend.h"
-#include "services/systemupdate.h"
 #include "storelogic.h"
 #include "storesources.h"
+#include "systemupdater.h"
 
 #include <KIO/ApplicationLauncherJob>
 #include <KService>
@@ -16,18 +16,6 @@
 
 using namespace Qt::StringLiterals;
 using namespace StoreSources;
-
-namespace
-{
-
-QString nashiTerminal()
-{
-    const QString here = QCoreApplication::applicationDirPath();
-    const QString found = QStandardPaths::findExecutable(u"nashi-terminal"_s, {here, here + u"/../terminal"_s});
-    return found.isEmpty() ? QStandardPaths::findExecutable(u"nashi-terminal"_s) : found;
-}
-
-}
 
 Store::Store(StoreCatalog *catalog, FlatpakBackend *flatpak, PacmanBackend *pacman, QObject *parent)
     : QObject(parent)
@@ -110,6 +98,9 @@ void Store::start()
     if (m_flatpak)
         m_flatpak->updateCatalog();
     checkUpdates();
+    // Lancée avant un plantage ou une fermeture : on la reprend
+    if (m_updater)
+        m_updater->resume();
 }
 
 void Store::bump()
@@ -346,9 +337,4 @@ void Store::checkUpdates()
     if (m_aur && m_pacman && !m_pacman->foreign().isEmpty())
         describeAur(m_pacman->foreign().keys());
     bump();
-}
-
-bool Store::updateSystem()
-{
-    return SystemUpdate::start(nashiTerminal());
 }

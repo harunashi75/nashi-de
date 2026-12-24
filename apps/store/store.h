@@ -14,6 +14,7 @@
 class AurBackend;
 class FlatpakBackend;
 class PacmanBackend;
+class SystemUpdater;
 
 // Le Store (design/calme/logiciels.html) : un catalogue, trois sources
 // (Flathub si l'éditeur est vérifié, sinon Arch officiel, l'AUR signalé), et
@@ -35,6 +36,16 @@ class Store : public QObject
     Q_PROPERTY(int systemUpdates READ systemUpdates NOTIFY changed)
     Q_PROPERTY(bool checking READ checking NOTIFY changed)
     Q_PROPERTY(bool flatpak READ flatpak NOTIFY changed)
+    // La mise à jour du système : { state, fraction, done, total, size, stoppable } ;
+    // state : « » (rien), « asking » (mot de passe), « download », « install »,
+    // « finishing »
+    Q_PROPERTY(QVariantMap systemUpdate READ systemUpdate NOTIFY changed)
+    // Comment la dernière s'est finie : { ok, count, restart, error, untouched } ;
+    // vide : rien à dire. restart : « reboot », « session » ou rien
+    Q_PROPERTY(QVariantMap outcome READ outcome NOTIFY changed)
+    // Système et logiciels ensemble, et ce qu'il y a à télécharger
+    Q_PROPERTY(int totalUpdates READ totalUpdates NOTIFY changed)
+    Q_PROPERTY(QString updateSize READ updateSize NOTIFY changed)
     // Une opération est en cours
     Q_PROPERTY(bool busy READ busy NOTIFY changed)
 
@@ -51,8 +62,18 @@ public:
     // Les mises à jour se vérifient (et les versions de l'AUR se lisent)
     bool checking() const { return m_checking > 0 || m_aurDescribing > 0; }
     bool flatpak() const;
-    bool busy() const { return !m_operations.isEmpty(); }
+    bool busy() const;
+    QVariantMap systemUpdate() const;
+    QVariantMap outcome() const { return m_outcome; }
+    int totalUpdates() const;
+    QString updateSize() const;
+    // Le noyau attend sa mise à jour
+    bool kernelUpdate() const;
+    // La dernière vérification a abouti partout
+    bool updatesKnown() const;
 
+    // Qui met le système à jour ; sans lui, seul le terminal reste
+    void setUpdater(SystemUpdater *updater);
     // L'AUR, s'il est là
     void setAur(AurBackend *aur);
     // Charge le catalogue et l'état du système
@@ -104,8 +125,19 @@ public:
     Q_INVOKABLE void cancel(const QString &id);
     Q_INVOKABLE bool launch(const QString &id);
     Q_INVOKABLE void checkUpdates();
-    // La mise à jour du système dans Nashi Terminal, comme dans Réglages
+    // Les rangées du système : { id, name, kind, info, names, busy, progress, done }
+    Q_INVOKABLE QVariantList systemRows() const;
+    // Le système, sans terminal ; faux si c'est impossible ou déjà en cours
     Q_INVOKABLE bool updateSystem();
+    // Le système, puis les logiciels une fois qu'il est à jour
+    Q_INVOKABLE bool updateEverything();
+    // Seulement pendant le téléchargement
+    Q_INVOKABLE void stopSystemUpdate();
+    // Répondre soi-même à pacman, dans Nashi Terminal
+    Q_INVOKABLE bool updateInTerminal();
+    Q_INVOKABLE void dismissOutcome();
+    // « reboot » ou « logout », par Nashi Core
+    Q_INVOKABLE void endSession(const QString &what) const;
 
     QVariantMap row(const StoreApp &app) const;
 
@@ -115,6 +147,8 @@ signals:
     void started(const QString &id, const QString &verb);
     void done(const QString &id, const QString &verb, bool ok, const QString &message);
     void aurSearchDone(const QString &key);
+    // La mise à jour du système est finie (outcome()), sauf si elle a été annulée
+    void systemDone(bool ok);
 
 private:
     struct Operation {
@@ -125,6 +159,7 @@ private:
     };
 
     void bump();
+    void systemFinished(bool ok, bool cancelled, const QString &error);
     QString installedSource(const StoreApp &app) const;
     QString defaultSource(const StoreApp &app) const;
     bool hasUpdate(const StoreApp &app) const;
@@ -145,6 +180,10 @@ private:
     FlatpakBackend *m_flatpak;
     PacmanBackend *m_pacman;
     AurBackend *m_aur = nullptr;
+    SystemUpdater *m_updater = nullptr;
+    QVariantMap m_outcome;
+    // Les logiciels suivent le système
+    bool m_everything = false;
     // Ce qu'on sait des paquets de l'AUR : par id (« aur:nom »)
     QHash<QString, StoreApp> m_aurApps;
     // et ce que l'AUR en dit, par nom de paquet

@@ -27,6 +27,7 @@ class StoreCapabilitiesTest : public QObject
     QList<QVariantMap> m_aur;
     bool m_up = true;
     QStringList m_done;
+    QString m_update = u"started"_s;
     // Le Store prend son temps : chaque réponse attend un tour de boucle
     bool m_slow = false;
 
@@ -99,7 +100,10 @@ class StoreCapabilitiesTest : public QObject
             },
             .installSet = [this](const QString &set, const auto &then) { m_done << u"set "_s + set; answer<int>(then, 2); },
             .systemUpdates = [this](const auto &then) { answer<int>(then, 34); },
-            .updateSystem = [this] { m_done << u"system"_s; return true; },
+            .updateSystem = [this](bool everything, const auto &then) {
+                m_done << (everything ? u"everything"_s : u"system"_s);
+                answer<QString>(then, m_up ? m_update : QString());
+            },
             .show = [this](const QString &page, const QString &id, const QString &query) {
                 m_done << u"show "_s + page + u' ' + id + u' ' + query;
             },
@@ -266,11 +270,22 @@ private slots:
         NashiCore core(nullptr);
         StoreCapabilities store(sources());
         store.registerIn(core);
+        const ActionResult apps = core.run({ u"store.update"_s, u"mes logiciels"_s });
+        QVERIFY(!apps.failed);
+        QVERIFY(apps.message.contains(u"2"_s));
+        QVERIFY(!core.run({ u"store.update"_s, u"le système"_s }).failed);
+        // « mets tout à jour » : le système aussi, et le Store montre où il en est
         const ActionResult all = core.run({ u"store.update"_s, {} });
         QVERIFY(!all.failed);
-        QVERIFY(all.message.contains(u"2"_s));
-        QVERIFY(!core.run({ u"store.update"_s, u"le système"_s }).failed);
-        QCOMPARE(m_done, (QStringList { u"update all"_s, u"system"_s }));
+        QVERIFY(all.opened);
+        QCOMPARE(m_done, (QStringList { u"update all"_s, u"system"_s, u"show updates  "_s, u"everything"_s, u"show updates  "_s }));
+
+        m_done.clear();
+        m_update = u"nothing"_s;
+        QVERIFY(!core.run({ u"store.update"_s, {} }).failed);
+        m_update = u"busy"_s;
+        QVERIFY(core.run({ u"store.update"_s, {} }).failed);
+        QCOMPARE(m_done, (QStringList { u"everything"_s, u"everything"_s }));
     }
 
     void opens()

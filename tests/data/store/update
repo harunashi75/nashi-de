@@ -1,0 +1,32 @@
+#!/bin/sh
+# Un faux nashi-store-update : « start » joue $STORE_FAKE_DIR/scenario dans
+# $STORE_FAKE_DIR/log-update, comme le ferait le service ; « active » dit s'il
+# tourne encore ; code de sortie de « start » : $STORE_FAKE_DIR/refused
+d="$STORE_FAKE_DIR"
+case "$1" in
+active)
+    [ -e "$d/active" ]
+    ;;
+start)
+    [ -e "$d/refused" ] && exit "$(cat "$d/refused")"
+    : > "$d/log-update"
+    touch "$d/active"
+    (
+        while IFS= read -r line; do
+            case "$line" in
+            WAITSTOP)
+                n=0
+                while [ ! -e "$d/stop" ] && [ $n -lt 100 ]; do sleep 0.05; n=$((n + 1)); done
+                echo ":nashi: stopped" >> "$d/log-update"
+                ;;
+            WAITGO)
+                n=0
+                while [ ! -e "$d/go" ] && [ $n -lt 100 ]; do sleep 0.05; n=$((n + 1)); done
+                ;;
+            *) printf '%s\r\n' "$line" >> "$d/log-update" ;;
+            esac
+        done < "$d/scenario"
+        rm -f "$d/active"
+    ) > /dev/null 2>&1 &
+    ;;
+esac

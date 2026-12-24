@@ -305,6 +305,8 @@ qt_add_executable(nashi-desktop
     src/storecapabilities.cpp
     src/storeclient.h
     src/storeclient.cpp
+    src/updatewatch.h
+    src/updatewatch.cpp
     src/torrentclient.h
     src/torrentclient.cpp
 
@@ -373,6 +375,7 @@ qt_add_qml_module(nashi-desktop
         ui/JournalWindow.qml
         ui/AskWindow.qml
         ui/WindowDots.qml
+        ui/NoteLine.qml
         ui/AskBar.qml
         ui/AskRow.qml
         ui/AskLists.qml

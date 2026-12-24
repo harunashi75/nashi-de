@@ -7,8 +7,8 @@
 //   nashi-store-pacman local <fichier>...       construits depuis l'AUR
 //   nashi-store-pacman local-deps <fichier>...  idem, comme dépendances
 //
-// Rien d'autre : pas d'option de pacman, pas de mise à jour du système (elle
-// se fait dans un terminal, où pacman peut poser ses questions). Les noms
+// Rien d'autre : pas d'option de pacman, pas de mise à jour du système (c'est
+// nashi-store-update). Les noms
 // sont vérifiés avant d'appeler pacman. Un fichier construit doit être un
 // paquet, dans ~/.cache/nashi-store/aur de la personne qui a lancé pkexec et
 // à elle : il est copié (par son descripteur ouvert, pour qu'on ne puisse pas

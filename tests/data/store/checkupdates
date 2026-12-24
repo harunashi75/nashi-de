@@ -1,0 +1,4 @@
+#!/bin/sh
+# Un faux checkupdates : $STORE_FAKE_DIR/updates (« nom a -> b »), 2 s'il est vide
+[ -s "$STORE_FAKE_DIR/updates" ] || exit 2
+cat "$STORE_FAKE_DIR/updates"

@@ -57,6 +57,10 @@ signals:
     // closed : la notification a été retirée après l'action
     void actionInvoked(uint id, const QString &key, bool closed);
 
+    // Le même clic, pour ce que le bureau ouvre lui-même : l'application qui
+    // a notifié a pu se fermer
+    void entryActivated(const QString &desktopEntry, const QString &key);
+
     // Retirée faute de place
     void notificationDropped(uint id);
 

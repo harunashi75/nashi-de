@@ -1,13 +1,10 @@
 #include "storeclient.h"
 
-#include "services/systemupdate.h"
-
 #include <QDBusConnection>
 #include <QDBusPendingCallWatcher>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
-#include <QStandardPaths>
 
 using namespace Qt::StringLiterals;
 
@@ -21,6 +18,8 @@ constexpr int Catalog = 30000;
 // Il répond pour l'AUR en 6 s au plus, même sans réseau
 constexpr int Aur = 8000;
 constexpr int Action = 5000;
+// Vérifier les mises à jour passe par le réseau
+constexpr int Updates = 180000;
 
 QDBusMessage method(const QString &name, const QVariantList &arguments)
 {
@@ -63,6 +62,18 @@ void StoreClient::call(const QString &name, const QVariantList &arguments, int t
         call->deleteLater();
         done(call->reply());
     });
+}
+
+void StoreClient::checkUpdates(const std::function<void(bool ok)> &done)
+{
+    call(u"CheckUpdates"_s, {}, Updates, [done](const QDBusMessage &reply) {
+        done(reply.type() == QDBusMessage::ReplyMessage && !reply.arguments().value(0).toString().isEmpty());
+    });
+}
+
+void StoreClient::showUpdates()
+{
+    QDBusConnection::sessionBus().asyncCall(method(u"Show"_s, { u"updates"_s, QString(), QString() }));
 }
 
 StoreCapabilities::Sources StoreClient::sources()
@@ -112,7 +123,11 @@ StoreCapabilities::Sources StoreClient::sources()
                 then(reply.type() == QDBusMessage::ReplyMessage ? reply.arguments().value(0).toInt() : -1);
             }, false);
         },
-        .updateSystem = [] { return SystemUpdate::start(QStandardPaths::findExecutable(u"nashi-terminal"_s)); },
+        .updateSystem = [this](bool everything, const auto &then) {
+            call(everything ? u"UpdateEverything"_s : u"UpdateSystem"_s, {}, Updates, [then](const QDBusMessage &reply) {
+                then(reply.type() == QDBusMessage::ReplyMessage ? reply.arguments().value(0).toString() : QString());
+            });
+        },
         .show = [](const QString &page, const QString &id, const QString &query) {
             QDBusConnection::sessionBus().asyncCall(method(u"Show"_s, { page, id, query }));
         },

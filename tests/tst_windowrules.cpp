@@ -24,7 +24,7 @@ private slots:
         desktops.writeEntry("Id_1", QStringLiteral("aaaa"));
         desktops.writeEntry("Id_2", QStringLiteral("bbbb"));
         desktops.writeEntry("Name_2", QStringLiteral("Travail"));
-        kwin.sync();
+        kwin.syncNow();
     }
 
     void savesEditsAndRemoves()
@@ -57,7 +57,7 @@ private slots:
         // Une clé que Nashi ne gère pas (règle faite dans Plasma) reste en place
         group.writeEntry("opacityactive", 80);
         group.writeEntry("opacityactiverule", 2);
-        file.sync();
+        file.syncNow();
 
         QVariantMap edited = WindowRules().rules().first().toMap();
         QCOMPARE(edited.value(QStringLiteral("above")).toBool(), true);

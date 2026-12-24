@@ -66,14 +66,14 @@ void NightLightSettings::writeKWin(const char *key, const QString &value)
 {
     KConfigGroup group = openConfig(QStringLiteral("kwinrc"))->group(QStringLiteral("NightColor"));
     group.writeEntry(key, value, KConfig::Notify);
-    group.sync();
+    group.syncNow();
 }
 
 void NightLightSettings::writeNightTime(const QString &groupName, const char *key, const QVariant &value)
 {
     KConfigGroup group = openConfig(QStringLiteral("knighttimerc"))->group(groupName);
     group.writeEntry(key, value, KConfig::Notify);
-    group.sync();
+    group.syncNow();
 }
 
 void NightLightSettings::setActive(bool active)

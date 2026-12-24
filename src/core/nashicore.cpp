@@ -538,12 +538,12 @@ QVariantMap NashiCore::runIntents(const QList<Intent> &intents, bool confirmed)
                 if (late.failed)
                     return;
                 if (!late.choices.isEmpty()) {
-                    Pending pending;
-                    pending.choices = late.choices;
-                    pending.choiceKind = late.choiceKind;
+                    Pending latePending;
+                    latePending.choices = late.choices;
+                    latePending.choiceKind = late.choiceKind;
                     // Sans remplacer une question posée entre-temps
                     if (!m_pending.active())
-                        setPending(pending);
+                        setPending(latePending);
                 } else if (!rest.isEmpty()) {
                     runIntents(rest, confirmed);
                 }

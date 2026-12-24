@@ -53,7 +53,7 @@ void InputMethodSettings::setCurrent(const QString &path)
     KConfigGroup group = waylandGroup();
     // Notify : KWin surveille cette clé et change de méthode aussitôt
     group.writePathEntry("InputMethod", path, KConfig::Notify);
-    group.sync();
+    group.syncNow();
     m_current = path;
     emit currentChanged();
 }

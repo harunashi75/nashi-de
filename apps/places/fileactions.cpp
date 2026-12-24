@@ -204,7 +204,7 @@ void FileActions::setAutoMount(bool enabled)
     const auto config = filesConfig();
     KConfigGroup group(config, "Devices");
     group.writeEntry("AutoMount", enabled, KConfig::Persistent | KConfig::Notify);
-    if (group.isEntryImmutable("AutoMount") || !group.sync()) {
+    if (group.isEntryImmutable("AutoMount") || !group.syncNow()) {
         config->markAsClean();
         config->reparseConfiguration();
         emit autoMountChanged();
@@ -389,8 +389,8 @@ void FileActions::manageDevice(const QString &udi, DeviceAction action)
     emit storageBusyChanged();
     if (action == EjectDevice) {
         QList<QVariantMap> mountedVolumes;
-        for (const auto &entry : std::as_const(m_places)) {
-            const auto volume = entry.toMap();
+        for (const auto &known : std::as_const(m_places)) {
+            const auto volume = known.toMap();
             if (volume.value(QStringLiteral("drive")).toString() == drive
                 && volume.value(QStringLiteral("mounted")).toBool())
                 mountedVolumes.append(volume);
@@ -592,7 +592,7 @@ void FileActions::rememberApplication(const QUrl &url, const QString &applicatio
     values.removeAll(application);
     values.prepend(application);
     defaults.writeXdgListEntry(type, values);
-    if (defaults.isEntryImmutable(type) || !config.sync()) {
+    if (defaults.isEntryImmutable(type) || !config.syncNow()) {
         config.markAsClean();
         emit failed(tr("Impossible d’enregistrer l’application par défaut."));
         return;

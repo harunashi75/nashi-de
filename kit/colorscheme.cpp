@@ -52,7 +52,7 @@ bool NashiColorScheme::apply(const QString &schemeFile, const QString &name, KCo
 
     general.writeEntry("ColorScheme", name);
     general.writeEntry("ColorSchemeHash", hash);
-    if (!globals.sync())
+    if (!globals.syncNow())
         return false;
     if (changed)
         *changed = true;

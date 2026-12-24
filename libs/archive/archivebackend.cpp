@@ -120,7 +120,7 @@ bool isUnsafePath(const QString &path)
         return true;
     const auto parts = path.split(u'/');
     return std::any_of(parts.cbegin(), parts.cend(), [](const QString &part) { return part == u".."_s; })
-        || path.contains(u'\\') && path.split(u'\\').contains(u".."_s);
+        || (path.contains(u'\\') && path.split(u'\\').contains(u".."_s));
 }
 
 QList<Format> formats()
@@ -180,7 +180,7 @@ Listing list(const QString &file, const QString &password)
         result.entries.clear();
     } else if (password.isEmpty()) {
         result.needsPassword = std::any_of(result.entries.cbegin(), result.entries.cend(),
-                                           [](const Entry &entry) { return entry.encrypted && !entry.isDir; });
+                                           [](const Entry &listed) { return listed.encrypted && !listed.isDir; });
     }
     return result;
 }

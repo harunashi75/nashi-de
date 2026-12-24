@@ -181,6 +181,10 @@ entry makes "Nashi DE" appear in greetd's list.
 QML with fake desktop objects (`tests/askbar/`). Tests must never touch the real
 session's configuration, shortcuts or notifications.
 
+To look for memory errors, build apart with
+`cmake -S . -B build-asan -DNASHI_SANITIZE=ON` and run the same tests; CI does it
+on every push, with warnings as errors (`-DNASHI_WERROR=ON`).
+
 ## Rules the code follows
 
 - **One implementation per action**, behind a capability.

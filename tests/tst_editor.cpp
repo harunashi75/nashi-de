@@ -112,8 +112,8 @@ private slots:
         QCOMPARE(EditorIO::languageFor(QStringLiteral("Main.qml")), QStringLiteral("QML"));
         QCOMPARE(EditorIO::languageFor(QStringLiteral("README")), QStringLiteral("Texte"));
         QCOMPARE(EditorIO::languageFor(QStringLiteral("PKGBUILD")), QStringLiteral("Shell"));
-        for (const QString &name : { "a.py", "a.rs", "a.sh", "a.json", "a.md", "a.css", "a.html", "a.js" })
-            QVERIFY(EditorIO::languages().contains(EditorIO::languageFor(name)));
+        for (const char *name : { "a.py", "a.rs", "a.sh", "a.json", "a.md", "a.css", "a.html", "a.js" })
+            QVERIFY(EditorIO::languages().contains(EditorIO::languageFor(QString::fromLatin1(name))));
     }
 
     void highlightsAcrossLines()

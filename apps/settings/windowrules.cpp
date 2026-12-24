@@ -178,7 +178,7 @@ QString WindowRules::save(const QVariantMap &rule)
 
     general.writeEntry("rules", ids);
     general.writeEntry("count", ids.size());
-    config->sync();
+    config->syncNow();
     reconfigure();
     load();
     return id;
@@ -194,7 +194,7 @@ void WindowRules::remove(const QString &id)
     config->deleteGroup(id);
     general.writeEntry("rules", ids);
     general.writeEntry("count", ids.size());
-    config->sync();
+    config->syncNow();
     reconfigure();
     load();
 }

@@ -161,7 +161,7 @@ bool AutostartSettings::setEnabled(const QString &id, bool enabled)
     group.writeEntry("Hidden", !enabled);
     if (!hasUser)
         group.writeEntry(DisabledCopyKey, true);
-    if (!file.sync())
+    if (!file.syncNow())
         return fail(tr("Impossible d’enregistrer le réglage."));
 
     reload();
@@ -190,7 +190,7 @@ bool AutostartSettings::addApplication(const QString &id)
     group.deleteEntry("Hidden");
     group.deleteEntry("OnlyShowIn");
     group.deleteEntry("NotShowIn");
-    file.sync();
+    file.syncNow();
 
     reload();
     return true;
@@ -222,7 +222,7 @@ bool AutostartSettings::addScript(const QUrl &script)
     group.writeEntry("Exec", quoteExec(info.absoluteFilePath()));
     group.writeEntry("Icon", u"application-x-shellscript"_s);
     group.writeEntry("Terminal", false);
-    if (!file.sync())
+    if (!file.syncNow())
         return fail(tr("Impossible d’ajouter ce script."));
 
     reload();

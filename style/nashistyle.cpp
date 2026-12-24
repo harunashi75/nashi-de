@@ -647,9 +647,7 @@ void NashiStyle::drawControl(ControlElement element, const QStyleOption *option,
     const QPalette &palette = option->palette;
     switch (element) {
     case CE_PushButtonLabel:
-        if (const auto *button = qstyleoption_cast<const QStyleOptionButton *>(option)) {
-            // Calme : le bouton principal garde l'encre, seul son trait change
-        }
+        // Calme : le bouton principal garde l'encre, seul son trait change
         break;
     case CE_MenuItem:
         if (const auto *item = qstyleoption_cast<const QStyleOptionMenuItem *>(option)) {

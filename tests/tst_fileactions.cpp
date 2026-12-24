@@ -316,6 +316,8 @@ int main(int argc, char **argv)
     QTemporaryDir runtime;
     if (!profile.isValid() || !runtime.isValid())
         return 1;
+    // KIO ne met à la corbeille personnelle que ce qui est sur le disque de HOME
+    qputenv("HOME", QFile::encodeName(profile.path()));
     qputenv("XDG_DATA_HOME", QFile::encodeName(profile.filePath("data")));
     qputenv("XDG_CONFIG_HOME", QFile::encodeName(profile.filePath("config")));
     qputenv("XDG_CACHE_HOME", QFile::encodeName(profile.filePath("cache")));

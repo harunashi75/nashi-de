@@ -147,7 +147,7 @@ void WindowSettings::setOption(const QString &key, const QVariant &value)
             (on ? unload : loadNow).append(QStringLiteral("squash"));
         }
     }
-    config->sync();
+    config->syncNow();
 
     if (m_applyToKWin) {
         for (const QString &effect : std::as_const(unload))

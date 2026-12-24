@@ -210,8 +210,8 @@ public Q_SLOTS:
             g_signal_connect(transaction.get(), "new-operation", G_CALLBACK(+[](FlatpakTransaction *, FlatpakTransactionOperation *,
                                                                               FlatpakTransactionProgress *progress, gpointer self) {
                 flatpak_transaction_progress_set_update_frequency(progress, 300);
-                g_signal_connect(progress, "changed", G_CALLBACK(+[](FlatpakTransactionProgress *p, gpointer self) {
-                    auto *worker = static_cast<FlatpakWorker *>(self);
+                g_signal_connect(progress, "changed", G_CALLBACK(+[](FlatpakTransactionProgress *p, gpointer data) {
+                    auto *worker = static_cast<FlatpakWorker *>(data);
                     const int count = qMax(1, worker->m_count);
                     const double part = flatpak_transaction_progress_get_progress(p) / 100.0;
                     Q_EMIT worker->progress(worker->m_operation, qBound(0.0, (worker->m_done + part) / count, 1.0));

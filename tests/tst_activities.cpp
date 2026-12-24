@@ -437,7 +437,7 @@ private slots:
         QVERIFY(file.open(QIODevice::WriteOnly));
         file.write("{\"current\":\"\",\"activities\":[{\"name\":\"Lecture\",\"created\":\"2026-12-01T10:00:00\","
                    "\"updated\":\"2026-12-01T10:00:00\",\"items\":[{\"kind\":\"web\",\"app\":\"org.nashi.Web\","
-                   "\"title\":\"Qt\",\"url\":\"https:\/\/doc.qt.io\/\"}]}]}");
+                   "\"title\":\"Qt\",\"url\":\"https://doc.qt.io/\"}]}]}");
         file.close();
         Activities activities(path(), sources());
         activities.resume(u"Lecture"_s);

@@ -91,6 +91,8 @@ class FakeAccounts : public QObject, protected QDBusContext
     Q_CLASSINFO("D-Bus Interface", "org.freedesktop.Accounts")
 
 public:
+    ~FakeAccounts() override { qDeleteAll(users); }
+
     QList<FakeUser *> users;
 
     FakeUser *add(qulonglong uid, const QString &name, const QString &real, int type = 0, bool system = false)

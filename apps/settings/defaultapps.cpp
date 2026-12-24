@@ -108,7 +108,7 @@ void DefaultApps::select(const QString &id, const QString &desktopId)
         return;
 
     const auto category = std::find_if(std::begin(::categories), std::end(::categories),
-        [&id](const Category &category) { return category.id == id; });
+        [&id](const Category &known) { return known.id == id; });
     if (category == std::end(::categories))
         return;
 
@@ -131,7 +131,7 @@ void DefaultApps::select(const QString &id, const QString &desktopId)
         values.prepend(desktopId);
         defaults.writeXdgListEntry(type, values);
     }
-    if (!config.sync()) {
+    if (!config.syncNow()) {
         config.markAsClean();
         emit failed(tr("Impossible d’enregistrer l’application par défaut."));
         return;

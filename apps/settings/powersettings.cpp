@@ -300,9 +300,9 @@ void PowerSettings::setActivePerformance(const QString &profile)
         return QDBusConnection::systemBus().asyncCall(message, 3000);
     }();
     auto *watcher = new QDBusPendingCallWatcher(call, this);
-    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *call) {
-        const QDBusPendingReply<> reply = *call;
-        call->deleteLater();
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *done) {
+        const QDBusPendingReply<> reply = *done;
+        done->deleteLater();
         if (reply.isError())
             emit failed(tr("Impossible de changer le mode de puissance."));
         refreshPerformance();
@@ -330,7 +330,7 @@ void PowerSettings::save(const QString &section, const QVariantMap &entries)
         else
             group.revertToDefault(it.key());
     }
-    if (!settings->sync()) {
+    if (!settings->syncNow()) {
         settings->markAsClean();
         refreshPolicy();
         emit failed(tr("Impossible d’enregistrer le profil d’énergie."));

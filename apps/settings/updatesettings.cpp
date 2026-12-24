@@ -205,11 +205,11 @@ void UpdateSettings::startTransaction(Operation operation, const QString &method
 
         auto *start = new QDBusPendingCallWatcher(call(m_transaction, transactionInterface, method, args, 120000), this);
         connect(start, &QDBusPendingCallWatcher::finished, this,
-            [this, serial](QDBusPendingCallWatcher *watcher) {
-            const QDBusPendingReply<> reply = *watcher;
-            watcher->deleteLater();
-            if (serial == m_serial && reply.isError()) {
-                qWarning() << reply.error();
+            [this, serial](QDBusPendingCallWatcher *started) {
+            const QDBusPendingReply<> outcome = *started;
+            started->deleteLater();
+            if (serial == m_serial && outcome.isError()) {
+                qWarning() << outcome.error();
                 fail(tr("PackageKit n’a pas pu exécuter l’opération."));
             }
         });

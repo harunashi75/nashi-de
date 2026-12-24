@@ -461,9 +461,9 @@ int main(int argc, char *argv[])
             const QVariantMap window = entry.toMap();
             if (!window.value(QStringLiteral("active")).toBool())
                 continue;
-            const QString app = window.value(QStringLiteral("desktopFileName")).toString();
+            const QString windowApp = window.value(QStringLiteral("desktopFileName")).toString();
             // La barre et le bureau ne sont pas « ça »
-            if (!app.startsWith(QLatin1String("nashi-desktop")) && app != QLatin1String("org.nashi.desktop"))
+            if (!windowApp.startsWith(QLatin1String("nashi-desktop")) && windowApp != QLatin1String("org.nashi.desktop"))
                 lastActiveWindow = window.value(QStringLiteral("internalId")).toString();
         }
     });

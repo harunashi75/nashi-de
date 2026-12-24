@@ -49,7 +49,8 @@ class TestObjects : public QObject
         const QString path = m_dir.filePath(name);
         QDir().mkpath(QFileInfo(path).absolutePath());
         QFile file(path);
-        file.open(QIODevice::WriteOnly);
+        if (!file.open(QIODevice::WriteOnly))
+            return {};
         file.write("%PDF-1.4\n");
         return path;
     }

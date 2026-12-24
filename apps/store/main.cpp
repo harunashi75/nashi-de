@@ -94,14 +94,14 @@ int main(int argc, char *argv[])
 
     // La fin d'une opération lancée depuis la ligne : une notification, si
     // la fenêtre n'est pas sous les yeux
-    QObject::connect(&store, &Store::done, &app, [&](const QString &id, const QString &verb, bool ok, const QString &error) {
+    QObject::connect(&store, &Store::done, &app, [&](const QString &appId, const QString &verb, bool ok, const QString &error) {
         const auto roots = engine.rootObjects();
         const auto *window = roots.isEmpty() ? nullptr : qobject_cast<QQuickWindow *>(roots.first());
         if (window && window->isVisible() && window->isActive())
             return;
-        const QVariantMap app = store.details(id);
-        const QString name = app.value(u"name"_s, id).toString();
-        const QString title = app.value(u"review"_s).toBool() ? QCoreApplication::translate("main", "%1 attend ta lecture").arg(name)
+        const QVariantMap details = store.details(appId);
+        const QString name = details.value(u"name"_s, appId).toString();
+        const QString title = details.value(u"review"_s).toBool() ? QCoreApplication::translate("main", "%1 attend ta lecture").arg(name)
             : !ok ? QCoreApplication::translate("main", "%1 : ça n’a pas marché").arg(name)
             : verb == "install"_L1 ? QCoreApplication::translate("main", "%1 est là").arg(name)
             : verb == "update"_L1 ? QCoreApplication::translate("main", "%1 est à jour").arg(name)

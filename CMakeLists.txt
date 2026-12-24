@@ -10,6 +10,26 @@ project(nashi-desktop
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# Avertissements du compilateur, toujours. Sans les champs non initialisés :
+# les capacités et les listes de Core en laissent exprès à leur valeur par défaut
+add_compile_options(-Wall -Wextra -Wshadow -Wno-missing-field-initializers)
+
+# Pour la CI : un avertissement arrête la compilation, sauf une dépréciation
+# (une mise à jour de Qt ou de KDE en apporte sans que Nashi ait changé)
+option(NASHI_WERROR "Traiter les avertissements comme des erreurs" OFF)
+if(NASHI_WERROR)
+    add_compile_options(-Werror -Wno-error=deprecated-declarations)
+endif()
+
+# Les tests sous AddressSanitizer et UndefinedBehaviorSanitizer (jamais pour
+# une version installée) : cmake -B build-asan -DNASHI_SANITIZE=ON
+option(NASHI_SANITIZE "Compiler avec ASan et UBSan" OFF)
+if(NASHI_SANITIZE)
+    add_compile_options(-fsanitize=address,undefined -fno-sanitize-recover=undefined
+        -fno-omit-frame-pointer -g1)
+    add_link_options(-fsanitize=address,undefined)
+endif()
+
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
@@ -25,7 +45,8 @@ find_package(Qt6 REQUIRED COMPONENTS
     LinguistTools
 )
 
-find_package(KF6Config REQUIRED)
+# 6.33 : syncNow()
+find_package(KF6Config 6.33 REQUIRED)
 find_package(KF6CoreAddons REQUIRED)
 find_package(KF6CalendarCore REQUIRED)
 find_package(KF6Service REQUIRED)

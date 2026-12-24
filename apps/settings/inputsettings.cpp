@@ -193,7 +193,7 @@ void InputSettings::saveKeyboard(const QString &layout, const QString &variant)
     group.writeEntry("LayoutList", layouts, flags);
     group.writeEntry("VariantList", variants, flags);
     group.writeEntry("DisplayNames", displayNames, flags);
-    if (!group.sync()) {
+    if (!group.syncNow()) {
         config->markAsClean();
         emit failed(tr("Impossible d’enregistrer la disposition du clavier."));
         return;
@@ -235,16 +235,16 @@ void InputSettings::refreshPointers()
             auto *deviceCall = new QDBusPendingCallWatcher(pointerCall(pointerPath + u'/' + id,
                 u"GetAll"_s, {pointerInterface}), this);
             connect(deviceCall, &QDBusPendingCallWatcher::finished, this,
-                [this, snapshot, generation, id](QDBusPendingCallWatcher *call)
+                [this, snapshot, generation, id](QDBusPendingCallWatcher *read)
             {
-                const QDBusPendingReply<QVariantMap> reply = *call;
-                call->deleteLater();
+                const QDBusPendingReply<QVariantMap> properties = *read;
+                read->deleteLater();
                 if (generation != m_pointerRefresh)
                     return;
 
-                if (reply.isValid()) {
+                if (properties.isValid()) {
                     snapshot->available = true;
-                    auto device = pointerState(id, reply.value());
+                    auto device = pointerState(id, properties.value());
                     if (!device.isEmpty())
                         snapshot->devices.append(device);
                 }
@@ -306,11 +306,11 @@ void InputSettings::setPointerProperty(const QString &id, const QString &propert
 
         auto *check = new QDBusPendingCallWatcher(pointerCall(path, u"Get"_s, {pointerInterface, property}), this);
         connect(check, &QDBusPendingCallWatcher::finished, this,
-            [this, setting](QDBusPendingCallWatcher *call)
+            [this, setting](QDBusPendingCallWatcher *checked)
         {
-            const QDBusPendingReply<QDBusVariant> reply = *call;
-            call->deleteLater();
-            if (reply.isError() || reply.value().variant() != setting)
+            const QDBusPendingReply<QDBusVariant> applied = *checked;
+            checked->deleteLater();
+            if (applied.isError() || applied.value().variant() != setting)
                 emit failed(tr("KWin n’a pas confirmé le réglage du pointeur."));
             m_busy = false;
             emit busyChanged();

@@ -70,7 +70,8 @@ jobs:
     timeout-minutes: 60
 
     steps:
-      - name: Dépendances
+      - &deps
+        name: Dépendances
         run: |
           pacman -Syu --noconfirm --needed \
             base-devel git cmake ninja python \
@@ -116,6 +117,35 @@ jobs:
           chmod 700 "$XDG_RUNTIME_DIR"
           ctest --test-dir build --output-on-failure --timeout 120
 
+  # Les mêmes tests sous ASan et UBSan, et aucun avertissement permis. À part,
+  # et sans retenir la publication : une recompilation après une mise à jour de
+  # KWin ne doit pas attendre. Pas de vérification des 3 heures ici.
+  sanitize:
+    needs: check
+    if: needs.check.outputs.rebuild == 'true' && github.event.schedule != '30 */3 * * *'
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    timeout-minutes: 90
+
+    steps:
+      - *deps
+
+      - uses: actions/checkout@v7
+
+      - name: Configuration
+        run: cmake -S . -B build -G Ninja -DNASHI_SANITIZE=ON -DNASHI_WERROR=ON
+
+      - name: Compilation
+        run: cmake --build build
+
+      - name: Tests
+        env:
+          UBSAN_OPTIONS: print_stacktrace=1
+        run: |
+          export QT_QPA_PLATFORM=offscreen XDG_RUNTIME_DIR=$(mktemp -d)
+          chmod 700 "$XDG_RUNTIME_DIR"
+          ctest --test-dir build -j"$(nproc)" --output-on-failure --timeout 240
+
   scripts:
     needs: check
     if: needs.check.outputs.rebuild == 'true'
@@ -127,6 +157,7 @@ jobs:
         run: |
           for file in apps/install/nashi-install-run packaging/build-iso.sh \
                       data/plymouth/nashi-boot-splash tools/i18n/check-catalogs.sh \
+                      tools/measure/measure.sh \
                       packaging/iso/airootfs/usr/local/bin/*; do
             bash -n "$file"
           done

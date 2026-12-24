@@ -115,7 +115,7 @@ void GestureSettings::setEnabled(bool enabled)
         return;
     KSharedConfig::Ptr config = kwinrc();
     config->group(QStringLiteral("Plugins")).writeEntry(PluginKey, enabled, KConfig::Notify);
-    config->sync();
+    config->syncNow();
     m_enabled = enabled;
     emit changed();
     // KWin charge ou retire le script en relisant sa configuration
@@ -128,7 +128,7 @@ void GestureSettings::setAction(const QString &gesture, const QString &action)
         return;
     KSharedConfig::Ptr config = kwinrc();
     config->group(QString::fromLatin1(ScriptGroup)).writeEntry(gesture, action, KConfig::Notify);
-    config->sync();
+    config->syncNow();
     m_actions.insert(gesture, action);
     emit changed();
     // Le script relit l'action à chaque geste : KWin doit juste avoir

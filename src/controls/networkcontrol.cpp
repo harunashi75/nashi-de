@@ -243,17 +243,17 @@ void NetworkControl::refresh()
                         deviceCall;
 
                     if (!deviceReply.isError()) {
-                        const QVariantMap props = deviceReply.value();
+                        const QVariantMap deviceProps = deviceReply.value();
 
                         NetworkLogic::Device &device = state->devices[index];
 
                         device.type =
-                            props.value(QStringLiteral("DeviceType")).toUInt();
+                            deviceProps.value(QStringLiteral("DeviceType")).toUInt();
                         device.state =
-                            props.value(QStringLiteral("State")).toUInt();
+                            deviceProps.value(QStringLiteral("State")).toUInt();
                         device.activeConnection =
                             qdbus_cast<QDBusObjectPath>(
-                                props.value(QStringLiteral("ActiveConnection"))
+                                deviceProps.value(QStringLiteral("ActiveConnection"))
                             ).path();
                     }
 

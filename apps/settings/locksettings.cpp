@@ -78,7 +78,7 @@ void LockSettings::setTimeout(int minutes)
     // Délai gardé tel quel quand le verrouillage est coupé
     if (minutes > 0)
         daemon.writeEntry("Timeout", minutes);
-    file->sync();
+    file->syncNow();
     save();
 }
 
@@ -86,7 +86,7 @@ void LockSettings::setLockOnResume(bool lock)
 {
     const KSharedConfig::Ptr file = config();
     file->group(u"Daemon"_s).writeEntry("LockOnResume", lock);
-    file->sync();
+    file->syncNow();
     save();
 }
 
@@ -97,7 +97,7 @@ void LockSettings::setGrace(int seconds)
     daemon.writeEntry("RequirePassword", seconds >= 0);
     if (seconds >= 0)
         daemon.writeEntry("LockGrace", seconds);
-    file->sync();
+    file->syncNow();
     save();
 }
 
@@ -124,6 +124,6 @@ void LockSettings::setWallpaper(const QString &image)
         greeter.writeEntry("WallpaperPlugin", ImagePlugin);
         general.writeEntry("Image", QUrl::fromLocalFile(path).toString());
     }
-    file->sync();
+    file->syncNow();
     save();
 }

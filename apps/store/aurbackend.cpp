@@ -320,12 +320,12 @@ void AurBackend::classify(const QStringList &dependencies)
                 return plan();
             // Dans les dépôts, ou sinon dans l'AUR
             runProcess(m_pacmanProgram, QStringList{u"-Sp"_s, u"--noconfirm"_s, u"--print-format"_s, u"%n"_s, u"--"_s} + unsatisfied, {},
-                [this, operation, unsatisfied](int, const QString &output) {
+                [this, operation, unsatisfied](int, const QString &missing) {
                     if (!m_running || m_job.operation != operation)
                         return;
                     static const QRegularExpression notFound(u"target not found: (\\S+)"_s);
                     QStringList fromAur;
-                    auto it = notFound.globalMatch(output);
+                    auto it = notFound.globalMatch(missing);
                     while (it.hasNext())
                         fromAur.append(it.next().captured(1));
                     for (const QString &name : unsatisfied) {

@@ -82,6 +82,13 @@ NWindow {
         newsTimer.restart()
     }
 
+    // Flathub : l'éditeur a prouvé que le paquet est le sien, ou pas. L'AUR :
+    // personne ne relit
+    function trustOf(app) {
+        return app.verified ? qsTr("vérifié") : app.unverified ? qsTr("non vérifié")
+            : app.aur ? qsTr("à tes risques") : ""
+    }
+
     // Ce qu'on lit à droite d'une rangée
     function infoOf(app) {
         if (app.busy) {
@@ -94,14 +101,14 @@ NWindow {
             return qsTr("mise à jour")
         if (app.installed)
             return qsTr("installé")
-        return app.size !== "" ? qsTr("%1 · %2").arg(app.sourceLabel).arg(app.size) : app.sourceLabel
+        return [app.sourceLabel, trustOf(app), app.size].filter(x => !!x).join(" · ")
     }
 
     function verbsOf(app) {
         const verbs = [{ label: qsTr("voir"), act: "see" }]
         if (!app.installed)
-            // Plusieurs sources : la fiche les montre, avec ce qui les distingue
-            verbs.push({ label: qsTr("installe"), act: app.choice ? "choose" : "install" })
+            // Plusieurs sources, ou l'AUR : la fiche dit d'abord ce qu'on choisit
+            verbs.push({ label: qsTr("installe"), act: app.choice || app.aur ? "choose" : "install" })
         else {
             // Une recette à lire : le oui est dans la fiche, sous ce qui change
             if (app.update && !app.review)
@@ -384,6 +391,7 @@ NWindow {
                         kind: modelData.kind
                         info: window.infoOf(modelData)
                         accentInfo: modelData.update && !modelData.busy
+                        warnInfo: !modelData.installed && !modelData.busy && (modelData.unverified || modelData.aur)
                         busy: modelData.busy
                         progress: modelData.progress
                         verbs: window.verbsOf(modelData)

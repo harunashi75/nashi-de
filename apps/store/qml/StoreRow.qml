@@ -15,6 +15,8 @@ Item {
     property string kind
     property string info
     property bool accentInfo: false
+    // Une source à regarder de près : non vérifiée, ou l'AUR
+    property bool warnInfo: false
     // [{ label, act }]
     property var verbs: []
     property bool busy: false
@@ -82,7 +84,7 @@ Item {
             visible: !words.visible
             textFormat: Text.PlainText
             text: row.info
-            color: row.accentInfo ? Theme.accentColor : Theme.mutedTextColor
+            color: row.accentInfo ? Theme.accentColor : row.warnInfo ? Theme.warmColor : Theme.mutedTextColor
             font.pixelSize: Theme.fontSmall + 1
         }
 

@@ -144,6 +144,9 @@ QVariantMap Store::row(const StoreApp &app) const
         {u"verb"_s, busy ? op->verb : QString()},
         {u"progress"_s, busy ? op->progress : -1.0},
         {u"aur"_s, isAur(app)},
+        // Flathub dit si l'éditeur a prouvé que ce paquet est le sien
+        {u"verified"_s, source == flathub && app.verified},
+        {u"unverified"_s, source == flathub && !app.verified},
         // Plusieurs sources : la personne choisit dans la fiche
         {u"choice"_s, installedSource(app).isEmpty() && !app.flatpakRef.isEmpty() && flatpak()
                           && !app.archPackage.isEmpty() && m_pacman && m_pacman->available()},
@@ -338,7 +341,6 @@ QVariantMap Store::details(const QString &id) const
     result.insert(u"paragraphs"_s, StoreLogic::paragraphs(app->description));
     result.insert(u"developer"_s, app->developer);
     result.insert(u"license"_s, app->license);
-    result.insert(u"verified"_s, app->verified);
     result.insert(u"categoryLabel"_s, StoreLogic::categoryLabel(app->category));
 
     QVariantList sources;
@@ -351,7 +353,8 @@ QVariantMap Store::details(const QString &id) const
         const QString v = here && !installed->version.isEmpty() ? installed->version : app->version;
         sources.append(QVariantMap{{u"id"_s, flathub}, {u"label"_s, sourceLabel(flathub)},
                                    {u"version"_s, v}, {u"size"_s, StoreLogic::sizeText(size)},
-                                   {u"about"_s, sourceAbout(flathub, {})}});
+                                   {u"about"_s, sourceAbout(flathub, {})},
+                                   {u"verified"_s, app->verified}, {u"unverified"_s, !app->verified}});
         if (source == flathub)
             version = v;
     }

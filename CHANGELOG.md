@@ -2,9 +2,14 @@
 
 What changed in each version of Nashi OS. The version number is set in
 `CMakeLists.txt`; packages built from git add the number of commits to it
-(for example `0.3.0.r348.g23a4150`).
+(for example `0.3.12.r348.g23a4150`).
 
-## Unreleased
+## 0.3.12 — 2026-12-24
+
+- **The Store says what you can trust.** Apps from Flathub are marked verified or
+  unverified, as Flathub reports it, in the lists, on the sheet and in the line.
+  An app from the AUR shows a clear warning first: anyone can publish there and
+  Arch does not check it. Nothing from the AUR installs without "install anyway".
 
 - **A new application shows up at once.** The line read the list of applications
   only when the session started, so one installed with `pacman`, `yay` or the

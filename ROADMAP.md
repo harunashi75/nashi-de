@@ -342,6 +342,8 @@ Un essai réussi : retirer la ligne. Un essai raté reste ici avec ce qui a ét�
       et disparaît une fois retirée.
 - [ ] **[T]** Sur le portable, après la mise à jour : Discord en japonais, sans carrés, avec
       les formes japonaises des kanji.
+- [ ] **[T]** Store : « vérifié » et « non vérifié » se voient sur les logiciels de Flathub ;
+      « installe » sur un logiciel de l'AUR montre l'avertissement avant de construire.
 - [ ] **[T]** Store : « installe » sur Discord ouvre le choix entre Flathub et Arch officiel.
 - [ ] **M** Réglages › Région ne propose que les langues déjà générées : pouvoir en ajouter
       une (`locale-gen`), par exemple le japonais sur un système installé en français.

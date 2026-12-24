@@ -300,7 +300,6 @@ QVariantMap Store::aurDetails(const StoreApp &app, QVariantMap result) const
     result.insert(u"paragraphs"_s, app.description.isEmpty() ? QStringList() : QStringList{app.description});
     result.insert(u"developer"_s, app.developer);
     result.insert(u"license"_s, app.license);
-    result.insert(u"verified"_s, false);
     result.insert(u"categoryLabel"_s, QString());
     result.insert(u"version"_s, installed.isEmpty() ? package.version : installed);
     result.insert(u"sources"_s, QVariantList{QVariantMap{{u"id"_s, aurSource}, {u"label"_s, sourceLabel(aurSource)},
@@ -309,7 +308,9 @@ QVariantMap Store::aurDetails(const StoreApp &app, QVariantMap result) const
     result.insert(u"permissions"_s, QVariantList{QVariantMap{{u"what"_s, tr("tout le système")},
                                                              {u"reach"_s, tr("paquet de l’AUR, pas de bac à sable")},
                                                              {u"none"_s, false}, {u"wide"_s, true}}});
-    result.insert(u"warning"_s, tr("Vient de l’AUR : écrit par la communauté, pas vérifié par Arch."));
+    result.insert(u"warning"_s, tr("Ce logiciel vient de l’AUR. N’importe qui peut y publier une recette, et Arch ne la vérifie pas. "
+        "Elle s’exécute sur ton ordinateur : une recette malveillante peut abîmer le système ou voler tes données. "
+        "Installe-le seulement si tu lui fais confiance, après avoir lu la recette."));
     QStringList notes;
     if (package.maintainer.isEmpty() && !package.name.isEmpty())
         notes.append(tr("plus personne ne s’en occupe"));

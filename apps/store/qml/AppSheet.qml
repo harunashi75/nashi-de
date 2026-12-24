@@ -46,16 +46,30 @@ Flickable {
         Text {
             width: parent.width
             topPadding: 2
-            bottomPadding: 24
+            bottomPadding: unverifiedText.visible ? 6 : 24
             textFormat: Text.PlainText
             wrapMode: Text.Wrap
             text: [sheetView.app.sourceLabel,
+                   sheetView.app.verified ? qsTr("éditeur vérifié") : sheetView.app.unverified ? qsTr("éditeur non vérifié") : "",
                    sheetView.app.version ? qsTr("version %1").arg(sheetView.app.version) : "",
-                   sheetView.app.size, sheetView.app.license,
-                   sheetView.app.verified && sheetView.app.source === "flathub" ? qsTr("éditeur vérifié") : ""]
+                   sheetView.app.size, sheetView.app.license]
                 .filter(x => !!x).join(" · ")
             color: Theme.subtleTextColor
             font.pixelSize: Theme.fontSmall + 1
+        }
+
+        Text {
+            id: unverifiedText
+
+            visible: !!sheetView.app.unverified
+            width: parent.width
+            bottomPadding: 24
+            textFormat: Text.PlainText
+            wrapMode: Text.Wrap
+            text: qsTr("Non vérifié : l’éditeur n’a pas prouvé à Flathub que ce paquet est le sien. Il peut avoir été fait par quelqu’un d’autre.")
+            color: Theme.warmColor
+            font.pixelSize: 15
+            font.weight: Font.Light
         }
 
         // Les verbes de la fiche, ou la jauge
@@ -156,7 +170,8 @@ Flickable {
                         width: parent.width
                         textFormat: Text.PlainText
                         elide: Text.ElideRight
-                        text: [origin.modelData.label, origin.index === 0 ? qsTr("conseillé") : "",
+                        text: [origin.modelData.label, origin.modelData.verified ? qsTr("éditeur vérifié") : origin.modelData.unverified ? qsTr("éditeur non vérifié") : "",
+                               origin.index === 0 && !origin.modelData.unverified ? qsTr("conseillé") : "",
                                origin.modelData.version, origin.modelData.size].filter(x => !!x).join(" · ")
                         color: Theme.textColor
                         font.pixelSize: Theme.fontBody + 1
@@ -213,43 +228,72 @@ Flickable {
             color: Theme.subtleTextColor
             font.pixelSize: Theme.fontSmall + 1
         }
-        Row {
+        Item {
             visible: !!sheetView.app.aur
             width: parent.width
-            spacing: 8
-            bottomPadding: 18
+            height: riskColumn.implicitHeight + 26
 
-            Text {
-                width: Math.min(implicitWidth, parent.width - recipeVerb.width - 8)
-                textFormat: Text.PlainText
-                wrapMode: Text.Wrap
-                text: sheetView.app.warning ?? ""
+            Rectangle {
+                width: 2
+                height: riskColumn.implicitHeight
                 color: Theme.warmColor
-                font.pixelSize: 15
-                font.weight: Font.Light
             }
-            AbstractButton {
-                id: recipeVerb
+            Column {
+                id: riskColumn
 
-                padding: 0
-                focusPolicy: Qt.NoFocus
-                Accessible.name: recipeLabel.text
-                onClicked: sheetView.recipeToggled()
+                x: 18
+                width: parent.width - 18
+                spacing: 10
 
-                contentItem: Text {
-                    id: recipeLabel
-
-                    text: sheetView.recipeShown ? qsTr("cache la recette") : qsTr("lis la recette")
+                Text {
+                    text: qsTr("Attention")
                     color: Theme.warmColor
+                    font.pixelSize: Theme.fontBody + 3
+                }
+                Text {
+                    width: parent.width
+                    textFormat: Text.PlainText
+                    wrapMode: Text.Wrap
+                    text: sheetView.app.warning ?? ""
+                    color: Theme.textColor
+                    lineHeight: 1.35
                     font.pixelSize: 15
                     font.weight: Font.Light
                 }
-                background: Rectangle {
-                    y: parent.height + 2
-                    height: 1
-                    width: parent.width
-                    color: Theme.warmColor
-                    opacity: recipeVerb.hovered ? 0.9 : 0.4
+                Row {
+                    spacing: 22
+                    bottomPadding: 4
+
+                    // Lire d'abord : le verbe mis en avant
+                    Repeater {
+                        model: [{ label: sheetView.recipeShown ? qsTr("cache la recette") : qsTr("lis la recette"), act: "recipe" }]
+                            .concat(sheetView.app.installed || sheetView.app.busy ? []
+                                : [{ label: qsTr("installe quand même"), act: "install" }])
+
+                        delegate: AbstractButton {
+                            id: riskVerb
+
+                            required property var modelData
+                            required property int index
+
+                            padding: 0
+                            focusPolicy: Qt.NoFocus
+                            Accessible.name: modelData.label
+                            onClicked: modelData.act === "recipe" ? sheetView.recipeToggled() : sheetView.acted("install", "")
+
+                            contentItem: Text {
+                                text: riskVerb.modelData.label
+                                color: riskVerb.index === 0 || riskVerb.hovered ? Theme.textColor : Theme.mutedTextColor
+                                font.pixelSize: Theme.fontBody + 2
+                            }
+                            background: Rectangle {
+                                y: parent.height + 3
+                                height: 1
+                                width: parent.width
+                                color: riskVerb.index === 0 ? Theme.warmColor : Theme.lineColor
+                            }
+                        }
+                    }
                 }
             }
         }

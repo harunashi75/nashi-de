@@ -28,6 +28,8 @@ QString label(const QVariantMap &app)
     if (!kind.isEmpty() && kind.size() < 40)
         parts.append(kind);
     parts.append(app.value(u"sourceLabel"_s).toString());
+    if (app.value(u"unverified"_s).toBool())
+        parts.append(StoreCapabilities::tr("non vérifié"));
     return parts.join(u" · "_s);
 }
 
@@ -208,7 +210,7 @@ void StoreCapabilities::installId(const QString &id, bool confirmed, const Reply
 
         // L'AUR : personne ne l'a vérifié, la personne choisit en le sachant
         if (app.value(u"aur"_s).toBool() && !confirmed) {
-            ActionResult result { tr("%1 vient de l’AUR, pas vérifié par Arch.").arg(name) };
+            ActionResult result { tr("Attention : %1 vient de l’AUR. N’importe qui peut y publier, et Arch ne vérifie pas. Installe-le seulement si tu lui fais confiance.").arg(name) };
             result.choices = { { u"install:"_s + id, tr("installe quand même") },
                                { u"recipe:"_s + id, tr("lis la recette") } };
             result.choiceKind = u"store.aur"_s;
@@ -223,6 +225,8 @@ void StoreCapabilities::installId(const QString &id, bool confirmed, const Reply
                     ? tr("Je construis %1 depuis l’AUR : ça peut prendre un moment. Je te dis quand c’est fini.").arg(name)
                 : size.isEmpty() ? tr("J’installe %1 depuis %2. Je te dis quand c’est fini.").arg(name, from)
                                  : tr("J’installe %1 depuis %2 (%3). Je te dis quand c’est fini.").arg(name, from, size) };
+            if (app.value(u"unverified"_s).toBool())
+                result.message += u' ' + tr("Son éditeur n’est pas vérifié par Flathub.");
             result.undoKind = u"store.remove.id"_s;
             result.undoValue = id;
             done(result);

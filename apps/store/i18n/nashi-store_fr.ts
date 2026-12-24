@@ -23,7 +23,7 @@
 <context>
     <name>Main</name>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="406"/>
+        <location filename="../qml/Main.qml" line="414"/>
         <source>%n paquet(s) d’Arch</source>
         <translation>
             <numerusform>%n paquet d’Arch</numerusform>
@@ -34,7 +34,7 @@
 <context>
     <name>Store</name>
     <message numerus="yes">
-        <location filename="../storeaur.cpp" line="319"/>
+        <location filename="../storeaur.cpp" line="320"/>
         <source>%n vote(s)</source>
         <translation>
             <numerusform>%n vote</numerusform>

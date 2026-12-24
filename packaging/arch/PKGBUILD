@@ -5,7 +5,7 @@
 pkgbase=nashi-de-git
 pkgname=(nashi-de-git nashi-install-git nashi-greeter-git nashi-keyring)
 _pkgname=nashi-de
-pkgver=0.3.0.r0.g0000000
+pkgver=0.3.12.r0.g0000000
 pkgrel=1
 pkgdesc='Nashi DE: desktop shell, session and applications for Wayland (KWin based)'
 arch=(x86_64)

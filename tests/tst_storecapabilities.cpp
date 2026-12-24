@@ -166,6 +166,21 @@ private slots:
         QVERIFY(core.run({ u"store.update"_s, {} }).failed);
     }
 
+    // Un éditeur pas vérifié par Flathub : la ligne le dit, et pas pour les autres
+    void saysUnverified()
+    {
+        NashiCore core(nullptr);
+        StoreCapabilities store(sources());
+        store.registerIn(core);
+        const ActionResult plain = core.run({ u"store.install"_s, u"Brave"_s });
+        QVERIFY(!plain.failed);
+        QVERIFY(!plain.message.contains(u"vérifié"_s));
+        m_apps[u"org.mozilla.firefox"_s].insert(u"unverified"_s, true);
+        const ActionResult warned = core.run({ u"store.install"_s, u"Firefox"_s });
+        QVERIFY(!warned.failed);
+        QVERIFY(warned.message.contains(u"pas vérifié"_s));
+    }
+
     void aurWarnsFirst()
     {
         NashiCore core(nullptr);

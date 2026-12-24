@@ -3841,53 +3841,53 @@
 <context>
     <name>StoreCapabilities</name>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="77"/>
+        <location filename="../src/storecapabilities.cpp" line="79"/>
         <source>Logiciels (Store)</source>
         <translation>Apps (Store)</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="89"/>
+        <location filename="../src/storecapabilities.cpp" line="91"/>
         <source>Je cherche « %1 » dans le Store…</source>
         <translation>Looking for “%1” in the Store…</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="90"/>
+        <location filename="../src/storecapabilities.cpp" line="92"/>
         <source>Je demande au Store…</source>
         <translation>Asking the Store…</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="112"/>
+        <location filename="../src/storecapabilities.cpp" line="114"/>
         <source>Le Store cherche « %1 ».</source>
         <translation>The Store is looking for “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="113"/>
+        <location filename="../src/storecapabilities.cpp" line="115"/>
         <source>Le Store s’ouvre.</source>
         <translation>The Store is opening.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="117"/>
-        <location filename="../src/storecapabilities.cpp" line="247"/>
+        <location filename="../src/storecapabilities.cpp" line="119"/>
+        <location filename="../src/storecapabilities.cpp" line="251"/>
         <source>Je ne sais pas faire ça avec le Store.</source>
         <translation>I can’t do that with the Store.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="123"/>
+        <location filename="../src/storecapabilities.cpp" line="125"/>
         <source>Que faut-il installer ?</source>
         <translation>What should I install?</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="149"/>
+        <location filename="../src/storecapabilities.cpp" line="151"/>
         <source>Tout l’ensemble %1 est déjà là.</source>
         <translation>The whole %1 set is already here.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="152"/>
+        <location filename="../src/storecapabilities.cpp" line="154"/>
         <source>Le Store n’a pas pu installer l’ensemble %1.</source>
         <translation>The Store couldn’t install the %1 set.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/storecapabilities.cpp" line="153"/>
+        <location filename="../src/storecapabilities.cpp" line="155"/>
         <source>J’installe l’ensemble %1 : %n logiciel(s). Je te dis quand c’est fini.</source>
         <translation>
             <numerusform>Installing the %1 set: %n app. I’ll tell you when it’s done.</numerusform>
@@ -3895,129 +3895,134 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="136"/>
-        <location filename="../src/storecapabilities.cpp" line="161"/>
-        <location filename="../src/storecapabilities.cpp" line="256"/>
-        <location filename="../src/storecapabilities.cpp" line="313"/>
-        <location filename="../src/storecapabilities.cpp" line="331"/>
+        <location filename="../src/storecapabilities.cpp" line="138"/>
+        <location filename="../src/storecapabilities.cpp" line="163"/>
+        <location filename="../src/storecapabilities.cpp" line="260"/>
+        <location filename="../src/storecapabilities.cpp" line="317"/>
+        <location filename="../src/storecapabilities.cpp" line="335"/>
         <source>Le Store ne répond pas.</source>
         <translation>The Store isn’t answering.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="181"/>
+        <location filename="../src/storecapabilities.cpp" line="32"/>
+        <source>non vérifié</source>
+        <translation>unverified</translation>
+    </message>
+    <message>
+        <location filename="../src/storecapabilities.cpp" line="183"/>
         <source>Je ne trouve pas « %1 » dans Flathub, Arch ni l’AUR.</source>
         <translation>I can’t find “%1” in Flathub, Arch or the AUR.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="186"/>
-        <location filename="../src/storecapabilities.cpp" line="267"/>
+        <location filename="../src/storecapabilities.cpp" line="188"/>
+        <location filename="../src/storecapabilities.cpp" line="271"/>
         <source>Lequel ?</source>
         <translation>Which one?</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="190"/>
+        <location filename="../src/storecapabilities.cpp" line="192"/>
         <source>%1 (déjà là)</source>
         <translation>%1 (already here)</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="202"/>
-        <location filename="../src/storecapabilities.cpp" line="279"/>
+        <location filename="../src/storecapabilities.cpp" line="204"/>
+        <location filename="../src/storecapabilities.cpp" line="283"/>
         <source>Le Store ne connaît pas ce logiciel.</source>
         <translation>The Store doesn’t know this app.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="205"/>
+        <location filename="../src/storecapabilities.cpp" line="207"/>
         <source>%1 est déjà en cours.</source>
         <translation>%1 is already in progress.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="207"/>
+        <location filename="../src/storecapabilities.cpp" line="209"/>
         <source>%1 est déjà là.</source>
         <translation>%1 is already here.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="211"/>
-        <source>%1 vient de l’AUR, pas vérifié par Arch.</source>
-        <translation>%1 comes from the AUR, not checked by Arch.</translation>
-    </message>
-    <message>
-        <location filename="../src/storecapabilities.cpp" line="212"/>
+        <location filename="../src/storecapabilities.cpp" line="214"/>
         <source>installe quand même</source>
         <translation>install anyway</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="213"/>
+        <location filename="../src/storecapabilities.cpp" line="215"/>
         <source>lis la recette</source>
         <translation>read the recipe</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="219"/>
+        <location filename="../src/storecapabilities.cpp" line="221"/>
         <source>Le Store n’a pas pu installer %1.</source>
         <translation>The Store couldn’t install %1.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="223"/>
+        <location filename="../src/storecapabilities.cpp" line="225"/>
         <source>Je construis %1 depuis l’AUR : ça peut prendre un moment. Je te dis quand c’est fini.</source>
         <translation>Building %1 from the AUR: this can take a while. I’ll tell you when it’s done.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="224"/>
+        <location filename="../src/storecapabilities.cpp" line="226"/>
         <source>J’installe %1 depuis %2. Je te dis quand c’est fini.</source>
         <translation>Installing %1 from %2. I’ll tell you when it’s done.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="225"/>
+        <location filename="../src/storecapabilities.cpp" line="227"/>
         <source>J’installe %1 depuis %2 (%3). Je te dis quand c’est fini.</source>
         <translation>Installing %1 from %2 (%3). I’ll tell you when it’s done.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="243"/>
+        <location filename="../src/storecapabilities.cpp" line="229"/>
+        <source>Son éditeur n’est pas vérifié par Flathub.</source>
+        <translation>Its publisher is not verified by Flathub.</translation>
+    </message>
+    <message>
+        <location filename="../src/storecapabilities.cpp" line="247"/>
         <source>La recette s’ouvre dans le Store.</source>
         <translation>The recipe is opening in the Store.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="253"/>
+        <location filename="../src/storecapabilities.cpp" line="257"/>
         <source>Que faut-il retirer ?</source>
         <translation>What should I remove?</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="263"/>
-        <location filename="../src/storecapabilities.cpp" line="316"/>
+        <location filename="../src/storecapabilities.cpp" line="267"/>
+        <location filename="../src/storecapabilities.cpp" line="320"/>
         <source>« %1 » n’est pas installé.</source>
         <translation>“%1” isn’t installed.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="284"/>
+        <location filename="../src/storecapabilities.cpp" line="288"/>
         <source>J’arrête %1.</source>
         <translation>Stopping %1.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="287"/>
+        <location filename="../src/storecapabilities.cpp" line="291"/>
         <source>%1 n’est pas installé.</source>
         <translation>%1 isn’t installed.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="290"/>
+        <location filename="../src/storecapabilities.cpp" line="294"/>
         <source>Le Store n’a pas pu retirer %1.</source>
         <translation>The Store couldn’t remove %1.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="291"/>
+        <location filename="../src/storecapabilities.cpp" line="295"/>
         <source>Je retire %1. Tes fichiers restent.</source>
         <translation>Removing %1. Your files stay.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="303"/>
+        <location filename="../src/storecapabilities.cpp" line="307"/>
         <source>Impossible d’ouvrir la mise à jour du système.</source>
         <translation>Couldn’t open the system update.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="304"/>
+        <location filename="../src/storecapabilities.cpp" line="308"/>
         <source>La mise à jour du système s’ouvre dans un terminal.</source>
         <translation>The system update is opening in a terminal.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/storecapabilities.cpp" line="333"/>
+        <location filename="../src/storecapabilities.cpp" line="337"/>
         <source>Je mets à jour %n logiciel(s).</source>
         <translation>
             <numerusform>Updating %n app.</numerusform>
@@ -4025,7 +4030,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/storecapabilities.cpp" line="336"/>
+        <location filename="../src/storecapabilities.cpp" line="340"/>
         <source>Tes logiciels sont à jour. Le système en a %n : dis « mets à jour le système ».</source>
         <translation>
             <numerusform>Your apps are up to date. The system has %n update: say “update the system”.</numerusform>
@@ -4033,22 +4038,27 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="337"/>
+        <location filename="../src/storecapabilities.cpp" line="341"/>
         <source>Tout est à jour.</source>
         <translation>Everything is up to date.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="319"/>
+        <location filename="../src/storecapabilities.cpp" line="323"/>
         <source>%1 est déjà à jour.</source>
         <translation>%1 is already up to date.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="322"/>
+        <location filename="../src/storecapabilities.cpp" line="213"/>
+        <source>Attention : %1 vient de l’AUR. N’importe qui peut y publier, et Arch ne vérifie pas. Installe-le seulement si tu lui fais confiance.</source>
+        <translation>Warning: %1 comes from the AUR. Anyone can publish there, and Arch does not check. Install it only if you trust it.</translation>
+    </message>
+    <message>
+        <location filename="../src/storecapabilities.cpp" line="326"/>
         <source>Le Store n’a pas pu mettre à jour %1.</source>
         <translation>The Store couldn’t update %1.</translation>
     </message>
     <message>
-        <location filename="../src/storecapabilities.cpp" line="321"/>
+        <location filename="../src/storecapabilities.cpp" line="325"/>
         <source>Je mets à jour %1.</source>
         <translation>Updating %1.</translation>
     </message>

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QHash>
 #include <QObject>
 #include <QString>
 #include <QVariantList>
@@ -18,6 +19,7 @@ class TaskManager : public QObject
     // Pour Airi, sur org.nashi.Desktop /Windows
     Q_CLASSINFO("D-Bus Interface", "org.nashi.Windows")
 
+    // Dans l'ordre d'empilement de KWin ; « opened » donne celui d'ouverture
     Q_PROPERTY(QVariantList windows READ windows NOTIFY windowsChanged)
 
     // Nashi Spatial est actif. Les fenêtres qu'il dispose portent alors
@@ -114,5 +116,9 @@ private:
     bool m_spatialEnabled = false;
     QVariantMap m_spatialStates;
     QVariantList m_snapshot;
+    // Fenêtre → rang d'ouverture : les points de la ligne ne bougent pas
+    // quand une fenêtre passe devant
+    QHash<QString, int> m_opened;
+    int m_nextOpened = 0;
     QVariantList m_windows;
 };

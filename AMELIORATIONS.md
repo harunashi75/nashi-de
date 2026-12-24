@@ -15,8 +15,6 @@ Ce sont des constats. Les réponses se décident avant de coder, avec une maquet
 - **A14 [D] · M** L'heure, la batterie, le réseau et les notifications sont invisibles
   pendant qu'on travaille.
 - **A15 [D] · M** Une notification ordinaire ne montre aucun texte.
-- **A16 [D] · M** Aucune liste visible des fenêtres ouvertes ; une fenêtre réduite est
-  difficile à retrouver.
 - **A17 · S** Taper le nom d'une application ouverte la relance au lieu de ramener sa
   fenêtre.
 - **A18 · S** La ligne ne comprend pas « fenêtres », « mes fenêtres », « raccourcis »,

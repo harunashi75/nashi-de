@@ -24,6 +24,8 @@ Item {
     signal activationRequested()
     // Tab, la ligne vide : le clavier va à ce qui est à l'écran
     signal leaveRequested()
+    // Flèche du bas, la ligne vide : aux points des fenêtres
+    signal windowsRequested()
 
     // Ce que la fenêtre sait du reste du bureau, pour la lumière d'Airi
     property int unread: 0
@@ -330,6 +332,10 @@ Item {
         lists.closeMenu()
     }
 
+    function focusLine() {
+        searchInput.forceActiveFocus()
+    }
+
     function type(text) {
         searchInput.insert(searchInput.length, text)
     }
@@ -513,7 +519,12 @@ Item {
                     launcherRoot.leaveRequested()
             }
             Keys.onUpPressed: launcherRoot.move(-1)
-            Keys.onDownPressed: launcherRoot.move(1)
+            Keys.onDownPressed: {
+                if (text === "" && launcherRoot.passwordFor === "")
+                    launcherRoot.windowsRequested()
+                else
+                    launcherRoot.move(1)
+            }
             Keys.onReturnPressed: launcherRoot.activate(launcherRoot.selected)
             Keys.onEnterPressed: launcherRoot.activate(launcherRoot.selected)
             Keys.onEscapePressed: {

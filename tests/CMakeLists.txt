@@ -569,6 +569,7 @@ set(askbar_ui
     ${PROJECT_SOURCE_DIR}/ui/AskLists.qml
     ${PROJECT_SOURCE_DIR}/ui/AskActions.qml
     ${PROJECT_SOURCE_DIR}/ui/AiriLight.qml
+    ${PROJECT_SOURCE_DIR}/ui/WindowDots.qml
     ${PROJECT_SOURCE_DIR}/ui/Calme.qml
 )
 set_source_files_properties(${PROJECT_SOURCE_DIR}/ui/Calme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)

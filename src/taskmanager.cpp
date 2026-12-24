@@ -31,6 +31,14 @@ QString TaskManager::lastUsed(const QVariantList &windows, const QString &previo
 void TaskManager::setWindows(const QVariantList &windows)
 {
     m_snapshot = windows;
+
+    QHash<QString, int> opened;
+    for (const QVariant &entry : windows) {
+        const QString id = entry.toMap().value(QStringLiteral("internalId")).toString();
+        const auto known = m_opened.constFind(id);
+        opened.insert(id, known != m_opened.constEnd() ? *known : m_nextOpened++);
+    }
+    m_opened = opened;
     publish();
 }
 
@@ -59,7 +67,9 @@ void TaskManager::publish()
 
     for (const QVariant &entry : std::as_const(m_snapshot)) {
         QVariantMap window = entry.toMap();
-        const auto state = m_spatialStates.constFind(window.value(QStringLiteral("internalId")).toString());
+        const QString id = window.value(QStringLiteral("internalId")).toString();
+        window.insert(QStringLiteral("opened"), m_opened.value(id));
+        const auto state = m_spatialStates.constFind(id);
 
         if (state != m_spatialStates.constEnd()) {
             const QVariantMap spatial = state->toMap();

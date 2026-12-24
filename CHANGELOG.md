@@ -11,6 +11,13 @@ What changed in each version of Nashi OS. The version number is set in
   Editor's keywords now follow the accent too, and warnings are coral so they
   stand apart from pear.
 
+- **Open windows, as small dots under the line.** A dash is the active window, a
+  dot an open one, a ring a minimised one. Point at a dot to read its name, click
+  to go to the window. From the keyboard: Down on the empty line, then the arrows
+  and Enter. In front of a maximised window the line hides, the dots stay.
+
+- On the rest screen, the activities under the line can be clicked again.
+
 ## 0.3.14 — 2026-12-24
 
 - **Easier to see and to read.** The lines you act on (switches, sliders, fields,

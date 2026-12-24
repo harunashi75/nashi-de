@@ -89,7 +89,6 @@ Window {
     }
     readonly property bool wanted: !autoHide || !covered || opened || askBar.menuOpen
     property bool revealed: true
-    readonly property int hiddenStrip: 3
 
     // 0 = cachée sous le bord, 1 = en place
     property real reveal: revealed ? 1 : 0
@@ -164,9 +163,8 @@ Window {
 
     visible: true
     width: Math.min(640, screenInfo ? screenInfo.width - 32 : 640)
-    // Masquable, la surface descend jusqu'au bord pour y sentir le pointeur
-    height: Math.max(64, (screenInfo ? screenInfo.height : 600)
-        - (autoHide ? 0 : bottomOffset) - topReserved)
+    // Jusqu'au bord : les points y sont, et le pointeur s'y sent
+    height: Math.max(64, (screenInfo ? screenInfo.height : 600) - topReserved)
     title: "Nashi Ask"
     color: "transparent"
     flags: Qt.Window | Qt.FramelessWindowHint
@@ -175,13 +173,11 @@ Window {
     LayerShell.Window.scope: "dock"
     LayerShell.Window.layer: LayerShell.Window.LayerTop
     LayerShell.Window.anchors: LayerShell.Window.AnchorBottom
-    LayerShell.Window.margins.bottom: autoHide ? 0 : bottomOffset
-    // Masquable, la surface touche le bord : l'écart du bas est à réserver
     // Toujours réservée, même sans fenêtre : une fenêtre qu'on remet (Alt+Tab)
     // doit trouver tout de suite la bonne place, pas attendre que la ligne
-    // sache qu'elle est revenue
-    LayerShell.Window.exclusionZone: autoHide && covered ? 0
-        : autoHide ? 50 + bottomOffset : 50
+    // sache qu'elle est revenue. Devant une fenêtre maximisée, seulement la
+    // bande des points
+    LayerShell.Window.exclusionZone: autoHide && covered ? dotsStrip : 50 + bottomOffset
     LayerShell.Window.keyboardInteractivity:
         LayerShell.Window.KeyboardInteractivityOnDemand
 
@@ -190,25 +186,40 @@ Window {
         if (!active) {
             asking = false
             askBar.reset()
+            askBar.focusLine()
         }
     }
+
+    // Les points des fenêtres, sous le trait. Devant une fenêtre maximisée ils
+    // restent seuls, dans une bande plus fine tout en bas
+    readonly property int dotsStrip: 16
+    readonly property real dotsHeight: dotsStrip + (bottomOffset - 2 - dotsStrip) * reveal
 
     readonly property rect inputRect: {
         const tall = askBar.panelShown ? askBar.implicitHeight : askBar.barItem.height
         const wide = askBar.panelShown ? width : askBar.barItem.width
         const left = Math.floor((width - wide) / 2)
-        if (!autoHide)
-            return Qt.rect(left, height - tall - liftShown, Math.ceil(wide), Math.ceil(tall))
-        // Cachée : un liseré au bord. Visible : jusqu'au bord, pour que le
-        // pointeur ne la perde pas dans l'écart du dessous.
-        const depth = !revealed && reveal === 0 ? hiddenStrip
-            : Math.ceil(tall) + bottomOffset + liftShown
-        return Qt.rect(left, height - depth, Math.ceil(wide), depth)
+        // Cachée : la bande des points, qui la rappelle. Revenue devant une
+        // fenêtre maximisée : jusqu'au bord, pour que le pointeur ne la perde
+        // pas dans l'écart du dessous.
+        if (autoHide && covered) {
+            const depth = !revealed && reveal === 0 ? dotsStrip : Math.ceil(tall) + bottomOffset
+            return Qt.rect(left, height - depth, Math.ceil(wide), depth)
+        }
+        return Qt.rect(left, height - tall - bottomOffset - liftShown, Math.ceil(wide), Math.ceil(tall))
     }
-    onInputRectChanged: WindowMask.setInputRect(askWindow, inputRect)
+    // À part de la ligne : entre les deux, au repos, on touche les activités
+    readonly property rect dotsRect: dots.visible
+        ? Qt.rect(Math.floor(dots.x), Math.floor(dots.y), Math.ceil(dots.width), Math.ceil(dots.height))
+        : Qt.rect(0, 0, 0, 0)
+    function updateMask() {
+        WindowMask.setInputRect(askWindow, inputRect, dotsRect)
+    }
+    onInputRectChanged: updateMask()
+    onDotsRectChanged: updateMask()
     Component.onCompleted: {
         revealed = wanted
-        WindowMask.setInputRect(askWindow, inputRect)
+        updateMask()
     }
 
     HoverHandler {
@@ -223,11 +234,11 @@ Window {
         width: parent.width
         height: implicitHeight
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: askWindow.autoHide
-            ? askWindow.bottomOffset
-                - (1 - askWindow.reveal) * (askWindow.bottomOffset + height) + askWindow.liftShown
-            : askWindow.liftShown
-        maximumHeight: askWindow.height - askWindow.liftShown - (askWindow.autoHide ? askWindow.bottomOffset : 0)
+        anchors.bottomMargin: askWindow.bottomOffset
+            - (1 - askWindow.reveal) * (askWindow.bottomOffset + height) + askWindow.liftShown
+        maximumHeight: askWindow.height - askWindow.liftShown - askWindow.bottomOffset
+        // Cachée sous le bord, sa lueur déborderait sur les points
+        opacity: askWindow.reveal
 
         overWindows: askWindow.windowed
         backed: askWindow.underLine(0, barItem.height)
@@ -245,6 +256,70 @@ Window {
         }
         onCloseRequested: askWindow.close()
         onLeaveRequested: askWindow.leaveRequested()
+        onWindowsRequested: dots.takeFocus()
+    }
+
+    // Un fond si une fenêtre flottante passe dessous, comme pour la ligne
+    Rectangle {
+        anchors { fill: dots; leftMargin: -8; rightMargin: -8 }
+        radius: 8
+        color: Calme.paper
+        visible: dots.visible && askWindow.underLine(-askWindow.bottomOffset, dots.height)
+    }
+
+    WindowDots {
+        id: dots
+
+        anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom }
+        anchors.bottomMargin: askWindow.liftShown
+        width: implicitWidth
+        height: askWindow.dotsHeight
+
+        windows: TaskManager.windows
+        spaceIds: WorkspaceControl.desktopIds
+        spaceNames: WorkspaceControl.names
+        currentSpace: WorkspaceControl.currentIndex
+        maximumWidth: askBar.barItem.width
+
+        onPicked: internalId => TaskManager.restoreWindow(internalId)
+        onLeaveRequested: text => {
+            askBar.focusLine()
+            askBar.type(text)
+        }
+    }
+
+    // Le nom d'une fenêtre, au survol de son point
+    Rectangle {
+        anchors { fill: dotName; margins: -6; leftMargin: -14; rightMargin: -14 }
+        radius: 12
+        color: Calme.paper
+        visible: dotName.visible && askWindow.windowed
+        opacity: dotName.opacity
+    }
+
+    Text {
+        id: dotName
+
+        // Gardé le temps du fondu
+        property string shown: ""
+        readonly property string wanted: askBar.panelShown ? "" : dots.label
+        onWantedChanged: if (wanted !== "") shown = wanted
+
+        anchors {
+            horizontalCenter: parent.horizontalCenter
+            bottom: askBar.bottom
+            bottomMargin: askBar.barItem.height + 12
+        }
+        width: Math.min(implicitWidth, askBar.barItem.width - 28)
+        visible: opacity > 0
+        opacity: wanted !== "" ? 1 : 0
+        Behavior on opacity { NumberAnimation { duration: Calme.fast } }
+        textFormat: Text.PlainText
+        elide: Text.ElideRight
+        maximumLineCount: 1
+        text: shown
+        color: Calme.ink
+        font { family: Calme.font; pixelSize: Theme.scaled(14) }
     }
 
     // La réponse : une ligne au-dessus du trait, qui s'efface seule. Sur une
@@ -272,7 +347,7 @@ Window {
         x: (askWindow.width - askBar.barItem.width) / 2 + 28
         horizontalAlignment: Text.AlignLeft
         visible: opacity > 0
-        opacity: askWindow.reply !== "" && !askBar.panelShown ? 1 : 0
+        opacity: askWindow.reply !== "" && !askBar.panelShown && dotName.wanted === "" ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: Calme.normal } }
         textFormat: Text.PlainText
         elide: Text.ElideRight

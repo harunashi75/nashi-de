@@ -17,13 +17,14 @@ class WindowMask : public QObject
 public:
     using QObject::QObject;
 
-    // Un rectangle vide rend toute la fenêtre cliquable (règle de Qt)
-    Q_INVOKABLE void setInputRect(QWindow *window, const QRect &rect)
+    // Un rectangle vide rend toute la fenêtre cliquable (règle de Qt). « more » :
+    // une seconde zone, à part de la première
+    Q_INVOKABLE void setInputRect(QWindow *window, const QRect &rect, const QRect &more = {})
     {
         if (!window)
             return;
 
-        window->setMask(QRegion(rect));
+        window->setMask(QRegion(rect) + QRegion(more));
         // La région n'est appliquée qu'avec l'image suivante
         window->requestUpdate();
     }

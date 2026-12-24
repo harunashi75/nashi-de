@@ -372,6 +372,7 @@ qt_add_qml_module(nashi-desktop
         ui/EphemeralWindow.qml
         ui/JournalWindow.qml
         ui/AskWindow.qml
+        ui/WindowDots.qml
         ui/AskBar.qml
         ui/AskRow.qml
         ui/AskLists.qml

@@ -62,6 +62,29 @@ private slots:
         QCOMPARE(TaskManager::lastUsed({}, "{k1}"), QStringLiteral("{k1}"));
     }
 
+    // KWin envoie l'ordre d'empilement ; « opened » ne suit pas les fenêtres
+    // qui passent devant, et une nouvelle vient à la fin
+    void keepsTheOpeningOrder()
+    {
+        const auto window = [](const char *id) { return QVariant(QVariantMap { { "internalId", QString::fromLatin1(id) } }); };
+        const auto rank = [](const TaskManager &tasks, const char *id) {
+            for (const QVariant &entry : tasks.windows()) {
+                if (entry.toMap().value("internalId").toString() == QLatin1String(id))
+                    return entry.toMap().value("opened").toInt();
+            }
+            return -1;
+        };
+        TaskManager tasks;
+        tasks.setWindows({ window("a"), window("b") });
+        tasks.setWindows({ window("b"), window("a"), window("c") });
+        QVERIFY(rank(tasks, "a") < rank(tasks, "b"));
+        QVERIFY(rank(tasks, "b") < rank(tasks, "c"));
+        // Fermée puis rouverte : elle est la plus récente
+        tasks.setWindows({ window("b"), window("c") });
+        tasks.setWindows({ window("a"), window("b"), window("c") });
+        QVERIFY(rank(tasks, "a") > rank(tasks, "c"));
+    }
+
     void setWindowsNotifies()
     {
         TaskManager tasks;

@@ -56,8 +56,9 @@ coins des applications tierces sans décoration.
     `setBorderRadius` remplacé (c'est une API récente, faite pour les
     décorations).
 - **Garde-fou** : [packaging/built-against.sh](../packaging/built-against.sh)
-  donne la version exacte de `kwin`, et la CI recompile dès qu'elle change
-  (à vérifier au premier tour réel, B6.4). CMake saute l'effet si les
+  donne la version exacte de `kwin`, et la CI recompile dès qu'elle change,
+  mais le paquet recompilé garde le même numéro, donc pacman ne le propose
+  pas encore (A2 dans [AMELIORATIONS.md](../AMELIORATIONS.md)). CMake saute l'effet si les
   en-têtes de KWin manquent.
 - **Repli** : aucun. Les fenêtres restent utilisables, seuls les coins
   changent.
@@ -145,7 +146,7 @@ qui ne contient que `contents/lockscreen/LockScreen.qml`.
 - **Ce qui casse** : si KScreenLocker change ce contrat ou cesse de lire
   `PLASMA_DEFAULT_SHELL`, il montre son écran de secours.
   On peut toujours déverrouiller, mais ce n'est plus Nashi.
-- **À terme** : Nashi Login Manager pourrait verrouiller lui-même (B1.7).
+- **À terme** : Nashi Login Manager pourrait verrouiller lui-même (R39).
 
 ### 7. Les interfaces D-Bus de KWin et de KDE
 
@@ -161,7 +162,7 @@ qui ne contient que `contents/lockscreen/LockScreen.qml`.
 | `org.kde.KWin.BlendChanges` | [kit/colorscheme.cpp](../kit/colorscheme.cpp) | passage clair/sombre sans fondu |
 | `org.kde.KGlobalSettings.notifyChange` | [kit/colorscheme.cpp](../kit/colorscheme.cpp) | les applications KDE ouvertes ne changent de couleurs qu'à leur relance |
 | `org.kde.kglobalaccel.Component.invokeShortcut` | gestes, lanceur | voir point 5 |
-| `org.kde.Solid.PowerManagement`, `org.kde.ScreenBrightness` (PowerDevil) | énergie, luminosité | repli de Nashi (B1.3) : logind et `/sys/class/backlight` |
+| `org.kde.Solid.PowerManagement`, `org.kde.ScreenBrightness` (PowerDevil) | énergie, luminosité | repli de Nashi : logind et `/sys/class/backlight` |
 | `org.kde.screensaver` (`configure`) | Réglages › Verrouillage | aperçu du réglage |
 
 ### 8. Les fichiers de config de KDE, lus et écrits directement

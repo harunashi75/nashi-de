@@ -28,7 +28,7 @@ Ce qui est installé (préfixe `/usr/local` par défaut) :
 | Fichier | Emplacement |
 |---|---|
 | shell | `bin/nashi-desktop` |
-| applications | `bin/nashi-files`, `bin/nashi-terminal`, `bin/nashi-settings`, `bin/nashi-monitor`, `bin/nashi-disks`, `bin/nashi-usb`, et les autres applications de la suite |
+| applications | `bin/nashi-places`, `bin/nashi-reader`, `bin/nashi-workshop`, `bin/nashi-terminal`, `bin/nashi-settings`, `bin/nashi-store`, et les autres applications de la suite |
 | lanceur de session | `bin/startnashi` |
 | préparation de session | `libexec/nashi-session-run` |
 | superviseur de session | `libexec/nashi-session-supervisor` |
@@ -224,8 +224,8 @@ Le menu de Lieux contient **Monter les supports au branchement**.
 L’option est désactivée par défaut. Une fois activée dans la session Nashi,
 elle s’applique aux supports branchés ensuite, même lorsque Lieux est fermé.
 
-Le menu contextuel local propose **Compresser…** et **Extraire…** avec
-**Nashi Archive** (voir ci-dessous). Pour accéder à un partage, utiliser **Se connecter à un serveur…**
+Lieux propose les verbes **compresse** et **extrais ici**
+(voir ci-dessous). Pour accéder à un partage, utiliser **Se connecter à un serveur…**
 ou saisir `smb://serveur/partage` ou `sftp://utilisateur@serveur/dossier`
 dans la barre d’adresse (**Ctrl+L**). Ces protocoles nécessitent les workers
 SMB et SFTP de KIO, fournis par `kio-extras` sur Arch.
@@ -265,18 +265,9 @@ libre. Choisir une entrée la remet dans le presse-papiers.
 
 ## Archives
 
-Nashi Archive (`nashi-archive`) ouvre, extrait et crée des archives par
-libarchive, sans Ark : zip, tar (gz, bz2, xz, zst), 7z, iso, cpio et rar en
-lecture. Il se lance depuis Lieux (**Extraire…**, **Compresser…**) ou en
-ligne de commande :
-
-- `nashi-archive archive.zip` affiche le contenu, dossier par dossier ;
-  **Extraire ici** crée un dossier au nom de l'archive (sauf si elle n'en
-  contient qu'un), **Extraire vers…** extrait la sélection où l'on veut ;
-- `nashi-archive --extract-here archive.zip` extrait dès l'ouverture ;
-- `nashi-archive --compress fichiers…` prépare une nouvelle archive : nom,
-  format (zip, tar.gz, tar.xz, tar.zst, 7z) et dossier. Glisser des fichiers
-  dans la fenêtre fait la même chose.
+Lieux ouvre, extrait et crée les archives par libarchive, sans Ark : zip, tar (gz,
+bz2, xz, zst), 7z, iso, cpio et rar en lecture. On y entre comme dans un dossier ;
+les verbes **compresse** et **extrais ici** font le reste.
 
 Les archives zip ou 7z protégées demandent leur mot de passe. L'extraction
 n'écrase jamais un fichier existant, refuse les chemins absolus, les `..` et
@@ -285,7 +276,7 @@ d'écriture porte l'extension `.part` jusqu'à sa fin.
 
 ## Disques
 
-**Disques** (`nashi-disks`) montre les disques, leurs partitions et l'espace
+Lieux montre les disques, leurs partitions et l'espace
 occupé, et agit par UDisks2 (D-Bus) : monter, démonter, renommer, formater
 (ext4, FAT32, exFAT, NTFS, Btrfs, XFS, F2FS, swap, avec écrasement des
 données en option), vérifier et réparer un système de fichiers, créer ou
@@ -299,7 +290,7 @@ ne passe pas pour de l'espace libre.
 
 ## Clé USB
 
-**Clé USB** (`nashi-usb [image]`) écrit une image (ISO hybride de distribution,
+Lieux écrit une image (ISO hybride de distribution,
 `.img`) sur une clé, ou la formate :
 
 - l'écriture ouvre le disque par `OpenDevice` d'UDisks : pas besoin d'être
@@ -334,7 +325,7 @@ Elle n'est compilée que si `libtorrent-rasterbar` et `boost` sont installés.
 
 ## Moniteur système
 
-Le Moniteur n’est plus une application : il vit dans la ligne.
+Le moniteur vit dans la ligne.
 « cpu » ou « la machine » montre l’ensemble (un mot, puis une ligne par
 ressource), et chaque ligne ouvre son détail :
 

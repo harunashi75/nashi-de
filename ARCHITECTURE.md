@@ -160,8 +160,7 @@ Three surfaces answer three intentions, and share the kit and Core:
 | Reader (`apps/reader`) | consult | PDF, images, films, music |
 | Workshop (`apps/workshop`) | create | pages (`.odt`) and tables (`.ods`) |
 
-They are reached from the line, activities and recent files, not a launcher
-(this is being finished: see ROADMAP.md, E1). The Reader hands any `.odt` or
+They are reached from the line, activities and recent files. The Reader hands any `.odt` or
 `.ods` to the Workshop. The Workshop publishes the table or page you touched last
 (`org.nashi.Table`) so the line can sort, filter or export it.
 

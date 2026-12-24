@@ -107,7 +107,7 @@ plymouth
 # Écran de connexion (dépôt [nashi]), il amène greetd
 nashi-greeter-git
 
-# Langues (B5.8, B5.9) : chinois, japonais et coréen lisibles partout,
+# Langues : chinois, japonais et coréen lisibles partout,
 # symboles des invites de terminal (Nerd Font, en repli), et la saisie
 # de ces langues (fcitx5, activé par l'installateur selon la langue)
 noto-fonts-cjk

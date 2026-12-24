@@ -280,11 +280,9 @@ not a sandbox), and how to report a problem.
 
 ## Status and plans
 
-[ROADMAP.md](ROADMAP.md) (in French) is the one list of what is left to build and
-to try on real hardware. Done work lives in the
-[CHANGELOG](CHANGELOG.md). Still ahead:
-accessibility with Orca and measuring startup and memory.
-[CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
+[ROADMAP.md](ROADMAP.md) lists what is left to build and to try on real hardware, and
+[AMELIORATIONS.md](AMELIORATIONS.md) what exists but does not work well enough yet
+(both in French). [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
 
 ## License
 

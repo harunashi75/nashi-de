@@ -1,4 +1,4 @@
-// Les traductions (B5.10) : chaque catalogue du dépôt garde les mêmes %1 que
+// Les traductions : chaque catalogue du dépôt garde les mêmes %1 que
 // le français, le bon nombre de pluriels et des textes de longueur sensée ;
 // l'anglais, langue de repli, est complet ; une langue sans catalogue se
 // lit en anglais ; et tout est dans le programme, sans réseau.

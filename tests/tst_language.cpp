@@ -1,4 +1,4 @@
-// La langue de Nashi (B5.4) : le réglage, Nashi Core qui l'annonce, et les
+// La langue de Nashi : le réglage, Nashi Core qui l'annonce, et les
 // applications qui se retraduisent sans relancer. Sur un bus privé
 // (dbus-run-session) et un dossier de configuration jetable : la vraie
 // session n'est jamais touchée.

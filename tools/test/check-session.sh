@@ -61,5 +61,5 @@ else
 fi
 
 echo
-[ "$fail" = 0 ] && echo "Tout est bon." || echo "Au moins un échec : noter le résultat dans ROADMAP.md."
+[ "$fail" = 0 ] && echo "Tout est bon." || echo "Au moins un échec : noter le résultat dans AMELIORATIONS.md."
 exit "$fail"

@@ -1,10 +1,9 @@
 # Dépendances de Nashi DE
 
-Liste établie le 2026-12-06, révisée le 2026-12-18 (effet `nashi-corners`,
-kidletime), à partir des `CMakeLists.txt`, des scripts de
+Liste établie à partir des `CMakeLists.txt`, des scripts de
 session (`session/`), des programmes lancés et des services D-Bus appelés
-par le code. Noms des paquets Arch ; versions vérifiées sur Plasma 6.8.3 et
-KDE Frameworks 6.32.
+par le code. Noms des paquets Arch ; versions du
+2026-12-24 : KWin 6.8.4, KDE Frameworks 6.33, Qt 6.12.
 
 - **Obligatoire** : sans elle, Nashi ne compile pas ou la session ne démarre pas.
 - **Facultative** : sans elle, la session démarre ; seule la fonction
@@ -64,6 +63,7 @@ Qt Test, fourni par `qt6-base`.
 | `breeze-icons` | icônes absentes du thème Nashi (tiré par kiconthemes) |
 | `libpulse` (`pactl`) avec PipeWire ou PulseAudio | volume, micro, touches multimédia |
 | `pacman-contrib` et `fakeroot` | `checkupdates` : liste des mises à jour dans Réglages (sans `fakeroot`, la recherche échoue) ; PackageKit sert de repli dans Réglages |
+| `noto-fonts-cjk` | chinois, japonais et coréen, dans toutes les langues (≈ 300 Mo) ; sans lui, des carrés vides |
 | `xdg-user-dirs` | dossiers personnels (Documents, Téléchargements, Images, Musique, Vidéos), créés à la connexion par son entrée « autostart » |
 
 ### Facultatives
@@ -80,7 +80,7 @@ Qt Test, fourni par `qt6-base`.
 | `plymouth` | pas d'écran de démarrage et d'arrêt Nashi (`nashi-boot-splash enable`) |
 | `networkmanager` (`nmcli`) | pas de réseau ni de Wi-Fi dans le shell et Réglages ; VPN : modules `networkmanager-openvpn`, etc. |
 | `bluez` | pas de Bluetooth |
-| `libreoffice-fresh` ou `-still` | le tableau du Lecteur ne s’exporte pas (Excel, PDF, CSV) |
+| `libreoffice-fresh` ou `-still` | les tableaux de l’Atelier ne s’exportent pas (Excel, PDF, CSV) |
 | `archlinux-appstream-data` | le Store ne connaît pas les logiciels des dépôts d’Arch (Flathub reste) |
 | `flatpak` (dépôt Flathub, fourni par le paquet d’Arch) | le Store n’installe rien depuis Flathub |
 | `base-devel` | le Store l’installe lui-même la première fois qu’il construit un logiciel de l’AUR (`makepkg` vient de `pacman`) |
@@ -94,7 +94,6 @@ Qt Test, fourni par `qt6-base`.
 | `iio-sensor-proxy` | pas de rotation automatique (tiré par KWin) |
 | `qt6-multimedia-ffmpeg` | le Lecteur ne lit aucun film |
 | `ttf-ubuntu-font-family` | police de remplacement à la place d'Ubuntu et Ubuntu Mono |
-| `noto-fonts-cjk` | chinois, japonais et coréen en carrés vides (≈ 300 Mo ; le paquet `nashi-de-git` l'exige) |
 | `ttf-nerd-fonts-symbols-mono` | symboles des invites (starship, powerline) en carrés dans Nashi Terminal |
 
 Le curseur Bibata Modern Classic, les décorations Aurorae, les schémas de

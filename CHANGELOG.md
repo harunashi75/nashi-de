@@ -22,6 +22,11 @@ What changed in each version of Nashi OS. The version number is set in
   test fails when any part of Nashi names one that does not exist. A folder
   such as `/home/me2` is no longer shown as `~2`.
 
+- **Smaller source files.** The largest windows and classes (Places, the
+  installer, the line, the Store, the film window, the editor, the terminal) are
+  split by role. Along the way, Places shows the archive you are in at the end of
+  its trail again, and the editor's "1 to 12" hint is translated.
+
 - **Stricter builds.** Nashi compiles with `-Wall -Wextra -Wshadow`, and CI also
   runs the tests under AddressSanitizer and UndefinedBehaviorSanitizer
   (`-DNASHI_SANITIZE=ON`). KConfig 6.33 is now required.

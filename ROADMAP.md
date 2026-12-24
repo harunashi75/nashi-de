@@ -304,10 +304,9 @@ Airi phases 1 à 3 (fondations natives, intelligence native, intégration systè
 
 ## F. Ménage et dette technique
 
-- [ ] **F1 · M** **Découper les gros fichiers** : `apps/places/qml/Main.qml` (1 571 lignes),
-      `ui/AskBar.qml` (1 076), puis
-      `terminalwindow.cpp` (1 077) et `FilmWindow.qml` (1 053). Fait le 2026-12-23 :
-      `systemcapabilities.cpp` (coupé en quatre) et une partie de `main.cpp`.
+- [x] **F1 · M** **Découper les gros fichiers** (2026-12-23) : douze fichiers, dont Lieux,
+      l'installateur, la ligne d'Airi, le Store et le terminal. Le détail est dans
+      `docs/ANALYSE-2026-12-22.md`, § 5.10.
 - [ ] **F2 · M** Settings est monolithique (13 800 lignes) : l'organiser en modules.
 - [ ] **F3 · S** `design/` : trier les maquettes (garder `calme`, ranger les anciennes
       générations : Flow v1.3, Vision 4, Réglages Orbite, `orbite/`, `calme-horizon/`).

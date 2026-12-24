@@ -106,7 +106,9 @@ dictionaries in `apps/airi/intents/{fr,en}.json`, and a test.
 ### Calme — `ui/`
 
 QML. `Calme.qml` holds the shell's language (a font, durations, the line);
-the colours come from the kit. `AskBar.qml` is the line, `EphemeralWindow.qml`
+the colours come from the kit. `AskBar.qml` is the line (`AiriLight.qml` its
+light, `AskActions.qml` the quick actions, `AskLists.qml` the background apps,
+clipboard and notifications, `AskRow.qml` one answer), `EphemeralWindow.qml`
 draws the temporary controls from the few forms a capability declares
 (`src/core/controls.h`: level, switch, choice, list, info), `RestScreen.qml` is
 the screen at rest, `PermissionPrompt.qml` and `JournalWindow.qml` show

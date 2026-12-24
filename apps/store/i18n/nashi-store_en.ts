@@ -2,6 +2,64 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="en" sourcelanguage="fr">
 <context>
+    <name>AppSheet</name>
+    <message>
+        <location filename="../qml/AppSheet.qml" line="55"/>
+        <source>version %1</source>
+        <translation>version %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/AppSheet.qml" line="57"/>
+        <source>éditeur vérifié</source>
+        <translation>verified publisher</translation>
+    </message>
+    <message>
+        <location filename="../qml/AppSheet.qml" line="99"/>
+        <source>installé</source>
+        <translation>installed</translation>
+    </message>
+    <message>
+        <location filename="../qml/AppSheet.qml" line="140"/>
+        <source>Aussi sur %1</source>
+        <translation>Also on %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/AppSheet.qml" line="147"/>
+        <source>installe depuis %1</source>
+        <translation>install from %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/AppSheet.qml" line="199"/>
+        <source>cache la recette</source>
+        <translation>hide the recipe</translation>
+    </message>
+    <message>
+        <location filename="../qml/AppSheet.qml" line="199"/>
+        <source>lis la recette</source>
+        <translation>read the recipe</translation>
+    </message>
+    <message>
+        <location filename="../qml/AppSheet.qml" line="238"/>
+        <source>je lis la recette…</source>
+        <translation>reading the recipe…</translation>
+    </message>
+    <message>
+        <location filename="../qml/AppSheet.qml" line="267"/>
+        <source>ce qu’il peut toucher</source>
+        <translation>what it can reach</translation>
+    </message>
+    <message>
+        <location filename="../qml/AppSheet.qml" line="306"/>
+        <source>ce qu’il sait faire</source>
+        <translation>what it does</translation>
+    </message>
+    <message>
+        <location filename="../qml/AppSheet.qml" line="343"/>
+        <source>par %1</source>
+        <translation>by %1</translation>
+    </message>
+</context>
+<context>
     <name>AurBackend</name>
     <message>
         <location filename="../aurbackend.cpp" line="123"/>
@@ -81,166 +139,24 @@
     </message>
 </context>
 <context>
-    <name>Main</name>
+    <name>ListHeader</name>
     <message>
-        <location filename="../qml/Main.qml" line="89"/>
-        <source>retrait</source>
-        <translation>removing</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="89"/>
-        <location filename="../qml/Main.qml" line="95"/>
-        <source>mise à jour</source>
-        <translation>update</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="89"/>
-        <source>installation</source>
-        <translation>installing</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="90"/>
-        <source>%1 · %2 %</source>
-        <translation>%1 · %2 %</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="93"/>
-        <source>recette à lire</source>
-        <translation>recipe to read</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="97"/>
-        <location filename="../qml/Main.qml" line="651"/>
-        <source>installé</source>
-        <translation>installed</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="98"/>
-        <source>%1 · %2</source>
-        <translation>%1 · %2</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="102"/>
-        <location filename="../qml/Main.qml" line="459"/>
-        <location filename="../qml/Main.qml" line="460"/>
-        <source>voir</source>
-        <translation>see</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="104"/>
-        <source>installe</source>
-        <translation>install</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="108"/>
-        <location filename="../qml/Main.qml" line="552"/>
-        <source>mets à jour</source>
-        <translation>update</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="109"/>
-        <location filename="../qml/Main.qml" line="1008"/>
-        <source>ouvre</source>
-        <translation>open</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="110"/>
-        <source>retire</source>
-        <translation>remove</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="128"/>
-        <source>%1 — Store</source>
-        <translation>%1 — Store</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="128"/>
-        <location filename="../qml/Main.qml" line="250"/>
-        <source>Store</source>
-        <translation>Store</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="177"/>
-        <source>%1 : %2</source>
-        <translation>%1: %2</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="177"/>
-        <source>%1 : ça n’a pas marché.</source>
-        <translation>%1: that didn’t work.</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="179"/>
-        <source>%1 est là.</source>
-        <translation>%1 is here.</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="181"/>
-        <source>%1 est à jour.</source>
-        <translation>%1 is up to date.</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="183"/>
-        <source>%1 est retiré. Tes fichiers restent.</source>
-        <translation>%1 is removed. Your files stay.</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="294"/>
-        <source>à découvrir</source>
-        <translation>discover</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="296"/>
-        <source>installés · %1</source>
-        <translation>installed · %1</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="296"/>
-        <source>installés</source>
-        <translation>installed</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="298"/>
-        <source>mises à jour · %1</source>
-        <translation>updates · %1</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="298"/>
-        <source>mises à jour</source>
-        <translation>updates</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="330"/>
-        <source>« %1 »</source>
-        <translation>“%1”</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="331"/>
-        <source>tape pour chercher</source>
-        <translation>type to search</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="343"/>
-        <source>Le catalogue se charge…</source>
-        <translation>Loading the catalog…</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="413"/>
+        <location filename="../qml/ListHeader.qml" line="73"/>
         <source>À essayer · </source>
         <translation>Try · </translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="436"/>
+        <location filename="../qml/ListHeader.qml" line="96"/>
         <source>, %1.</source>
         <translation>, %1.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="445"/>
+        <location filename="../qml/ListHeader.qml" line="105"/>
         <source>les ensembles</source>
         <translation>sets</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="456"/>
+        <location filename="../qml/ListHeader.qml" line="116"/>
         <source>%n à installer</source>
         <translation>
             <numerusform>%n to install</numerusform>
@@ -248,27 +164,33 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="456"/>
+        <location filename="../qml/ListHeader.qml" line="116"/>
         <source>tout est là</source>
         <translation>all here</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="459"/>
+        <location filename="../qml/ListHeader.qml" line="119"/>
         <source>installe l’ensemble</source>
         <translation>install the set</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="473"/>
+        <location filename="../qml/ListHeader.qml" line="119"/>
+        <location filename="../qml/ListHeader.qml" line="120"/>
+        <source>voir</source>
+        <translation>see</translation>
+    </message>
+    <message>
+        <location filename="../qml/ListHeader.qml" line="133"/>
         <source>tous les logiciels</source>
         <translation>all software</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="477"/>
+        <location filename="../qml/ListHeader.qml" line="137"/>
         <source>l’ensemble %1</source>
         <translation>the %1 set</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="487"/>
+        <location filename="../qml/ListHeader.qml" line="147"/>
         <source>%n logiciel(s) · </source>
         <translation>
             <numerusform>%n app · </numerusform>
@@ -276,42 +198,184 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="493"/>
+        <location filename="../qml/ListHeader.qml" line="153"/>
         <source>tout mettre à jour</source>
         <translation>update everything</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="512"/>
+        <location filename="../qml/ListHeader.qml" line="172"/>
         <source>je regarde…</source>
         <translation>checking…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="512"/>
+        <location filename="../qml/ListHeader.qml" line="172"/>
         <source>tout est à jour</source>
         <translation>everything is up to date</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="513"/>
+        <location filename="../qml/ListHeader.qml" line="173"/>
         <source>rien d’installé ici</source>
         <translation>nothing installed here</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="514"/>
+        <location filename="../qml/ListHeader.qml" line="174"/>
         <source>rien pour « %1 » · essaie « navigateur », « dessin », « jeux »</source>
         <translation>nothing for “%1” · try “browser”, “drawing”, “games”</translation>
     </message>
+</context>
+<context>
+    <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="543"/>
+        <location filename="../qml/Main.qml" line="88"/>
+        <source>retrait</source>
+        <translation>removing</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="88"/>
+        <location filename="../qml/Main.qml" line="94"/>
+        <source>mise à jour</source>
+        <translation>update</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="88"/>
+        <source>installation</source>
+        <translation>installing</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="89"/>
+        <source>%1 · %2 %</source>
+        <translation>%1 · %2 %</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="92"/>
+        <source>recette à lire</source>
+        <translation>recipe to read</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="96"/>
+        <source>installé</source>
+        <translation>installed</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="97"/>
+        <source>%1 · %2</source>
+        <translation>%1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="101"/>
+        <source>voir</source>
+        <translation>see</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="103"/>
+        <source>installe</source>
+        <translation>install</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="107"/>
+        <location filename="../qml/Main.qml" line="408"/>
+        <source>mets à jour</source>
+        <translation>update</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="108"/>
+        <location filename="../qml/Main.qml" line="463"/>
+        <source>ouvre</source>
+        <translation>open</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="109"/>
+        <source>retire</source>
+        <translation>remove</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="127"/>
+        <source>%1 — Store</source>
+        <translation>%1 — Store</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="127"/>
+        <location filename="../qml/Main.qml" line="249"/>
+        <source>Store</source>
+        <translation>Store</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="176"/>
+        <source>%1 : %2</source>
+        <translation>%1: %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="176"/>
+        <source>%1 : ça n’a pas marché.</source>
+        <translation>%1: that didn’t work.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="178"/>
+        <source>%1 est là.</source>
+        <translation>%1 is here.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="180"/>
+        <source>%1 est à jour.</source>
+        <translation>%1 is up to date.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="182"/>
+        <source>%1 est retiré. Tes fichiers restent.</source>
+        <translation>%1 is removed. Your files stay.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="293"/>
+        <source>à découvrir</source>
+        <translation>discover</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="295"/>
+        <source>installés · %1</source>
+        <translation>installed · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="295"/>
+        <source>installés</source>
+        <translation>installed</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="297"/>
+        <source>mises à jour · %1</source>
+        <translation>updates · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="297"/>
+        <source>mises à jour</source>
+        <translation>updates</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="329"/>
+        <source>« %1 »</source>
+        <translation>“%1”</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="330"/>
+        <source>tape pour chercher</source>
+        <translation>type to search</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="342"/>
+        <source>Le catalogue se charge…</source>
+        <translation>Loading the catalog…</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="399"/>
         <source>le système</source>
         <translation>the system</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="548"/>
+        <location filename="../qml/Main.qml" line="404"/>
         <source>Nashi OS</source>
         <translation>Nashi OS</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="549"/>
+        <location filename="../qml/Main.qml" line="405"/>
         <source>%n paquet(s) d’Arch</source>
         <translation>
             <numerusform>%n Arch package</numerusform>
@@ -319,92 +383,27 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="550"/>
+        <location filename="../qml/Main.qml" line="406"/>
         <source>à jour</source>
         <translation>up to date</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="551"/>
+        <location filename="../qml/Main.qml" line="407"/>
         <source>dans un terminal</source>
         <translation>in a terminal</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="558"/>
+        <location filename="../qml/Main.qml" line="414"/>
         <source>et bien d’autres · tape un nom pour les trouver</source>
         <translation>and many more · type a name to find them</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="607"/>
-        <source>version %1</source>
-        <translation>version %1</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="609"/>
-        <source>éditeur vérifié</source>
-        <translation>verified publisher</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="692"/>
-        <source>Aussi sur %1</source>
-        <translation>Also on %1</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="699"/>
-        <source>installe depuis %1</source>
-        <translation>install from %1</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="755"/>
-        <source>cache la recette</source>
-        <translation>hide the recipe</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="755"/>
-        <source>lis la recette</source>
-        <translation>read the recipe</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="784"/>
-        <source>Sa recette a changé depuis la dernière fois. Voici ce qui change ; rien ne se construit sans ton oui.</source>
-        <translation>Its recipe has changed since last time. Here is what changes; nothing is built without your yes.</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="785"/>
-        <source>Je n’ai encore jamais construit cette recette. La voici en entier ; rien ne se construit sans ton oui.</source>
-        <translation>I have never built this recipe before. Here it is in full; nothing is built without your yes.</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="844"/>
-        <source>j’ai lu, mets à jour</source>
-        <translation>I’ve read it, update</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="875"/>
-        <source>je lis la recette…</source>
-        <translation>reading the recipe…</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="904"/>
-        <source>ce qu’il peut toucher</source>
-        <translation>what it can reach</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="943"/>
-        <source>ce qu’il sait faire</source>
-        <translation>what it does</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="980"/>
-        <source>par %1</source>
-        <translation>by %1</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="1032"/>
+        <location filename="../qml/Main.qml" line="487"/>
         <source>Échap revient</source>
         <translation>Esc goes back</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1033"/>
+        <location filename="../qml/Main.qml" line="488"/>
         <source>Flathub d’abord · Arch pour ce qui touche au système · l’AUR signalé</source>
         <translation>Flathub first · Arch for what touches the system · the AUR flagged</translation>
     </message>
@@ -430,6 +429,24 @@
         <location filename="../pacmanbackend.cpp" line="229"/>
         <source>Impossible de lancer pkexec.</source>
         <translation>Couldn’t start pkexec.</translation>
+    </message>
+</context>
+<context>
+    <name>RecipeReview</name>
+    <message>
+        <location filename="../qml/RecipeReview.qml" line="26"/>
+        <source>Sa recette a changé depuis la dernière fois. Voici ce qui change ; rien ne se construit sans ton oui.</source>
+        <translation>Its recipe has changed since last time. Here is what changes; nothing is built without your yes.</translation>
+    </message>
+    <message>
+        <location filename="../qml/RecipeReview.qml" line="27"/>
+        <source>Je n’ai encore jamais construit cette recette. La voici en entier ; rien ne se construit sans ton oui.</source>
+        <translation>I have never built this recipe before. Here it is in full; nothing is built without your yes.</translation>
+    </message>
+    <message>
+        <location filename="../qml/RecipeReview.qml" line="86"/>
+        <source>j’ai lu, mets à jour</source>
+        <translation>I’ve read it, update</translation>
     </message>
 </context>
 <context>

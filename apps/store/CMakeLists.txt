@@ -43,6 +43,10 @@ qt_add_qml_module(nashi-store
     QML_FILES
         qml/Main.qml
         qml/StoreRow.qml
+        qml/StoreHeading.qml
+        qml/ListHeader.qml
+        qml/AppSheet.qml
+        qml/RecipeReview.qml
 )
 
 qt_add_resources(nashi-store "nashi_store_icon"

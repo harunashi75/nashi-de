@@ -2,9 +2,9 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fr" sourcelanguage="fr">
 <context>
-    <name>Main</name>
+    <name>ListHeader</name>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="456"/>
+        <location filename="../qml/ListHeader.qml" line="116"/>
         <source>%n à installer</source>
         <translation>
             <numerusform>%n à installer</numerusform>
@@ -12,15 +12,18 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="487"/>
+        <location filename="../qml/ListHeader.qml" line="147"/>
         <source>%n logiciel(s) · </source>
         <translation>
             <numerusform>%n logiciel · </numerusform>
             <numerusform>%n logiciels · </numerusform>
         </translation>
     </message>
+</context>
+<context>
+    <name>Main</name>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="549"/>
+        <location filename="../qml/Main.qml" line="405"/>
         <source>%n paquet(s) d’Arch</source>
         <translation>
             <numerusform>%n paquet d’Arch</numerusform>

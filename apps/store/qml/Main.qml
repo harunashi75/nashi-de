@@ -44,7 +44,6 @@ NWindow {
     }
     readonly property var sheet: sheetId !== "" && store.revision >= 0 ? store.details(sheetId) : ({})
     readonly property bool sheetShown: sheetId !== "" && sheet.id !== undefined
-    readonly property bool browsing: page === "discover" && filter === "" && !set
 
     function show(where, id, query) {
         page = where === "installed" || where === "updates" ? where : "discover"
@@ -358,163 +357,20 @@ NWindow {
                     reuseItems: true
                     ScrollBar.vertical: NScrollBar {}
 
-                    header: Column {
+                    header: ListHeader {
                         width: list.width
-                        spacing: 0
-
-                        // Les catégories, en mots
-                        Flow {
-                            width: parent.width
-                            visible: window.browsing
-                            spacing: 18
-                            bottomPadding: 22
-
-                            Repeater {
-                                model: window.store.categories()
-
-                                delegate: AbstractButton {
-                                    id: chip
-
-                                    required property string modelData
-                                    readonly property bool current: window.category === modelData
-
-                                    padding: 0
-                                    focusPolicy: Qt.NoFocus
-                                    onClicked: {
-                                        window.category = modelData
-                                        list.positionViewAtBeginning()
-                                    }
-                                    contentItem: Text {
-                                        text: window.store.categoryLabel(chip.modelData)
-                                        color: chip.current || chip.hovered ? Theme.textColor : Theme.mutedTextColor
-                                        font.pixelSize: Theme.fontSmall + 2
-                                    }
-                                    background: Rectangle {
-                                        y: parent.height + 2
-                                        height: 1
-                                        width: parent.width
-                                        color: chip.current ? Theme.lineColor : "transparent"
-                                    }
-                                }
-                            }
+                        store: window.store
+                        page: window.page
+                        category: window.category
+                        filter: window.filter
+                        set: window.set
+                        count: window.rows.length
+                        onCategoryChosen: category => {
+                            window.category = category
+                            list.positionViewAtBeginning()
                         }
-
-                        // « À essayer · Krita, dessin. »
-                        Row {
-                            id: hint
-
-                            readonly property var pick: window.store.revision >= 0 ? window.store.pick() : ({})
-
-                            visible: window.browsing && window.category === "all" && pick.id !== undefined
-                            bottomPadding: 6
-                            spacing: 0
-
-                            Text {
-                                text: qsTr("À essayer · ")
-                                color: Theme.mutedTextColor
-                                font.pixelSize: 17
-                                font.weight: Font.Light
-                            }
-                            Text {
-                                textFormat: Text.PlainText
-                                text: hint.pick.name ?? ""
-                                color: Theme.textColor
-                                font.pixelSize: 17
-                                font.weight: Font.Light
-
-                                HoverHandler { cursorShape: Qt.PointingHandCursor }
-                                TapHandler { onTapped: window.open(hint.pick.id) }
-                                Rectangle {
-                                    y: parent.height
-                                    width: parent.width
-                                    height: 1
-                                    color: Theme.lineColor
-                                }
-                            }
-                            Text {
-                                textFormat: Text.PlainText
-                                text: hint.pick.kind ? qsTr(", %1.").arg(hint.pick.kind) : "."
-                                color: Theme.mutedTextColor
-                                font.pixelSize: 17
-                                font.weight: Font.Light
-                            }
-                        }
-
-                        Label_ {
-                            visible: window.browsing && window.category === "all"
-                            text: qsTr("les ensembles")
-                        }
-                        Repeater {
-                            model: window.browsing && window.category === "all" && window.store.revision >= 0 ? window.store.sets() : []
-
-                            delegate: StoreRow {
-                                required property var modelData
-
-                                width: list.width
-                                large: true
-                                name: modelData.name
-                                kind: modelData.missing > 0 ? qsTr("%n à installer", "", modelData.missing) : qsTr("tout est là")
-                                info: modelData.apps
-                                verbs: modelData.missing > 0
-                                    ? [{ label: qsTr("installe l’ensemble"), act: "install" }, { label: qsTr("voir"), act: "see" }]
-                                    : [{ label: qsTr("voir"), act: "see" }]
-                                onOpened: window.set = modelData
-                                onVerb: what => {
-                                    if (what === "install")
-                                        window.store.installSet(modelData.id)
-                                    else
-                                        window.set = modelData
-                                }
-                            }
-                        }
-
-                        Label_ {
-                            visible: window.browsing && window.category === "all"
-                            text: qsTr("tous les logiciels")
-                        }
-                        Label_ {
-                            visible: !!window.set
-                            text: window.set ? qsTr("l’ensemble %1").arg(window.set.name) : ""
-                            topPadding: 0
-                        }
-
-                        // Les mises à jour : tout d'un mot
-                        Row {
-                            visible: window.page === "updates" && window.rows.length > 0
-                            bottomPadding: 8
-
-                            Text {
-                                text: qsTr("%n logiciel(s) · ", "", window.rows.length)
-                                color: Theme.mutedTextColor
-                                font.pixelSize: 17
-                                font.weight: Font.Light
-                            }
-                            Text {
-                                text: qsTr("tout mettre à jour")
-                                color: Theme.textColor
-                                font.pixelSize: 17
-                                font.weight: Font.Light
-
-                                HoverHandler { cursorShape: Qt.PointingHandCursor }
-                                TapHandler { onTapped: window.store.updateAll() }
-                                Rectangle {
-                                    y: parent.height
-                                    width: parent.width
-                                    height: 1
-                                    color: Theme.lineColor
-                                }
-                            }
-                        }
-
-                        Text {
-                            visible: window.store.ready && window.rows.length === 0
-                            topPadding: 14
-                            text: window.page === "updates" ? (window.store.checking ? qsTr("je regarde…") : qsTr("tout est à jour"))
-                                : window.page === "installed" ? qsTr("rien d’installé ici")
-                                : qsTr("rien pour « %1 » · essaie « navigateur », « dessin », « jeux »").arg(window.filter)
-                            color: Theme.subtleTextColor
-                            font.pixelSize: Theme.fontBody
-                        }
+                        onOpened: id => window.open(id)
+                        onSetOpened: set => window.set = set
                     }
 
                     delegate: StoreRow {
@@ -538,7 +394,7 @@ NWindow {
                         width: list.width
 
                         // Le système : Nashi OS, par pacman, dans un terminal
-                        Label_ {
+                        StoreHeading {
                             visible: window.page === "updates"
                             text: qsTr("le système")
                         }
@@ -564,424 +420,23 @@ NWindow {
                 }
 
                 // ---------- La fiche ----------
-                Flickable {
+                AppSheet {
                     id: sheetView
 
                     width: Math.min(parent.width, 700)
                     height: parent.height
                     visible: window.sheetShown
-                    clip: true
-                    contentHeight: sheetColumn.implicitHeight + 30
-                    boundsBehavior: Flickable.StopAtBounds
-                    ScrollBar.vertical: NScrollBar {}
-
-                    Column {
-                        id: sheetColumn
-
-                        readonly property var app: window.sheet
-                        readonly property var other: {
-                            const sources = app.sources ?? []
-                            return sources.find(s => s.id !== app.source)
-                        }
-                        readonly property var paragraphs: (app.paragraphs ?? []).filter(p => !p.startsWith("· "))
-                        readonly property var features: (app.paragraphs ?? []).filter(p => p.startsWith("· ")).map(p => p.slice(2))
-
-                        width: sheetView.width - 20
-                        spacing: 0
-
-                        Text {
-                            width: parent.width
-                            textFormat: Text.PlainText
-                            elide: Text.ElideRight
-                            text: [sheetColumn.app.kind, sheetColumn.app.categoryLabel].filter(x => !!x).join(" · ")
-                            color: Theme.mutedTextColor
-                            font.pixelSize: Theme.fontBody + 1
-                        }
-                        Text {
-                            width: parent.width
-                            topPadding: 2
-                            bottomPadding: 24
-                            textFormat: Text.PlainText
-                            wrapMode: Text.Wrap
-                            text: [sheetColumn.app.sourceLabel,
-                                   sheetColumn.app.version ? qsTr("version %1").arg(sheetColumn.app.version) : "",
-                                   sheetColumn.app.size, sheetColumn.app.license,
-                                   sheetColumn.app.verified && sheetColumn.app.source === "flathub" ? qsTr("éditeur vérifié") : ""]
-                                .filter(x => !!x).join(" · ")
-                            color: Theme.subtleTextColor
-                            font.pixelSize: Theme.fontSmall + 1
-                        }
-
-                        // Les verbes de la fiche, ou la jauge
-                        Row {
-                            visible: !sheetColumn.app.busy
-                            spacing: 22
-                            bottomPadding: 8
-
-                            Repeater {
-                                model: sheetColumn.app.busy ? [] : window.verbsOf(sheetColumn.app).filter(v => v.act !== "see")
-
-                                delegate: AbstractButton {
-                                    id: sheetVerb
-
-                                    required property var modelData
-                                    required property int index
-
-                                    padding: 0
-                                    focusPolicy: Qt.NoFocus
-                                    Accessible.name: modelData.label
-                                    onClicked: window.act(sheetColumn.app.id, modelData.act)
-
-                                    contentItem: Text {
-                                        text: sheetVerb.modelData.label
-                                        color: sheetVerb.index === 0 || sheetVerb.hovered ? Theme.textColor : Theme.mutedTextColor
-                                        font.pixelSize: Theme.fontBody + 2
-                                    }
-                                    background: Rectangle {
-                                        y: parent.height + 3
-                                        height: 1
-                                        width: parent.width
-                                        color: sheetVerb.index === 0 ? Theme.accentColor : Theme.lineColor
-                                    }
-                                }
-                            }
-                            Text {
-                                visible: !!sheetColumn.app.installed
-                                topPadding: 3
-                                text: qsTr("installé")
-                                color: Theme.subtleTextColor
-                                font.pixelSize: Theme.fontSmall + 1
-                            }
-                        }
-                        Column {
-                            visible: !!sheetColumn.app.busy
-                            spacing: 8
-                            bottomPadding: 8
-
-                            Text {
-                                text: sheetColumn.app.busy ? window.infoOf(sheetColumn.app) : ""
-                                color: Theme.mutedTextColor
-                                font.pixelSize: Theme.fontSmall + 1
-                            }
-                            Rectangle {
-                                width: 380
-                                height: 1
-                                color: Theme.lineColor
-
-                                Rectangle {
-                                    height: 1
-                                    width: sheetColumn.app.progress >= 0 ? parent.width * sheetColumn.app.progress : parent.width * 0.18
-                                    color: Theme.accentColor
-
-                                    Behavior on width {
-                                        NumberAnimation { duration: Theme.motionNormal }
-                                    }
-                                }
-                            }
-                        }
-
-                        // L'autre source, pour qui la préfère
-                        Row {
-                            visible: !!sheetColumn.other && !sheetColumn.app.installed && !sheetColumn.app.busy
-                            topPadding: 6
-                            spacing: 14
-
-                            Text {
-                                textFormat: Text.PlainText
-                                text: sheetColumn.other
-                                    ? [qsTr("Aussi sur %1").arg(sheetColumn.other.label), sheetColumn.other.version, sheetColumn.other.size]
-                                        .filter(x => !!x).join(" · ")
-                                    : ""
-                                color: Theme.subtleTextColor
-                                font.pixelSize: Theme.fontSmall + 1
-                            }
-                            Text {
-                                text: sheetColumn.other ? qsTr("installe depuis %1").arg(sheetColumn.other.label) : ""
-                                color: otherHover.hovered ? Theme.textColor : Theme.mutedTextColor
-                                font.pixelSize: Theme.fontSmall + 1
-
-                                HoverHandler {
-                                    id: otherHover
-                                    cursorShape: Qt.PointingHandCursor
-                                }
-                                TapHandler {
-                                    onTapped: window.act(sheetColumn.app.id, "install", sheetColumn.other.id)
-                                }
-                            }
-                        }
-
-                        Item { width: 1; height: 26 }
-
-                        // L'AUR : qui l'a écrit, et la recette à lire avant
-                        Text {
-                            visible: !!sheetColumn.app.notes
-                            width: parent.width
-                            bottomPadding: 6
-                            textFormat: Text.PlainText
-                            text: sheetColumn.app.notes ?? ""
-                            color: Theme.subtleTextColor
-                            font.pixelSize: Theme.fontSmall + 1
-                        }
-                        Row {
-                            visible: !!sheetColumn.app.aur
-                            width: parent.width
-                            spacing: 8
-                            bottomPadding: 18
-
-                            Text {
-                                width: Math.min(implicitWidth, parent.width - recipeVerb.width - 8)
-                                textFormat: Text.PlainText
-                                wrapMode: Text.Wrap
-                                text: sheetColumn.app.warning ?? ""
-                                color: Theme.warmColor
-                                font.pixelSize: 15
-                                font.weight: Font.Light
-                            }
-                            AbstractButton {
-                                id: recipeVerb
-
-                                padding: 0
-                                focusPolicy: Qt.NoFocus
-                                Accessible.name: recipeLabel.text
-                                onClicked: {
-                                    window.recipeShown = !window.recipeShown
-                                    if (window.recipeShown)
-                                        window.store.readRecipe(sheetColumn.app.id)
-                                }
-
-                                contentItem: Text {
-                                    id: recipeLabel
-
-                                    text: window.recipeShown ? qsTr("cache la recette") : qsTr("lis la recette")
-                                    color: Theme.warmColor
-                                    font.pixelSize: 15
-                                    font.weight: Font.Light
-                                }
-                                background: Rectangle {
-                                    y: parent.height + 2
-                                    height: 1
-                                    width: parent.width
-                                    color: Theme.warmColor
-                                    opacity: recipeVerb.hovered ? 0.9 : 0.4
-                                }
-                            }
-                        }
-                        // La recette a changé depuis la dernière fois : à lire
-                        // avant de mettre à jour
-                        Column {
-                            id: review
-
-                            visible: !!sheetColumn.app.review
-                            width: parent.width
-                            spacing: 10
-                            bottomPadding: 26
-
-                            Text {
-                                width: parent.width
-                                textFormat: Text.PlainText
-                                wrapMode: Text.Wrap
-                                text: sheetColumn.app.recipeKnown
-                                    ? qsTr("Sa recette a changé depuis la dernière fois. Voici ce qui change ; rien ne se construit sans ton oui.")
-                                    : qsTr("Je n’ai encore jamais construit cette recette. La voici en entier ; rien ne se construit sans ton oui.")
-                                color: Theme.textColor
-                                lineHeight: 1.35
-                                font.pixelSize: 15
-                                font.weight: Font.Light
-                            }
-                            Repeater {
-                                model: sheetColumn.app.recipeChanges ?? []
-
-                                delegate: Column {
-                                    id: changedFile
-
-                                    required property var modelData
-
-                                    width: review.width
-                                    topPadding: 8
-                                    spacing: 6
-
-                                    Text {
-                                        width: parent.width
-                                        textFormat: Text.PlainText
-                                        wrapMode: Text.WrapAnywhere
-                                        text: [changedFile.modelData.name, changedFile.modelData.note].filter(x => !!x).join(" · ")
-                                        color: Theme.mutedTextColor
-                                        font.pixelSize: Theme.fontSmall + 1
-                                    }
-                                    Repeater {
-                                        model: changedFile.modelData.blocks
-
-                                        delegate: Text {
-                                            required property var modelData
-
-                                            x: 16
-                                            width: changedFile.width - 16
-                                            textFormat: Text.PlainText
-                                            wrapMode: Text.WrapAnywhere
-                                            text: modelData.text
-                                            color: modelData.kind === "added" ? Theme.accentColor
-                                                : modelData.kind === "removed" ? Theme.dangerColor
-                                                : modelData.kind === "new" ? Theme.mutedTextColor : Theme.subtleTextColor
-                                            lineHeight: 1.35
-                                            font.family: "monospace"
-                                            font.pixelSize: 13
-                                        }
-                                    }
-                                }
-                            }
-                            AbstractButton {
-                                id: acceptVerb
-
-                                padding: 0
-                                topPadding: 10
-                                focusPolicy: Qt.NoFocus
-                                Accessible.name: acceptLabel.text
-                                onClicked: window.store.acceptRecipe(sheetColumn.app.id)
-
-                                contentItem: Text {
-                                    id: acceptLabel
-
-                                    text: qsTr("j’ai lu, mets à jour")
-                                    color: Theme.textColor
-                                    font.pixelSize: Theme.fontBody + 2
-                                }
-                                background: Rectangle {
-                                    y: parent.height + 3
-                                    height: 1
-                                    width: parent.width
-                                    color: Theme.accentColor
-                                    opacity: acceptVerb.hovered ? 1 : 0.6
-                                }
-                            }
-                        }
-                        Item {
-                            visible: !!sheetColumn.app.aur && window.recipeShown
-                            width: parent.width
-                            height: recipeText.implicitHeight + 8 + 18
-
-                            Rectangle {
-                                width: 1
-                                height: parent.height - 18
-                                color: Theme.lineColor
-                            }
-                            Text {
-                                id: recipeText
-
-                                x: 16
-                                y: 4
-                                width: parent.width - 16
-                                textFormat: Text.PlainText
-                                wrapMode: Text.WrapAnywhere
-                                text: sheetColumn.app.recipeRead ? sheetColumn.app.recipe : qsTr("je lis la recette…")
-                                color: Theme.mutedTextColor
-                                lineHeight: 1.35
-                                font.family: "monospace"
-                                font.pixelSize: 13
-                            }
-                        }
-
-                        Repeater {
-                            model: sheetColumn.paragraphs
-
-                            delegate: Text {
-                                required property string modelData
-
-                                width: sheetColumn.width
-                                bottomPadding: 16
-                                textFormat: Text.PlainText
-                                wrapMode: Text.Wrap
-                                text: modelData
-                                color: Theme.textColor
-                                opacity: 0.9
-                                lineHeight: 1.45
-                                font.pixelSize: 16
-                                font.weight: Font.Light
-                            }
-                        }
-
-                        Label_ {
-                            visible: (sheetColumn.app.permissions ?? []).length > 0
-                            text: qsTr("ce qu’il peut toucher")
-                        }
-                        Repeater {
-                            model: sheetColumn.app.permissions ?? []
-
-                            delegate: Item {
-                                id: permission
-
-                                required property var modelData
-
-                                width: sheetColumn.width
-                                height: 40
-
-                                Text {
-                                    anchors.left: parent.left
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    text: permission.modelData.what
-                                    color: Theme.mutedTextColor
-                                    font.pixelSize: Theme.fontBody + 1
-                                }
-                                Text {
-                                    anchors.right: parent.right
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    text: permission.modelData.reach
-                                    color: permission.modelData.wide ? Theme.warmColor
-                                        : permission.modelData.none ? Theme.subtleTextColor : Theme.textColor
-                                    font.pixelSize: Theme.fontBody + 1
-                                }
-                                Rectangle {
-                                    anchors.bottom: parent.bottom
-                                    width: parent.width
-                                    height: 1
-                                    color: Theme.lineColor
-                                }
-                            }
-                        }
-
-                        Label_ {
-                            visible: sheetColumn.features.length > 0
-                            text: qsTr("ce qu’il sait faire")
-                        }
-                        Repeater {
-                            model: sheetColumn.features
-
-                            delegate: Item {
-                                id: feature
-
-                                required property string modelData
-
-                                width: sheetColumn.width
-                                height: Math.max(40, featureText.implicitHeight + 18)
-
-                                Text {
-                                    id: featureText
-
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    width: parent.width
-                                    textFormat: Text.PlainText
-                                    wrapMode: Text.Wrap
-                                    text: feature.modelData
-                                    color: Theme.textColor
-                                    font.pixelSize: Theme.fontBody + 1
-                                }
-                                Rectangle {
-                                    anchors.bottom: parent.bottom
-                                    width: parent.width
-                                    height: 1
-                                    color: Theme.lineColor
-                                }
-                            }
-                        }
-
-                        Text {
-                            visible: !!sheetColumn.app.developer
-                            topPadding: 26
-                            textFormat: Text.PlainText
-                            text: qsTr("par %1").arg(sheetColumn.app.developer ?? "")
-                            color: Theme.subtleTextColor
-                            font.pixelSize: Theme.fontSmall + 1
-                        }
+                    app: window.sheet
+                    verbs: window.verbsOf(app)
+                    info: window.infoOf(app)
+                    recipeShown: window.recipeShown
+                    onActed: (what, source) => window.act(app.id, what, source)
+                    onRecipeToggled: {
+                        window.recipeShown = !window.recipeShown
+                        if (window.recipeShown)
+                            window.store.readRecipe(app.id)
                     }
+                    onRecipeAccepted: window.store.acceptRecipe(app.id)
                 }
             }
 
@@ -1043,14 +498,4 @@ NWindow {
         }
     }
 
-    // Un intertitre, petit, en capitales espacées
-    component Label_: Text {
-        width: parent ? parent.width : 0
-        topPadding: 30
-        bottomPadding: 6
-        font.pixelSize: 10
-        font.letterSpacing: 2.4
-        font.capitalization: Font.AllUppercase
-        color: Theme.subtleTextColor
-    }
 }

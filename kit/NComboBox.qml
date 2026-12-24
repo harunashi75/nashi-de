@@ -21,7 +21,7 @@ ComboBox {
             anchors.bottom: parent.bottom
             anchors.bottomMargin: 4
             height: 1
-            color: combo.visualFocus || combo.popup.visible ? Theme.mutedTextColor : Theme.lineColor
+            color: combo.visualFocus || combo.popup.visible ? Theme.mutedTextColor : Theme.trackColor
         }
     }
 

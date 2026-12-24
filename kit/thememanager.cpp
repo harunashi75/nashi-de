@@ -37,6 +37,12 @@ QString knownWallpaper(const QString &value)
 
 }
 
+// Trois durées seulement : la valeur la plus proche par défaut
+static int knownDisplayTime(int factor)
+{
+    return factor >= 4 ? 4 : factor >= 2 ? 2 : 1;
+}
+
 ThemeManager::ThemeManager(QObject *parent)
     : QObject(parent)
 {
@@ -210,6 +216,27 @@ void ThemeManager::setReduceMotion(bool reduce)
     m_reduceMotion = reduce;
     saveSettings();
     emit reduceMotionChanged();
+}
+
+void ThemeManager::setHighContrast(bool contrast)
+{
+    if (m_highContrast == contrast)
+        return;
+
+    m_highContrast = contrast;
+    saveSettings();
+    emit highContrastChanged();
+}
+
+void ThemeManager::setDisplayTime(int factor)
+{
+    factor = knownDisplayTime(factor);
+    if (m_displayTime == factor)
+        return;
+
+    m_displayTime = factor;
+    saveSettings();
+    emit displayTimeChanged();
 }
 
 void ThemeManager::setMode(const QString &mode)
@@ -399,6 +426,8 @@ void ThemeManager::reloadFromDisk()
     const bool oldCalm = m_calmInterface;
     const bool oldTransparency = m_reduceTransparency;
     const bool oldMotion = m_reduceMotion;
+    const bool oldContrast = m_highContrast;
+    const int oldDisplayTime = m_displayTime;
     const bool oldAutoHideBars = m_autoHideBars;
     const bool oldSkyFollowsHour = m_skyFollowsHour;
     const bool oldSessionSplash = m_sessionSplash;
@@ -422,6 +451,12 @@ void ThemeManager::reloadFromDisk()
 
     if (m_reduceMotion != oldMotion)
         emit reduceMotionChanged();
+
+    if (m_highContrast != oldContrast)
+        emit highContrastChanged();
+
+    if (m_displayTime != oldDisplayTime)
+        emit displayTimeChanged();
 
     if (m_spatial != oldSpatial)
         emit spatialChanged();
@@ -484,6 +519,8 @@ void ThemeManager::loadSettings()
     m_calmInterface = settings.value(QStringLiteral("accessibility/calmInterface"), false).toBool();
     m_reduceTransparency = settings.value(QStringLiteral("accessibility/reduceTransparency"), false).toBool();
     m_reduceMotion = settings.value(QStringLiteral("accessibility/reduceMotion"), false).toBool();
+    m_highContrast = settings.value(QStringLiteral("accessibility/highContrast"), false).toBool();
+    m_displayTime = knownDisplayTime(settings.value(QStringLiteral("accessibility/displayTime"), 1).toInt());
 
     m_spatial = settings.value(QStringLiteral("spatial/enabled"), true).toBool();
     m_autoHideBars = settings.value(QStringLiteral("desktop/autoHideBars"), true).toBool();
@@ -506,6 +543,8 @@ void ThemeManager::saveSettings()
     settings.setValue(QStringLiteral("accessibility/calmInterface"), m_calmInterface);
     settings.setValue(QStringLiteral("accessibility/reduceTransparency"), m_reduceTransparency);
     settings.setValue(QStringLiteral("accessibility/reduceMotion"), m_reduceMotion);
+    settings.setValue(QStringLiteral("accessibility/highContrast"), m_highContrast);
+    settings.setValue(QStringLiteral("accessibility/displayTime"), m_displayTime);
 
     settings.sync();
 }

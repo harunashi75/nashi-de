@@ -42,6 +42,11 @@ class ThemeManager : public QObject
 
     Q_PROPERTY(bool reduceMotion READ reduceMotion WRITE setReduceMotion NOTIFY reduceMotionChanged)
 
+    Q_PROPERTY(bool highContrast READ highContrast WRITE setHighContrast NOTIFY highContrastChanged)
+
+    // Combien de fois plus longtemps restent les contrôles éphémères : 1, 2 ou 4
+    Q_PROPERTY(int displayTime READ displayTime WRITE setDisplayTime NOTIFY displayTimeChanged)
+
     // Nashi Spatial : les fenêtres sont disposées par le bureau
     Q_PROPERTY(bool spatial READ spatial WRITE setSpatial NOTIFY spatialChanged)
     // Les fenêtres Nashi cachent leurs boutons : Spatial les dispose
@@ -84,6 +89,12 @@ public:
     bool reduceMotion() const;
     void setReduceMotion(bool reduce);
 
+    bool highContrast() const { return m_highContrast; }
+    void setHighContrast(bool contrast);
+
+    int displayTime() const { return m_displayTime; }
+    void setDisplayTime(int factor);
+
     bool spatial() const { return m_spatial; }
     // Dans la session Nashi seulement : ailleurs personne ne les disposerait
     bool managedWindows() const
@@ -125,6 +136,8 @@ signals:
     void calmInterfaceChanged();
     void reduceTransparencyChanged();
     void reduceMotionChanged();
+    void highContrastChanged();
+    void displayTimeChanged();
     void autoHideBarsChanged();
     void skyFollowsHourChanged();
     void airiPresenceChanged();
@@ -145,6 +158,8 @@ private:
     bool m_calmInterface = false;
     bool m_reduceTransparency = false;
     bool m_reduceMotion = false;
+    bool m_highContrast = false;
+    int m_displayTime = 1;
     bool m_autoHideBars = true;
     bool m_skyFollowsHour = false;
     bool m_sessionSplash = true;

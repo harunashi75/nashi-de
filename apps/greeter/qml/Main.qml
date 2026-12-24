@@ -21,7 +21,7 @@ Window {
     readonly property color ink: "#ecebe8"
     readonly property color soft: contrast ? "#c9c7c2" : "#9d9b95"
     readonly property color faint: contrast ? "#a19f99" : "#807e79"
-    readonly property color lineColor: contrast ? "#6a6965" : "#2a2a2b"
+    readonly property color lineColor: contrast ? "#9d9b95" : "#696865"
     readonly property color light: "#b7a8ff"
     readonly property color bad: "#e08a8a"
     readonly property string fontFamily: "Ubuntu"

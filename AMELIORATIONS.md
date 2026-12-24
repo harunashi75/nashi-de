@@ -40,11 +40,6 @@ Ce sont des constats. Les réponses se décident avant de coder, avec une maquet
   Réglages, bienvenue, installateur, Torrent, Éditeur, pages du PDF, Store.
 - **A27 · M** Un réglage de la taille du texte pour tout Nashi ; revoir les textes de 11
   à 13 px.
-- **A28 · S** Traits et fonds d'interrupteurs trop pâles (contraste de 1,2 à 1,4).
-- **A29 · S** Les contrôles éphémères disparaissent après 2,6 ou 6 s : trop court.
-- **A30 · S** Vérifier que le texte de la ligne reste lisible sur une fenêtre claire en
-  thème sombre, et lui donner un fond sinon.
-- **A31 · S** Page Accessibilité : elle n'a que deux interrupteurs.
 
 ## Code et outils
 

@@ -26,7 +26,7 @@ Rectangle {
     Rectangle {
         anchors { left: parent.left; right: parent.right; bottom: parent.bottom; bottomMargin: 4 }
         height: 1
-        color: recorder.recording ? Theme.accentColor : Theme.lineColor
+        color: recorder.recording ? Theme.accentColor : Theme.trackColor
     }
 
     Text {

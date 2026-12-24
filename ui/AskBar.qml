@@ -41,6 +41,8 @@ Item {
     }
     // Des fenêtres sont derrière : la réponse a besoin d'un fond
     property bool overWindows: false
+    // Une fenêtre passe sous la ligne elle-même : elle aussi prend un fond
+    property bool backed: false
     // Sinon, et tant qu'elle reste courte, du texte nu au-dessus du trait
     // (maquette). Une longue liste passerait sur l'heure : elle garde le fond
     readonly property bool bare: !overWindows && panel.height <= 240
@@ -398,12 +400,23 @@ Item {
             }
         }
 
+        // Une fenêtre claire sous un thème sombre (ou l'inverse) rendrait le
+        // texte illisible
+        Rectangle {
+            anchors { fill: parent; leftMargin: -14; rightMargin: -10; bottomMargin: -6 }
+            radius: 12
+            color: Calme.paper
+            opacity: launcherRoot.backed ? 1 : 0
+            visible: opacity > 0
+            Behavior on opacity { NumberAnimation { duration: Calme.fast } }
+        }
+
         // Le trait
         Rectangle {
             anchors.bottom: parent.bottom
             width: parent.width
             height: 1
-            color: searchInput.activeFocus || barHover.hovered ? Calme.soft : Calme.line
+            color: searchInput.activeFocus || barHover.hovered ? Calme.soft : Calme.track
             Behavior on color { ColorAnimation { duration: Calme.normal } }
         }
 

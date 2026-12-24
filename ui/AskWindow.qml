@@ -41,7 +41,7 @@ Window {
     }
     Timer {
         id: replyTimer
-        interval: 4500
+        interval: 6000 * ThemeManager.displayTime
         onTriggered: askWindow.reply = ""
     }
 
@@ -53,19 +53,28 @@ Window {
     readonly property bool searching: askBar.searching
     readonly property real barWidth: askBar.barItem.width
 
-    // Une fenêtre du bureau courant, non réduite, est sur cet écran
-    readonly property bool windowed: {
-        if (!screenInfo)
-            return false
-        const left = screenInfo.virtualX
-        const top = screenInfo.virtualY
-        const right = left + screenInfo.width
-        const bottom = top + screenInfo.height
+    // Une fenêtre du bureau courant, non réduite, touche ce rectangle
+    // (en coordonnées du bureau entier)
+    function windowOver(left, top, width, height) {
         const desktop = WorkspaceControl.desktopIds[WorkspaceControl.currentIndex]
         return TaskManager.windows.some(window => !window.minimized
             && (!desktop || window.desktops.length === 0 || window.desktops.includes(desktop))
-            && window.x < right && window.x + window.width > left
-            && window.y < bottom && window.y + window.height > top)
+            && window.x < left + width && window.x + window.width > left
+            && window.y < top + height && window.y + window.height > top)
+    }
+
+    readonly property bool windowed: screenInfo !== null
+        && windowOver(screenInfo.virtualX, screenInfo.virtualY, screenInfo.width, screenInfo.height)
+
+    // La même question pour une bande à la largeur de la ligne, à « above »
+    // pixels de son bas et haute de « tall »
+    function underLine(above, tall) {
+        if (!screenInfo || (autoHide && reveal === 0))
+            return false
+        const wide = askBar.barItem.width
+        const bottom = screenInfo.virtualY + screenInfo.height - bottomOffset - liftShown
+        return windowOver(screenInfo.virtualX + (screenInfo.width - wide) / 2,
+                          bottom - above - tall, wide, tall)
     }
 
     readonly property bool autoHide: ThemeManager.autoHideBars
@@ -219,6 +228,7 @@ Window {
         maximumHeight: askWindow.height - askWindow.liftShown - (askWindow.autoHide ? askWindow.bottomOffset : 0)
 
         overWindows: askWindow.windowed
+        backed: askWindow.underLine(0, barItem.height)
         unread: NotificationManager.unreadCount
         notifications: NotificationManager.notifications.filter(n => !n.read)
         pleased: askWindow.pleased
@@ -234,8 +244,23 @@ Window {
         onCloseRequested: askWindow.close()
     }
 
-    // La réponse : une ligne au-dessus du trait, qui s'efface seule
+    // La réponse : une ligne au-dessus du trait, qui s'efface seule. Sur une
+    // fenêtre, elle a son fond
+    Rectangle {
+        x: answer.x - 14
+        y: answer.y - 6
+        width: answer.width + 28
+        height: answer.height + 12
+        radius: 12
+        color: Calme.paper
+        visible: answer.visible && askWindow.underLine(askBar.barItem.height + 6, answer.height + 12)
+        opacity: answer.opacity
+    }
+
     Text {
+        id: answer
+
+
         anchors {
             bottom: askBar.bottom
             bottomMargin: askBar.barItem.height + 12

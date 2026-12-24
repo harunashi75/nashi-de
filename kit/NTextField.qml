@@ -26,7 +26,7 @@ TextField {
             anchors.bottom: parent.bottom
             anchors.bottomMargin: 2
             height: 1
-            color: field.activeFocus ? Theme.mutedTextColor : Theme.lineColor
+            color: field.activeFocus ? Theme.mutedTextColor : Theme.trackColor
 
             Behavior on color { ColorAnimation { duration: Theme.motionNormal } }
         }

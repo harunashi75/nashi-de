@@ -47,7 +47,7 @@ Control {
             x: 4
             width: parent.width - 8
             height: 1
-            color: control.activeFocus ? Theme.mutedTextColor : Theme.lineColor
+            color: control.activeFocus ? Theme.mutedTextColor : Theme.trackColor
         }
         Rectangle {
             anchors.verticalCenter: parent.verticalCenter

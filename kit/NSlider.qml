@@ -6,7 +6,7 @@ Slider {
     id: control
 
     property color accent: Theme.textColor
-    property color trackColor: Theme.lineColor
+    property color trackColor: Theme.trackColor
 
     implicitHeight: 24
     opacity: enabled ? 1 : Theme.disabledOpacity

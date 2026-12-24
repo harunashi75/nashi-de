@@ -6,6 +6,14 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Easier to see and to read.** The lines you act on (switches, sliders, fields,
+  the line itself) are now clearly visible. Where a window passes under the line
+  or its reply, they get a background. Controls and replies that fade on their
+  own stay longer: 5 seconds, or 12 for a list, instead of 2.6 and 6.
+
+- **Two new accessibility settings**: increased contrast, and display time
+  (normal, long, very long).
+
 - **The rescue boot entry works.** "Nashi OS (secours)" pointed to an initramfs
   that Arch no longer builds. The installer now asks `mkinitcpio` for it. Systems
   installed earlier are not changed.

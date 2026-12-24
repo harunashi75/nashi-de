@@ -271,7 +271,7 @@ NWindow {
             Layout.topMargin: -21
             Layout.bottomMargin: 20
             implicitHeight: 1
-            color: magnet.activeFocus ? Theme.withAlpha(Theme.textColor, 0.3) : Theme.lineColor
+            color: magnet.activeFocus ? Theme.withAlpha(Theme.textColor, 0.6) : Theme.trackColor
         }
 
         // Les filtres, en mots

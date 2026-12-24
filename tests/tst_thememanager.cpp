@@ -101,6 +101,13 @@ private slots:
         settingsApp.setCalmInterface(!shell.calmInterface());
         settingsApp.setReduceTransparency(true);
         settingsApp.setReduceMotion(true);
+        QVERIFY(!shell.highContrast());
+        QCOMPARE(shell.displayTime(), 1);
+        settingsApp.setHighContrast(true);
+        settingsApp.setDisplayTime(3);
+        QCOMPARE(settingsApp.displayTime(), 2);
+        QTRY_VERIFY(shell.highContrast());
+        QTRY_COMPARE(shell.displayTime(), 2);
 
         QTRY_COMPARE(shell.calmInterface(), settingsApp.calmInterface());
         QTRY_VERIFY(shell.reduceTransparency());
@@ -112,6 +119,8 @@ private slots:
         settingsApp.setCalmInterface(false);
         settingsApp.setReduceTransparency(false);
         settingsApp.setReduceMotion(false);
+        settingsApp.setHighContrast(false);
+        settingsApp.setDisplayTime(1);
         QTRY_VERIFY(!shell.reduceMotion());
     }
 

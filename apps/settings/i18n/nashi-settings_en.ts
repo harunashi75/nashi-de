@@ -92,6 +92,42 @@
         <translation>Windows become opaque: text reads better on a busy background.</translation>
     </message>
     <message>
+        <location filename="../qml/AccessibilityPage.qml" line="42"/>
+        <source>Contraste renforcé</source>
+        <translation>Increased contrast</translation>
+    </message>
+    <message>
+        <location filename="../qml/AccessibilityPage.qml" line="43"/>
+        <source>Des traits et des textes secondaires plus marqués.</source>
+        <translation>Stronger lines and secondary text.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AccessibilityPage.qml" line="54"/>
+        <location filename="../qml/AccessibilityPage.qml" line="59"/>
+        <source>Temps d’affichage</source>
+        <translation>Display time</translation>
+    </message>
+    <message>
+        <location filename="../qml/AccessibilityPage.qml" line="55"/>
+        <source>Combien de temps restent les contrôles et les réponses qui s’effacent seuls.</source>
+        <translation>How long controls and replies that fade on their own stay on screen.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AccessibilityPage.qml" line="61"/>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <location filename="../qml/AccessibilityPage.qml" line="62"/>
+        <source>Long</source>
+        <translation>Long</translation>
+    </message>
+    <message>
+        <location filename="../qml/AccessibilityPage.qml" line="63"/>
+        <source>Très long</source>
+        <translation>Very long</translation>
+    </message>
+    <message>
         <location filename="../qml/AccessibilityPage.qml" line="18"/>
         <source>Réduire la transparence</source>
         <translation>Reduce transparency</translation>

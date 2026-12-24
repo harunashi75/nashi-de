@@ -133,7 +133,7 @@ Window {
 
     Timer {
         id: hideTimer
-        interval: ephemeral.lingering ? 6000 : 2600
+        interval: (ephemeral.lingering ? 12000 : 5000) * ThemeManager.displayTime
         onTriggered: {
             if (hover.hovered || column.dragging)
                 restart()
@@ -367,7 +367,7 @@ Window {
                 anchors.verticalCenter: parent.verticalCenter
                 width: parent.width
                 height: 1
-                color: Calme.line
+                color: Calme.track
             }
             Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
@@ -450,7 +450,7 @@ Window {
                         anchors.verticalCenter: parent.verticalCenter
                         width: parent.width
                         height: 1
-                        color: Calme.line
+                        color: Calme.track
                     }
                     Rectangle {
                         anchors.verticalCenter: parent.verticalCenter
@@ -564,7 +564,7 @@ Window {
                             color: "transparent"
                             border.width: 1
                             border.color: optionView.modelData.active ? Calme.ink
-                                : choice.activeFocus ? Calme.line : "transparent"
+                                : choice.activeFocus ? Calme.track : "transparent"
 
                             Rectangle {
                                 anchors.centerIn: parent

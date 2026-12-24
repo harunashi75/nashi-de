@@ -20,6 +20,8 @@ QtObject {
     // Ce qui ne se lit pas (points de séparation) : plus pâle que « faint »
     readonly property color trace: Theme.traceColor
     readonly property color line: Theme.lineColor
+    // Le trait qu'on manipule : la ligne, un niveau, un interrupteur
+    readonly property color track: Theme.trackColor
     // Airi
     readonly property color light: dark ? Theme.accentColor : Theme.accentTextColor
     // Airi a quelque chose pour toi

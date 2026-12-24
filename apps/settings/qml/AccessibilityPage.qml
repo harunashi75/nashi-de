@@ -36,5 +36,35 @@ ColumnLayout {
                 onToggled: (value) => ThemeManager.reduceMotion = value
             }
         }
+
+        SettingRow {
+            divider: true
+            title: qsTr("Contraste renforcé")
+            description: qsTr("Des traits et des textes secondaires plus marqués.")
+            iconName: "preferences-desktop-accessibility-symbolic"
+
+            NSwitch {
+                checked: ThemeManager.highContrast
+                onToggled: (value) => ThemeManager.highContrast = value
+            }
+        }
+
+        SettingRow {
+            divider: true
+            title: qsTr("Temps d’affichage")
+            description: qsTr("Combien de temps restent les contrôles et les réponses qui s’effacent seuls.")
+            iconName: "preferences-desktop-accessibility-symbolic"
+
+            SettingCombo {
+                Accessible.name: qsTr("Temps d’affichage")
+                model: [
+                    { id: "1", label: qsTr("Normal") },
+                    { id: "2", label: qsTr("Long") },
+                    { id: "4", label: qsTr("Très long") }
+                ]
+                selectedId: String(ThemeManager.displayTime)
+                onChosen: id => ThemeManager.displayTime = Number(id)
+            }
+        }
     }
 }

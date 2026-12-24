@@ -42,6 +42,9 @@ QtObject {
     readonly property bool reduceTransparency:
         ThemeManager.reduceTransparency
 
+    readonly property bool highContrast:
+        ThemeManager.highContrast
+
     readonly property bool reduceMotion:
         ThemeManager.reduceMotion
 
@@ -141,8 +144,14 @@ QtObject {
     // est celui qui sépare les lignes ; l'accent reste la lumière d'Airi.
     readonly property color veilColor: darkMode ? Qt.rgba(1, 1, 1, 0.025) : Qt.rgba(0, 0, 0, 0.025)
     readonly property color veilHoverColor: darkMode ? Qt.rgba(1, 1, 1, 0.06) : Qt.rgba(0, 0, 0, 0.05)
-    readonly property color lineColor: darkMode ? "#2a2a2b" : "#dddbd6"
-    readonly property color outlineColor: darkMode ? "#3d3d3e" : "#c9c7c1"
+    readonly property color lineColor: highContrast ? (darkMode ? "#656461" : "#8a8882")
+        : (darkMode ? "#2a2a2b" : "#dddbd6")
+    readonly property color outlineColor: highContrast ? trackColor
+        : (darkMode ? "#3d3d3e" : "#c9c7c1")
+    // Le trait qu'on manipule (interrupteur, niveau, champ, la ligne) : au
+    // moins 3:1 sur le fond. lineColor, lui, ne fait que séparer
+    readonly property color trackColor: highContrast ? (darkMode ? "#9d9b95" : "#5c5a55")
+        : (darkMode ? "#696865" : "#868480")
 
     readonly property color accentSoftColor: withAlpha(accentColor, darkMode ? 0.22 : 0.50)
     readonly property color accentSofterColor: withAlpha(accentColor, darkMode ? 0.10 : 0.24)
@@ -164,14 +173,17 @@ QtObject {
         darkMode ? "#ecebe8" : "#1c1c1b"
 
     readonly property color mutedTextColor:
-        darkMode ? "#9d9b95" : "#5c5a55"
+        highContrast ? (darkMode ? "#b4b2ac" : "#4a4844")
+            : (darkMode ? "#9d9b95" : "#5c5a55")
 
     readonly property color subtleTextColor:
-        darkMode ? "#807e79" : "#6c6a65"
+        highContrast ? (darkMode ? "#a3a19b" : "#52504b")
+            : (darkMode ? "#807e79" : "#6c6a65")
 
     // Ce qui ne se lit pas (points de séparation) : plus pâle que subtle
     readonly property color traceColor:
-        darkMode ? "#4a4946" : "#b9b7b1"
+        highContrast ? (darkMode ? "#73716c" : "#94928c")
+            : (darkMode ? "#4a4946" : "#b9b7b1")
 
     // Airi a quelque chose pour toi : une lueur chaude, hors accent
     readonly property color warmColor:

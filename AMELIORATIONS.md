@@ -10,12 +10,6 @@ séances, **L** : un gros chantier. **[D]** : décision à prendre avant de code
 
 ## Défauts
 
-- **A4 · S** La CI ne compile pas l'effet des coins arrondis pendant les tests, et son
-  absence ne provoque aucune erreur.
-- **A5 · S** Notifications à l'envers : l'écran de repos montre la plus ancienne non lue,
-  la ligne les six plus anciennes. Le test est à corriger aussi.
-- **A6 · S** « Bannières de notification » et « c'est Airi qui les dit » n'ont aucun
-  effet : les brancher ou les retirer.
 - **A7 · S** Retirer les douze préférences d'anciens bureaux que plus rien ne lit
   (dock, styles de barre, horloge du bureau…).
 - **A8 [D] · S** Espaces de travail : Calme n'en a qu'un, mais Réglages et 18 raccourcis

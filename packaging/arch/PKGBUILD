@@ -31,7 +31,9 @@ depends=(
   # Le Store : le catalogue (AppStream d'Arch et de Flathub) et Flatpak
   appstream-qt archlinux-appstream-data flatpak
 )
-makedepends=(git cmake python qt6-tools boost)
+# extra-cmake-modules et vulkan-headers : sans eux, CMake ne trouve pas KWin et
+# l'effet des coins arrondis manque au paquet
+makedepends=(git cmake python qt6-tools boost extra-cmake-modules vulkan-headers)
 optdepends=(
   'firefox: the web browser of Nashi OS'
   'plymouth: boot and shutdown screen (nashi-boot-splash enable)'
@@ -73,6 +75,7 @@ build() {
   cd "$srcdir/$_pkgname"
   cmake -S . -B build \
     -DCMAKE_BUILD_TYPE=Release \
+    -DNASHI_REQUIRE_CORNERS=ON \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_INSTALL_LIBDIR=lib \
     -DCMAKE_INSTALL_LIBEXECDIR=lib \

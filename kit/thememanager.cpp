@@ -400,21 +400,6 @@ void ThemeManager::setAiriAvatar(bool visible)
     emit airiAvatarChanged();
 }
 
-bool ThemeManager::airiNotifications() const
-{
-    return m_airiNotifications;
-}
-
-void ThemeManager::setAiriNotifications(bool spoken)
-{
-    if (m_airiNotifications == spoken)
-        return;
-
-    m_airiNotifications = spoken;
-    writePreference(QStringLiteral("airi/notifications"), spoken);
-    emit airiNotificationsChanged();
-}
-
 bool ThemeManager::sessionSplash() const
 {
     return m_sessionSplash;
@@ -592,21 +577,6 @@ void ThemeManager::setDoNotDisturb(bool enabled)
     emit doNotDisturbChanged();
 }
 
-bool ThemeManager::notificationBanners() const
-{
-    return m_notificationBanners;
-}
-
-void ThemeManager::setNotificationBanners(bool enabled)
-{
-    if (m_notificationBanners == enabled)
-        return;
-
-    m_notificationBanners = enabled;
-    writePreference(QStringLiteral("notifications/banners"), enabled);
-    emit notificationBannersChanged();
-}
-
 // Changement venu d'un autre processus Nashi : on suit, sans
 // réappliquer le schéma KDE (celui qui a changé le thème l'a fait).
 void ThemeManager::reloadFromDisk()
@@ -624,7 +594,6 @@ void ThemeManager::reloadFromDisk()
     const bool oldSkyFollowsHour = m_skyFollowsHour;
     const bool oldDesktopClock = m_desktopClock;
     const bool oldAiriAvatar = m_airiAvatar;
-    const bool oldAiriNotifications = m_airiNotifications;
     const bool oldSessionSplash = m_sessionSplash;
     const QString oldAiriPresence = m_airiPresence;
     const bool oldSpatial = m_spatial;
@@ -638,7 +607,6 @@ void ThemeManager::reloadFromDisk()
     const auto old_dockShowRunning = m_dockShowRunning;
     const bool oldMonitorTray = m_monitorTray;
     const bool oldDoNotDisturb = m_doNotDisturb;
-    const bool oldNotificationBanners = m_notificationBanners;
 
     loadSettings();
 
@@ -670,8 +638,6 @@ void ThemeManager::reloadFromDisk()
         emit desktopClockChanged();
     if (m_airiAvatar != oldAiriAvatar)
         emit airiAvatarChanged();
-    if (m_airiNotifications != oldAiriNotifications)
-        emit airiNotificationsChanged();
     if (m_sessionSplash != oldSessionSplash)
         emit sessionSplashChanged();
     if (m_airiPresence != oldAiriPresence)
@@ -707,8 +673,6 @@ void ThemeManager::reloadFromDisk()
     if (m_doNotDisturb != oldDoNotDisturb)
         emit doNotDisturbChanged();
 
-    if (m_notificationBanners != oldNotificationBanners)
-        emit notificationBannersChanged();
 
     const bool hoursChanged = m_lightHour != oldLightHour || m_darkHour != oldDarkHour;
     if (hoursChanged)
@@ -761,7 +725,6 @@ void ThemeManager::loadSettings()
     m_autoSpaces = settings.value(QStringLiteral("desktop/autoSpaces"), true).toBool();
     m_desktopClock = settings.value(QStringLiteral("desktop/clock"), true).toBool();
     m_airiAvatar = settings.value(QStringLiteral("airi/avatar"), true).toBool();
-    m_airiNotifications = settings.value(QStringLiteral("airi/notifications"), true).toBool();
     m_sessionSplash = settings.value(QStringLiteral("session/splash"), true).toBool();
     m_airiPresence = knownValue(settings.value(QStringLiteral("airi/presence")).toString(), airiPresences);
     m_bottomStyle = knownValue(settings.value(QStringLiteral("desktop/bottom")).toString(), bottomStyles);
@@ -774,7 +737,6 @@ void ThemeManager::loadSettings()
     m_dockShowRunning = settings.value(QStringLiteral("dock/showRunning"), true).toBool();
     m_monitorTray = settings.value(QStringLiteral("panel/monitorTray"), false).toBool();
     m_doNotDisturb = settings.value(QStringLiteral("notifications/doNotDisturb"), false).toBool();
-    m_notificationBanners = settings.value(QStringLiteral("notifications/banners"), true).toBool();
 }
 
 void ThemeManager::saveSettings()

@@ -3034,10 +3034,6 @@
     </message>
     <message>
         <location filename="../qml/NotificationsPage.qml" line="10"/>
-        <source>Ne pas déranger, alertes</source>
-        <translation>Do not disturb, alerts</translation>
-    </message>
-    <message>
         <location filename="../qml/NotificationsPage.qml" line="15"/>
         <location filename="../qml/NotificationsPage.qml" line="19"/>
         <source>Ne pas déranger</source>
@@ -3047,17 +3043,6 @@
         <location filename="../qml/NotificationsPage.qml" line="16"/>
         <source>Suspendre temporairement les notifications à l’écran.</source>
         <translation>Temporarily pause on-screen notifications.</translation>
-    </message>
-    <message>
-        <location filename="../qml/NotificationsPage.qml" line="26"/>
-        <location filename="../qml/NotificationsPage.qml" line="31"/>
-        <source>Bannières de notification</source>
-        <translation>Notification banners</translation>
-    </message>
-    <message>
-        <location filename="../qml/NotificationsPage.qml" line="27"/>
-        <source>Afficher les nouvelles notifications à l’écran.</source>
-        <translation>Show new notifications on screen.</translation>
     </message>
 </context>
 <context>

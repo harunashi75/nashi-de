@@ -198,7 +198,7 @@ void SystemCapabilities::registerControls(NashiCore &core)
         { u"wifi"_s, tr("Wi-Fi"), { u"wifi.on"_s, u"wifi.off"_s } },
         { u"thème"_s, tr("Thème"), { u"theme."_s } },
         { u"accent"_s, tr("Couleur"), { u"accent"_s } },
-        { u"notifications"_s, tr("Notifications"), { u"dnd."_s, u"notifications."_s, u"airi.notifications."_s } },
+        { u"notifications"_s, tr("Notifications"), { u"dnd."_s } },
         { u"lecture"_s, tr("Lecture"), { u"playpause"_s, u"media."_s } },
     };
     controls.control = [this](const QString &name) { return controlParts(name); };
@@ -241,8 +241,6 @@ void SystemCapabilities::registerControls(NashiCore &core)
         core.watch(theme, &ThemeManager::modeChanged);
         core.watch(theme, &ThemeManager::paletteChanged);
         core.watch(theme, &ThemeManager::doNotDisturbChanged);
-        core.watch(theme, &ThemeManager::notificationBannersChanged);
-        core.watch(theme, &ThemeManager::airiNotificationsChanged);
     }
 }
 
@@ -468,10 +466,6 @@ QVariantList SystemCapabilities::notificationParts() const
     return {
         toggle(u"calm"_s, tr("ne pas déranger"), calm, { tr("non"), tr("oui") }, u"dnd.on"_s, u"dnd.off"_s,
                calm ? tr("Airi garde les notifications pour plus tard") : QString()),
-        toggle(u"banners"_s, tr("annoncer les notifications"), theme->notificationBanners(), { tr("non"), tr("oui") },
-               u"notifications.banners.on"_s, u"notifications.banners.off"_s),
-        toggle(u"spoken"_s, tr("c’est Airi qui les dit"), theme->airiNotifications(), { tr("non"), tr("oui") },
-               u"airi.notifications.on"_s, u"airi.notifications.off"_s),
     };
 }
 

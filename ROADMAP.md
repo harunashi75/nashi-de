@@ -50,7 +50,7 @@ raté reste ici, avec ce qui a été observé. **[D]** : décision à prendre av
 - **R17 · M** Canal `testing` du dépôt `[nashi]` avant `stable`.
 - **R18 · S** Versions et ISO datées, une par trimestre au début, avec des notes de version.
 - **R19 [T] · S** Première vraie mise à jour de KWin ou de Qt par la CI, jusqu'aux coins
-  arrondis sur la machine (après A4).
+  arrondis sur la machine.
 - **R20 · M** Revenir en arrière après une mise à jour qui casse, sans instantanés.
 - **R21 · S** `reflector.timer` : liste de miroirs automatique, réglée avec soin.
 

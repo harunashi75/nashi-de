@@ -32,7 +32,6 @@ private slots:
         QCOMPARE(firstStart.bottomStyle(), QStringLiteral("bar"));
         QVERIFY(firstStart.spatial());
         QVERIFY(firstStart.airiAvatar());
-        QVERIFY(firstStart.airiNotifications());
     }
 
     void autoModeFollowsTheHour()
@@ -131,21 +130,18 @@ private slots:
         QCOMPARE(shell.dockSize(), 48);
         QCOMPARE(shell.bottomStyle(), QStringLiteral("bar"));
         QVERIFY(!shell.doNotDisturb());
-        QVERIFY(shell.notificationBanners());
 
         settingsApp.setAutoHideBars(false);
         settingsApp.setAutoSpaces(false);
         settingsApp.setDesktopClock(false);
         settingsApp.setAllScreens(false);
         settingsApp.setDockSize(80);
-        settingsApp.setNotificationBanners(false);
 
         QTRY_VERIFY(!shell.autoHideBars());
         QTRY_VERIFY(!shell.autoSpaces());
         QTRY_VERIFY(!shell.desktopClock());
         QTRY_VERIFY(!shell.allScreens());
         QTRY_COMPARE(shell.dockSize(), 64);
-        QTRY_VERIFY(!shell.notificationBanners());
 
         shell.setDoNotDisturb(true);
         QTRY_VERIFY(settingsApp.doNotDisturb());

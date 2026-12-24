@@ -645,8 +645,15 @@ install(DIRECTORY kwin/nashi-bridge
 
 # Transitions des surfaces de Nashi Spatial
 # Les coins arrondis des applications tierces : un effet C++, compilé
-# seulement si les en-têtes de KWin sont là (paquet kwin)
-find_package(KWin CONFIG QUIET)
+# seulement si KWin se compile ici (paquet kwin, avec extra-cmake-modules et
+# vulkan-headers). La CI et le paquet l'exigent : sans NASHI_REQUIRE_CORNERS,
+# il manquerait sans la moindre erreur.
+option(NASHI_REQUIRE_CORNERS "Échouer si l'effet nashi-corners ne peut pas être compilé" OFF)
+if(NASHI_REQUIRE_CORNERS)
+    find_package(KWin CONFIG REQUIRED)
+else()
+    find_package(KWin CONFIG QUIET)
+endif()
 if(KWin_FOUND)
     add_subdirectory(kwin/effects/nashi-corners)
 else()

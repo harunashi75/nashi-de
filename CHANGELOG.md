@@ -10,9 +10,19 @@ What changed in each version of Nashi OS. The version number is set in
   that Arch no longer builds. The installer now asks `mkinitcpio` for it. Systems
   installed earlier are not changed.
 
+- **Rounded corners are in the package at last.** The effect that rounds
+  third-party windows was silently left out of every `[nashi]` package: two build
+  dependencies were missing. The build now fails instead.
+
 - **A rebuild for a new KWin reaches installed systems.** The rebuilt packages
-  kept the same number, so pacman saw no update and the rounded corners stayed
-  square. The check every three hours also stops rebuilding when nothing changed.
+  kept the same number, so pacman saw no update. The check every three hours also
+  stops rebuilding when nothing changed.
+
+- **Notifications come newest first.** The rest screen showed the oldest unread
+  one, and the line listed the six oldest.
+
+- **Two notification settings that did nothing are gone** ("banners" and "Airi
+  says them").
 
 ## 0.3.12 — 2026-12-24
 

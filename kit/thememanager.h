@@ -55,7 +55,6 @@ class ThemeManager : public QObject
     // Le robot Airi à côté de la barre « Demande »
     Q_PROPERTY(bool airiAvatar READ airiAvatar WRITE setAiriAvatar NOTIFY airiAvatarChanged)
     // Airi dit les notifications dans une bulle (sinon : pastille en haut)
-    Q_PROPERTY(bool airiNotifications READ airiNotifications WRITE setAiriNotifications NOTIFY airiNotificationsChanged)
     // L'écran de chargement de la session (nashi-splash)
     Q_PROPERTY(bool sessionSplash READ sessionSplash WRITE setSessionSplash NOTIFY sessionSplashChanged)
     // Ce qu'Airi dit d'elle-même : « silent », « discreet » ou « chatty »
@@ -76,7 +75,6 @@ class ThemeManager : public QObject
     // Indicateur CPU et mémoire dans la barre du haut
     Q_PROPERTY(bool monitorTray READ monitorTray WRITE setMonitorTray NOTIFY monitorTrayChanged)
     Q_PROPERTY(bool doNotDisturb READ doNotDisturb WRITE setDoNotDisturb NOTIFY doNotDisturbChanged)
-    Q_PROPERTY(bool notificationBanners READ notificationBanners WRITE setNotificationBanners NOTIFY notificationBannersChanged)
 
 public:
     explicit ThemeManager(QObject *parent = nullptr);
@@ -126,8 +124,6 @@ public:
     void setDesktopClock(bool visible);
     bool airiAvatar() const;
     void setAiriAvatar(bool visible);
-    bool airiNotifications() const;
-    void setAiriNotifications(bool spoken);
     bool sessionSplash() const;
     void setSessionSplash(bool shown);
     QString airiPresence() const;
@@ -152,8 +148,6 @@ public:
     void setMonitorTray(bool show);
     bool doNotDisturb() const;
     void setDoNotDisturb(bool enabled);
-    bool notificationBanners() const;
-    void setNotificationBanners(bool enabled);
 
     Q_INVOKABLE void setAutoMode();
     Q_INVOKABLE void setLightMode();
@@ -181,7 +175,6 @@ signals:
     void skyFollowsHourChanged();
     void desktopClockChanged();
     void airiAvatarChanged();
-    void airiNotificationsChanged();
     void airiPresenceChanged();
     void sessionSplashChanged();
     void spatialChanged();
@@ -195,7 +188,6 @@ signals:
     void dockShowRunningChanged();
     void monitorTrayChanged();
     void doNotDisturbChanged();
-    void notificationBannersChanged();
 
 private:
     QString m_mode = QStringLiteral("dark");
@@ -215,7 +207,6 @@ private:
     bool m_skyFollowsHour = false;
     bool m_desktopClock = true;
     bool m_airiAvatar = true;
-    bool m_airiNotifications = true;
     bool m_sessionSplash = true;
     QString m_airiPresence = QStringLiteral("discreet");
     bool m_spatial = true;
@@ -229,7 +220,6 @@ private:
     bool m_dockShowRunning = true;
     bool m_monitorTray = false;
     bool m_doNotDisturb = false;
-    bool m_notificationBanners = true;
 
     QFileSystemWatcher m_watcher;
     QString m_settingsPath;

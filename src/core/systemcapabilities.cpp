@@ -65,7 +65,7 @@ void SystemCapabilities::registerIn(NashiCore &core)
         core.add(pairing);
     }
     add(u"system.theme"_s, tr("Thème et notifications"),
-        { u"theme."_s, u"accent"_s, u"dnd."_s, u"notifications."_s, u"airi."_s }, &SystemCapabilities::theme,
+        { u"theme."_s, u"accent"_s, u"dnd."_s }, &SystemCapabilities::theme,
         &SystemCapabilities::answerTheme);
     add(u"system.media"_s, tr("Lecture"), { u"playpause"_s, u"media."_s, u"cinema"_s, u"subtitles"_s },
         &SystemCapabilities::media, &SystemCapabilities::answerMedia);
@@ -289,20 +289,8 @@ ActionResult SystemCapabilities::theme(const Intent &intent)
             result.undoKind = before == "dark"_L1 ? u"theme.dark"_s : u"theme.light"_s;
         return result;
     }
-    if (kind == "notifications.banners.on"_L1 || kind == "notifications.banners.off"_L1) {
-        const bool shown = kind.endsWith(".on"_L1);
-        m_controls.theme->setNotificationBanners(shown);
-        return { shown ? tr("Les notifications s’annoncent.") : tr("Les notifications restent dans le centre.") };
-    }
-    if (kind == "airi.notifications.on"_L1 || kind == "airi.notifications.off"_L1) {
-        const bool spoken = kind.endsWith(".on"_L1);
-        m_controls.theme->setAiriNotifications(spoken);
-        return { spoken ? tr("Je te dirai les notifications.") : tr("Je laisse les notifications en haut de l’écran.") };
-    }
     if (kind.startsWith("theme."_L1) && kind != "theme.dark"_L1 && kind != "theme.light"_L1)
         return failure(tr("Je ne connais pas ce thème."));
-    if (kind.startsWith("notifications."_L1) || kind.startsWith("airi."_L1))
-        return failure(tr("Je ne sais pas régler ça."));
     if (kind == "theme.dark"_L1 || kind == "theme.light"_L1) {
         const QString before = m_controls.theme->mode();
         const bool dark = kind == "theme.dark"_L1;

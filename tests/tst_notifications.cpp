@@ -47,6 +47,26 @@ private slots:
         QCOMPARE(invoked.count(), 1);
     }
 
+    void newest_first()
+    {
+        NotificationManager manager;
+        NotificationService service(&manager);
+        const auto titles = [&manager] {
+            QStringList list;
+            for (const QVariant &item : manager.notifications())
+                list << item.toMap().value(u"summary"_s).toString();
+            return list;
+        };
+        const uint first = service.Notify(u"A"_s, 0, {}, u"Première"_s, {}, {}, {}, 0);
+        service.Notify(u"B"_s, 0, {}, u"Deuxième"_s, {}, {}, {}, 0);
+        QCOMPARE(titles(), (QStringList { u"Deuxième"_s, u"Première"_s }));
+        // Une avancée du texte garde sa place, un nouveau titre remonte
+        service.Notify(u"A"_s, first, {}, u"Première"_s, u"50 %"_s, {}, {}, 0);
+        QCOMPARE(titles(), (QStringList { u"Deuxième"_s, u"Première"_s }));
+        service.Notify(u"A"_s, first, {}, u"Terminé"_s, {}, {}, {}, 0);
+        QCOMPARE(titles(), (QStringList { u"Terminé"_s, u"Deuxième"_s }));
+    }
+
     void resident_notifications_stay()
     {
         NotificationManager manager;

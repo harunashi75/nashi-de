@@ -30,7 +30,8 @@ Item {
         : listName === "clipboard" ? clipboardRows() : []
 
     function notificationRows() {
-        const rows = notifications.slice().reverse().slice(0, 6).map(n => Object.assign(
+        // La plus récente arrive en premier
+        const rows = notifications.slice(0, 6).map(n => Object.assign(
             row("shell-bell", n.summary || n.appName, n.appName, () => {
                 const actions = n.actions ?? []
                 if (actions.indexOf("default") % 2 === 0)

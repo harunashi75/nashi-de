@@ -22,6 +22,7 @@ publiques, formats de config) : [docs/FRICTIONS-KWIN-KF6.md](docs/FRICTIONS-KWIN
 | `python` | génération du thème d'icônes Nashi (`data/themes/icons/generate.py`) |
 | `qt6-base` (≥ 6.5) | Core, Gui, Widgets, DBus, Concurrent, Network |
 | `qt6-declarative` | Quick, QuickControls2, Qml |
+| `extra-cmake-modules`, `vulkan-headers` | trouver KWin pour compiler l’effet `nashi-corners` |
 | `qt6-tools` | LinguistTools : compilation des traductions (`lrelease`, `lupdate`) |
 | `kconfig`, `kcoreaddons`, `kcalendarcore`, `kservice`, `kio`, `kglobalaccel`, `kguiaddons`, `solid` | KDE Frameworks |
 | `libkscreen` | écrans (shell et Réglages › Affichage) |
@@ -118,7 +119,7 @@ portail KDE et l'atténuation de l'écran.
 
 ## Paquets d'une installation complète
 
-    sudo pacman -S --needed cmake pkgconf python qt6-base qt6-declarative qt6-tools \
+    sudo pacman -S --needed cmake extra-cmake-modules vulkan-headers pkgconf python qt6-base qt6-declarative qt6-tools \
         qt6-svg qt6-webengine qt6-multimedia qt6-multimedia-ffmpeg \
         kconfig kcoreaddons kcalendarcore kservice kio kio-extras kglobalaccel kguiaddons \
         solid kcolorscheme libkscreen layer-shell-qt \

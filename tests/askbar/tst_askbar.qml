@@ -297,8 +297,19 @@ Item {
         }
 
         function test_notifications_waiting() {
-            bar.notifications = [{ id: 1, summary: "Ancien", appName: "A", actions: [] },
-                { id: 2, summary: "Récent", appName: "B", actions: ["default", "Ouvrir"] }]
+            // Dans l'ordre du gestionnaire : la plus récente d'abord
+            const list = [{ id: 2, summary: "Récent", appName: "B", actions: ["default", "Ouvrir"] },
+                { id: 1, summary: "Ancien", appName: "A", actions: [] }]
+            const older = []
+            for (let id = 10; id < 16; ++id)
+                older.push({ id: id, summary: "Vieux " + id, appName: "C", actions: [] })
+            // Au-delà de six, ce sont les plus anciennes qui ne s'affichent pas
+            bar.notifications = list.concat(older)
+            write("notifications")
+            compare(bar.intentRows[0].title, "Récent")
+            compare(bar.intentRows.slice(0, 7).map(row => row.title).indexOf("Vieux 14"), -1)
+            write("")
+            bar.notifications = list
             write("notifications")
             compare(bar.intent.kind, "panel.notifications")
             // La plus récente d'abord, puis « tout marquer comme lu »

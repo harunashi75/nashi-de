@@ -7,7 +7,7 @@ ColumnLayout {
 
     PageHeader {
         title: qsTr("Notifications")
-        subtitle: qsTr("Ne pas déranger, alertes")
+        subtitle: qsTr("Ne pas déranger")
     }
 
     SettingsGroup {
@@ -19,18 +19,6 @@ ColumnLayout {
                 Accessible.name: qsTr("Ne pas déranger")
                 checked: ThemeManager.doNotDisturb
                 onToggled: value => ThemeManager.doNotDisturb = value
-            }
-        }
-
-        SettingRow {
-            title: qsTr("Bannières de notification")
-            description: qsTr("Afficher les nouvelles notifications à l’écran.")
-            divider: true
-
-            NSwitch {
-                Accessible.name: qsTr("Bannières de notification")
-                checked: ThemeManager.notificationBanners
-                onToggled: value => ThemeManager.notificationBanners = value
             }
         }
     }

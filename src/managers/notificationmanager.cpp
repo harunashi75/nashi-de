@@ -142,7 +142,14 @@ bool NotificationManager::replaceNotification(uint id, const QString &appName, c
 
         notification.insert(QStringLiteral("resident"), hints.value(QStringLiteral("resident")).toBool());
 
-        m_notifications[i] = notification;
+        // Un nouveau titre est une nouvelle : elle repasse en tête. Une
+        // simple avancée garde sa place
+        if (retitled) {
+            m_notifications.removeAt(i);
+            m_notifications.prepend(notification);
+        } else {
+            m_notifications[i] = notification;
+        }
 
         emit notificationsChanged();
 

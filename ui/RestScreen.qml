@@ -23,7 +23,8 @@ Item {
     property date now: new Date()
 
     readonly property var unread: NotificationManager.notifications.filter(n => !n.read)
-    readonly property var latest: unread.length > 0 ? unread[unread.length - 1] : null
+    // Le gestionnaire range la plus récente en premier
+    readonly property var latest: unread.length > 0 ? unread[0] : null
     readonly property var event: HomeInfo.nextEvent
     readonly property bool hasEvent: !!event.title
 

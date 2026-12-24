@@ -27,10 +27,8 @@ Flickable {
     Column {
         id: sheetColumn
 
-        readonly property var other: {
-            const sources = sheetView.app.sources ?? []
-            return sources.find(s => s.id !== sheetView.app.source)
-        }
+        // Plusieurs sources : à la personne de choisir, la première est conseillée
+        readonly property bool choosing: !!sheetView.app.choice && !sheetView.app.busy
         readonly property var paragraphs: (sheetView.app.paragraphs ?? []).filter(p => !p.startsWith("· "))
         readonly property var features: (sheetView.app.paragraphs ?? []).filter(p => p.startsWith("· ")).map(p => p.slice(2))
 
@@ -67,7 +65,7 @@ Flickable {
             bottomPadding: 8
 
             Repeater {
-                model: sheetView.app.busy ? [] : sheetView.verbs.filter(v => v.act !== "see")
+                model: sheetView.app.busy ? [] : sheetView.verbs.filter(v => v.act !== "see" && v.act !== "choose")
 
                 delegate: AbstractButton {
                     id: sheetVerb
@@ -128,32 +126,77 @@ Flickable {
             }
         }
 
-        // L'autre source, pour qui la préfère
-        Row {
-            visible: !!sheetColumn.other && !sheetView.app.installed && !sheetView.app.busy
-            topPadding: 6
-            spacing: 14
+        // D'où l'installer : chaque source, ce qu'elle change, et son verbe
+        StoreHeading {
+            visible: sheetColumn.choosing
+            text: qsTr("d’où l’installer")
+        }
+        Repeater {
+            model: sheetColumn.choosing ? sheetView.app.sources ?? [] : []
 
-            Text {
-                textFormat: Text.PlainText
-                text: sheetColumn.other
-                    ? [qsTr("Aussi sur %1").arg(sheetColumn.other.label), sheetColumn.other.version, sheetColumn.other.size]
-                        .filter(x => !!x).join(" · ")
-                    : ""
-                color: Theme.subtleTextColor
-                font.pixelSize: Theme.fontSmall + 1
-            }
-            Text {
-                text: sheetColumn.other ? qsTr("installe depuis %1").arg(sheetColumn.other.label) : ""
-                color: otherHover.hovered ? Theme.textColor : Theme.mutedTextColor
-                font.pixelSize: Theme.fontSmall + 1
+            delegate: Item {
+                id: origin
 
-                HoverHandler {
-                    id: otherHover
-                    cursorShape: Qt.PointingHandCursor
+                required property var modelData
+                required property int index
+
+                width: sheetColumn.width
+                height: originTexts.implicitHeight + 22
+
+                Column {
+                    id: originTexts
+
+                    anchors.left: parent.left
+                    anchors.right: originVerb.left
+                    anchors.rightMargin: 24
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: 3
+
+                    Text {
+                        width: parent.width
+                        textFormat: Text.PlainText
+                        elide: Text.ElideRight
+                        text: [origin.modelData.label, origin.index === 0 ? qsTr("conseillé") : "",
+                               origin.modelData.version, origin.modelData.size].filter(x => !!x).join(" · ")
+                        color: Theme.textColor
+                        font.pixelSize: Theme.fontBody + 1
+                    }
+                    Text {
+                        width: parent.width
+                        textFormat: Text.PlainText
+                        wrapMode: Text.Wrap
+                        text: origin.modelData.about ?? ""
+                        color: Theme.subtleTextColor
+                        font.pixelSize: Theme.fontSmall + 1
+                    }
                 }
-                TapHandler {
-                    onTapped: sheetView.acted("install", sheetColumn.other.id)
+                AbstractButton {
+                    id: originVerb
+
+                    anchors.right: parent.right
+                    anchors.verticalCenter: parent.verticalCenter
+                    padding: 0
+                    focusPolicy: Qt.NoFocus
+                    Accessible.name: qsTr("installe depuis %1").arg(origin.modelData.label)
+                    onClicked: sheetView.acted("install", origin.modelData.id)
+
+                    contentItem: Text {
+                        text: qsTr("installe")
+                        color: origin.index === 0 || originVerb.hovered ? Theme.textColor : Theme.mutedTextColor
+                        font.pixelSize: Theme.fontBody + 2
+                    }
+                    background: Rectangle {
+                        y: parent.height + 3
+                        height: 1
+                        width: parent.width
+                        color: origin.index === 0 ? Theme.accentColor : Theme.lineColor
+                    }
+                }
+                Rectangle {
+                    anchors.bottom: parent.bottom
+                    width: parent.width
+                    height: 1
+                    color: Theme.lineColor
                 }
             }
         }

@@ -2,6 +2,7 @@
 
 #include "catalog.h"
 
+#include <QCoreApplication>
 #include <QString>
 
 // D'où vient un logiciel, partagé entre les morceaux de Store
@@ -19,10 +20,23 @@ inline QString sourceLabel(const QString &source)
     if (source == flathub)
         return u"Flathub"_s;
     if (source == arch)
-        return u"Arch"_s;
+        // « Arch » seul se confondrait avec l'AUR
+        return QCoreApplication::translate("StoreSources", "Arch officiel");
     if (source == aurSource)
         return u"AUR"_s;
     return source;
+}
+
+// Ce que la source change pour la personne, à lire avant de choisir
+inline QString sourceAbout(const QString &source, const QString &repo)
+{
+    if (source == flathub)
+        return QCoreApplication::translate("StoreSources", "isolé du reste du système");
+    if (source != arch)
+        return {};
+    return repo.isEmpty()
+        ? QCoreApplication::translate("StoreSources", "dépôts d’Arch, pas l’AUR ; accès à tout le système, demande ton mot de passe")
+        : QCoreApplication::translate("StoreSources", "dépôt « %1 » d’Arch, pas l’AUR ; accès à tout le système, demande ton mot de passe").arg(repo);
 }
 
 inline bool isAur(const StoreApp &app)

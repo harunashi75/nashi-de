@@ -100,7 +100,8 @@ NWindow {
     function verbsOf(app) {
         const verbs = [{ label: qsTr("voir"), act: "see" }]
         if (!app.installed)
-            verbs.push({ label: qsTr("installe"), act: "install" })
+            // Plusieurs sources : la fiche les montre, avec ce qui les distingue
+            verbs.push({ label: qsTr("installe"), act: app.choice ? "choose" : "install" })
         else {
             // Une recette à lire : le oui est dans la fiche, sous ce qui change
             if (app.update && !app.review)
@@ -112,7 +113,7 @@ NWindow {
     }
 
     function act(id, what, source) {
-        if (what === "see")
+        if (what === "see" || what === "choose")
             open(id)
         else if (what === "install")
             store.install(id, source ?? "")

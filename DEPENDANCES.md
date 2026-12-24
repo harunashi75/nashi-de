@@ -94,7 +94,7 @@ Qt Test, fourni par `qt6-base`.
 | `iio-sensor-proxy` | pas de rotation automatique (tiré par KWin) |
 | `qt6-multimedia-ffmpeg` | le Lecteur ne lit aucun film |
 | `ttf-ubuntu-font-family` | police de remplacement à la place d'Ubuntu et Ubuntu Mono |
-| `noto-fonts-cjk` | chinois, japonais et coréen en carrés vides (Nashi OS l'installe toujours, ≈ 300 Mo) |
+| `noto-fonts-cjk` | chinois, japonais et coréen en carrés vides (≈ 300 Mo ; le paquet `nashi-de-git` l'exige) |
 | `ttf-nerd-fonts-symbols-mono` | symboles des invites (starship, powerline) en carrés dans Nashi Terminal |
 
 Le curseur Bibata Modern Classic, les décorations Aurorae, les schémas de
@@ -127,7 +127,7 @@ portail KDE et l'atténuation de l'écran.
         xdg-desktop-portal-kde xorg-xwayland pipewire libpulse \
         networkmanager bluez udisks2 accountsservice cups libarchive \
         libvterm libtorrent-rasterbar boost pacman-contrib fakeroot kwallet-pam \
-        ttf-ubuntu-font-family \
+        ttf-ubuntu-font-family noto-fonts-cjk \
         xdg-user-dirs
 
 Sans Plasma : retirer `powerdevil` et `xdg-desktop-portal-kde`, ajouter

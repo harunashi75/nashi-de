@@ -337,6 +337,15 @@ Un essai réussi : retirer la ligne. Un essai raté reste ici avec ce qui a ét�
       « Entrée »), thème, Bluetooth, lumière nuit. Le geste se fait, et
       « qu'as-tu fait ? » le montre.
 
+### Installer, lire le japonais (2026-12-24)
+- [ ] **[T]** `yay` puis la ligne : l'application est trouvée sans se déconnecter (2 à 3 s),
+      et disparaît une fois retirée.
+- [ ] **[T]** Sur le portable, après la mise à jour : Discord en japonais, sans carrés, avec
+      les formes japonaises des kanji.
+- [ ] **[T]** Store : « installe » sur Discord ouvre le choix entre Flathub et Arch officiel.
+- [ ] **M** Réglages › Région ne propose que les langues déjà générées : pouvoir en ajouter
+      une (`locale-gen`), par exemple le japonais sur un système installé en français.
+
 ### Le Store (C1)
 - [ ] **[T]** Installer puis retirer depuis la surface : un logiciel de Flathub (Krita),
       un d'Arch (Steam, mot de passe demandé), un de l'AUR (« lis la recette », puis

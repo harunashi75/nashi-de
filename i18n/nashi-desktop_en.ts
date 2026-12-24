@@ -33,71 +33,71 @@
 <context>
     <name>AppListModel</name>
     <message>
-        <location filename="../src/appscanner.cpp" line="19"/>
-        <location filename="../src/appscanner.cpp" line="246"/>
+        <location filename="../src/appscanner.cpp" line="21"/>
+        <location filename="../src/appscanner.cpp" line="263"/>
         <source>Jeux</source>
         <translation>Games</translation>
     </message>
     <message>
-        <location filename="../src/appscanner.cpp" line="20"/>
-        <location filename="../src/appscanner.cpp" line="246"/>
+        <location filename="../src/appscanner.cpp" line="22"/>
+        <location filename="../src/appscanner.cpp" line="263"/>
         <source>Développement</source>
         <translation>Development</translation>
     </message>
     <message>
-        <location filename="../src/appscanner.cpp" line="21"/>
-        <location filename="../src/appscanner.cpp" line="245"/>
+        <location filename="../src/appscanner.cpp" line="23"/>
+        <location filename="../src/appscanner.cpp" line="262"/>
         <source>Création</source>
         <translation>Graphics</translation>
     </message>
     <message>
-        <location filename="../src/appscanner.cpp" line="22"/>
-        <location filename="../src/appscanner.cpp" line="23"/>
         <location filename="../src/appscanner.cpp" line="24"/>
-        <location filename="../src/appscanner.cpp" line="245"/>
+        <location filename="../src/appscanner.cpp" line="25"/>
+        <location filename="../src/appscanner.cpp" line="26"/>
+        <location filename="../src/appscanner.cpp" line="262"/>
         <source>Multimédia</source>
         <translation>Multimedia</translation>
     </message>
     <message>
-        <location filename="../src/appscanner.cpp" line="25"/>
-        <location filename="../src/appscanner.cpp" line="244"/>
+        <location filename="../src/appscanner.cpp" line="27"/>
+        <location filename="../src/appscanner.cpp" line="261"/>
         <source>Internet</source>
         <translation>Internet</translation>
     </message>
     <message>
-        <location filename="../src/appscanner.cpp" line="26"/>
-        <location filename="../src/appscanner.cpp" line="244"/>
+        <location filename="../src/appscanner.cpp" line="28"/>
+        <location filename="../src/appscanner.cpp" line="261"/>
         <source>Bureautique</source>
         <translation>Office</translation>
     </message>
     <message>
-        <location filename="../src/appscanner.cpp" line="27"/>
-        <location filename="../src/appscanner.cpp" line="247"/>
+        <location filename="../src/appscanner.cpp" line="29"/>
+        <location filename="../src/appscanner.cpp" line="264"/>
         <source>Éducation</source>
         <translation>Education</translation>
     </message>
     <message>
-        <location filename="../src/appscanner.cpp" line="28"/>
-        <location filename="../src/appscanner.cpp" line="247"/>
+        <location filename="../src/appscanner.cpp" line="30"/>
+        <location filename="../src/appscanner.cpp" line="264"/>
         <source>Science</source>
         <translation>Science</translation>
     </message>
     <message>
-        <location filename="../src/appscanner.cpp" line="29"/>
-        <location filename="../src/appscanner.cpp" line="30"/>
-        <location filename="../src/appscanner.cpp" line="248"/>
+        <location filename="../src/appscanner.cpp" line="31"/>
+        <location filename="../src/appscanner.cpp" line="32"/>
+        <location filename="../src/appscanner.cpp" line="265"/>
         <source>Système</source>
         <translation>System</translation>
     </message>
     <message>
-        <location filename="../src/appscanner.cpp" line="31"/>
-        <location filename="../src/appscanner.cpp" line="248"/>
+        <location filename="../src/appscanner.cpp" line="33"/>
+        <location filename="../src/appscanner.cpp" line="265"/>
         <source>Utilitaires</source>
         <translation>Utilities</translation>
     </message>
     <message>
-        <location filename="../src/appscanner.cpp" line="39"/>
-        <location filename="../src/appscanner.cpp" line="249"/>
+        <location filename="../src/appscanner.cpp" line="41"/>
+        <location filename="../src/appscanner.cpp" line="266"/>
         <source>Autres</source>
         <translation>Other</translation>
     </message>

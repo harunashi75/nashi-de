@@ -4,6 +4,7 @@
 #include <QString>
 #include <QVector>
 #include <QDateTime>
+#include <QTimer>
 
 struct AppItem
 {
@@ -53,4 +54,6 @@ public:
 
 private:
     QVector<AppItem> m_apps;
+    // Une application installée ou retirée : la liste se relit
+    QTimer m_reload;
 };

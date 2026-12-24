@@ -144,6 +144,9 @@ QVariantMap Store::row(const StoreApp &app) const
         {u"verb"_s, busy ? op->verb : QString()},
         {u"progress"_s, busy ? op->progress : -1.0},
         {u"aur"_s, isAur(app)},
+        // Plusieurs sources : la personne choisit dans la fiche
+        {u"choice"_s, installedSource(app).isEmpty() && !app.flatpakRef.isEmpty() && flatpak()
+                          && !app.archPackage.isEmpty() && m_pacman && m_pacman->available()},
         {u"review"_s, m_reviews.contains(app.id)},
     };
 }
@@ -347,7 +350,8 @@ QVariantMap Store::details(const QString &id) const
         const qint64 size = here ? installed->size : m_flatpak->remote().value(app->flatpakRef).installedSize;
         const QString v = here && !installed->version.isEmpty() ? installed->version : app->version;
         sources.append(QVariantMap{{u"id"_s, flathub}, {u"label"_s, sourceLabel(flathub)},
-                                   {u"version"_s, v}, {u"size"_s, StoreLogic::sizeText(size)}});
+                                   {u"version"_s, v}, {u"size"_s, StoreLogic::sizeText(size)},
+                                   {u"about"_s, sourceAbout(flathub, {})}});
         if (source == flathub)
             version = v;
     }
@@ -355,13 +359,17 @@ QVariantMap Store::details(const QString &id) const
         const PacmanInfo info = m_pacman->info().value(app->archPackage);
         sources.append(QVariantMap{{u"id"_s, arch}, {u"label"_s, sourceLabel(arch)},
                                    {u"version"_s, info.version}, {u"size"_s, StoreLogic::sizeText(info.installedSize)},
-                                   {u"package"_s, app->archPackage}, {u"repo"_s, info.repo}});
+                                   {u"package"_s, app->archPackage}, {u"repo"_s, info.repo},
+                                   {u"about"_s, sourceAbout(arch, info.repo.isEmpty() ? app->archRepo : info.repo)}});
         if (source == arch) {
             version = info.version;
             if (app->license.isEmpty())
                 result.insert(u"license"_s, info.license);
         }
     }
+    // Celle que le Store prendrait de lui-même d'abord
+    std::stable_partition(sources.begin(), sources.end(),
+        [&source](const QVariant &s) { return s.toMap().value(u"id"_s).toString() == source; });
     result.insert(u"sources"_s, sources);
     result.insert(u"version"_s, version);
 

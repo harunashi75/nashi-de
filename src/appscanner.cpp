@@ -2,8 +2,10 @@
 #include "collation.h"
 
 #include <KApplicationTrader>
+#include <KDirWatch>
 #include <KService>
 #include <QSettings>
+#include <QStandardPaths>
 
 #include <algorithm>
 
@@ -44,6 +46,21 @@ AppListModel::AppListModel(QObject *parent)
     : QAbstractListModel(parent)
 {
     loadApplications();
+
+    // Rien d'autre ne le dit : la session n'a pas kded. Une installation
+    // écrit plusieurs fichiers : on relit une fois, quand ça se calme. Plus
+    // de 1,5 s, car KSycoca ne revérifie pas ses dossiers plus souvent
+    m_reload.setSingleShot(true);
+    m_reload.setInterval(2000);
+    connect(&m_reload, &QTimer::timeout, this, &AppListModel::loadApplications);
+    auto *watch = new KDirWatch(this);
+    const auto changed = [this] { m_reload.start(); };
+    connect(watch, &KDirWatch::dirty, this, changed);
+    connect(watch, &KDirWatch::created, this, changed);
+    connect(watch, &KDirWatch::deleted, this, changed);
+    const QStringList folders = QStandardPaths::standardLocations(QStandardPaths::ApplicationsLocation);
+    for (const QString &folder : folders)
+        watch->addDir(folder);
 }
 
 int AppListModel::rowCount(const QModelIndex &parent) const

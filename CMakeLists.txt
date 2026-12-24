@@ -631,6 +631,10 @@ install(FILES data/menus/nashi-applications.menu
 install(FILES data/mimeapps/nashi-mimeapps.list
     DESTINATION ${NASHI_DATA_DIR}/xdg/config
 )
+# Polices CJK selon la langue ; le paquet l'active dans /etc/fonts/conf.d
+install(FILES data/fontconfig/64-nashi-cjk.conf
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/fontconfig/conf.avail
+)
 install(DIRECTORY data/desktop-directories
     DESTINATION ${NASHI_DATA_DIR}/xdg/data
 )

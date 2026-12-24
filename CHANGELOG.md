@@ -6,6 +6,18 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **A new application shows up at once.** The line read the list of applications
+  only when the session started, so one installed with `pacman`, `yay` or the
+  Store needed a new login. It now follows what is installed and removed.
+
+- **Japanese, Chinese and Korean text is always readable.** `noto-fonts-cjk` is
+  now required by the package, so an update brings it to older installs, and
+  each language gets its own character shapes (they were always Korean).
+
+- **The Store lets you choose the source.** When an app is on Flathub and in
+  Arch, "install" opens its sheet, which lists both and says what each one
+  changes. "Arch" is now "Official Arch", not to be mistaken for the AUR.
+
 - **The line's keywords are in Airi's lexicons.** The words that find a quick
   action or a Settings page, and those that open all apps, the background apps or
   the clipboard history, moved from the code to the `words` and `lists` sections

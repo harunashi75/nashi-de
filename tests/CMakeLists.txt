@@ -639,6 +639,12 @@ add_executable(tst_appnames tst_appnames.cpp)
 target_link_libraries(tst_appnames PRIVATE nashi-core Qt6::Test)
 add_test(NAME appnames COMMAND tst_appnames)
 
+# La liste des applications suit les installations (dossiers jetables)
+add_executable(tst_applist tst_applist.cpp ${PROJECT_SOURCE_DIR}/src/appscanner.cpp ${PROJECT_SOURCE_DIR}/src/appscanner.h)
+target_include_directories(tst_applist PRIVATE ${PROJECT_SOURCE_DIR}/src)
+target_link_libraries(tst_applist PRIVATE nashi-logic KF6::CoreAddons KF6::Service Qt6::Test)
+add_test(NAME applist COMMAND tst_applist)
+
 # La langue de Nashi : réglage, annonce de Nashi Core, retraduction à chaud
 # (bus privé, configuration jetable)
 add_executable(tst_language tst_language.cpp)

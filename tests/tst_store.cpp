@@ -427,6 +427,10 @@ void StoreTest::storeFromArch()
     QCOMPARE(krita.value(u"installed"_s).toBool(), false);
     QCOMPARE(krita.value(u"kind"_s), u"dessin"_s);
     QCOMPARE(krita.value(u"permissions"_s).toList().size(), 1);
+    // Une seule source ici : rien à choisir, mais elle dit que ce n'est pas l'AUR
+    QCOMPARE(krita.value(u"choice"_s).toBool(), false);
+    QCOMPARE(krita.value(u"sources"_s).toList().size(), 1);
+    QVERIFY(krita.value(u"sources"_s).toList().first().toMap().value(u"about"_s).toString().contains(u"AUR"_s));
 
     const QVariantList found = store.find(u"krita"_s);
     QVERIFY(found.first().toMap().value(u"exact"_s).toBool());

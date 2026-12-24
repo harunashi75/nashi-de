@@ -44,7 +44,6 @@ optdepends=(
   'kio-extras: SMB, SFTP and image thumbnails in Places'
   'kwallet-pam: unlock KWallet at login'
   'ttf-ubuntu-font-family: default fonts'
-  'noto-fonts-cjk: Chinese, Japanese and Korean text'
   'ttf-nerd-fonts-symbols-mono: prompt symbols in Nashi Terminal'
   'fcitx5: typing Chinese, Japanese or Korean (with fcitx5-mozc, fcitx5-chinese-addons, fcitx5-hangul)'
   'dosfstools: format FAT'
@@ -86,9 +85,15 @@ package_nashi-de-git() {
   # non dans le depends commun : il est construit par cette recette, et
   # makepkg -s ne pourrait pas l'installer avant la compilation
   depends+=(nashi-keyring)
+  # Le japonais, le chinois et le coréen se lisent partout, aussi sur un
+  # système installé avant que l'ISO n'ait ces polices : la mise à jour les amène
+  depends+=(noto-fonts-cjk)
 
   cd "$srcdir/$_pkgname"
   DESTDIR="$pkgdir" cmake --install build --component Unspecified
+  # La forme japonaise, coréenne ou chinoise des caractères selon la langue
+  install -d "$pkgdir/etc/fonts/conf.d"
+  ln -s /usr/share/fontconfig/conf.avail/64-nashi-cjk.conf "$pkgdir/etc/fonts/conf.d/"
   # CMake saute sans erreur une application dont la bibliothèque manque
   local app
   for app in reader store torrent; do

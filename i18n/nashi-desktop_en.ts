@@ -631,105 +631,105 @@
 <context>
     <name>Core::Activities</name>
     <message>
-        <location filename="../src/core/activities.cpp" line="104"/>
+        <location filename="../src/core/activityrequests.cpp" line="38"/>
         <source>aujourd’hui à %1</source>
         <translation>today at %1</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="106"/>
+        <location filename="../src/core/activityrequests.cpp" line="40"/>
         <source>hier</source>
         <translation>yesterday</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="107"/>
-        <location filename="../src/core/activities.cpp" line="893"/>
+        <location filename="../src/core/activities.cpp" line="635"/>
+        <location filename="../src/core/activityrequests.cpp" line="41"/>
         <source>d MMMM</source>
         <translation>MMMM d</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="893"/>
+        <location filename="../src/core/activities.cpp" line="635"/>
         <source>Activité du %1</source>
         <translation>Activity of %1</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="656"/>
+        <location filename="../src/core/activityrequests.cpp" line="76"/>
         <source>Activité « %1 ». Ce que tu ouvres maintenant en fait partie.</source>
         <translation>Activity “%1”. What you open now is part of it.</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="663"/>
-        <location filename="../src/core/activities.cpp" line="730"/>
+        <location filename="../src/core/activityrequests.cpp" line="83"/>
+        <location filename="../src/core/activityrequests.cpp" line="150"/>
         <source>Je ne connais pas d’activité « %1 ».</source>
         <translation>I don’t know an activity called “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="666"/>
+        <location filename="../src/core/activityrequests.cpp" line="86"/>
         <source>Tu es déjà dans « %1 ».</source>
         <translation>You’re already in “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="682"/>
+        <location filename="../src/core/activityrequests.cpp" line="102"/>
         <source>Je reprends « %1 ». Elle est encore vide.</source>
         <translation>Resuming “%1”. It’s still empty.</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="683"/>
+        <location filename="../src/core/activityrequests.cpp" line="103"/>
         <source>Je reprends « %1 ».</source>
         <translation>Resuming “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="691"/>
+        <location filename="../src/core/activityrequests.cpp" line="111"/>
         <source>Tu n’es dans aucune activité. Dis « nouvelle activité » pour en commencer une.</source>
         <translation>You’re not in an activity. Say “new activity” to start one.</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="700"/>
+        <location filename="../src/core/activityrequests.cpp" line="120"/>
         <source>« %1 » est rangée. Tu la reprendras telle quelle.</source>
         <translation>“%1” is put away. You’ll get it back just as it was.</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="707"/>
-        <location filename="../src/core/activities.cpp" line="714"/>
+        <location filename="../src/core/activityrequests.cpp" line="127"/>
+        <location filename="../src/core/activityrequests.cpp" line="134"/>
         <source>Tu n’es dans aucune activité.</source>
         <translation>You’re not in an activity.</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="709"/>
+        <location filename="../src/core/activityrequests.cpp" line="129"/>
         <source>Quel nouveau nom ?</source>
         <translation>What new name?</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="711"/>
+        <location filename="../src/core/activityrequests.cpp" line="131"/>
         <source>Une activité s’appelle déjà « %1 ».</source>
         <translation>An activity is already called “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="723"/>
+        <location filename="../src/core/activityrequests.cpp" line="143"/>
         <source>« %1 » s’appelle maintenant « %2 ».</source>
         <translation>“%1” is now called “%2”.</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="731"/>
+        <location filename="../src/core/activityrequests.cpp" line="151"/>
         <source>Plusieurs activités commencent par « %1 ».</source>
         <translation>Several activities start with “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="743"/>
+        <location filename="../src/core/activityrequests.cpp" line="163"/>
         <source>J’ai oublié « %1 ». Ses fenêtres restent ouvertes.</source>
         <translation>I forgot “%1”. Its windows stay open.</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="769"/>
+        <location filename="../src/core/activityrequests.cpp" line="189"/>
         <source>En cours</source>
         <translation>Current</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="771"/>
+        <location filename="../src/core/activityrequests.cpp" line="191"/>
         <source>vide</source>
         <translation>empty</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/core/activities.cpp" line="771"/>
+        <location filename="../src/core/activityrequests.cpp" line="191"/>
         <source>%n fenêtre(s)</source>
         <translation>
             <numerusform>%n window</numerusform>
@@ -737,100 +737,100 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="772"/>
+        <location filename="../src/core/activityrequests.cpp" line="192"/>
         <source>%1 · %2</source>
         <translation>%1 · %2</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="778"/>
-        <location filename="../src/core/activities.cpp" line="807"/>
+        <location filename="../src/core/activityrequests.cpp" line="198"/>
+        <location filename="../src/core/activityrequests.cpp" line="227"/>
         <source>Ranger « %1 »</source>
         <translation>Put away “%1”</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="778"/>
-        <location filename="../src/core/activities.cpp" line="807"/>
+        <location filename="../src/core/activityrequests.cpp" line="198"/>
+        <location filename="../src/core/activityrequests.cpp" line="227"/>
         <source>Ses fenêtres se ferment ; tout reviendra</source>
         <translation>Its windows close; everything will come back</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="786"/>
+        <location filename="../src/core/activityrequests.cpp" line="206"/>
         <source>Aucune activité</source>
         <translation>No activities</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="786"/>
+        <location filename="../src/core/activityrequests.cpp" line="206"/>
         <source>Dis « nouvelle activité Lecture » pour en commencer une</source>
         <translation>Say “new activity Reading” to start one</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="792"/>
-        <location filename="../src/core/activities.cpp" line="798"/>
-        <location filename="../src/core/activities.cpp" line="834"/>
+        <location filename="../src/core/activityrequests.cpp" line="212"/>
+        <location filename="../src/core/activityrequests.cpp" line="218"/>
+        <location filename="../src/core/activityrequests.cpp" line="254"/>
         <source>Reprendre « %1 »</source>
         <translation>Resume “%1”</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="793"/>
+        <location filename="../src/core/activityrequests.cpp" line="213"/>
         <source>Commencer une activité</source>
         <translation>Start an activity</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="793"/>
-        <location filename="../src/core/activities.cpp" line="800"/>
+        <location filename="../src/core/activityrequests.cpp" line="213"/>
+        <location filename="../src/core/activityrequests.cpp" line="220"/>
         <source>Commencer « %1 »</source>
         <translation>Start “%1”</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="794"/>
+        <location filename="../src/core/activityrequests.cpp" line="214"/>
         <source>Ce que tu ouvres en fera partie</source>
         <translation>What you open will be part of it</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="800"/>
+        <location filename="../src/core/activityrequests.cpp" line="220"/>
         <source>Cette activité n’existe pas encore</source>
         <translation>This activity doesn’t exist yet</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="806"/>
-        <location filename="../src/core/activities.cpp" line="811"/>
+        <location filename="../src/core/activityrequests.cpp" line="226"/>
+        <location filename="../src/core/activityrequests.cpp" line="231"/>
         <source>Aucune activité en cours</source>
         <translation>No current activity</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="806"/>
+        <location filename="../src/core/activityrequests.cpp" line="226"/>
         <source>Dis « nouvelle activité » pour en commencer une</source>
         <translation>Say “new activity” to start one</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="811"/>
-        <location filename="../src/core/activities.cpp" line="812"/>
-        <location filename="../src/core/activities.cpp" line="843"/>
+        <location filename="../src/core/activityrequests.cpp" line="231"/>
+        <location filename="../src/core/activityrequests.cpp" line="232"/>
+        <location filename="../src/core/activityrequests.cpp" line="263"/>
         <source>Activités</source>
         <translation>Activities</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="812"/>
+        <location filename="../src/core/activityrequests.cpp" line="232"/>
         <source>Renommer « %1 » en « %2 »</source>
         <translation>Rename “%1” to “%2”</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="817"/>
+        <location filename="../src/core/activityrequests.cpp" line="237"/>
         <source>Oublier « %1 »</source>
         <translation>Forget “%1”</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="817"/>
+        <location filename="../src/core/activityrequests.cpp" line="237"/>
         <source>Ses fenêtres restent ouvertes</source>
         <translation>Its windows stay open</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="834"/>
+        <location filename="../src/core/activityrequests.cpp" line="254"/>
         <source>Activité</source>
         <translation>Activity</translation>
     </message>
     <message>
-        <location filename="../src/core/activities.cpp" line="847"/>
+        <location filename="../src/core/activityrequests.cpp" line="267"/>
         <source>Oublier l’activité « %1 » ?</source>
         <translation>Forget the activity “%1”?</translation>
     </message>

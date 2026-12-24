@@ -185,6 +185,8 @@ private:
     QString m_current;
     QString m_proposal;
     QTimer m_keepTimer;
+    // Après une reprise, le temps que les fenêtres reviennent
+    static constexpr int QuietSeconds = 20;
     // Juste après une reprise, les fenêtres arrivent une à une : on attend
     // qu'elles soient là avant de garder quoi que ce soit
     QDateTime m_quietUntil;

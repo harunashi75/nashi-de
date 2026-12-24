@@ -239,6 +239,7 @@ add_library(nashi-core STATIC
     src/core/webcapabilities.cpp
     src/core/activities.h
     src/core/activities.cpp
+    src/core/activityrequests.cpp
     src/core/memory.h
     src/core/memory.cpp
     src/core/objects.h

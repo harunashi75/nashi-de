@@ -251,15 +251,19 @@ check_system() {
     if [[ -n $medium ]]; then
         # Noms noyau du disque et de tout ce qui est posé dessus
         # (partitions, /dev/mapper/ventoy = dm-0 avec Ventoy)
-        local kname
+        local kname knames
         kname=$(basename "$(readlink -f "$medium")")
-        if lsblk -nro KNAME "$disk" | grep -qxF "$kname"; then
+        knames=$(lsblk -nro KNAME "$disk")
+        if grep -qxF "$kname" <<< "$knames"; then
             fail livedisk "$disk contient le système live"
         fi
     fi
 
     # Rien du disque ne doit être en service (montage, swap)
-    if lsblk -nro MOUNTPOINTS "$disk" | grep -q .; then
+    # (si lsblk échoue, tout s'arrête : on ne conclut pas « rien de monté »)
+    local mounts
+    mounts=$(lsblk -nro MOUNTPOINTS "$disk")
+    if [[ -n $mounts ]]; then
         fail mounted "une partition de $disk est en cours d'utilisation"
     fi
     if mountpoint -q "$TARGET"; then
@@ -272,9 +276,10 @@ check_system() {
         [[ $(lsblk -dno PTTYPE "$disk") == gpt ]] || fail notgpt "$disk n'a pas de table GPT"
     fi
     if [[ ${config[MODE]} == partition ]]; then
-        local part=${config[PARTITION]}
+        local part=${config[PARTITION]} parts
         [[ -b $part ]] || fail partition "$part n'existe pas"
-        lsblk -nrpo PATH,TYPE "$disk" | grep -qxF "$part part" || fail partition "$part n'est pas une partition de $disk"
+        parts=$(lsblk -nrpo PATH,TYPE "$disk")
+        grep -qxF "$part part" <<< "$parts" || fail partition "$part n'est pas une partition de $disk"
         [[ $(lsblk -no PARTTYPE "$part" | tr 'A-F' 'a-f') != "$ESP_TYPE" ]] \
             || fail partition "$part est la partition EFI"
         [[ $(partition "$(partition_number "$part")") == "$part" ]] || fail partition "numéro de $part illisible"
@@ -291,12 +296,18 @@ check_home() {
     local fstype
     fstype=$(lsblk -dno FSTYPE "$home")
     [[ $fstype == ext4 || $fstype == xfs ]] || fail home "$home n'est pas en ext4 ni en xfs ($fstype)"
-    if lsblk -nro MOUNTPOINTS "$home" | grep -q .; then
+    local mounts
+    mounts=$(lsblk -nro MOUNTPOINTS "$home")
+    if [[ -n $mounts ]]; then
         fail mounted "$home est en cours d'utilisation"
     fi
     [[ $home != "${config[PARTITION]}" ]] || fail home "$home est la partition remplacée"
-    if [[ ${config[MODE]} == disk ]] && lsblk -nrpo PATH "${config[DISK]}" | grep -qxF "$home"; then
-        fail home "$home est sur le disque effacé"
+    if [[ ${config[MODE]} == disk ]]; then
+        local paths
+        paths=$(lsblk -nrpo PATH "${config[DISK]}")
+        if grep -qxF "$home" <<< "$paths"; then
+            fail home "$home est sur le disque effacé"
+        fi
     fi
     if [[ -n $medium ]] && [[ $(readlink -f "$medium") == "$(readlink -f "$home")" ]]; then
         fail home "$home est la clé live"
@@ -610,7 +621,7 @@ configure_system() {
     Option \"XkbVariant\" \"$variant\"
 EndSection"
     local console=$layout
-    if ! find "$TARGET/usr/share/kbd/keymaps" -name "$console.map.gz" -print -quit 2>/dev/null | grep -q .; then
+    if [[ -z $(find "$TARGET/usr/share/kbd/keymaps" -name "$console.map.gz" -print -quit 2>/dev/null) ]]; then
         console=us
     fi
     write "$TARGET/etc/vconsole.conf" "KEYMAP=$console

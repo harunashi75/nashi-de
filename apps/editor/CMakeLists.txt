@@ -18,6 +18,13 @@ qt_add_qml_module(nashi-editor
         qml/EditorView.qml
         qml/ProjectPanel.qml
         qml/Palette.qml
+        qml/SearchBar.qml
+        qml/LineMenu.qml
+        qml/EditorMenu.qml
+        qml/SaveDialog.qml
+        qml/LineDialog.qml
+        qml/EditorWord.qml
+        qml/EditorField.qml
 )
 
 qt_add_resources(nashi-editor "nashi_editor_icon"

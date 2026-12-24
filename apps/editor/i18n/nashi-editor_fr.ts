@@ -4,19 +4,22 @@
 <context>
     <name>Main</name>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="244"/>
-        <source>%n occurrence(s) remplacée(s).</source>
-        <translation>
-            <numerusform>%n occurrence remplacée.</numerusform>
-            <numerusform>%n occurrences remplacées.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../qml/Main.qml" line="454"/>
+        <location filename="../qml/Main.qml" line="401"/>
         <source>%n ouvert(s)</source>
         <translation>
             <numerusform>%n ouvert</numerusform>
             <numerusform>%n ouverts</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>SearchBar</name>
+    <message numerus="yes">
+        <location filename="../qml/SearchBar.qml" line="80"/>
+        <source>%n occurrence(s) remplacée(s).</source>
+        <translation>
+            <numerusform>%n occurrence remplacée.</numerusform>
+            <numerusform>%n occurrences remplacées.</numerusform>
         </translation>
     </message>
 </context>

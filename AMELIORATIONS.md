@@ -24,7 +24,6 @@ Ce sont des constats. Les réponses se décident avant de coder, avec une maquet
 - **A21 [D] · M** Les boutons des fenêtres et les verbes des applications n'apparaissent
   souvent qu'au survol.
 - **A22 [D] · S** Le bouton du kit est un mot sans forme : rien ne dit qu'il se clique.
-- **A23 · S** Alt+Tab ne montre que du texte, alors que Réglages parle de vignettes.
 - **A24 [D] · M** Un deuxième écran n'a ni heure ni ligne.
 
 ## Code et outils

@@ -122,7 +122,7 @@ est chargé par le shell (`org.kde.kwin.Scripting`, `loadScript` puis
 |---|---|---|
 | [nashi-morph](../kwin/effects/nashi-morph/) (effet JS) | `effects.windowAdded`, `windowFrameGeometryChanged`, `animate()`, `Effect.Size`, `Effect.Translation`, `animationTime()` | les surfaces de Spatial sautent au lieu de glisser |
 | [nashi-gestures](../kwin/scripts/nashi-gestures/) (script QML) | `org.kde.kwin` : `SwipeGestureHandler`, `PinchGestureHandler`, `DBusCall`, `KWin.readConfig`, `Workspace.slot…` | gestes à 3 et 4 doigts sans effet |
-| [tabbox/nashi](../kwin/tabbox/nashi/) (Alt+Tab) | `org.kde.kwin` : `TabBoxSwitcher`, son modèle, `screenGeometry` | KWin retombe sur un sélecteur de secours |
+| [tabbox/nashi](../kwin/tabbox/nashi/) (Alt+Tab) | `org.kde.kwin` : `TabBoxSwitcher`, son modèle, `screenGeometry`, `WindowThumbnail` | KWin retombe sur un sélecteur de secours |
 
 Les gestes appellent aussi des raccourcis de KWin par leur nom :
 `Overview`, `Grid View`, `Expose` (de même `Overview` dans
@@ -214,7 +214,7 @@ QML précompilés à chaque version mineure, d'où la recompilation dans
    - une fenêtre tierce sans barre a les coins ronds (point 1) ;
    - le journal liste les fenêtres, « réduis » et « ferme » marchent, Spatial
      place une fenêtre (point 4) ;
-   - Alt+Tab montre la liste Nashi, un geste à 3 doigts ouvre la ligne
+   - Alt+Tab montre la fenêtre choisie en grand et les tuiles à droite, un geste à 3 doigts ouvre la ligne
      (point 5) ;
    - verrouiller montre Airi qui dort, et le mot de passe déverrouille
      (point 6) ;

@@ -1,6 +1,8 @@
 # Alt+Tab : sélecteur Nashi par défaut (modifiable dans Réglages › Fenêtres)
 [TabBox]
 LayoutName=nashi
+# Il montre lui-même la fenêtre choisie : KWin n'a pas à la montrer aussi derrière
+HighlightWindows=false
 
 # Gestes du pavé tactile de Nashi (modifiables dans Réglages › Clavier et souris)
 [Plugins]

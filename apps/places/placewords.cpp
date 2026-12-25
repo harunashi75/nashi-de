@@ -2,6 +2,7 @@
 
 #include <QCoreApplication>
 #include <QDir>
+#include <QFile>
 #include <QFileInfo>
 #include <QProcess>
 #include <QLocale>
@@ -69,6 +70,27 @@ QString PlaceWords::kind(const QString &name, bool directory)
     return QStringLiteral("autre");
 }
 
+QString PlaceWords::band(const QString &name, bool directory)
+{
+    const QString what = kind(name, directory);
+    if (what == u"lieu")
+        return QStringLiteral("folders");
+    if (what == u"image" || what == u"film")
+        return QStringLiteral("pictures");
+    if (what == u"page")
+        return QStringLiteral("documents");
+    // Du texte à lire, pas du code ni des réglages
+    static const QStringList read {
+        QStringLiteral("text/plain"), QStringLiteral("text/markdown"), QStringLiteral("text/csv"),
+        QStringLiteral("application/rtf"), QStringLiteral("text/rtf"), QStringLiteral("application/msword"),
+    };
+    const QString mime = mimeOf(name).name();
+    if (read.contains(mime) || mime.startsWith(u"application/vnd.oasis.opendocument.")
+        || mime.startsWith(u"application/vnd.openxmlformats-officedocument.") || mime.startsWith(u"application/vnd.ms-"))
+        return QStringLiteral("documents");
+    return QStringLiteral("rest");
+}
+
 QString PlaceWords::kindWord(const QString &name, bool directory)
 {
     const QString what = kind(name, directory);
@@ -133,6 +155,18 @@ QString PlaceWords::things(int count)
     if (count == 0)
         return tr("vide");
     return tr("%n chose(s)", nullptr, count);
+}
+
+QString PlaceWords::excerpt(const QUrl &file)
+{
+    const QString path = file.toLocalFile();
+    // Un fichier ordinaire seulement : lire un tube nommé attendrait pour toujours
+    if (path.isEmpty() || !QFileInfo(path).isFile() || !mimeOf(path).name().startsWith(u"text/"))
+        return {};
+    QFile text(path);
+    if (!text.open(QIODevice::ReadOnly))
+        return {};
+    return QString::fromUtf8(text.read(1200)).trimmed();
 }
 
 QString PlaceWords::free(const QUrl &folder)

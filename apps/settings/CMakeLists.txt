@@ -106,12 +106,14 @@ qt_add_qml_module(nashi-settings
 
     QML_FILES
         home/Main.qml
+        home/Sentences.qml
         home/Welcome.qml
 
         common/PageHeader.qml
         common/SectionLabel.qml
         common/SettingsGroup.qml
         common/SettingRow.qml
+        common/SettingSentence.qml
         common/SettingCombo.qml
         common/SettingSlider.qml
         common/ErrorBanner.qml

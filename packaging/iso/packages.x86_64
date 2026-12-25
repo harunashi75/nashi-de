@@ -52,6 +52,8 @@ qt6-webengine
 qt6-multimedia
 qt6-multimedia-ffmpeg
 kio-extras
+kdegraphics-thumbnailers
+ffmpegthumbs
 kwallet-pam
 powerdevil
 xdg-desktop-portal-kde

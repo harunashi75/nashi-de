@@ -198,11 +198,14 @@ NWindow {
     }
 
     ColumnLayout {
-        anchors.fill: parent
-        anchors.leftMargin: window.width < 700 ? 28 : 56
-        anchors.rightMargin: window.width < 700 ? 28 : 56
-        anchors.topMargin: 24
-        anchors.bottomMargin: 18
+        anchors {
+            top: parent.top
+            bottom: parent.bottom
+            horizontalCenter: parent.horizontalCenter
+            topMargin: 24
+            bottomMargin: 18
+        }
+        width: window.pageWidth
         spacing: 0
 
         Text {
@@ -299,7 +302,6 @@ NWindow {
 
             Layout.fillWidth: true
             Layout.fillHeight: true
-            Layout.maximumWidth: 840
             clip: true
             leftMargin: 0
             // Les lignes filtrées ne laissent pas de trou : hauteur nulle

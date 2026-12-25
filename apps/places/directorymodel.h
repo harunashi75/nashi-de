@@ -34,6 +34,7 @@ class DirectoryModel : public QAbstractListModel
     // Le dossier local montre au moins une image : les rangées gardent alors
     // toutes la place d'une vignette, pour que les noms restent alignés
     Q_PROPERTY(bool hasPictures READ hasPictures NOTIFY picturesChanged)
+    Q_PROPERTY(int count READ count NOTIFY countChanged)
     Q_PROPERTY(SortColumn sortColumn READ sortColumn NOTIFY sortChanged)
     Q_PROPERTY(bool sortDescending READ sortDescending NOTIFY sortChanged)
 
@@ -56,6 +57,7 @@ public:
     void setSearch(const QString &text);
     bool showHidden() const;
     bool hasPictures() const;
+    int count() const { return int(m_entries.size()); }
     void setShowHidden(bool show);
     SortColumn sortColumn() const;
     bool sortDescending() const;
@@ -70,6 +72,13 @@ public:
     // Pour la vue Orbite : les premiers dossiers, puis les fichiers du plus
     // récent au plus ancien ; { url, name, directory, modified (ms) }
     Q_INVOKABLE QVariantList stars(int folders, int files) const;
+    // L'étalage : des lignes de choses de même nature, dans l'ordre du tri.
+    // { band (PlaceWords::band), first, last, urls } ; « columns » dit combien
+    // tiennent par ligne : { pictures, documents, rest }. Les dossiers coulent
+    // ensemble, sauf s'il y en a trop
+    Q_INVOKABLE QVariantList shelf(const QVariantMap &columns) const;
+    // { url, name, isDirectory, bytes, modified, preview } ; sans nom hors du dossier
+    Q_INVOKABLE QVariantMap entryAt(int row) const;
     Q_INVOKABLE QUrl urlAt(int row) const;
     Q_INVOKABLE QString nameAt(int row) const;
     Q_INVOKABLE int rowForUrl(const QUrl &url) const;
@@ -86,6 +95,7 @@ signals:
     void searchChanged();
     void showHiddenChanged();
     void picturesChanged();
+    void countChanged();
     void sortChanged();
     void failed(const QString &message);
 
@@ -93,9 +103,9 @@ private:
     struct Entry {
         QUrl url;
         QString name;
-        bool directory;
+        bool directory = false;
         QString icon;
-        qint64 bytes;
+        qint64 bytes = -1;
         QDateTime modified;
 
         bool operator==(const Entry &other) const;
@@ -113,6 +123,10 @@ private:
     void applyLocation(const QUrl &folder);
     void goToHistory(int index);
     void refresh();
+    // La même rangée, au même endroit, même si son contenu a changé
+    bool staysInPlace(const Entry &before, const Entry &after) const;
+    void updateEntries(const QList<Entry> &entries);
+    void indexRows();
     void startPreviews();
     void clearPreviews();
     void storePreview(const QUrl &url, const QImage &image);
@@ -121,6 +135,9 @@ private:
     KCoreDirLister m_lister;
     QList<Entry> m_entries;
     bool m_hasPictures = false;
+    // Autre dossier, autre tri ou autre filtre : la liste repart de zéro.
+    // Sinon seules les rangées touchées bougent, et la vue garde sa place
+    bool m_startOver = true;
     QHash<QUrl, int> m_rows;
     QTimer m_refresh;
     QUrl m_folder;

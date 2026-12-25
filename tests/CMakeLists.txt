@@ -115,6 +115,20 @@ target_include_directories(tst_placelogic PRIVATE ${PROJECT_SOURCE_DIR}/apps/pla
 target_link_libraries(tst_placelogic PRIVATE Qt6::Core Qt6::Qml Qt6::Test)
 add_test(NAME placelogic COMMAND tst_placelogic)
 
+# La liste de Lieux et NList gardent leur place quand le contenu change
+add_executable(tst_directorymodel tst_directorymodel.cpp
+    ${PROJECT_SOURCE_DIR}/apps/places/directorymodel.cpp
+    ${PROJECT_SOURCE_DIR}/apps/places/directorymodel.h
+    ${PROJECT_SOURCE_DIR}/apps/places/placewords.cpp
+    ${PROJECT_SOURCE_DIR}/apps/places/placewords.h)
+target_include_directories(tst_directorymodel PRIVATE
+    ${PROJECT_SOURCE_DIR}/apps/places ${PROJECT_SOURCE_DIR}/kit)
+target_compile_definitions(tst_directorymodel PRIVATE NASHI_KIT_DIR="${PROJECT_SOURCE_DIR}/kit")
+target_link_libraries(tst_directorymodel PRIVATE Qt6::Test Qt6::Widgets Qt6::Quick
+    KF6::KIOCore KF6::KIOGui KF6::KIOWidgets KF6::Solid KF6::CoreAddons)
+add_test(NAME directorymodel COMMAND tst_directorymodel)
+set_tests_properties(directorymodel PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
 add_executable(tst_fileactions tst_fileactions.cpp
     ${PROJECT_SOURCE_DIR}/apps/places/fileactions.cpp
     ${PROJECT_SOURCE_DIR}/apps/places/filedevices.cpp

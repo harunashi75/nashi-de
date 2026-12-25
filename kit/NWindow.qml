@@ -50,6 +50,13 @@ Window {
     readonly property bool compactWindow: width <= WindowMetrics.CompactWidth
     readonly property int contentMargin: compactWindow ? WindowMetrics.CompactContentMargin : WindowMetrics.ContentMargin
 
+    // La colonne d'une page : au milieu quand la fenêtre est large, d'un bord
+    // à l'autre (moins la marge) quand elle partage l'écran
+    readonly property int pageMargin: width < 700 ? 28 : 56
+    readonly property real pageWidth: Math.min(840, width - 2 * pageMargin)
+    // De part et d'autre de la colonne, assez de place pour y écrire un mot
+    readonly property bool wideMargins: (width - pageWidth) / 2 >= Theme.scaled(150)
+
     // Faux : pas de barre de titre (lecteur vidéo en plein écran)
     property bool chrome: true
 

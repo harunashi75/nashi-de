@@ -118,7 +118,7 @@ then rows; their verbs show on hover.
 
 | App | What it does |
 |---|---|
-| Places | Files, archives, USB keys and disks in one app: browse and filter by typing, trash, SMB and SFTP shares; enter an archive like a folder, compress and extract; mount, eject, check, format and partition disks; write an ISO to a key; thumbnails for images |
+| Places | Files, archives, USB keys and disks in one app: browse and filter by typing, trash, SMB and SFTP shares; enter an archive like a folder, compress and extract; mount, eject, check, format and partition disks; write an ISO to a key; folders sized by how often you go there, images and documents shown by their face, or a plain list |
 | Terminal | Tabs, built on libvterm |
 | Settings | Appearance, displays, network, Bluetooth, sound, printers, accounts, permissions, updates |
 | Reader | Photos, PDF, films and music in one app: it shows, it doesn't create |

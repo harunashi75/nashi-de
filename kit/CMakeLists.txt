@@ -173,6 +173,8 @@ qt_add_qml_module(nashi-kit
         NLogo.qml
         NCorner.qml
         NVerbs.qml
+        NList.qml
+        NMarginNote.qml
 )
 
 # Chargement des traductions, pour les main.cpp (kit/translations.h), et la

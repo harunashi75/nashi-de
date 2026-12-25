@@ -6,6 +6,26 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Each content has its own shape, instead of rows everywhere.**
+  - **Notes** are sheets laid on the page: large today, smaller this week, packed
+    together after that, with the time written in the margin. Arrows move between
+    them, Enter opens, Delete erases.
+  - **Places** lays a folder out: subfolders are words, larger when you often go
+    there (read from Nashi's memory, nothing new is recorded), images, films, PDFs
+    and texts show their face, the rest stays in lines. One click selects a file and
+    shows its verbs at the bottom, a double click opens it. "as a list" brings the
+    rows back, and Places remembers it. Trash and network folders stay in rows.
+  - **Settings** opens on sentences: "The screen turns off after 10 minutes." Click the
+    coloured word to change it. Every page is one word away, under its subject.
+
+- **A window alone on the screen is centred.** Places, Store, Settings, Notes,
+  Torrent and the Calendar's agenda put their title and list in one column in the
+  middle, instead of leaving it on the left. Side by side, nothing changes.
+
+- **Lists stay where they are.** Deleting, renaming or receiving a file in Places no
+  longer scrolls back to the top, and the selection stays on the same files. The
+  same goes for the Store, Notes, the Calendar, the Editor's folder tree and tables.
+
 - **New accent colours**: pear (the new default), sakura, yuzu, azure and plum.
   A colour chosen before becomes the closest new one; lilac becomes pear. The
   Editor's keywords now follow the accent too, and warnings are coral so they

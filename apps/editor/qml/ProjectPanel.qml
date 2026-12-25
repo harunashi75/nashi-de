@@ -209,7 +209,7 @@ Rectangle {
         }
 
         // Arborescence du dossier
-        ListView {
+        NList {
             id: tree
 
             Layout.fillWidth: true
@@ -218,7 +218,7 @@ Rectangle {
             clip: true
             spacing: 0
             boundsBehavior: Flickable.StopAtBounds
-            model: panel.rows
+            rows: panel.rows
             ScrollBar.vertical: NScrollBar {}
 
             delegate: Entry {

@@ -2,7 +2,13 @@
 #include "foldtext.h"
 
 #include <QDir>
+#include <QFile>
+#include <QHash>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QSet>
+#include <QStandardPaths>
 
 #include <algorithm>
 
@@ -147,4 +153,57 @@ QVariantMap PlaceLogic::pick(const QList<int> &selected, int anchor, int row, bo
     for (int r : std::as_const(rows))
         list.append(r);
     return { { u"rows"_s, list }, { u"anchor"_s, anchor } };
+}
+
+QList<int> PlaceLogic::shifted(const QList<int> &rows, int first, int count)
+{
+    QList<int> result;
+    for (const int row : rows) {
+        if (row < first)
+            result.append(row);
+        else if (count > 0 || row >= first - count)
+            result.append(row + count);
+    }
+    return result;
+}
+
+QList<int> PlaceLogic::visits(const QByteArray &memory, const QStringList &folders)
+{
+    QList<int> result(folders.size(), 0);
+    QHash<QString, int> places;
+    for (int i = 0; i < folders.size(); ++i)
+        places.insert(folders.at(i), i);
+    const QJsonArray entries = QJsonDocument::fromJson(memory).object().value(QLatin1String("entries")).toArray();
+    for (const QJsonValue &value : entries) {
+        const QJsonObject entry = value.toObject();
+        const QString kind = entry.value(QLatin1String("kind")).toString();
+        if (kind != u"folder" && kind != u"file")
+            continue;
+        // La chose, puis chaque dossier qui la contient
+        QString path = entry.value(QLatin1String("target")).toString();
+        while (path.size() > 1) {
+            if (const auto place = places.constFind(path); place != places.cend()) {
+                ++result[*place];
+                break;
+            }
+            path.truncate(path.lastIndexOf(u'/'));
+        }
+    }
+    return result;
+}
+
+QVariantMap PlaceLogic::visitsOf(const QList<QUrl> &folders)
+{
+    QFile file(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)
+               + QStringLiteral("/nashi/memory.json"));
+    QVariantMap result;
+    if (!file.open(QIODevice::ReadOnly))
+        return result;
+    QStringList paths;
+    for (const QUrl &folder : folders)
+        paths.append(folder.toLocalFile());
+    const QList<int> counts = visits(file.readAll(), paths);
+    for (int i = 0; i < counts.size(); ++i)
+        result.insert(folders.at(i).toString(), counts.at(i));
+    return result;
 }

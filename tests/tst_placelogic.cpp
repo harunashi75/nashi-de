@@ -33,6 +33,16 @@ class TestPlaceLogic : public QObject
     }
 
 private slots:
+    // Un fichier arrive ou part : la sélection reste sur les mêmes choses
+    void selectionFollowsItsRows()
+    {
+        const QList<int> rows { 1, 4, 5, 9 };
+        QCOMPARE(PlaceLogic::shifted(rows, 4, 2), (QList<int> { 1, 6, 7, 11 }));
+        QCOMPARE(PlaceLogic::shifted(rows, 4, -1), (QList<int> { 1, 4, 8 }));
+        QCOMPARE(PlaceLogic::shifted(rows, 0, -10), QList<int>());
+        QCOMPARE(PlaceLogic::shifted(rows, 10, -3), rows);
+    }
+
     // Un document au format zip s'ouvre, il ne se parcourt pas
     void documentsAreNotArchives()
     {
@@ -97,6 +107,32 @@ private slots:
         QCOMPARE(PlaceLogic::driveFree({}), -1.0);
         QCOMPARE(PlaceLogic::openableVolumes({ { u"volumes"_s, QVariantList { volumeA, volumeB, swap } } }),
                  QVariantList { volumeA });
+    }
+
+    void visits()
+    {
+        const QByteArray memory = R"({"entries":[
+            {"kind":"folder","target":"/a/japon"},
+            {"kind":"folder","target":"/a/japon/kyoto/gion"},
+            {"kind":"file","target":"/a/japon/plan.pdf"},
+            {"kind":"file","target":"/a/japonais.txt"},
+            {"kind":"app","target":"/a/photos"},
+            {"kind":"folder","target":"/a/photos"}]})";
+        QCOMPARE(PlaceLogic::visits(memory, { u"/a/japon"_s, u"/a/photos"_s, u"/a/vide"_s }), QList<int>({ 3, 1, 0 }));
+        // Mémoire absente, vidée ou illisible : personne n'est plus grand
+        QCOMPARE(PlaceLogic::visits({}, { u"/a/japon"_s }), QList<int>({ 0 }));
+        QCOMPARE(PlaceLogic::visits("{oups", { u"/a/japon"_s }), QList<int>({ 0 }));
+    }
+
+    void bands()
+    {
+        QCOMPARE(PlaceWords::band(u"x"_s, true), u"folders"_s);
+        for (const QString &name : { u"a.jpg"_s, u"a.mp4"_s })
+            QCOMPARE(PlaceWords::band(name, false), u"pictures"_s);
+        for (const QString &name : { u"a.pdf"_s, u"a.txt"_s, u"a.md"_s, u"a.odt"_s, u"a.docx"_s, u"a.xlsx"_s })
+            QCOMPARE(PlaceWords::band(name, false), u"documents"_s);
+        for (const QString &name : { u"a.cpp"_s, u"a.zip"_s, u"a.mp3"_s, u"a.iso"_s, u"sans-type"_s })
+            QCOMPARE(PlaceWords::band(name, false), u"rest"_s);
     }
 
     void selection()

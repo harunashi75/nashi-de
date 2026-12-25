@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import QtCore
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -29,11 +30,14 @@ NWindow {
     readonly property var shown: level === "folder" && !directory.inTrash ? [directory.folder]
         : level === "archive" ? [archiveUrl] : []
     onShownChanged: OpenFiles.set(shown)
+    readonly property DirectoryModel listing: directory
     // « » ou une page avancée : « disk » (partitions) ou « key » (clé)
     property string sheet: ""
     property string drivePath: ""
     property url archiveUrl
     property string filter: ""
+    onFilterChanged: itemList.toTop()
+    onLevelChanged: itemList.toTop()
     property var selectedRows: new Set()
     property int anchorRow: -1
     property string renamingUrl: ""
@@ -45,7 +49,14 @@ NWindow {
     property string notice: initialError
     property bool noticeIsError: initialError !== ""
 
-    readonly property var list: level === "folder" ? folderList : itemList
+    // Un dossier se montre en étalage, ou en rangées (« en liste ») ; la
+    // corbeille et le réseau, sans vignettes, restent en rangées
+    property bool asShelf: true
+    readonly property bool canShelve: level === "folder" && directory.local
+    readonly property bool shelved: canShelve && asShelf
+    readonly property var list: shelved ? shelfView : level === "folder" ? folderList : itemList
+    // Le nombre de choses du dossier, quelle que soit la vue
+    readonly property int folderCount: directory.count
     readonly property var selectedUrls: Array.from(selectedRows, row => directory.urlAt(row))
         .filter(url => url.toString() !== "")
     readonly property bool inTrash: level === "folder" && directory.inTrash
@@ -152,10 +163,10 @@ NWindow {
             return (isKey(drive) ? qsTr("Une clé · %1") : qsTr("Un disque · %1")).arg(disks.formatSize(drive.size ?? 0))
         }
         if (directory.inTrash)
-            return folderList.count === 0 ? qsTr("La corbeille est vide.")
-                : qsTr("%1 · « vide la corbeille » efface tout.").arg(PlaceWords.things(folderList.count))
+            return folderCount === 0 ? qsTr("La corbeille est vide.")
+                : qsTr("%1 · « vide la corbeille » efface tout.").arg(PlaceWords.things(folderCount))
         const free = directory.local ? PlaceWords.free(directory.folder) : ""
-        return [PlaceWords.things(folderList.count), free].filter(part => part !== "").join(" · ")
+        return [PlaceWords.things(folderCount), free].filter(part => part !== "").join(" · ")
     }
 
     title: crumbs.length > 1 ? qsTr("%1 — Lieux").arg(crumbs[crumbs.length - 1].name) : qsTr("Lieux")
@@ -493,6 +504,11 @@ NWindow {
     // Les modèles
     // ============================================================
 
+    Settings {
+        category: "view"
+        property alias shelf: window.asShelf
+    }
+
     DirectoryModel {
         id: directory
 
@@ -503,6 +519,13 @@ NWindow {
             folderList.positionViewAtBeginning()
         }
         onModelReset: window.selectedRows = new Set()
+        onRowsAboutToBeInserted: {
+            // Resté en haut : les nouvelles rangées du haut se montrent
+            if (folderList.atYBeginning)
+                Qt.callLater(folderList.positionViewAtBeginning)
+        }
+        onRowsInserted: (parent, first, last) => window.shiftRows(first, last - first + 1)
+        onRowsRemoved: (parent, first, last) => window.shiftRows(first, first - last - 1)
         onFailed: message => window.say(message, true)
     }
 
@@ -611,22 +634,60 @@ NWindow {
     function pick(row, modifiers) {
         const extend = (modifiers & Qt.ShiftModifier) !== 0
         const toggle = (modifiers & Qt.ControlModifier) !== 0
-        const picked = PlaceLogic.pick(Array.from(selectedRows), anchorRow, row, extend, toggle)
-        anchorRow = picked.anchor
+        // Maj prend tout ce qui est entre deux choses : dans l'ordre où on les voit
+        const order = shelved ? shelfView.order : null
+        const place = row => order ? order.indexOf(row) : row
+        const picked = PlaceLogic.pick(Array.from(selectedRows, place), anchorRow < 0 ? -1 : place(anchorRow),
+            place(row), extend, toggle)
+        anchorRow = order ? order[picked.anchor] ?? -1 : picked.anchor
         cursorRow = row
-        selectedRows = new Set(picked.rows)
+        selectedRows = new Set(order ? Array.from(picked.rows, at => order[at]) : picked.rows)
         surface.forceActiveFocus()
+    }
+
+    // Des rangées arrivent ou partent : la sélection suit ses fichiers
+    function shiftRows(first, count) {
+        const moved = row => PlaceLogic.shifted([row], first, count)[0] ?? -1
+        selectedRows = new Set(PlaceLogic.shifted(Array.from(selectedRows), first, count))
+        anchorRow = moved(anchorRow)
+        cursorRow = moved(cursorRow)
     }
 
     function selectAll() {
         const selection = new Set()
-        for (let i = 0; i < folderList.count; ++i)
+        for (let i = 0; i < folderCount; ++i)
             selection.add(i)
         selectedRows = selection
     }
 
+    function clearSelection() {
+        selectedRows = new Set()
+        cursorRow = -1
+        surface.forceActiveFocus()
+    }
+
+    // La chose d'une rangée du dossier, dessinée ou non
+    function folderThing(row) {
+        const entry = directory.entryAt(row)
+        return {
+            type: "file", index: row, url: entry.url ?? "", name: entry.name ?? "",
+            kind: PlaceWords.kind(entry.name ?? "", entry.isDirectory ?? false), isDir: entry.isDirectory ?? false,
+        }
+    }
+
+    function finishRename(url, before, after) {
+        if (renamingUrl === "")
+            return
+        renamingUrl = ""
+        if (after.trim() !== "" && after !== before)
+            FileActions.rename(url, after.trim())
+        surface.forceActiveFocus()
+    }
+
     // La chose sous le curseur clavier, ou la seule sélectionnée
     function currentThing() {
+        if (level === "folder")
+            return cursorRow >= 0 && cursorRow < folderCount ? folderThing(cursorRow) : null
         const item = cursorRow >= 0 ? list.itemAtIndex(cursorRow) : null
         return item ? item.thing : null
     }
@@ -812,6 +873,17 @@ NWindow {
             if (window.typingElsewhere)
                 return
             const view = window.list
+            const arrows = { [Qt.Key_Left]: [-1, 0], [Qt.Key_Right]: [1, 0], [Qt.Key_Up]: [0, -1], [Qt.Key_Down]: [0, 1] }
+            if (window.shelved && window.sheet === "" && arrows[event.key]
+                    && !(event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier))) {
+                const next = shelfView.neighbour(window.cursorRow, ...arrows[event.key])
+                if (next >= 0) {
+                    window.pick(next, event.modifiers & Qt.ShiftModifier)
+                    shelfView.reveal(next)
+                }
+                event.accepted = true
+                return
+            }
             if (event.key === Qt.Key_Down || event.key === Qt.Key_Up) {
                 const step = event.key === Qt.Key_Down ? 1 : -1
                 const next = Math.max(0, Math.min(view.count - 1, window.cursorRow + step))
@@ -828,7 +900,7 @@ NWindow {
                 event.accepted = true
             } else if (event.key === Qt.Key_Menu || (event.key === Qt.Key_F10 && (event.modifiers & Qt.ShiftModifier))) {
                 // Les verbes de la rangée, sans souris
-                const row = view.itemAtIndex(window.cursorRow)
+                const row = window.shelved ? shelfView.itemFor(window.cursorRow) : view.itemAtIndex(window.cursorRow)
                 window.showMenu(row ? window.currentThing() : null, 40, row ? row.height : 40, row ?? surface)
                 event.accepted = true
             } else if (event.key === Qt.Key_Escape) {
@@ -857,11 +929,16 @@ NWindow {
         // Clic droit et clic dans le vide
         TapHandler {
             acceptedButtons: Qt.RightButton
-            onTapped: eventPoint => window.showMenu(null, eventPoint.position.x, eventPoint.position.y, surface)
+            onTapped: eventPoint => {
+                if (!window.shelved || !shelfView.itemUnder(surface, eventPoint.position.x, eventPoint.position.y))
+                    window.showMenu(null, eventPoint.position.x, eventPoint.position.y, surface)
+            }
         }
         TapHandler {
             acceptedButtons: Qt.LeftButton
-            onTapped: {
+            onTapped: eventPoint => {
+                if (window.shelved && shelfView.itemUnder(surface, eventPoint.position.x, eventPoint.position.y))
+                    return
                 window.selectedRows = new Set()
                 surface.forceActiveFocus()
             }
@@ -880,11 +957,14 @@ NWindow {
         }
 
         ColumnLayout {
-            anchors.fill: parent
-            anchors.leftMargin: window.width < 700 ? 28 : 56
-            anchors.rightMargin: window.width < 700 ? 28 : 56
-            anchors.topMargin: 24
-            anchors.bottomMargin: 18
+            anchors {
+                top: parent.top
+                bottom: parent.bottom
+                horizontalCenter: parent.horizontalCenter
+                topMargin: 24
+                bottomMargin: 18
+            }
+            width: window.pageWidth
             spacing: 0
 
             PlaceTrail {
@@ -893,14 +973,33 @@ NWindow {
                 steps: window.crumbs
             }
 
-            Text {
+            RowLayout {
                 Layout.fillWidth: true
                 Layout.bottomMargin: window.filter !== "" ? 6 : 26
-                textFormat: Text.PlainText
-                elide: Text.ElideRight
-                text: window.whereText
-                color: Theme.mutedTextColor
-                font.pixelSize: Theme.fontBody
+                spacing: 24
+
+                Text {
+                    Layout.fillWidth: true
+                    textFormat: Text.PlainText
+                    elide: Text.ElideRight
+                    text: window.whereText
+                    color: Theme.mutedTextColor
+                    font.pixelSize: Theme.fontBody
+                }
+                Text {
+                    visible: window.canShelve && window.sheet === ""
+                    text: window.asShelf ? qsTr("en liste") : qsTr("en étalage")
+                    color: viewPress.lit ? Theme.textColor : Theme.mutedTextColor
+                    font.pixelSize: Theme.fontBody
+
+                    NPress {
+                        id: viewPress
+                        onClicked: {
+                            window.asShelf = !window.asShelf
+                            surface.forceActiveFocus()
+                        }
+                    }
+                }
             }
 
             Text {
@@ -919,16 +1018,32 @@ NWindow {
             Layout.fillWidth: true
             Layout.fillHeight: true
 
+            // Un dossier en étalage, sur toute la largeur de la fenêtre
+            ShelfView {
+                id: shelfView
+
+                x: -(window.width - parent.width) / 2
+                width: window.width
+                height: parent.height
+                visible: shown && window.sheet === ""
+                shown: window.shelved
+                directory: window.listing
+                host: window
+                jobs: archiveJobs
+            }
+
             // Les rangées d'un dossier
             ListView {
                 id: folderList
 
-                width: Math.min(parent.width, 840)
+                width: parent.width
                 height: parent.height
                 leftMargin: 8
-                visible: window.level === "folder" && window.sheet === ""
+                visible: window.level === "folder" && !window.shelved && window.sheet === ""
                 clip: true
-                model: window.level === "folder" ? directory : null
+                model: window.level === "folder" && !window.shelved ? directory : null
+                // Le clavier a sa rangée (cursorRow) : la vue n'en suit pas d'autre
+                currentIndex: -1
                 boundsBehavior: Flickable.StopAtBounds
                 ScrollBar.vertical: NScrollBar {}
 
@@ -954,7 +1069,8 @@ NWindow {
                     place: isDirectory
                     info: {
                         if (isDirectory)
-                            return directory.local ? PlaceWords.things(PlaceWords.count(fileUrl)) : ""
+                            // « modified » : recompter quand le dossier change
+                            return directory.local && modified ? PlaceWords.things(PlaceWords.count(fileUrl)) : ""
                         let words = PlaceWords.kindWord(fileName, false)
                         if (kind === "archive" || kind === "disque" || kind === "autre")
                             words += " · " + PlaceWords.size(bytes)
@@ -974,6 +1090,8 @@ NWindow {
                     // La vignette n'est préparée que pour les rangées affichées
                     Component.onCompleted: if (picture) directory.requestPreview(fileUrl)
                     onPictureChanged: if (picture) directory.requestPreview(fileUrl)
+                    onModifiedChanged: if (picture) directory.requestPreview(fileUrl)
+                    onBytesChanged: if (picture) directory.requestPreview(fileUrl)
                     Component.onDestruction: directory.cancelPreviewRequest(fileUrl)
 
                     onOpened: window.open(thing)
@@ -989,16 +1107,8 @@ NWindow {
                             window.pick(index, Qt.NoModifier)
                         window.startDrag(thing)
                     }
-                    onRenamed: text => {
-                        window.renamingUrl = ""
-                        if (text.trim() !== "" && text !== fileName)
-                            FileActions.rename(fileUrl, text.trim())
-                        surface.forceActiveFocus()
-                    }
-                    onRenameCancelled: {
-                        window.renamingUrl = ""
-                        surface.forceActiveFocus()
-                    }
+                    onRenamed: text => window.finishRename(fileUrl, fileName, text)
+                    onRenameCancelled: window.finishRename(fileUrl, fileName, "")
 
                     // Déposer sur un dossier : dedans
                     DropArea {
@@ -1016,15 +1126,16 @@ NWindow {
             }
 
             // Les rangées des autres lieux : racine, disque, archive
-            ListView {
+            NList {
                 id: itemList
 
-                width: Math.min(parent.width, 840)
+                width: parent.width
                 height: parent.height
                 leftMargin: 8
                 visible: window.level !== "folder" && window.sheet === ""
                 clip: true
-                model: window.items
+                rows: window.items
+                currentIndex: -1
                 boundsBehavior: Flickable.StopAtBounds
                 ScrollBar.vertical: NScrollBar {}
 
@@ -1051,8 +1162,9 @@ NWindow {
 
             // Rien ici
             Text {
-                width: Math.min(parent.width, 840)
-                visible: window.sheet === "" && window.list.count === 0
+                width: parent.width
+                visible: window.sheet === ""
+                    && (window.level === "folder" ? window.folderCount : itemList.count) === 0
                     && !(window.level === "archive" && browse.busy)
                 topPadding: 14
                 textFormat: Text.PlainText
@@ -1079,6 +1191,53 @@ NWindow {
                 client: window.disks
                 session: window.usb
             }
+            }
+
+            // Ce qui est choisi dans l'étalage, et ses verbes
+            Flow {
+                id: chosen
+
+                readonly property bool several: window.selectedRows.size > 1
+                readonly property var thing: {
+                    window.folderCount
+                    const rows = window.selectedRows
+                    return window.shelved && rows.size > 0
+                        ? window.folderThing(rows.has(window.cursorRow) ? window.cursorRow : Array.from(rows)[0]) : null
+                }
+
+                Layout.fillWidth: true
+                Layout.topMargin: 12
+                visible: thing !== null && window.sheet === ""
+                spacing: 18
+
+                Text {
+                    width: Math.min(implicitWidth, chosen.width * 0.5)
+                    textFormat: Text.PlainText
+                    elide: Text.ElideMiddle
+                    text: chosen.several ? PlaceWords.things(window.selectedRows.size) : chosen.thing?.name ?? ""
+                    color: Theme.subtleTextColor
+                    font.pixelSize: Theme.fontSmall
+                }
+                Repeater {
+                    model: !chosen.thing ? []
+                        : chosen.several ? [qsTr("copie"), qsTr("coupe"), qsTr("compresse"), qsTr("jette")]
+                        : window.verbsFor(chosen.thing).concat([qsTr("copie")])
+
+                    delegate: Text {
+                        id: verb
+
+                        required property string modelData
+
+                        text: modelData
+                        color: verbPress.lit ? Theme.textColor : Theme.mutedTextColor
+                        font.pixelSize: Theme.fontSmall
+
+                        NPress {
+                            id: verbPress
+                            onClicked: window.act(verb.modelData, chosen.thing)
+                        }
+                    }
+                }
             }
 
             // Ce que Lieux vient de faire

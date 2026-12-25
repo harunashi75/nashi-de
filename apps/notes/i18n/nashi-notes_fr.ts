@@ -4,7 +4,7 @@
 <context>
     <name>Main</name>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="227"/>
+        <location filename="../qml/Main.qml" line="290"/>
         <source>il y a %n jour(s)</source>
         <translation>
             <numerusform>il y a %n jour</numerusform>
@@ -12,7 +12,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="400"/>
+        <location filename="../qml/Main.qml" line="461"/>
         <source>%n note(s)</source>
         <translation>
             <numerusform>%n note</numerusform>
@@ -20,8 +20,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="396"/>
-        <location filename="../qml/Main.qml" line="506"/>
+        <location filename="../qml/Main.qml" line="457"/>
         <source>%n mot(s)</source>
         <translation>
             <numerusform>%n mot</numerusform>

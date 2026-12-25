@@ -9,11 +9,13 @@
 #include <QFileInfo>
 #include <QDir>
 #include <QLocale>
+#include <QMap>
 #include <QMimeDatabase>
 #include <QStandardPaths>
 #include <QPixmap>
 
 #include <algorithm>
+#include <utility>
 
 namespace {
 
@@ -50,6 +52,9 @@ DirectoryModel::DirectoryModel(QObject *parent)
     m_files.sort(0);
     m_refresh.setSingleShot(true);
     connect(&m_refresh, &QTimer::timeout, this, &DirectoryModel::refresh);
+    connect(this, &QAbstractItemModel::modelReset, this, &DirectoryModel::countChanged);
+    connect(this, &QAbstractItemModel::rowsInserted, this, &DirectoryModel::countChanged);
+    connect(this, &QAbstractItemModel::rowsRemoved, this, &DirectoryModel::countChanged);
 
     // QFileSystemModel parcourt le disque sur un thread de travail. On
     // projette uniquement les enfants du dossier de cette vue sur la grille.
@@ -74,6 +79,7 @@ DirectoryModel::DirectoryModel(QObject *parent)
         if (from == m_folder && isNetworkLocation(to)) {
             m_history[m_position] = to;
             m_folder = to;
+            m_startOver = true;
             refresh();
             emit locationChanged();
         }
@@ -112,6 +118,7 @@ void DirectoryModel::sortBy(SortColumn column, bool descending)
         return;
     m_sortColumn = column;
     m_sortDescending = descending;
+    m_startOver = true;
     refresh();
     emit sortChanged();
 }
@@ -122,6 +129,7 @@ void DirectoryModel::setSearch(const QString &text)
         return;
     m_search = text;
     m_searchKey = Nashi::foldText(text.trimmed());
+    m_startOver = true;
     refresh();
     emit searchChanged();
 }
@@ -279,6 +287,7 @@ void DirectoryModel::applyLocation(const QUrl &folder)
             m_lister.forgetDirs(previous);
         m_files.setRootPath(m_folder.toLocalFile());
     }
+    m_startOver = true;
     if (m_search.isEmpty())
         refresh();
     else
@@ -331,6 +340,7 @@ void DirectoryModel::refresh()
         return first.url.toEncoded() < second.url.toEncoded();
     });
 
+    const bool startOver = std::exchange(m_startOver, false);
     if (entries == m_entries)
         return;
     // Avant les rangées, pour qu'elles naissent à la bonne largeur
@@ -341,13 +351,79 @@ void DirectoryModel::refresh()
         m_hasPictures = pictures;
         emit picturesChanged();
     }
+    if (!startOver) {
+        updateEntries(entries);
+        return;
+    }
     beginResetModel();
     m_entries = std::move(entries);
+    indexRows();
+    endResetModel();
+}
+
+void DirectoryModel::indexRows()
+{
     m_rows.clear();
     m_rows.reserve(m_entries.size());
     for (int row = 0; row < m_entries.size(); ++row)
         m_rows.insert(m_entries.at(row).url, row);
-    endResetModel();
+}
+
+bool DirectoryModel::staysInPlace(const Entry &before, const Entry &after) const
+{
+    if (before.url != after.url || before.name != after.name || before.directory != after.directory)
+        return false;
+    return (m_sortColumn != Size || before.bytes == after.bytes)
+        && (m_sortColumn != Modified || before.modified == after.modified);
+}
+
+// Les rangées qui restent gardent leur ordre, puisque rien de ce qui les
+// trie n'a changé : retirer les autres, puis insérer les nouvelles, suffit
+void DirectoryModel::updateEntries(const QList<Entry> &entries)
+{
+    QHash<QUrl, int> wanted;
+    wanted.reserve(entries.size());
+    for (int row = 0; row < entries.size(); ++row)
+        wanted.insert(entries.at(row).url, row);
+    const auto stays = [&](const Entry &entry) {
+        const int row = wanted.value(entry.url, -1);
+        return row >= 0 && staysInPlace(entry, entries.at(row));
+    };
+
+    // Par le bas, pour que les numéros du dessus restent justes
+    for (int last = m_entries.size() - 1; last >= 0; --last) {
+        if (stays(m_entries.at(last)))
+            continue;
+        int first = last;
+        while (first > 0 && !stays(m_entries.at(first - 1)))
+            --first;
+        beginRemoveRows({}, first, last);
+        m_entries.remove(first, last - first + 1);
+        indexRows();
+        endRemoveRows();
+        last = first;
+    }
+
+    for (int row = 0; row < entries.size(); ++row) {
+        if (row < m_entries.size() && m_entries.at(row).url == entries.at(row).url) {
+            if (m_entries.at(row) == entries.at(row))
+                continue;
+            m_entries[row] = entries.at(row);
+            emit dataChanged(index(row, 0), index(row, 0));
+            continue;
+        }
+        // Jusqu'à la prochaine rangée déjà là
+        int last = row;
+        while (last + 1 < entries.size()
+               && (row >= m_entries.size() || entries.at(last + 1).url != m_entries.at(row).url))
+            ++last;
+        beginInsertRows({}, row, last);
+        m_entries.insert(row, last - row + 1, Entry());
+        std::copy(entries.cbegin() + row, entries.cbegin() + last + 1, m_entries.begin() + row);
+        indexRows();
+        endInsertRows();
+        row = last;
+    }
 }
 
 bool DirectoryModel::Entry::operator==(const Entry &other) const
@@ -403,7 +479,9 @@ void DirectoryModel::startPreviews()
     if (items.isEmpty())
         return;
 
-    m_previewJob = KIO::filePreview(items, QSize(128, 128));
+    // Sans liste, KIO ne sait que les images : pas les pages ni les films
+    const QStringList plugins = KIO::PreviewJob::defaultPlugins();
+    m_previewJob = KIO::filePreview(items, QSize(256, 256), &plugins);
     connect(m_previewJob, &KIO::PreviewJob::gotPreview, this, [this](const KFileItem &item, const QPixmap &preview) {
         storePreview(item.url(), preview.toImage());
     });
@@ -469,6 +547,43 @@ QVariantList DirectoryModel::stars(int folders, int files) const
                                    { QStringLiteral("modified"), entry.modified.toMSecsSinceEpoch() } });
     }
     return result;
+}
+
+QVariantList DirectoryModel::shelf(const QVariantMap &columns) const
+{
+    // Au-delà, une seule ligne de dossiers coûterait trop à dessiner
+    constexpr int FlowingFolders = 60;
+
+    QMap<QString, QVariantList> bands;
+    for (const Entry &entry : m_entries)
+        bands[PlaceWords::band(entry.name, entry.directory)].append(entry.url);
+
+    QVariantList lines;
+    for (const QString &band : { QStringLiteral("folders"), QStringLiteral("pictures"),
+                                 QStringLiteral("documents"), QStringLiteral("rest") }) {
+        const QVariantList urls = bands.value(band);
+        const bool flowing = band == u"folders" && urls.size() <= FlowingFolders;
+        const qsizetype step = flowing ? FlowingFolders
+            : std::max(1, columns.value(band == u"folders" ? QStringLiteral("rest") : band, 1).toInt());
+        for (qsizetype from = 0; from < urls.size(); from += step) {
+            lines.append(QVariantMap { { QStringLiteral("band"), band }, { QStringLiteral("flowing"), flowing },
+                                       { QStringLiteral("first"), from == 0 },
+                                       { QStringLiteral("last"), from + step >= urls.size() },
+                                       { QStringLiteral("urls"), urls.sliced(from, std::min(step, urls.size() - from)) } });
+        }
+    }
+    return lines;
+}
+
+QVariantMap DirectoryModel::entryAt(int row) const
+{
+    if (row < 0 || row >= m_entries.size())
+        return { { QStringLiteral("preview"), QImage() } };
+    const Entry &entry = m_entries.at(row);
+    return { { QStringLiteral("url"), entry.url }, { QStringLiteral("name"), entry.name },
+             { QStringLiteral("isDirectory"), entry.directory }, { QStringLiteral("bytes"), entry.bytes },
+             { QStringLiteral("modified"), entry.modified },
+             { QStringLiteral("preview"), data(index(row, 0), FilePreview) } };
 }
 
 QUrl DirectoryModel::urlAt(int row) const

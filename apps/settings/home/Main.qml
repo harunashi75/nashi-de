@@ -176,8 +176,8 @@ NWindow {
             Column {
                 id: column
 
-                x: window.width < 700 ? 28 : 56
-                width: Math.min(flick.width - 2 * x, 760)
+                x: (flick.width - width) / 2
+                width: window.pageWidth
                 spacing: 0
 
                 // La recherche : invisible tant qu'on n'a rien tapé
@@ -226,13 +226,27 @@ NWindow {
             PageHeader {
                 home: true
                 title: qsTr("Réglages")
-                subtitle: window.results.length === 0 ? qsTr("Rien ne correspond à « %1 ».").arg(search.text)
+                subtitle: window.results.length === 0 && !sentences.found ? qsTr("Rien ne correspond à « %1 ».").arg(search.text)
                     : search.text !== "" ? qsTr("Entrée ouvre le premier ; Échap remet tout.")
                     : qsTr("Tape pour chercher. Nashi DE %1.").arg(SystemInfo.nashiVersion)
             }
 
+            ErrorBanner { id: homeError }
+
+            // Ce qu'on change le plus, en phrases ; en cherchant, celles qui
+            // répondent, puis les pages
+            Sentences {
+                id: sentences
+
+                Layout.fillWidth: true
+                entries: window.groups.reduce((all, group) => all.concat(group.pages), [])
+                filter: search.text
+                onAsked: id => window.navigate(id)
+                onFailed: message => homeError.show(message)
+            }
+
             Repeater {
-                model: window.results
+                model: search.text.trim() !== "" ? window.results : []
 
                 delegate: ColumnLayout {
                     id: group

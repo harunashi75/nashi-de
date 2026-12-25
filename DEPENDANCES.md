@@ -92,6 +92,8 @@ Qt Test, fourni par `qt6-base`.
 | `accountsservice` | Réglages › Compte vide |
 | `cups` (service démarré) | pas d'imprimantes ; `lp` et `lpstat` pour imprimer depuis le Lecteur |
 | `kio-extras` | pas de partages SMB ni SFTP ni de vignettes d’images dans Lieux (corbeille et fichiers locaux viennent de `kio`) |
+| `kdegraphics-thumbnailers` | les PDF n’ont pas de vignette dans Lieux : une feuille avec « pdf » |
+| `ffmpegthumbs` | les films n’ont pas de vignette dans Lieux |
 | `kwallet-pam` | KWallet n'est pas déverrouillé à la connexion |
 | `fcitx5` ou `ibus` | pas de méthode de saisie ; Nashi OS installe fcitx5 avec Mozc, pinyin, chewing et hangul, activé par l'installateur pour le japonais, le chinois et le coréen |
 | `iio-sensor-proxy` | pas de rotation automatique (tiré par KWin) |

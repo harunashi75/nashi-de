@@ -60,12 +60,37 @@ NWindow {
         dismiss.restart()
     }
 
+    // Où était la vue avant que le tableau soit reconstruit ; -1 : rien à rendre
+    property real place: -1
+
+    function restorePlace() {
+        if (place < 0)
+            return
+        const from = place
+        place = -1
+        list.forceLayout()
+        list.contentY = list.originY + from
+        list.forceLayout()
+        list.returnToBounds()
+    }
+
+    Connections {
+        target: table
+
+        function onModelAboutToBeReset() {
+            if (window.place < 0)
+                window.place = Math.max(0, list.contentY - list.originY)
+        }
+        function onModelReset() { Qt.callLater(window.restorePlace) }
+    }
+
     // Sous un filtre, les lignes cachées se sautent (« step » : le sens)
     function focusCell(row, column, step = 1) {
         while (filter !== "" && row >= 0 && row < table.count && !matches(table.shownRow(row)))
             row += step
         if (row < 0 || row >= table.count)
             return
+        restorePlace()
         list.positionViewAtIndex(row, ListView.Contain)
         list.forceLayout()
         list.itemAtIndex(row)?.focusCell(column)

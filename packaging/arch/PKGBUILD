@@ -48,6 +48,8 @@ optdepends=(
   'bluez: Bluetooth'
   'accountsservice: account page in Settings'
   'kio-extras: SMB, SFTP and image thumbnails in Places'
+  'kdegraphics-thumbnailers: PDF thumbnails in Places'
+  'ffmpegthumbs: video thumbnails in Places'
   'kwallet-pam: unlock KWallet at login'
   'ttf-nerd-fonts-symbols-mono: prompt symbols in Nashi Terminal'
   'fcitx5: typing Chinese, Japanese or Korean (with fcitx5-mozc, fcitx5-chinese-addons, fcitx5-hangul)'

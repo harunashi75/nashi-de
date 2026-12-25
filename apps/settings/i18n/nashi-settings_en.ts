@@ -4036,6 +4036,373 @@ Sent by Nashi Settings</translation>
     </message>
 </context>
 <context>
+    <name>Sentences</name>
+    <message>
+        <location filename="../home/Sentences.qml" line="29"/>
+        <source>%1 secondes</source>
+        <translation>%1 seconds</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="30"/>
+        <source>1 heure</source>
+        <translation>1 hour</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="31"/>
+        <source>%1 heures</source>
+        <translation>%1 hours</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="32"/>
+        <source>1 minute</source>
+        <translation>1 minute</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="32"/>
+        <source>%1 minutes</source>
+        <translation>%1 minutes</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="40"/>
+        <source>Le thème est {theme}, avec la couleur {accent}.</source>
+        <translation>The theme is {theme}, with {accent} as its color.</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="43"/>
+        <source>clair le jour, sombre le soir</source>
+        <translation>light by day, dark in the evening</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="44"/>
+        <location filename="../home/Sentences.qml" line="46"/>
+        <source>clair</source>
+        <translation>light</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="44"/>
+        <location filename="../home/Sentences.qml" line="46"/>
+        <source>sombre</source>
+        <translation>dark</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="46"/>
+        <source>selon l’heure</source>
+        <translation>depending on the time</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="58"/>
+        <source>normale</source>
+        <translation>normal</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="58"/>
+        <source>grande</source>
+        <translation>large</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="58"/>
+        <source>très grande</source>
+        <translation>very large</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="60"/>
+        <source>Le texte est de taille {size}.</source>
+        <translation>The text size is {size}.</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="81"/>
+        <location filename="../home/Sentences.qml" line="144"/>
+        <source>jamais</source>
+        <translation>never</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="87"/>
+        <source>L’écran {off}.</source>
+        <translation>The screen {off}.</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="88"/>
+        <source>Sur secteur, l’écran {off}.</source>
+        <translation>When plugged in, the screen {off}.</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="89"/>
+        <source>Sur batterie, l’écran {off}.</source>
+        <translation>On battery, the screen {off}.</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="90"/>
+        <source>Batterie faible, l’écran {off}.</source>
+        <translation>On low battery, the screen {off}.</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="92"/>
+        <source>ne s’éteint jamais</source>
+        <translation>never turns off</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="93"/>
+        <source>s’éteint au délai habituel</source>
+        <translation>turns off after the usual delay</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="93"/>
+        <source>s’éteint après %1</source>
+        <translation>turns off after %1</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="102"/>
+        <location filename="../home/Sentences.qml" line="121"/>
+        <source>fait comme d’habitude</source>
+        <translation>does what it usually does</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="102"/>
+        <source>reste allumé</source>
+        <translation>stays on</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="102"/>
+        <location filename="../home/Sentences.qml" line="121"/>
+        <source>se met en veille</source>
+        <translation>goes to sleep</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="103"/>
+        <location filename="../home/Sentences.qml" line="122"/>
+        <source>hiberne</source>
+        <translation>hibernates</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="103"/>
+        <location filename="../home/Sentences.qml" line="122"/>
+        <source>s’éteint</source>
+        <translation>shuts down</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="106"/>
+        <location filename="../home/Sentences.qml" line="127"/>
+        <source>suit une autre règle</source>
+        <translation>follows another rule</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="111"/>
+        <source>Sans activité, l’ordinateur {what} au bout de {delay}.</source>
+        <translation>When idle, the computer {what} after {delay}.</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="112"/>
+        <source>Sans activité, l’ordinateur {what}.</source>
+        <translation>When idle, the computer {what}.</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="121"/>
+        <source>continue</source>
+        <translation>keeps going</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="122"/>
+        <source>se verrouille</source>
+        <translation>locks</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="122"/>
+        <source>éteint l’écran</source>
+        <translation>turns the screen off</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="125"/>
+        <source>Quand on ferme le capot, il {lid}.</source>
+        <translation>When the lid closes, it {lid}.</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="136"/>
+        <source>La veilleuse {night}.</source>
+        <translation>The night light {night}.</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="138"/>
+        <source>est éteinte</source>
+        <translation>is off</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="138"/>
+        <source>reste allumée</source>
+        <translation>stays on</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="139"/>
+        <source>s’allume à %1</source>
+        <translation>turns on at %1</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="140"/>
+        <source>s’allume au coucher du soleil</source>
+        <translation>turns on at sunset</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="142"/>
+        <source>au coucher du soleil</source>
+        <translation>at sunset</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="143"/>
+        <source>à %1</source>
+        <translation>at %1</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="144"/>
+        <source>toujours</source>
+        <translation>always</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="170"/>
+        <source>Le son sort par {out}, mais il est {volume}.</source>
+        <translation>Sound goes to {out}, but it is {volume}.</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="170"/>
+        <source>Le son sort par {out}, à {volume}.</source>
+        <translation>Sound goes to {out}, at {volume}.</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="173"/>
+        <source>la sortie habituelle</source>
+        <translation>the usual output</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="178"/>
+        <location filename="../home/Sentences.qml" line="179"/>
+        <source>coupé</source>
+        <translation>muted</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="198"/>
+        <source>Internet passe par {link}.</source>
+        <translation>The internet comes through {link}.</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="198"/>
+        <source>L’ordinateur {link}.</source>
+        <translation>The computer {link}.</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="200"/>
+        <source>le câble</source>
+        <translation>the cable</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="200"/>
+        <source>n’est pas connecté</source>
+        <translation>is not connected</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="207"/>
+        <source>Le Wi-Fi {wifi}.</source>
+        <translation>Wi-Fi {wifi}.</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="209"/>
+        <location filename="../home/Sentences.qml" line="238"/>
+        <source>est éteint</source>
+        <translation>is off</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="210"/>
+        <source>rejoint %1…</source>
+        <translation>is joining %1…</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="211"/>
+        <source>est sur %1</source>
+        <translation>is on %1</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="211"/>
+        <source>cherche un réseau</source>
+        <translation>is looking for a network</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="215"/>
+        <location filename="../home/Sentences.qml" line="242"/>
+        <source>allumé</source>
+        <translation>on</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="215"/>
+        <location filename="../home/Sentences.qml" line="242"/>
+        <source>éteint</source>
+        <translation>off</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="236"/>
+        <source>Le Bluetooth {bluetooth}.</source>
+        <translation>Bluetooth {bluetooth}.</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="239"/>
+        <source>est relié à %1</source>
+        <translation>is connected to %1</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="240"/>
+        <source>est allumé</source>
+        <translation>is on</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="261"/>
+        <source>Les notifications {pass}.</source>
+        <translation>Notifications {pass}.</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="263"/>
+        <location filename="../home/Sentences.qml" line="265"/>
+        <source>se taisent</source>
+        <translation>stay silent</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="263"/>
+        <location filename="../home/Sentences.qml" line="265"/>
+        <source>passent</source>
+        <translation>come through</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="270"/>
+        <source>Nashi parle {language}.</source>
+        <translation>Nashi speaks {language}.</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="272"/>
+        <source>la langue du système</source>
+        <translation>the system language</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="280"/>
+        <source>apparence</source>
+        <translation>appearance</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="281"/>
+        <source>écran et énergie</source>
+        <translation>screen and power</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="285"/>
+        <source>son</source>
+        <translation>sound</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="286"/>
+        <source>connexions</source>
+        <translation>connections</translation>
+    </message>
+    <message>
+        <location filename="../home/Sentences.qml" line="289"/>
+        <source>le reste</source>
+        <translation>the rest</translation>
+    </message>
+</context>
+<context>
     <name>ShortcutHelper</name>
     <message>
         <location filename="../input/shortcuthelper.cpp" line="133"/>

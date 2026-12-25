@@ -27,5 +27,16 @@ void FileThumbnail::paint(QPainter *painter)
     const QSizeF part = boundingRect().size().scaled(m_image.size(), Qt::KeepAspectRatio);
     const QRectF source(QPointF((m_image.width() - part.width()) / 2, (m_image.height() - part.height()) / 2), part);
     painter->setRenderHint(QPainter::SmoothPixmapTransform);
-    painter->drawImage(boundingRect(), m_image, source);
+    if (m_radius <= 0) {
+        painter->drawImage(boundingRect(), m_image, source);
+        return;
+    }
+    // Une brosse plutôt qu'une découpe : les coins restent lisses
+    const qreal scale = boundingRect().width() / part.width();
+    QBrush brush(m_image);
+    brush.setTransform(QTransform::fromScale(scale, scale).translate(-source.x(), -source.y()));
+    painter->setRenderHint(QPainter::Antialiasing);
+    painter->setPen(Qt::NoPen);
+    painter->setBrush(brush);
+    painter->drawRoundedRect(boundingRect(), m_radius, m_radius);
 }

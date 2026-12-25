@@ -29,6 +29,8 @@ NWindow {
     readonly property var chosenEvents: eventsOn(chosen, store.revision)
     readonly property var agendaDates: store.revision >= 0
         ? store.datesInMonth(key(chosen).slice(0, 7)) : []
+    onMonthStartChanged: agenda.toTop()
+    onChosenChanged: daily.toTop()
     readonly property bool shortcutsEnabled: !eventDialog.visible && !importDialog.visible
         && !fileDialog.visible
 
@@ -198,11 +200,14 @@ NWindow {
     function capital(text) { return text.charAt(0).toUpperCase() + text.slice(1) }
 
     ColumnLayout {
-        anchors.fill: parent
-        anchors.leftMargin: window.width < 700 ? 28 : 56
-        anchors.rightMargin: window.width < 700 ? 28 : 56
-        anchors.topMargin: 24
-        anchors.bottomMargin: 18
+        anchors {
+            top: parent.top
+            bottom: parent.bottom
+            horizontalCenter: parent.horizontalCenter
+            topMargin: 24
+            bottomMargin: 18
+        }
+        width: window.view === "agenda" ? window.pageWidth : parent.width - 2 * window.pageMargin
         spacing: 0
 
         // La période, en grand, et des mots pour s'y déplacer
@@ -440,7 +445,7 @@ NWindow {
             }
 
             // Agenda du mois : les jours, puis leurs événements
-            ListView {
+            NList {
                 id: agenda
 
                 Layout.fillWidth: true
@@ -450,7 +455,7 @@ NWindow {
                 spacing: 10
                 leftMargin: 8
                 boundsBehavior: Flickable.StopAtBounds
-                model: window.agendaDates
+                rows: window.agendaDates
                 ScrollBar.vertical: NScrollBar {}
 
                 delegate: Column {
@@ -458,7 +463,7 @@ NWindow {
 
                     required property string modelData
 
-                    width: Math.min(agenda.width - 24, 640)
+                    width: agenda.width - 24
                     spacing: 0
 
                     Text {
@@ -523,7 +528,7 @@ NWindow {
                     Word { text: qsTr("ajoute"); onClicked: window.newEvent() }
                 }
 
-                ListView {
+                NList {
                     id: daily
 
                     Layout.fillWidth: true
@@ -532,7 +537,7 @@ NWindow {
                     spacing: 2
                     leftMargin: 8
                     boundsBehavior: Flickable.StopAtBounds
-                    model: window.chosenEvents
+                    rows: window.chosenEvents
                     ScrollBar.vertical: NScrollBar {}
 
                     delegate: EventRow {

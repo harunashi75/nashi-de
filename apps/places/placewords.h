@@ -20,6 +20,9 @@ public:
     // « lieu », « archive », « page », « image », « film », « son »,
     // « code » ou « autre »
     Q_INVOKABLE static QString kind(const QString &name, bool directory);
+    // Où une chose se pose dans l'étalage : « folders », « pictures » (images
+    // et films), « documents » (ce qui se lit) ou « rest »
+    static QString band(const QString &name, bool directory);
     // « une page », « une image »… ; pour « autre », le nom du type
     Q_INVOKABLE static QString kindWord(const QString &name, bool directory);
     // « à l'instant », « 20 min », « 4 h », « hier », « lundi », « octobre »,
@@ -28,6 +31,8 @@ public:
     // Entrées visibles d'un dossier local ; -1 si on ne peut pas les compter
     Q_INVOKABLE static int count(const QUrl &folder);
     Q_INVOKABLE static QString things(int count);
+    // Le début d'un fichier de texte local ; vide pour tout autre
+    Q_INVOKABLE static QString excerpt(const QUrl &file);
     // « 14 Go libres » pour le volume qui contient `folder`
     Q_INVOKABLE static QString free(const QUrl &folder);
     Q_INVOKABLE static QString size(qint64 bytes);

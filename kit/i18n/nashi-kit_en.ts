@@ -193,42 +193,42 @@
 <context>
     <name>NWindow</name>
     <message>
-        <location filename="../NWindow.qml" line="235"/>
+        <location filename="../NWindow.qml" line="242"/>
         <source>réduire</source>
         <translation>minimize</translation>
     </message>
     <message>
-        <location filename="../NWindow.qml" line="236"/>
+        <location filename="../NWindow.qml" line="243"/>
         <source>Réduire</source>
         <translation>Minimize</translation>
     </message>
     <message>
-        <location filename="../NWindow.qml" line="242"/>
+        <location filename="../NWindow.qml" line="249"/>
         <source>restaurer</source>
         <translation>restore</translation>
     </message>
     <message>
-        <location filename="../NWindow.qml" line="242"/>
+        <location filename="../NWindow.qml" line="249"/>
         <source>agrandir</source>
         <translation>maximize</translation>
     </message>
     <message>
-        <location filename="../NWindow.qml" line="243"/>
+        <location filename="../NWindow.qml" line="250"/>
         <source>Restaurer</source>
         <translation>Restore</translation>
     </message>
     <message>
-        <location filename="../NWindow.qml" line="243"/>
+        <location filename="../NWindow.qml" line="250"/>
         <source>Agrandir</source>
         <translation>Maximize</translation>
     </message>
     <message>
-        <location filename="../NWindow.qml" line="249"/>
+        <location filename="../NWindow.qml" line="256"/>
         <source>fermer</source>
         <translation>close</translation>
     </message>
     <message>
-        <location filename="../NWindow.qml" line="250"/>
+        <location filename="../NWindow.qml" line="257"/>
         <source>Fermer</source>
         <translation>Close</translation>
     </message>

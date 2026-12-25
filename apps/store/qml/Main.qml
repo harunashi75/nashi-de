@@ -30,6 +30,10 @@ NWindow {
     // La recette (PKGBUILD) d'un logiciel de l'AUR, dépliée dans la fiche
     property bool recipeShown: false
 
+    // Une autre liste se lit depuis le haut ; la même, mise à jour, reste où elle est
+    onSetChanged: list.toTop()
+    onPageChanged: list.toTop()
+
     readonly property int listLimit: 300
     readonly property var rows: {
         if (store.revision < 0)
@@ -66,7 +70,7 @@ NWindow {
         sheetId = ""
         set = null
         filter = ""
-        list.positionViewAtBeginning()
+        list.toTop()
     }
 
     function open(id) {
@@ -149,7 +153,10 @@ NWindow {
     Component.onCompleted: surface.forceActiveFocus()
 
     // Ce qui est tapé se cherche aussi dans l'AUR, une fois la frappe posée
-    onFilterChanged: aurTimer.restart()
+    onFilterChanged: {
+        list.toTop()
+        aurTimer.restart()
+    }
 
     Timer {
         id: aurTimer
@@ -228,7 +235,7 @@ NWindow {
                 window.sheetId = ""
                 window.set = null
                 window.filter += event.text
-                list.positionViewAtBeginning()
+                list.toTop()
                 event.accepted = true
             }
         }
@@ -238,11 +245,14 @@ NWindow {
         }
 
         ColumnLayout {
-            anchors.fill: parent
-            anchors.leftMargin: window.width < 700 ? 28 : 56
-            anchors.rightMargin: window.width < 700 ? 28 : 56
-            anchors.topMargin: 24
-            anchors.bottomMargin: 14
+            anchors {
+                top: parent.top
+                bottom: parent.bottom
+                horizontalCenter: parent.horizontalCenter
+                topMargin: 24
+                bottomMargin: 14
+            }
+            width: window.pageWidth
             spacing: 0
 
             // Le fil : « Store », ou « Store › Krita »
@@ -350,14 +360,14 @@ NWindow {
                 }
 
                 // ---------- La liste ----------
-                ListView {
+                NList {
                     id: list
 
-                    width: Math.min(parent.width, 800)
+                    width: parent.width
                     height: parent.height
                     visible: window.store.ready && !window.sheetShown
                     clip: true
-                    model: window.rows
+                    rows: window.rows
                     boundsBehavior: Flickable.StopAtBounds
                     reuseItems: true
                     ScrollBar.vertical: NScrollBar {}
@@ -372,7 +382,7 @@ NWindow {
                         count: window.rows.length
                         onCategoryChosen: category => {
                             window.category = category
-                            list.positionViewAtBeginning()
+                            list.toTop()
                         }
                         onOpened: id => window.open(id)
                         onSetOpened: set => window.set = set
@@ -415,7 +425,7 @@ NWindow {
                 AppSheet {
                     id: sheetView
 
-                    width: Math.min(parent.width, 700)
+                    width: parent.width
                     height: parent.height
                     visible: window.sheetShown
                     app: window.sheet

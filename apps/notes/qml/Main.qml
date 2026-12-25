@@ -21,6 +21,70 @@ NWindow {
     property bool closeAnyway: false
 
     readonly property var results: store.revision >= 0 ? store.notes(search.text) : []
+
+    // ------------------------------------------------------------
+    // Les feuilles : grandes aujourd'hui, plus petites cette semaine,
+    // tassées ensuite ; une ligne de la vue en porte quelques-unes
+    // ------------------------------------------------------------
+
+    readonly property int sheetGap: 36
+    // La feuille du clavier, dans « results » (-1 : aucune)
+    property int cursor: -1
+
+    readonly property var lines: {
+        // Un texte agrandi veut des feuilles plus larges
+        const room = pageWidth / Theme.scaled(100) * 100
+        const columns = room >= 680 ? [2, 3, 4] : room >= 480 ? [2, 2, 3] : [1, 1, 2]
+        const titles = [qsTr("aujourd’hui"), qsTr("cette semaine"), qsTr("plus tôt")]
+        const lines = []
+        let from = 0
+        while (from < results.length) {
+            const age = ageOf(results[from].updated)
+            let end = from
+            while (end < results.length && end - from < columns[age] && ageOf(results[end].updated) === age)
+                ++end
+            const first = lines.length === 0 || lines[lines.length - 1].age !== age
+            if (first && lines.length > 0)
+                lines[lines.length - 1].last = true
+            lines.push({ age: age, title: first ? titles[age] : "", last: false, columns: columns[age],
+                         from: from, notes: results.slice(from, end) })
+            from = end
+        }
+        return lines
+    }
+
+    function daysSince(ms) {
+        const day = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime()
+        return Math.round((day(new Date()) - day(new Date(ms))) / 86400000)
+    }
+
+    function ageOf(ms) {
+        const days = daysSince(ms)
+        return days <= 0 ? 0 : days < 7 ? 1 : 2
+    }
+
+    function moveTo(index) {
+        cursor = Math.max(-1, Math.min(results.length - 1, index))
+        if (cursor < 0) {
+            search.forceActiveFocus()
+            return
+        }
+        list.positionViewAtIndex(lines.findIndex(line => cursor < line.from + line.notes.length), ListView.Contain)
+    }
+
+    // La feuille au-dessous ou au-dessus, à la même hauteur dans la ligne
+    function moveLine(step) {
+        const at = lines.findIndex(line => cursor < line.from + line.notes.length)
+        const next = lines[at + step]
+        if (cursor < 0 || at < 0)
+            moveTo(0)
+        else if (next)
+            moveTo(next.from + Math.min(next.notes.length - 1,
+                Math.floor((cursor - lines[at].from + 0.5) / lines[at].columns * next.columns)))
+        else if (step < 0)
+            moveTo(-1)
+    }
+
     readonly property int words: body.text.trim() ? body.text.trim().split(/\s+/).length : 0
     readonly property bool shortcutsEnabled: !exportDialog.visible
 
@@ -217,8 +281,7 @@ NWindow {
     function when(ms) {
         const d = new Date(ms)
         const now = new Date()
-        const day = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime()
-        const days = Math.round((day(now) - day(d)) / 86400000)
+        const days = daysSince(ms)
         if (days === 0)
             return qsTr("aujourd’hui, %1").arg(Qt.formatTime(d, "HH:mm"))
         if (days === 1)
@@ -226,11 +289,6 @@ NWindow {
         if (days < 7)
             return qsTr("il y a %n jour(s)", "", days)
         return d.getFullYear() === now.getFullYear() ? Qt.formatDate(d, "d MMMM") : Qt.formatDate(d, "d MMMM yyyy")
-    }
-
-    function wordCount(text) {
-        const t = text.trim()
-        return t ? t.split(/\s+/).length : 0
     }
 
     // Le clic droit sur une note : son nom, puis ses verbes
@@ -319,11 +377,14 @@ NWindow {
     }
 
     ColumnLayout {
-        anchors.fill: parent
-        anchors.leftMargin: window.width < 700 ? 28 : 56
-        anchors.rightMargin: window.width < 700 ? 28 : 56
-        anchors.topMargin: 24
-        anchors.bottomMargin: 18
+        anchors {
+            top: parent.top
+            bottom: parent.bottom
+            horizontalCenter: parent.horizontalCenter
+            topMargin: 24
+            bottomMargin: 18
+        }
+        width: window.pageWidth
         spacing: 0
 
         // Le fil, en grand : « Notes », puis le titre de la note ouverte
@@ -415,119 +476,101 @@ NWindow {
             color: Theme.accentColor
             font.pixelSize: Theme.fontSmall
             Accessible.name: qsTr("Rechercher une note")
+            onTextChanged: { window.cursor = -1; list.toTop() }
             Keys.onEscapePressed: text = ""
             Keys.onReturnPressed: if (window.results.length > 0) window.openNote(window.results[0])
             Keys.onDownPressed: list.forceActiveFocus()
         }
 
-        // Accueil : les notes, en rangées
-        ListView {
-            id: list
-
+        // Accueil : les notes, en feuilles posées. La vue prend toute la
+        // fenêtre, pour écrire le temps dans la marge
+        Item {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            Layout.maximumWidth: 840
             visible: !window.editing
-            clip: true
-            leftMargin: 8
-            boundsBehavior: Flickable.StopAtBounds
-            model: window.results
-            keyNavigationEnabled: true
-            ScrollBar.vertical: NScrollBar {}
 
-            delegate: Item {
-                id: row
+            NList {
+                id: list
 
-                required property var modelData
-                required property int index
-                readonly property bool hovered: rowHover.hovered || Theme.within(Window.activeFocusItem, row)
+                readonly property real side: (window.width - window.pageWidth) / 2
 
-                width: ListView.view.width - 24
-                height: 48
-
+                x: -side
+                width: window.width
+                height: parent.height
+                clip: true
+                boundsBehavior: Flickable.StopAtBounds
+                rows: window.lines
+                // Le curseur va de feuille en feuille, pas de ligne en ligne
+                currentIndex: -1
+                keyNavigationEnabled: false
                 activeFocusOnTab: true
-                Accessible.role: Accessible.Button
-                Accessible.name: modelData.title || qsTr("Sans titre")
-                Accessible.onPressAction: window.openNote(modelData)
-                Keys.onReturnPressed: window.openNote(modelData)
-                Keys.onEnterPressed: window.openNote(modelData)
-                Keys.onDeletePressed: window.forget(modelData)
+                ScrollBar.vertical: NScrollBar {}
 
-                HoverHandler { id: rowHover }
-                TapHandler { onTapped: window.openNote(row.modelData) }
-                TapHandler {
-                    acceptedButtons: Qt.RightButton
-                    onTapped: eventPoint => noteMenu.show(row.modelData, eventPoint.position.x, eventPoint.position.y, row)
+                onActiveFocusChanged: if (activeFocus && window.cursor < 0) window.moveTo(0)
+                Keys.onRightPressed: window.moveTo(window.cursor + 1)
+                Keys.onLeftPressed: window.moveTo(window.cursor - 1)
+                Keys.onDownPressed: window.moveLine(1)
+                Keys.onUpPressed: window.moveLine(-1)
+                Keys.onReturnPressed: window.openNote(window.results[window.cursor])
+                Keys.onEnterPressed: window.openNote(window.results[window.cursor])
+                Keys.onDeletePressed: {
+                    window.forget(window.results[window.cursor])
+                    window.moveTo(window.cursor)
+                }
+                Keys.onEscapePressed: search.forceActiveFocus()
+                // Continuer de taper continue de filtrer
+                Keys.onPressed: event => {
+                    if (event.text.length === 1 && event.text > " "
+                            && !(event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier))) {
+                        search.forceActiveFocus()
+                        search.insert(search.length, event.text)
+                        event.accepted = true
+                    }
                 }
 
-                Rectangle {
-                    anchors.fill: parent
-                    anchors.leftMargin: -8
-                    anchors.rightMargin: -8
-                    radius: Theme.radiusSmall
-                    color: row.activeFocus || (row.ListView.isCurrentItem && list.activeFocus) ? Theme.veilColor : "transparent"
-                }
+                delegate: Item {
+                    id: line
 
-                Text {
-                    id: label
+                    required property var modelData
 
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: Math.min(implicitWidth, parent.width - info.width - 40)
-                    textFormat: Text.PlainText
-                    elide: Text.ElideRight
-                    text: row.modelData.title || qsTr("Sans titre")
-                    color: row.modelData.title ? Theme.textColor : Theme.mutedTextColor
-                    font.pixelSize: Theme.scaled(17)
-                }
+                    width: ListView.view.width
+                    height: note.room + sheets.height + (modelData.last ? 40 : 26)
 
-                // Le début du texte, très pâle, tant qu'il reste de la place
-                Text {
-                    anchors.left: label.right
-                    anchors.leftMargin: 14
-                    anchors.right: info.left
-                    anchors.rightMargin: 24
-                    anchors.baseline: label.baseline
-                    textFormat: Text.PlainText
-                    elide: Text.ElideRight
-                    maximumLineCount: 1
-                    text: row.modelData.text.slice(0, 200).replace(/\s+/g, " ")
-                    color: Theme.subtleTextColor
-                    font.pixelSize: Theme.fontSmall
-                    visible: !row.hovered
-                }
+                    Item {
+                        x: list.side
+                        width: window.pageWidth
 
-                Text {
-                    id: info
+                        NMarginNote {
+                            id: note
+                            y: aside ? 4 : 0
+                            text: line.modelData.title
+                        }
 
-                    anchors.right: parent.right
-                    anchors.baseline: label.baseline
-                    visible: !row.hovered
-                    textFormat: Text.PlainText
-                    text: window.when(row.modelData.updated) + " · " + qsTr("%n mot(s)", "", window.wordCount(row.modelData.text))
-                    color: Theme.subtleTextColor
-                    font.pixelSize: Theme.fontSmall
-                }
+                        Row {
+                            id: sheets
 
-                // Au survol : les verbes de la note
-                Row {
-                    anchors.right: parent.right
-                    anchors.baseline: label.baseline
-                    visible: row.hovered
-                    spacing: 18
+                            y: note.room
+                            spacing: window.sheetGap
 
-                    Repeater {
-                        model: [qsTr("ouvre"), qsTr("efface")]
+                            Repeater {
+                                model: line.modelData.notes
 
-                        delegate: Text {
-                            required property string modelData
+                                delegate: NoteSheet {
+                                    required property var modelData
+                                    required property int index
 
-                            text: modelData
-                            color: verbPress.lit ? Theme.textColor : Theme.mutedTextColor
-                            font.pixelSize: Theme.fontSmall
-                            NPress {
-                                id: verbPress
-                                onClicked: parent.modelData === qsTr("efface")
-                                    ? window.forget(row.modelData) : window.openNote(row.modelData)
+                                    width: (window.pageWidth - (line.modelData.columns - 1) * window.sheetGap)
+                                        / line.modelData.columns
+                                    age: line.modelData.age
+                                    title: modelData.title || qsTr("Sans titre")
+                                    untitled: !modelData.title
+                                    body: modelData.text
+                                    when: window.when(modelData.updated)
+                                    current: list.activeFocus && window.cursor === line.modelData.from + index
+                                    onOpened: window.openNote(modelData)
+                                    onForgotten: window.forget(modelData)
+                                    onMenuRequested: (x, y) => noteMenu.show(modelData, x, y, this)
+                                }
                             }
                         }
                     }

@@ -288,27 +288,27 @@
 <context>
     <name>DirectoryModel</name>
     <message>
-        <location filename="../directorymodel.cpp" line="94"/>
+        <location filename="../directorymodel.cpp" line="100"/>
         <source>Corbeille</source>
         <translation>Trash</translation>
     </message>
     <message>
-        <location filename="../directorymodel.cpp" line="152"/>
+        <location filename="../directorymodel.cpp" line="160"/>
         <source>Impossible d’ouvrir le dossier « %1 ».</source>
         <translation>Couldn&apos;t open the folder “%1”.</translation>
     </message>
     <message>
-        <location filename="../directorymodel.cpp" line="185"/>
+        <location filename="../directorymodel.cpp" line="193"/>
         <source>Adresse invalide. Utilisez smb://serveur/partage ou sftp://utilisateur@serveur/dossier.</source>
         <translation>Invalid address. Use smb://server/share or sftp://user@server/folder.</translation>
     </message>
     <message>
-        <location filename="../directorymodel.cpp" line="259"/>
+        <location filename="../directorymodel.cpp" line="267"/>
         <source>Le dossier « %1 » n’est plus accessible.</source>
         <translation>The folder “%1” is no longer accessible.</translation>
     </message>
     <message>
-        <location filename="../directorymodel.cpp" line="505"/>
+        <location filename="../directorymodel.cpp" line="620"/>
         <source>1 octet</source>
         <translation>1 byte</translation>
     </message>
@@ -1143,324 +1143,329 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="99"/>
-        <location filename="../qml/Main.qml" line="161"/>
+        <location filename="../qml/Main.qml" line="110"/>
+        <location filename="../qml/Main.qml" line="172"/>
         <source>Lieux</source>
         <translation>Places</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="103"/>
-        <location filename="../qml/Main.qml" line="296"/>
+        <location filename="../qml/Main.qml" line="114"/>
+        <location filename="../qml/Main.qml" line="307"/>
         <source>Disque</source>
         <translation>Disk</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="107"/>
+        <location filename="../qml/Main.qml" line="118"/>
         <source>Corbeille</source>
         <translation>Trash</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="131"/>
+        <location filename="../qml/Main.qml" line="142"/>
         <source>partitions</source>
         <translation>partitions</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="133"/>
+        <location filename="../qml/Main.qml" line="144"/>
         <source>formater</source>
         <translation>format</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="133"/>
+        <location filename="../qml/Main.qml" line="144"/>
         <source>graver une image</source>
         <translation>write an image</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="139"/>
+        <location filename="../qml/Main.qml" line="150"/>
         <source>Les volumes du disque, tels qu’ils sont.</source>
         <translation>The volumes of the disk, as they are.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="141"/>
+        <location filename="../qml/Main.qml" line="152"/>
         <source>Tout ce qui est sur la clé sera effacé.</source>
         <translation>Everything on the key will be erased.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="142"/>
+        <location filename="../qml/Main.qml" line="153"/>
         <source>Une image (ISO…) écrite sur la clé, pour démarrer dessus.</source>
         <translation>An image (ISO…) written to the key, to start from it.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="144"/>
+        <location filename="../qml/Main.qml" line="155"/>
         <source>Tes dossiers, tes archives, tes clés et tes disques : tous des lieux.</source>
         <translation>Your folders, your archives, your keys and your disks: all places.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="148"/>
+        <location filename="../qml/Main.qml" line="159"/>
         <source>Une archive, mais on y entre comme dans un dossier.</source>
         <translation>An archive, but you walk in like a folder.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="152"/>
+        <location filename="../qml/Main.qml" line="163"/>
         <source>Une clé · %1</source>
         <translation>A key · %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="152"/>
+        <location filename="../qml/Main.qml" line="163"/>
         <source>Un disque · %1</source>
         <translation>A disk · %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="155"/>
+        <location filename="../qml/Main.qml" line="166"/>
         <source>La corbeille est vide.</source>
         <translation>The trash is empty.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="156"/>
+        <location filename="../qml/Main.qml" line="167"/>
         <source>%1 · « vide la corbeille » efface tout.</source>
         <translation>%1 · “empty the trash” erases everything.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="161"/>
+        <location filename="../qml/Main.qml" line="172"/>
         <source>%1 — Lieux</source>
         <translation>%1 — Places</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="236"/>
+        <location filename="../qml/Main.qml" line="247"/>
         <source>J’ouvre %1…</source>
         <translation>Opening %1…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="286"/>
+        <location filename="../qml/Main.qml" line="297"/>
         <source>la corbeille</source>
         <translation>the trash</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="287"/>
+        <location filename="../qml/Main.qml" line="298"/>
         <source>le système · %1</source>
         <translation>the system · %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="296"/>
+        <location filename="../qml/Main.qml" line="307"/>
         <source>Clé USB</source>
         <translation>USB key</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="298"/>
+        <location filename="../qml/Main.qml" line="309"/>
         <source>une clé</source>
         <translation>a key</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="298"/>
+        <location filename="../qml/Main.qml" line="309"/>
         <source>un disque</source>
         <translation>a disk</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="299"/>
-        <location filename="../qml/Main.qml" line="311"/>
+        <location filename="../qml/Main.qml" line="310"/>
+        <location filename="../qml/Main.qml" line="322"/>
         <source>%1 libres</source>
         <translation>%1 free</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="300"/>
+        <location filename="../qml/Main.qml" line="311"/>
         <source>pas ouverte</source>
         <translation>not open</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="312"/>
+        <location filename="../qml/Main.qml" line="323"/>
         <source>pas ouvert</source>
         <translation>not open</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="333"/>
-        <location filename="../qml/Main.qml" line="440"/>
+        <location filename="../qml/Main.qml" line="344"/>
+        <location filename="../qml/Main.qml" line="451"/>
         <source>restaure</source>
         <translation>restore</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="333"/>
-        <location filename="../qml/Main.qml" line="442"/>
-        <location filename="../qml/Main.qml" line="697"/>
+        <location filename="../qml/Main.qml" line="344"/>
+        <location filename="../qml/Main.qml" line="453"/>
+        <location filename="../qml/Main.qml" line="758"/>
         <source>supprime</source>
         <translation>delete</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="336"/>
-        <location filename="../qml/Main.qml" line="338"/>
-        <location filename="../qml/Main.qml" line="353"/>
-        <location filename="../qml/Main.qml" line="368"/>
-        <location filename="../qml/Main.qml" line="427"/>
+        <location filename="../qml/Main.qml" line="347"/>
+        <location filename="../qml/Main.qml" line="349"/>
+        <location filename="../qml/Main.qml" line="364"/>
+        <location filename="../qml/Main.qml" line="379"/>
+        <location filename="../qml/Main.qml" line="438"/>
         <source>ouvre</source>
         <translation>open</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="336"/>
-        <location filename="../qml/Main.qml" line="353"/>
-        <location filename="../qml/Main.qml" line="430"/>
+        <location filename="../qml/Main.qml" line="347"/>
+        <location filename="../qml/Main.qml" line="364"/>
+        <location filename="../qml/Main.qml" line="441"/>
         <source>ouvre à côté</source>
         <translation>open beside</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="338"/>
-        <location filename="../qml/Main.qml" line="444"/>
-        <location filename="../qml/Main.qml" line="771"/>
-        <location filename="../qml/Main.qml" line="788"/>
+        <location filename="../qml/Main.qml" line="349"/>
+        <location filename="../qml/Main.qml" line="455"/>
+        <location filename="../qml/Main.qml" line="832"/>
+        <location filename="../qml/Main.qml" line="849"/>
         <source>vide la corbeille</source>
         <translation>empty the trash</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="341"/>
-        <location filename="../qml/Main.qml" line="342"/>
-        <location filename="../qml/Main.qml" line="344"/>
-        <location filename="../qml/Main.qml" line="348"/>
+        <location filename="../qml/Main.qml" line="352"/>
+        <location filename="../qml/Main.qml" line="353"/>
         <location filename="../qml/Main.qml" line="355"/>
-        <location filename="../qml/Main.qml" line="427"/>
+        <location filename="../qml/Main.qml" line="359"/>
+        <location filename="../qml/Main.qml" line="366"/>
+        <location filename="../qml/Main.qml" line="438"/>
         <source>entre</source>
         <translation>enter</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="341"/>
-        <location filename="../qml/Main.qml" line="342"/>
-        <location filename="../qml/Main.qml" line="461"/>
+        <location filename="../qml/Main.qml" line="352"/>
+        <location filename="../qml/Main.qml" line="353"/>
+        <location filename="../qml/Main.qml" line="472"/>
         <source>éjecte</source>
         <translation>eject</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="341"/>
-        <location filename="../qml/Main.qml" line="469"/>
+        <location filename="../qml/Main.qml" line="352"/>
+        <location filename="../qml/Main.qml" line="480"/>
         <source>grave une image</source>
         <translation>write an image</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="341"/>
-        <location filename="../qml/Main.qml" line="476"/>
+        <location filename="../qml/Main.qml" line="352"/>
+        <location filename="../qml/Main.qml" line="487"/>
         <source>formate</source>
         <translation>format</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="342"/>
-        <location filename="../qml/Main.qml" line="346"/>
-        <location filename="../qml/Main.qml" line="467"/>
+        <location filename="../qml/Main.qml" line="353"/>
+        <location filename="../qml/Main.qml" line="357"/>
+        <location filename="../qml/Main.qml" line="478"/>
         <source>partitions…</source>
         <translation>partitions…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="345"/>
-        <location filename="../qml/Main.qml" line="463"/>
+        <location filename="../qml/Main.qml" line="356"/>
+        <location filename="../qml/Main.qml" line="474"/>
         <source>démonte</source>
         <translation>unmount</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="346"/>
-        <location filename="../qml/Main.qml" line="465"/>
+        <location filename="../qml/Main.qml" line="357"/>
+        <location filename="../qml/Main.qml" line="476"/>
         <source>vérifie</source>
         <translation>check</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="348"/>
-        <location filename="../qml/Main.qml" line="348"/>
-        <location filename="../qml/Main.qml" line="355"/>
-        <location filename="../qml/Main.qml" line="400"/>
-        <location filename="../qml/Main.qml" line="448"/>
+        <location filename="../qml/Main.qml" line="359"/>
+        <location filename="../qml/Main.qml" line="359"/>
+        <location filename="../qml/Main.qml" line="366"/>
+        <location filename="../qml/Main.qml" line="411"/>
+        <location filename="../qml/Main.qml" line="459"/>
         <source>extrais ici</source>
         <translation>extract here</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="353"/>
-        <location filename="../qml/Main.qml" line="355"/>
-        <location filename="../qml/Main.qml" line="357"/>
-        <location filename="../qml/Main.qml" line="360"/>
-        <location filename="../qml/Main.qml" line="362"/>
         <location filename="../qml/Main.qml" line="364"/>
         <location filename="../qml/Main.qml" line="366"/>
         <location filename="../qml/Main.qml" line="368"/>
-        <location filename="../qml/Main.qml" line="434"/>
+        <location filename="../qml/Main.qml" line="371"/>
+        <location filename="../qml/Main.qml" line="373"/>
+        <location filename="../qml/Main.qml" line="375"/>
+        <location filename="../qml/Main.qml" line="377"/>
+        <location filename="../qml/Main.qml" line="379"/>
+        <location filename="../qml/Main.qml" line="445"/>
         <source>renomme</source>
         <translation>rename</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="353"/>
-        <location filename="../qml/Main.qml" line="357"/>
-        <location filename="../qml/Main.qml" line="446"/>
+        <location filename="../qml/Main.qml" line="364"/>
+        <location filename="../qml/Main.qml" line="368"/>
+        <location filename="../qml/Main.qml" line="457"/>
+        <location filename="../qml/Main.qml" line="1223"/>
         <source>compresse</source>
         <translation>compress</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="353"/>
-        <location filename="../qml/Main.qml" line="355"/>
-        <location filename="../qml/Main.qml" line="357"/>
-        <location filename="../qml/Main.qml" line="360"/>
-        <location filename="../qml/Main.qml" line="362"/>
         <location filename="../qml/Main.qml" line="364"/>
         <location filename="../qml/Main.qml" line="366"/>
         <location filename="../qml/Main.qml" line="368"/>
-        <location filename="../qml/Main.qml" line="436"/>
-        <location filename="../qml/Main.qml" line="697"/>
+        <location filename="../qml/Main.qml" line="371"/>
+        <location filename="../qml/Main.qml" line="373"/>
+        <location filename="../qml/Main.qml" line="375"/>
+        <location filename="../qml/Main.qml" line="377"/>
+        <location filename="../qml/Main.qml" line="379"/>
+        <location filename="../qml/Main.qml" line="447"/>
+        <location filename="../qml/Main.qml" line="758"/>
+        <location filename="../qml/Main.qml" line="1223"/>
         <source>jette</source>
         <translation>throw away</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="357"/>
-        <location filename="../qml/Main.qml" line="427"/>
+        <location filename="../qml/Main.qml" line="368"/>
+        <location filename="../qml/Main.qml" line="438"/>
         <source>lis</source>
         <translation>read</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="360"/>
-        <location filename="../qml/Main.qml" line="427"/>
+        <location filename="../qml/Main.qml" line="371"/>
+        <location filename="../qml/Main.qml" line="438"/>
         <source>regarde</source>
         <translation>watch</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="362"/>
-        <location filename="../qml/Main.qml" line="428"/>
+        <location filename="../qml/Main.qml" line="373"/>
+        <location filename="../qml/Main.qml" line="439"/>
         <source>écoute</source>
         <translation>listen</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="364"/>
-        <location filename="../qml/Main.qml" line="428"/>
+        <location filename="../qml/Main.qml" line="375"/>
+        <location filename="../qml/Main.qml" line="439"/>
         <source>modifie</source>
         <translation>edit</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="366"/>
-        <location filename="../qml/Main.qml" line="473"/>
+        <location filename="../qml/Main.qml" line="377"/>
+        <location filename="../qml/Main.qml" line="484"/>
         <source>grave sur une clé</source>
         <translation>write to a key</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="368"/>
-        <location filename="../qml/Main.qml" line="376"/>
-        <location filename="../qml/Main.qml" line="377"/>
-        <location filename="../qml/Main.qml" line="432"/>
+        <location filename="../qml/Main.qml" line="379"/>
+        <location filename="../qml/Main.qml" line="387"/>
+        <location filename="../qml/Main.qml" line="388"/>
+        <location filename="../qml/Main.qml" line="443"/>
         <source>ouvre avec…</source>
         <translation>open with…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="375"/>
-        <location filename="../qml/Main.qml" line="453"/>
+        <location filename="../qml/Main.qml" line="386"/>
+        <location filename="../qml/Main.qml" line="464"/>
+        <location filename="../qml/Main.qml" line="1223"/>
+        <location filename="../qml/Main.qml" line="1224"/>
         <source>copie</source>
         <translation>copy</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="375"/>
-        <location filename="../qml/Main.qml" line="456"/>
+        <location filename="../qml/Main.qml" line="386"/>
+        <location filename="../qml/Main.qml" line="467"/>
+        <location filename="../qml/Main.qml" line="1223"/>
         <source>coupe</source>
         <translation>cut</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="379"/>
-        <location filename="../qml/Main.qml" line="459"/>
+        <location filename="../qml/Main.qml" line="390"/>
+        <location filename="../qml/Main.qml" line="470"/>
         <source>infos</source>
         <translation>info</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="438"/>
+        <location filename="../qml/Main.qml" line="449"/>
         <source>« %1 » est à la corbeille. Ctrl+Z la rend.</source>
         <translation>“%1” is in the trash. Ctrl+Z brings it back.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="439"/>
+        <location filename="../qml/Main.qml" line="450"/>
         <source>%n chose(s) à la corbeille. Ctrl+Z les rend.</source>
         <translation>
             <numerusform>%n thing in the trash. Ctrl+Z brings it back.</numerusform>
@@ -1468,81 +1473,91 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="455"/>
-        <location filename="../qml/Main.qml" line="713"/>
+        <location filename="../qml/Main.qml" line="466"/>
+        <location filename="../qml/Main.qml" line="774"/>
         <source>Copié. Colle-le où tu veux.</source>
         <translation>Copied. Paste it wherever you like.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="458"/>
-        <location filename="../qml/Main.qml" line="718"/>
+        <location filename="../qml/Main.qml" line="469"/>
+        <location filename="../qml/Main.qml" line="779"/>
         <source>Coupé. Colle-le où tu veux.</source>
         <translation>Cut. Paste it wherever you like.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="738"/>
+        <location filename="../qml/Main.qml" line="799"/>
         <source>Menu de Lieux</source>
         <translation>Places menu</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="769"/>
-        <location filename="../qml/Main.qml" line="790"/>
+        <location filename="../qml/Main.qml" line="830"/>
+        <location filename="../qml/Main.qml" line="851"/>
         <source>extrais tout ici</source>
         <translation>extract all here</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="769"/>
-        <location filename="../qml/Main.qml" line="792"/>
+        <location filename="../qml/Main.qml" line="830"/>
+        <location filename="../qml/Main.qml" line="853"/>
         <source>actualise</source>
         <translation>refresh</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="772"/>
-        <location filename="../qml/Main.qml" line="778"/>
+        <location filename="../qml/Main.qml" line="833"/>
+        <location filename="../qml/Main.qml" line="839"/>
         <source>nouveau dossier</source>
         <translation>new folder</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="772"/>
-        <location filename="../qml/Main.qml" line="780"/>
+        <location filename="../qml/Main.qml" line="833"/>
+        <location filename="../qml/Main.qml" line="841"/>
         <source>colle</source>
         <translation>paste</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="773"/>
-        <location filename="../qml/Main.qml" line="784"/>
+        <location filename="../qml/Main.qml" line="834"/>
+        <location filename="../qml/Main.qml" line="845"/>
         <source>trie par nom</source>
         <translation>sort by name</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="773"/>
-        <location filename="../qml/Main.qml" line="782"/>
+        <location filename="../qml/Main.qml" line="834"/>
+        <location filename="../qml/Main.qml" line="843"/>
         <source>trie par date</source>
         <translation>sort by date</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="774"/>
-        <location filename="../qml/Main.qml" line="786"/>
+        <location filename="../qml/Main.qml" line="835"/>
+        <location filename="../qml/Main.qml" line="847"/>
         <source>ouvre un terminal ici</source>
         <translation>open a terminal here</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="911"/>
+        <location filename="../qml/Main.qml" line="991"/>
+        <source>en liste</source>
+        <translation>as a list</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="991"/>
+        <source>en étalage</source>
+        <translation>laid out</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="1010"/>
         <source>« %1 »  · Échap pour tout revoir</source>
         <translation>“%1”  · Esc to see everything</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1061"/>
+        <location filename="../qml/Main.qml" line="1173"/>
         <source>Rien ici. Airi peut chercher partout : « trouve %1 ».</source>
         <translation>Nothing here. Airi can look everywhere: “find %1”.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1062"/>
+        <location filename="../qml/Main.qml" line="1174"/>
         <source>Vide.</source>
         <translation>Empty.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="1124"/>
+        <location filename="../qml/Main.qml" line="1283"/>
         <source>Impossible d’ouvrir « %1 ».</source>
         <translation>Cannot open “%1”.</translation>
     </message>
@@ -1654,77 +1669,77 @@
 <context>
     <name>PlaceWords</name>
     <message>
-        <location filename="../placewords.cpp" line="76"/>
+        <location filename="../placewords.cpp" line="98"/>
         <source>un dossier</source>
         <translation>a folder</translation>
     </message>
     <message>
-        <location filename="../placewords.cpp" line="78"/>
+        <location filename="../placewords.cpp" line="100"/>
         <source>une archive</source>
         <translation>an archive</translation>
     </message>
     <message>
-        <location filename="../placewords.cpp" line="80"/>
+        <location filename="../placewords.cpp" line="102"/>
         <source>une page</source>
         <translation>a page</translation>
     </message>
     <message>
-        <location filename="../placewords.cpp" line="82"/>
+        <location filename="../placewords.cpp" line="104"/>
         <source>une image</source>
         <translation>an image</translation>
     </message>
     <message>
-        <location filename="../placewords.cpp" line="84"/>
+        <location filename="../placewords.cpp" line="106"/>
         <source>un film</source>
         <translation>a film</translation>
     </message>
     <message>
-        <location filename="../placewords.cpp" line="86"/>
+        <location filename="../placewords.cpp" line="108"/>
         <source>un morceau</source>
         <translation>a song</translation>
     </message>
     <message>
-        <location filename="../placewords.cpp" line="88"/>
+        <location filename="../placewords.cpp" line="110"/>
         <source>une image disque</source>
         <translation>a disk image</translation>
     </message>
     <message>
-        <location filename="../placewords.cpp" line="90"/>
+        <location filename="../placewords.cpp" line="112"/>
         <source>du texte</source>
         <translation>text</translation>
     </message>
     <message>
-        <location filename="../placewords.cpp" line="92"/>
+        <location filename="../placewords.cpp" line="114"/>
         <source>un fichier</source>
         <translation>a file</translation>
     </message>
     <message>
-        <location filename="../placewords.cpp" line="103"/>
+        <location filename="../placewords.cpp" line="125"/>
         <source>à l’instant</source>
         <translation>just now</translation>
     </message>
     <message>
-        <location filename="../placewords.cpp" line="105"/>
+        <location filename="../placewords.cpp" line="127"/>
         <source>%1 min</source>
         <translation>%1 min</translation>
     </message>
     <message>
-        <location filename="../placewords.cpp" line="109"/>
+        <location filename="../placewords.cpp" line="131"/>
         <source>%1 h</source>
         <translation>%1 h</translation>
     </message>
     <message>
-        <location filename="../placewords.cpp" line="111"/>
+        <location filename="../placewords.cpp" line="133"/>
         <source>hier</source>
         <translation>yesterday</translation>
     </message>
     <message>
-        <location filename="../placewords.cpp" line="134"/>
+        <location filename="../placewords.cpp" line="156"/>
         <source>vide</source>
         <translation>empty</translation>
     </message>
     <message numerus="yes">
-        <location filename="../placewords.cpp" line="135"/>
+        <location filename="../placewords.cpp" line="157"/>
         <source>%n chose(s)</source>
         <translation>
             <numerusform>%n thing</numerusform>
@@ -1732,7 +1747,7 @@
         </translation>
     </message>
     <message>
-        <location filename="../placewords.cpp" line="145"/>
+        <location filename="../placewords.cpp" line="179"/>
         <source>%1 libres</source>
         <translation>%1 free</translation>
     </message>
@@ -1939,6 +1954,37 @@
         <location filename="../qml/ServerDialog.qml" line="32"/>
         <source>Adresse SMB ou SFTP</source>
         <translation>SMB or SFTP address</translation>
+    </message>
+</context>
+<context>
+    <name>ShelfItem</name>
+    <message>
+        <location filename="../qml/ShelfItem.qml" line="137"/>
+        <source>Nouveau nom</source>
+        <translation>New name</translation>
+    </message>
+</context>
+<context>
+    <name>ShelfView</name>
+    <message>
+        <location filename="../qml/ShelfView.qml" line="46"/>
+        <source>dossiers</source>
+        <translation>folders</translation>
+    </message>
+    <message>
+        <location filename="../qml/ShelfView.qml" line="47"/>
+        <source>images</source>
+        <translation>pictures</translation>
+    </message>
+    <message>
+        <location filename="../qml/ShelfView.qml" line="48"/>
+        <source>documents</source>
+        <translation>documents</translation>
+    </message>
+    <message>
+        <location filename="../qml/ShelfView.qml" line="50"/>
+        <source>le reste</source>
+        <translation>the rest</translation>
     </message>
 </context>
 <context>

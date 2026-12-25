@@ -47,4 +47,15 @@ public:
     // Un clic sur la rangée `row`, avec Maj (`extend`) ou Ctrl (`toggle`) :
     // { rows (triées), anchor }
     Q_INVOKABLE static QVariantMap pick(const QList<int> &selected, int anchor, int row, bool extend, bool toggle);
+
+    // Combien de fois on est allé dans chacun de ces dossiers, ou plus loin
+    // dedans, d'après la mémoire de Nashi (`memory` : son fichier JSON).
+    // Lieux ne compte rien lui-même : en pause ou oubliée, elle ne dit rien
+    static QList<int> visits(const QByteArray &memory, const QStringList &folders);
+    // La même chose avec la mémoire de cette session, par adresse
+    Q_INVOKABLE static QVariantMap visitsOf(const QList<QUrl> &folders);
+
+    // Des rangées choisies, après l'arrivée (`count` > 0) ou le départ
+    // (`count` < 0) de rangées à partir de `first` ; celles parties n'y sont plus
+    Q_INVOKABLE static QList<int> shifted(const QList<int> &rows, int first, int count);
 };

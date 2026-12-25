@@ -2,6 +2,7 @@
 // (apps/places/directorymodel.cpp), et NList garde sa place (kit/NList.qml)
 
 #include "directorymodel.h"
+#include "filethumbnail.h"
 
 #include <QAbstractItemModelTester>
 #include <QDir>
@@ -13,6 +14,8 @@
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
+
+#include <memory>
 
 using namespace Qt::StringLiterals;
 
@@ -63,6 +66,86 @@ private slots:
 
         QCOMPARE(model.entryAt(0).value(u"name"_s).toString(), u"dossier"_s);
         QVERIFY(!model.entryAt(99).contains(u"name"_s));
+    }
+
+    void shelfByTime()
+    {
+        QTemporaryDir dir;
+        const QDateTime now = QDateTime::currentDateTime();
+        const auto put = [&](const QString &file, const QDateTime &time) {
+            write(dir.filePath(file));
+            QFile written(dir.filePath(file));
+            QVERIFY(written.open(QIODevice::ReadWrite));
+            QVERIFY(written.setFileTime(time, QFileDevice::FileModificationTime));
+        };
+        QVERIFY(QDir(dir.path()).mkpath(u"dossier"_s));
+        put(u"a.zip"_s, now);
+        put(u"b.jpg"_s, now.addDays(-1));
+        put(u"c.jpg"_s, now.addYears(-2));
+        put(u"d.jpg"_s, now.addYears(-2).addSecs(60));
+        put(u"e.txt"_s, now.addYears(-2));
+        put(u"f.zip"_s, now.addYears(-3));
+        DirectoryModel model;
+        QVERIFY(model.openFolder(QUrl::fromLocalFile(dir.path())));
+        QTRY_COMPARE(model.count(), 7);
+
+        const QVariantMap columns { { u"pictures"_s, 2 }, { u"documents"_s, 4 }, { u"rest"_s, 2 } };
+        const auto drawn = [&](const QList<QUrl> &often) {
+            QStringList seen;
+            for (const QVariant &value : model.shelf(columns, true, often)) {
+                const QVariantMap line = value.toMap();
+                QStringList files;
+                for (const QVariant &url : line.value(u"urls"_s).toList())
+                    files.append(url.toUrl().fileName());
+                seen.append((line.value(u"first"_s).toBool() ? line.value(u"title"_s).toString() + u'[' : u" "_s)
+                            + files.join(u',') + (line.value(u"last"_s).toBool() ? u"]"_s : u""_s));
+            }
+            return seen;
+        };
+        const QUrl often = QUrl::fromLocalFile(dir.filePath(u"f.zip"_s));
+        const QString before = QString::number(now.date().year() - 2);
+        const QString long_ago = QString::number(now.date().year() - 3);
+        const QStringList bySeason { u"aujourd’hui[dossier"_s, u" a.zip]"_s, u"hier[b.jpg]"_s,
+                                     before + u"[d.jpg,c.jpg"_s, u" e.txt]"_s };
+        // Petit dossier : rien ne remonte
+        QCOMPARE(drawn({ often }), bySeason + QStringList { long_ago + u"[f.zip]"_s });
+
+        put(u"g.zip"_s, now.addYears(-3));
+        put(u"h.zip"_s, now.addYears(-3));
+        QTRY_COMPARE(model.count(), 9);
+        // Ce qui sert souvent vient en tête, une seule fois ; l'inconnu est ignoré
+        QCOMPARE(drawn({ often, often, QUrl(u"file:///ailleurs"_s) }),
+                 QStringList { u"souvent[f.zip]"_s } + bySeason + QStringList { long_ago + u"[g.zip,h.zip]"_s });
+        QCOMPARE(drawn({}).first(), bySeason.first());
+    }
+
+    // Une vignette déjà connue à la naissance de l'image se voit aussi :
+    // c'est ce qui arrive quand on remonte dans un grand dossier
+    void knownPreviewShowsAtOnce()
+    {
+        QTemporaryDir dir;
+        QImage red(320, 200, QImage::Format_RGB32);
+        red.fill(Qt::red);
+        QVERIFY(red.save(dir.filePath(u"a.png"_s)));
+        DirectoryModel model;
+        QVERIFY(model.openFolder(QUrl::fromLocalFile(dir.path())));
+        QTRY_COMPARE(model.count(), 1);
+        model.requestPreview(model.urlAt(0));
+        if (!QTest::qWaitFor([&] { return !model.previewAt(0).isNull(); }, 10000))
+            QSKIP("KIO ne fait pas de vignettes ici");
+
+        QQmlEngine engine;
+        qmlRegisterType<FileThumbnail>("Thumbs", 1, 0, "FileThumbnail");
+        QQmlComponent component(&engine);
+        // Comme dans ShelfView : la rangée est connue avant la vignette
+        component.setData("import QtQuick\nimport Thumbs\n"
+                          "Item { id: root; required property var directory; readonly property int row: 0\n"
+                          "function previewFor(row) { return directory.previewAt(row) }\n"
+                          "FileThumbnail { image: root.previewFor(root.row) } }", QUrl());
+        const std::unique_ptr<QObject> born(component.createWithInitialProperties(
+            { { u"directory"_s, QVariant::fromValue<QObject *>(&model) } }));
+        QVERIFY2(born, qPrintable(component.errorString()));
+        QVERIFY(born->findChild<FileThumbnail *>()->hasImage());
     }
 
     void changesOnlyWhatChanged()

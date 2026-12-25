@@ -138,6 +138,25 @@ QString PlaceWords::when(const QDateTime &time, const QDateTime &now)
     return QString::number(day.year());
 }
 
+QString PlaceWords::moment(const QDateTime &time, const QDateTime &now)
+{
+    if (!time.isValid())
+        return tr("sans date");
+    const QDate day = time.date();
+    const QDate today = now.date();
+    if (day >= today)
+        return tr("aujourd’hui");
+    if (day == today.addDays(-1))
+        return tr("hier");
+    if (day > today.addDays(-7))
+        return tr("cette semaine");
+    if (day.year() != today.year())
+        return QString::number(day.year());
+    if (day.month() == today.month())
+        return tr("ce mois-ci");
+    return QLocale().standaloneMonthName(day.month(), QLocale::LongFormat);
+}
+
 int PlaceWords::count(const QUrl &folder)
 {
     if (!folder.isLocalFile())

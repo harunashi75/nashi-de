@@ -124,6 +124,42 @@ private slots:
         QCOMPARE(PlaceLogic::visits("{oups", { u"/a/japon"_s }), QList<int>({ 0 }));
     }
 
+    void often()
+    {
+        const QDateTime now(QDate(2026, 6, 20), QTime(12, 0));
+        const QByteArray memory = R"({"entries":[
+            {"kind":"file","target":"/a/vieux.pdf","last":"2026-04-10T10:00:00"},
+            {"kind":"file","target":"/a/vieux.pdf","last":"2026-04-11T10:00:00"},
+            {"kind":"file","target":"/a/vieux.pdf","last":"2026-04-12T10:00:00"},
+            {"kind":"folder","target":"/a/japon","last":"2026-06-19T10:00:00"},
+            {"kind":"file","target":"/a/japon/kyoto/plan.pdf","last":"2026-06-18T10:00:00"},
+            {"kind":"file","target":"/a/une-fois.txt","last":"2026-06-20T10:00:00"},
+            {"kind":"folder","target":"/a","last":"2026-06-20T10:00:00"},
+            {"kind":"folder","target":"/abc/x","last":"2026-06-20T10:00:00"},
+            {"kind":"folder","target":"/abc/x","last":"2026-06-20T11:00:00"},
+            {"kind":"app","target":"/a/app","last":"2026-06-20T10:00:00"},
+            {"kind":"app","target":"/a/app","last":"2026-06-20T11:00:00"}]})";
+        // Récent d'abord, même moins souvent ; une seule fois n'est pas souvent
+        QCOMPARE(PlaceLogic::often(memory, u"/a"_s, now), QStringList({ u"/a/japon"_s, u"/a/vieux.pdf"_s }));
+        QCOMPARE(PlaceLogic::often(memory, u"/"_s, now).size(), 2);
+        QVERIFY(PlaceLogic::often({}, u"/a"_s, now).isEmpty());
+    }
+
+    void moments()
+    {
+        const QDateTime now(QDate(2026, 6, 20), QTime(12, 0));
+        const auto moment = [&](int year, int month, int day) {
+            return PlaceWords::moment(QDateTime(QDate(year, month, day), QTime(23, 0)), now);
+        };
+        QCOMPARE(moment(2026, 6, 20), u"aujourd’hui"_s);
+        QCOMPARE(moment(2027, 1, 1), u"aujourd’hui"_s);
+        QCOMPARE(moment(2026, 6, 19), u"hier"_s);
+        QCOMPARE(moment(2026, 6, 14), u"cette semaine"_s);
+        QCOMPARE(moment(2026, 6, 13), u"ce mois-ci"_s);
+        QCOMPARE(moment(2026, 5, 31), QLocale().standaloneMonthName(5));
+        QCOMPARE(moment(2025, 6, 20), u"2025"_s);
+    }
+
     void bands()
     {
         QCOMPARE(PlaceWords::band(u"x"_s, true), u"folders"_s);

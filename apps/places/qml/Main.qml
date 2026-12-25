@@ -56,6 +56,8 @@ NWindow {
     // Un dossier se montre en étalage, ou en rangées (« en liste ») ; la
     // corbeille et le réseau, sans vignettes, restent en rangées
     property bool asShelf: true
+    // L'étalage suit le temps, ou la nature des choses (« par genre »)
+    property bool byTime: true
     readonly property bool canShelve: level === "folder" && directory.local
     readonly property bool shelved: canShelve && asShelf
     readonly property var list: shelved ? shelfView : level === "folder" ? folderList
@@ -523,6 +525,7 @@ NWindow {
     Settings {
         category: "view"
         property alias shelf: window.asShelf
+        property alias byTime: window.byTime
     }
 
     DirectoryModel {
@@ -823,6 +826,9 @@ NWindow {
         listing: directory
         inFolder: window.level === "folder"
         fileFolder: window.fileFolder
+        shelved: window.shelved
+        byTime: window.byTime
+        onByTimeRequested: byTime => window.byTime = byTime
         onNewThing: kind => nameDialog.ask(kind, directory.folder, "")
         onGoRequested: goDialog.open()
         onServerRequested: serverDialog.open()
@@ -847,7 +853,8 @@ NWindow {
         if (inTrash)
             return [qsTr("vide la corbeille")]
         return [qsTr("nouveau dossier"), qsTr("colle"),
-            directory.sortColumn === DirectoryModel.Modified ? qsTr("trie par nom") : qsTr("trie par date"),
+            shelved ? byTime ? qsTr("range par genre") : qsTr("range par date")
+                : directory.sortColumn === DirectoryModel.Modified ? qsTr("trie par nom") : qsTr("trie par date"),
             qsTr("ouvre un terminal ici")]
     }
 
@@ -856,6 +863,8 @@ NWindow {
             nameDialog.ask("folder", directory.folder, "")
         else if (word === qsTr("colle"))
             FileActions.paste(directory.folder)
+        else if (word === qsTr("range par genre") || word === qsTr("range par date"))
+            byTime = !byTime
         else if (word === qsTr("trie par date"))
             directory.sortBy(DirectoryModel.Modified, true)
         else if (word === qsTr("trie par nom"))
@@ -1012,6 +1021,20 @@ NWindow {
                     font.pixelSize: Theme.fontBody
                 }
                 Text {
+                    visible: window.shelved && window.sheet === ""
+                    text: window.byTime ? qsTr("par genre") : qsTr("par date")
+                    color: timePress.lit ? Theme.textColor : Theme.mutedTextColor
+                    font.pixelSize: Theme.fontBody
+
+                    NPress {
+                        id: timePress
+                        onClicked: {
+                            window.byTime = !window.byTime
+                            surface.forceActiveFocus()
+                        }
+                    }
+                }
+                Text {
                     visible: window.canShelve && window.sheet === ""
                     text: window.asShelf ? qsTr("en liste") : qsTr("en étalage")
                     color: viewPress.lit ? Theme.textColor : Theme.mutedTextColor
@@ -1052,6 +1075,7 @@ NWindow {
                 height: parent.height
                 visible: shown && window.sheet === ""
                 shown: window.shelved
+                byTime: window.byTime
                 directory: window.listing
                 host: window
                 jobs: archiveJobs

@@ -75,10 +75,18 @@ public:
     // L'étalage : des lignes de choses de même nature, dans l'ordre du tri.
     // { band (PlaceWords::band), first, last, urls } ; « columns » dit combien
     // tiennent par ligne : { pictures, documents, rest }. Les dossiers coulent
-    // ensemble, sauf s'il y en a trop
-    Q_INVOKABLE QVariantList shelf(const QVariantMap &columns) const;
-    // { url, name, isDirectory, bytes, modified, preview } ; sans nom hors du dossier
+    // ensemble, sauf s'il y en a trop.
+    // « byTime » : d'abord ce qui sert souvent (« often », les premiers d'abord,
+    // si le dossier est assez grand pour s'y perdre), puis par moments, du plus
+    // récent au plus ancien ; chaque ligne a alors un « title », et « first » et
+    // « last » parlent du moment. Une chose n'est jamais là deux fois
+    Q_INVOKABLE QVariantList shelf(const QVariantMap &columns, bool byTime = false,
+                                   const QList<QUrl> &often = {}) const;
+    // { url, name, isDirectory, bytes, modified } ; vide hors du dossier
     Q_INVOKABLE QVariantMap entryAt(int row) const;
+    // À part : une image gardée dans un objet JS est vidée par Qt dès la fin de
+    // l'expression (« scarce resource »). À donner tout droit à une vignette
+    Q_INVOKABLE QImage previewAt(int row) const;
     Q_INVOKABLE QUrl urlAt(int row) const;
     Q_INVOKABLE QString nameAt(int row) const;
     Q_INVOKABLE int rowForUrl(const QUrl &url) const;
@@ -127,6 +135,9 @@ private:
     bool staysInPlace(const Entry &before, const Entry &after) const;
     void updateEntries(const QList<Entry> &entries);
     void indexRows();
+    // Quand une chose est arrivée ici : dans Téléchargements, un fichier peut
+    // être bien plus vieux que son arrivée
+    QDateTime arrival(const Entry &entry) const;
     void startPreviews();
     void clearPreviews();
     void storePreview(const QUrl &url, const QImage &image);
@@ -150,6 +161,6 @@ private:
     QTimer m_previewDelay;
     QSet<QUrl> m_pendingPreviews;
     QHash<QUrl, Preview> m_previewInFlight;
-    QCache<QUrl, Preview> m_previews{128};
+    QCache<QUrl, Preview> m_previews{96 * 1024}; // en Kio
     KIO::PreviewJob *m_previewJob = nullptr;
 };

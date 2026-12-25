@@ -11,6 +11,7 @@
 #include <QStandardPaths>
 
 #include <algorithm>
+#include <cmath>
 
 using namespace Qt::StringLiterals;
 
@@ -20,6 +21,14 @@ namespace {
 QString cleanPath(const QString &path)
 {
     return path.isEmpty() ? QString() : QDir::cleanPath(path);
+}
+
+// La mémoire de cette session ; vide si elle n'existe pas
+QByteArray sessionMemory()
+{
+    QFile file(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)
+               + QStringLiteral("/nashi/memory.json"));
+    return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
 }
 
 }
@@ -194,16 +203,66 @@ QList<int> PlaceLogic::visits(const QByteArray &memory, const QStringList &folde
 
 QVariantMap PlaceLogic::visitsOf(const QList<QUrl> &folders)
 {
-    QFile file(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)
-               + QStringLiteral("/nashi/memory.json"));
     QVariantMap result;
-    if (!file.open(QIODevice::ReadOnly))
+    const QByteArray memory = sessionMemory();
+    if (memory.isEmpty())
         return result;
     QStringList paths;
     for (const QUrl &folder : folders)
         paths.append(folder.toLocalFile());
-    const QList<int> counts = visits(file.readAll(), paths);
+    const QList<int> counts = visits(memory, paths);
     for (int i = 0; i < counts.size(); ++i)
         result.insert(folders.at(i).toString(), counts.at(i));
+    return result;
+}
+
+QStringList PlaceLogic::often(const QByteArray &memory, const QString &folder, const QDateTime &now)
+{
+    // Deux semaines plus tard, une visite compte moitié moins
+    constexpr double HalfLife = 14 * 24 * 3600;
+
+    struct Use {
+        int times = 0;
+        double weight = 0;
+    };
+    QHash<QString, Use> uses;
+    const QString clean = cleanPath(folder);
+    const QString inside = clean.endsWith(u'/') ? clean : clean + u'/';
+    const QJsonArray entries = QJsonDocument::fromJson(memory).object().value(QLatin1String("entries")).toArray();
+    for (const QJsonValue &value : entries) {
+        const QJsonObject entry = value.toObject();
+        const QString kind = entry.value(QLatin1String("kind")).toString();
+        const QString target = entry.value(QLatin1String("target")).toString();
+        if ((kind != u"folder" && kind != u"file") || !target.startsWith(inside) || target.size() == inside.size())
+            continue;
+        const QDateTime last = QDateTime::fromString(entry.value(QLatin1String("last")).toString(), Qt::ISODate);
+        if (!last.isValid())
+            continue;
+        const qsizetype end = target.indexOf(u'/', inside.size());
+        Use &use = uses[end < 0 ? target : target.left(end)];
+        ++use.times;
+        use.weight += std::exp2(-std::max<double>(0, last.secsTo(now)) / HalfLife);
+    }
+    QStringList result;
+    for (auto use = uses.cbegin(); use != uses.cend(); ++use) {
+        if (use->times >= 2)
+            result.append(use.key());
+    }
+    std::sort(result.begin(), result.end(), [&uses](const QString &a, const QString &b) {
+        const double first = uses.value(a).weight;
+        const double second = uses.value(b).weight;
+        return first != second ? first > second : a < b;
+    });
+    return result;
+}
+
+QList<QUrl> PlaceLogic::oftenIn(const QUrl &folder)
+{
+    QList<QUrl> result;
+    if (!folder.isLocalFile())
+        return result;
+    const QStringList paths = often(sessionMemory(), folder.toLocalFile(), QDateTime::currentDateTime());
+    for (const QString &path : paths)
+        result.append(QUrl::fromLocalFile(path));
     return result;
 }

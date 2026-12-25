@@ -11,6 +11,7 @@
 #include <QLocale>
 #include <QMap>
 #include <QMimeDatabase>
+#include <QSet>
 #include <QStandardPaths>
 #include <QPixmap>
 
@@ -502,7 +503,8 @@ void DirectoryModel::storePreview(const QUrl &url, const QImage &image)
     const int row = rowForUrl(url);
     if (requested == m_previewInFlight.cend() || (row >= 0 && !requested->matches(m_entries.at(row))))
         return;
-    m_previews.insert(url, new Preview{requested->bytes, requested->modified, image});
+    m_previews.insert(url, new Preview{requested->bytes, requested->modified, image},
+                      1 + image.sizeInBytes() / 1024);
     if (row >= 0)
         emit dataChanged(index(row, 0), index(row, 0), {FilePreview});
 }
@@ -549,41 +551,112 @@ QVariantList DirectoryModel::stars(int folders, int files) const
     return result;
 }
 
-QVariantList DirectoryModel::shelf(const QVariantMap &columns) const
+QDateTime DirectoryModel::arrival(const Entry &entry) const
+{
+    static const QString downloads = QStandardPaths::writableLocation(QStandardPaths::DownloadLocation);
+    if (!m_folder.isLocalFile() || QDir::cleanPath(m_folder.toLocalFile()) != downloads)
+        return entry.modified;
+    const QDateTime born = QFileInfo(entry.url.toLocalFile()).birthTime();
+    return born.isValid() && born > entry.modified ? born : entry.modified;
+}
+
+QVariantList DirectoryModel::shelf(const QVariantMap &columns, bool byTime, const QList<QUrl> &often) const
 {
     // Au-delà, une seule ligne de dossiers coûterait trop à dessiner
     constexpr int FlowingFolders = 60;
-
-    QMap<QString, QVariantList> bands;
-    for (const Entry &entry : m_entries)
-        bands[PlaceWords::band(entry.name, entry.directory)].append(entry.url);
+    // Un petit dossier se voit d'un coup d'œil : rien à y remonter
+    constexpr int SmallFolder = 8;
+    constexpr int MostOften = 6;
 
     QVariantList lines;
-    for (const QString &band : { QStringLiteral("folders"), QStringLiteral("pictures"),
-                                 QStringLiteral("documents"), QStringLiteral("rest") }) {
-        const QVariantList urls = bands.value(band);
-        const bool flowing = band == u"folders" && urls.size() <= FlowingFolders;
-        const qsizetype step = flowing ? FlowingFolders
-            : std::max(1, columns.value(band == u"folders" ? QStringLiteral("rest") : band, 1).toInt());
-        for (qsizetype from = 0; from < urls.size(); from += step) {
-            lines.append(QVariantMap { { QStringLiteral("band"), band }, { QStringLiteral("flowing"), flowing },
-                                       { QStringLiteral("first"), from == 0 },
-                                       { QStringLiteral("last"), from + step >= urls.size() },
-                                       { QStringLiteral("urls"), urls.sliced(from, std::min(step, urls.size() - from)) } });
+    // Des choses qui vont ensemble : par nature, sous un même titre s'il y en a un
+    const auto append = [&](const QString &title, const QList<const Entry *> &entries) {
+        QHash<QString, QVariantList> bands;
+        for (const Entry *entry : entries)
+            bands[PlaceWords::band(entry->name, entry->directory)].append(entry->url);
+        const qsizetype start = lines.size();
+        for (const QString &band : { QStringLiteral("folders"), QStringLiteral("pictures"),
+                                     QStringLiteral("documents"), QStringLiteral("rest") }) {
+            const QVariantList urls = bands.value(band);
+            const bool flowing = band == u"folders" && urls.size() <= FlowingFolders;
+            const qsizetype step = flowing ? FlowingFolders
+                : std::max(1, columns.value(band == u"folders" ? QStringLiteral("rest") : band, 1).toInt());
+            for (qsizetype from = 0; from < urls.size(); from += step) {
+                const bool last = from + step >= urls.size();
+                lines.append(QVariantMap { { QStringLiteral("band"), band }, { QStringLiteral("flowing"), flowing },
+                                           { QStringLiteral("title"), title },
+                                           { QStringLiteral("first"), title.isEmpty() ? from == 0 : lines.size() == start },
+                                           { QStringLiteral("last"), title.isEmpty() && last },
+                                           { QStringLiteral("urls"), urls.sliced(from, std::min(step, urls.size() - from)) } });
+            }
+        }
+        if (!title.isEmpty() && lines.size() > start) {
+            QVariantMap end = lines.last().toMap();
+            end.insert(QStringLiteral("last"), true);
+            lines.last() = end;
+        }
+    };
+
+    if (!byTime) {
+        QList<const Entry *> all;
+        for (const Entry &entry : m_entries)
+            all.append(&entry);
+        append({}, all);
+        return lines;
+    }
+
+    QSet<int> raised;
+    QList<const Entry *> group;
+    if (m_entries.size() > SmallFolder) {
+        for (const QUrl &url : often) {
+            const int row = rowForUrl(url);
+            if (row < 0 || raised.contains(row))
+                continue;
+            raised.insert(row);
+            group.append(&m_entries.at(row));
+            if (group.size() == MostOften)
+                break;
         }
     }
+    append(tr("souvent"), group);
+
+    QList<std::pair<QDateTime, const Entry *>> rest;
+    for (int row = 0; row < m_entries.size(); ++row) {
+        if (!raised.contains(row))
+            rest.append({ arrival(m_entries.at(row)), &m_entries.at(row) });
+    }
+    // À la même heure, l'ordre du dossier
+    std::stable_sort(rest.begin(), rest.end(), [](const auto &a, const auto &b) { return a.first > b.first; });
+
+    const QDateTime now = QDateTime::currentDateTime();
+    QString title;
+    group.clear();
+    for (const auto &[time, entry] : std::as_const(rest)) {
+        const QString moment = PlaceWords::moment(time, now);
+        if (moment != title) {
+            append(title, group);
+            group.clear();
+            title = moment;
+        }
+        group.append(entry);
+    }
+    append(title, group);
     return lines;
 }
 
 QVariantMap DirectoryModel::entryAt(int row) const
 {
     if (row < 0 || row >= m_entries.size())
-        return { { QStringLiteral("preview"), QImage() } };
+        return {};
     const Entry &entry = m_entries.at(row);
     return { { QStringLiteral("url"), entry.url }, { QStringLiteral("name"), entry.name },
              { QStringLiteral("isDirectory"), entry.directory }, { QStringLiteral("bytes"), entry.bytes },
-             { QStringLiteral("modified"), entry.modified },
-             { QStringLiteral("preview"), data(index(row, 0), FilePreview) } };
+             { QStringLiteral("modified"), entry.modified } };
+}
+
+QImage DirectoryModel::previewAt(int row) const
+{
+    return data(index(row, 0), FilePreview).value<QImage>();
 }
 
 QUrl DirectoryModel::urlAt(int row) const

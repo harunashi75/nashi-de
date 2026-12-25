@@ -42,6 +42,9 @@ Item {
             shelf.directory.requestPreview(url)
     }
 
+    // Le fichier a changé, ou sa vignette n'est plus gardée
+    onEntryChanged: ask()
+
     Component.onCompleted: {
         shelf.items.push(item)
         ask()
@@ -60,7 +63,6 @@ Item {
             if (item.row < from.row || item.row > to.row)
                 return
             item.stamp++
-            item.ask()
         }
     }
 

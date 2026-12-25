@@ -11,7 +11,11 @@ NMenu {
     // Dans un dossier (corbeille comprise), et un dossier où l'on peut écrire
     property bool inFolder: false
     property bool fileFolder: false
+    // En étalage, « par date » range par moments au lieu de trier
+    property bool shelved: false
+    property bool byTime: false
 
+    signal byTimeRequested(bool byTime)
     signal newThing(string kind)
     signal goRequested()
     signal serverRequested()
@@ -41,11 +45,16 @@ NMenu {
         onTriggered: FileActions.undo()
     }
     NMenuItem {
-        text: qsTr("Trier par date")
+        text: menu.shelved ? qsTr("Ranger par date") : qsTr("Trier par date")
         enabled: menu.inFolder
         checkable: true
-        checked: menu.listing.sortColumn === DirectoryModel.Modified
-        onTriggered: menu.listing.sortBy(checked ? DirectoryModel.Modified : DirectoryModel.Name, checked)
+        checked: menu.shelved ? menu.byTime : menu.listing.sortColumn === DirectoryModel.Modified
+        onTriggered: {
+            if (menu.shelved)
+                menu.byTimeRequested(checked)
+            else
+                menu.listing.sortBy(checked ? DirectoryModel.Modified : DirectoryModel.Name, checked)
+        }
     }
     NMenuItem {
         text: qsTr("Montrer les fichiers cachés")

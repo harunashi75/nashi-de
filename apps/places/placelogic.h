@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QDateTime>
 #include <QList>
 #include <QObject>
 #include <QUrl>
@@ -54,6 +55,12 @@ public:
     static QList<int> visits(const QByteArray &memory, const QStringList &folders);
     // La même chose avec la mémoire de cette session, par adresse
     Q_INVOKABLE static QVariantMap visitsOf(const QList<QUrl> &folders);
+
+    // Ce qu'on ouvre souvent juste dans `folder` (les fichiers, et les dossiers
+    // où l'on va, même plus loin dedans) : au moins deux fois, et ce qui sert
+    // ces jours-ci avant ce qui servait il y a deux mois
+    static QStringList often(const QByteArray &memory, const QString &folder, const QDateTime &now);
+    Q_INVOKABLE static QList<QUrl> oftenIn(const QUrl &folder);
 
     // Des rangées choisies, après l'arrivée (`count` > 0) ou le départ
     // (`count` < 0) de rangées à partir de `first` ; celles parties n'y sont plus

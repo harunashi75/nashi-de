@@ -28,6 +28,9 @@ public:
     // « à l'instant », « 20 min », « 4 h », « hier », « lundi », « octobre »,
     // « 2024 » : relatif à `now` (maintenant si invalide)
     Q_INVOKABLE static QString when(const QDateTime &time, const QDateTime &now = {});
+    // Le moment où ranger une chose : « aujourd'hui », « hier », « cette
+    // semaine », « ce mois-ci », « octobre », « 2024 »
+    static QString moment(const QDateTime &time, const QDateTime &now);
     // Entrées visibles d'un dossier local ; -1 si on ne peut pas les compter
     Q_INVOKABLE static int count(const QUrl &folder);
     Q_INVOKABLE static QString things(int count);

@@ -119,6 +119,8 @@ add_test(NAME placelogic COMMAND tst_placelogic)
 add_executable(tst_directorymodel tst_directorymodel.cpp
     ${PROJECT_SOURCE_DIR}/apps/places/directorymodel.cpp
     ${PROJECT_SOURCE_DIR}/apps/places/directorymodel.h
+    ${PROJECT_SOURCE_DIR}/apps/places/filethumbnail.cpp
+    ${PROJECT_SOURCE_DIR}/apps/places/filethumbnail.h
     ${PROJECT_SOURCE_DIR}/apps/places/placewords.cpp
     ${PROJECT_SOURCE_DIR}/apps/places/placewords.h)
 target_include_directories(tst_directorymodel PRIVATE

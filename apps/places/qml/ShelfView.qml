@@ -7,7 +7,8 @@ import NashiPlaces
 
 // Un dossier en étalage : les dossiers sont des mots, plus grands quand on y
 // va souvent ; les images et les documents montrent leur visage ; le reste
-// tient en lignes. Prend toute la fenêtre, pour nommer chaque nature en marge.
+// tient en lignes. Ce qui sert souvent vient d'abord, puis tout, du plus récent
+// au plus ancien (ou par nature). Prend toute la fenêtre, pour le dire en marge.
 NList {
     id: view
 
@@ -16,6 +17,8 @@ NList {
     required property var host
     required property ArchiveJobs jobs
     property bool shown: false
+    // Rangé par moments, ce qui sert souvent en tête ; sinon par nature
+    property bool byTime: true
 
     readonly property real page: host.pageWidth
     readonly property real side: (width - page) / 2
@@ -25,6 +28,8 @@ NList {
     property var items: []
     property int moved: 0
     property bool fresh: false
+    // Les lignes telles qu'elles sont dessinées
+    property string drawn: ""
     // adresse → visites, et la plus grande
     property var visits: ({})
     property int mostVisits: 0
@@ -68,11 +73,16 @@ NList {
         // Refaire les lignes effacerait le nom qu'on est en train d'écrire
         if (shown && host.renamingUrl !== "" && !fresh)
             return
-        const lines = shown ? directory.shelf(columns) : []
+        const often = shown && byTime ? PlaceLogic.oftenIn(directory.folder) : []
+        const lines = shown ? directory.shelf(columns, byTime, often) : []
         const folders = urlsOf(lines.filter(line => line.band === "folders"))
         visits = folders.length > 0 ? PlaceLogic.visitsOf(folders) : {}
         mostVisits = Object.values(visits).reduce((most, n) => Math.max(most, n), 0)
-        rows = lines
+        // Un fichier qui change sans changer de place ne redessine rien
+        const layout = lines.map(line => [line.title, line.band, ...line.urls].join("\n")).join("\n\n")
+        if (layout !== drawn)
+            rows = lines
+        drawn = layout
         if (fresh)
             toTop()
         fresh = false
@@ -80,6 +90,7 @@ NList {
 
     onShownChanged: restart()
     onColumnsChanged: changed()
+    onByTimeChanged: restart()
 
     Connections {
         target: view.directory
@@ -88,6 +99,11 @@ NList {
         function onModelReset() { view.changed() }
         function onRowsInserted() { view.changed() }
         function onRowsRemoved() { view.changed() }
+        // Un fichier modifié change de moment ; une vignette ne change rien
+        function onDataChanged(from, to, roles) {
+            if (view.byTime && roles.length === 0)
+                view.changed()
+        }
     }
     Connections {
         target: view.host
@@ -103,6 +119,7 @@ NList {
     // Le dernier argument ne sert qu'à refaire le calcul quand il change
     function rowFor(url, moved) { return directory.rowForUrl(url) }
     function entryFor(row, stamp, moved) { return directory.entryAt(row) }
+    function previewFor(row, stamp, moved) { return directory.previewAt(row) }
     function orderOf(lines, moved) {
         return urlsOf(lines).map(url => directory.rowForUrl(url)).filter(row => row >= 0)
     }
@@ -203,7 +220,7 @@ NList {
             NMarginNote {
                 id: note
                 y: aside ? (line.band === "folders" ? 8 : line.band === "rest" ? 12 : 0) : 0
-                text: line.modelData.first ? view.title(line.band) : ""
+                text: line.modelData.first ? line.modelData.title || view.title(line.band) : ""
             }
 
             Flow {
@@ -357,11 +374,7 @@ NList {
 
                 anchors.fill: parent
                 radius: face.paper ? 3 : Theme.radiusSmall
-                // Rien n'est encore connu à la naissance
-                Binding on image {
-                    when: face.of.entry?.preview !== undefined
-                    value: face.of.entry?.preview
-                }
+                image: view.previewFor(face.of.row, face.of.stamp, view.moved)
                 // Une page blanche éblouit la nuit
                 opacity: face.paper && Theme.darkMode && !face.of.hovered && !face.of.selected ? 0.82 : 1
                 Behavior on opacity { NumberAnimation { duration: Theme.motionFast } }

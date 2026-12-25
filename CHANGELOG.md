@@ -6,6 +6,13 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Folders follow time.** In Places, a folder opens on what you use most in it, then
+  shows everything else from newest to oldest: today, yesterday, this week, this
+  month, then by month and by year. "Often" is read from Nashi's memory (nothing new
+  is recorded) and only appears in folders of more than 8 things. In Downloads, a file
+  counts from the day it arrived. "by kind" goes back to folders, images and
+  documents, and Places remembers it.
+- **Fixed: image previews vanished** in a large folder after scrolling down and back up.
 - **Each content has its own shape, instead of rows everywhere.**
   - **Notes** are sheets laid on the page: large today, smaller this week, packed
     together after that, with the time written in the margin. Arrows move between

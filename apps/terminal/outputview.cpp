@@ -632,6 +632,8 @@ void OutputView::reflowHistory(int columns)
             size_t start = 0;
             do {
                 const size_t end = std::min(start + width, cells.size());
+                // Vide : start et end valent 0
+                // cppcheck-suppress containerOutOfBounds
                 lines.push_back({{cells.begin() + start, cells.begin() + end}, end < cells.size() || continued});
                 start = end;
             } while (start < cells.size());

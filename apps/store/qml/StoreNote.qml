@@ -6,7 +6,7 @@ import NashiKit
 Item {
     id: spot
 
-    property alias text: note.text
+    property string text
     // L'espace au-dessus
     property real above: 34
     // À la hauteur de la première ligne d'à côté
@@ -17,6 +17,7 @@ Item {
 
     NMarginNote {
         id: note
+        text: spot.text
         y: spot.above + (aside ? spot.drop : 0)
     }
 }

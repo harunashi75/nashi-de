@@ -10,6 +10,9 @@ What changed in each version of Nashi OS. The version number is set in
   middle, with its title; all the others are live tiles in a column on the right. Tab or
   the arrows move, letting go of Alt opens, and a click on a tile opens it. With many
   windows the tiles get smaller, then the column scrolls.
+- **The active window has a thin outline in your accent colour** as soon as two windows
+  or more are visible, Nashi's and the others alike. A window on its own, maximized or
+  full screen has none.
 
 ## 0.4.0 — 2026-12-25
 

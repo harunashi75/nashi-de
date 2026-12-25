@@ -141,7 +141,8 @@ them when asked. `spatiallogic` decides the layout without talking to KWin;
 `spatialcontroller` connects it to the bridge. `kwin/effects/nashi-morph` is
 the surface transition, loaded only with Spatial. `kwin/effects/nashi-corners`
 is a C++ effect that gives third-party windows without a title bar Nashi's
-rounded corners (KWin's own `Window::setBorderRadius` does the clipping); it is
+rounded corners (KWin's own `Window::setBorderRadius` does the clipping) and
+outlines the active window in the accent when several are visible; it is
 built against the installed KWin and must be rebuilt when KWin changes.
 
 Hibernation (phase 4) lives in `src/core/activities.cpp`, next to what an

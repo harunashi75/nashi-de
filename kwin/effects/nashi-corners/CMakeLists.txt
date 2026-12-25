@@ -3,6 +3,8 @@
 # jour de KWin, il faut le recompiler (comme tout effet C++ hors de KWin).
 add_library(nashi-corners MODULE corners.h corners.cpp main.cpp)
 set_target_properties(nashi-corners PROPERTIES PREFIX "")
+# Les accents de Nashi (accents.h), sans se lier au kit
+target_include_directories(nashi-corners PRIVATE "${PROJECT_SOURCE_DIR}/kit")
 target_link_libraries(nashi-corners PRIVATE KWin::kwin Qt6::Core Qt6::Gui)
 # KWin les cherche dans kwin/effects/plugins des dossiers de plugins de Qt ;
 # sous /usr/local, la session ajoute le sien à QT_PLUGIN_PATH

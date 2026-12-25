@@ -40,10 +40,12 @@ la version du jour, pas les anciennes.
 ### 1. L'effet C++ `nashi-corners`
 
 [kwin/effects/nashi-corners/](../kwin/effects/nashi-corners/) arrondit les
-coins des applications tierces sans décoration.
+coins des applications tierces sans décoration, et entoure la fenêtre active
+à l'accent.
 
 - **Ce qu'il utilise** : les en-têtes internes de KWin (`effect/effect.h`,
-  `effect/effectwindow.h`, `window.h`, `scene/borderradius.h`), dont
+  `effect/effectwindow.h`, `window.h`, `scene/borderradius.h`,
+  `scene/outlinedborderitem.h`, `scene/windowitem.h`), dont
   `Window::setBorderRadius()`, `Window::borderRadiusChanged` et
   `EffectWindow::window()`. KWin le dit lui-même dans `effect.h` : *« This
   API is not providing binary compatibility and thus the effect plugin must
@@ -51,7 +53,8 @@ coins des applications tierces sans décoration.
 - **Ce qui casse** :
   - à **chaque** version de KWin, même une corrective : l'identifiant du
     plugin contient la version exacte. Compilé pour une autre version, l'effet
-    n'est pas chargé. Les coins redeviennent carrés, sans aucune erreur visible.
+    n'est pas chargé. Les coins redeviennent carrés et le contour
+    disparaît, sans aucune erreur visible.
   - de temps en temps, la **compilation** : une classe renommée, ou
     `setBorderRadius` remplacé (c'est une API récente, faite pour les
     décorations).
@@ -60,7 +63,7 @@ coins des applications tierces sans décoration.
   (à valider au premier tour réel, R19 dans [ROADMAP.md](../ROADMAP.md)). CMake saute l'effet si les
   en-têtes de KWin manquent.
 - **Repli** : aucun. Les fenêtres restent utilisables, seuls les coins
-  changent.
+  et le contour changent.
 
 ### 2. La fermeture des fenêtres à la déconnexion
 

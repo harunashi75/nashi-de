@@ -64,6 +64,11 @@ private slots:
         QTRY_COMPARE(shell.background(), QStringLiteral("image"));
         QTRY_COMPARE(shell.skyEffects(), QStringLiteral("faint"));
 
+        settingsApp.setTemperatureUnit(QStringLiteral("fahrenheit"));
+        QTRY_COMPARE(shell.temperatureUnit(), QStringLiteral("fahrenheit"));
+        settingsApp.setTemperatureUnit(QStringLiteral("kelvin"));
+        QCOMPARE(settingsApp.temperatureUnit(), QStringLiteral("fahrenheit"));
+
         QSignalSpy moved(&shell, &ThemeManager::placeChanged);
         settingsApp.setPlace(QStringLiteral("Paris"), 48.85, 2.35);
         QTRY_COMPARE(shell.city(), QStringLiteral("Paris"));

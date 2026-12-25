@@ -27,7 +27,10 @@ public:
 
     bool known() const { return !m_kind.isEmpty(); }
     QString kind() const { return m_kind; }
-    int temperature() const { return m_temperature; }
+    int temperature() const;
+
+    // La température se dit en Fahrenheit ; convertie ici, sans redemander
+    void setFahrenheit(bool fahrenheit);
 
     // Une autre ville, ou aucune
     void setPlace(bool placed, double latitude, double longitude);
@@ -36,7 +39,7 @@ public:
 
     void setFetch(Fetch fetch) { m_fetch = std::move(fetch); }
 
-    static QUrl forecastUrl(double latitude, double longitude, bool fahrenheit);
+    static QUrl forecastUrl(double latitude, double longitude);
     // Code météo de l'OMM (WMO 4677), tel que le donne Open-Meteo
     static QString kindOf(int code);
 
@@ -59,5 +62,6 @@ private:
     QDateTime m_next;
     QDateTime m_heard;
     QString m_kind;
-    int m_temperature = 0;
+    double m_celsius = 0;
+    bool m_fahrenheit = false;
 };

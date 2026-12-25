@@ -43,6 +43,8 @@ class ThemeManager : public QObject
     Q_PROPERTY(QString wallpaper READ wallpaper WRITE setWallpaper NOTIFY wallpaperChanged)
     Q_PROPERTY(QUrl wallpaperUrl READ wallpaperUrl NOTIFY wallpaperChanged)
     // Pluie, neige, nuages : « discreet », « faint » ou « none » (couleurs seules)
+    // « celsius » ou « fahrenheit » ; sans choix, celle du pays de la langue
+    Q_PROPERTY(QString temperatureUnit READ temperatureUnit WRITE setTemperatureUnit NOTIFY temperatureUnitChanged)
     Q_PROPERTY(QString skyEffects READ skyEffects WRITE setSkyEffects NOTIFY skyEffectsChanged)
 
     // La ville choisie : le soleil du mode auto et du ciel, et la météo.
@@ -106,6 +108,8 @@ public:
     void setBackground(const QString &background);
     QString skyEffects() const { return m_skyEffects; }
     void setSkyEffects(const QString &effects);
+    QString temperatureUnit() const { return m_temperatureUnit; }
+    void setTemperatureUnit(const QString &unit);
 
     QString city() const { return m_city; }
     double latitude() const { return m_latitude; }
@@ -177,6 +181,7 @@ signals:
     void wallpaperChanged();
     void backgroundChanged();
     void skyEffectsChanged();
+    void temperatureUnitChanged();
     void placeChanged();
     void sunChanged();
     void calmInterfaceChanged();
@@ -204,6 +209,7 @@ private:
     QString m_wallpaper;
     QString m_background = QStringLiteral("sky");
     QString m_skyEffects = QStringLiteral("discreet");
+    QString m_temperatureUnit = QStringLiteral("celsius");
     QString m_city;
     double m_latitude = 0;
     double m_longitude = 0;

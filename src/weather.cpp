@@ -2,7 +2,6 @@
 
 #include <QJsonDocument>
 #include <QJsonObject>
-#include <QLocale>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
@@ -13,7 +12,8 @@
 using namespace Qt::StringLiterals;
 
 namespace {
-constexpr int RefreshSeconds = 30 * 60;
+// Le service change ses chiffres tous les quarts d'heure
+constexpr int RefreshSeconds = 15 * 60;
 // Pas de réseau, ou pas encore au démarrage
 constexpr int RetrySeconds = 2 * 60;
 // Au-delà, mieux vaut ne rien dire
@@ -30,9 +30,14 @@ Weather::Weather(QObject *parent)
         }
         QNetworkRequest request(url);
         request.setHeader(QNetworkRequest::UserAgentHeader, u"nashi-desktop"_s);
+        request.setAttribute(QNetworkRequest::CacheLoadControlAttribute, QNetworkRequest::AlwaysNetwork);
         QNetworkReply *reply = m_network->get(request);
-        connect(reply, &QNetworkReply::finished, this, [reply, done = std::move(done)] {
+        connect(reply, &QNetworkReply::finished, this, [this, reply, done = std::move(done)] {
             reply->deleteLater();
+            // Après une veille ou un changement de réseau, une connexion gardée
+            // peut être morte : la prochaine demande en ouvre une neuve
+            if (reply->error() != QNetworkReply::NoError)
+                m_network->clearConnectionCache();
             done(reply->error() == QNetworkReply::NoError, reply->readAll());
         });
     };
@@ -73,8 +78,7 @@ void Weather::check(const QDateTime &now)
 void Weather::ask(const QDateTime &now)
 {
     m_next = now.addSecs(RetrySeconds);
-    const bool fahrenheit = QLocale().measurementSystem() == QLocale::ImperialUSSystem;
-    m_fetch(forecastUrl(m_latitude, m_longitude, fahrenheit),
+    m_fetch(forecastUrl(m_latitude, m_longitude),
         [this, now, question = m_question](bool ok, const QByteArray &data) {
             if (question == m_question)
                 read(ok, data, now);
@@ -90,11 +94,24 @@ void Weather::read(bool ok, const QByteArray &data, const QDateTime &asked)
     m_heard = asked;
     m_next = asked.addSecs(RefreshSeconds);
     const QString kind = kindOf(code.toInt());
-    const int degrees = int(std::lround(temperature.toDouble()));
-    if (kind == m_kind && degrees == m_temperature)
+    const double celsius = temperature.toDouble();
+    if (kind == m_kind && celsius == m_celsius)
         return;
     m_kind = kind;
-    m_temperature = degrees;
+    m_celsius = celsius;
+    emit changed();
+}
+
+int Weather::temperature() const
+{
+    return int(std::lround(m_fahrenheit ? m_celsius * 9 / 5 + 32 : m_celsius));
+}
+
+void Weather::setFahrenheit(bool fahrenheit)
+{
+    if (m_fahrenheit == fahrenheit)
+        return;
+    m_fahrenheit = fahrenheit;
     emit changed();
 }
 
@@ -106,17 +123,15 @@ void Weather::forget()
     emit changed();
 }
 
-QUrl Weather::forecastUrl(double latitude, double longitude, bool fahrenheit)
+QUrl Weather::forecastUrl(double latitude, double longitude)
 {
     // Un chiffre après la virgule, une dizaine de kilomètres : assez pour le
     // temps qu'il fait, et le service n'en sait pas plus
-    QUrlQuery query {
+    const QUrlQuery query {
         { u"latitude"_s, QString::number(latitude, 'f', 1) },
         { u"longitude"_s, QString::number(longitude, 'f', 1) },
         { u"current"_s, u"temperature_2m,weather_code"_s },
     };
-    if (fahrenheit)
-        query.addQueryItem(u"temperature_unit"_s, u"fahrenheit"_s);
     QUrl url(u"https://api.open-meteo.com/v1/forecast"_s);
     url.setQuery(query);
     return url;

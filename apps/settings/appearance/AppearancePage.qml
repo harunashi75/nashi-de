@@ -98,6 +98,21 @@ ColumnLayout {
 
     CityChooser { Layout.fillWidth: true }
 
+    SettingRow {
+        visible: ThemeManager.city !== ""
+        title: qsTr("Température")
+
+        SettingCombo {
+            Accessible.name: qsTr("Unité de la température")
+            model: [
+                { id: "celsius", label: qsTr("Celsius (°C)") },
+                { id: "fahrenheit", label: qsTr("Fahrenheit (°F)") }
+            ]
+            selectedId: ThemeManager.temperatureUnit
+            onChosen: id => ThemeManager.temperatureUnit = id
+        }
+    }
+
     // ============================================================
     // Hors maquette : apps KDE
     // ============================================================

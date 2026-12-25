@@ -32,7 +32,7 @@ private slots:
 
     void onlyARoundedPlaceLeaves()
     {
-        const QUrl url = Weather::forecastUrl(48.85341, 2.3488, false);
+        const QUrl url = Weather::forecastUrl(48.85341, 2.3488);
         QCOMPARE(url.scheme(), u"https"_s);
         QCOMPARE(QUrlQuery(url).queryItemValue(u"latitude"_s), u"48.9"_s);
         QCOMPARE(QUrlQuery(url).queryItemValue(u"longitude"_s), u"2.3"_s);
@@ -57,16 +57,29 @@ private slots:
         QCOMPARE(asked, 1);
         QCOMPARE(weather.kind(), u"snow"_s);
         QCOMPARE(weather.temperature(), -4);
+        // L'autre unité se dit tout de suite, sans redemander
+        QSignalSpy changed(&weather, &Weather::changed);
+        weather.setFahrenheit(true);
+        QCOMPARE(weather.temperature(), 26);
+        QCOMPARE(changed.count(), 1);
+        QCOMPARE(asked, 1);
+        weather.setFahrenheit(false);
 
         weather.check(now.addSecs(600));
         QCOMPARE(asked, 1);
+        // Le quart d'heure passé, le temps a changé
+        data = answer(7, 61);
+        weather.check(now.addSecs(1000));
+        QCOMPARE(asked, 2);
+        QCOMPARE(weather.temperature(), 7);
+        QCOMPARE(weather.kind(), u"rain"_s);
         // Plus de réponse : on redemande, on garde un moment, puis on se tait
         ok = false;
-        weather.check(now.addSecs(1900));
-        QCOMPARE(asked, 2);
+        weather.check(now.addSecs(2000));
+        QCOMPARE(asked, 3);
         QVERIFY(weather.known());
-        weather.check(now.addSecs(1930));
-        QCOMPARE(asked, 2);
+        weather.check(now.addSecs(2030));
+        QCOMPARE(asked, 3);
         weather.check(now.addSecs(4 * 3600));
         QVERIFY(!weather.known());
 

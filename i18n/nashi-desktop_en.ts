@@ -3601,12 +3601,12 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/main.cpp" line="360"/>
+        <location filename="../src/main.cpp" line="365"/>
         <source>Action de session interrompue</source>
         <translation>Session action interrupted</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="384"/>
+        <location filename="../src/main.cpp" line="389"/>
         <source>Rappel</source>
         <translation>Reminder</translation>
     </message>
@@ -5771,8 +5771,8 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../src/main.cpp" line="270"/>
-        <location filename="../src/main.cpp" line="271"/>
+        <location filename="../src/main.cpp" line="275"/>
+        <location filename="../src/main.cpp" line="276"/>
         <source>Lieux</source>
         <translation>Places</translation>
     </message>

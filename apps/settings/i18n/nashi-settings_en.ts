@@ -802,17 +802,37 @@
         <translation>Weather</translation>
     </message>
     <message>
+        <location filename="../appearance/AppearancePage.qml" line="103"/>
+        <source>Température</source>
+        <translation>Temperature</translation>
+    </message>
+    <message>
         <location filename="../appearance/AppearancePage.qml" line="106"/>
+        <source>Unité de la température</source>
+        <translation>Temperature unit</translation>
+    </message>
+    <message>
+        <location filename="../appearance/AppearancePage.qml" line="108"/>
+        <source>Celsius (°C)</source>
+        <translation>Celsius (°C)</translation>
+    </message>
+    <message>
+        <location filename="../appearance/AppearancePage.qml" line="109"/>
+        <source>Fahrenheit (°F)</source>
+        <translation>Fahrenheit (°F)</translation>
+    </message>
+    <message>
+        <location filename="../appearance/AppearancePage.qml" line="121"/>
         <source>Couleurs Nashi dans les apps KDE</source>
         <translation>Nashi colors in KDE apps</translation>
     </message>
     <message>
-        <location filename="../appearance/AppearancePage.qml" line="107"/>
+        <location filename="../appearance/AppearancePage.qml" line="122"/>
         <source>Dolphin, Konsole, Kate… prennent le schéma NashiLight ou NashiDark à chaque changement de thème ; ce bouton le réapplique.</source>
         <translation>Dolphin, Konsole, Kate… switch to the NashiLight or NashiDark scheme whenever the theme changes; this button applies it again.</translation>
     </message>
     <message>
-        <location filename="../appearance/AppearancePage.qml" line="110"/>
+        <location filename="../appearance/AppearancePage.qml" line="125"/>
         <source>réapplique</source>
         <translation>reapply</translation>
     </message>

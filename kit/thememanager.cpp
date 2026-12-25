@@ -12,6 +12,7 @@
 #include <QDir>
 #include <QFileInfo>
 #include <QGuiApplication>
+#include <QLocale>
 #include <QSettings>
 #include <QStandardPaths>
 #include <QTime>
@@ -46,6 +47,15 @@ const QStringList backgrounds {
 const QStringList skyEffectLevels {
     QStringLiteral("discreet"), QStringLiteral("faint"), QStringLiteral("none")
 };
+
+// Le choix, ou l'unité du pays de la langue
+QString knownTemperatureUnit(const QString &value)
+{
+    const QString fahrenheit = QStringLiteral("fahrenheit"), celsius = QStringLiteral("celsius");
+    if (value == fahrenheit || value == celsius)
+        return value;
+    return QLocale().measurementSystem() == QLocale::ImperialUSSystem ? fahrenheit : celsius;
+}
 
 // Valeur lue dans le fichier, ou la première (par défaut) si inconnue
 QString knownValue(const QString &value, const QStringList &known)
@@ -229,6 +239,15 @@ void ThemeManager::setSkyEffects(const QString &effects)
     m_skyEffects = effects;
     writePreference(QStringLiteral("appearance/skyEffects"), effects);
     emit skyEffectsChanged();
+}
+
+void ThemeManager::setTemperatureUnit(const QString &unit)
+{
+    if (m_temperatureUnit == unit || knownTemperatureUnit(unit) != unit)
+        return;
+    m_temperatureUnit = unit;
+    writePreference(QStringLiteral("appearance/temperatureUnit"), unit);
+    emit temperatureUnitChanged();
 }
 
 void ThemeManager::setPlace(const QString &city, double latitude, double longitude)
@@ -515,6 +534,7 @@ void ThemeManager::reloadFromDisk()
     const QString oldWallpaper = m_wallpaper;
     const QString oldBackground = m_background;
     const QString oldSkyEffects = m_skyEffects;
+    const QString oldTemperatureUnit = m_temperatureUnit;
     const QString oldCity = m_city;
     const double oldLatitude = m_latitude;
     const double oldLongitude = m_longitude;
@@ -542,6 +562,8 @@ void ThemeManager::reloadFromDisk()
         emit backgroundChanged();
     if (m_skyEffects != oldSkyEffects)
         emit skyEffectsChanged();
+    if (m_temperatureUnit != oldTemperatureUnit)
+        emit temperatureUnitChanged();
     const bool moved = m_city != oldCity || m_latitude != oldLatitude || m_longitude != oldLongitude;
     if (moved)
         emit placeChanged();
@@ -624,6 +646,7 @@ void ThemeManager::loadSettings()
     m_wallpaper = knownWallpaper(settings.value(QStringLiteral("appearance/wallpaper")).toString());
     m_background = knownValue(settings.value(QStringLiteral("appearance/background")).toString(), backgrounds);
     m_skyEffects = knownValue(settings.value(QStringLiteral("appearance/skyEffects")).toString(), skyEffectLevels);
+    m_temperatureUnit = knownTemperatureUnit(settings.value(QStringLiteral("appearance/temperatureUnit")).toString());
     m_city = settings.value(QStringLiteral("place/city")).toString();
     m_latitude = settings.value(QStringLiteral("place/latitude")).toDouble();
     m_longitude = settings.value(QStringLiteral("place/longitude")).toDouble();

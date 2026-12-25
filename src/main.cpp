@@ -173,6 +173,11 @@ int main(int argc, char *argv[])
     };
     QObject::connect(&preferences, &ThemeManager::placeChanged, &weather, placeWeather);
     placeWeather();
+    const auto weatherUnit = [&weather, &preferences] {
+        weather.setFahrenheit(preferences.temperatureUnit() == QLatin1String("fahrenheit"));
+    };
+    QObject::connect(&preferences, &ThemeManager::temperatureUnitChanged, &weather, weatherUnit);
+    weatherUnit();
 
     // Nashi Core : les demandes de la barre « Demande » et d'Airi y passent,
     // et org.nashi.Core les offre aux autres composants

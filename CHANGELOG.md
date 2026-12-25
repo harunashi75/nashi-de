@@ -18,6 +18,9 @@ What changed in each version of Nashi OS. The version number is set in
   low battery stay there as long as they last, and what Airi notices (a USB key, a headset,
   a finished download) is now written there for a moment instead of above the line. A
   window that reaches a corner hides it, except for alerts.
+- **Weather**: choose Celsius or Fahrenheit in Settings › Appearance. It is asked for
+  every quarter of an hour instead of every half hour, and starts from a new connection
+  after a failure.
 
 ## 0.4.0 — 2026-12-25
 

@@ -135,8 +135,7 @@ Window {
             }
 
             Part {
-                text: Qt.formatTime(edge.now, Qt.locale().timeFormat(Locale.ShortFormat).toLowerCase().indexOf("a") >= 0
-                    ? "h:mm" : "HH:mm")
+                text: Calme.time(edge.now)
                 color: Calme.ink
             }
             // L'activité en cours : la toucher montre les activités (et « ranger »)

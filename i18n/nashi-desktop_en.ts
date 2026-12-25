@@ -471,82 +471,82 @@
 <context>
     <name>Companion</name>
     <message>
-        <location filename="../ui/Companion.qml" line="35"/>
+        <location filename="../ui/Companion.qml" line="55"/>
         <source>Encore debout, %1 ?</source>
         <translation>Still up, %1?</translation>
     </message>
     <message>
-        <location filename="../ui/Companion.qml" line="35"/>
+        <location filename="../ui/Companion.qml" line="55"/>
         <source>Bonjour, %1 !</source>
         <translation>Hello, %1!</translation>
     </message>
     <message>
-        <location filename="../ui/Companion.qml" line="36"/>
+        <location filename="../ui/Companion.qml" line="56"/>
         <source>Coucou, %1 !</source>
         <translation>Hi, %1!</translation>
     </message>
     <message>
-        <location filename="../ui/Companion.qml" line="36"/>
+        <location filename="../ui/Companion.qml" line="56"/>
         <source>Bonsoir, %1.</source>
         <translation>Good evening, %1.</translation>
     </message>
     <message>
-        <location filename="../ui/Companion.qml" line="62"/>
+        <location filename="../ui/Companion.qml" line="82"/>
         <source>Il se fait tard. Pense à dormir un peu.</source>
         <translation>It’s getting late. Think about getting some sleep.</translation>
     </message>
     <message>
-        <location filename="../ui/Companion.qml" line="66"/>
+        <location filename="../ui/Companion.qml" line="86"/>
         <source>Et si on soufflait deux minutes ?</source>
         <translation>How about a two-minute break?</translation>
     </message>
     <message>
-        <location filename="../ui/Companion.qml" line="83"/>
+        <location filename="../ui/Companion.qml" line="103"/>
         <source>%1 est connecté.</source>
         <translation>%1 is connected.</translation>
     </message>
     <message>
-        <location filename="../ui/Companion.qml" line="87"/>
+        <location filename="../ui/Companion.qml" line="107"/>
         <source>%1 s’est déconnecté.</source>
         <translation>%1 disconnected.</translation>
     </message>
     <message>
-        <location filename="../ui/Companion.qml" line="107"/>
+        <location filename="../ui/Companion.qml" line="127"/>
         <source>%1 est branché.</source>
         <translation>%1 is plugged in.</translation>
     </message>
     <message>
-        <location filename="../ui/Companion.qml" line="111"/>
+        <location filename="../ui/Companion.qml" line="131"/>
         <source>%1 a été retiré.</source>
         <translation>%1 was removed.</translation>
     </message>
     <message>
-        <location filename="../ui/Companion.qml" line="125"/>
-        <source>Branché. Batterie à %1 %.</source>
-        <translation>Plugged in. Battery at %1%.</translation>
+        <location filename="../ui/Companion.qml" line="143"/>
+        <source>sur batterie</source>
+        <translation>on battery</translation>
     </message>
     <message>
-        <location filename="../ui/Companion.qml" line="127"/>
+        <location filename="../ui/Companion.qml" line="145"/>
+        <source>branché</source>
+        <translation>plugged in</translation>
+    </message>
+    <message>
+        <location filename="../ui/Companion.qml" line="158"/>
+        <source>de retour en ligne</source>
+        <translation>back online</translation>
+    </message>
+    <message>
+        <location filename="../ui/Companion.qml" line="143"/>
         <source>Sur batterie. Il reste %1 %.</source>
         <translation>On battery. %1% left.</translation>
     </message>
     <message>
-        <location filename="../ui/Companion.qml" line="133"/>
-        <source>Il ne reste que %1 % de batterie. Tu me branches ?</source>
-        <translation>Only %1% battery left. Can you plug me in?</translation>
-    </message>
-    <message>
-        <location filename="../ui/Companion.qml" line="146"/>
+        <location filename="../ui/Companion.qml" line="158"/>
         <source>Le réseau est revenu.</source>
         <translation>The network is back.</translation>
     </message>
     <message>
-        <location filename="../ui/Companion.qml" line="156"/>
-        <source>Je ne vois plus le réseau.</source>
-        <translation>I can’t see the network any more.</translation>
-    </message>
-    <message>
-        <location filename="../ui/Companion.qml" line="164"/>
+        <location filename="../ui/Companion.qml" line="173"/>
         <source>« %1 » est téléchargé.</source>
         <translation>“%1” has downloaded.</translation>
     </message>
@@ -2071,6 +2071,29 @@
     </message>
 </context>
 <context>
+    <name>CornerNotes</name>
+    <message>
+        <location filename="../ui/CornerNotes.qml" line="88"/>
+        <source>hors ligne</source>
+        <translation>offline</translation>
+    </message>
+    <message>
+        <location filename="../ui/CornerNotes.qml" line="95"/>
+        <source>batterie faible, pense à brancher</source>
+        <translation>battery low, time to plug in</translation>
+    </message>
+    <message>
+        <location filename="../ui/CornerNotes.qml" line="101"/>
+        <source>mémoire en pause</source>
+        <translation>memory paused</translation>
+    </message>
+    <message>
+        <location filename="../ui/CornerNotes.qml" line="126"/>
+        <source>%1 %</source>
+        <translation>%1%</translation>
+    </message>
+</context>
+<context>
     <name>DesktopCapabilities</name>
     <message>
         <location filename="../src/desktopcapabilities.cpp" line="117"/>
@@ -2622,12 +2645,12 @@
         <translation>memory paused</translation>
     </message>
     <message>
-        <location filename="../ui/EdgeWindow.qml" line="149"/>
+        <location filename="../ui/EdgeWindow.qml" line="148"/>
         <source>activités</source>
         <translation>activities</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/EdgeWindow.qml" line="155"/>
+        <location filename="../ui/EdgeWindow.qml" line="154"/>
         <source>%n notification(s)</source>
         <translation>
             <numerusform>%n notification</numerusform>
@@ -2635,12 +2658,12 @@
         </translation>
     </message>
     <message>
-        <location filename="../ui/EdgeWindow.qml" line="157"/>
+        <location filename="../ui/EdgeWindow.qml" line="156"/>
         <source>notifications</source>
         <translation>notifications</translation>
     </message>
     <message>
-        <location filename="../ui/EdgeWindow.qml" line="167"/>
+        <location filename="../ui/EdgeWindow.qml" line="166"/>
         <source>repos</source>
         <translation>rest</translation>
     </message>
@@ -3427,7 +3450,7 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../ui/Main.qml" line="282"/>
+        <location filename="../ui/Main.qml" line="298"/>
         <source>presse-papiers</source>
         <translation>clipboard</translation>
     </message>
@@ -3737,17 +3760,17 @@
         <translation>offline</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="425"/>
+        <location filename="../ui/RestScreen.qml" line="423"/>
         <source>%1 : %2</source>
         <translation>%1: %2</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="437"/>
+        <location filename="../ui/RestScreen.qml" line="435"/>
         <source>%1° · %2</source>
         <translation>%1° · %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/RestScreen.qml" line="459"/>
+        <location filename="../ui/RestScreen.qml" line="457"/>
         <source>et %n autre(s)</source>
         <translation>
             <numerusform>and %n other</numerusform>
@@ -3755,48 +3778,48 @@
         </translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="467"/>
+        <location filename="../ui/RestScreen.qml" line="465"/>
         <source>Calme. Rien ne te dérangera.</source>
         <translation>Calm. Nothing will disturb you.</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="482"/>
+        <location filename="../ui/RestScreen.qml" line="480"/>
         <source>Notifications</source>
         <translation>Notifications</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="482"/>
+        <location filename="../ui/RestScreen.qml" line="480"/>
         <source>Agenda</source>
         <translation>Calendar</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="489"/>
+        <location filename="../ui/RestScreen.qml" line="487"/>
         <source>notifications</source>
         <translation>notifications</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="489"/>
+        <location filename="../ui/RestScreen.qml" line="487"/>
         <source>agenda</source>
         <translation>agenda</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="502"/>
+        <location filename="../ui/RestScreen.qml" line="500"/>
         <source>Tu reprends « %1 » ?</source>
         <translation>Pick up “%1” again?</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="508"/>
+        <location filename="../ui/RestScreen.qml" line="506"/>
         <source>oui</source>
         <translation>yes</translation>
     </message>
     <message>
         <location filename="../ui/RestScreen.qml" line="388"/>
-        <location filename="../ui/RestScreen.qml" line="514"/>
+        <location filename="../ui/RestScreen.qml" line="512"/>
         <source>Reprendre « %1 »</source>
         <translation>Resume “%1”</translation>
     </message>
     <message>
-        <location filename="../ui/RestScreen.qml" line="520"/>
+        <location filename="../ui/RestScreen.qml" line="518"/>
         <source>plus tard</source>
         <translation>later</translation>
     </message>

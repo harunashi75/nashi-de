@@ -374,6 +374,8 @@ qt_add_qml_module(nashi-desktop
         ui/Companion.qml
         ui/BackgroundWindow.qml
         ui/EdgeWindow.qml
+        ui/CornersWindow.qml
+        ui/CornerNotes.qml
         ui/EphemeralWindow.qml
         ui/JournalWindow.qml
         ui/AskWindow.qml

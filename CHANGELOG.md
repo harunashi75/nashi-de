@@ -13,6 +13,11 @@ What changed in each version of Nashi OS. The version number is set in
 - **The active window has a thin outline in your accent colour** as soon as two windows
   or more are visible, Nashi's and the others alike. A window on its own, maximized or
   full screen has none.
+- **The time stays in sight while you work**, small, in the bottom right corner, with the
+  battery on a laptop. The bottom left corner is empty when all is well: "offline" or a
+  low battery stay there as long as they last, and what Airi notices (a USB key, a headset,
+  a finished download) is now written there for a moment instead of above the line. A
+  window that reaches a corner hides it, except for alerts.
 
 ## 0.4.0 — 2026-12-25
 

@@ -26,7 +26,7 @@ publiques, formats de config) : [docs/FRICTIONS-KWIN-KF6.md](docs/FRICTIONS-KWIN
 | `qt6-tools` | LinguistTools : compilation des traductions (`lrelease`, `lupdate`) |
 | `kconfig`, `kcoreaddons`, `kcalendarcore`, `kservice`, `kio`, `kglobalaccel`, `kguiaddons`, `solid` | KDE Frameworks |
 | `libkscreen` | écrans (shell et Réglages › Affichage) |
-| `layer-shell-qt` | surfaces du shell Calme (la ligne, le bord du haut, l'écran de repos, le contrôle éphémère) ; module QML chargé au lancement, cherché par CMake pour qu'un oubli bloque la compilation |
+| `layer-shell-qt` | surfaces du shell Calme (la ligne, le bord du haut, les coins du bas, l'écran de repos, le contrôle éphémère) ; module QML chargé au lancement, cherché par CMake pour qu'un oubli bloque la compilation |
 | `libcups` (paquet `cups` sur Arch) | Réglages › Imprimantes |
 | `libarchive` | les archives de Lieux (entrer, compresser, extraire) ; les pages `.odt` et tableaux `.ods` de l’Atelier |
 | `libvterm` (≥ 0.3) | Nashi Terminal |

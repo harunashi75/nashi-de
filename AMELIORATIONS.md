@@ -12,8 +12,6 @@ séances, **L** : un gros chantier. **[D]** : décision à prendre avant de code
 
 Ce sont des constats. Les réponses se décident avant de coder, avec une maquette.
 
-- **A14 [D] · M** L'heure, la batterie et le réseau sont invisibles
-  pendant qu'on travaille.
 - **A17 · S** Taper le nom d'une application ouverte la relance au lieu de ramener sa
   fenêtre.
 - **A18 · S** La ligne ne comprend pas « fenêtres », « mes fenêtres », « raccourcis »,

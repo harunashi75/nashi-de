@@ -128,7 +128,10 @@ void CornersEffect::readAccent()
 
 bool CornersEffect::shown(const Window *window)
 {
-    return !window->isDeleted() && !window->isMinimized() && window->isOnCurrentDesktop()
+    // Les surfaces du bureau (le bord du haut, les coins) sont « ordinaires »
+    // pour KWin : seul leur type les distingue
+    return !window->inherits("KWin::LayerShellV1Window")
+        && !window->isDeleted() && !window->isMinimized() && window->isOnCurrentDesktop()
         && (window->isNormalWindow() || window->isDialog())
         && !window->isSpecialWindow() && !window->isPopupWindow() && !window->isInternal();
 }

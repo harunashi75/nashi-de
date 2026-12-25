@@ -400,9 +400,7 @@ Item {
 
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
-            // 12 h si la langue le veut, mais sans AM / PM
-            text: Qt.formatTime(rest.now, Qt.locale().timeFormat(Locale.ShortFormat).toLowerCase().indexOf("a") >= 0
-                ? "h:mm" : "HH:mm")
+            text: Calme.time(rest.now)
             color: Calme.ink
             font { family: Calme.font; pixelSize: 128 * rest.k; weight: Font.ExtraLight; letterSpacing: -4 * rest.k }
             Accessible.role: Accessible.StaticText

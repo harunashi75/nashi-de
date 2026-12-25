@@ -9,7 +9,8 @@ import NashiKit
 // Calme : le bureau de Nashi. Presque rien.
 //  - au repos, l'heure, la date et une ligne pour ce qui compte (RestScreen) ;
 //  - toujours, la ligne d'intention et la lumière d'Airi (AskWindow) ;
-//  - au travail, seulement les fenêtres ; le bord du haut se révèle au
+//  - au travail, les fenêtres, et dans les coins du bas l'heure et ce qui
+//    mérite d'être dit (CornersWindow) ; le bord du haut se révèle au
 //    pointeur (EdgeWindow) ;
 //  - un contrôle n'apparaît que le temps d'en avoir besoin (EphemeralWindow) ;
 //  - une notification s'écrit un instant au-dessus de la ligne (NoteLine) ;
@@ -123,9 +124,24 @@ Window {
         }
     }
 
-    // Airi remarque l'appareil qu'on branche, la batterie, le réseau…
-    Companion {
+    // Au travail : l'heure en bas à droite, ce qui mérite d'être dit à gauche
+    CornersWindow {
+        id: corners
+
+        screenInfo: rootWindow.primaryScreen
         line: ask
+        offline: companion.offline
+        transientParent: null
+        screen: rootWindow.primaryScreen
+        LayerShell.Window.screen: rootWindow.layerScreen(rootWindow.primaryScreen)
+    }
+
+    // Airi remarque l'appareil qu'on branche, le chargeur, le réseau…
+    Companion {
+        id: companion
+
+        line: ask
+        corner: corners
     }
 
     // Nashi Aura : Airi écoute pendant qu'on écrit dans la ligne, exécute

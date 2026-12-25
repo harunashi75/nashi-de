@@ -3,9 +3,12 @@ import NashiUI
 import NashiKit
 
 // Airi fait attention à la machine, sans avatar : quand quelque chose change,
-// la ligne l'écrit un instant au-dessus d'elle, puis l'efface. Un appareil
-// Bluetooth ou une clé USB qu'on branche ou qu'on retire, le chargeur, une
-// batterie qui baisse, le réseau perdu ou retrouvé, un téléchargement fini.
+// elle l'écrit un instant, puis l'efface : dans le coin en bas à gauche pendant
+// qu'on travaille (CornersWindow), au-dessus de la ligne au repos. Un appareil
+// Bluetooth ou une clé USB qu'on branche ou qu'on retire, le chargeur, le
+// réseau retrouvé, un téléchargement fini. Un réseau coupé ou une batterie
+// faible ne se disent qu'à un endroit, tant que cela dure : le coin au travail,
+// sous l'heure au repos.
 // Jamais insistante : rien en mode silencieuse (Réglages › Airi) ni en mode
 // calme, et deux mots ne se suivent pas à moins de six secondes. Bavarde, elle
 // salue aussi, remarque qu'il se fait tard et propose une pause.
@@ -14,6 +17,8 @@ Item {
 
     // Où la ligne écrit (AskWindow.say)
     required property var line
+    // Le coin en bas à gauche (CornersWindow.tell)
+    required property var corner
 
     readonly property bool chatty: ThemeManager.airiPresence === "chatty"
     readonly property bool allowed: ThemeManager.airiPresence !== "silent" && !ThemeManager.doNotDisturb
@@ -21,12 +26,27 @@ Item {
     property bool settled: false
     property double lastSpoke: 0
 
+    function maySpeak() {
+        return settled && allowed && Date.now() - lastSpoke >= 6000
+    }
+
+    // Ses mots à elle : toujours au-dessus de la ligne
     function speak(text) {
-        const now = Date.now()
-        if (!settled || !allowed || now - lastSpoke < 6000)
+        if (!maySpeak())
             return false
         companion.line.say(text, true)
-        lastSpoke = now
+        lastSpoke = Date.now()
+        return true
+    }
+
+    // Ce qui arrive à la machine. « brief » : ce qui suffit dans le coin
+    function report(text, brief) {
+        if (!companion.line.windowed)
+            return speak(text)
+        if (!maySpeak())
+            return false
+        companion.corner.tell(brief ?? text)
+        lastSpoke = Date.now()
         return true
     }
 
@@ -80,11 +100,11 @@ Item {
         }
         for (const address in now) {
             if (connected[address] === undefined)
-                speak(qsTr("%1 est connecté.").arg(now[address]))
+                report(qsTr("%1 est connecté.").arg(now[address]))
         }
         for (const address in connected) {
             if (now[address] === undefined)
-                speak(qsTr("%1 s’est déconnecté.").arg(connected[address]))
+                report(qsTr("%1 s’est déconnecté.").arg(connected[address]))
         }
         connected = now
     }
@@ -104,56 +124,45 @@ Item {
         target: PlugWatch
 
         function onPlugged(name) {
-            companion.speak(qsTr("%1 est branché.").arg(name))
+            companion.report(qsTr("%1 est branché.").arg(name))
         }
 
         function onUnplugged(name) {
-            companion.speak(qsTr("%1 a été retiré.").arg(name))
+            companion.report(qsTr("%1 a été retiré.").arg(name))
         }
     }
 
-    // ── Batterie et chargeur ─────────────────────────────
+    // ── Chargeur ─────────────────────────────────────────
     property bool charging: PowerControl.batteryCharging
-    readonly property int percent: PowerControl.batteryPercent
-    property bool warnedLow: false
 
     onChargingChanged: {
         if (!PowerControl.batteryAvailable)
             return
-        if (charging) {
-            warnedLow = false
-            speak(qsTr("Branché. Batterie à %1 %.").arg(percent))
-        } else {
-            speak(qsTr("Sur batterie. Il reste %1 %.").arg(percent))
-        }
-    }
-
-    onPercentChanged: {
-        if (PowerControl.batteryAvailable && !charging && percent > 0 && percent <= 15 && !warnedLow)
-            warnedLow = speak(qsTr("Il ne reste que %1 % de batterie. Tu me branches ?").arg(percent))
+        // Au repos, « en charge » s'écrit déjà sous l'heure
+        if (!charging)
+            report(qsTr("Sur batterie. Il reste %1 %.").arg(PowerControl.batteryPercent), qsTr("sur batterie"))
+        else if (companion.line.windowed)
+            report(qsTr("branché"))
     }
 
     // ── Réseau ───────────────────────────────────────────
-    property bool online: NetworkControl ? NetworkControl.networkConnected : true
-    property bool toldOffline: false
+    readonly property bool online: !NetworkControl || !NetworkControl.networkAvailable
+        || NetworkControl.networkConnected
+    // Coupé pour de bon : le coin le dit tant que cela dure
+    property bool offline: false
 
     onOnlineChanged: {
-        if (!online) {
-            offlineTimer.restart()
-        } else {
-            offlineTimer.stop()
-            if (toldOffline)
-                speak(qsTr("Le réseau est revenu."))
-            toldOffline = false
-        }
+        if (!online || !offline)
+            return
+        offline = false
+        report(qsTr("Le réseau est revenu."), qsTr("de retour en ligne"))
     }
 
     // Une coupure d'une seconde ne mérite pas un mot
     Timer {
-        id: offlineTimer
-
         interval: 5000
-        onTriggered: companion.toldOffline = companion.speak(qsTr("Je ne vois plus le réseau."))
+        running: !companion.online && !companion.offline
+        onTriggered: companion.offline = true
     }
 
     // ── Téléchargements ──────────────────────────────────
@@ -161,7 +170,7 @@ Item {
         target: HomeInfo
 
         function onDownloadFinished(name) {
-            companion.speak(qsTr("« %1 » est téléchargé.").arg(name))
+            companion.report(qsTr("« %1 » est téléchargé.").arg(name))
         }
     }
 }

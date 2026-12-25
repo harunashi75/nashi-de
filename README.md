@@ -20,7 +20,7 @@ nothing is on screen.
 
 - **At rest**, the time, the date and one line for what matters now (a
   notification, or the next appointment);
-- **at work**, only your windows. Touch the top edge with the pointer to see
+- **at work**, your windows, and the time small in the bottom corner. Touch the top edge with the pointer to see
   the time, what is waiting and the state of the computer;
 - **one line to ask**, always there: open apps, search files, calculate or just
   ask: "volume 30", "agenda", "page 3", "note: buy coffee", "close everything

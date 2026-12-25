@@ -47,6 +47,12 @@ QtObject {
     property point pointer: Qt.point(0, 0)
     property bool pointerKnown: false
 
+    // L'heure en chiffres : 12 h si la langue le veut, mais sans AM / PM
+    function time(date) {
+        return Qt.formatTime(date, Qt.locale().timeFormat(Locale.ShortFormat).toLowerCase().indexOf("a") >= 0
+            ? "h:mm" : "HH:mm")
+    }
+
     // Cette fenêtre (TaskManager.windows) est-elle dans l'espace où l'on est ?
     function inSpace(window) {
         const space = WorkspaceControl.desktopIds[WorkspaceControl.currentIndex]

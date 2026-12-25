@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.20)
 project(nashi-desktop
     # Version de Nashi OS (paquets, Réglages › À propos, notifications) :
     # à changer ici seulement, et à noter dans CHANGELOG.md
-    VERSION 0.4.0
+    VERSION 0.4.1
     LANGUAGES CXX
 )
 

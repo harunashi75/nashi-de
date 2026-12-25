@@ -9,7 +9,7 @@ and comes with a live ISO and an installer for Arch Linux.
 Nashi is a personal project: one person, one test laptop. It works and it is
 used every day, but expect rough edges. Open an issue if you hit one.
 
-Current version: **0.4.0** — see [CHANGELOG.md](CHANGELOG.md).
+Current version: **0.4.1** — see [CHANGELOG.md](CHANGELOG.md).
 
 ![The Nashi desktop at rest: the time, the date and the next appointment](docs/screenshots/desktop.png)
 

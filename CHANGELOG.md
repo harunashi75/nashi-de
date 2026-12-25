@@ -4,7 +4,7 @@ What changed in each version of Nashi OS. The version number is set in
 `CMakeLists.txt`; packages built from git add the number of commits to it
 (for example `0.4.0.r348.g23a4150`).
 
-## Unreleased
+## 0.4.1 — 2026-12-25
 
 - **Alt+Tab shows the windows themselves.** The chosen window comes up large in the
   middle, with its title; all the others are live tiles in a column on the right. Tab or

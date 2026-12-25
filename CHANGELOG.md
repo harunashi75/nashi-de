@@ -2,9 +2,9 @@
 
 What changed in each version of Nashi OS. The version number is set in
 `CMakeLists.txt`; packages built from git add the number of commits to it
-(for example `0.3.14.r348.g23a4150`).
+(for example `0.4.0.r348.g23a4150`).
 
-## Unreleased
+## 0.4.0 — 2026-12-25
 
 - **The weather under the clock, and a sky that follows it.** Choose a city in
   Settings › Appearance: the temperature and a word appear under the date, and the sky

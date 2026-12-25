@@ -274,6 +274,9 @@ qt_add_executable(nashi-desktop
     # Accueil du bureau : prénom et prochain événement
     src/homeinfo.h
     src/homeinfo.cpp
+    # Le temps qu'il fait, dans la ville choisie
+    src/weather.h
+    src/weather.cpp
     # Mises à jour en attente, processus gourmand, journal d'activité
     src/services/activityfile.h
     src/controls/busyprocess.h
@@ -422,6 +425,7 @@ target_link_libraries(nashi-desktop
         Qt6::Quick
         Qt6::QuickControls2
         Qt6::DBus
+        Qt6::Network
         KF6::ConfigCore
         KF6::CoreAddons
         KF6::Service

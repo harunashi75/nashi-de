@@ -166,6 +166,14 @@ int main(int argc, char *argv[])
     ThemeManager preferences;
     Wiring::spatial(&app, spatial, kwinBridge, taskManager, preferences);
 
+    // La météo de la ville choisie dans Réglages ; aucune ville, aucune demande
+    Weather weather;
+    const auto placeWeather = [&weather, &preferences] {
+        weather.setPlace(!preferences.city().isEmpty(), preferences.latitude(), preferences.longitude());
+    };
+    QObject::connect(&preferences, &ThemeManager::placeChanged, &weather, placeWeather);
+    placeWeather();
+
     // Nashi Core : les demandes de la barre « Demande » et d'Airi y passent,
     // et org.nashi.Core les offre aux autres composants
     Core::NashiCore core(&intentEngine);
@@ -470,6 +478,7 @@ int main(int argc, char *argv[])
     TrayServiceSingleton::setInstance(&trayService);
     ShortcutsSingleton::setInstance(&shortcutManager);
     HomeInfoSingleton::setInstance(&homeInfo);
+    WeatherSingleton::setInstance(&weather);
     AppRemoteSingleton::setInstance(&appRemote);
     AiriRemoteSingleton::setInstance(&airiRemote);
     NashiCoreSingleton::setInstance(&core);

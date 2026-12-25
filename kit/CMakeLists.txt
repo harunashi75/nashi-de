@@ -40,6 +40,7 @@ qt_add_qml_module(nashi-kit
         aura.cpp
         sky.h
         sky.cpp
+        sun.h
         appcontrols.h
         appcontrols.cpp
 
@@ -78,6 +79,12 @@ qt_add_qml_module(nashi-kit
         icons/shell-sound.svg
         icons/shell-sun.svg
         icons/shell-mute.svg
+        icons/weather-veil.svg
+        icons/weather-clouds.svg
+        icons/weather-rain.svg
+        icons/weather-snow.svg
+        icons/weather-storm.svg
+        icons/weather-fog.svg
         icons/shell-battery.svg
         icons/app-terminal.svg
         icons/shell-moon.svg

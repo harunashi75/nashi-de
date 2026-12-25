@@ -51,6 +51,44 @@ private slots:
         QTRY_COMPARE(shell.darkHour(), 20);
     }
 
+    // Le ciel par défaut ; le fond, les effets et la ville suivent Réglages
+    void backgroundAndPlaceFollowOtherInstance()
+    {
+        ThemeManager shell;
+        ThemeManager settingsApp;
+        QCOMPARE(shell.background(), QStringLiteral("sky"));
+        settingsApp.setBackground(QStringLiteral("nimporte"));
+        QCOMPARE(settingsApp.background(), QStringLiteral("sky"));
+        settingsApp.setBackground(QStringLiteral("image"));
+        settingsApp.setSkyEffects(QStringLiteral("faint"));
+        QTRY_COMPARE(shell.background(), QStringLiteral("image"));
+        QTRY_COMPARE(shell.skyEffects(), QStringLiteral("faint"));
+
+        QSignalSpy moved(&shell, &ThemeManager::placeChanged);
+        settingsApp.setPlace(QStringLiteral("Paris"), 48.85, 2.35);
+        QTRY_COMPARE(shell.city(), QStringLiteral("Paris"));
+        QCOMPARE(shell.latitude(), 48.85);
+        QVERIFY(moved.count() >= 1);
+
+        // En auto, le soleil de la ville décide ; un choix clair ou sombre reste
+        settingsApp.setAutoMode();
+        QTRY_COMPARE(shell.mode(), QStringLiteral("auto"));
+        QTRY_COMPARE(shell.dark(), !shell.sunUp());
+        for (const double longitude : { 0.0, 180.0 }) {
+            settingsApp.setPlace(QStringLiteral("Ailleurs"), 0, longitude);
+            QCOMPARE(settingsApp.dark(), !settingsApp.sunUp());
+        }
+        settingsApp.setLightMode();
+        for (const double longitude : { 0.0, 180.0 }) {
+            settingsApp.setPlace(QStringLiteral("Ailleurs"), 0, longitude);
+            QVERIFY(!settingsApp.dark());
+        }
+        settingsApp.setDarkMode();
+        settingsApp.clearPlace();
+        QTRY_VERIFY(shell.city().isEmpty());
+        settingsApp.setBackground(QStringLiteral("sky"));
+    }
+
     void paletteFollowsOtherInstance()
     {
         ThemeManager shell;

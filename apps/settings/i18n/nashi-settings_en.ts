@@ -727,41 +727,92 @@
     </message>
     <message>
         <location filename="../appearance/AppearancePage.qml" line="28"/>
+        <source>Clair du lever au coucher du soleil</source>
+        <translation>Light from sunrise to sunset</translation>
+    </message>
+    <message>
+        <location filename="../appearance/AppearancePage.qml" line="29"/>
+        <source>Suit le soleil à %1.</source>
+        <translation>Follows the sun in %1.</translation>
+    </message>
+    <message>
+        <location filename="../appearance/AppearancePage.qml" line="34"/>
         <source>Clair à partir de</source>
         <translation>Light from</translation>
     </message>
     <message>
-        <location filename="../appearance/AppearancePage.qml" line="31"/>
+        <location filename="../appearance/AppearancePage.qml" line="35"/>
+        <source>Avec une ville choisie plus bas, le thème suit le soleil.</source>
+        <translation>With a city chosen below, the theme follows the sun.</translation>
+    </message>
+    <message>
+        <location filename="../appearance/AppearancePage.qml" line="38"/>
         <source>Heure du thème clair</source>
         <translation>Light theme time</translation>
     </message>
     <message>
-        <location filename="../appearance/AppearancePage.qml" line="40"/>
+        <location filename="../appearance/AppearancePage.qml" line="47"/>
         <source>Sombre à partir de</source>
         <translation>Dark from</translation>
     </message>
     <message>
-        <location filename="../appearance/AppearancePage.qml" line="43"/>
+        <location filename="../appearance/AppearancePage.qml" line="50"/>
         <source>Heure du thème sombre</source>
         <translation>Dark theme time</translation>
     </message>
     <message>
-        <location filename="../appearance/AppearancePage.qml" line="57"/>
+        <location filename="../appearance/AppearancePage.qml" line="64"/>
         <source>Couleur d’accent</source>
         <translation>Accent color</translation>
     </message>
     <message>
-        <location filename="../appearance/AppearancePage.qml" line="70"/>
+        <location filename="../appearance/AppearancePage.qml" line="72"/>
+        <source>Fond du bureau</source>
+        <translation>Desktop background</translation>
+    </message>
+    <message>
+        <location filename="../appearance/AppearancePage.qml" line="82"/>
+        <location filename="../appearance/AppearancePage.qml" line="86"/>
+        <source>Effets du ciel</source>
+        <translation>Sky effects</translation>
+    </message>
+    <message>
+        <location filename="../appearance/AppearancePage.qml" line="83"/>
+        <source>La pluie, la neige et les nuages. Les couleurs suivent toujours l’heure et le temps.</source>
+        <translation>Rain, snow and clouds. The colours always follow the time and the weather.</translation>
+    </message>
+    <message>
+        <location filename="../appearance/AppearancePage.qml" line="88"/>
+        <source>discrets</source>
+        <translation>discreet</translation>
+    </message>
+    <message>
+        <location filename="../appearance/AppearancePage.qml" line="89"/>
+        <source>très discrets</source>
+        <translation>very discreet</translation>
+    </message>
+    <message>
+        <location filename="../appearance/AppearancePage.qml" line="90"/>
+        <source>aucun</source>
+        <translation>none</translation>
+    </message>
+    <message>
+        <location filename="../appearance/AppearancePage.qml" line="97"/>
+        <source>Météo</source>
+        <translation>Weather</translation>
+    </message>
+    <message>
+        <location filename="../appearance/AppearancePage.qml" line="106"/>
         <source>Couleurs Nashi dans les apps KDE</source>
         <translation>Nashi colors in KDE apps</translation>
     </message>
     <message>
-        <location filename="../appearance/AppearancePage.qml" line="71"/>
+        <location filename="../appearance/AppearancePage.qml" line="107"/>
         <source>Dolphin, Konsole, Kate… prennent le schéma NashiLight ou NashiDark à chaque changement de thème ; ce bouton le réapplique.</source>
         <translation>Dolphin, Konsole, Kate… switch to the NashiLight or NashiDark scheme whenever the theme changes; this button applies it again.</translation>
     </message>
     <message>
-        <location filename="../appearance/AppearancePage.qml" line="74"/>
+        <location filename="../appearance/AppearancePage.qml" line="110"/>
         <source>réapplique</source>
         <translation>reapply</translation>
     </message>
@@ -938,6 +989,44 @@
         <location filename="../startup/autostartsettings.cpp" line="241"/>
         <source>Impossible de retirer cette application.</source>
         <translation>Couldn&apos;t remove this application.</translation>
+    </message>
+</context>
+<context>
+    <name>BackgroundChooser</name>
+    <message>
+        <location filename="../appearance/BackgroundChooser.qml" line="30"/>
+        <source>le ciel</source>
+        <translation>the sky</translation>
+    </message>
+    <message>
+        <location filename="../appearance/BackgroundChooser.qml" line="31"/>
+        <source>l’aura</source>
+        <translation>the aura</translation>
+    </message>
+    <message>
+        <location filename="../appearance/BackgroundChooser.qml" line="32"/>
+        <source>ton image</source>
+        <translation>your picture</translation>
+    </message>
+    <message>
+        <location filename="../appearance/BackgroundChooser.qml" line="123"/>
+        <source>introuvable</source>
+        <translation>not found</translation>
+    </message>
+    <message>
+        <location filename="../appearance/BackgroundChooser.qml" line="123"/>
+        <source>choisir…</source>
+        <translation>choose…</translation>
+    </message>
+    <message>
+        <location filename="../appearance/BackgroundChooser.qml" line="150"/>
+        <source>changer d’image…</source>
+        <translation>change picture…</translation>
+    </message>
+    <message>
+        <location filename="../appearance/BackgroundChooser.qml" line="157"/>
+        <source>Choisir une image</source>
+        <translation>Choose a picture</translation>
     </message>
 </context>
 <context>
@@ -1123,6 +1212,77 @@
         <location filename="../network/BluetoothPage.qml" line="327"/>
         <source>Appairer</source>
         <translation>Pair</translation>
+    </message>
+</context>
+<context>
+    <name>CityChooser</name>
+    <message>
+        <location filename="../appearance/CityChooser.qml" line="32"/>
+        <source>Aucune ville choisie</source>
+        <translation>No city chosen</translation>
+    </message>
+    <message>
+        <location filename="../appearance/CityChooser.qml" line="34"/>
+        <source>La température et le temps s’écrivent sous la date. Données : Open-Meteo.com, qui reçoit la position de la ville à dix kilomètres près.</source>
+        <translation>The temperature and the weather are written under the date. Data: Open-Meteo.com, which receives the city’s position to within ten kilometres.</translation>
+    </message>
+    <message>
+        <location filename="../appearance/CityChooser.qml" line="35"/>
+        <source>Choisis une ville pour voir la météo sous la date et un ciel qui la suit. Les données viennent d’Open-Meteo.com ; sans ville, rien n’est demandé.</source>
+        <translation>Choose a city to see the weather under the date and a sky that follows it. The data comes from Open-Meteo.com; without a city, nothing is requested.</translation>
+    </message>
+    <message>
+        <location filename="../appearance/CityChooser.qml" line="40"/>
+        <source>changer</source>
+        <translation>change</translation>
+    </message>
+    <message>
+        <location filename="../appearance/CityChooser.qml" line="40"/>
+        <source>choisir une ville</source>
+        <translation>choose a city</translation>
+    </message>
+    <message>
+        <location filename="../appearance/CityChooser.qml" line="45"/>
+        <source>retirer</source>
+        <translation>remove</translation>
+    </message>
+    <message>
+        <location filename="../appearance/CityChooser.qml" line="50"/>
+        <source>annuler</source>
+        <translation>cancel</translation>
+    </message>
+    <message>
+        <location filename="../appearance/CityChooser.qml" line="65"/>
+        <source>Nom de la ville, puis Entrée</source>
+        <translation>City name, then Enter</translation>
+    </message>
+    <message>
+        <location filename="../appearance/CityChooser.qml" line="66"/>
+        <source>Nom de la ville</source>
+        <translation>City name</translation>
+    </message>
+    <message>
+        <location filename="../appearance/CityChooser.qml" line="71"/>
+        <source>chercher</source>
+        <translation>search</translation>
+    </message>
+    <message>
+        <location filename="../appearance/CityChooser.qml" line="80"/>
+        <source>Je cherche…</source>
+        <translation>Searching…</translation>
+    </message>
+</context>
+<context>
+    <name>CitySearch</name>
+    <message>
+        <location filename="../appearance/citysearch.cpp" line="88"/>
+        <source>Le service météo ne répond pas. Vérifie la connexion, puis réessaie.</source>
+        <translation>The weather service is not answering. Check the connection, then try again.</translation>
+    </message>
+    <message>
+        <location filename="../appearance/citysearch.cpp" line="92"/>
+        <source>Aucune ville ne s’appelle « %1 ».</source>
+        <translation>No city is called “%1”.</translation>
     </message>
 </context>
 <context>

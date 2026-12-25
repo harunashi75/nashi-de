@@ -63,6 +63,9 @@ qt_add_executable(nashi-settings
     startup/locksettings.h
     startup/locksettings.cpp
 
+    appearance/citysearch.h
+    appearance/citysearch.cpp
+
     airi/airisettings.h
     airi/airisettings.cpp
     airi/memorysettings.h
@@ -87,6 +90,7 @@ qt_add_executable(nashi-settings
 target_include_directories(nashi-settings PRIVATE
     home
     common
+    appearance
     windows
     network
     display
@@ -121,6 +125,8 @@ qt_add_qml_module(nashi-settings
         appearance/AppearancePage.qml
         appearance/AccentChooser.qml
         appearance/ModeChooser.qml
+        appearance/BackgroundChooser.qml
+        appearance/CityChooser.qml
         appearance/DesktopPage.qml
         appearance/NotificationsPage.qml
         appearance/AccessibilityPage.qml

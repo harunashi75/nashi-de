@@ -47,6 +47,45 @@ private slots:
         QCOMPARE(sky.cometCount(), 0);
     }
 
+    // En sombre, le ciel reste foncé à toute heure et par tous les temps ; en
+    // clair, il reste clair : le texte garde son contraste
+    void brightnessFollowsTheTheme()
+    {
+        for (int height = -90; height <= 90; height += 2) {
+            for (const char *weather : { "", "clear", "veil", "clouds", "rain", "snow", "storm", "fog" }) {
+                const qreal cover = Sky::airOf(QString::fromLatin1(weather)).cover;
+                for (int end : { 0, 1 }) {
+                    QVERIFY(Sky::colorAt(height, 0, cover, end).lightnessF() < 0.2);
+                    QVERIFY(Sky::colorAt(height, 1, cover, end).lightnessF() > 0.8);
+                }
+            }
+        }
+    }
+
+    void weatherFadesIn()
+    {
+        Sky sky;
+        sky.setSize(QSizeF(1600, 900));
+        sky.setScenery(true);
+        sky.setSunHeight(30);
+        QVERIFY(!sky.lively());
+        sky.setWeather(QStringLiteral("rain"));
+        sky.advance(1000);
+        QVERIFY(sky.air().rain > 0 && sky.air().rain < 1);
+        for (int i = 0; i < 100; ++i)
+            sky.advance(50);
+        QCOMPARE(sky.air().rain, 1.0);
+        QVERIFY(sky.lively());
+        // Une fenêtre s'ouvre, sur un ciel gris de jour : tout finit par se figer
+        sky.setWeather(QStringLiteral("clouds"));
+        sky.setRunning(false);
+        for (int i = 0; i < 100; ++i)
+            sky.advance(50);
+        QVERIFY(!sky.lively());
+        // De jour ou sous les nuages, pas de comète
+        QCOMPARE(sky.cometCount(), 0);
+    }
+
     void stillSkyStaysStill()
     {
         Sky sky;

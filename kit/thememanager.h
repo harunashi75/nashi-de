@@ -1,11 +1,14 @@
 #ifndef THEMEMANAGER_H
 #define THEMEMANAGER_H
 
+#include "sun.h"
+
 #include <QFileSystemWatcher>
 #include <QObject>
 #include <QString>
 #include <QStringList>
 #include <QTimer>
+#include <QUrl>
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
 
@@ -24,7 +27,8 @@ class ThemeManager : public QObject
 
     Q_PROPERTY(QString mode READ mode WRITE setMode NOTIFY modeChanged)
 
-    // Mode auto : clair à partir de lightHour, sombre à partir de darkHour
+    // Mode auto : clair du lever au coucher du soleil si une ville est choisie,
+    // sinon clair à partir de lightHour et sombre à partir de darkHour
     Q_PROPERTY(int lightHour READ lightHour WRITE setLightHour NOTIFY autoHoursChanged)
     Q_PROPERTY(int darkHour READ darkHour WRITE setDarkHour NOTIFY autoHoursChanged)
 
@@ -32,9 +36,22 @@ class ThemeManager : public QObject
 
     Q_PROPERTY(QString palette READ palette WRITE setPalette NOTIFY paletteChanged)
 
-    // Fond d'écran : "" = Nashi Flow selon le thème, "flow:dark",
-    // "flow:light", sinon chemin d'une image
+    // Fond du bureau : « sky » (le ciel, suit l'heure et la météo), « aura »
+    // ou « image » (celle de wallpaper)
+    Q_PROPERTY(QString background READ background WRITE setBackground NOTIFY backgroundChanged)
+    // Chemin de l'image choisie, gardé même quand un autre fond est montré
     Q_PROPERTY(QString wallpaper READ wallpaper WRITE setWallpaper NOTIFY wallpaperChanged)
+    Q_PROPERTY(QUrl wallpaperUrl READ wallpaperUrl NOTIFY wallpaperChanged)
+    // Pluie, neige, nuages : « discreet », « faint » ou « none » (couleurs seules)
+    Q_PROPERTY(QString skyEffects READ skyEffects WRITE setSkyEffects NOTIFY skyEffectsChanged)
+
+    // La ville choisie : le soleil du mode auto et du ciel, et la météo.
+    // Vide : rien n'est demandé sur Internet
+    Q_PROPERTY(QString city READ city NOTIFY placeChanged)
+    // Où est le soleil (sun.h), revu chaque minute
+    Q_PROPERTY(double sunHeight READ sunHeight NOTIFY sunChanged)
+    Q_PROPERTY(double sunProgress READ sunProgress NOTIFY sunChanged)
+    Q_PROPERTY(bool sunUp READ sunUp NOTIFY sunChanged)
 
     // Confort & accessibilité (maquette : .access-card)
     Q_PROPERTY(bool calmInterface READ calmInterface WRITE setCalmInterface NOTIFY calmInterfaceChanged)
@@ -83,6 +100,22 @@ public:
 
     QString wallpaper() const;
     void setWallpaper(const QString &wallpaper);
+    QUrl wallpaperUrl() const;
+
+    QString background() const { return m_background; }
+    void setBackground(const QString &background);
+    QString skyEffects() const { return m_skyEffects; }
+    void setSkyEffects(const QString &effects);
+
+    QString city() const { return m_city; }
+    double latitude() const { return m_latitude; }
+    double longitude() const { return m_longitude; }
+    Q_INVOKABLE void setPlace(const QString &city, double latitude, double longitude);
+    Q_INVOKABLE void clearPlace();
+
+    double sunHeight() const { return m_sun.height; }
+    double sunProgress() const { return m_sun.progress; }
+    bool sunUp() const { return m_sun.up; }
 
     bool calmInterface() const;
     void setCalmInterface(bool calm);
@@ -142,6 +175,10 @@ signals:
     void autoHoursChanged();
     void paletteChanged();
     void wallpaperChanged();
+    void backgroundChanged();
+    void skyEffectsChanged();
+    void placeChanged();
+    void sunChanged();
     void calmInterfaceChanged();
     void reduceTransparencyChanged();
     void reduceMotionChanged();
@@ -165,6 +202,12 @@ private:
     QTimer m_clock;
 
     QString m_wallpaper;
+    QString m_background = QStringLiteral("sky");
+    QString m_skyEffects = QStringLiteral("discreet");
+    QString m_city;
+    double m_latitude = 0;
+    double m_longitude = 0;
+    NashiSun::Position m_sun;
     bool m_calmInterface = false;
     bool m_reduceTransparency = false;
     bool m_reduceMotion = false;
@@ -187,6 +230,7 @@ private:
     void watchSettings();
     void reloadFromDisk();
     void saveSettings();
+    void updateSun();
     void updateEffectiveTheme(bool applyToSystem = false);
     void applyGtkTheme();
     void applyFirefoxTheme();

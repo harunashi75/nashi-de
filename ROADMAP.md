@@ -25,6 +25,8 @@ raté reste ici, avec ce qui a été observé. **[D]** : décision à prendre av
 - **R5 [T] · S** Installateur dans une autre langue, avec une ISO reconstruite ; japonais,
   chinois ou coréen avec fcitx5.
 - **R67 [T] · S** L'entrée « Nashi OS (secours) » démarre, sur une installation neuve.
+- **R68 [T]** Le ciel, la météo et le fond : choisir sa ville, passer une journée en auto (lever,
+  coucher), pluie ou neige réelles, revenir de veille, l’aura et une image à soi.
 - **R6 · L** Redimensionner une partition depuis l'installateur.
 - **R7 · S** Double démarrage : accorder l'horloge de Windows (heure locale) et celle de
   Linux (UTC).

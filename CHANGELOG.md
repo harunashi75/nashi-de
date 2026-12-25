@@ -6,6 +6,16 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **The weather under the clock, and a sky that follows it.** Choose a city in
+  Settings › Appearance: the temperature and a word appear under the date, and the sky
+  takes the colours of the hour and of the weather, with a sun or a moon, a few clouds,
+  a little rain or snow that fades around the clock. In dark mode the sky stays dark,
+  even at noon. The effects can be fainter, or off. The data comes from Open-Meteo.com;
+  without a city, nothing is requested and the sky only follows the hour.
+- **Automatic theme follows the sun** of that city, light from sunrise to sunset. Without
+  a city, the two hours you set still decide. A light or dark choice never changes by itself.
+- **Choose what is behind the desktop**: the sky (the new default), the aura, or a picture
+  of your own, under a light veil so the clock stays readable. The weather is written on all three.
 - **Folders follow time.** In Places, a folder opens on what you use most in it, then
   shows everything else from newest to oldest: today, yesterday, this week, this
   month, then by month and by year. "Often" is read from Nashi's memory (nothing new

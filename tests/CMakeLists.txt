@@ -759,3 +759,13 @@ target_link_libraries(tst_appclients PRIVATE Qt6::Test Qt6::DBus Qt6::Quick Qt6:
 add_test(NAME appclients COMMAND dbus-run-session
     --config-file=${CMAKE_CURRENT_SOURCE_DIR}/data/dbus-isolated.conf -- $<TARGET_FILE:tst_appclients>)
 set_tests_properties(appclients PROPERTIES ENVIRONMENT "NASHI_ISOLATED_BUS=1" TIMEOUT 60)
+
+# Aucun réseau : la réponse du service est fournie par le test
+add_executable(tst_weather tst_weather.cpp
+    ${PROJECT_SOURCE_DIR}/src/weather.h ${PROJECT_SOURCE_DIR}/src/weather.cpp
+    ${PROJECT_SOURCE_DIR}/apps/settings/appearance/citysearch.h
+    ${PROJECT_SOURCE_DIR}/apps/settings/appearance/citysearch.cpp)
+target_include_directories(tst_weather PRIVATE
+    ${PROJECT_SOURCE_DIR}/src ${PROJECT_SOURCE_DIR}/kit ${PROJECT_SOURCE_DIR}/apps/settings/appearance)
+target_link_libraries(tst_weather PRIVATE Qt6::Core Qt6::Network Qt6::Qml Qt6::Test)
+add_test(NAME weather COMMAND tst_weather)

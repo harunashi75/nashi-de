@@ -46,6 +46,7 @@
 #include "services/shortcutmanager.h"
 #include "services/trayservice.h"
 #include "taskmanager.h"
+#include "weather.h"
 
 #include <QtQml/qqmlregistration.h>
 
@@ -222,6 +223,14 @@ struct HomeInfoSingleton : QmlSingleton<HomeInfo>
     QML_FOREIGN(HomeInfo)
     QML_SINGLETON
     QML_NAMED_ELEMENT(HomeInfo)
+};
+
+struct WeatherSingleton : QmlSingleton<Weather>
+{
+    Q_GADGET
+    QML_FOREIGN(Weather)
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(Weather)
 };
 
 struct AiriRemoteSingleton : QmlSingleton<AiriRemote>

@@ -24,8 +24,15 @@ ColumnLayout {
     }
 
     SettingRow {
-        visible: ThemeManager.mode === "auto"
+        visible: ThemeManager.mode === "auto" && ThemeManager.city !== ""
+        title: qsTr("Clair du lever au coucher du soleil")
+        description: qsTr("Suit le soleil à %1.").arg(ThemeManager.city)
+    }
+
+    SettingRow {
+        visible: ThemeManager.mode === "auto" && ThemeManager.city === ""
         title: qsTr("Clair à partir de")
+        description: qsTr("Avec une ville choisie plus bas, le thème suit le soleil.")
 
         SettingCombo {
             Accessible.name: qsTr("Heure du thème clair")
@@ -36,7 +43,7 @@ ColumnLayout {
     }
 
     SettingRow {
-        visible: ThemeManager.mode === "auto"
+        visible: ThemeManager.mode === "auto" && ThemeManager.city === ""
         title: qsTr("Sombre à partir de")
 
         SettingCombo {
@@ -61,6 +68,35 @@ ColumnLayout {
 
         AccentChooser {}
     }
+
+    SectionLabel { text: qsTr("Fond du bureau") }
+
+    SettingsGroup {
+        padding: 6
+
+        BackgroundChooser {}
+    }
+
+    SettingRow {
+        visible: ThemeManager.background === "sky"
+        title: qsTr("Effets du ciel")
+        description: qsTr("La pluie, la neige et les nuages. Les couleurs suivent toujours l’heure et le temps.")
+
+        SettingCombo {
+            Accessible.name: qsTr("Effets du ciel")
+            model: [
+                { id: "discreet", label: qsTr("discrets") },
+                { id: "faint", label: qsTr("très discrets") },
+                { id: "none", label: qsTr("aucun") }
+            ]
+            selectedId: ThemeManager.skyEffects
+            onChosen: id => ThemeManager.skyEffects = id
+        }
+    }
+
+    SectionLabel { text: qsTr("Météo") }
+
+    CityChooser { Layout.fillWidth: true }
 
     // ============================================================
     // Hors maquette : apps KDE

@@ -36,6 +36,23 @@ QString knownWallpaper(const QString &value)
     return value;
 }
 
+// Le premier est le défaut
+const QStringList airiPresences {
+    QStringLiteral("discreet"), QStringLiteral("silent"), QStringLiteral("chatty")
+};
+const QStringList backgrounds {
+    QStringLiteral("sky"), QStringLiteral("aura"), QStringLiteral("image")
+};
+const QStringList skyEffectLevels {
+    QStringLiteral("discreet"), QStringLiteral("faint"), QStringLiteral("none")
+};
+
+// Valeur lue dans le fichier, ou la première (par défaut) si inconnue
+QString knownValue(const QString &value, const QStringList &known)
+{
+    return known.contains(value) ? value : known.first();
+}
+
 }
 
 static int knownTextSize(int percent)
@@ -53,12 +70,14 @@ ThemeManager::ThemeManager(QObject *parent)
     : QObject(parent)
 {
     loadSettings();
+    updateSun();
     updateEffectiveTheme();
     watchSettings();
 
     // Vérifié chaque minute : suit aussi un réveil après une veille ou un
     // changement d'heure du système
     connect(&m_clock, &QTimer::timeout, this, [this] {
+        updateSun();
         if (m_mode == QStringLiteral("auto"))
             updateEffectiveTheme();
     });
@@ -82,6 +101,7 @@ void ThemeManager::setLightHour(int hour)
     m_lightHour = hour;
     writePreference(QStringLiteral("appearance/lightHour"), hour);
     emit autoHoursChanged();
+    updateSun();
     updateEffectiveTheme(m_mode == QStringLiteral("auto"));
 }
 
@@ -93,6 +113,7 @@ void ThemeManager::setDarkHour(int hour)
     m_darkHour = hour;
     writePreference(QStringLiteral("appearance/darkHour"), hour);
     emit autoHoursChanged();
+    updateSun();
     updateEffectiveTheme(m_mode == QStringLiteral("auto"));
 }
 
@@ -185,6 +206,65 @@ void ThemeManager::setWallpaper(const QString &wallpaper)
     m_wallpaper = value;
     saveSettings();
     emit wallpaperChanged();
+}
+
+QUrl ThemeManager::wallpaperUrl() const
+{
+    return m_wallpaper.startsWith(u'/') ? QUrl::fromLocalFile(m_wallpaper) : QUrl();
+}
+
+void ThemeManager::setBackground(const QString &background)
+{
+    if (m_background == background || !backgrounds.contains(background))
+        return;
+    m_background = background;
+    writePreference(QStringLiteral("appearance/background"), background);
+    emit backgroundChanged();
+}
+
+void ThemeManager::setSkyEffects(const QString &effects)
+{
+    if (m_skyEffects == effects || !skyEffectLevels.contains(effects))
+        return;
+    m_skyEffects = effects;
+    writePreference(QStringLiteral("appearance/skyEffects"), effects);
+    emit skyEffectsChanged();
+}
+
+void ThemeManager::setPlace(const QString &city, double latitude, double longitude)
+{
+    if (city.isEmpty() && m_city.isEmpty())
+        return;
+    if (city == m_city && latitude == m_latitude && longitude == m_longitude)
+        return;
+    m_city = city;
+    m_latitude = latitude;
+    m_longitude = longitude;
+    QSettings settings(QStringLiteral("Nashi"), QStringLiteral("NashiDesktop"));
+    if (city.isEmpty()) {
+        settings.remove(QStringLiteral("place"));
+    } else {
+        settings.setValue(QStringLiteral("place/city"), city);
+        settings.setValue(QStringLiteral("place/latitude"), latitude);
+        settings.setValue(QStringLiteral("place/longitude"), longitude);
+    }
+    settings.sync();
+    emit placeChanged();
+    updateSun();
+    updateEffectiveTheme(m_mode == QStringLiteral("auto"));
+}
+
+void ThemeManager::clearPlace()
+{
+    setPlace({}, 0, 0);
+}
+
+void ThemeManager::updateSun()
+{
+    const QDateTime now = QDateTime::currentDateTime();
+    m_sun = m_city.isEmpty() ? NashiSun::byHours(now.time(), m_lightHour, m_darkHour)
+                             : NashiSun::at(now, m_latitude, m_longitude);
+    emit sunChanged();
 }
 
 bool ThemeManager::calmInterface() const
@@ -345,21 +425,6 @@ void ThemeManager::watchSettings()
     connect(&m_watcher, &QFileSystemWatcher::directoryChanged, this, onChange);
 }
 
-namespace {
-
-// Le premier est le défaut
-const QStringList airiPresences {
-    QStringLiteral("discreet"), QStringLiteral("silent"), QStringLiteral("chatty")
-};
-
-// Valeur lue dans le fichier, ou la première (par défaut) si inconnue
-QString knownValue(const QString &value, const QStringList &known)
-{
-    return known.contains(value) ? value : known.first();
-}
-
-} // namespace
-
 void ThemeManager::setSpatial(bool enabled)
 {
     if (m_spatial == enabled)
@@ -448,6 +513,11 @@ void ThemeManager::reloadFromDisk()
     const int oldDarkHour = m_darkHour;
     const QString oldPalette = m_palette;
     const QString oldWallpaper = m_wallpaper;
+    const QString oldBackground = m_background;
+    const QString oldSkyEffects = m_skyEffects;
+    const QString oldCity = m_city;
+    const double oldLatitude = m_latitude;
+    const double oldLongitude = m_longitude;
     const bool oldCalm = m_calmInterface;
     const bool oldTransparency = m_reduceTransparency;
     const bool oldMotion = m_reduceMotion;
@@ -468,6 +538,13 @@ void ThemeManager::reloadFromDisk()
 
     if (m_wallpaper != oldWallpaper)
         emit wallpaperChanged();
+    if (m_background != oldBackground)
+        emit backgroundChanged();
+    if (m_skyEffects != oldSkyEffects)
+        emit skyEffectsChanged();
+    const bool moved = m_city != oldCity || m_latitude != oldLatitude || m_longitude != oldLongitude;
+    if (moved)
+        emit placeChanged();
 
     if (m_calmInterface != oldCalm)
         emit calmInterfaceChanged();
@@ -506,11 +583,13 @@ void ThemeManager::reloadFromDisk()
     const bool hoursChanged = m_lightHour != oldLightHour || m_darkHour != oldDarkHour;
     if (hoursChanged)
         emit autoHoursChanged();
+    if (hoursChanged || moved)
+        updateSun();
 
     if (m_mode != oldMode)
         emit modeChanged();
 
-    if (m_mode != oldMode || hoursChanged)
+    if (m_mode != oldMode || hoursChanged || moved)
         updateEffectiveTheme();
 }
 
@@ -543,6 +622,11 @@ void ThemeManager::loadSettings()
         : savedPalette;
 
     m_wallpaper = knownWallpaper(settings.value(QStringLiteral("appearance/wallpaper")).toString());
+    m_background = knownValue(settings.value(QStringLiteral("appearance/background")).toString(), backgrounds);
+    m_skyEffects = knownValue(settings.value(QStringLiteral("appearance/skyEffects")).toString(), skyEffectLevels);
+    m_city = settings.value(QStringLiteral("place/city")).toString();
+    m_latitude = settings.value(QStringLiteral("place/latitude")).toDouble();
+    m_longitude = settings.value(QStringLiteral("place/longitude")).toDouble();
     m_skyFollowsHour = settings.value(QStringLiteral("appearance/skyFollowsHour"), false).toBool();
 
     m_calmInterface = settings.value(QStringLiteral("accessibility/calmInterface"), false).toBool();
@@ -589,6 +673,9 @@ void ThemeManager::updateEffectiveTheme(bool applyToSystem)
     }
     else if (m_mode == QStringLiteral("light")) {
         shouldBeDark = false;
+    }
+    else if (!m_city.isEmpty()) {
+        shouldBeDark = !m_sun.up;
     }
     else {
         shouldBeDark = isDarkAt(QTime::currentTime().hour(), m_lightHour, m_darkHour);

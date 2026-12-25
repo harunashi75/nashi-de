@@ -49,7 +49,9 @@ repository are maintained. Fixes land there; there are no backports.
   undoable when it can be.
 - **Your data stays on the computer.** Activities, memory, journal and "where
   you were" files are in your home, readable and writable by you alone, and
-  nothing is sent online. The memory never records window titles, the text of
+  nothing in them is sent online. The weather is off until you choose a city in
+  Settings; then Open-Meteo.com receives the name you search for and, every half
+  hour, the city's position rounded to about ten kilometres. The memory never records window titles, the text of
   notifications or what you type, and it is erased after 90 days, paused with
   "don't remember anything" and forgotten with "forget the last hour".
 - **Packages are signed.** The `[nashi]` repository and its packages are signed;

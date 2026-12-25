@@ -13,9 +13,20 @@
     </message>
 </context>
 <context>
+    <name>OpenShelf</name>
+    <message numerus="yes">
+        <location filename="../qml/OpenShelf.qml" line="658"/>
+        <source>ouvre les %n chose(s)</source>
+        <translation>
+            <numerusform>ouvre la chose choisie</numerusform>
+            <numerusform>ouvre les %n choses</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>PageWindow</name>
     <message numerus="yes">
-        <location filename="../qml/PageWindow.qml" line="535"/>
+        <location filename="../qml/PageWindow.qml" line="533"/>
         <source>%n page(s)</source>
         <translation>
             <numerusform>%n page</numerusform>

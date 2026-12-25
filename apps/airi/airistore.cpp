@@ -275,10 +275,19 @@ QJsonArray AiriStore::sessions(const QString &query)
         }
         bool matches = needle.isEmpty() || Nashi::foldText(session.value("title"_L1).toString()).contains(needle);
         const QJsonArray messages = session.value("messages"_L1).toArray();
-        for (qsizetype i = 0; !matches && i < messages.size(); ++i)
-            matches = Nashi::foldText(messages.at(i).toObject().value("content"_L1).toString()).contains(needle);
+        // Ce qu'on montre sous le titre : la phrase qui contient ce qu'on
+        // cherche, sinon la dernière que l'utilisateur a écrite
+        QString excerpt;
+        for (qsizetype i = messages.size() - 1; i >= 0 && excerpt.isEmpty(); --i) {
+            const QJsonObject message = messages.at(i).toObject();
+            const QString content = message.value("content"_L1).toString();
+            if (needle.isEmpty() ? message.value("role"_L1) == "user"_L1 : Nashi::foldText(content).contains(needle)) {
+                excerpt = content.simplified().left(200);
+                matches = true;
+            }
+        }
         if (matches) {
-            found.append({ { u"id"_s, id }, { u"title"_s, session.value("title"_L1) },
+            found.append({ { u"id"_s, id }, { u"title"_s, session.value("title"_L1) }, { u"excerpt"_s, excerpt },
                 { u"updated_at"_s, session.value("updated_at"_L1) } });
         }
     }

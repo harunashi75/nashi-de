@@ -24,6 +24,7 @@ qt_add_qml_module(nashi-places
     QML_FILES
         qml/Main.qml
         qml/PlaceRow.qml
+        qml/HomeView.qml
         qml/ShelfView.qml
         qml/ShelfItem.qml
         qml/PlaceTrail.qml

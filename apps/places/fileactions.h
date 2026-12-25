@@ -71,6 +71,8 @@ public:
     Q_INVOKABLE void deletePermanently(const QList<QUrl> &urls);
     Q_INVOKABLE void restore(const QList<QUrl> &urls);
     Q_INVOKABLE void emptyTrash();
+    // Ce que KIO en sait ; à relire après trashChanged
+    Q_INVOKABLE static bool trashEmpty();
     Q_INVOKABLE void copyToClipboard(const QList<QUrl> &urls, bool cut);
     Q_INVOKABLE void paste(const QUrl &folder);
     Q_INVOKABLE void cancelTransfer(int id);

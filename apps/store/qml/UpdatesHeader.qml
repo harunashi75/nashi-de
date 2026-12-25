@@ -10,8 +10,9 @@ Column {
     id: header
 
     required property var store
-    // Les logiciels à mettre à jour, sous cet en-tête
-    property int count: 0
+    // Les logiciels à mettre à jour : dans la phrase, ou sous cet en-tête
+    property var apps: []
+    readonly property int count: apps.length
 
     readonly property var system: store.systemUpdate
     readonly property bool running: system.state !== ""
@@ -20,8 +21,13 @@ Column {
     readonly property bool finished: !running && outcome.ok !== undefined
     readonly property bool nothing: !running && !finished && !store.busy && !store.checking && store.totalUpdates === 0
     readonly property var rows: store.revision >= 0 ? store.systemRows() : []
+    // Rien n'est commencé : tout tient en une phrase
+    readonly property bool resting: !running && !finished && !store.busy && store.totalUpdates > 0
     property bool namesShown: false
+    // Le détail du système, sur demande tant que rien n'est commencé
+    property bool systemShown: false
 
+    signal opened(string id)
     signal failed()
 
     spacing: 0
@@ -93,9 +99,40 @@ Column {
         }
     }
 
+    UpdatesSentence {
+        width: parent.width
+        visible: header.resting
+        apps: header.apps
+        parts: header.rows
+        onOpened: id => header.opened(id)
+        onPartOpened: header.systemShown = !header.systemShown
+    }
+    Row {
+        visible: header.resting
+        topPadding: 18
+        bottomPadding: 16
+
+        StoreWord {
+            primary: true
+            text: qsTr("mettre tout à jour")
+            onClicked: {
+                if (!header.store.updateEverything())
+                    header.failed()
+            }
+        }
+        Text {
+            visible: header.store.updateSize !== ""
+            textFormat: Text.PlainText
+            text: " · " + qsTr("%1 à télécharger").arg(header.store.updateSize)
+            color: Theme.mutedTextColor
+            font.pixelSize: Theme.scaled(17)
+            font.weight: Font.Light
+        }
+    }
+
     // ---------- Où on en est ----------
     Row {
-        visible: !header.finished && !header.nothing
+        visible: !header.finished && !header.nothing && !header.resting
         spacing: 0
         bottomPadding: 6
 
@@ -120,10 +157,7 @@ Column {
                         + qsTr("tu peux fermer le Store, ça continue. N’éteins pas l’ordinateur.")
                 if (header.store.busy)
                     return qsTr("Les logiciels se mettent à jour.")
-                if (header.store.totalUpdates === 0)
-                    return qsTr("Je regarde…")
-                return [qsTr("%n mise(s) à jour", "", header.store.totalUpdates), header.store.updateSize, ""]
-                    .filter((x, i) => x !== "" || i === 2).join(" · ")
+                return qsTr("Je regarde…")
             }
             color: Theme.mutedTextColor
             font.pixelSize: Theme.scaled(17)
@@ -133,14 +167,6 @@ Column {
             visible: header.system.stoppable === true
             text: qsTr("arrêter")
             onClicked: header.store.stopSystemUpdate()
-        }
-        StoreWord {
-            visible: !header.running && !header.store.busy && header.store.totalUpdates > 0
-            text: qsTr("tout mettre à jour")
-            onClicked: {
-                if (!header.store.updateEverything())
-                    header.failed()
-            }
         }
     }
     // L'avancement de tout le système
@@ -161,12 +187,14 @@ Column {
     }
 
     // ---------- Le système ----------
-    StoreHeading {
-        visible: header.rows.length > 0
+    StoreNote {
+        visible: header.rows.length > 0 && (!header.resting || header.systemShown)
+        above: 22
+        drop: 14
         text: qsTr("le système")
     }
     Repeater {
-        model: header.rows
+        model: !header.resting || header.systemShown ? header.rows : []
 
         delegate: StoreRow {
             required property var modelData
@@ -185,7 +213,7 @@ Column {
     }
     Text {
         width: parent.width
-        visible: header.namesShown && header.rows.length > 0 && text !== ""
+        visible: header.namesShown && (!header.resting || header.systemShown) && text !== ""
         topPadding: 10
         wrapMode: Text.WordWrap
         textFormat: Text.PlainText
@@ -195,8 +223,8 @@ Column {
         font.pixelSize: Theme.fontSmall
     }
 
-    StoreHeading {
-        visible: header.count > 0
+    StoreNote {
+        visible: header.count > 0 && !header.resting
         text: qsTr("les logiciels")
     }
 }

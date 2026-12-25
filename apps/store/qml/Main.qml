@@ -123,6 +123,21 @@ NWindow {
         return verbs
     }
 
+    // Dans les colonnes : le plus utile d'abord, et « voir » seulement s'il y a
+    // la place (le nom ouvre déjà la fiche)
+    function cardVerbsOf(app) {
+        const verbs = verbsOf(app)
+        const see = verbs.shift()
+        return app.installed ? verbs : verbs.concat([see])
+    }
+
+    // Ce qu'on lit sous un nom ; chez les installés, « installé » n'apprend rien
+    function cardInfoOf(app) {
+        if (page === "installed" && !app.busy && !app.update && !app.review)
+            return [app.sourceLabel, app.size].filter(x => !!x).join(" · ")
+        return infoOf(app)
+    }
+
     function act(id, what, source) {
         if (what === "see" || what === "choose")
             open(id)
@@ -359,56 +374,109 @@ NWindow {
                     font.pixelSize: Theme.fontBody
                 }
 
-                // ---------- La liste ----------
+                // ---------- Les colonnes ----------
+                // Toute la largeur de la fenêtre : la marge ne doit pas être coupée
                 NList {
                     id: list
 
-                    width: parent.width
+                    readonly property real page: parent.width
+                    readonly property real side: (window.width - page) / 2
+                    readonly property int gap: 36
+                    readonly property int columns: Math.max(1, Math.min(3,
+                        Math.floor((page + gap) / (Theme.scaled(210) + gap))))
+                    readonly property bool brief: window.page === "installed" && window.filter === ""
+
+                    // Le logiciel mis en avant n'est pas répété dessous
+                    function linesOf(apps, columns, told, lead) {
+                        if (told)
+                            return []
+                        const kept = lead ? apps.filter(app => app.id !== lead) : apps
+                        const lines = []
+                        for (let i = 0; i < kept.length; i += columns)
+                            lines.push(kept.slice(i, i + columns))
+                        return lines
+                    }
+
+                    x: -side
+                    width: window.width
                     height: parent.height
                     visible: window.store.ready && !window.sheetShown
                     clip: true
-                    rows: window.rows
+                    rows: linesOf(window.rows, columns, headerItem?.told ?? false, headerItem?.leading ?? "")
                     boundsBehavior: Flickable.StopAtBounds
-                    reuseItems: true
                     ScrollBar.vertical: NScrollBar {}
 
-                    header: ListHeader {
+                    header: Item {
+                        readonly property bool told: head.told
+                        readonly property string leading: head.leading
+
                         width: list.width
-                        store: window.store
-                        page: window.page
-                        category: window.category
-                        filter: window.filter
-                        set: window.set
-                        count: window.rows.length
-                        onCategoryChosen: category => {
-                            window.category = category
-                            list.toTop()
+                        height: head.height
+
+                        ListHeader {
+                            id: head
+
+                            x: list.side
+                            width: list.page
+                            columns: list.columns
+                            gap: list.gap
+                            host: window
+                            store: window.store
+                            page: window.page
+                            category: window.category
+                            filter: window.filter
+                            set: window.set
+                            apps: window.rows
+                            onCategoryChosen: category => {
+                                window.category = category
+                                list.toTop()
+                            }
+                            onOpened: id => window.open(id)
+                            onSetOpened: set => window.set = set
+                            onUpdateFailed: window.tell(qsTr("Impossible de lancer la mise à jour."), true)
                         }
-                        onOpened: id => window.open(id)
-                        onSetOpened: set => window.set = set
-                        onUpdateFailed: window.tell(qsTr("Impossible de lancer la mise à jour."), true)
                     }
 
-                    delegate: StoreRow {
-                        id: appRow
+                    delegate: Item {
+                        id: line
 
                         required property var modelData
 
                         width: list.width
-                        name: modelData.name
-                        kind: modelData.kind
-                        info: window.infoOf(modelData)
-                        accentInfo: modelData.update && !modelData.busy
-                        warnInfo: !modelData.installed && !modelData.busy && (modelData.unverified || modelData.aur)
-                        busy: modelData.busy
-                        progress: modelData.progress
-                        verbs: window.verbsOf(modelData)
-                        onOpened: window.open(modelData.id)
-                        onVerb: what => window.act(modelData.id, what)
+                        height: cards.height + 28
+
+                        Row {
+                            id: cards
+
+                            x: list.side
+                            spacing: list.gap
+
+                            Repeater {
+                                model: line.modelData
+
+                                delegate: StoreCard {
+                                    required property var modelData
+
+                                    width: (list.page - (list.columns - 1) * list.gap) / list.columns
+                                    brief: list.brief
+                                    name: modelData.name
+                                    sentence: modelData.summary || modelData.kind
+                                    info: window.cardInfoOf(modelData)
+                                    accentInfo: modelData.update && !modelData.busy
+                                    warnInfo: !modelData.installed && !modelData.busy && (modelData.unverified || modelData.aur)
+                                    busy: modelData.busy
+                                    progress: modelData.progress
+                                    verbs: window.cardVerbsOf(modelData)
+                                    onOpened: window.open(modelData.id)
+                                    onVerb: what => window.act(modelData.id, what)
+                                }
+                            }
+                        }
                     }
 
                     footer: Column {
-                        width: list.width
+                        x: list.side
+                        width: list.page
 
                         Text {
                             visible: window.page === "discover" && window.rows.length >= window.listLimit

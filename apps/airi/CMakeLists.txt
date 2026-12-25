@@ -42,6 +42,7 @@ qt_add_qml_module(nashi-airi
     VERSION 1.0
     QML_FILES
         qml/Main.qml
+        qml/PastSheet.qml
 )
 
 qt_add_resources(nashi-airi "nashi_airi_icon"

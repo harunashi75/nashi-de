@@ -1,6 +1,8 @@
 #pragma once
 
 #include <QAbstractListModel>
+#include <QDateTime>
+#include <QSortFilterProxyModel>
 #include <QStringList>
 #include <QTimer>
 #include <QUrl>
@@ -10,6 +12,21 @@
 
 #include <memory>
 #include <vector>
+
+// Les transferts d'un même moment : ce qui descend, ce qui attend, ce qui est
+// arrivé (le dernier arrivé d'abord)
+class TorrentStage : public QSortFilterProxyModel
+{
+public:
+    TorrentStage(int stage, QAbstractItemModel *source, QObject *parent);
+
+protected:
+    bool filterAcceptsRow(int row, const QModelIndex &parent) const override;
+    bool lessThan(const QModelIndex &left, const QModelIndex &right) const override;
+
+private:
+    int m_stage;
+};
 
 // Les transferts, tenus par libtorrent. Chacun est décrit par un fichier de
 // reprise dans `stateDir`, relu au démarrage.
@@ -24,8 +41,14 @@ class TorrentSession : public QAbstractListModel
     Q_PROPERTY(QString savePath READ savePath WRITE setSavePath NOTIFY savePathChanged)
     // Continuer à envoyer aux autres une fois le téléchargement terminé
     Q_PROPERTY(bool seedAfter READ seedAfter WRITE setSeedAfter NOTIFY seedAfterChanged)
+    Q_PROPERTY(QAbstractItemModel *underway READ underway CONSTANT)
+    Q_PROPERTY(QAbstractItemModel *waiting READ waiting CONSTANT)
+    Q_PROPERTY(QAbstractItemModel *arrived READ arrived CONSTANT)
 
 public:
+    // Une erreur reste « en route » : c'est là qu'on la voit
+    enum Stage { Underway, Waiting, Arrived };
+
     enum Role {
         IdRole = Qt::UserRole + 1,
         NameRole,
@@ -42,6 +65,9 @@ public:
         PeersRole,
         FolderRole,
         ErrorRole,
+        // Quand il est arrivé ; invalide si on ne le sait pas
+        FinishedAtRole,
+        StageRole,
     };
 
     struct Options {
@@ -67,6 +93,10 @@ public:
     void setSavePath(const QString &path);
     bool seedAfter() const { return m_seedAfter; }
     void setSeedAfter(bool seed);
+
+    QAbstractItemModel *underway() { return &m_underway; }
+    QAbstractItemModel *waiting() { return &m_waiting; }
+    QAbstractItemModel *arrived() { return &m_arrived; }
 
     // Lien magnet, chemin ou URL « file: » d'un .torrent. Renvoie une erreur
     // à montrer, ou une chaîne vide.
@@ -112,12 +142,14 @@ private:
         int downRate = 0;
         int upRate = 0;
         int peers = 0;
+        QDateTime finishedAt;
     };
 
     bool insert(lt::add_torrent_params params, const QString &resumeFile, QString *error);
     int row(int id) const;
     int row(const lt::torrent_handle &handle) const;
     static void read(Item &item);
+    static Stage stage(const Item &item);
     void refresh();
     void handleAlerts();
     void requestSave(const lt::torrent_handle &handle);
@@ -133,4 +165,7 @@ private:
     int m_ticks = 0;
     int m_pendingSaves = 0;
     QTimer m_timer;
+    TorrentStage m_underway{Underway, this, this};
+    TorrentStage m_waiting{Waiting, this, this};
+    TorrentStage m_arrived{Arrived, this, this};
 };

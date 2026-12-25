@@ -89,8 +89,13 @@ private slots:
             QCOMPARE(session.count(), 1);
             QCOMPARE(value(session, TorrentSession::NameRole).toString(), u"Essai"_s);
             QTRY_COMPARE(value(session, TorrentSession::StateRole).toString(), u"metadata"_s);
+            QCOMPARE(session.underway()->rowCount(), 1);
             session.setPaused(value(session, TorrentSession::IdRole).toInt(), true);
             QTRY_COMPARE(value(session, TorrentSession::StateRole).toString(), u"paused"_s);
+            // Il change de moment tout de suite, et n'est que dans un seul
+            QCOMPARE(session.underway()->rowCount(), 0);
+            QCOMPARE(session.waiting()->rowCount(), 1);
+            QCOMPARE(session.arrived()->rowCount(), 0);
         }
         {
             TorrentSession session(options(root.path(), u"a"_s));
@@ -126,6 +131,11 @@ private slots:
         // Terminé sans partage : s'arrête de lui-même
         QTRY_COMPARE(value(leecher, TorrentSession::StateRole).toString(), u"done"_s);
         QCOMPARE(value(leecher, TorrentSession::ProgressRole).toDouble(), 1.0);
+        QCOMPARE(leecher.underway()->rowCount(), 0);
+        QCOMPARE(leecher.arrived()->rowCount(), 1);
+        const QDateTime arrived = value(leecher, TorrentSession::FinishedAtRole).toDateTime();
+        QVERIFY(arrived.isValid());
+        QVERIFY(qAbs(arrived.secsTo(QDateTime::currentDateTime())) < 60);
         QFile received(root.filePath(u"dest/image.iso"_s));
         QFile sent(root.filePath(u"source/image.iso"_s));
         QVERIFY(received.open(QIODevice::ReadOnly));

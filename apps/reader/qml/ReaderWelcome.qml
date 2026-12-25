@@ -50,17 +50,10 @@ NWindow {
         }
     }
 
-    NFileDialog {
+    OpenShelf {
         id: dialog
 
-        parent: Overlay.overlay
-        anchors.centerIn: Overlay.overlay
-        width: Math.min(720, Overlay.overlay ? Overlay.overlay.width - 40 : 720)
-        height: Math.min(520, Overlay.overlay ? Overlay.overlay.height - 40 : 520)
-        mode: "openMany"
-        title: qsTr("Ouvrir")
-        patterns: ReaderFiles.patterns()
-        onChosenUrls: urls => ReaderFiles.route(urls)
+        onChosenSeveral: files => ReaderFiles.route(files)
     }
 
     DropArea {

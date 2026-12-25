@@ -12,6 +12,8 @@ ListView {
     id: list
 
     property var rows: []
+    property bool keeping: false
+    property real lastOrigin: 0
 
     function toTop() {
         // Après les liaisons : les nouvelles rangées sont peut-être en route
@@ -20,6 +22,7 @@ ListView {
 
     // À appeler autour d'un changement qui reconstruit tout
     function keepPlace(change) {
+        keeping = true
         const from = contentY - originY
         const current = currentIndex
         change()
@@ -29,6 +32,16 @@ ListView {
         // Les rangées manquantes naissent, puis la fin de liste borne la vue
         forceLayout()
         returnToBounds()
+        keeping = false
+        lastOrigin = originY
+    }
+
+    // L'en-tête grandit (il se remplit après coup) : une liste restée en haut
+    // y reste, au lieu de glisser dessous
+    onOriginYChanged: {
+        if (!keeping && contentY <= lastOrigin + 1 && contentY > originY)
+            toTop()
+        lastOrigin = originY
     }
 
     onRowsChanged: keepPlace(() => { model = rows })

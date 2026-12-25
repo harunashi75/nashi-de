@@ -184,6 +184,15 @@ add_executable(tst_notes tst_notes.cpp)
 target_link_libraries(tst_notes PRIVATE nashi-notes-store Qt6::Test)
 add_test(NAME notes COMMAND tst_notes)
 
+# Le sélecteur du Lecteur : aperçus déjà gardés, choses d'un dossier
+add_executable(tst_readerfiles tst_readerfiles.cpp
+    ${PROJECT_SOURCE_DIR}/apps/reader/readerfiles.cpp
+    ${PROJECT_SOURCE_DIR}/apps/reader/readerfiles.h
+)
+target_include_directories(tst_readerfiles PRIVATE ${PROJECT_SOURCE_DIR}/apps/reader)
+target_link_libraries(tst_readerfiles PRIVATE Qt6::Test Qt6::Gui Qt6::Qml)
+add_test(NAME readerfiles COMMAND tst_readerfiles)
+
 add_executable(tst_mediafolder tst_mediafolder.cpp
     ${PROJECT_SOURCE_DIR}/apps/reader/mediafolder.cpp
     ${PROJECT_SOURCE_DIR}/apps/reader/mediafolder.h

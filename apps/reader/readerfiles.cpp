@@ -1,9 +1,13 @@
 #include "readerfiles.h"
 
+#include <QCryptographicHash>
+#include <QDateTime>
 #include <QDir>
 #include <QFileInfo>
+#include <QImage>
 #include <QMimeDatabase>
 #include <QProcess>
+#include <QStandardPaths>
 
 namespace
 {
@@ -93,4 +97,29 @@ bool ReaderFiles::toWorkshop(const QList<QUrl> &urls)
     for (const QUrl &url : urls)
         paths << (url.isLocalFile() ? url.toLocalFile() : url.toString());
     return !paths.isEmpty() && QProcess::startDetached(u"nashi-workshop"_s, paths);
+}
+
+// https://specifications.freedesktop.org/thumbnail-spec : le nom est le MD5
+// de l'adresse, et l'image dit de quand date le fichier qu'elle montre
+QUrl ReaderFiles::savedPreview(const QUrl &url)
+{
+    if (!url.isLocalFile())
+        return {};
+    const QString cache = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation);
+    const QString name = QString::fromLatin1(QCryptographicHash::hash(url.toEncoded(), QCryptographicHash::Md5).toHex());
+    const QString modified = QString::number(QFileInfo(url.toLocalFile()).lastModified().toSecsSinceEpoch());
+    for (const char *size : { "large", "x-large", "xx-large", "normal" }) {
+        const QString path = QStringLiteral("%1/thumbnails/%2/%3.png").arg(cache, QLatin1String(size), name);
+        // QImageReader::text coupe ce nom à son premier « : »
+        if (QFileInfo::exists(path) && QImage(path).text(QStringLiteral("Thumb::MTime")) == modified)
+            return QUrl::fromLocalFile(path);
+    }
+    return {};
+}
+
+int ReaderFiles::count(const QUrl &folder)
+{
+    const QString path = folder.toLocalFile();
+    // QDir("") désignerait le dossier courant
+    return path.isEmpty() ? 0 : int(QDir(path).entryList(QDir::AllEntries | QDir::NoDotAndDotDot).size());
 }

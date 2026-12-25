@@ -87,6 +87,10 @@ private slots:
         QCOMPARE(airi.messages(id).size(), before);
 
         QCOMPARE(airi.sessions(u"BONJOUR"_s).size(), 1);
+        // Sous le titre : ce qui contient la recherche
+        QVERIFY(airi.sessions(u"BONJOUR"_s).first().toMap().value(u"excerpt"_s).toString()
+                    .contains(u"bonjour"_s, Qt::CaseInsensitive));
+        QVERIFY(!airi.sessions().first().toMap().value(u"excerpt"_s).toString().isEmpty());
         QCOMPARE(airi.sessions(u"absent"_s).size(), 0);
         QVERIFY(airi.rename(id, u"  Mon   titre "_s));
         QCOMPARE(airi.sessions().first().toMap().value(u"title"_s).toString(), u"Mon titre"_s);

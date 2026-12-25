@@ -27,10 +27,16 @@ NWindow {
         : Math.ceil((monthStart.getDay()
             + new Date(chosen.getFullYear(), chosen.getMonth() + 1, 0).getDate()) / 7) * 7
     readonly property var chosenEvents: eventsOn(chosen, store.revision)
-    readonly property var agendaDates: store.revision >= 0
-        ? store.datesInMonth(key(chosen).slice(0, 7)) : []
+    // L'agenda : les jours où il y a quelque chose. Le mois en cours commence
+    // aujourd'hui, et déborde de deux semaines sur le suivant
+    readonly property bool thisMonth: key(chosen).slice(0, 7) === key(today).slice(0, 7)
+    property bool pastShown: false
+    readonly property int pastCount: store.revision >= 0 && thisMonth
+        ? store.datesInMonth(key(today).slice(0, 7)).filter(k => k < key(today)).length : 0
+    readonly property var agendaDays: datesAhead(store.revision)
     onMonthStartChanged: agenda.toTop()
-    onChosenChanged: daily.toTop()
+    onViewChanged: agenda.toTop()
+    onChosenChanged: Qt.callLater(daily.showStart)
     readonly property bool shortcutsEnabled: !eventDialog.visible && !importDialog.visible
         && !fileDialog.visible
 
@@ -46,6 +52,42 @@ NWindow {
     function format(d, pattern) { return d.toLocaleDateString(uiLocale, pattern) }
     // « revision » ne sert qu'à réévaluer les liaisons après une écriture
     function eventsOn(d, revision) { return store.eventsOn(key(d)) }
+
+    // [{ day, age, free }] : « age » donne la taille, « free » les jours vides qui suivent
+    function datesAhead(revision) {
+        const now = key(today)
+        let keys = store.datesInMonth(key(chosen).slice(0, 7))
+        if (thisMonth) {
+            const next = new Date(today.getFullYear(), today.getMonth() + 1, 1, 12)
+            const limit = key(addDays(today, 14))
+            keys = keys.concat(store.datesInMonth(key(next).slice(0, 7)).filter(k => k <= limit))
+                .filter(k => k > now || (pastShown && k < now))
+            keys.push(now)
+            keys.sort()
+        }
+        return keys.map((k, i) => {
+            const away = Math.round((fromKey(k) - today) / 86400000)
+            const next = i + 1 < keys.length ? Math.round((fromKey(keys[i + 1]) - fromKey(k)) / 86400000) - 1 : 0
+            return { day: k, age: !thisMonth ? 1 : away < 0 ? -1 : away === 0 ? 0 : away < 7 ? 1 : 2,
+                free: away >= 0 || !thisMonth ? next : 0 }
+        })
+    }
+
+    function dayWord(k) {
+        const date = fromKey(k)
+        if (k === key(today))
+            return qsTr("aujourd’hui")
+        if (k === key(addDays(today, 1)))
+            return qsTr("demain")
+        return format(date, date.getMonth() === chosen.getMonth() ? qsTr("dddd d") : qsTr("dddd d MMMM"))
+    }
+
+    // L'heure qu'il est, pour le trait de lumière du fil
+    property real hourNow: 0
+    function readClock() {
+        const now = new Date()
+        hourNow = now.getHours() + now.getMinutes() / 60
+    }
 
     // Précédent / suivant : une semaine ou un mois
     function move(step) {
@@ -82,10 +124,15 @@ NWindow {
     minimumHeight: 480
     visible: true
 
-    Component.onCompleted: if (initialFile.toString() !== "") importFile(initialFile)
+    Component.onCompleted: {
+        readClock()
+        if (initialFile.toString() !== "")
+            importFile(initialFile)
+    }
 
     onActiveChanged: {
         if (active) {
+            readClock()
             today = noon(new Date())
             store.reload()
         }
@@ -97,6 +144,7 @@ NWindow {
         running: true
         repeat: true
         onTriggered: {
+            window.readClock()
             if (window.key(new Date()) !== window.key(window.today))
                 window.today = window.noon(new Date())
         }
@@ -433,6 +481,8 @@ NWindow {
 
                                 Text {
                                     visible: cell.room > 0 && cell.events.length > cell.shown
+                                    width: lines.width
+                                    elide: Text.ElideRight
                                     leftPadding: 9
                                     text: qsTr("et %1 de plus").arg(cell.events.length - cell.shown)
                                     color: Theme.subtleTextColor
@@ -444,62 +494,122 @@ NWindow {
                 }
             }
 
-            // Agenda du mois : les jours, puis leurs événements
-            NList {
-                id: agenda
+            // L'agenda : les jours dans la marge, le plus proche en grand, et les
+            // vides dits en mots. La liste occupe toute la largeur, pour que la
+            // marge ne soit pas coupée
+            Item {
+                id: agendaPlace
+
+                readonly property real side: (window.width - width) / 2
 
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 visible: window.view === "agenda"
-                clip: true
-                spacing: 10
-                leftMargin: 8
-                boundsBehavior: Flickable.StopAtBounds
-                rows: window.agendaDates
-                ScrollBar.vertical: NScrollBar {}
 
-                delegate: Column {
-                    id: group
+                NList {
+                    id: agenda
 
-                    required property string modelData
+                    x: -agendaPlace.side
+                    width: window.width
+                    height: parent.height
+                    clip: true
+                    boundsBehavior: Flickable.StopAtBounds
+                    rows: window.agendaDays
+                    ScrollBar.vertical: NScrollBar {}
 
-                    width: agenda.width - 24
-                    spacing: 0
+                    header: Item {
+                        width: agenda.width
+                        height: past.visible ? past.height + 26 : 0
 
-                    Text {
-                        bottomPadding: 4
-                        text: window.capital(window.format(window.fromKey(group.modelData), qsTr("dddd d MMMM")))
-                        color: window.key(window.today) === group.modelData ? Theme.accentColor : Theme.subtleTextColor
-                        font.pixelSize: Theme.fontSmall
-                    }
+                        Word {
+                            id: past
 
-                    Repeater {
-                        model: window.eventsOn(window.fromKey(group.modelData), window.store.revision)
-
-                        delegate: EventRow {
-                            required property var modelData
-
-                            event: modelData
-                            width: group.width
-                            onActivated: window.editEvent(modelData)
+                            x: agendaPlace.side
+                            visible: window.pastCount > 0
+                            text: window.pastShown ? qsTr("cache les jours passés")
+                                : qsTr("%n jour(s) passé(s)", "", window.pastCount)
+                            onClicked: window.pastShown = !window.pastShown
                         }
                     }
-                }
 
-                Text {
-                    visible: agenda.count === 0
-                    text: qsTr("Rien ce mois-ci.")
-                    color: Theme.mutedTextColor
-                    font.pixelSize: Theme.scaled(13)
+                    delegate: Item {
+                        id: group
+
+                        required property var modelData
+                        readonly property var events: window.eventsOn(window.fromKey(modelData.day), window.store.revision)
+
+                        width: agenda.width
+                        height: content.y + content.height + 34
+
+                        Item {
+                            x: agendaPlace.side
+
+                            NMarginNote {
+                                id: note
+
+                                y: aside ? (group.modelData.age === 0 ? 14 : 8) : 0
+                                text: window.dayWord(group.modelData.day)
+                                color: group.modelData.age === 0 && window.thisMonth ? Theme.accentColor : Theme.subtleTextColor
+                            }
+                        }
+                        Column {
+                            id: content
+
+                            x: agendaPlace.side
+                            y: note.room
+                            width: agendaPlace.width
+
+                            Text {
+                                visible: group.events.length === 0
+                                height: visible ? implicitHeight + 8 : 0
+                                text: qsTr("rien de prévu")
+                                color: Theme.mutedTextColor
+                                font.pixelSize: Theme.scaled(23)
+                                font.weight: Font.Light
+                            }
+                            Repeater {
+                                model: group.events
+
+                                delegate: ComingEvent {
+                                    required property var modelData
+
+                                    event: modelData
+                                    age: group.modelData.age
+                                    width: content.width
+                                    onActivated: window.editEvent(modelData)
+                                }
+                            }
+                            // Le vide aussi se lit
+                            Text {
+                                visible: group.modelData.free > 1
+                                topPadding: 26
+                                leftPadding: group.events.length ? Theme.scaled(62) + 41 : 0
+                                text: qsTr("%n jour(s) libre(s)", "", group.modelData.free)
+                                color: Theme.subtleTextColor
+                                font.pixelSize: Theme.fontSmall
+                                font.italic: true
+                            }
+                        }
+                    }
+
+                    Text {
+                        x: agendaPlace.side
+                        visible: agenda.count === 0
+                        text: qsTr("Rien ce mois-ci.")
+                        color: Theme.mutedTextColor
+                        font.pixelSize: Theme.fontBody
+                    }
                 }
             }
 
-            // Le jour choisi, à côté : son nom, ses événements, un mot pour ajouter
+            // Le jour choisi, à côté : son nom, un mot pour ajouter, et son fil
             ColumnLayout {
+                visible: window.view !== "agenda"
                 Layout.fillWidth: window.compactWindow
                 Layout.fillHeight: !window.compactWindow
-                Layout.preferredWidth: 240
-                Layout.preferredHeight: window.compactWindow ? 150 : -1
+                Layout.preferredWidth: Theme.scaled(280)
+                Layout.maximumWidth: window.compactWindow ? Infinity : window.width * 0.32
+                Layout.preferredHeight: window.compactWindow ? 210 : -1
                 spacing: 6
 
                 Text {
@@ -528,25 +638,15 @@ NWindow {
                     Word { text: qsTr("ajoute"); onClicked: window.newEvent() }
                 }
 
-                NList {
+                DayThread {
                     id: daily
 
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    clip: true
-                    spacing: 2
-                    leftMargin: 8
-                    boundsBehavior: Flickable.StopAtBounds
-                    rows: window.chosenEvents
-                    ScrollBar.vertical: NScrollBar {}
-
-                    delegate: EventRow {
-                        required property var modelData
-
-                        event: modelData
-                        width: daily.width - 16
-                        onActivated: window.editEvent(modelData)
-                    }
+                    events: window.chosenEvents
+                    now: window.key(window.chosen) === window.key(window.today) ? window.hourNow : -1
+                    onActivated: event => window.editEvent(event)
+                    Component.onCompleted: Qt.callLater(showStart)
                 }
             }
         }

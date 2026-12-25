@@ -4,7 +4,7 @@
 <context>
     <name>ListHeader</name>
     <message numerus="yes">
-        <location filename="../qml/ListHeader.qml" line="117"/>
+        <location filename="../qml/ListHeader.qml" line="172"/>
         <source>%n à installer</source>
         <translation>
             <numerusform>%n à installer</numerusform>
@@ -53,19 +53,30 @@
 <context>
     <name>UpdatesHeader</name>
     <message numerus="yes">
-        <location filename="../qml/UpdatesHeader.qml" line="59"/>
+        <location filename="../qml/UpdatesHeader.qml" line="65"/>
         <source>%n paquet(s) du système mis à jour.</source>
         <translation>
             <numerusform>%n paquet du système mis à jour.</numerusform>
             <numerusform>%n paquets du système mis à jour.</numerusform>
         </translation>
     </message>
+</context>
+<context>
+    <name>UpdatesSentence</name>
     <message numerus="yes">
-        <location filename="../qml/UpdatesHeader.qml" line="125"/>
-        <source>%n mise(s) à jour</source>
+        <location filename="../qml/UpdatesSentence.qml" line="27"/>
+        <source>%n autre(s)</source>
         <translation>
-            <numerusform>%n mise à jour</numerusform>
-            <numerusform>%n mises à jour</numerusform>
+            <numerusform>%n autre</numerusform>
+            <numerusform>%n autres</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/UpdatesSentence.qml" line="28"/>
+        <source>%n chose(s) ont une nouvelle version :</source>
+        <translation>
+            <numerusform>Une chose a une nouvelle version :</numerusform>
+            <numerusform>%n choses ont une nouvelle version :</numerusform>
         </translation>
     </message>
 </context>

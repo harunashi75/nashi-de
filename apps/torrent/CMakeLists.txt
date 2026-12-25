@@ -19,6 +19,8 @@ qt_add_qml_module(nashi-torrent
     QML_FILES
         qml/Main.qml
         qml/TorrentRow.qml
+        qml/ArrivedTorrent.qml
+        qml/TorrentVerbs.qml
 )
 
 qt_add_resources(nashi-torrent "nashi_torrent_icon"

@@ -414,13 +414,11 @@ NWindow {
         textFormat: TextEdit.PlainText
     }
 
-    PdfOpenDialog {
+    OpenShelf {
         id: fileDialog
 
-        anchors.centerIn: Overlay.overlay
-        width: Math.min(640, window.width - 40)
-        height: Math.min(500, window.height - 40)
-        onFileChosen: file => window.open(file)
+        kind: "page"
+        onChosen: file => window.open(file)
     }
 
     PdfPrintDialog {

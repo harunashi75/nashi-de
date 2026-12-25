@@ -125,7 +125,7 @@ NWindow {
     }
 
     function openDialog() {
-        fileDialog.subtitles = false
+        fileDialog.kind = "film"
         fileDialog.open()
     }
 
@@ -134,7 +134,7 @@ NWindow {
     }
 
     function openSubtitleDialog() {
-        fileDialog.subtitles = true
+        fileDialog.kind = "subtitles"
         if (hasMedia && source.toString().startsWith("file:"))
             fileDialog.folder = folders.parentFolder(source.toString() + "/x")
         fileDialog.open()
@@ -577,14 +577,12 @@ NWindow {
         onTriggered: message.text = ""
     }
 
-    MediaOpenDialog {
+    OpenShelf {
         id: fileDialog
 
-        anchors.centerIn: Overlay.overlay
-        width: Math.min(640, window.width - 40)
-        height: Math.min(500, window.height - 40)
+        kind: "film"
         onChosen: file => {
-            if (subtitles)
+            if (kind === "subtitles")
                 tracks.addSubtitleFile(file)
             else
                 window.open([file])

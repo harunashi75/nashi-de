@@ -12,7 +12,6 @@ NWindow {
     required property var remote
     required property var startSources
 
-    property string filter: "all"
     property string problem: ""
     // Venus d'un navigateur ou du gestionnaire de fichiers : à confirmer
     property var pending: []
@@ -34,6 +33,12 @@ NWindow {
         }
         pending = pending.concat(known)
         askNext()
+    }
+
+    function askRemoval(id, name) {
+        removeId = id
+        removeName = name
+        removal.open()
     }
 
     function askNext() {
@@ -177,23 +182,28 @@ NWindow {
         onActivated: torrentDialog.openFor("openMany", "")
     }
 
-    component Word: Text {
-        id: word
+    // Un moment des transferts, nommé dans la marge
+    component Band: Item {
+        id: band
 
-        signal clicked()
-        property bool on: false
-        property string name: text
+        property string title
+        property bool shown: true
+        default property alias content: inside.data
 
-        color: on || wordPress.lit ? Theme.textColor : Theme.subtleTextColor
-        font.pixelSize: Theme.fontSmall
+        visible: shown
+        width: parent?.width ?? 0
+        height: shown ? inside.y + inside.height + 38 : 0
 
-        NPress { id: wordPress; name: word.name; onClicked: word.clicked() }
-
-        Rectangle {
-            anchors { left: parent.left; right: parent.right; top: parent.bottom; topMargin: 3 }
-            height: 1
-            visible: word.on
-            color: Theme.accentColor
+        NMarginNote {
+            id: note
+            y: aside ? 4 : 0
+            text: band.title
+        }
+        Column {
+            id: inside
+            y: note.room
+            width: parent.width
+            spacing: 26
         }
     }
 
@@ -268,57 +278,95 @@ NWindow {
             }
         }
         Rectangle {
-            Layout.preferredWidth: magnet.width
+            Layout.fillWidth: true
+            Layout.maximumWidth: 560
             Layout.topMargin: -21
             Layout.bottomMargin: 20
             implicitHeight: 1
             color: magnet.activeFocus ? Theme.withAlpha(Theme.textColor, 0.6) : Theme.trackColor
         }
 
-        // Les filtres, en mots
-        Row {
-            Layout.bottomMargin: 10
-            visible: window.session.count > 0
-            spacing: 22
+        // Ce qui descend prend de la place ; ce qui est arrivé se tasse. La vue
+        // occupe toute la largeur, pour que la marge ne soit pas coupée
+        Item {
+            id: place
 
-            Repeater {
-                model: [
-                    { value: "all", text: qsTr("tous") },
-                    { value: "active", text: qsTr("en cours") },
-                    { value: "paused", text: qsTr("en pause") },
-                    { value: "done", text: qsTr("terminés") }
-                ]
-                delegate: Word {
-                    required property var modelData
-                    text: modelData.text
-                    on: window.filter === modelData.value
-                    onClicked: window.filter = modelData.value
-                }
-            }
-        }
-
-        ListView {
-            id: list
+            readonly property real side: (window.width - width) / 2
 
             Layout.fillWidth: true
             Layout.fillHeight: true
-            clip: true
-            leftMargin: 0
-            // Les lignes filtrées ne laissent pas de trou : hauteur nulle
-            spacing: 0
-            boundsBehavior: Flickable.StopAtBounds
-            model: window.session
-            ScrollBar.vertical: NScrollBar {}
 
-            delegate: TorrentRow {
-                width: ListView.view.width - 16
-                height: implicitHeight
-                session: window.session
-                filter: window.filter
-                onRemoveRequested: (id, name) => {
-                    window.removeId = id
-                    window.removeName = name
-                    removal.open()
+            Flickable {
+                id: view
+
+                x: -place.side
+                width: window.width
+                height: parent.height
+                clip: true
+                boundsBehavior: Flickable.StopAtBounds
+                contentHeight: bands.height + 30
+                ScrollBar.vertical: NScrollBar {}
+
+                Column {
+                    id: bands
+
+                    x: place.side
+                    width: place.width
+
+                    Band {
+                        title: qsTr("en route")
+                        shown: underway.count > 0
+
+                        Repeater {
+                            id: underway
+
+                            model: window.session.underway
+                            delegate: TorrentRow {
+                                width: bands.width
+                                session: window.session
+                                onRemoveRequested: (id, name) => window.askRemoval(id, name)
+                            }
+                        }
+                    }
+                    Band {
+                        title: qsTr("en pause")
+                        shown: waiting.count > 0
+
+                        Repeater {
+                            id: waiting
+
+                            model: window.session.waiting
+                            delegate: TorrentRow {
+                                width: bands.width
+                                session: window.session
+                                onRemoveRequested: (id, name) => window.askRemoval(id, name)
+                            }
+                        }
+                    }
+                    Band {
+                        title: qsTr("arrivés")
+                        shown: arrived.count > 0
+
+                        Grid {
+                            id: shelf
+
+                            columns: width >= Theme.scaled(560) ? 2 : 1
+                            width: bands.width
+                            columnSpacing: 40
+                            rowSpacing: 16
+
+                            Repeater {
+                                id: arrived
+
+                                model: window.session.arrived
+                                delegate: ArrivedTorrent {
+                                    width: (shelf.width - (shelf.columns - 1) * shelf.columnSpacing) / shelf.columns
+                                    session: window.session
+                                    onRemoveRequested: (id, name) => window.askRemoval(id, name)
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }

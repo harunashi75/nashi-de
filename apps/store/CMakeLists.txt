@@ -50,6 +50,9 @@ qt_add_qml_module(nashi-store
     QML_FILES
         qml/Main.qml
         qml/StoreRow.qml
+        qml/StoreCard.qml
+        qml/StoreNote.qml
+        qml/UpdatesSentence.qml
         qml/StoreHeading.qml
         qml/ListHeader.qml
         qml/AppSheet.qml

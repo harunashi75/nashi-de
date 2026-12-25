@@ -143,13 +143,11 @@ NWindow {
 
     PhotoFolder { id: folders }
 
-    PhotoOpenDialog {
+    OpenShelf {
         id: fileDialog
 
-        anchors.centerIn: Overlay.overlay
-        width: Math.min(640, window.width - 40)
-        height: Math.min(500, window.height - 40)
-        onFileChosen: file => window.open([file])
+        kind: "image"
+        onChosen: file => window.open([file])
     }
 
     Shortcut { sequences: [StandardKey.Open]; onActivated: fileDialog.open() }

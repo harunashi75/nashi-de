@@ -74,6 +74,39 @@ void writeFile(const QString &path, const std::vector<char> &data)
 
 }
 
+TorrentStage::TorrentStage(int stage, QAbstractItemModel *source, QObject *parent)
+    : QSortFilterProxyModel(parent)
+    , m_stage(stage)
+{
+    setSourceModel(source);
+    sort(0);
+}
+
+bool TorrentStage::filterAcceptsRow(int row, const QModelIndex &parent) const
+{
+    return sourceModel()->index(row, 0, parent).data(TorrentSession::StageRole).toInt() == m_stage;
+}
+
+bool TorrentStage::lessThan(const QModelIndex &left, const QModelIndex &right) const
+{
+    if (m_stage == TorrentSession::Arrived) {
+        const QDateTime a = left.data(TorrentSession::FinishedAtRole).toDateTime();
+        const QDateTime b = right.data(TorrentSession::FinishedAtRole).toDateTime();
+        if (a != b)
+            return a > b;
+    }
+    return left.row() < right.row();
+}
+
+TorrentSession::Stage TorrentSession::stage(const Item &item)
+{
+    if (item.state == u"error"_s)
+        return Underway;
+    if (item.finished)
+        return Arrived;
+    return item.state == u"paused"_s ? Waiting : Underway;
+}
+
 TorrentSession::TorrentSession(const Options &options, QObject *parent)
     : QAbstractListModel(parent)
     , m_stateDir(options.stateDir)
@@ -209,6 +242,7 @@ void TorrentSession::read(Item &item)
     item.downRate = status.download_payload_rate;
     item.upRate = status.upload_payload_rate;
     item.peers = status.num_peers;
+    item.finishedAt = status.completed_time > 0 ? QDateTime::fromSecsSinceEpoch(status.completed_time) : QDateTime();
 
     if (status.errc)
         item.state = u"error"_s;
@@ -440,6 +474,8 @@ QVariant TorrentSession::data(const QModelIndex &index, int role) const
     case PeersRole: return item.peers;
     case FolderRole: return item.folder;
     case ErrorRole: return item.error;
+    case FinishedAtRole: return item.finishedAt;
+    case StageRole: return stage(item);
     }
     return {};
 }
@@ -451,5 +487,6 @@ QHash<int, QByteArray> TorrentSession::roleNames() const
         { FinishedRole, "finished" }, { ProgressRole, "progress" }, { SizeRole, "size" },
         { DoneRole, "done" }, { DownRateRole, "downRate" }, { UpRateRole, "upRate" },
         { PeersRole, "peers" }, { FolderRole, "folder" }, { ErrorRole, "error" },
+        { FinishedAtRole, "finishedAt" }, { StageRole, "stage" },
     };
 }

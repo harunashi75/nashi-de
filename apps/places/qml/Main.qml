@@ -37,7 +37,11 @@ NWindow {
     property url archiveUrl
     property string filter: ""
     onFilterChanged: itemList.toTop()
-    onLevelChanged: itemList.toTop()
+    onLevelChanged: {
+        itemList.toTop()
+        if (level === "root")
+            trashEmpty = FileActions.trashEmpty()
+    }
     property var selectedRows: new Set()
     property int anchorRow: -1
     property string renamingUrl: ""
@@ -54,7 +58,9 @@ NWindow {
     property bool asShelf: true
     readonly property bool canShelve: level === "folder" && directory.local
     readonly property bool shelved: canShelve && asShelf
-    readonly property var list: shelved ? shelfView : level === "folder" ? folderList : itemList
+    readonly property var list: shelved ? shelfView : level === "folder" ? folderList
+        : level === "root" ? homeView : itemList
+    property bool trashEmpty: true
     // Le nombre de choses du dossier, quelle que soit la vue
     readonly property int folderCount: directory.count
     readonly property var selectedUrls: Array.from(selectedRows, row => directory.urlAt(row))
@@ -291,24 +297,32 @@ NWindow {
         if (level === "root") {
             for (const place of homePlaces) {
                 const trash = place.url.toString() === FileActions.trashUrl.toString()
+                const system = place.url.toString() === "file:///"
+                const number = trash || system ? -1 : PlaceWords.count(place.url)
                 rows.push({
-                    type: trash ? "trash" : "place", kind: "lieu", place: true,
-                    name: place.name, url: place.url,
-                    info: trash ? qsTr("la corbeille")
-                        : place.url.toString() === "file:///" ? qsTr("le système · %1").arg(PlaceWords.free(place.url))
-                        : PlaceWords.things(PlaceWords.count(place.url)),
+                    type: trash ? "trash" : system ? "system" : "place", kind: "lieu", place: true,
+                    name: place.name, url: place.url, number: number >= 0 ? String(number) : "",
+                    info: trash ? (trashEmpty ? qsTr("la corbeille · vide") : qsTr("la corbeille"))
+                        : system ? qsTr("le système · %1").arg(PlaceWords.free(place.url))
+                        : PlaceWords.things(number),
                 })
             }
+            // Dans l'ordre où on les voit : les flèches suivent
+            const order = ["place", "trash", "system"]
+            rows.sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type))
             for (const drive of shownDrives) {
                 const key = isKey(drive)
                 const free = PlaceLogic.driveFree(drive)
+                const total = (drive.volumes ?? []).reduce((sum, volume) =>
+                    sum + (volume.mounted && volume.total > 0 ? volume.total : 0), 0)
                 rows.push({
                     type: "drive", kind: key ? "clé" : "disque", place: true,
                     name: drive.name || (key ? qsTr("Clé USB") : qsTr("Disque")), path: drive.path,
                     ejectable: drive.ejectable === true || drive.canPowerOff === true,
                     info: (key ? qsTr("une clé") : qsTr("un disque")) + " · "
-                        + (free >= 0 ? qsTr("%1 libres").arg(disks.formatSize(free))
-                            : key ? qsTr("pas ouverte") : disks.formatSize(drive.size)),
+                        + (free >= 0 ? qsTr("%1 libres sur %2").arg(disks.formatSize(free)).arg(disks.formatSize(total))
+                            : (key ? qsTr("pas ouverte") + " · " : "") + disks.formatSize(drive.size)),
+                    used: free >= 0 && total > 0 ? 1 - free / total : 0,
                 })
             }
         } else if (level === "drive") {
@@ -344,6 +358,7 @@ NWindow {
             return [qsTr("restaure"), qsTr("supprime")]
         switch (thing.type) {
         case "place":
+        case "system":
             return [qsTr("ouvre"), qsTr("ouvre à côté")]
         case "trash":
             return [qsTr("ouvre"), qsTr("vide la corbeille")]
@@ -395,6 +410,7 @@ NWindow {
     function open(thing) {
         switch (thing.type) {
         case "place":
+        case "system":
         case "trash":
             openFolder(thing.url)
             return
@@ -553,6 +569,7 @@ NWindow {
                 directory.forgetMount(folder, FileActions.home)
         }
         function onTrashChanged() {
+            window.trashEmpty = FileActions.trashEmpty()
             if (window.inTrash)
                 directory.reload()
         }
@@ -688,8 +705,7 @@ NWindow {
     function currentThing() {
         if (level === "folder")
             return cursorRow >= 0 && cursorRow < folderCount ? folderThing(cursorRow) : null
-        const item = cursorRow >= 0 ? list.itemAtIndex(cursorRow) : null
-        return item ? item.thing : null
+        return items[cursorRow] ?? null
     }
 
     Item {
@@ -884,6 +900,13 @@ NWindow {
                 event.accepted = true
                 return
             }
+            if (window.level === "root" && window.sheet === "" && arrows[event.key]
+                    && !(event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier))) {
+                window.cursorRow = homeView.neighbour(window.cursorRow, ...arrows[event.key])
+                homeView.positionViewAtIndex(window.cursorRow)
+                event.accepted = true
+                return
+            }
             if (event.key === Qt.Key_Down || event.key === Qt.Key_Up) {
                 const step = event.key === Qt.Key_Down ? 1 : -1
                 const next = Math.max(0, Math.min(view.count - 1, window.cursorRow + step))
@@ -930,7 +953,9 @@ NWindow {
         TapHandler {
             acceptedButtons: Qt.RightButton
             onTapped: eventPoint => {
-                if (!window.shelved || !shelfView.itemUnder(surface, eventPoint.position.x, eventPoint.position.y))
+                const under = window.shelved ? shelfView.itemUnder(surface, eventPoint.position.x, eventPoint.position.y)
+                    : window.level === "root" ? homeView.itemUnder(surface, eventPoint.position.x, eventPoint.position.y) : null
+                if (!under)
                     window.showMenu(null, eventPoint.position.x, eventPoint.position.y, surface)
             }
         }
@@ -1125,16 +1150,28 @@ NWindow {
                 }
             }
 
-            // Les rangées des autres lieux : racine, disque, archive
+            // L'accueil : les dossiers en mots, les disques et ce qui y est pris
+            HomeView {
+                id: homeView
+
+                x: -(window.width - parent.width) / 2
+                width: window.width
+                height: parent.height
+                visible: window.level === "root" && window.sheet === ""
+                host: window
+                rows: window.level === "root" ? window.items : []
+            }
+
+            // Les rangées des autres lieux : un disque, une archive
             NList {
                 id: itemList
 
                 width: parent.width
                 height: parent.height
                 leftMargin: 8
-                visible: window.level !== "folder" && window.sheet === ""
+                visible: window.level !== "folder" && window.level !== "root" && window.sheet === ""
                 clip: true
-                rows: window.items
+                rows: window.level !== "root" ? window.items : []
                 currentIndex: -1
                 boundsBehavior: Flickable.StopAtBounds
                 ScrollBar.vertical: NScrollBar {}
@@ -1164,7 +1201,7 @@ NWindow {
             Text {
                 width: parent.width
                 visible: window.sheet === ""
-                    && (window.level === "folder" ? window.folderCount : itemList.count) === 0
+                    && (window.level === "folder" ? window.folderCount : window.items.length) === 0
                     && !(window.level === "archive" && browse.busy)
                 topPadding: 14
                 textFormat: Text.PlainText

@@ -17,6 +17,20 @@ What changed in each version of Nashi OS. The version number is set in
     rows back, and Places remembers it. Trash and network folders stay in rows.
   - **Settings** opens on sentences: "The screen turns off after 10 minutes." Click the
     coloured word to change it. Every page is one word away, under its subject.
+  - **Places' home** writes your folders as words with what they hold, larger when you
+    often go there, and shows each disk or key with a line for the space it uses.
+  - **Calendar**: the chosen day is a thread of hours, each event at its time, with a
+    line of light for now. The agenda writes today large and the later days smaller,
+    says "3 free days" for the gaps, and folds the past days of the month away.
+  - **Torrent** gives room to what is coming down, with the time left, and packs what
+    has arrived below, latest first, with the day it arrived. The filters are gone.
+  - **Store** opens like a magazine: one app in large with its sentence, the others in
+    columns. Updates are one sentence whose names open what they are, and one word
+    updates everything.
+  - **Reader** opens files from a page like a Places folder: PDFs and pictures show
+    their face, typing filters, Backspace goes up, Ctrl+click picks several.
+  - **Airi** writes the conversation as a page, without bubbles. Past conversations are
+    sheets; what you type there searches them, and Enter starts a new one.
 
 - **A window alone on the screen is centred.** Places, Store, Settings, Notes,
   Torrent and the Calendar's agenda put their title and list in one column in the

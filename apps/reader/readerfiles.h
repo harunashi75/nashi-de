@@ -27,6 +27,13 @@ public:
     // Les motifs de tout ce que le Lecteur sait ouvrir (sélecteur de fichiers)
     Q_INVOKABLE static QStringList patterns();
 
+    // L'aperçu d'un film que Lieux (ou un autre logiciel) a déjà gardé, dans
+    // ~/.cache/thumbnails ; vide s'il n'y en a pas, ou s'il a vieilli
+    Q_INVOKABLE static QUrl savedPreview(const QUrl &url);
+
+    // Combien de choses dans un dossier, sans les fichiers cachés
+    Q_INVOKABLE static int count(const QUrl &folder);
+
     // Demande d'ouvrir ces fichiers, chacun dans la bonne surface
     Q_INVOKABLE void route(const QList<QUrl> &urls);
 

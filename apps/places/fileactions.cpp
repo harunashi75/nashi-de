@@ -333,6 +333,12 @@ void FileActions::restore(const QList<QUrl> &urls)
     track(job, urls.size() == 1 ? tr("Élément restauré.") : tr("Éléments restaurés."));
 }
 
+bool FileActions::trashEmpty()
+{
+    return KConfig(QStringLiteral("trashrc"), KConfig::SimpleConfig)
+        .group(QStringLiteral("Status")).readEntry("Empty", true);
+}
+
 void FileActions::emptyTrash()
 {
     if (busy())

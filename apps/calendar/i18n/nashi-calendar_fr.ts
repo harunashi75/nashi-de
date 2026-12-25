@@ -4,7 +4,7 @@
 <context>
     <name>Main</name>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="176"/>
+        <location filename="../qml/Main.qml" line="224"/>
         <source>%n événement(s) à ajouter ou mettre à jour.</source>
         <translation>
             <numerusform>%n événement à ajouter ou mettre à jour.</numerusform>
@@ -12,13 +12,29 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="258"/>
-        <location filename="../qml/Main.qml" line="344"/>
-        <location filename="../qml/Main.qml" line="523"/>
+        <location filename="../qml/Main.qml" line="306"/>
+        <location filename="../qml/Main.qml" line="392"/>
+        <location filename="../qml/Main.qml" line="633"/>
         <source>%n événement(s)</source>
         <translation>
             <numerusform>%n événement</numerusform>
             <numerusform>%n événements</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/Main.qml" line="530"/>
+        <source>%n jour(s) passé(s)</source>
+        <translation>
+            <numerusform>%n jour passé</numerusform>
+            <numerusform>%n jours passés</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/Main.qml" line="587"/>
+        <source>%n jour(s) libre(s)</source>
+        <translation>
+            <numerusform>%n jour libre</numerusform>
+            <numerusform>%n jours libres</numerusform>
         </translation>
     </message>
 </context>

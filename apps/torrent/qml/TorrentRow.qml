@@ -1,9 +1,8 @@
 import QtQuick
 import NashiKit
 
-// Un transfert, en Calme (comme une rangée de Lieux) : le nom à gauche, son
-// état en pâle à droite, un trait de lumière fin dessous pour l'avancement.
-// Au survol, l'état laisse la place aux verbes.
+// Un transfert en route ou en pause : son nom en grand, un trait de lumière
+// pour l'avancement, et une phrase. Au survol, les verbes au bout.
 Item {
     id: row
 
@@ -17,137 +16,114 @@ Item {
     required property real size
     required property real done
     required property real downRate
-    required property real upRate
     required property int peers
     required property string error
-    property string filter: "all"
 
     signal removeRequested(int id, string name)
 
-    readonly property bool matches: filter === "all"
-        || (filter === "done" && finished)
-        || (filter === "paused" && !finished && paused)
-        || (filter === "active" && !finished && !paused)
+    readonly property bool still: status === "paused"
+    readonly property bool broken: status === "error"
+    readonly property bool open: hover.hovered || Theme.within(Window.activeFocusItem, row)
 
-    readonly property string detail: {
-        if (status === "error")
+    // Le temps qui reste, à la vitesse du moment ; arrondi, il ne clignote pas
+    readonly property string remaining: {
+        if (status !== "downloading" || downRate <= 0)
+            return ""
+        const seconds = (size - done) / downRate
+        if (seconds < 60)
+            return qsTr("encore %1 s").arg(Math.max(5, Math.ceil(seconds / 5) * 5))
+        if (seconds < 3600)
+            return qsTr("encore %1 min").arg(Math.round(seconds / 60))
+        if (seconds < 86400)
+            return qsTr("encore %1 h").arg(Math.round(seconds / 3600))
+        return qsTr("encore plus d’un jour")
+    }
+
+    readonly property string said: {
+        if (broken)
             return error
         if (status === "metadata")
             return qsTr("cherche ses informations") + " · " + qsTr("%n pair(s)", "", peers)
-        const percent = qsTr("%1 %").arg(Math.floor(progress * 100))
+        const parts = [qsTr("%1 % de %2").arg(Math.floor(progress * 100)).arg(session.formatSize(size))]
         if (status === "checking")
-            return qsTr("se vérifie") + " · " + percent
-        if (finished)
-            return (status === "seeding" ? qsTr("partagé") + " · ↑ " + session.formatSize(upRate) + "/s · "
-                : qsTr("terminé") + " · ") + session.formatSize(size)
-        const parts = [status === "paused" ? qsTr("en pause") : percent,
-            qsTr("%1 sur %2").arg(session.formatSize(done)).arg(session.formatSize(size))]
+            parts.unshift(qsTr("se vérifie"))
         if (status === "downloading") {
-            parts.push("↓ " + session.formatSize(downRate) + "/s")
-            parts.push(qsTr("%n pair(s)", "", peers))
+            if (downRate > 0)
+                parts.push(remaining, session.formatSize(downRate) + "/s")
+            parts.push(peers > 0 ? qsTr("%n pair(s)", "", peers) : qsTr("attend quelqu’un"))
         }
         return parts.join(" · ")
     }
 
-    readonly property var verbs: {
-        const words = []
-        if (finished)
-            words.push(qsTr("ouvre le dossier"))
-        if (paused || status === "error") {
-            if (!finished || session.seedAfter)
-                words.push(qsTr("reprends"))
-        } else if (!finished || status === "seeding") {
-            words.push(qsTr("suspends"))
-        }
-        words.push(qsTr("retire"))
-        return words
-    }
-
-    function act(word) {
-        if (word === qsTr("ouvre le dossier"))
-            session.openFolder(torrentId)
-        else if (word === qsTr("reprends"))
-            session.setPaused(torrentId, false)
-        else if (word === qsTr("suspends"))
-            session.setPaused(torrentId, true)
-        else if (word === qsTr("retire"))
-            removeRequested(torrentId, name)
-    }
-
-    visible: matches
-    implicitHeight: matches ? 50 : 0
+    height: label.height + 30 + words.height
 
     HoverHandler { id: hover }
-
-    // Les verbes viennent au survol, ou quand le clavier est dans la rangée
-    readonly property bool open: hover.hovered || Theme.within(Window.activeFocusItem, row)
 
     Text {
         id: label
 
-        anchors.left: parent.left
-        anchors.verticalCenter: parent.verticalCenter
-        width: Math.min(implicitWidth, parent.width - (row.open ? verbRow.width : info.width) - 40)
+        width: parent.width
         textFormat: Text.PlainText
-        text: row.name
         elide: Text.ElideMiddle
-        color: row.finished && !row.open ? Theme.mutedTextColor : Theme.textColor
-        font.pixelSize: Theme.scaled(17)
-
-        // Entrée : le premier verbe
-        NPress { mouse: false; onClicked: row.act(row.verbs[0]) }
+        text: row.name
+        color: row.still ? Theme.mutedTextColor : Theme.textColor
+        font.pixelSize: Theme.scaled(row.still ? 18 : 24)
+        font.weight: Font.Light
     }
 
-    Text {
-        id: info
+    Rectangle {
+        id: track
 
-        anchors.right: parent.right
-        anchors.baseline: label.baseline
-        width: Math.min(implicitWidth, parent.width * 0.55)
-        visible: !row.open
-        horizontalAlignment: Text.AlignRight
-        textFormat: Text.PlainText
-        elide: Text.ElideRight
-        text: row.detail
-        color: row.status === "error" ? Theme.dangerColor : Theme.subtleTextColor
-        font.pixelSize: Theme.fontSmall
-    }
+        y: label.height + 12
+        width: parent.width
+        height: 2
+        color: Theme.lineColor
 
-    Row {
-        id: verbRow
+        // La lueur, puis le trait
+        Rectangle {
+            anchors.centerIn: light
+            width: light.width + 6
+            height: 8
+            radius: 4
+            visible: !row.still && !row.broken && light.width > 0
+            color: Theme.withAlpha(Theme.accentColor, 0.18)
+        }
+        Rectangle {
+            id: light
 
-        anchors.right: parent.right
-        anchors.baseline: label.baseline
-        visible: row.open
-        spacing: 18
-
-        Repeater {
-            model: row.verbs
-
-            delegate: Text {
-                required property string modelData
-
-                text: modelData
-                color: verbPress.lit ? Theme.textColor : Theme.mutedTextColor
-                font.pixelSize: Theme.fontSmall
-                NPress { id: verbPress; name: parent.modelData + " " + row.name; onClicked: row.act(parent.modelData) }
+            width: parent.width * Math.max(0, Math.min(1, row.progress))
+            height: 2
+            color: row.broken ? Theme.dangerColor : row.still ? Theme.subtleTextColor : Theme.accentColor
+            Behavior on width {
+                enabled: !Theme.reduceMotion
+                NumberAnimation { duration: Theme.motionSlow }
             }
         }
     }
 
-    // L'avancement : un trait fin, lumière tant que ça descend
-    Rectangle {
-        anchors.left: parent.left
-        anchors.bottom: parent.bottom
-        anchors.bottomMargin: 6
-        width: parent.width * Math.max(0, Math.min(1, row.progress))
-        height: 1
-        visible: !row.finished || row.status === "error"
-        color: row.status === "error" ? Theme.dangerColor
-            : row.paused ? Theme.subtleTextColor : Theme.accentColor
-        Behavior on width {
-            enabled: !Theme.reduceMotion
-            NumberAnimation { duration: Theme.motionSlow }
-        }
+    Text {
+        id: words
+
+        y: track.y + 14
+        width: parent.width - (row.open ? verbs.width + 24 : 0)
+        textFormat: Text.PlainText
+        elide: Text.ElideRight
+        text: row.said
+        color: row.broken ? Theme.dangerColor : Theme.mutedTextColor
+        font.pixelSize: Theme.scaled(14)
+    }
+    TorrentVerbs {
+        id: verbs
+
+        anchors.right: parent.right
+        y: words.y + (words.height - height) / 2
+        opacity: row.open ? 1 : 0
+        session: row.session
+        torrentId: row.torrentId
+        name: row.name
+        status: row.status
+        paused: row.paused
+        finished: row.finished
+        onRemoveRequested: row.removeRequested(row.torrentId, row.name)
     }
 }

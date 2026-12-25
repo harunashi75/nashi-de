@@ -8,6 +8,8 @@ qt_add_qml_module(nashi-reader
     VERSION 1.0
     SOURCES
         readerfiles.h readerfiles.cpp
+        # Les dossiers où l'on va souvent, comme dans Lieux
+        ${PROJECT_SOURCE_DIR}/apps/places/placelogic.h ${PROJECT_SOURCE_DIR}/apps/places/placelogic.cpp
         pdffolder.h pdffolder.cpp
         pdfprinter.h pdfprinter.cpp
         pdfremote.h pdfremote.cpp
@@ -20,15 +22,13 @@ qt_add_qml_module(nashi-reader
         qml/ReaderWelcome.qml
         qml/PageWindow.qml
         qml/PdfSidebar.qml
-        qml/PdfOpenDialog.qml
+        qml/OpenShelf.qml
         qml/PdfPrintDialog.qml
         qml/ImageWindow.qml
-        qml/PhotoOpenDialog.qml
         qml/FilmWindow.qml
         qml/MediaButton.qml
         qml/MediaControls.qml
         qml/MediaMenu.qml
-        qml/MediaOpenDialog.qml
         qml/MediaPanel.qml
         qml/MediaTracks.qml
         qml/MediaKeys.qml
@@ -53,6 +53,8 @@ qt_add_resources(nashi-reader "nashi_media_glyphs"
         icons/speed.svg icons/shuffle.svg icons/repeat.svg icons/repeat-one.svg
         icons/close.svg icons/trash.svg icons/video.svg icons/up.svg icons/down.svg
 )
+
+target_include_directories(nashi-reader PRIVATE ${PROJECT_SOURCE_DIR}/apps/places)
 
 # Qt PDF pour les pages, Qt Multimedia pour les films ; les modules QML
 # QtQuick.Pdf et QtMultimedia sont chargés à l'exécution

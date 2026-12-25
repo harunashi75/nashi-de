@@ -4,20 +4,28 @@ import QtQuick
 import QtQuick.Controls
 import NashiKit
 
-// Au-dessus de la liste : les catégories, une idée à essayer et les ensembles
-// quand on découvre ; les mises à jour du système ; ou qu'il n'y a rien
+// Au-dessus des colonnes : les catégories, un logiciel mis en avant et les
+// ensembles quand on découvre ; les mises à jour ; ou qu'il n'y a rien
 Column {
     id: header
 
     required property var store
+    // La fenêtre : ce qu'on lit et ce qu'on peut faire d'un logiciel
+    required property var host
     property string page: "discover"
     property string category: "all"
     property string filter: ""
     property var set: null
-    // Combien de rangées sous cet en-tête
-    property int count: 0
+    // Ce qui suit cet en-tête
+    property var apps: []
+    property int columns: 3
+    property int gap: 36
 
     readonly property bool browsing: page === "discover" && filter === "" && !set
+    readonly property bool front: browsing && category === "all"
+    // Les mises à jour tiennent en une phrase : pas de colonnes dessous
+    readonly property string leading: lead.visible ? lead.pick.id : ""
+    readonly property bool told: page === "updates" && updates.resting
 
     signal categoryChosen(string category)
     signal opened(string id)
@@ -31,7 +39,7 @@ Column {
         width: parent.width
         visible: header.browsing
         spacing: 18
-        bottomPadding: 22
+        bottomPadding: 34
 
         Repeater {
             model: header.store.categories()
@@ -52,105 +60,162 @@ Column {
                     font.underline: chip.visualFocus
                 }
                 background: Rectangle {
-                    y: parent.height + 2
+                    y: parent.height + 3
                     height: 1
                     width: parent.width
-                    color: chip.current ? Theme.lineColor : "transparent"
+                    color: chip.current ? Theme.accentColor : "transparent"
                 }
             }
         }
     }
 
-    // « À essayer · Krita, dessin. »
-    Row {
-        id: hint
+    // À essayer : un logiciel, en grand, avec sa phrase
+    Item {
+        id: lead
 
-        readonly property var pick: header.store.revision >= 0 ? header.store.pick() : ({})
+        readonly property var pick: header.front && header.store.revision >= 0 ? header.store.pick() : ({})
 
-        visible: header.browsing && header.category === "all" && pick.id !== undefined
-        bottomPadding: 6
-        spacing: 0
+        width: parent.width
+        visible: header.front && pick.id !== undefined
+        height: visible ? inside.y + inside.height : 0
 
-        Text {
-            text: qsTr("À essayer · ")
-            color: Theme.mutedTextColor
-            font.pixelSize: Theme.scaled(17)
-            font.weight: Font.Light
+        NMarginNote {
+            id: leadNote
+            y: aside ? Theme.scaled(32) : 0
+            text: qsTr("à essayer")
         }
-        Text {
-            textFormat: Text.PlainText
-            text: hint.pick.name ?? ""
-            color: Theme.textColor
-            font.pixelSize: Theme.scaled(17)
-            font.weight: Font.Light
+        Column {
+            id: inside
 
-            NPress { onClicked: header.opened(hint.pick.id) }
-            Rectangle {
-                y: parent.height
-                width: parent.width
-                height: 1
-                color: Theme.lineColor
+            y: leadNote.room
+            width: parent.width
+
+            Text {
+                width: Math.min(implicitWidth, parent.width)
+                textFormat: Text.PlainText
+                elide: Text.ElideRight
+                text: lead.pick.name ?? ""
+                color: Theme.textColor
+                font.pixelSize: Theme.scaled(54)
+                font.weight: Font.ExtraLight
+
+                NPress { onClicked: header.opened(lead.pick.id) }
             }
-        }
-        Text {
-            textFormat: Text.PlainText
-            text: hint.pick.kind ? qsTr(", %1.").arg(hint.pick.kind) : "."
-            color: Theme.mutedTextColor
-            font.pixelSize: Theme.scaled(17)
-            font.weight: Font.Light
+            Text {
+                width: Math.min(parent.width, Theme.scaled(560))
+                topPadding: 6
+                bottomPadding: 16
+                textFormat: Text.PlainText
+                wrapMode: Text.Wrap
+                lineHeight: 1.25
+                text: lead.pick.summary ?? ""
+                color: Theme.mutedTextColor
+                font.pixelSize: Theme.scaled(20)
+                font.weight: Font.Light
+            }
+            Row {
+                spacing: 22
+
+                Repeater {
+                    model: lead.visible && !lead.pick.busy ? header.host.cardVerbsOf(lead.pick) : []
+
+                    delegate: Text {
+                        id: leadVerb
+
+                        required property var modelData
+                        required property int index
+
+                        text: modelData.label
+                        color: leadPress.lit ? Theme.textColor : index === 0 ? Theme.accentColor : Theme.mutedTextColor
+                        font.pixelSize: Theme.scaled(15)
+                        NPress {
+                            id: leadPress
+                            name: leadVerb.text + " " + lead.pick.name
+                            onClicked: header.host.act(lead.pick.id, leadVerb.modelData.act)
+                        }
+                    }
+                }
+            }
+            Text {
+                topPadding: 10
+                textFormat: Text.PlainText
+                text: lead.visible ? header.host.infoOf(lead.pick) : ""
+                color: lead.pick.unverified || lead.pick.aur ? Theme.warmColor : Theme.subtleTextColor
+                font.pixelSize: Theme.fontSmall
+            }
         }
     }
 
-    StoreHeading {
-        visible: header.browsing && header.category === "all"
+    StoreNote {
+        visible: header.front && sets.count > 0
+        above: lead.visible ? 44 : 0
         text: qsTr("les ensembles")
     }
-    Repeater {
-        model: header.browsing && header.category === "all" && header.store.revision >= 0 ? header.store.sets() : []
+    Grid {
+        visible: header.front && sets.count > 0
+        width: parent.width
+        columns: header.columns
+        columnSpacing: header.gap
+        rowSpacing: 26
 
-        delegate: StoreRow {
-            required property var modelData
+        Repeater {
+            id: sets
 
-            width: header.width
-            large: true
-            name: modelData.name
-            kind: modelData.missing > 0 ? qsTr("%n à installer", "", modelData.missing) : qsTr("tout est là")
-            info: modelData.apps
-            verbs: modelData.missing > 0
-                ? [{ label: qsTr("installe l’ensemble"), act: "install" }, { label: qsTr("voir"), act: "see" }]
-                : [{ label: qsTr("voir"), act: "see" }]
-            onOpened: header.setOpened(modelData)
-            onVerb: what => {
-                if (what === "install")
-                    header.store.installSet(modelData.id)
-                else
-                    header.setOpened(modelData)
+            model: header.front && header.store.revision >= 0 ? header.store.sets() : []
+
+            delegate: StoreCard {
+                required property var modelData
+
+                width: (header.width - (header.columns - 1) * header.gap) / header.columns
+                name: modelData.name
+                sentence: modelData.apps
+                info: modelData.missing > 0 ? qsTr("%n à installer", "", modelData.missing) : qsTr("tout est là")
+                verbs: modelData.missing > 0
+                    ? [{ label: qsTr("installe l’ensemble"), act: "install" }, { label: qsTr("voir"), act: "see" }]
+                    : [{ label: qsTr("voir"), act: "see" }]
+                onOpened: header.setOpened(modelData)
+                onVerb: what => {
+                    if (what === "install")
+                        header.store.installSet(modelData.id)
+                    else
+                        header.setOpened(modelData)
+                }
             }
         }
     }
 
-    StoreHeading {
-        visible: header.browsing && header.category === "all"
-        text: qsTr("tous les logiciels")
+    StoreNote {
+        visible: header.front && header.apps.length > 0
+        above: lead.visible || sets.count > 0 ? 48 : 0
+        text: qsTr("le reste")
     }
-    StoreHeading {
+    Text {
         visible: !!header.set
+        bottomPadding: 26
+        textFormat: Text.PlainText
         text: header.set ? qsTr("l’ensemble %1").arg(header.set.name) : ""
-        topPadding: 0
+        color: Theme.textColor
+        font.pixelSize: Theme.scaled(24)
+        font.weight: Font.Light
     }
 
-    // Les mises à jour : le système, puis tout d'un mot
+    // Les mises à jour : une phrase, puis tout d'un mot
     UpdatesHeader {
+        id: updates
+
         width: parent.width
         visible: header.page === "updates"
         store: header.store
-        count: header.count
+        apps: header.apps
+        onOpened: id => header.opened(id)
         onFailed: header.updateFailed()
     }
 
     Text {
-        visible: header.store.ready && header.count === 0 && header.page !== "updates"
-        topPadding: 14
+        visible: header.store.ready && header.apps.length === 0 && header.page !== "updates"
+        width: parent.width
+        wrapMode: Text.Wrap
+        textFormat: Text.PlainText
         text: header.page === "installed" ? qsTr("rien d’installé ici")
             : qsTr("rien pour « %1 » · essaie « navigateur », « dessin », « jeux »").arg(header.filter)
         color: Theme.subtleTextColor

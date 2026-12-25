@@ -102,7 +102,7 @@
 <context>
     <name>Main</name>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="450"/>
+        <location filename="../qml/Main.qml" line="466"/>
         <source>%n chose(s) à la corbeille. Ctrl+Z les rend.</source>
         <translation>
             <numerusform>%n chose à la corbeille. Ctrl+Z la rend.</numerusform>

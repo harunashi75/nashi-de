@@ -11,7 +11,8 @@ qt_add_qml_module(nashi-calendar
     QML_FILES
         qml/Main.qml
         qml/EventDialog.qml
-        qml/EventRow.qml
+        qml/DayThread.qml
+        qml/ComingEvent.qml
 )
 
 qt_add_resources(nashi-calendar "nashi_calendar_icon"

@@ -12,12 +12,8 @@ séances, **L** : un gros chantier. **[D]** : décision à prendre avant de code
 
 Ce sont des constats. Les réponses se décident avant de coder, avec une maquette.
 
-- **A17 · S** Taper le nom d'une application ouverte la relance au lieu de ramener sa
-  fenêtre.
 - **A18 · S** La ligne ne comprend pas « fenêtres », « mes fenêtres », « raccourcis »,
   « tutoriel ».
-- **A19 · M** Rien n'apprend à se servir de Calme : la touche Meta, Alt+Tab et le bord du
-  haut ne sont annoncés nulle part ; « aide » renvoie à `/aide`.
 - **A20 [D] · S** La ligne se cache par défaut derrière une fenêtre agrandie.
 - **A24 [D] · M** Un deuxième écran n'a ni heure ni ligne.
 

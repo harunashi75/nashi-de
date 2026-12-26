@@ -4177,44 +4177,24 @@
 <context>
     <name>SurfaceControls</name>
     <message>
-        <location filename="../ui/SurfaceControls.qml" line="92"/>
-        <source>Focus</source>
-        <translation>Focus</translation>
+        <location filename="../ui/SurfaceControls.qml" line="145"/>
+        <source>mosaïque</source>
+        <translation>tile</translation>
     </message>
     <message>
-        <location filename="../ui/SurfaceControls.qml" line="92"/>
-        <source>Mosaïque</source>
-        <translation>Tile</translation>
+        <location filename="../ui/SurfaceControls.qml" line="145"/>
+        <source>focus</source>
+        <translation>focus</translation>
     </message>
     <message>
-        <location filename="../ui/SurfaceControls.qml" line="100"/>
-        <source>Plus petite</source>
-        <translation>Smaller</translation>
+        <location filename="../ui/SurfaceControls.qml" line="149"/>
+        <source>réduire</source>
+        <translation>minimize</translation>
     </message>
     <message>
-        <location filename="../ui/SurfaceControls.qml" line="108"/>
-        <source>Plus grande</source>
-        <translation>Larger</translation>
-    </message>
-    <message>
-        <location filename="../ui/SurfaceControls.qml" line="114"/>
-        <source>Verrouiller</source>
-        <translation>Lock</translation>
-    </message>
-    <message>
-        <location filename="../ui/SurfaceControls.qml" line="114"/>
-        <source>Déverrouiller</source>
-        <translation>Unlock</translation>
-    </message>
-    <message>
-        <location filename="../ui/SurfaceControls.qml" line="119"/>
-        <source>Réduire</source>
-        <translation>Minimize</translation>
-    </message>
-    <message>
-        <location filename="../ui/SurfaceControls.qml" line="125"/>
-        <source>Fermer</source>
-        <translation>Close</translation>
+        <location filename="../ui/SurfaceControls.qml" line="153"/>
+        <source>fermer</source>
+        <translation>close</translation>
     </message>
 </context>
 <context>

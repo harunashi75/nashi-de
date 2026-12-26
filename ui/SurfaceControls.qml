@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Shapes
 import QtQuick.Window
 
 import org.kde.layershell 1.0 as LayerShell
@@ -6,9 +7,10 @@ import org.kde.layershell 1.0 as LayerShell
 import NashiUI
 import NashiKit
 
-// Nashi Spatial : les commandes d'une surface sans barre de titre. Elles
-// dorment dans la marge au-dessus d'elle et descendent quand le pointeur
-// s'y arrête ; le reste du temps rien n'est pris à l'application.
+// Nashi Spatial : les commandes d'une surface sans barre de titre. Un petit
+// trait à l'accent, dans la marge au-dessus de la fenêtre active, dit où
+// elles sont ; le pointeur s'y arrête et il s'ouvre en mots. Fermé, rien
+// n'est pris à l'application.
 Window {
     id: controls
 
@@ -21,14 +23,20 @@ Window {
         window => window.internalId === surfaceId) ?? null
     property bool revealed: false
 
-    visible: surface !== null
+    // Une surface seule sur son écran n'a rien à mettre au premier plan
+    readonly property bool alone: surface !== null && !TaskManager.windows.some(
+        window => window.internalId !== surfaceId && window.screen === surface.screen
+            && !!window.spatial && window.spatial !== "dormant" && !window.minimized
+            && Calme.inSpace(window))
+
+    visible: surface !== null && !!surface.active
     title: "Nashi Surface"
     color: "transparent"
     flags: Qt.Window | Qt.FramelessWindowHint
     transientParent: null
 
-    width: pill.width
-    height: gap + pill.height
+    width: Math.max(200, veil.width)
+    height: gap + veil.height
 
     LayerShell.Window.scope: "nashi-surface"
     LayerShell.Window.layer: LayerShell.Window.LayerTop
@@ -64,15 +72,30 @@ Window {
     }
 
     Rectangle {
-        id: pill
+        anchors.horizontalCenter: parent.horizontalCenter
+        y: 4
+        width: hover.hovered ? 56 : 40
+        height: 3
+        radius: 1.5
+        color: Theme.accentColor
 
-        y: controls.gap
-        width: row.implicitWidth + 12
-        height: 44
-        radius: 22
-        color: Theme.strongGlassColor
-        border.color: Theme.hairlineColor
-        border.width: 1
+        opacity: controls.revealed ? 0 : 1
+        Behavior on opacity {
+            NumberAnimation { duration: Theme.motionFast }
+        }
+        Behavior on width {
+            NumberAnimation { duration: Theme.motionFast }
+        }
+    }
+
+    // Les mots, sur un voile doux qui les détache de l'application
+    Item {
+        id: veil
+
+        anchors.horizontalCenter: parent.horizontalCenter
+        y: controls.gap - 1
+        width: row.implicitWidth + 72
+        height: 36
 
         opacity: controls.revealed ? 1 : 0
         visible: opacity > 0
@@ -80,49 +103,54 @@ Window {
             NumberAnimation { duration: Theme.motionFast }
         }
 
+        // Un disque aplati à la taille du voile
+        Shape {
+            width: veil.width
+            height: veil.width
+            preferredRendererType: Shape.CurveRenderer
+            transform: Scale { yScale: veil.height / veil.width }
+
+            ShapePath {
+                strokeColor: "transparent"
+                fillGradient: RadialGradient {
+                    centerX: veil.width / 2
+                    centerY: veil.width / 2
+                    focalX: centerX
+                    focalY: centerY
+                    centerRadius: veil.width / 2
+
+                    GradientStop { position: 0.6; color: Theme.backgroundColor }
+                    GradientStop { position: 1; color: Theme.withAlpha(Theme.backgroundColor, 0) }
+                }
+
+                PathAngleArc {
+                    centerX: veil.width / 2
+                    centerY: veil.width / 2
+                    radiusX: veil.width / 2
+                    radiusY: veil.width / 2
+                    sweepAngle: 360
+                }
+            }
+        }
+
         Row {
             id: row
 
             anchors.centerIn: parent
-            spacing: 4
+            spacing: 22
 
-            PanelButton {
-                implicitHeight: 32
+            NWindowButton {
+                visible: !controls.alone
                 text: controls.surface && controls.surface.spatial === "focus"
-                    ? qsTr("Mosaïque") : qsTr("Focus")
+                    ? qsTr("mosaïque") : qsTr("focus")
                 onClicked: TaskManager.focusSurface(controls.surfaceId)
             }
-            PanelButton {
-                implicitHeight: 32
-                visible: !!controls.surface && controls.surface.spatial === "coexist"
-                enabled: !!controls.surface && !controls.surface.spatialLocked
-                text: "−"
-                Accessible.name: qsTr("Plus petite")
-                onClicked: TaskManager.resizeSurface(controls.surfaceId, -1)
-            }
-            PanelButton {
-                implicitHeight: 32
-                visible: !!controls.surface && controls.surface.spatial === "coexist"
-                enabled: !!controls.surface && !controls.surface.spatialLocked
-                text: "+"
-                Accessible.name: qsTr("Plus grande")
-                onClicked: TaskManager.resizeSurface(controls.surfaceId, 1)
-            }
-            PanelButton {
-                implicitHeight: 32
-                text: controls.surface && controls.surface.spatialLocked
-                    ? qsTr("Déverrouiller") : qsTr("Verrouiller")
-                onClicked: TaskManager.lockLayout(controls.surfaceId)
-            }
-            PanelButton {
-                implicitHeight: 32
-                text: qsTr("Réduire")
+            NWindowButton {
+                text: qsTr("réduire")
                 onClicked: TaskManager.minimizeWindow(controls.surfaceId)
             }
-            PanelButton {
-                implicitHeight: 32
-                text: "×"
-                Accessible.name: qsTr("Fermer")
+            NWindowButton {
+                text: qsTr("fermer")
                 onClicked: TaskManager.closeWindow(controls.surfaceId)
             }
         }

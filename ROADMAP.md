@@ -123,6 +123,8 @@ raté reste ici, avec ce qui a été observé. **[D]** : décision à prendre av
   « ajoute une colonne prix », « exporte ça en excel », « annule ».
 - **R57 [T]** Spatial par la ligne : « réduis X », « agrandis X », « verrouille la
   disposition », puis « annule » ; mosaïque à la souris ; activités sans Spatial.
+- **R69 [T]** Le trait en haut de la fenêtre active : il s'ouvre en mots à la souris ;
+  focus et mosaïque, réduire, fermer ; sur une application tierce, en thème clair aussi.
 - **R58 [T]** Plusieurs actions à la suite : « ferme tout et garde Netflix », « ferme Steam
   et Discord » ; une étape qui échoue arrête la suite.
 - **R59 [T]** Hibernation : « mets Terminal en hibernation », « ramène Terminal », un texte

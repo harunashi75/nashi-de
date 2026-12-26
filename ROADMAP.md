@@ -144,6 +144,8 @@ raté reste ici, avec ce qui a été observé. **[D]** : décision à prendre av
 
 Ce ne sont pas des tâches, mais ce que les points ci-dessus doivent respecter.
 
+- **Calme reste sobre** : les boutons restent des mots, et les actions au survol sont
+  voulues, comme sous Hyprland. Pas de retour aux boutons de fenêtre toujours visibles.
 - **Une phrase n'est jamais exécutée comme une commande** ; la ligne et Airi passent par Core.
 - **Aucune IA distante obligatoire.** Airi est la mascotte et l'IA de Nashi.
 - **Core reste dans le bureau**, pas dans un processus à part : la ligne l'interroge à

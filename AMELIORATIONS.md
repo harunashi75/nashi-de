@@ -19,9 +19,6 @@ Ce sont des constats. Les réponses se décident avant de coder, avec une maquet
 - **A19 · M** Rien n'apprend à se servir de Calme : la touche Meta, Alt+Tab et le bord du
   haut ne sont annoncés nulle part ; « aide » renvoie à `/aide`.
 - **A20 [D] · S** La ligne se cache par défaut derrière une fenêtre agrandie.
-- **A21 [D] · M** Les boutons des fenêtres et les verbes des applications n'apparaissent
-  souvent qu'au survol.
-- **A22 [D] · S** Le bouton du kit est un mot sans forme : rien ne dit qu'il se clique.
 - **A24 [D] · M** Un deuxième écran n'a ni heure ni ligne.
 
 ## Code et outils

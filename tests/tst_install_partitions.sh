@@ -2,7 +2,7 @@
 # Partitionnement de nashi-install-run à côté d'un autre système, sur des
 # fichiers image (sgdisk sait les lire sans root). Rien n'est monté ni
 # formaté : seule la table de partitions est vérifiée. Puis le crochet de
-# mkinitcpio qui déchiffre la racine, et la version légère.
+# mkinitcpio qui déchiffre la racine, le plan manuel et la mise à jour.
 #
 #   tst_install_partitions.sh <nashi-install-run>
 #
@@ -45,13 +45,17 @@ place() {
 
 # Windows : EFI 100 Mio, réservé 16 Mio, Windows 30 Gio, puis 33 Gio libres
 windows_disk() {
-    local image=$1
-    truncate -s 64G "$image"
-    sgdisk -o \
-        -n 1:2048:+100M -t 1:ef00 \
-        -n 2:0:+16M -t 2:0c01 \
-        -n 3:0:+30G -t 3:0700 \
-        "$image" >/dev/null
+    # Faite une fois puis copiée : sgdisk attend une seconde à chaque écriture
+    local image=$1 model=$work/model.img
+    if [[ ! -f $model ]]; then
+        truncate -s 64G "$model"
+        sgdisk -o \
+            -n 1:2048:+100M -t 1:ef00 \
+            -n 2:0:+16M -t 2:0c01 \
+            -n 3:0:+30G -t 3:0700 \
+            "$model" >/dev/null
+    fi
+    cp --sparse=always "$model" "$image"
 }
 
 # 1. Dans l'espace libre, à côté de Windows : XBOOTLDR 1 Gio puis le système
@@ -172,23 +176,171 @@ else
     ko "chiffrement (déjà là) : $got"
 fi
 
-# 7. Version légère : PowerDevil, le portail KDE et plasma-workspace retirés
-#    ensemble (-s : ce qu'ils étaient seuls à tirer part avec eux)
-light() {
+# 7. Manuel : les partitions choisies une à une, en un seul appel à sgdisk
+#    manual <image> CLÉ=valeur…
+manual() {
+    local image=$1 setting; shift
     (
         # shellcheck source=/dev/null
         source "$script"
         trap - EXIT
-        dry_run=1
-        config[LIGHT]=$1
-        if [[ $1 == 1 ]]; then remove_plasma; fi
-    ) 2>&1
+        for setting in "${optional[@]}"; do config[$setting]=""; done
+        config[DISK]=$image
+        config[MODE]=manual
+        config[HOME_FORMAT]=0
+        for setting in "$@"; do config[${setting%%=*}]=${setting#*=}; done
+        home_part=${config[HOME_PARTITION]}
+        home_format=${config[HOME_FORMAT]}
+        check_manual "$(table "$image" | awk -v image="$image" '{ print image $1 }')"
+        place_manual "$image" 2>/dev/null
+        printf 'boot=%s root=%s home=%s:%s esp=%s data=%s\n' \
+            "$boot_part" "$root_part" "$home_part" "$home_format" "$shared_esp" "${data_parts[*]}"
+    )
 }
-got=$(light 1)
-if [[ $got == *"(essai) arch-chroot /mnt/nashi-install pacman -Rns --noconfirm powerdevil xdg-desktop-portal-kde plasma-workspace"* ]]; then
-    ok "légère : plasma-workspace retiré"
+
+# Disque vide : EFI, système et /home nouveaux
+image=$work/blank.img
+truncate -s 64G "$image"
+out=$(manual "$image" "CREATE=1:954:efi 955:30000:root 30955:20000:home")
+rows=$(table "$image")
+if grep -q "^1 2048 .* EF00$" <<<"$rows" && grep -q "^2 .* 8302$" <<<"$rows" && grep -q "^3 .* 8304$" <<<"$rows"; then
+    ok "manuel, disque vide : EFI, système et /home créés"
 else
-    ko "légère : $got"
+    ko "manuel, disque vide : $out"; echo "$rows"
+fi
+read -r _ root_start root_end _ < <(grep " 8304$" <<<"$rows")
+if (( root_start == 955 * 2048 && root_end == (955 + 30000) * 2048 - 1 )) && grep -q "home=${image}2:1 esp= " <<<"$out"; then
+    ok "manuel, disque vide : places exactes, /home à formater"
+else
+    ko "manuel, disque vide : système $root_start-$root_end, $out"
+fi
+
+# À côté de Windows, avec son EFI et un ancien /home gardé
+image=$work/manual.img
+windows_disk "$image"
+sgdisk -n 4:0:+5G -t 4:8302 "$image" >/dev/null
+read -r _ home_start home_end _ < <(table "$image" | grep "^4 ")
+free_mib=$(( (home_end + 1) / 2048 ))
+out=$(manual "$image" "CREATE=$free_mib:25000:root" "EFI_PARTITION=${image}1" "HOME_PARTITION=${image}4")
+rows=$(table "$image")
+if grep -q "^1 .* EF00$" <<<"$rows" && grep -q "^3 .* 0700$" <<<"$rows" \
+    && grep -q "^4 $home_start $home_end 8302$" <<<"$rows" \
+    && grep -q "^5 .* EA00$" <<<"$rows" && grep -q "^6 .* 8304$" <<<"$rows"; then
+    ok "manuel, à côté de Windows : rien d'autre n'a bougé, démarrage de 1 Gio ajouté"
+else
+    ko "manuel, à côté de Windows : $out"; echo "$rows"
+fi
+if grep -q "home=${image}4:0 esp=${image}1 " <<<"$out"; then
+    ok "manuel : /home et l'EFI existants ne sont pas formatés"
+else
+    ko "manuel : $out"
+fi
+
+# Windows supprimé, le système à sa place, une autre partition formatée
+image=$work/delete.img
+windows_disk "$image"
+sgdisk -n 4:0:+5G -t 4:0700 "$image" >/dev/null
+read -r _ win_start _ _ < <(table "$image" | grep "^3 ")
+out=$(manual "$image" "DELETE=${image}2 ${image}3" "FORMAT=${image}4" "EFI_PARTITION=${image}1" \
+    "CREATE=$((win_start / 2048)):30720:root")
+rows=$(table "$image")
+if [[ $(wc -l <<<"$rows") == 4 ]] && ! grep -Eq "^3 .* 0700$|0C01$" <<<"$rows" \
+    && grep -q "^4 .* 8300$" <<<"$rows" && grep -q "data=${image}4$" <<<"$out"; then
+    ok "manuel : suppression, formatage et création ensemble"
+else
+    ko "manuel, suppression : $out"; echo "$rows"
+fi
+
+# Une partition existante pour le système : reprise à la même place
+image=$work/reuse.img
+windows_disk "$image"
+read -r _ old_start old_end _ < <(table "$image" | grep "^3 ")
+out=$(manual "$image" "ROOT_PARTITION=${image}3" "EFI_PARTITION=${image}1")
+rows=$(table "$image")
+if grep -q " $old_start .* EA00$" <<<"$rows" && grep -q " $old_end 8304$" <<<"$rows" \
+    && ! grep -q " 0700$" <<<"$rows"; then
+    ok "manuel : le système prend exactement la place d'une partition"
+else
+    ko "manuel, partition reprise : $out"; echo "$rows"
+fi
+
+# Les plans qui ne tiennent pas : refusés, et la table n'a pas changé
+refused() {
+    local name=$1 code=$2 before; shift 2
+    before=$(table "$image")
+    out=$(manual "$image" "$@")
+    if grep -q "^error $code" <<<"$out" && [[ $(table "$image") == "$before" ]]; then
+        ok "manuel refusé : $name"
+    else
+        ko "manuel, $name : $out"
+    fi
+}
+image=$work/refused.img
+windows_disk "$image"
+free_mib=$(( $(table "$image" | awk '$1 == 3 { print $3 + 1 }') / 2048 + 1 ))
+refused "sur une partition gardée" partition "CREATE=1000:25000:root" "EFI_PARTITION=${image}1"
+refused "au-delà du disque" partition "CREATE=$free_mib:90000:root" "EFI_PARTITION=${image}1"
+refused "deux créations qui se chevauchent" partition \
+    "CREATE=$free_mib:25000:root $((free_mib + 20000)):5000:home" "EFI_PARTITION=${image}1"
+refused "système trop petit" nospace "CREATE=$free_mib:15000:root" "EFI_PARTITION=${image}1"
+refused "EFI trop petite" nospace "CREATE=$free_mib:100:efi $((free_mib + 100)):25000:root"
+refused "sans système" config "EFI_PARTITION=${image}1"
+refused "sans EFI" config "CREATE=$free_mib:25000:root"
+refused "deux systèmes" config "CREATE=$free_mib:21000:root" "ROOT_PARTITION=${image}3" "EFI_PARTITION=${image}1"
+refused "partition supprimée et gardée" config "CREATE=$free_mib:25000:root" "DELETE=${image}1" "EFI_PARTITION=${image}1"
+refused "/home supprimé et gardé" home "CREATE=$free_mib:25000:root" "DELETE=${image}3" \
+    "HOME_PARTITION=${image}3" "EFI_PARTITION=${image}1"
+refused "partition d'un autre disque" partition "CREATE=$free_mib:25000:root" "DELETE=/dev/autre1" "EFI_PARTITION=${image}1"
+
+# Le fichier de réglages : listes bien formées, et seulement en manuel
+settings() {
+    printf '%s\n' DISK=/dev/sda HOSTNAME=pc USERNAME=haru 'PASSWORD_HASH=$y$a' LOCALE=fr_CA.UTF-8 \
+        KEYMAP_LAYOUT=ca TIMEZONE=UTC AUTOLOGIN=0 "$@" > "$work/settings.conf"
+    (
+        # shellcheck source=/dev/null
+        source "$script"
+        trap - EXIT
+        read_config "$work/settings.conf" && echo accepted
+    )
+}
+if [[ $(settings MODE=manual "CREATE=1:954:efi 955:30000:root" "DELETE=/dev/sda1 /dev/sda2") == accepted ]]; then
+    ok "réglages : plan manuel lu"
+else
+    ko "réglages : plan manuel refusé : $(settings MODE=manual "CREATE=1:954:efi 955:30000:root")"
+fi
+for bad in "MODE=manual|CREATE=1:954:swap" "MODE=manual|DELETE=/dev/sda1;reboot" "MODE=disk|DELETE=/dev/sda1" "UPDATE=2|MODE=disk"; do
+    if [[ $(settings "${bad%%|*}" "${bad#*|}") == "error config"* ]]; then
+        ok "réglages refusés : $bad"
+    else
+        ko "réglages acceptés à tort : $bad"
+    fi
+done
+
+# Mise à jour : les clés, puis tout ; un échec prévient sans arrêter
+update() {
+    local wanted=$1 status=$2
+    (
+        # shellcheck source=/dev/null
+        source "$script"
+        trap - EXIT
+        config[UPDATE]=$wanted
+        in_target() { echo "cible $*"; return "$status"; }
+        upgrade_packages() { echo "tout"; }
+        sync_kernel() { echo "noyau"; }
+        update_system 2>/dev/null
+        echo "suite"
+    )
+}
+if [[ $(update 0 0) == suite ]]; then ok "mise à jour : seulement si demandée"; else ko "mise à jour non demandée"; fi
+if [[ $(update 1 0) == "step update"*"archlinux-keyring nashi-keyring"*tout*noyau*suite ]]; then
+    ok "mise à jour : clés, paquets, noyau"
+else
+    ko "mise à jour : $(update 1 0)"
+fi
+if [[ $(update 1 1) == *"warning update"*noyau*suite ]]; then
+    ok "mise à jour : un échec n'arrête pas l'installation"
+else
+    ko "mise à jour en échec : $(update 1 1)"
 fi
 
 # 8. Japonais : fcitx5 lancé par KWin, Mozc après la disposition du clavier

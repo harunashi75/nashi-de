@@ -1,6 +1,5 @@
-# nashi-install : installe Nashi OS sur un disque entier, depuis l'ISO
-# live. L'interface choisit ; nashi-install-run, lancé en root par
-# pkexec, efface le disque et installe.
+# nashi-install : installe Nashi OS depuis l'ISO live. L'interface choisit ;
+# nashi-install-run, lancé en root par pkexec, prépare le disque et installe.
 
 add_library(nashi-install-logic STATIC installlogic.h installlogic.cpp)
 target_include_directories(nashi-install-logic PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
@@ -21,7 +20,14 @@ qt_add_qml_module(nashi-install
         qml/PlaceChoice.qml
         qml/KeyboardPage.qml
         qml/DiskPage.qml
-        qml/MoreChoicesPage.qml
+        qml/DiskDrawing.qml
+        qml/DiskBar.qml
+        qml/EncryptChoice.qml
+        qml/ManualPage.qml
+        qml/ManualRow.qml
+        qml/PageScroll.qml
+        qml/TryPage.qml
+        qml/NetworkPage.qml
         qml/AccountPage.qml
         qml/SummaryPage.qml
         qml/ProgressPage.qml

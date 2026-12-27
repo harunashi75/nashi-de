@@ -4,6 +4,24 @@ What changed in each version of Nashi OS. The version number is set in
 `CMakeLists.txt`; packages built from git add the number of commits to it
 (for example `0.4.0.r348.g23a4150`).
 
+## Unreleased
+
+- **The installer has more of what the big distributions offer.**
+  - It first asks whether to try Nashi OS or install it. Typing "install" in the
+    desktop line brings it back.
+  - A network step joins a Wi-Fi network; it is skipped with a cable, and the network
+    is kept on the installed system.
+  - **Manual partitioning**: create, delete or format (ext4) partitions, choose `/`,
+    `/home` and the EFI partition. Nothing is written before the final confirmation.
+    An existing EFI partition is never formatted; Nashi then takes 1 GB of `/` for its
+    own boot partition.
+  - The disk is drawn before and after, and what will be erased is named.
+  - Connected, it can update the system while installing. If that fails, the
+    installation still finishes.
+- **The installer's "light version" is gone.** It saved little and lost screen sharing.
+  Nashi DE still runs without plasma-workspace on a plain Arch system.
+- The ISO includes the video decoding driver for recent Intel graphics.
+
 ## 0.4.1 — 2026-12-25
 
 - **Alt+Tab shows the windows themselves.** The chosen window comes up large in the

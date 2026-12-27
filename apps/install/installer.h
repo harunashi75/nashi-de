@@ -6,8 +6,10 @@
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
 
+class NetworkControl;
 class QProcess;
 class QTemporaryFile;
+class WifiNetworks;
 
 // Choix de l'installation et lancement de nashi-install-run (pkexec).
 // Les étapes de l'interface lisent leurs listes ici ; l'installation se
@@ -31,6 +33,11 @@ class Installer : public QObject
     Q_PROPERTY(QString errorCode READ errorCode NOTIFY stateChanged)
     Q_PROPERTY(QString errorDetail READ errorDetail NOTIFY stateChanged)
     Q_PROPERTY(QString logPath READ logPath CONSTANT)
+    // Une étape facultative a échoué (« update ») ; l'installation continue
+    Q_PROPERTY(QString warningCode READ warningCode NOTIFY stateChanged)
+    // NetworkManager : NetworkControl et WifiNetworks (src/controls)
+    Q_PROPERTY(QObject *network READ network CONSTANT)
+    Q_PROPERTY(QObject *wifi READ wifi CONSTANT)
     // Démarré en UEFI ? Nashi OS ne s'installe pas en BIOS (le live, si)
     Q_PROPERTY(bool uefi READ uefi CONSTANT)
 
@@ -51,6 +58,9 @@ public:
     QString errorCode() const { return m_errorCode; }
     QString errorDetail() const { return m_errorDetail; }
     QString logPath() const;
+    QString warningCode() const { return m_warningCode; }
+    QObject *network() const;
+    QObject *wifi() const;
     bool uefi() const;
 
     // Langue de l'installateur et du système installé (« fr_CA.UTF-8 »)
@@ -62,6 +72,22 @@ public:
 
     Q_INVOKABLE void refreshDisks();
 
+    // Une taille lisible dans la langue choisie : « 500 Go »
+    Q_INVOKABLE QString sizeLabel(double bytes) const;
+
+    // Le partitionnement manuel et le dessin du disque : installlogic.h
+    Q_INVOKABLE QVariantList manualCreate(const QVariantList &rows, int index, double bytes, double diskBytes) const;
+    Q_INVOKABLE QVariantList manualDelete(const QVariantList &rows, int index, double diskBytes) const;
+    Q_INVOKABLE QVariantList manualUse(const QVariantList &rows, int index, const QString &use) const;
+    Q_INVOKABLE QVariantList manualFormat(const QVariantList &rows, int index, bool format) const;
+    Q_INVOKABLE QStringList manualUses(const QVariantMap &row) const;
+    // Ce qui manque au plan, en texte à afficher ; vide s'il est complet
+    Q_INVOKABLE QString manualProblem(const QVariantList &rows) const;
+    Q_INVOKABLE QVariantList plannedLayout(const QVariantMap &disk, const QString &mode,
+                                           const QString &partition, const QVariantList &rows) const;
+    Q_INVOKABLE QVariantList lostPartitions(const QVariantMap &disk, const QString &mode,
+                                            const QString &partition, const QVariantList &rows) const;
+
     // Problème du nom, en texte à afficher ; vide s'il convient
     Q_INVOKABLE QString usernameProblem(const QString &name) const;
     Q_INVOKABLE QString hostnameProblem(const QString &name) const;
@@ -69,9 +95,10 @@ public:
     Q_INVOKABLE QString suggestHostname(const QString &username) const;
 
     // choices : disk, hostname, username, fullName, password, locale,
-    // layout, variant, timezone, autologin, mode (disk, free, partition),
-    // partition, encrypt, passphrase, light (sans plasma-workspace),
-    // homePartition (un /home gardé, non formaté)
+    // layout, variant, timezone, autologin, mode (disk, free, partition,
+    // manual), partition, manual (le plan) et diskLayout (le disque
+    // d'aujourd'hui), encrypt, passphrase, update, homePartition (un /home
+    // gardé d'un autre disque, non formaté)
     Q_INVOKABLE void start(const QVariantMap &choices);
     Q_INVOKABLE void reboot();
 
@@ -95,6 +122,9 @@ private:
     QVariantList m_disks;
     QSet<QString> m_takenNames;
 
+    NetworkControl *m_network = nullptr;
+    WifiNetworks *m_wifi = nullptr;
+
     QProcess *m_process = nullptr;
     QTemporaryFile *m_config = nullptr;
     QByteArray m_pending;
@@ -103,5 +133,6 @@ private:
     QString m_step;
     int m_progress = 0;
     QString m_errorCode;
+    QString m_warningCode;
     QString m_errorDetail;
 };

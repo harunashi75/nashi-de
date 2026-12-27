@@ -5,6 +5,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QLocale>
+#include <QHash>
 #include <QRegularExpression>
 
 #include <algorithm>
@@ -89,6 +90,7 @@ QVariantList parseDisks(const QByteArray &lsblkJson, const QString &liveSource)
         const bool gpt = device.value(u"pttype"_s).toString() == u"gpt";
         QString esp;
         QVariantList partitions;
+        QVariantList parts;   // toutes, EFI comprise, pour le dessin
         QList<std::pair<qint64, qint64>> extents;
         const QJsonArray children = device.value(u"children"_s).toArray();
         for (const QJsonValue &childValue : children) {
@@ -97,8 +99,10 @@ QVariantList parseDisks(const QByteArray &lsblkJson, const QString &liveSource)
                 continue;
             const qint64 partSize = sizeOf(child);
             const QJsonValue start = child.value(u"start"_s);
-            if (!start.isNull() && !start.isUndefined())
-                extents.append({ start.isString() ? start.toString().toLongLong() : qint64(start.toDouble()), partSize });
+            const bool placed = !start.isNull() && !start.isUndefined();
+            const qint64 sector = start.isString() ? start.toString().toLongLong() : qint64(start.toDouble());
+            if (placed)
+                extents.append({ sector, partSize });
             const bool isEsp = child.value(u"parttype"_s).toString().toLower() == QLatin1String(EspType);
             if (isEsp && esp.isEmpty())
                 esp = child.value(u"path"_s).toString();
@@ -108,9 +112,26 @@ QVariantList parseDisks(const QByteArray &lsblkJson, const QString &liveSource)
                 return entry.value(u"path"_s).toString() == liveSource
                     || (!kname.isEmpty() && u"/dev/"_s + kname == liveSource);
             });
+            const QString fstype = child.value(u"fstype"_s).toString();
+            const QString partType = child.value(u"parttype"_s).toString().toLower();
+            // Une partition étendue (MBR) n'est que l'enveloppe des autres
+            if (placed && partType != u"0x5" && partType != u"0xf") {
+                parts.append(QVariantMap {
+                    { u"kind"_s, u"part"_s },
+                    { u"path"_s, child.value(u"path"_s).toString() },
+                    { u"start"_s, sector * 512 },
+                    { u"size"_s, partSize },
+                    { u"fstype"_s, fstype },
+                    { u"label"_s, child.value(u"label"_s).toString() },
+                    { u"esp"_s, isEsp },
+                    { u"homeUsable"_s, !isEsp && (fstype == u"ext4"_s || fstype == u"xfs"_s) },
+                    { u"use"_s, QString() },
+                    { u"format"_s, false },
+                    { u"isNew"_s, false },
+                });
+            }
             if (isEsp)
                 continue;
-            const QString fstype = child.value(u"fstype"_s).toString();
             partitions.append(QVariantMap {
                 { u"path"_s, child.value(u"path"_s).toString() },
                 { u"size"_s, partSize },
@@ -134,7 +155,13 @@ QVariantList parseDisks(const QByteArray &lsblkJson, const QString &liveSource)
         const bool inUse = anyChild(device, mounted);
         const bool tooSmall = size < MinimumDiskBytes;
 
+        // Ni table, ni système de fichiers posé à même le disque
+        const bool blank = device.value(u"pttype"_s).toString().isEmpty()
+            && device.value(u"fstype"_s).toString().isEmpty() && children.isEmpty();
+
         disks.append(QVariantMap {
+            { u"layout"_s, interleave(parts, size) },
+            { u"manual"_s, gpt || blank },
             { u"path"_s, path },
             { u"model"_s, device.value(u"model"_s).toString().trimmed() },
             { u"size"_s, size },
@@ -169,6 +196,306 @@ qint64 largestFree(qint64 diskBytes, const QList<std::pair<qint64, qint64>> &par
     }
     largest = std::max(largest, diskBytes - Margin - from);
     return std::max<qint64>(0, largest);
+}
+
+namespace {
+
+bool isFree(const QVariantMap &row)
+{
+    return row.value(u"kind"_s) == u"free"_s;
+}
+
+QVariantList partsOf(const QVariantList &rows)
+{
+    QVariantList parts;
+    std::copy_if(rows.begin(), rows.end(), std::back_inserter(parts),
+                 [](const QVariant &row) { return !isFree(row.toMap()); });
+    return parts;
+}
+
+// La rangée qui tient cet usage, vide si aucune
+QVariantMap holder(const QVariantList &rows, const QString &use)
+{
+    for (const QVariant &value : rows) {
+        const QVariantMap row = value.toMap();
+        if (row.value(u"use"_s).toString() == use)
+            return row;
+    }
+    return {};
+}
+
+// Une partition EFI déjà là : le noyau ira sur une partition de démarrage
+bool keepsEsp(const QVariantList &rows)
+{
+    const QVariantMap efi = holder(rows, u"efi"_s);
+    return !efi.isEmpty() && !efi.value(u"isNew"_s).toBool();
+}
+
+QVariantMap planned(const QString &role, qint64 size, const QVariantMap &row = {})
+{
+    return { { u"role"_s, role }, { u"size"_s, size },
+             { u"label"_s, row.value(u"label"_s).toString() },
+             { u"fstype"_s, row.value(u"fstype"_s).toString() },
+             { u"path"_s, row.value(u"path"_s).toString() },
+             { u"esp"_s, row.value(u"esp"_s).toBool() },
+             { u"format"_s, row.value(u"format"_s).toBool() } };
+}
+
+// Le plan, tel que nashi-install-run le lit
+QHash<QString, QString> manualSettings(const QVariantList &layout, const QVariantList &rows)
+{
+    QStringList created, removed, formatted;
+    QHash<QString, QString> settings;
+    QSet<QString> kept;
+    for (const QVariant &value : rows) {
+        const QVariantMap row = value.toMap();
+        if (isFree(row))
+            continue;
+        const QString path = row.value(u"path"_s).toString();
+        const QString use = row.value(u"use"_s).toString();
+        if (row.value(u"isNew"_s).toBool()) {
+            const QString name = use == u"/" ? u"root"_s : use == u"/home" ? u"home"_s
+                : use == u"efi" ? u"efi"_s : u"data"_s;
+            created.append(u"%1:%2:%3"_s.arg(row.value(u"start"_s).toLongLong() / MiB)
+                               .arg(row.value(u"size"_s).toLongLong() / MiB).arg(name));
+            continue;
+        }
+        kept.insert(path);
+        if (use == u"/") {
+            settings[u"ROOT_PARTITION"_s] = path;
+        } else if (use == u"efi") {
+            settings[u"EFI_PARTITION"_s] = path;
+        } else if (use == u"/home") {
+            settings[u"HOME_PARTITION"_s] = path;
+            settings[u"HOME_FORMAT"_s] = row.value(u"format"_s).toBool() ? u"1"_s : u"0"_s;
+        } else if (row.value(u"format"_s).toBool()) {
+            formatted.append(path);
+        }
+    }
+    for (const QVariant &value : layout) {
+        const QVariantMap row = value.toMap();
+        if (!isFree(row) && !kept.contains(row.value(u"path"_s).toString()))
+            removed.append(row.value(u"path"_s).toString());
+    }
+    settings[u"DELETE"_s] = removed.join(u' ');
+    settings[u"FORMAT"_s] = formatted.join(u' ');
+    settings[u"CREATE"_s] = created.join(u' ');
+    return settings;
+}
+
+}
+
+QVariantList interleave(const QVariantList &parts, qint64 diskBytes)
+{
+    QVariantList sorted = parts;
+    std::stable_sort(sorted.begin(), sorted.end(), [](const QVariant &a, const QVariant &b) {
+        return a.toMap().value(u"start"_s).toLongLong() < b.toMap().value(u"start"_s).toLongLong();
+    });
+    QVariantList rows;
+    // 1 Mio au début et à la fin : la table GPT et sa copie
+    qint64 from = MiB;
+    const auto addFree = [&rows, &from](qint64 to) {
+        const qint64 begin = (from + MiB - 1) / MiB * MiB;
+        const qint64 size = to / MiB * MiB - begin;
+        if (size >= MinimumFreeBytes)
+            rows.append(QVariantMap { { u"kind"_s, u"free"_s }, { u"start"_s, begin }, { u"size"_s, size } });
+    };
+    for (const QVariant &part : std::as_const(sorted)) {
+        const qint64 start = part.toMap().value(u"start"_s).toLongLong();
+        addFree(start);
+        rows.append(part);
+        from = std::max(from, start + part.toMap().value(u"size"_s).toLongLong());
+    }
+    addFree(diskBytes - MiB);
+    return rows;
+}
+
+QVariantList manualCreate(const QVariantList &rows, int index, qint64 bytes, qint64 diskBytes)
+{
+    const QVariantMap space = rows.value(index).toMap();
+    if (!isFree(space) || bytes <= 0)
+        return rows;
+    const qint64 room = space.value(u"size"_s).toLongLong();
+    // Arrondi vers le haut : « 20 Go » demandés font 20 Go au moins
+    qint64 size = std::max<qint64>((bytes + MiB - 1) / MiB * MiB, MiB);
+    // Un reste trop petit pour servir va avec la partition
+    if (room - size < MinimumFreeBytes)
+        size = room;
+
+    QString use;
+    if (holder(rows, u"efi"_s).isEmpty() && size >= MinimumEfiBytes && size <= 4 * GiB)
+        use = u"efi"_s;
+    else if (holder(rows, u"/"_s).isEmpty() && size >= MinimumDiskBytes)
+        use = u"/"_s;
+    else if (holder(rows, u"/home"_s).isEmpty() && !holder(rows, u"/"_s).isEmpty())
+        use = u"/home"_s;
+
+    QVariantList parts = partsOf(rows);
+    parts.append(QVariantMap {
+        { u"kind"_s, u"part"_s }, { u"path"_s, QString() },
+        { u"start"_s, space.value(u"start"_s).toLongLong() }, { u"size"_s, size },
+        { u"fstype"_s, use == u"efi" ? u"vfat"_s : u"ext4"_s }, { u"label"_s, QString() },
+        { u"esp"_s, false }, { u"homeUsable"_s, false },
+        { u"use"_s, use }, { u"format"_s, true }, { u"isNew"_s, true },
+    });
+    return interleave(parts, diskBytes);
+}
+
+QVariantList manualDelete(const QVariantList &rows, int index, qint64 diskBytes)
+{
+    if (index < 0 || index >= rows.size() || isFree(rows.at(index).toMap()))
+        return rows;
+    QVariantList left = rows;
+    left.removeAt(index);
+    return interleave(partsOf(left), diskBytes);
+}
+
+QStringList manualUses(const QVariantMap &row)
+{
+    if (isFree(row))
+        return {};
+    if (row.value(u"isNew"_s).toBool())
+        return { u"/"_s, u"/home"_s, u"efi"_s, QString() };
+    if (row.value(u"esp"_s).toBool())
+        return { u"efi"_s, QString() };
+    return { u"/"_s, u"/home"_s, QString() };
+}
+
+QVariantList manualUse(const QVariantList &rows, int index, const QString &use)
+{
+    if (index < 0 || index >= rows.size() || !manualUses(rows.at(index).toMap()).contains(use))
+        return rows;
+    QVariantList changed = rows;
+    for (int i = 0; i < changed.size(); ++i) {
+        QVariantMap row = changed.at(i).toMap();
+        if (isFree(row))
+            continue;
+        const bool isNew = row.value(u"isNew"_s).toBool();
+        if (i == index) {
+            row[u"use"_s] = use;
+            // Un /home existant se garde, sauf si son format ne convient pas
+            row[u"format"_s] = isNew || use == u"/"
+                || (use == u"/home" && !row.value(u"homeUsable"_s).toBool());
+        } else if (!use.isEmpty() && row.value(u"use"_s).toString() == use) {
+            row[u"use"_s] = QString();
+            row[u"format"_s] = isNew;
+        }
+        if (isNew)
+            row[u"fstype"_s] = row.value(u"use"_s).toString() == u"efi" ? u"vfat"_s : u"ext4"_s;
+        changed[i] = row;
+    }
+    return changed;
+}
+
+QVariantList manualFormat(const QVariantList &rows, int index, bool format)
+{
+    QVariantMap row = rows.value(index).toMap();
+    const QString use = row.value(u"use"_s).toString();
+    if (row.isEmpty() || isFree(row) || row.value(u"isNew"_s).toBool() || row.value(u"esp"_s).toBool()
+        || use == u"/" || (use == u"/home" && !row.value(u"homeUsable"_s).toBool()))
+        return rows;
+    row[u"format"_s] = format;
+    QVariantList changed = rows;
+    changed[index] = row;
+    return changed;
+}
+
+QString manualProblem(const QVariantList &rows)
+{
+    const QVariantMap root = holder(rows, u"/"_s);
+    const QVariantMap efi = holder(rows, u"efi"_s);
+    if (root.isEmpty())
+        return u"root"_s;
+    const bool shared = keepsEsp(rows);
+    const qint64 size = root.value(u"size"_s).toLongLong();
+    if (size < MinimumDiskBytes)
+        return u"rootSmall"_s;
+    // Une marge de 1 Mio : une partition existante peut commencer entre deux
+    const qint64 margin = root.value(u"isNew"_s).toBool() ? 0 : MiB;
+    if (shared && size < MinimumPlaceBytes + margin)
+        return u"rootSmallShared"_s;
+    if (efi.isEmpty())
+        return u"efi"_s;
+    if (!shared && efi.value(u"size"_s).toLongLong() < MinimumEfiBytes)
+        return u"efiSmall"_s;
+    return {};
+}
+
+QVariantList plannedLayout(const QVariantMap &disk, const QString &mode, const QString &partition,
+                           const QVariantList &rows)
+{
+    const QVariantList layout = disk.value(u"layout"_s).toList();
+    const qint64 diskBytes = disk.value(u"size"_s).toLongLong();
+    QVariantList result;
+    const auto system = [&result](qint64 size, bool shared) {
+        result.append(planned(shared ? u"boot"_s : u"efi"_s, GiB));
+        result.append(planned(u"system"_s, size - GiB));
+    };
+    if (mode == u"disk") {
+        system(diskBytes, false);
+        return result;
+    }
+    if (mode == u"manual") {
+        const bool shared = keepsEsp(rows);
+        for (const QVariant &value : rows) {
+            const QVariantMap row = value.toMap();
+            const qint64 size = row.value(u"size"_s).toLongLong();
+            const QString use = row.value(u"use"_s).toString();
+            if (isFree(row)) {
+                result.append(planned(u"free"_s, size));
+            } else if (use == u"/") {
+                if (shared)
+                    result.append(planned(u"boot"_s, GiB));
+                result.append(planned(u"system"_s, shared ? size - GiB : size));
+            } else if (!use.isEmpty()) {
+                result.append(planned(use == u"efi" ? u"efi"_s : u"home"_s, size, row));
+            } else {
+                const bool data = row.value(u"isNew"_s).toBool() || row.value(u"format"_s).toBool();
+                result.append(planned(data ? u"data"_s : u"kept"_s, size, row));
+            }
+        }
+        return result;
+    }
+
+    const bool shared = !disk.value(u"esp"_s).toString().isEmpty();
+    // Le plus grand espace libre, comme sgdisk -F et -E
+    int largest = -1;
+    for (int i = 0; i < layout.size(); ++i) {
+        const QVariantMap row = layout.at(i).toMap();
+        if (isFree(row) && (largest < 0 || row.value(u"size"_s).toLongLong()
+                                > layout.at(largest).toMap().value(u"size"_s).toLongLong()))
+            largest = i;
+    }
+    for (int i = 0; i < layout.size(); ++i) {
+        const QVariantMap row = layout.at(i).toMap();
+        const qint64 size = row.value(u"size"_s).toLongLong();
+        if ((mode == u"free" && i == largest)
+            || (mode == u"partition" && !isFree(row) && row.value(u"path"_s).toString() == partition))
+            system(size, shared);
+        else
+            result.append(planned(isFree(row) ? u"free"_s : u"kept"_s, size, row));
+    }
+    return result;
+}
+
+QVariantList lostPartitions(const QVariantMap &disk, const QString &mode, const QString &partition,
+                            const QVariantList &rows)
+{
+    QVariantList lost;
+    const QVariantList parts = partsOf(disk.value(u"layout"_s).toList());
+    for (const QVariant &value : parts) {
+        const QString path = value.toMap().value(u"path"_s).toString();
+        bool gone = mode == u"disk" || (mode == u"partition" && path == partition);
+        if (mode == u"manual") {
+            const auto now = std::find_if(rows.begin(), rows.end(), [&path](const QVariant &row) {
+                return !isFree(row.toMap()) && row.toMap().value(u"path"_s).toString() == path;
+            });
+            gone = now == rows.end() || now->toMap().value(u"format"_s).toBool();
+        }
+        if (gone)
+            lost.append(value);
+    }
+    return lost;
 }
 
 QVariantList parseSupportedLocales(const QByteArray &supported)
@@ -299,6 +626,14 @@ QString inputMethodFor(const QString &locale)
 
 QByteArray configText(const QVariantMap &choices, const QString &passwordHash)
 {
+    const QString mode = choices.value(u"mode"_s, u"disk"_s).toString();
+    QHash<QString, QString> manual;
+    if (mode == u"manual")
+        manual = manualSettings(choices.value(u"diskLayout"_s).toList(), choices.value(u"manual"_s).toList());
+    // Le /home d'un autre disque, si le plan n'en a pas un sur celui-ci
+    if (!manual.contains(u"HOME_PARTITION"_s))
+        manual[u"HOME_PARTITION"_s] = choices.value(u"homePartition"_s).toString();
+
     const std::pair<const char *, QString> lines[] = {
         { "DISK", choices.value(u"disk"_s).toString() },
         { "HOSTNAME", choices.value(u"hostname"_s).toString() },
@@ -310,11 +645,17 @@ QByteArray configText(const QVariantMap &choices, const QString &passwordHash)
         { "KEYMAP_VARIANT", choices.value(u"variant"_s).toString() },
         { "TIMEZONE", choices.value(u"timezone"_s).toString() },
         { "AUTOLOGIN", choices.value(u"autologin"_s).toBool() ? u"1"_s : u"0"_s },
-        { "MODE", choices.value(u"mode"_s, u"disk"_s).toString() },
+        { "MODE", mode },
         { "PARTITION", choices.value(u"partition"_s).toString() },
         { "ENCRYPT", choices.value(u"encrypt"_s).toBool() ? u"1"_s : u"0"_s },
-        { "LIGHT", choices.value(u"light"_s).toBool() ? u"1"_s : u"0"_s },
-        { "HOME_PARTITION", choices.value(u"homePartition"_s).toString() },
+        { "UPDATE", choices.value(u"update"_s).toBool() ? u"1"_s : u"0"_s },
+        { "HOME_PARTITION", manual.value(u"HOME_PARTITION"_s) },
+        { "HOME_FORMAT", manual.value(u"HOME_FORMAT"_s, u"0"_s) },
+        { "DELETE", manual.value(u"DELETE"_s) },
+        { "FORMAT", manual.value(u"FORMAT"_s) },
+        { "CREATE", manual.value(u"CREATE"_s) },
+        { "ROOT_PARTITION", manual.value(u"ROOT_PARTITION"_s) },
+        { "EFI_PARTITION", manual.value(u"EFI_PARTITION"_s) },
         { "INPUT_METHOD", inputMethodFor(choices.value(u"locale"_s).toString()) },
     };
 
@@ -345,6 +686,9 @@ Event parseEvent(const QString &line)
             event.type = Event::Progress;
             event.progress = std::clamp(value, 0, 100);
         }
+    } else if (keyword == u"warning" && !rest.isEmpty()) {
+        event.type = Event::Warning;
+        event.code = rest.trimmed();
     } else if (keyword == u"error") {
         event.type = Event::Error;
         event.code = rest.section(u' ', 0, 0);

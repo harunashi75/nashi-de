@@ -180,7 +180,8 @@ packages, a local pacman repository `[nashi]`, then the ISO in `packaging/out/is
 `sudo` for the last step.
 
 Write the ISO to a USB key, boot the computer from it in **UEFI** mode, and
-use the Install app that opens on its own. In its current form the installer:
+use the Install app that opens on its own, or pick "try it first" there and
+come back later by typing "install" in the desktop line. The installer:
 
 - installs on a **whole disk**, or **next to another system** on a GPT disk: in
   its free space or in place of one partition. Windows (or another Linux) stays
@@ -188,10 +189,13 @@ use the Install app that opens on its own. In its current form the installer:
   Windows from its Disk Management first;
 - uses ext4 with systemd-boot, optionally encrypted with LUKS2 (a passphrase
   asked at every startup);
-- offers a light version without plasma-workspace (no screen sharing);
-- can keep an existing ext4/xfs `/home` partition without formatting it;
-- copies the live system, so it works offline;
-- asks for the language, keyboard, time zone, disk and your account.
+- also has **manual partitioning**: create, delete or format (ext4) partitions
+  and choose `/`, `/home` and the EFI partition. An existing EFI partition is
+  never formatted, and an existing ext4/xfs `/home` only if you ask. No resizing;
+- draws the disk before and after, so you see what is kept and what is erased;
+- copies the live system, so it works offline. Connected (cable or Wi-Fi), it
+  can also update the system while installing, and keeps the Wi-Fi network;
+- asks for the language, keyboard, network, disk, time zone and your account.
 
 Everything the installer does is previewed in the final summary before
 anything is written. Secure Boot must be off.

@@ -5,9 +5,9 @@ import QtQuick.Layouts
 import NashiKit
 import NashiInstall
 
-// Le disque, puis où sur ce disque, et le chiffrement : des mots, la lumière
-// devant le choisi
-ColumnLayout {
+// Le disque, son dessin avant et après, où sur ce disque, et le chiffrement :
+// des mots, la lumière devant le choisi
+PageScroll {
     id: page
 
     required property InstallChoices choices
@@ -95,13 +95,12 @@ ColumnLayout {
         }
     }
 
-    Text {
-        Layout.alignment: Qt.AlignHCenter
-        Layout.topMargin: 18
+    DiskDrawing {
+        Layout.fillWidth: true
+        Layout.topMargin: 14
+        Layout.bottomMargin: 10
         visible: !!page.choices.selectedDisk && page.choices.selectedDisk.usable
-        text: qsTr("et sur ce disque ?")
-        color: Theme.subtleTextColor
-        font.pixelSize: Theme.scaled(13)
+        choices: page.choices
     }
 
     PlaceChoice {
@@ -143,102 +142,30 @@ ColumnLayout {
         visible: !!page.choices.selectedDisk && page.choices.selectedDisk.usable
         chosen: page.choices.mode === "disk"
         title: qsTr("tout le disque")
-        note: qsTr("tout est effacé")
+        note: page.choices.selectedDisk?.layout.some(entry => entry.kind === "part") ? qsTr("tout est effacé") : ""
         onPicked: {
             page.choices.mode = "disk"
             page.choices.partition = ""
         }
     }
 
-    // Chiffrer : une phrase secrète, demandée à chaque démarrage
-    RowLayout {
-        Layout.alignment: Qt.AlignHCenter
-        Layout.topMargin: 16
-        visible: !!page.choices.selectedDisk && page.choices.selectedDisk.usable
-        spacing: 14
-
-        Text {
-            text: qsTr("chiffrer le système")
-            color: Theme.mutedTextColor
-            font.pixelSize: Theme.scaled(14)
-        }
-        NSwitch {
-            checked: page.choices.encrypt
-            Accessible.name: qsTr("Chiffrer le système")
-            onToggled: value => page.choices.encrypt = value
-        }
+    PlaceChoice {
+        visible: !!page.choices.selectedDisk && page.choices.selectedDisk.usable && page.choices.selectedDisk.manual
+        title: qsTr("manuel…")
+        note: qsTr("je choisis les partitions")
+        onPicked: page.choices.startManual()
     }
 
-    GridLayout {
+    EncryptChoice {
         Layout.alignment: Qt.AlignHCenter
-        Layout.topMargin: 4
-        visible: page.choices.encrypt && !!page.choices.selectedDisk && page.choices.selectedDisk.usable
-        columns: 2
-        columnSpacing: 22
-        rowSpacing: 4
-
-        Text {
-            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-            text: qsTr("phrase secrète")
-            color: Theme.subtleTextColor
-            font.pixelSize: Theme.scaled(13)
-        }
-        NTextField {
-            Layout.preferredWidth: 280
-            echoMode: TextInput.Password
-            text: page.choices.passphrase
-            Accessible.name: qsTr("Phrase secrète du chiffrement")
-            onTextEdited: page.choices.passphrase = text
-            onActiveFocusChanged: page.choices.secretTyping = activeFocus
-        }
-        Text {
-            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-            text: qsTr("encore")
-            color: Theme.subtleTextColor
-            font.pixelSize: Theme.scaled(13)
-        }
-        NTextField {
-            Layout.preferredWidth: 280
-            echoMode: TextInput.Password
-            text: page.choices.passphraseConfirmation
-            Accessible.name: qsTr("Confirmer la phrase secrète")
-            onTextEdited: page.choices.passphraseConfirmation = text
-            onActiveFocusChanged: page.choices.secretTyping = activeFocus
-        }
+        visible: !!page.choices.selectedDisk && page.choices.selectedDisk.usable
+        choices: page.choices
     }
 
     Text {
         Layout.alignment: Qt.AlignHCenter
         Layout.topMargin: 4
-        Layout.maximumWidth: 460
-        visible: page.choices.encrypt && !!page.choices.selectedDisk && page.choices.selectedDisk.usable
-        horizontalAlignment: Text.AlignHCenter
-        wrapMode: Text.WordWrap
-        text: page.choices.passphraseConfirmation !== "" && page.choices.passphrase !== page.choices.passphraseConfirmation
-            ? qsTr("Les deux phrases sont différentes.")
-            : page.choices.passphrase !== "" && page.choices.passphrase.length < 8
-                ? qsTr("Courte : 8 caractères ou plus la rendent difficile à deviner.")
-                : qsTr("Demandée à chaque démarrage, avant tout le reste. Perdue, tes fichiers le sont aussi : je ne peux pas la retrouver.")
-        color: page.choices.passphraseConfirmation !== "" && page.choices.passphrase !== page.choices.passphraseConfirmation
-            ? Theme.dangerColor : Theme.subtleTextColor
-        font.pixelSize: Theme.scaled(13)
-    }
-
-    // Le reste, à part : /home gardé, version légère
-    NButton {
-        Layout.alignment: Qt.AlignHCenter
-        Layout.topMargin: 10
-        visible: !!page.choices.selectedDisk && page.choices.selectedDisk.usable
-        text: page.choices.selectedHome || page.choices.light
-            ? qsTr("plus de choix · %1").arg(page.choices.choicesSummary())
-            : qsTr("plus de choix…")
-        onClicked: page.choices.moreChoices = true
-    }
-
-    Text {
-        Layout.alignment: Qt.AlignHCenter
-        Layout.topMargin: 4
-        visible: !!page.choices.selectedDisk && page.choices.selectedDisk.usable && !page.choices.selectedDisk.gpt
+        visible: !!page.choices.selectedDisk && page.choices.selectedDisk.usable && !page.choices.selectedDisk.manual
         text: qsTr("Table de partitions ancienne (MBR) : seulement tout le disque.")
         color: Theme.subtleTextColor
         font.pixelSize: Theme.scaled(13)
@@ -258,6 +185,4 @@ ColumnLayout {
         text: qsTr("actualise")
         onClicked: Installer.refreshDisks()
     }
-
-    Item { Layout.fillHeight: true }
 }

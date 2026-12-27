@@ -12,10 +12,16 @@
 // réglages et messages de nashi-install-run.
 namespace InstallLogic {
 
-// Taille minimale du disque, comme dans nashi-install-run
-inline constexpr qint64 MinimumDiskBytes = 20LL * 1024 * 1024 * 1024;
-// À côté d'un autre système : 20 Go pour Nashi, plus 1 Gio de démarrage
-inline constexpr qint64 MinimumPlaceBytes = 21LL * 1024 * 1024 * 1024;
+inline constexpr qint64 MiB = 1024 * 1024;
+inline constexpr qint64 GiB = 1024 * MiB;
+// Taille minimale du disque, comme dans nashi-install-run (« 20 Go »)
+inline constexpr qint64 MinimumDiskBytes = 20'000'000'000;
+// À côté d'un autre système : avec 1 Gio de démarrage (« 21 Go »)
+inline constexpr qint64 MinimumPlaceBytes = 21'000'000'000;
+// Une partition EFI créée en manuel : elle porte aussi le noyau (« 1 Go »)
+inline constexpr qint64 MinimumEfiBytes = 950 * MiB;
+// Un trou plus petit n'est pas montré
+inline constexpr qint64 MinimumFreeBytes = 100 * MiB;
 // Type GPT d'une partition système EFI
 inline constexpr char EspType[] = "c12a7328-f81f-11d2-ba4b-00a0c93ec93b";
 
@@ -31,6 +37,9 @@ inline constexpr char EspType[] = "c12a7328-f81f-11d2-ba4b-00a0c93ec93b";
 // s'il n'y en a pas), freeBytes (le plus grand espace libre), freeUsable,
 // et partitions : celles qu'on peut remplacer, { path, size, fstype, label,
 // usable } (ni EFI, ni montée, au moins MinimumPlaceBytes).
+//
+// Pour le dessin et le partitionnement manuel : layout (voir interleave) et
+// manual (table GPT, ou disque vide où elle sera créée).
 QVariantList parseDisks(const QByteArray &lsblkJson, const QString &liveSource);
 
 // Langues proposées d'après /usr/share/i18n/SUPPORTED : locales UTF-8
@@ -61,10 +70,47 @@ QSet<QString> passwdNames(const QByteArray &passwd);
 // est gardé au début et à la fin pour la table GPT et l'alignement.
 qint64 largestFree(qint64 diskBytes, const QList<std::pair<qint64, qint64>> &partitions);
 
+// ---------------------------------------------------------------------
+// Partitionnement manuel. Le plan est une liste de rangées, dans l'ordre du
+// disque ; chaque fonction rend le plan changé. Rien n'est écrit sur le disque.
+//
+//   { kind: "part" ou "free", path (vide : à créer), start, size (octets),
+//     fstype, label, esp, homeUsable,
+//     use: "", "/", "/home" ou "efi", format, isNew }
+// ---------------------------------------------------------------------
+
+// Les partitions, avec les espaces libres entre elles (alignés sur 1 Mio)
+QVariantList interleave(const QVariantList &parts, qint64 diskBytes);
+
+// Crée une partition au début de l'espace libre `index`. Son usage est
+// proposé d'après ce qui manque encore : EFI (petite), puis /, puis /home
+QVariantList manualCreate(const QVariantList &rows, int index, qint64 bytes, qint64 diskBytes);
+QVariantList manualDelete(const QVariantList &rows, int index, qint64 diskBytes);
+// Un usage n'est tenu que par une partition : l'ancienne le perd. / est
+// toujours formatée, une partition EFI existante jamais.
+QVariantList manualUse(const QVariantList &rows, int index, const QString &use);
+QVariantList manualFormat(const QVariantList &rows, int index, bool format);
+// Les usages possibles d'une rangée, "" compris
+QStringList manualUses(const QVariantMap &row);
+// Ce qui manque au plan : "root", "rootSmall", "rootSmallShared" (avec le
+// démarrage à part), "efi", "efiSmall" ; vide s'il est complet
+QString manualProblem(const QVariantList &rows);
+
+// Le disque après l'installation, pour le dessin : { role, size, label,
+// fstype, path, esp, format } ; role : "efi", "boot", "system", "home", "data",
+// "kept" ou "free". `rows` ne sert qu'au mode « manual ».
+QVariantList plannedLayout(const QVariantMap &disk, const QString &mode, const QString &partition,
+                           const QVariantList &rows);
+// Les partitions d'aujourd'hui dont le contenu sera perdu
+QVariantList lostPartitions(const QVariantMap &disk, const QString &mode, const QString &partition,
+                            const QVariantList &rows);
+
 // Fichier de réglages de nashi-install-run. Clés : disk, hostname,
 // username, fullName, locale, layout, variant, timezone, autologin, mode
-// (« disk », « free » ou « partition »), partition, encrypt, light,
-// homePartition (/home gardé) ;
+// (« disk », « free », « partition » ou « manual »), partition, encrypt,
+// update, manual et diskLayout (le plan ci-dessus et le disque
+// d'aujourd'hui), homePartition (/home gardé d'un autre
+// disque) ;
 // `passwordHash` à part. Vide si une valeur contient un saut de ligne.
 QByteArray configText(const QVariantMap &choices, const QString &passwordHash);
 
@@ -74,11 +120,11 @@ QString inputMethodFor(const QString &locale);
 
 // Une ligne de nashi-install-run
 struct Event {
-    enum Type { Unknown, Step, Progress, Error, Done };
+    enum Type { Unknown, Step, Progress, Warning, Error, Done };
     Type type = Unknown;
     QString step;      // Step
     int progress = 0;  // Progress
-    QString code;      // Error
+    QString code;      // Error, Warning
     QString detail;    // Error
 };
 Event parseEvent(const QString &line);

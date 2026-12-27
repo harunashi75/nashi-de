@@ -4,12 +4,14 @@
 #
 #   nashi-install-run [--dry-run] <fichier de réglages>
 #
-# Trois façons de faire de la place (MODE) :
+# Quatre façons de faire de la place (MODE) :
 #   disk       le disque est entièrement effacé : une partition EFI (1 Gio,
 #              montée sur /boot) et une partition ext4 pour le reste ;
 #   free       dans le plus grand espace libre d'un disque GPT, à côté d'un
 #              autre système ; rien d'autre n'est touché ;
-#   partition  à la place d'une partition (PARTITION), effacée.
+#   partition  à la place d'une partition (PARTITION), effacée ;
+#   manual     les partitions choisies une à une (DELETE, FORMAT, CREATE,
+#              ROOT_PARTITION, EFI_PARTITION, HOME_PARTITION).
 # À côté d'un autre système, sa partition EFI est gardée et montée sur /efi
 # (Windows y reste, et systemd-boot le trouve tout seul) ; Nashi met son
 # noyau sur une partition de démarrage à lui (XBOOTLDR, 1 Gio, sur /boot),
@@ -20,12 +22,13 @@
 # secrète arrive sur l'entrée standard, jamais dans le fichier de réglages.
 #
 # HOME_PARTITION : une partition ext4 ou xfs déjà là, gardée comme /home
-# sans être formatée (réinstallation, ou /home d'un autre Linux). Montée
-# après la copie du live, pour que rien du live n'y soit écrit ni effacé.
+# sans être formatée (réinstallation, ou /home d'un autre Linux), sauf avec
+# HOME_FORMAT=1. Montée après la copie du live, pour que rien du live n'y
+# soit écrit ni effacé.
 #
-# LIGHT=1 : installation légère, sans plasma-workspace (ni PowerDevil, ni le
-# portail KDE). Nashi gère alors lui-même l'écran et la veille ; le partage
-# d'écran par le portail KDE n'est plus là.
+# UPDATE=1 : met le système à jour par Internet une fois copié. Un échec
+# n'arrête pas l'installation (« warning update »). Les réseaux Wi-Fi
+# enregistrés dans le live sont recopiés dans tous les cas.
 #
 # Le système est la copie de celui du live (airootfs.sfs), sans Internet,
 # puis tout ce qui ne sert qu'au live est retiré. Démarrage UEFI par
@@ -43,17 +46,28 @@
 #   KEYMAP_VARIANT=fr
 #   TIMEZONE=America/Toronto
 #   AUTOLOGIN=0                1 : ouvrir la session sans mot de passe
-#   MODE=disk                  disk (défaut), free ou partition
+#   MODE=disk                  disk (défaut), free, partition ou manual
 #   PARTITION=/dev/nvme0n1p5   avec MODE=partition : celle à remplacer
 #   ENCRYPT=0                  1 : chiffrer (phrase secrète sur l'entrée)
-#   LIGHT=0                    1 : sans plasma-workspace
+#   UPDATE=0                   1 : mettre à jour (il faut Internet)
 #   INPUT_METHOD=              mozc, pinyin, chewing, hangul : fcitx5 avec
 #                              cette méthode (japonais, chinois, coréen)
 #   HOME_PARTITION=            /dev/sdb1 : /home gardé (vide : dans la racine)
+#   HOME_FORMAT=0              1 : formater HOME_PARTITION en ext4
+# Avec MODE=manual (listes séparées par des espaces) :
+#   DELETE=/dev/sda3 /dev/sda4 partitions à supprimer
+#   FORMAT=/dev/sda5           partitions à formater en ext4, sans autre usage
+#   CREATE=2:954:efi 956:40000:root
+#                              nouvelles partitions, début:taille:usage en Mio
+#                              (usages : efi, root, home, data)
+#   ROOT_PARTITION=/dev/sda2   partition existante pour /, toujours formatée
+#   EFI_PARTITION=/dev/sda1    partition EFI existante, jamais formatée
 #
 # Sortie, une ligne par évènement, lue par nashi-install :
-#   step <étape>      check, partition, format, copy, system, user, boot, finish
-#   progress <0-100>  avancement de la copie
+#   step <étape>      check, partition, format, copy, system, user, update,
+#                     boot, finish
+#   progress <0-100>  avancement de la copie, puis de la mise à jour
+#   warning <code>    une étape facultative a échoué (update)
 #   error <code> <détail>
 #   done
 # Les journaux des commandes vont sur la sortie d'erreur.
@@ -81,8 +95,12 @@ fi
 # clé n'est plus là après copytoram)
 readonly KERNEL=${NASHI_INSTALL_KERNEL:-/usr/lib/modules/$(uname -r)/vmlinuz}
 readonly TARGET=/mnt/nashi-install
-readonly MIN_DISK_BYTES=$((20 * 1024 * 1024 * 1024))
-readonly GIB=$((1024 * 1024 * 1024))
+# Comme l'interface l'annonce : 20 Go, 21 avec une partition de démarrage
+readonly MIN_DISK_BYTES=20000000000
+readonly MIN_PLACE_BYTES=21000000000
+readonly MIN_EFI_MIB=950
+readonly MIB=$((1024 * 1024))
+readonly GIB=$((1024 * MIB))
 readonly ESP_TYPE=c12a7328-f81f-11d2-ba4b-00a0c93ec93b
 readonly CRYPT_NAME=nashi-root
 
@@ -94,6 +112,9 @@ boot_part=""      # démarrage : EFI (créée par Nashi) ou XBOOTLDR, montée su
 root_part=""      # la partition du système
 root_device=""    # root_part, ou /dev/mapper/nashi-root une fois déchiffrée
 shared_esp=""     # partition EFI d'un autre système, gardée et montée sur /efi
+home_part=""      # /home à part, gardé ou nouveau ; vide : dans la racine
+home_format=0
+data_parts=()     # autres partitions à formater en ext4 (manuel)
 passphrase=""
 
 event() { printf '%s\n' "$*"; }
@@ -143,7 +164,8 @@ trap cleanup EXIT
 
 declare -A config=()
 readonly -a required=(DISK HOSTNAME USERNAME PASSWORD_HASH LOCALE KEYMAP_LAYOUT TIMEZONE AUTOLOGIN)
-readonly -a optional=(FULLNAME KEYMAP_VARIANT MODE PARTITION ENCRYPT LIGHT HOME_PARTITION INPUT_METHOD)
+readonly -a optional=(FULLNAME KEYMAP_VARIANT MODE PARTITION ENCRYPT UPDATE HOME_PARTITION HOME_FORMAT INPUT_METHOD
+    DELETE FORMAT CREATE ROOT_PARTITION EFI_PARTITION)
 
 read_config() {
     local file=$1 line key value
@@ -177,18 +199,30 @@ read_config() {
     check AUTOLOGIN '^[01]$'
     config[MODE]=${config[MODE]:-disk}
     config[ENCRYPT]=${config[ENCRYPT]:-0}
-    config[LIGHT]=${config[LIGHT]:-0}
-    config[HOME_PARTITION]=${config[HOME_PARTITION]:-}
-    config[PARTITION]=${config[PARTITION]:-}
-    config[INPUT_METHOD]=${config[INPUT_METHOD]:-}
+    config[UPDATE]=${config[UPDATE]:-0}
+    config[HOME_FORMAT]=${config[HOME_FORMAT]:-0}
+    for key in "${optional[@]}"; do
+        config[$key]=${config[$key]:-}
+    done
     check INPUT_METHOD '^(mozc|pinyin|chewing|hangul)?$'
-    check MODE '^(disk|free|partition)$'
+    check MODE '^(disk|free|partition|manual)$'
     check ENCRYPT '^[01]$'
-    check LIGHT '^[01]$'
+    check UPDATE '^[01]$'
+    check HOME_FORMAT '^[01]$'
     check HOME_PARTITION '^(/dev/[A-Za-z0-9/_-]+)?$'
     check PARTITION '^(/dev/[A-Za-z0-9/_-]+)?$'
+    check ROOT_PARTITION '^(/dev/[A-Za-z0-9/_-]+)?$'
+    check EFI_PARTITION '^(/dev/[A-Za-z0-9/_-]+)?$'
+    check DELETE '^(/dev/[A-Za-z0-9/_-]+( |$))*$'
+    check FORMAT '^(/dev/[A-Za-z0-9/_-]+( |$))*$'
+    check CREATE '^([1-9][0-9]{0,9}:[1-9][0-9]{0,9}:(efi|root|home|data)( |$))*$'
     if [[ ${config[MODE]} == partition && -z ${config[PARTITION]} ]]; then
         fail config "réglage manquant : PARTITION"
+    fi
+    if [[ ${config[MODE]} != manual ]]; then
+        for key in DELETE FORMAT CREATE ROOT_PARTITION EFI_PARTITION; do
+            [[ -z ${config[$key]} ]] || fail config "$key demande MODE=manual"
+        done
     fi
     [[ ${config[FULLNAME]:-} != *[:$'\n']* ]] || fail config "nom complet invalide"
     [[ ${config[USERNAME]} != root ]] || fail config "nom d'utilisateur réservé : root"
@@ -273,7 +307,8 @@ check_system() {
     # À côté d'un autre système : GPT seulement (sgdisk convertirait une
     # table MBR, et le système qui en démarre ne démarrerait plus)
     if [[ ${config[MODE]} != disk ]]; then
-        [[ $(lsblk -dno PTTYPE "$disk") == gpt ]] || fail notgpt "$disk n'a pas de table GPT"
+        [[ $(lsblk -dno PTTYPE "$disk") == gpt ]] || blank_for_manual "$disk" \
+            || fail notgpt "$disk n'a pas de table GPT"
     fi
     if [[ ${config[MODE]} == partition ]]; then
         local part=${config[PARTITION]} parts
@@ -284,7 +319,54 @@ check_system() {
             || fail partition "$part est la partition EFI"
         [[ $(partition "$(partition_number "$part")") == "$part" ]] || fail partition "numéro de $part illisible"
     fi
+    if [[ ${config[MODE]} == manual ]]; then
+        local paths
+        paths=$(lsblk -nrpo PATH,TYPE "$disk" | awk '$2 == "part" { print $1 }')
+        check_manual "$paths"
+        if [[ -n ${config[EFI_PARTITION]} ]]; then
+            [[ $(lsblk -dno PARTTYPE "${config[EFI_PARTITION]}" | tr 'A-F' 'a-f') == "$ESP_TYPE" ]] \
+                || fail partition "${config[EFI_PARTITION]} n'est pas une partition EFI"
+        fi
+    fi
     check_home "$medium"
+}
+
+# Un disque vraiment vide (ni table, ni partition, ni système de fichiers) :
+# en manuel, sgdisk y crée la table GPT
+blank_for_manual() {
+    [[ ${config[MODE]} == manual && -z $(lsblk -dno PTTYPE,FSTYPE "$1" | tr -d '[:space:]') \
+        && $(lsblk -nro NAME "$1" | wc -l) == 1 ]]
+}
+
+# Le plan manuel tient debout : des partitions de ce disque ($1, une par
+# ligne), citées une seule fois, un seul système et une seule partition EFI.
+# Les places se vérifient ensuite avec sgdisk --pretend.
+check_manual() {
+    local paths=$1 part entry size use
+    local -A seen=() uses=([efi]=0 [root]=0 [home]=0 [data]=0)
+    # Sans guillemets : listes séparées par des espaces, formes déjà vérifiées
+    for part in ${config[DELETE]} ${config[FORMAT]} ${config[ROOT_PARTITION]} ${config[EFI_PARTITION]}; do
+        grep -qxF "$part" <<< "$paths" || fail partition "$part n'est pas une partition de ${config[DISK]}"
+        [[ -z ${seen[$part]:-} ]] || fail config "$part a deux usages"
+        seen[$part]=1
+        [[ $(partition "$(partition_number "$part")") == "$part" ]] || fail partition "numéro de $part illisible"
+    done
+    for entry in ${config[CREATE]}; do
+        IFS=: read -r _ size use <<< "$entry"
+        uses[$use]=$((uses[$use] + 1))
+        if [[ $use == efi ]]; then
+            (( size >= MIN_EFI_MIB )) || fail nospace "partition EFI trop petite (1 Go au moins)"
+        fi
+    done
+    [[ -z ${config[ROOT_PARTITION]} ]] || uses[root]=$((uses[root] + 1))
+    [[ -z ${config[EFI_PARTITION]} ]] || uses[efi]=$((uses[efi] + 1))
+    if [[ -n ${config[HOME_PARTITION]} ]]; then
+        uses[home]=$((uses[home] + 1))
+        [[ -z ${seen[${config[HOME_PARTITION]}]:-} ]] || fail home "${config[HOME_PARTITION]} a deux usages"
+    fi
+    (( uses[root] == 1 )) || fail config "il faut une partition pour /, et une seule"
+    (( uses[efi] == 1 )) || fail config "il faut une partition EFI, et une seule"
+    (( uses[home] <= 1 )) || fail config "une seule partition pour /home"
 }
 
 # Le /home gardé : une partition ext4 ou xfs, libre, qui ne sera ni effacée
@@ -295,7 +377,7 @@ check_home() {
     [[ -b $home && $(lsblk -dno TYPE "$home") == part ]] || fail home "$home n'est pas une partition"
     local fstype
     fstype=$(lsblk -dno FSTYPE "$home")
-    [[ $fstype == ext4 || $fstype == xfs ]] || fail home "$home n'est pas en ext4 ni en xfs ($fstype)"
+    [[ ${config[HOME_FORMAT]} == 1 || $fstype == ext4 || $fstype == xfs ]] || fail home "$home n'est pas en ext4 ni en xfs ($fstype)"
     local mounts
     mounts=$(lsblk -nro MOUNTPOINTS "$home")
     if [[ -n $mounts ]]; then
@@ -308,6 +390,9 @@ check_home() {
         if grep -qxF "$home" <<< "$paths"; then
             fail home "$home est sur le disque effacé"
         fi
+    fi
+    if [[ $(lsblk -dno PARTTYPE "$home" | tr 'A-F' 'a-f') == "$ESP_TYPE" ]]; then
+        fail home "$home est une partition EFI"
     fi
     if [[ -n $medium ]] && [[ $(readlink -f "$medium") == "$(readlink -f "$home")" ]]; then
         fail home "$home est la clé live"
@@ -325,11 +410,11 @@ find_esp() {
     lsblk -nrpo PATH,PARTTYPE "$1" | awk -v type="$ESP_TYPE" 'tolower($2) == type { print $1; exit }'
 }
 
-# Les deux premiers numéros de partition libres du disque
+# Les $2 premiers numéros de partition libres du disque
 free_numbers() {
-    local disk=$1 used n count=0
+    local disk=$1 wanted=$2 used n count=0
     used=" $(sgdisk -p "$disk" | awk '$1 ~ /^[0-9]+$/ { print $1 }' | tr '\n' ' ') "
-    for (( n = 1; n <= 128 && count < 2; n++ )); do
+    for (( n = 1; n <= 128 && count < wanted; n++ )); do
         if [[ $used != *" $n "* ]]; then
             printf '%s\n' "$n"
             count=$((count + 1))
@@ -355,6 +440,8 @@ partition_disk() {
     current_step=partition
     event "step partition"
     local disk=${config[DISK]}
+    home_part=${config[HOME_PARTITION]}
+    home_format=${config[HOME_FORMAT]}
     if [[ ${config[MODE]} == disk ]]; then
         run wipefs --all --force "$disk"
         run sgdisk --zap-all "$disk"
@@ -364,6 +451,8 @@ partition_disk() {
             "$disk"
         boot_part=$(partition 1)
         root_part=$(partition 2)
+    elif [[ ${config[MODE]} == manual ]]; then
+        place_manual "$disk"
     else
         place_beside "$disk"
     fi
@@ -391,7 +480,7 @@ place_beside() {
     fi
     first=$(( (first + align - 1) / align * align ))
     # Avant de toucher à quoi que ce soit, partition remplacée comprise
-    (( (last - first + 1) * sector >= MIN_DISK_BYTES + GIB )) \
+    (( (last - first + 1) * sector >= MIN_PLACE_BYTES )) \
         || fail nospace "pas assez de place sur $disk (21 Go au moins)"
     if [[ ${config[MODE]} == partition ]]; then
         if [[ -b ${config[PARTITION]} ]]; then
@@ -410,7 +499,7 @@ place_beside() {
     fi
 
     local -a numbers
-    mapfile -t numbers < <(free_numbers "$disk")
+    mapfile -t numbers < <(free_numbers "$disk" 2)
     (( ${#numbers[@]} == 2 )) || fail partition "plus de numéro de partition libre sur $disk"
     if (( dry_run )) && [[ ${config[MODE]} == partition ]]; then
         # L'essai n'a pas supprimé la partition : son numéro reste à prendre
@@ -425,17 +514,106 @@ place_beside() {
     root_part=$(partition "$nr")
 }
 
+# Le plan manuel, en un seul appel à sgdisk : il écrit toute la table ou rien.
+# Essayé d'abord avec --pretend, avant de toucher au disque.
+place_manual() {
+    local disk=$1 sector entry start size use part number info first="" last=""
+    sector=$(blockdev --getss "$disk" 2>/dev/null || echo 512)
+    local per_mib=$((MIB / sector)) next=0
+    local -a args=() numbers=() created=()
+    # Au plus une partition par création, plus le démarrage et la racine
+    mapfile -t numbers < <(free_numbers "$disk" $(( $(wc -w <<< "${config[CREATE]}") + 2 )))
+
+    # Type, nom, premier et dernier secteur ; « added » : son chemin
+    local added
+    add_partition() {
+        local n=${numbers[next]:-}
+        [[ -n $n ]] || fail partition "plus de numéro de partition libre sur $disk"
+        next=$((next + 1))
+        args+=(--new="$n:$3:$4" --typecode="$n:$1" --change-name="$n:$2")
+        added=$(partition "$n")
+        created+=("$added")
+    }
+
+    for part in ${config[DELETE]}; do
+        args+=(--delete="$(partition_number "$part")")
+    done
+    for part in ${config[FORMAT]}; do
+        args+=(--typecode="$(partition_number "$part"):8300")
+        data_parts+=("$part")
+    done
+    if [[ -n ${config[ROOT_PARTITION]} ]]; then
+        number=$(partition_number "${config[ROOT_PARTITION]}")
+        info=$(sgdisk -i "$number" "$disk")
+        first=$(sed -n 's/^First sector: \([0-9]*\).*/\1/p' <<< "$info")
+        last=$(sed -n 's/^Last sector: \([0-9]*\).*/\1/p' <<< "$info")
+        [[ -n $first && -n $last ]] || fail partition "limites de ${config[ROOT_PARTITION]} illisibles"
+        first=$(( (first + per_mib - 1) / per_mib * per_mib ))
+        args+=(--delete="$number")
+    fi
+
+    for entry in ${config[CREATE]}; do
+        IFS=: read -r start size use <<< "$entry"
+        local from=$((start * per_mib)) to=$(((start + size) * per_mib - 1))
+        case $use in
+            efi)
+                add_partition ef00 NASHI_EFI "$from" "$to"
+                boot_part=$added ;;
+            home)
+                add_partition 8302 nashi-home "$from" "$to"
+                home_part=$added
+                home_format=1 ;;
+            data)
+                add_partition 8300 nashi-data "$from" "$to"
+                data_parts+=("$added") ;;
+            root) first=$from last=$to ;;
+        esac
+    done
+
+    # Une partition EFI déjà là reste telle quelle : le noyau va sur une
+    # partition de démarrage (1 Gio) prise au début de celle du système
+    shared_esp=${config[EFI_PARTITION]}
+    local need=$MIN_DISK_BYTES
+    [[ -n $shared_esp ]] && need=$MIN_PLACE_BYTES
+    (( (last - first + 1) * sector >= need )) || fail nospace "partition / trop petite"
+    if [[ -n $shared_esp ]]; then
+        add_partition ea00 NASHI_BOOT "$first" "$((first + GIB / sector - 1))"
+        boot_part=$added
+        first=$((first + GIB / sector))
+    fi
+    add_partition 8304 nashi-root "$first" "$last"
+    root_part=$added
+
+    sgdisk --pretend "${args[@]}" "$disk" >&2 || fail partition "les partitions choisies ne tiennent pas sur $disk"
+    run sgdisk "${args[@]}" "$disk"
+}
+
+# Efface les traces de l'ancien système de fichiers, puis formate
+make_ext4() {
+    local label=$1 device=$2
+    run wipefs --all --force "$device"
+    run mkfs.ext4 -F -q -L "$label" "$device"
+}
+
 format_disk() {
     current_step=format
     event "step format"
     local label=NASHI_EFI
     [[ -n $shared_esp ]] && label=NASHI_BOOT
+    run wipefs --all --force "$boot_part"
     run mkfs.fat -F 32 -n "$label" "$boot_part"
     root_device=$root_part
     if [[ ${config[ENCRYPT]} == 1 ]]; then
         encrypt_root
     fi
-    run mkfs.ext4 -F -q -L nashi-root "$root_device"
+    make_ext4 nashi-root "$root_device"
+    if [[ -n $home_part && $home_format == 1 ]]; then
+        make_ext4 nashi-home "$home_part"
+    fi
+    local part
+    for part in "${data_parts[@]}"; do
+        make_ext4 nashi-data "$part"
+    done
     run mkdir -p "$TARGET"
     run mount "$root_device" "$TARGET"
     if [[ -n $shared_esp ]]; then
@@ -530,29 +708,6 @@ remove_live_parts() {
     if (( dry_run )) || arch-chroot "$TARGET" pacman -Q nashi-install-git >/dev/null 2>&1; then
         in_target pacman -R --noconfirm nashi-install-git
     fi
-
-    if [[ ${config[LIGHT]} == 1 ]]; then
-        remove_plasma
-    fi
-}
-
-# Installation légère : plasma-workspace n'arrive que par PowerDevil et le
-# portail KDE (DEPENDANCES.md). -s emporte ce qu'ils étaient seuls à tirer
-# (plasma-integration, kded, milou…). Sans Internet : retirer suffit. Un
-# paquet ajouté à l'ISO qui en dépendrait ne doit pas faire échouer
-# l'installation : le système reste alors complet, et le journal le dit.
-readonly -a PLASMA_PACKAGES=(powerdevil xdg-desktop-portal-kde plasma-workspace)
-remove_plasma() {
-    local present=() package
-    for package in "${PLASMA_PACKAGES[@]}"; do
-        if (( dry_run )) || arch-chroot "$TARGET" pacman -Q "$package" >/dev/null 2>&1; then
-            present+=("$package")
-        fi
-    done
-    (( ${#present[@]} )) || return 0
-    if ! in_target pacman -Rns --noconfirm "${present[@]}"; then
-        log "installation légère impossible : un autre paquet a besoin de ${present[*]}"
-    fi
 }
 
 # Mises à jour : le trousseau de pacman (celui du live reste en mémoire),
@@ -583,6 +738,9 @@ configure_system() {
     event "step system"
     remove_live_parts
     configure_pacman
+    # Avant la mise à jour : un nouveau noyau refait ses images d'après lui
+    write "$TARGET/etc/mkinitcpio.d/linux.preset" "$(mkinitcpio_preset)"
+    copy_networks
     mount_home
 
     local hostname=${config[HOSTNAME]} locale=${config[LOCALE]}
@@ -653,12 +811,26 @@ vm.page-cluster = 0"
     in_target systemctl enable ufw.service
 }
 
-# Le /home gardé, maintenant que le live a fini d'écrire et d'effacer dans
+# Les réseaux Wi-Fi rejoints dans le live, mots de passe compris. Rien hors
+# du live : ce seraient ceux de la machine d'essai.
+copy_networks() {
+    [[ -d $LIVE_RUN ]] || return 0
+    local from=/etc/NetworkManager/system-connections file count=0
+    for file in "$from"/*.nmconnection; do
+        [[ -f $file ]] || continue
+        count=$((count + 1))
+        (( dry_run )) && continue
+        # Sans run : le nom du réseau n'a pas à figurer dans le journal
+        install -D -m 0600 "$file" "$TARGET$from/$(basename "$file")"
+    done
+    log "réseaux recopiés : $count"
+}
+
+# Le /home à part, maintenant que le live a fini d'écrire et d'effacer dans
 # celui de la copie ; genfstab l'écrit ensuite dans fstab
 mount_home() {
-    local home=${config[HOME_PARTITION]}
-    [[ -n $home ]] || return 0
-    run mount "$home" "$TARGET/home"
+    [[ -n $home_part ]] || return 0
+    run mount "$home_part" "$TARGET/home"
 }
 
 create_user() {
@@ -761,10 +933,53 @@ Layout=
     in_target chown -R "$user:$user" "/home/$user/.config"
 }
 
+# Le système copié a l'âge de la clé : le mettre à jour, si demandé. Sans
+# Internet ou en cas d'échec, l'installation continue avec ce qui est copié.
+update_system() {
+    [[ ${config[UPDATE]} == 1 ]] || return 0
+    current_step=update
+    event "step update"
+    # Les clés d'abord : une vieille clé live ne connaît pas les nouvelles
+    if ! in_target pacman -Sy --noconfirm --needed archlinux-keyring nashi-keyring \
+        || ! upgrade_packages; then
+        log "mise à jour impossible : le système reste celui de la clé"
+        event "warning update"
+    fi
+    sync_kernel
+}
+
+upgrade_packages() {
+    if (( dry_run )); then
+        in_target pacman -Su --noconfirm
+        return 0
+    fi
+    log "arch-chroot $TARGET pacman -Su --noconfirm"
+    # « (12/345) upgrading… » → avancement ; pipefail garde l'échec de pacman
+    LC_ALL=C arch-chroot "$TARGET" pacman -Su --noconfirm 2>&1 | while IFS= read -r line; do
+        printf '%s\n' "$line" >&2
+        if [[ $line =~ ^\(\ *([0-9]+)/([0-9]+)\)\ (upgrading|installing)\  ]]; then
+            event "progress $((BASH_REMATCH[1] * 100 / BASH_REMATCH[2]))"
+        fi
+    done
+}
+
+# Le noyau de /boot est toujours celui dont les modules sont installés, même
+# après une mise à jour interrompue
+sync_kernel() {
+    (( dry_run )) && return 0
+    local base
+    for base in "$TARGET"/usr/lib/modules/*/pkgbase; do
+        if [[ -f $base && $(<"$base") == linux && -f ${base%pkgbase}vmlinuz ]]; then
+            run install -m 0644 "${base%pkgbase}vmlinuz" "$TARGET/boot/vmlinuz-linux"
+            return 0
+        fi
+    done
+    log "noyau introuvable dans $TARGET/usr/lib/modules"
+}
+
 install_boot() {
     current_step=boot
     event "step boot"
-    write "$TARGET/etc/mkinitcpio.d/linux.preset" "$(mkinitcpio_preset)"
     in_target mkinitcpio -P
 
     # À côté d'un autre système : son EFI sur /efi, Nashi sur /boot (XBOOTLDR)
@@ -940,6 +1155,7 @@ main() {
     copy_system
     configure_system
     create_user
+    update_system
     install_boot
     finish
 }

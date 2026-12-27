@@ -1,5 +1,7 @@
 #include "installer.h"
 
+#include "controls/networkcontrol.h"
+#include "controls/wifinetworks.h"
 #include "installlogic.h"
 #include "services/passwordhash.h"
 #include "services/xkbregistry.h"
@@ -95,7 +97,20 @@ Installer::Installer(QObject *parent)
     m_takenNames = InstallLogic::passwdNames(readFile(u"/etc/passwd"_s));
     m_takenNames.remove(u"nashi"_s);
 
+    m_network = new NetworkControl(this);
+    m_wifi = new WifiNetworks(this);
+
     refreshDisks();
+}
+
+QObject *Installer::network() const
+{
+    return m_network;
+}
+
+QObject *Installer::wifi() const
+{
+    return m_wifi;
 }
 
 bool Installer::uefi() const
@@ -205,9 +220,7 @@ void Installer::refreshDisks()
     m_disks = InstallLogic::parseDisks(lsblk.readAllStandardOutput(), liveSource);
 
     // Tailles lisibles dans la langue choisie
-    const auto readable = [](qint64 bytes) {
-        return QLocale().formattedDataSize(bytes, 0, QLocale::DataSizeSIFormat);
-    };
+    const auto readable = [this](qint64 bytes) { return sizeLabel(double(bytes)); };
     for (QVariant &entry : m_disks) {
         QVariantMap disk = entry.toMap();
         disk.insert(u"sizeLabel"_s, readable(disk.value(u"size"_s).toLongLong()));
@@ -222,6 +235,64 @@ void Installer::refreshDisks()
         entry = disk;
     }
     emit disksChanged();
+}
+
+QString Installer::sizeLabel(double bytes) const
+{
+    return QLocale().formattedDataSize(qint64(bytes), 0, QLocale::DataSizeSIFormat);
+}
+
+QVariantList Installer::manualCreate(const QVariantList &rows, int index, double bytes, double diskBytes) const
+{
+    return InstallLogic::manualCreate(rows, index, qint64(bytes), qint64(diskBytes));
+}
+
+QVariantList Installer::manualDelete(const QVariantList &rows, int index, double diskBytes) const
+{
+    return InstallLogic::manualDelete(rows, index, qint64(diskBytes));
+}
+
+QVariantList Installer::manualUse(const QVariantList &rows, int index, const QString &use) const
+{
+    return InstallLogic::manualUse(rows, index, use);
+}
+
+QVariantList Installer::manualFormat(const QVariantList &rows, int index, bool format) const
+{
+    return InstallLogic::manualFormat(rows, index, format);
+}
+
+QStringList Installer::manualUses(const QVariantMap &row) const
+{
+    return InstallLogic::manualUses(row);
+}
+
+QString Installer::manualProblem(const QVariantList &rows) const
+{
+    const QString code = InstallLogic::manualProblem(rows);
+    if (code == u"root")
+        return tr("Il me faut une partition « / » pour le système.");
+    if (code == u"rootSmall")
+        return tr("« / » est trop petite : 20 Go au moins.");
+    if (code == u"rootSmallShared")
+        return tr("« / » est trop petite : 21 Go au moins, avec mon démarrage.");
+    if (code == u"efi")
+        return tr("Il me faut aussi une partition EFI, pour démarrer.");
+    if (code == u"efiSmall")
+        return tr("La partition EFI est trop petite : 1 Go au moins.");
+    return {};
+}
+
+QVariantList Installer::plannedLayout(const QVariantMap &disk, const QString &mode,
+                                      const QString &partition, const QVariantList &rows) const
+{
+    return InstallLogic::plannedLayout(disk, mode, partition, rows);
+}
+
+QVariantList Installer::lostPartitions(const QVariantMap &disk, const QString &mode,
+                                       const QString &partition, const QVariantList &rows) const
+{
+    return InstallLogic::lostPartitions(disk, mode, partition, rows);
 }
 
 QString Installer::usernameProblem(const QString &name) const
@@ -270,6 +341,7 @@ void Installer::start(const QVariantMap &choices)
     m_progress = 0;
     m_errorCode.clear();
     m_errorDetail.clear();
+    m_warningCode.clear();
     m_pending.clear();
 
     if (choices.value(u"encrypt"_s).toBool()
@@ -348,9 +420,13 @@ void Installer::readOutput()
         switch (event.type) {
         case InstallLogic::Event::Step:
             m_step = event.step;
+            m_progress = 0;
             break;
         case InstallLogic::Event::Progress:
             m_progress = event.progress;
+            break;
+        case InstallLogic::Event::Warning:
+            m_warningCode = event.code;
             break;
         case InstallLogic::Event::Error:
             m_errorCode = event.code;

@@ -114,7 +114,7 @@ couleurs, le style Qt et le thème d'icônes Nashi sont installés par Nashi.
 
 Une installation sans `plasma-desktop` est donc possible avec toutes les
 fonctions. Une installation sans `plasma-workspace` est possible aussi
-(« version légère » de l'installateur) : sans PowerDevil, Nashi prend les
+(Arch ordinaire, `tools/test/install-arch.sh minimal`) : sans PowerDevil, Nashi prend les
 touches de luminosité, éteint l'écran et met en veille après l'inactivité
 (réglages de powerdevilrc, page Énergie) et choisit les modes de
 `power-profiles-daemon`. Restent perdus : le partage d'écran par le

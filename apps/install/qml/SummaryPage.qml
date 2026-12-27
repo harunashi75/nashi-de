@@ -3,23 +3,36 @@ import QtQuick.Layouts
 import NashiKit
 import NashiInstall
 
-// Tout ce qui a été choisi, et ce qui sera effacé
-ColumnLayout {
+// Tout ce qui a été choisi, le disque avant et après, et ce qui sera effacé
+PageScroll {
     id: page
 
     required property InstallChoices choices
 
-    function plain(text) {
-        return String(text ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    DiskDrawing {
+        Layout.fillWidth: true
+        choices: page.choices
     }
 
-    spacing: 0
+    Text {
+        Layout.fillWidth: true
+        Layout.topMargin: 10
+        Layout.bottomMargin: 14
+        horizontalAlignment: Text.AlignHCenter
+        textFormat: Text.PlainText
+        text: page.choices.losses.length > 0 ? page.choices.lossText()
+            : page.choices.selectedDisk?.esp ? qsTr("Rien n’est effacé. Les autres systèmes restent au menu du démarrage.")
+            : qsTr("Rien n’est effacé.")
+        color: page.choices.losses.length > 0 ? Theme.dangerColor : Theme.mutedTextColor
+        font.pixelSize: Theme.scaled(14)
+        wrapMode: Text.WordWrap
+    }
 
     GridLayout {
         Layout.alignment: Qt.AlignHCenter
         columns: 2
         columnSpacing: 26
-        rowSpacing: 8
+        rowSpacing: 4
 
         component Name: Text {
             Layout.alignment: Qt.AlignRight
@@ -60,39 +73,33 @@ ColumnLayout {
         Value { text: page.choices.placeLabel() }
         Name { text: qsTr("chiffrement") }
         Value { text: page.choices.encrypt ? qsTr("oui · phrase secrète au démarrage") : qsTr("non") }
-        Name { text: qsTr("fichiers") }
+        Name {
+            visible: !!page.choices.selectedHome
+            text: qsTr("fichiers")
+        }
         Value {
-            text: page.choices.selectedHome
-                ? qsTr("/home gardé sur %1").arg(page.choices.partitionName(page.choices.selectedHome))
-                : qsTr("avec le système")
+            visible: !!page.choices.selectedHome
+            text: qsTr("/home gardé sur %1").arg(page.choices.partitionName(page.choices.selectedHome))
         }
-        Name { text: qsTr("version") }
-        Value { text: page.choices.light ? qsTr("légère · sans Plasma") : qsTr("complète") }
     }
 
-    Text {
-        Layout.fillWidth: true
-        Layout.topMargin: 26
-        horizontalAlignment: Text.AlignHCenter
-        textFormat: Text.StyledText
-        text: {
-            const erased = "<font color='%1'>%2</font>".arg(Theme.dangerColor)
-            if (page.choices.mode === "free")
-                return qsTr("Rien n’est effacé : je m’installe dans l’espace libre de « %1 ». Les autres systèmes restent au menu du démarrage.")
-                    .arg(page.plain(page.choices.diskLabel(page.choices.selectedDisk)))
-            if (page.choices.mode === "partition")
-                return qsTr("La partition %1 (%2) sera %3. Le reste du disque est gardé.")
-                    .arg(page.plain(page.choices.partitionName(page.choices.selectedPartition)))
-                    .arg(page.plain(page.choices.partitionLabel(page.choices.selectedPartition)))
-                    .arg(erased.arg(qsTr("effacée définitivement")))
-            return qsTr("Tout le contenu de « %1 » sera %2.")
-                .arg(page.plain(page.choices.diskLabel(page.choices.selectedDisk)))
-                .arg(erased.arg(qsTr("effacé définitivement")))
-        }
-        color: Theme.mutedTextColor
-        font.pixelSize: Theme.scaled(14)
-        wrapMode: Text.WordWrap
-    }
+    RowLayout {
+        Layout.alignment: Qt.AlignHCenter
+        Layout.fillWidth: false
+        Layout.topMargin: 10
+        spacing: 14
 
-    Item { Layout.fillHeight: true }
+        Text {
+            text: page.choices.online ? qsTr("mettre à jour pendant l’installation")
+                : qsTr("mettre à jour pendant l’installation : il faut Internet")
+            color: page.choices.online ? Theme.mutedTextColor : Theme.subtleTextColor
+            font.pixelSize: Theme.scaled(14)
+        }
+        NSwitch {
+            enabled: page.choices.online
+            checked: page.choices.update && page.choices.online
+            Accessible.name: qsTr("Mettre à jour pendant l’installation")
+            onToggled: value => page.choices.update = value
+        }
+    }
 }

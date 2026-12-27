@@ -19,9 +19,12 @@ raté reste ici, avec ce qui a été observé. **[D]** : décision à prendre av
 - **R1 [T] · M** Disque chiffré (LUKS) : la phrase est demandée au démarrage, y compris
   avec un clavier à variante ou `gb`, que la console ne connaît pas.
 - **R2 [T] · M** Double démarrage avec un vrai Windows, ou un autre Linux.
-- **R3 [T] · S** Version légère, sans `plasma-workspace` : luminosité, veille, énergie
-  (`tools/test/check-session.sh`).
-- **R4 [T] · S** Garder un `/home` existant.
+- **R3 [T] · S** Nashi DE sans `plasma-workspace`, sur une Arch ordinaire : luminosité,
+  veille, énergie (`tools/test/install-arch.sh minimal`, puis `check-session.sh`).
+- **R4 [T] · S** Garder un `/home` existant (partitionnement manuel).
+- **R70 [T] · M** L'installateur refait, sur une ISO reconstruite : essayer puis revenir par
+  « installer », le Wi-Fi et son réseau gardé, le manuel (disque vide, puis à côté d'un
+  autre système), la mise à jour pendant l'installation, et sans Internet.
 - **R5 [T] · S** Installateur dans une autre langue, avec une ISO reconstruite ; japonais,
   chinois ou coréen avec fcitx5.
 - **R67 [T] · S** L'entrée « Nashi OS (secours) » démarre, sur une installation neuve.

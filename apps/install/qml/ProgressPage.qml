@@ -9,17 +9,25 @@ ColumnLayout {
 
     property bool failed: false
 
-    // La part du travail déjà faite : la copie en occupe l'essentiel
+    property bool updating: false
+
+    // La part du travail déjà faite : la copie en occupe l'essentiel, avec la
+    // mise à jour quand elle est demandée
     readonly property real share: {
         if (Installer.finished)
             return 1
-        const order = ["check", "partition", "format", "copy", "system", "user", "boot", "finish"]
+        const order = ["check", "partition", "format", "copy", "system", "user", "update", "boot", "finish"]
+        const copied = updating ? 0.45 : 0.76
         const index = order.indexOf(Installer.step)
         if (index < 3)
             return Math.max(0, index) * 0.02
         if (index === 3)
-            return 0.06 + Installer.progress / 100 * 0.70
-        return 0.76 + (index - 4) * 0.06
+            return 0.06 + Installer.progress / 100 * (copied - 0.06)
+        if (index < 6)
+            return copied + (index - 4) * 0.04
+        if (index === 6)
+            return copied + 0.08 + Installer.progress / 100 * (0.80 - copied)
+        return 0.88 + (index - 7) * 0.06
     }
 
     // Pendant la copie : quelques mots sur ce qui attend

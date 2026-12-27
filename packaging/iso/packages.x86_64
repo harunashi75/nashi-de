@@ -103,6 +103,8 @@ wireplumber
 mesa
 vulkan-radeon
 vulkan-intel
+# Décodage vidéo par la puce graphique (Intel Broadwell et suivants)
+intel-media-driver
 noto-fonts
 noto-fonts-emoji
 plymouth

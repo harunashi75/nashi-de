@@ -8,6 +8,35 @@ class TestInstall : public QObject
 {
     Q_OBJECT
 
+    static constexpr qint64 MiB = InstallLogic::MiB;
+    static constexpr qint64 GiB = InstallLogic::GiB;
+
+    // 400 Gio : EFI 100 Mio, Windows 200 Gio, un /home de 50 Gio, le reste libre
+    static QVariantMap windowsDisk()
+    {
+        const QByteArray json = QStringLiteral(R"({"blockdevices": [
+            {"path":"/dev/sda","type":"disk","size":%1,"pttype":"gpt","children":[
+                {"path":"/dev/sda1","type":"part","size":104857600,"start":2048,"fstype":"vfat",
+                 "parttype":"c12a7328-f81f-11d2-ba4b-00a0c93ec93b"},
+                {"path":"/dev/sda2","type":"part","size":%2,"start":206848,"fstype":"ntfs","label":"Windows"},
+                {"path":"/dev/sda3","type":"part","size":%3,"start":%4,"fstype":"ext4","label":"home"}
+            ]}]})").arg(400 * GiB).arg(200 * GiB).arg(50 * GiB).arg(206848 + 200 * GiB / 512).toUtf8();
+        return InstallLogic::parseDisks(json, {}).first().toMap();
+    }
+
+    // Les rangées en bref : « free », le chemin, ou « new /<usage> »
+    static QStringList kinds(const QVariantList &rows)
+    {
+        QStringList list;
+        for (const QVariant &value : rows) {
+            const QVariantMap row = value.toMap();
+            list.append(row.value(u"kind"_s) == u"free"_s ? u"free"_s
+                : row.value(u"isNew"_s).toBool() ? u"new /"_s + row.value(u"use"_s).toString()
+                : row.value(u"path"_s).toString());
+        }
+        return list;
+    }
+
 private slots:
     void disks()
     {
@@ -252,8 +281,14 @@ private slots:
                                   "MODE=disk\n"
                                   "PARTITION=\n"
                                   "ENCRYPT=0\n"
-                                  "LIGHT=0\n"
+                                  "UPDATE=0\n"
                                   "HOME_PARTITION=\n"
+                                  "HOME_FORMAT=0\n"
+                                  "DELETE=\n"
+                                  "FORMAT=\n"
+                                  "CREATE=\n"
+                                  "ROOT_PARTITION=\n"
+                                  "EFI_PARTITION=\n"
                                   "INPUT_METHOD=\n"));
         // Le mot de passe en clair n'est jamais écrit
         QVERIFY(!text.contains("secret"));
@@ -263,10 +298,10 @@ private slots:
         choices.insert(u"partition"_s, u"/dev/nvme0n1p5"_s);
         choices.insert(u"encrypt"_s, true);
         choices.insert(u"passphrase"_s, u"phrase tres secrete"_s);
-        choices.insert(u"light"_s, true);
+        choices.insert(u"update"_s, true);
         choices.insert(u"homePartition"_s, u"/dev/sda1"_s);
         const QByteArray shared = InstallLogic::configText(choices, u"$y$hash"_s);
-        QVERIFY(shared.contains("MODE=partition\nPARTITION=/dev/nvme0n1p5\nENCRYPT=1\nLIGHT=1\n"
+        QVERIFY(shared.contains("MODE=partition\nPARTITION=/dev/nvme0n1p5\nENCRYPT=1\nUPDATE=1\n"
                                 "HOME_PARTITION=/dev/sda1\n"));
         // La phrase secrète passe par l'entrée standard, jamais par ce fichier
         QVERIFY(!shared.contains("tres secrete"));
@@ -278,6 +313,162 @@ private slots:
         // Une ligne de plus glissée dans un nom : refusé
         choices.insert(u"fullName"_s, u"Haru\nDISK=/dev/sda"_s);
         QVERIFY(InstallLogic::configText(choices, u"$y$hash"_s).isEmpty());
+    }
+
+    // Le dessin du disque : partitions et espaces libres, alignés
+    void layout()
+    {
+        const QVariantMap disk = windowsDisk();
+        const QVariantList rows = disk.value(u"layout"_s).toList();
+        QCOMPARE(kinds(rows), QStringList({ u"/dev/sda1"_s, u"/dev/sda2"_s, u"/dev/sda3"_s, u"free"_s }));
+        QVERIFY(rows.at(0).toMap().value(u"esp"_s).toBool());
+        QVERIFY(disk.value(u"manual"_s).toBool());
+        const QVariantMap space = rows.at(3).toMap();
+        QCOMPARE(space.value(u"start"_s).toLongLong() % MiB, 0);
+        QCOMPARE(space.value(u"start"_s).toLongLong(), 1 * MiB + 100 * MiB + 200 * GiB + 50 * GiB);
+        QCOMPARE(space.value(u"start"_s).toLongLong() + space.value(u"size"_s).toLongLong(), 400 * GiB - MiB);
+
+        // Un disque vide se partage à la main ; un disque formaté sans table, non
+        const auto bare = [](const QByteArray &extra) {
+            return InstallLogic::parseDisks(R"({"blockdevices": [{"path":"/dev/sdb","type":"disk","size":100000000000)"
+                                                + extra + "}]}", {}).first().toMap();
+        };
+        QVERIFY(bare("").value(u"manual"_s).toBool());
+        QCOMPARE(kinds(bare("").value(u"layout"_s).toList()), QStringList({ u"free"_s }));
+        QVERIFY(!bare(R"(,"fstype":"ext4")").value(u"manual"_s).toBool());
+        QVERIFY(!bare(R"(,"pttype":"dos")").value(u"manual"_s).toBool());
+    }
+
+    // Disque vide : EFI, système, puis /home, chacun proposé à son tour
+    void manualBlank()
+    {
+        const qint64 size = 500'000'000'000;
+        QVariantList rows = InstallLogic::interleave({}, size);
+        QCOMPARE(InstallLogic::manualProblem(rows), u"root"_s);
+        rows = InstallLogic::manualCreate(rows, 0, 1'000'000'000, size);
+        QCOMPARE(rows.first().toMap().value(u"use"_s).toString(), u"efi"_s);
+        rows = InstallLogic::manualCreate(rows, 1, 20'000'000'000, size);
+        QCOMPARE(rows.at(1).toMap().value(u"use"_s).toString(), u"/"_s);
+        // « 20 Go » tapés suffisent, « 1 Go » d'EFI aussi
+        QCOMPARE(InstallLogic::manualProblem(rows), QString());
+        rows = InstallLogic::manualCreate(rows, 2, rows.at(2).toMap().value(u"size"_s).toLongLong(), size);
+        QCOMPARE(kinds(rows), QStringList({ u"new /efi"_s, u"new //"_s, u"new //home"_s }));
+
+        const QByteArray text = InstallLogic::configText({ { u"mode"_s, u"manual"_s }, { u"manual"_s, rows },
+            { u"diskLayout"_s, InstallLogic::interleave({}, size) } }, {});
+        QVERIFY2(text.contains("\nCREATE=1:954:efi 955:19074:root 20029:456807:home\n"), text.constData());
+        QVERIFY(text.contains("MODE=manual\n"));
+
+        // Trop grand : tout l'espace ; un espace n'est pas une partition
+        QCOMPARE(InstallLogic::manualCreate(InstallLogic::interleave({}, size), 0, size * 2, size).size(), 1);
+        QCOMPARE(InstallLogic::manualDelete(InstallLogic::interleave({}, size), 0, size).size(), 1);
+        QCOMPARE(InstallLogic::manualCreate(rows, 9, 1, size), rows);
+    }
+
+    // À côté de Windows : son EFI est gardée, un /home existant aussi
+    void manualBeside()
+    {
+        const QVariantMap disk = windowsDisk();
+        const QVariantList before = disk.value(u"layout"_s).toList();
+        const qint64 size = disk.value(u"size"_s).toLongLong();
+        const auto lost = [&](const QVariantList &rows) {
+            return kinds(InstallLogic::lostPartitions(disk, u"manual"_s, {}, rows));
+        };
+        QVariantList rows = InstallLogic::manualUse(before, 0, u"efi"_s);
+        rows = InstallLogic::manualUse(rows, 2, u"/home"_s);
+        rows = InstallLogic::manualCreate(rows, 3, 60 * GiB, size);
+        QCOMPARE(rows.at(3).toMap().value(u"use"_s).toString(), u"/"_s);
+        QCOMPARE(InstallLogic::manualProblem(rows), QString());
+        QCOMPARE(lost(rows), QStringList());
+
+        const auto config = [&](const QVariantList &plan) {
+            return InstallLogic::configText({ { u"mode"_s, u"manual"_s }, { u"manual"_s, plan },
+                                              { u"diskLayout"_s, before } }, {});
+        };
+        QByteArray text = config(rows);
+        QVERIFY(text.contains("EFI_PARTITION=/dev/sda1\n"));
+        QVERIFY(text.contains("HOME_PARTITION=/dev/sda3\nHOME_FORMAT=0\nDELETE=\nFORMAT=\n"));
+
+        // Le dessin : la partition de démarrage prise sur le système
+        QStringList roles;
+        const QVariantList planned = InstallLogic::plannedLayout(disk, u"manual"_s, {}, rows);
+        for (const QVariant &entry : planned)
+            roles.append(entry.toMap().value(u"role"_s).toString());
+        QCOMPARE(roles, QStringList({ u"efi"_s, u"kept"_s, u"home"_s, u"boot"_s, u"system"_s, u"free"_s }));
+
+        // Une EFI existante n'est jamais formatée, le système toujours
+        QCOMPARE(InstallLogic::manualFormat(rows, 0, true), rows);
+        QCOMPARE(InstallLogic::manualFormat(rows, 3, false), rows);
+        // Windows ne peut pas servir d'EFI, ni l'EFI de système
+        QCOMPARE(InstallLogic::manualUse(rows, 1, u"efi"_s), rows);
+        QCOMPARE(InstallLogic::manualUse(rows, 0, u"/"_s), rows);
+        // En NTFS, il ne devient /home qu'une fois formaté
+        const QVariantList ntfsHome = InstallLogic::manualUse(rows, 1, u"/home"_s);
+        QVERIFY(ntfsHome.at(1).toMap().value(u"format"_s).toBool());
+        QCOMPARE(ntfsHome.at(2).toMap().value(u"use"_s).toString(), QString());
+        QCOMPARE(lost(ntfsHome), QStringList({ u"/dev/sda2"_s }));
+
+        // Le /home formaté, ou supprimé : perdu, et dit
+        const QVariantList formatted = InstallLogic::manualFormat(rows, 2, true);
+        QCOMPARE(lost(formatted), QStringList({ u"/dev/sda3"_s }));
+        QVERIFY(config(formatted).contains("HOME_FORMAT=1\n"));
+        const QVariantList deleted = InstallLogic::manualDelete(rows, 2, size);
+        QCOMPARE(lost(deleted), QStringList({ u"/dev/sda3"_s }));
+        QVERIFY(config(deleted).contains("DELETE=/dev/sda3\n"));
+        QCOMPARE(kinds(deleted), QStringList({ u"/dev/sda1"_s, u"/dev/sda2"_s, u"free"_s, u"new //"_s, u"free"_s }));
+
+        // Deux suppressions voisines font un seul espace libre
+        QVariantList merged = InstallLogic::manualDelete(before, 2, size);
+        merged = InstallLogic::manualDelete(merged, 1, size);
+        QCOMPARE(kinds(merged), QStringList({ u"/dev/sda1"_s, u"free"_s }));
+
+        // Le système à la place de Windows
+        const QVariantList replaced = InstallLogic::manualUse(InstallLogic::manualUse(before, 0, u"efi"_s), 1, u"/"_s);
+        QVERIFY(config(replaced).contains("ROOT_PARTITION=/dev/sda2\n"));
+        QCOMPARE(lost(replaced), QStringList({ u"/dev/sda2"_s }));
+    }
+
+    void manualProblems()
+    {
+        const QVariantMap disk = windowsDisk();
+        const qint64 size = disk.value(u"size"_s).toLongLong();
+        const QVariantList before = disk.value(u"layout"_s).toList();
+        // 20 Go vont sans EFI à garder, pas avec
+        QVariantList rows = InstallLogic::manualUse(
+            InstallLogic::manualCreate(before, 3, 20'000'000'000, size), 3, u"/"_s);
+        QCOMPARE(InstallLogic::manualProblem(rows), u"efi"_s);
+        rows = InstallLogic::manualUse(rows, 0, u"efi"_s);
+        QCOMPARE(InstallLogic::manualProblem(rows), u"rootSmallShared"_s);
+        rows = InstallLogic::manualUse(
+            InstallLogic::manualCreate(before, 3, 21'000'000'000, size), 3, u"/"_s);
+        QCOMPARE(InstallLogic::manualProblem(InstallLogic::manualUse(rows, 0, u"efi"_s)), QString());
+        rows = InstallLogic::manualUse(InstallLogic::manualCreate(before, 3, 5 * GiB, size), 3, u"/"_s);
+        QCOMPARE(InstallLogic::manualProblem(rows), u"rootSmall"_s);
+        rows = InstallLogic::manualCreate(before, 3, 200 * MiB, size);
+        rows = InstallLogic::manualUse(rows, 3, u"efi"_s);
+        rows = InstallLogic::manualUse(InstallLogic::manualCreate(rows, 4, 30 * GiB, size), 4, u"/"_s);
+        QCOMPARE(InstallLogic::manualProblem(rows), u"efiSmall"_s);
+    }
+
+    // Les choix simples, dessinés comme nashi-install-run les fait
+    void planned()
+    {
+        const QVariantMap disk = windowsDisk();
+        const auto roles = [&](const QString &mode, const QString &partition = {}) {
+            QStringList list;
+            const QVariantList entries = InstallLogic::plannedLayout(disk, mode, partition, {});
+            for (const QVariant &entry : entries)
+                list.append(entry.toMap().value(u"role"_s).toString());
+            return list;
+        };
+        QCOMPARE(roles(u"disk"_s), QStringList({ u"efi"_s, u"system"_s }));
+        QCOMPARE(roles(u"free"_s), QStringList({ u"kept"_s, u"kept"_s, u"kept"_s, u"boot"_s, u"system"_s }));
+        QCOMPARE(roles(u"partition"_s, u"/dev/sda3"_s),
+                 QStringList({ u"kept"_s, u"kept"_s, u"boot"_s, u"system"_s, u"free"_s }));
+        QCOMPARE(InstallLogic::lostPartitions(disk, u"free"_s, {}, {}).size(), 0);
+        QCOMPARE(InstallLogic::lostPartitions(disk, u"disk"_s, {}, {}).size(), 3);
+        QCOMPARE(kinds(InstallLogic::lostPartitions(disk, u"partition"_s, u"/dev/sda3"_s, {})),
+                 QStringList({ u"/dev/sda3"_s }));
     }
 
     void inputMethods()
@@ -307,6 +498,10 @@ private slots:
         QCOMPARE(event.type, Event::Error);
         QCOMPARE(event.code, u"mounted"_s);
         QCOMPARE(event.detail, u"/dev/sda est monté"_s);
+
+        event = InstallLogic::parseEvent(u"warning update"_s);
+        QCOMPARE(event.type, Event::Warning);
+        QCOMPARE(event.code, u"update"_s);
 
         QCOMPARE(InstallLogic::parseEvent(u"done"_s).type, Event::Done);
         QCOMPARE(InstallLogic::parseEvent(u"Parallel unsquashfs"_s).type, Event::Unknown);

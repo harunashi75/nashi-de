@@ -4,6 +4,9 @@
 <context>
     <name>Main</name>
     <message numerus="yes">
+        <location filename="../qml/Main.qml" line="397"/>
+        <location filename="../qml/Main.qml" line="397"/>
+        <location filename="../qml/Main.qml" line="397"/>
         <source>%n seconde(s)</source>
         <translation>
             <numerusform>%n seconde</numerusform>

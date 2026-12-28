@@ -4,6 +4,7 @@
 <context>
     <name>UpdatesPage</name>
     <message numerus="yes">
+        <location filename="../system/UpdatesPage.qml" line="33"/>
         <source>%n mise(s) à jour disponible(s)</source>
         <translation>
             <numerusform>%n mise à jour disponible</numerusform>
@@ -14,6 +15,7 @@
 <context>
     <name>WindowsPage</name>
     <message numerus="yes">
+        <location filename="../windows/WindowsPage.qml" line="180"/>
         <source>%n règle(s)</source>
         <translation>
             <numerusform>%n règle</numerusform>

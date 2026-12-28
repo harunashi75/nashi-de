@@ -4,6 +4,7 @@
 <context>
     <name>ListHeader</name>
     <message numerus="yes">
+        <location filename="../qml/ListHeader.qml" line="172"/>
         <source>%n à installer</source>
         <translation>
             <numerusform>%n à installer</numerusform>
@@ -14,6 +15,7 @@
 <context>
     <name>Store</name>
     <message numerus="yes">
+        <location filename="../storeaur.cpp" line="322"/>
         <source>%n vote(s)</source>
         <translation>
             <numerusform>%n vote</numerusform>
@@ -21,6 +23,7 @@
         </translation>
     </message>
     <message numerus="yes">
+        <location filename="../storesystem.cpp" line="126"/>
         <source>%n autre(s) paquet(s)</source>
         <translation>
             <numerusform>%n autre paquet</numerusform>
@@ -31,6 +34,7 @@
 <context>
     <name>UpdateNotice</name>
     <message numerus="yes">
+        <location filename="../updatenotice.cpp" line="15"/>
         <source>%n mise(s) à jour disponible(s), dont le noyau</source>
         <translation>
             <numerusform>%n mise à jour disponible, dont le noyau</numerusform>
@@ -38,6 +42,7 @@
         </translation>
     </message>
     <message numerus="yes">
+        <location filename="../updatenotice.cpp" line="16"/>
         <source>%n mise(s) à jour disponible(s)</source>
         <translation>
             <numerusform>%n mise à jour disponible</numerusform>
@@ -48,6 +53,7 @@
 <context>
     <name>UpdatesHeader</name>
     <message numerus="yes">
+        <location filename="../qml/UpdatesHeader.qml" line="65"/>
         <source>%n paquet(s) du système mis à jour.</source>
         <translation>
             <numerusform>%n paquet du système mis à jour.</numerusform>
@@ -58,6 +64,7 @@
 <context>
     <name>UpdatesSentence</name>
     <message numerus="yes">
+        <location filename="../qml/UpdatesSentence.qml" line="27"/>
         <source>%n autre(s)</source>
         <translation>
             <numerusform>%n autre</numerusform>
@@ -65,6 +72,7 @@
         </translation>
     </message>
     <message numerus="yes">
+        <location filename="../qml/UpdatesSentence.qml" line="28"/>
         <source>%n chose(s) ont une nouvelle version :</source>
         <translation>
             <numerusform>Une chose a une nouvelle version :</numerusform>

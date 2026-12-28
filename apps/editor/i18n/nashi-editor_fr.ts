@@ -4,6 +4,7 @@
 <context>
     <name>Main</name>
     <message numerus="yes">
+        <location filename="../qml/Main.qml" line="410"/>
         <source>%n ouvert(s)</source>
         <translation>
             <numerusform>%n ouvert</numerusform>
@@ -14,6 +15,7 @@
 <context>
     <name>SearchBar</name>
     <message numerus="yes">
+        <location filename="../qml/SearchBar.qml" line="80"/>
         <source>%n occurrence(s) remplacée(s).</source>
         <translation>
             <numerusform>%n occurrence remplacée.</numerusform>

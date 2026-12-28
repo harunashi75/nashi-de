@@ -4,7 +4,7 @@ What changed in each version of Nashi OS. The version number is set in
 `CMakeLists.txt`; packages built from git add the number of commits to it
 (for example `0.4.0.r348.g23a4150`).
 
-## Unreleased
+## 0.4.3.2 — 2026-12-27
 
 - Translation catalogs record line numbers again.
 

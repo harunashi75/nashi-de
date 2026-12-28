@@ -128,6 +128,8 @@ fcitx5-hangul
 # Navigateur et bureautique : Nashi n'a pas les siens, elle les habille en Calme
 # (data/themes/firefox et data/themes/libreoffice)
 firefox
+firefox-i18n-fr
+firefox-i18n-ja
 libreoffice-fresh
 libreoffice-fresh-fr
 libreoffice-fresh-ja

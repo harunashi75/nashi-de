@@ -6,6 +6,7 @@ What changed in each version of Nashi OS. The version number is set in
 
 ## Unreleased
 
+- **Firefox speaks French and Japanese on the ISO.** Its language packs were missing.
 - **The installer has more of what the big distributions offer.**
   - It first asks whether to try Nashi OS or install it. Typing "install" in the
     desktop line brings it back.

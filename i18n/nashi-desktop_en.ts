@@ -1282,97 +1282,77 @@
         <translation>Create a table</translation>
     </message>
     <message>
-        <location filename="../src/core/actionregistry.cpp" line="134"/>
-        <source>Trier le tableau</source>
-        <translation>Sort the table</translation>
-    </message>
-    <message>
-        <location filename="../src/core/actionregistry.cpp" line="135"/>
-        <source>Ajouter une colonne au tableau</source>
-        <translation>Add a column to the table</translation>
-    </message>
-    <message>
         <location filename="../src/core/actionregistry.cpp" line="136"/>
-        <source>Exporter le tableau</source>
-        <translation>Export the table</translation>
-    </message>
-    <message>
-        <location filename="../src/core/actionregistry.cpp" line="137"/>
-        <source>Défaire dans le tableau</source>
-        <translation>Undo in the table</translation>
-    </message>
-    <message>
-        <location filename="../src/core/actionregistry.cpp" line="140"/>
         <source>Activer Nashi Spatial</source>
         <translation>Turn Nashi Spatial on</translation>
     </message>
     <message>
-        <location filename="../src/core/actionregistry.cpp" line="141"/>
+        <location filename="../src/core/actionregistry.cpp" line="137"/>
         <source>Arrêter Nashi Spatial</source>
         <translation>Turn Nashi Spatial off</translation>
     </message>
     <message>
-        <location filename="../src/core/actionregistry.cpp" line="142"/>
+        <location filename="../src/core/actionregistry.cpp" line="138"/>
         <source>Mettre une fenêtre au premier plan</source>
         <translation>Bring a window to the front</translation>
     </message>
     <message>
-        <location filename="../src/core/actionregistry.cpp" line="143"/>
+        <location filename="../src/core/actionregistry.cpp" line="139"/>
         <source>Placer une fenêtre à gauche</source>
         <translation>Move a window to the left</translation>
     </message>
     <message>
-        <location filename="../src/core/actionregistry.cpp" line="144"/>
+        <location filename="../src/core/actionregistry.cpp" line="140"/>
         <source>Placer une fenêtre à droite</source>
         <translation>Move a window to the right</translation>
     </message>
     <message>
-        <location filename="../src/core/actionregistry.cpp" line="145"/>
+        <location filename="../src/core/actionregistry.cpp" line="141"/>
         <source>Agrandir une fenêtre</source>
         <translation>Make a window larger</translation>
     </message>
     <message>
-        <location filename="../src/core/actionregistry.cpp" line="146"/>
+        <location filename="../src/core/actionregistry.cpp" line="142"/>
         <source>Réduire une fenêtre</source>
         <translation>Make a window smaller</translation>
     </message>
     <message>
-        <location filename="../src/core/actionregistry.cpp" line="147"/>
+        <location filename="../src/core/actionregistry.cpp" line="143"/>
         <source>Fixer une fenêtre</source>
         <translation>Pin a window</translation>
     </message>
     <message>
-        <location filename="../src/core/actionregistry.cpp" line="148"/>
+        <location filename="../src/core/actionregistry.cpp" line="144"/>
         <source>Libérer une fenêtre</source>
         <translation>Unpin a window</translation>
     </message>
     <message>
-        <location filename="../src/core/actionregistry.cpp" line="149"/>
+        <location filename="../src/core/actionregistry.cpp" line="145"/>
         <source>Mettre une fenêtre en hibernation</source>
         <translation>Put a window into hibernation</translation>
     </message>
     <message>
-        <location filename="../src/core/actionregistry.cpp" line="150"/>
+        <location filename="../src/core/actionregistry.cpp" line="146"/>
         <source>Endormir une fenêtre</source>
         <translation>Put a window to sleep</translation>
     </message>
     <message>
-        <location filename="../src/core/actionregistry.cpp" line="151"/>
+        <location filename="../src/core/actionregistry.cpp" line="147"/>
         <source>Réveiller une fenêtre</source>
         <translation>Wake a window</translation>
     </message>
     <message>
-        <location filename="../src/core/actionregistry.cpp" line="152"/>
+        <location filename="../src/core/actionregistry.cpp" line="148"/>
         <source>Placer deux fenêtres côte à côte</source>
         <translation>Put two windows side by side</translation>
     </message>
     <message>
-        <location filename="../src/core/actionregistry.cpp" line="153"/>
+        <location filename="../src/core/actionregistry.cpp" line="149"/>
         <source>Nommer l’espace « %1 »</source>
         <translation>Name the space “%1”</translation>
     </message>
     <message>
-        <location filename="../src/core/actionregistry.cpp" line="154"/>
+        <location filename="../src/core/actionregistry.cpp" line="150"/>
         <source>Préparer l’espace de travail</source>
         <translation>Prepare the workspace</translation>
     </message>
@@ -2096,367 +2076,257 @@
 <context>
     <name>DesktopCapabilities</name>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="117"/>
-        <location filename="../src/desktopcapabilities.cpp" line="187"/>
-        <location filename="../src/desktopcapabilities.cpp" line="193"/>
+        <location filename="../src/desktopcapabilities.cpp" line="118"/>
+        <location filename="../src/desktopcapabilities.cpp" line="172"/>
+        <location filename="../src/desktopcapabilities.cpp" line="178"/>
         <source>Notes</source>
         <translation>Notes</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="128"/>
-        <source>Tableaux</source>
-        <translation>Tables</translation>
-    </message>
-    <message>
-        <location filename="../src/desktopcapabilities.cpp" line="136"/>
-        <source>La page ne s’ouvre pas.</source>
-        <translation>The page won’t open.</translation>
-    </message>
-    <message>
-        <location filename="../src/desktopcapabilities.cpp" line="137"/>
+        <location filename="../src/desktopcapabilities.cpp" line="408"/>
         <source>Nouvelle page</source>
         <translation>New page</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="137"/>
+        <location filename="../src/desktopcapabilities.cpp" line="408"/>
         <source>Nouvelle page « %1 »</source>
         <translation>New page “%1”</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="143"/>
-        <source>Le tableau ne s’ouvre pas.</source>
-        <translation>The table doesn’t open.</translation>
-    </message>
-    <message>
-        <location filename="../src/desktopcapabilities.cpp" line="144"/>
+        <location filename="../src/desktopcapabilities.cpp" line="409"/>
         <source>Nouveau tableau</source>
         <translation>New table</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="144"/>
+        <location filename="../src/desktopcapabilities.cpp" line="409"/>
         <source>Nouveau tableau « %1 »</source>
         <translation>New table “%1”</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="158"/>
-        <location filename="../src/desktopcapabilities.cpp" line="369"/>
+        <location filename="../src/desktopcapabilities.cpp" line="143"/>
+        <location filename="../src/desktopcapabilities.cpp" line="354"/>
         <source>Photos</source>
         <translation>Photos</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="187"/>
+        <location filename="../src/desktopcapabilities.cpp" line="172"/>
         <source>Créer la note « %1 »</source>
         <translation>Create the note “%1”</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="191"/>
+        <location filename="../src/desktopcapabilities.cpp" line="176"/>
         <source>Aucune note ne parle de « %1 »</source>
         <translation>No note mentions “%1”</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="192"/>
+        <location filename="../src/desktopcapabilities.cpp" line="177"/>
         <source>Aucune note pour l’instant</source>
         <translation>No notes yet</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="210"/>
+        <location filename="../src/desktopcapabilities.cpp" line="195"/>
         <source>Note supprimée.</source>
         <translation>Note deleted.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="210"/>
+        <location filename="../src/desktopcapabilities.cpp" line="195"/>
         <source>Je ne retrouve pas cette note.</source>
         <translation>I can’t find that note.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="217"/>
+        <location filename="../src/desktopcapabilities.cpp" line="202"/>
         <source>Quelle note ?</source>
         <translation>Which note?</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="220"/>
+        <location filename="../src/desktopcapabilities.cpp" line="205"/>
         <source>Je n’ai pas pu écrire la note.</source>
         <translation>I couldn’t write the note.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="221"/>
+        <location filename="../src/desktopcapabilities.cpp" line="206"/>
         <source>Note créée : %1</source>
         <translation>Note created: %1</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="315"/>
-        <location filename="../src/desktopcapabilities.cpp" line="328"/>
+        <location filename="../src/desktopcapabilities.cpp" line="300"/>
+        <location filename="../src/desktopcapabilities.cpp" line="313"/>
         <source>Quel rendez-vous ?</source>
         <translation>Which appointment?</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="318"/>
+        <location filename="../src/desktopcapabilities.cpp" line="303"/>
         <source>Ajouter « %1 »</source>
         <translation>Add “%1”</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="413"/>
-        <source>Tableau</source>
-        <translation>Table</translation>
-    </message>
-    <message>
-        <location filename="../src/desktopcapabilities.cpp" line="413"/>
-        <source>Page</source>
-        <translation>Page</translation>
-    </message>
-    <message>
-        <location filename="../src/desktopcapabilities.cpp" line="415"/>
-        <source>Aucun tableau ouvert</source>
-        <translation>No table open</translation>
-    </message>
-    <message>
-        <location filename="../src/desktopcapabilities.cpp" line="419"/>
-        <source>%1 n’est pas un tableau</source>
-        <translation>%1 is not a table</translation>
-    </message>
-    <message>
-        <location filename="../src/desktopcapabilities.cpp" line="421"/>
-        <source>%1 est un tableau : excel, pdf ou csv</source>
-        <translation>%1 is a table: excel, pdf or csv</translation>
-    </message>
-    <message>
-        <location filename="../src/desktopcapabilities.cpp" line="426"/>
-        <source>Pas de colonne « %1 » dans %2</source>
-        <translation>No column “%1” in %2</translation>
-    </message>
-    <message>
-        <location filename="../src/desktopcapabilities.cpp" line="427"/>
-        <source>Trier %1 par %2</source>
-        <translation>Sort %1 by %2</translation>
-    </message>
-    <message>
-        <location filename="../src/desktopcapabilities.cpp" line="429"/>
-        <source>Ajouter une colonne à %1</source>
-        <translation>Add a column to %1</translation>
-    </message>
-    <message>
-        <location filename="../src/desktopcapabilities.cpp" line="430"/>
-        <source>Ajouter la colonne « %1 » à %2</source>
-        <translation>Add column “%1” to %2</translation>
-    </message>
-    <message>
-        <location filename="../src/desktopcapabilities.cpp" line="435"/>
-        <source>%1 dans %2 · « %3 »</source>
-        <translation>%1 in %2 · “%3”</translation>
-    </message>
-    <message>
-        <location filename="../src/desktopcapabilities.cpp" line="438"/>
-        <source>Montrer toutes les lignes de %1</source>
-        <translation>Show all rows of %1</translation>
-    </message>
-    <message>
-        <location filename="../src/desktopcapabilities.cpp" line="439"/>
-        <source>Ne montrer que « %1 » dans %2</source>
-        <translation>Show only “%1” in %2</translation>
-    </message>
-    <message>
-        <location filename="../src/desktopcapabilities.cpp" line="441"/>
-        <source>Exporter %1 en %2</source>
-        <translation>Export %1 to %2</translation>
-    </message>
-    <message>
-        <location filename="../src/desktopcapabilities.cpp" line="450"/>
-        <source>Aucun tableau ouvert.</source>
-        <translation>No table open.</translation>
-    </message>
-    <message>
-        <location filename="../src/desktopcapabilities.cpp" line="453"/>
-        <source>%1 n’est pas un tableau.</source>
-        <translation>%1 is not a table.</translation>
-    </message>
-    <message>
-        <location filename="../src/desktopcapabilities.cpp" line="455"/>
-        <source>%1 est un tableau : excel, pdf ou csv.</source>
-        <translation>%1 is a table: excel, pdf or csv.</translation>
-    </message>
-    <message>
-        <location filename="../src/desktopcapabilities.cpp" line="460"/>
-        <source>Annulé.</source>
-        <translation>Undone.</translation>
-    </message>
-    <message>
-        <location filename="../src/desktopcapabilities.cpp" line="466"/>
-        <source>Toutes les lignes.</source>
-        <translation>All rows.</translation>
-    </message>
-    <message>
-        <location filename="../src/desktopcapabilities.cpp" line="466"/>
-        <source>Seulement « %1 ».</source>
-        <translation>Only “%1”.</translation>
-    </message>
-    <message>
-        <location filename="../src/desktopcapabilities.cpp" line="470"/>
-        <source>J’exporte %1.</source>
-        <translation>Exporting %1.</translation>
-    </message>
-    <message>
-        <location filename="../src/desktopcapabilities.cpp" line="476"/>
-        <source>Pas de colonne « %1 ».</source>
-        <translation>No column “%1”.</translation>
-    </message>
-    <message>
-        <location filename="../src/desktopcapabilities.cpp" line="478"/>
-        <source>Trié par %1.</source>
-        <translation>Sorted by %1.</translation>
-    </message>
-    <message>
-        <location filename="../src/desktopcapabilities.cpp" line="481"/>
-        <source>Colonne ajoutée à %1.</source>
-        <translation>Column added to %1.</translation>
-    </message>
-    <message>
-        <location filename="../src/desktopcapabilities.cpp" line="534"/>
+        <location filename="../src/desktopcapabilities.cpp" line="458"/>
         <source>Contrôles des applications</source>
         <translation>Application controls</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="554"/>
+        <location filename="../src/desktopcapabilities.cpp" line="478"/>
         <source>Ce réglage n’existe plus.</source>
         <translation>This setting no longer exists.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="556"/>
+        <location filename="../src/desktopcapabilities.cpp" line="480"/>
         <source>C’est fait.</source>
         <translation>Done.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="317"/>
+        <location filename="../src/desktopcapabilities.cpp" line="302"/>
         <source> · toute la journée</source>
         <translation> · all day</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="325"/>
+        <location filename="../src/desktopcapabilities.cpp" line="310"/>
         <source>Rendez-vous supprimé.</source>
         <translation>Appointment deleted.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="325"/>
+        <location filename="../src/desktopcapabilities.cpp" line="310"/>
         <source>Je ne retrouve pas ce rendez-vous.</source>
         <translation>I can’t find that appointment.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="335"/>
+        <location filename="../src/desktopcapabilities.cpp" line="320"/>
         <source>Je n’ai pas pu écrire l’agenda.</source>
         <translation>I couldn’t write to the calendar.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="337"/>
+        <location filename="../src/desktopcapabilities.cpp" line="322"/>
         <source>%1 : %2%3.</source>
         <translation>%1: %2%3.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="369"/>
+        <location filename="../src/desktopcapabilities.cpp" line="354"/>
         <source>Aucune photo dans Images</source>
         <translation>No photos in Pictures</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="73"/>
-        <location filename="../src/desktopcapabilities.cpp" line="150"/>
-        <location filename="../src/desktopcapabilities.cpp" line="315"/>
-        <location filename="../src/desktopcapabilities.cpp" line="388"/>
+        <location filename="../src/desktopcapabilities.cpp" line="74"/>
+        <location filename="../src/desktopcapabilities.cpp" line="135"/>
+        <location filename="../src/desktopcapabilities.cpp" line="300"/>
+        <location filename="../src/desktopcapabilities.cpp" line="373"/>
         <source>Agenda</source>
         <translation>Calendar</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="82"/>
-        <location filename="../src/desktopcapabilities.cpp" line="568"/>
-        <location filename="../src/desktopcapabilities.cpp" line="571"/>
-        <location filename="../src/desktopcapabilities.cpp" line="574"/>
+        <location filename="../src/desktopcapabilities.cpp" line="83"/>
+        <location filename="../src/desktopcapabilities.cpp" line="492"/>
+        <location filename="../src/desktopcapabilities.cpp" line="495"/>
+        <location filename="../src/desktopcapabilities.cpp" line="498"/>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="94"/>
+        <location filename="../src/desktopcapabilities.cpp" line="95"/>
         <source>Archives</source>
         <translation>Archives</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="104"/>
+        <location filename="../src/desktopcapabilities.cpp" line="105"/>
         <source>Calculatrice</source>
         <translation>Calculator</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="108"/>
+        <location filename="../src/desktopcapabilities.cpp" line="109"/>
         <source>Je n’arrive pas à faire ce calcul.</source>
         <translation>I can’t work that one out.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="388"/>
+        <location filename="../src/desktopcapabilities.cpp" line="128"/>
+        <source>Pages et tableaux</source>
+        <translation>Pages and tables</translation>
+    </message>
+    <message>
+        <location filename="../src/desktopcapabilities.cpp" line="373"/>
         <source>Rien de prévu aujourd’hui</source>
         <translation>Nothing planned today</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="394"/>
+        <location filename="../src/desktopcapabilities.cpp" line="379"/>
         <source>Aujourd’hui · toute la journée</source>
         <translation>Today · all day</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="394"/>
+        <location filename="../src/desktopcapabilities.cpp" line="379"/>
         <source>Aujourd’hui · %1</source>
         <translation>Today · %1</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="568"/>
+        <location filename="../src/desktopcapabilities.cpp" line="395"/>
+        <source>LibreOffice n’est pas installé : dis « installe libreoffice ».</source>
+        <translation>LibreOffice is not installed: say &quot;install libreoffice&quot;.</translation>
+    </message>
+    <message>
+        <location filename="../src/desktopcapabilities.cpp" line="403"/>
+        <source>Le dossier Documents ne s’écrit pas.</source>
+        <translation>The Documents folder cannot be written to.</translation>
+    </message>
+    <message>
+        <location filename="../src/desktopcapabilities.cpp" line="406"/>
+        <source>LibreOffice ne s’ouvre pas.</source>
+        <translation>LibreOffice does not open.</translation>
+    </message>
+    <message>
+        <location filename="../src/desktopcapabilities.cpp" line="492"/>
         <source>Aucun PDF ouvert</source>
         <translation>No PDF open</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="571"/>
+        <location filename="../src/desktopcapabilities.cpp" line="495"/>
         <source>Aller à la page %1 de %2</source>
         <translation>Go to page %1 of %2</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="574"/>
+        <location filename="../src/desktopcapabilities.cpp" line="498"/>
         <source>Chercher « %1 » dans %2</source>
         <translation>Search “%1” in %2</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="583"/>
+        <location filename="../src/desktopcapabilities.cpp" line="507"/>
         <source>Aucun PDF ouvert.</source>
         <translation>No PDF is open.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="587"/>
+        <location filename="../src/desktopcapabilities.cpp" line="511"/>
         <source>Page %1.</source>
         <translation>Page %1.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="590"/>
+        <location filename="../src/desktopcapabilities.cpp" line="514"/>
         <source>Je cherche « %1 ».</source>
         <translation>Searching for “%1”.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="602"/>
+        <location filename="../src/desktopcapabilities.cpp" line="526"/>
         <source>Extraire %1 ici</source>
         <translation>Extract %1 here</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="609"/>
+        <location filename="../src/desktopcapabilities.cpp" line="533"/>
         <source>Recherche de l’archive…</source>
         <translation>Looking for the archive…</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="610"/>
+        <location filename="../src/desktopcapabilities.cpp" line="534"/>
         <source>Aucune archive nommée « %1 »</source>
         <translation>No archive named “%1”</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="611"/>
+        <location filename="../src/desktopcapabilities.cpp" line="535"/>
         <source>Archive</source>
         <translation>Archive</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="618"/>
+        <location filename="../src/desktopcapabilities.cpp" line="542"/>
         <source>J’extrais l’archive.</source>
         <translation>Extracting the archive.</translation>
     </message>
     <message>
-        <location filename="../src/desktopcapabilities.cpp" line="620"/>
+        <location filename="../src/desktopcapabilities.cpp" line="544"/>
         <source>Dis-moi laquelle : passe par la barre « Demande » pour choisir l’archive.</source>
         <translation>Tell me which one: use the Ask bar to pick the archive.</translation>
     </message>
@@ -3601,12 +3471,12 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/main.cpp" line="365"/>
+        <location filename="../src/main.cpp" line="362"/>
         <source>Action de session interrompue</source>
         <translation>Session action interrupted</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="389"/>
+        <location filename="../src/main.cpp" line="386"/>
         <source>Rappel</source>
         <translation>Reminder</translation>
     </message>
@@ -5751,8 +5621,8 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../src/main.cpp" line="275"/>
-        <location filename="../src/main.cpp" line="276"/>
+        <location filename="../src/main.cpp" line="273"/>
+        <location filename="../src/main.cpp" line="274"/>
         <source>Lieux</source>
         <translation>Places</translation>
     </message>

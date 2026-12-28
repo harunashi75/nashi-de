@@ -85,8 +85,8 @@ needs one JSON file, no code:
   the desktop catalog, their keywords in `words` below.
 - A key with a colon carries a fixed value: `capture:region` is "take a
   screenshot of an area", `control:micro` shows the microphone control.
-  `table.filter:` (nothing after the colon) is the same action without a
-  value ("remove the filter"). When a request is said both with and without
+  `page.new:` (nothing after the colon) is the same action without a
+  value ("new page"). When a request is said both with and without
   a `{value}`, put the phrases without it under the `key:` form, as the
   French file does.
 - When two phrases could match, the one that recognizes more words around

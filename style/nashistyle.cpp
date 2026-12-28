@@ -4,6 +4,8 @@
 #include <QAbstractSpinBox>
 #include <QCheckBox>
 #include <QComboBox>
+#include <QCoreApplication>
+#include <QFileInfo>
 #include <QHeaderView>
 #include <QLineEdit>
 #include <QMenu>
@@ -951,6 +953,18 @@ QPalette NashiStyle::standardPalette() const
     for (const auto role : {QPalette::WindowText, QPalette::Text, QPalette::ButtonText})
         palette.setColor(QPalette::Disabled, role, muted);
     return palette;
+}
+
+// LibreOffice peint le tour de la page avec « Mid », un gris qui pèse plus que
+// la page ; ses propres réglages n'ont qu'une couleur pour le jour et la nuit
+void NashiStyle::polish(QPalette &palette)
+{
+    QProxyStyle::polish(palette);
+    static const bool office = QFileInfo(QCoreApplication::applicationFilePath()).fileName() == QLatin1String("soffice.bin");
+    if (!office)
+        return;
+    const QColor window = palette.color(QPalette::Active, QPalette::Window);
+    palette.setColor(QPalette::Mid, mix(window, Qt::black, window.lightness() > 127 ? 0.05 : 0.3));
 }
 
 void NashiStyle::polish(QWidget *widget)

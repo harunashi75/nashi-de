@@ -15,7 +15,7 @@
 <context>
     <name>OpenShelf</name>
     <message numerus="yes">
-        <location filename="../qml/OpenShelf.qml" line="658"/>
+        <location filename="../qml/OpenShelf.qml" line="651"/>
         <source>ouvre les %n chose(s)</source>
         <translation>
             <numerusform>ouvre la chose choisie</numerusform>

@@ -123,35 +123,6 @@
    "raw": true
   },
   {
-   "kind": "table.sort",
-   "pattern": "sort(?: +(?:the +table|the +rows|this))? +by +(?P<value>.+)",
-   "raw": true
-  },
-  {
-   "kind": "table.column",
-   "pattern": "(?:add|create) +(?:a +)?column(?: +(?P<value>.+))?",
-   "raw": true
-  },
-  {
-   "kind": "table.filter",
-   "pattern": "(?:filter(?: +by)?|show +(?:me +)?only) +(?:(?:the|on) +)?(?P<value>.+)",
-   "raw": true
-  },
-  {
-   "kind": "table.filter",
-   "pattern": "(?:clear|remove) +the +filter|show +(?:me +)?all +rows"
-  },
-  {
-   "kind": "table.export",
-   "pattern": "export(?: +(?:this|the +table|the +page))? +(?:to|as|in) +(?P<value>excel|xlsx|pdf|csv|word|docx)"
-  },
-  {
-   "kind": "table.count",
-   "pattern": "how many +(?P<value>.+?)(?: +(?:are there|in the table))?",
-   "raw": true,
-   "fallback": true
-  },
-  {
    "kind": "page.new",
    "pattern": "(?:(?:make|create|start) +(?:me +)?(?:a )?(?:new )?|open +(?:a )?new +|new +)(?:page|letter|document)(?: +(?:of +|for +|about +|to +)?(?:the +)?(?P<value>.+))?",
    "raw": true

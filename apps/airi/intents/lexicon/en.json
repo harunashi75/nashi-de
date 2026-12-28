@@ -445,39 +445,6 @@
    "resume the downloads",
    "restart the torrents"
   ],
-  "table.sort": [
-   "sort by {value}",
-   "sort the table by {value}",
-   "order by {value}",
-   "sort the rows by {value}"
-  ],
-  "table.column": [
-   "add a column {value}",
-   "create a column {value}"
-  ],
-  "table.column:": [
-   "add a column"
-  ],
-  "table.filter": [
-   "filter on {value}",
-   "show only {value}",
-   "keep only {value}"
-  ],
-  "table.filter:": [
-   "remove the filter",
-   "clear the filter",
-   "show everything",
-   "show all rows"
-  ],
-  "table.export": [
-   "export the table to {value}",
-   "export to {value}",
-   "export as {value}"
-  ],
-  "table.count": [
-   "how many {value} in the table",
-   "count the {value}"
-  ],
   "table.new": [
    "create a table of {value}",
    "new table of {value}"

@@ -285,8 +285,8 @@ qt_add_executable(nashi-desktop
     src/controls/appcontrolsclient.cpp
     src/controls/appremote.h
     src/controls/appremote.cpp
-    src/controls/tableclient.h
-    src/controls/tableclient.cpp
+    src/officefile.h
+    src/officefile.cpp
     src/controls/airiremote.h
     src/controls/airiremote.cpp
     src/controls/reminderlist.h
@@ -605,6 +605,11 @@ install(FILES data/themes/firefox/userChrome.css data/themes/firefox/userContent
     DESTINATION ${CMAKE_INSTALL_DATADIR}/nashi/firefox
 )
 
+# LibreOffice en Calme : des réglages par défaut, lus dans son propre dossier
+# quel que soit le préfixe d'installation de Nashi
+set(NASHI_LIBREOFFICE_DIR "/usr/lib/libreoffice" CACHE PATH "Dossier de LibreOffice")
+install(FILES data/themes/libreoffice/nashi.xcd DESTINATION ${NASHI_LIBREOFFICE_DIR}/share/registry)
+
 # Thème GTK (applications GTK, Firefox) : Nashi la nuit, NashiLight le jour
 install(DIRECTORY data/themes/gtk/Nashi data/themes/gtk/NashiLight
     DESTINATION ${CMAKE_INSTALL_DATADIR}/themes
@@ -795,9 +800,6 @@ if(Qt6Pdf_FOUND AND Qt6Multimedia_FOUND)
 else()
     message(STATUS "Qt PDF ou Qt Multimedia absent : nashi-reader ne sera pas compilé")
 endif()
-
-# L'Atelier : les pages (.odt) et les tableaux (.ods)
-add_subdirectory(apps/workshop)
 
 # Le Store : seulement avec AppStreamQt (le catalogue) et libflatpak
 find_package(AppStreamQt QUIET)

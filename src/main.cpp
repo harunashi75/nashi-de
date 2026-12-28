@@ -153,7 +153,6 @@ int main(int argc, char *argv[])
 
     AppRemote appRemote;
     AppControlsClient appControls;
-    TableClient tableClient;
     TorrentClient torrentClient;
     AiriRemote airiRemote;
     BusyProcess busyProcess;
@@ -261,7 +260,6 @@ int main(int argc, char *argv[])
         .home = &homeInfo,
         .search = &launcherSearch,
         .notes = &noteStore,
-        .table = &tableClient,
     });
     desktopCapabilities.registerIn(core);
     MachineCapabilities machineCapabilities({ .busy = &busyProcess, .resources = &resourceMonitor });
@@ -295,7 +293,6 @@ int main(int argc, char *argv[])
     StoreCapabilities storeCapabilities(storeClient.sources());
     storeCapabilities.registerIn(core);
     core.watch(&disks, &UDisksClient::drivesChanged);
-    core.watch(&tableClient, &TableClient::changed);
     core.watch(&torrentClient, &TorrentClient::changed);
     // Une clé branchée ou retirée : la ligne le dit (Companion.qml)
     PlugWatch plugWatch;

@@ -6,7 +6,6 @@
 #include <QFileInfo>
 #include <QImage>
 #include <QMimeDatabase>
-#include <QProcess>
 #include <QStandardPaths>
 
 namespace
@@ -27,9 +26,6 @@ QString fileKind(const QString &path)
     const QMimeType type = mimes.mimeTypeForFile(path);
     if (type.inherits(u"application/pdf"_s))
         return u"page"_s;
-    if (type.inherits(u"application/vnd.oasis.opendocument.spreadsheet"_s)
-        || type.inherits(u"application/vnd.oasis.opendocument.text"_s))
-        return u"workshop"_s;
     const QString name = type.name();
     if (name.startsWith("image/"_L1))
         return u"image"_s;
@@ -89,14 +85,6 @@ void ReaderFiles::route(const QList<QUrl> &urls)
 {
     if (!urls.isEmpty())
         emit openRequested(urls);
-}
-
-bool ReaderFiles::toWorkshop(const QList<QUrl> &urls)
-{
-    QStringList paths;
-    for (const QUrl &url : urls)
-        paths << (url.isLocalFile() ? url.toLocalFile() : url.toString());
-    return !paths.isEmpty() && QProcess::startDetached(u"nashi-workshop"_s, paths);
 }
 
 // https://specifications.freedesktop.org/thumbnail-spec : le nom est le MD5

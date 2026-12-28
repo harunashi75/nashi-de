@@ -445,39 +445,6 @@
    "reprends les téléchargements",
    "relance les téléchargements"
   ],
-  "table.sort": [
-   "trie par {value}",
-   "trie le tableau par {value}",
-   "classe par {value}",
-   "trie les lignes par {value}"
-  ],
-  "table.column": [
-   "ajoute une colonne {value}",
-   "crée une colonne {value}"
-  ],
-  "table.column:": [
-   "ajoute une colonne"
-  ],
-  "table.filter": [
-   "filtre sur {value}",
-   "montre seulement {value}",
-   "garde seulement {value}"
-  ],
-  "table.filter:": [
-   "enlève le filtre",
-   "retire le filtre",
-   "montre tout",
-   "montre toutes les lignes"
-  ],
-  "table.export": [
-   "exporte le tableau en {value}",
-   "exporte en {value}",
-   "exporte au format {value}"
-  ],
-  "table.count": [
-   "combien de {value} dans le tableau",
-   "compte les {value}"
-  ],
   "table.new": [
    "crée un tableau de {value}",
    "nouveau tableau de {value}"

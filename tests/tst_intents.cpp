@@ -462,7 +462,6 @@ private slots:
         QTest::newRow("retirer un logiciel") << u"retire vlc"_s << u"store.remove:vlc"_s;
         QTest::newRow("désinstaller") << u"désinstalle steam"_s << u"store.remove:steam"_s;
         QTest::newRow("retirer la clé") << u"retire la clé usb"_s << u"disk.eject:"_s;
-        QTest::newRow("retirer le filtre") << u"retire le filtre"_s << u"table.filter:"_s;
         QTest::newRow("espace de travail") << u"installe mon espace de travail"_s << u"workspace.prepare:"_s;
         QTest::newRow("tout mettre à jour") << u"mets tout à jour"_s << u"store.update:"_s;
         QTest::newRow("mettre à jour une app") << u"mets à jour firefox"_s << u"store.update:firefox"_s;
@@ -507,12 +506,6 @@ private slots:
         QTest::newRow("page nommée") << u"nouvelle page lettre à Paul"_s << u"page.new:lettre à Paul"_s;
         QTest::newRow("lettre") << u"nouvelle lettre"_s << u"page.new:"_s;
         QTest::newRow("page, anglais") << u"new page"_s << u"page.new:"_s;
-        QTest::newRow("exporter en word") << u"exporte ça en word"_s << u"table.export:word"_s;
-        QTest::newRow("trier") << u"trie par rareté"_s << u"table.sort:rareté"_s;
-        QTest::newRow("colonne") << u"ajoute une colonne Prix"_s << u"table.column:Prix"_s;
-        QTest::newRow("compter") << u"combien de rares"_s << u"table.count:rares"_s;
-        QTest::newRow("filtrer") << u"filtre les légendaires"_s << u"table.filter:légendaires"_s;
-        QTest::newRow("exporter") << u"exporte ça en excel"_s << u"table.export:excel"_s;
         QTest::newRow("mes notes") << u"mes notes"_s << u"note.list:"_s;
         QTest::newRow("cherche dans mes notes") << u"cherche dans mes notes recette"_s << u"note.find:recette"_s;
         QTest::newRow("rendez-vous") << u"ajoute un rendez-vous demain à 14h dentiste"_s << u"event.add:demain à 14h dentiste"_s;

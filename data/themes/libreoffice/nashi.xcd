@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Nashi : LibreOffice en Calme. Les menus et une seule barre ; ni règles, ni
+     volet latéral, ni astuce du jour. Ce ne sont que des valeurs par défaut,
+     lues dans share/registry : ce que tu choisis dans LibreOffice passe avant.
+     Couleurs, police et formes viennent du style Qt du bureau, jour et nuit. -->
+<oor:data xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <dependency file="main"/>
+  <dependency file="writer" optional="true"/>
+  <dependency file="calc" optional="true"/>
+  <dependency file="impress" optional="true"/>
+  <dependency file="draw" optional="true"/>
+
+  <oor:component-data oor:name="Common" oor:package="org.openoffice.Office">
+    <node oor:name="Misc">
+      <!-- L'accueil du premier lancement propose l'interface : elle est choisie -->
+      <prop oor:name="FirstRun"><value>false</value></prop>
+      <prop oor:name="ShowTipOfTheDay"><value>false</value></prop>
+    </node>
+    <!-- La nuit, le papier est de nuit aussi (à l'écran seulement) -->
+    <node oor:name="Appearance">
+      <prop oor:name="UseOnlyWhiteDocBackground"><value>false</value></prop>
+    </node>
+  </oor:component-data>
+
+  <oor:component-data oor:name="Setup" oor:package="org.openoffice">
+    <node oor:name="Product">
+      <prop oor:name="WhatsNew"><value>false</value></prop>
+      <prop oor:name="WhatsNewDialog"><value>false</value></prop>
+    </node>
+  </oor:component-data>
+
+  <!-- Une présentation neuve s'ouvre directement, sans choisir un modèle -->
+  <oor:component-data oor:name="Impress" oor:package="org.openoffice.Office">
+    <node oor:name="Misc">
+      <node oor:name="NewDoc">
+        <prop oor:name="AutoPilot"><value>false</value></prop>
+      </node>
+    </node>
+  </oor:component-data>
+
+  <!-- « Barre d'outils unique » (Affichage › Interface utilisateur) -->
+  <oor:component-data oor:name="ToolbarMode" oor:package="org.openoffice.Office.UI">
+    <node oor:name="Applications">
+      <node oor:name="Writer"><prop oor:name="Active"><value>Single</value></prop></node>
+      <node oor:name="Calc"><prop oor:name="Active"><value>Single</value></prop></node>
+      <node oor:name="Impress"><prop oor:name="Active"><value>Single</value></prop></node>
+    </node>
+  </oor:component-data>
+
+  <oor:component-data oor:name="WriterWindowState" oor:package="org.openoffice.Office.UI">
+    <node oor:name="UIElements">
+      <node oor:name="States">
+        <node oor:name="private:resource/toolbar/standardbar"><prop oor:name="Visible"><value>false</value></prop></node>
+        <node oor:name="private:resource/toolbar/textobjectbar"><prop oor:name="Visible"><value>false</value></prop></node>
+        <node oor:name="private:resource/toolbar/singlemode"><prop oor:name="Visible"><value>true</value></prop></node>
+      </node>
+    </node>
+  </oor:component-data>
+  <oor:component-data oor:name="CalcWindowState" oor:package="org.openoffice.Office.UI">
+    <node oor:name="UIElements">
+      <node oor:name="States">
+        <node oor:name="private:resource/toolbar/standardbar"><prop oor:name="Visible"><value>false</value></prop></node>
+        <node oor:name="private:resource/toolbar/textobjectbar"><prop oor:name="Visible"><value>false</value></prop></node>
+        <node oor:name="private:resource/toolbar/formatobjectbar"><prop oor:name="Visible"><value>false</value></prop></node>
+        <node oor:name="private:resource/toolbar/singlemode"><prop oor:name="Visible"><value>true</value></prop></node>
+      </node>
+    </node>
+  </oor:component-data>
+  <oor:component-data oor:name="ImpressWindowState" oor:package="org.openoffice.Office.UI">
+    <node oor:name="UIElements">
+      <node oor:name="States">
+        <node oor:name="private:resource/toolbar/standardbar"><prop oor:name="Visible"><value>false</value></prop></node>
+        <node oor:name="private:resource/toolbar/textobjectbar"><prop oor:name="Visible"><value>false</value></prop></node>
+        <node oor:name="private:resource/toolbar/toolbar"><prop oor:name="Visible"><value>false</value></prop></node>
+        <node oor:name="private:resource/toolbar/commontaskbar"><prop oor:name="Visible"><value>false</value></prop></node>
+        <node oor:name="private:resource/toolbar/singlemode"><prop oor:name="Visible"><value>true</value></prop></node>
+      </node>
+    </node>
+  </oor:component-data>
+
+  <!-- 10336 : le volet latéral. Il s'ouvre par Affichage › Volet latéral -->
+  <oor:component-data oor:name="Views" oor:package="org.openoffice.Office">
+    <node oor:name="Windows">
+      <node oor:name="scalc/10336"><prop oor:name="Visible"><value>false</value></prop></node>
+      <node oor:name="sdraw/10336"><prop oor:name="Visible"><value>false</value></prop></node>
+      <node oor:name="simpress/10336"><prop oor:name="Visible"><value>false</value></prop></node>
+      <node oor:name="smath/10336"><prop oor:name="Visible"><value>false</value></prop></node>
+      <node oor:name="swriter/10336"><prop oor:name="Visible"><value>false</value></prop></node>
+    </node>
+  </oor:component-data>
+
+  <oor:component-data oor:name="Writer" oor:package="org.openoffice.Office">
+    <node oor:name="Layout">
+      <node oor:name="Window">
+        <prop oor:name="ShowRulers"><value>false</value></prop>
+      </node>
+    </node>
+  </oor:component-data>
+</oor:data>

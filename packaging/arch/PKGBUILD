@@ -56,7 +56,7 @@ optdepends=(
   'dosfstools: format FAT'
   'exfatprogs: format exFAT'
   'ntfs-3g: format NTFS'
-  'libreoffice-fresh: export tables to Excel, PDF or CSV'
+  'libreoffice-fresh: the office suite of Nashi OS ("new page", "new table" in the line)'
   'base-devel: build AUR software in the Store (installed by the Store the first time otherwise)'
 )
 provides=(nashi-de)

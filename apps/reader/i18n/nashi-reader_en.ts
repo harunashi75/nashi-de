@@ -320,7 +320,7 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="70"/>
+        <location filename="../qml/Main.qml" line="64"/>
         <source>Le Lecteur ne sait pas ouvrir ça.</source>
         <translation>The Reader can’t open that.</translation>
     </message>
@@ -845,97 +845,97 @@ Drop files here or add some.</translation>
         <translation>Computer</translation>
     </message>
     <message>
-        <location filename="../qml/OpenShelf.qml" line="123"/>
+        <location filename="../qml/OpenShelf.qml" line="116"/>
         <source>dossiers</source>
         <translation>folders</translation>
     </message>
     <message>
-        <location filename="../qml/OpenShelf.qml" line="123"/>
+        <location filename="../qml/OpenShelf.qml" line="116"/>
         <source>à lire</source>
         <translation>to read</translation>
     </message>
     <message>
-        <location filename="../qml/OpenShelf.qml" line="123"/>
+        <location filename="../qml/OpenShelf.qml" line="116"/>
         <source>images</source>
         <translation>pictures</translation>
     </message>
     <message>
-        <location filename="../qml/OpenShelf.qml" line="123"/>
+        <location filename="../qml/OpenShelf.qml" line="116"/>
         <source>films</source>
         <translation>films</translation>
     </message>
     <message>
-        <location filename="../qml/OpenShelf.qml" line="124"/>
+        <location filename="../qml/OpenShelf.qml" line="117"/>
         <source>à écouter</source>
         <translation>to listen to</translation>
     </message>
     <message>
-        <location filename="../qml/OpenShelf.qml" line="124"/>
+        <location filename="../qml/OpenShelf.qml" line="117"/>
         <source>listes</source>
         <translation>playlists</translation>
     </message>
     <message>
-        <location filename="../qml/OpenShelf.qml" line="124"/>
+        <location filename="../qml/OpenShelf.qml" line="117"/>
         <source>sous-titres</source>
         <translation>subtitles</translation>
     </message>
     <message>
-        <location filename="../qml/OpenShelf.qml" line="353"/>
+        <location filename="../qml/OpenShelf.qml" line="346"/>
         <source>Ouvrir une page</source>
         <translation>Open a page</translation>
     </message>
     <message>
-        <location filename="../qml/OpenShelf.qml" line="354"/>
+        <location filename="../qml/OpenShelf.qml" line="347"/>
         <source>Ouvrir une image</source>
         <translation>Open a picture</translation>
     </message>
     <message>
-        <location filename="../qml/OpenShelf.qml" line="355"/>
+        <location filename="../qml/OpenShelf.qml" line="348"/>
         <source>Ouvrir un film ou un son</source>
         <translation>Open a film or a sound</translation>
     </message>
     <message>
-        <location filename="../qml/OpenShelf.qml" line="356"/>
+        <location filename="../qml/OpenShelf.qml" line="349"/>
         <source>Ajouter des sous-titres</source>
         <translation>Add subtitles</translation>
     </message>
     <message>
-        <location filename="../qml/OpenShelf.qml" line="356"/>
+        <location filename="../qml/OpenShelf.qml" line="349"/>
         <source>Ouvrir</source>
         <translation>Open</translation>
     </message>
     <message>
-        <location filename="../qml/OpenShelf.qml" line="366"/>
+        <location filename="../qml/OpenShelf.qml" line="359"/>
         <source>annule</source>
         <translation>cancel</translation>
     </message>
     <message>
-        <location filename="../qml/OpenShelf.qml" line="375"/>
+        <location filename="../qml/OpenShelf.qml" line="368"/>
         <source>« %1 »  · Échap pour tout revoir</source>
         <translation>“%1”  · Esc to see everything again</translation>
     </message>
     <message>
-        <location filename="../qml/OpenShelf.qml" line="376"/>
+        <location filename="../qml/OpenShelf.qml" line="369"/>
         <source>Dans %1 · tape pour filtrer, Retour arrière remonte.</source>
         <translation>In %1 · type to filter, Backspace goes up.</translation>
     </message>
     <message>
-        <location filename="../qml/OpenShelf.qml" line="399"/>
+        <location filename="../qml/OpenShelf.qml" line="392"/>
         <source>remonte</source>
         <translation>go up</translation>
     </message>
     <message>
-        <location filename="../qml/OpenShelf.qml" line="639"/>
+        <location filename="../qml/OpenShelf.qml" line="632"/>
         <source>Rien ici ne s’appelle « %1 ».</source>
         <translation>Nothing here is called “%1”.</translation>
     </message>
     <message>
-        <location filename="../qml/OpenShelf.qml" line="640"/>
+        <location filename="../qml/OpenShelf.qml" line="633"/>
         <source>Rien à ouvrir ici.</source>
         <translation>Nothing to open here.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/OpenShelf.qml" line="658"/>
+        <location filename="../qml/OpenShelf.qml" line="651"/>
         <source>ouvre les %n chose(s)</source>
         <translation>
             <numerusform>open the chosen one</numerusform>
@@ -943,7 +943,7 @@ Drop files here or add some.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../qml/OpenShelf.qml" line="663"/>
+        <location filename="../qml/OpenShelf.qml" line="656"/>
         <source>lis tout ce dossier</source>
         <translation>play this whole folder</translation>
     </message>

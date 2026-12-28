@@ -125,5 +125,9 @@ fcitx5-chinese-addons
 fcitx5-chewing
 fcitx5-hangul
 
-# Navigateur : Nashi n'en a pas
+# Navigateur et bureautique : Nashi n'a pas les siens, elle les habille en Calme
+# (data/themes/firefox et data/themes/libreoffice)
 firefox
+libreoffice-fresh
+libreoffice-fresh-fr
+libreoffice-fresh-ja

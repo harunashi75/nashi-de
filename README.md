@@ -122,7 +122,6 @@ then rows; their verbs show on hover.
 | Terminal | Tabs, built on libvterm |
 | Settings | Appearance, displays, network, Bluetooth, sound, printers, accounts, permissions, updates |
 | Reader | Photos, PDF, films and music in one app: it shows, it doesn't create |
-| Workshop | Simple pages (`.odt`) and tables (`.ods`), created from the line: "new page", "new table"; saved by themselves, exported to Word, Excel or PDF |
 | Calendar, Notes | Everyday tools, also reachable from the line ("note: buy coffee", "agenda"); Calendar imports `.ics` files |
 | Editor | A code editor with a project panel |
 | Torrent | Download magnet links and torrent files |
@@ -133,6 +132,11 @@ then rows; their verbs show on hover.
 Web pages open in your default browser: the line understands "open youtube" or
 "search Qt 6 on the web", and the session gives Firefox a matching Calme style
 (a profile that has its own `userChrome.css` is left alone).
+
+Documents, spreadsheets and presentations open in LibreOffice, with Calme defaults:
+the menus and a single toolbar, no rulers, no sidebar, the desktop's colors by day and
+by night. "new page letter to Paul" or "new table budget" in the line creates the file
+in Documents and opens it. Anything you change in LibreOffice's own settings wins.
 
 Some tools no longer need a window and live in the line:
 

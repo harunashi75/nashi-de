@@ -33,6 +33,7 @@ public:
                             const QWidget *widget = nullptr) const override;
 
     QPalette standardPalette() const override;
+    void polish(QPalette &palette) override;
     void polish(QWidget *widget) override;
     void unpolish(QWidget *widget) override;
     using QProxyStyle::polish;

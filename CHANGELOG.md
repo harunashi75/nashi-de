@@ -20,6 +20,12 @@ What changed in each version of Nashi OS. The version number is set in
     installation still finishes.
 - **The installer's "light version" is gone.** It saved little and lost screen sharing.
   Nashi DE still runs without plasma-workspace on a plain Arch system.
+- **LibreOffice replaces the Workshop.** It is on the ISO, with Calme defaults: the menus
+  and a single toolbar, no rulers, no sidebar, a dark page at night. "new page letter to
+  Paul" and "new table budget" create the file in Documents and open it.
+  - Pages and tables made with the Workshop are ordinary `.odt` and `.ods` files: they
+    open in LibreOffice.
+  - Gone with it: sorting, filtering, counting and exporting a table from the line.
 - The ISO includes the video decoding driver for recent Intel graphics.
 
 ## 0.4.1 — 2026-12-25

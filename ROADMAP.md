@@ -88,11 +88,10 @@ raté reste ici, avec ce qui a été observé. **[D]** : décision à prendre av
 ## Bureau et applications
 
 - **R39 · M** Changer d'utilisateur : greetd n'ouvre pas de seconde session.
-- **R40 [D] · L** Dissoudre Lieux, le Lecteur et l'Atelier dans la ligne : les retirer de
+- **R40 [D] · L** Dissoudre Lieux et le Lecteur dans la ligne : les retirer de
   la liste des applications, puis donner leurs verbes à Core (« nouveau dossier »,
   « va à la page 12 »…). À trancher : cela cache davantage, à l'inverse de la 0.4.0.
 - **R41 · M** Agenda CalDAV.
-- **R42 [D] · S** Les notes dans l'Atelier, ou à part.
 - **R43 [T] · M** Accessibilité avec Orca, et tout au clavier.
 
 ## Airi
@@ -120,10 +119,8 @@ raté reste ici, avec ce qui a été observé. **[D]** : décision à prendre av
 - **R53 [T]** La ligne : hiberner, se déconnecter, thème, Bluetooth, veilleuse ; « qu'as-tu
   fait ? » les montre.
 - **R54 [T]** « cherche rapport dans downloads », « trouve les pdf dans ~/Documents ».
-- **R55 [T]** Atelier : « nouvelle page », « nouveau tableau », ouverture depuis Lieux et le
-  Lecteur, aller-retour avec LibreOffice, export Word et PDF.
-- **R56 [T]** Tableau depuis la ligne : « trie par rareté », « combien de rares »,
-  « ajoute une colonne prix », « exporte ça en excel », « annule ».
+- **R55 [T]** LibreOffice en Calme : une seule barre, ni règles ni volet, de jour et de nuit ;
+  « nouvelle page lettre à Paul », « nouveau tableau budget », ouverture depuis Lieux.
 - **R57 [T]** Spatial par la ligne : « réduis X », « agrandis X », « verrouille la
   disposition », puis « annule » ; mosaïque à la souris ; activités sans Spatial.
 - **R69 [T]** Le trait en haut de la fenêtre active : il s'ouvre en mots à la souris ;
@@ -157,14 +154,16 @@ Ce ne sont pas des tâches, mais ce que les points ci-dessus doivent respecter.
   chaque frappe, et ses capacités se servent des objets du bureau. Après une panne, le
   bureau revient en une demi-seconde environ, sans fermer les fenêtres. À revoir si de
   vraies pannes apparaissent.
-- **Lieux, le Lecteur et l'Atelier ne fusionnent pas** : retrouver, consulter, créer.
+- **Lieux et le Lecteur ne fusionnent pas** : retrouver, consulter. Créer une page ou un
+  tableau, c'est LibreOffice, habillé en Calme : pas de suite bureautique maison.
 - **Composants KDE conservés** : KWin, KDE Frameworks, KScreenLocker, PowerDevil,
   libkscreen, l'agent polkit ([DEPENDANCES.md](DEPENDANCES.md)). Leur configuration est
   partagée avec Plasma.
 - **ext4, sans instantanés** ; zram sans swap disque (`vm.swappiness=180`).
 - **UEFI seulement** ; en BIOS, l'installateur le dit et s'arrête.
 - **NVIDIA non géré**, comme sur Arch : le pilote libre par défaut.
-- **Les extras** (jeux, bureautique, développement) sont dans le Store, pas dans l'ISO.
+- **Les extras** (jeux, développement) sont dans le Store, pas dans l'ISO ; Firefox et
+  LibreOffice y sont.
 - **Français** pour les textes du code ; **une seule langue** pour l'interface et Airi ;
   traductions dans git ([TRANSLATING.md](docs/TRANSLATING.md)).
 - **Documents** : anglais pour README, ARCHITECTURE, CHANGELOG et SECURITY, français pour

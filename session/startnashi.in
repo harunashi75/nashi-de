@@ -43,6 +43,10 @@ else
 fi
 export QT_QUICK_CONTROLS_STYLE=org.kde.desktop
 
+# LibreOffice ne reconnaît pas « Nashi:KDE » et prendrait son interface GTK :
+# celle de Qt suit le style et les couleurs de Nashi.
+export SAL_USE_VCLPLUGIN="${SAL_USE_VCLPLUGIN:-kf6}"
+
 # Sélecteur de fichiers du portail (celui de KDE) pour Firefox et les
 # applications GTK, comme pour les Flatpak. Firefox ne reconnaît pas
 # « Nashi » comme un bureau KDE et ouvrirait sinon le sélecteur GTK.

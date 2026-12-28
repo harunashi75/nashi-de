@@ -28,13 +28,11 @@ QtObject {
     }
 
     function open(urls) {
-        const pages = [], creations = [], images = [], films = []
+        const pages = [], images = [], films = []
         for (const url of urls) {
             const kind = ReaderFiles.kind(url)
             if (kind === "page")
                 pages.push(url)
-            else if (kind === "workshop")
-                creations.push(url)
             else if (kind === "image")
                 images.push(url)
             else if (kind === "film")
@@ -42,8 +40,6 @@ QtObject {
         }
         for (const page of pages)
             keep(pageComponent.createObject(null, { initialDocument: page }))
-        // Une page .odt ou un tableau .ods se crée et se modifie dans l'Atelier
-        const handed = creations.length > 0 && ReaderFiles.toWorkshop(creations)
         if (images.length > 0)
             keep(imageComponent.createObject(null, { initialImages: images }))
         if (films.length > 0) {
@@ -58,9 +54,7 @@ QtObject {
         const opened = pages.length + images.length + films.length > 0
         if (opened && welcome)
             welcome.close()
-        else if (!opened && handed && windows.length === 0)
-            Qt.quit()
-        else if (!opened && !handed)
+        else if (!opened)
             showWelcome(urls.length > 0)
     }
 

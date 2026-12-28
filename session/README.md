@@ -28,7 +28,7 @@ Ce qui est installé (préfixe `/usr/local` par défaut) :
 | Fichier | Emplacement |
 |---|---|
 | shell | `bin/nashi-desktop` |
-| applications | `bin/nashi-places`, `bin/nashi-reader`, `bin/nashi-workshop`, `bin/nashi-terminal`, `bin/nashi-settings`, `bin/nashi-store`, et les autres applications de la suite |
+| applications | `bin/nashi-places`, `bin/nashi-reader`, `bin/nashi-terminal`, `bin/nashi-settings`, `bin/nashi-store`, et les autres applications de la suite |
 | lanceur de session | `bin/startnashi` |
 | préparation de session | `libexec/nashi-session-run` |
 | superviseur de session | `libexec/nashi-session-supervisor` |
@@ -486,6 +486,18 @@ deux fichiers par des fichiers vides. Un profil neuf n'existe qu'après le
 premier lancement de Firefox : le style arrive à la session suivante. Les applications libadwaita
 (GNOME) dessinent leur propre style : elles n'en prennent que les couleurs
 (`~/.config/gtk-4.0/colors.css`, écrit par kde-gtk-config).
+
+### LibreOffice
+
+`data/themes/libreoffice/nashi.xcd` s'installe dans `share/registry` de LibreOffice
+(`/usr/lib/libreoffice`, ou `-DNASHI_LIBREOFFICE_DIR=`) : une seule barre d'outils, ni
+règles, ni volet latéral, ni écran de premier lancement, et la page sombre la nuit. Ce
+sont des valeurs par défaut : un choix fait dans LibreOffice passe avant, et un profil
+qui a déjà ses barres les garde. Les couleurs et les formes viennent du style Qt
+« Nashi », qui donne aussi à LibreOffice le ton autour de la page ; la session exporte
+`SAL_USE_VCLPLUGIN=kf6`, sans quoi LibreOffice prendrait son interface GTK. Pour revenir aux
+barres d'origine : Affichage › Interface utilisateur. La version Flathub ne lit pas ce
+fichier.
 
 ## Icônes d'applications
 

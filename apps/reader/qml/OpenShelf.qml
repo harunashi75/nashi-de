@@ -104,13 +104,6 @@ Popup {
                 found.push({ name: entry.name, url: entry.url, shape: shapeOf(entry, from) })
             }
         }
-        if (kind === "any") {
-            // Les pages .odt et les tableaux .ods : l'Atelier les ouvrira
-            for (const entry of FileBrowser.entries(shelf.pdfs.path(folder), filter, false, ["*.odt", "*.ods"])) {
-                if (!entry.isDir)
-                    found.push({ name: entry.name, url: FileBrowser.fileUrl(entry.path), shape: "page" })
-            }
-        }
         const folders = found.filter(thing => thing.shape === "folder").map(thing => thing.url)
         visits = folders.length > 0 ? PlaceLogic.visitsOf(folders) : {}
         mostVisits = Object.values(visits).reduce((most, n) => Math.max(most, n), 0)

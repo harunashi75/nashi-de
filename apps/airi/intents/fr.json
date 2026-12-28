@@ -150,35 +150,6 @@
    "raw": true
   },
   {
-   "kind": "table.sort",
-   "pattern": "(?:trie[rz]?|classe[rz]?)(?: +(?:le +tableau|les +lignes|ca))? +par +(?P<value>.+)",
-   "raw": true
-  },
-  {
-   "kind": "table.column",
-   "pattern": "(?:ajoute|cree)[rz]? +(?:une +)?colonne(?: +(?P<value>.+))?",
-   "raw": true
-  },
-  {
-   "kind": "table.filter",
-   "pattern": "(?:filtre[rz]?|montre(?:[- ]moi)? +(?:seulement|que)) +(?:(?:les|sur) +)?(?P<value>.+)",
-   "raw": true
-  },
-  {
-   "kind": "table.filter",
-   "pattern": "(?:enleve|retire|efface)[rz]? +le +filtre|montre(?:[- ]moi)? +tout(?:es les lignes)?"
-  },
-  {
-   "kind": "table.export",
-   "pattern": "(?:exporte[rz]?)(?: +(?:ca|le +tableau|la +page))? +(?:en|au +format|vers) +(?P<value>excel|xlsx|pdf|csv|word|docx)"
-  },
-  {
-   "kind": "table.count",
-   "pattern": "combien +(?:y +a[- ]t[- ]il +)?(?:de +|d')(?P<value>.+?)(?: +(?:dans +le +tableau|y +a[- ]t[- ]il))?",
-   "raw": true,
-   "fallback": true
-  },
-  {
    "kind": "page.new",
    "pattern": "(?:(?:fais|cree|prepare)[- ](?:moi )?(?:une? )?(?:nouvelle? )?|ouvre +(?:une )?nouvelle? +|nouvelle? +)(?:page|lettre|document)(?: +(?:(?:des|de|du|pour|sur|a|au) +(?:les +|la +|le +)?|d')?(?P<value>.+))?",
    "raw": true

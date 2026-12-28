@@ -43,7 +43,7 @@ without any language model.
 |---|---|---|
 | `nashi-desktop` | The shell (Calme), Nashi Core, Nashi Spatial and the KWin bridge, in one process | `src/`, `ui/` |
 | `nashi-airi` | Airi as a D-Bus service (`org.nashi.Airi`) | `apps/airi/` |
-| surfaces and apps | One process each: Places, Reader, Workshop, Editor, Terminal, Settings… | `apps/` |
+| surfaces and apps | One process each: Places, Reader, Editor, Terminal, Settings… | `apps/` |
 | KWin | The compositor, with a Nashi script and a transition effect | `kwin/` |
 | session supervisor | Starts the shell and restarts it if it stops | `session/` |
 | greeter | The login screen, on greetd | `apps/greeter/`, `session/login/` |
@@ -172,17 +172,16 @@ does the same for GTK 3 and 4 and Firefox.
 
 ## Surfaces and apps — `apps/`
 
-Three surfaces answer three intentions, and share the kit and Core:
+Two surfaces answer two intentions, and share the kit and Core:
 
 | Surface | Intention | |
 |---|---|---|
 | Places (`apps/places`) | find | files, folders, archives, disks, keys |
 | Reader (`apps/reader`) | consult | PDF, images, films, music |
-| Workshop (`apps/workshop`) | create | pages (`.odt`) and tables (`.ods`) |
 
-They are reached from the line, activities and recent files. The Reader hands any `.odt` or
-`.ods` to the Workshop. The Workshop publishes the table or page you touched last
-(`org.nashi.Table`) so the line can sort, filter or export it.
+They are reached from the line, activities and recent files.
+Pages and tables are made in LibreOffice: "new page" and "new table" open it
+(`src/officefile`), and `data/themes/libreoffice/nashi.xcd` gives it Calme defaults.
 
 Other apps: Editor, Terminal (its own, without Konsole), Settings, Notes,
 Calendar, Shot, Torrent, Install.

@@ -131,10 +131,6 @@ const QList<Action> &all()
         // Pages et tableaux
         { u"page.new"_s, QT_TRANSLATE_NOOP("Core::Journal", "Créer une page"), Value::None, Asks },
         { u"table.new"_s, QT_TRANSLATE_NOOP("Core::Journal", "Créer un tableau"), Value::None, Asks },
-        { u"table.sort"_s, QT_TRANSLATE_NOOP("Core::Journal", "Trier le tableau"), Value::None, Asks },
-        { u"table.column"_s, QT_TRANSLATE_NOOP("Core::Journal", "Ajouter une colonne au tableau"), Value::None, Asks },
-        { u"table.export"_s, QT_TRANSLATE_NOOP("Core::Journal", "Exporter le tableau"), Value::None, Asks },
-        { u"table.undo"_s, QT_TRANSLATE_NOOP("Core::Journal", "Défaire dans le tableau"), Value::None, Asks },
 
         // Nashi Spatial
         { u"spatial.on"_s, QT_TRANSLATE_NOOP("Core::Journal", "Activer Nashi Spatial"), Value::None, Asks },
@@ -189,8 +185,6 @@ const QList<Action> &all()
         { u"store.open"_s, nullptr, Value::None, Harmless },
         { u"store.find"_s, nullptr, Value::None, Harmless },
         { u"store.show.id"_s, nullptr, Value::None, Harmless },
-        { u"table.filter"_s, nullptr, Value::None, Asks },
-        { u"table.count"_s, nullptr, Value::None, Asks },
 
         // Un choix fait dans une liste : la même demande, avec un identifiant ou un chemin
         { u"app.id"_s, nullptr, Value::None, Asks },

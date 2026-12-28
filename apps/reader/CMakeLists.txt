@@ -1,6 +1,5 @@
 # Le Lecteur (Calme) : Nashi PDF, Photos et Media en une application.
-# Une page, une image ou un film : chacun dans sa surface. Les pages
-# .odt et les tableaux .ods se créent dans l'Atelier.
+# Une page, une image ou un film : chacun dans sa surface.
 qt_add_executable(nashi-reader main.cpp)
 
 qt_add_qml_module(nashi-reader

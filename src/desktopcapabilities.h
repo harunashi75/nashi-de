@@ -1,6 +1,5 @@
 #pragma once
 
-#include "controls/tableclient.h"
 #include "core/nashicore.h"
 
 #include <QCoreApplication>
@@ -10,7 +9,6 @@
 class AppLauncher;
 class AppControlsClient;
 class AppRemote;
-class TableClient;
 class HomeInfo;
 class LauncherSearch;
 class NoteStore;
@@ -31,7 +29,6 @@ public:
         HomeInfo *home = nullptr;
         LauncherSearch *search = nullptr;
         NoteStore *notes = nullptr;
-        TableClient *table = nullptr;
     };
 
     explicit DesktopCapabilities(const Sources &sources);
@@ -60,8 +57,7 @@ private:
     ActionResult runPdf(const Intent &intent);
     ActionResult runExtract(const Intent &intent);
     QVariantList answerNotes(const Intent &intent) const;
-    QVariantList answerTable(const Intent &intent) const;
-    ActionResult runTable(const Intent &intent);
+    static ActionResult runOffice(const Intent &intent);
     QVariantList answerEvent(const Intent &intent) const;
     QVariantList answerPhotos(const Intent &intent) const;
     ActionResult runNotes(const Intent &intent);

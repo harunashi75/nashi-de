@@ -1,9 +1,8 @@
-# Dans la session Nashi, un tableau .ods ou une page .odt s’ouvre dans sa
-# surface de l’Atelier ; un choix personnel (~/.config/mimeapps.list) passe
-# avant
+# Dans la session Nashi, le web s’ouvre dans Firefox, les pages et les tableaux
+# dans LibreOffice ; un choix personnel (~/.config/mimeapps.list) passe avant
 [Default Applications]
 text/html=firefox.desktop
 x-scheme-handler/http=firefox.desktop
 x-scheme-handler/https=firefox.desktop
-application/vnd.oasis.opendocument.spreadsheet=org.nashi.Workshop.desktop
-application/vnd.oasis.opendocument.text=org.nashi.Workshop.desktop
+application/vnd.oasis.opendocument.spreadsheet=libreoffice-calc.desktop;org.libreoffice.LibreOffice.calc.desktop;
+application/vnd.oasis.opendocument.text=libreoffice-writer.desktop;org.libreoffice.LibreOffice.writer.desktop;

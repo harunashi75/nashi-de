@@ -28,7 +28,7 @@ publiques, formats de config) : [docs/FRICTIONS-KWIN-KF6.md](docs/FRICTIONS-KWIN
 | `libkscreen` | écrans (shell et Réglages › Affichage) |
 | `layer-shell-qt` | surfaces du shell Calme (la ligne, le bord du haut, les coins du bas, l'écran de repos, le contrôle éphémère) ; module QML chargé au lancement, cherché par CMake pour qu'un oubli bloque la compilation |
 | `libcups` (paquet `cups` sur Arch) | Réglages › Imprimantes |
-| `libarchive` | les archives de Lieux (entrer, compresser, extraire) ; les pages `.odt` et tableaux `.ods` de l’Atelier |
+| `libarchive` | les archives de Lieux (entrer, compresser, extraire) |
 | `libvterm` (≥ 0.3) | Nashi Terminal |
 
 ### Facultatives
@@ -83,7 +83,7 @@ Qt Test, fourni par `qt6-base`.
 | `plymouth` | pas d'écran de démarrage et d'arrêt Nashi (`nashi-boot-splash enable`) |
 | `networkmanager` (`nmcli`) | pas de réseau ni de Wi-Fi dans le shell et Réglages ; VPN : modules `networkmanager-openvpn`, etc. |
 | `bluez` | pas de Bluetooth |
-| `libreoffice-fresh` ou `-still` | les tableaux de l’Atelier ne s’exportent pas (Excel, PDF, CSV) |
+| `libreoffice-fresh` ou `-still` | pas de bureautique : « nouvelle page » et « nouveau tableau » disent de l’installer |
 | `archlinux-appstream-data` | le Store ne connaît pas les logiciels des dépôts d’Arch (Flathub reste) |
 | `flatpak` (dépôt Flathub, fourni par le paquet d’Arch) | le Store n’installe rien depuis Flathub |
 | `base-devel` | le Store l’installe lui-même la première fois qu’il construit un logiciel de l’AUR (`makepkg` vient de `pacman`) |

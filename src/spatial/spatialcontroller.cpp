@@ -12,6 +12,8 @@ namespace
 {
 // Marge autour et entre les surfaces
 constexpr int Gap = 12;
+// Demandes répétées à une fenêtre qui s'est agrandie et ne bouge pas
+constexpr int MaxRetries = 20;
 
 QRect geometryOf(const QVariantMap &window)
 {
@@ -37,7 +39,7 @@ void Controller::setEnabled(bool enabled)
     m_enabled = enabled;
 
     if (enabled) {
-        apply();
+        apply(true);
         return;
     }
 
@@ -207,14 +209,16 @@ void Controller::publishStates()
 void Controller::setWindows(const QVariantList &windows)
 {
     m_snapshot = windows;
+    // Au premier instantané, tout était déjà ouvert
+    const bool alreadyOpen = !std::exchange(m_received, true);
 
     if (m_enabled)
-        apply();
+        apply(alreadyOpen);
     else if (!m_pending.isEmpty())
         giveBack();
 }
 
-void Controller::apply()
+void Controller::apply(bool alreadyOpen)
 {
     QSet<QString> present;
     QHash<QString, QRect> areas;
@@ -248,7 +252,8 @@ void Controller::apply()
         areas.insert(key, area);
         present.insert(id);
 
-        if (!m_windows.contains(id) && !window.value(QStringLiteral("noBorder")).toBool())
+        const bool isNew = !m_windows.contains(id);
+        if (isNew && !window.value(QStringLiteral("noBorder")).toBool())
             m_bordered.insert(id);
         if (m_bordered.contains(id) && !window.value(QStringLiteral("noBorder")).toBool())
             emit bareRequested(id);
@@ -274,8 +279,22 @@ void Controller::apply()
         else if (space.isDormant(id))
             space.restore(id);
 
-        // Agrandie (Meta+↑) : sous Spatial, c'est le Focus
-        if (!minimized && window.value(QStringLiteral("maximized")).toBool())
+        // Agrandie (Meta+↑) : sous Spatial, c'est le Focus. Mais une
+        // application qui s'ouvre agrandie, ou s'agrandit seule une fois son
+        // fichier chargé (LibreOffice), n'a pas été agrandie par l'utilisateur :
+        // elle prend sa place parmi les autres, qui lui retire cet état
+        const bool maximized = window.value(QStringLiteral("maximized")).toBool();
+        if (isNew && !alreadyOpen)
+            known.opened.start();
+        const bool opening = known.opened.isValid() && !known.opened.hasExpired(m_openingTime);
+        if (!maximized) {
+            known.selfMaximized = false;
+            known.retries = 0;
+        } else if (isNew ? !alreadyOpen : opening && !known.wasMaximized) {
+            known.selfMaximized = true;
+        }
+        known.wasMaximized = maximized;
+        if (!minimized && maximized && !known.selfMaximized)
             space.focus(id);
 
         if (!minimized && m_focusOnRestore == id) {
@@ -330,8 +349,16 @@ void Controller::apply()
             known.seen = current;
             known.target = placement.rect;
 
-            if (!wanted || near(current, placement.rect))
+            if (!wanted || near(current, placement.rect)) {
+                // LibreOffice (GTK) ignore la demande tant qu'il charge un
+                // fichier, et reste agrandi : redemander quand il change, sans
+                // redemander d'instantané, et pas sans fin
+                if (known.selfMaximized && known.retries < MaxRetries) {
+                    ++known.retries;
+                    emit placementRequested(placement.id, placement.rect);
+                }
                 continue;
+            }
 
             emit placementRequested(placement.id, placement.rect);
             moved = true;

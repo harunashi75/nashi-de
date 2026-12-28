@@ -108,9 +108,18 @@ Window {
     }
 
     readonly property bool autoHide: ThemeManager.autoHideBars
+    // Spatial remet aussitôt cette fenêtre à sa place, au-dessus de la ligne
+    // (LibreOffice s'ouvre maximisé). S'effacer entre-temps agrandirait la place
+    // disponible, et la ligne reviendrait par-dessus la fenêtre
+    function willBePlaced(window) {
+        return TaskManager.spatialEnabled && window.tileable && !window.fullScreen
+            && window.desktops.length === 1
+    }
+
     // Une fenêtre maximisée du bureau courant occupe cet écran
     readonly property bool covered: {
         return TaskManager.windows.some(window => window.maximized && !window.minimized
+            && !willBePlaced(window)
             && window.screen === screenName
             && Calme.inSpace(window))
     }

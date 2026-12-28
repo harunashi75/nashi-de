@@ -10,6 +10,7 @@
 
 #include "spatiallogic.h"
 
+#include <QElapsedTimer>
 #include <QHash>
 #include <QObject>
 #include <QSet>
@@ -47,6 +48,9 @@ public:
     // toutes les dispositions. Faux si Spatial ne peut pas le faire
     bool command(const QString &action, const QString &window);
 
+    // Durée, en ms, où une fenêtre neuve qui s'agrandit le fait d'elle-même
+    void setOpeningTime(int time) { m_openingTime = time; }
+
 public slots:
     void setWindows(const QVariantList &windows);
 
@@ -74,9 +78,16 @@ private:
         QRect target;
         QRect seen;
         QString space;
+        // Depuis quand elle est ouverte ; invalide si elle l'était avant Spatial
+        QElapsedTimer opened;
+        bool wasMaximized = false;
+        // Agrandie par son application, et pas encore remise à sa place
+        bool selfMaximized = false;
+        int retries = 0;
     };
 
-    void apply();
+    // « alreadyOpen » : les fenêtres inconnues étaient là avant Spatial
+    void apply(bool alreadyOpen = false);
     void publishStates();
     // Espace d'une fenêtre disposée, ou nullptr
     Space *spaceOf(const QString &window);
@@ -86,6 +97,8 @@ private:
     void giveBack();
 
     bool m_enabled = false;
+    bool m_received = false;
+    int m_openingTime = 3000;
     // Fenêtres qui avaient une barre de titre avant que Spatial ne la
     // retire ; les autres n'en veulent pas, on ne leur en impose pas
     QSet<QString> m_bordered;

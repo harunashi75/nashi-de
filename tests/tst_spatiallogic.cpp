@@ -181,6 +181,58 @@ private slots:
         QCOMPARE(states.value("b").toMap().value("state").toString(), QStringLiteral("focus"));
     }
 
+    // LibreOffice s'ouvre agrandi : il se range à côté, sans prendre le Focus
+    void openingMaximizedStaysInTheLayout()
+    {
+        Spatial::Controller controller;
+        QVariantMap states;
+        connect(&controller, &Spatial::Controller::statesChanged,
+                [&states](const QVariantMap &value) { states = value; });
+        QHash<QString, QRect> placed;
+        connect(&controller, &Spatial::Controller::placementRequested,
+                [&placed](const QString &id, const QRect &rect) { placed[id] = rect; });
+        const auto state = [&states] { return states.value("b").toMap().value("state").toString(); };
+        controller.setEnabled(true);
+        controller.setWindows({ window("a", {}, true) });
+
+        QVariantMap opened = window("b", QRect(0, 0, 1000, 800));
+        opened.insert("maximized", true);
+        opened.insert("active", true);
+        const QVariantMap a = window("a", QRect(12, 12, 482, 776));
+        controller.setWindows({ a, opened });
+        QCOMPARE(state(), QStringLiteral("coexist"));
+        QVERIFY(placed.value("b").width() < 600);
+        // Un instantané parti avant que KWin ne l'ait remise à sa place, ou une
+        // demande que l'application a ignorée : on redemande, pas sans fin
+        placed.clear();
+        controller.setWindows({ a, opened });
+        QCOMPARE(state(), QStringLiteral("coexist"));
+        QVERIFY(placed.contains("b"));
+        for (int i = 0; i < 50; ++i)
+            controller.setWindows({ a, opened });
+        placed.clear();
+        controller.setWindows({ a, opened });
+        QVERIFY(!placed.contains("b"));
+
+        // Le fichier est chargé : LibreOffice s'agrandit une seconde fois
+        opened.insert("maximized", false);
+        controller.setWindows({ a, opened });
+        opened.insert("maximized", true);
+        placed.clear();
+        controller.setWindows({ a, opened });
+        QCOMPARE(state(), QStringLiteral("coexist"));
+        QVERIFY(placed.contains("b"));
+
+        // Meta+↑ plus tard : le Focus, comme d'habitude
+        controller.setOpeningTime(0);
+        QTest::qWait(5);
+        opened.insert("maximized", false);
+        controller.setWindows({ a, opened });
+        opened.insert("maximized", true);
+        controller.setWindows({ a, opened });
+        QCOMPARE(state(), QStringLiteral("focus"));
+    }
+
     void titleBarsAreGivenBack()
     {
         Spatial::Controller controller;

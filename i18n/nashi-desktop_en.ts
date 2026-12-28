@@ -412,7 +412,7 @@
 <context>
     <name>AskWindow</name>
     <message>
-        <location filename="../ui/AskWindow.qml" line="329"/>
+        <location filename="../ui/AskWindow.qml" line="338"/>
         <source>espace vide</source>
         <translation>empty space</translation>
     </message>
@@ -3481,27 +3481,27 @@
         <translation>Reminder</translation>
     </message>
     <message>
-        <location filename="../src/shellwiring.cpp" line="116"/>
+        <location filename="../src/shellwiring.cpp" line="118"/>
         <source>Spatial est activé</source>
         <translation>Spatial is on</translation>
     </message>
     <message>
-        <location filename="../src/shellwiring.cpp" line="116"/>
+        <location filename="../src/shellwiring.cpp" line="118"/>
         <source>Spatial est désactivé</source>
         <translation>Spatial is off</translation>
     </message>
     <message>
-        <location filename="../src/shellwiring.cpp" line="97"/>
+        <location filename="../src/shellwiring.cpp" line="99"/>
         <source>La disposition est verrouillée</source>
         <translation>The layout is locked</translation>
     </message>
     <message>
-        <location filename="../src/shellwiring.cpp" line="101"/>
+        <location filename="../src/shellwiring.cpp" line="103"/>
         <source>Disposition verrouillée</source>
         <translation>Layout locked</translation>
     </message>
     <message>
-        <location filename="../src/shellwiring.cpp" line="102"/>
+        <location filename="../src/shellwiring.cpp" line="104"/>
         <source>Disposition libérée</source>
         <translation>Layout unlocked</translation>
     </message>

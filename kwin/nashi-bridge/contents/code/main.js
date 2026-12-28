@@ -57,6 +57,88 @@ function closeWindow(internalId) {
     window.closeWindow()
 }
 
+// Une fenêtre neuve reste invisible jusqu'à ce que Spatial l'ait mise à sa
+// place : sinon elle apparaît au centre, puis saute. Jamais plus longtemps
+// que RevealAfter, si l'application tarde ou refuse la taille.
+const RevealAfter = 400
+// LibreOffice montre une fenêtre sans titre un dixième de seconde avant celle
+// du document : la compter ferait bouger les autres pour rien
+const UnnamedFor = 1000
+let spatialOn = false
+// Identifiant -> { opacity, unnamed, target, timer }
+const newcomers = new Map()
+
+function isUnnamed(window) {
+    return window.caption === "soffice.bin"
+}
+
+function isWithheld(window) {
+    const newcomer = newcomers.get(String(window.internalId))
+    return newcomer !== undefined && newcomer.unnamed
+}
+
+function reveal(window) {
+    const id = String(window.internalId)
+    const newcomer = newcomers.get(id)
+
+    if (!newcomer)
+        return
+
+    newcomer.timer.stop()
+    newcomers.delete(id)
+    window.opacity = newcomer.opacity
+    if (newcomer.unnamed)
+        scheduleSync()
+}
+
+function hideNewcomer(window) {
+    if (!spatialOn || !window.normalWindow || window.transient || window.fullScreen || window.minimized)
+        return
+
+    const unnamed = isUnnamed(window)
+    if (!unnamed && (!isUsableWindow(window) || !window.moveable || !window.resizeable
+            || window.desktops.length !== 1))
+        return
+
+    const timer = new QTimer()
+    timer.singleShot = true
+    timer.interval = unnamed ? UnnamedFor : RevealAfter
+    timer.timeout.connect(() => reveal(window))
+    newcomers.set(String(window.internalId),
+        { opacity: window.opacity, unnamed: unnamed, target: null, timer: timer })
+    window.opacity = 0
+    timer.start()
+
+    window.captionChanged.connect(() => {
+        const newcomer = newcomers.get(String(window.internalId))
+        if (!newcomer || !newcomer.unnamed || isUnnamed(window))
+            return
+        newcomer.unnamed = false
+        newcomer.timer.interval = RevealAfter
+        newcomer.timer.start()
+        scheduleSync()
+    })
+    window.frameGeometryChanged.connect(() => revealInPlace(window))
+    window.fullScreenChanged.connect(() => reveal(window))
+}
+
+function revealInPlace(window) {
+    const newcomer = newcomers.get(String(window.internalId))
+    if (!newcomer || !newcomer.target)
+        return
+
+    const frame = window.frameGeometry
+    const target = newcomer.target
+    const arrived = ["x", "y", "width", "height"].every(side => Math.abs(frame[side] - target[side]) <= 2)
+    if (!arrived)
+        return
+
+    // Au tour suivant : nashi-morph voit d'abord qu'elle est invisible, et ne
+    // la fait pas glisser
+    newcomer.timer.interval = 1
+    newcomer.timer.start()
+}
+
 // Nashi Spatial
 function placeWindow(command) {
     const window = findWindow(command.window)
@@ -72,6 +154,12 @@ function placeWindow(command) {
         y: command.y,
         width: command.width,
         height: command.height
+    }
+
+    const newcomer = newcomers.get(command.window)
+    if (newcomer) {
+        newcomer.target = { x: command.x, y: command.y, width: command.width, height: command.height }
+        revealInPlace(window)
     }
 }
 
@@ -317,6 +405,11 @@ function runCommand(command) {
         return
     }
 
+    if (command && (command.action === "spatialOn" || command.action === "spatialOff")) {
+        spatialOn = command.action === "spatialOn"
+        return
+    }
+
     if (command && command.action === "sync") {
         syncWindows()
         return
@@ -414,7 +507,7 @@ function isUsableWindow(window) {
     if (!window.normalWindow)
         return false
 
-    if (window.skipTaskbar)
+    if (window.skipTaskbar || isWithheld(window))
         return false
 
     const desktopFileName =
@@ -450,10 +543,15 @@ function scheduleSync() {
         syncTimer.start()
 }
 
+let lastActiveId = ""
+
 function syncWindows() {
     const windows = workspace.stackingOrder
 
     let activeInternalId = ""
+    // Une fenêtre encore tue a le clavier : l'active reste celle d'avant
+    if (workspace.activeWindow && isWithheld(workspace.activeWindow))
+        activeInternalId = lastActiveId
 
     for (let i = windows.length - 1; i >= 0; --i) {
         const window = windows[i]
@@ -470,6 +568,8 @@ function syncWindows() {
         break
     }
     
+    lastActiveId = activeInternalId
+
     const snapshot = []
 
     for (const window of windows) {
@@ -557,6 +657,7 @@ function watchWindow(window) {
 }
 
 workspace.windowAdded.connect(function(window) {
+    hideNewcomer(window)
     watchWindow(window)
     scheduleSync()
 
@@ -571,6 +672,12 @@ workspace.windowAdded.connect(function(window) {
 workspace.windowRemoved.connect(function(window) {
     if (window === beforeAsk)
         beforeAsk = null
+
+    const newcomer = newcomers.get(String(window.internalId))
+    if (newcomer) {
+        newcomer.timer.stop()
+        newcomers.delete(String(window.internalId))
+    }
 
     scheduleSync()
     sweepTimer.start()
@@ -589,6 +696,9 @@ workspace.windowActivated.connect(function(window) {
 const existingWindows = workspace.stackingOrder
 
 for (const window of existingWindows) {
+    // Restée invisible : le shell s'est arrêté pendant qu'elle s'ouvrait
+    if (window.normalWindow && window.opacity === 0)
+        window.opacity = 1
     watchWindow(window)
 }
 

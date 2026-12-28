@@ -27,6 +27,18 @@
       <prop oor:name="WhatsNew"><value>false</value></prop>
       <prop oor:name="WhatsNewDialog"><value>false</value></prop>
     </node>
+    <!-- Sans taille connue, LibreOffice s'agrandit : il couvrirait les autres
+         fenêtres avant que Spatial lui donne sa place -->
+    <node oor:name="Office">
+      <node oor:name="Factories">
+        <node oor:name="com.sun.star.text.TextDocument"><prop oor:name="ooSetupFactoryWindowAttributes"><value>0,0,942,976;1;,,,;</value></prop></node>
+        <node oor:name="com.sun.star.sheet.SpreadsheetDocument"><prop oor:name="ooSetupFactoryWindowAttributes"><value>0,0,942,976;1;,,,;</value></prop></node>
+        <node oor:name="com.sun.star.presentation.PresentationDocument"><prop oor:name="ooSetupFactoryWindowAttributes"><value>0,0,942,976;1;,,,;</value></prop></node>
+        <node oor:name="com.sun.star.drawing.DrawingDocument"><prop oor:name="ooSetupFactoryWindowAttributes"><value>0,0,942,976;1;,,,;</value></prop></node>
+        <node oor:name="com.sun.star.formula.FormulaProperties"><prop oor:name="ooSetupFactoryWindowAttributes"><value>0,0,942,976;1;,,,;</value></prop></node>
+        <node oor:name="com.sun.star.frame.StartModule"><prop oor:name="ooSetupFactoryWindowAttributes"><value>0,0,942,976;1;,,,;</value></prop></node>
+      </node>
+    </node>
   </oor:component-data>
 
   <!-- Une présentation neuve s'ouvre directement, sans choisir un modèle -->

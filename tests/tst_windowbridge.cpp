@@ -76,7 +76,8 @@ private slots:
         const QString desktop = QStringLiteral("espace-2");
         QVERIFY(makeCommand(QStringLiteral("carry"), Konsole));
         QVERIFY(!makeCommand(QStringLiteral("carry"), QString(), desktop));
-        for (const QString &action : { QStringLiteral("spaces"), QStringLiteral("spaceLeft"), QStringLiteral("carryRight") }) {
+        for (const QString &action : { QStringLiteral("spaces"), QStringLiteral("spaceLeft"), QStringLiteral("carryRight"),
+                 QStringLiteral("spatialOn"), QStringLiteral("spatialOff") }) {
             QVERIFY(makeCommand(action, QString()));
             QVERIFY(!makeCommand(action, Konsole));
         }

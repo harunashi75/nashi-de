@@ -29,6 +29,9 @@ What changed in each version of Nashi OS. The version number is set in
 - **An app that opens maximized, or maximizes itself while loading a file, takes its place
   beside the others.** LibreOffice did, and covered the whole screen as if you had asked
   for Focus, or slipped under the line when alone in its space. Meta+↑ still gives Focus.
+- **Windows appear directly in their place.** A new window showed up in the centre, then
+  jumped. It now stays hidden until it is placed, for 0.4 seconds at most. Opening a file
+  in LibreOffice no longer makes the other windows shrink, grow and shrink again.
 - The ISO includes the video decoding driver for recent Intel graphics.
 
 ## 0.4.1 — 2026-12-25

@@ -77,7 +77,9 @@ void Wiring::spatial(QObject *app, Spatial::Controller &spatial, KWinBridge &bri
     QObject::connect(&preferences, &ThemeManager::spatialChanged, app, followMotion);
     QObject::connect(&preferences, &ThemeManager::reduceMotionChanged, app, followMotion);
     followMotion();
-    const auto followSpatial = [&preferences, &spatial, &tasks] {
+    const auto followSpatial = [&preferences, &spatial, &tasks, &bridge] {
+        bridge.sendCommand(preferences.spatial() ? QStringLiteral("spatialOn") : QStringLiteral("spatialOff"),
+                           QString());
         spatial.setEnabled(preferences.spatial());
         tasks.setSpatialEnabled(preferences.spatial());
     };

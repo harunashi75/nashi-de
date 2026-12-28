@@ -39,8 +39,10 @@ std::optional<Command> makeCommand(
         return Command { action, window, desktop };
     }
 
-    // Redemande un instantané, ou passe d'un espace à l'autre
+    // Redemande un instantané, passe d'un espace à l'autre, ou dit si Spatial
+    // place les fenêtres neuves
     static const QStringList alone { QStringLiteral("sync"), QStringLiteral("spaces"),
+        QStringLiteral("spatialOn"), QStringLiteral("spatialOff"),
         QStringLiteral("spaceLeft"), QStringLiteral("spaceRight"),
         QStringLiteral("carryLeft"), QStringLiteral("carryRight") };
     if (alone.contains(action)) {

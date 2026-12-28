@@ -491,7 +491,8 @@ premier lancement de Firefox : le style arrive à la session suivante. Les appli
 
 `data/themes/libreoffice/nashi.xcd` s'installe dans `share/registry` de LibreOffice
 (`/usr/lib/libreoffice`, ou `-DNASHI_LIBREOFFICE_DIR=`) : une seule barre d'outils, ni
-règles, ni volet latéral, ni écran de premier lancement, et la page sombre la nuit. Ce
+règles, ni volet latéral, ni écran de premier lancement, ni ouverture agrandie, et la page
+sombre la nuit. Ce
 sont des valeurs par défaut : un choix fait dans LibreOffice passe avant, et un profil
 qui a déjà ses barres les garde. Les couleurs et les formes viennent du style Qt
 « Nashi », qui donne aussi à LibreOffice le ton autour de la page ; la session exporte

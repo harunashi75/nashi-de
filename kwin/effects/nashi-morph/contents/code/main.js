@@ -3,9 +3,11 @@
 "use strict";
 
 function morph(window, old) {
-    // Pas pendant un déplacement à la main : la fenêtre suit le pointeur
+    // Pas pendant un déplacement à la main : la fenêtre suit le pointeur.
+    // Ni avant qu'une fenêtre neuve se montre (nashi-bridge) : elle est déjà
+    // à sa place
     if (!window.normalWindow || window.deleted || !window.visible
-            || window.move || window.resize || window.fullScreen)
+            || window.move || window.resize || window.fullScreen || window.opacity === 0)
         return
 
     const now = window.geometry

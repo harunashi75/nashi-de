@@ -105,7 +105,6 @@ private slots:
     // À côté d'un autre système : espace libre, partitions remplaçables
     void dualBoot()
     {
-        constexpr qint64 GiB = 1024LL * 1024 * 1024;
         // 500 Gio : EFI 100 Mio, réservé Microsoft 16 Mio, Windows 200 Gio,
         // une partition Linux de 100 Gio, puis 150 Gio libres environ
         const QByteArray json = QStringLiteral(R"({"blockdevices": [
@@ -162,7 +161,6 @@ private slots:
 
     void largestFree()
     {
-        constexpr qint64 MiB = 1024 * 1024;
         // Disque vide : tout sauf 1 Mio de chaque côté
         QCOMPARE(InstallLogic::largestFree(100 * MiB, {}), 98 * MiB);
         // Un trou au milieu plus grand que la fin

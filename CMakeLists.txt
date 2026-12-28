@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.20)
 project(nashi-desktop
     # Version de Nashi OS (paquets, Réglages › À propos, notifications) :
     # à changer ici seulement, et à noter dans CHANGELOG.md
-    VERSION 0.4.2
+    VERSION 0.4.3
     LANGUAGES CXX
 )
 
@@ -87,8 +87,9 @@ function(nashi_add_translations target)
         TS_FILE_BASE ${target}
         TS_FILE_DIR i18n
         RESOURCE_PREFIX /i18n
-        # Un texte retiré du code quitte aussi les catalogues ; git le garde
-        LUPDATE_OPTIONS -no-obsolete
+        # Un texte retiré du code quitte aussi les catalogues ; git le garde.
+        # Sans les numéros de ligne : les .ts ne changent qu'avec les textes
+        LUPDATE_OPTIONS -no-obsolete -locations none
     )
 endfunction()
 

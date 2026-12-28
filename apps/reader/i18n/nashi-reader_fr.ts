@@ -4,7 +4,6 @@
 <context>
     <name>MediaPanel</name>
     <message numerus="yes">
-        <location filename="../qml/MediaPanel.qml" line="316"/>
         <source>%n élément(s)</source>
         <translation>
             <numerusform>%n élément</numerusform>
@@ -15,7 +14,6 @@
 <context>
     <name>OpenShelf</name>
     <message numerus="yes">
-        <location filename="../qml/OpenShelf.qml" line="651"/>
         <source>ouvre les %n chose(s)</source>
         <translation>
             <numerusform>ouvre la chose choisie</numerusform>
@@ -26,7 +24,6 @@
 <context>
     <name>PageWindow</name>
     <message numerus="yes">
-        <location filename="../qml/PageWindow.qml" line="533"/>
         <source>%n page(s)</source>
         <translation>
             <numerusform>%n page</numerusform>

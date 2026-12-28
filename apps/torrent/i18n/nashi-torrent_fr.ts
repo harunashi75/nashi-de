@@ -4,7 +4,6 @@
 <context>
     <name>Main</name>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="243"/>
         <source>%n transfert(s)</source>
         <translation>
             <numerusform>%n transfert</numerusform>
@@ -15,8 +14,6 @@
 <context>
     <name>TorrentRow</name>
     <message numerus="yes">
-        <location filename="../qml/TorrentRow.qml" line="46"/>
-        <location filename="../qml/TorrentRow.qml" line="53"/>
         <source>%n pair(s)</source>
         <translation>
             <numerusform>%n pair</numerusform>

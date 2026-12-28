@@ -4,6 +4,10 @@ What changed in each version of Nashi OS. The version number is set in
 `CMakeLists.txt`; packages built from git add the number of commits to it
 (for example `0.4.0.r348.g23a4150`).
 
+## 0.4.3 — 2026-12-27
+
+- Translation catalogs no longer record line numbers, so they only change when a text does.
+
 ## 0.4.2 — 2026-12-27
 
 - **Firefox speaks French and Japanese on the ISO.** Its language packs were missing.
